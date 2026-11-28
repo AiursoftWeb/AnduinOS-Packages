@@ -126,11 +126,11 @@ def validate_plan(
     if not isinstance(plan.swap.encryption, SwapEncryption):
         errors.append("Unsupported swap encryption policy")
     if plan.storage.encryption is EncryptionMode.LUKS2 and (
-        plan.storage.mode is not InstallMode.ERASE_DISK
+        plan.storage.mode not in {InstallMode.ERASE_DISK, InstallMode.MANUAL}
         or plan.platform.firmware is not Firmware.UEFI
         or plan.storage.filesystem not in {Filesystem.BTRFS, Filesystem.EXT4}
     ):
-        errors.append("Encryption requires a new whole-disk UEFI Btrfs or ext4 installation")
+        errors.append("Encryption requires a UEFI Btrfs or ext4 installation")
 
     disk = plan.storage.disk
     if not WHOLE_DISK_RE.fullmatch(disk.path):
@@ -154,14 +154,6 @@ def validate_plan(
         ) * 1024**2
         if disk.expected_size_bytes - reserved < MINIMUM_ROOT_BYTES:
             errors.append("Partition layout leaves less than 20 GiB for root")
-    if (
-        plan.storage.mode is not InstallMode.MANUAL
-        and plan.storage.filesystem
-        not in {Filesystem.BTRFS, Filesystem.EXT4}
-    ):
-        errors.append(
-            "XFS and F2FS root filesystems require Advanced manual mode"
-        )
     if plan.storage.esp_size_mib < 512:
         errors.append("EFI System Partition must be at least 512 MiB")
     if (

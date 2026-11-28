@@ -150,8 +150,6 @@ from async_work import LatestBackgroundRequest, ProgressPulse
 _MANUAL_ROOT_FILESYSTEMS = (
     Filesystem.BTRFS,
     Filesystem.EXT4,
-    Filesystem.XFS,
-    Filesystem.F2FS,
 )
 
 
@@ -5930,8 +5928,6 @@ def build_advanced_storage_page(shared, nav_view):
                         [
                             _("Btrfs (recommended)", lang),
                             _("ext4 (classic)", lang),
-                            _("XFS (classic, scalable)", lang),
-                            _("F2FS (flash-optimized)", lang),
                         ]
                     )
                 )

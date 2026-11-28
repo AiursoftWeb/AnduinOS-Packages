@@ -109,6 +109,86 @@ def calculate_swap_sizing(
     )
 
 
+def calculate_manual_swap_sizing(
+    physical_memory_bytes: int,
+    root_budget_bytes: int,
+    *,
+    layout_overhead_mib: int = 0,
+    hard_minimum_root_mib: int = 6 * 1024,
+) -> SwapSizing:
+    """Compute Swap sizing from a manual layout's planned Root budget.
+
+    Uses the standard 20 GiB root / >= 2 GiB swap policy whenever the chosen
+    Root range can fit it.  When an expert explicitly confirmed a smaller Root
+    range (down to ``hard_minimum_root_mib``), degrades gracefully so the user
+    can still pick a smaller Swap or zram-only (0 GiB) without blocking.
+    """
+
+    _require_positive_integer(physical_memory_bytes, "Physical memory")
+    _require_positive_integer(root_budget_bytes, "Installation space")
+    _require_nonnegative_integer(layout_overhead_mib, "Layout overhead")
+    _require_nonnegative_integer(hard_minimum_root_mib, "Minimum root")
+
+    try:
+        return calculate_swap_sizing(
+            physical_memory_bytes,
+            root_budget_bytes,
+            esp_size_mib=0,
+            layout_overhead_mib=layout_overhead_mib,
+        )
+    except SwapSizingError:
+        pass
+
+    hard_reserved_bytes = (hard_minimum_root_mib + layout_overhead_mib) * MIB
+    if root_budget_bytes < hard_reserved_bytes:
+        raise SwapSizingError(
+            "Selected storage options leave less than 6 GiB for root"
+        )
+
+    rounded_ram_mib = _ceil_to_gib_mib(physical_memory_bytes)
+    runtime_target_mib = min(
+        MAXIMUM_RUNTIME_SWAP_MIB,
+        max(
+            MINIMUM_DISK_SWAP_MIB,
+            _ceil_to_gib_mib(_ceil_div(physical_memory_bytes, 2)),
+        ),
+    )
+    hibernation_target_mib = max(
+        MINIMUM_DISK_SWAP_MIB,
+        rounded_ram_mib + 1024,
+    )
+    preferred_available = (
+        root_budget_bytes - (MINIMUM_ROOT_MIB + layout_overhead_mib) * MIB
+    )
+    hard_available = root_budget_bytes - hard_reserved_bytes
+    disk_budget_mib = max(0, (hard_available // GIB) * 1024)
+    memory_ceiling_mib = max(
+        MINIMUM_DISK_SWAP_MIB,
+        (physical_memory_bytes * 4 // GIB) * 1024,
+    )
+    maximum_custom_mib = min(disk_budget_mib, memory_ceiling_mib)
+    if preferred_available >= GIB:
+        recommended_budget = (preferred_available // GIB) * 1024
+        swap_size_mib = min(
+            runtime_target_mib, recommended_budget, maximum_custom_mib
+        )
+    elif disk_budget_mib >= MINIMUM_DISK_SWAP_MIB:
+        swap_size_mib = min(MINIMUM_DISK_SWAP_MIB, maximum_custom_mib)
+    else:
+        swap_size_mib = maximum_custom_mib
+
+    return SwapSizing(
+        physical_memory_bytes=physical_memory_bytes,
+        installation_space_bytes=root_budget_bytes,
+        disk_budget_mib=disk_budget_mib,
+        runtime_target_mib=runtime_target_mib,
+        hibernation_target_mib=hibernation_target_mib,
+        swap_size_mib=swap_size_mib,
+        maximum_custom_mib=maximum_custom_mib,
+        hibernation_capacity=False,
+    )
+
+
 def validate_disk_swap_selection(
     swap_size_mib: int,
     sizing: SwapSizing,

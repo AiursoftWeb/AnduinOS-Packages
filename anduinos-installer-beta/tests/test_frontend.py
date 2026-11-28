@@ -801,9 +801,9 @@ class FrontendPlanTests(unittest.TestCase):
         self.assertEqual(values["storage_mode"], "manual")
         self.assertEqual(values["filesystem"], "btrfs")
 
-        values["filesystem"] = Filesystem.XFS.value
+        values["filesystem"] = Filesystem.EXT4.value
         apply_storage_strategy(values, StorageStrategy.ADVANCED)
-        self.assertEqual(values["filesystem"], "xfs")
+        self.assertEqual(values["filesystem"], "ext4")
 
         clear_storage_target(values)
         self.assertEqual(values["disk_stable_id"], "")

@@ -143,8 +143,8 @@ def resized_only_inventory(plan, inventory):
 class ManualExecutorTests(unittest.TestCase):
     def test_preflight_requires_the_selected_advanced_formatter(self):
         for filesystem, formatter in (
-            (Filesystem.XFS, "mkfs.xfs"),
-            (Filesystem.F2FS, "mkfs.f2fs"),
+            (Filesystem.BTRFS, "mkfs.btrfs"),
+            (Filesystem.EXT4, "mkfs.ext4"),
         ):
             with self.subTest(filesystem=filesystem.value):
                 plan, inventory = manual_plan(filesystem=filesystem)

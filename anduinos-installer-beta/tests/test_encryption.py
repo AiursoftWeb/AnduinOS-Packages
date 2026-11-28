@@ -228,14 +228,21 @@ class EncryptedStorageTests(unittest.TestCase):
 
     def test_encryption_is_limited_to_new_uefi_installations(self):
         plan = encrypted_plan()
-        for mode in (InstallMode.MANUAL, InstallMode.GUIDED_COEXISTENCE):
-            invalid = replace(plan, storage=replace(plan.storage, mode=mode))
-            with self.assertRaisesRegex(PlanValidationError, "whole-disk UEFI"):
-                validate_plan(invalid)
-        invalid = replace(plan, platform=replace(plan.platform, firmware=Firmware.BIOS,
-                                                secure_boot=SecureBoot.NOT_APPLICABLE))
-        with self.assertRaisesRegex(PlanValidationError, "whole-disk UEFI"):
-            validate_plan(invalid)
+        invalid_mode = replace(
+            plan, storage=replace(plan.storage, mode=InstallMode.GUIDED_COEXISTENCE),
+        )
+        with self.assertRaisesRegex(PlanValidationError, "UEFI Btrfs or ext4"):
+            validate_plan(invalid_mode)
+        invalid_bios = replace(
+            plan,
+            platform=replace(
+                plan.platform,
+                firmware=Firmware.BIOS,
+                secure_boot=SecureBoot.NOT_APPLICABLE,
+            ),
+        )
+        with self.assertRaisesRegex(PlanValidationError, "UEFI Btrfs or ext4"):
+            validate_plan(invalid_bios)
 
     def test_missing_credentials_fail_before_disk_writes(self):
         plan = encrypted_plan()

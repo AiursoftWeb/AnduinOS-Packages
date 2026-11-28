@@ -40,16 +40,6 @@ GRUB_PLATFORM_MODULES = {
     "arm64-efi": Path("usr/lib/grub/arm64-efi/modinfo.sh"),
 }
 
-GRUB_ADVANCED_FILESYSTEM_MODULES = {
-    Filesystem.XFS: "xfs.mod",
-    Filesystem.F2FS: "f2fs.mod",
-}
-
-INITRD_ADVANCED_FILESYSTEM_MODULES = {
-    Filesystem.XFS: "kernel/fs/xfs/xfs.ko",
-    Filesystem.F2FS: "kernel/fs/f2fs/f2fs.ko",
-}
-
 
 @dataclass
 class PrepareDisplayCompatibilityStep:
@@ -140,11 +130,6 @@ class InstallBootloaderStep:
         explicit_nvram = bool(commands.nvram_create)
         context.values["boot_command_plan"] = commands
         _verify_grub_platform_modules(target, installs)
-        _verify_grub_filesystem_modules(
-            target,
-            installs,
-            context.plan.storage.filesystem,
-        )
         _verify_grub_install_options(self.runner, target, installs)
         devices = context.values.get("partition_devices", {})
         context.log(
@@ -267,24 +252,6 @@ class InstallBootloaderStep:
                 raise RuntimeError(
                     "Btrfs target initrd is missing Disk Snapshots Manager recovery"
                 )
-            root_module = INITRD_ADVANCED_FILESYSTEM_MODULES.get(
-                context.plan.storage.filesystem
-            )
-            if root_module:
-                initrd_contents = self.runner.run(
-                    (
-                        "chroot",
-                        str(target),
-                        "lsinitrd",
-                        f"/boot/initrd.img-{version}",
-                    ),
-                    timeout=60,
-                ).stdout
-                if root_module not in initrd_contents:
-                    raise RuntimeError(
-                        f"{context.plan.storage.filesystem.value} target "
-                        "initrd is missing its root filesystem driver"
-                    )
 
         grub_cfg = target / "boot/grub/grub.cfg"
         if not grub_cfg.is_file():
@@ -746,32 +713,6 @@ def _verify_grub_platform_modules(
     if missing:
         raise RuntimeError(
             "Target GRUB platform modules are missing: "
-            + ", ".join(str(path) for path in missing)
-        )
-
-
-def _verify_grub_filesystem_modules(
-    target: Path,
-    installs: tuple[tuple[str, ...], ...],
-    filesystem: Filesystem,
-) -> None:
-    module = GRUB_ADVANCED_FILESYSTEM_MODULES.get(filesystem)
-    if module is None:
-        return
-    planned_targets = {
-        argument.split("=", 1)[1]
-        for command in installs
-        for argument in command
-        if argument.startswith("--target=")
-    }
-    missing = tuple(
-        target / "usr/lib/grub" / platform / module
-        for platform in sorted(planned_targets)
-        if not (target / "usr/lib/grub" / platform / module).is_file()
-    )
-    if missing:
-        raise RuntimeError(
-            f"Target GRUB {filesystem.value} modules are missing: "
             + ", ".join(str(path) for path in missing)
         )
 
