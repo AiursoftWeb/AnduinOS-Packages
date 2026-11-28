@@ -2082,29 +2082,8 @@ msgstr "Аварійний ключ відновлення збережено"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Будь-хто, хто має фізичний доступ до цього комп’ютера, зможе отримати доступ до ваших даних. Установіть пароль диска, щоб захистити свої дані."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Немає розділу RE. Якщо система не зможе запуститися, для порятунку знадобиться Live USB."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Немає обміну на диск. ZRAM залишиться доступним, але не буде простору обміну на диску."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Ще немає нових розділів. Додайте ESP за потреби, один розділ Root, а також опційно Swap та RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE має бути не менше 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Середовища відновлення (RE)"
-
-msgid "Review optional partitions"
-msgstr "Перевірте необов'язкові розділи"
-
-msgid "Force continue"
-msgstr "Примусово продовжити"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE потребує щонайменше 256 МБ. Він може відображати інформацію про систему, навіть якщо встановлена система не може завантажитися. Відновлення зі знімків доступно лише для Btrfs. RE є необов'язковим; якщо його не налаштовано, використовуйте Live USB для порятунку."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2146,9 +2125,6 @@ msgstr "Перейти на джерела програм у материков�
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Не вдалося налаштувати деякі китайські джерела програм. Встановлення продовжиться з доступними джерелами."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Шифрування диска доступне у Pro. Відвідайте https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Підготувати режим сумісності дисплея"
 
@@ -2164,3 +2140,18 @@ msgstr "Для розблокування під час запуску можн�
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Для розблокування під час запуску використовується розкладка вбудованого ПЗ, зазвичай США."
+
+msgid "Emergency recovery environment"
+msgstr "Аварійне середовище відновлення"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Створити аварійне середовище відновлення (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Резервує 256 МіБ для перевірки й відновлення системи, навіть якщо вона не може запуститися."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro містить шифрування диска та аварійне середовище відновлення. Відвідайте https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Нових розділів ще немає. За потреби додайте ESP і один розділ Root."

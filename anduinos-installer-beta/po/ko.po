@@ -2082,29 +2082,8 @@ msgstr "비상 복구 키 저장됨"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "이 컴퓨터에 물리적으로 접근할 수 있는 사람은 누구나 데이터에 접근할 수 있습니다. 데이터를 보호하려면 디스크 암호를 설정하세요."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "RE 파티션이 없습니다. 시스템이 시작할 수 없는 경우 구제를 위해 Live USB가 필요합니다."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "디스크 스왑이 없습니다. ZRAM은 여전히 사용할 수 있지만, 디스크 스왑 공간은 없습니다."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "아직 새 파티션이 없습니다. 필요에 따라 ESP를 추가하고, Root 파티션을 하나, 그리고 선택적으로 Swap 및 RE를 추가하세요."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE는 최소 256 MiB 이상이어야 합니다"
-
 msgid "Recovery environment (RE)"
 msgstr "재covery 환경 (RE)"
-
-msgid "Review optional partitions"
-msgstr "선택적 파티션 검토"
-
-msgid "Force continue"
-msgstr "강제 계속"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE는 최소 256 MiB가 필요합니다. 설치된 시스템이 시작되지 않을 때에도 시스템 정보를 표시할 수 있습니다. 스냅샷 복원은 Btrfs에서만 사용할 수 있습니다. RE는 선택 사항이며, 구성되지 않은 경우 구호를 위해 라이브 USB를 사용하십시오."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2146,9 +2125,6 @@ msgstr "중국 본토 소프트웨어 소스로 전환"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "일부 중국 소프트웨어 소스를 구성할 수 없습니다. 사용 가능한 소스로 설치를 계속합니다."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "디스크 암호화는 Pro 기능입니다. https://www.anduinos.com/pro 를 방문하세요"
-
 msgid "Prepare display compatibility mode"
 msgstr "디스플레이 호환 모드 준비"
 
@@ -2164,3 +2140,18 @@ msgstr "부팅 시 디스크 잠금을 해제할 때 선택한 배열이나 펌�
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "부팅 시 잠금을 해제할 때 펌웨어의 키보드 배열(일반적으로 미국식)을 사용합니다."
+
+msgid "Emergency recovery environment"
+msgstr "긴급 복구 환경"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "긴급 복구 환경 (RE) 만들기"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "시스템을 시작할 수 없을 때도 점검하고 복구할 수 있도록 256 MiB를 예약합니다."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro에는 디스크 암호화와 긴급 복구 환경이 포함됩니다. https://www.anduinos.com/pro 를 방문하세요"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "아직 새 파티션이 없습니다. 필요하면 ESP와 하나의 Root 파티션을 추가하세요."

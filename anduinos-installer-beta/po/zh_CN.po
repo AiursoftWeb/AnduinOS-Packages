@@ -2083,29 +2083,8 @@ msgstr "已保存紧急恢复密钥"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "任何能物理接触到电脑的人都将可以访问你的数据。建议设置硬盘密码以保护数据。"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "未配置 RE 分区。系统无法启动时，需要使用 Live USB 救援。"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "未配置磁盘 swap。仍可使用 ZRAM，但没有磁盘交换空间。"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "尚无新分区。如有需要，请添加 ESP、一个 Root 分区，以及可选的 Swap 和 RE。"
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE 必须至少为 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "恢复环境 (RE)"
-
-msgid "Review optional partitions"
-msgstr "查看可选分区"
-
-msgid "Force continue"
-msgstr "强制继续"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE 至少需要 256 MiB。系统无法启动时，仍可在 RE 中查看系统信息。快照恢复仅适用于 Btrfs。RE 是可选的；未配置时请使用 Live USB 救援。"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2147,9 +2126,6 @@ msgstr "切换到中国大陆软件源"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "部分中国大陆软件源未能配置。安装将使用可用的软件源继续。"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "磁盘加密是专业版独有的功能 请去 https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "准备显示兼容模式"
 
@@ -2165,3 +2141,18 @@ msgstr "开机解锁时可选择安装时选定的布局或固件键盘布局。
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "开机解锁使用固件键盘布局，通常为美式。"
+
+msgid "Emergency recovery environment"
+msgstr "紧急恢复环境"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "创建紧急恢复环境 (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "预留 256 MiB 空间，即使系统无法启动也可用于检查和修复系统。"
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro 包含磁盘加密与紧急恢复环境功能，请访问 https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "尚未添加新分区。请按需添加一个 ESP 分区，以及一个根分区。"

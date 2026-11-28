@@ -284,6 +284,7 @@ def apply_storage_strategy(
         clear_guided_storage_selection(state)
         clear_manual_storage_selection(state)
         state.pop("swap_size_mib", None)
+        state.pop("include_recovery", None)
     state["storage_strategy"] = strategy.value
     if strategy is StorageStrategy.ERASE_BTRFS:
         state["storage_mode"] = InstallMode.ERASE_DISK.value
@@ -488,7 +489,7 @@ def create_install_plan(
                     bool(state.get("has_pro_entitlement"))
                     and bool(state.get("include_recovery", False))
                 )
-                if requested_swap_mib > 0 or requested_recovery:
+                if requested_swap_mib > 0 or requested_recovery or encryption is EncryptionMode.LUKS2:
                     selection = apply_manual_storage_options(
                         selection,
                         swap_size_mib=requested_swap_mib,

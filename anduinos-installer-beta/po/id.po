@@ -2082,29 +2082,8 @@ msgstr "Kunci pemulihan darurat disimpan"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Siapa pun yang memiliki akses fisik ke komputer ini akan dapat mengakses data Anda. Tetapkan kata sandi disk untuk melindungi data Anda."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Tidak ada partisi RE. Jika sistem tidak dapat dimulai, Anda akan membutuhkan Live USB untuk penyelamatan."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Tidak ada swap disk. ZRAM masih akan tersedia, tetapi tidak akan ada ruang swap disk."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan, satu partisi Root, dan secara opsional Swap dan RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE harus minimal 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Lingkungan pemulihan (RE)"
-
-msgid "Review optional partitions"
-msgstr "Tinjau partisi opsional"
-
-msgid "Force continue"
-msgstr "Lanjutkan dengan memaksa"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE membutuhkan minimal 256 MiB. Ini dapat menampilkan informasi sistem bahkan jika sistem yang diinstal tidak dapat dimulai. Pemulihan snapshot hanya tersedia dengan Btrfs. RE bersifat opsional; gunakan USB Live untuk penyelamatan jika tidak dikonfigurasi."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2146,9 +2125,6 @@ msgstr "Beralih ke sumber perangkat lunak Tiongkok daratan"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Beberapa sumber perangkat lunak Tiongkok tidak dapat dikonfigurasi. Instalasi akan dilanjutkan dengan sumber yang tersedia."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Enkripsi disk adalah fitur Pro. Kunjungi https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Siapkan mode kompatibilitas tampilan"
 
@@ -2164,3 +2140,18 @@ msgstr "Saat membuka kunci disk, Anda dapat memilih tata letak papan ketik yang 
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Pembukaan kunci saat mulai menggunakan tata letak papan ketik firmware, biasanya AS."
+
+msgid "Emergency recovery environment"
+msgstr "Lingkungan pemulihan darurat"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Buat lingkungan pemulihan darurat (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Menyediakan 256 MiB untuk memeriksa dan memperbaiki sistem meskipun tidak dapat dimulai."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro menyertakan enkripsi disk dan lingkungan pemulihan darurat. Kunjungi https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan dan satu partisi Root."

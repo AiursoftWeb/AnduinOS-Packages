@@ -2082,29 +2082,8 @@ msgstr "Clé de récupération d'urgence enregistrée"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Toute personne ayant un accès physique à cet ordinateur pourra accéder à vos données. Définissez un mot de passe du disque pour protéger vos données."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Aucune partition RE. Si le système ne peut pas démarrer, vous aurez besoin d'une clé USB Live pour le secours."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Pas d'échange disque. ZRAM restera disponible, mais il n'y aura pas d'espace d'échange disque."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Pas encore de nouvelles partitions. Ajoutez une ESP si nécessaire, une partition Racine et, optionnellement, Swap et RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE doit être d'au moins 256 Mo"
-
 msgid "Recovery environment (RE)"
 msgstr "Environnement de récupération (RE)"
-
-msgid "Review optional partitions"
-msgstr "Vérifier les partitions optionnelles"
-
-msgid "Force continue"
-msgstr "Forcer la poursuite"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE nécessite au moins 256 Mo. Il peut afficher des informations système même lorsque le système installé ne peut pas démarrer. La récupération par instantanés n'est disponible qu'avec Btrfs. RE est facultatif ; utilisez une clé USB Live pour le secours s'il n'est pas configuré."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2146,9 +2125,6 @@ msgstr "Passer aux sources logicielles de Chine continentale"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Certaines sources logicielles chinoises n’ont pas pu être configurées. L’installation continuera avec les sources disponibles."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Le chiffrement du disque est une fonctionnalité Pro. Rendez-vous sur https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Préparer le mode de compatibilité de l’affichage"
 
@@ -2164,3 +2140,18 @@ msgstr "Au démarrage, vous pourrez déverrouiller le disque avec la disposition
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Au démarrage, le déverrouillage utilise la disposition du micrologiciel, généralement la disposition américaine."
+
+msgid "Emergency recovery environment"
+msgstr "Environnement de récupération d'urgence"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Créer un environnement de récupération d'urgence (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Réserve 256 Mio pour inspecter et réparer le système même lorsqu'il ne peut pas démarrer."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro inclut le chiffrement du disque et l'environnement de récupération d'urgence. Visitez https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Aucune nouvelle partition pour le moment. Ajoutez une partition ESP si nécessaire et une partition Root."

@@ -76,16 +76,20 @@ from installer_core.model import (
     InstallMode,
     InstallPlan,
     SecureBoot,
+    SwapEncryption,
 )
 from installer_core.manual_layout import (
     HARD_MINIMUM_ROOT_MIB,
+    LUKS2_OVERHEAD_MIB,
     ManualPartitionRequest,
     ManualPartitionResizeRequest,
     ManualPartitionRole,
     ManualStorageSelection,
+    apply_manual_storage_options,
     manual_available_extents,
     resize_for_partuuid,
 )
+from installer_core.storage_inventory import StorageInventory
 from installer_core.ntfs_resize import NtfsResizeBlockReason
 from installer_core.power import PowerProbeResult, probe_power_supply
 from installer_core.probe import ProbeError, probe_platform
@@ -110,6 +114,7 @@ from installer_core.validation import (
 )
 from installer_core.layout import erase_disk_overhead_mib
 from installer_core.swap_policy import (
+    calculate_manual_swap_sizing,
     calculate_swap_sizing,
     disk_swap_choices_mib,
     probe_physical_memory_bytes,
@@ -694,7 +699,7 @@ def _planned_page_route(shared):
     route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:5])
     storage_strategy = shared.get("storage_strategy")
     if storage_strategy == StorageStrategy.ADVANCED.value:
-        route.append("advanced-storage")
+        route.extend(("advanced-storage", "disk-layout"))
     elif storage_strategy in {
         StorageStrategy.ERASE_BTRFS.value,
         StorageStrategy.ERASE_EXT4.value,
@@ -3354,6 +3359,7 @@ def _swap_control(swap_sizing, selected_swap_size_mib, lang, on_changed,
         hexpand=True,
     )
     scale.set_round_digits(0)
+    scale.set_sensitive(len(swap_choices) > 1)
     scale.add_mark(
         recommended_index,
         Gtk.PositionType.BOTTOM,
@@ -3767,11 +3773,57 @@ _DISK_ENCRYPTION_ERRORS = (
 )
 
 
+def _manual_root_request(shared):
+    preview = shared.get("manual_storage_preview_model")
+    selection = (
+        preview.selection
+        if isinstance(preview, ManualStoragePreview)
+        else shared.get("manual_storage_selection_model")
+    )
+    if not isinstance(selection, ManualStorageSelection):
+        return None
+    return next(
+        (
+            item
+            for item in selection.new_partitions
+            if item.role is ManualPartitionRole.ROOT
+        ),
+        None,
+    )
+
+
+def _disk_layout_swap_sizing(shared, *, encrypted=False, include_recovery=False):
+    storage_mode = str(shared.get("storage_mode", "erase-disk"))
+    filesystem = Filesystem(str(shared.get("filesystem", "btrfs")))
+    memory_bytes = probe_physical_memory_bytes()
+    if storage_mode == InstallMode.MANUAL.value:
+        root = _manual_root_request(shared)
+        if root is None:
+            raise ValueError("Manual Root partition is missing")
+        overhead = (RECOVERY_SIZE_MIB if include_recovery else 0) + (
+            LUKS2_OVERHEAD_MIB if encrypted else 0
+        )
+        return calculate_manual_swap_sizing(
+            memory_bytes,
+            root.size_mib * MIB,
+            layout_overhead_mib=overhead,
+        )
+    return calculate_swap_sizing(
+        memory_bytes,
+        int(shared.get("disk_size_bytes") or 0),
+        layout_overhead_mib=erase_disk_overhead_mib(
+            filesystem,
+            encrypted=encrypted,
+            include_recovery=include_recovery,
+        ),
+    )
+
+
 def _disk_encryption_available(shared):
     # Both the test bypass and future activation grant the same capability.
     if not shared.get("has_pro_entitlement"):
         return False
-    if shared.get("storage_mode", "erase-disk") != "erase-disk":
+    if shared.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
         return False
     if shared.get("filesystem", "btrfs") not in {"btrfs", "ext4"}:
         return False
@@ -3835,13 +3887,16 @@ def _disk_encryption_control(shared, lang, changed):
             if credentials is not None:
                 credentials.clear()
                 if "swap_size_mib" in shared:
-                    sizing = calculate_swap_sizing(
-                        probe_physical_memory_bytes(), int(shared.get("disk_size_bytes") or 0),
-                        layout_overhead_mib=erase_disk_overhead_mib(
-                            Filesystem(shared.get("filesystem", "btrfs")), encrypted=True,
-                            include_recovery=bool(shared.get("has_pro_entitlement"))),
+                    include_re = (
+                        bool(shared.get("has_pro_entitlement"))
+                        and bool(shared.get("include_recovery", True))
                     )
                     try:
+                        sizing = _disk_layout_swap_sizing(
+                            shared,
+                            encrypted=True,
+                            include_recovery=include_re,
+                        )
                         validate_disk_swap_selection(shared["swap_size_mib"], sizing)
                     except ValueError:
                         error_label.set_label(_("Reduce disk swap to leave room for encryption.", lang))
@@ -3931,11 +3986,18 @@ def build_disk_layout_page(shared, nav_view):
     page.set_tag("disk-layout")
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     filesystem = str(shared.get("filesystem", "btrfs"))
+    manual_mode = shared.get("storage_mode") == InstallMode.MANUAL.value
+    manual_root = _manual_root_request(shared) if manual_mode else None
+    size_summary = (
+        _human_size(manual_root.size_mib * MIB)
+        if manual_root is not None
+        else str(shared.get("disk_size", "?"))
+    )
     layout_subtitle = " · ".join(
         value
         for value in (
             filesystem.upper() if filesystem == "ext4" else filesystem.title(),
-            str(shared.get("disk_size", "?")),
+            size_summary,
             str(shared.get("disk", "?")),
         )
         if value
@@ -3960,57 +4022,110 @@ def build_disk_layout_page(shared, nav_view):
     )
     if filesystem == "btrfs":
         settings.append(_btrfs_compression_control(shared, lang))
+
+    has_pro = bool(shared.get("has_pro_entitlement"))
+    if has_pro:
+        shared["include_recovery"] = bool(shared.get("include_recovery", True))
+    else:
+        shared["include_recovery"] = False
+
     next_button = None
     error_message = ""
     validate_encryption = lambda: True
     refresh_encrypted_swap = lambda: None
+    swap_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
     def settings_changed():
         if next_button is not None:
             next_button.set_sensitive(not error_message and validate_encryption())
 
-    if _disk_encryption_available(shared):
-        encryption_group, validate_encryption, refresh_encrypted_swap = _disk_encryption_control(
-            shared, lang, settings_changed)
-        settings.append(encryption_group)
-    elif not shared.get("has_pro_entitlement"):
+    def _rebuild_swap_control():
+        nonlocal error_message
+        child = swap_container.get_first_child()
+        while child is not None:
+            following = child.get_next_sibling()
+            swap_container.remove(child)
+            child = following
+        error_message = ""
+        try:
+            swap_sizing = _disk_layout_swap_sizing(
+                shared,
+                encrypted=False,
+                include_recovery=bool(shared.get("include_recovery")),
+            )
+            selected_swap_size_mib = _validated_swap_size(shared, swap_sizing)
+
+            def _swap_changed(swap_size_mib):
+                shared["swap_size_mib"] = swap_size_mib
+                refresh_encrypted_swap()
+                settings_changed()
+
+            swap_container.append(
+                _swap_control(
+                    swap_sizing,
+                    selected_swap_size_mib,
+                    lang,
+                    _swap_changed,
+                    standalone=True,
+                )
+            )
+        except (RuntimeError, ValueError) as error:
+            error_message = str(error)
+            failure = Gtk.Label(
+                label=error_message,
+                xalign=0,
+                wrap=True,
+            )
+            failure.add_css_class("installer-danger-card")
+            swap_container.append(failure)
+        refresh_encrypted_swap()
+        settings_changed()
+
+    if has_pro:
+        if _disk_encryption_available(shared):
+            encryption_group, validate_encryption, refresh_encrypted_swap = _disk_encryption_control(
+                shared, lang, settings_changed
+            )
+            settings.append(encryption_group)
+
+        recovery_group = Adw.PreferencesGroup(
+            title=_("Emergency recovery environment", lang)
+        )
+        recovery_check = Gtk.CheckButton(valign=Gtk.Align.CENTER)
+        recovery_check.set_active(bool(shared.get("include_recovery", True)))
+        recovery_check.update_property(
+            [Gtk.AccessibleProperty.LABEL],
+            [_("Create emergency recovery environment (RE)", lang)],
+        )
+        recovery_row = Adw.ActionRow(
+            title=_("Create emergency recovery environment (RE)", lang),
+            subtitle=_(
+                "Reserves 256 MiB to inspect and repair the system even when it cannot start.",
+                lang,
+            ),
+        )
+        recovery_row.add_prefix(recovery_check)
+        recovery_row.set_activatable_widget(recovery_check)
+        recovery_group.add(recovery_row)
+
+        def _recovery_toggled(button):
+            shared["include_recovery"] = button.get_active()
+            _rebuild_swap_control()
+
+        recovery_check.connect("toggled", _recovery_toggled)
+        settings.append(recovery_group)
+    else:
         settings.append(Gtk.LinkButton.new_with_label(
             "https://www.anduinos.com/pro",
-            _("Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro", lang),
-        ))
-    try:
-        swap_sizing = calculate_swap_sizing(
-            probe_physical_memory_bytes(),
-            int(shared.get("disk_size_bytes") or 0),
-            layout_overhead_mib=erase_disk_overhead_mib(Filesystem(filesystem), include_recovery=bool(shared.get("has_pro_entitlement"))),
-        )
-        selected_swap_size_mib = _validated_swap_size(
-            shared, swap_sizing
-        )
-
-        def _swap_changed(swap_size_mib):
-            shared["swap_size_mib"] = swap_size_mib
-            refresh_encrypted_swap()
-            settings_changed()
-
-        settings.append(
-            _swap_control(
-                swap_sizing,
-                selected_swap_size_mib,
+            _(
+                "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
                 lang,
-                _swap_changed,
-                standalone=True,
-            )
-        )
-    except (RuntimeError, ValueError) as error:
-        error_message = str(error)
-        failure = Gtk.Label(
-            label=error_message,
-            xalign=0,
-            wrap=True,
-        )
-        failure.add_css_class("installer-danger-card")
-        settings.append(failure)
+            ),
+        ))
+
+    settings.append(swap_container)
+    _rebuild_swap_control()
+
     scroll = _scrolled_window(
         hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
     )
@@ -4527,18 +4642,11 @@ def build_guided_storage_page(shared, nav_view):
 MANUAL_PARTITION_ROLES = (
     ManualPartitionRole.EFI_SYSTEM,
     ManualPartitionRole.ROOT,
-    ManualPartitionRole.SWAP,
-    ManualPartitionRole.RECOVERY,
 )
 
-_MANUAL_RECOVERY_ERRORS = {
-    "RE must be at least 256 MiB": N_("RE must be at least 256 MiB"),
-}
 
-
-def _manual_role_choices(lang, *, has_pro_entitlement=False):
-    roles = MANUAL_PARTITION_ROLES if has_pro_entitlement else MANUAL_PARTITION_ROLES[:-1]
-    return [_manual_role_title(role, lang) for role in roles]
+def _manual_role_choices(lang):
+    return [_manual_role_title(role, lang) for role in MANUAL_PARTITION_ROLES]
 
 
 def _manual_role_title(role, lang):
@@ -4548,16 +4656,6 @@ def _manual_role_title(role, lang):
         ManualPartitionRole.SWAP: _("Swap", lang),
         ManualPartitionRole.RECOVERY: _("Recovery environment (RE)", lang),
     }[role]
-
-
-def _manual_optional_partition_notices(selection, lang, *, has_pro_entitlement=True):
-    roles = {item.role for item in selection.new_partitions}
-    notices = []
-    if has_pro_entitlement and selection.filesystem is Filesystem.BTRFS and ManualPartitionRole.RECOVERY not in roles:
-        notices.append(_("No RE partition. If the system cannot start, you will need a Live USB for rescue.", lang))
-    if ManualPartitionRole.SWAP not in roles:
-        notices.append(_("No disk swap. ZRAM will still be available, but there will be no disk swap space.", lang))
-    return notices
 
 
 def _manual_segment_title(segment, lang, *, compact=False):
@@ -4957,14 +5055,6 @@ def build_advanced_storage_page(shared, nav_view):
         spacing=6,
     )
     editor.append(planned_box)
-    if shared.get("has_pro_entitlement"):
-        editor.append(Gtk.Label(
-            label=_("RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured.", lang),
-            xalign=0, wrap=True, css_classes=["dim-label"],
-        ))
-    compression_control = _btrfs_compression_control(shared, lang)
-    compression_control.set_visible(False)
-    editor.append(compression_control)
 
     creator_heading = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
@@ -4993,9 +5083,9 @@ def build_advanced_storage_page(shared, nav_view):
     create_grid.attach(Gtk.Label(label=_("Available space", lang)), 1, 0, 3, 1)
     create_grid.attach(Gtk.Label(label=_("Start (MiB)", lang)), 0, 2, 1, 1)
     create_grid.attach(Gtk.Label(label=_("Size (MiB)", lang)), 1, 2, 1, 1)
-    available_roles = MANUAL_PARTITION_ROLES if shared.get("has_pro_entitlement") else MANUAL_PARTITION_ROLES[:-1]
+    available_roles = MANUAL_PARTITION_ROLES
     role_dropdown = Gtk.DropDown(
-        model=Gtk.StringList.new(_manual_role_choices(lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))),
+        model=Gtk.StringList.new(_manual_role_choices(lang)),
         sensitive=False,
     )
     role_dropdown.update_property(
@@ -5035,8 +5125,6 @@ def build_advanced_storage_page(shared, nav_view):
     status = Gtk.Label(xalign=0, wrap=True, selectable=True)
     status.add_css_class("installer-callout")
     editor.append(status)
-    optional_notices = Gtk.Label(xalign=0, wrap=True, css_classes=["warning"])
-    editor.append(optional_notices)
 
     loading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     loading.append(
@@ -5191,32 +5279,6 @@ def build_advanced_storage_page(shared, nav_view):
     def _recommended_partition_size(role, maximum):
         if role is ManualPartitionRole.EFI_SYSTEM:
             return min(maximum, 1024)
-        if role is ManualPartitionRole.RECOVERY:
-            return min(maximum, RECOVERY_SIZE_MIB)
-        recommended_swap = min(maximum, 4096)
-        if workflow is not None:
-            try:
-                recommended_swap = calculate_swap_sizing(
-                    workflow.physical_memory_bytes,
-                    maximum * MIB,
-                    esp_size_mib=0,
-                ).swap_size_mib
-            except (RuntimeError, ValueError):
-                pass
-        if role is ManualPartitionRole.SWAP:
-            return min(maximum, max(1, recommended_swap))
-        has_swap = any(
-            item.role is ManualPartitionRole.SWAP
-            for item in draft.new_partitions
-        )
-        minimum = _minimum_partition_size(role)
-        reserved = 0 if has_swap else recommended_swap
-        if not any(
-            item.role is ManualPartitionRole.RECOVERY for item in draft.new_partitions
-        ):
-            reserved += RECOVERY_SIZE_MIB
-        if maximum - reserved >= minimum:
-            return maximum - reserved
         return maximum
 
     def _refresh_geometry(*, reset_start=False, reset_size=False):
@@ -5752,13 +5814,6 @@ def build_advanced_storage_page(shared, nav_view):
         updating = True
         table_button.set_sensitive(True)
         shared["filesystem"] = draft.filesystem.value
-        compression_control.set_visible(
-            draft.filesystem is Filesystem.BTRFS
-            and any(
-                item.role is ManualPartitionRole.ROOT
-                for item in draft.new_partitions
-            )
-        )
         table_label.set_label(
             _("New empty GPT — every existing partition will be deleted", lang)
             if draft.reinitialize_gpt
@@ -5963,10 +6018,9 @@ def build_advanced_storage_page(shared, nav_view):
         if not draft.new_partitions:
             empty = Gtk.Label(
                 label=_(
-                    "No new partitions yet. Add an ESP if needed, one Root "
-                    "partition, and optionally Swap and RE.",
+                    "No new partitions yet. Add an ESP if needed and one Root partition.",
                     lang,
-                ) if shared.get("has_pro_entitlement") else _("Add a partition", lang),
+                ),
                 xalign=0,
                 wrap=True,
             )
@@ -5995,13 +6049,6 @@ def build_advanced_storage_page(shared, nav_view):
             role_dropdown.set_selected(0)
         elif ManualPartitionRole.ROOT not in planned_roles:
             role_dropdown.set_selected(1)
-        elif ManualPartitionRole.SWAP not in planned_roles:
-            role_dropdown.set_selected(2)
-        elif shared.get("has_pro_entitlement") and ManualPartitionRole.RECOVERY not in planned_roles:
-            role_dropdown.set_selected(3)
-        notices = _manual_optional_partition_notices(draft, lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
-        optional_notices.set_label("\n".join(notices))
-        optional_notices.set_visible(bool(notices))
         updating = False
         esp_dropdown.set_sensitive(True)
         role_dropdown.set_sensitive(True)
@@ -6025,7 +6072,7 @@ def build_advanced_storage_page(shared, nav_view):
                     requirements=", ".join(missing)
                 )
                 if missing
-                else _(_MANUAL_RECOVERY_ERRORS.get(str(error), str(error)), lang)
+                else str(error)
             )
             status.remove_css_class("installer-success-card")
             status.add_css_class("installer-warning-card")
@@ -6282,7 +6329,7 @@ def build_advanced_storage_page(shared, nav_view):
                         return
                     shared["esp_replacement"] = authorization
                     shared["_manual_storage_workflow_model"] = workflow
-                    nav_view.push(build_user_page(shared, nav_view))
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
 
                 def back():
                     if shared.get("manual_storage_preview_model") is not preview:
@@ -7038,15 +7085,21 @@ def build_summary_page(shared, nav_view):
             else f"single {filesystem.upper()} root filesystem"
         )
     )
+    include_recovery = bool(shared.get("has_pro_entitlement")) and bool(
+        shared.get("include_recovery", False if manual_mode else True)
+    )
+    disk_encrypted = bool(
+        shared.get("disk_password") or shared.get("disk_password_confirmation")
+    )
     swap_sizing = None
     try:
-        swap_sizing = None if manual_mode else (
+        swap_sizing = (
             guided_preview.swap_sizing
             if guided_mode and isinstance(guided_preview, GuidedStoragePreview)
-            else calculate_swap_sizing(
-                probe_physical_memory_bytes(),
-                int(shared.get("disk_size_bytes") or 0),
-                layout_overhead_mib=erase_disk_overhead_mib(Filesystem(filesystem), include_recovery=bool(shared.get("has_pro_entitlement"))),
+            else _disk_layout_swap_sizing(
+                shared,
+                encrypted=disk_encrypted,
+                include_recovery=include_recovery,
             )
         )
     except (RuntimeError, ValueError):
@@ -7273,7 +7326,7 @@ def build_summary_page(shared, nav_view):
             filesystem=Filesystem(filesystem),
             esp_size_mib=1024,
             swap_size_mib=swap_size_mib,
-            include_recovery=bool(shared.get("has_pro_entitlement")),
+            include_recovery=include_recovery,
         )
         disk_size_mib = int(shared.get("disk_size_bytes") or 0) // MIB
         partition_rows = []
@@ -7325,7 +7378,46 @@ def build_summary_page(shared, nav_view):
                 lang,
             )
         else:
-            storage_lines = _manual_storage_lines(manual_preview)
+            effective_manual_preview = manual_preview
+            has_explicit_aux = any(
+                item.role in {ManualPartitionRole.SWAP, ManualPartitionRole.RECOVERY}
+                for item in manual_preview.selection.new_partitions
+            )
+            if not has_explicit_aux and (
+                (selected_swap_size_mib or 0) > 0
+                or include_recovery
+                or disk_encrypted
+            ):
+                try:
+                    workflow = shared.get("_manual_storage_workflow_model")
+                    if not isinstance(workflow, StorageWorkflow) and platform is not None:
+                        workflow = build_storage_workflow(
+                            StorageInventory((manual_preview.disk,), manual_preview.graph.inventory_digest),
+                            platform,
+                            physical_memory_probe=probe_physical_memory_bytes,
+                        )
+                    if isinstance(workflow, StorageWorkflow):
+                        carved_selection = apply_manual_storage_options(
+                            replace(manual_preview.selection, filesystem=Filesystem(filesystem)),
+                            swap_size_mib=int(selected_swap_size_mib or 0),
+                            include_recovery=include_recovery,
+                            encrypted=disk_encrypted,
+                        )
+                        effective_manual_preview = build_manual_storage_preview(
+                            workflow,
+                            carved_selection,
+                            encryption=(
+                                EncryptionMode.LUKS2
+                                if disk_encrypted
+                                else EncryptionMode.NONE
+                            ),
+                            swap_encryption=SwapEncryption(
+                                str(shared.get("swap_encryption", "auto"))
+                            ),
+                        )
+                except (RuntimeError, ValueError):
+                    pass
+            storage_lines = _manual_storage_lines(effective_manual_preview)
     elif (
         platform is not None
         and selected_swap_size_mib is not None
@@ -7355,18 +7447,18 @@ def build_summary_page(shared, nav_view):
             f"<b>{_('Btrfs file compression', lang)}:</b> {escape(_(compression_title, lang))}",
         )
 
-    if shared.get("disk_password") or shared.get("disk_password_confirmation"):
+    if shared.get("has_pro_entitlement") and not guided_mode:
+        lines.append(
+            f"<b>{_('Emergency recovery environment', lang)}:</b> "
+            + (_("enabled", lang) if include_recovery else _("disabled", lang))
+        )
+
+    if disk_encrypted:
         lines.append(f"<b>{_('Disk encryption', lang)}:</b> LUKS2")
         lines.append(_("Emergency recovery key saved", lang))
         if selected_swap_size_mib:
             lines.append(_("Disk swap is unencrypted", lang) if shared.get("swap_encryption") == "plain"
                          else _("Disk swap is encrypted; hibernation is unavailable", lang))
-
-    manual_notices = (
-        _manual_optional_partition_notices(manual_preview.selection, lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
-        if manual_mode and isinstance(manual_preview, ManualStoragePreview) else []
-    )
-    lines.extend(escape(notice) for notice in manual_notices)
 
     if lang == "zh_CN":
         lines.append(f"<b>{_('Software sources', lang)}:</b> " + (
@@ -7703,22 +7795,21 @@ def build_summary_page(shared, nav_view):
             return
         assert install_button is not None
         install_button.set_sensitive(False)
-        if swap_warning_for_install is None and not manual_notices:
+        if swap_warning_for_install is None:
             _start_recheck()
             return
         warning = Adw.MessageDialog(
             transient_for=nav_view.get_root(),
-            heading=_("Review optional partitions", lang) if manual_notices else _("Review your custom Swap size", lang),
+            heading=_("Review your custom Swap size", lang),
             body=(
-                "\n\n".join(manual_notices) if manual_notices else
                 f"{swap_warning_for_install}\n\n"
                 + _("ZRAM will remain enabled regardless of this choice.", lang)
             ),
         )
-        warning.add_response("back", _("Cancel", lang) if manual_notices else _("Back", lang))
-        warning.add_response("continue", _("Force continue", lang) if manual_notices else _("Continue", lang))
+        warning.add_response("back", _("Back", lang))
+        warning.add_response("continue", _("Continue", lang))
         warning.set_response_appearance(
-            "continue", Adw.ResponseAppearance.DESTRUCTIVE if manual_notices else Adw.ResponseAppearance.SUGGESTED
+            "continue", Adw.ResponseAppearance.SUGGESTED
         )
         warning.set_default_response("back")
         warning.set_close_response("back")

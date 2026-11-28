@@ -2082,29 +2082,8 @@ msgstr "आपातकालीन रिकवरी कुंजी सुर
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "इस कंप्यूटर तक भौतिक पहुँच रखने वाला कोई भी व्यक्ति आपके डेटा तक पहुँच सकेगा। अपने डेटा की सुरक्षा के लिए डिस्क का पासवर्ड सेट करें।"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "कोई RE विभाजन नहीं। यदि प्रणाली शुरू नहीं हो पाती है, तो आपको बचाव के लिए Live USB की आवश्यकता होगी।"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "कोई डिस्क स्वैप नहीं। ZRAM अभी भी उपलब्ध रहेगा, लेकिन कोई डिस्क स्वैप स्पेस नहीं होगी।"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "अभी तक कोई नए विभाजन नहीं। आवश्यकता हो तो एक ESP जोड़ें, एक Root विभाजन, और वैकल्पिक रूप से Swap और RE।"
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE को कम से कम 256 MiB होना चाहिए"
-
 msgid "Recovery environment (RE)"
 msgstr "पुनर्प्राप्ति वातावरण (RE)"
-
-msgid "Review optional partitions"
-msgstr "वैकल्पिक विभाजनों की समीक्षा करें"
-
-msgid "Force continue"
-msgstr "जबरदस्ती जारी रखें"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE को कम से कम 256 MiB की आवश्यकता होती है। यदि स्थापित सिस्टम शुरू नहीं हो पाता है, तो भी यह सिस्टम जानकारी दिखा सकता है। स्नैपशॉट रिकवरी केवल Btrfs के साथ उपलब्ध है। RE वैकल्पिक है; यदि इसका कॉन्फ़िगरेशन नहीं किया गया है, तो रेस्क्यू के लिए Live USB का उपयोग करें।"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2146,9 +2125,6 @@ msgstr "मुख्यभूमि चीन के सॉफ़्टवेय
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "कुछ चीनी सॉफ़्टवेयर स्रोत कॉन्फ़िगर नहीं हो सके। उपलब्ध स्रोतों के साथ स्थापना जारी रहेगी।"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "डिस्क एन्क्रिप्शन Pro सुविधा है। https://www.anduinos.com/pro पर जाएँ"
-
 msgid "Prepare display compatibility mode"
 msgstr "डिस्प्ले संगतता मोड तैयार करें"
 
@@ -2164,3 +2140,18 @@ msgstr "स्टार्टअप पर अनलॉक करते सम�
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "स्टार्टअप पर डिस्क अनलॉक के लिए फ़र्मवेयर का कीबोर्ड लेआउट इस्तेमाल होता है, जो आमतौर पर US है।"
+
+msgid "Emergency recovery environment"
+msgstr "आपातकालीन रिकवरी वातावरण"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "आपातकालीन रिकवरी वातावरण (RE) बनाएँ"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "सिस्टम शुरू न होने पर भी उसकी जाँच और मरम्मत के लिए 256 MiB आरक्षित करता है।"
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro में डिस्क एन्क्रिप्शन और आपातकालीन रिकवरी वातावरण शामिल है। https://www.anduinos.com/pro पर जाएँ"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "अभी कोई नया विभाजन नहीं है। आवश्यकतानुसार एक ESP और एक Root विभाजन जोड़ें।"
