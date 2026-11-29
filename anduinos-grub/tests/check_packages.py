@@ -3,6 +3,7 @@
 Unlike the source unit tests, this command requires real .deb artifacts and
 verified apkg inputs. It never installs a package or runs a maintainer script.
 """
+import hashlib
 import importlib.util
 import io
 import json
@@ -15,6 +16,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+RE_SIGNING_KEY_SHA256 = "5032bc2ad2a42a553c26fff7a5455949a41073cf2391f2a9a42e62c3c98f8553"
 spec = importlib.util.spec_from_file_location("assembly", ROOT / "assemble-efi.py")
 assembly = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(assembly)
@@ -63,11 +65,14 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(machine, pe_machine)
                 objects = assembly.grub_objects(sections["mods"])
                 names = {assembly.elf_module_name(data) for kind, data in objects if kind == 0}
-                self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux"} <= names)
-                self.assertIn("tar", names)
+                self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux", "tar",
+                                 "pgp", "hashsum", "sleep", "gcry_rsa", "gcry_sha256",
+                                 "gcry_sha512", "gcry_sha1", "pubkey", "mpi", "crypto"} <= names)
                 memdisk = next(data for kind, data in objects if kind == 1)
                 with tarfile.open(fileobj=io.BytesIO(memdisk)) as embedded:
                     self.assertTrue(embedded.extractfile("fonts/unicode.pf2").read().startswith(b"FILE"))
+                    re_key = embedded.extractfile("anduinos-recovery/re-signing-key.gpg").read()
+                    self.assertEqual(hashlib.sha256(re_key).hexdigest(), RE_SIGNING_KEY_SHA256)
                     for resource in (ROOT / "unlock").iterdir():
                         if resource.suffix in (".cfg", ".txt", ".png", ".pf2"):
                             self.assertEqual(embedded.extractfile("anduinos-unlock/" + resource.name).read(),

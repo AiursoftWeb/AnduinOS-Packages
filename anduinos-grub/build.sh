@@ -4,6 +4,11 @@ cd "$(dirname "$0")"
 : "${APKG_INPUTS_DIR:?Build with apkg and BuildInput support}"
 : "${APKG_STAGE_DIR:?Build with apkg}"
 inputs=$APKG_INPUTS_DIR/extracted
+
+# Updating the Recovery Environment signing trust anchor requires a reviewed source change.
+readonly RE_SIGNING_KEY_ID=a9925bf1-399c-47b9-8b68-994e87a8a46d
+readonly RE_SIGNING_KEY_SHA256=5032bc2ad2a42a553c26fff7a5455949a41073cf2391f2a9a42e62c3c98f8553
+
 input_field() {
     local files=("$APKG_INPUTS_DIR"/debs/"$1"/*.deb)
     test "${#files[@]}" = 1
@@ -52,12 +57,17 @@ assemble_efi() {
     # Keep work available to subsequent staging and the process-wide EXIT trap.
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT
+    # Fetch and verify the pinned ESRP Sign public key embedded into memdisk.
+    python3 ../lib/esrp-sign.py fetch-pubkey \
+        --key-id "$RE_SIGNING_KEY_ID" \
+        --sha256 "$RE_SIGNING_KEY_SHA256" \
+        --output "$work/re-signing-key.gpg"
     # A functions-only file is reported as empty by grub-script-check. Parse
     # the library together with its callers, without executing any GRUB code.
-    cat bootstrap.cfg unlock/functions.cfg unlock/menu.cfg > "$work/check.cfg"
+    cat bootstrap.cfg unlock/functions.cfg unlock/menu.cfg unlock/recovery-menu.cfg > "$work/check.cfg"
     "$check" "$work/check.cfg"
     python3 assemble-efi.py "$mkimage" "$modules" "$baseline" bootstrap.cfg \
-        "$work/grub$suffix.efi" "$work" "$inputs"
+        "$work/grub$suffix.efi" "$work" "$inputs" "$work/re-signing-key.gpg"
 }
 
 stage_package_files() {

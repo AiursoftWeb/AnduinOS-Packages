@@ -13,6 +13,21 @@ import sys
 import tarfile
 
 
+REQUIRED_VERIFY_MODULES = {
+    "peimage",
+    "pgp",
+    "hashsum",
+    "sleep",
+    "gcry_rsa",
+    "gcry_sha256",
+    "gcry_sha512",
+    "gcry_sha1",
+    "pubkey",
+    "mpi",
+    "crypto",
+}
+
+
 def region(data, offset, size):
     if offset < 0 or size < 0 or offset + size > len(data):
         raise ValueError("Truncated binary metadata")
@@ -124,13 +139,14 @@ def keyboard_maps(mkimage, resources, work, inputs, available):
     return [descriptions, *files]
 
 
-def unlock_memdisk(original, mkimage, resources, destination, work, inputs, keyboards):
-    """Keep Ubuntu's exact font while adding the pre-decryption interface.
+def unlock_memdisk(original, mkimage, resources, destination, work, inputs, keyboards, re_pubkey):
+    """Keep Ubuntu's exact font while adding the pre-decryption and RE trust assets.
 
     grub-fstest comes from the same already verified native tools input as
     grub-mkimage. It reads Ubuntu's squashfs without mounting or adding a build
     dependency. A plain tar lets the existing GRUB filesystem module read all
-    resources from the signed EFI image, including fonts under Secure Boot.
+    resources from the signed EFI image, including fonts and the Recovery
+    Environment public signing key under Secure Boot.
     """
     baseline = work / "upstream-memdisk.img"
     baseline.write_bytes(original)
@@ -141,8 +157,11 @@ def unlock_memdisk(original, mkimage, resources, destination, work, inputs, keyb
             raise ValueError("Upstream font memdisk layout changed; review before repacking")
     font = work / "unicode.pf2"
     subprocess.run([fstest, str(baseline), "cp", "/fonts/unicode.pf2", str(font)], check=True)
+    if not re_pubkey.is_file() or re_pubkey.stat().st_size == 0:
+        raise ValueError("Missing Recovery Environment public signing key")
     with tarfile.open(destination, "w", format=tarfile.USTAR_FORMAT) as archive:
-        files = [("fonts/unicode.pf2", font)]
+        files = [("fonts/unicode.pf2", font),
+                 ("anduinos-recovery/re-signing-key.gpg", re_pubkey)]
         files += [("anduinos-unlock/" + path.name, path)
                   for path in sorted(resources.iterdir())
                   if path.is_file() and path.suffix in (".cfg", ".txt", ".png", ".pf2")]
@@ -157,8 +176,10 @@ def unlock_memdisk(original, mkimage, resources, destination, work, inputs, keyb
     return font.read_bytes()
 
 
-def assemble(mkimage, modules, baseline, config, output, work, inputs):
-    modules, baseline, config, output, work, inputs = map(Path, (modules, baseline, config, output, work, inputs))
+def assemble(mkimage, modules, baseline, config, output, work, inputs, re_pubkey):
+    modules, baseline, config, output, work, inputs, re_pubkey = map(
+        Path, (modules, baseline, config, output, work, inputs, re_pubkey)
+    )
     platform = modules.name
     machine = {"x86_64-efi": 0x8664, "arm64-efi": 0xAA64}[platform]
     base_machine, sections = pe_sections(baseline.read_bytes())
@@ -168,16 +189,19 @@ def assemble(mkimage, modules, baseline, config, output, work, inputs):
     if any(kind not in (0, 1, 3) for kind, _ in objects):
         raise ValueError("New upstream embedded object type: review before repacking")
     base_names = {elf_module_name(data) for kind, data in objects if kind == 0}
-    names = base_names | {"btrfs", "luks2", "argon2", "tar"}
+    names = base_names | {"btrfs", "luks2", "argon2", "tar", "pgp", "hashsum", "sleep"}
     # Native USB host controllers can take over firmware-owned storage during
     # EFI startup. Keep firmware in control of those devices.
-    keyboard_modules = {"at_keyboard", "keylayouts", "sleep"}
+    keyboard_modules = {"at_keyboard", "keylayouts"}
     keyboards = platform == "x86_64-efi" and all(
         (modules / (name + ".mod")).is_file() for name in keyboard_modules)
     if keyboards:
         names.update(keyboard_modules)
     if "peimage" not in base_names:
         raise ValueError("Missing Ubuntu shim verification module")
+    missing_verify = sorted(REQUIRED_VERIFY_MODULES - names)
+    if missing_verify:
+        raise ValueError("Missing required GRUB verification modules: " + ", ".join(missing_verify))
     for name in names:
         if not (modules / (name + ".mod")).is_file():
             raise ValueError(f"Required module is missing: {name}")
@@ -198,7 +222,8 @@ def assemble(mkimage, modules, baseline, config, output, work, inputs):
     if len(memdisks) != 1:
         raise ValueError("Expected one upstream font memdisk")
     memdisk = work / "memdisk.img"
-    font = unlock_memdisk(memdisks[0], mkimage, config.parent / "unlock", memdisk, work, inputs, keyboards)
+    expected_pubkey = re_pubkey.read_bytes()
+    font = unlock_memdisk(memdisks[0], mkimage, config.parent / "unlock", memdisk, work, inputs, keyboards, re_pubkey)
     command += ["-m", str(memdisk), *sorted(names)]
     subprocess.run(command, check=True)
     actual_machine, actual = pe_sections(output.read_bytes())
@@ -211,6 +236,8 @@ def assemble(mkimage, modules, baseline, config, output, work, inputs):
     with tarfile.open(fileobj=io.BytesIO(memdisk.read_bytes())) as archive:
         if archive.extractfile("fonts/unicode.pf2").read() != font:
             raise ValueError("Assembled EFI lost the upstream font")
+        if archive.extractfile("anduinos-recovery/re-signing-key.gpg").read() != expected_pubkey:
+            raise ValueError("Assembled EFI lost the Recovery Environment signing public key")
     if [data.rstrip(b"\0") for kind, data in actual_objects if kind == 2] != [config.read_bytes().rstrip(b"\0")]:
         raise ValueError("Assembled EFI lost the AnduinOS bootstrap config")
     if actual[".sbat"].rstrip(b"\0") != sbat.read_bytes():
