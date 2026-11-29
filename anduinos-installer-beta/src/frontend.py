@@ -18,6 +18,10 @@ from installer_core.destructive_test import (
     detect_virtualization,
 )
 from installer_core.btrfs import BtrfsCompression
+from installer_core.manual_layout import (
+    ManualPartitionRole,
+    apply_manual_storage_options,
+)
 from installer_core.model import (
     EncryptionMode,
     Filesystem,
@@ -25,6 +29,7 @@ from installer_core.model import (
     InstallMode,
     InstallPlan,
     StorageSpec,
+    SwapEncryption,
     EspReplacement,
 )
 from installer_core.ntfs_resize import (
@@ -279,6 +284,7 @@ def apply_storage_strategy(
         clear_guided_storage_selection(state)
         clear_manual_storage_selection(state)
         state.pop("swap_size_mib", None)
+        state.pop("include_recovery", None)
     state["storage_strategy"] = strategy.value
     if strategy is StorageStrategy.ERASE_BTRFS:
         state["storage_mode"] = InstallMode.ERASE_DISK.value
@@ -291,8 +297,6 @@ def apply_storage_strategy(
         if changed or state.get("filesystem") not in {
             Filesystem.BTRFS.value,
             Filesystem.EXT4.value,
-            Filesystem.XFS.value,
-            Filesystem.F2FS.value,
         }:
             state["filesystem"] = Filesystem.BTRFS.value
 
@@ -336,8 +340,8 @@ def prepare_encryption_credentials(state: dict[str, object]) -> EncryptionCreden
         return None
     if not state.get("has_pro_entitlement"):
         raise FrontendPlanError("Encrypted installation is not available yet")
-    if state.get("storage_mode", "erase-disk") != "erase-disk":
-        raise FrontendPlanError("Disk encryption requires a new whole-disk installation")
+    if state.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
+        raise FrontendPlanError("Disk encryption requires a supported installation mode")
     if password != confirmation:
         raise FrontendPlanError("The disk passwords do not match")
     credentials = EncryptionCredentials(password, str(state.get("disk_recovery_key") or ""))
@@ -472,9 +476,31 @@ def create_install_plan(
                 previous_preview.selection,
                 filesystem=filesystem,
             )
+            has_explicit_aux = any(
+                item.role in {ManualPartitionRole.SWAP, ManualPartitionRole.RECOVERY}
+                for item in selection.new_partitions
+            )
+            if not has_explicit_aux:
+                requested_swap = state.get("swap_size_mib")
+                requested_swap_mib = (
+                    0 if requested_swap is None else int(requested_swap)
+                )
+                requested_recovery = (
+                    bool(state.get("has_pro_entitlement"))
+                    and bool(state.get("include_recovery", False))
+                )
+                if requested_swap_mib > 0 or requested_recovery or encryption is EncryptionMode.LUKS2:
+                    selection = apply_manual_storage_options(
+                        selection,
+                        swap_size_mib=requested_swap_mib,
+                        include_recovery=requested_recovery,
+                        encrypted=encryption is EncryptionMode.LUKS2,
+                    )
             current_preview = build_manual_storage_preview(
                 build_storage_workflow(inventory, platform),
                 selection,
+                encryption=encryption,
+                swap_encryption=SwapEncryption(swap_encryption),
             )
         except (KeyError, ValueError) as error:
             raise FrontendPlanError(
@@ -488,6 +514,10 @@ def create_install_plan(
             ),
             0,
         )
+        include_recovery = any(
+            item.name == "recovery"
+            for item in current_preview.graph.partitions
+        )
         storage_override = StorageSpec(
             mode=InstallMode.MANUAL,
             disk=selected.identity,
@@ -497,6 +527,8 @@ def create_install_plan(
             btrfs_compression=BtrfsCompression(
                 state.get("btrfs_compression", "balanced")
             ),
+            encryption=encryption,
+            include_recovery=include_recovery,
         )
 
     plan = build_plan(

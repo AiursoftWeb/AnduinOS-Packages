@@ -1775,14 +1775,6 @@ msgstr "Am făcut o copie de siguranță a datelor mele."
 msgid "Btrfs shrinking is not supported."
 msgstr "Micșorarea Btrfs nu este acceptată."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (clasic, scalabil)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (optimizat pentru flash)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · doar ZRAM"
@@ -2090,29 +2082,8 @@ msgstr "Cheia de recuperare de urgență a fost salvată"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Oricine are acces fizic la acest computer va putea accesa datele dvs. Setați o parolă pentru disc pentru a vă proteja datele."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Fără partiție RE. Dacă sistemul nu poate porni, va fi nevoie de un stick USB Live pentru recuperare."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Fără swap pe disc. ZRAM va rămâne disponibil, dar nu va exista spațiu de swap pe disc."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Încă nu există partiții noi. Adăugați un ESP dacă este necesar, o partiție Root și, opțional, Swap și RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE trebuie să aibă cel puțin 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Mediu de recuperare (RE)"
-
-msgid "Review optional partitions"
-msgstr "Verificați partițiile opționale"
-
-msgid "Force continue"
-msgstr "Forțează continuarea"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE are nevoie de cel puțin 256 MiB. Poate afișa informații despre sistem chiar dacă sistemul instalat nu se poate porni. Recuperarea prin instantanee este disponibilă doar cu Btrfs. RE este opțional; folosiți un USB Live pentru recuperare dacă nu este configurat."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "Comutați la surse software din China continentală"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Unele surse software chinezești nu au putut fi configurate. Instalarea va continua cu sursele disponibile."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Criptarea discului este o funcție Pro. Vizitați https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Pregătește modul de compatibilitate a afișajului"
 
@@ -2172,3 +2140,18 @@ msgstr "La deblocarea în timpul pornirii puteți folosi aranjamentul selectat s
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Deblocarea la pornire folosește aranjamentul tastaturii din firmware, de obicei SUA."
+
+msgid "Emergency recovery environment"
+msgstr "Mediu de recuperare de urgență"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Creează mediul de recuperare de urgență (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Rezervă 256 MiB pentru a inspecta și repara sistemul chiar și atunci când nu poate porni."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro include criptarea discului și mediul de recuperare de urgență. Vizitați https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Nu există încă partiții noi. Adăugați o partiție ESP dacă este necesar și o partiție Root."

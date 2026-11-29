@@ -1775,14 +1775,6 @@ msgstr "ฉันสำรองข้อมูลแล้ว"
 msgid "Btrfs shrinking is not supported."
 msgstr "ยังไม่รองรับการย่อ Btrfs"
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (คลาสสิก, ขยายขนาดได้)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (ปรับให้เหมาะสำหรับหน่วยความจำแฟลช)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · ZRAM เท่านั้น"
@@ -2090,29 +2082,8 @@ msgstr "บันทึกคีย์กู้ภัยฉุกเฉินแ
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "ผู้ที่เข้าถึงคอมพิวเตอร์เครื่องนี้ได้ทางกายภาพจะสามารถเข้าถึงข้อมูลของคุณได้ ตั้งรหัสผ่านดิสก์เพื่อปกป้องข้อมูลของคุณ"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "ไม่มีพาร์ทิชัน RE หากระบบไม่สามารถเริ่มต้นได้ คุณจะต้องใช้ Live USB เพื่อกู้คืนระบบ"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "ไม่มีสวอปบนดิสก์ ZRAM ยังคงพร้อมใช้งาน แต่จะไม่มีพื้นที่สวอปบนดิสก์"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "ยังไม่มีพาร์ทิชันใหม่ เพิ่ม ESP หากจำเป็น พาร์ทิชัน Root หนึ่งพาร์ทิชัน และสวอปกับ RE เป็นตัวเลือก"
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE ต้องมีขนาดอย่างน้อย 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "สภาพแวดล้อมกู้คืน (RE)"
-
-msgid "Review optional partitions"
-msgstr "ตรวจสอบพาร์ทิชันที่เป็นตัวเลือก"
-
-msgid "Force continue"
-msgstr "บังคับดำเนินการต่อ"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE ต้องมีขนาดอย่างน้อย 256 MiB สามารถแสดงข้อมูลระบบได้แม้ระบบที่ติดตั้งไว้ไม่สามารถเริ่มต้นทำงานได้ การกู้คืนจากภาพสำรอง (Snapshot) ใช้งานเฉพาะกับ Btrfs เท่านั้น RE เป็นส่วนเสริม หากไม่ได้กำหนดค่าไว้ ให้ใช้ USB แบบ Live เพื่อช่วยเหลือ"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "เปลี่ยนไปใช้แหล่งซอฟต์แว
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "ไม่สามารถกำหนดค่าแหล่งซอฟต์แวร์จีนบางแห่งได้ การติดตั้งจะดำเนินต่อด้วยแหล่งที่พร้อมใช้งาน"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "การเข้ารหัสดิสก์เป็นฟีเจอร์ Pro โปรดไปที่ https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "เตรียมโหมดความเข้ากันได้ของจอแสดงผล"
 
@@ -2172,3 +2140,18 @@ msgstr "เมื่อปลดล็อกตอนเริ่มระบบ
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "การปลดล็อกตอนเริ่มระบบใช้รูปแบบแป้นพิมพ์ของเฟิร์มแวร์ โดยทั่วไปคือสหรัฐฯ"
+
+msgid "Emergency recovery environment"
+msgstr "สภาพแวดล้อมการกู้คืนฉุกเฉิน"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "สร้างสภาพแวดล้อมการกู้คืนฉุกเฉิน (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "สำรองพื้นที่ 256 MiB เพื่อตรวจสอบและซ่อมแซมระบบแม้เมื่อไม่สามารถเริ่มต้นระบบได้"
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro มาพร้อมการเข้ารหัสดิสก์และสภาพแวดล้อมการกู้คืนฉุกเฉิน เยี่ยมชม https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "ยังไม่มีพาร์ติชันใหม่ เพิ่ม ESP หากจำเป็น และเพิ่มพาร์ติชัน Root หนึ่งพาร์ติชัน"

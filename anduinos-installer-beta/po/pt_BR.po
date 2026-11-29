@@ -1776,14 +1776,6 @@ msgstr "Fiz backup dos meus dados."
 msgid "Btrfs shrinking is not supported."
 msgstr "A redução de Btrfs não é suportada."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (clássico, escalável)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (otimizado para flash)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · apenas ZRAM"
@@ -2091,29 +2083,8 @@ msgstr "Chave de recuperação de emergência salva"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Qualquer pessoa com acesso físico a este computador poderá acessar seus dados. Defina uma senha do disco para proteger seus dados."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Sem partição RE. Se o sistema não puder iniciar, será necessário um pendrive Live para resgate."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Sem swap em disco. O ZRAM continuará disponível, mas não haverá espaço de swap em disco."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Ainda sem novas partições. Adicione uma ESP se necessário, uma partição Root e, opcionalmente, Swap e RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "O RE deve ter pelo menos 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Ambiente de recuperação (RE)"
-
-msgid "Review optional partitions"
-msgstr "Revisar partições opcionais"
-
-msgid "Force continue"
-msgstr "Forçar continuação"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "O RE requer pelo menos 256 MiB. Ele pode exibir informações do sistema mesmo quando o sistema instalado não consegue iniciar. A recuperação por instantâneo está disponível apenas com Btrfs. O RE é opcional; use um pendrive Live para resgate se ele não estiver configurado."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2155,9 +2126,6 @@ msgstr "Mudar para fontes de software da China continental"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Não foi possível configurar algumas fontes de software chinesas. A instalação continuará com as fontes disponíveis."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "A criptografia de disco é um recurso Pro. Acesse https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Preparar o modo de compatibilidade de tela"
 
@@ -2173,3 +2141,18 @@ msgstr "Ao desbloquear o disco na inicialização, você pode usar o layout esco
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "O desbloqueio na inicialização usa o layout de teclado do firmware, normalmente EUA."
+
+msgid "Emergency recovery environment"
+msgstr "Ambiente de recuperação de emergência"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Criar ambiente de recuperação de emergência (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Reserva 256 MiB para inspecionar e reparar o sistema mesmo quando ele não consegue iniciar."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "O AnduinOS Pro inclui criptografia de disco e o ambiente de recuperação de emergência. Visite https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Ainda não há novas partições. Adicione uma ESP se necessário e uma partição Root."

@@ -5,7 +5,7 @@ from __future__ import annotations
 from .boot_commands import guided_loader_path
 from .manual_graph_planning import validate_manual_storage_graph
 from .model import InstallMode, InstallPlan
-from .storage_commands import partition_path
+from .storage_commands import installation_mapper_name, partition_path
 from .storage_graph import GraphFilesystem, StorageGraphAction
 from .storage_inventory import DiskInventory, StorageInventory
 from .storage_write_set import (
@@ -48,6 +48,15 @@ def _build_manual_write_set_from_disk(
         item.partition_id: partition_path(disk.identity.path, item.number)
         for item in graph.partitions
     }
+    volumes = {item.volume_id: item for item in graph.encrypted_volumes}
+    volume_paths = {
+        item.volume_id: (
+            "/dev/mapper/"
+            + installation_mapper_name(partitions[item.partition_id].name)
+        )
+        for item in graph.encrypted_volumes
+    }
+    block_paths = {**new_paths, **volume_paths}
     resizes = {
         item.target_reference_id: item for item in graph.partition_resizes
     }
@@ -146,6 +155,34 @@ def _build_manual_write_set_from_disk(
                 )
             )
             continue
+        if operation.action is StorageGraphAction.CREATE_LUKS:
+            operations.append(
+                StorageWriteOperation(
+                    action=action,
+                    target_kind=StorageObjectKind.PARTITION,
+                    target_id=target_id,
+                    display_path=new_paths[target_id],
+                    destructive=True,
+                    details=(("type", "luks2"), ("pbkdf", "argon2id")),
+                )
+            )
+            continue
+        if operation.action is StorageGraphAction.OPEN_ENCRYPTED_VOLUME:
+            volume = volumes[target_id]
+            operations.append(
+                StorageWriteOperation(
+                    action=action,
+                    target_kind=StorageObjectKind.ENCRYPTED_VOLUME,
+                    target_id=target_id,
+                    display_path=volume_paths[target_id],
+                    destructive=False,
+                    details=(
+                        ("source", new_paths[volume.partition_id]),
+                        ("type", volume.volume_type.value),
+                    ),
+                )
+            )
+            continue
         if operation.action is StorageGraphAction.FORMAT:
             filesystem = filesystems[target_id]
             operations.append(
@@ -157,7 +194,7 @@ def _build_manual_write_set_from_disk(
                         else StorageObjectKind.FILESYSTEM
                     ),
                     target_id=target_id,
-                    display_path=new_paths[target_id],
+                    display_path=block_paths[target_id],
                     destructive=True,
                     details=(("filesystem", filesystem.filesystem.value),),
                 )
@@ -165,7 +202,7 @@ def _build_manual_write_set_from_disk(
             continue
         if operation.action is StorageGraphAction.CREATE_SUBVOLUME:
             subvolume = subvolumes[target_id]
-            root_path = new_paths[subvolume.filesystem_id]
+            root_path = block_paths[subvolume.filesystem_id]
             operations.append(
                 StorageWriteOperation(
                     action=action,
@@ -190,7 +227,7 @@ def _build_manual_write_set_from_disk(
                     action=action,
                     target_kind=StorageObjectKind.FILESYSTEM,
                     target_id=target_id,
-                    display_path=new_paths[target_id],
+                    display_path=block_paths[target_id],
                     destructive=False,
                     details=(
                         ("fstab", "/etc/fstab"),

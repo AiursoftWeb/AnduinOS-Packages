@@ -1775,14 +1775,6 @@ msgstr "Verilerimi yedekledim."
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs küçültme desteklenmiyor."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klasik, ölçeklenebilir)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (flaş bellek için optimize edilmiş)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · Yalnızca ZRAM"
@@ -2090,29 +2082,8 @@ msgstr "Acil durum kurtarma anahtarı kaydedildi"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Bu bilgisayara fiziksel erişimi olan herkes verilerinize erişebilecektir. Verilerinizi korumak için bir disk parolası belirleyin."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "RE bölümü yok. Sistem başlatılamazsa, kurtarma için bir Live USB'ye ihtiyacınız olacak."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Disk swap yok. ZRAM hâlâ kullanılabilir olacak, ancak disk swap alanı olmayacak."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Henüz yeni bölümler yok. Gerekirse bir ESP, bir Root bölümü ve isteğe bağlı olarak Swap ve RE ekleyin."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE en az 256 MiB olmalıdır"
-
 msgid "Recovery environment (RE)"
 msgstr "Kurtarma ortamı (RE)"
-
-msgid "Review optional partitions"
-msgstr "İsteğe bağlı bölümleri gözden geçirin"
-
-msgid "Force continue"
-msgstr "Devam et"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE en az 256 MiB gerektirir. Kurulu sistem başlatılamasa bile sistem bilgilerini gösterebilir. Görüntü kurtarması yalnızca Btrfs ile kullanılabilir. RE isteğe bağlıdır; yapılandırılmadıysa kurtarma için Canlı USB kullanın."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "Çin ana karası yazılım kaynaklarına geç"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Bazı Çin yazılım kaynakları yapılandırılamadı. Kurulum kullanılabilir kaynaklarla devam edecek."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Disk şifreleme bir Pro özelliğidir. https://www.anduinos.com/pro adresini ziyaret edin"
-
 msgid "Prepare display compatibility mode"
 msgstr "Ekran uyumluluk modunu hazırla"
 
@@ -2172,3 +2140,18 @@ msgstr "Başlangıçta diskin kilidini açarken seçtiğiniz düzeni veya aygıt
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Başlangıçta kilit açma, genellikle ABD düzeni olan aygıt yazılımı klavye düzenini kullanır."
+
+msgid "Emergency recovery environment"
+msgstr "Acil kurtarma ortamı"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Acil kurtarma ortamı (RE) oluştur"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Sistem başlatılamadığında bile sistemi incelemek ve onarmak için 256 MiB ayırır."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro, disk şifreleme ve acil kurtarma ortamını içerir. https://www.anduinos.com/pro adresini ziyaret edin"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Henüz yeni bölüm yok. Gerekirse bir ESP ve bir Root bölümü ekleyin."

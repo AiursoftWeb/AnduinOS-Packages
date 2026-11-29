@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from .model import InstallMode, InstallPlan
 from .storage_inventory import StorageInventory
-from .storage_graph import GraphFilesystem
+from .storage_graph import EncryptedVolumeType, GraphFilesystem
 from .storage_write_set import StorageAction, StorageWriteSet
 
 
@@ -173,8 +173,6 @@ def verify_guided_storage_result(
         GraphFilesystem.SWAP: {"swap"},
         GraphFilesystem.BTRFS: {"btrfs"},
         GraphFilesystem.EXT4: {"ext4"},
-        GraphFilesystem.XFS: {"xfs"},
-        GraphFilesystem.F2FS: {"f2fs"},
     }
     mib = 1024 * 1024
     for declaration in graph.partitions:
@@ -387,13 +385,14 @@ def _verify_new_partitions(graph, current_by_number) -> None:
     filesystem_by_block = {
         item.block_id: item.filesystem for item in graph.filesystems
     }
+    encrypted_by_partition = {
+        item.partition_id: item for item in graph.encrypted_volumes
+    }
     accepted_types = {
         GraphFilesystem.VFAT: {"fat", "fat16", "fat32", "vfat"},
         GraphFilesystem.SWAP: {"swap"},
         GraphFilesystem.BTRFS: {"btrfs"},
         GraphFilesystem.EXT4: {"ext4"},
-        GraphFilesystem.XFS: {"xfs"},
-        GraphFilesystem.F2FS: {"f2fs"},
     }
     mib = 1024 * 1024
     for declaration in graph.partitions:
@@ -410,12 +409,37 @@ def _verify_new_partitions(graph, current_by_number) -> None:
             raise PreservationError(
                 f"New partition geometry changed: {declaration.name}"
             )
+        if not actual.identity.partuuid:
+            raise PreservationError(
+                f"New partition identity is missing: {declaration.name}"
+            )
+        encrypted = encrypted_by_partition.get(declaration.partition_id)
+        if encrypted is not None:
+            if encrypted.volume_type is EncryptedVolumeType.LUKS2:
+                if actual.filesystem_type.casefold() != "crypto_luks":
+                    raise PreservationError(
+                        f"New partition filesystem changed: {declaration.name}"
+                    )
+                if not actual.filesystem_uuid:
+                    raise PreservationError(
+                        f"New partition identity is missing: {declaration.name}"
+                    )
+            elif encrypted.volume_type is EncryptedVolumeType.RANDOM_SWAP:
+                if actual.filesystem_type:
+                    raise PreservationError(
+                        f"New partition filesystem changed: {declaration.name}"
+                    )
+            else:
+                raise PreservationError(
+                    f"Unsupported encrypted volume type: {declaration.name}"
+                )
+            continue
         filesystem = filesystem_by_block[declaration.partition_id]
         if actual.filesystem_type.casefold() not in accepted_types[filesystem]:
             raise PreservationError(
                 f"New partition filesystem changed: {declaration.name}"
             )
-        if not actual.identity.partuuid or not actual.filesystem_uuid:
+        if not actual.filesystem_uuid:
             raise PreservationError(
                 f"New partition identity is missing: {declaration.name}"
             )

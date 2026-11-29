@@ -59,13 +59,17 @@ def build_plan(
     if language is None:
         raise ValueError(f"Unsupported installer locale: {locale}")
     if storage_override is None:
+        include_recovery = (
+            bool(choices.get("has_pro_entitlement"))
+            and bool(choices.get("include_recovery", True))
+        )
         swap_sizing = calculate_swap_sizing(
             physical_memory_probe(),
             disk.expected_size_bytes,
             layout_overhead_mib=erase_disk_overhead_mib(
                 Filesystem(str(choices.get("filesystem") or "btrfs")),
                 encrypted=choices.get("encryption", "none") == "luks2",
-                include_recovery=bool(choices.get("has_pro_entitlement")),
+                include_recovery=include_recovery,
             ),
         )
         requested_swap = choices.get("swap_size_mib")
@@ -81,7 +85,7 @@ def build_plan(
             filesystem=Filesystem(str(choices.get("filesystem") or "btrfs")),
             swap_size_mib=swap_size_mib,
             encryption=EncryptionMode(str(choices.get("encryption", "none"))),
-            include_recovery=bool(choices.get("has_pro_entitlement")),
+            include_recovery=include_recovery,
             btrfs_compression=BtrfsCompression(
                 choices.get("btrfs_compression", "balanced")
             ),

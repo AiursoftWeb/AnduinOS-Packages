@@ -179,8 +179,6 @@ class PrepareStorageStep:
             {
                 Filesystem.BTRFS: "mkfs.btrfs",
                 Filesystem.EXT4: "mkfs.ext4",
-                Filesystem.XFS: "mkfs.xfs",
-                Filesystem.F2FS: "mkfs.f2fs",
             }[context.plan.storage.filesystem]
         )
         self.runner.require_commands(commands)
@@ -290,6 +288,10 @@ class PrepareStorageStep:
                 emit_boundary(context, boundary, "before")
             volume = encrypted.get(command[-1])
             if volume is not None:
+                # Clear stale signatures on the raw partition before creating
+                # LUKS2 or opening plain random-key swap so old superblocks
+                # cannot survive outside the initial formatted blocks.
+                self.runner.run(("wipefs", "--all", "--", volume.source), timeout=30)
                 prepare_encrypted_volume(context, self.runner, volume)
             else:
                 # A formatter can leave an older filesystem signature intact.

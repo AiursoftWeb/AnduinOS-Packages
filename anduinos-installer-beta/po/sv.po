@@ -1775,14 +1775,6 @@ msgstr "Jag har säkerhetskopierat mina data."
 msgid "Btrfs shrinking is not supported."
 msgstr "Krympning av Btrfs stöds inte."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klassisk, skalbar)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (optimerat för flash)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · Endast ZRAM"
@@ -2090,29 +2082,8 @@ msgstr "Nödlösenord sparat"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Alla med fysisk tillgång till den här datorn kommer att kunna komma åt dina data. Ange ett disklösenord för att skydda dina data."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Ingen RE-partition. Om systemet inte kan starta krävs en Live USB för räddning."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Ingen diskswap. ZRAM kommer fortfarande att vara tillgänglig, men det finns ingen swap-utrymme på disken."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Inga nya partitioner ännu. Lägg till en ESP om behövs, en Root-partition och valfritt Swap och RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE måste vara minst 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Återställningsmiljö (RE)"
-
-msgid "Review optional partitions"
-msgstr "Granska valfria partitioner"
-
-msgid "Force continue"
-msgstr "Tvinga fram att fortsätta"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE kräver minst 256 MiB. Den kan visa systeminformation även om det installerade systemet inte kan starta. Återställning via snapshot är endast tillgänglig med Btrfs. RE är valfri; använd en Live USB för räddning om den inte är konfigurerad."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "Byt till programvarukällor på det kinesiska fastlandet"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Vissa kinesiska programvarukällor kunde inte konfigureras. Installationen fortsätter med tillgängliga källor."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Diskkryptering är en Pro-funktion. Besök https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Förbered bildskärmens kompatibilitetsläge"
 
@@ -2172,3 +2140,18 @@ msgstr "Vid upplåsning under start kan du använda den valda layouten eller den
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Upplåsning vid start använder den fasta programvarans tangentbordslayout, oftast USA."
+
+msgid "Emergency recovery environment"
+msgstr "Nödåterställningsmiljö"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Skapa nödåterställningsmiljö (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Reserverar 256 MiB för att inspektera och reparera systemet även när det inte kan starta."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro inkluderar diskkryptering och nödåterställningsmiljön. Besök https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Inga nya partitioner ännu. Lägg till en ESP vid behov och en Root-partition."

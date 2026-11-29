@@ -18,6 +18,7 @@ from .model import (
     AuthenticationMode,
     BootSpec,
     DiskIdentity,
+    EncryptionMode,
     Filesystem,
     IdentitySpec,
     InstallMode,
@@ -29,6 +30,8 @@ from .model import (
     SecureBoot,
     SourceSpec,
     StorageSpec,
+    SwapEncryption,
+    SwapSpec,
 )
 from .manual_graph_planning import build_manual_storage_graph
 from .manual_layout import (
@@ -601,6 +604,9 @@ def build_guided_storage_confirmation(
 def build_manual_storage_preview(
     workflow: StorageWorkflow,
     selection: ManualStorageSelection,
+    *,
+    encryption: EncryptionMode = EncryptionMode.NONE,
+    swap_encryption: SwapEncryption = SwapEncryption.AUTO,
 ) -> ManualStoragePreview:
     """Validate and render one in-memory manual edit graph."""
 
@@ -626,6 +632,8 @@ def build_manual_storage_preview(
         disk,
         workflow.platform,
         swap_size_mib,
+        encryption=encryption,
+        swap_encryption=swap_encryption,
     )
     graph = build_manual_storage_graph(
         plan,
@@ -795,6 +803,9 @@ def _manual_preview_plan(
     disk: DiskInventory,
     platform: PlatformProbe,
     swap_size_mib: int,
+    *,
+    encryption: EncryptionMode = EncryptionMode.NONE,
+    swap_encryption: SwapEncryption = SwapEncryption.AUTO,
 ) -> InstallPlan:
     return replace(
         _preview_plan(
@@ -814,5 +825,11 @@ def _manual_preview_plan(
             disk=disk.identity,
             filesystem=selection.filesystem,
             swap_size_mib=swap_size_mib,
+            encryption=encryption,
+            include_recovery=any(
+                item.role is ManualPartitionRole.RECOVERY
+                for item in selection.new_partitions
+            ),
         ),
+        swap=SwapSpec(encryption=swap_encryption),
     )

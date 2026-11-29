@@ -28,7 +28,7 @@ def _settle():
 
 
 class SummaryPageLayoutTests(unittest.TestCase):
-    def test_missing_optional_partitions_require_confirmation_before_disk_recheck(self):
+    def test_manual_zero_swap_requires_unified_swap_confirmation_before_disk_recheck(self):
         from test_manual_layout import manual_disk, selection
         from installer_core.model import Architecture, Firmware, SecureBoot
         from installer_core.probe import PlatformProbe
@@ -45,13 +45,15 @@ class SummaryPageLayoutTests(unittest.TestCase):
         shared = state()
         shared.update(development_mode=True, has_pro_entitlement=True, storage_mode="manual", filesystem="btrfs",
                       disk=disk.identity.path, manual_storage_preview_model=preview,
+                      swap_size_mib=0, include_recovery=True,
                       _platform_probe_result=platform)
         window = Gtk.Window()
         self.addCleanup(window.destroy)
         nav = Mock()
         nav.get_root.return_value = window
         request = Mock()
-        with patch("pages.LatestBackgroundRequest", return_value=request):
+        with patch("pages.LatestBackgroundRequest", return_value=request), \
+                patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
             page = pages.build_summary_page(shared, nav)
             window.set_child(page)
             window.present()
@@ -63,14 +65,13 @@ class SummaryPageLayoutTests(unittest.TestCase):
                 dialog = next(w for w in Gtk.Window.get_toplevels()
                               if isinstance(w, Adw.MessageDialog) and w.get_visible())
                 self.addCleanup(dialog.destroy)
-                self.assertEqual(dialog.get_heading(), "Review optional partitions")
-                self.assertIn("Live USB", dialog.get_body())
+                self.assertEqual(dialog.get_heading(), "Review your custom Swap size")
                 self.assertIn("ZRAM", dialog.get_body())
                 self.assertEqual(dialog.get_default_response(), "back")
                 self.assertEqual(dialog.get_close_response(), "back")
-                self.assertEqual(dialog.get_response_label("back"), "Cancel")
-                self.assertEqual(dialog.get_response_label("continue"), "Force continue")
-                self.assertEqual(dialog.get_response_appearance("continue"), Adw.ResponseAppearance.DESTRUCTIVE)
+                self.assertEqual(dialog.get_response_label("back"), "Back")
+                self.assertEqual(dialog.get_response_label("continue"), "Continue")
+                self.assertEqual(dialog.get_response_appearance("continue"), Adw.ResponseAppearance.SUGGESTED)
                 request.start.assert_not_called()
                 nav.push.assert_not_called()
                 dialog.response(response)

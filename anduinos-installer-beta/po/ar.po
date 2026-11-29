@@ -1775,14 +1775,6 @@ msgstr "لقد نسخت بياناتي احتياطياً."
 msgid "Btrfs shrinking is not supported."
 msgstr "تقليص Btrfs غير مدعوم."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (كلاسيكي، قابل للتوسع)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (مُحسّن للذاكرة الفلاشية)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · ZRAM فقط"
@@ -2090,29 +2082,8 @@ msgstr "تم حفظ مفتاح الاسترداد للطوارئ"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "سيتمكن أي شخص يمكنه الوصول فعليًا إلى هذا الكمبيوتر من الوصول إلى بياناتك. عيّن كلمة مرور للقرص لحماية بياناتك."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "لا توجد وحدة نظام استرداد. إذا تعذر بدء تشغيل النظام، فستحتاج إلى وحدة USB حية للإنقاذ."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "لا توجد ذاكرة تبديل على القرص. ستظل ZRAM متاحة، لكن لن يكون هناك مساحة تبديل على القرص."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "لا توجد وحدات جديدة بعد. أضف ESP إذا لزم الأمر، ووحدة جذر واحدة، وخيارياً Swap وRE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "يجب أن تكون RE بحجم 256 ميغابايت على الأقل"
-
 msgid "Recovery environment (RE)"
 msgstr "بيئة الاسترداد (RE)"
-
-msgid "Review optional partitions"
-msgstr "راجع الوحدات الاختيارية"
-
-msgid "Force continue"
-msgstr "المتابعة القسرية"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "يتطلب RE مساحة لا تقل عن 256 ميغابايت. يمكنه عرض معلومات النظام حتى عندما لا يعمل النظام المثبت. التعافي عبر اللقطات متاح فقط مع Btrfs. RE اختياري؛ استخدم وحدة USB حية للإنقاذ إذا لم يتم تكوينه."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "التبديل إلى مصادر البرامج في بر الصين ا�
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "تعذر إعداد بعض مصادر البرامج الصينية. سيستمر التثبيت باستخدام المصادر المتاحة."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "تشفير القرص ميزة Pro. تفضل بزيارة https://www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "تحضير وضع توافق العرض"
 
@@ -2172,3 +2140,18 @@ msgstr "يمكنك اختيار التخطيط المحدد أو تخطيط ال
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "يستخدم فتح القفل أثناء الإقلاع تخطيط لوحة مفاتيح البرنامج الثابت، وهو عادةً التخطيط الأمريكي."
+
+msgid "Emergency recovery environment"
+msgstr "بيئة الاسترداد الطارئة"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "إنشاء بيئة الاسترداد الطارئة (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "يحتجز 256 ميبيبايت لفحص النظام وإصلاحه حتى عندما يتعذر تشغيله."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "يتضمن AnduinOS Pro تشفير القرص وبيئة الاسترداد الطارئة. تفضّل بزيارة https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "لا توجد أقسام جديدة بعد. أضف قسم ESP عند الحاجة وقسم جذر واحد."

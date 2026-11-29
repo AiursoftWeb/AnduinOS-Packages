@@ -13,6 +13,7 @@ from .storage_inventory import DiskInventory, PartitionInventory
 MIB = 1024 * 1024
 MINIMUM_NEW_ESP_MIB = 512
 HARD_MINIMUM_ROOT_MIB = 6 * 1024
+LUKS2_OVERHEAD_MIB = 16
 MINIMUM_SHRINK_MIB = 4 * 1024
 MICROSOFT_LDM_METADATA_GUID = "5808c8aa-7e8f-42e0-85d2-e1e90434cfb3"
 MICROSOFT_LDM_DATA_GUID = "af9b60a0-1431-4f62-bc68-3311714a69ad"
@@ -81,6 +82,92 @@ class ManualFreeExtent:
 
 class ManualLayoutError(ValueError):
     pass
+
+
+def apply_manual_storage_options(
+    selection: ManualStorageSelection,
+    *,
+    swap_size_mib: int = 0,
+    include_recovery: bool = False,
+    encrypted: bool = False,
+) -> ManualStorageSelection:
+    """Carve optional Swap and RE partitions from the planned Root range."""
+
+    if type(swap_size_mib) is not int or swap_size_mib < 0:
+        raise ManualLayoutError("Manual Swap size must be a non-negative integer")
+    if not isinstance(include_recovery, bool):
+        raise ManualLayoutError("Manual recovery choice must be boolean")
+    if not isinstance(encrypted, bool):
+        raise ManualLayoutError("Manual encryption choice must be boolean")
+
+    roots = [
+        item
+        for item in selection.new_partitions
+        if item.role is ManualPartitionRole.ROOT
+    ]
+    if len(roots) != 1:
+        raise ManualLayoutError("Manual layout requires exactly one Root partition")
+    if any(
+        item.role in {ManualPartitionRole.SWAP, ManualPartitionRole.RECOVERY}
+        for item in selection.new_partitions
+    ):
+        raise ManualLayoutError(
+            "Manual layout already declares Swap or RE partitions"
+        )
+    root = roots[0]
+    cursor = root.start_mib
+    carved: list[ManualPartitionRequest] = [
+        item
+        for item in selection.new_partitions
+        if item.role is not ManualPartitionRole.ROOT
+    ]
+    if swap_size_mib > 0:
+        carved.append(
+            ManualPartitionRequest(
+                role=ManualPartitionRole.SWAP,
+                start_mib=cursor,
+                end_mib=cursor + swap_size_mib,
+            )
+        )
+        cursor += swap_size_mib
+    if include_recovery:
+        carved.append(
+            ManualPartitionRequest(
+                role=ManualPartitionRole.RECOVERY,
+                start_mib=cursor,
+                end_mib=cursor + RECOVERY_SIZE_MIB,
+            )
+        )
+        cursor += RECOVERY_SIZE_MIB
+    remaining_root_mib = root.end_mib - cursor
+    minimum_root_mib = HARD_MINIMUM_ROOT_MIB + (
+        LUKS2_OVERHEAD_MIB if encrypted else 0
+    )
+    if remaining_root_mib < minimum_root_mib:
+        raise ManualLayoutError(
+            "Selected Swap and recovery options leave less than 6 GiB for Root"
+        )
+    carved.append(
+        ManualPartitionRequest(
+            role=ManualPartitionRole.ROOT,
+            start_mib=cursor,
+            end_mib=root.end_mib,
+        )
+    )
+    ordered = tuple(
+        sorted(carved, key=lambda item: (item.start_mib, item.end_mib))
+    )
+    return ManualStorageSelection(
+        disk_stable_id=selection.disk_stable_id,
+        disk_size_bytes=selection.disk_size_bytes,
+        disk_topology_digest=selection.disk_topology_digest,
+        reinitialize_gpt=selection.reinitialize_gpt,
+        deleted_partuuids=selection.deleted_partuuids,
+        reused_esp_partuuid=selection.reused_esp_partuuid,
+        filesystem=selection.filesystem,
+        new_partitions=ordered,
+        resized_partitions=selection.resized_partitions,
+    )
 
 
 def validate_manual_selection(

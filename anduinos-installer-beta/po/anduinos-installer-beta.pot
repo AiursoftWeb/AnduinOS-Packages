@@ -1922,14 +1922,6 @@ msgstr ""
 msgid "Btrfs shrinking is not supported."
 msgstr ""
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr ""
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr ""
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr ""
@@ -2225,28 +2217,7 @@ msgstr ""
 msgid "Emergency recovery key saved"
 msgstr ""
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr ""
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr ""
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr ""
-
-msgid "RE must be at least 256 MiB"
-msgstr ""
-
 msgid "Recovery environment (RE)"
-msgstr ""
-
-msgid "Review optional partitions"
-msgstr ""
-
-msgid "Force continue"
-msgstr ""
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
 msgstr ""
 
 #: src/pages.py
@@ -2289,9 +2260,6 @@ msgstr ""
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr ""
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr ""
-
 msgid "Prepare display compatibility mode"
 msgstr ""
 
@@ -2312,4 +2280,19 @@ msgid "Boot unlock will offer the selected keyboard layout and the firmware keyb
 msgstr ""
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr ""
+
+msgid "Emergency recovery environment"
+msgstr ""
+
+msgid "Create emergency recovery environment (RE)"
+msgstr ""
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr ""
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr ""
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr ""

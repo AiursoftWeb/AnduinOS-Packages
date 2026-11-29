@@ -77,10 +77,9 @@ class ConfigureStorageStep:
             )
         else:
             filesystem = context.plan.storage.filesystem
-            pass_number = 0 if filesystem is Filesystem.XFS else 1
             root_lines = (
                 f"UUID={uuids['root']} / {filesystem.value} "
-                f"defaults,noatime 0 {pass_number}\n"
+                f"defaults,noatime 0 1\n"
             )
 
         swap_line = (

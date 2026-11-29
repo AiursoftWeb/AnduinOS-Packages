@@ -1775,14 +1775,6 @@ msgstr "データをバックアップしました。"
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs の縮小には対応していません。"
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS（クラシック、スケーラブル）"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS（フラッシュ向け最適化）"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · ZRAM のみ"
@@ -2090,29 +2082,8 @@ msgstr "緊急復旧キーを保存しました"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "このコンピューターに物理的にアクセスできる人は誰でもデータにアクセスできます。データを保護するためにディスクのパスワードを設定してください。"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "REパーティションがありません。システムが起動できない場合、レスキューにはLive USBが必要です。"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "ディスクスワップがありません。ZRAMは引き続き利用可能ですが、ディスクスワップスペースはありません。"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "まだ新しいパーティションがありません。必要に応じてESPを追加し、1つのRootパーティションと、任意でSwapとREを追加してください。"
-
-msgid "RE must be at least 256 MiB"
-msgstr "REは少なくとも256 MiB必要です"
-
 msgid "Recovery environment (RE)"
 msgstr "リカバリエンvironment (RE)"
-
-msgid "Review optional partitions"
-msgstr "任意のパーティションを確認"
-
-msgid "Force continue"
-msgstr "強制して続行する"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "REには少なくとも256 MiBが必要です。インストールされたシステムが起動できない場合でも、システム情報を表示できます。スナップショットからの復元はBtrfsでのみ利用可能です。REは任意です。設定していない場合は、レスキュー用にLive USBを使用してください。"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2154,9 +2125,6 @@ msgstr "中国本土のソフトウェアソースに切り替える"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "一部の中国のソフトウェアソースを設定できませんでした。利用可能なソースでインストールを続行します。"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "ディスク暗号化はPro版の機能です。https://www.anduinos.com/pro をご覧ください"
-
 msgid "Prepare display compatibility mode"
 msgstr "ディスプレイ互換モードを準備"
 
@@ -2172,3 +2140,18 @@ msgstr "起動時のロック解除には、選択したキーボード配列と
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "起動時のロック解除には、ファームウェアのキーボード配列（通常は US 配列）が使われます。"
+
+msgid "Emergency recovery environment"
+msgstr "緊急回復環境"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "緊急回復環境 (RE) を作成する"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "システムを起動できない場合でも診断と修復を行えるよう 256 MiB を確保します。"
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro にはディスクの暗号化と緊急回復環境が含まれます。https://www.anduinos.com/pro をご覧ください"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "新しいパーティションはまだありません。必要に応じて ESP と、1 つの Root パーティションを追加してください。"

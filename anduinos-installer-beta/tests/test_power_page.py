@@ -257,7 +257,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "storage_strategy": "advanced-manual",
         }
         route = _planned_page_route(shared)
-        self.assertEqual(len(route), 14)
+        self.assertEqual(len(route), 15)
         self.assertEqual(route[:5], (
             "welcome",
             "low-battery",
@@ -265,7 +265,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "keyboard",
             "network",
         ))
-        self.assertEqual(route[8], "advanced-storage")
+        self.assertEqual(route[8:10], ("advanced-storage", "disk-layout"))
 
     def test_every_registered_footer_has_a_progress_route_entry(self):
         shared = {
@@ -282,7 +282,7 @@ class PowerPageRoutingTests(unittest.TestCase):
         manual_route = set(_planned_page_route(shared))
 
         self.assertEqual(
-            registered_tags - {"guided-storage", "disk-layout", "firmware-check"},
+            registered_tags - {"guided-storage", "firmware-check"},
             # Installation retains its route position but has a task progress
             # bar instead of the configuration pages' navigation footer.
             manual_route - {"progress"},

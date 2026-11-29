@@ -2110,14 +2110,6 @@ msgstr "Izradio sam sigurnosnu kopiju podataka."
 msgid "Btrfs shrinking is not supported."
 msgstr "Smanjivanje Btrfs-a nije podržano."
 
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klasičan, skalabilan)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (prilagođen flash memoriji)"
-
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · Samo ZRAM"
@@ -2510,47 +2502,8 @@ msgstr "Spremio sam ključ za hitni oporavak izvan ovog računala."
 msgid "Emergency recovery key saved"
 msgstr "Ključ za hitni oporavak je spremljen"
 
-msgid ""
-"No RE partition. If the system cannot start, you will need a Live USB for "
-"rescue."
-msgstr ""
-"Nema particije RE. Ako se sustav ne može pokrenuti, za oporavak će vam "
-"trebati pokretni USB medij."
-
-msgid ""
-"No disk swap. ZRAM will still be available, but there will be no disk swap "
-"space."
-msgstr "Nema zamjenskog prostora na disku. ZRAM će i dalje biti dostupan."
-
-msgid ""
-"No new partitions yet. Add an ESP if needed, one Root partition, and "
-"optionally Swap and RE."
-msgstr ""
-"Još nema novih particija. Po potrebi dodajte sistemsku particiju EFI te "
-"dodajte jednu korijensku particiju. Zamjenski prostor i particija RE nisu "
-"obavezni."
-
-msgid "RE must be at least 256 MiB"
-msgstr "Particija RE mora imati najmanje 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Okruženje za oporavak (RE)"
-
-msgid "Review optional partitions"
-msgstr "Provjerite neobavezne particije"
-
-msgid "Force continue"
-msgstr "Prisilno nastavi"
-
-msgid ""
-"RE needs at least 256 MiB. It can show system information even when the "
-"installed system cannot start. Snapshot recovery is available only with "
-"Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr ""
-"Za RE treba najmanje 256 MiB. Može prikazati informacije o sustavu čak i kad "
-"se instalirani sustav ne može pokrenuti. Oporavak pomoću snimki stanja "
-"dostupan je samo s Btrfs-om. RE je neobavezan. Ako ga ne postavite, za "
-"oporavak upotrijebite pokretni USB medij."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2609,11 +2562,6 @@ msgstr ""
 "Neke izvore softvera za Kinu nije bilo moguće postaviti. Instalacija će se "
 "nastaviti s dostupnim izvorima."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr ""
-"Šifriranje diska dostupno je u izdanju Pro. Posjetite https://"
-"www.anduinos.com/pro"
-
 msgid "Prepare display compatibility mode"
 msgstr "Pripremi način rada kompatibilan sa zaslonom"
 
@@ -2635,3 +2583,18 @@ msgstr "Pri otključavanju tijekom pokretanja možete koristiti odabrani raspore
 
 msgid "Boot unlock uses the firmware keyboard layout, usually US."
 msgstr "Pri otključavanju tijekom pokretanja koristi se raspored firmvera, obično američki."
+
+msgid "Emergency recovery environment"
+msgstr "Okruženje za hitni oporavak"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Stvori okruženje za hitni oporavak (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Rezervira 256 MiB za provjeru i popravak sustava čak i kada se ne može pokrenuti."
+
+msgid "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS Pro uključuje šifriranje diska i okruženje za hitni oporavak. Posjetite https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Još nema novih particija. Po potrebi dodajte ESP i jednu Root particiju."
