@@ -848,6 +848,7 @@ anduinos-recovery-env:
     - lint-all
     - verify-ci-package-needs
     - test-all
+    - anduinos-grub
   variables:
     PACKAGE_DIR: anduinos-recovery-env
 
