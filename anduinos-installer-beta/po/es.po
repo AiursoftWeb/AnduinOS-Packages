@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Solo se eliminarán o formatearán las particiones listadas explícitamente. Las particiones no involucradas permanecen sin cambios; EFI/BOOT no se sobrescribe."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Editar un disco GPT. El inicio de las particiones nunca se desplaza; un NTFS/ext4 sin cifrar puede reducirse tras comprobaciones de seguridad."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Reducir ext4 puede causar una pérdida permanente de datos. Haga una copia de los archivos importantes. El tamaño mínimo es una estimación; el sistema de archivos se comprueba antes y después del cambio."
 

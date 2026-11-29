@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "سيتم حذف أو تنسيق التقسيمات المدرجة صراحةً فقط. تبقى التقسيمات غير المعنية دون تغيير؛ لن يتم تجاوز EFI/BOOT."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "تحرير قرص GPT واحد. لا تُنقل بدايات الأقسام مطلقًا؛ يمكن تقليص وحدة تخزين NTFS/ext4 غير مشفّرة بعد فحوصات الأمان."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "قد يؤدي تقليص ext4 إلى فقدان دائم للبيانات. انسخ الملفات المهمة احتياطياً. الحد الأدنى للحجم تقديري؛ يُفحص نظام الملفات قبل تغيير الحجم وبعده."
 
