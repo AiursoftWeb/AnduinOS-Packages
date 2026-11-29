@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 
 # Updating this trust anchor requires a reviewed source change.
 readonly key_sha256=a9722cf829803652c923a2fc5ecabc9212bab40b397d4698a31411ee9ce82ba6
-readonly key_url=https://offline-update-packages.anduinos.com/sign-cert.gpg
+readonly key_url=https://esrp-sign.aiursoft.com/SigningKeys/PublicKey/fbf98d09-7062-486d-bbb0-19f4aae2c20e
 mkdir -p deploy
 temporary=$(mktemp deploy/.signing-key.XXXXXX)
 trap 'rm -f "$temporary"' EXIT
