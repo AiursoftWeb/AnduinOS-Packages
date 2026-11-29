@@ -1763,10 +1763,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "僅會刪除或格式化明確列出的分割區。未涉及的分割區將保持不變；EFI/BOOT 不會被覆寫。"
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "編輯單一 GPT 磁碟。分割區的起始位置絕不移動；未加密的 NTFS/ext4 分割區可在通過安全性檢查後縮小。"
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "縮小 ext4 可能導致永久資料遺失。請備份重要檔案。最小容量為估算值；縮容前後都會檢查檔案系統。"
 

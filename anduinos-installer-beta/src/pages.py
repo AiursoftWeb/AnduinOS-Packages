@@ -493,6 +493,27 @@ def _page_header(title, subtitle, icon, lang):
     return page_hero(_(title, lang), _(subtitle, lang), icon)
 
 
+def _compact_page_header(title, subtitle=None):
+    """Create a text-only page header without the tall gradient hero banner."""
+
+    box = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=4,
+        margin_top=12,
+        margin_start=24,
+        margin_end=24,
+    )
+    box.add_css_class("installer-compact-header")
+    title_label = Gtk.Label(label=title, wrap=True)
+    title_label.add_css_class("title-3")
+    box.append(title_label)
+    if subtitle:
+        subtitle_label = Gtk.Label(label=subtitle, wrap=True)
+        subtitle_label.add_css_class("dim-label")
+        box.append(subtitle_label)
+    return box
+
+
 def _set_page_content(page, content, *, scroll_body=False):
     """Keep the page title and navigation reachable on short displays."""
 
@@ -4003,11 +4024,9 @@ def build_disk_layout_page(shared, nav_view):
         if value
     )
     content.append(
-        _page_header(
-            "Configure storage and swap",
+        _compact_page_header(
+            _("Configure storage and swap", lang),
             layout_subtitle,
-            "disk",
-            lang,
         )
     )
 
@@ -4878,18 +4897,11 @@ def build_advanced_storage_page(shared, nav_view):
     page.set_tag("advanced-storage")
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     content.append(
-        _page_header(
-            "Advanced: Manual Partitioning",
-            "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 "
-            "may be shrunk after safety checks.",
-            "advanced",
-            lang,
+        _compact_page_header(
+            _("Advanced: Manual Partitioning", lang),
+            _("Btrfs shrinking is not supported.", lang),
         )
     )
-
-    shrink_hint = Gtk.Label(label=_("Btrfs shrinking is not supported.", lang), wrap=True)
-    shrink_hint.add_css_class("dim-label")
-    content.append(shrink_hint)
 
     disk_notice = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,

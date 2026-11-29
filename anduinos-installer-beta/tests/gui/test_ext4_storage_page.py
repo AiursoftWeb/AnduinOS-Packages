@@ -36,6 +36,13 @@ class DiskEncryptionPageTests(unittest.TestCase):
                 with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
                     page = pages.build_disk_layout_page(shared, Mock())
                 widgets = list(descendants(page))
+                self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
+                self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+                self.assertTrue(any(
+                    isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                    and w.get_text() == "配置存储和交换空间"
+                    for w in widgets
+                ))
                 self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
                 self.assertFalse(any(isinstance(w, Gtk.CheckButton) for w in widgets))
                 self.assertFalse(shared["include_recovery"])
@@ -403,5 +410,13 @@ class Ext4StoragePageTests(unittest.TestCase):
             dispatch_refresh()
             self.assertFalse(any(isinstance(w, Gtk.Button) and w.get_label() == "Change Size"
                                  for w in descendants(page)))
+            widgets = list(descendants(page))
+            self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
+            self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+            self.assertTrue(any(
+                isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                and w.get_text() == "Advanced: Manual Partitioning"
+                for w in widgets
+            ))
             self.assertTrue(any(isinstance(w, Gtk.Label) and "Btrfs shrinking is not supported" in w.get_text()
-                                for w in descendants(page)))
+                                for w in widgets))
