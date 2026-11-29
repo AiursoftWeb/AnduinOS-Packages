@@ -38,18 +38,39 @@ individual actions still mount/unmount the filesystem themselves.
 
 New encrypted Btrfs installations also bind the recovery volume UUID in their
 EFI unlock stub. If the installed `grub.cfg` is missing, the native GRUB opens
-an independent menu on that volume, using Recovery's own kernel and initramfs.
-Deployment generates both menus from one boot recipe. Existing three-argument
+its MOK-signed fallback recovery menu from `(memdisk)`, verifying and booting
+Recovery's own kernel and initramfs on that volume rather than executing an
+unsigned configfile from the public recovery partition. Existing three-argument
 unlock stubs and plain installations keep their previous behavior; ext4 does
 not gain snapshot recovery. The encrypted root must still be readable enough
 to open its LUKS container. Missing machine credentials use the manual Recovery
-prompt described above. Secure Boot being enabled does not by itself
-authenticate this initramfs. This package does not add payload signing or claim
-that removing the RAM file erases every copy from physical memory.
+prompt described above. Removing the RAM file does not claim to erase every
+copy from physical memory.
+
+## GRUB → Recovery Environment trust chain
+
+At package build time, `build.py` generates `SHA256SUMS` covering `vmlinuz` and
+`initrd.img`, fetches the pinned `anduinos-re-env` OpenPGP public key from
+`https://esrp-sign.aiursoft.com`, signs `SHA256SUMS` into `SHA256SUMS.sig`
+(detached binary SHA-256 OpenPGP signature) through `lib/esrp-sign.py` using
+the CI runner's `ESRP_API_KEY`, `ESRP_SIGNING_KEY_ID`, and
+`ESRP_SIGNING_KEY_PASSPHRASE` environment variables, and self-verifies the
+signature with `gpgv`.
+
+At deploy time, `deploy.py` verifies `SHA256SUMS.sig` against
+`/usr/share/keyrings/anduinos-re-env.gpg` with `gpgv` and validates both
+payload digests before staging and atomically switching `current`, leaving the
+previous bootable signed image intact on any failure. On UEFI systems, both the
+installed GRUB recovery entry and the MOK-signed fallback menu in
+`anduinos-grub` call `anduinos_verify_recovery` (which runs `verify_detached`
+against `(memdisk)/anduinos-recovery/re-signing-key.gpg` and `hashsum --hash
+sha256 --check`) before loading `vmlinuz` and `initrd.img`. Any tampered
+manifest, signature, kernel, or initramfs is rejected by GRUB before booting
+into the recovery interface.
 
 Build with `apkg build --all` (10.0.70 or newer), Cargo's two Linux GNU targets,
 the corresponding GCC/G++ toolchains, CMake, Git, `cpio`, `gzip`, `kmod`,
-`zstd` and `binutils`.
+`zstd`, `gpgv` and `binutils`.
 Verified Ubuntu inputs supply the generic kernel and runtime; no target programs
 or maintainer scripts execute during construction. The source-tree offline
 engine is compiled into the image. LVGL draws directly through DRM/framebuffer

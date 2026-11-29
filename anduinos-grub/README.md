@@ -18,21 +18,29 @@ release mismatch fails the build. Host runtime incompatibility also fails;
 there is no silent fallback to an arbitrary installed tool.
 
 `assemble-efi.py` reads the matching official unsigned EFI's module list,
-font and SBAT, adds Btrfs/LUKS2/Argon2 and assembles our unsigned EFI.
+font and SBAT, adds Btrfs/LUKS2/Argon2 plus OpenPGP/hashsum verification
+modules (`pgp`, `hashsum`, `sleep`), embeds the pinned `anduinos-re-env`
+ESRP Sign public key into `(memdisk)/anduinos-recovery/re-signing-key.gpg`,
+and assembles our unsigned EFI.
 All upstream SBAT revocation identities are preserved, with `grub.anduinos`
 added. Shim verification is not disabled. Missing modules, unexpected binary
 layouts or lost output metadata fail the build instead of reducing features.
 
-## Disk unlock page
+## Disk unlock page and Recovery Environment verification
 
 New encrypted installations can call the embedded `anduinos_unlock` function
 with the outer LUKS UUID, inner filesystem UUID and GRUB directory. The installer
 and Secure Boot toolkit verify these same identities. New encrypted Btrfs
 installations may additionally supply their bound recovery volume UUID. If the
-installed menu is missing, GRUB opens the independent menu on that volume; it
-uses Recovery's own boot files and embedded graphical resources. This adds no
-firmware boot entry. Existing three-argument and Ubuntu stubs
-remain supported; plain installations retain their original startup path.
+installed menu is missing, GRUB opens its MOK-signed fallback recovery menu
+from `(memdisk)/anduinos-unlock/recovery-menu.cfg` rather than executing an
+unsigned configfile from the public recovery partition. Both the installed
+recovery entry and the fallback menu call `anduinos_verify_recovery`, which
+verifies `SHA256SUMS.sig` against `(memdisk)/anduinos-recovery/re-signing-key.gpg`
+via `verify_detached` and verifies `vmlinuz` and `initrd.img` via `hashsum --hash sha256 --check`
+before loading them. This adds no firmware boot entry. Existing three-argument
+and Ubuntu stubs remain supported; plain installations retain their original
+startup path.
 
 The page uses GRUB's existing graphical theme and native password reader. It
 accepts a disk password or emergency recovery key, keeps input hidden, supports Backspace
@@ -44,10 +52,11 @@ retains a text prompt; configured serial output is preserved. The native prompt 
 
 Artwork and small ASCII fonts ship inside the EFI, available before decrypting
 `/boot`. The native `grub-fstest` from the existing tools input extracts Ubuntu's
-Unicode font unchanged. The build puts it and the UI resources in a tar memdisk;
-the tar filesystem module is embedded too. `unlock/render.py` regenerates artwork
-only when changing the design, using existing `ffmpeg` and `grub-mkfont` tools;
-it is not run when building a package. DejaVu's license ships in the package.
+Unicode font unchanged. The build puts it, the pinned RE signing public key,
+and the UI resources in a tar memdisk; the tar filesystem module is embedded too.
+`unlock/render.py` regenerates artwork only when changing the design, using
+existing `ffmpeg` and `grub-mkfont` tools; it is not run when building a package.
+DejaVu's license ships in the package.
 
 On amd64 the EFI additionally embeds the default German, French, British
 English, and Italian keymaps built from Ubuntu's verified `console-setup` and
