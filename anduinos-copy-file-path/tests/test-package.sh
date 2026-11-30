@@ -24,13 +24,19 @@ bash "$PKG_DIR/compile-locales.sh"
 python3 - "$PKG_DIR/locale" <<'PY'
 import gettext, sys
 localedir = sys.argv[1]
+import os, re
 zh = gettext.translation("anduinos-copy-file-path", localedir=localedir, languages=["zh_CN"])
-assert zh.gettext("Copy Path") == "复制路径", zh.gettext("Copy Path")
-assert zh.gettext("Copy Paths") == "复制路径", zh.gettext("Copy Paths")
+assert zh.gettext("Copy _Path") == "复制路径(_P)", zh.gettext("Copy _Path")
+assert zh.gettext("Copy _Paths") == "复制路径(_P)", zh.gettext("Copy _Paths")
 fr = gettext.translation("anduinos-copy-file-path", localedir=localedir, languages=["fr"])
-assert fr.gettext("Copy Path") != "Copy Path"
-assert fr.gettext("Copy Paths") != "Copy Paths"
-print("Locale smoke assertions passed (zh_CN, fr).")
+assert fr.gettext("Copy _Path") != "Copy _Path"
+assert fr.gettext("Copy _Paths") != "Copy _Paths"
+for loc in sorted(os.listdir(localedir)):
+    tr = gettext.translation("anduinos-copy-file-path", localedir=localedir, languages=[loc])
+    for msgid in ("Copy _Path", "Copy _Paths"):
+        val = tr.gettext(msgid)
+        assert re.search(r"_[Pp]", val), f"{loc} {msgid!r} missing _P/_p mnemonic: {val!r}"
+print(f"Locale smoke and mnemonic assertions passed ({len(os.listdir(localedir))} locales).")
 PY
 
 echo "4. Building native Nautilus extension (amd64) and checking exported symbols..."

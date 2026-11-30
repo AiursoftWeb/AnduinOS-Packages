@@ -78,7 +78,7 @@ anduinos_copy_file_path_join_paths (const char *const *paths,
 const char *
 anduinos_copy_file_path_label_msgid (gsize count)
 {
-    return (count <= 1) ? "Copy Path" : "Copy Paths";
+    return (count <= 1) ? "Copy _Path" : "Copy _Paths";
 }
 
 const char *
