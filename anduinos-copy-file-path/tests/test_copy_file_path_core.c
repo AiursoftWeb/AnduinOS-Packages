@@ -93,8 +93,8 @@ test_join_single_and_multiple_paths (void)
 static void
 test_label_and_tip_msgids (void)
 {
-    g_assert_cmpstr (anduinos_copy_file_path_label_msgid (1), ==, "Copy Path");
-    g_assert_cmpstr (anduinos_copy_file_path_label_msgid (2), ==, "Copy Paths");
+    g_assert_cmpstr (anduinos_copy_file_path_label_msgid (1), ==, "Copy _Path");
+    g_assert_cmpstr (anduinos_copy_file_path_label_msgid (2), ==, "Copy _Paths");
     g_assert_cmpstr (
         anduinos_copy_file_path_tip_msgid (1),
         ==,
