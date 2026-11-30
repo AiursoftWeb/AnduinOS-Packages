@@ -52,6 +52,7 @@
     <!-- These are the "core" brand packages that are essential to the AnduinOS experience. -->
     <Recommend Include="anduinos-deskmon" />
     <Recommend Include="anduinos-theme-sync" />
+    <Recommend Include="anduinos-theme-schedule" />
     <Recommend Include="anduinos-templates" />
     <Recommend Include="anduinos-copy-file-path" Condition="'$(Suite)' == 'resolute-addon' Or '$(Suite)' == 'stonking-addon'" />
     <!-- Brand packages the user may want to swap or remove -->
