@@ -192,7 +192,9 @@ def verify_guided_storage_result(
         filesystem = filesystem_by_block[declaration.partition_id]
         if actual.filesystem_type.casefold() not in accepted_types[filesystem]:
             raise PreservationError(
-                f"New partition filesystem changed: {declaration.name}"
+                f"New partition filesystem changed: {declaration.name} "
+                f"(expected {sorted(accepted_types[filesystem])}, "
+                f"got {actual.filesystem_type!r})"
             )
         if not actual.identity.partuuid or not actual.filesystem_uuid:
             raise PreservationError(
@@ -418,7 +420,8 @@ def _verify_new_partitions(graph, current_by_number) -> None:
             if encrypted.volume_type is EncryptedVolumeType.LUKS2:
                 if actual.filesystem_type.casefold() != "crypto_luks":
                     raise PreservationError(
-                        f"New partition filesystem changed: {declaration.name}"
+                        f"New partition filesystem changed: {declaration.name} "
+                        f"(expected 'crypto_luks', got {actual.filesystem_type!r})"
                     )
                 if not actual.filesystem_uuid:
                     raise PreservationError(
@@ -427,7 +430,8 @@ def _verify_new_partitions(graph, current_by_number) -> None:
             elif encrypted.volume_type is EncryptedVolumeType.RANDOM_SWAP:
                 if actual.filesystem_type:
                     raise PreservationError(
-                        f"New partition filesystem changed: {declaration.name}"
+                        f"New partition filesystem changed: {declaration.name} "
+                        f"(expected empty filesystem type, got {actual.filesystem_type!r})"
                     )
             else:
                 raise PreservationError(
@@ -437,7 +441,9 @@ def _verify_new_partitions(graph, current_by_number) -> None:
         filesystem = filesystem_by_block[declaration.partition_id]
         if actual.filesystem_type.casefold() not in accepted_types[filesystem]:
             raise PreservationError(
-                f"New partition filesystem changed: {declaration.name}"
+                f"New partition filesystem changed: {declaration.name} "
+                f"(expected {sorted(accepted_types[filesystem])}, "
+                f"got {actual.filesystem_type!r})"
             )
         if not actual.filesystem_uuid:
             raise PreservationError(

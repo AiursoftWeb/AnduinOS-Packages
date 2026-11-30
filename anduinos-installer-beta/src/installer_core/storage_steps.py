@@ -300,6 +300,30 @@ class PrepareStorageStep:
             self.runner.run(command, timeout=300)
             if guided or manual:
                 emit_boundary(context, boundary, "after")
+        formatted_partitions = tuple(
+            dict.fromkeys(
+                encrypted[command[-1]].source
+                if command[-1] in encrypted
+                else command[-1]
+                for command in commands.format
+            )
+        )
+        if formatted_partitions:
+            # Force udev to re-probe every newly formatted partition after the
+            # wipefs + formatter pair finishes. Fast formatters such as mkswap
+            # can open, write, and close a partition while systemd-udevd is
+            # still handling the inotify watch event from wipefs, leaving a
+            # stale empty ID_FS_TYPE in udev's database even after settle.
+            self.runner.run(
+                (
+                    "udevadm",
+                    "trigger",
+                    "--action=change",
+                    "--settle",
+                    *formatted_partitions,
+                ),
+                timeout=35,
+            )
         self.runner.run(("udevadm", "settle", "--timeout=30"), timeout=35)
 
     def _execute_partition_resizes(

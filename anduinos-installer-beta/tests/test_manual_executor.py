@@ -323,6 +323,19 @@ class ManualExecutorTests(unittest.TestCase):
         self.assertEqual([cmd for cmd in commands if cmd[0] == "wipefs"], expected)
         for wipe, formatter in zip(expected, execution.commands.format):
             self.assertEqual(commands[commands.index(formatter) - 1], wipe)
+        expected_trigger = (
+            "udevadm",
+            "trigger",
+            "--action=change",
+            "--settle",
+            *(cmd[-1] for cmd in execution.commands.format),
+        )
+        self.assertIn(expected_trigger, commands)
+        last_format_idx = max(commands.index(cmd) for cmd in execution.commands.format)
+        trigger_idx = commands.index(expected_trigger)
+        self.assertGreater(trigger_idx, last_format_idx)
+        self.assertEqual(commands[trigger_idx + 1], ("udevadm", "settle", "--timeout=30"))
+        self.assertNotIn(execution.commands.devices["efi-system"], expected_trigger)
         flattened = {
             argument
             for command, _kwargs in runner.commands
