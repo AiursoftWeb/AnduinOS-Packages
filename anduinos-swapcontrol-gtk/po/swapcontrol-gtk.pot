@@ -14,12 +14,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: src/views/swap_view.rs:201
+msgid "0 GiB means no supplementary swap file"
+msgstr ""
+
+#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
+msgid "<i>Recommended swappiness: {0} ({1})</i>"
+msgstr ""
+
+#: src/views/zram_view.rs:90
+msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
+msgstr ""
+
 #: src/window.rs:76
 msgid "About"
 msgstr ""
 
 #: src/views/swap_view.rs:305
 msgid "Accept threshold percent"
+msgstr ""
+
+#: src/views/swap_view.rs:777
+msgid "Active — {0} GiB used / {1} GiB total"
+msgstr ""
+
+#: src/views/swap_view.rs:174
+msgid "Additional swap file"
+msgstr ""
+
+#: src/views/swap_view.rs:200
+msgid "Additional swap file size"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:243
+msgid "Advanced Output"
 msgstr ""
 
 #: src/views/zram_view.rs:252
@@ -34,6 +62,10 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
+#: src/views/memory_protection_view.rs:130
+msgid "Applies to all graphical users on this computer."
+msgstr ""
+
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
 msgstr ""
@@ -42,8 +74,21 @@ msgstr ""
 msgid "Applying settings…"
 msgstr ""
 
+#: src/views/memory_protection_view.rs:675
+#: src/views/memory_protection_view.rs:683
+msgid "Applying…"
+msgstr ""
+
 #: src/views/dashboard_view.rs:392
 msgid "Auth needed"
+msgstr ""
+
+#: src/swap/exec.rs:26 src/swap/exec.rs:68
+msgid "Authentication cancelled"
+msgstr ""
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
+msgid "Authentication is required to modify swap, zswap, and zram settings"
 msgstr ""
 
 #: src/views/dashboard_view.rs:435
@@ -72,465 +117,6 @@ msgstr ""
 
 #: src/views/stress_test_view.rs:606
 msgid "Cancelled by user."
-msgstr ""
-
-#: src/views/dashboard_view.rs:209
-msgid "Channels"
-msgstr ""
-
-#: src/views/stress_test_view.rs:618
-msgid "Completed successfully — memory pressure test passed."
-msgstr ""
-
-#: src/views/swap_view.rs:188
-msgid ""
-"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
-"Zswap, not both."
-msgstr ""
-
-#: src/views/zram_view.rs:73
-msgid "Compressed RAM block device — fast in-memory swap"
-msgstr ""
-
-#: src/views/swap_view.rs:271
-msgid "Compression algorithm"
-msgstr ""
-
-#: src/views/zram_view.rs:384
-msgid "Create"
-msgstr ""
-
-#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
-msgid "Create Zram Device"
-msgstr ""
-
-#: src/window.rs:110
-msgid "Dashboard"
-msgstr ""
-
-#: src/views/zram_view.rs:576
-msgid "Destroy Zram Device"
-msgstr ""
-
-#: src/views/zram_view.rs:444
-msgid "Device Created"
-msgstr ""
-
-#: src/views/dashboard_view.rs:525
-msgid "Disabled"
-msgstr ""
-
-#: src/views/swap_view.rs:526
-msgid "Disabling Zswap..."
-msgstr ""
-
-#: src/views/swap_view.rs:582
-msgid "Disabling swap…"
-msgstr ""
-
-#: src/views/swap_view.rs:102
-msgid "Disk Swap Configuration"
-msgstr ""
-
-#: src/views/dashboard_view.rs:636
-msgid ""
-"Disk swap is active with memory compression — your system is well-protected "
-"against memory pressure."
-msgstr ""
-
-#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
-msgid "Duration:"
-msgstr ""
-
-#: src/views/dashboard_view.rs:631
-msgid ""
-"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
-"swap and dramatically reduces I/O under memory pressure."
-msgstr ""
-
-#: src/views/swap_view.rs:524
-msgid "Enabling Zswap..."
-msgstr ""
-
-#: src/views/swap_view.rs:584
-msgid "Enabling swap…"
-msgstr ""
-
-#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
-#: src/views/zram_view.rs:187
-msgid "Error"
-msgstr ""
-
-#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
-msgid "Free"
-msgstr ""
-
-#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
-#: src/views/stress_test_view.rs:406
-msgid "Growth speed"
-msgstr ""
-
-#: src/views/dashboard_view.rs:291
-msgid "Hibernation"
-msgstr ""
-
-#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
-msgid "Hibernation Warning"
-msgstr ""
-
-#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
-msgid "Inactive"
-msgstr ""
-
-#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
-msgid "Loading..."
-msgstr ""
-
-#: src/views/stress_test_view.rs:237
-msgid "Maximum hold time"
-msgstr ""
-
-#: src/views/swap_view.rs:287
-msgid "Maximum pool percent"
-msgstr ""
-
-#: src/views/dashboard_view.rs:147
-msgid "Memory Overview"
-msgstr ""
-
-#: src/views/zram_view.rs:119
-msgid "No Zram Devices"
-msgstr ""
-
-#: src/views/dashboard_view.rs:478
-msgid "No device"
-msgstr ""
-
-#: src/views/dashboard_view.rs:614
-msgid "No disk swap detected"
-msgstr ""
-
-#: src/views/dashboard_view.rs:630
-msgid "No memory acceleration enabled"
-msgstr ""
-
-#: src/views/dashboard_view.rs:568
-msgid "None"
-msgstr ""
-
-#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
-msgid "Off"
-msgstr ""
-
-#: src/views/dashboard_view.rs:559
-msgid "On"
-msgstr ""
-
-#: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-
-#: src/views/dashboard_view.rs:635
-msgid "Optimal memory configuration"
-msgstr ""
-
-#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
-msgid "Peak allocated:"
-msgstr ""
-
-#: src/views/zram_view.rs:372
-msgid "Priority"
-msgstr ""
-
-#: src/views/stress_test_view.rs:214
-msgid "RAM"
-msgstr ""
-
-#: src/views/zram_view.rs:559
-msgid "Remove"
-msgstr ""
-
-#: src/views/stress_test_view.rs:365
-msgid "Run Again"
-msgstr ""
-
-#: src/views/stress_test_view.rs:284
-msgid "Run Stress Test"
-msgstr ""
-
-#: src/views/swap_view.rs:312
-msgid "Shrinker"
-msgstr ""
-
-#: src/views/zram_view.rs:274
-msgid "Size (MiB)"
-msgstr ""
-
-#: src/views/dashboard_view.rs:208
-msgid "Speed"
-msgstr ""
-
-#: src/views/stress_test_view.rs:105 src/window.rs:114
-msgid "Stress Test"
-msgstr ""
-
-#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
-#: src/window.rs:112
-msgid "Swap"
-msgstr ""
-
-#: src/progress_dialog.rs:24 src/window.rs:59
-#: data/com.anduinos.swapcontrol.desktop:24
-msgid "Swap Control"
-msgstr ""
-
-#: src/views/swap_view.rs:152
-msgid "Swap usage"
-msgstr ""
-
-#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
-#: src/views/swap_view.rs:682
-msgid "Swappiness"
-msgstr ""
-
-#: src/views/dashboard_view.rs:625
-msgid "Swappiness not optimized for Zram"
-msgstr ""
-
-#: src/views/stress_test_view.rs:211
-msgid "Target Pressure"
-msgstr ""
-
-#: src/views/stress_test_view.rs:350
-msgid "Test Complete"
-msgstr ""
-
-#: src/views/dashboard_view.rs:206
-msgid "Total RAM"
-msgstr ""
-
-#: src/views/dashboard_view.rs:207
-msgid "Type"
-msgstr ""
-
-#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
-msgid "Used"
-msgstr ""
-
-#: src/views/dashboard_view.rs:615
-msgid ""
-"When RAM is full the kernel may kill applications. Enable disk swap for a "
-"reliable safety net."
-msgstr ""
-
-#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
-#: src/window.rs:111
-msgid "Zram"
-msgstr ""
-
-#: src/views/zram_view.rs:66
-msgid "Zram Devices"
-msgstr ""
-
-#: src/views/dashboard_view.rs:619
-msgid "Zram and Zswap are both active"
-msgstr ""
-
-#: src/views/dashboard_view.rs:620
-msgid ""
-"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
-"pool. Running both wastes CPU and can cause severe memory thrashing. Disable"
-" one of them."
-msgstr ""
-
-#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
-#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
-msgid "Zswap"
-msgstr ""
-
-#: src/views/stress_test_view.rs:217
-msgid "default"
-msgstr ""
-
-#: src/views/swap_view.rs:272
-msgid ""
-"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires"
-" zswap restart."
-msgstr ""
-
-#: src/views/stress_test_view.rs:216
-msgid "range"
-msgstr ""
-
-#: src/views/stress_test_view.rs:238
-msgid "seconds"
-msgstr ""
-
-#: src/views/swap_view.rs:123
-msgid "with Zram"
-msgstr ""
-
-#: src/views/dashboard_view.rs:167
-msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr ""
-
-#: src/views/dashboard_view.rs:574
-msgid "Ready"
-msgstr ""
-
-#: src/views/dashboard_view.rs:576
-msgid "Unsupported"
-msgstr ""
-
-#: src/views/dashboard_view.rs:578
-msgid "Not configured"
-msgstr ""
-
-#: src/views/dashboard_view.rs:580
-msgid "Resume target missing"
-msgstr ""
-
-#: src/views/dashboard_view.rs:582
-msgid "Resume target inactive"
-msgstr ""
-
-#: src/views/dashboard_view.rs:584
-msgid "Swap too small"
-msgstr ""
-
-#: src/views/dashboard_view.rs:586
-msgid "Not ready"
-msgstr ""
-
-#: src/views/swap_view.rs:109
-msgid ""
-"Review installer-managed swap partitions and manage the legacy supplementary"
-" swap file"
-msgstr ""
-
-#: src/views/swap_view.rs:160
-msgid "Swap partition"
-msgstr ""
-
-#: src/views/swap_view.rs:174
-msgid "Additional swap file"
-msgstr ""
-
-#: src/views/swap_view.rs:200
-msgid "Additional swap file size"
-msgstr ""
-
-#: src/views/swap_view.rs:201
-msgid "0 GiB means no supplementary swap file"
-msgstr ""
-
-#: src/views/swap_view.rs:603
-msgid ""
-"This swap file is the configured resume target. Disabling it will break "
-"hibernation. Continue?"
-msgstr ""
-
-#: src/views/swap_view.rs:710
-msgid ""
-"This swap file is the configured resume target. Its physical offset would "
-"change, so resize is blocked until hibernation is disabled."
-msgstr ""
-
-#: src/views/swap_view.rs:727
-msgid "unknown"
-msgstr ""
-
-#: src/views/swap_view.rs:743
-msgid "No swap partition — a legacy swap file can be managed below"
-msgstr ""
-
-#: src/views/swap_view.rs:212
-msgid "Remove incompatible file"
-msgstr ""
-
-#: src/views/swap_view.rs:382
-msgid "Removing incompatible swap file…"
-msgstr ""
-
-#: src/views/swap_view.rs:795
-msgid "Present but inactive"
-msgstr ""
-
-#: src/views/swap_view.rs:797
-msgid "Not created — choose a size below to add one"
-msgstr ""
-
-#: src/views/swap_view.rs:799
-msgid "Not created — at least 20 GiB must remain free"
-msgstr ""
-
-#: src/views/swap_view.rs:835
-msgid ""
-"Resize is locked because this file is the configured hibernation resume "
-"target"
-msgstr ""
-
-#: src/views/swap_view.rs:837
-msgid ""
-"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
-"for the system"
-msgstr ""
-
-#: src/views/swap_view.rs:839
-msgid ""
-"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
-"Snapshots Manager recovery points"
-msgstr ""
-
-#: src/views/zram_view.rs:120
-msgid ""
-"Create a compressed RAM swap device for faster memory pressure handling."
-msgstr ""
-
-#: src/views/stress_test_view.rs:176
-msgid "Ensure important work is saved before running this test."
-msgstr ""
-
-#: src/views/swap_view.rs:288
-msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr ""
-
-#: src/views/dashboard_view.rs:154
-msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr ""
-
-#: src/views/swap_view.rs:313
-msgid "Reclaim pool pages under memory pressure. Recommended: ON"
-msgstr ""
-
-#: src/views/stress_test_view.rs:112
-msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr ""
-
-#: src/views/stress_test_view.rs:166
-msgid "Warning: This will consume system memory and may cause instability"
-msgstr ""
-
-#: src/views/zram_view.rs:445
-msgid "Zram configuration saved. The device will be created shortly."
-msgstr ""
-
-#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
-msgid "<i>Recommended swappiness: {0} ({1})</i>"
-msgstr ""
-
-#: src/views/zram_view.rs:90
-msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
-msgstr ""
-
-#: src/views/swap_view.rs:777
-msgid "Active — {0} GiB used / {1} GiB total"
-msgstr ""
-
-#: src/swap/exec.rs:26 src/swap/exec.rs:68
-msgid "Authentication cancelled"
 msgstr ""
 
 #: src/swap/swapfile.rs:113
@@ -565,6 +151,124 @@ msgstr ""
 msgid "Cannot read {0}: {1}"
 msgstr ""
 
+#: src/views/dashboard_view.rs:209
+msgid "Channels"
+msgstr ""
+
+#: src/views/stress_test_view.rs:618
+msgid "Completed successfully — memory pressure test passed."
+msgstr ""
+
+#: src/views/swap_view.rs:188
+msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
+msgstr ""
+
+#: src/views/zram_view.rs:73
+msgid "Compressed RAM block device — fast in-memory swap"
+msgstr ""
+
+#: src/views/swap_view.rs:271
+msgid "Compression algorithm"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:708
+msgid "Could not apply settings: {0}"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:557
+msgid "Could not read resource settings: {0}"
+msgstr ""
+
+#: src/views/zram_view.rs:384
+msgid "Create"
+msgstr ""
+
+#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
+msgid "Create Zram Device"
+msgstr ""
+
+#: src/views/zram_view.rs:120
+msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+
+#: src/views/memory_protection_view.rs:213
+#: src/views/memory_protection_view.rs:597
+msgid "Custom (unchanged)"
+msgstr ""
+
+#: src/window.rs:110
+msgid "Dashboard"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:191
+msgid "Desktop memory protection"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:640
+msgid "Desktop resource priority is disabled."
+msgstr ""
+
+#: src/views/memory_protection_view.rs:638
+msgid "Desktop resource priority is enabled."
+msgstr ""
+
+#: src/views/zram_view.rs:576
+msgid "Destroy Zram Device"
+msgstr ""
+
+#: src/views/zram_view.rs:444
+msgid "Device Created"
+msgstr ""
+
+#: src/views/dashboard_view.rs:525
+msgid "Disabled"
+msgstr ""
+
+#: src/views/swap_view.rs:839
+msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
+msgstr ""
+
+#: src/views/swap_view.rs:526
+msgid "Disabling Zswap..."
+msgstr ""
+
+#: src/views/swap_view.rs:582
+msgid "Disabling swap…"
+msgstr ""
+
+#: src/views/swap_view.rs:102
+msgid "Disk Swap Configuration"
+msgstr ""
+
+#: src/views/dashboard_view.rs:636
+msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
+msgstr ""
+
+#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
+msgid "Duration:"
+msgstr ""
+
+#: src/views/dashboard_view.rs:631
+msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+
+#: src/views/swap_view.rs:524
+msgid "Enabling Zswap..."
+msgstr ""
+
+#: src/views/swap_view.rs:584
+msgid "Enabling swap…"
+msgstr ""
+
+#: src/views/stress_test_view.rs:176
+msgid "Ensure important work is saved before running this test."
+msgstr ""
+
+#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
+#: src/views/zram_view.rs:187
+msgid "Error"
+msgstr ""
+
 #: src/swap/exec.rs:18 src/swap/exec.rs:52
 msgid "Failed to execute pkexec: {0}"
 msgstr ""
@@ -581,20 +285,41 @@ msgstr ""
 msgid "Failed to wait on pkexec: {0}"
 msgstr ""
 
+#: src/views/memory_protection_view.rs:216
+msgid "Foreground application priority"
+msgstr ""
+
+#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
+msgid "Free"
+msgstr ""
+
+#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
+#: src/views/stress_test_view.rs:406
+msgid "Growth speed"
+msgstr ""
+
 #: src/i18n.rs:24
 msgid "Hello {0}, you have {1} messages"
 msgstr ""
 
+#: src/views/dashboard_view.rs:291
+msgid "Hibernation"
+msgstr ""
+
+#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
+msgid "Hibernation Warning"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:212
+msgid "Higher"
+msgstr ""
+
 #: src/views/swap_view.rs:239
-msgid ""
-"How aggressively the kernel swaps — lower = stay in RAM longer (recommended:"
-" {0})"
+msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
 msgstr ""
 
 #: src/views/swap_view.rs:236
-msgid ""
-"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
-"fast compressed RAM over disk cache (recommended: {0})"
+msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
 msgstr ""
 
 #: src/views/dashboard_view.rs:505
@@ -605,12 +330,140 @@ msgstr ""
 msgid "Idle — {0} MiB available"
 msgstr ""
 
+#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
+msgid "Inactive"
+msgstr ""
+
+#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
+msgid "Loading..."
+msgstr ""
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
+msgid "Manage virtual memory settings"
+msgstr ""
+
+#: data/com.anduinos.swapcontrol.desktop:70
+msgid "Manage virtual memory, compression, and swap settings"
+msgstr ""
+
+#: src/views/swap_view.rs:288
+msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
+msgstr ""
+
+#: src/views/stress_test_view.rs:237
+msgid "Maximum hold time"
+msgstr ""
+
+#: src/views/swap_view.rs:287
+msgid "Maximum pool percent"
+msgstr ""
+
 #: src/swap/sysctl.rs:83
 msgid "MemTotal not found"
 msgstr ""
 
+#: src/views/dashboard_view.rs:147
+msgid "Memory Overview"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:102 src/window.rs:135
+msgid "Memory Protection"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:193
+msgid "MiB; protection is capped by the shared memory budget, not reserved."
+msgstr ""
+
+#: src/views/zram_view.rs:119
+msgid "No Zram Devices"
+msgstr ""
+
+#: src/views/dashboard_view.rs:478
+msgid "No device"
+msgstr ""
+
+#: src/views/dashboard_view.rs:614
+msgid "No disk swap detected"
+msgstr ""
+
+#: src/views/dashboard_view.rs:630
+msgid "No memory acceleration enabled"
+msgstr ""
+
+#: src/views/swap_view.rs:743
+msgid "No swap partition — a legacy swap file can be managed below"
+msgstr ""
+
+#: src/views/dashboard_view.rs:568
+msgid "None"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:210
+msgid "Normal"
+msgstr ""
+
+#: src/views/dashboard_view.rs:578
+msgid "Not configured"
+msgstr ""
+
+#: src/views/swap_view.rs:799
+msgid "Not created — at least 20 GiB must remain free"
+msgstr ""
+
+#: src/views/swap_view.rs:797
+msgid "Not created — choose a size below to add one"
+msgstr ""
+
+#: src/views/dashboard_view.rs:586
+msgid "Not ready"
+msgstr ""
+
+#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
+msgid "Off"
+msgstr ""
+
+#: src/views/dashboard_view.rs:559
+msgid "On"
+msgstr ""
+
+#: src/views/swap_view.rs:306
+msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
+msgstr ""
+
+#: src/views/dashboard_view.rs:635
+msgid "Optimal memory configuration"
+msgstr ""
+
+#: src/views/swap_view.rs:837
+msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgstr ""
+
+#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
+msgid "Peak allocated:"
+msgstr ""
+
+#: src/views/swap_view.rs:795
+msgid "Present but inactive"
+msgstr ""
+
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:134
+msgid "Prioritize resources needed by the desktop (recommended)"
+msgstr ""
+
+#: src/views/zram_view.rs:372
+msgid "Priority"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:110
+msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
+msgstr ""
+
+#: src/views/stress_test_view.rs:214
+msgid "RAM"
 msgstr ""
 
 #: src/views/stress_test_view.rs:681
@@ -619,16 +472,149 @@ msgid ""
 "Swap used: {3} GiB"
 msgstr ""
 
+#: src/views/dashboard_view.rs:574
+msgid "Ready"
+msgstr ""
+
+#: src/views/dashboard_view.rs:154
+msgid "Real-time RAM, swap, and compression subsystem status"
+msgstr ""
+
+#: src/views/swap_view.rs:313
+msgid "Reclaim pool pages under memory pressure. Recommended: ON"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:211
+msgid "Recommended"
+msgstr ""
+
+#: src/views/zram_view.rs:559
+msgid "Remove"
+msgstr ""
+
+#: src/views/swap_view.rs:212
+msgid "Remove incompatible file"
+msgstr ""
+
+#: src/views/swap_view.rs:382
+msgid "Removing incompatible swap file…"
+msgstr ""
+
 #: src/views/swap_view.rs:678
 msgid "Resize"
+msgstr ""
+
+#: src/views/swap_view.rs:835
+msgid "Resize is locked because this file is the configured hibernation resume target"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:701
+msgid "Resource settings applied."
+msgstr ""
+
+#: src/views/memory_protection_view.rs:223
+#: src/views/memory_protection_view.rs:226
+#: src/views/memory_protection_view.rs:432
+msgid "Restore Recommended Settings"
+msgstr ""
+
+#: src/views/dashboard_view.rs:582
+msgid "Resume target inactive"
+msgstr ""
+
+#: src/views/dashboard_view.rs:580
+msgid "Resume target missing"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:176
+msgid "Retry"
+msgstr ""
+
+#: src/views/swap_view.rs:109
+msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgstr ""
+
+#: src/views/stress_test_view.rs:365
+msgid "Run Again"
+msgstr ""
+
+#: src/views/stress_test_view.rs:284
+msgid "Run Stress Test"
+msgstr ""
+
+#: src/views/swap_view.rs:312
+msgid "Shrinker"
+msgstr ""
+
+#: src/views/stress_test_view.rs:112
+msgid "Simulate memory pressure to test swap and OOM behavior"
+msgstr ""
+
+#: src/views/zram_view.rs:274
+msgid "Size (MiB)"
+msgstr ""
+
+#: src/views/memory_protection_view.rs:164
+msgid "Some choices are overridden by administrator or personal configuration."
+msgstr ""
+
+#: src/views/memory_protection_view.rs:151
+msgid "Some personal application settings could not be read. You can still change the system settings."
+msgstr ""
+
+#: src/views/dashboard_view.rs:208
+msgid "Speed"
+msgstr ""
+
+#: src/views/stress_test_view.rs:105 src/window.rs:114
+msgid "Stress Test"
+msgstr ""
+
+#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
+#: src/window.rs:112
+msgid "Swap"
+msgstr ""
+
+#: src/progress_dialog.rs:24 src/window.rs:59
+#: data/com.anduinos.swapcontrol.desktop:24
+msgid "Swap Control"
 msgstr ""
 
 #: src/views/swap_view.rs:842
 msgid "Swap file resizing is unsupported on {0}"
 msgstr ""
 
+#: src/views/swap_view.rs:160
+msgid "Swap partition"
+msgstr ""
+
+#: src/views/dashboard_view.rs:584
+msgid "Swap too small"
+msgstr ""
+
+#: src/views/swap_view.rs:152
+msgid "Swap usage"
+msgstr ""
+
+#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
+#: src/views/swap_view.rs:682
+msgid "Swappiness"
+msgstr ""
+
+#: src/views/dashboard_view.rs:625
+msgid "Swappiness not optimized for Zram"
+msgstr ""
+
+#: src/views/stress_test_view.rs:211
+msgid "Target Pressure"
+msgstr ""
+
 #: src/progress_dialog.rs:58
 msgid "Task panicked: {0}"
+msgstr ""
+
+#: src/views/stress_test_view.rs:350
+msgid "Test Complete"
 msgstr ""
 
 #: src/swap/persist.rs:74
@@ -647,21 +633,77 @@ msgid ""
 "Install 'anduinos-swap-config' to manage zswap from this GUI."
 msgstr ""
 
+#: src/views/memory_protection_view.rs:634
+msgid "The resource services do not match the saved setting."
+msgstr ""
+
+#: src/views/swap_view.rs:603
+msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
+msgstr ""
+
+#: src/views/swap_view.rs:710
+msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
+msgstr ""
+
 #: src/views/zram_view.rs:578
-msgid ""
-"This will immediately remove {0} and flush its contents to disk swap. "
-"Continue?"
+msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgstr ""
+
+#: src/views/dashboard_view.rs:206
+msgid "Total RAM"
+msgstr ""
+
+#: src/views/dashboard_view.rs:207
+msgid "Type"
 msgstr ""
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
 msgstr ""
 
+#: src/views/dashboard_view.rs:576
+msgid "Unsupported"
+msgstr ""
+
+#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
+msgid "Used"
+msgstr ""
+
+#: data/com.anduinos.swapcontrol.desktop:47
+msgid "Virtual Memory Settings"
+msgstr ""
+
+#: src/views/stress_test_view.rs:166
+msgid "Warning: This will consume system memory and may cause instability"
+msgstr ""
+
+#: src/views/dashboard_view.rs:615
+msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
+msgstr ""
+
+#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
+#: src/window.rs:111
+msgid "Zram"
+msgstr ""
+
+#: src/views/zram_view.rs:66
+msgid "Zram Devices"
+msgstr ""
+
+#: src/views/dashboard_view.rs:619
+msgid "Zram and Zswap are both active"
+msgstr ""
+
+#: src/views/dashboard_view.rs:620
+msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
+msgstr ""
+
+#: src/views/zram_view.rs:445
+msgid "Zram configuration saved. The device will be created shortly."
+msgstr ""
+
 #: src/views/dashboard_view.rs:626
-msgid ""
-"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer"
-" fast compressed RAM swap — dropping file cache when zram is available "
-"wastes I/O performance."
+msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
 msgstr ""
 
 #: src/swap/persist.rs:88
@@ -672,6 +714,11 @@ msgstr ""
 msgid "Zram persistence enabled"
 msgstr ""
 
+#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
+#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
+msgid "Zswap"
+msgstr ""
+
 #: src/swap/persist.rs:148
 msgid "Zswap persistence disabled"
 msgstr ""
@@ -680,8 +727,28 @@ msgstr ""
 msgid "Zswap persistence enabled"
 msgstr ""
 
+#: src/views/stress_test_view.rs:217
+msgid "default"
+msgstr ""
+
 #: src/views/dashboard_view.rs:172 src/views/swap_view.rs:127
 msgid "for {0} GiB RAM"
+msgstr ""
+
+#: src/views/swap_view.rs:272
+msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
+msgstr ""
+
+#: src/views/stress_test_view.rs:216
+msgid "range"
+msgstr ""
+
+#: src/views/stress_test_view.rs:238
+msgid "seconds"
+msgstr ""
+
+#: data/com.anduinos.swapcontrol.desktop:99
+msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
 msgstr ""
 
 #: src/swap/sysctl.rs:133
@@ -690,6 +757,18 @@ msgstr ""
 
 #: src/swap/persist.rs:37
 msgid "systemctl {0} failed: {1}"
+msgstr ""
+
+#: src/views/swap_view.rs:727
+msgid "unknown"
+msgstr ""
+
+#: src/views/swap_view.rs:123
+msgid "with Zram"
+msgstr ""
+
+#: src/views/dashboard_view.rs:167
+msgid "with Zram active — prefer fast compressed RAM over disk cache"
 msgstr ""
 
 #: src/views/zram_view.rs:530
@@ -709,26 +788,5 @@ msgid "{0} · saved {1}%"
 msgstr ""
 
 #: src/views/swap_view.rs:759
-msgid ""
-"{0} — installer-managed; size cannot be changed while the system is running"
-msgstr ""
-
-#: data/com.anduinos.swapcontrol.desktop:99
-msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
-msgstr ""
-
-#: data/com.anduinos.swapcontrol.desktop:70
-msgid "Manage virtual memory, compression, and swap settings"
-msgstr ""
-
-#: data/com.anduinos.swapcontrol.desktop:47
-msgid "Virtual Memory Settings"
-msgstr ""
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
-msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr ""
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
-msgid "Manage virtual memory settings"
+msgid "{0} — installer-managed; size cannot be changed while the system is running"
 msgstr ""
