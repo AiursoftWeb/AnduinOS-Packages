@@ -1842,6 +1842,54 @@ msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr ""
 "Захищайте вхід у систему, команди sudo, SSH та Git за допомогою YubiKey"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Пароль після запуску · YubiKey на екрані блокування"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Пароль і YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Режим входу"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Виберіть, коли YubiKey використовується на екранах входу та блокування. Облікові записи без зареєстрованого ключа й надалі використовуватимуть пароль."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Лише екран блокування (Рекомендовано)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Увійдіть за допомогою пароля після запуску, щоб в’язка ключів розблокувалася автоматично, а потім торкайтеся YubiKey для розблокування екрана."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Пароль + YubiKey (Двофакторний)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Вимагати як пароль, так і зареєстрований YubiKey на екрані входу. В’язка ключів розблокується автоматично."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Без пароля (YubiKey або пароль)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Торкайтеся YubiKey як для первинного входу, так і для розблокування екрана. Первинний вхід залишає в’язку ключів заблокованою, доки ви не введете пароль."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Виберіть ключі YubiKey, які можуть розблоковувати {0} на екрані блокування. Для первинного входу використовується ваш пароль."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Виберіть ключі YubiKey, що приймаються як другий фактор для {0}. Тримайте зареєстрований резервний ключ, щоб уникнути блокування доступу."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Щоб використовувати ключі доступу, потрібно встановити Yubico Authenticator."

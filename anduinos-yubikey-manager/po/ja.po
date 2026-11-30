@@ -1733,6 +1733,54 @@ msgstr "YubiKey セキュリティセンター"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "YubiKeyでサインイン、sudo、SSH、Gitを保護する"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "起動時はパスワード · ロック画面は YubiKey"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "パスワードと YubiKey（2要素認証）"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "サインインモード"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "ログイン画面とロック画面で YubiKey をいつ使用するかを選択します。キーが登録されていないアカウントは引き続きパスワードを使用します。"
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "ロック画面のみ（推奨）"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "起動後はログインキーリングを自動ロック解除するためにパスワードでサインインし、ロック画面では YubiKey に触れてロックを解除します。"
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "パスワード + YubiKey（2要素認証）"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "ログイン画面でパスワードと登録済み YubiKey の両方を要求します。ログインキーリングは自動的にロック解除されます。"
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "パスワードレス（YubiKey またはパスワード）"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "初回サインインとロック解除の両方で YubiKey に触れて認証します。初回サインイン時はパスワードを入力するまでログインキーリングがロックされたままになります。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "ロック画面で {0} のロックを解除できる YubiKey を選択してください。初回サインインにはパスワードを使用します。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "{0} の第2認証要素として受け入れる YubiKey を選択してください。ロックアウトを防ぐためバックアップキーも登録しておいてください。"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "パスキーを使用するには、Yubico Authenticator をインストールする必要があります。"
 

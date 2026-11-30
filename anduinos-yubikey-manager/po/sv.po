@@ -1858,6 +1858,54 @@ msgstr "YubiKey Säkerhetscenter"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Skydda inloggning, sudo, SSH och Git med YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Lösenord vid uppstart · YubiKey på låsskärmen"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Lösenord och YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Inloggningsläge"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Välj när din YubiKey ska användas på inloggnings- och låsskärmen. Konton utan registrerad nyckel fortsätter att använda sitt lösenord."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Endast låsskärm (Rekommenderas)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Logga in med ditt lösenord efter uppstart så att inloggningsnyckelringen låses upp automatiskt, och tryck sedan på din YubiKey för att låsa upp låsskärmen."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Lösenord + YubiKey (Tvåfaktor)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Kräv både ditt lösenord och en registrerad YubiKey på inloggningsskärmen. Inloggningsnyckelringen låses upp automatiskt."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Lösenordsfritt (YubiKey eller lösenord)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Tryck på din YubiKey både vid första inloggningen och vid skärmupplåsning. Första inloggningen lämnar nyckelringen låst tills du anger ditt lösenord."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Välj vilka YubiKeys som får låsa upp {0} på låsskärmen. Första inloggningen använder ditt lösenord."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Välj vilka YubiKeys som godkänns som andra faktor för {0}. Ha en reservnyckel registrerad för att undvika utelåsning."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator måste vara installerat innan du kan använda "

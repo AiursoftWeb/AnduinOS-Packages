@@ -4,7 +4,7 @@ use crate::device_monitor;
 use crate::git_signing;
 use crate::home::{HomePage, HomeSnapshot};
 use crate::i18n::{i18n, i18n_fmt};
-use crate::model::{Enrollment, YubiKey};
+use crate::model::{Enrollment, GdmSignInMode, YubiKey};
 use crate::passkeys;
 use crate::progress_dialog;
 use crate::ssh;
@@ -331,6 +331,7 @@ impl YubiKeyManagerWindow {
                 let state = backend::security_state();
                 HomeSnapshot {
                     devices: backend::list_yubikeys_fast(),
+                    gdm_mode: state.gdm_sign_in_mode(),
                     passwordless_sudo: state.passwordless_sudo_for(&username),
                     enrollments: state.enrollments,
                     git_status: git_signing::status(),
@@ -491,6 +492,7 @@ impl YubiKeyManagerWindow {
                 let state = backend::security_state();
                 SecurityPageSnapshot {
                     devices: backend::list_yubikeys_for_security(),
+                    gdm_mode: state.gdm_sign_in_mode(),
                     passwordless_sudo: needs_sudo_policy
                         .then(|| state.passwordless_sudo_for(&username)),
                     enrollments: state.enrollments,
@@ -521,6 +523,7 @@ impl YubiKeyManagerWindow {
                             &snapshot.username,
                             snapshot.devices,
                             &snapshot.enrollments,
+                            snapshot.gdm_mode,
                         ),
                         "sudo" => rebuild_sudo(
                             &window,
@@ -771,6 +774,7 @@ struct SecurityPageSnapshot {
     username: String,
     devices: Result<Vec<YubiKey>, String>,
     enrollments: Vec<Enrollment>,
+    gdm_mode: GdmSignInMode,
     passwordless_sudo: Option<bool>,
 }
 
@@ -1461,13 +1465,101 @@ fn rebuild_login(
     username: &str,
     devices: Result<Vec<YubiKey>, String>,
     enrollments: &[Enrollment],
+    gdm_mode: GdmSignInMode,
 ) -> Vec<adw::PreferencesGroup> {
-    let group = adw::PreferencesGroup::builder()
-        .title(i18n("Unlock the current user"))
-        .description(i18n_fmt(
+    let mode_group = adw::PreferencesGroup::builder()
+        .title(i18n("Sign-in mode"))
+        .description(i18n(
+            "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password.",
+        ))
+        .build();
+    let mode_busy = Rc::new(Cell::new(false));
+    let mut first_mode_check: Option<gtk::CheckButton> = None;
+    for (mode, title, subtitle) in [
+        (
+            GdmSignInMode::LockScreenOnly,
+            i18n("Lock screen only (Recommended)"),
+            i18n("Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."),
+        ),
+        (
+            GdmSignInMode::TwoFactor,
+            i18n("Password + YubiKey (Two-factor)"),
+            i18n("Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."),
+        ),
+        (
+            GdmSignInMode::Passwordless,
+            i18n("Passwordless (YubiKey or password)"),
+            i18n("Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."),
+        ),
+    ] {
+        let row = adw::ActionRow::builder()
+            .title(title)
+            .subtitle(subtitle)
+            .activatable(true)
+            .build();
+        let check = gtk::CheckButton::new();
+        if let Some(first) = &first_mode_check {
+            check.set_group(Some(first));
+        } else {
+            first_mode_check = Some(check.clone());
+        }
+        check.set_active(mode == gdm_mode);
+        row.add_prefix(&check);
+        row.set_activatable_widget(Some(&check));
+        let weak = window.downgrade();
+        let busy = mode_busy.clone();
+        check.connect_toggled(move |button| {
+            if !button.is_active() || mode == gdm_mode || busy.get() {
+                return;
+            }
+            busy.set(true);
+            let parent = button.root().and_downcast::<gtk::Window>();
+            let weak = weak.clone();
+            let busy = busy.clone();
+            glib::spawn_future_local(async move {
+                let task = move || backend::set_gdm_mode(mode);
+                let result = if let Some(parent) = parent {
+                    progress_dialog::run_with_progress(
+                        &parent,
+                        &i18n("Updating sign-in settings…"),
+                        task,
+                    )
+                    .await
+                } else {
+                    gio::spawn_blocking(task)
+                        .await
+                        .unwrap_or_else(|_| Err(i18n("The enrollment task failed.")))
+                };
+                busy.set(false);
+                if let Some(window) = weak.upgrade() {
+                    if let Err(error) = result {
+                        show_error(&window, &error);
+                    }
+                    window.refresh();
+                }
+            });
+        });
+        mode_group.add(&row);
+    }
+    page.add(&mode_group);
+
+    let keys_description = match gdm_mode {
+        GdmSignInMode::LockScreenOnly => i18n_fmt(
+            &i18n("Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."),
+            &[username],
+        ),
+        GdmSignInMode::TwoFactor => i18n_fmt(
+            &i18n("Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."),
+            &[username],
+        ),
+        GdmSignInMode::Passwordless => i18n_fmt(
             &i18n("Choose which YubiKeys may unlock {0}. Password sign-in remains available."),
             &[username],
-        ))
+        ),
+    };
+    let group = adw::PreferencesGroup::builder()
+        .title(i18n("Unlock the current user"))
+        .description(keys_description)
         .build();
     match devices {
         Ok(keys) if keys.is_empty() && enrollments.iter().all(|item| item.username != username) => {
@@ -1566,7 +1658,7 @@ fn rebuild_login(
         .description(i18n("During enrollment, disconnect all other security keys. The selected key will blink; touch it to continue. Multiple keys can be enrolled one at a time."))
         .build();
     page.add(&note);
-    vec![group, note]
+    vec![mode_group, group, note]
 }
 
 fn rebuild_sudo(

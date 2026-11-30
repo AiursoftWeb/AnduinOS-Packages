@@ -1828,6 +1828,54 @@ msgstr "YubiKey सुरक्षा केंद्र"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "YubiKeys के साथ साइन-इन, sudo, SSH और Git की सुरक्षा करें"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "बूट पर पासवर्ड · लॉक स्क्रीन पर YubiKey"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "पासवर्ड और YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "साइन-इन मोड"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "चुनें कि लॉगिन और लॉक स्क्रीन पर आपकी YubiKey का उपयोग कब किया जाए। बिना पंजीकृत कुंजी वाले खाते अपना पासवर्ड उपयोग करते रहेंगे।"
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "केवल लॉक स्क्रीन (अनुशंसित)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "बूट के बाद अपने पासवर्ड से साइन इन करें ताकि लॉगिन कीरिंग अपने आप अनलॉक हो जाए, फिर लॉक स्क्रीन अनलॉक करने के लिए अपनी YubiKey स्पर्श करें।"
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "पासवर्ड + YubiKey (दो-कारक)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "लॉगिन स्क्रीन पर अपना पासवर्ड और पंजीकृत YubiKey दोनों आवश्यक करें। लॉगिन कीरिंग अपने आप अनलॉक हो जाती है।"
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "पासवर्ड-रहित (YubiKey या पासवर्ड)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "प्रारंभिक साइन-इन और स्क्रीन अनलॉक दोनों के लिए अपनी YubiKey स्पर्श करें। प्रारंभिक साइन-इन में जब तक आप पासवर्ड दर्ज नहीं करते, लॉगिन कीरिंग लॉक रहती है।"
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "चुनें कि लॉक स्क्रीन पर कौन-सी YubiKey {0} को अनलॉक कर सकती हैं। प्रारंभिक साइन-इन में आपका पासवर्ड उपयोग होता है।"
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "चुनें कि {0} के लिए दूसरे कारक के रूप में कौन-सी YubiKey स्वीकार की जाती हैं। लॉकआउट से बचने के लिए एक बैकअप कुंजी पंजीकृत रखें।"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "पासकी का उपयोग करने से पहले Yubico Authenticator इंस्टॉल होना आवश्यक है।"

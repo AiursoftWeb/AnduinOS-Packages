@@ -1863,6 +1863,54 @@ msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr ""
 "Suojaa kirjautuminen sekä sudo-, SSH- ja Git-toiminnot YubiKey-avaimilla"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Salasana käynnistyksessä · YubiKey lukitusnäytöllä"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Salasana ja YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Kirjautumistila"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Valitse, milloin YubiKeytä käytetään kirjautumis- ja lukitusnäytöillä. Tilit ilman rekisteröityä avainta käyttävät edelleen salasanaa."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Vain lukitusnäyttö (Suositeltu)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Kirjaudu käynnistyksen jälkeen salasanalla, jotta kirjautumisen avainnippu avautuu automaattisesti, ja avaa lukitusnäyttö koskettamalla YubiKeytä."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Salasana + YubiKey (Kaksivaiheinen)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Vaadi sekä salasana että rekisteröity YubiKey kirjautumisnäytöllä. Kirjautumisen avainnippu avautuu automaattisesti."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Salasanaton (YubiKey tai salasana)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Kosketa YubiKeytä sekä ensikirjautumisessa että näytön lukituksen avaamisessa. Ensikirjautuminen jättää avainnipun lukituksi, kunnes annat salasanasi."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Valitse, mitkä YubiKeyt saavat avata käyttäjän {0} lukitusnäytöltä. Ensikirjautuminen käyttää salasanaasi."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Valitse, mitkä YubiKeyt hyväksytään toiseksi vaiheeksi käyttäjälle {0}. Pidä vara-avain rekisteröitynä lukkiutumisen välttämiseksi."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator on asennettava, ennen kuin voit käyttää pääsyavaimia."

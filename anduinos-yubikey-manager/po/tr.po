@@ -1832,6 +1832,54 @@ msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr ""
 "YubiKey anahtarlarıyla oturum açma, sudo, SSH ve Git işlemlerini koruyun"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Açılışta parola · Kilit ekranında YubiKey"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Parola ve YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Oturum açma modu"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "YubiKey'inizin giriş ve kilit ekranlarında ne zaman kullanılacağını seçin. Kayıtlı anahtarı olmayan hesaplar parolalarını kullanmaya devam eder."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Yalnızca kilit ekranı (Önerilen)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Oturum açma anahtarlığının otomatik olarak açılması için başlangıçtan sonra parolanızla giriş yapın, ardından kilit ekranını açmak için YubiKey'inize dokunun."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Parola + YubiKey (İki faktörlü)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Giriş ekranında hem parolanızı hem de kayıtlı bir YubiKey'i zorunlu kılın. Oturum açma anahtarlığı otomatik olarak açılır."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Parolasız (YubiKey veya parola)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Hem ilk oturum açmada hem de ekran kilidini açarken YubiKey'inize dokunun. İlk oturum açmada parolanızı girene kadar oturum açma anahtarlığı kilitli kalır."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Kilit ekranında {0} hesabının kilidini hangi YubiKey'lerin açabileceğini seçin. İlk oturum açma parolanızı kullanır."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "{0} için ikinci faktör olarak hangi YubiKey'lerin kabul edileceğini seçin. Hesabınızın kilitlenmesini önlemek için yedek bir anahtar kayıtlı tutun."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Geçiş anahtarlarını kullanabilmek için Yubico Authenticator yüklü olmalıdır."

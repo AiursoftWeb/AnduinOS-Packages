@@ -1872,6 +1872,54 @@ msgstr "YubiKey-beveiligingscentrum"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Bescherm inloggen, sudo, SSH en Git met YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Wachtwoord bij opstarten · YubiKey op vergrendelscherm"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Wachtwoord en YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Aanmeldmodus"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Kies wanneer uw YubiKey wordt gebruikt op het aanmeld- en vergrendelscherm. Accounts zonder geregistreerde sleutel blijven hun wachtwoord gebruiken."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Alleen vergrendelscherm (Aanbevolen)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Meld u na het opstarten aan met uw wachtwoord zodat de aanmeldsleutelbos automatisch wordt ontgrendeld, en raak uw YubiKey aan om het vergrendelscherm te ontgrendelen."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Wachtwoord + YubiKey (Tweefactor)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Vereis zowel uw wachtwoord als een geregistreerde YubiKey op het aanmeldscherm. De aanmeldsleutelbos wordt automatisch ontgrendeld."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Wachtwoordloos (YubiKey of wachtwoord)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Raak uw YubiKey aan voor zowel de eerste aanmelding als schermontgrendeling. Bij de eerste aanmelding blijft de sleutelbos vergrendeld tot u uw wachtwoord invoert."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Kies welke YubiKeys {0} op het vergrendelscherm mogen ontgrendelen. De eerste aanmelding gebruikt uw wachtwoord."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Kies welke YubiKeys als tweede factor voor {0} worden geaccepteerd. Houd een reservesleutel geregistreerd om buitensluiting te voorkomen."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator moet geïnstalleerd zijn voordat u passkeys kunt "

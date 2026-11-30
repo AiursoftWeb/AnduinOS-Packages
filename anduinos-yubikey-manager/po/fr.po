@@ -1872,6 +1872,54 @@ msgstr "Centre de sécurité YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Protégez la connexion, sudo, SSH et Git avec des clés YubiKey"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Mot de passe au démarrage · YubiKey sur l’écran verrouillé"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Mot de passe et YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Mode de connexion"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Choisissez quand votre YubiKey est utilisée sur les écrans de connexion et de verrouillage. Les comptes sans clé enregistrée continuent d’utiliser leur mot de passe."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Écran de verrouillage uniquement (Recommandé)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Connectez-vous avec votre mot de passe après le démarrage afin de déverrouiller automatiquement le trousseau de connexion, puis touchez votre YubiKey pour déverrouiller l’écran."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Mot de passe + YubiKey (Double facteur)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Exiger à la fois votre mot de passe et une YubiKey enregistrée sur l’écran de connexion. Le trousseau de connexion est déverrouillé automatiquement."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Sans mot de passe (YubiKey ou mot de passe)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Touchez votre YubiKey pour la connexion initiale comme pour le déverrouillage de l’écran. La connexion initiale laisse le trousseau de connexion verrouillé jusqu’à la saisie de votre mot de passe."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Choisissez quelles YubiKeys peuvent déverrouiller {0} sur l’écran de verrouillage. La connexion initiale utilise votre mot de passe."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Choisissez quelles YubiKeys sont acceptées comme second facteur pour {0}. Enregistrez une clé de secours pour éviter tout blocage."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator doit être installé avant de pouvoir utiliser les clés "

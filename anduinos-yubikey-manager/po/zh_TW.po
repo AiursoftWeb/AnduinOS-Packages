@@ -1717,6 +1717,54 @@ msgstr "YubiKey 安全中心"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "使用 YubiKey 保護登入、sudo、SSH 及 Git"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "開機用密碼 · 鎖定畫面用 YubiKey"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "密碼與 YubiKey（雙重驗證）"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "登入模式"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "選擇在登入畫面與鎖定畫面何時使用 YubiKey。未註冊金鑰的帳戶將繼續使用密碼。"
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "僅限鎖定畫面解鎖（建議）"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "開機後使用密碼登入以自動解鎖登入鑰匙圈，鎖定畫面時輕觸 YubiKey 即可解鎖。"
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "密碼 + YubiKey（雙重驗證）"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "在登入畫面同時要求輸入密碼與輕觸已註冊的 YubiKey，登入鑰匙圈會自動解鎖。"
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "無密碼模式（YubiKey 或密碼）"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "首次登入與鎖定畫面解鎖皆可輕觸 YubiKey。首次登入時登入鑰匙圈會保持鎖定，直到您輸入密碼。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "選擇可在鎖定畫面解鎖 {0} 的 YubiKey。首次登入使用您的密碼。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "選擇可作為 {0} 第二驗證因素的 YubiKey。請保留備用金鑰以免無法登入。"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "必須先安裝 Yubico Authenticator，才能使用通行密鑰。"
 

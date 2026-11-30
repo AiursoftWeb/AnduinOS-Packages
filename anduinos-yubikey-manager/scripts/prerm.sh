@@ -24,12 +24,28 @@ for path in ("/etc/pam.d/gdm-password", "/etc/pam.d/sudo"):
     result = []
     index = 0
     while index < len(lines):
-        if (
-            lines[index].startswith("# Managed by anduinos-yubikey-manager")
-            and index + 1 < len(lines)
-            and "pam_u2f.so" in lines[index + 1]
-        ):
-            index += 2
+        if lines[index].startswith("# Managed by anduinos-yubikey-manager"):
+            index += 1
+            end_index = None
+            probe = index
+            while probe < len(lines):
+                if lines[probe].startswith("# End managed by anduinos-yubikey-manager"):
+                    end_index = probe
+                    break
+                if lines[probe].startswith("# Managed by anduinos-yubikey-manager"):
+                    break
+                probe += 1
+            if end_index is not None:
+                index = end_index + 1
+                continue
+            if (
+                index < len(lines)
+                and "pam_exec.so" in lines[index]
+                and "pam-session-locked" in lines[index]
+            ):
+                index += 1
+            if index < len(lines) and "pam_u2f.so" in lines[index]:
+                index += 1
             continue
         result.append(lines[index])
         index += 1

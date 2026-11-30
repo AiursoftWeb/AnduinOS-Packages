@@ -1821,6 +1821,54 @@ msgstr "Trung tâm bảo mật YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Bảo vệ đăng nhập, sudo, SSH và Git bằng YubiKey"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Mật khẩu khi khởi động · YubiKey ở màn hình khóa"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Mật khẩu và YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Chế độ đăng nhập"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Chọn thời điểm sử dụng YubiKey trên màn hình đăng nhập và màn hình khóa. Các tài khoản chưa đăng ký khóa vẫn tiếp tục dùng mật khẩu."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Chỉ màn hình khóa (Khuyên dùng)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Đăng nhập bằng mật khẩu sau khi khởi động để tự động mở khóa móc khóa đăng nhập, sau đó chạm YubiKey để mở màn hình khóa."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Mật khẩu + YubiKey (Hai yếu tố)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Yêu cầu cả mật khẩu và YubiKey đã đăng ký trên màn hình đăng nhập. Móc khóa đăng nhập sẽ tự động được mở khóa."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Không cần mật khẩu (YubiKey hoặc mật khẩu)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Chạm YubiKey cho cả đăng nhập ban đầu và mở khóa màn hình. Đăng nhập ban đầu sẽ giữ móc khóa đăng nhập bị khóa cho đến khi bạn nhập mật khẩu."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Chọn những YubiKey nào có thể mở khóa {0} trên màn hình khóa. Đăng nhập ban đầu sử dụng mật khẩu của bạn."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Chọn những YubiKey nào được chấp nhận làm yếu tố thứ hai cho {0}. Hãy đăng ký thêm khóa dự phòng để tránh bị khóa tài khoản."
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Bạn phải cài đặt Yubico Authenticator trước khi có thể sử dụng khóa truy "

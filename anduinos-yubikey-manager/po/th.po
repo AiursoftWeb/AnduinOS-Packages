@@ -1805,6 +1805,54 @@ msgstr "ศูนย์ความปลอดภัย YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "ปกป้องการเข้าสู่ระบบ sudo SSH และ Git ด้วย YubiKey"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "รหัสผ่านเมื่อเปิดเครื่อง · YubiKey บนหน้าจอล็อก"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "รหัสผ่านและ YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "โหมดการลงชื่อเข้าใช้"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "เลือกเวลาที่จะใช้ YubiKey บนหน้าจอเข้าสู่ระบบและหน้าจอล็อก บัญชีที่ไม่ได้ลงทะเบียนคีย์จะยังคงใช้รหัสผ่านตามเดิม"
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "เฉพาะหน้าจอล็อก (แนะนำ)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "ลงชื่อเข้าใช้ด้วยรหัสผ่านหลังเปิดเครื่องเพื่อให้พวงกุญแจเข้าสู่ระบบปลดล็อกโดยอัตโนมัติ จากนั้นแตะ YubiKey เพื่อปลดล็อกหน้าจอล็อก"
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "รหัสผ่าน + YubiKey (สองปัจจัย)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "ต้องใช้ทั้งรหัสผ่านและ YubiKey ที่ลงทะเบียนไว้บนหน้าจอเข้าสู่ระบบ พวงกุญแจเข้าสู่ระบบจะปลดล็อกโดยอัตโนมัติ"
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "ไม่ใช้รหัสผ่าน (YubiKey หรือรหัสผ่าน)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "แตะ YubiKey ทั้งการลงชื่อเข้าใช้ครั้งแรกและการปลดล็อกหน้าจอ การลงชื่อเข้าใช้ครั้งแรกจะคงพวงกุญแจไว้ในสถานะล็อกจนกว่าคุณจะป้อนรหัสผ่าน"
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "เลือกว่า YubiKey ใดสามารถปลดล็อก {0} บนหน้าจอล็อกได้ การลงชื่อเข้าใช้ครั้งแรกจะใช้รหัสผ่านของคุณ"
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "เลือกว่า YubiKey ใดได้รับการยอมรับเป็นปัจจัยที่สองสำหรับ {0} ควรลงทะเบียนคีย์สำรองไว้เพื่อป้องกันการเข้าใช้งานไม่ได้"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "ต้องติดตั้ง Yubico Authenticator ก่อนจึงจะใช้พาสคีย์ได้"
 
