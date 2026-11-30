@@ -511,6 +511,22 @@ class ManualEncryptionPipelineTests(unittest.TestCase):
                 for cmd in commands
             )
         )
+        encrypted_sources = {
+            item.device: item.source for item in execution.commands.encrypted_volumes
+        }
+        expected_trigger = (
+            "udevadm",
+            "trigger",
+            "--action=change",
+            "--settle",
+            *(
+                encrypted_sources.get(cmd[-1], cmd[-1])
+                for cmd in execution.commands.format
+            ),
+        )
+        self.assertIn(expected_trigger, commands)
+        self.assertNotIn("/dev/mapper/anduinos-install-root", expected_trigger)
+        self.assertNotIn("/dev/mapper/anduinos-install-swap", expected_trigger)
 
     def test_manual_preservation_verifies_luks2_and_random_swap_headers(self):
         plan, inventory = manual_encrypted_plan(
