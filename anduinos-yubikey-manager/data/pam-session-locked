@@ -1,0 +1,120 @@
+#!/usr/bin/python3
+"""PAM exec check: exit 0 only when PAM_USER has a locked graphical session.
+
+Used in /etc/pam.d/gdm-password for lockscreen-only YubiKey mode so initial
+sign-in after boot uses the account password (unlocking GNOME Keyring) while
+unlocking a locked graphical session can use a YubiKey touch.
+"""
+
+import os
+import re
+import subprocess
+import sys
+
+USER_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
+SESSION_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
+LOGINCTL_PATHS = ("/usr/bin/loginctl", "/bin/loginctl")
+GRAPHICAL_TYPES = frozenset({"wayland", "x11"})
+ACTIVE_STATES = frozenset({"active", "online"})
+LOGINCTL_TIMEOUT = 2
+
+
+def loginctl_binary():
+    for candidate in LOGINCTL_PATHS:
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def parse_session_ids(output, username):
+    session_ids = []
+    for raw in output.splitlines():
+        parts = raw.split()
+        if len(parts) < 3:
+            continue
+        session_id, user = parts[0], parts[2]
+        if user != username or not SESSION_ID_RE.fullmatch(session_id):
+            continue
+        if session_id not in session_ids:
+            session_ids.append(session_id)
+    return session_ids
+
+
+def parse_session_properties(output):
+    properties = {}
+    for raw in output.splitlines():
+        key, separator, value = raw.partition("=")
+        if separator:
+            properties[key.strip()] = value.strip()
+    return properties
+
+
+def is_locked_graphical_session(properties, username):
+    return (
+        properties.get("Name") == username
+        and properties.get("Class") == "user"
+        and properties.get("Type") in GRAPHICAL_TYPES
+        and properties.get("State") in ACTIVE_STATES
+        and properties.get("LockedHint") == "yes"
+    )
+
+
+def run_loginctl(binary, args):
+    try:
+        result = subprocess.run(
+            [binary, *args],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=LOGINCTL_TIMEOUT,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode != 0:
+        return None
+    return result.stdout
+
+
+def user_has_locked_session(username):
+    if not username or not USER_RE.fullmatch(username):
+        return False
+    binary = loginctl_binary()
+    if not binary:
+        return False
+    listing = run_loginctl(binary, ["list-sessions", "--no-legend"])
+    if not listing:
+        return False
+    for session_id in parse_session_ids(listing, username):
+        details = run_loginctl(
+            binary,
+            [
+                "show-session",
+                session_id,
+                "-p",
+                "Name",
+                "-p",
+                "Class",
+                "-p",
+                "Type",
+                "-p",
+                "State",
+                "-p",
+                "LockedHint",
+            ],
+        )
+        if details and is_locked_graphical_session(
+            parse_session_properties(details), username
+        ):
+            return True
+    return False
+
+
+def main():
+    username = os.environ.get("PAM_USER", "")
+    raise SystemExit(0 if user_has_locked_session(username) else 1)
+
+
+if __name__ == "__main__":
+    main()

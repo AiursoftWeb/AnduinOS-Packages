@@ -1844,3 +1844,60 @@ msgstr "Sigurnosni centar za YubiKey"
 #: data/com.anduinos.yubikeymanager.desktop:82
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Zaštitite prijavu, sudo, SSH i Git pomoću YubiKey uređaja"
+
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Lozinka pri pokretanju · YubiKey na zaključanom zaslonu"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Lozinka i YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Način prijave"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Odaberite kada se vaš YubiKey koristi na zaslonu za prijavu i zaključanom zaslonu. Računi bez registriranog ključa nastavljaju koristiti lozinku."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Samo zaključani zaslon (Preporučeno)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Prijavite se lozinkom nakon pokretanja kako bi se privjesak za prijavu automatski otključao, a zatim dodirnite YubiKey za otključavanje zaključanog zaslona."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Lozinka + YubiKey (Dvostruka autentifikacija)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Zahtijevajte i lozinku i registrirani YubiKey na zaslonu za prijavu. Privjesak za prijavu otključava se automatski."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Bez lozinke (YubiKey ili lozinka)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Dodirnite YubiKey i za početnu prijavu i za otključavanje zaslona. Početna prijava ostavlja privjesak za prijavu zaključanim dok ne unesete lozinku."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Odaberite koji ključevi YubiKey mogu otključati račun {0} na zaključanom zaslonu. Početna prijava koristi vašu lozinku."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Odaberite koji se ključevi YubiKey prihvaćaju kao drugi faktor za račun {0}. Registrirajte rezervni ključ kako biste izbjegli zaključavanje pristupa."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "Omogućiti dvofaktorsku prijavu bez pričuvnog ključa?"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "Imate manje od dva registrirana YubiKeya za prijavu. Ako se vaš jedini registrirani YubiKey izgubi ili ošteti, nećete se moći prijaviti na grafičkom zaslonu za prijavu. Registrirajte drugi YubiKey kao pričuvu kako biste izbjegli zaključavanje."
+
+msgid "Enable Two-Factor"
+msgstr "Omogući dvofaktorsku prijavu"

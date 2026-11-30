@@ -1859,6 +1859,63 @@ msgstr "Centru de securitate YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Protejați autentificarea, sudo, SSH și Git cu YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Parolă la pornire · YubiKey pe ecranul de blocare"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Parolă și YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Mod de conectare"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Alegeți când este utilizată cheia YubiKey pe ecranele de conectare și de blocare. Conturile fără o cheie înregistrată continuă să își folosească parola."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Doar ecran de blocare (Recomandat)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Conectați-vă cu parola după pornire pentru ca inelul de chei să se deblocheze automat, apoi atingeți cheia YubiKey pentru a debloca ecranul."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Parolă + YubiKey (Doi factori)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Solicitați atât parola, cât și o cheie YubiKey înregistrată pe ecranul de conectare. Inelul de chei de conectare se deblochează automat."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Fără parolă (YubiKey sau parolă)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Atingeți cheia YubiKey atât pentru conectarea inițială, cât și pentru deblocarea ecranului. Conectarea inițială lasă inelul de chei blocat până introduceți parola."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Alegeți ce chei YubiKey pot debloca {0} pe ecranul de blocare. Conectarea inițială folosește parola dvs."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Alegeți ce chei YubiKey sunt acceptate ca al doilea factor pentru {0}. Păstrați o cheie de rezervă înregistrată pentru a evita blocarea accesului."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "Activați autentificarea în doi pași fără o cheie de rezervă?"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "Aveți mai puțin de două chei YubiKey înregistrate pentru autentificare. Dacă singura cheie YubiKey înregistrată se pierde sau se deteriorează, nu vă veți putea autentifica pe ecranul grafic de autentificare. Înregistrați o a doua cheie YubiKey de rezervă pentru a evita blocarea."
+
+msgid "Enable Two-Factor"
+msgstr "Activează doi pași"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator trebuie instalat înainte de a putea utiliza cheile de "

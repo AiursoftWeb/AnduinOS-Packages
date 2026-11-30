@@ -1782,6 +1782,63 @@ msgstr "مركز أمان YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "احمِ تسجيل الدخول وsudo وSSH وGit باستخدام مفاتيح YubiKey"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "كلمة المرور عند التشغيل · YubiKey على شاشة القفل"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "كلمة المرور وYubiKey (تحقق ثنائي)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "وضع تسجيل الدخول"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "اختر متى يُستخدم مفتاح YubiKey على شاشتي تسجيل الدخول والقفل. تستمر الحسابات التي ليس لديها مفتاح مسجّل في استخدام كلمة المرور."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "شاشة القفل فقط (موصى به)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "سجّل الدخول بكلمة مرورك بعد التشغيل ليُفتح قفل حلقة مفاتيح الدخول تلقائيًا، ثم المس YubiKey لفتح شاشة القفل."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "كلمة المرور + YubiKey (تحقق ثنائي)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "اطلب كلمة مرورك ومفتاح YubiKey مسجّلًا على شاشة تسجيل الدخول. تُفتح حلقة مفاتيح الدخول تلقائيًا."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "بدون كلمة مرور (YubiKey أو كلمة المرور)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "المس YubiKey لتسجيل الدخول الأولي وفتح قفل الشاشة معًا. يترك تسجيل الدخول الأولي حلقة المفاتيح مقفلة حتى تدخل كلمة مرورك."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "اختر مفاتيح YubiKey التي يمكنها فتح قفل {0} على شاشة القفل. يستخدم تسجيل الدخول الأولي كلمة مرورك."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "اختر مفاتيح YubiKey المقبولة كعامل ثانٍ لحساب {0}. احتفظ بمفتاح احتياطي مسجّل لتجنب فقدان الوصول."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "هل تريد تفعيل تسجيل الدخول الثنائي بدون مفتاح احتياطي؟"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "لديك أقل من مفتاحَي YubiKey مسجلين لتسجيل الدخول. إذا فُقد مفتاح YubiKey المسجل الوحيد أو تلف، فلن تتمكن من تسجيل الدخول عبر شاشة الدخول الرسومية. سجّل مفتاح YubiKey ثانيًا كمفتاح احتياطي لتجنب فقدان الوصول."
+
+msgid "Enable Two-Factor"
+msgstr "تفعيل التحقق الثنائي"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "يجب تثبيت Yubico Authenticator قبل أن تتمكن من استخدام مفاتيح المرور."
 
