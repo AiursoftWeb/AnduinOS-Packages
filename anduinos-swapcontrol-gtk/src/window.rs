@@ -7,9 +7,10 @@ use std::cell::RefCell;
 
 use crate::application::SwapcontrolApplication;
 use crate::i18n::i18n;
+use crate::swap::resource_protection;
 use crate::views::{
-    dashboard_view::DashboardView, stress_test_view::StressTestView, swap_view::SwapView,
-    zram_view::ZramView,
+    dashboard_view::DashboardView, memory_protection_view::MemoryProtectionView,
+    stress_test_view::StressTestView, swap_view::SwapView, zram_view::ZramView,
 };
 
 mod imp {
@@ -21,6 +22,7 @@ mod imp {
         pub dashboard_view: RefCell<Option<DashboardView>>,
         pub swap_view: RefCell<Option<SwapView>>,
         pub zram_view: RefCell<Option<ZramView>>,
+        pub memory_protection_view: RefCell<Option<MemoryProtectionView>>,
         pub stress_test_view: RefCell<Option<StressTestView>>,
     }
 
@@ -82,7 +84,7 @@ impl SwapcontrolWindow {
             .selection_mode(gtk::SelectionMode::Single)
             .build();
 
-        let create_sidebar_row = |icon_name: &str, title: &str| -> gtk::ListBoxRow {
+        let create_sidebar_row = |page_name: &str, icon_name: &str, title: &str| -> gtk::ListBoxRow {
             let box_ = gtk::Box::builder()
                 .orientation(gtk::Orientation::Horizontal)
                 .spacing(12)
@@ -103,19 +105,37 @@ impl SwapcontrolWindow {
             box_.append(&icon);
             box_.append(&label);
 
-            gtk::ListBoxRow::builder().child(&box_).build()
+            let row = gtk::ListBoxRow::builder().child(&box_).build();
+            row.set_widget_name(page_name);
+            row
         };
 
-        let dashboard_row =
-            create_sidebar_row("utilities-system-monitor-symbolic", &i18n("Dashboard"));
-        let zram_row = create_sidebar_row("media-flash-symbolic", &i18n("Zram"));
-        let swap_row = create_sidebar_row("drive-harddisk-symbolic", &i18n("Swap"));
-        let stress_row =
-            create_sidebar_row("applications-engineering-symbolic", &i18n("Stress Test"));
+        let show_memory_protection = resource_protection::is_available();
+
+        let dashboard_row = create_sidebar_row(
+            "dashboard",
+            "utilities-system-monitor-symbolic",
+            &i18n("Dashboard"),
+        );
+        let zram_row = create_sidebar_row("zram", "media-flash-symbolic", &i18n("Zram"));
+        let swap_row = create_sidebar_row("swap", "drive-harddisk-symbolic", &i18n("Swap"));
+        let stress_row = create_sidebar_row(
+            "stress",
+            "applications-engineering-symbolic",
+            &i18n("Stress Test"),
+        );
 
         sidebar_list.append(&dashboard_row);
         sidebar_list.append(&zram_row);
         sidebar_list.append(&swap_row);
+        if show_memory_protection {
+            let protection_row = create_sidebar_row(
+                "memory-protection",
+                "security-high-symbolic",
+                &i18n("Memory Protection"),
+            );
+            sidebar_list.append(&protection_row);
+        }
         sidebar_list.append(&stress_row);
         sidebar_list.select_row(Some(&dashboard_row));
 
@@ -140,6 +160,13 @@ impl SwapcontrolWindow {
         stack.add_named(&dashboard_view, Some("dashboard"));
         stack.add_named(&swap_view, Some("swap"));
         stack.add_named(&zram_view, Some("zram"));
+        let memory_protection_view = if show_memory_protection {
+            let view = MemoryProtectionView::new();
+            stack.add_named(&view, Some("memory-protection"));
+            Some(view)
+        } else {
+            None
+        };
         stack.add_named(&stress_test_view, Some("stress"));
 
         let content_header = adw::HeaderBar::builder()
@@ -197,15 +224,8 @@ impl SwapcontrolWindow {
         let weak_for_switch = self.downgrade();
         sidebar_list.connect_row_selected(move |_, row| {
             if let Some(row) = row {
-                let index = row.index();
-                let name = match index {
-                    0 => "dashboard",
-                    1 => "zram",
-                    2 => "swap",
-                    3 => "stress",
-                    _ => return,
-                };
-                stack_clone.set_visible_child_name(name);
+                let name = row.widget_name();
+                stack_clone.set_visible_child_name(name.as_str());
                 // Refresh the newly visible view
                 if let Some(win) = weak_for_switch.upgrade() {
                     win.refresh_views();
@@ -220,6 +240,7 @@ impl SwapcontrolWindow {
         *imp.dashboard_view.borrow_mut() = Some(dashboard_view);
         *imp.swap_view.borrow_mut() = Some(swap_view);
         *imp.zram_view.borrow_mut() = Some(zram_view);
+        *imp.memory_protection_view.borrow_mut() = memory_protection_view;
         *imp.stress_test_view.borrow_mut() = Some(stress_test_view);
 
         // Defer initial refresh until main loop is running (needed for polkit auth dialog)
@@ -254,6 +275,11 @@ impl SwapcontrolWindow {
             }
             "swap" => {
                 if let Some(v) = imp.swap_view.borrow().as_ref() {
+                    v.refresh_data();
+                }
+            }
+            "memory-protection" => {
+                if let Some(v) = imp.memory_protection_view.borrow().as_ref() {
                     v.refresh_data();
                 }
             }

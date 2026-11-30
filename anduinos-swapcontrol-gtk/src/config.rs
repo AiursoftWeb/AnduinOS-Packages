@@ -27,6 +27,9 @@ pub const ZSWAP_CONFIG: &str = "/etc/default/anduinos-zswap";
 // vendor zswap service (provided by anduinos-swap-config package)
 pub const VENDOR_ZSWAP_SERVICE: &str = "/usr/lib/systemd/system/anduinos-zswap.service";
 
+// Desktop memory protection helper (provided by optional anduinos-uresourced package)
+pub const URESOURCED_HELPER: &str = "/usr/lib/anduinos-uresourced/helper";
+
 // Proc / sys files
 pub const PROC_SWAPS: &str = "/proc/swaps";
 pub const PROC_MEMINFO: &str = "/proc/meminfo";

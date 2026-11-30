@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from anduinos_control_panel.topics import (  # noqa: E402
+    get_topic,
     search_topics,
     topics,
 )
@@ -17,14 +18,20 @@ class TopicCatalogTests(unittest.TestCase):
         identifiers = [topic.identifier for topic in topics()]
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
+    def test_resource_allocation_is_no_longer_a_root_topic(self):
+        self.assertIsNone(get_topic("system.resource-allocation"))
+
     def test_shell_queries_find_expected_control_panel_topics(self):
         expected = {
             "swap": "system.virtual-memory",
             "firewall": "network.firewall",
             "yubikey": "accounts.yubikey",
             "grub": "system.startup-boot",
-            "资源分配": "system.resource-allocation",
-            "uresourced": "system.resource-allocation",
+            "资源分配": "system.virtual-memory",
+            "内存保留": "system.virtual-memory",
+            "memory protection": "system.virtual-memory",
+            "oom": "system.virtual-memory",
+            "uresourced": "system.virtual-memory",
             "btrfs": "recovery.snapshots",
             "factory reset": "recovery.factory-reset",
             "scanner": "hardware.scanners",

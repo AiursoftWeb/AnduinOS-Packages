@@ -9,6 +9,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: src/views/swap_view.rs:201
+msgid "0 GiB means no supplementary swap file"
+msgstr "0 GiB innebär att ingen ytterligare swapfil finns"
+
+#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
+msgid "<i>Recommended swappiness: {0} ({1})</i>"
+msgstr "<i>Rekommenderad swappiness: {0} ({1})</i>"
+
+#: src/views/zram_view.rs:90
+msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
+msgstr "<i>Rekommenderat: {0} MiB, lz4, prioritet 100 (för {1} GiB RAM)</i>"
+
 #: src/window.rs:76
 msgid "About"
 msgstr "Om"
@@ -16,6 +28,22 @@ msgstr "Om"
 #: src/views/swap_view.rs:305
 msgid "Accept threshold percent"
 msgstr "Acceptgräns (%)"
+
+#: src/views/swap_view.rs:777
+msgid "Active — {0} GiB used / {1} GiB total"
+msgstr "Aktiv — {0} GiB använt / {1} GiB totalt"
+
+#: src/views/swap_view.rs:174
+msgid "Additional swap file"
+msgstr "Ytterligare swapfil"
+
+#: src/views/swap_view.rs:200
+msgid "Additional swap file size"
+msgstr "Ytterligare swapfilens storlek"
+
+#: src/views/memory_protection_view.rs:243
+msgid "Advanced Output"
+msgstr "Avancerad utdata"
 
 #: src/views/zram_view.rs:252
 msgid "Advanced options"
@@ -29,6 +57,10 @@ msgstr "Avancerade inställningar"
 msgid "Algorithm"
 msgstr "Algoritm"
 
+#: src/views/memory_protection_view.rs:130
+msgid "Applies to all graphical users on this computer."
+msgstr "Gäller alla grafiska användare på den här datorn."
+
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
 msgstr "Tillämpa inställningar"
@@ -37,9 +69,22 @@ msgstr "Tillämpa inställningar"
 msgid "Applying settings…"
 msgstr "Tillämpar inställningar…"
 
+#: src/views/memory_protection_view.rs:675
+#: src/views/memory_protection_view.rs:683
+msgid "Applying…"
+msgstr "Tillämpar…"
+
 #: src/views/dashboard_view.rs:392
 msgid "Auth needed"
 msgstr "Autentisering krävs"
+
+#: src/swap/exec.rs:26 src/swap/exec.rs:68
+msgid "Authentication cancelled"
+msgstr "Autentisering avbruten"
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
+msgid "Authentication is required to modify swap, zswap, and zram settings"
+msgstr "Autentisering krävs för att ändra inställningar för swap, zswap och zram"
 
 #: src/views/dashboard_view.rs:435
 msgid "Buf"
@@ -68,499 +113,6 @@ msgstr "Avbryt"
 #: src/views/stress_test_view.rs:606
 msgid "Cancelled by user."
 msgstr "Avbruten av användaren."
-
-#: src/views/dashboard_view.rs:209
-msgid "Channels"
-msgstr "Kanaler"
-
-#: src/views/stress_test_view.rs:618
-msgid "Completed successfully — memory pressure test passed."
-msgstr "Slutförd med framgång – test av minnesbelastning klarat."
-
-#: src/views/swap_view.rs:188
-msgid ""
-"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
-"Zswap, not both."
-msgstr ""
-"Komprimera swap-sidor i en RAM-pool – snabbare än diskbyte. Använd Zram "
-"eller Zswap, inte båda."
-
-#: src/views/zram_view.rs:73
-msgid "Compressed RAM block device — fast in-memory swap"
-msgstr "Komprimerad RAM-blockenhet – snabb in-memory-swap"
-
-#: src/views/swap_view.rs:271
-msgid "Compression algorithm"
-msgstr "Komprimeringsalgoritm"
-
-#: src/views/zram_view.rs:384
-msgid "Create"
-msgstr "Skapa"
-
-#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
-msgid "Create Zram Device"
-msgstr "Skapa Zram-enhet"
-
-#: src/window.rs:110
-msgid "Dashboard"
-msgstr "Instrumentpanel"
-
-#: src/views/zram_view.rs:576
-msgid "Destroy Zram Device"
-msgstr "Ta bort Zram-enhet"
-
-#: src/views/zram_view.rs:444
-msgid "Device Created"
-msgstr "Enhet skapad"
-
-#: src/views/dashboard_view.rs:525
-msgid "Disabled"
-msgstr "Inaktiverad"
-
-#: src/views/swap_view.rs:526
-msgid "Disabling Zswap..."
-msgstr "Inaktiverar Zswap…"
-
-#: src/views/swap_view.rs:582
-msgid "Disabling swap…"
-msgstr "Inaktiverar swap…"
-
-#: src/views/swap_view.rs:102
-msgid "Disk Swap Configuration"
-msgstr "Konfiguration av virtuell minne"
-
-#: src/views/dashboard_view.rs:636
-msgid ""
-"Disk swap is active with memory compression — your system is well-protected "
-"against memory pressure."
-msgstr ""
-"Växlingsutrymme på disk är aktivt med minneskomprimering – ditt system är "
-"väl skyddat mot minnesbrist."
-
-#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
-msgid "Duration:"
-msgstr "Varaktighet:"
-
-#: src/views/dashboard_view.rs:631
-msgid ""
-"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
-"swap and dramatically reduces I/O under memory pressure."
-msgstr ""
-"Aktivera Zram för snabbt komprimerat växlingsutrymme i RAM-minnet – det är "
-"10× snabbare än växlingsutrymme på disk och minskar kraftigt antalet "
-"I/O-operationer vid minnesbrist."
-
-#: src/views/swap_view.rs:524
-msgid "Enabling Zswap..."
-msgstr "Aktiverar Zswap…"
-
-#: src/views/swap_view.rs:584
-msgid "Enabling swap…"
-msgstr "Aktiverar swap…"
-
-#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
-#: src/views/zram_view.rs:187
-msgid "Error"
-msgstr "Fel"
-
-#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
-msgid "Free"
-msgstr "Ledigt"
-
-#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
-#: src/views/stress_test_view.rs:406
-msgid "Growth speed"
-msgstr "Tillväxt hastighet"
-
-#: src/views/dashboard_view.rs:291
-msgid "Hibernation"
-msgstr "Viloläge"
-
-#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
-msgid "Hibernation Warning"
-msgstr "Varning för viloläge"
-
-#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
-msgid "Inactive"
-msgstr "Inaktiv"
-
-#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
-msgid "Loading..."
-msgstr "Laddar..."
-
-#: src/views/stress_test_view.rs:237
-msgid "Maximum hold time"
-msgstr "Maximal väntetid"
-
-#: src/views/swap_view.rs:287
-msgid "Maximum pool percent"
-msgstr "Maximal poolprocent"
-
-#: src/views/dashboard_view.rs:147
-msgid "Memory Overview"
-msgstr "Minnesöversikt"
-
-#: src/views/zram_view.rs:119
-msgid "No Zram Devices"
-msgstr "Inga Zram-enheter"
-
-#: src/views/dashboard_view.rs:478
-msgid "No device"
-msgstr "Ingen enhet"
-
-#: src/views/dashboard_view.rs:614
-msgid "No disk swap detected"
-msgstr "Ingen virtuell minnesbyte upptäckt"
-
-#: src/views/dashboard_view.rs:630
-msgid "No memory acceleration enabled"
-msgstr "Ingen minnesacceleration aktiverad"
-
-#: src/views/dashboard_view.rs:568
-msgid "None"
-msgstr "Ingen"
-
-#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
-msgid "Off"
-msgstr "Av"
-
-#: src/views/dashboard_view.rs:559
-msgid "On"
-msgstr "På"
-
-#: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Spara endast sidor som komprimeras till ≤ denna procentandel av originalet. "
-"Högre värde = fler sidor lagras i cache. Rekommenderat: 90 %"
-
-#: src/views/dashboard_view.rs:635
-msgid "Optimal memory configuration"
-msgstr "Optimal minneskonfiguration"
-
-#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
-msgid "Peak allocated:"
-msgstr "Maximalt allokerat:"
-
-#: src/views/zram_view.rs:372
-msgid "Priority"
-msgstr "Prioritet"
-
-#: src/views/stress_test_view.rs:214
-msgid "RAM"
-msgstr "RAM"
-
-#: src/views/zram_view.rs:559
-msgid "Remove"
-msgstr "Ta bort"
-
-#: src/views/stress_test_view.rs:365
-msgid "Run Again"
-msgstr "Kör igen"
-
-#: src/views/stress_test_view.rs:284
-msgid "Run Stress Test"
-msgstr "Kör stress-test"
-
-#: src/views/swap_view.rs:312
-msgid "Shrinker"
-msgstr "Minneskomprimerare"
-
-#: src/views/zram_view.rs:274
-msgid "Size (MiB)"
-msgstr "Storlek (MiB)"
-
-#: src/views/dashboard_view.rs:208
-msgid "Speed"
-msgstr "Hastighet"
-
-#: src/views/stress_test_view.rs:105 src/window.rs:114
-msgid "Stress Test"
-msgstr "Stress-test"
-
-#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
-#: src/window.rs:112
-msgid "Swap"
-msgstr "Swap"
-
-#: src/progress_dialog.rs:24 src/window.rs:59
-#: data/com.anduinos.swapcontrol.desktop:24
-msgid "Swap Control"
-msgstr "Virtuellt minneskontroll"
-
-#: src/views/swap_view.rs:152
-msgid "Swap usage"
-msgstr "Användning av virtuellt minne"
-
-#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
-#: src/views/swap_view.rs:682
-msgid "Swappiness"
-msgstr "Swappiness"
-
-#: src/views/dashboard_view.rs:625
-msgid "Swappiness not optimized for Zram"
-msgstr "Swappiness är inte optimerad för Zram"
-
-#: src/views/stress_test_view.rs:211
-msgid "Target Pressure"
-msgstr "Målbelastning"
-
-#: src/views/stress_test_view.rs:350
-msgid "Test Complete"
-msgstr "Testet är klart"
-
-#: src/views/dashboard_view.rs:206
-msgid "Total RAM"
-msgstr "Totalt RAM-minne"
-
-#: src/views/dashboard_view.rs:207
-msgid "Type"
-msgstr "Typ"
-
-#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
-msgid "Used"
-msgstr "Använt"
-
-#: src/views/dashboard_view.rs:615
-msgid ""
-"When RAM is full the kernel may kill applications. Enable disk swap for a "
-"reliable safety net."
-msgstr ""
-"När RAM-minnet är fullt kan kärnan avsluta program. Aktivera växlingsutrymme"
-" på disk som en tillförlitlig säkerhetsmarginal."
-
-#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
-#: src/window.rs:111
-msgid "Zram"
-msgstr "Zram"
-
-#: src/views/zram_view.rs:66
-msgid "Zram Devices"
-msgstr "Zram-enheter"
-
-#: src/views/dashboard_view.rs:619
-msgid "Zram and Zswap are both active"
-msgstr "Zram och Zswap är båda aktiva"
-
-#: src/views/dashboard_view.rs:620
-msgid ""
-"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
-"pool. Running both wastes CPU and can cause severe memory thrashing. Disable"
-" one of them."
-msgstr ""
-"Zram och Zswap är ömsesidigt uteslutande – var och en skapar sin egen "
-"komprimerade RAM-pool. Att köra båda slösar CPU-resurser och kan orsaka "
-"allvarliga prestandaproblem genom ständig minnesväxling. Inaktivera en av "
-"dem."
-
-#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
-#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
-msgid "Zswap"
-msgstr "Zswap"
-
-#: src/views/stress_test_view.rs:217
-msgid "default"
-msgstr "standard"
-
-#: src/views/swap_view.rs:272
-msgid ""
-"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires"
-" zswap restart."
-msgstr ""
-"lz4 = snabb (rekommenderas), zstd = bäst kompressionsgrad, lzo = äldre "
-"standard. Ändring kräver omstart av zswap."
-
-#: src/views/stress_test_view.rs:216
-msgid "range"
-msgstr "intervall"
-
-#: src/views/stress_test_view.rs:238
-msgid "seconds"
-msgstr "sekunder"
-
-#: src/views/swap_view.rs:123
-msgid "with Zram"
-msgstr "med Zram"
-
-#: src/views/dashboard_view.rs:167
-msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr ""
-"med aktiv Zram — föredra snabb komprimerad RAM framför diskenhetens cache"
-
-#: src/views/dashboard_view.rs:574
-msgid "Ready"
-msgstr "Klar"
-
-#: src/views/dashboard_view.rs:576
-msgid "Unsupported"
-msgstr "Ej stödd"
-
-#: src/views/dashboard_view.rs:578
-msgid "Not configured"
-msgstr "Ej konfigurerad"
-
-#: src/views/dashboard_view.rs:580
-msgid "Resume target missing"
-msgstr "Återställningsmål saknas"
-
-#: src/views/dashboard_view.rs:582
-msgid "Resume target inactive"
-msgstr "Återställningsmål inaktivt"
-
-#: src/views/dashboard_view.rs:584
-msgid "Swap too small"
-msgstr "Swap för liten"
-
-#: src/views/dashboard_view.rs:586
-msgid "Not ready"
-msgstr "Ej klar"
-
-#: src/views/swap_view.rs:109
-msgid ""
-"Review installer-managed swap partitions and manage the legacy supplementary"
-" swap file"
-msgstr ""
-"Granska installerarhanterade swap-partitioner och hantera den äldre "
-"kompletterande swapfilen"
-
-#: src/views/swap_view.rs:160
-msgid "Swap partition"
-msgstr "Swap-partition"
-
-#: src/views/swap_view.rs:174
-msgid "Additional swap file"
-msgstr "Ytterligare swapfil"
-
-#: src/views/swap_view.rs:200
-msgid "Additional swap file size"
-msgstr "Ytterligare swapfilens storlek"
-
-#: src/views/swap_view.rs:201
-msgid "0 GiB means no supplementary swap file"
-msgstr "0 GiB innebär att ingen ytterligare swapfil finns"
-
-#: src/views/swap_view.rs:603
-msgid ""
-"This swap file is the configured resume target. Disabling it will break "
-"hibernation. Continue?"
-msgstr ""
-"Den här swapfilen är det konfigurerade återställningsmålet. Om den "
-"inaktiveras slutar viloläget att fungera. Vill du fortsätta?"
-
-#: src/views/swap_view.rs:710
-msgid ""
-"This swap file is the configured resume target. Its physical offset would "
-"change, so resize is blocked until hibernation is disabled."
-msgstr ""
-"Den här swapfilen är det konfigurerade återställningsmålet. Dess fysiska "
-"förskjutning skulle ändras, så ändring av storlek är låst tills viloläge "
-"inaktiveras."
-
-#: src/views/swap_view.rs:727
-msgid "unknown"
-msgstr "okänt"
-
-#: src/views/swap_view.rs:743
-msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Ingen swap-partition – en äldre swapfil kan hanteras nedan"
-
-#: src/views/swap_view.rs:212
-msgid "Remove incompatible file"
-msgstr "Ta bort inkompatibel fil"
-
-#: src/views/swap_view.rs:382
-msgid "Removing incompatible swap file…"
-msgstr "Tar bort inkompatibel swapfil…"
-
-#: src/views/swap_view.rs:795
-msgid "Present but inactive"
-msgstr "Finns men är inaktiv"
-
-#: src/views/swap_view.rs:797
-msgid "Not created — choose a size below to add one"
-msgstr "Ej skapad – välj en storlek nedan för att lägga till en"
-
-#: src/views/swap_view.rs:799
-msgid "Not created — at least 20 GiB must remain free"
-msgstr "Ej skapad – minst 20 GiB måste vara ledigt"
-
-#: src/views/swap_view.rs:835
-msgid ""
-"Resize is locked because this file is the configured hibernation resume "
-"target"
-msgstr ""
-"Ändring av storlek är låst eftersom denna fil är det konfigurerade "
-"återställningsmålet för viloläge"
-
-#: src/views/swap_view.rs:837
-msgid ""
-"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
-"for the system"
-msgstr ""
-"Valfri kompatibilitetsfil; 0 GiB tar bort den och 20 GiB förblir reserverat "
-"för systemet"
-
-#: src/views/swap_view.rs:839
-msgid ""
-"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
-"Snapshots Manager recovery points"
-msgstr ""
-"Inaktiverad på Btrfs eftersom en swapfil i rotvolymen skulle hindra "
-"återställningspunkter i Disk Snapshots Manager"
-
-#: src/views/zram_view.rs:120
-msgid ""
-"Create a compressed RAM swap device for faster memory pressure handling."
-msgstr ""
-"Skapa en komprimerad RAM-swapenhet för snabbare hantering av minnesbrist."
-
-#: src/views/stress_test_view.rs:176
-msgid "Ensure important work is saved before running this test."
-msgstr "Säkerställ att viktigt arbete är sparat innan du kör detta test."
-
-#: src/views/swap_view.rs:288
-msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr ""
-"Max % av RAM som den komprimerade poolen får uppta. Rekommenderas: 20%"
-
-#: src/views/dashboard_view.rs:154
-msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr "Status för minne, swap och komprimering i realtid"
-
-#: src/views/swap_view.rs:313
-msgid "Reclaim pool pages under memory pressure. Recommended: ON"
-msgstr "Hämta tillbaka poolminnessidor vid minnespress. Rekommenderas: PÅ"
-
-#: src/views/stress_test_view.rs:112
-msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "Simulera minnespress för att testa virtuell minne och OOM-beteende"
-
-#: src/views/stress_test_view.rs:166
-msgid "Warning: This will consume system memory and may cause instability"
-msgstr ""
-"Varning: Detta kommer att förbruka systemminnet och kan orsaka instabilitet"
-
-#: src/views/zram_view.rs:445
-msgid "Zram configuration saved. The device will be created shortly."
-msgstr "Zram-konfigurationen sparad. Enheten skapas inom kort."
-
-#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
-msgid "<i>Recommended swappiness: {0} ({1})</i>"
-msgstr "<i>Rekommenderad swappiness: {0} ({1})</i>"
-
-#: src/views/zram_view.rs:90
-msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
-msgstr "<i>Rekommenderat: {0} MiB, lz4, prioritet 100 (för {1} GiB RAM)</i>"
-
-#: src/views/swap_view.rs:777
-msgid "Active — {0} GiB used / {1} GiB total"
-msgstr "Aktiv — {0} GiB använt / {1} GiB totalt"
-
-#: src/swap/exec.rs:26 src/swap/exec.rs:68
-msgid "Authentication cancelled"
-msgstr "Autentisering avbruten"
 
 #: src/swap/swapfile.rs:113
 msgid "Cannot inspect the root filesystem"
@@ -594,6 +146,124 @@ msgstr "Kan inte läsa /proc/swaps: {0}"
 msgid "Cannot read {0}: {1}"
 msgstr "Kan inte läsa {0}: {1}"
 
+#: src/views/dashboard_view.rs:209
+msgid "Channels"
+msgstr "Kanaler"
+
+#: src/views/stress_test_view.rs:618
+msgid "Completed successfully — memory pressure test passed."
+msgstr "Slutförd med framgång – test av minnesbelastning klarat."
+
+#: src/views/swap_view.rs:188
+msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
+msgstr "Komprimera swap-sidor i en RAM-pool – snabbare än diskbyte. Använd Zram eller Zswap, inte båda."
+
+#: src/views/zram_view.rs:73
+msgid "Compressed RAM block device — fast in-memory swap"
+msgstr "Komprimerad RAM-blockenhet – snabb in-memory-swap"
+
+#: src/views/swap_view.rs:271
+msgid "Compression algorithm"
+msgstr "Komprimeringsalgoritm"
+
+#: src/views/memory_protection_view.rs:708
+msgid "Could not apply settings: {0}"
+msgstr "Kunde inte tillämpa inställningar: {0}"
+
+#: src/views/memory_protection_view.rs:557
+msgid "Could not read resource settings: {0}"
+msgstr "Kunde inte läsa resursinställningar: {0}"
+
+#: src/views/zram_view.rs:384
+msgid "Create"
+msgstr "Skapa"
+
+#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
+msgid "Create Zram Device"
+msgstr "Skapa Zram-enhet"
+
+#: src/views/zram_view.rs:120
+msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgstr "Skapa en komprimerad RAM-swapenhet för snabbare hantering av minnesbrist."
+
+#: src/views/memory_protection_view.rs:213
+#: src/views/memory_protection_view.rs:597
+msgid "Custom (unchanged)"
+msgstr "Anpassad (oförändrad)"
+
+#: src/window.rs:110
+msgid "Dashboard"
+msgstr "Instrumentpanel"
+
+#: src/views/memory_protection_view.rs:191
+msgid "Desktop memory protection"
+msgstr "Minneskydd för skrivbordet"
+
+#: src/views/memory_protection_view.rs:640
+msgid "Desktop resource priority is disabled."
+msgstr "Prioritering av skrivbordets resurser är inaktiverad."
+
+#: src/views/memory_protection_view.rs:638
+msgid "Desktop resource priority is enabled."
+msgstr "Prioritering av skrivbordets resurser är aktiverad."
+
+#: src/views/zram_view.rs:576
+msgid "Destroy Zram Device"
+msgstr "Ta bort Zram-enhet"
+
+#: src/views/zram_view.rs:444
+msgid "Device Created"
+msgstr "Enhet skapad"
+
+#: src/views/dashboard_view.rs:525
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+#: src/views/swap_view.rs:839
+msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
+msgstr "Inaktiverad på Btrfs eftersom en swapfil i rotvolymen skulle hindra återställningspunkter i Disk Snapshots Manager"
+
+#: src/views/swap_view.rs:526
+msgid "Disabling Zswap..."
+msgstr "Inaktiverar Zswap…"
+
+#: src/views/swap_view.rs:582
+msgid "Disabling swap…"
+msgstr "Inaktiverar swap…"
+
+#: src/views/swap_view.rs:102
+msgid "Disk Swap Configuration"
+msgstr "Konfiguration av virtuell minne"
+
+#: src/views/dashboard_view.rs:636
+msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
+msgstr "Växlingsutrymme på disk är aktivt med minneskomprimering – ditt system är väl skyddat mot minnesbrist."
+
+#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
+msgid "Duration:"
+msgstr "Varaktighet:"
+
+#: src/views/dashboard_view.rs:631
+msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
+msgstr "Aktivera Zram för snabbt komprimerat växlingsutrymme i RAM-minnet – det är 10× snabbare än växlingsutrymme på disk och minskar kraftigt antalet I/O-operationer vid minnesbrist."
+
+#: src/views/swap_view.rs:524
+msgid "Enabling Zswap..."
+msgstr "Aktiverar Zswap…"
+
+#: src/views/swap_view.rs:584
+msgid "Enabling swap…"
+msgstr "Aktiverar swap…"
+
+#: src/views/stress_test_view.rs:176
+msgid "Ensure important work is saved before running this test."
+msgstr "Säkerställ att viktigt arbete är sparat innan du kör detta test."
+
+#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
+#: src/views/zram_view.rs:187
+msgid "Error"
+msgstr "Fel"
+
 #: src/swap/exec.rs:18 src/swap/exec.rs:52
 msgid "Failed to execute pkexec: {0}"
 msgstr "Kunde inte köra pkexec: {0}"
@@ -610,26 +280,42 @@ msgstr "Kunde inte ställa in swappiness: {0} / {1}"
 msgid "Failed to wait on pkexec: {0}"
 msgstr "Kunde inte vänta på pkexec: {0}"
 
+#: src/views/memory_protection_view.rs:216
+msgid "Foreground application priority"
+msgstr "Prioritet för appen i förgrunden"
+
+#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
+msgid "Free"
+msgstr "Ledigt"
+
+#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
+#: src/views/stress_test_view.rs:406
+msgid "Growth speed"
+msgstr "Tillväxt hastighet"
+
 #: src/i18n.rs:24
 msgid "Hello {0}, you have {1} messages"
 msgstr "Hej {0}, du har {1} meddelanden"
 
+#: src/views/dashboard_view.rs:291
+msgid "Hibernation"
+msgstr "Viloläge"
+
+#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
+msgid "Hibernation Warning"
+msgstr "Varning för viloläge"
+
+#: src/views/memory_protection_view.rs:212
+msgid "Higher"
+msgstr "Högre"
+
 #: src/views/swap_view.rs:239
-msgid ""
-"How aggressively the kernel swaps — lower = stay in RAM longer (recommended:"
-" {0})"
-msgstr ""
-"Hur aggressivt kärnan byter ut minne — lägre värde = håll i RAM längre "
-"(rekommenderat: {0})"
+msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
+msgstr "Hur aggressivt kärnan byter ut minne — lägre värde = håll i RAM längre (rekommenderat: {0})"
 
 #: src/views/swap_view.rs:236
-msgid ""
-"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
-"fast compressed RAM over disk cache (recommended: {0})"
-msgstr ""
-"Hur aggressivt kärnan använder virtuellt minne — med aktiv Zram, ställ in på"
-" {0} för att föredra snabb komprimerad RAM framför diskenhetens cache "
-"(rekommenderat: {0})"
+msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
+msgstr "Hur aggressivt kärnan använder virtuellt minne — med aktiv Zram, ställ in på {0} för att föredra snabb komprimerad RAM framför diskenhetens cache (rekommenderat: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -639,13 +325,141 @@ msgstr "Inaktiv ({0} GiB tillgängligt)"
 msgid "Idle — {0} MiB available"
 msgstr "Inaktiv — {0} MiB tillgängligt"
 
+#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
+msgid "Loading..."
+msgstr "Laddar..."
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
+msgid "Manage virtual memory settings"
+msgstr "Hantera inställningar för virtuellt minne"
+
+#: data/com.anduinos.swapcontrol.desktop:70
+msgid "Manage virtual memory, compression, and swap settings"
+msgstr "Hantera virtuellt minne, komprimering och swap-inställningar"
+
+#: src/views/swap_view.rs:288
+msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
+msgstr "Max % av RAM som den komprimerade poolen får uppta. Rekommenderas: 20%"
+
+#: src/views/stress_test_view.rs:237
+msgid "Maximum hold time"
+msgstr "Maximal väntetid"
+
+#: src/views/swap_view.rs:287
+msgid "Maximum pool percent"
+msgstr "Maximal poolprocent"
+
 #: src/swap/sysctl.rs:83
 msgid "MemTotal not found"
 msgstr "MemTotal hittades inte"
 
+#: src/views/dashboard_view.rs:147
+msgid "Memory Overview"
+msgstr "Minnesöversikt"
+
+#: src/views/memory_protection_view.rs:102 src/window.rs:135
+msgid "Memory Protection"
+msgstr "Minnesskydd"
+
+#: src/views/memory_protection_view.rs:193
+msgid "MiB; protection is capped by the shared memory budget, not reserved."
+msgstr "MiB; skyddet begränsas av den gemensamma minnesbudgeten och reserverar inte RAM."
+
+#: src/views/zram_view.rs:119
+msgid "No Zram Devices"
+msgstr "Inga Zram-enheter"
+
+#: src/views/dashboard_view.rs:478
+msgid "No device"
+msgstr "Ingen enhet"
+
+#: src/views/dashboard_view.rs:614
+msgid "No disk swap detected"
+msgstr "Ingen virtuell minnesbyte upptäckt"
+
+#: src/views/dashboard_view.rs:630
+msgid "No memory acceleration enabled"
+msgstr "Ingen minnesacceleration aktiverad"
+
+#: src/views/swap_view.rs:743
+msgid "No swap partition — a legacy swap file can be managed below"
+msgstr "Ingen swap-partition – en äldre swapfil kan hanteras nedan"
+
+#: src/views/dashboard_view.rs:568
+msgid "None"
+msgstr "Ingen"
+
+#: src/views/memory_protection_view.rs:210
+msgid "Normal"
+msgstr "Normal"
+
+#: src/views/dashboard_view.rs:578
+msgid "Not configured"
+msgstr "Ej konfigurerad"
+
+#: src/views/swap_view.rs:799
+msgid "Not created — at least 20 GiB must remain free"
+msgstr "Ej skapad – minst 20 GiB måste vara ledigt"
+
+#: src/views/swap_view.rs:797
+msgid "Not created — choose a size below to add one"
+msgstr "Ej skapad – välj en storlek nedan för att lägga till en"
+
+#: src/views/dashboard_view.rs:586
+msgid "Not ready"
+msgstr "Ej klar"
+
+#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
+msgid "Off"
+msgstr "Av"
+
+#: src/views/dashboard_view.rs:559
+msgid "On"
+msgstr "På"
+
+#: src/views/swap_view.rs:306
+msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
+msgstr "Spara endast sidor som komprimeras till ≤ denna procentandel av originalet. Högre värde = fler sidor lagras i cache. Rekommenderat: 90 %"
+
+#: src/views/dashboard_view.rs:635
+msgid "Optimal memory configuration"
+msgstr "Optimal minneskonfiguration"
+
+#: src/views/swap_view.rs:837
+msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgstr "Valfri kompatibilitetsfil; 0 GiB tar bort den och 20 GiB förblir reserverat för systemet"
+
+#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
+msgid "Peak allocated:"
+msgstr "Maximalt allokerat:"
+
+#: src/views/swap_view.rs:795
+msgid "Present but inactive"
+msgstr "Finns men är inaktiv"
+
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
 msgstr "Finns men inaktiv — aktivering är inaktiverad på {0}"
+
+#: src/views/memory_protection_view.rs:134
+msgid "Prioritize resources needed by the desktop (recommended)"
+msgstr "Prioritera resurser som skrivbordet behöver (rekommenderas)"
+
+#: src/views/zram_view.rs:372
+msgid "Priority"
+msgstr "Prioritet"
+
+#: src/views/memory_protection_view.rs:110
+msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
+msgstr "Skydda skrivbordsresponsivitet under belastning med cgroup-minnesåtervinningsskydd och förgrundsprioritet — låser inte RAM statiskt"
+
+#: src/views/stress_test_view.rs:214
+msgid "RAM"
+msgstr "RAM"
 
 #: src/views/stress_test_view.rs:681
 msgid ""
@@ -655,17 +469,150 @@ msgstr ""
 "RAM: {0} GiB totalt · {1} GiB använt · {2} GiB tillgängligt\n"
 "Bytminne använt: {3} GiB"
 
+#: src/views/dashboard_view.rs:574
+msgid "Ready"
+msgstr "Klar"
+
+#: src/views/dashboard_view.rs:154
+msgid "Real-time RAM, swap, and compression subsystem status"
+msgstr "Status för minne, swap och komprimering i realtid"
+
+#: src/views/swap_view.rs:313
+msgid "Reclaim pool pages under memory pressure. Recommended: ON"
+msgstr "Hämta tillbaka poolminnessidor vid minnespress. Rekommenderas: PÅ"
+
+#: src/views/memory_protection_view.rs:211
+msgid "Recommended"
+msgstr "Rekommenderad"
+
+#: src/views/zram_view.rs:559
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/views/swap_view.rs:212
+msgid "Remove incompatible file"
+msgstr "Ta bort inkompatibel fil"
+
+#: src/views/swap_view.rs:382
+msgid "Removing incompatible swap file…"
+msgstr "Tar bort inkompatibel swapfil…"
+
 #: src/views/swap_view.rs:678
 msgid "Resize"
 msgstr "Ändra storlek"
+
+#: src/views/swap_view.rs:835
+msgid "Resize is locked because this file is the configured hibernation resume target"
+msgstr "Ändring av storlek är låst eftersom denna fil är det konfigurerade återställningsmålet för viloläge"
+
+#: src/views/memory_protection_view.rs:701
+msgid "Resource settings applied."
+msgstr "Resursinställningarna har tillämpats."
+
+#: src/views/memory_protection_view.rs:223
+#: src/views/memory_protection_view.rs:226
+#: src/views/memory_protection_view.rs:432
+msgid "Restore Recommended Settings"
+msgstr "Återställ rekommenderade inställningar"
+
+#: src/views/dashboard_view.rs:582
+msgid "Resume target inactive"
+msgstr "Återställningsmål inaktivt"
+
+#: src/views/dashboard_view.rs:580
+msgid "Resume target missing"
+msgstr "Återställningsmål saknas"
+
+#: src/views/memory_protection_view.rs:176
+msgid "Retry"
+msgstr "Försök igen"
+
+#: src/views/swap_view.rs:109
+msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgstr "Granska installerarhanterade swap-partitioner och hantera den äldre kompletterande swapfilen"
+
+#: src/views/stress_test_view.rs:365
+msgid "Run Again"
+msgstr "Kör igen"
+
+#: src/views/stress_test_view.rs:284
+msgid "Run Stress Test"
+msgstr "Kör stress-test"
+
+#: src/views/swap_view.rs:312
+msgid "Shrinker"
+msgstr "Minneskomprimerare"
+
+#: src/views/stress_test_view.rs:112
+msgid "Simulate memory pressure to test swap and OOM behavior"
+msgstr "Simulera minnespress för att testa virtuell minne och OOM-beteende"
+
+#: src/views/zram_view.rs:274
+msgid "Size (MiB)"
+msgstr "Storlek (MiB)"
+
+#: src/views/memory_protection_view.rs:164
+msgid "Some choices are overridden by administrator or personal configuration."
+msgstr "Vissa val åsidosätts av administratörens eller personliga inställningar."
+
+#: src/views/memory_protection_view.rs:151
+msgid "Some personal application settings could not be read. You can still change the system settings."
+msgstr "Vissa personliga programinställningar kunde inte läsas. Du kan fortfarande ändra systeminställningarna."
+
+#: src/views/dashboard_view.rs:208
+msgid "Speed"
+msgstr "Hastighet"
+
+#: src/views/stress_test_view.rs:105 src/window.rs:114
+msgid "Stress Test"
+msgstr "Stress-test"
+
+#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
+#: src/window.rs:112
+msgid "Swap"
+msgstr "Swap"
+
+#: src/progress_dialog.rs:24 src/window.rs:59
+#: data/com.anduinos.swapcontrol.desktop:24
+msgid "Swap Control"
+msgstr "Virtuellt minneskontroll"
 
 #: src/views/swap_view.rs:842
 msgid "Swap file resizing is unsupported on {0}"
 msgstr "Ändring av storlek på utbytesfil stöds inte på {0}"
 
+#: src/views/swap_view.rs:160
+msgid "Swap partition"
+msgstr "Swap-partition"
+
+#: src/views/dashboard_view.rs:584
+msgid "Swap too small"
+msgstr "Swap för liten"
+
+#: src/views/swap_view.rs:152
+msgid "Swap usage"
+msgstr "Användning av virtuellt minne"
+
+#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
+#: src/views/swap_view.rs:682
+msgid "Swappiness"
+msgstr "Swappiness"
+
+#: src/views/dashboard_view.rs:625
+msgid "Swappiness not optimized for Zram"
+msgstr "Swappiness är inte optimerad för Zram"
+
+#: src/views/stress_test_view.rs:211
+msgid "Target Pressure"
+msgstr "Målbelastning"
+
 #: src/progress_dialog.rs:58
 msgid "Task panicked: {0}"
 msgstr "Uppdraget kraschade: {0}"
+
+#: src/views/stress_test_view.rs:350
+msgid "Test Complete"
+msgstr "Testet är klart"
 
 #: src/swap/persist.rs:74
 msgid ""
@@ -691,27 +638,78 @@ msgstr ""
 "Ändringar av Zswap kan inte tillämpas eller göras permanenta utan det.\n"
 "Installera 'anduinos-swap-config' för att hantera zswap från det här gränssnittet."
 
+#: src/views/memory_protection_view.rs:634
+msgid "The resource services do not match the saved setting."
+msgstr "Resurstjänsternas tillstånd motsvarar inte den sparade inställningen."
+
+#: src/views/swap_view.rs:603
+msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
+msgstr "Den här swapfilen är det konfigurerade återställningsmålet. Om den inaktiveras slutar viloläget att fungera. Vill du fortsätta?"
+
+#: src/views/swap_view.rs:710
+msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
+msgstr "Den här swapfilen är det konfigurerade återställningsmålet. Dess fysiska förskjutning skulle ändras, så ändring av storlek är låst tills viloläge inaktiveras."
+
 #: src/views/zram_view.rs:578
-msgid ""
-"This will immediately remove {0} and flush its contents to disk swap. "
-"Continue?"
-msgstr ""
-"Detta kommer omedelbart att ta bort {0} och skriva ut dess innehåll till "
-"swap på disken. Vill du fortsätta?"
+msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgstr "Detta kommer omedelbart att ta bort {0} och skriva ut dess innehåll till swap på disken. Vill du fortsätta?"
+
+#: src/views/dashboard_view.rs:206
+msgid "Total RAM"
+msgstr "Totalt RAM-minne"
+
+#: src/views/dashboard_view.rs:207
+msgid "Type"
+msgstr "Typ"
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
 msgstr "Otillgänglig på {0}; partitionsväxlingen förblir aktiv"
 
+#: src/views/dashboard_view.rs:576
+msgid "Unsupported"
+msgstr "Ej stödd"
+
+#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
+msgid "Used"
+msgstr "Använt"
+
+#: data/com.anduinos.swapcontrol.desktop:47
+msgid "Virtual Memory Settings"
+msgstr "Inställningar för virtuellt minne"
+
+#: src/views/stress_test_view.rs:166
+msgid "Warning: This will consume system memory and may cause instability"
+msgstr "Varning: Detta kommer att förbruka systemminnet och kan orsaka instabilitet"
+
+#: src/views/dashboard_view.rs:615
+msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
+msgstr "När RAM-minnet är fullt kan kärnan avsluta program. Aktivera växlingsutrymme på disk som en tillförlitlig säkerhetsmarginal."
+
+#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
+#: src/window.rs:111
+msgid "Zram"
+msgstr "Zram"
+
+#: src/views/zram_view.rs:66
+msgid "Zram Devices"
+msgstr "Zram-enheter"
+
+#: src/views/dashboard_view.rs:619
+msgid "Zram and Zswap are both active"
+msgstr "Zram och Zswap är båda aktiva"
+
+#: src/views/dashboard_view.rs:620
+msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
+msgstr "Zram och Zswap är ömsesidigt uteslutande – var och en skapar sin egen komprimerade RAM-pool. Att köra båda slösar CPU-resurser och kan orsaka allvarliga prestandaproblem genom ständig minnesväxling. Inaktivera en av dem."
+
+#: src/views/zram_view.rs:445
+msgid "Zram configuration saved. The device will be created shortly."
+msgstr "Zram-konfigurationen sparad. Enheten skapas inom kort."
+
 #: src/views/dashboard_view.rs:626
-msgid ""
-"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer"
-" fast compressed RAM swap — dropping file cache when zram is available "
-"wastes I/O performance."
-msgstr ""
-"Zram är aktivt men swappiness är {0} istället för {1}. Ställ in den på {1} "
-"för att föredra snabbt komprimerat RAM-virtuellt minne — att kasta filcachen"
-" när Zram finns tillgängligt slöser med I/O-prestanda."
+msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
+msgstr "Zram är aktivt men swappiness är {0} istället för {1}. Ställ in den på {1} för att föredra snabbt komprimerat RAM-virtuellt minne — att kasta filcachen när Zram finns tillgängligt slöser med I/O-prestanda."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -721,6 +719,11 @@ msgstr "Zram-persistens inaktiverad"
 msgid "Zram persistence enabled"
 msgstr "Zram-persistens aktiverad"
 
+#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
+#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
+msgid "Zswap"
+msgstr "Zswap"
+
 #: src/swap/persist.rs:148
 msgid "Zswap persistence disabled"
 msgstr "Zswap-persistens inaktiverad"
@@ -729,9 +732,29 @@ msgstr "Zswap-persistens inaktiverad"
 msgid "Zswap persistence enabled"
 msgstr "Zswap-persistens aktiverad"
 
+#: src/views/stress_test_view.rs:217
+msgid "default"
+msgstr "standard"
+
 #: src/views/dashboard_view.rs:172 src/views/swap_view.rs:127
 msgid "for {0} GiB RAM"
 msgstr "för {0} GiB RAM"
+
+#: src/views/swap_view.rs:272
+msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
+msgstr "lz4 = snabb (rekommenderas), zstd = bäst kompressionsgrad, lzo = äldre standard. Ändring kräver omstart av zswap."
+
+#: src/views/stress_test_view.rs:216
+msgid "range"
+msgstr "intervall"
+
+#: src/views/stress_test_view.rs:238
+msgid "seconds"
+msgstr "sekunder"
+
+#: data/com.anduinos.swapcontrol.desktop:99
+msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
+msgstr "swap;minne;zswap;zram;swappiness;virtuellt minne;komprimering;RAM;"
 
 #: src/swap/sysctl.rs:133
 msgid "swappiness updated"
@@ -740,6 +763,18 @@ msgstr "Swappiness uppdaterad"
 #: src/swap/persist.rs:37
 msgid "systemctl {0} failed: {1}"
 msgstr "systemctl {0} misslyckades: {1}"
+
+#: src/views/swap_view.rs:727
+msgid "unknown"
+msgstr "okänt"
+
+#: src/views/swap_view.rs:123
+msgid "with Zram"
+msgstr "med Zram"
+
+#: src/views/dashboard_view.rs:167
+msgid "with Zram active — prefer fast compressed RAM over disk cache"
+msgstr "med aktiv Zram — föredra snabb komprimerad RAM framför diskenhetens cache"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -758,32 +793,8 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · sparad {1}%"
 
 #: src/views/swap_view.rs:759
-msgid ""
-"{0} — installer-managed; size cannot be changed while the system is running"
-msgstr ""
-"{0} — hanteras av installatören; storleken kan inte ändras medan systemet är"
-" i drift"
-
-#: data/com.anduinos.swapcontrol.desktop:99
-msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
-msgstr "swap;minne;zswap;zram;swappiness;virtuellt minne;komprimering;RAM;"
-
-#: data/com.anduinos.swapcontrol.desktop:70
-msgid "Manage virtual memory, compression, and swap settings"
-msgstr "Hantera virtuellt minne, komprimering och swap-inställningar"
-
-#: data/com.anduinos.swapcontrol.desktop:47
-msgid "Virtual Memory Settings"
-msgstr "Inställningar för virtuellt minne"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
-msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr ""
-"Autentisering krävs för att ändra inställningar för swap, zswap och zram"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
-msgid "Manage virtual memory settings"
-msgstr "Hantera inställningar för virtuellt minne"
+msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgstr "{0} — hanteras av installatören; storleken kan inte ändras medan systemet är i drift"
 
 #~ msgid "Disabling swap will break hibernation. Continue?"
 #~ msgstr "Inaktivering av swap kommer att bryta viloläge. Vill du fortsätta?"
@@ -804,9 +815,7 @@ msgstr "Hantera inställningar för virtuellt minne"
 #~ msgstr "Tar bort Zram-enhet…"
 
 #~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr ""
-#~ "Diskbaserad virtuell minnesfil — sista försvarslinjen när RAM-minnet är "
-#~ "fullt"
+#~ msgstr "Diskbaserad virtuell minnesfil — sista försvarslinjen när RAM-minnet är fullt"
 
 #~ msgid "Hibernation not detected — recommended: {0} GiB"
 #~ msgstr "Dvala upptäcktes inte — rekommenderas: {0} GiB"
@@ -818,9 +827,7 @@ msgstr "Hantera inställningar för virtuellt minne"
 #~ msgstr "Komprimerat write-back-cache för swap"
 
 #~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr ""
-#~ "Komprimerad skribeback cache — fångar sidor innan diskbaserat virtuellt "
-#~ "minne"
+#~ msgstr "Komprimerad skribeback cache — fångar sidor innan diskbaserat virtuellt minne"
 
 #~ msgid "How much RAM zswap can use for compressed pages"
 #~ msgstr "Hur mycket RAM-minne zswap kan använda för komprimerade sidor"
@@ -843,12 +850,8 @@ msgstr "Hantera inställningar för virtuellt minne"
 #~ msgid "lzo-rle is fastest, zstd saves more space"
 #~ msgstr "lzo-rle är snabbast, zstd sparar mest utrymme"
 
-#~ msgid ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
 
-#~ msgid ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
