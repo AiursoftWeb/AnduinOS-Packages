@@ -13,7 +13,7 @@ use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::{gdk, gio, glib};
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::rc::Rc;
 use std::time::Duration;
 use zeroize::Zeroizing;
@@ -1474,6 +1474,8 @@ fn rebuild_login(
         ))
         .build();
     let mode_busy = Rc::new(Cell::new(false));
+    let active_mode_check: Rc<RefCell<Option<glib::WeakRef<gtk::CheckButton>>>> =
+        Rc::new(RefCell::new(None));
     let mut first_mode_check: Option<gtk::CheckButton> = None;
     for (mode, title, subtitle) in [
         (
@@ -1504,10 +1506,15 @@ fn rebuild_login(
             first_mode_check = Some(check.clone());
         }
         check.set_active(mode == gdm_mode);
+        if mode == gdm_mode {
+            *active_mode_check.borrow_mut() = Some(check.downgrade());
+        }
         row.add_prefix(&check);
         row.set_activatable_widget(Some(&check));
         let weak = window.downgrade();
         let busy = mode_busy.clone();
+        let active_mode_check = active_mode_check.clone();
+        let warn_backup = needs_two_factor_backup_confirmation(mode, username, enrollments);
         check.connect_toggled(move |button| {
             if !button.is_active() || mode == gdm_mode || busy.get() {
                 return;
@@ -1516,7 +1523,25 @@ fn rebuild_login(
             let parent = button.root().and_downcast::<gtk::Window>();
             let weak = weak.clone();
             let busy = busy.clone();
+            let active_mode_check = active_mode_check.clone();
             glib::spawn_future_local(async move {
+                if warn_backup {
+                    let confirmed = match parent.as_ref() {
+                        Some(parent) => confirm_two_factor_without_backup(parent).await,
+                        None => false,
+                    };
+                    if !confirmed {
+                        if let Some(previous) = active_mode_check
+                            .borrow()
+                            .as_ref()
+                            .and_then(|weak| weak.upgrade())
+                        {
+                            previous.set_active(true);
+                        }
+                        busy.set(false);
+                        return;
+                    }
+                }
                 let task = move || backend::set_gdm_mode(mode);
                 let result = if let Some(parent) = parent {
                     progress_dialog::run_with_progress(
@@ -3190,4 +3215,88 @@ fn show_error_with_heading<W: IsA<gtk::Widget>>(widget: &W, heading: &str, messa
         .build();
     dialog.add_response("close", &i18n("Close"));
     dialog.present(widget.root().and_downcast_ref::<gtk::Window>());
+}
+
+fn needs_two_factor_backup_confirmation(
+    mode: GdmSignInMode,
+    username: &str,
+    enrollments: &[Enrollment],
+) -> bool {
+    if mode != GdmSignInMode::TwoFactor {
+        return false;
+    }
+    let enrolled_keys = enrollments
+        .iter()
+        .filter(|item| item.username == username && item.purpose == "gdm")
+        .map(|item| item.serial.as_str())
+        .collect::<BTreeSet<_>>();
+    enrolled_keys.len() < 2
+}
+
+async fn confirm_two_factor_without_backup(parent: &gtk::Window) -> bool {
+    let dialog = adw::AlertDialog::builder()
+        .heading(i18n("Enable two-factor sign-in without a backup key?"))
+        .body(i18n(
+            "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts.",
+        ))
+        .close_response("cancel")
+        .default_response("cancel")
+        .build();
+    dialog.add_response("cancel", &i18n("Cancel"));
+    dialog.add_response("enable", &i18n("Enable Two-Factor"));
+    dialog.set_response_appearance("enable", adw::ResponseAppearance::Destructive);
+    dialog.choose_future(Some(parent)).await.as_str() == "enable"
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn enrollment(username: &str, purpose: &str, serial: &str) -> Enrollment {
+        Enrollment {
+            username: username.to_string(),
+            purpose: purpose.to_string(),
+            serial: serial.to_string(),
+            credential: "cred".to_string(),
+        }
+    }
+
+    #[test]
+    fn two_factor_requires_confirmation_when_user_has_fewer_than_two_gdm_keys() {
+        let one_key_plus_other = vec![
+            enrollment("alice", "gdm", "11111111"),
+            enrollment("alice", "sudo", "22222222"),
+            enrollment("bob", "gdm", "33333333"),
+        ];
+        assert!(needs_two_factor_backup_confirmation(
+            GdmSignInMode::TwoFactor,
+            "alice",
+            &[],
+        ));
+        assert!(needs_two_factor_backup_confirmation(
+            GdmSignInMode::TwoFactor,
+            "alice",
+            &one_key_plus_other,
+        ));
+        assert!(!needs_two_factor_backup_confirmation(
+            GdmSignInMode::LockScreenOnly,
+            "alice",
+            &one_key_plus_other,
+        ));
+        assert!(!needs_two_factor_backup_confirmation(
+            GdmSignInMode::Passwordless,
+            "alice",
+            &one_key_plus_other,
+        ));
+
+        let two_gdm_keys = vec![
+            enrollment("alice", "gdm", "11111111"),
+            enrollment("alice", "gdm", "22222222"),
+        ];
+        assert!(!needs_two_factor_backup_confirmation(
+            GdmSignInMode::TwoFactor,
+            "alice",
+            &two_gdm_keys,
+        ));
+    }
 }
