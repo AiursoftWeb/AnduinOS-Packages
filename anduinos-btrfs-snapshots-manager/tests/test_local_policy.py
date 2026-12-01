@@ -145,6 +145,7 @@ printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
         self.assertEqual(self.admin.read_text(), "administrator override\n")
         self.assertEqual(self.snapshot.read_bytes(), b"irreplaceable snapshot")
         self.assertIn("verify --update-grub", calls)
+        self.assertIn("systemctl enable --now anduinos-btrfs-snapshots-manager-scrub.timer", calls)
 
     def test_configuration_rejects_symlink_without_overwriting_destination(self):
         destination = self.root / "etc/private-data"
@@ -167,9 +168,13 @@ printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
     def test_purge_preserves_snapshot_data_and_administrator_overrides(self):
         (self.config / "apt-snapshots.toml").write_text("old settings")
         (self.config / "automation.toml").write_text("old settings")
+        state_dir = self.root / "var/lib/anduinos-btrfs-snapshots-manager"
+        state_dir.mkdir(parents=True, exist_ok=True)
+        (state_dir / "integrity-state.json").write_text("{}")
         result, _ = self.run_script("postrm.sh", "purge")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(self.config.exists())
+        self.assertFalse(state_dir.exists())
         self.assertEqual(self.snapshot.read_bytes(), b"irreplaceable snapshot")
         self.assertEqual(self.admin.read_text(), "administrator override\n")
 

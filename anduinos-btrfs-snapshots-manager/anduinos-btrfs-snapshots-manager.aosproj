@@ -58,6 +58,8 @@
     <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-helper.service" AutoEnable="false" />
     <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-scheduler.service" AutoEnable="false" />
     <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-scheduler.timer" AutoEnable="true" />
+    <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-scrub.service" AutoEnable="false" />
+    <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-scrub.timer" AutoEnable="true" />
     <SystemdUnit Include="data/anduinos-btrfs-snapshots-manager-confirm.service" AutoEnable="false" />
   </ItemGroup>
 

@@ -6,6 +6,7 @@ Documentation=file:/usr/share/doc/anduinos-btrfs-snapshots-manager/README.md
 Type=dbus
 BusName=org.anduinos.BtrfsSnapshotsManager
 ExecStart=/usr/libexec/anduinos-btrfs-snapshots-manager-helper
+ExecStopPost=-/usr/libexec/anduinos-btrfs-snapshots-manager-helper --reconcile-scrub-limits
 NoNewPrivileges=true
 PrivateTmp=true
 PrivateNetwork=true
@@ -18,10 +19,11 @@ StateDirectory=btrfs
 StateDirectoryMode=0755
 # A leading '-' keeps the helper available on unsupported/non-Btrfs systems so
 # the GUI can report the layout read-only instead of failing D-Bus activation.
-# btrfs-progs temporarily updates each device's scrub_speed_max sysfs knob
-# when a scrub starts, then restores it when the run ends. /home is writable
-# only so the explicit, user-confirmed Home defragmentation action can rewrite
-# file extents; snapshot storage remains outside that traversal.
+# The helper temporarily updates each device's scrub_speed_max sysfs knob
+# during automatic scrubs, persists a lease in /var/lib/anduinos-btrfs-snapshots-manager,
+# and restores the original limit on completion, cancel, failure, or stop.
+# /home is writable only so the explicit, user-confirmed Home defragmentation
+# action can rewrite file extents; snapshot storage remains outside that traversal.
 ReadWritePaths=-/home -/.snapshots -/var/lib/anduinos-btrfs-snapshots-manager -/sys/fs/btrfs -/etc/anduinos-btrfs-snapshots-manager -/boot/grub -/boot/efi -/run/media -/media -/mnt
 RestrictAddressFamilies=AF_UNIX AF_NETLINK
 RestrictNamespaces=true

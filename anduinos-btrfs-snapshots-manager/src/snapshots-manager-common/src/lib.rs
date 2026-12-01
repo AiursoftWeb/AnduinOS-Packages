@@ -15,7 +15,9 @@ pub use anduinos_layout::{
 };
 pub use automation::{
     AUTOMATION_SCHEMA_VERSION, AutomationConfig, DEFAULT_MINIMUM_FREE_SPACE_GIB,
-    MAXIMUM_MINIMUM_FREE_SPACE_GIB, NotificationPolicy,
+    DEFAULT_SCRUB_INTERVAL_DAYS, DEFAULT_SCRUB_SPEED_LIMIT_MIB_PER_SEC, IntegrityPolicy,
+    MAX_SCRUB_INTERVAL_DAYS, MAX_SCRUB_SPEED_LIMIT_MIB_PER_SEC, MAXIMUM_MINIMUM_FREE_SPACE_GIB,
+    MIN_SCRUB_INTERVAL_DAYS, NotificationPolicy,
 };
 pub use config::SnapshotsManagerConfig;
 pub use format::{format_bytes, format_elapsed_time};
