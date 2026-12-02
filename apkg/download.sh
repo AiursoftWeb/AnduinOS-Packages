@@ -7,11 +7,11 @@ need_cmd curl
 need_cmd sha256sum coreutils
 need_cmd unzip
 
-VERSION="10.0.70"
+VERSION="10.0.79"
 PACKAGE="aiursoft.apkg.client.${VERSION}.nupkg"
 PACKAGE_URL="https://api.nuget.org/v3-flatcontainer/aiursoft.apkg.client/${VERSION}/${PACKAGE}"
-PACKAGE_SHA256="c1b042ee785ba1b22f325b836313b4cb2b2a1ddda8b0b041254685d45a1bb688"
-SOURCE_COMMIT="809f42a0ccc64f397e5e20ad2af14a74a38600b3"
+PACKAGE_SHA256="4f723875d67ccc7866efb2a686b42c8b7a2e40683293e114ce2f923fee035e6e"
+SOURCE_COMMIT="8e4fab7d092510ea2d58c9e5be4717cd827750f6"
 LICENSE_URL="https://raw.githubusercontent.com/AiursoftWeb/Apkg/${SOURCE_COMMIT}/LICENSE"
 LICENSE_SHA256="bd4349a7d3733577855e0d61f7cb4bd1675beec1e379da490b3694957501fff2"
 CACHE_DIR="$SCRIPT_DIR/deploy/cache"
