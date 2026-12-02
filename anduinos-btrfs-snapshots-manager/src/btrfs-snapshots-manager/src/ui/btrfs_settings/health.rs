@@ -11,8 +11,8 @@ use snapshots_manager_common::{
 
 use super::filesystem::format_bytes;
 use crate::dbus_client::{
-    BtrfsFilesystemStatus, BtrfsIntegrityStatus, SmartDiskHealth, SmartHealthStatus,
-    SnapshotsManagerHelperClient,
+    BtrfsFilesystemStatus, BtrfsIntegrityAlert, BtrfsIntegrityStatus, SmartDiskHealth,
+    SmartHealthStatus, SnapshotsManagerHelperClient,
 };
 use crate::i18n::{tr, trf};
 
@@ -550,12 +550,9 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
     }
 
     let integrity = &status.integrity;
-    if integrity.last_completed_uncorrectable_errors > 0
-        || integrity
-            .pending_alert
-            .as_ref()
-            .is_some_and(|alert| alert.kind == "uncorrectable")
-    {
+    // Current health status is driven strictly by the latest completed check and
+    // current failure streak, never conflated with historical undelivered alerts.
+    if integrity.last_completed_uncorrectable_errors > 0 {
         return IntegrityPresentation {
             title: tr("Uncorrectable errors found"),
             subtitle: tr("Back up important files and check your storage drive."),
@@ -575,18 +572,8 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
         };
     }
 
-    if integrity.consecutive_failures >= PERSISTENT_FAILURE_DISPLAY_THRESHOLD
-        || integrity
-            .pending_alert
-            .as_ref()
-            .is_some_and(|alert| alert.kind == "maintenance_failed")
-    {
-        let reason = integrity.last_failure_reason.as_deref().or_else(|| {
-            integrity
-                .pending_alert
-                .as_ref()
-                .and_then(|alert| alert.reason.as_deref())
-        });
+    if integrity.consecutive_failures >= PERSISTENT_FAILURE_DISPLAY_THRESHOLD {
+        let reason = integrity.last_failure_reason.as_deref();
         let subtitle = match reason {
             Some("speed_limit_unavailable") => tr(
                 "Recent automatic checks were deferred because the speed limit could not be applied.",
@@ -607,7 +594,14 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
     }
 
     if integrity.last_completed_at.is_some() {
-        let subtitle = if integrity.last_deferred_reason.as_deref() == Some("on_battery") {
+        let has_historical_corruption = integrity
+            .pending_alerts
+            .iter()
+            .chain(integrity.pending_alert.iter())
+            .any(|alert| matches!(alert.kind.as_str(), "uncorrectable" | "repaired"));
+        let subtitle = if has_historical_corruption {
+            tr("Earlier checks recorded data errors. Open Advanced settings for details.")
+        } else if integrity.last_deferred_reason.as_deref() == Some("on_battery") {
             tr("A scheduled follow-up check is waiting for AC power.")
         } else if integrity.resume_pending {
             tr("An interrupted check will resume automatically.")
@@ -617,8 +611,16 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
         return IntegrityPresentation {
             title: tr("No errors found in the last check"),
             subtitle,
-            icon_name: "emblem-ok-symbolic",
-            css_class: "success",
+            icon_name: if has_historical_corruption {
+                "dialog-warning-symbolic"
+            } else {
+                "emblem-ok-symbolic"
+            },
+            css_class: if has_historical_corruption {
+                "warning"
+            } else {
+                "success"
+            },
         };
     }
 
@@ -723,6 +725,38 @@ fn integrity_diagnostics_body(status: &BtrfsFilesystemStatus) -> String {
     }
     if let Some(reason) = integrity.last_failure_reason.as_deref() {
         lines.push(trf("Last maintenance failure: {0}", &[reason]));
+    }
+
+    let mut historical_alerts: Vec<&BtrfsIntegrityAlert> =
+        integrity.pending_alerts.iter().collect();
+    if historical_alerts.is_empty()
+        && let Some(alert) = integrity.pending_alert.as_ref()
+    {
+        historical_alerts.push(alert);
+    }
+    if !historical_alerts.is_empty() {
+        lines.push(String::new());
+        lines.push(tr("Recorded integrity alerts"));
+        for alert in historical_alerts {
+            let date = format_integrity_date(&alert.occurred_at)
+                .unwrap_or_else(|| alert.occurred_at.clone());
+            let detail = match alert.kind.as_str() {
+                "uncorrectable" => trf(
+                    "{0}: {1} uncorrectable error(s)",
+                    &[&date, &alert.uncorrectable_errors.to_string()],
+                ),
+                "repaired" => trf(
+                    "{0}: {1} repaired error(s)",
+                    &[&date, &alert.corrected_errors.to_string()],
+                ),
+                "maintenance_failed" => trf(
+                    "{0}: automatic checks failed {1} time(s)",
+                    &[&date, &alert.consecutive_failures.to_string()],
+                ),
+                _ => continue,
+            };
+            lines.push(detail);
+        }
     }
 
     lines.push(String::new());
@@ -1367,5 +1401,41 @@ mod tests {
         assert!(detail.contains("0x0C"));
         assert!(detail.contains(&tr("Device reliability is degraded")));
         assert!(detail.contains(&tr("Storage media is read-only")));
+    }
+    #[test]
+    fn clean_latest_check_separates_current_health_from_historical_alerts() {
+        let status = BtrfsFilesystemStatus {
+            available: true,
+            scrub: "finished-clean".into(),
+            integrity: BtrfsIntegrityStatus {
+                enabled: true,
+                interval_days: 30,
+                last_completed_at: Some("2026-12-31T06:00:00Z".into()),
+                last_completed_status: Some("finished-clean".into()),
+                last_completed_corrected_errors: 0,
+                last_completed_uncorrectable_errors: 0,
+                pending_alerts: vec![BtrfsIntegrityAlert {
+                    event_id: "fsid:uncorrectable:1".into(),
+                    kind: "uncorrectable".into(),
+                    occurred_at: "2026-12-01T06:00:00Z".into(),
+                    corrected_errors: 0,
+                    uncorrectable_errors: 2,
+                    consecutive_failures: 0,
+                    reason: None,
+                }],
+                ..BtrfsIntegrityStatus::default()
+            },
+            ..BtrfsFilesystemStatus::default()
+        };
+        let summary = integrity_summary_presentation(&status);
+        assert_eq!(summary.title, tr("No errors found in the last check"));
+        assert_eq!(
+            summary.subtitle,
+            tr("Earlier checks recorded data errors. Open Advanced settings for details.")
+        );
+        assert_eq!(summary.css_class, "warning");
+        let details = integrity_diagnostics_body(&status);
+        assert!(details.contains(&tr("Recorded integrity alerts")));
+        assert!(details.contains("2"));
     }
 }

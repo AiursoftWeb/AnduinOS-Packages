@@ -208,6 +208,8 @@ pub struct BtrfsIntegrityStatus {
     #[serde(default)]
     pub pending_alert: Option<BtrfsIntegrityAlert>,
     #[serde(default)]
+    pub pending_alerts: Vec<BtrfsIntegrityAlert>,
+    #[serde(default)]
     pub active_run_origin: Option<String>,
     #[serde(default)]
     pub resume_pending: bool,

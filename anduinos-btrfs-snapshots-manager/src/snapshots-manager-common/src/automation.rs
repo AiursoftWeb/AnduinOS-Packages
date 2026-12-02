@@ -13,7 +13,7 @@ pub const MAXIMUM_MINIMUM_FREE_SPACE_GIB: u32 = 16_384;
 pub const DEFAULT_SCRUB_INTERVAL_DAYS: u32 = 30;
 pub const MIN_SCRUB_INTERVAL_DAYS: u32 = 1;
 pub const MAX_SCRUB_INTERVAL_DAYS: u32 = 365;
-pub const DEFAULT_SCRUB_SPEED_LIMIT_MIB_PER_SEC: u32 = 100;
+pub const DEFAULT_SCRUB_SPEED_LIMIT_MIB_PER_SEC: u32 = 50;
 pub const MAX_SCRUB_SPEED_LIMIT_MIB_PER_SEC: u32 = 10_000;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -270,7 +270,7 @@ notify_after_cleanup = false
         assert_eq!(decoded.integrity, IntegrityPolicy::default());
         assert!(decoded.integrity.is_auto_scrub_enabled);
         assert_eq!(decoded.integrity.scrub_interval_days, 30);
-        assert_eq!(decoded.integrity.scrub_speed_limit_mib_per_sec, 100);
+        assert_eq!(decoded.integrity.scrub_speed_limit_mib_per_sec, 50);
         assert!(decoded.integrity.defer_on_battery);
         assert!(decoded.validate().is_ok());
     }
@@ -290,10 +290,10 @@ notify_after_cleanup = false
         assert_eq!(config.integrity.speed_limit_bytes_per_sec(), 0);
         config.integrity.scrub_speed_limit_mib_per_sec = MAX_SCRUB_SPEED_LIMIT_MIB_PER_SEC + 1;
         assert!(config.validate().is_err());
-        config.integrity.scrub_speed_limit_mib_per_sec = 100;
+        config.integrity.scrub_speed_limit_mib_per_sec = 50;
         assert_eq!(
             config.integrity.speed_limit_bytes_per_sec(),
-            100 * 1024 * 1024
+            50 * 1024 * 1024
         );
         assert!(config.validate().is_ok());
     }

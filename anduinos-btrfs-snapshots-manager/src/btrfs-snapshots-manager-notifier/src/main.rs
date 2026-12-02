@@ -30,7 +30,9 @@ const APPLICATION_ICON: &str = "org.anduinos.BtrfsSnapshotsManager";
 const SEEN_EVENTS_SCHEMA_VERSION: u32 = 1;
 const MAX_SEEN_EVENT_IDS: usize = 32;
 const MAX_SEEN_FILE_BYTES: u64 = 16 * 1024;
-const CATCH_UP_RETRY_DELAY: Duration = Duration::from_secs(10);
+const DBUS_DAEMON_SERVICE: &str = "org.freedesktop.DBus";
+const DBUS_DAEMON_INTERFACE: &str = "org.freedesktop.DBus";
+const CATCH_UP_BACKOFF_SECS: &[u64] = &[5, 15, 45, 120];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum RecoveryScope {
@@ -97,6 +99,8 @@ struct BtrfsStatusWire {
 struct IntegrityStatusWire {
     #[serde(default)]
     pending_alert: Option<IntegrityAlertEvent>,
+    #[serde(default)]
+    pending_alerts: Vec<IntegrityAlertEvent>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -256,12 +260,37 @@ async fn main() -> Result<()> {
     let system = zbus::Connection::system()
         .await
         .context("Could not connect the Disk Snapshots Manager notifier to the system bus")?;
-    let rule = MatchRule::builder()
+    // Subscribe to helper signals and service-owner lifecycle events BEFORE
+    // querying persisted alerts so no event can be missed in the startup window
+    // and late-starting or restarted helper / notification services trigger
+    // immediate catch-up without adding any extra daemon or thread.
+    let helper_signal_rule = MatchRule::builder()
         .msg_type(zbus::message::Type::Signal)
         .sender(DBUS_SERVICE_NAME)?
         .interface(DBUS_INTERFACE_NAME)?
         .build();
-    let mut messages = MessageStream::for_match_rule(rule, &system, Some(16)).await?;
+    let mut messages = MessageStream::for_match_rule(helper_signal_rule, &system, Some(64)).await?;
+
+    let helper_owner_rule = MatchRule::builder()
+        .msg_type(zbus::message::Type::Signal)
+        .sender(DBUS_DAEMON_SERVICE)?
+        .interface(DBUS_DAEMON_INTERFACE)?
+        .member("NameOwnerChanged")?
+        .arg(0, DBUS_SERVICE_NAME)?
+        .build();
+    let mut helper_owner_changes =
+        MessageStream::for_match_rule(helper_owner_rule, &system, Some(16)).await?;
+
+    let notif_owner_rule = MatchRule::builder()
+        .msg_type(zbus::message::Type::Signal)
+        .sender(DBUS_DAEMON_SERVICE)?
+        .interface(DBUS_DAEMON_INTERFACE)?
+        .member("NameOwnerChanged")?
+        .arg(0, NOTIFICATIONS_SERVICE)?
+        .build();
+    let mut notif_owner_changes =
+        MessageStream::for_match_rule(notif_owner_rule, &session, Some(16)).await?;
+
     let mut last_cleanup_notification = None::<Instant>;
     let seen_path = default_seen_events_path();
     let mut seen_integrity_events = seen_path
@@ -269,10 +298,8 @@ async fn main() -> Result<()> {
         .map(SeenIntegrityEvents::load)
         .unwrap_or_default();
 
-    // Catch up any integrity alert persisted while no graphical session was active.
-    // If the notification service or helper is still initializing at login, schedule
-    // one non-blocking retry without delaying live D-Bus signals.
-    let mut retry_catch_up = match catch_up_pending_integrity_alert(
+    let mut backoff_index: usize = 0;
+    let mut retry_catch_up = match catch_up_pending_integrity_alerts(
         &system,
         &notifications,
         &mut seen_integrity_events,
@@ -282,10 +309,12 @@ async fn main() -> Result<()> {
     {
         Ok(()) => None,
         Err(error) => {
+            let delay = next_catch_up_delay(&mut backoff_index);
             log::warn!(
-                "Could not check pending integrity alerts on startup (will retry once): {error:#}"
+                "Could not check pending integrity alerts on startup (retrying in {}s): {error:#}",
+                delay.as_secs()
             );
-            Some(Box::pin(tokio::time::sleep(CATCH_UP_RETRY_DELAY)))
+            Some(Box::pin(tokio::time::sleep(delay)))
         }
     };
 
@@ -299,7 +328,7 @@ async fn main() -> Result<()> {
                 }
             }, if retry_catch_up.is_some() => {
                 retry_catch_up = None;
-                if let Err(error) = catch_up_pending_integrity_alert(
+                match catch_up_pending_integrity_alerts(
                     &system,
                     &notifications,
                     &mut seen_integrity_events,
@@ -307,7 +336,70 @@ async fn main() -> Result<()> {
                 )
                 .await
                 {
-                    log::warn!("Retry check for pending integrity alerts failed: {error:#}");
+                    Ok(()) => {
+                        backoff_index = 0;
+                    }
+                    Err(error) => {
+                        if let Some(delay) = next_retry_delay_if_available(&mut backoff_index) {
+                            log::warn!(
+                                "Retry check for pending integrity alerts failed (retrying in {}s): {error:#}",
+                                delay.as_secs()
+                            );
+                            retry_catch_up = Some(Box::pin(tokio::time::sleep(delay)));
+                        } else {
+                            log::warn!(
+                                "Retry check for pending integrity alerts failed (will catch up when helper or notification service reconnects): {error:#}"
+                            );
+                        }
+                    }
+                }
+                continue;
+            }
+            owner_msg = helper_owner_changes.next() => {
+                if let Some(Ok(msg)) = owner_msg
+                    && name_owner_became_active(&msg)
+                {
+                    backoff_index = 0;
+                    retry_catch_up = None;
+                    if let Err(error) = catch_up_pending_integrity_alerts(
+                        &system,
+                        &notifications,
+                        &mut seen_integrity_events,
+                        seen_path.as_deref(),
+                    )
+                    .await
+                    {
+                        let delay = next_catch_up_delay(&mut backoff_index);
+                        log::warn!(
+                            "Catch-up after helper start/restart failed (retrying in {}s): {error:#}",
+                            delay.as_secs()
+                        );
+                        retry_catch_up = Some(Box::pin(tokio::time::sleep(delay)));
+                    }
+                }
+                continue;
+            }
+            owner_msg = notif_owner_changes.next() => {
+                if let Some(Ok(msg)) = owner_msg
+                    && name_owner_became_active(&msg)
+                {
+                    backoff_index = 0;
+                    retry_catch_up = None;
+                    if let Err(error) = catch_up_pending_integrity_alerts(
+                        &system,
+                        &notifications,
+                        &mut seen_integrity_events,
+                        seen_path.as_deref(),
+                    )
+                    .await
+                    {
+                        let delay = next_catch_up_delay(&mut backoff_index);
+                        log::warn!(
+                            "Catch-up after desktop notification service start failed (retrying in {}s): {error:#}",
+                            delay.as_secs()
+                        );
+                        retry_catch_up = Some(Box::pin(tokio::time::sleep(delay)));
+                    }
                 }
                 continue;
             }
@@ -361,9 +453,19 @@ async fn main() -> Result<()> {
             )
             .await
             {
-                log::warn!(
-                    "Could not display a Disk Snapshots Manager integrity notification: {error:#}"
-                );
+                if retry_catch_up.is_none() {
+                    backoff_index = 0;
+                    let delay = next_catch_up_delay(&mut backoff_index);
+                    log::warn!(
+                        "Could not display a Disk Snapshots Manager integrity notification (retrying via catch-up in {}s): {error:#}",
+                        delay.as_secs()
+                    );
+                    retry_catch_up = Some(Box::pin(tokio::time::sleep(delay)));
+                } else {
+                    log::warn!(
+                        "Could not display a Disk Snapshots Manager integrity notification: {error:#}"
+                    );
+                }
             }
             continue;
         }
@@ -417,7 +519,27 @@ async fn main() -> Result<()> {
     anyhow::bail!("The system D-Bus notification stream ended unexpectedly")
 }
 
-async fn catch_up_pending_integrity_alert(
+fn next_catch_up_delay(backoff_index: &mut usize) -> Duration {
+    let idx = (*backoff_index).min(CATCH_UP_BACKOFF_SECS.len() - 1);
+    *backoff_index = backoff_index.saturating_add(1);
+    Duration::from_secs(CATCH_UP_BACKOFF_SECS[idx])
+}
+
+fn next_retry_delay_if_available(backoff_index: &mut usize) -> Option<Duration> {
+    if *backoff_index >= CATCH_UP_BACKOFF_SECS.len() {
+        return None;
+    }
+    Some(next_catch_up_delay(backoff_index))
+}
+
+fn name_owner_became_active(message: &zbus::Message) -> bool {
+    message
+        .body()
+        .deserialize::<(String, String, String)>()
+        .is_ok_and(|(_name, _old_owner, new_owner)| !new_owner.is_empty())
+}
+
+async fn catch_up_pending_integrity_alerts(
     system: &Connection,
     notifications: &Proxy<'_>,
     seen: &mut SeenIntegrityEvents,
@@ -435,16 +557,41 @@ async fn catch_up_pending_integrity_alert(
     let json = tokio::time::timeout(Duration::from_secs(5), call)
         .await
         .context("Timed out querying pending integrity alerts")??;
-    if let Some(event) = parse_pending_integrity_alert(&json)? {
-        deliver_integrity_alert(notifications, seen, seen_path, &event).await?;
+    let events = parse_pending_integrity_alerts(&json)?;
+    let mut first_error = None;
+    for event in events {
+        if let Err(error) = deliver_integrity_alert(notifications, seen, seen_path, &event).await
+            && first_error.is_none()
+        {
+            first_error = Some(error);
+        }
+    }
+    if let Some(error) = first_error {
+        return Err(error);
     }
     Ok(())
 }
 
-fn parse_pending_integrity_alert(status_json: &str) -> Result<Option<IntegrityAlertEvent>> {
+fn parse_pending_integrity_alerts(status_json: &str) -> Result<Vec<IntegrityAlertEvent>> {
     let status: BtrfsStatusWire =
         serde_json::from_str(status_json).context("Could not parse Btrfs status JSON")?;
-    Ok(status.integrity.pending_alert)
+    let mut alerts = Vec::new();
+    for alert in status.integrity.pending_alerts {
+        if !alerts
+            .iter()
+            .any(|existing: &IntegrityAlertEvent| existing.event_id == alert.event_id)
+        {
+            alerts.push(alert);
+        }
+    }
+    if let Some(alert) = status.integrity.pending_alert
+        && !alerts
+            .iter()
+            .any(|existing: &IntegrityAlertEvent| existing.event_id == alert.event_id)
+    {
+        alerts.push(alert);
+    }
+    Ok(alerts)
 }
 
 async fn deliver_integrity_alert(
@@ -827,9 +974,13 @@ mod tests {
     }
 
     #[test]
-    fn parses_pending_integrity_alert_for_headless_session_catch_up() {
+    fn parses_pending_integrity_alerts_for_headless_session_catch_up() {
         let clean_json = r#"{"available":true,"integrity":{"enabled":true,"pending_alert":null}}"#;
-        assert!(parse_pending_integrity_alert(clean_json).unwrap().is_none());
+        assert!(
+            parse_pending_integrity_alerts(clean_json)
+                .unwrap()
+                .is_empty()
+        );
 
         let alert_json = r#"{
             "available": true,
@@ -846,11 +997,68 @@ mod tests {
                 }
             }
         }"#;
-        let parsed = parse_pending_integrity_alert(alert_json)
-            .unwrap()
-            .expect("pending alert parsed");
-        assert_eq!(parsed.event_id, "fb243e52:uncorrectable:abc");
-        assert_eq!(parsed.kind, "uncorrectable");
-        assert_eq!(parsed.uncorrectable_errors, 1);
+        let parsed = parse_pending_integrity_alerts(alert_json).unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].event_id, "fb243e52:uncorrectable:abc");
+        assert_eq!(parsed[0].kind, "uncorrectable");
+        assert_eq!(parsed[0].uncorrectable_errors, 1);
+
+        let multi_json = r#"{
+            "available": true,
+            "integrity": {
+                "pending_alert": {
+                    "event_id": "fb243e52:uncorrectable:abc",
+                    "kind": "uncorrectable",
+                    "occurred_at": "2026-12-01T12:00:00Z",
+                    "corrected_errors": 0,
+                    "uncorrectable_errors": 1,
+                    "consecutive_failures": 0,
+                    "reason": null
+                },
+                "pending_alerts": [
+                    {
+                        "event_id": "fb243e52:uncorrectable:abc",
+                        "kind": "uncorrectable",
+                        "occurred_at": "2026-12-01T12:00:00Z",
+                        "corrected_errors": 0,
+                        "uncorrectable_errors": 1,
+                        "consecutive_failures": 0,
+                        "reason": null
+                    },
+                    {
+                        "event_id": "fb243e52:repaired:def",
+                        "kind": "repaired",
+                        "occurred_at": "2026-12-10T12:00:00Z",
+                        "corrected_errors": 2,
+                        "uncorrectable_errors": 0,
+                        "consecutive_failures": 0,
+                        "reason": null
+                    }
+                ]
+            }
+        }"#;
+        let multi = parse_pending_integrity_alerts(multi_json).unwrap();
+        assert_eq!(multi.len(), 2);
+        assert_eq!(multi[0].event_id, "fb243e52:uncorrectable:abc");
+        assert_eq!(multi[1].event_id, "fb243e52:repaired:def");
+
+        let mut idx = 0;
+        assert_eq!(
+            next_retry_delay_if_available(&mut idx),
+            Some(Duration::from_secs(5))
+        );
+        assert_eq!(
+            next_retry_delay_if_available(&mut idx),
+            Some(Duration::from_secs(15))
+        );
+        assert_eq!(
+            next_retry_delay_if_available(&mut idx),
+            Some(Duration::from_secs(45))
+        );
+        assert_eq!(
+            next_retry_delay_if_available(&mut idx),
+            Some(Duration::from_secs(120))
+        );
+        assert_eq!(next_retry_delay_if_available(&mut idx), None);
     }
 }

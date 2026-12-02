@@ -814,10 +814,22 @@ fn run_scrub_task(
             });
         }
         TaskPhase::Failed if mode.origin() == ScrubRunOrigin::Automatic => {
-            let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
-                entry.record_maintenance_failure(&fsid, finished_at, "scrub_failed")
-            });
-            emit_integrity_alert(env.emit_alerts, alert);
+            if matches!(
+                query_native_scrub(&env.mount_point).2,
+                NativeScrubState::Interrupted { .. }
+            ) {
+                log::info!(
+                    "Automatic Btrfs integrity check was interrupted with a resumable checkpoint; preserving resume state without counting a failure"
+                );
+                update_integrity_state(&env.state_path, &fsid, |entry| {
+                    entry.record_interruption(finished_at, "interrupted");
+                });
+            } else {
+                let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                    entry.record_maintenance_failure(&fsid, finished_at, "scrub_failed")
+                });
+                emit_integrity_alert(env.emit_alerts, alert);
+            }
         }
         TaskPhase::Failed
         | TaskPhase::Idle
@@ -1568,8 +1580,13 @@ fn scrub_run_result(result: CommandResult) -> ScrubRunResult {
     let normalized = combined.to_ascii_lowercase();
     let mut details = parse_scrub_details(&result.stdout, &result.stdout);
     let status_value = status_metric(&normalized);
-    let cancelled = matches!(status_value, Some("canceled" | "cancelled" | "aborted"))
-        || normalized.contains("scrub canceled");
+    let cancelled = matches!(
+        status_value,
+        Some("canceled" | "cancelled" | "aborted" | "interrupted")
+    ) || normalized.contains("scrub canceled")
+        || normalized.contains("scrub cancelled")
+        || normalized.contains("scrub aborted")
+        || normalized.contains("scrub interrupted");
     if cancelled {
         return ScrubRunResult {
             phase: TaskPhase::Cancelled,
@@ -2874,5 +2891,26 @@ mod tests {
         );
 
         let _ = fs::remove_dir_all(&state_dir);
+    }
+    #[test]
+    fn scrub_run_result_treats_aborted_and_interrupted_as_cancelled_not_failed() {
+        for status_word in ["aborted", "interrupted", "canceled", "cancelled"] {
+            let result = scrub_run_result(CommandResult {
+                success: false,
+                exit_code: Some(1),
+                stdout: format!("Status: {status_word}\n"),
+                stderr: String::new(),
+            });
+            assert_eq!(result.phase, TaskPhase::Cancelled);
+            assert!(result.error.is_none());
+        }
+        let result = scrub_run_result(CommandResult {
+            success: false,
+            exit_code: Some(2),
+            stdout: String::new(),
+            stderr: "WARNING: scrub interrupted on /".into(),
+        });
+        assert_eq!(result.phase, TaskPhase::Cancelled);
+        assert!(result.error.is_none());
     }
 }
