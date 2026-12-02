@@ -26,15 +26,15 @@ use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::{
-    Arc, LazyLock, Mutex,
+    Arc, LazyLock, Mutex, OnceLock,
     atomic::{AtomicBool, AtomicU64, Ordering},
 };
 use std::thread;
 use std::time::{Duration, Instant};
 
 use crate::integrity::{
-    self, AutoScrubDecision, DEFAULT_SYSFS_BTRFS_ROOT, DeferReason, IntegrityStateStore,
-    IntegrityStatusSummary, NativeScrubState, ScrubRunOrigin, SpeedLimitGuard,
+    self, AutoScrubDecision, DEFAULT_SYSFS_BTRFS_ROOT, DeferReason, IntegrityAlert,
+    IntegrityStateStore, IntegrityStatusSummary, NativeScrubState, ScrubRunOrigin, SpeedLimitGuard,
 };
 use crate::systemd_worker;
 
@@ -178,6 +178,24 @@ impl ScrubMode {
     }
 }
 
+static INTEGRITY_ALERT_SENDER: OnceLock<tokio::sync::mpsc::UnboundedSender<IntegrityAlert>> =
+    OnceLock::new();
+
+pub fn set_integrity_alert_sender(sender: tokio::sync::mpsc::UnboundedSender<IntegrityAlert>) {
+    let _ = INTEGRITY_ALERT_SENDER.set(sender);
+}
+
+fn emit_integrity_alert(emit: bool, alert: Option<IntegrityAlert>) {
+    if !emit {
+        return;
+    }
+    if let Some(alert) = alert
+        && let Some(sender) = INTEGRITY_ALERT_SENDER.get()
+    {
+        let _ = sender.send(alert);
+    }
+}
+
 #[derive(Clone)]
 struct ScrubEnvironment {
     mount_point: PathBuf,
@@ -186,6 +204,7 @@ struct ScrubEnvironment {
     use_systemd_worker: bool,
     ac_power_probe: Option<Arc<AtomicBool>>,
     battery_poll_interval: Duration,
+    emit_alerts: bool,
 }
 
 impl ScrubEnvironment {
@@ -197,6 +216,7 @@ impl ScrubEnvironment {
             use_systemd_worker: true,
             ac_power_probe: None,
             battery_poll_interval: BATTERY_POLL_INTERVAL,
+            emit_alerts: true,
         }
     }
 
@@ -509,9 +529,10 @@ fn run_scheduled_integrity_check_in(
             })
         }
         AutoScrubDecision::Defer(reason) => {
-            update_integrity_state(&env.state_path, &fsid, |entry| {
-                entry.record_deferral(now, reason);
+            let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                entry.record_deferral(&fsid, now, reason)
             });
+            emit_integrity_alert(env.emit_alerts, alert);
             log::info!(
                 "Deferred automatic Btrfs integrity check for {fsid}: {}",
                 reason.as_str()
@@ -573,9 +594,10 @@ fn run_scheduled_integrity_check_in(
                         "Deferring automatic Btrfs integrity check for {fsid}: could not apply scrub_speed_max: {error:#}"
                     );
                     SCRUB_TASK_RUNNING.store(false, Ordering::Release);
-                    update_integrity_state(&env.state_path, &fsid, |entry| {
-                        entry.record_deferral(now, DeferReason::SpeedLimitUnavailable);
+                    let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                        entry.record_deferral(&fsid, now, DeferReason::SpeedLimitUnavailable)
                     });
+                    emit_integrity_alert(env.emit_alerts, alert);
                     return Ok(ScheduledIntegrityOutcome {
                         action: "deferred".into(),
                         fsid: Some(fsid),
@@ -759,20 +781,22 @@ fn run_scrub_task(
     match final_phase {
         TaskPhase::Finished => {
             let status = scrub_completed_status(&final_details);
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_completion(
+                    &fsid,
                     finished_at,
                     &status,
                     final_details.corrected_errors,
                     final_details.unrepaired_error_count(),
                     final_details.bytes_scrubbed,
-                );
+                )
             });
+            emit_integrity_alert(env.emit_alerts, alert);
         }
         TaskPhase::Cancelled if battery_interrupted && !user_cancelled => {
             update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_interruption(finished_at, "on_battery");
-                entry.record_deferral(finished_at, DeferReason::OnBattery);
+                entry.record_deferral(&fsid, finished_at, DeferReason::OnBattery);
             });
         }
         TaskPhase::Cancelled if user_cancelled => {
@@ -788,6 +812,12 @@ fn run_scrub_task(
             update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_interruption(finished_at, "interrupted");
             });
+        }
+        TaskPhase::Failed if mode.origin() == ScrubRunOrigin::Automatic => {
+            let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                entry.record_maintenance_failure(&fsid, finished_at, "scrub_failed")
+            });
+            emit_integrity_alert(env.emit_alerts, alert);
         }
         TaskPhase::Failed
         | TaskPhase::Idle
@@ -859,22 +889,23 @@ fn release_speed_limit_guard(guard: &mut SpeedLimitGuard) {
     }
 }
 
-fn update_integrity_state(
+fn update_integrity_state<R>(
     state_path: &Path,
     fsid: &str,
-    mutate: impl FnOnce(&mut integrity::FilesystemIntegrityState),
-) {
+    mutate: impl FnOnce(&mut integrity::FilesystemIntegrityState) -> R,
+) -> R {
     let _lock = INTEGRITY_STATE_LOCK
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
     let mut store = IntegrityStateStore::load(state_path).unwrap_or_default();
-    mutate(store.entry_mut(fsid));
+    let result = mutate(store.entry_mut(fsid));
     if let Err(error) = store.save(state_path) {
         log::warn!(
             "Could not persist Btrfs integrity state to {}: {error:#}",
             state_path.display()
         );
     }
+    result
 }
 
 fn run_btrfs_scrub_command(
@@ -2505,6 +2536,7 @@ mod tests {
             use_systemd_worker: use_worker,
             ac_power_probe: Some(Arc::clone(&ac_flag)),
             battery_poll_interval: Duration::from_millis(50),
+            emit_alerts: false,
         };
         let fsid = btrfs_fsid_for_mount(&mount).unwrap();
         let speed_file = PathBuf::from(DEFAULT_SYSFS_BTRFS_ROOT)
@@ -2630,6 +2662,7 @@ mod tests {
             use_systemd_worker: use_worker,
             ac_power_probe: Some(Arc::new(AtomicBool::new(true))),
             battery_poll_interval: Duration::from_millis(50),
+            emit_alerts: false,
         };
         let fsid = btrfs_fsid_for_mount(&mount).unwrap();
         let policy = IntegrityPolicy {
@@ -2755,6 +2788,7 @@ mod tests {
             use_systemd_worker: true,
             ac_power_probe: Some(Arc::new(AtomicBool::new(true))),
             battery_poll_interval: Duration::from_secs(5),
+            emit_alerts: false,
         };
         let fsid = btrfs_fsid_for_mount(&mount).unwrap();
         let speed_file = PathBuf::from(DEFAULT_SYSFS_BTRFS_ROOT)

@@ -25,6 +25,9 @@ use snapshots_manager_common::IntegrityPolicy;
 
 pub const INTEGRITY_STATE_SCHEMA_VERSION: u32 = 1;
 pub const DEFAULT_SYSFS_BTRFS_ROOT: &str = "/sys/fs/btrfs";
+/// Consecutive automatic maintenance failures before surfacing a persistent
+/// maintenance alert to the user.
+pub const PERSISTENT_FAILURE_THRESHOLD: u32 = 3;
 const MAX_STATE_BYTES: u64 = 128 * 1024;
 const SYSTEMD_AC_POWER: &str = "/usr/bin/systemd-ac-power";
 
@@ -89,6 +92,41 @@ pub struct DeviceSpeedLimitEntry {
     pub applied_bytes: u64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum IntegrityAlertKind {
+    Repaired,
+    Uncorrectable,
+    MaintenanceFailed,
+}
+
+impl IntegrityAlertKind {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Repaired => "repaired",
+            Self::Uncorrectable => "uncorrectable",
+            Self::MaintenanceFailed => "maintenance_failed",
+        }
+    }
+}
+
+/// Persisted user-facing integrity alert so desktop sessions that log in after
+/// a background scrub completes still receive one deduplicated notification.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct IntegrityAlert {
+    pub event_id: String,
+    pub kind: IntegrityAlertKind,
+    pub occurred_at: DateTime<Utc>,
+    #[serde(default)]
+    pub corrected_errors: u64,
+    #[serde(default)]
+    pub uncorrectable_errors: u64,
+    #[serde(default)]
+    pub consecutive_failures: u32,
+    #[serde(default)]
+    pub reason: Option<String>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SpeedLimitLease {
     pub fsid: String,
@@ -122,6 +160,14 @@ pub struct FilesystemIntegrityState {
     #[serde(default)]
     pub last_deferred_reason: Option<String>,
     #[serde(default)]
+    pub consecutive_failures: u32,
+    #[serde(default)]
+    pub last_failure_at: Option<DateTime<Utc>>,
+    #[serde(default)]
+    pub last_failure_reason: Option<String>,
+    #[serde(default)]
+    pub pending_alert: Option<IntegrityAlert>,
+    #[serde(default)]
     pub active_run_origin: Option<ScrubRunOrigin>,
     #[serde(default)]
     pub active_speed_limit_lease: Option<SpeedLimitLease>,
@@ -149,14 +195,18 @@ impl FilesystemIntegrityState {
         }
     }
 
+    /// Record a completed scrub and return a new alert if the user should be
+    /// notified (repaired or uncorrectable errors). Clean completions are silent
+    /// and clear any previously pending alert.
     pub fn record_completion(
         &mut self,
+        fsid: &str,
         completed_at: DateTime<Utc>,
         status: &str,
         corrected_errors: u64,
         uncorrectable_errors: u64,
         bytes_scrubbed: Option<u64>,
-    ) {
+    ) -> Option<IntegrityAlert> {
         if self.first_seen_at.is_none() {
             self.first_seen_at = Some(completed_at);
         }
@@ -170,7 +220,39 @@ impl FilesystemIntegrityState {
         self.last_interrupted_reason = None;
         self.last_deferred_at = None;
         self.last_deferred_reason = None;
+        self.consecutive_failures = 0;
+        self.last_failure_at = None;
+        self.last_failure_reason = None;
         self.active_run_origin = None;
+
+        if uncorrectable_errors > 0 {
+            let alert = IntegrityAlert {
+                event_id: format!("{fsid}:uncorrectable:{}", uuid::Uuid::new_v4()),
+                kind: IntegrityAlertKind::Uncorrectable,
+                occurred_at: completed_at,
+                corrected_errors,
+                uncorrectable_errors,
+                consecutive_failures: 0,
+                reason: None,
+            };
+            self.pending_alert = Some(alert.clone());
+            Some(alert)
+        } else if corrected_errors > 0 {
+            let alert = IntegrityAlert {
+                event_id: format!("{fsid}:repaired:{}", uuid::Uuid::new_v4()),
+                kind: IntegrityAlertKind::Repaired,
+                occurred_at: completed_at,
+                corrected_errors,
+                uncorrectable_errors: 0,
+                consecutive_failures: 0,
+                reason: None,
+            };
+            self.pending_alert = Some(alert.clone());
+            Some(alert)
+        } else {
+            self.pending_alert = None;
+            None
+        }
     }
 
     pub fn record_user_cancel(&mut self, cancelled_at: DateTime<Utc>, started_at: Option<String>) {
@@ -195,9 +277,69 @@ impl FilesystemIntegrityState {
         self.active_run_origin = None;
     }
 
-    pub fn record_deferral(&mut self, deferred_at: DateTime<Utc>, reason: DeferReason) {
+    /// Record a scheduling deferral. Battery deferrals are expected and silent;
+    /// persistent non-battery deferrals (e.g. unavailable rate limit or read-only
+    /// root mount) count toward maintenance failure detection.
+    pub fn record_deferral(
+        &mut self,
+        fsid: &str,
+        deferred_at: DateTime<Utc>,
+        reason: DeferReason,
+    ) -> Option<IntegrityAlert> {
         self.last_deferred_at = Some(deferred_at);
         self.last_deferred_reason = Some(reason.as_str().to_string());
+        match reason {
+            DeferReason::OnBattery => None,
+            DeferReason::SpeedLimitUnavailable | DeferReason::ReadOnlyFilesystem => {
+                self.record_maintenance_failure(fsid, deferred_at, reason.as_str())
+            }
+        }
+    }
+
+    /// Record a failed automatic maintenance attempt. Once consecutive failures
+    /// reach `PERSISTENT_FAILURE_THRESHOLD`, surface one deduplicated alert per
+    /// failure streak without ever masking an active uncorrectable-error alert.
+    pub fn record_maintenance_failure(
+        &mut self,
+        fsid: &str,
+        failed_at: DateTime<Utc>,
+        reason: &str,
+    ) -> Option<IntegrityAlert> {
+        self.consecutive_failures = self.consecutive_failures.saturating_add(1);
+        self.last_failure_at = Some(failed_at);
+        self.last_failure_reason = Some(reason.to_string());
+        self.active_run_origin = None;
+
+        if self.consecutive_failures < PERSISTENT_FAILURE_THRESHOLD {
+            return None;
+        }
+
+        if let Some(existing) = self.pending_alert.as_mut() {
+            match existing.kind {
+                // Never mask a critical uncorrectable-data alert with a maintenance notice.
+                IntegrityAlertKind::Uncorrectable => return None,
+                // Keep the same event_id across a single failure streak so users are not spammed daily.
+                IntegrityAlertKind::MaintenanceFailed => {
+                    existing.occurred_at = failed_at;
+                    existing.consecutive_failures = self.consecutive_failures;
+                    existing.reason = Some(reason.to_string());
+                    return None;
+                }
+                IntegrityAlertKind::Repaired => {}
+            }
+        }
+
+        let alert = IntegrityAlert {
+            event_id: format!("{fsid}:maintenance_failed:{}", uuid::Uuid::new_v4()),
+            kind: IntegrityAlertKind::MaintenanceFailed,
+            occurred_at: failed_at,
+            corrected_errors: 0,
+            uncorrectable_errors: 0,
+            consecutive_failures: self.consecutive_failures,
+            reason: Some(reason.to_string()),
+        };
+        self.pending_alert = Some(alert.clone());
+        Some(alert)
     }
 }
 
@@ -292,6 +434,31 @@ impl IntegrityStateStore {
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct IntegrityAlertSummary {
+    pub event_id: String,
+    pub kind: String,
+    pub occurred_at: String,
+    pub corrected_errors: u64,
+    pub uncorrectable_errors: u64,
+    pub consecutive_failures: u32,
+    pub reason: Option<String>,
+}
+
+impl From<&IntegrityAlert> for IntegrityAlertSummary {
+    fn from(alert: &IntegrityAlert) -> Self {
+        Self {
+            event_id: alert.event_id.clone(),
+            kind: alert.kind.as_str().to_string(),
+            occurred_at: alert.occurred_at.to_rfc3339(),
+            corrected_errors: alert.corrected_errors,
+            uncorrectable_errors: alert.uncorrectable_errors,
+            consecutive_failures: alert.consecutive_failures,
+            reason: alert.reason.clone(),
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct IntegrityStatusSummary {
     pub fsid: Option<String>,
@@ -306,8 +473,14 @@ pub struct IntegrityStatusSummary {
     pub last_completed_corrected_errors: u64,
     pub last_completed_uncorrectable_errors: u64,
     pub last_completed_bytes_scrubbed: Option<u64>,
+    pub last_interrupted_at: Option<String>,
+    pub last_interrupted_reason: Option<String>,
     pub last_deferred_at: Option<String>,
     pub last_deferred_reason: Option<String>,
+    pub last_failure_at: Option<String>,
+    pub last_failure_reason: Option<String>,
+    pub consecutive_failures: u32,
+    pub pending_alert: Option<IntegrityAlertSummary>,
     pub active_run_origin: Option<String>,
     pub resume_pending: bool,
 }
@@ -351,8 +524,15 @@ pub fn build_status_summary(
             .map(|s| s.last_completed_uncorrectable_errors)
             .unwrap_or(0),
         last_completed_bytes_scrubbed: state.and_then(|s| s.last_completed_bytes_scrubbed),
+        last_interrupted_at: state.and_then(|s| s.last_interrupted_at.map(|t| t.to_rfc3339())),
+        last_interrupted_reason: state.and_then(|s| s.last_interrupted_reason.clone()),
         last_deferred_at: state.and_then(|s| s.last_deferred_at.map(|t| t.to_rfc3339())),
         last_deferred_reason: state.and_then(|s| s.last_deferred_reason.clone()),
+        last_failure_at: state.and_then(|s| s.last_failure_at.map(|t| t.to_rfc3339())),
+        last_failure_reason: state.and_then(|s| s.last_failure_reason.clone()),
+        consecutive_failures: state.map(|s| s.consecutive_failures).unwrap_or(0),
+        pending_alert: state
+            .and_then(|s| s.pending_alert.as_ref().map(IntegrityAlertSummary::from)),
         active_run_origin: state
             .and_then(|s| s.active_run_origin)
             .map(|o| o.as_str().to_string()),
@@ -797,7 +977,7 @@ mod tests {
         let policy = IntegrityPolicy::default();
         let mut state = FilesystemIntegrityState::default();
         let completed = sample_time(1);
-        state.record_completion(completed, "errors", 0, 4, Some(1024));
+        state.record_completion("test-fsid", completed, "errors", 0, 4, Some(1024));
         assert_eq!(state.last_completed_at, Some(completed));
         assert_eq!(state.last_completed_uncorrectable_errors, 4);
 
@@ -1072,6 +1252,129 @@ Label: none  uuid: fb243e52-7c79-4261-a9e6-657b745d10c6
         assert_eq!(
             parse_fsid_from_filesystem_show(output),
             Some("fb243e52-7c79-4261-a9e6-657b745d10c6".into())
+        );
+    }
+
+    #[test]
+    fn alert_policy_matches_completion_and_silent_rules() {
+        let fsid = "fb243e52-7c79-4261-a9e6-657b745d10c6";
+        let mut state = FilesystemIntegrityState::default();
+
+        // 1. Clean completion is silent and leaves no pending alert.
+        assert!(
+            state
+                .record_completion(fsid, sample_time(1), "finished-clean", 0, 0, Some(1024))
+                .is_none()
+        );
+        assert!(state.pending_alert.is_none());
+
+        // 2. Battery deferral is silent and does not count as a failure.
+        assert!(
+            state
+                .record_deferral(fsid, sample_time(2), DeferReason::OnBattery)
+                .is_none()
+        );
+        assert_eq!(state.consecutive_failures, 0);
+        assert!(state.pending_alert.is_none());
+
+        // 3. Repaired errors produce a deduplicated Repaired alert.
+        let repaired = state
+            .record_completion(
+                fsid,
+                sample_time(3),
+                "finished-repaired:2",
+                2,
+                0,
+                Some(2048),
+            )
+            .expect("repaired errors must emit an alert");
+        assert_eq!(repaired.kind, IntegrityAlertKind::Repaired);
+        assert_eq!(repaired.corrected_errors, 2);
+        assert_eq!(repaired.uncorrectable_errors, 0);
+        assert_eq!(state.pending_alert.as_ref(), Some(&repaired));
+
+        // 4. Uncorrectable errors produce a distinct Critical alert with a new event_id.
+        let uncorrectable = state
+            .record_completion(
+                fsid,
+                sample_time(4),
+                "finished-with-errors:3",
+                1,
+                3,
+                Some(2048),
+            )
+            .expect("uncorrectable errors must emit an alert");
+        assert_eq!(uncorrectable.kind, IntegrityAlertKind::Uncorrectable);
+        assert_eq!(uncorrectable.uncorrectable_errors, 3);
+        assert_ne!(uncorrectable.event_id, repaired.event_id);
+
+        // 5. Subsequent clean check clears pending_alert and resets failure state.
+        assert!(
+            state
+                .record_completion(fsid, sample_time(5), "finished-clean", 0, 0, Some(2048))
+                .is_none()
+        );
+        assert!(state.pending_alert.is_none());
+    }
+
+    #[test]
+    fn persistent_maintenance_failures_alert_once_and_never_mask_uncorrectable() {
+        let fsid = "fb243e52-7c79-4261-a9e6-657b745d10c6";
+        let mut state = FilesystemIntegrityState::default();
+
+        // First two failures stay below threshold.
+        assert!(
+            state
+                .record_deferral(fsid, sample_time(1), DeferReason::SpeedLimitUnavailable)
+                .is_none()
+        );
+        assert!(
+            state
+                .record_maintenance_failure(fsid, sample_time(2), "scrub_failed")
+                .is_none()
+        );
+        assert_eq!(state.consecutive_failures, 2);
+        assert!(state.pending_alert.is_none());
+
+        // Third consecutive failure emits one MaintenanceFailed alert.
+        let alert = state
+            .record_maintenance_failure(fsid, sample_time(3), "scrub_failed")
+            .expect("third consecutive failure must raise a maintenance alert");
+        assert_eq!(alert.kind, IntegrityAlertKind::MaintenanceFailed);
+        assert_eq!(alert.consecutive_failures, 3);
+        let streak_event_id = alert.event_id.clone();
+
+        // Fourth failure in the same streak keeps the same event_id and does not re-emit.
+        assert!(
+            state
+                .record_maintenance_failure(fsid, sample_time(4), "scrub_failed")
+                .is_none()
+        );
+        assert_eq!(state.consecutive_failures, 4);
+        assert_eq!(
+            state.pending_alert.as_ref().map(|a| a.event_id.as_str()),
+            Some(streak_event_id.as_str())
+        );
+
+        // Uncorrectable alert is never overwritten by subsequent maintenance failures.
+        let critical = state
+            .record_completion(fsid, sample_time(5), "finished-with-errors:1", 0, 1, None)
+            .expect("uncorrectable alert");
+        assert_eq!(state.consecutive_failures, 0);
+        for day in 6..=9 {
+            assert!(
+                state
+                    .record_maintenance_failure(fsid, sample_time(day), "scrub_failed")
+                    .is_none()
+            );
+        }
+        assert_eq!(
+            state.pending_alert.as_ref().map(|a| a.event_id.as_str()),
+            Some(critical.event_id.as_str())
+        );
+        assert_eq!(
+            state.pending_alert.as_ref().map(|a| a.kind),
+            Some(IntegrityAlertKind::Uncorrectable)
         );
     }
 }

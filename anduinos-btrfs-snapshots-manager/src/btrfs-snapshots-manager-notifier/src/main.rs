@@ -1,18 +1,24 @@
-//! Unprivileged desktop-session listener for automatic recovery notifications.
+//! Unprivileged desktop-session listener for automatic recovery and integrity notifications.
 //!
-//! The privileged helper emits privacy-preserving events on the system bus.
-//! This process owns no recovery capability: it only translates those events
-//! and calls the current user's notification service on the session bus.
+//! The privileged helper emits privacy-preserving events on the system bus and
+//! persists the latest unresolved integrity alert for headless runs. This
+//! process owns no recovery capability: it translates those events, deduplicates
+//! integrity alerts per desktop user, and calls the session notification service.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
+use std::fs::{self, OpenOptions};
+use std::io::Write;
+use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result};
 use futures_util::StreamExt;
 use gettextrs::{TextDomain, gettext};
-use snapshots_manager_common::{DBUS_INTERFACE_NAME, DBUS_SERVICE_NAME};
+use serde::{Deserialize, Serialize};
+use snapshots_manager_common::{DBUS_INTERFACE_NAME, DBUS_OBJECT_PATH, DBUS_SERVICE_NAME};
 use zbus::zvariant::{OwnedValue, Str};
-use zbus::{MatchRule, MessageStream, Proxy};
+use zbus::{Connection, MatchRule, MessageStream, Proxy};
 
 const DOMAIN: &str = "anduinos-btrfs-snapshots-manager";
 const NOTIFIER_BUS_NAME: &str = "org.anduinos.BtrfsSnapshotsManager.Notifier";
@@ -21,6 +27,10 @@ const NOTIFICATIONS_PATH: &str = "/org/freedesktop/Notifications";
 const NOTIFICATIONS_INTERFACE: &str = "org.freedesktop.Notifications";
 const APPLICATION_NAME: &str = "Disk Snapshots Manager";
 const APPLICATION_ICON: &str = "org.anduinos.BtrfsSnapshotsManager";
+const SEEN_EVENTS_SCHEMA_VERSION: u32 = 1;
+const MAX_SEEN_EVENT_IDS: usize = 32;
+const MAX_SEEN_FILE_BYTES: u64 = 16 * 1024;
+const CATCH_UP_RETRY_DELAY: Duration = Duration::from_secs(10);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum RecoveryScope {
@@ -63,6 +73,163 @@ impl RecoveryScope {
     }
 }
 
+#[derive(Clone, Debug, Eq, PartialEq, Deserialize)]
+struct IntegrityAlertEvent {
+    event_id: String,
+    kind: String,
+    #[serde(default)]
+    corrected_errors: u64,
+    #[serde(default)]
+    uncorrectable_errors: u64,
+    #[serde(default)]
+    consecutive_failures: u32,
+    #[serde(default)]
+    reason: Option<String>,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct BtrfsStatusWire {
+    #[serde(default)]
+    integrity: IntegrityStatusWire,
+}
+
+#[derive(Debug, Default, Deserialize)]
+struct IntegrityStatusWire {
+    #[serde(default)]
+    pending_alert: Option<IntegrityAlertEvent>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct SeenIntegrityEvents {
+    schema_version: u32,
+    #[serde(default)]
+    seen_event_ids: VecDeque<String>,
+}
+
+impl Default for SeenIntegrityEvents {
+    fn default() -> Self {
+        Self {
+            schema_version: SEEN_EVENTS_SCHEMA_VERSION,
+            seen_event_ids: VecDeque::new(),
+        }
+    }
+}
+
+impl SeenIntegrityEvents {
+    fn load(path: &Path) -> Self {
+        let metadata = match fs::symlink_metadata(path) {
+            Ok(metadata) => metadata,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Self::default(),
+            Err(error) => {
+                log::warn!(
+                    "Could not inspect seen integrity events at {}: {error}",
+                    path.display()
+                );
+                return Self::default();
+            }
+        };
+        if !metadata.file_type().is_file() || metadata.len() > MAX_SEEN_FILE_BYTES {
+            log::warn!(
+                "Ignoring unexpected seen integrity events file at {}",
+                path.display()
+            );
+            return Self::default();
+        }
+        match fs::read(path)
+            .ok()
+            .and_then(|bytes| serde_json::from_slice::<Self>(&bytes).ok())
+            .filter(|state| state.schema_version == SEEN_EVENTS_SCHEMA_VERSION)
+        {
+            Some(mut state) => {
+                while state.seen_event_ids.len() > MAX_SEEN_EVENT_IDS {
+                    state.seen_event_ids.pop_front();
+                }
+                state
+            }
+            None => {
+                log::warn!(
+                    "Resetting unreadable seen integrity events file at {}",
+                    path.display()
+                );
+                Self::default()
+            }
+        }
+    }
+
+    fn contains(&self, event_id: &str) -> bool {
+        self.seen_event_ids.iter().any(|seen| seen == event_id)
+    }
+
+    fn mark_seen(&mut self, event_id: &str) {
+        if event_id.is_empty() || self.contains(event_id) {
+            return;
+        }
+        while self.seen_event_ids.len() >= MAX_SEEN_EVENT_IDS {
+            self.seen_event_ids.pop_front();
+        }
+        self.seen_event_ids.push_back(event_id.to_string());
+    }
+
+    fn save(&self, path: &Path) -> Result<()> {
+        let parent = path
+            .parent()
+            .ok_or_else(|| anyhow::anyhow!("seen integrity events path has no parent"))?;
+        if !parent.exists() {
+            fs::DirBuilder::new()
+                .recursive(true)
+                .mode(0o700)
+                .create(parent)?;
+        }
+        let parent_meta = fs::symlink_metadata(parent)?;
+        if !parent_meta.file_type().is_dir() {
+            anyhow::bail!("seen integrity events parent is not a directory");
+        }
+        if let Ok(meta) = fs::symlink_metadata(path)
+            && !meta.file_type().is_file()
+        {
+            anyhow::bail!("seen integrity events target is not a regular file");
+        }
+        let temp = parent.join(format!(".seen-integrity-events.{}.tmp", std::process::id()));
+        let _ = fs::remove_file(&temp);
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
+            .open(&temp)?;
+        let result = (|| -> Result<()> {
+            file.write_all(&serde_json::to_vec_pretty(self)?)?;
+            file.sync_all()?;
+            fs::set_permissions(&temp, fs::Permissions::from_mode(0o600))?;
+            fs::rename(&temp, path)?;
+            Ok(())
+        })();
+        if result.is_err() {
+            let _ = fs::remove_file(&temp);
+        }
+        result
+    }
+}
+
+fn default_seen_events_path() -> Option<PathBuf> {
+    if let Some(state_home) = std::env::var_os("XDG_STATE_HOME").filter(|value| !value.is_empty()) {
+        return Some(
+            PathBuf::from(state_home)
+                .join("anduinos-btrfs-snapshots-manager")
+                .join("seen-integrity-events.json"),
+        );
+    }
+    std::env::var_os("HOME")
+        .filter(|value| !value.is_empty())
+        .map(|home| {
+            PathBuf::from(home)
+                .join(".local")
+                .join("state")
+                .join("anduinos-btrfs-snapshots-manager")
+                .join("seen-integrity-events.json")
+        })
+}
+
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
@@ -96,9 +263,60 @@ async fn main() -> Result<()> {
         .build();
     let mut messages = MessageStream::for_match_rule(rule, &system, Some(16)).await?;
     let mut last_cleanup_notification = None::<Instant>;
+    let seen_path = default_seen_events_path();
+    let mut seen_integrity_events = seen_path
+        .as_deref()
+        .map(SeenIntegrityEvents::load)
+        .unwrap_or_default();
+
+    // Catch up any integrity alert persisted while no graphical session was active.
+    // If the notification service or helper is still initializing at login, schedule
+    // one non-blocking retry without delaying live D-Bus signals.
+    let mut retry_catch_up = match catch_up_pending_integrity_alert(
+        &system,
+        &notifications,
+        &mut seen_integrity_events,
+        seen_path.as_deref(),
+    )
+    .await
+    {
+        Ok(()) => None,
+        Err(error) => {
+            log::warn!(
+                "Could not check pending integrity alerts on startup (will retry once): {error:#}"
+            );
+            Some(Box::pin(tokio::time::sleep(CATCH_UP_RETRY_DELAY)))
+        }
+    };
+
     log::info!("Disk Snapshots Manager desktop notification listener started");
 
-    while let Some(message) = messages.next().await {
+    loop {
+        let next_message = tokio::select! {
+            _ = async {
+                if let Some(delay) = retry_catch_up.as_mut() {
+                    delay.await;
+                }
+            }, if retry_catch_up.is_some() => {
+                retry_catch_up = None;
+                if let Err(error) = catch_up_pending_integrity_alert(
+                    &system,
+                    &notifications,
+                    &mut seen_integrity_events,
+                    seen_path.as_deref(),
+                )
+                .await
+                {
+                    log::warn!("Retry check for pending integrity alerts failed: {error:#}");
+                }
+                continue;
+            }
+            message = messages.next() => message,
+        };
+
+        let Some(message) = next_message else {
+            break;
+        };
         let message = match message {
             Ok(message) => message,
             Err(error) => {
@@ -112,6 +330,43 @@ async fn main() -> Result<()> {
         let Some(member) = header.member().map(|value| value.as_str()) else {
             continue;
         };
+        if member == "IntegrityCheckAlert" {
+            let Ok((
+                event_id,
+                kind,
+                corrected_errors,
+                uncorrectable_errors,
+                consecutive_failures,
+                reason,
+            )) = message
+                .body()
+                .deserialize::<(String, String, u64, u64, u32, String)>()
+            else {
+                log::warn!("Ignored a malformed integrity alert event");
+                continue;
+            };
+            let event = IntegrityAlertEvent {
+                event_id,
+                kind,
+                corrected_errors,
+                uncorrectable_errors,
+                consecutive_failures,
+                reason: (!reason.is_empty()).then_some(reason),
+            };
+            if let Err(error) = deliver_integrity_alert(
+                &notifications,
+                &mut seen_integrity_events,
+                seen_path.as_deref(),
+                &event,
+            )
+            .await
+            {
+                log::warn!(
+                    "Could not display a Disk Snapshots Manager integrity notification: {error:#}"
+                );
+            }
+            continue;
+        }
         let rendered = match member {
             "AutomaticSnapshotStarting" => {
                 let Ok((scope,)) = message.body().deserialize::<(String,)>() else {
@@ -160,6 +415,101 @@ async fn main() -> Result<()> {
         }
     }
     anyhow::bail!("The system D-Bus notification stream ended unexpectedly")
+}
+
+async fn catch_up_pending_integrity_alert(
+    system: &Connection,
+    notifications: &Proxy<'_>,
+    seen: &mut SeenIntegrityEvents,
+    seen_path: Option<&Path>,
+) -> Result<()> {
+    let helper = Proxy::new(
+        system,
+        DBUS_SERVICE_NAME,
+        DBUS_OBJECT_PATH,
+        DBUS_INTERFACE_NAME,
+    )
+    .await
+    .context("Could not create helper proxy for integrity alert catch-up")?;
+    let call = helper.call::<_, _, String>("GetBtrfsFilesystemStatus", &());
+    let json = tokio::time::timeout(Duration::from_secs(5), call)
+        .await
+        .context("Timed out querying pending integrity alerts")??;
+    if let Some(event) = parse_pending_integrity_alert(&json)? {
+        deliver_integrity_alert(notifications, seen, seen_path, &event).await?;
+    }
+    Ok(())
+}
+
+fn parse_pending_integrity_alert(status_json: &str) -> Result<Option<IntegrityAlertEvent>> {
+    let status: BtrfsStatusWire =
+        serde_json::from_str(status_json).context("Could not parse Btrfs status JSON")?;
+    Ok(status.integrity.pending_alert)
+}
+
+async fn deliver_integrity_alert(
+    notifications: &Proxy<'_>,
+    seen: &mut SeenIntegrityEvents,
+    seen_path: Option<&Path>,
+    event: &IntegrityAlertEvent,
+) -> Result<bool> {
+    if event.event_id.is_empty() || seen.contains(&event.event_id) {
+        return Ok(false);
+    }
+    let Some(notification) = integrity_notification(event) else {
+        return Ok(false);
+    };
+    send_notification(notifications, &notification).await?;
+    seen.mark_seen(&event.event_id);
+    if let Some(path) = seen_path
+        && let Err(error) = seen.save(path)
+    {
+        log::warn!(
+            "Could not persist seen integrity event IDs to {}: {error:#}",
+            path.display()
+        );
+    }
+    Ok(true)
+}
+
+fn integrity_notification(event: &IntegrityAlertEvent) -> Option<RenderedNotification> {
+    match event.kind.as_str() {
+        "repaired" if event.corrected_errors > 0 => Some(RenderedNotification::new(
+            tr("File System Errors Repaired"),
+            trf(
+                "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health.",
+                &[&event.corrected_errors.to_string()],
+            ),
+            NotificationUrgency::Normal,
+        )),
+        "uncorrectable" if event.uncorrectable_errors > 0 => Some(RenderedNotification::new(
+            tr("File System Integrity Errors Found"),
+            trf(
+                "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device.",
+                &[&event.uncorrectable_errors.to_string()],
+            ),
+            NotificationUrgency::Critical,
+        )),
+        "maintenance_failed" => {
+            let body = match event.reason.as_deref() {
+                Some("speed_limit_unavailable") => tr(
+                    "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details.",
+                ),
+                Some("read_only_filesystem") => tr(
+                    "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details.",
+                ),
+                _ => tr(
+                    "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details.",
+                ),
+            };
+            Some(RenderedNotification::new(
+                tr("Automatic Integrity Check Needs Attention"),
+                body,
+                NotificationUrgency::Normal,
+            ))
+        }
+        _ => None,
+    }
 }
 
 fn starting_notification(scope: RecoveryScope) -> RenderedNotification {
@@ -269,6 +619,11 @@ async fn send_notification(proxy: &Proxy<'_>, notification: &RenderedNotificatio
         Str::from("org.anduinos.BtrfsSnapshotsManager").into(),
     );
     hints.insert("urgency".into(), (notification.urgency as u8).into());
+    let expire_timeout = if notification.urgency == NotificationUrgency::Critical {
+        0i32
+    } else {
+        8_000i32
+    };
     let payload = (
         APPLICATION_NAME,
         0u32,
@@ -277,7 +632,7 @@ async fn send_notification(proxy: &Proxy<'_>, notification: &RenderedNotificatio
         notification.body.as_str(),
         actions,
         hints,
-        8_000i32,
+        expire_timeout,
     );
     let call = proxy.call::<_, _, u32>("Notify", &payload);
     tokio::time::timeout(Duration::from_secs(5), call)
@@ -288,6 +643,14 @@ async fn send_notification(proxy: &Proxy<'_>, notification: &RenderedNotificatio
 
 fn tr(message: &str) -> String {
     gettext(message)
+}
+
+fn trf(template: &str, values: &[&str]) -> String {
+    let mut translated = tr(template);
+    for (index, value) in values.iter().enumerate() {
+        translated = translated.replace(&format!("{{{index}}}"), value);
+    }
+    translated
 }
 
 #[cfg(test)]
@@ -366,5 +729,128 @@ mod tests {
         let personal = paused_notification(RecoveryScope::Personal);
         assert!(personal.body.contains("scheduled Home snapshots"));
         assert!(personal.body.contains("resume automatically"));
+    }
+
+    #[test]
+    fn integrity_notifications_match_urgency_and_fail_closed() {
+        let repaired = integrity_notification(&IntegrityAlertEvent {
+            event_id: "fsid:repaired:1".into(),
+            kind: "repaired".into(),
+            corrected_errors: 4,
+            uncorrectable_errors: 0,
+            consecutive_failures: 0,
+            reason: None,
+        })
+        .expect("repaired alert renders");
+        assert_eq!(repaired.urgency, NotificationUrgency::Normal);
+        assert!(repaired.body.contains('4'));
+        assert!(repaired.body.contains("backups"));
+
+        let uncorrectable = integrity_notification(&IntegrityAlertEvent {
+            event_id: "fsid:uncorrectable:1".into(),
+            kind: "uncorrectable".into(),
+            corrected_errors: 0,
+            uncorrectable_errors: 2,
+            consecutive_failures: 0,
+            reason: None,
+        })
+        .expect("uncorrectable alert renders");
+        assert_eq!(uncorrectable.urgency, NotificationUrgency::Critical);
+        assert!(uncorrectable.body.contains('2'));
+        assert!(uncorrectable.body.contains("Back up"));
+
+        let maintenance = integrity_notification(&IntegrityAlertEvent {
+            event_id: "fsid:maintenance_failed:1".into(),
+            kind: "maintenance_failed".into(),
+            corrected_errors: 0,
+            uncorrectable_errors: 0,
+            consecutive_failures: 3,
+            reason: Some("speed_limit_unavailable".into()),
+        })
+        .expect("maintenance failure alert renders");
+        assert_eq!(maintenance.urgency, NotificationUrgency::Normal);
+        assert!(maintenance.body.contains("speed limit"));
+
+        assert!(
+            integrity_notification(&IntegrityAlertEvent {
+                event_id: "fsid:unknown:1".into(),
+                kind: "unknown".into(),
+                corrected_errors: 1,
+                uncorrectable_errors: 1,
+                consecutive_failures: 0,
+                reason: None,
+            })
+            .is_none()
+        );
+        assert!(
+            integrity_notification(&IntegrityAlertEvent {
+                event_id: "fsid:repaired:0".into(),
+                kind: "repaired".into(),
+                corrected_errors: 0,
+                uncorrectable_errors: 0,
+                consecutive_failures: 0,
+                reason: None,
+            })
+            .is_none()
+        );
+    }
+
+    #[test]
+    fn seen_integrity_events_deduplicate_across_restarts_and_stay_bounded() {
+        let dir = std::env::temp_dir().join(format!(
+            "anduinos-notifier-seen-test-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        let path = dir.join("seen-integrity-events.json");
+
+        let mut seen = SeenIntegrityEvents::load(&path);
+        assert!(!seen.contains("ev-1"));
+        seen.mark_seen("ev-1");
+        seen.mark_seen("ev-1");
+        seen.save(&path).unwrap();
+
+        let reloaded = SeenIntegrityEvents::load(&path);
+        assert!(reloaded.contains("ev-1"));
+        assert!(!reloaded.contains("ev-2"));
+        assert_eq!(reloaded.seen_event_ids.len(), 1);
+
+        let mut capped = reloaded;
+        for index in 0..(MAX_SEEN_EVENT_IDS + 10) {
+            capped.mark_seen(&format!("ev-batch-{index}"));
+        }
+        assert_eq!(capped.seen_event_ids.len(), MAX_SEEN_EVENT_IDS);
+        assert!(!capped.contains("ev-1"));
+        assert!(capped.contains(&format!("ev-batch-{}", MAX_SEEN_EVENT_IDS + 9)));
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn parses_pending_integrity_alert_for_headless_session_catch_up() {
+        let clean_json = r#"{"available":true,"integrity":{"enabled":true,"pending_alert":null}}"#;
+        assert!(parse_pending_integrity_alert(clean_json).unwrap().is_none());
+
+        let alert_json = r#"{
+            "available": true,
+            "integrity": {
+                "enabled": true,
+                "pending_alert": {
+                    "event_id": "fb243e52:uncorrectable:abc",
+                    "kind": "uncorrectable",
+                    "occurred_at": "2026-12-01T12:00:00Z",
+                    "corrected_errors": 0,
+                    "uncorrectable_errors": 1,
+                    "consecutive_failures": 0,
+                    "reason": null
+                }
+            }
+        }"#;
+        let parsed = parse_pending_integrity_alert(alert_json)
+            .unwrap()
+            .expect("pending alert parsed");
+        assert_eq!(parsed.event_id, "fb243e52:uncorrectable:abc");
+        assert_eq!(parsed.kind, "uncorrectable");
+        assert_eq!(parsed.uncorrectable_errors, 1);
     }
 }

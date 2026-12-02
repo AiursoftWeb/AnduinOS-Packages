@@ -2055,3 +2055,279 @@ msgstr "恢复过程中电脑可能会再次重启。加密磁盘可能需要再
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "请从安装 U 盘启动 Live 救援中心，或使用恢复环境，还原这个较旧的快照。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "计划的后续检查正在等待接入电源。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "高级设置"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "所有已检查的数据和元数据均通过校验和验证。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "完整性检查检测并修复了 {0} 处损坏副本。请保持备份最新并留意磁盘健康状态。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "完整性检查在系统盘上发现 {0} 处不可修复错误。请尽快备份重要文件并检查存储设备。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "上次中断的检查将在接入电源后自动续扫。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "上次中断的检查将自动续扫。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "应用检查周期与限速设置"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "自动文件系统完整性检查无法应用限速并已多次推迟。请打开“磁盘健康”查看详情。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "根文件系统当前为只读挂载，自动文件系统完整性检查无法运行。请打开“磁盘健康”查看详情。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "自动文件系统完整性检查已连续多次未能完成。请打开“磁盘健康”查看详情。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "自动完整性检查存在异常"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "自动完整性检查"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "自动完整性检查存在维护异常"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "请尽快备份重要文件并检查存储设备。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs 已使用有效冗余副本修复了 {0} 处损坏数据。数据损坏可能是存储硬件异常的早期信号，请保持备份最新并持续关注磁盘健康。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "检查周期"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "检查速度、电池供电策略及详细日志"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "正在检查文件系统完整性…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "连续维护失败次数：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "已检测并自动修复数据损坏"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "两次自动完整检查之间的间隔天数"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "电池供电时推迟"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "当前使用电池供电，检查已推迟；接入电源后将执行首次检查。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "详细日志与诊断计数"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "详细服务日志：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "不会影响正在进行的手动检查"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "已修复文件系统数据损坏"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "文件系统完整性"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "文件系统完整性详情"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "发现文件系统不可修复错误"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "无法获取文件系统完整性状态"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "查看上次检查详情、诊断计数器与推迟状态"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "正在进行完整性检查"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "上次推迟原因：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "上次完整检查"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "上次完整检查：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "上次中断原因：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "上次维护失败原因：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "自动检查时每块存储设备的最大读取速度（MiB/s）"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "下次检查到期"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "下次检查到期：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "最近一次检查未发现错误"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "尚未完成过完整完整性检查。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "尚未完成过完整完整性检查。自动检查当前已关闭。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "尚未检查"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "电池供电时暂停自动检查，接入电源后自动续扫"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "每设备读取限速：{0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "定期检查数据，并在可能的情况下自动修复损坏。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "读取速度限制"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "正在读取完整性检查计划与最近结果"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "近期自动检查未能完成，请展开“高级设置”查看详情。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "根文件系统当前为只读状态，近期自动检查未能运行。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "由于无法设置限速，近期自动检查已被多次推迟。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "已修复错误"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "自动修复已成功，但数据损坏可能是硬件可靠性的早期预警信号。请保持备份最新并留意磁盘健康。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "根文件系统 UUID：{0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "保存设置"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "首次初始化后按周期安排"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Scrub 会校验已分配数据和元数据的校验和，并在存在有效冗余副本时自动修复损坏数据。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "无法查询根 Btrfs 文件系统状态。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "不可修复错误"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "发现不可修复错误"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "正在后台校验已分配的数据和元数据"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "查看详情"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "等待接入电源"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "等待续扫"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} 天"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "已完成 {0}% · 已检查 {1} / {2}"

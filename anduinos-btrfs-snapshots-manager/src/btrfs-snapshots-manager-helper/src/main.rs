@@ -371,6 +371,20 @@ impl SnapshotsManagerHelper {
         personal_deleted: u64,
     ) -> zbus::Result<()>;
 
+    /// Privacy-preserving desktop event emitted when a Btrfs integrity check
+    /// repairs corruption, discovers uncorrectable errors, or repeatedly fails
+    /// to complete.
+    #[zbus(signal)]
+    async fn integrity_check_alert(
+        ctxt: &zbus::SignalContext<'_>,
+        event_id: &str,
+        kind: &str,
+        corrected_errors: u64,
+        uncorrectable_errors: u64,
+        consecutive_failures: u32,
+        reason: &str,
+    ) -> zbus::Result<()>;
+
     /// Report only the state required by an unprivileged Personal Files client.
     /// System recovery details and user-provided snapshot labels are deliberately
     /// omitted because this method is available to every local D-Bus caller.
@@ -3080,11 +3094,36 @@ async fn main() -> Result<()> {
 
     // Build the D-Bus connection
     let helper = SnapshotsManagerHelper::new();
-    let _connection = ConnectionBuilder::system()?
+    let connection = ConnectionBuilder::system()?
         .name(DBUS_SERVICE_NAME)?
         .serve_at(DBUS_OBJECT_PATH, helper)?
         .build()
         .await?;
+
+    let (alert_tx, mut alert_rx) = tokio::sync::mpsc::unbounded_channel();
+    btrfs::set_integrity_alert_sender(alert_tx);
+    let signal_connection = connection.clone();
+    tokio::spawn(async move {
+        let Ok(ctxt) = zbus::SignalContext::new(&signal_connection, DBUS_OBJECT_PATH) else {
+            log::warn!("Could not construct D-Bus signal context for integrity alerts");
+            return;
+        };
+        while let Some(alert) = alert_rx.recv().await {
+            if let Err(error) = SnapshotsManagerHelper::integrity_check_alert(
+                &ctxt,
+                &alert.event_id,
+                alert.kind.as_str(),
+                alert.corrected_errors,
+                alert.uncorrectable_errors,
+                alert.consecutive_failures,
+                alert.reason.as_deref().unwrap_or(""),
+            )
+            .await
+            {
+                log::warn!("Could not emit Btrfs integrity check alert signal: {error}");
+            }
+        }
+    });
 
     log::info!("Disk Snapshots Manager helper is ready at {DBUS_OBJECT_PATH}");
 

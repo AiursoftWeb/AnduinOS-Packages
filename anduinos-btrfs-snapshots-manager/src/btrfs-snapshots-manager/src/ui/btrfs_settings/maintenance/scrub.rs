@@ -384,7 +384,7 @@ fn result_presentation(status: &BtrfsFilesystemStatus) -> (String, String) {
         value if value.starts_with("finished-repaired:") => (
             tr("Integrity Check Complete — Repairs Made"),
             trf(
-                "Btrfs repaired {0} damaged copies using valid redundant data.",
+                "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health.",
                 &[&scrub.corrected_errors.to_string()],
             ),
         ),
