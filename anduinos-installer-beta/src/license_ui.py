@@ -1,13 +1,15 @@
 """Consumer-friendly AnduinOS Edition & Pro precheck UI for the installer.
 
 Implements ``architecture-blueprint-v1.md`` §3 & §5 Step 0 + Step A:
-- Step 0: Community AnduinOS (skips code/precheck/activation, zero network)
-  vs AnduinOS 2 Pro.
-- Step A (Pro only): formatted 20-char code input (Ctrl+V auto-split) +
-  X-Plane 12 style transparent privacy disclosure & unchecked-by-default
-  consent checkbox + read-only ``precheck_for_installer`` (authoritative
-  ``POST /api/pro/precheck`` when online without consuming a slot; strict
-  signed ``licenses.bin`` fallback when genuinely offline).
+- Step 0: Two clean, equally weighted edition choice cards matching the
+  installer's ``strategy-card`` / China-sources visual language:
+  ``AnduinOS`` (free, skips code/precheck/activation, zero network) vs
+  ``AnduinOS Pro``.
+- Step A (revealed when ``AnduinOS Pro`` is chosen): formatted 20-char code
+  input (Ctrl+V auto-split) + X-Plane 12 style transparent privacy disclosure &
+  unchecked-by-default consent checkbox + read-only ``precheck_for_installer``
+  (authoritative ``POST /api/pro/precheck`` when online without consuming a
+  slot; strict signed ``licenses.bin`` fallback when genuinely offline).
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk
 
 from i18n import _, N_
+from ui import icon_picture
 
 try:
     from anduinos_license import (
@@ -36,7 +39,7 @@ try:
         try_normalize_code,
     )
 except ModuleNotFoundError:
-    _license_src = Path(__file__).resolve().parents[2] / "anduinos-license-client" / "src"
+    _license_src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
     if str(_license_src) not in sys.path:
         sys.path.insert(0, str(_license_src))
     from anduinos_license import (
@@ -166,6 +169,59 @@ def _wire_code_entry(entry: Gtk.Entry) -> None:
     entry.connect("changed", _on_changed)
 
 
+def _edition_choice_card(
+    title: str,
+    subtitle: str,
+    icon_name: str,
+    *,
+    group: Gtk.ToggleButton | None = None,
+) -> Gtk.ToggleButton:
+    """Build a large edition choice button matching ``strategy-card`` styling."""
+    button = Gtk.ToggleButton()
+    button.add_css_class("strategy-card")
+    if group is not None:
+        button.set_group(group)
+
+    row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=18,
+        margin_top=6,
+        margin_bottom=6,
+        margin_start=6,
+        margin_end=6,
+    )
+    row.append(icon_picture(icon_name, 56))
+    copy = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=4,
+        hexpand=True,
+        valign=Gtk.Align.CENTER,
+    )
+    title_label = Gtk.Label(
+        label=title,
+        halign=Gtk.Align.START,
+        xalign=0,
+    )
+    title_label.add_css_class("strategy-card-title")
+    subtitle_label = Gtk.Label(
+        label=subtitle,
+        halign=Gtk.Align.START,
+        xalign=0,
+        wrap=True,
+    )
+    subtitle_label.add_css_class("dim-label")
+    copy.append(title_label)
+    copy.append(subtitle_label)
+    row.append(copy)
+
+    selected = Gtk.Image.new_from_icon_name("object-select-symbolic")
+    selected.add_css_class("strategy-check")
+    selected.set_valign(Gtk.Align.CENTER)
+    row.append(selected)
+    button.set_child(row)
+    return button
+
+
 def build_activation_widget(
     shared: dict[str, object],
     lang: str,
@@ -174,14 +230,14 @@ def build_activation_widget(
     compact: bool = False,
     activator: Callable[..., ActivationResult] | None = None,
 ) -> tuple[Gtk.Box, Callable[[], bool]]:
-    """Build the interactive Community / Pro edition chooser and Step A code precheck.
+    """Build the interactive Edition chooser and Step A Pro code precheck.
 
     Returns ``(container, can_continue)`` where ``can_continue()`` reports
     whether the wizard can advance from this step.
     """
     container = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=14 if compact else 16,
+        spacing=14 if compact else 14,
     )
     busy = {"active": False}
 
@@ -189,6 +245,7 @@ def build_activation_widget(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=8,
     )
+    status_box.add_css_class("installer-callout")
     status_title = Gtk.Label(xalign=0, wrap=True)
     status_title.add_css_class("heading")
     status_title.add_css_class("success")
@@ -207,81 +264,86 @@ def build_activation_widget(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=12,
     )
+    chooser_box.add_css_class("strategy-options")
 
-    community_radio = Gtk.CheckButton(
-        label=_("Continue with AnduinOS Community (Free)", lang)
-    )
-    community_detail = Gtk.Label(
-        label=_(
-            "Free and open-source desktop experience. You can activate AnduinOS 2 Pro later in About AnduinOS.",
+    community_radio = _edition_choice_card(
+        _("AnduinOS", lang),
+        _(
+            "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities.",
             lang,
         ),
-        xalign=0,
-        wrap=True,
-        margin_start=28,
+        "welcome",
     )
-    community_detail.add_css_class("dim-label")
-
-    pro_radio = Gtk.CheckButton(
-        label=_("Install AnduinOS 2 Pro", lang),
+    pro_radio = _edition_choice_card(
+        _("AnduinOS Pro", lang),
+        _(
+            "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features.",
+            lang,
+        ),
+        "secure-boot",
         group=community_radio,
     )
-    pro_detail = Gtk.Label(
-        label=_(
-            "Unlocks full-disk encryption and the emergency recovery environment during installation.",
-            lang,
-        ),
-        xalign=0,
-        wrap=True,
-        margin_start=28,
-    )
-    pro_detail.add_css_class("dim-label")
 
     if not compact:
         chooser_box.append(community_radio)
-        chooser_box.append(community_detail)
         chooser_box.append(pro_radio)
-        chooser_box.append(pro_detail)
         container.append(chooser_box)
 
+    # Pro activation panel — revealed only when AnduinOS Pro is chosen (or compact dialog)
     code_box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=10,
-        margin_start=0 if compact else 28,
-        margin_top=4,
+        margin_top=2,
     )
+    if not compact:
+        code_box.add_css_class("card")
+        code_inner = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=10,
+            margin_top=14,
+            margin_bottom=14,
+            margin_start=16,
+            margin_end=16,
+        )
+        code_box.append(code_inner)
+    else:
+        code_inner = code_box
+
+    code_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
     code_label = Gtk.Label(
         label=_("Activation code", lang),
         xalign=0,
+        hexpand=True,
     )
     code_label.add_css_class("heading")
+    code_header.append(code_label)
+
+    purchase_link = Gtk.LinkButton.new_with_label(
+        PURCHASE_URL,
+        _("Purchase AnduinOS Pro", lang),
+    )
+    purchase_link.set_halign(Gtk.Align.END)
+    code_header.append(purchase_link)
+
+    code_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     code_entry = Gtk.Entry(
         placeholder_text="XXXXX-XXXXX-XXXXX-XXXXX",
         max_length=23,
+        hexpand=True,
     )
     code_entry.add_css_class("monospace")
     _wire_code_entry(code_entry)
 
+    activate_button = Gtk.Button(
+        label=_("Verify Code", lang),
+    )
+    activate_button.add_css_class("suggested-action")
+    spinner = Gtk.Spinner(spinning=False, visible=False)
+    code_row.append(code_entry)
+    code_row.append(activate_button)
+    code_row.append(spinner)
+
     # X-Plane 12 style transparent privacy disclosure & manual consent checkbox
-    privacy_frame = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=4,
-        margin_top=4,
-    )
-    privacy_frame.add_css_class("card")
-    privacy_inner = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=4,
-        margin_top=10,
-        margin_bottom=10,
-        margin_start=12,
-        margin_end=12,
-    )
-    privacy_heading = Gtk.Label(
-        label=_("Activation & Privacy Notice", lang),
-        xalign=0,
-    )
-    privacy_heading.add_css_class("caption-heading")
     privacy_body = Gtk.Label(
         label=_(PRIVACY_DISCLOSURE_TEXT, lang),
         xalign=0,
@@ -289,9 +351,6 @@ def build_activation_widget(
     )
     privacy_body.add_css_class("caption")
     privacy_body.add_css_class("dim-label")
-    privacy_inner.append(privacy_heading)
-    privacy_inner.append(privacy_body)
-    privacy_frame.append(privacy_inner)
 
     consent_check = Gtk.CheckButton()
     consent_label = Gtk.Label(
@@ -301,25 +360,6 @@ def build_activation_widget(
     )
     consent_check.set_child(consent_label)
     consent_check.set_active(False)
-
-    actions_row = Gtk.Box(
-        orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=10,
-    )
-    activate_button = Gtk.Button(
-        label=_("Verify Code", lang),
-    )
-    activate_button.add_css_class("suggested-action")
-    spinner = Gtk.Spinner(spinning=False, visible=False)
-    purchase_link = Gtk.LinkButton.new_with_label(
-        PURCHASE_URL,
-        _("Purchase AnduinOS 2 Pro", lang),
-    )
-    purchase_link.set_halign(Gtk.Align.START)
-
-    actions_row.append(activate_button)
-    actions_row.append(spinner)
-    actions_row.append(purchase_link)
 
     error_label = Gtk.Label(xalign=0, wrap=True, visible=False)
     error_label.add_css_class("error")
@@ -331,13 +371,12 @@ def build_activation_widget(
     portal_link.set_halign(Gtk.Align.START)
     portal_link.set_visible(False)
 
-    code_box.append(code_label)
-    code_box.append(code_entry)
-    code_box.append(privacy_frame)
-    code_box.append(consent_check)
-    code_box.append(actions_row)
-    code_box.append(error_label)
-    code_box.append(portal_link)
+    code_inner.append(code_header)
+    code_inner.append(code_row)
+    code_inner.append(privacy_body)
+    code_inner.append(consent_check)
+    code_inner.append(error_label)
+    code_inner.append(portal_link)
     container.append(code_box)
 
     def _notify() -> None:
@@ -398,7 +437,7 @@ def build_activation_widget(
 
         _notify()
 
-    def _on_radio_toggled(_button: Gtk.CheckButton) -> None:
+    def _on_radio_toggled(_button: Gtk.ToggleButton) -> None:
         if community_radio.get_active():
             error_label.set_visible(False)
             portal_link.set_visible(False)

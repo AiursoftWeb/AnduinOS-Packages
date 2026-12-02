@@ -1,0 +1,62 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-about</PackageName>
+    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS version viewer (aosver) and shared Pro offline verification, activation client, and hardware probe toolkit</PackageDescription>
+    <Section>admin</Section>
+    <PackageHomepage>https://www.anduinos.com/pro</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>noble-addon=noble resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="noble-addon=noble resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+    <Dependency Include="openssl" />
+    <Dependency Include="pkexec" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeFile Include="src/anduinos_license/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_license/__init__.py" />
+    <IncludeFile Include="src/anduinos_license/protocol.py" Target="/usr/lib/python3/dist-packages/anduinos_license/protocol.py" />
+    <IncludeFile Include="src/anduinos_license/code.py" Target="/usr/lib/python3/dist-packages/anduinos_license/code.py" />
+    <IncludeFile Include="src/anduinos_license/crypto.py" Target="/usr/lib/python3/dist-packages/anduinos_license/crypto.py" />
+    <IncludeFile Include="src/anduinos_license/archive.py" Target="/usr/lib/python3/dist-packages/anduinos_license/archive.py" />
+    <IncludeFile Include="src/anduinos_license/hardware.py" Target="/usr/lib/python3/dist-packages/anduinos_license/hardware.py" />
+    <IncludeFile Include="src/anduinos_license/state.py" Target="/usr/lib/python3/dist-packages/anduinos_license/state.py" />
+    <IncludeFile Include="src/anduinos_license/client.py" Target="/usr/lib/python3/dist-packages/anduinos_license/client.py" />
+    <IncludeFile Include="src/anduinos_license/cli.py" Target="/usr/lib/python3/dist-packages/anduinos_license/cli.py" />
+    <IncludeFile Include="src/anduinos_license/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_license/i18n.py" />
+    <IncludeFile Include="src/anduinos_license/aosver_app.py" Target="/usr/lib/python3/dist-packages/anduinos_license/aosver_app.py" />
+    <IncludeScript Include="scripts/aosver" Target="/usr/bin/aosver" />
+    <IncludeScript Include="scripts/anduinos-license" Target="/usr/bin/anduinos-license" />
+    <IncludeScript Include="scripts/hardware-probe" Target="/usr/libexec/anduinos-license/hardware-probe" />
+    <IncludeScript Include="scripts/license-helper" Target="/usr/libexec/anduinos-license/license-helper" />
+    <IncludeFile Include="data/pro-public.key" Target="/usr/share/anduinos/pro-public.key" />
+    <IncludeFile Include="data/com.anduinos.LicenseClient.policy" Target="/usr/share/polkit-1/actions/com.anduinos.LicenseClient.policy" />
+    <IncludeFile Include="resources/anduinos-logo.svg" Target="/usr/share/anduinos-license/icons/anduinos-logo.svg" />
+    <IncludeFolder Include="locale/" Target="/usr/share/locale/" />
+    <IncludeFile Include="README.md" Target="/usr/share/doc/anduinos-about/README.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="bash compile-locales.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
+    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src GSETTINGS_BACKEND=memory GDK_BACKEND=x11 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>

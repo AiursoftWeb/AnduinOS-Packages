@@ -556,16 +556,16 @@ anduinos-driver-center:
   needs:
     - test-all
     - anduinos-secureboot-toolkit
-    - anduinos-license-client
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-driver-center
 
-anduinos-license-client:
+anduinos-about:
   extends: .publish
   needs:
     - test-all
   variables:
-    PACKAGE_DIR: anduinos-license-client
+    PACKAGE_DIR: anduinos-about
 
 anduinos-secureboot-toolkit:
   extends: .publish
@@ -652,7 +652,7 @@ anduinos-installer-beta:
     - anduinos-multimedia-codecs
     - anduinos-swap-config
     - anduinos-secureboot-toolkit
-    - anduinos-license-client
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-installer-beta
 
@@ -783,7 +783,7 @@ anduinos-control-panel:
   extends: .publish
   needs:
     - test-all
-    - anduinos-license-client
+    - anduinos-about
     - anduinos-bash-guess-command
     - anduinos-whisper-gtk
     - anduinos-driver-center

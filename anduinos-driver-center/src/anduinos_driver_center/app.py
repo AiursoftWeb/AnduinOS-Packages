@@ -54,7 +54,7 @@ from anduinos_secureboot.decision import Facts, decide
 try:
     from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
 except ModuleNotFoundError:
-    _license_src = Path(__file__).resolve().parents[3] / "anduinos-license-client" / "src"
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
     if str(_license_src) not in sys.path:
         sys.path.insert(0, str(_license_src))
     from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
@@ -521,22 +521,6 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             recovery_row.page_title = _("Recovery Environment")
             self.device_list.append(recovery_row)
             self.stack.add_named(self._recovery_page(recovery), "recovery")
-        elif getattr(self, "license_state", SystemLicenseState.COMMUNITY) in (
-            SystemLicenseState.PRO_OFFLINE_UNSIGNED,
-            SystemLicenseState.PRO_UNACTIVATED,
-        ):
-            for icon, title, page_name in (
-                ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
-                ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
-            ):
-                row = self._device_row(icon, title, _("Not activated"))
-                row.page_name = page_name
-                row.page_title = title
-                self.device_list.append(row)
-                self.stack.add_named(
-                    self._pro_activation_notice_page(icon, title),
-                    page_name,
-                )
 
         firmware_snapshot = self._firmware_manager.snapshot
         firmware_row = self._device_row(
@@ -609,47 +593,10 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         except GLib.Error as error:
             self._toast(str(error))
 
-    def _pro_activation_notice_page(self, icon_name: str, feature_title: str) -> Gtk.Widget:
-        state = getattr(self, "license_state", SystemLicenseState.COMMUNITY)
-        if state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
-            heading = _("Online Activation Needed")
-            description = _(
-                "Your system was installed offline with AnduinOS 2 Pro and has not been activated online yet. Connect to the internet and open About AnduinOS to activate online and enable management features."
-            )
-        else:
-            heading = _("Valid License Required")
-            description = _(
-                "No valid online activation was found (if you replaced your motherboard, please activate online again). Open About AnduinOS to enter your activation code, or purchase AnduinOS 2 Pro."
-            )
-
-        status_page = Adw.StatusPage(
-            icon_name=icon_name,
-            title=heading,
-            description=description,
-        )
-        actions = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=12,
-            halign=Gtk.Align.CENTER,
-        )
-        open_aosver_btn = Gtk.Button(label=_("Open About AnduinOS"))
-        open_aosver_btn.add_css_class("suggested-action")
-        open_aosver_btn.add_css_class("pill")
-        open_aosver_btn.connect("clicked", lambda _b: self._open_about_anduinos())
-        actions.append(open_aosver_btn)
-        if state is SystemLicenseState.PRO_UNACTIVATED:
-            buy_btn = Gtk.Button(label=_("Purchase AnduinOS Pro"))
-            buy_btn.add_css_class("pill")
-            buy_btn.connect("clicked", lambda _b: Gtk.show_uri(self, PRO_URL, 0))
-            actions.append(buy_btn)
-        status_page.set_child(actions)
-        return status_page
-
     def _select_page(self, page_name: str) -> None:
         if page_name in {"encryption", "recovery"} and not self.has_pro_entitlement:
-            if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY:
-                Gtk.show_uri(self, PRO_URL, 0)
-                return
+            self._open_about_anduinos()
+            return
         row = self.device_list.get_row_at_index(0)
         while row:
             if getattr(row, "page_name", None) == page_name:
@@ -1271,31 +1218,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     "encryption",
                 ), -1,
             )
-        elif getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
-            for icon, title, target in (
-                ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
-                ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
-            ):
-                cards.insert(self._overview_card(
-                    icon, title, _("Not activated"), _("Open About AnduinOS to activate online"),
-                    "warning-pill", target,
-                ), -1)
-        elif getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.PRO_UNACTIVATED:
-            for icon, title, target in (
-                ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
-                ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
-            ):
-                cards.insert(self._overview_card(
-                    icon, title, _("Not activated"), _("Open About AnduinOS to activate"),
-                    "warning-pill", target,
-                ), -1)
         else:
+            subtitle = (
+                _("Purchase AnduinOS Pro")
+                if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
+                else _("Activate AnduinOS Pro")
+            )
             for icon, title, target in (
                 ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
                 ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
             ):
                 cards.insert(self._overview_card(
-                    icon, title, "👑 " + _("Pro feature"), _("Purchase AnduinOS Pro"),
+                    icon, title, "👑 " + _("Pro feature"), subtitle,
                     "pro-pill", target,
                 ), -1)
         content.append(cards)
@@ -2910,11 +2844,7 @@ class DriverCenterApplication(Adw.Application):
             command_line.printerr("Unknown Driver Center page: %s\n" % requested_page)
             return 2
 
-        if (
-            requested_page in {"encryption", "recovery"}
-            and not self.has_pro_entitlement
-            and getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
-        ):
+        if requested_page in {"encryption", "recovery"} and not self.has_pro_entitlement:
             requested_page = "home"
         window = self.get_active_window()
         if window is None:

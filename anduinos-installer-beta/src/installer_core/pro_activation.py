@@ -30,7 +30,7 @@ try:
         write_verified_license,
     )
 except ModuleNotFoundError:
-    _license_src = Path(__file__).resolve().parents[3] / "anduinos-license-client" / "src"
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
     if str(_license_src) not in sys.path:
         sys.path.insert(0, str(_license_src))
     from anduinos_license.client import ActivationOutcome, activate_online

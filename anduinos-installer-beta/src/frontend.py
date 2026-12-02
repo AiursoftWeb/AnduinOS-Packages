@@ -14,7 +14,7 @@ try:
     from anduinos_license.code import try_normalize_code
     from anduinos_license.crypto import verify_signed_license
 except ModuleNotFoundError:
-    _license_src = Path(__file__).resolve().parents[2] / "anduinos-license-client" / "src"
+    _license_src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
     if str(_license_src) not in sys.path:
         sys.path.insert(0, str(_license_src))
     from anduinos_license.code import try_normalize_code

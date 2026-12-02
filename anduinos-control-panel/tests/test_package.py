@@ -59,7 +59,7 @@ class PackageTests(unittest.TestCase):
     def test_about_anduinos_depends_on_license_client_and_launches_aosver(self):
         package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
         deps = {node.attrib.get("Include", "") for node in package.findall(".//Dependency")}
-        self.assertTrue(any(dep.startswith("anduinos-license-client") for dep in deps))
+        self.assertTrue(any(dep.startswith("anduinos-about") for dep in deps))
 
         application = Mock()
         window = Mock(spec=app.ControlPanelWindow)

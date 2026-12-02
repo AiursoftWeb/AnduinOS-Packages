@@ -48,5 +48,5 @@ if [[ "$need_download" -eq 1 ]]; then
 fi
 
 # Verify SHA-256 and Ed25519 signature against the pinned public key before packaging.
-PYTHONPATH="../anduinos-license-client/src${PYTHONPATH:+:$PYTHONPATH}" \
+PYTHONPATH="../anduinos-about/src${PYTHONPATH:+:$PYTHONPATH}" \
     python3 -m anduinos_license.cli verify-archive "$OUT_DIR"

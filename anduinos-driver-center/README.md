@@ -8,7 +8,7 @@ authentication, and release-upgrade user interfaces.
 The responsive home page summarizes automatic driver recommendations and the
 health of graphics, audio, printing, Xbox controller, Secure Boot, device firmware,
 Recovery Environment, and disk encryption. When AnduinOS Pro is activated on the system (`/etc/anduinos/license.json`
-verified locally by `anduinos-license-client`), the Recovery Environment and
+verified locally by `anduinos-about`), the Recovery Environment and
 Disk Encryption pages are enabled automatically with no network calls required.
 When unactivated, the last two cards show **Pro feature** and **Purchase AnduinOS Pro**
 and open the in-app **Activate AnduinOS Pro** dialog where a user can enter a

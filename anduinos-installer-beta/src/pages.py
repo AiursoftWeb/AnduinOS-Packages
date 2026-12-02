@@ -2825,26 +2825,24 @@ def build_software_page(shared, nav_view):
 
 def build_edition_page(shared, nav_view):
     lang = shared.get("lang", DEFAULT_LANGUAGE)
-    page = Adw.NavigationPage(title=_("AnduinOS Pro", lang))
+    page = Adw.NavigationPage(title=_("Choose Your Edition", lang))
     page.set_tag("edition")
 
-    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     hero = _page_header(
-        "AnduinOS Pro",
-        "Activate Pro features or continue with the free Community Edition",
-        "secure-boot",
+        "Choose Your Edition",
+        "Select the edition of AnduinOS to install on this computer",
+        "welcome",
         lang,
     )
     content.append(hero)
 
-    card_box = Gtk.Box(
+    body = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=16,
-        margin_start=48,
-        margin_end=48,
-        margin_top=28,
+        margin_top=12,
+        margin_bottom=16,
     )
-    card_box.add_css_class("installer-card")
 
     nav_holder = {"nav": None}
 
@@ -2858,12 +2856,12 @@ def build_edition_page(shared, nav_view):
         lang,
         on_state_changed=_on_state_changed,
     )
-    card_box.append(activation_widget)
+    body.append(activation_widget)
 
     scroll = _scrolled_window(
         vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
     )
-    scroll.set_child(card_box)
+    scroll.set_child(clamp_content(body, 820))
     content.append(scroll)
 
     def on_next():

@@ -257,7 +257,7 @@ def require_pro_license_exact() -> None:
         from anduinos_license.state import read_system_license
     except ModuleNotFoundError:
         from pathlib import Path as _Path
-        _src = _Path(__file__).resolve().parents[2] / "anduinos-license-client" / "src"
+        _src = _Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
         if str(_src) not in sys.path:
             sys.path.insert(0, str(_src))
         from anduinos_license.state import read_system_license
