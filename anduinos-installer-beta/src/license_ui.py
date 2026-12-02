@@ -280,7 +280,7 @@ def build_activation_widget(
             "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features.",
             lang,
         ),
-        "secure-boot",
+        "welcome-pro",
         group=community_radio,
     )
 

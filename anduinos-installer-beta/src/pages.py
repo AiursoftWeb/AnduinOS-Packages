@@ -2852,7 +2852,7 @@ def build_edition_page(shared, nav_view):
     hero = _page_header(
         "Choose Your Edition",
         "Select the edition of AnduinOS to install on this computer",
-        "welcome",
+        "edition-box",
         lang,
     )
     content.append(hero)
