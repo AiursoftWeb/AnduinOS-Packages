@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-offline-updater</PackageName>
-    <PackageVersion>2.1.0-18+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-19+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Preview and install cumulative AnduinOS offline update bundles</PackageDescription>
     <Section>admin</Section>
@@ -30,6 +30,7 @@
     <Dependency Include="util-linux" />
     <Dependency Include="pkexec" />
     <Dependency Include="systemd" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-1)" />
   </ItemGroup>
   <ItemGroup>
     <IncludeScript Include="src/anduinos-offline-updater" Target="/usr/bin/anduinos-offline-updater" />

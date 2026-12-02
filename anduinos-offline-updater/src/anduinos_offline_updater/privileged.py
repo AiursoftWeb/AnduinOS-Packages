@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 from . import jobs
+from .license_gate import require_pro_license_exact
 from .manifest import require
 
 
@@ -26,6 +27,8 @@ def main(argv=None):
         os.environ.update(PATH="/usr/sbin:/usr/bin:/sbin:/bin", HOME="/root", LANG="C.UTF-8",
                           LC_ALL="C.UTF-8", DEBIAN_FRONTEND="noninteractive")
         os.umask(0o022)
+        if args.action in {"prepare", "start", "run"}:
+            require_pro_license_exact()
         if args.action == "run":
             require(uid == 0, "Only the authorized installer can run a package transaction")
             from .install import execute

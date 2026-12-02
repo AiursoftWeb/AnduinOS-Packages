@@ -18,7 +18,8 @@ from anduinos_offline_updater.planning import replaces_runtime
 
 class ApplyCommandTests(unittest.TestCase):
     def apply(self, helper, answers=(), flags=()):
-        with patch.object(cli.os, "geteuid", return_value=0), \
+        with patch.object(cli, "is_pro_activated", return_value=True), \
+                patch.object(cli.os, "geteuid", return_value=0), \
                 patch.object(cli, "call_helper", side_effect=helper) as service, \
                 patch("builtins.input", side_effect=answers) as prompt, \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
@@ -332,3 +333,62 @@ class InstallationChecks(unittest.TestCase):
             with self.assertRaises(BundleError): jobs.copy_as_user(link, path / "linked", 0)
             fifo = path / "fifo"; os.mkfifo(fifo)
             with self.assertRaises(BundleError): jobs.copy_as_user(fifo, path / "pipe", 0)
+
+
+class ProLicenseGateTests(unittest.TestCase):
+    def test_cli_blocks_apply_prepare_and_install_when_unlicensed(self):
+        with patch.object(cli, "is_pro_activated", return_value=False), \
+                patch.object(cli, "running_version", return_value="2.1.0-19"), \
+                patch.object(cli, "call_helper") as helper, \
+                patch.object(cli.subprocess, "run") as run_cmd:
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli.main(["apply", "/tmp/update.atgz"])
+            self.assertEqual(code, 2)
+            self.assertIn("Pro activation", err.getvalue())
+            helper.assert_not_called()
+
+            for argv in (["prepare", "/tmp/update.atgz"], ["install", "a" * 32, "--confirm-plan", "b" * 64]):
+                out = io.StringIO()
+                with self.subTest(argv=argv), redirect_stdout(out):
+                    code = cli.main(argv)
+                self.assertEqual(code, 2)
+                report = json.loads(out.getvalue())
+                self.assertEqual(report["state"], "blocked")
+                self.assertTrue(any("Pro activation" in b for b in report["blockers"]))
+            run_cmd.assert_not_called()
+
+    def test_privileged_helper_blocks_prepare_start_run_when_unlicensed_but_allows_discard(self):
+        from anduinos_offline_updater import privileged
+        from anduinos_offline_updater.license_gate import PRO_REQUIRED_MESSAGE
+
+        for argv in (
+            ["prepare", "/tmp/update.atgz"],
+            ["start", "a" * 32, "b" * 64],
+            ["run", "a" * 32],
+        ):
+            out = io.StringIO()
+            with self.subTest(argv=argv), \
+                    patch.object(privileged.os, "geteuid", return_value=0), \
+                    patch.dict(privileged.os.environ, {"PKEXEC_UID": "0"}, clear=False), \
+                    patch.object(privileged, "require_pro_license_exact", side_effect=BundleError(PRO_REQUIRED_MESSAGE)), \
+                    patch.object(privileged.jobs, "prepare") as prep, \
+                    patch.object(privileged.jobs, "start") as start, \
+                    redirect_stdout(out):
+                code = privileged.main(argv)
+            self.assertEqual(code, 2)
+            report = json.loads(out.getvalue())
+            self.assertEqual(report["state"], "blocked")
+            self.assertIn(PRO_REQUIRED_MESSAGE, report["blockers"])
+            prep.assert_not_called()
+            start.assert_not_called()
+
+        out = io.StringIO()
+        with patch.object(privileged.os, "geteuid", return_value=0), \
+                patch.dict(privileged.os.environ, {"PKEXEC_UID": "1000"}, clear=False), \
+                patch.object(privileged, "require_pro_license_exact", side_effect=BundleError(PRO_REQUIRED_MESSAGE)), \
+                patch.object(privileged.jobs, "discard", return_value={"state": "discarded"}) as discard, \
+                redirect_stdout(out):
+            code = privileged.main(["discard", "a" * 32])
+        self.assertEqual(code, 0)
+        discard.assert_called_once_with("a" * 32, 1000)

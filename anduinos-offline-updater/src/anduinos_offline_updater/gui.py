@@ -7,6 +7,7 @@ import sys
 from datetime import datetime, timezone
 
 from . import jobs
+from .license_gate import is_pro_activated
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -75,6 +76,9 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.open_updater()
 
     def open_updater(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
         try:
             # Older clients saved the last job in the user's persistent state.
             old_bookmark = Path(GLib.get_user_state_dir()) / "anduinos-offline-updater" / "job.json"
@@ -122,8 +126,31 @@ class UpdateWindow(Adw.ApplicationWindow):
         if description:
             self.content.append(text(description, "dim-label"))
 
+    def show_pro_required(self):
+        self.busy = False
+        self.report = None
+        self.back.set_visible(False)
+        self.page(
+            _("AnduinOS Pro Required"),
+            _("Offline Updater is only available on an activated AnduinOS 2 Pro system. Open About AnduinOS to activate your license."),
+            "changes-prevent-symbolic",
+            "warning",
+        )
+        self.footer.set_visible(False)
+        self.button(_("Open About AnduinOS"), self.open_about_anduinos, True)
+        self.button(_("Check Again"), self.open_updater)
+
+    def open_about_anduinos(self, *_args):
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error:
+            pass
+
     def home(self):
         if self.busy or self.job:
+            return
+        if not is_pro_activated():
+            self.show_pro_required()
             return
         self.report = None
         self.back.set_visible(False)
@@ -163,7 +190,7 @@ class UpdateWindow(Adw.ApplicationWindow):
                 dialog.present(self)
 
     def choose_file(self, *_args):
-        if self.busy:
+        if self.busy or not is_pro_activated():
             return
         filters = Gio.ListStore.new(Gtk.FileFilter)
         file_filter = Gtk.FileFilter(name=_("AnduinOS update packages"))
@@ -186,7 +213,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         return self.inspect_files(value.get_files())
 
     def inspect_files(self, files):
-        if self.busy or self.closed or self.job:
+        if self.busy or self.closed or self.job or not is_pro_activated():
             return False
         if len(files) != 1 or not files[0].is_native() or not files[0].get_path():
             self.error(_("Choose one local .atgz file."))
@@ -414,6 +441,9 @@ class UpdateWindow(Adw.ApplicationWindow):
         process.communicate_utf8_async(None, None, finished)
 
     def prepare(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
         if (self.busy or self.job or not self.file or not self.report or
                 self.report["state"] not in ("update-available", "updater-update-required", "foreign-removal-required")):
             return
@@ -438,6 +468,9 @@ class UpdateWindow(Adw.ApplicationWindow):
             self.show_job(report)
 
     def start_update(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
         if self.busy or not self.job or not self.report:
             return
         if self.report.get("foreign_removals"):
