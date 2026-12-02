@@ -311,9 +311,25 @@ class PreviewTests(unittest.TestCase):
             with self.subTest(case=case), tempfile.TemporaryDirectory(dir=self.work) as out:
                 with self.assertRaises(BundleError): verify(file, self.keyring, out)
 
+    def test_cli_blocks_verify_and_inspect_when_unlicensed(self):
+        for cmd in ("verify", "inspect"):
+            output = io.StringIO()
+            with self.subTest(cmd=cmd), \
+                    patch("anduinos_offline_updater.cli.is_pro_activated", return_value=False), \
+                    patch("sys.stdout", output):
+                code = main([cmd, str(self.bundle), "--keyring", str(self.keyring), "--json"])
+            result = json.loads(output.getvalue())
+            self.assertEqual(code, 2)
+            self.assertEqual(result["state"], "blocked")
+            self.assertEqual(result["verification"], "unverified")
+            self.assertTrue(any("Pro activation" in b for b in result["blockers"]))
+            self.assertTrue(result["read_only"])
+            self.assertFalse(result["can_install"])
+
     def test_cli_reports_missing_trust_as_json_without_traceback(self):
         output = io.StringIO()
-        with patch("sys.stdout", output):
+        with patch("anduinos_offline_updater.cli.is_pro_activated", return_value=True), \
+                patch("sys.stdout", output):
             code = main(["verify", str(self.bundle), "--keyring", str(self.work / "missing.gpg"), "--json"])
         result = json.loads(output.getvalue())
         self.assertEqual(code, 2)

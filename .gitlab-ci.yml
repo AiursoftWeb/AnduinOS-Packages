@@ -866,6 +866,7 @@ anduinos-offline-updater:
   extends: .publish
   needs:
     - test-all
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-offline-updater
 

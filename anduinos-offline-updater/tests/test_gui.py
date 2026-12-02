@@ -34,6 +34,9 @@ class DesktopTests(unittest.TestCase):
         cache_patch = patch.object(self.gui.GLib, "get_user_cache_dir", return_value=str(self.fixture.work / "cache"))
         cache_patch.start()
         self.addCleanup(cache_patch.stop)
+        self.license_patch = patch.object(self.gui, "is_pro_activated", return_value=True)
+        self.license_patch.start()
+        self.addCleanup(self.license_patch.stop)
         self.legacy_bookmark = self.fixture.work / "state/anduinos-offline-updater/job.json"
         self.window = self.gui.UpdateWindow(self.application)
         self.window.present()
@@ -84,10 +87,17 @@ class DesktopTests(unittest.TestCase):
         commands = []
         def spawn(argv, flags):
             commands.append(argv[:])
-            # Trust only this fixture in the child. The product UI has no key
-            # picker, root selector, authentication or test mode.
-            return original([*argv, "--keyring", str(self.fixture.keyring),
-                             "--system-root", str(self.fixture.system)], flags)
+            # Trust only this fixture in the child and simulate an activated host
+            # without adding any test mode or bypass flag to production CLI code.
+            cli_args = [*argv[3:], "--keyring", str(self.fixture.keyring),
+                        "--system-root", str(self.fixture.system)]
+            runner = (
+                "import sys; from unittest.mock import patch; "
+                "from anduinos_offline_updater import cli; "
+                "p = patch.object(cli, 'is_pro_activated', return_value=True); "
+                "p.start(); raise SystemExit(cli.main(sys.argv[1:]))"
+            )
+            return original([argv[0], "-c", runner, *cli_args], flags)
         with patch.object(self.gui.Gio.Subprocess, "new", side_effect=spawn):
             if use_picker:
                 dialog = self.choose_dialog()
@@ -426,6 +436,23 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse(self.legacy_bookmark.exists())
         self.assertTrue(self.fixture.bundle.exists())
 
+
+    def test_unlicensed_system_shows_pro_required_screen_and_unlocks_after_activation(self):
+        with patch.object(self.gui, "is_pro_activated", return_value=False) as licensed:
+            self.window.open_updater()
+            labels = self.labels()
+            self.assertIn(self.gui._("AnduinOS Pro Required"), labels)
+            self.assertIn(self.gui._("Open About AnduinOS"), labels)
+            self.assertIn(self.gui._("Check Again"), labels)
+            self.assertNotIn(self.gui._("Choose Update File"), labels)
+            self.assertFalse(self.window.inspect_files([self.file(self.fixture.bundle)]))
+            with patch.object(self.gui.Gio.Subprocess, "new") as spawn:
+                self.window.open_about_anduinos()
+                spawn.assert_called_once_with(["aosver"], self.gui.Gio.SubprocessFlags.NONE)
+            licensed.return_value = True
+            self.window.open_updater()
+            self.assertIn(self.gui._("Choose Update File"), self.labels())
+            self.assertNotIn(self.gui._("AnduinOS Pro Required"), self.labels())
 
 if __name__ == "__main__":
     unittest.main()

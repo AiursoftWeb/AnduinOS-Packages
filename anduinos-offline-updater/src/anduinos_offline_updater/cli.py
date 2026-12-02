@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import VERSION
 from .bundle import verify
+from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated
 from .native import BundleError, run
 from .planning import preview
 
@@ -49,6 +50,9 @@ def show_plan(plan):
 
 
 def apply_update(file, assume_yes, *, allow_foreign_removals=False):
+    if not is_pro_activated():
+        print(PRO_REQUIRED_MESSAGE, file=sys.stderr)
+        return 2
     if os.geteuid() != 0:
         print("Use sudo anduinos-offline-updater apply to authorize installation.", file=sys.stderr)
         return 2
@@ -165,6 +169,9 @@ def main(argv=None):
             if args.command == "status":
                 print(json.dumps(jobs.status(args.job, os.getuid()), indent=2))
                 return 0
+            if args.command in ("prepare", "install") and not is_pro_activated():
+                print(json.dumps({"state": "blocked", "blockers": [PRO_REQUIRED_MESSAGE]}))
+                return 2
             prefix = [] if os.geteuid() == 0 else ["/usr/bin/pkexec"]
             action = "start" if args.command == "install" else args.command
             values = [str(args.file.absolute())] if action == "prepare" else [args.job]
@@ -176,6 +183,8 @@ def main(argv=None):
             print(json.dumps({"state": "blocked", "blockers": [str(error)]}))
             return 2
     try:
+        if not is_pro_activated():
+            raise BundleError(PRO_REQUIRED_MESSAGE)
         with tempfile.TemporaryDirectory(prefix="offline-updater-", dir=args.work_directory) as name:
             result = verify(args.file, args.keyring, name)
             if args.command == "inspect":

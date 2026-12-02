@@ -25,8 +25,8 @@ from .model import (
     GRUB_DISPLAY_LARGE_TEXT,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
+    OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
-    # OFFLINE_UPDATER_PACKAGE,  # Restore with the Pro offline-update entry.
     VOICE_TYPING_PACKAGE,
     WHY_AI_PACKAGE,
     WHY_PLACEHOLDER_PACKAGE,
@@ -38,6 +38,14 @@ from .model import (
 )
 from .topics import ControlPanelTopic, get_topic
 from .software_sources import SoftwareSourceWindow
+
+try:
+    from anduinos_license.state import is_system_licensed
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import is_system_licensed
 
 
 APP_ID = "com.anduinos.ControlPanel"
@@ -264,9 +272,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 ),
             ),
         ]
-        # Restore this entry when Pro activation is available.
-        # if package_installed(OFFLINE_UPDATER_PACKAGE):
-        #     programs_actions.append(action("programs.offline-update"))
+        if is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE):
+            programs_actions.append(action("programs.offline-update"))
 
         categories = [
             (
@@ -414,6 +421,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         topic = get_topic(identifier)
         if topic is None:
             self._show_error(_("Setting not found"), identifier)
+            return
+        if identifier == "programs.offline-update" and not (
+            is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
+        ):
+            self._show_error(_("Setting not found"), topic.title)
             return
 
         handlers: dict[str, Callable[[], None]] = {
