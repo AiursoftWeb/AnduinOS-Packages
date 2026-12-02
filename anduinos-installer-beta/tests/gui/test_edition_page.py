@@ -165,5 +165,61 @@ class EditionPageGuiTests(unittest.TestCase):
                         self.assertFalse(widget.error_label.get_visible())
 
 
+    def test_hero_banner_visible_by_default_and_hides_on_pro_or_small_screen(self):
+        import time
+
+        def _settle(duration=0.15):
+            ctx = GLib.MainContext.default()
+            end = time.monotonic() + duration
+            while time.monotonic() < end:
+                while ctx.pending():
+                    ctx.iteration(False)
+                time.sleep(0.01)
+
+        # Normal desktop size (960x680): hero visible for Community, collapses when Pro selected
+        shared = {"lang": "en_US", "has_pro_entitlement": False, "pro_bypass_payment": False, "pro_activation_mode": "community"}
+        nav = Adw.NavigationView()
+        page = pages.build_edition_page(shared, nav)
+        win = Adw.Window(default_width=960, default_height=680)
+        toolbar = Adw.ToolbarView()
+        toolbar.add_top_bar(Adw.HeaderBar())
+        nav.add(page)
+        toolbar.set_content(nav)
+        win.set_content(toolbar)
+        try:
+            win.present()
+            _settle()
+            hero = next(w for w in _descendants(page) if w.has_css_class("installer-hero"))
+            self.assertTrue(hero.get_visible())
+
+            page.activation_widget.pro_radio.set_active(True)
+            _settle(0.05)
+            self.assertFalse(hero.get_visible())
+
+            page.activation_widget.community_radio.set_active(True)
+            _settle(0.05)
+            self.assertTrue(hero.get_visible())
+        finally:
+            win.destroy()
+
+        # Small screen (800x600): hero hides automatically even for Community
+        shared_sm = {"lang": "en_US", "has_pro_entitlement": False, "pro_bypass_payment": False, "pro_activation_mode": "community"}
+        nav_sm = Adw.NavigationView()
+        page_sm = pages.build_edition_page(shared_sm, nav_sm)
+        win_sm = Adw.Window(default_width=800, default_height=600)
+        toolbar_sm = Adw.ToolbarView()
+        toolbar_sm.add_top_bar(Adw.HeaderBar())
+        nav_sm.add(page_sm)
+        toolbar_sm.set_content(nav_sm)
+        win_sm.set_content(toolbar_sm)
+        try:
+            win_sm.present()
+            _settle()
+            hero_sm = next(w for w in _descendants(page_sm) if w.has_css_class("installer-hero"))
+            self.assertFalse(hero_sm.get_visible())
+        finally:
+            win_sm.destroy()
+
+
 if __name__ == "__main__":
     unittest.main()

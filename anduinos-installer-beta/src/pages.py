@@ -556,14 +556,34 @@ def _set_page_content(page, content, *, scroll_body=False):
     compact = Adw.Breakpoint.new(
         Adw.BreakpointCondition.parse("max-height: 620px")
     )
-    compact.add_setter(hero, "visible", False)
-    compact.add_setter(compact_title, "visible", True)
+    compact_state = {"small_screen": False, "force_compact": False}
+
+    def _apply_hero_visibility():
+        is_compact = compact_state["small_screen"] or compact_state["force_compact"]
+        hero.set_visible(not is_compact)
+        compact_title.set_visible(is_compact)
+
+    def _on_compact_apply(_bp):
+        compact_state["small_screen"] = True
+        _apply_hero_visibility()
+
+    def _on_compact_unapply(_bp):
+        compact_state["small_screen"] = False
+        _apply_hero_visibility()
+
+    def _set_force_compact(force: bool) -> None:
+        compact_state["force_compact"] = bool(force)
+        _apply_hero_visibility()
+
+    compact.connect("apply", _on_compact_apply)
+    compact.connect("unapply", _on_compact_unapply)
     child = content.get_first_child()
     while child is not None:
         if isinstance(child, Gtk.ScrolledWindow):
             compact.add_setter(child, "vscrollbar-policy", Gtk.PolicyType.ALWAYS)
         child = child.get_next_sibling()
     responsive.add_breakpoint(compact)
+    page._set_force_compact = _set_force_compact
     page.set_child(responsive)
 
 
@@ -2845,17 +2865,26 @@ def build_edition_page(shared, nav_view):
     )
 
     nav_holder = {"nav": None}
+    widget_holder = {"widget": None}
 
-    def _on_state_changed():
+    def _sync_edition_chrome():
         nav = nav_holder["nav"]
         if nav is not None:
             nav.next_button.set_sensitive(can_continue())
+        widget = widget_holder["widget"]
+        if widget is not None and hasattr(page, "_set_force_compact"):
+            pro_panel_open = (
+                not bool(shared.get("has_pro_entitlement"))
+                and bool(widget.pro_radio.get_active())
+            )
+            page._set_force_compact(pro_panel_open)
 
     activation_widget, can_continue = build_activation_widget(
         shared,
         lang,
-        on_state_changed=_on_state_changed,
+        on_state_changed=_sync_edition_chrome,
     )
+    widget_holder["widget"] = activation_widget
     body.append(activation_widget)
 
     scroll = _scrolled_window(
@@ -2885,6 +2914,7 @@ def build_edition_page(shared, nav_view):
     content.append(nav)
     _set_page_content(page, content)
     page.activation_widget = activation_widget
+    _sync_edition_chrome()
     return page
 
 
