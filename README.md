@@ -342,6 +342,8 @@ Compare upstream HEAD with the pinned commit in each `download.sh`, then select 
 
 For **ALSA UCM Conf**, check the upstream `configure.ac` for the version. For **Fluent** packages, check [GitHub releases](https://github.com/vinceliuice/Fluent-gtk-theme/releases) for the current upstream version (informational — not encoded in PackageVersion).
 
+> **⚠️ ALSA UCM2 Syntax compatibility trap:** Do **not** blindly advance `alsa-ucm-conf-anduinos` to upstream `HEAD`. Upstream UCM2 profiles can adopt a newer `Syntax N` level (for example, commit `4bbf5cc` bumped `HDA.conf` and `sof-hda-dsp.conf` to `Syntax 10` for an unreleased `alsa-lib`) before Ubuntu's `libasound2t64` supports it (Resolute `1.2.15.3` and Stonking `1.2.16.1` support up to `Syntax 8`), which causes `alsaucm` to fail with `Incompatible syntax` (`-22`) and breaks Intel SOF/HDA audio routing on real hardware. Keep `MAX_UCM_SYNTAX` in `alsa-ucm-conf-anduinos/download.sh` aligned with target suites' `libasound2t64`, keep `scripts/verify-ucm-syntax.py` enforced, and verify `sudo alsaucm listcards` on a real machine after upgrading.
+
 ##### B.2 Apply the update
 
 For each outdated package, update **two files**:
