@@ -219,3 +219,31 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         widgets = list(_descendants(page))
         hero = next(w for w in widgets if w.has_css_class("installer-hero"))
         self.assertTrue(hero.get_visible())
+
+    def test_bypass_payment_skips_edition_page_directly_to_disk(self):
+        navigation = Adw.NavigationView()
+        shared = {
+            "lang": "en_US",
+            "has_pro_entitlement": True,
+            "pro_bypass_payment": True,
+            "pro_activation_mode": "bypass",
+        }
+        page = pages.build_software_page(shared, navigation)
+        navigation.add(page)
+        _settle()
+
+        widgets = list(_descendants(page))
+        continue_button = next(
+            w for w in widgets
+            if isinstance(w, Gtk.Button) and w.get_label() == "Next"
+        )
+        disk_page = Adw.NavigationPage(title="Disk")
+        with (
+            patch("pages.build_disk_page", return_value=disk_page) as build_disk,
+            patch("pages.build_edition_page") as build_edition,
+        ):
+            continue_button.emit("clicked")
+        _settle()
+        build_edition.assert_not_called()
+        build_disk.assert_called_once_with(shared, navigation)
+        self.assertIs(navigation.get_visible_page(), disk_page)
