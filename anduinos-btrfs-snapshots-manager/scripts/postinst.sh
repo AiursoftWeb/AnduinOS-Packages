@@ -57,6 +57,7 @@ rm -f -- \
 systemctl daemon-reload || true
 if [ -d /run/systemd/system ]; then
     systemctl enable --now anduinos-btrfs-snapshots-manager-scheduler.timer || true
+    systemctl enable --now anduinos-btrfs-snapshots-manager-scrub.timer || true
     systemctl enable anduinos-btrfs-snapshots-manager-confirm.service || true
     systemctl start anduinos-btrfs-snapshots-manager-confirm.service || true
 fi

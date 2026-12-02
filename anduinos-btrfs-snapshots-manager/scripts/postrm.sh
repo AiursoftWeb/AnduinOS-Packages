@@ -19,6 +19,7 @@ fi
 if [ "${1:-}" = "purge" ]; then
     rm -f -- /etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml
     rm -f -- /etc/anduinos-btrfs-snapshots-manager/automation.toml
+    rm -f -- /var/lib/anduinos-btrfs-snapshots-manager/integrity-state.json
     rmdir -- /etc/anduinos-btrfs-snapshots-manager 2>/dev/null || true
     rmdir -- /var/lib/anduinos-btrfs-snapshots-manager 2>/dev/null || true
 

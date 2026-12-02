@@ -1,0 +1,13 @@
+[Unit]
+Description=Run Disk Snapshots Manager automatic Btrfs integrity check daily
+Documentation=file:/usr/share/doc/anduinos-btrfs-snapshots-manager/README.md
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=30min
+Persistent=true
+AccuracySec=5min
+Unit=anduinos-btrfs-snapshots-manager-scrub.service
+
+[Install]
+WantedBy=timers.target

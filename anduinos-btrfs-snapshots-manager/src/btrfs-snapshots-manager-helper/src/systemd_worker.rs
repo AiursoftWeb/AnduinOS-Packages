@@ -1,10 +1,10 @@
 //! Short-lived privileged workers for Btrfs commands that need a writable root.
 //!
-//! The long-running D-Bus helper keeps `ProtectSystem=strict`. Balance cannot
-//! operate in that namespace, so it runs as a transient unit with the smallest
-//! capability set and no network. Keeping the complete policy here makes the
-//! security boundary reviewable without mixing systemd details into Btrfs task
-//! state management.
+//! The long-running D-Bus helper keeps `ProtectSystem=strict`. Balance and
+//! repairing scrub cannot operate in that namespace, so they run as transient
+//! units with the smallest capability set and no network. Keeping the complete
+//! policy here makes the security boundary reviewable without mixing systemd
+//! details into Btrfs task state management.
 
 use std::process::Command;
 
@@ -35,6 +35,7 @@ const WORKER_OPTIONS: &[&str] = &[
 
 pub(crate) struct WorkerOutput {
     pub(crate) success: bool,
+    pub(crate) exit_code: Option<i32>,
     pub(crate) stdout: String,
     pub(crate) stderr: String,
 }
@@ -52,11 +53,13 @@ pub(crate) fn run_btrfs(unit_name: &str, arguments: &[&str]) -> WorkerOutput {
     {
         Ok(output) => WorkerOutput {
             success: output.status.success(),
+            exit_code: output.status.code(),
             stdout: String::from_utf8_lossy(&output.stdout).into_owned(),
             stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
         },
         Err(error) => WorkerOutput {
             success: false,
+            exit_code: None,
             stdout: String::new(),
             stderr: format!("Could not start the isolated Btrfs worker: {error}"),
         },

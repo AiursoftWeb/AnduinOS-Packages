@@ -76,6 +76,36 @@ disabled, partial, and failed S.M.A.R.T. reports remain visibly distinct instead
 of being treated as healthy zero values. External storage queries have hard
 deadlines, and concurrent clients share a short-lived result instead of spawning
 duplicate privileged device probes.
+Disk Health also surfaces **File System Integrity** for the root Btrfs
+filesystem. Automatic integrity maintenance is enabled by default via
+`anduinos-btrfs-snapshots-manager-scrub.timer` (evaluated daily against a
+30-day check interval and an initial 30-day grace period after first install,
+so newly installed systems report a neutral *Not checked yet* state rather
+than green health). Automatic checks scope exclusively to the root Btrfs FSID
+(deduplicated across `/`, `/home`, `/.snapshots`, and `/var/log`) and never
+scan unrelated Btrfs volumes or removable disks; non-Btrfs installations are
+clean no-ops. Both automatic and manual scrubs run inside the isolated
+`systemd_worker` without `-r` on writable mounts so Btrfs verifies checksums
+and automatically repairs damaged Metadata DUP / RAID1 copies from valid
+redundant copies, while never remounting read-only filesystems writable and
+never running `btrfs check --repair`. Automatic checks enforce a per-device
+`scrub_speed_max` read limit (default `50 MiB/s`, configurable from `10` to
+`500 MiB/s` in Advanced settings) through a persisted speed-limit lease that
+never loosens stricter administrator limits and restores original values on
+completion, cancellation, failure, or abrupt worker termination; if the limit
+cannot be applied, the run is deferred rather than falling back to unlimited
+speed. Automatic runs defer on battery power by default, pause cleanly with a
+resumable checkpoint on battery transition or sleep/suspend, and distinguish
+explicit user cancellation (wait until the next cycle) from system
+interruption (resume automatically). Clean runs, battery deferrals, sleep
+interruptions, and user cancellations stay silent; repaired corruption emits
+a normal warning notification (noting that corruption is a hardware
+reliability signal), uncorrectable errors emit a persistent critical
+notification, and repeated maintenance failures (3+ consecutive automatic
+failures or non-battery deferrals) emit one maintenance alert per streak.
+Alerts are persisted for headless catch-up and deduplicated per check event
+per desktop user.
+
 The unprivileged desktop notification listener runs as a supervised user
 service. GNOME starts it at login, and opening the application also ensures it
 is running, so installing or upgrading the package during an existing session

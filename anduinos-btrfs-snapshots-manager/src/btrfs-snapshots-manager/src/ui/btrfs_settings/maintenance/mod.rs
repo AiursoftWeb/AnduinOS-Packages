@@ -31,7 +31,7 @@ pub fn maintenance_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage
     let (health, scrub) = maintenance_group(
         &tr("Integrity"),
         &tr(
-            "Scrub reads allocated data and metadata, verifies checksums, and reports damage without modifying file data.",
+            "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists.",
         ),
         &tr("Check file system integrity"),
         &tr("Recommended about once a month"),

@@ -165,6 +165,12 @@ cmd_notify_automatic_event() {
     pair_payload "$(call_raw NotifyAutomaticSnapshotEvent ss "$event" "$scope")" >/dev/null
 }
 
+# Private root-owned integrity timer contract. Deliberately omitted from
+# user-facing help: the systemd scrub timer service is its only supported caller.
+cmd_run_scheduled_scrub() {
+    pair_payload "$(call_raw RunScheduledIntegrityCheck)" >/dev/null
+}
+
 cmd_personal_create() {
     local json_mode=false
     if [[ "${1:-}" == "--json" ]]; then
@@ -415,6 +421,7 @@ case "$command_name" in
     create-scheduled) cmd_create_scheduled "$@" ;;
     notify-automatic-event) cmd_notify_automatic_event "$@" ;;
     personal-create-scheduled) cmd_personal_create_scheduled "$@" ;;
+    run-scheduled-scrub) cmd_run_scheduled_scrub "$@" ;;
     list|ls) cmd_list "$@" ;;
     show) cmd_show "$@" ;;
     verify) cmd_verify "$@" ;;

@@ -2055,3 +2055,299 @@ msgstr "Palautus voi käynnistää tämän tietokoneen uudelleen. Salattujen lev
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Palauta tämä vanhempi tilannevedos asennus-USB:n Live Rescue Centerillä tai käytä palautusympäristöä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "Aikatahtoinen seuraantatarkistus odottaa verkkovirtaa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Lisäasetukset"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "Kaikki todennetut tiedot ja metatiedot vastasivat tarkistussummiaan."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "Tegoteettomuustarkistus havaitti ja korjasi {0} vaurioitunutta kopiota. Pidä varmuuskopiot ajan tasalla ja tarkista levyn kunto."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "Tegoteettomuustarkistus löysi {0} korjaamatonta virhettä järjestelmälleivyltä. Tee varmuuskopiot tärkeistä tiedostoista ja tarkista tallennuslaite."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "Keskeytetty tarkistus jatkuu automaattisesti verkkovirtaa käytettäessä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "Keskeytetty tarkistus jatkuu automaattisesti."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Käytä aikataulua ja rajoituksia"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Automaattiset tiedostojärjestelmän tegoteettomuustarkistukset eivät voineet soveltaa nopeusrajoitusta ja lykättiin toistuvasti. Avaa Levyn kunto -näyttö tarkempien tietojen tarkistamiseksi."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Automaattiset tiedostojärjestelmän tegoteettomuustarkistukset eivät voineet ajaa, koska juuritiedostojärjestelmä on kiinnitetty vain lukuun. Avaa Levyn kunto -näyttö tarkempien tietojen tarkistamiseksi."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Automaattiset tiedostojärjestelmän tegoteettomuustarkistukset ovat epäonnistuneet toistuvasti. Avaa Levyn kunto -näyttö tarkempien tietojen tarkistamiseksi."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Automaattinen tegoteettomuustarkistus vaatii huomiota"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Automaattiset tegoteettomuustarkistukset"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Automaattiset tegoteettomuustarkistukset vaativat huomiota"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Tee varmuuskopiot tärkeistä tiedostoista ja tarkista tallennuslevysi."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs korjasi {0} vaurioitunutta kopiota käyttämällä kelvollisia redundanttisia tietoja. Tietovaurio voi olla varhainen merkki tallennuslaitteen ongelmista; pidä varmuuskopiot ajan tasalla ja seuraa levyn kuntoa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Tarkistusväli"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Tarkista nopeus, akun käytäntö ja yksityiskohtaiset lokit"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Tarkistetaan tiedostojärjestelmän tegoteettomuutta…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Peräkkäisiä ylläpitoepäonnistumisia: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Vaurioituneet tiedot havaittiin ja korjattiin"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Päiviä automaattisten täys tarkistusten välillä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Siirrä akkuvirran ollessa käytössä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Siirretty akkuvirran ollessa käytössä. Ensimmäinen tarkistus suoritetaan verkkovirran ollessa käytössä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Tarkat lokit ja laskurit"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Tarkat palvelulokit: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Ei keskeytä käynnissä olevaa manuaalista tarkistusta"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Tiedostojärjestelmän virheet korjattu"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Tiedostojärjestelmän eheys"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Tiedostojärjestelmän eheyden yksityiskohdat"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Tiedostojärjestelmän eheydestä löytyi virheitä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Tiedostojärjestelmän eheyden tilaa ei ole saatavilla"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Tarkista viimeisen tarkistuksen yksityiskohdat, diagnostiikkalaskurit ja siirron tila"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Eheyden tarkistus käynnissä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Viimeisin siirron syy: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Viimeinen täys tarkistus"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Viimeinen täys tarkistus: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Viimeinen keskeytys: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Viimeinen ylläpitovirhe: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s per tallennuslaite automaattisten tarkistusten aikana"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Seuraava tarkistus"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Seuraava tarkistus: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Virheitä ei löytynyt edellisessä tarkistuksessa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Täydellinen eheyden tarkistus ei ole vielä valmis."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Täydellinen eheyden tarkistus ei ole vielä valmis. Automaattiset tarkistukset on poistettu käytöstä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Ei vielä tarkistettu"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Keskeytä automaattiset tarkistukset akkuvirralla ja jatka verkovirralla"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Nopeusrajoitus laitetta kohti: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Tarkista dataa säännöllisesti ja korjaa vaurioita automaattisesti, kun mahdollista."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Lukunopeusrajoitus"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Luetaan eheyden aikataulua ja uusimpia tuloksia"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Viimeaikaiset automaattiset tarkistukset eivät voineet valmiiksi. Avaa Lisäasetukset nähdäksesi lisätiedot."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Viimeaikaiset automaattiset tarkistukset eivät voineet suoritua, koska juurijärjestelmä on vain lukuun tarkoitettu."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Viimeaikaiset automaattiset tarkistukset jätettiin myöhempään, koska nopeusrajoitusta ei voitu soveltaa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Korjattu virheitä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Korjaukset onnistuivat, mutta datavaurio voi olla varhainen viite laitteistovirheestä. Pidä varmuuskopioita ajan tasalla ja seuraa levyn kuntoa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "Juurijärjestelmän UUID: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Tallenna asetukset"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Suunniteltu suoritettavaksi alkuperäisen asennuksen jälkeen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Scrub-tarkistus varmistaa allokoitujen tietojen ja metatietojen tarkistussummien ja korjaa automaattisesti vaurioituneet kopiot, kun kelvollista redundanttia dataa on käytettävissä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Ensisijäistä Btrfs-tiedostojärjestelmää ei voitu kysyä."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Korjaamattomat virheet"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Löytyi korjaamattomia virheitä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Tarkistetaan allokoitua dataa ja metatietoja taustalla"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Näytä tiedot"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Odotetaan AC-virtaa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Odotetaan jatkamista"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} pv"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0} % valmis · {1} / {2} tarkistettu"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Aiemmat tarkistukset kirjassivat tietovirheitä. Avaa Lisäasetukset nähdäksesi yksityiskohdat."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Kirjattu eheyshälytyksiä"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: automaattiset tarkistukset epäonnistuivat {1} kerran"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} korjattu virhe"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} korjaamaton virhe"

@@ -142,7 +142,77 @@ pub struct BtrfsFilesystemStatus {
     #[serde(default)]
     pub defrag_details: BtrfsDefragDetails,
     #[serde(default)]
+    pub integrity: BtrfsIntegrityStatus,
+    #[serde(default)]
     pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Deserialize)]
+pub struct BtrfsIntegrityAlert {
+    #[serde(default)]
+    pub event_id: String,
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub occurred_at: String,
+    #[serde(default)]
+    pub corrected_errors: u64,
+    #[serde(default)]
+    pub uncorrectable_errors: u64,
+    #[serde(default)]
+    pub consecutive_failures: u32,
+    #[serde(default)]
+    pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Deserialize)]
+pub struct BtrfsIntegrityStatus {
+    #[serde(default)]
+    pub fsid: Option<String>,
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default)]
+    pub interval_days: u32,
+    #[serde(default)]
+    pub per_device_speed_limit_mib_per_sec: u32,
+    #[serde(default)]
+    pub defer_on_battery: bool,
+    #[serde(default)]
+    pub first_seen_at: Option<String>,
+    #[serde(default)]
+    pub last_completed_at: Option<String>,
+    #[serde(default)]
+    pub next_due_at: Option<String>,
+    #[serde(default)]
+    pub last_completed_status: Option<String>,
+    #[serde(default)]
+    pub last_completed_corrected_errors: u64,
+    #[serde(default)]
+    pub last_completed_uncorrectable_errors: u64,
+    #[serde(default)]
+    pub last_completed_bytes_scrubbed: Option<u64>,
+    #[serde(default)]
+    pub last_interrupted_at: Option<String>,
+    #[serde(default)]
+    pub last_interrupted_reason: Option<String>,
+    #[serde(default)]
+    pub last_deferred_at: Option<String>,
+    #[serde(default)]
+    pub last_deferred_reason: Option<String>,
+    #[serde(default)]
+    pub last_failure_at: Option<String>,
+    #[serde(default)]
+    pub last_failure_reason: Option<String>,
+    #[serde(default)]
+    pub consecutive_failures: u32,
+    #[serde(default)]
+    pub pending_alert: Option<BtrfsIntegrityAlert>,
+    #[serde(default)]
+    pub pending_alerts: Vec<BtrfsIntegrityAlert>,
+    #[serde(default)]
+    pub active_run_origin: Option<String>,
+    #[serde(default)]
+    pub resume_pending: bool,
 }
 
 #[derive(Debug, Clone, Default, serde::Deserialize)]

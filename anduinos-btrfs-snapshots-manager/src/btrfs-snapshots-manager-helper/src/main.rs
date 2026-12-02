@@ -27,6 +27,7 @@ use zbus::{Connection, ConnectionBuilder, interface};
 
 mod audit;
 mod btrfs;
+mod integrity;
 mod packages;
 mod smart;
 mod systemd_worker;
@@ -368,6 +369,20 @@ impl SnapshotsManagerHelper {
         ctxt: &zbus::SignalContext<'_>,
         system_deleted: u64,
         personal_deleted: u64,
+    ) -> zbus::Result<()>;
+
+    /// Privacy-preserving desktop event emitted when a Btrfs integrity check
+    /// repairs corruption, discovers uncorrectable errors, or repeatedly fails
+    /// to complete.
+    #[zbus(signal)]
+    async fn integrity_check_alert(
+        ctxt: &zbus::SignalContext<'_>,
+        event_id: &str,
+        kind: &str,
+        corrected_errors: u64,
+        uncorrectable_errors: u64,
+        consecutive_failures: u32,
+        reason: &str,
     ) -> zbus::Result<()>;
 
     /// Report only the state required by an unprivileged Personal Files client.
@@ -2003,6 +2018,63 @@ impl SnapshotsManagerHelper {
         response
     }
 
+    /// Private root-owned scheduler entry point for automatic Btrfs integrity checks.
+    /// Evaluates policy, grace period, resume checkpoints, power state, and applies
+    /// per-device `scrub_speed_max` before starting or resuming a background scrub.
+    async fn run_scheduled_integrity_check(
+        &self,
+        #[zbus(header)] hdr: zbus::message::Header<'_>,
+        #[zbus(connection)] connection: &Connection,
+    ) -> (bool, String) {
+        let (uid, pid) = Self::get_caller_info(&hdr, connection).await;
+        if uid != "0" {
+            audit::log_auth_failure(
+                uid,
+                pid,
+                "run_scheduled_integrity_check",
+                "Only root may trigger scheduled integrity checks",
+            );
+            return (
+                false,
+                "Only the root-owned integrity timer may trigger scheduled integrity checks".into(),
+            );
+        }
+        let layout_report = layout::inspect_current();
+        if !layout_report.is_supported() {
+            return (
+                true,
+                serde_json::json!({
+                    "action": "skipped",
+                    "fsid": serde_json::Value::Null,
+                    "reason": "unsupported_layout",
+                    "started": false,
+                })
+                .to_string(),
+            );
+        }
+        let response = match tokio::task::spawn_blocking(btrfs::run_scheduled_integrity_check).await
+        {
+            Ok(Ok(outcome)) => match serde_json::to_string(&outcome) {
+                Ok(json) => (true, json),
+                Err(error) => (
+                    false,
+                    format!("Could not serialize scheduled integrity outcome: {error}"),
+                ),
+            },
+            Ok(Err(error)) => (false, error.to_string()),
+            Err(error) => (false, format!("Scheduled integrity check stopped: {error}")),
+        };
+        audit::log_operation(
+            uid,
+            pid,
+            "btrfs_scheduled_integrity_check",
+            "root-btrfs",
+            response.0,
+            (!response.0).then_some(response.1.as_str()),
+        );
+        response
+    }
+
     async fn get_apt_snapshot_policy(&self) -> (bool, bool) {
         let config = SnapshotsManagerConfig::new();
         match anduinos_recovery_engine::AptSnapshotPolicy::load_from_file(
@@ -2994,18 +3066,64 @@ async fn main() -> Result<()> {
         std::process::exit(1);
     }
 
+    if std::env::args().nth(1).as_deref() == Some("--reconcile-scrub-limits") {
+        match btrfs::reconcile_stale_scrub_speed_limits() {
+            Ok(true) => log::info!("Restored stale Btrfs scrub_speed_max lease"),
+            Ok(false) => {}
+            Err(error) => {
+                log::warn!("Could not reconcile stale Btrfs scrub_speed_max lease: {error:#}");
+            }
+        }
+        return Ok(());
+    }
+
     log::info!(
         "Starting Disk Snapshots Manager Helper service v{}",
         env!("CARGO_PKG_VERSION")
     );
 
+    match btrfs::reconcile_stale_scrub_speed_limits() {
+        Ok(true) => log::info!("Restored stale Btrfs scrub_speed_max lease at helper startup"),
+        Ok(false) => {}
+        Err(error) => {
+            log::warn!(
+                "Could not reconcile stale Btrfs scrub_speed_max lease at startup: {error:#}"
+            );
+        }
+    }
+
     // Build the D-Bus connection
     let helper = SnapshotsManagerHelper::new();
-    let _connection = ConnectionBuilder::system()?
+    let connection = ConnectionBuilder::system()?
         .name(DBUS_SERVICE_NAME)?
         .serve_at(DBUS_OBJECT_PATH, helper)?
         .build()
         .await?;
+
+    let (alert_tx, mut alert_rx) = tokio::sync::mpsc::unbounded_channel();
+    btrfs::set_integrity_alert_sender(alert_tx);
+    let signal_connection = connection.clone();
+    tokio::spawn(async move {
+        let Ok(ctxt) = zbus::SignalContext::new(&signal_connection, DBUS_OBJECT_PATH) else {
+            log::warn!("Could not construct D-Bus signal context for integrity alerts");
+            return;
+        };
+        while let Some(alert) = alert_rx.recv().await {
+            if let Err(error) = SnapshotsManagerHelper::integrity_check_alert(
+                &ctxt,
+                &alert.event_id,
+                alert.kind.as_str(),
+                alert.corrected_errors,
+                alert.uncorrectable_errors,
+                alert.consecutive_failures,
+                alert.reason.as_deref().unwrap_or(""),
+            )
+            .await
+            {
+                log::warn!("Could not emit Btrfs integrity check alert signal: {error}");
+            }
+        }
+    });
 
     log::info!("Disk Snapshots Manager helper is ready at {DBUS_OBJECT_PATH}");
 
@@ -3017,6 +3135,8 @@ async fn main() -> Result<()> {
         _ = sigterm.recv() => log::info!("Received SIGTERM, shutting down..."),
         _ = sigint.recv() => log::info!("Received SIGINT, shutting down..."),
     }
+
+    let _ = btrfs::reconcile_stale_scrub_speed_limits();
 
     Ok(())
 }
