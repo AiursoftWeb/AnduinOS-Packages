@@ -1,22 +1,15 @@
-# anduinos-license-client
+# AnduinOS License Client & About AnduinOS (`aosver`)
 
-Shared Python library, CLI (`anduinos-license`), and narrow Polkit helpers for
-AnduinOS Pro activation and offline license verification.
+Shared offline verification, hardware identity probing, activation client, and the **About AnduinOS** (`aosver`) GTK4/libadwaita system version window for AnduinOS 2 and AnduinOS 2 Pro.
 
-Used by:
+## Architecture Principles
 
-- `anduinos-installer-beta` (4-case online/offline installer activation and
-  writing `/target/etc/anduinos/license.json` on online activation)
-- `anduinos-driver-center` (offline verification of `/etc/anduinos/license.json`
-  and online Pro activation on installed systems)
-
-## Security and Data-Safety Guarantees
-
-- Offline verification uses Ed25519 via OpenSSL 3.x against pinned public keys
-  with zero external Python dependencies.
-- `hardware-probe` reads DMI / device-tree identifiers as root and outputs only
-  SHA-256 hashes plus the motherboard model name; raw serial numbers and UUIDs
-  never leave the probe.
-- `license-helper` verifies the Ed25519 signature before atomically writing
-  `/etc/anduinos/license.json` (`0644`).
-- Activation state never blocks OS boot, LUKS disk unlock, or data recovery.
+- **Zero background services**: no daemon, no boot service, no setuid binary, no `/run` cache, and no desktop watermark.
+- **Static files in `/etc/anduinos/` (`0755 root:root`)**:
+  - `/etc/anduinos/pro-edition` (`0644`): Pro edition marker file.
+  - `/etc/anduinos/license-unsigned.bin` (`0600 root:root`): saved activation code from offline installation or end-of-install fallback; removed automatically once online activation succeeds.
+  - `/etc/anduinos/license-signed.json` (`0644`): permanent offline Ed25519-signed license envelope verified against `/usr/share/anduinos/pro-public.key`.
+- **Dual-layer offline verification**:
+  - Unprivileged browsing (`aosver`, Driver Center overview) verifies Ed25519 signature + `product_edition` + world-readable (`0444`) `board_model_hash` without triggering Polkit.
+  - Privileged operations (Driver Center Pro mutations, activation) verify exact `hw_fingerprint_hash` 100% offline.
+- **About AnduinOS (`aosver`)**: intentionally excluded from the Start Menu application list and launched via `aosver` or from the top-right menu of AnduinOS Control Panel (**About AnduinOS**).

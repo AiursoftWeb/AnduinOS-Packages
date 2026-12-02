@@ -50,6 +50,7 @@ from .steps import (
     StepStatus,
 )
 from .storage_steps import MountTargetStep, PrepareStorageStep
+from .pro_activation import ActivateProLicenseStep
 from .system_config import ConfigureSystemStep
 from .target_config import ConfigureStorageStep
 from .snapshots_manager import (
@@ -85,6 +86,7 @@ class InstallerExecutor:
         self, plan: InstallPlan, *,
         encryption_credentials: EncryptionCredentials | None = None,
         signed_license: dict[str, str] | None = None,
+        pro_activation_code: str | None = None,
     ) -> InstallResult:
         context = None
         try:
@@ -95,6 +97,7 @@ class InstallerExecutor:
                 execution_policy=self.execution_policy,
                 encryption_credentials=encryption_credentials,
                 signed_license=signed_license,
+                pro_activation_code=pro_activation_code,
             )
             steps = self.build_steps(plan)
             return StepRunner(steps, self.progress, self.status).run(context)
@@ -104,6 +107,7 @@ class InstallerExecutor:
             if context is not None:
                 context.encryption_credentials = None
                 context.signed_license = None
+                context.pro_activation_code = None
 
     def build_steps(self, plan: InstallPlan) -> list[InstallStep]:
         """Build the canonical ordered pipeline without executing it."""
@@ -137,6 +141,11 @@ class InstallerExecutor:
         if plan.software.install_multimedia_codecs:
             steps.append(InstallMultimediaCodecsStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
+        if self.execution_policy in (
+            ExecutionPolicy.PRO,
+            ExecutionPolicy.GUIDED_DESTRUCTIVE_TEST_PRO,
+        ):
+            steps.append(ActivateProLicenseStep())
         if plan.software.install_updates:
             steps.extend(
                 (
@@ -177,10 +186,15 @@ class InstallerExecutor:
 
 def describe_installation_pipeline(
     plan: InstallPlan,
+    *,
+    execution_policy: ExecutionPolicy = ExecutionPolicy.RELEASE,
 ) -> tuple[tuple[str, int], ...]:
     """Return the production step IDs and weights for UI simulation."""
 
-    executor = InstallerExecutor(lambda _message: None)
+    executor = InstallerExecutor(
+        lambda _message: None,
+        execution_policy=execution_policy,
+    )
     return tuple(
         (step.id, max(1, step.progress_weight))
         for step in executor.build_steps(plan)

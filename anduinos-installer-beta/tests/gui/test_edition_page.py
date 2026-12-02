@@ -1,4 +1,4 @@
-"""GTK4 GUI tests for the installer AnduinOS Pro activation page."""
+"""GTK4 GUI tests for the installer AnduinOS Pro Step A precheck page."""
 
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ class EditionPageGuiTests(unittest.TestCase):
             "has_pro_entitlement": False,
             "pro_bypass_payment": False,
             "pro_activation_mode": "community",
+            "pro_activation_code": None,
             "pro_signed_license": None,
             "pro_license_suffix": "",
             "_page_route_initialized": True,
@@ -68,7 +69,7 @@ class EditionPageGuiTests(unittest.TestCase):
         _settle()
         self.assertIs(nav.get_visible_page(), disk_page)
 
-    def test_pro_activation_handles_rejected_offline_and_online_outcomes(self):
+    def test_pro_step_a_requires_privacy_consent_and_handles_all_precheck_outcomes(self):
         cases = (
             (
                 "rejected-revoked",
@@ -92,7 +93,7 @@ class EditionPageGuiTests(unittest.TestCase):
                 False,
                 "community",
                 None,
-                "7-device limit",
+                "7 active devices",
             ),
             (
                 "offline-approved",
@@ -100,34 +101,34 @@ class EditionPageGuiTests(unittest.TestCase):
                     outcome=ActivationOutcome.OFFLINE_APPROVED,
                     granted=True,
                     signed_license=None,
-                    license_code_suffix="7XYZ",
+                    license_code_suffix="XYZ0",
                 ),
                 True,
                 "offline",
-                None,
+                "A1B2CD3E4F567897XYZ0",
                 "",
             ),
             (
-                "online-activated",
+                "online-eligible",
                 ActivationResult(
-                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                    outcome=ActivationOutcome.ONLINE_ELIGIBLE,
                     granted=True,
-                    signed_license={"payload": "abc", "signature": "def"},
-                    license_code_suffix="7XYZ",
+                    signed_license=None,
+                    license_code_suffix="XYZ0",
                 ),
                 True,
                 "online",
-                {"payload": "abc", "signature": "def"},
+                "A1B2CD3E4F567897XYZ0",
                 "",
             ),
         )
 
-        for label, result, expected_pro, expected_mode, expected_lic, expected_err in cases:
+        for label, result, expected_pro, expected_mode, expected_code, expected_err in cases:
             with self.subTest(label=label):
                 shared = self._base_shared()
                 nav = Adw.NavigationView()
                 with (
-                    patch.object(license_ui, "activate_for_installer", return_value=result),
+                    patch.object(license_ui, "precheck_for_installer", return_value=result),
                     patch.object(license_ui.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
                     patch.object(license_ui.GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
                 ):
@@ -138,24 +139,30 @@ class EditionPageGuiTests(unittest.TestCase):
 
                     widget.pro_radio.set_active(True)
                     self.assertFalse(footer.next_button.get_sensitive())
+                    self.assertFalse(widget.consent_check.get_active())
                     self.assertFalse(widget.activate_button.get_sensitive())
 
-                    # Auto-formatting applies hyphens & uppercase
+                    # Auto-formatting applies hyphens & uppercase, but consent is still required!
                     widget.code_entry.set_text("a1b2cd3e4f567897xyz0")
                     self.assertEqual(widget.code_entry.get_text(), "A1B2C-D3E4F-56789-7XYZ0")
+                    self.assertFalse(widget.activate_button.get_sensitive())
+
+                    # Ticking privacy consent enables verification
+                    widget.consent_check.set_active(True)
                     self.assertTrue(widget.activate_button.get_sensitive())
 
                     widget.activate_button.emit("clicked")
 
                     self.assertEqual(shared["has_pro_entitlement"], expected_pro)
                     self.assertEqual(shared["pro_activation_mode"], expected_mode)
-                    self.assertEqual(shared["pro_signed_license"], expected_lic)
+                    self.assertEqual(shared["pro_activation_code"], expected_code)
+                    self.assertIsNone(shared["pro_signed_license"])
                     self.assertEqual(footer.next_button.get_sensitive(), expected_pro)
                     if expected_err:
-                        self.assertTrue(widget.feedback_label.get_visible())
-                        self.assertIn(expected_err, widget.feedback_label.get_label())
+                        self.assertTrue(widget.error_label.get_visible())
+                        self.assertIn(expected_err, widget.error_label.get_label())
                     else:
-                        self.assertFalse(widget.feedback_label.get_visible())
+                        self.assertFalse(widget.error_label.get_visible())
 
 
 if __name__ == "__main__":

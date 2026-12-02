@@ -783,6 +783,7 @@ anduinos-control-panel:
   extends: .publish
   needs:
     - test-all
+    - anduinos-license-client
     - anduinos-bash-guess-command
     - anduinos-whisper-gtk
     - anduinos-driver-center

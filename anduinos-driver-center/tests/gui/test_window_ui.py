@@ -430,10 +430,10 @@ class WindowScanTests(unittest.TestCase):
                                               ("encryption", "Disk Encryption")):
                             card = next(card for card in cards if any(isinstance(label, Gtk.Label)
                                         and label.get_label() == title for label in descendants(card)))
-                            with patch.object(window, "_open_pro_activation_dialog") as open_dialog:
+                            with patch.object(app.Gtk, "show_uri") as show_uri:
                                 card.emit("clicked")
                             if entitled:
-                                open_dialog.assert_not_called()
+                                show_uri.assert_not_called()
                                 self.assertEqual(window.stack.get_visible_child_name(), target)
                                 self.assertIsNotNone(window.stack.get_child_by_name(target))
                             else:
@@ -441,7 +441,7 @@ class WindowScanTests(unittest.TestCase):
                                           if isinstance(label, Gtk.Label)]
                                 self.assertIn("👑 Pro feature", labels)
                                 self.assertIn("Purchase AnduinOS Pro", labels)
-                                open_dialog.assert_called_once_with(target)
+                                show_uri.assert_called_once_with(window, app.PRO_URL, 0)
                                 self.assertIsNone(window.stack.get_child_by_name(target))
                                 self.assertEqual(window.stack.get_visible_child_name(), "home")
                                 rows = [window.device_list.get_row_at_index(i)
@@ -630,79 +630,65 @@ class WindowScanTests(unittest.TestCase):
                 window.destroy()
 
 
-    def test_activation_dialog_handles_errors_and_unlocks_pro_in_place(self):
-        from anduinos_driver_center.activation_ui import ActivationDialog
-        from anduinos_license.client import ActivationOutcome, ActivationResult
-        from anduinos_license.state import LicenseInstallError
+    def test_pro_unactivated_states_show_readonly_guidance_and_launch_aosver(self):
+        from anduinos_license.state import SystemLicenseState
 
-        with patch.object(app.DriverCenterWindow, "refresh") as refresh, \
-             patch.object(app.FirmwareManager, "start"):
-            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
-            refresh.reset_mock()
-            try:
-                # 1. Server rejection & network error stay locked
-                for outcome, err_code, expected_text in (
-                    (ActivationOutcome.SERVER_REJECTED, "REVOKED", "revoked"),
-                    (ActivationOutcome.SERVER_REJECTED, "ACTIVE_LIMIT_REACHED", "7-device limit"),
-                    (ActivationOutcome.NETWORK_ERROR, "NETWORK_UNREACHABLE", "Internet connection"),
-                ):
-                    with self.subTest(err_code=err_code):
-                        res = ActivationResult(outcome=outcome, granted=False, error_code=err_code)
-                        with patch("anduinos_driver_center.activation_ui.threading.Thread",
-                                   side_effect=lambda *, target, **kw: Mock(start=target)), \
-                             patch("anduinos_driver_center.activation_ui.GLib.idle_add",
-                                   side_effect=lambda fn, *a: fn(*a)):
-                            dialog = ActivationDialog(window, "encryption", activator=lambda *_a, **_kw: res)
-                            try:
-                                self.assertFalse(dialog.activate_button.get_sensitive())
-                                dialog.code_entry.set_text("a1b2cd3e4f567897xyz0")
-                                self.assertEqual(dialog.code_entry.get_text(), "A1B2C-D3E4F-56789-7XYZ0")
-                                self.assertTrue(dialog.activate_button.get_sensitive())
-                                dialog.activate_button.emit("clicked")
-                                self.assertFalse(window.has_pro_entitlement)
-                                self.assertTrue(dialog.message.get_visible())
-                                self.assertIn(expected_text, dialog.message.get_label())
-                            finally:
-                                dialog.destroy()
+        scan = (
+            GraphicsScan(),
+            SecureBootState(False, True, False, False, None),
+            XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False),
+            DkmsState(),
+            AudioState(
+                PackageState("firmware-sof-anduinos", True, "1"),
+                PackageState("alsa-ucm-conf-anduinos", True, "1"),
+                True, True, (), (),
+            ),
+            PrintingState(True, True, (), (), None, (), (), (), ()),
+            RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None), None, False, False),
+        )
 
-                # 2. Cancelled Polkit auth keeps dialog open with clear message
-                def cancel_install(*_a, **_kw):
-                    raise LicenseInstallError("Cancelled", cancelled=True)
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
 
-                with patch("anduinos_driver_center.activation_ui.threading.Thread",
-                           side_effect=lambda *, target, **kw: Mock(start=target)), \
-                     patch("anduinos_driver_center.activation_ui.GLib.idle_add",
-                           side_effect=lambda fn, *a: fn(*a)):
-                    dialog = ActivationDialog(window, "encryption", activator=cancel_install)
-                    try:
-                        dialog.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
-                        dialog.activate_button.emit("clicked")
-                        self.assertFalse(window.has_pro_entitlement)
-                        self.assertIn("cancelled", dialog.message.get_label())
-                    finally:
-                        dialog.destroy()
-
-                # 3. Successful online activation unlocks Pro and navigates to target page
-                ok_res = ActivationResult(
-                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
-                    granted=True,
-                    signed_license={"payload": "p", "signature": "s"},
-                    license_code_suffix="XYZ0",
+        cases = (
+            (SystemLicenseState.PRO_OFFLINE_UNSIGNED, "Online Activation Needed", False),
+            (SystemLicenseState.PRO_UNACTIVATED, "Valid License Required", True),
+        )
+        for lic_state, expected_heading, expect_purchase in cases:
+            with (
+                self.subTest(state=lic_state),
+                patch.object(app.DriverCenterWindow, "refresh"),
+                patch.object(app.FirmwareManager, "start"),
+                patch.object(app.ComputerPage, "reload"),
+                patch.object(app, "_", side_effect=lambda s: s),
+            ):
+                window = app.DriverCenterWindow(
+                    self.application,
+                    has_pro_entitlement=False,
+                    license_state=lic_state,
                 )
-                with patch("anduinos_driver_center.activation_ui.threading.Thread",
-                           side_effect=lambda *, target, **kw: Mock(start=target)), \
-                     patch("anduinos_driver_center.activation_ui.GLib.idle_add",
-                           side_effect=lambda fn, *a: fn(*a)), \
-                     patch.object(window, "_toast") as toast:
-                    dialog = ActivationDialog(window, "encryption", activator=lambda *_a, **_kw: ok_res)
-                    try:
-                        dialog.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
-                        dialog.activate_button.emit("clicked")
-                        self.assertTrue(window.has_pro_entitlement)
-                        self.assertEqual(window._selected_page_name, "encryption")
-                        refresh.assert_called_once()
-                        toast.assert_called_once()
-                    finally:
-                        dialog.destroy()
-            finally:
-                window.destroy()
+                try:
+                    window._apply_scan(*scan)
+                    # Driver Center MUST NOT expose any activation code Gtk.Entry!
+                    self.assertEqual(
+                        [w for w in descendants(window) if isinstance(w, Gtk.Entry)],
+                        [],
+                    )
+                    for target in ("encryption", "recovery"):
+                        page = window.stack.get_child_by_name(target)
+                        self.assertIsNotNone(page)
+                        labels = [w.get_label() for w in descendants(page) if isinstance(w, Gtk.Label)]
+                        self.assertTrue(any(expected_heading in t for t in labels), labels)
+                        buttons = [w for w in descendants(page) if isinstance(w, Gtk.Button)]
+                        open_btn = next(b for b in buttons if b.get_label() == "Open About AnduinOS")
+                        with patch.object(window, "_open_about_anduinos") as launch_aosver:
+                            open_btn.emit("clicked")
+                            launch_aosver.assert_called_once_with()
+                        purchase_btns = [b for b in buttons if b.get_label() == "Purchase AnduinOS Pro"]
+                        self.assertEqual(bool(purchase_btns), expect_purchase)
+                finally:
+                    window.destroy()

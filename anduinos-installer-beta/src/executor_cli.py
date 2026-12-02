@@ -8,11 +8,13 @@ from pathlib import Path
 import sys
 
 try:
+    from anduinos_license.code import try_normalize_code
     from anduinos_license.crypto import LicenseVerificationError, verify_signed_license
 except ModuleNotFoundError:
     _license_src = Path(__file__).resolve().parents[2] / "anduinos-license-client" / "src"
     if str(_license_src) not in sys.path:
         sys.path.insert(0, str(_license_src))
+    from anduinos_license.code import try_normalize_code
     from anduinos_license.crypto import LicenseVerificationError, verify_signed_license
 
 from installer_core.executor import InstallerExecutor
@@ -35,24 +37,46 @@ def emit(event: dict[str, object]) -> None:
     print(json.dumps(event, ensure_ascii=False), flush=True)
 
 
-def read_optional_signed_license(stream) -> dict[str, str] | None:
-    """Read one optional bounded signed-license line from stdin and verify it."""
+def read_optional_pro_activation(stream) -> tuple[str | None, dict[str, str] | None]:
+    """Read one optional bounded Pro activation line from stdin.
+
+    Accepts either ``{"pro_activation_code": "XXXXX-XXXXX-XXXXX-XXXXX"}``
+    (for Step B online activation with real target hostname + offline fallback)
+    or ``{"signed_license": {...}}`` (pre-signed envelope).
+    """
     line = stream.readline(16385)
     if not line:
-        return None
+        return None, None
     if len(line) > 16384:
-        raise ValueError("Signed license payload exceeds maximum size")
+        raise ValueError("Pro activation payload exceeds maximum size")
     try:
         wrapper = json.loads(line)
     except ValueError:
-        raise ValueError("Invalid signed license envelope") from None
-    if not isinstance(wrapper, dict) or set(wrapper) != {"signed_license"}:
-        raise ValueError("Invalid signed license envelope")
-    try:
-        verified = verify_signed_license(wrapper["signed_license"])
-    except LicenseVerificationError as error:
-        raise ValueError(f"Invalid signed license: {error}") from None
-    return verified.to_dict()
+        raise ValueError("Invalid Pro activation payload") from None
+    if not isinstance(wrapper, dict):
+        raise ValueError("Invalid Pro activation payload")
+    keys = set(wrapper)
+    if keys == {"pro_activation_code"}:
+        raw_code = wrapper["pro_activation_code"]
+        if not isinstance(raw_code, str):
+            raise ValueError("Invalid Pro activation code")
+        normalized = try_normalize_code(raw_code)
+        if normalized is None:
+            raise ValueError("Invalid Pro activation code format")
+        return normalized, None
+    if keys == {"signed_license"}:
+        try:
+            verified = verify_signed_license(wrapper["signed_license"])
+        except LicenseVerificationError as error:
+            raise ValueError(f"Invalid signed license: {error}") from None
+        return None, verified.to_dict()
+    raise ValueError("Invalid Pro activation payload")
+
+
+def read_optional_signed_license(stream) -> dict[str, str] | None:
+    """Backward-compatible helper returning only a verified signed license."""
+    _code, signed = read_optional_pro_activation(stream)
+    return signed
 
 
 def main() -> int:
@@ -72,12 +96,12 @@ def main() -> int:
         validate_plan_for_execution(plan, policy)
         if plan.storage.encryption is EncryptionMode.LUKS2:
             credentials = read_encryption_credentials(sys.stdin)
-        signed_license = read_optional_signed_license(sys.stdin)
-        if signed_license is not None and policy not in (
+        pro_activation_code, signed_license = read_optional_pro_activation(sys.stdin)
+        if (pro_activation_code is not None or signed_license is not None) and policy not in (
             ExecutionPolicy.PRO,
             ExecutionPolicy.GUIDED_DESTRUCTIVE_TEST_PRO,
         ):
-            raise ValueError("Signed license requires Pro execution policy")
+            raise ValueError("Pro activation requires Pro execution policy")
 
         executor = InstallerExecutor(
             lambda message: emit({"event": "log", "message": message}),
@@ -103,6 +127,7 @@ def main() -> int:
             plan,
             encryption_credentials=credentials,
             signed_license=signed_license,
+            pro_activation_code=pro_activation_code,
         )
         if not result.succeeded:
             error = next(

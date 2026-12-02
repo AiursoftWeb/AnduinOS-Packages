@@ -10,7 +10,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from .protocol import PINNED_PUBLIC_KEYS, PRODUCT_EDITION, SCHEMA_VERSION
+from .protocol import (
+    PRODUCT_EDITION,
+    SCHEMA_VERSION,
+    load_pinned_public_keys,
+)
 
 # ASN.1 SubjectPublicKeyInfo prefix for a raw 32-byte Ed25519 public key.
 _ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
@@ -36,6 +40,11 @@ class LicenseEnvelope:
     board_model_hash: str
     hw_fingerprint_hash: str
     activated_at: str
+
+    @property
+    def short_device_id(self) -> str:
+        """Return the 8-character short Device ID shown in aosver and MyLicenses."""
+        return self.hw_fingerprint_hash[:8].upper()
 
     def to_dict(self) -> dict[str, str]:
         return {
@@ -160,7 +169,7 @@ def verify_signed_license(
         raise LicenseVerificationError("License product edition does not match")
 
     key_id = payload.get("key_id")
-    keys = public_keys if public_keys is not None else PINNED_PUBLIC_KEYS
+    keys = public_keys if public_keys is not None else load_pinned_public_keys()
     if not isinstance(key_id, str) or key_id not in keys:
         raise LicenseVerificationError("Unknown license signing key")
 

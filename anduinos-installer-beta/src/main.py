@@ -104,6 +104,7 @@ class InstallerApplication(Adw.Application):
             "has_pro_entitlement": bypass_payment,
             "pro_bypass_payment": bypass_payment,
             "pro_activation_mode": "bypass" if bypass_payment else "community",
+            "pro_activation_code": None,
             "pro_signed_license": None,
             "pro_license_suffix": "",
             "_encryption_preview": disposable_encryption_preview(),

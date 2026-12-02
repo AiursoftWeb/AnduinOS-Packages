@@ -1,4 +1,4 @@
-"""Unit tests for installer Pro activation handoff and target license installation."""
+"""Unit tests for installer 2-step Pro activation handoff and ActivateProLicenseStep."""
 
 from __future__ import annotations
 
@@ -13,10 +13,11 @@ import unittest
 from unittest.mock import Mock, patch
 
 from helpers import valid_plan
-from installer_core.steps import InstallContext
-from installer_core.system_config import ConfigureSystemStep
+from installer_core.pro_activation import ActivateProLicenseStep
+from installer_core.steps import InstallContext, StepSkipped, StepWarning
 from installer_core.validation import ExecutionPolicy
 from anduinos_license.client import ActivationOutcome, ActivationResult
+from anduinos_license.hardware import HardwareIdentity
 from anduinos_license.protocol import PRODUCT_EDITION
 
 
@@ -74,70 +75,67 @@ def _sign_envelope(priv: Path, tmp: Path, *, key_id: str = "test-v1") -> dict[st
 
 
 class InstallerLicenseHandoffTests(unittest.TestCase):
-    def test_executor_client_streams_verified_signed_license_over_stdin(self):
+    def test_executor_client_streams_pro_activation_code_over_stdin(self):
         from frontend import ExecutorClient
 
-        with tempfile.TemporaryDirectory() as tmp_str:
-            tmp = Path(tmp_str)
-            priv, pub_b64 = _generate_test_keypair(tmp)
-            envelope = _sign_envelope(priv, tmp)
-            keys = {"test-v1": pub_b64}
+        class RecordingInput(io.StringIO):
+            def close(self):
+                pass
 
-            class RecordingInput(io.StringIO):
-                def close(self):
-                    pass
+        class Process:
+            def __init__(self):
+                self.stdin = RecordingInput()
+                self.stdout = io.StringIO('{"event":"complete","error":""}\n')
+                self.stderr = io.StringIO()
 
-            class Process:
-                def __init__(self):
-                    self.stdin = RecordingInput()
-                    self.stdout = io.StringIO('{"event":"complete","error":""}\n')
-                    self.stderr = io.StringIO()
+            def wait(self):
+                return 0
 
-                def wait(self):
-                    return 0
+        proc = Process()
+        real_popen = subprocess.Popen
 
-            proc = Process()
-            real_popen = subprocess.Popen
-            def selective_popen(cmd, *args, **kwargs):
-                if any("/test/executor" in str(part) for part in cmd):
-                    return proc
-                return real_popen(cmd, *args, **kwargs)
+        def selective_popen(cmd, *args, **kwargs):
+            if any("/test/executor" in str(part) for part in cmd):
+                return proc
+            return real_popen(cmd, *args, **kwargs)
 
-            with (
-                patch("anduinos_license.crypto.PINNED_PUBLIC_KEYS", keys),
-                patch("frontend.subprocess.Popen", side_effect=selective_popen),
-            ):
-                plan = valid_plan(include_recovery=True)
-                ok, error = ExecutorClient(
-                    "/test/executor", has_pro_entitlement=True
-                ).run(
-                    plan,
-                    lambda *_: None,
-                    lambda *_: None,
-                    signed_license=envelope,
-                )
-            self.assertTrue(ok, error)
-            lines = proc.stdin.getvalue().splitlines()
-            self.assertEqual(len(lines), 2)
-            self.assertEqual(json.loads(lines[1]), {"signed_license": envelope})
+        with patch("frontend.subprocess.Popen", side_effect=selective_popen):
+            plan = valid_plan(include_recovery=True)
+            ok, error = ExecutorClient(
+                "/test/executor", has_pro_entitlement=True
+            ).run(
+                plan,
+                lambda *_: None,
+                lambda *_: None,
+                pro_activation_code="A1B2CD3E4F567897XYZ0",
+            )
+        self.assertTrue(ok, error)
+        lines = proc.stdin.getvalue().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(json.loads(lines[1]), {"pro_activation_code": "A1B2CD3E4F567897XYZ0"})
 
-            # Non-Pro executor refuses signed_license
-            with patch("anduinos_license.crypto.PINNED_PUBLIC_KEYS", keys):
-                ok_non_pro, err_non_pro = ExecutorClient(
-                    "/test/executor", has_pro_entitlement=False
-                ).run(
-                    valid_plan(include_recovery=False),
-                    lambda *_: None,
-                    lambda *_: None,
-                    signed_license=envelope,
-                )
-            self.assertFalse(ok_non_pro)
-            self.assertIn("Pro", err_non_pro)
+        # Non-Pro executor refuses Pro credentials
+        ok_non_pro, err_non_pro = ExecutorClient(
+            "/test/executor", has_pro_entitlement=False
+        ).run(
+            valid_plan(include_recovery=False),
+            lambda *_: None,
+            lambda *_: None,
+            pro_activation_code="A1B2CD3E4F567897XYZ0",
+        )
+        self.assertFalse(ok_non_pro)
+        self.assertIn("Pro", err_non_pro)
 
-    def test_executor_cli_reads_optional_signed_license(self):
+    def test_executor_cli_reads_optional_pro_credentials(self):
         import executor_cli
 
-        self.assertIsNone(executor_cli.read_optional_signed_license(io.StringIO("")))
+        self.assertEqual(executor_cli.read_optional_pro_activation(io.StringIO("")), (None, None))
+
+        code_stream = io.StringIO(json.dumps({"pro_activation_code": "a1b2c-d3e4f-56789-7xyz0"}) + "\n")
+        self.assertEqual(
+            executor_cli.read_optional_pro_activation(code_stream),
+            ("A1B2CD3E4F567897XYZ0", None),
+        )
 
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
@@ -146,76 +144,119 @@ class InstallerLicenseHandoffTests(unittest.TestCase):
             keys = {"test-v1": pub_b64}
 
             stream = io.StringIO(json.dumps({"signed_license": envelope}) + "\n")
-            with patch("anduinos_license.crypto.PINNED_PUBLIC_KEYS", keys):
-                parsed = executor_cli.read_optional_signed_license(stream)
-            self.assertEqual(parsed, envelope)
+            with patch("anduinos_license.crypto.load_pinned_public_keys", return_value=keys):
+                code, signed = executor_cli.read_optional_pro_activation(stream)
+            self.assertIsNone(code)
+            self.assertEqual(signed, envelope)
 
             # Tampered envelope raises ValueError
             bad_env = dict(envelope, signature=base64.b64encode(b"\x00" * 64).decode("ascii"))
             bad_stream = io.StringIO(json.dumps({"signed_license": bad_env}) + "\n")
-            with patch("anduinos_license.crypto.PINNED_PUBLIC_KEYS", keys):
+            with patch("anduinos_license.crypto.load_pinned_public_keys", return_value=keys):
                 with self.assertRaises(ValueError):
-                    executor_cli.read_optional_signed_license(bad_stream)
+                    executor_cli.read_optional_pro_activation(bad_stream)
 
-    def test_configure_system_writes_license_only_when_online_signed_license_present(self):
+    def test_step_b_online_success_writes_pro_edition_and_signed_license_with_real_hostname(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
             priv, pub_b64 = _generate_test_keypair(tmp)
             envelope = _sign_envelope(priv, tmp)
             keys = {"test-v1": pub_b64}
+            target = tmp / "target"
+            (target / "etc").mkdir(parents=True)
 
-            for label, signed in (("online", envelope), ("offline", None)):
-                with self.subTest(label=label):
-                    target = tmp / f"target-{label}"
-                    (target / "etc").mkdir(parents=True)
-                    (target / "etc/gdm3").mkdir(parents=True)
-                    (target / "etc/gdm3/custom.conf").write_text(
-                        "[daemon]\nAutomaticLoginEnable=false\n", encoding="utf-8"
-                    )
-                    (target / "etc/default").mkdir(parents=True)
-                    zone = target / "usr/share/zoneinfo/Asia/Singapore"
-                    zone.parent.mkdir(parents=True, exist_ok=True)
-                    zone.write_bytes(b"TZif2")
+            plan = valid_plan(include_recovery=True)
+            captured: dict[str, object] = {}
 
-                    plan = valid_plan(include_recovery=True)
-                    logs: list[str] = []
+            def fake_hw(*, hostname: str) -> HardwareIdentity:
+                captured["hw_hostname"] = hostname
+                return HardwareIdentity(
+                    motherboard_model="Test Board",
+                    board_model_hash="a" * 64,
+                    hw_fingerprint_hash="b" * 64,
+                    hostname=hostname,
+                )
 
-                    def fake_run(cmd, **_kwargs):
-                        res = Mock(returncode=0, stdout="", stderr="")
-                        if "getent" in cmd:
-                            res.returncode = 2 if not any("useradd" in str(c) for c in calls) else 0
-                            res.stdout = f"{plan.identity.username}:x:1000:1000::/home/{plan.identity.username}:/bin/bash\n"
-                        elif "id" in cmd:
-                            res.stdout = f"{plan.identity.username} sudo\n"
-                        elif "systemd-machine-id-setup" in cmd:
-                            res.stdout = "0123456789abcdef0123456789abcdef\n"
-                        calls.append(cmd)
-                        return res
+            def fake_activate(code: str, hw: HardwareIdentity, *, hostname_override: str) -> ActivationResult:
+                captured["code"] = code
+                captured["hostname_override"] = hostname_override
+                return ActivationResult(
+                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                    granted=True,
+                    signed_license=envelope,
+                    license_code_suffix="9ABC",
+                )
 
-                    calls: list[tuple[str, ...]] = []
-                    runner = Mock()
-                    runner.run.side_effect = fake_run
+            logs: list[str] = []
+            ctx = InstallContext(
+                plan,
+                logs.append,
+                values={"target": target, "network_online": True},
+                execution_policy=ExecutionPolicy.PRO,
+                pro_activation_code="A1B2CD3E4F567897XYZ0",
+            )
+            step = ActivateProLicenseStep(
+                activator=fake_activate,
+                hardware_collector=fake_hw,
+            )
+            with patch("anduinos_license.crypto.load_pinned_public_keys", return_value=keys):
+                step.execute(ctx)
+                step.verify(ctx)
 
-                    ctx = InstallContext(
-                        plan,
-                        logs.append,
-                        values={"target": target},
-                        execution_policy=ExecutionPolicy.PRO,
-                        signed_license=signed,
-                    )
-                    step = ConfigureSystemStep(runner)
-                    with patch("anduinos_license.crypto.PINNED_PUBLIC_KEYS", keys):
-                        step.execute(ctx)
-                        step.verify(ctx)
+            self.assertEqual(captured["hw_hostname"], plan.identity.hostname)
+            self.assertEqual(captured["hostname_override"], plan.identity.hostname)
+            marker = target / "etc/anduinos/pro-edition"
+            signed_file = target / "etc/anduinos/license-signed.json"
+            unsigned_file = target / "etc/anduinos/license-unsigned.bin"
+            self.assertTrue(marker.is_file())
+            self.assertEqual(stat.S_IMODE(marker.stat().st_mode), 0o644)
+            self.assertTrue(signed_file.is_file())
+            self.assertEqual(stat.S_IMODE(signed_file.stat().st_mode), 0o644)
+            self.assertFalse(unsigned_file.exists())
 
-                    lic_file = target / "etc/anduinos/license.json"
-                    if signed is not None:
-                        self.assertTrue(lic_file.is_file())
-                        self.assertEqual(stat.S_IMODE(lic_file.stat().st_mode), 0o644)
-                        self.assertEqual(json.loads(lic_file.read_text(encoding="utf-8")), signed)
-                        self.assertIn("AnduinOS Pro license installed", logs)
-                    else:
-                        self.assertFalse(lic_file.exists())
+    def test_step_b_offline_or_network_error_falls_back_to_0600_unsigned_without_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            plan = valid_plan(include_recovery=True)
+
+            # 1. Offline install -> StepSkipped + writes 0600 license-unsigned.bin
+            target_off = tmp / "target-offline"
+            (target_off / "etc").mkdir(parents=True)
+            ctx_off = InstallContext(
+                plan,
+                lambda _m: None,
+                values={"target": target_off, "network_online": False},
+                execution_policy=ExecutionPolicy.PRO,
+                pro_activation_code="A1B2CD3E4F567897XYZ0",
+            )
+            step_off = ActivateProLicenseStep()
+            with self.assertRaises(StepSkipped):
+                step_off.execute(ctx_off)
+            step_off.verify(ctx_off)
+            self.assertEqual(stat.S_IMODE((target_off / "etc/anduinos/pro-edition").stat().st_mode), 0o644)
+            self.assertEqual(stat.S_IMODE((target_off / "etc/anduinos/license-unsigned.bin").stat().st_mode), 0o600)
+            self.assertFalse((target_off / "etc/anduinos/license-signed.json").exists())
+
+            # 2. Online server failure -> StepWarning + writes 0600 license-unsigned.bin (NEVER fails install!)
+            target_warn = tmp / "target-warn"
+            (target_warn / "etc").mkdir(parents=True)
+            ctx_warn = InstallContext(
+                plan,
+                lambda _m: None,
+                values={"target": target_warn, "network_online": True},
+                execution_policy=ExecutionPolicy.PRO,
+                pro_activation_code="A1B2CD3E4F567897XYZ0",
+            )
+            step_warn = ActivateProLicenseStep(
+                hardware_collector=lambda *, hostname: HardwareIdentity("B", "a" * 64, "b" * 64, hostname),
+                activator=lambda *_a, **_kw: ActivationResult(
+                    outcome=ActivationOutcome.NETWORK_ERROR, granted=False, error_code="NETWORK_UNREACHABLE"
+                ),
+            )
+            with self.assertRaises(StepWarning):
+                step_warn.execute(ctx_warn)
+            step_warn.verify(ctx_warn)
+            self.assertEqual(stat.S_IMODE((target_warn / "etc/anduinos/license-unsigned.bin").stat().st_mode), 0o600)
 
     def test_apply_and_clear_activation_state(self):
         from license_ui import apply_activation_result, clear_pro_activation
@@ -224,37 +265,43 @@ class InstallerLicenseHandoffTests(unittest.TestCase):
             "has_pro_entitlement": False,
             "pro_bypass_payment": False,
             "pro_activation_mode": "community",
+            "pro_activation_code": None,
             "pro_signed_license": None,
             "pro_license_suffix": "",
         }
-        # Online activation sets signed license
-        online = ActivationResult(
-            outcome=ActivationOutcome.ONLINE_ACTIVATED,
+        # Step A online precheck sets pro_activation_code without signed_license yet
+        precheck_ok = ActivationResult(
+            outcome=ActivationOutcome.ONLINE_ELIGIBLE,
             granted=True,
-            signed_license={"payload": "p", "signature": "s"},
             license_code_suffix="1234",
         )
-        self.assertTrue(apply_activation_result(shared, online))
+        self.assertTrue(
+            apply_activation_result(shared, precheck_ok, normalized_code="A1B2CD3E4F5678901234")
+        )
         self.assertTrue(shared["has_pro_entitlement"])
         self.assertEqual(shared["pro_activation_mode"], "online")
-        self.assertEqual(shared["pro_signed_license"], {"payload": "p", "signature": "s"})
+        self.assertEqual(shared["pro_activation_code"], "A1B2CD3E4F5678901234")
+        self.assertIsNone(shared["pro_signed_license"])
 
-        # Offline activation grants entitlement WITHOUT signed license
+        # Offline precheck approves install and preserves code for Step B unsigned handoff
         offline = ActivationResult(
             outcome=ActivationOutcome.OFFLINE_APPROVED,
             granted=True,
             signed_license=None,
             license_code_suffix="5678",
         )
-        self.assertTrue(apply_activation_result(shared, offline))
+        self.assertTrue(
+            apply_activation_result(shared, offline, normalized_code="A1B2CD3E4F5678905678")
+        )
         self.assertTrue(shared["has_pro_entitlement"])
         self.assertEqual(shared["pro_activation_mode"], "offline")
-        self.assertIsNone(shared["pro_signed_license"])
+        self.assertEqual(shared["pro_activation_code"], "A1B2CD3E4F5678905678")
 
         # Clear returns to community
         clear_pro_activation(shared)
         self.assertFalse(shared["has_pro_entitlement"])
         self.assertEqual(shared["pro_activation_mode"], "community")
+        self.assertIsNone(shared["pro_activation_code"])
         self.assertIsNone(shared["pro_signed_license"])
 
 

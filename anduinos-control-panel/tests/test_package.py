@@ -55,6 +55,24 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(topic.command)
 
 
+
+    def test_about_anduinos_depends_on_license_client_and_launches_aosver(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        deps = {node.attrib.get("Include", "") for node in package.findall(".//Dependency")}
+        self.assertTrue(any(dep.startswith("anduinos-license-client") for dep in deps))
+
+        application = Mock()
+        window = Mock(spec=app.ControlPanelWindow)
+        application.get_active_window.return_value = window
+        app.ControlPanelApplication._open_about_anduinos(application, Mock(), None)
+        window._launch.assert_called_once_with(["aosver"])
+
+        application.get_active_window.return_value = None
+        with patch.object(app.Gio.Subprocess, "new") as spawn:
+            app.ControlPanelApplication._open_about_anduinos(application, Mock(), None)
+        spawn.assert_called_once_with(["aosver"], app.Gio.SubprocessFlags.NONE)
+
+
 class LaunchTests(unittest.TestCase):
     def setUp(self):
         self.window = Mock()

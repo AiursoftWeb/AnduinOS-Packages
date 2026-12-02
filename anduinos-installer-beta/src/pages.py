@@ -7988,10 +7988,13 @@ def incomplete_feature_steps(outcomes):
     )
 
 
-def ordered_progress_steps(plan: InstallPlan, step_titles):
+def ordered_progress_steps(plan: InstallPlan, step_titles, *, execution_policy=None):
     """Return localized progress rows in canonical executor order."""
 
-    pipeline = describe_installation_pipeline(plan)
+    if execution_policy is not None:
+        pipeline = describe_installation_pipeline(plan, execution_policy=execution_policy)
+    else:
+        pipeline = describe_installation_pipeline(plan)
     missing_titles = tuple(
         step_id for step_id, _weight in pipeline if step_id not in step_titles
     )
@@ -8056,6 +8059,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "configure-system": _(
             "Configure account, region, timezone, and machine identity", lang
         ),
+        "activate-pro-license": _(
+            "Activate AnduinOS online", lang
+        ),
         "select-fastest-apt-mirror": _(
             "Select fastest package mirror", lang
         ),
@@ -8100,7 +8106,15 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         margin_start=12,
         margin_end=12,
     )
-    for step_id, title in ordered_progress_steps(plan, step_titles):
+    from installer_core.validation import ExecutionPolicy
+    _exec_policy = (
+        ExecutionPolicy.PRO
+        if shared.get("has_pro_entitlement")
+        else ExecutionPolicy.RELEASE
+    )
+    for step_id, title in ordered_progress_steps(
+        plan, step_titles, execution_policy=_exec_policy
+    ):
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         light = Gtk.Label(label="○", width_chars=2)
         light.add_css_class("step-light")
@@ -8561,7 +8575,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
                                 has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
         )
         run_kwargs = {"encryption_credentials": encryption_credentials}
-        if shared.get("pro_signed_license") is not None:
+        if shared.get("pro_activation_code") is not None:
+            run_kwargs["pro_activation_code"] = shared["pro_activation_code"]
+        elif shared.get("pro_signed_license") is not None:
             run_kwargs["signed_license"] = shared["pro_signed_license"]
         success, error = client.run(
             plan, log, update_progress, update_step_status,

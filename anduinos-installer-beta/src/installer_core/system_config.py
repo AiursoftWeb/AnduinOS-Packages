@@ -4,18 +4,9 @@ from __future__ import annotations
 
 import os
 import re
-import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-
-try:
-    from anduinos_license.state import read_system_license, write_verified_license
-except ModuleNotFoundError:
-    _license_src = Path(__file__).resolve().parents[3] / "anduinos-license-client" / "src"
-    if str(_license_src) not in sys.path:
-        sys.path.insert(0, str(_license_src))
-    from anduinos_license.state import read_system_license, write_verified_license
 
 from .command import CommandRunner
 from .model import AuthenticationMode
@@ -52,12 +43,6 @@ class ConfigureSystemStep:
         )
         self._create_user(context, target)
         self._create_machine_id(target)
-        if context.signed_license is not None:
-            write_verified_license(
-                context.signed_license,
-                target / "etc/anduinos/license.json",
-            )
-            context.log("AnduinOS Pro license installed")
 
     def _create_user(self, context: InstallContext, target: Path) -> None:
         identity = context.plan.identity
@@ -277,16 +262,6 @@ class ConfigureSystemStep:
             raise RuntimeError(
                 "Automatic login was not disabled for password authentication"
             )
-
-        if context.signed_license is not None:
-            license_file = target / "etc/anduinos/license.json"
-            if (
-                license_file.is_symlink()
-                or not license_file.is_file()
-                or license_file.stat().st_mode & 0o777 != 0o644
-                or not read_system_license(license_file).licensed
-            ):
-                raise RuntimeError("AnduinOS Pro license verification failed")
 
     def cleanup(self, context: InstallContext) -> None:
         return None

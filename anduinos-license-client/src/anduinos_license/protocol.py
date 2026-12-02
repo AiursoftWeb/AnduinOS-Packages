@@ -1,15 +1,19 @@
 """Wire, archive, and cryptographic constants for AnduinOS Pro licensing.
 
-These constants match ``Aiursoft.LicenseServer`` byte-for-byte.
+These constants match ``Aiursoft.LicenseServer`` and
+``architecture-blueprint-v1.md`` byte-for-byte.
 """
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 DEFAULT_SERVER_URL = "https://licenses.anduinos.com"
 PURCHASE_URL = "https://www.anduinos.com/pro"
 PORTAL_URL = "https://licenses.anduinos.com"
+PORTAL_MY_LICENSES_URL = "https://licenses.anduinos.com/MyLicenses"
+SUPPORT_EMAIL = "leadership@aiursoft.com"
 
 # Cloudflare blocks Python's default urllib User-Agent on licenses.anduinos.com.
 USER_AGENT = "AnduinOS-LicenseClient/1.0"
@@ -19,7 +23,19 @@ HASH_DOMAIN_PREFIX = "AnduinOS-Pro-2:"
 ARCHIVE_SIG_VERSION = "v1"
 SCHEMA_VERSION = 1
 
-SYSTEM_LICENSE_PATH = Path("/etc/anduinos/license.json")
+# Static files in /etc/anduinos/ (0755 root:root) — zero daemon, zero boot service.
+SYSTEM_ETC_DIR = Path("/etc/anduinos")
+PRO_EDITION_MARKER_NAME = "pro-edition"
+UNSIGNED_LICENSE_NAME = "license-unsigned.bin"
+SIGNED_LICENSE_NAME = "license-signed.json"
+
+PRO_EDITION_MARKER_PATH = SYSTEM_ETC_DIR / PRO_EDITION_MARKER_NAME
+UNSIGNED_LICENSE_PATH = SYSTEM_ETC_DIR / UNSIGNED_LICENSE_NAME
+SIGNED_LICENSE_PATH = SYSTEM_ETC_DIR / SIGNED_LICENSE_NAME
+# Compatibility alias pointing to the signed offline license envelope.
+SYSTEM_LICENSE_PATH = SIGNED_LICENSE_PATH
+
+PRO_PUBLIC_KEY_PATH = Path("/usr/share/anduinos/pro-public.key")
 DEFAULT_ARCHIVE_DIR = Path("/usr/share/anduinos-license")
 ARCHIVE_FILENAME = "licenses.bin"
 ARCHIVE_SIG_FILENAME = "licenses.bin.sig"
@@ -47,3 +63,36 @@ EXPLICIT_REJECTION_CODES: frozenset[str] = frozenset({
     "ACTIVE_LIMIT_REACHED",
     "LIFETIME_LIMIT_REACHED",
 })
+
+
+def load_pinned_public_keys(
+    key_path: Path = PRO_PUBLIC_KEY_PATH,
+) -> dict[str, str]:
+    """Load pinned Ed25519 verifying keys from disk with built-in fallback.
+
+    Supports both multi-key JSON maps (``{"pro-2026-v1": "<base64>"}``) and
+    single-key ``{"key_id": ..., "public_key": ...}`` payloads for smooth key
+    rotation without breaking previously activated offline machines.
+    """
+    keys = dict(PINNED_PUBLIC_KEYS)
+    try:
+        path = Path(key_path)
+        if not path.is_file() or path.is_symlink():
+            return keys
+        raw = path.read_text(encoding="utf-8")
+        if len(raw) > 16384:
+            return keys
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict):
+            if (
+                isinstance(parsed.get("key_id"), str)
+                and isinstance(parsed.get("public_key"), str)
+            ):
+                keys[parsed["key_id"]] = parsed["public_key"]
+            else:
+                for key_id, value in parsed.items():
+                    if isinstance(key_id, str) and isinstance(value, str) and value.strip():
+                        keys[key_id] = value.strip()
+    except (OSError, ValueError):
+        pass
+    return keys

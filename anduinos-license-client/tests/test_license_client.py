@@ -1,4 +1,4 @@
-"""Comprehensive unit tests for anduinos-license-client."""
+"""Comprehensive unit tests for anduinos-license-client (Blueprint v1.3)."""
 
 from __future__ import annotations
 
@@ -6,13 +6,13 @@ import base64
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import stat
 import subprocess
 import tempfile
 import unittest
 import urllib.error
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 from anduinos_license.archive import lookup_code_in_archive, verify_archive_integrity
@@ -20,8 +20,10 @@ from anduinos_license.cli import main as cli_main
 from anduinos_license.client import (
     ActivationOutcome,
     activate_for_installer,
-    activate_installed_system,
     activate_online,
+    activate_saved_code_as_root,
+    precheck_for_installer,
+    precheck_online,
 )
 from anduinos_license.code import (
     code_suffix,
@@ -38,21 +40,34 @@ from anduinos_license.crypto import (
 )
 from anduinos_license.hardware import (
     HardwareIdentity,
+    collect_board_model_identity,
     collect_hardware_identity_privileged,
 )
-from anduinos_license.protocol import PRODUCT_EDITION, USER_AGENT
+from anduinos_license.protocol import (
+    PRODUCT_EDITION,
+    USER_AGENT,
+    load_pinned_public_keys,
+)
 from anduinos_license.state import (
     LicenseInstallError,
+    SystemLicenseState,
     is_system_licensed,
     read_system_license,
+    read_unsigned_license,
+    remove_unsigned_license,
+    write_pro_edition_marker,
+    write_unsigned_license,
     write_verified_license,
 )
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _generate_ed25519_keypair(tmp: Path) -> tuple[Path, str]:
     """Generate a real Ed25519 keypair with OpenSSL and return (priv_pem, raw_pub_b64)."""
     priv = tmp / "priv.pem"
-    pub = tmp / "pub.pem"
+    pub = tmp / "pub.der"
     subprocess.run(
         ["openssl", "genpkey", "-algorithm", "ED25519", "-out", str(priv)],
         check=True,
@@ -64,10 +79,8 @@ def _generate_ed25519_keypair(tmp: Path) -> tuple[Path, str]:
         capture_output=True,
     )
     der = pub.read_bytes()
-    # SPKI DER for Ed25519 is 12-byte header + 32-byte raw key = 44 bytes.
     assert len(der) == 44
-    raw_pub = der[12:]
-    return priv, base64.b64encode(raw_pub).decode("ascii")
+    return priv, base64.b64encode(der[12:]).decode("ascii")
 
 
 def _sign_ed25519(priv_pem: Path, message: bytes, tmp: Path) -> str:
@@ -102,6 +115,8 @@ def _make_signed_envelope(
     schema_version: int = 1,
     license_id: int = 42,
     suffix: str = "7XYZ",
+    board_model_hash: str = "a" * 64,
+    hw_fingerprint_hash: str = "b" * 64,
 ) -> dict[str, str]:
     payload_obj = {
         "schema_version": schema_version,
@@ -109,8 +124,8 @@ def _make_signed_envelope(
         "product_edition": edition,
         "license_id": license_id,
         "license_code_suffix": suffix,
-        "board_model_hash": "a" * 64,
-        "hw_fingerprint_hash": "b" * 64,
+        "board_model_hash": board_model_hash,
+        "hw_fingerprint_hash": hw_fingerprint_hash,
         "activated_at": "2026-12-02T14:00:00Z",
     }
     payload_bytes = json.dumps(payload_obj, separators=(",", ":")).encode("utf-8")
@@ -161,9 +176,30 @@ class FakeResponse:
         return None
 
 
+class PackageContractTests(unittest.TestCase):
+    def test_no_desktop_entry_shipped_and_core_assets_packaged(self):
+        project = ET.parse(ROOT / "anduinos-license-client.aosproj")
+        includes = {
+            node.attrib.get("Include", "")
+            for node in project.findall(".//*[@Include]")
+        }
+        # Deliberately NOT in Start Menu / application launcher
+        self.assertFalse(any(inc.endswith(".desktop") for inc in includes))
+        self.assertFalse(list(ROOT.rglob("*.desktop")))
+        self.assertIn("scripts/aosver", includes)
+        self.assertIn("scripts/license-helper", includes)
+        self.assertIn("scripts/hardware-probe", includes)
+        self.assertIn("data/pro-public.key", includes)
+        self.assertIn("resources/anduinos-logo.svg", includes)
+
+    def test_public_key_file_loads_cleanly(self):
+        keys = load_pinned_public_keys(ROOT / "data" / "pro-public.key")
+        self.assertIn("pro-2026-v1", keys)
+        self.assertEqual(len(base64.b64decode(keys["pro-2026-v1"])), 32)
+
+
 class CodeFormattingTests(unittest.TestCase):
     def test_normalization_maps_ambiguous_characters_and_strips_separators(self):
-        # I/L -> 1, O -> 0, lowercase -> uppercase, spaces/hyphens ignored
         self.assertEqual(
             normalize_code("a1b2c-d3e4f-il0o1-2345z"),
             "A1B2CD3E4F110012345Z",
@@ -196,17 +232,20 @@ class CodeFormattingTests(unittest.TestCase):
         self.assertEqual(compute_hash64("01234-56789-ABCDE-FGHJK"), expected)
 
 
-class CryptoAndStateTests(unittest.TestCase):
-    def test_ed25519_verification_and_tamper_detection(self):
+class CryptoAndFourStateTests(unittest.TestCase):
+    def test_ed25519_verification_tamper_detection_and_short_device_id(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
             priv, pub_b64 = _generate_ed25519_keypair(tmp)
             keys = {"test-key-v1": pub_b64}
 
-            envelope = _make_signed_envelope(priv, tmp)
+            envelope = _make_signed_envelope(
+                priv, tmp, hw_fingerprint_hash="ab12cd34" + "0" * 56
+            )
             verified = verify_signed_license(envelope, public_keys=keys)
             self.assertEqual(verified.license_id, 42)
             self.assertEqual(verified.license_code_suffix, "7XYZ")
+            self.assertEqual(verified.short_device_id, "AB12CD34")
 
             # Tampered signature fails
             bad_sig = dict(envelope)
@@ -226,40 +265,103 @@ class CryptoAndStateTests(unittest.TestCase):
             with self.assertRaises(LicenseVerificationError):
                 verify_signed_license(bad_payload, public_keys=keys)
 
-            # Unknown key_id fails
+            # Unknown key_id / wrong edition fails
             with self.assertRaises(LicenseVerificationError):
                 verify_signed_license(envelope, public_keys={"other-key": pub_b64})
-
-            # Wrong product edition fails
             wrong_ed = _make_signed_envelope(priv, tmp, edition="other-product")
             with self.assertRaises(LicenseVerificationError):
                 verify_signed_license(wrong_ed, public_keys=keys)
-
             self.assertFalse(verify_ed25519(b"hello", "not-base64", pub_b64))
 
-    def test_atomic_write_and_offline_read(self):
+    def test_four_canonical_states_and_dual_layer_hardware_checks(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
             priv, pub_b64 = _generate_ed25519_keypair(tmp)
             keys = {"test-key-v1": pub_b64}
-            envelope = _make_signed_envelope(priv, tmp)
-            target = tmp / "etc" / "anduinos" / "license.json"
+            etc_dir = tmp / "etc" / "anduinos"
+            board_h = "a" * 64
+            exact_h = "b" * 64
+            envelope = _make_signed_envelope(
+                priv, tmp, board_model_hash=board_h, hw_fingerprint_hash=exact_h
+            )
 
-            self.assertFalse(is_system_licensed(target, public_keys=keys))
+            # State 1: COMMUNITY (empty directory)
+            st1 = read_system_license(etc_dir, board_model_hash=board_h, public_keys=keys)
+            self.assertEqual(st1.state, SystemLicenseState.COMMUNITY)
+            self.assertFalse(st1.licensed)
+            self.assertFalse(st1.is_pro_edition)
+            self.assertFalse(st1.has_saved_code)
 
-            written = write_verified_license(envelope, target, public_keys=keys)
+            # State 2: PRO_OFFLINE_UNSIGNED (pro-edition + 0600 license-unsigned.bin)
+            write_pro_edition_marker(etc_dir)
+            unsigned_path = write_unsigned_license("a1b2c-d3e4f-56789-7xyz0", etc_dir)
+            self.assertEqual(stat.S_IMODE(unsigned_path.stat().st_mode), 0o600)
+            self.assertEqual(read_unsigned_license(etc_dir), "A1B2CD3E4F567897XYZ0")
+            st2 = read_system_license(etc_dir, board_model_hash=board_h, public_keys=keys)
+            self.assertEqual(st2.state, SystemLicenseState.PRO_OFFLINE_UNSIGNED)
+            self.assertFalse(st2.licensed)
+            self.assertTrue(st2.is_pro_edition)
+            self.assertTrue(st2.has_saved_code)
+
+            # State 3: PRO_UNACTIVATED (pro-edition only, no saved code)
+            remove_unsigned_license(etc_dir)
+            st3 = read_system_license(etc_dir, board_model_hash=board_h, public_keys=keys)
+            self.assertEqual(st3.state, SystemLicenseState.PRO_UNACTIVATED)
+            self.assertFalse(st3.licensed)
+            self.assertTrue(st3.is_pro_edition)
+            self.assertFalse(st3.has_saved_code)
+
+            # State 4: PRO_ACTIVATED (write_verified_license creates pro-edition, 0644 signed json, deletes unsigned)
+            write_unsigned_license("A1B2C-D3E4F-56789-7XYZ0", etc_dir)
+            written = write_verified_license(envelope, etc_dir, public_keys=keys)
             self.assertEqual(written.license_id, 42)
-            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o644)
-            self.assertTrue(is_system_licensed(target, public_keys=keys))
-            status = read_system_license(target, public_keys=keys)
-            self.assertTrue(status.licensed)
-            self.assertEqual(status.envelope.license_code_suffix, "7XYZ")
+            signed_path = etc_dir / "license-signed.json"
+            self.assertEqual(stat.S_IMODE(signed_path.stat().st_mode), 0o644)
+            self.assertFalse((etc_dir / "license-unsigned.bin").exists())
 
-            # Corrupt file safely returns licensed=False without raising
-            target.write_text("{corrupt", encoding="utf-8")
-            self.assertFalse(is_system_licensed(target, public_keys=keys))
+            st4_l1 = read_system_license(etc_dir, board_model_hash=board_h, public_keys=keys)
+            self.assertEqual(st4_l1.state, SystemLicenseState.PRO_ACTIVATED)
+            self.assertTrue(st4_l1.licensed)
+            self.assertEqual(st4_l1.short_device_id, "BBBBBBBB")
+            self.assertTrue(is_system_licensed(etc_dir, board_model_hash=board_h, public_keys=keys))
 
-            # Symlink target is refused
+            # Layer 1 board_model_hash mismatch downgrades to PRO_UNACTIVATED with hardware_mismatch=True
+            st_board_mismatch = read_system_license(
+                etc_dir, board_model_hash="c" * 64, public_keys=keys
+            )
+            self.assertEqual(st_board_mismatch.state, SystemLicenseState.PRO_UNACTIVATED)
+            self.assertFalse(st_board_mismatch.licensed)
+            self.assertTrue(st_board_mismatch.hardware_mismatch)
+
+            # Layer 2 exact hw_fingerprint_hash verification (root driver-helper gate)
+            st4_l2_ok = read_system_license(
+                etc_dir,
+                require_exact_hardware=True,
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                public_keys=keys,
+            )
+            self.assertEqual(st4_l2_ok.state, SystemLicenseState.PRO_ACTIVATED)
+            self.assertTrue(st4_l2_ok.licensed)
+
+            st4_l2_bad = read_system_license(
+                etc_dir,
+                require_exact_hardware=True,
+                board_model_hash=board_h,
+                hw_fingerprint_hash="d" * 64,
+                public_keys=keys,
+            )
+            self.assertEqual(st4_l2_bad.state, SystemLicenseState.PRO_UNACTIVATED)
+            self.assertFalse(st4_l2_bad.licensed)
+            self.assertTrue(st4_l2_bad.hardware_mismatch)
+
+            # Corrupt signed JSON safely reports PRO_UNACTIVATED without raising
+            signed_path.write_text("{corrupt", encoding="utf-8")
+            st_corrupt = read_system_license(etc_dir, board_model_hash=board_h, public_keys=keys)
+            self.assertEqual(st_corrupt.state, SystemLicenseState.PRO_UNACTIVATED)
+            self.assertFalse(st_corrupt.licensed)
+
+            # Symlink target is refused for atomic writes
             real_file = tmp / "real.json"
             real_file.write_text("{}", encoding="utf-8")
             sym = tmp / "symlink.json"
@@ -268,7 +370,7 @@ class CryptoAndStateTests(unittest.TestCase):
                 write_verified_license(envelope, sym, public_keys=keys)
 
 
-class ArchiveAndInstallerFourCaseTests(unittest.TestCase):
+class InstallerPrecheckAndActivationTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
@@ -313,8 +415,7 @@ class ArchiveAndInstallerFourCaseTests(unittest.TestCase):
         data = bytearray(bin_path.read_bytes())
         data[0] ^= 0x01
         bin_path.write_bytes(bytes(data))
-        bad = verify_archive_integrity(self.archive_dir, public_keys=self.keys)
-        self.assertFalse(bad.valid)
+        self.assertFalse(verify_archive_integrity(self.archive_dir, public_keys=self.keys).valid)
         self.assertIsNone(
             lookup_code_in_archive(
                 self.valid_codes[0],
@@ -323,77 +424,47 @@ class ArchiveAndInstallerFourCaseTests(unittest.TestCase):
             )
         )
 
-    def test_case_1_invalid_or_unknown_code_rejected_without_network(self):
-        network_called = False
+    def test_step_a_online_precheck_is_authoritative_and_does_not_need_archive(self):
+        captured: dict[str, object] = {}
 
-        def fail_if_called(_req, _timeout):
-            nonlocal network_called
-            network_called = True
-            raise AssertionError("Network must not be contacted for Case 1")
-
-        # Case 1a: bad format
-        r1 = activate_for_installer(
-            "NOT-A-VALID-CODE",
-            archive_dir=self.archive_dir,
-            hardware=self.hw,
-            public_keys=self.keys,
-            opener=fail_if_called,
-        )
-        self.assertEqual(r1.outcome, ActivationOutcome.INVALID_FORMAT)
-        self.assertFalse(r1.granted)
-        self.assertFalse(network_called)
-
-        # Case 1b: valid format, not in licenses.bin
-        r2 = activate_for_installer(
-            "99999-99999-99999-99999",
-            archive_dir=self.archive_dir,
-            hardware=self.hw,
-            public_keys=self.keys,
-            opener=fail_if_called,
-        )
-        self.assertEqual(r2.outcome, ActivationOutcome.NOT_IN_ARCHIVE)
-        self.assertFalse(r2.granted)
-        self.assertFalse(network_called)
-
-    def test_case_2_online_activation_returns_verified_signed_license(self):
-        signed = _make_signed_envelope(self.priv, self.tmp, suffix="XYZ0")
-        captured_request = {}
-
-        def fake_open(req, timeout):
-            captured_request["url"] = req.full_url
-            captured_request["ua"] = req.get_header("User-agent")
-            captured_request["body"] = json.loads(req.data.decode("utf-8"))
+        def ok_precheck(req, _timeout):
+            captured["url"] = req.full_url
+            captured["ua"] = req.get_header("User-agent")
+            captured["body"] = json.loads(req.data.decode("utf-8"))
             return FakeResponse(
                 200,
                 {
-                    "success": True,
-                    "message": "License activated.",
-                    "active_devices": 1,
+                    "valid": True,
+                    "eligible": True,
+                    "message": "Eligible",
+                    "active_devices": 2,
                     "max_active_devices": 7,
+                    "already_activated": False,
                     "license_id": 42,
                     "license_code_suffix": "XYZ0",
-                    "license_signed": signed,
                 },
             )
 
-        res = activate_for_installer(
+        # Even if archive is missing (e.g. brand-new code sold after ISO release!), online precheck approves!
+        res = precheck_for_installer(
             "a1b2c-d3e4f-56789-7xyz0",
-            archive_dir=self.archive_dir,
+            archive_dir=self.tmp / "nonexistent-archive",
             hardware=self.hw,
-            hostname_override="my-laptop",
             public_keys=self.keys,
-            opener=fake_open,
+            opener=ok_precheck,
         )
-        self.assertEqual(res.outcome, ActivationOutcome.ONLINE_ACTIVATED)
+        self.assertEqual(res.outcome, ActivationOutcome.ONLINE_ELIGIBLE)
         self.assertTrue(res.granted)
-        self.assertEqual(res.signed_license, signed)
-        self.assertEqual(res.license_id, 42)
-        self.assertEqual(res.active_devices, 1)
-        self.assertEqual(captured_request["ua"], USER_AGENT)
-        self.assertEqual(captured_request["body"]["code"], "A1B2CD3E4F567897XYZ0")
-        self.assertEqual(captured_request["body"]["hostname"], "my-laptop")
+        self.assertEqual(res.active_devices, 2)
+        self.assertEqual(res.license_code_suffix, "XYZ0")
+        self.assertTrue(str(captured["url"]).endswith("/api/pro/precheck"))
+        self.assertEqual(captured["ua"], USER_AGENT)
+        self.assertEqual(captured["body"], {
+            "code": "A1B2CD3E4F567897XYZ0",
+            "hw_fingerprint_hash": self.hw.hw_fingerprint_hash,
+        })
 
-    def test_case_3_server_explicit_rejection_never_falls_back_to_offline(self):
+    def test_step_a_server_rejection_never_falls_back_to_offline(self):
         for status, error_code in (
             (400, "INVALID_CODE"),
             (403, "NOT_ISSUED"),
@@ -405,19 +476,20 @@ class ArchiveAndInstallerFourCaseTests(unittest.TestCase):
             with self.subTest(status=status, error_code=error_code):
                 def reject_open(_req, _timeout):
                     payload = json.dumps({
-                        "success": False,
+                        "valid": False,
+                        "eligible": False,
                         "error_code": error_code,
                         "message": f"Rejected: {error_code}",
                     }).encode("utf-8")
                     raise urllib.error.HTTPError(
-                        "https://licenses.anduinos.com/api/pro/activate",
+                        "https://licenses.anduinos.com/api/pro/precheck",
                         status,
                         "Rejected",
                         hdrs={},
                         fp=io.BytesIO(payload),
                     )
 
-                res = activate_for_installer(
+                res = precheck_for_installer(
                     self.valid_codes[1],
                     archive_dir=self.archive_dir,
                     hardware=self.hw,
@@ -427,104 +499,171 @@ class ArchiveAndInstallerFourCaseTests(unittest.TestCase):
                 self.assertEqual(res.outcome, ActivationOutcome.SERVER_REJECTED)
                 self.assertFalse(res.granted)
                 self.assertEqual(res.error_code, error_code)
-                self.assertIsNone(res.signed_license)
 
-    def test_case_4_genuinely_offline_allows_pro_install_without_signed_license(self):
-        def offline_url_error(_req, _timeout):
+    def test_step_a_genuinely_offline_uses_verified_archive_and_rejects_unknown_codes(self):
+        def offline_err(_req, _timeout):
             raise urllib.error.URLError("Temporary failure in name resolution")
 
         def server_503(_req, _timeout):
             raise urllib.error.HTTPError(
-                "https://licenses.anduinos.com/api/pro/activate",
+                "https://licenses.anduinos.com/api/pro/precheck",
                 503,
                 "Service Unavailable",
                 hdrs={},
                 fp=io.BytesIO(b'{"error_code":"POOL_NOT_INITIATED"}'),
             )
 
-        def cloudflare_html_403(_req, _timeout):
+        def proxy_html_403(_req, _timeout):
             raise urllib.error.HTTPError(
-                "https://licenses.anduinos.com/api/pro/activate",
+                "https://licenses.anduinos.com/api/pro/precheck",
                 403,
                 "Forbidden",
                 hdrs={},
-                fp=io.BytesIO(b"<html>Cloudflare block</html>"),
+                fp=io.BytesIO(b"<html>Proxy block</html>"),
             )
 
         for label, opener in (
-            ("dns-offline", offline_url_error),
+            ("dns-offline", offline_err),
             ("http-503", server_503),
-            ("proxy-html-403", cloudflare_html_403),
+            ("proxy-html-403", proxy_html_403),
         ):
             with self.subTest(label=label):
-                res = activate_for_installer(
+                ok = precheck_for_installer(
                     self.valid_codes[1],
                     archive_dir=self.archive_dir,
                     hardware=self.hw,
                     public_keys=self.keys,
                     opener=opener,
                 )
-                self.assertEqual(res.outcome, ActivationOutcome.OFFLINE_APPROVED)
-                self.assertTrue(res.granted)
-                self.assertIsNone(res.signed_license)
-                self.assertEqual(res.license_code_suffix, "XYZ0")
+                self.assertEqual(ok.outcome, ActivationOutcome.OFFLINE_APPROVED)
+                self.assertTrue(ok.granted)
+                self.assertEqual(ok.license_code_suffix, "XYZ0")
 
-    def test_missing_archive_fails_closed_when_offline(self):
-        missing = self.tmp / "does-not-exist"
+                # Unknown code rejected offline
+                bad = precheck_for_installer(
+                    "99999-99999-99999-99999",
+                    archive_dir=self.archive_dir,
+                    hardware=self.hw,
+                    public_keys=self.keys,
+                    opener=opener,
+                )
+                self.assertEqual(bad.outcome, ActivationOutcome.NOT_IN_ARCHIVE)
+                self.assertFalse(bad.granted)
 
-        def offline(_req, _timeout):
-            raise urllib.error.URLError("offline")
-
-        res = activate_for_installer(
+        # Missing archive fails closed offline
+        missing = precheck_for_installer(
             self.valid_codes[1],
-            archive_dir=missing,
+            archive_dir=self.tmp / "missing",
             hardware=self.hw,
             public_keys=self.keys,
-            opener=offline,
+            opener=offline_err,
         )
-        self.assertEqual(res.outcome, ActivationOutcome.ARCHIVE_UNAVAILABLE)
+        self.assertEqual(missing.outcome, ActivationOutcome.ARCHIVE_UNAVAILABLE)
+        self.assertFalse(missing.granted)
+
+    def test_invalid_format_rejected_without_network(self):
+        def fail_if_called(_req, _timeout):
+            raise AssertionError("Network must not be called for invalid format")
+
+        res = precheck_for_installer(
+            "NOT-VALID",
+            archive_dir=self.archive_dir,
+            hardware=self.hw,
+            public_keys=self.keys,
+            opener=fail_if_called,
+        )
+        self.assertEqual(res.outcome, ActivationOutcome.INVALID_FORMAT)
         self.assertFalse(res.granted)
 
-    def test_installed_system_activation_requires_online_and_persists(self):
-        signed = _make_signed_envelope(self.priv, self.tmp, suffix="XYZ0")
+    def test_activate_online_and_activate_saved_code_as_root(self):
+        etc_dir = self.tmp / "etc" / "anduinos"
+        write_pro_edition_marker(etc_dir)
+        write_unsigned_license(self.valid_codes[1], etc_dir)
+        signed = _make_signed_envelope(
+            self.priv,
+            self.tmp,
+            suffix="XYZ0",
+            board_model_hash=self.hw.board_model_hash,
+            hw_fingerprint_hash=self.hw.hw_fingerprint_hash,
+        )
 
-        def ok_open(_req, _timeout):
+        # 1. ACTIVE_LIMIT_REACHED preserves license-unsigned.bin for one-click retry
+        def limit_open(_req, _timeout):
+            payload = json.dumps({
+                "success": False,
+                "error_code": "ACTIVE_LIMIT_REACHED",
+                "message": "Limit reached",
+            }).encode("utf-8")
+            raise urllib.error.HTTPError(
+                "https://licenses.anduinos.com/api/pro/activate",
+                409,
+                "Conflict",
+                hdrs={},
+                fp=io.BytesIO(payload),
+            )
+
+        res_limit = activate_saved_code_as_root(
+            etc_dir=etc_dir,
+            hardware=self.hw,
+            public_keys=self.keys,
+            opener=limit_open,
+        )
+        self.assertEqual(res_limit.outcome, ActivationOutcome.SERVER_REJECTED)
+        self.assertEqual(res_limit.error_code, "ACTIVE_LIMIT_REACHED")
+        self.assertTrue((etc_dir / "license-unsigned.bin").exists())
+
+        # 2. Online success writes license-signed.json AND deletes license-unsigned.bin!
+        captured: dict[str, object] = {}
+
+        def ok_open(req, _timeout):
+            captured["body"] = json.loads(req.data.decode("utf-8"))
             return FakeResponse(
                 200,
                 {
                     "success": True,
                     "message": "Activated",
+                    "active_devices": 1,
+                    "max_active_devices": 7,
+                    "license_id": 42,
+                    "license_code_suffix": "XYZ0",
                     "license_signed": signed,
                 },
             )
 
-        with patch("anduinos_license.client.install_license_privileged") as install_mock:
-            res = activate_installed_system(
-                self.valid_codes[1],
-                hardware=self.hw,
-                public_keys=self.keys,
-                opener=ok_open,
-            )
-            self.assertEqual(res.outcome, ActivationOutcome.ONLINE_ACTIVATED)
-            self.assertTrue(res.granted)
-            install_mock.assert_called_once()
-
-        # Offline on installed system is NOT granted
-        def offline(_req, _timeout):
-            raise urllib.error.URLError("offline")
-
-        res_off = activate_installed_system(
-            self.valid_codes[1],
+        res_ok = activate_saved_code_as_root(
+            etc_dir=etc_dir,
             hardware=self.hw,
             public_keys=self.keys,
-            opener=offline,
+            opener=ok_open,
         )
-        self.assertEqual(res_off.outcome, ActivationOutcome.NETWORK_ERROR)
-        self.assertFalse(res_off.granted)
+        self.assertEqual(res_ok.outcome, ActivationOutcome.ONLINE_ACTIVATED)
+        self.assertTrue(res_ok.granted)
+        self.assertEqual(captured["body"]["hostname"], "test-host")
+        self.assertFalse((etc_dir / "license-unsigned.bin").exists())
+        self.assertTrue((etc_dir / "license-signed.json").is_file())
+        status = read_system_license(
+            etc_dir,
+            require_exact_hardware=True,
+            board_model_hash=self.hw.board_model_hash,
+            hw_fingerprint_hash=self.hw.hw_fingerprint_hash,
+            public_keys=self.keys,
+        )
+        self.assertEqual(status.state, SystemLicenseState.PRO_ACTIVATED)
+        self.assertTrue(status.licensed)
+
+        # 3. Legacy activate_for_installer wrapper remains compatible
+        res_legacy = activate_for_installer(
+            self.valid_codes[1],
+            archive_dir=self.archive_dir,
+            hardware=self.hw,
+            public_keys=self.keys,
+            opener=ok_open,
+        )
+        self.assertEqual(res_legacy.outcome, ActivationOutcome.ONLINE_ACTIVATED)
 
 
 class HardwareIdentityTests(unittest.TestCase):
-    def test_fingerprint_is_stable_across_machine_id_reinstalls_and_hides_raw_serials(self):
+    def test_layer1_and_layer2_never_depend_on_machine_id_and_hide_raw_serials(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
             dmi = tmp / "dmi"
@@ -534,26 +673,22 @@ class HardwareIdentityTests(unittest.TestCase):
             (dmi / "product_uuid").write_text("12345678-aaaa-bbbb-cccc-1234567890ab\n", encoding="utf-8")
             (dmi / "board_serial").write_text("SECRET-SERIAL-999\n", encoding="utf-8")
 
-            mid1 = tmp / "machine-id-1"
-            mid1.write_text("11111111111111111111111111111111\n", encoding="utf-8")
-            mid2 = tmp / "machine-id-2"
-            mid2.write_text("22222222222222222222222222222222\n", encoding="utf-8")
-
+            l1 = collect_board_model_identity(dmi_dir=dmi, dt_dir=tmp / "dt")
             id1 = collect_hardware_identity_privileged(
-                dmi_dir=dmi, dt_dir=tmp / "dt", machine_id_path=mid1, hostname="pc-a"
+                dmi_dir=dmi, dt_dir=tmp / "dt", net_dir=tmp / "net", hostname="pc-a"
             )
             id2 = collect_hardware_identity_privileged(
-                dmi_dir=dmi, dt_dir=tmp / "dt", machine_id_path=mid2, hostname="pc-b"
+                dmi_dir=dmi, dt_dir=tmp / "dt", net_dir=tmp / "net", hostname="pc-b"
             )
 
-            self.assertEqual(id1.motherboard_model, "ASUS ROG STRIX Z790-E")
-            self.assertEqual(id1.board_model_hash, id2.board_model_hash)
+            self.assertEqual(l1.motherboard_model, "ASUS ROG STRIX Z790-E")
+            self.assertEqual(l1.board_model_hash, id1.board_model_hash)
             self.assertEqual(id1.hw_fingerprint_hash, id2.hw_fingerprint_hash)
             serialized = json.dumps(id1.to_dict())
             self.assertNotIn("SECRET-SERIAL-999", serialized)
             self.assertNotIn("12345678-aaaa", serialized)
 
-    def test_placeholder_dmi_values_are_ignored(self):
+    def test_fallback_chain_pci_nic_mac_and_ignores_virtual_and_usb_nics(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
             dmi = tmp / "dmi"
@@ -562,23 +697,49 @@ class HardwareIdentityTests(unittest.TestCase):
             (dmi / "board_name").write_text("Default string\n", encoding="utf-8")
             (dmi / "product_name").write_text("ThinkPad X1 Carbon\n", encoding="utf-8")
             (dmi / "sys_vendor").write_text("LENOVO\n", encoding="utf-8")
-            mid = tmp / "machine-id"
-            mid.write_text("abcdef0123456789abcdef0123456789\n", encoding="utf-8")
 
-            hw = collect_hardware_identity_privileged(
-                dmi_dir=dmi, dt_dir=tmp / "dt", machine_id_path=mid, hostname="x1"
+            net = tmp / "net"
+            # Onboard PCI NIC -> included
+            pci_dev = tmp / "sys" / "devices" / "pci0000:00" / "0000:00:1f.6"
+            pci_dev.mkdir(parents=True)
+            nic_pci = net / "enp0s31f6"
+            nic_pci.mkdir(parents=True)
+            (nic_pci / "device").symlink_to(pci_dev)
+            (nic_pci / "type").write_text("1\n", encoding="utf-8")
+            (nic_pci / "addr_assign_type").write_text("0\n", encoding="utf-8")
+            (nic_pci / "address").write_text("aa:bb:cc:dd:ee:ff\n", encoding="utf-8")
+
+            # USB NIC -> ignored
+            usb_dev = tmp / "sys" / "devices" / "pci0000:00" / "usb1" / "1-2"
+            usb_dev.mkdir(parents=True)
+            nic_usb = net / "enx001122334455"
+            nic_usb.mkdir(parents=True)
+            (nic_usb / "device").symlink_to(usb_dev)
+            (nic_usb / "type").write_text("1\n", encoding="utf-8")
+            (nic_usb / "addr_assign_type").write_text("0\n", encoding="utf-8")
+            (nic_usb / "address").write_text("00:11:22:33:44:55\n", encoding="utf-8")
+
+            hw1 = collect_hardware_identity_privileged(
+                dmi_dir=dmi, dt_dir=tmp / "dt", net_dir=net, hostname="x1"
             )
-            self.assertEqual(hw.motherboard_model, "LENOVO ThinkPad X1 Carbon")
-            self.assertEqual(len(hw.hw_fingerprint_hash), 64)
+            # Removing USB NIC does NOT change hw_fingerprint_hash!
+            (nic_usb / "address").write_text("66:77:88:99:aa:bb\n", encoding="utf-8")
+            hw2 = collect_hardware_identity_privileged(
+                dmi_dir=dmi, dt_dir=tmp / "dt", net_dir=net, hostname="x1"
+            )
+            self.assertEqual(hw1.motherboard_model, "LENOVO ThinkPad X1 Carbon")
+            self.assertEqual(hw1.hw_fingerprint_hash, hw2.hw_fingerprint_hash)
+            # Hash uses the PCI NIC MAC (different from pure board_model_hash fallback)
+            self.assertNotEqual(hw1.hw_fingerprint_hash, hw1.board_model_hash)
 
 
 class CliTests(unittest.TestCase):
     def test_status_and_verify_cli(self):
         with tempfile.TemporaryDirectory() as tmp_str:
             tmp = Path(tmp_str)
-            missing = tmp / "missing.json"
-            self.assertEqual(cli_main(["status", "--path", str(missing)]), 1)
-            self.assertEqual(cli_main(["verify", str(missing)]), 1)
+            missing = tmp / "missing"
+            self.assertEqual(cli_main(["status", "--path", str(missing), "--json"]), 0)
+            self.assertEqual(cli_main(["check-archive", "A1B2C-D3E4F-56789-7XYZ0", "--archive-dir", str(missing)]), 2)
 
 
 if __name__ == "__main__":

@@ -48,6 +48,7 @@ class InstallContext:
     # write-set display, logs or progress events.
     encryption_credentials: EncryptionCredentials | None = field(default=None, repr=False)
     signed_license: dict[str, str] | None = field(default=None, repr=False)
+    pro_activation_code: str | None = field(default=None, repr=False)
 
     def validate_plan(self) -> None:
         validate_plan_for_execution(self.plan, self.execution_policy)
