@@ -4,9 +4,21 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
+import sys
 import time
+
+try:
+    from anduinos_license.code import try_normalize_code
+    from anduinos_license.crypto import verify_signed_license
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.code import try_normalize_code
+    from anduinos_license.crypto import verify_signed_license
 from collections.abc import Callable
 from dataclasses import replace
 from enum import Enum
@@ -630,13 +642,27 @@ class ExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
+        pro_activation_code: str | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
         )
+        verified_license = None
+        normalized_code = None
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if pro_activation_code is not None:
+                if not self.has_pro_entitlement:
+                    raise ValueError("Pro activation code requires Pro entitlement")
+                normalized_code = try_normalize_code(pro_activation_code)
+                if normalized_code is None:
+                    raise ValueError("Invalid Pro activation code format")
+            elif signed_license is not None:
+                if not self.has_pro_entitlement:
+                    raise ValueError("Signed license requires Pro entitlement")
+                verified_license = verify_signed_license(signed_license).to_dict()
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -688,6 +714,14 @@ class ExecutorClient:
                     "passphrase": encryption_credentials.passphrase,
                     "recovery_key": encryption_credentials.recovery_key,
                 }) + "\n")
+            if normalized_code is not None:
+                process.stdin.write(
+                    json.dumps({"pro_activation_code": normalized_code}) + "\n"
+                )
+            elif verified_license is not None:
+                process.stdin.write(
+                    json.dumps({"signed_license": verified_license}) + "\n"
+                )
             process.stdin.close()
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -739,6 +773,8 @@ class DevelopmentExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
+        pro_activation_code: str | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
@@ -746,6 +782,11 @@ class DevelopmentExecutorClient:
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if pro_activation_code is not None:
+                if try_normalize_code(pro_activation_code) is None:
+                    raise ValueError("Invalid Pro activation code format")
+            elif signed_license is not None:
+                verify_signed_license(signed_license)
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()

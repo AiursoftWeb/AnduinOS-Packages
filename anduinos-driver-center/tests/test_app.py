@@ -120,11 +120,12 @@ class AppTests(unittest.TestCase):
                     with self.subTest(entitled=entitled, existing=existing, arguments=arguments):
                         page = arguments[-1].removeprefix("--page=") if arguments else "home"
                         expected = "home" if not entitled and page in {"recovery", "encryption"} else page
-                        application, command_line = Mock(has_pro_entitlement=entitled), Mock()
+                        lic_state = app.SystemLicenseState.PRO_ACTIVATED if entitled else app.SystemLicenseState.COMMUNITY
+                        application, command_line = Mock(has_pro_entitlement=entitled, license_state=lic_state), Mock()
                         command_line.get_arguments.return_value = ["driver-center", *arguments,
                                                                   *(["--bypass-payment"] if entitled else [])]
                         with patch.object(app, "DriverCenterWindow") as constructor:
-                            window = Mock(has_pro_entitlement=entitled) if existing else constructor.return_value
+                            window = Mock(has_pro_entitlement=entitled, license_state=lic_state) if existing else constructor.return_value
                             application.get_active_window.return_value = window if existing else None
                             self.assertEqual(app.DriverCenterApplication.do_command_line(application, command_line), 0)
                         if existing:
@@ -132,7 +133,8 @@ class AppTests(unittest.TestCase):
                             window._select_page.assert_called_once_with(expected)
                         else:
                             constructor.assert_called_once_with(application, initial_page=expected,
-                                                                has_pro_entitlement=entitled)
+                                                                has_pro_entitlement=entitled,
+                                                                license_state=lic_state)
                         window.present.assert_called_once()
 
     def test_main_selects_separate_community_and_bypass_sessions(self):
@@ -151,8 +153,10 @@ class AppTests(unittest.TestCase):
 
     def test_community_scan_does_not_run_paid_storage_probes(self):
         for entitled in (False, True):
-            window = Mock(has_pro_entitlement=entitled)
+            window = Mock(has_pro_entitlement=entitled, _bypass_payment=entitled,
+                          license_state=app.SystemLicenseState.PRO_ACTIVATED if entitled else app.SystemLicenseState.COMMUNITY)
             with self.subTest(entitled=entitled), \
+                 patch.object(app, "read_system_license", return_value=Mock(state=app.SystemLicenseState.COMMUNITY, licensed=False)), \
                  patch.object(app, "scan_system", return_value=()) as scan, \
                  patch.object(app, "recovery_state") as recovery, \
                  patch.object(app, "encryption_state") as encryption, \
@@ -268,6 +272,27 @@ Driver operation completed successfully.
                 "+ ubuntu-drivers install",
             )
         )
+
+
+    def test_system_license_grants_pro_entitlement_without_bypass_flag(self):
+        activated = Mock(state=app.SystemLicenseState.PRO_ACTIVATED, licensed=True)
+        with patch.object(app, "read_system_license", return_value=activated):
+            licensed = app.DriverCenterApplication(bypass_payment=False)
+        self.assertEqual(licensed.get_application_id(), app.APP_ID)
+        self.assertTrue(licensed.has_pro_entitlement)
+        self.assertEqual(licensed.license_state, app.SystemLicenseState.PRO_ACTIVATED)
+
+        community_status = Mock(state=app.SystemLicenseState.COMMUNITY, licensed=False)
+        with patch.object(app, "read_system_license", return_value=community_status):
+            community = app.DriverCenterApplication(bypass_payment=False)
+        self.assertFalse(community.has_pro_entitlement)
+        self.assertEqual(community.license_state, app.SystemLicenseState.COMMUNITY)
+
+    def test_open_about_anduinos_launches_aosver(self):
+        window = Mock()
+        with patch.object(app.Gio.Subprocess, "new") as spawn:
+            app.DriverCenterWindow._open_about_anduinos(window)
+        spawn.assert_called_once_with(["aosver"], app.Gio.SubprocessFlags.NONE)
 
 
 if __name__ == "__main__":

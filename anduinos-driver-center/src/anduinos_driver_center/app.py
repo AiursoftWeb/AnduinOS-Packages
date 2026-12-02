@@ -51,6 +51,14 @@ except ModuleNotFoundError:
 from anduinos_secureboot.model import SecureBootStatus
 from anduinos_secureboot.decision import Facts, decide
 
+try:
+    from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
+
 
 APP_ID = "com.anduinos.DriverCenter"
 PRO_URL = "https://www.anduinos.com/pro"
@@ -146,9 +154,20 @@ def _scrolled_window(**properties) -> Gtk.ScrolledWindow:
 
 class DriverCenterWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application, initial_page: str = "home",
-                 *, has_pro_entitlement: bool = False):
+                 *, has_pro_entitlement: bool = False,
+                 license_state: SystemLicenseState | None = None):
         super().__init__(application=app, title=_("AnduinOS Driver Center"))
-        self.has_pro_entitlement = has_pro_entitlement
+        if license_state is not None:
+            self.license_state = license_state
+        else:
+            self.license_state = (
+                SystemLicenseState.PRO_ACTIVATED
+                if has_pro_entitlement
+                else SystemLicenseState.COMMUNITY
+            )
+        self.has_pro_entitlement = bool(
+            has_pro_entitlement or self.license_state is SystemLicenseState.PRO_ACTIVATED
+        )
         self.set_default_size(1250, 810)
         self.set_size_request(380, 500)
         self._computer_page: ComputerPage | None = None
@@ -344,6 +363,16 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self.device_list.set_sensitive(False)
         self._rebuilding_navigation = True
         self._show_loading()
+
+        app_obj = self.get_application()
+        if app_obj is not None and not getattr(app_obj, "_bypass_payment", False):
+            refreshed = read_system_license()
+            self.license_state = refreshed.state
+            self.has_pro_entitlement = refreshed.licensed
+            if hasattr(app_obj, "license_state"):
+                app_obj.license_state = refreshed.state
+            if hasattr(app_obj, "has_pro_entitlement"):
+                app_obj.has_pro_entitlement = refreshed.licensed
 
         def worker() -> None:
             result = scan_system()
@@ -558,9 +587,15 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             if self.split.get_collapsed():
                 self.split.set_show_sidebar(False)
 
+    def _open_about_anduinos(self) -> None:
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error as error:
+            self._toast(str(error))
+
     def _select_page(self, page_name: str) -> None:
         if page_name in {"encryption", "recovery"} and not self.has_pro_entitlement:
-            Gtk.show_uri(self, PRO_URL, 0)
+            self._open_about_anduinos()
             return
         row = self.device_list.get_row_at_index(0)
         while row:
@@ -1184,12 +1219,17 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 ), -1,
             )
         else:
+            subtitle = (
+                _("Purchase AnduinOS Pro")
+                if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
+                else _("Activate AnduinOS Pro")
+            )
             for icon, title, target in (
                 ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
                 ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
             ):
                 cards.insert(self._overview_card(
-                    icon, title, "👑 " + _("Pro feature"), _("Purchase AnduinOS Pro"),
+                    icon, title, "👑 " + _("Pro feature"), subtitle,
                     "pro-pill", target,
                 ), -1)
         content.append(cards)
@@ -2741,7 +2781,14 @@ class DriverCenterApplication(Adw.Application):
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
 
-        self.has_pro_entitlement = bypass_payment
+        self._bypass_payment = bypass_payment
+        if bypass_payment:
+            self.license_state = SystemLicenseState.PRO_ACTIVATED
+            self.has_pro_entitlement = True
+        else:
+            status = read_system_license()
+            self.license_state = status.state
+            self.has_pro_entitlement = status.licensed
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
@@ -2768,7 +2815,9 @@ class DriverCenterApplication(Adw.Application):
 
     def do_activate(self) -> None:
         window = self.get_active_window() or DriverCenterWindow(
-            self, has_pro_entitlement=self.has_pro_entitlement
+            self,
+            has_pro_entitlement=self.has_pro_entitlement,
+            license_state=self.license_state,
         )
         window.present()
 
@@ -2799,8 +2848,12 @@ class DriverCenterApplication(Adw.Application):
             requested_page = "home"
         window = self.get_active_window()
         if window is None:
-            window = DriverCenterWindow(self, initial_page=requested_page,
-                                        has_pro_entitlement=self.has_pro_entitlement)
+            window = DriverCenterWindow(
+                self,
+                initial_page=requested_page,
+                has_pro_entitlement=self.has_pro_entitlement,
+                license_state=getattr(self, "license_state", None),
+            )
         else:
             window._selected_page_name = requested_page
             window._select_page(requested_page)

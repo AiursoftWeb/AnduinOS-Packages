@@ -38,6 +38,7 @@ from languages import (
     Language as LangData,
 )
 from i18n import _, N_
+from license_ui import build_activation_widget, open_pro_activation_dialog
 from keyboard_layouts import (
     keyboard_layouts,
     translate_xkb_description,
@@ -555,14 +556,34 @@ def _set_page_content(page, content, *, scroll_body=False):
     compact = Adw.Breakpoint.new(
         Adw.BreakpointCondition.parse("max-height: 620px")
     )
-    compact.add_setter(hero, "visible", False)
-    compact.add_setter(compact_title, "visible", True)
+    compact_state = {"small_screen": False, "force_compact": False}
+
+    def _apply_hero_visibility():
+        is_compact = compact_state["small_screen"] or compact_state["force_compact"]
+        hero.set_visible(not is_compact)
+        compact_title.set_visible(is_compact)
+
+    def _on_compact_apply(_bp):
+        compact_state["small_screen"] = True
+        _apply_hero_visibility()
+
+    def _on_compact_unapply(_bp):
+        compact_state["small_screen"] = False
+        _apply_hero_visibility()
+
+    def _set_force_compact(force: bool) -> None:
+        compact_state["force_compact"] = bool(force)
+        _apply_hero_visibility()
+
+    compact.connect("apply", _on_compact_apply)
+    compact.connect("unapply", _on_compact_unapply)
     child = content.get_first_child()
     while child is not None:
         if isinstance(child, Gtk.ScrolledWindow):
             compact.add_setter(child, "vscrollbar-policy", Gtk.PolicyType.ALWAYS)
         child = child.get_next_sibling()
     responsive.add_breakpoint(compact)
+    page._set_force_compact = _set_force_compact
     page.set_child(responsive)
 
 
@@ -635,6 +656,7 @@ _UNCONDITIONAL_PAGE_ROUTE = (
     "welcome",
     "keyboard",
     "software",
+    "edition",
     "disk",
     "storage-strategy",
     "user",
@@ -717,7 +739,7 @@ def _planned_page_route(shared):
     route.append("keyboard")
     if bool(shared.get("_network_page_planned")):
         route.append("network")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:5])
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:6])
     storage_strategy = shared.get("storage_strategy")
     if storage_strategy == StorageStrategy.ADVANCED.value:
         route.extend(("advanced-storage", "disk-layout"))
@@ -726,7 +748,7 @@ def _planned_page_route(shared):
         StorageStrategy.ERASE_EXT4.value,
     }:
         route.append("disk-layout")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[5:])
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[6:])
     if shared.get("lang") == "zh_CN":
         route.insert(route.index("summary"), "china-sources")
     return tuple(route)
@@ -2805,7 +2827,7 @@ def build_software_page(shared, nav_view):
 
     def on_next():
         _save()
-        nav_view.push(build_disk_page(shared, nav_view))
+        nav_view.push(build_edition_page(shared, nav_view))
 
     def on_back():
         _save()
@@ -2818,6 +2840,81 @@ def build_software_page(shared, nav_view):
         )
     )
     _set_page_content(page, content)
+    return page
+
+
+def build_edition_page(shared, nav_view):
+    lang = shared.get("lang", DEFAULT_LANGUAGE)
+    page = Adw.NavigationPage(title=_("Choose Your Edition", lang))
+    page.set_tag("edition")
+
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    hero = _page_header(
+        "Choose Your Edition",
+        "Select the edition of AnduinOS to install on this computer",
+        "edition-box",
+        lang,
+    )
+    content.append(hero)
+
+    body = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=16,
+        margin_top=12,
+        margin_bottom=16,
+    )
+
+    nav_holder = {"nav": None}
+    widget_holder = {"widget": None}
+
+    def _sync_edition_chrome():
+        nav = nav_holder["nav"]
+        if nav is not None:
+            nav.next_button.set_sensitive(can_continue())
+        widget = widget_holder["widget"]
+        if widget is not None and hasattr(page, "_set_force_compact"):
+            pro_panel_open = (
+                not bool(shared.get("has_pro_entitlement"))
+                and bool(widget.pro_radio.get_active())
+            )
+            page._set_force_compact(pro_panel_open)
+
+    activation_widget, can_continue = build_activation_widget(
+        shared,
+        lang,
+        on_state_changed=_sync_edition_chrome,
+    )
+    widget_holder["widget"] = activation_widget
+    body.append(activation_widget)
+
+    scroll = _scrolled_window(
+        vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
+    )
+    scroll.set_child(clamp_content(body, 820))
+    content.append(scroll)
+
+    def on_next():
+        if not can_continue():
+            return
+        nav_view.push(build_disk_page(shared, nav_view))
+
+    def on_back():
+        nav_view.pop()
+
+    nav = _nav_box(
+        lang,
+        on_back=on_back,
+        on_next=on_next,
+        next_sensitive=can_continue(),
+        stage=1,
+        shared=shared,
+        page_tag="edition",
+    )
+    nav_holder["nav"] = nav
+    content.append(nav)
+    _set_page_content(page, content)
+    page.activation_widget = activation_widget
+    _sync_edition_chrome()
     return page
 
 
@@ -4134,13 +4231,36 @@ def build_disk_layout_page(shared, nav_view):
         recovery_check.connect("toggled", _recovery_toggled)
         settings.append(recovery_group)
     else:
-        settings.append(Gtk.LinkButton.new_with_label(
+        pro_upsell = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
+            halign=Gtk.Align.START,
+        )
+        pro_upsell.append(Gtk.LinkButton.new_with_label(
             "https://www.anduinos.com/pro",
             _(
                 "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
                 lang,
             ),
         ))
+        activate_pro_btn = Gtk.Button(
+            label=_("Activate AnduinOS Pro", lang),
+            halign=Gtk.Align.START,
+        )
+        activate_pro_btn.add_css_class("suggested-action")
+
+        def _activate_from_layout(_button):
+            def _reopen():
+                if nav_view is not None and hasattr(nav_view, "pop") and hasattr(nav_view, "push"):
+                    nav_view.pop()
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
+
+            parent = page.get_root() if isinstance(page.get_root(), Gtk.Window) else None
+            open_pro_activation_dialog(parent, shared, lang, _reopen)
+
+        activate_pro_btn.connect("clicked", _activate_from_layout)
+        pro_upsell.append(activate_pro_btn)
+        settings.append(pro_upsell)
 
     settings.append(swap_container)
     _rebuild_swap_control()
@@ -7459,6 +7579,16 @@ def build_summary_page(shared, nav_view):
             f"<b>{_('Btrfs file compression', lang)}:</b> {escape(_(compression_title, lang))}",
         )
 
+    pro_mode = str(shared.get("pro_activation_mode") or "")
+    if pro_mode == "online":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (activated)', lang)}"
+        )
+    elif pro_mode == "offline":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (offline — activate online after installation)', lang)}"
+        )
+
     if shared.get("has_pro_entitlement") and not guided_mode:
         lines.append(
             f"<b>{_('Emergency recovery environment', lang)}:</b> "
@@ -7886,10 +8016,13 @@ def incomplete_feature_steps(outcomes):
     )
 
 
-def ordered_progress_steps(plan: InstallPlan, step_titles):
+def ordered_progress_steps(plan: InstallPlan, step_titles, *, execution_policy=None):
     """Return localized progress rows in canonical executor order."""
 
-    pipeline = describe_installation_pipeline(plan)
+    if execution_policy is not None:
+        pipeline = describe_installation_pipeline(plan, execution_policy=execution_policy)
+    else:
+        pipeline = describe_installation_pipeline(plan)
     missing_titles = tuple(
         step_id for step_id, _weight in pipeline if step_id not in step_titles
     )
@@ -7954,6 +8087,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "configure-system": _(
             "Configure account, region, timezone, and machine identity", lang
         ),
+        "activate-pro-license": _(
+            "Activate AnduinOS online", lang
+        ),
         "select-fastest-apt-mirror": _(
             "Select fastest package mirror", lang
         ),
@@ -7998,7 +8134,15 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         margin_start=12,
         margin_end=12,
     )
-    for step_id, title in ordered_progress_steps(plan, step_titles):
+    from installer_core.validation import ExecutionPolicy
+    _exec_policy = (
+        ExecutionPolicy.PRO
+        if shared.get("has_pro_entitlement")
+        else ExecutionPolicy.RELEASE
+    )
+    for step_id, title in ordered_progress_steps(
+        plan, step_titles, execution_policy=_exec_policy
+    ):
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         light = Gtk.Label(label="○", width_chars=2)
         light.add_css_class("step-light")
@@ -8458,9 +8602,14 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
             else ExecutorClient(destructive_test=bool(shared.get("_encryption_preview")),
                                 has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
         )
+        run_kwargs = {"encryption_credentials": encryption_credentials}
+        if shared.get("pro_activation_code") is not None:
+            run_kwargs["pro_activation_code"] = shared["pro_activation_code"]
+        elif shared.get("pro_signed_license") is not None:
+            run_kwargs["signed_license"] = shared["pro_signed_license"]
         success, error = client.run(
             plan, log, update_progress, update_step_status,
-            encryption_credentials=encryption_credentials,
+            **run_kwargs,
         )
         on_done(success, error)
 

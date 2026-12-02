@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AnduinOS</vendor>
+  <vendor_url>https://www.anduinos.com</vendor_url>
+  <action id="com.anduinos.license.hardware-probe">
+    <description>Read hardware identifier for AnduinOS Pro activation</description>
+    <description xml:lang="ar">قراءة معرف الأجهزة لتفعيل AnduinOS Pro</description>
+    <description xml:lang="da">Læs hardware-id til aktivering af AnduinOS Pro</description>
+    <description xml:lang="de">Hardwarekennung für die Aktivierung von AnduinOS Pro lesen</description>
+    <description xml:lang="el">Ανάγνωση αναγνωριστικού υλικού για την ενεργοποίηση του AnduinOS Pro</description>
+    <description xml:lang="en_GB">Read hardware identifier for AnduinOS Pro activation</description>
+    <description xml:lang="es">Leer el identificador de hardware para activar AnduinOS Pro</description>
+    <description xml:lang="fi">Lue laitteistotunniste AnduinOS Pro -aktivointia varten</description>
+    <description xml:lang="fr">Lire l'identifiant matériel pour l'activation d'AnduinOS Pro</description>
+    <description xml:lang="hi">AnduinOS Pro सक्रियण के लिए हार्डवेयर पहचानकर्ता पढ़ें</description>
+    <description xml:lang="hr">Pročitaj identifikator hardvera za aktivaciju sustava AnduinOS Pro</description>
+    <description xml:lang="id">Baca pengidentifikasi perangkat keras untuk aktivasi AnduinOS Pro</description>
+    <description xml:lang="it">Leggi l'identificatore hardware per l'attivazione di AnduinOS Pro</description>
+    <description xml:lang="ja">AnduinOS Pro のアクティベーション用にハードウェア識別子を読み取る</description>
+    <description xml:lang="ko">AnduinOS Pro 정품 인증을 위해 하드웨어 식별자 읽기</description>
+    <description xml:lang="nl">Hardware-identificatie lezen voor activering van AnduinOS Pro</description>
+    <description xml:lang="pl">Odczytaj identyfikator sprzętu w celu aktywacji AnduinOS Pro</description>
+    <description xml:lang="pt">Ler o identificador de hardware para ativação do AnduinOS Pro</description>
+    <description xml:lang="pt_BR">Ler identificador de hardware para ativação do AnduinOS Pro</description>
+    <description xml:lang="ro">Citește identificatorul hardware pentru activarea AnduinOS Pro</description>
+    <description xml:lang="ru">Прочитать идентификатор оборудования для активации AnduinOS Pro</description>
+    <description xml:lang="sv">Läs hårdvaruidentifierare för aktivering av AnduinOS Pro</description>
+    <description xml:lang="th">อ่านตัวระบุฮาร์ดแวร์สำหรับการเปิดใช้งาน AnduinOS Pro</description>
+    <description xml:lang="tr">AnduinOS Pro etkinleştirmesi için donanım kimliğini oku</description>
+    <description xml:lang="uk">Прочитати ідентифікатор обладнання для активації AnduinOS Pro</description>
+    <description xml:lang="vi">Đọc mã nhận dạng phần cứng để kích hoạt AnduinOS Pro</description>
+    <description xml:lang="zh_CN">读取硬件标识以激活 AnduinOS Pro</description>
+    <description xml:lang="zh_HK">讀取硬件識別碼以啟用 AnduinOS Pro</description>
+    <description xml:lang="zh_TW">讀取硬體識別碼以啟用 AnduinOS Pro</description>
+    <message>Authentication is required to read hardware information for activation</message>
+    <message xml:lang="ar">المصادقة مطلوبة لقراءة معلومات الأجهزة للتفعيل</message>
+    <message xml:lang="da">Godkendelse kræves for at læse hardwareoplysninger til aktivering</message>
+    <message xml:lang="de">Zum Lesen der Hardwareinformationen für die Aktivierung ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την ανάγνωση πληροφοριών υλικού για ενεργοποίηση</message>
+    <message xml:lang="en_GB">Authentication is required to read hardware information for activation</message>
+    <message xml:lang="es">Se requiere autenticación para leer la información de hardware para la activación</message>
+    <message xml:lang="fi">Laitteistotietojen lukeminen aktivointia varten vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour lire les informations matérielles d'activation</message>
+    <message xml:lang="hi">सक्रियण के लिए हार्डवेयर जानकारी पढ़ने हेतु प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za čitanje podataka o hardveru za aktivaciju potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk membaca informasi perangkat keras untuk aktivasi</message>
+    <message xml:lang="it">È richiesta l'autenticazione per leggere le informazioni hardware per l'attivazione</message>
+    <message xml:lang="ja">アクティベーション用のハードウェア情報を読み取るには認証が必要です</message>
+    <message xml:lang="ko">정품 인증을 위한 하드웨어 정보를 읽으려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om hardware-informatie voor activering te lezen</message>
+    <message xml:lang="pl">Odczyt informacji o sprzęcie na potrzeby aktywacji wymaga uwierzytelnienia</message>
+    <message xml:lang="pt">É necessária autenticação para ler informações de hardware para ativação</message>
+    <message xml:lang="pt_BR">É necessária autenticação para ler informações de hardware para ativação</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a citi informațiile hardware pentru activare</message>
+    <message xml:lang="ru">Для чтения сведений об оборудовании при активации требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att läsa hårdvaruinformation för aktivering</message>
+    <message xml:lang="th">ต้องยืนยันตัวตนเพื่ออ่านข้อมูลฮาร์ดแวร์สำหรับการเปิดใช้งาน</message>
+    <message xml:lang="tr">Etkinleştirme için donanım bilgilerini okumak amacıyla kimlik doğrulaması gerekiyor</message>
+    <message xml:lang="uk">Для читання відомостей про обладнання для активації потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để đọc thông tin phần cứng cho việc kích hoạt</message>
+    <message xml:lang="zh_CN">读取激活所需的硬件信息需要身份验证</message>
+    <message xml:lang="zh_HK">讀取啟用所需的硬件資訊需要驗證身分</message>
+    <message xml:lang="zh_TW">讀取啟用所需的硬體資訊需要驗證身分</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-license/hardware-probe</annotate>
+  </action>
+  <action id="com.anduinos.license.install">
+    <description>Save AnduinOS Pro activation license</description>
+    <description xml:lang="ar">حفظ ترخيص تفعيل AnduinOS Pro</description>
+    <description xml:lang="da">Gem AnduinOS Pro-aktiveringslicens</description>
+    <description xml:lang="de">AnduinOS Pro-Aktivierungslizenz speichern</description>
+    <description xml:lang="el">Αποθήκευση άδειας ενεργοποίησης του AnduinOS Pro</description>
+    <description xml:lang="en_GB">Save AnduinOS Pro activation license</description>
+    <description xml:lang="es">Guardar la licencia de activación de AnduinOS Pro</description>
+    <description xml:lang="fi">Tallenna AnduinOS Pro -aktivointilisenssi</description>
+    <description xml:lang="fr">Enregistrer la licence d'activation d'AnduinOS Pro</description>
+    <description xml:lang="hi">AnduinOS Pro सक्रियण लाइसेंस सहेजें</description>
+    <description xml:lang="hr">Spremi aktivacijsku licencu sustava AnduinOS Pro</description>
+    <description xml:lang="id">Simpan lisensi aktivasi AnduinOS Pro</description>
+    <description xml:lang="it">Salva la licenza di attivazione di AnduinOS Pro</description>
+    <description xml:lang="ja">AnduinOS Pro アクティベーションライセンスを保存</description>
+    <description xml:lang="ko">AnduinOS Pro 정품 인증 라이선스 저장</description>
+    <description xml:lang="nl">AnduinOS Pro-activeringslicentie opslaan</description>
+    <description xml:lang="pl">Zapisz licencję aktywacyjną AnduinOS Pro</description>
+    <description xml:lang="pt">Guardar licença de ativação do AnduinOS Pro</description>
+    <description xml:lang="pt_BR">Salvar licença de ativação do AnduinOS Pro</description>
+    <description xml:lang="ro">Salvează licența de activare AnduinOS Pro</description>
+    <description xml:lang="ru">Сохранить лицензию активации AnduinOS Pro</description>
+    <description xml:lang="sv">Spara aktiveringslicens för AnduinOS Pro</description>
+    <description xml:lang="th">บันทึกใบอนุญาตเปิดใช้งาน AnduinOS Pro</description>
+    <description xml:lang="tr">AnduinOS Pro etkinleştirme lisansını kaydet</description>
+    <description xml:lang="uk">Зберегти ліцензію активації AnduinOS Pro</description>
+    <description xml:lang="vi">Lưu giấy phép kích hoạt AnduinOS Pro</description>
+    <description xml:lang="zh_CN">保存 AnduinOS Pro 激活许可</description>
+    <description xml:lang="zh_HK">儲存 AnduinOS Pro 啟用授權</description>
+    <description xml:lang="zh_TW">儲存 AnduinOS Pro 啟用授權</description>
+    <message>Authentication is required to save the AnduinOS Pro activation license</message>
+    <message xml:lang="ar">المصادقة مطلوبة لحفظ ترخيص تفعيل AnduinOS Pro</message>
+    <message xml:lang="da">Godkendelse kræves for at gemme AnduinOS Pro-aktiveringslicensen</message>
+    <message xml:lang="de">Zum Speichern der AnduinOS Pro-Aktivierungslizenz ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την αποθήκευση της άδειας ενεργοποίησης του AnduinOS Pro</message>
+    <message xml:lang="en_GB">Authentication is required to save the AnduinOS Pro activation license</message>
+    <message xml:lang="es">Se requiere autenticación para guardar la licencia de activación de AnduinOS Pro</message>
+    <message xml:lang="fi">AnduinOS Pro -aktivointilisenssin tallentaminen vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour enregistrer la licence d'activation d'AnduinOS Pro</message>
+    <message xml:lang="hi">AnduinOS Pro सक्रियण लाइसेंस सहेजने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za spremanje aktivacijske licence sustava AnduinOS Pro potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk menyimpan lisensi aktivasi AnduinOS Pro</message>
+    <message xml:lang="it">È richiesta l'autenticazione per salvare la licenza di attivazione di AnduinOS Pro</message>
+    <message xml:lang="ja">AnduinOS Pro アクティベーションライセンスを保存するには認証が必要です</message>
+    <message xml:lang="ko">AnduinOS Pro 정품 인증 라이선스를 저장하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om de AnduinOS Pro-activeringslicentie op te slaan</message>
+    <message xml:lang="pl">Zapisanie licencji aktywacyjnej AnduinOS Pro wymaga uwierzytelnienia</message>
+    <message xml:lang="pt">É necessária autenticação para guardar a licença de ativação do AnduinOS Pro</message>
+    <message xml:lang="pt_BR">É necessária autenticação para salvar a licença de ativação do AnduinOS Pro</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a salva licența de activare AnduinOS Pro</message>
+    <message xml:lang="ru">Для сохранения лицензии активации AnduinOS Pro требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att spara aktiveringslicensen för AnduinOS Pro</message>
+    <message xml:lang="th">ต้องยืนยันตัวตนเพื่อบันทึกใบอนุญาตเปิดใช้งาน AnduinOS Pro</message>
+    <message xml:lang="tr">AnduinOS Pro etkinleştirme lisansını kaydetmek için kimlik doğrulaması gerekiyor</message>
+    <message xml:lang="uk">Для збереження ліцензії активації AnduinOS Pro потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để lưu giấy phép kích hoạt AnduinOS Pro</message>
+    <message xml:lang="zh_CN">保存 AnduinOS Pro 激活许可需要身份验证</message>
+    <message xml:lang="zh_HK">儲存 AnduinOS Pro 啟用授權需要驗證身分</message>
+    <message xml:lang="zh_TW">儲存 AnduinOS Pro 啟用授權需要驗證身分</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-license/license-helper</annotate>
+  </action>
+</policyconfig>

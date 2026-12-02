@@ -430,10 +430,10 @@ class WindowScanTests(unittest.TestCase):
                                               ("encryption", "Disk Encryption")):
                             card = next(card for card in cards if any(isinstance(label, Gtk.Label)
                                         and label.get_label() == title for label in descendants(card)))
-                            with patch.object(app.Gtk, "show_uri") as uri:
+                            with patch.object(window, "_open_about_anduinos") as launch_aosver:
                                 card.emit("clicked")
                             if entitled:
-                                uri.assert_not_called()
+                                launch_aosver.assert_not_called()
                                 self.assertEqual(window.stack.get_visible_child_name(), target)
                                 self.assertIsNotNone(window.stack.get_child_by_name(target))
                             else:
@@ -441,7 +441,7 @@ class WindowScanTests(unittest.TestCase):
                                           if isinstance(label, Gtk.Label)]
                                 self.assertIn("👑 Pro feature", labels)
                                 self.assertIn("Purchase AnduinOS Pro", labels)
-                                uri.assert_called_once_with(window, "https://www.anduinos.com/pro", 0)
+                                launch_aosver.assert_called_once_with()
                                 self.assertIsNone(window.stack.get_child_by_name(target))
                                 self.assertEqual(window.stack.get_visible_child_name(), "home")
                                 rows = [window.device_list.get_row_at_index(i)
@@ -628,3 +628,82 @@ class WindowScanTests(unittest.TestCase):
                 self.assertLessEqual(content_min_w, 385)
             finally:
                 window.destroy()
+
+
+    def test_pro_unactivated_states_hide_sidebar_tabs_and_launch_aosver(self):
+        from anduinos_license.state import SystemLicenseState
+
+        scan = (
+            GraphicsScan(),
+            SecureBootState(False, True, False, False, None),
+            XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False),
+            DkmsState(),
+            AudioState(
+                PackageState("firmware-sof-anduinos", True, "1"),
+                PackageState("alsa-ucm-conf-anduinos", True, "1"),
+                True, True, (), (),
+            ),
+            PrintingState(True, True, (), (), None, (), (), (), ()),
+            RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None), None, False, False),
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        for lic_state in (
+            SystemLicenseState.PRO_OFFLINE_UNSIGNED,
+            SystemLicenseState.PRO_UNACTIVATED,
+        ):
+            with (
+                self.subTest(state=lic_state),
+                patch.object(app.DriverCenterWindow, "refresh"),
+                patch.object(app.FirmwareManager, "start"),
+                patch.object(app.ComputerPage, "reload"),
+                patch.object(app, "_", side_effect=lambda s: s),
+            ):
+                window = app.DriverCenterWindow(
+                    self.application,
+                    has_pro_entitlement=False,
+                    license_state=lic_state,
+                )
+                try:
+                    window._apply_scan(*scan)
+                    # Driver Center MUST NOT expose any activation code Gtk.Entry!
+                    self.assertEqual(
+                        [w for w in descendants(window) if isinstance(w, Gtk.Entry)],
+                        [],
+                    )
+                    # Both Pro tabs MUST be hidden from the left sidebar & stack
+                    sidebar_pages = []
+                    idx = 0
+                    while (row := window.device_list.get_row_at_index(idx)) is not None:
+                        sidebar_pages.append(row.page_name)
+                        idx += 1
+                    self.assertNotIn("encryption", sidebar_pages)
+                    self.assertNotIn("recovery", sidebar_pages)
+                    self.assertIsNone(window.stack.get_child_by_name("encryption"))
+                    self.assertIsNone(window.stack.get_child_by_name("recovery"))
+
+                    # Home page still shows Pro feature cards; clicking opens aosver
+                    home = window.stack.get_child_by_name("home")
+                    for title in ("Recovery Environment", "Disk Encryption"):
+                        card = next(
+                            w for w in descendants(home)
+                            if isinstance(w, Gtk.Button)
+                            and any(
+                                isinstance(lbl, Gtk.Label) and lbl.get_label() == title
+                                for lbl in descendants(w)
+                            )
+                        )
+                        labels = [lbl.get_label() for lbl in descendants(card) if isinstance(lbl, Gtk.Label)]
+                        self.assertIn("👑 Pro feature", labels)
+                        self.assertIn("Activate AnduinOS Pro", labels)
+                        with patch.object(window, "_open_about_anduinos") as launch_aosver:
+                            card.emit("clicked")
+                            launch_aosver.assert_called_once_with()
+                finally:
+                    window.destroy()

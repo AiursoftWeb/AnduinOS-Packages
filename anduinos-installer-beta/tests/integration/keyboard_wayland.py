@@ -174,7 +174,8 @@ if __name__ == '__main__':
             environment = {
                 **os.environ,
                 'PYTHONPATH': os.pathsep.join((str(PACKAGE / 'src'),
-                                             str(PACKAGE.parent / 'anduinos-secureboot-toolkit/src'))),
+                                             str(PACKAGE.parent / 'anduinos-secureboot-toolkit/src'),
+                                             str(PACKAGE.parent / 'anduinos-about/src'))),
                 'PYTHONDONTWRITEBYTECODE': '1',
                 'PYTHONWARNINGS': 'ignore::DeprecationWarning',
                 'XDG_CONFIG_HOME': str(root / 'config'),

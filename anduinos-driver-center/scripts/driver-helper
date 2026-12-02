@@ -250,29 +250,57 @@ def resume_print_queues() -> None:
             run(["cupsenable", match.group(1)])
 
 
+
+def require_pro_license_exact() -> None:
+    """Verify the signed offline Pro license against exact hardware fingerprint."""
+    try:
+        from anduinos_license.state import read_system_license
+    except ModuleNotFoundError:
+        from pathlib import Path as _Path
+        _src = _Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+        if str(_src) not in sys.path:
+            sys.path.insert(0, str(_src))
+        from anduinos_license.state import read_system_license
+
+    status = read_system_license(require_exact_hardware=True)
+    if not status.licensed:
+        raise RuntimeError(
+            "A valid AnduinOS 2 Pro activation is required on this device. Open About AnduinOS (aosver) to activate."
+        )
+
+
 def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
         return 77
     try:
         match arguments:
-            case ["encryption-inspect"] | ["encryption-change"]:
+            case ["encryption-inspect"]:
                 from anduinos_driver_center.encryption_credentials import main as credentials
-                return credentials(arguments[0].removeprefix("encryption-"), sys.stdin)
+                return credentials("inspect", sys.stdin)
+            case ["encryption-change"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.encryption_credentials import main as credentials
+                return credentials("change", sys.stdin)
             case ["encryption-keyboard"] | ["encryption-keyboard", _]:
+                if len(arguments) == 2:
+                    require_pro_license_exact()
                 from anduinos_secureboot.grub import unlock_keyboard_settings
                 print(json.dumps(unlock_keyboard_settings(arguments[1] if len(arguments) == 2 else None)))
                 return 0
             case ["recovery-prepare"]:
+                require_pro_license_exact()
                 from anduinos_driver_center.recovery_partition import prepare
                 payload = sys.stdin.read(16385)
                 if len(payload) > 16384:
                     raise ValueError("Recovery preparation request is too large")
                 prepare(json.loads(payload))
             case ["recovery-install"]:
+                require_pro_license_exact()
                 from anduinos_driver_center.recovery import install_recovery
                 install_recovery()
             case ["recovery-boot"]:
+                require_pro_license_exact()
                 from anduinos_driver_center.recovery import repair_boot
                 repair_boot()
             case ["intel-inspect"]:

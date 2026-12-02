@@ -198,7 +198,7 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         self.assertTrue(continue_button.get_mapped())
 
         next_page = Adw.NavigationPage(title="Next page")
-        with patch("pages.build_disk_page", return_value=next_page):
+        with patch("pages.build_edition_page", return_value=next_page):
             continue_button.emit("clicked")
         _settle()
         self.assertIs(navigation.get_visible_page(), next_page)

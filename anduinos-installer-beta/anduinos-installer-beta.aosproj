@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-installer-beta</PackageName>
-    <PackageVersion>2.1.0-34+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-35+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS GTK4 native installer — ground-up rewrite replacing Ubiquity</PackageDescription>
     <Section>admin</Section>
@@ -30,6 +30,7 @@
     <!-- Package-local release gate. APKG runs this from the project directory
          and aborts the build immediately when syntax, UT, or hygiene fails. -->
     <PrebuildCommand Run="bash compile-locales.sh" />
+    <PrebuildCommand Run="bash bundle-license-archive.sh" />
     <PrebuildCommand Run="bash bundle-china-config.sh resolute-addon amd64" Condition="'$(Suite)' == 'resolute-addon' and '$(Arch)' == 'amd64'" />
     <PrebuildCommand Run="bash bundle-china-config.sh resolute-addon arm64" Condition="'$(Suite)' == 'resolute-addon' and '$(Arch)' == 'arm64'" />
     <PrebuildCommand Run="bash bundle-china-config.sh stonking-addon amd64" Condition="'$(Suite)' == 'stonking-addon' and '$(Arch)' == 'amd64'" />
@@ -83,6 +84,7 @@
     <Dependency Include="shim-signed" />
     <Dependency Include="mokutil" />
     <Dependency Include="anduinos-secureboot-toolkit (&gt;= 2.1.0-7)" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-1)" />
     <Dependency Include="openssl" />
     <Dependency Include="sbsigntool" />
     <Dependency Include="squashfs-tools" />
@@ -131,6 +133,10 @@
     <!-- Python source tree -->
     <IncludeFolder Include="src/"
                    Target="/usr/lib/anduinos-installer-beta/" />
+    <IncludeFile Include="obj/license-archive/licenses.bin"
+                 Target="/usr/share/anduinos-license/licenses.bin" Mode="644" />
+    <IncludeFile Include="obj/license-archive/licenses.bin.sig"
+                 Target="/usr/share/anduinos-license/licenses.bin.sig" Mode="644" />
     <IncludeFile Include="data/languages.json"
                  Target="/usr/share/anduinos-installer-beta/languages.json" Mode="644" />
     <IncludeFolder Include="locale/"
@@ -151,7 +157,7 @@
   <ItemGroup>
     <!-- Optional real-compositor acceptance, isolated from the user's desktop. -->
     <TestCommand Name="keyboard" Profile="wayland" Run="python3 tests/integration/keyboard_wayland.py" TimeoutSeconds="120" />
-    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests:../anduinos-secureboot-toolkit/src LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 ANDUINOS_KEYBOARD_X11_TEST=1 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
-    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests:../anduinos-secureboot-toolkit/src python3 -m unittest discover -s tests -v" TimeoutSeconds="600" />
+    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests:../anduinos-secureboot-toolkit/src:../anduinos-about/src LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 ANDUINOS_KEYBOARD_X11_TEST=1 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:tests:../anduinos-secureboot-toolkit/src:../anduinos-about/src python3 -m unittest discover -s tests -v" TimeoutSeconds="600" />
   </ItemGroup>
 </Project>

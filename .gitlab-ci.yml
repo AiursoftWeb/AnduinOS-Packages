@@ -556,8 +556,16 @@ anduinos-driver-center:
   needs:
     - test-all
     - anduinos-secureboot-toolkit
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-driver-center
+
+anduinos-about:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-about
 
 anduinos-secureboot-toolkit:
   extends: .publish
@@ -644,6 +652,7 @@ anduinos-installer-beta:
     - anduinos-multimedia-codecs
     - anduinos-swap-config
     - anduinos-secureboot-toolkit
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-installer-beta
 
@@ -774,6 +783,7 @@ anduinos-control-panel:
   extends: .publish
   needs:
     - test-all
+    - anduinos-about
     - anduinos-bash-guess-command
     - anduinos-whisper-gtk
     - anduinos-driver-center

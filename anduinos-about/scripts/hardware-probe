@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Read-only privileged hardware identity probe for AnduinOS Pro activation.
+
+Accepts no arguments and outputs only hashed hardware identifiers plus the
+motherboard model name. Raw serial numbers and UUIDs are never emitted.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+from anduinos_license.hardware import collect_hardware_identity_privileged
+
+
+def main() -> int:
+    if len(sys.argv) != 1:
+        print("hardware-probe does not accept any arguments.", file=sys.stderr)
+        return 2
+    if os.geteuid() != 0:
+        print("hardware-probe must run as root.", file=sys.stderr)
+        return 1
+    identity = collect_hardware_identity_privileged()
+    print(json.dumps(identity.to_dict(), ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

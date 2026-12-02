@@ -111,11 +111,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         header.pack_end(self.search)
 
         menu = Gio.Menu()
+        menu.append(_("About AnduinOS"), "app.about_anduinos")
         menu.append(_("About Control Panel"), "app.about")
+        self.main_menu = menu
         menu_button = Gtk.MenuButton(
             icon_name="open-menu-symbolic", tooltip_text=_("Main Menu")
         )
         menu_button.set_menu_model(menu)
+        self.menu_button = menu_button
         header.pack_end(menu_button)
 
         scroll = Gtk.ScrolledWindow(
@@ -1958,6 +1961,9 @@ class ControlPanelApplication(Adw.Application):
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
+        about_anduinos = Gio.SimpleAction.new("about_anduinos", None)
+        about_anduinos.connect("activate", self._open_about_anduinos)
+        self.add_action(about_anduinos)
         about = Gio.SimpleAction.new("about", None)
         about.connect("activate", self._show_about)
         self.add_action(about)
@@ -1987,6 +1993,16 @@ class ControlPanelApplication(Adw.Application):
                 return 2
             window._activate_topic(identifier)
         return 0
+
+    def _open_about_anduinos(self, _action: Gio.SimpleAction, _parameter) -> None:
+        window = self.get_active_window()
+        if isinstance(window, ControlPanelWindow):
+            window._launch(["aosver"])
+            return
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error:
+            pass
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
         dialog = Adw.AboutDialog()
