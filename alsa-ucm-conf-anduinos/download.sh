@@ -5,9 +5,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ── Build-time dependency guards ──
 source "$SCRIPT_DIR/../lib/build-guards.sh"
-need_cmd git
+need_cmd git python3
 
-ALSA_COMMIT="4c6515d91fa4d6afded6b6cf0ab7d60735bc62aa"   # pinned for supply-chain safety
+# Pinned to the latest upstream commit compatible with target suites' libasound2t64
+# (Resolute 1.2.15.3 / Stonking 1.2.16.1 support up to UCM2 Syntax 8; upstream 4bbf5cc
+# bumped HDA/sof-hda-dsp to Syntax 10 which requires alsa-lib 1.2.17+).
+ALSA_COMMIT="cdec3c07cc275e77bde9f6fb1cee49897faa7b03"   # pinned for supply-chain safety
+MAX_UCM_SYNTAX=8
 
 rm -rf "$SCRIPT_DIR/deploy" /tmp/alsa-ucm-conf
 mkdir -p "$SCRIPT_DIR/deploy"
@@ -15,6 +19,8 @@ git clone https://github.com/alsa-project/alsa-ucm-conf.git /tmp/alsa-ucm-conf
 git -C /tmp/alsa-ucm-conf checkout "$ALSA_COMMIT"
 
 cp -a /tmp/alsa-ucm-conf/ucm2 "$SCRIPT_DIR/deploy/ucm2"
+python3 "$SCRIPT_DIR/scripts/verify-ucm-syntax.py" "$SCRIPT_DIR/deploy/ucm2" --max-syntax "$MAX_UCM_SYNTAX"
+
 # Preserve upstream terms alongside the configuration files.
 cp /tmp/alsa-ucm-conf/LICENSE "$SCRIPT_DIR/deploy/copyright"
 cat >> "$SCRIPT_DIR/deploy/copyright" <<'EOF'

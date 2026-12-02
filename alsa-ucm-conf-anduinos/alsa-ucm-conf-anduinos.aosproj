@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>alsa-ucm-conf-anduinos</PackageName>
-    <PackageVersion>2.0.6-2+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.0.6-3+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>ALSA Use Case Manager configuration — audio routing profiles for various hardware</PackageDescription>
     <Section>admin</Section>
@@ -25,5 +25,9 @@
   <ItemGroup>
     <IncludeFolder Include="deploy/ucm2/" Target="/usr/share/alsa/ucm2" />
     <IncludeFile Include="deploy/copyright" Target="/usr/share/doc/alsa-ucm-conf-anduinos/copyright" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>
