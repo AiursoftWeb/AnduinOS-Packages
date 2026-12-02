@@ -392,13 +392,7 @@ def build_activation_widget(
             status_box.set_visible(True)
             chooser_box.set_visible(False)
             code_box.set_visible(False)
-            if mode == "bypass":
-                status_title.set_text(_("AnduinOS 2 Pro unlocked (development bypass)", lang))
-                status_detail.set_text(
-                    _("Full-disk encryption and the emergency recovery environment are available.", lang)
-                )
-                change_button.set_visible(False)
-            elif mode == "offline":
+            if mode == "offline":
                 status_title.set_text(_("AnduinOS 2 Pro verified for offline installation", lang))
                 status_detail.set_text(
                     _(

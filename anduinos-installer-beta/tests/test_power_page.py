@@ -297,5 +297,22 @@ class PowerPageRoutingTests(unittest.TestCase):
         self.assertIn("disk-layout", erase_route)
         self.assertNotIn("advanced-storage", erase_route)
 
+    def test_bypass_payment_omits_edition_page_from_route(self):
+        shared = {
+            "_page_route_initialized": True,
+            "_power_probe_result": self.safe(),
+            "_platform_probe_result": self.platform(SecureBoot.ENABLED),
+            "_network_page_planned": False,
+            "storage_strategy": "erase-btrfs",
+            "pro_bypass_payment": True,
+        }
+        route = _planned_page_route(shared)
+        self.assertNotIn("edition", route)
+        self.assertEqual(
+            route[route.index("software") : route.index("disk") + 1],
+            ("software", "disk"),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

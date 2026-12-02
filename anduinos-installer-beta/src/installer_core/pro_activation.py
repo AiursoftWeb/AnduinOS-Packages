@@ -7,6 +7,9 @@ already finalized. Never blocks installation:
 - Offline / timeout / error -> writes ``/target/etc/anduinos/pro-edition``
   (0644) and ``/target/etc/anduinos/license-unsigned.bin`` (0600 root:root) ->
   State 2 on first boot for one-click activation in ``aosver``.
+- Pro execution without an activation code (e.g. ``--bypass-payment``) ->
+  writes ``/target/etc/anduinos/pro-edition`` (0644) only -> State 3
+  (``pro_unactivated``) on first boot so ``aosver`` prompts for activation.
 """
 
 from __future__ import annotations
@@ -25,7 +28,9 @@ try:
         UNSIGNED_LICENSE_NAME,
     )
     from anduinos_license.state import (
+        SystemLicenseState,
         read_system_license,
+        write_pro_edition_marker,
         write_unsigned_license,
         write_verified_license,
     )
@@ -41,12 +46,15 @@ except ModuleNotFoundError:
         UNSIGNED_LICENSE_NAME,
     )
     from anduinos_license.state import (
+        SystemLicenseState,
         read_system_license,
+        write_pro_edition_marker,
         write_unsigned_license,
         write_verified_license,
     )
 
 from .steps import FailurePolicy, InstallContext, StepSkipped, StepWarning
+from .validation import ExecutionPolicy
 
 
 @dataclass
@@ -81,6 +89,17 @@ class ActivateProLicenseStep:
 
         code = context.pro_activation_code
         if not code:
+            if context.execution_policy in (
+                ExecutionPolicy.PRO,
+                ExecutionPolicy.GUIDED_DESTRUCTIVE_TEST_PRO,
+            ):
+                write_pro_edition_marker(etc_dir=etc_dir)
+                context.values["pro_license_written"] = "unactivated"
+                context.log(
+                    "Installed AnduinOS 2 Pro without an activation code; "
+                    "target will boot in unactivated Pro state until activated in About AnduinOS"
+                )
+                return
             raise StepSkipped("No Pro activation code provided for this installation")
 
         network_online = context.values.get("network_online", True)
@@ -166,6 +185,14 @@ class ActivateProLicenseStep:
                 or (unsigned_file.stat().st_mode & 0o777) != 0o600
             ):
                 raise RuntimeError("AnduinOS 2 Pro saved activation code verification failed")
+        elif mode == "unactivated":
+            status = read_system_license(etc_dir, verify_board_model=False)
+            if (
+                (etc_dir / SIGNED_LICENSE_NAME).exists()
+                or (etc_dir / UNSIGNED_LICENSE_NAME).exists()
+                or status.state is not SystemLicenseState.PRO_UNACTIVATED
+            ):
+                raise RuntimeError("AnduinOS 2 Pro unactivated edition verification failed")
 
     def cleanup(self, context: InstallContext) -> None:
         return None

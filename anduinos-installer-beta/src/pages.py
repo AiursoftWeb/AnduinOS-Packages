@@ -656,7 +656,6 @@ _UNCONDITIONAL_PAGE_ROUTE = (
     "welcome",
     "keyboard",
     "software",
-    "edition",
     "disk",
     "storage-strategy",
     "user",
@@ -739,7 +738,10 @@ def _planned_page_route(shared):
     route.append("keyboard")
     if bool(shared.get("_network_page_planned")):
         route.append("network")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:6])
+    route.append("software")
+    if not bool(shared.get("pro_bypass_payment")):
+        route.append("edition")
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[3:5])
     storage_strategy = shared.get("storage_strategy")
     if storage_strategy == StorageStrategy.ADVANCED.value:
         route.extend(("advanced-storage", "disk-layout"))
@@ -748,7 +750,7 @@ def _planned_page_route(shared):
         StorageStrategy.ERASE_EXT4.value,
     }:
         route.append("disk-layout")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[6:])
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[5:])
     if shared.get("lang") == "zh_CN":
         route.insert(route.index("summary"), "china-sources")
     return tuple(route)
@@ -2827,7 +2829,10 @@ def build_software_page(shared, nav_view):
 
     def on_next():
         _save()
-        nav_view.push(build_edition_page(shared, nav_view))
+        if shared.get("pro_bypass_payment"):
+            nav_view.push(build_disk_page(shared, nav_view))
+        else:
+            nav_view.push(build_edition_page(shared, nav_view))
 
     def on_back():
         _save()

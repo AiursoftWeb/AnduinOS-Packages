@@ -305,5 +305,34 @@ class InstallerLicenseHandoffTests(unittest.TestCase):
         self.assertIsNone(shared["pro_signed_license"])
 
 
+    def test_step_b_pro_without_code_writes_only_pro_edition_marker_for_state_3(self):
+        from anduinos_license.state import SystemLicenseState, read_system_license
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            plan = valid_plan(include_recovery=True)
+            ctx = InstallContext(
+                plan=plan,
+                log=lambda _m: None,
+                execution_policy=ExecutionPolicy.PRO,
+                pro_activation_code=None,
+            )
+            ctx.values["target"] = target
+            step = ActivateProLicenseStep()
+            step.execute(ctx)
+            step.verify(ctx)
+
+            etc_dir = target / "etc/anduinos"
+            marker = etc_dir / "pro-edition"
+            self.assertTrue(marker.is_file())
+            self.assertEqual(marker.stat().st_mode & 0o777, 0o644)
+            self.assertFalse((etc_dir / "license-signed.json").exists())
+            self.assertFalse((etc_dir / "license-unsigned.bin").exists())
+            status = read_system_license(etc_dir, verify_board_model=False)
+            self.assertEqual(status.state, SystemLicenseState.PRO_UNACTIVATED)
+            self.assertTrue(status.is_pro_edition)
+            self.assertFalse(status.licensed)
+            self.assertFalse(status.has_saved_code)
+
+
 if __name__ == "__main__":
     unittest.main()
