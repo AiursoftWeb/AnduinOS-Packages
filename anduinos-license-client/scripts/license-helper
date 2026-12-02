@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Privileged helper to verify and install /etc/anduinos/license.json.
+
+Only accepts ``install`` and reads a bounded JSON license envelope on stdin.
+Refuses to write any envelope whose Ed25519 signature fails verification against
+the pinned AnduinOS Pro verifying key.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+from anduinos_license.crypto import LicenseVerificationError
+from anduinos_license.state import LicenseInstallError, write_verified_license
+
+_MAX_INPUT_BYTES = 16384
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or sys.argv[1] != "install":
+        print("Usage: license-helper install", file=sys.stderr)
+        return 2
+    if os.geteuid() != 0:
+        print("license-helper must run as root.", file=sys.stderr)
+        return 1
+
+    raw = sys.stdin.read(_MAX_INPUT_BYTES + 1)
+    if not raw or len(raw) > _MAX_INPUT_BYTES:
+        print("Invalid license payload size.", file=sys.stderr)
+        return 1
+    try:
+        envelope = json.loads(raw)
+        verified = write_verified_license(envelope)
+    except (ValueError, LicenseVerificationError, LicenseInstallError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+
+    print(json.dumps({
+        "installed": True,
+        "license_id": verified.license_id,
+        "license_code_suffix": verified.license_code_suffix,
+    }))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

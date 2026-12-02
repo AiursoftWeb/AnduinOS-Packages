@@ -7,18 +7,24 @@ authentication, and release-upgrade user interfaces.
 
 The responsive home page summarizes automatic driver recommendations and the
 health of graphics, audio, printing, Xbox controller, Secure Boot, device firmware,
-Recovery Environment, and disk encryption. By default, the last two cards show
-**Pro feature** and **Purchase AnduinOS Pro** and open
-<https://www.anduinos.com/pro>; their management pages are hidden.
+Recovery Environment, and disk encryption. When AnduinOS Pro is activated on the system (`/etc/anduinos/license.json`
+verified locally by `anduinos-license-client`), the Recovery Environment and
+Disk Encryption pages are enabled automatically with no network calls required.
+When unactivated, the last two cards show **Pro feature** and **Purchase AnduinOS Pro**
+and open the in-app **Activate AnduinOS Pro** dialog where a user can enter a
+20-character Pro activation code (activating online via `licenses.anduinos.com`
+and saving `/etc/anduinos/license.json` through the restricted `anduinos-license`
+polkit helper) or open <https://www.anduinos.com/pro>; their management pages
+remain hidden until activated.
 
 For internal qualification, launch `anduinos-driver-center --bypass-payment`.
 This enables the existing recovery and encryption pages for that application
 session. It uses a separate application instance from the community mode and
 does not save an activation or change the default launcher. Recovery retains
 its swap-shrinking preparation workflow, while unencrypted systems are directed
-to reinstall for encryption. Community mode does not run the recovery or
+to reinstall for encryption. Unactivated mode does not run the recovery or
 encryption storage probes. `--page recovery` and `--page encryption` require
-the bypass flag; otherwise they open Home.
+either an active Pro license or `--bypass-payment`; otherwise they open Home.
 It compares installed and candidate versions of the recommended graphics
 driver, can refresh package information, and exposes the equivalent of
 `ubuntu-drivers install` through the same restricted privileged helper used by

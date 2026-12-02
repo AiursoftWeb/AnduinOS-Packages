@@ -236,6 +236,7 @@ class PowerPageRoutingTests(unittest.TestCase):
                 "welcome",
                 "keyboard",
                 "software",
+                "edition",
                 "disk",
                 "storage-strategy",
                 "disk-layout",
@@ -257,7 +258,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "storage_strategy": "advanced-manual",
         }
         route = _planned_page_route(shared)
-        self.assertEqual(len(route), 15)
+        self.assertEqual(len(route), 16)
         self.assertEqual(route[:5], (
             "welcome",
             "low-battery",
@@ -265,7 +266,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "keyboard",
             "network",
         ))
-        self.assertEqual(route[8:10], ("advanced-storage", "disk-layout"))
+        self.assertEqual(route[9:11], ("advanced-storage", "disk-layout"))
 
     def test_every_registered_footer_has_a_progress_route_entry(self):
         shared = {

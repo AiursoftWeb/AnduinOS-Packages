@@ -430,10 +430,10 @@ class WindowScanTests(unittest.TestCase):
                                               ("encryption", "Disk Encryption")):
                             card = next(card for card in cards if any(isinstance(label, Gtk.Label)
                                         and label.get_label() == title for label in descendants(card)))
-                            with patch.object(app.Gtk, "show_uri") as uri:
+                            with patch.object(window, "_open_pro_activation_dialog") as open_dialog:
                                 card.emit("clicked")
                             if entitled:
-                                uri.assert_not_called()
+                                open_dialog.assert_not_called()
                                 self.assertEqual(window.stack.get_visible_child_name(), target)
                                 self.assertIsNotNone(window.stack.get_child_by_name(target))
                             else:
@@ -441,7 +441,7 @@ class WindowScanTests(unittest.TestCase):
                                           if isinstance(label, Gtk.Label)]
                                 self.assertIn("👑 Pro feature", labels)
                                 self.assertIn("Purchase AnduinOS Pro", labels)
-                                uri.assert_called_once_with(window, "https://www.anduinos.com/pro", 0)
+                                open_dialog.assert_called_once_with(target)
                                 self.assertIsNone(window.stack.get_child_by_name(target))
                                 self.assertEqual(window.stack.get_visible_child_name(), "home")
                                 rows = [window.device_list.get_row_at_index(i)
@@ -626,5 +626,83 @@ class WindowScanTests(unittest.TestCase):
                 window.split.set_show_sidebar(False)
                 content_min_w = window.split.get_content().get_preferred_size()[0].width
                 self.assertLessEqual(content_min_w, 385)
+            finally:
+                window.destroy()
+
+
+    def test_activation_dialog_handles_errors_and_unlocks_pro_in_place(self):
+        from anduinos_driver_center.activation_ui import ActivationDialog
+        from anduinos_license.client import ActivationOutcome, ActivationResult
+        from anduinos_license.state import LicenseInstallError
+
+        with patch.object(app.DriverCenterWindow, "refresh") as refresh, \
+             patch.object(app.FirmwareManager, "start"):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
+            refresh.reset_mock()
+            try:
+                # 1. Server rejection & network error stay locked
+                for outcome, err_code, expected_text in (
+                    (ActivationOutcome.SERVER_REJECTED, "REVOKED", "revoked"),
+                    (ActivationOutcome.SERVER_REJECTED, "ACTIVE_LIMIT_REACHED", "7-device limit"),
+                    (ActivationOutcome.NETWORK_ERROR, "NETWORK_UNREACHABLE", "Internet connection"),
+                ):
+                    with self.subTest(err_code=err_code):
+                        res = ActivationResult(outcome=outcome, granted=False, error_code=err_code)
+                        with patch("anduinos_driver_center.activation_ui.threading.Thread",
+                                   side_effect=lambda *, target, **kw: Mock(start=target)), \
+                             patch("anduinos_driver_center.activation_ui.GLib.idle_add",
+                                   side_effect=lambda fn, *a: fn(*a)):
+                            dialog = ActivationDialog(window, "encryption", activator=lambda *_a, **_kw: res)
+                            try:
+                                self.assertFalse(dialog.activate_button.get_sensitive())
+                                dialog.code_entry.set_text("a1b2cd3e4f567897xyz0")
+                                self.assertEqual(dialog.code_entry.get_text(), "A1B2C-D3E4F-56789-7XYZ0")
+                                self.assertTrue(dialog.activate_button.get_sensitive())
+                                dialog.activate_button.emit("clicked")
+                                self.assertFalse(window.has_pro_entitlement)
+                                self.assertTrue(dialog.message.get_visible())
+                                self.assertIn(expected_text, dialog.message.get_label())
+                            finally:
+                                dialog.destroy()
+
+                # 2. Cancelled Polkit auth keeps dialog open with clear message
+                def cancel_install(*_a, **_kw):
+                    raise LicenseInstallError("Cancelled", cancelled=True)
+
+                with patch("anduinos_driver_center.activation_ui.threading.Thread",
+                           side_effect=lambda *, target, **kw: Mock(start=target)), \
+                     patch("anduinos_driver_center.activation_ui.GLib.idle_add",
+                           side_effect=lambda fn, *a: fn(*a)):
+                    dialog = ActivationDialog(window, "encryption", activator=cancel_install)
+                    try:
+                        dialog.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                        dialog.activate_button.emit("clicked")
+                        self.assertFalse(window.has_pro_entitlement)
+                        self.assertIn("cancelled", dialog.message.get_label())
+                    finally:
+                        dialog.destroy()
+
+                # 3. Successful online activation unlocks Pro and navigates to target page
+                ok_res = ActivationResult(
+                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                    granted=True,
+                    signed_license={"payload": "p", "signature": "s"},
+                    license_code_suffix="XYZ0",
+                )
+                with patch("anduinos_driver_center.activation_ui.threading.Thread",
+                           side_effect=lambda *, target, **kw: Mock(start=target)), \
+                     patch("anduinos_driver_center.activation_ui.GLib.idle_add",
+                           side_effect=lambda fn, *a: fn(*a)), \
+                     patch.object(window, "_toast") as toast:
+                    dialog = ActivationDialog(window, "encryption", activator=lambda *_a, **_kw: ok_res)
+                    try:
+                        dialog.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                        dialog.activate_button.emit("clicked")
+                        self.assertTrue(window.has_pro_entitlement)
+                        self.assertEqual(window._selected_page_name, "encryption")
+                        refresh.assert_called_once()
+                        toast.assert_called_once()
+                    finally:
+                        dialog.destroy()
             finally:
                 window.destroy()

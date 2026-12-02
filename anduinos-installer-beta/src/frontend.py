@@ -4,9 +4,19 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
+import sys
 import time
+
+try:
+    from anduinos_license.crypto import verify_signed_license
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[2] / "anduinos-license-client" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.crypto import verify_signed_license
 from collections.abc import Callable
 from dataclasses import replace
 from enum import Enum
@@ -630,13 +640,19 @@ class ExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
         )
+        verified_license = None
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if signed_license is not None:
+                if not self.has_pro_entitlement:
+                    raise ValueError("Signed license requires Pro entitlement")
+                verified_license = verify_signed_license(signed_license).to_dict()
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -688,6 +704,10 @@ class ExecutorClient:
                     "passphrase": encryption_credentials.passphrase,
                     "recovery_key": encryption_credentials.recovery_key,
                 }) + "\n")
+            if verified_license is not None:
+                process.stdin.write(
+                    json.dumps({"signed_license": verified_license}) + "\n"
+                )
             process.stdin.close()
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -739,6 +759,7 @@ class DevelopmentExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
@@ -746,6 +767,8 @@ class DevelopmentExecutorClient:
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if signed_license is not None:
+                verify_signed_license(signed_license)
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()

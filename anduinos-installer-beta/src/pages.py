@@ -38,6 +38,7 @@ from languages import (
     Language as LangData,
 )
 from i18n import _, N_
+from license_ui import build_activation_widget, open_pro_activation_dialog
 from keyboard_layouts import (
     keyboard_layouts,
     translate_xkb_description,
@@ -635,6 +636,7 @@ _UNCONDITIONAL_PAGE_ROUTE = (
     "welcome",
     "keyboard",
     "software",
+    "edition",
     "disk",
     "storage-strategy",
     "user",
@@ -717,7 +719,7 @@ def _planned_page_route(shared):
     route.append("keyboard")
     if bool(shared.get("_network_page_planned")):
         route.append("network")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:5])
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:6])
     storage_strategy = shared.get("storage_strategy")
     if storage_strategy == StorageStrategy.ADVANCED.value:
         route.extend(("advanced-storage", "disk-layout"))
@@ -726,7 +728,7 @@ def _planned_page_route(shared):
         StorageStrategy.ERASE_EXT4.value,
     }:
         route.append("disk-layout")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[5:])
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[6:])
     if shared.get("lang") == "zh_CN":
         route.insert(route.index("summary"), "china-sources")
     return tuple(route)
@@ -2805,7 +2807,7 @@ def build_software_page(shared, nav_view):
 
     def on_next():
         _save()
-        nav_view.push(build_disk_page(shared, nav_view))
+        nav_view.push(build_edition_page(shared, nav_view))
 
     def on_back():
         _save()
@@ -2818,6 +2820,73 @@ def build_software_page(shared, nav_view):
         )
     )
     _set_page_content(page, content)
+    return page
+
+
+def build_edition_page(shared, nav_view):
+    lang = shared.get("lang", DEFAULT_LANGUAGE)
+    page = Adw.NavigationPage(title=_("AnduinOS Pro", lang))
+    page.set_tag("edition")
+
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    hero = _page_header(
+        "AnduinOS Pro",
+        "Activate Pro features or continue with the free Community Edition",
+        "secure-boot",
+        lang,
+    )
+    content.append(hero)
+
+    card_box = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=16,
+        margin_start=48,
+        margin_end=48,
+        margin_top=28,
+    )
+    card_box.add_css_class("installer-card")
+
+    nav_holder = {"nav": None}
+
+    def _on_state_changed():
+        nav = nav_holder["nav"]
+        if nav is not None:
+            nav.next_button.set_sensitive(can_continue())
+
+    activation_widget, can_continue = build_activation_widget(
+        shared,
+        lang,
+        on_state_changed=_on_state_changed,
+    )
+    card_box.append(activation_widget)
+
+    scroll = _scrolled_window(
+        vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
+    )
+    scroll.set_child(card_box)
+    content.append(scroll)
+
+    def on_next():
+        if not can_continue():
+            return
+        nav_view.push(build_disk_page(shared, nav_view))
+
+    def on_back():
+        nav_view.pop()
+
+    nav = _nav_box(
+        lang,
+        on_back=on_back,
+        on_next=on_next,
+        next_sensitive=can_continue(),
+        stage=1,
+        shared=shared,
+        page_tag="edition",
+    )
+    nav_holder["nav"] = nav
+    content.append(nav)
+    _set_page_content(page, content)
+    page.activation_widget = activation_widget
     return page
 
 
@@ -4134,13 +4203,36 @@ def build_disk_layout_page(shared, nav_view):
         recovery_check.connect("toggled", _recovery_toggled)
         settings.append(recovery_group)
     else:
-        settings.append(Gtk.LinkButton.new_with_label(
+        pro_upsell = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
+            halign=Gtk.Align.START,
+        )
+        pro_upsell.append(Gtk.LinkButton.new_with_label(
             "https://www.anduinos.com/pro",
             _(
                 "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
                 lang,
             ),
         ))
+        activate_pro_btn = Gtk.Button(
+            label=_("Activate AnduinOS Pro", lang),
+            halign=Gtk.Align.START,
+        )
+        activate_pro_btn.add_css_class("suggested-action")
+
+        def _activate_from_layout(_button):
+            def _reopen():
+                if nav_view is not None and hasattr(nav_view, "pop") and hasattr(nav_view, "push"):
+                    nav_view.pop()
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
+
+            parent = page.get_root() if isinstance(page.get_root(), Gtk.Window) else None
+            open_pro_activation_dialog(parent, shared, lang, _reopen)
+
+        activate_pro_btn.connect("clicked", _activate_from_layout)
+        pro_upsell.append(activate_pro_btn)
+        settings.append(pro_upsell)
 
     settings.append(swap_container)
     _rebuild_swap_control()
@@ -7459,6 +7551,16 @@ def build_summary_page(shared, nav_view):
             f"<b>{_('Btrfs file compression', lang)}:</b> {escape(_(compression_title, lang))}",
         )
 
+    pro_mode = str(shared.get("pro_activation_mode") or "")
+    if pro_mode == "online":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (activated)', lang)}"
+        )
+    elif pro_mode == "offline":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (offline — activate online after installation)', lang)}"
+        )
+
     if shared.get("has_pro_entitlement") and not guided_mode:
         lines.append(
             f"<b>{_('Emergency recovery environment', lang)}:</b> "
@@ -8458,9 +8560,12 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
             else ExecutorClient(destructive_test=bool(shared.get("_encryption_preview")),
                                 has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
         )
+        run_kwargs = {"encryption_credentials": encryption_credentials}
+        if shared.get("pro_signed_license") is not None:
+            run_kwargs["signed_license"] = shared["pro_signed_license"]
         success, error = client.run(
             plan, log, update_progress, update_step_status,
-            encryption_credentials=encryption_credentials,
+            **run_kwargs,
         )
         on_done(success, error)
 

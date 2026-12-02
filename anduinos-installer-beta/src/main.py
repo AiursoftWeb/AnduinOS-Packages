@@ -99,9 +99,13 @@ class InstallerApplication(Adw.Application):
             "locale": detected_language.locale,
             "installation_running": False,
             "development_mode": development_mode,
-            # Session capability: a future activation page can grant the same
-            # entitlement without changing storage-page consumers.
+            # Session capability: granted either by --bypass-payment or by the
+            # Pro activation page (online or offline).
             "has_pro_entitlement": bypass_payment,
+            "pro_bypass_payment": bypass_payment,
+            "pro_activation_mode": "bypass" if bypass_payment else "community",
+            "pro_signed_license": None,
+            "pro_license_suffix": "",
             "_encryption_preview": disposable_encryption_preview(),
             "install_updates": True,
             "install_third_party_drivers": False,

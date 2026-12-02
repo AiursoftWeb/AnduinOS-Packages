@@ -21,6 +21,7 @@ from .computer_ui import ComputerPage
 from .intel_graphics_ui import IntelGraphicsPage
 from .recovery import RecoveryState, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
+from .activation_ui import ActivationDialog
 from .encryption_ui import create_encryption_page, encryption_summary
 
 from .core import (
@@ -50,6 +51,14 @@ except ModuleNotFoundError:
 
 from anduinos_secureboot.model import SecureBootStatus
 from anduinos_secureboot.decision import Facts, decide
+
+try:
+    from anduinos_license.state import is_system_licensed
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-license-client" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import is_system_licensed
 
 
 APP_ID = "com.anduinos.DriverCenter"
@@ -558,9 +567,14 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             if self.split.get_collapsed():
                 self.split.set_show_sidebar(False)
 
+    def _open_pro_activation_dialog(self, target_page: str) -> ActivationDialog:
+        dialog = ActivationDialog(self, target_page)
+        dialog.present()
+        return dialog
+
     def _select_page(self, page_name: str) -> None:
         if page_name in {"encryption", "recovery"} and not self.has_pro_entitlement:
-            Gtk.show_uri(self, PRO_URL, 0)
+            self._open_pro_activation_dialog(page_name)
             return
         row = self.device_list.get_row_at_index(0)
         while row:
@@ -2741,7 +2755,7 @@ class DriverCenterApplication(Adw.Application):
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
 
-        self.has_pro_entitlement = bypass_payment
+        self.has_pro_entitlement = bypass_payment or is_system_licensed()
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)

@@ -84,6 +84,7 @@ class InstallerExecutor:
     def run(
         self, plan: InstallPlan, *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
     ) -> InstallResult:
         context = None
         try:
@@ -93,6 +94,7 @@ class InstallerExecutor:
                 self.log,
                 execution_policy=self.execution_policy,
                 encryption_credentials=encryption_credentials,
+                signed_license=signed_license,
             )
             steps = self.build_steps(plan)
             return StepRunner(steps, self.progress, self.status).run(context)
@@ -101,6 +103,7 @@ class InstallerExecutor:
                 encryption_credentials.clear()
             if context is not None:
                 context.encryption_credentials = None
+                context.signed_license = None
 
     def build_steps(self, plan: InstallPlan) -> list[InstallStep]:
         """Build the canonical ordered pipeline without executing it."""

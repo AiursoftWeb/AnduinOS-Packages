@@ -272,3 +272,14 @@ Driver operation completed successfully.
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_system_license_grants_pro_entitlement_without_bypass_flag(self):
+        with patch.object(app, "is_system_licensed", return_value=True):
+            licensed = app.DriverCenterApplication(bypass_payment=False)
+        self.assertEqual(licensed.get_application_id(), app.APP_ID)
+        self.assertTrue(licensed.has_pro_entitlement)
+
+        with patch.object(app, "is_system_licensed", return_value=False):
+            community = app.DriverCenterApplication(bypass_payment=False)
+        self.assertFalse(community.has_pro_entitlement)

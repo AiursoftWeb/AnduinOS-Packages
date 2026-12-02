@@ -556,8 +556,16 @@ anduinos-driver-center:
   needs:
     - test-all
     - anduinos-secureboot-toolkit
+    - anduinos-license-client
   variables:
     PACKAGE_DIR: anduinos-driver-center
+
+anduinos-license-client:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-license-client
 
 anduinos-secureboot-toolkit:
   extends: .publish
@@ -644,6 +652,7 @@ anduinos-installer-beta:
     - anduinos-multimedia-codecs
     - anduinos-swap-config
     - anduinos-secureboot-toolkit
+    - anduinos-license-client
   variables:
     PACKAGE_DIR: anduinos-installer-beta
 
