@@ -878,10 +878,10 @@ fn run_scrub_task(
             }
         }
         TaskPhase::Cancelled if user_cancelled => {
-            let started_at = final_details
+            let started_at = query_native_scrub(&env.mount_point)
+                .1
                 .started_at
-                .clone()
-                .or_else(|| query_native_scrub(&env.mount_point).1.started_at);
+                .or_else(|| final_details.started_at.clone());
             if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_user_cancel(finished_at, started_at);
             }) {
@@ -1803,7 +1803,7 @@ fn parse_scrub_details(summary: &str, raw: &str) -> ScrubDetails {
         (data, tree) => data.unwrap_or(0).checked_add(tree.unwrap_or(0)),
     };
     ScrubDetails {
-        started_at: text_metric(summary, "Scrub started:"),
+        started_at: scrub_timestamp(summary).or_else(|| scrub_timestamp(raw)),
         duration: text_metric(summary, "Duration:"),
         time_left: text_metric(summary, "Time left:"),
         total_bytes: metric(summary, "Total to scrub:").or(raw_bytes_scrubbed),
@@ -1818,6 +1818,10 @@ fn parse_scrub_details(summary: &str, raw: &str) -> ScrubDetails {
         corrected_errors: metric(raw, "corrected_errors:").unwrap_or(0),
         ..ScrubDetails::default()
     }
+}
+
+fn scrub_timestamp(output: &str) -> Option<String> {
+    text_metric(output, "Scrub started:").or_else(|| text_metric(output, "Scrub resumed:"))
 }
 
 fn text_metric(output: &str, label: &str) -> Option<String> {
@@ -3157,5 +3161,78 @@ mod tests {
             &newer_state,
             &stale_details,
         ));
+    }
+
+    #[test]
+    fn parse_scrub_details_recognizes_resumed_timestamp_and_suppresses_cancelled_resume() {
+        let summary = concat!(
+            "UUID:             fb243e52-7c79-4261-a9e6-657b745d10c6\n",
+            "Scrub resumed:    Wed Dec  2 12:52:16 2026\n",
+            "Status:           aborted\n",
+            "Duration:         0:00:24\n",
+            "Total to scrub:   2737773223936\n",
+            "Rate:             124486942/s\n",
+            "Error summary:    no errors found\n",
+        );
+        let raw = concat!(
+            "UUID:             fb243e52-7c79-4261-a9e6-657b745d10c6\n",
+            "Scrub resumed:    Wed Dec  2 12:52:16 2026\n",
+            "Status:           aborted\n",
+            "Duration:         0:00:24\n",
+            "\tdata_extents_scrubbed: 2058\n",
+            "\ttree_extents_scrubbed: 175438\n",
+            "\tdata_bytes_scrubbed: 113225728\n",
+            "\ttree_bytes_scrubbed: 2874376192\n",
+            "\tread_errors: 0\n",
+            "\tcsum_errors: 0\n",
+            "\tverify_errors: 0\n",
+            "\tno_csum: 0\n",
+            "\tcsum_discards: 0\n",
+            "\tsuper_errors: 0\n",
+            "\tmalloc_errors: 0\n",
+            "\tuncorrectable_errors: 0\n",
+            "\tunverified_errors: 0\n",
+            "\tcorrected_errors: 0\n",
+            "\tlast_physical: 2293432320\n",
+        );
+
+        let details = parse_scrub_details(summary, raw);
+        assert_eq!(
+            details.started_at.as_deref(),
+            Some("Wed Dec  2 12:52:16 2026")
+        );
+        let status = scrub_status(summary, "", true, scrub_counters_complete(raw), &details);
+        assert_eq!(status, "cancelled");
+        let native = native_scrub_state(&status, &details);
+        assert_eq!(
+            native,
+            NativeScrubState::Interrupted {
+                started_at: Some("Wed Dec  2 12:52:16 2026".into()),
+            }
+        );
+
+        let now = Utc::now();
+        let mut entry = integrity::FilesystemIntegrityState::default();
+        entry.record_user_cancel(now, details.started_at.clone());
+        let policy = IntegrityPolicy::default();
+
+        assert_eq!(
+            integrity::decide_automatic_action(now, &policy, &entry, &native, true, false),
+            integrity::AutoScrubDecision::SkipNotDue
+        );
+        let summary_view = integrity::build_status_summary(
+            Some("fb243e52-7c79-4261-a9e6-657b745d10c6"),
+            &policy,
+            Some(&entry),
+            &native,
+        );
+        assert!(!summary_view.resume_pending);
+
+        // Fallback to raw when summary lacks the timestamp line.
+        let raw_only_details = parse_scrub_details("Status: aborted\n", raw);
+        assert_eq!(
+            raw_only_details.started_at.as_deref(),
+            Some("Wed Dec  2 12:52:16 2026")
+        );
     }
 }
