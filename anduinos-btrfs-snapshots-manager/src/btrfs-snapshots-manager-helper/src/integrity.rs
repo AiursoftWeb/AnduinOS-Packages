@@ -459,7 +459,10 @@ impl IntegrityStateStore {
         if !metadata.file_type().is_file() || metadata.len() > MAX_STATE_BYTES {
             bail!("Integrity state file is not a bounded regular file");
         }
-        let store: Self = serde_json::from_slice(&fs::read(path)?)?;
+        let bytes = fs::read(path)
+            .with_context(|| format!("Could not read integrity state {}", path.display()))?;
+        let store: Self = serde_json::from_slice(&bytes)
+            .with_context(|| format!("Could not parse integrity state {}", path.display()))?;
         if store.schema_version != INTEGRITY_STATE_SCHEMA_VERSION {
             bail!(
                 "Unsupported integrity state schema version {}",
@@ -573,6 +576,8 @@ pub struct IntegrityStatusSummary {
     pub pending_alerts: Vec<IntegrityAlertSummary>,
     pub active_run_origin: Option<String>,
     pub resume_pending: bool,
+    #[serde(default)]
+    pub state_error: Option<String>,
 }
 
 pub fn build_status_summary(
@@ -638,6 +643,7 @@ pub fn build_status_summary(
             .and_then(|s| s.active_run_origin)
             .map(|o| o.as_str().to_string()),
         resume_pending,
+        state_error: None,
     }
 }
 
@@ -776,17 +782,21 @@ impl SpeedLimitGuard {
 impl Drop for SpeedLimitGuard {
     fn drop(&mut self) {
         if let Some(lease) = self.lease.take() {
-            if let Err(error) = restore_lease_values(&self.sysfs_btrfs_root, &lease) {
-                log::warn!(
-                    "Could not restore scrub_speed_max for {}: {error:#}",
-                    lease.fsid
-                );
-            }
-            if let Err(error) = clear_persisted_lease(&self.state_path, &lease.fsid) {
-                log::warn!(
-                    "Could not clear scrub speed-limit lease for {}: {error:#}",
-                    lease.fsid
-                );
+            match restore_lease_values(&self.sysfs_btrfs_root, &lease) {
+                Ok(()) => {
+                    if let Err(error) = clear_persisted_lease(&self.state_path, &lease.fsid) {
+                        log::warn!(
+                            "Could not clear scrub speed-limit lease for {}: {error:#}",
+                            lease.fsid
+                        );
+                    }
+                }
+                Err(error) => {
+                    log::warn!(
+                        "Could not restore scrub_speed_max for {}; retaining persisted lease for later reconciliation: {error:#}",
+                        lease.fsid
+                    );
+                }
             }
         }
     }
@@ -874,6 +884,21 @@ pub fn acquire_speed_limit(
         return Ok(SpeedLimitGuard::noop(sysfs_btrfs_root, state_path));
     }
 
+    // Verify persisted state is readable and no earlier unrestored lease exists
+    // before reading or modifying sysfs (even if current sysfs values already
+    // equal target_bytes_per_sec due to an unrestored lease).
+    let mut store = IntegrityStateStore::load(state_path)?;
+    if store
+        .filesystems
+        .get(&fsid)
+        .and_then(|entry| entry.active_speed_limit_lease.as_ref())
+        .is_some()
+    {
+        bail!(
+            "Cannot apply scrub speed limit for {fsid}: a previous speed-limit lease has not been restored yet"
+        );
+    }
+
     let devices = device_speed_limit_paths(sysfs_btrfs_root, &fsid)?;
     let mut planned = Vec::new();
     for (devid, path) in &devices {
@@ -903,19 +928,13 @@ pub fn acquire_speed_limit(
 
     // Persist lease BEFORE modifying sysfs so even SIGKILL mid-apply can be
     // reconciled cleanly on the next status/startup/scheduler cycle.
-    {
-        let mut store = IntegrityStateStore::load(state_path).unwrap_or_default();
-        store.entry_mut(&fsid).active_speed_limit_lease = Some(lease.clone());
-        store.save(state_path)?;
-    }
+    store.entry_mut(&fsid).active_speed_limit_lease = Some(lease.clone());
+    store.save(state_path)?;
 
     let mut written: Vec<(DeviceSpeedLimitEntry, PathBuf)> = Vec::new();
     for (entry, path) in planned {
         if let Err(error) = write_u64_sysfs(&path, entry.applied_bytes) {
-            for (prev, prev_path) in written.into_iter().rev() {
-                let _ = write_u64_sysfs(&prev_path, prev.original_bytes);
-            }
-            let _ = clear_persisted_lease(state_path, &fsid);
+            rollback_written_limits(state_path, &fsid, written);
             return Err(error);
         }
         written.push((entry, path));
@@ -926,6 +945,35 @@ pub fn acquire_speed_limit(
         state_path: state_path.to_path_buf(),
         lease: Some(lease),
     })
+}
+
+fn rollback_written_limits(
+    state_path: &Path,
+    fsid: &str,
+    written: Vec<(DeviceSpeedLimitEntry, PathBuf)>,
+) {
+    let mut all_rolled_back = true;
+    for (prev, prev_path) in written.into_iter().rev() {
+        if let Err(rollback_error) = write_u64_sysfs(&prev_path, prev.original_bytes) {
+            all_rolled_back = false;
+            log::warn!(
+                "Could not roll back scrub_speed_max at {} to {}: {rollback_error:#}",
+                prev_path.display(),
+                prev.original_bytes
+            );
+        }
+    }
+    if all_rolled_back {
+        if let Err(clear_error) = clear_persisted_lease(state_path, fsid) {
+            log::warn!(
+                "Could not clear rolled-back scrub speed-limit lease for {fsid}: {clear_error:#}"
+            );
+        }
+    } else {
+        log::warn!(
+            "Retaining persisted scrub speed-limit lease for {fsid} because rollback failed on one or more devices"
+        );
+    }
 }
 
 fn restore_lease_values(sysfs_btrfs_root: &Path, lease: &SpeedLimitLease) -> Result<()> {
@@ -1554,5 +1602,153 @@ Label: none  uuid: fb243e52-7c79-4261-a9e6-657b745d10c6
             state.pending_alert.as_ref().map(|a| a.kind),
             Some(IntegrityAlertKind::Uncorrectable)
         );
+    }
+
+    #[test]
+    fn drop_retains_persisted_lease_when_restore_fails_until_reconciled() {
+        let dir = temp_dir("drop-retains-lease");
+        let sysfs = dir.join("sysfs");
+        let state_path = dir.join("state/integrity-state.json");
+        let fsid = "fb243e52-7c79-4261-a9e6-657b745d10c6";
+        setup_fake_sysfs(&sysfs, fsid, &[(1, 0)]);
+        let dev1 = sysfs.join(fsid).join("devinfo/1/scrub_speed_max");
+
+        let guard = acquire_speed_limit(&sysfs, &state_path, fsid, 50 * 1024 * 1024).unwrap();
+        assert_eq!(read_u64_sysfs(&dev1).unwrap(), 50 * 1024 * 1024);
+
+        // Simulate sysfs restore failure by making the control read-only before Drop.
+        fs::set_permissions(&dev1, fs::Permissions::from_mode(0o444)).unwrap();
+        drop(guard);
+
+        // Lease MUST still be persisted because restore failed.
+        let after_drop = IntegrityStateStore::load(&state_path).unwrap();
+        assert!(
+            after_drop
+                .filesystems
+                .get(fsid)
+                .and_then(|e| e.active_speed_limit_lease.as_ref())
+                .is_some(),
+            "persisted lease must be retained when Drop restore fails"
+        );
+        // Acquiring a fresh speed limit (both equal and stricter) must refuse to proceed while an unrestored lease exists.
+        assert!(acquire_speed_limit(&sysfs, &state_path, fsid, 50 * 1024 * 1024).is_err());
+        assert!(acquire_speed_limit(&sysfs, &state_path, fsid, 40 * 1024 * 1024).is_err());
+
+        // Once writable again, reconcile_stale_lease restores the original limit and clears the lease.
+        fs::set_permissions(&dev1, fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(reconcile_stale_lease(&sysfs, &state_path, fsid, false).unwrap());
+        assert_eq!(read_u64_sysfs(&dev1).unwrap(), 0);
+        let after_reconcile = IntegrityStateStore::load(&state_path).unwrap();
+        assert!(
+            after_reconcile
+                .filesystems
+                .get(fsid)
+                .and_then(|e| e.active_speed_limit_lease.as_ref())
+                .is_none()
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn acquire_refuses_corrupt_state_without_overwriting_file() {
+        let dir = temp_dir("corrupt-state");
+        let sysfs = dir.join("sysfs");
+        let state_path = dir.join("state/integrity-state.json");
+        let fsid = "fb243e52-7c79-4261-a9e6-657b745d10c6";
+        setup_fake_sysfs(&sysfs, fsid, &[(1, 0)]);
+        fs::create_dir_all(state_path.parent().unwrap()).unwrap();
+        let corrupt = "{not-valid-json";
+        fs::write(&state_path, corrupt).unwrap();
+
+        let err = acquire_speed_limit(&sysfs, &state_path, fsid, 50 * 1024 * 1024).unwrap_err();
+        assert!(
+            err.to_string().contains("integrity state"),
+            "unexpected error: {err:#}"
+        );
+        assert_eq!(fs::read_to_string(&state_path).unwrap(), corrupt);
+        assert_eq!(
+            read_u64_sysfs(&sysfs.join(fsid).join("devinfo/1/scrub_speed_max")).unwrap(),
+            0
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn acquire_rollback_clears_lease_only_when_rollback_succeeds() {
+        let dir = temp_dir("rollback-lease");
+        let sysfs = dir.join("sysfs");
+        let state_path = dir.join("state/integrity-state.json");
+        let fsid = "fb243e52-7c79-4261-a9e6-657b745d10c6";
+        setup_fake_sysfs(&sysfs, fsid, &[(1, 0), (2, 0)]);
+        let dev1 = sysfs.join(fsid).join("devinfo/1/scrub_speed_max");
+        let dev2 = sysfs.join(fsid).join("devinfo/2/scrub_speed_max");
+
+        // Make dev2 read-only so dev1 writes, dev2 fails, and dev1 rolls back cleanly -> lease cleared.
+        fs::set_permissions(&dev2, fs::Permissions::from_mode(0o444)).unwrap();
+        assert!(acquire_speed_limit(&sysfs, &state_path, fsid, 50 * 1024 * 1024).is_err());
+        assert_eq!(read_u64_sysfs(&dev1).unwrap(), 0);
+        let store = IntegrityStateStore::load(&state_path).unwrap();
+        assert!(
+            store
+                .filesystems
+                .get(fsid)
+                .and_then(|e| e.active_speed_limit_lease.as_ref())
+                .is_none(),
+            "lease should be cleared when all written devices rolled back cleanly"
+        );
+        fs::set_permissions(&dev2, fs::Permissions::from_mode(0o644)).unwrap();
+
+        // Now verify the opposite branch: if rollback fails on a written device,
+        // the persisted lease MUST be retained until reconciliation succeeds.
+        let lease = SpeedLimitLease {
+            fsid: fsid.into(),
+            applied_devices: vec![
+                DeviceSpeedLimitEntry {
+                    devid: 1,
+                    original_bytes: 0,
+                    applied_bytes: 50 * 1024 * 1024,
+                },
+                DeviceSpeedLimitEntry {
+                    devid: 2,
+                    original_bytes: 0,
+                    applied_bytes: 50 * 1024 * 1024,
+                },
+            ],
+        };
+        let mut store = IntegrityStateStore::load(&state_path).unwrap();
+        store.entry_mut(fsid).active_speed_limit_lease = Some(lease.clone());
+        store.save(&state_path).unwrap();
+        write_u64_sysfs(&dev1, 50 * 1024 * 1024).unwrap();
+        fs::set_permissions(&dev1, fs::Permissions::from_mode(0o444)).unwrap();
+
+        rollback_written_limits(
+            &state_path,
+            fsid,
+            vec![(lease.applied_devices[0].clone(), dev1.clone())],
+        );
+
+        let retained = IntegrityStateStore::load(&state_path).unwrap();
+        assert!(
+            retained
+                .filesystems
+                .get(fsid)
+                .and_then(|e| e.active_speed_limit_lease.as_ref())
+                .is_some(),
+            "persisted lease must be retained when rollback fails"
+        );
+
+        // Once writable again, reconciliation restores dev1 and clears the lease.
+        fs::set_permissions(&dev1, fs::Permissions::from_mode(0o644)).unwrap();
+        assert!(reconcile_stale_lease(&sysfs, &state_path, fsid, false).unwrap());
+        assert_eq!(read_u64_sysfs(&dev1).unwrap(), 0);
+        let cleared = IntegrityStateStore::load(&state_path).unwrap();
+        assert!(
+            cleared
+                .filesystems
+                .get(fsid)
+                .and_then(|e| e.active_speed_limit_lease.as_ref())
+                .is_none()
+        );
+        let _ = fs::remove_dir_all(&dir);
     }
 }

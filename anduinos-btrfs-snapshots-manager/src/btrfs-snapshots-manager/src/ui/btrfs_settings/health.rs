@@ -550,6 +550,15 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
     }
 
     let integrity = &status.integrity;
+    if let Some(error) = integrity.state_error.as_deref() {
+        return IntegrityPresentation {
+            title: tr("File system integrity status is unavailable"),
+            subtitle: error.to_string(),
+            icon_name: "dialog-warning-symbolic",
+            css_class: "warning",
+        };
+    }
+
     // Current health status is driven strictly by the latest completed check and
     // current failure streak, never conflated with historical undelivered alerts.
     if integrity.last_completed_uncorrectable_errors > 0 {
@@ -653,6 +662,9 @@ fn format_integrity_date(timestamp: &str) -> Option<String> {
 }
 
 fn last_check_label(integrity: &BtrfsIntegrityStatus) -> String {
+    if integrity.state_error.is_some() {
+        return UNCHECKED_VALUE.to_string();
+    }
     integrity
         .last_completed_at
         .as_deref()
@@ -661,6 +673,9 @@ fn last_check_label(integrity: &BtrfsIntegrityStatus) -> String {
 }
 
 fn next_due_label(integrity: &BtrfsIntegrityStatus) -> String {
+    if integrity.state_error.is_some() {
+        return UNCHECKED_VALUE.to_string();
+    }
     if !integrity.enabled {
         return tr("Disabled");
     }
@@ -696,6 +711,11 @@ fn integrity_diagnostics_body(status: &BtrfsFilesystemStatus) -> String {
     let integrity = &status.integrity;
     let scrub = &status.scrub_details;
     let mut lines = Vec::new();
+    if let Some(error) = integrity.state_error.as_deref() {
+        lines.push(tr("File system integrity status is unavailable"));
+        lines.push(error.to_string());
+        lines.push(String::new());
+    }
     if let Some(fsid) = integrity.fsid.as_deref() {
         lines.push(trf("Root file system UUID: {0}", &[fsid]));
     }
@@ -1437,5 +1457,36 @@ mod tests {
         let details = integrity_diagnostics_body(&status);
         assert!(details.contains(&tr("Recorded integrity alerts")));
         assert!(details.contains("2"));
+    }
+
+    #[test]
+    fn unreadable_state_shows_unavailable_not_never_checked() {
+        let status = BtrfsFilesystemStatus {
+            available: true,
+            scrub: "never-run".into(),
+            integrity: BtrfsIntegrityStatus {
+                enabled: true,
+                interval_days: 30,
+                state_error: Some("Could not parse integrity state JSON".into()),
+                ..BtrfsIntegrityStatus::default()
+            },
+            ..BtrfsFilesystemStatus::default()
+        };
+        let summary = integrity_summary_presentation(&status);
+        assert_eq!(
+            summary.title,
+            tr("File system integrity status is unavailable")
+        );
+        assert!(
+            summary
+                .subtitle
+                .contains("Could not parse integrity state JSON")
+        );
+        assert_eq!(summary.css_class, "warning");
+        assert_eq!(last_check_label(&status.integrity), UNCHECKED_VALUE);
+        assert_eq!(next_due_label(&status.integrity), UNCHECKED_VALUE);
+        let details = integrity_diagnostics_body(&status);
+        assert!(details.contains(&tr("File system integrity status is unavailable")));
+        assert!(details.contains("Could not parse integrity state JSON"));
     }
 }

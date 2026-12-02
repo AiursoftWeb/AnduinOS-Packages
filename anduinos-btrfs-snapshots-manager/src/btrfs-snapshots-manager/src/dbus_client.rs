@@ -213,6 +213,8 @@ pub struct BtrfsIntegrityStatus {
     pub active_run_origin: Option<String>,
     #[serde(default)]
     pub resume_pending: bool,
+    #[serde(default)]
+    pub state_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, serde::Deserialize)]
