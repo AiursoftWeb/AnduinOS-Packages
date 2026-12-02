@@ -285,7 +285,9 @@ pub fn filesystem_status() -> Result<FilesystemStatus> {
         log::warn!("Could not reconcile stale Btrfs scrub speed limit lease: {error:#}");
     }
 
-    let (source, mount_options) = root_btrfs_mount()?;
+    let root_mount = root_btrfs_mount()?;
+    let source = root_mount.source;
+    let mount_options = root_mount.options;
     let usage = run_btrfs(&[
         std::ffi::OsStr::new("filesystem"),
         std::ffi::OsStr::new("usage"),
@@ -392,8 +394,7 @@ fn start_scrub_in(env: ScrubEnvironment) -> Result<String> {
         log::warn!("Could not reconcile stale scrub speed limit before manual start: {error:#}");
     }
 
-    let (_, mount_options) = btrfs_mount_for_path(&env.mount_point)?;
-    let mount_read_only = is_mount_read_only(&mount_options);
+    let mount_read_only = btrfs_mount_for_path(&env.mount_point)?.read_only;
     let fsid = btrfs_fsid_for_mount(&env.mount_point)?;
 
     if SCRUB_TASK_RUNNING
@@ -474,8 +475,7 @@ fn run_scheduled_integrity_check_in(
     policy: &IntegrityPolicy,
     now: DateTime<Utc>,
 ) -> Result<ScheduledIntegrityOutcome> {
-    let (_, mount_options) = btrfs_mount_for_path(&env.mount_point)?;
-    let mount_read_only = is_mount_read_only(&mount_options);
+    let mount_read_only = btrfs_mount_for_path(&env.mount_point)?.read_only;
     let fsid = btrfs_fsid_for_mount(&env.mount_point)?;
 
     if !policy.is_auto_scrub_enabled {
@@ -1456,11 +1456,23 @@ struct CommandResult {
     stderr: String,
 }
 
-fn root_btrfs_mount() -> Result<(String, Vec<String>)> {
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct BtrfsMountInfo {
+    source: String,
+    options: Vec<String>,
+    /// True only when the Btrfs filesystem superblock itself is read-only
+    /// (`SB_RDONLY` in mountinfo's superblock options field after ` - `).
+    /// Per-mount VFS `ro` flags added by `ProtectSystem=strict` only restrict
+    /// the helper's private mount namespace while `systemd_worker` operates in
+    /// a writable root mount namespace.
+    read_only: bool,
+}
+
+fn root_btrfs_mount() -> Result<BtrfsMountInfo> {
     btrfs_mount_for_path(Path::new(ROOT_MOUNT))
 }
 
-fn btrfs_mount_for_path(target: &Path) -> Result<(String, Vec<String>)> {
+fn btrfs_mount_for_path(target: &Path) -> Result<BtrfsMountInfo> {
     let mountinfo = fs::read_to_string("/proc/self/mountinfo")?;
     let target_str = target
         .to_str()
@@ -1469,11 +1481,11 @@ fn btrfs_mount_for_path(target: &Path) -> Result<(String, Vec<String>)> {
 }
 
 #[cfg(test)]
-fn parse_root_btrfs_mount(mountinfo: &str) -> Result<(String, Vec<String>)> {
+fn parse_root_btrfs_mount(mountinfo: &str) -> Result<BtrfsMountInfo> {
     parse_btrfs_mount(mountinfo, ROOT_MOUNT)
 }
 
-fn parse_btrfs_mount(mountinfo: &str, target: &str) -> Result<(String, Vec<String>)> {
+fn parse_btrfs_mount(mountinfo: &str, target: &str) -> Result<BtrfsMountInfo> {
     let mut matched = None;
     for line in mountinfo.lines() {
         let Some((left, right)) = line.split_once(" - ") else {
@@ -1487,6 +1499,8 @@ fn parse_btrfs_mount(mountinfo: &str, target: &str) -> Result<(String, Vec<Strin
                 .copied()
                 .unwrap_or("unknown")
                 .to_string();
+            let super_options = right_fields.get(2).copied().unwrap_or("");
+            let read_only = super_options.split(',').any(|option| option == "ro");
             let options = left_fields
                 .get(5)
                 .into_iter()
@@ -1494,7 +1508,11 @@ fn parse_btrfs_mount(mountinfo: &str, target: &str) -> Result<(String, Vec<Strin
                 .flat_map(|value| value.split(','))
                 .map(str::to_string)
                 .collect();
-            matched = Some((source, options));
+            matched = Some(BtrfsMountInfo {
+                source,
+                options,
+                read_only,
+            });
         }
     }
     matched.ok_or_else(|| {
@@ -1504,10 +1522,6 @@ fn parse_btrfs_mount(mountinfo: &str, target: &str) -> Result<(String, Vec<Strin
             anyhow::anyhow!("Mount point {target} is not mounted from Btrfs")
         }
     })
-}
-
-fn is_mount_read_only(options: &[String]) -> bool {
-    options.iter().any(|option| option == "ro")
 }
 
 fn btrfs_fsid_for_mount(mount_point: &Path) -> Result<String> {
@@ -2278,17 +2292,28 @@ mod tests {
             "35 22 0:31 /@ / rw,relatime,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@ ",
             "- btrfs /dev/nvme0n1p3 rw,compress=zstd:3\n",
         );
-        let (source, options) = parse_root_btrfs_mount(mountinfo).unwrap();
-        assert_eq!(source, "/dev/nvme0n1p3");
-        assert_eq!(mount_option(&options, "compress="), Some("zstd:3".into()));
-        assert_eq!(compression_option(&options), "zstd:3");
-        assert!(options.contains(&"discard=async".to_string()));
-        assert!(!is_mount_read_only(&options));
+        let mount = parse_root_btrfs_mount(mountinfo).unwrap();
+        assert_eq!(mount.source, "/dev/nvme0n1p3");
+        assert_eq!(
+            mount_option(&mount.options, "compress="),
+            Some("zstd:3".into())
+        );
+        assert_eq!(compression_option(&mount.options), "zstd:3");
+        assert!(mount.options.contains(&"discard=async".to_string()));
+        assert!(!mount.read_only);
+
+        // Under helper.service ProtectSystem=strict, `/` has per-mount VFS `ro`
+        // while the underlying Btrfs superblock remains `rw`; this must NOT be
+        // treated as a read-only filesystem.
+        let sandboxed_mountinfo = "582 257 0:35 /@root / ro,nosuid,noatime shared:451 master:1 - btrfs /dev/nvme0n1p4 rw,compress=zstd:1,ssd,discard=async,space_cache=v2,subvolid=400,subvol=/@root\n";
+        let sandboxed = parse_root_btrfs_mount(sandboxed_mountinfo).unwrap();
+        assert_eq!(sandboxed.source, "/dev/nvme0n1p4");
+        assert!(!sandboxed.read_only);
 
         let ro_mountinfo =
             concat!("35 22 0:31 /@ / ro,relatime - btrfs /dev/nvme0n1p3 ro,compress=zstd:3\n",);
-        let (_, ro_options) = parse_root_btrfs_mount(ro_mountinfo).unwrap();
-        assert!(is_mount_read_only(&ro_options));
+        let ro_mount = parse_root_btrfs_mount(ro_mountinfo).unwrap();
+        assert!(ro_mount.read_only);
 
         assert_eq!(
             compression_option(&["compress-force=zstd:5".into()]),
@@ -2837,11 +2862,8 @@ mod tests {
                 // Manual scrub on RO mount must still succeed read-only without remounting rw.
                 start_scrub_in(env.clone()).unwrap();
                 wait_for_scrub_idle(Duration::from_secs(60));
-                let (_, opts) = btrfs_mount_for_path(&mount).unwrap();
-                assert!(
-                    is_mount_read_only(&opts),
-                    "RO mount must never be remounted rw"
-                );
+                let mount_info = btrfs_mount_for_path(&mount).unwrap();
+                assert!(mount_info.read_only, "RO mount must never be remounted rw");
                 return;
             }
             _ => {
