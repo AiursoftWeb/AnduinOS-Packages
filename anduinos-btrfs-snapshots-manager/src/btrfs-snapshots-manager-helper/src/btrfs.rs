@@ -307,11 +307,21 @@ pub fn filesystem_status() -> Result<FilesystemStatus> {
     let policy = AutomationConfig::load_from_file(&SnapshotsManagerConfig::new().automation_config)
         .map(|cfg| cfg.integrity)
         .unwrap_or_default();
-    let store = {
+    let store_result = {
         let _guard = INTEGRITY_STATE_LOCK
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
-        IntegrityStateStore::load(&env.state_path).unwrap_or_default()
+        IntegrityStateStore::load(&env.state_path)
+    };
+    let (store, state_error) = match store_result {
+        Ok(store) => (Some(store), None),
+        Err(error) => {
+            log::warn!(
+                "Could not read Btrfs integrity state from {}: {error:#}",
+                env.state_path.display()
+            );
+            (None, Some(format!("{error:#}")))
+        }
     };
     let effective_native = if scrub == "running" {
         NativeScrubState::Running
@@ -321,9 +331,12 @@ pub fn filesystem_status() -> Result<FilesystemStatus> {
     let mut summary = integrity::build_status_summary(
         fsid.as_deref(),
         &policy,
-        fsid.as_deref().and_then(|id| store.filesystems.get(id)),
+        store
+            .as_ref()
+            .and_then(|s| fsid.as_deref().and_then(|id| s.filesystems.get(id))),
         &effective_native,
     );
+    summary.state_error = state_error;
     {
         let task = SCRUB_TASK.lock().unwrap_or_else(|lock| lock.into_inner());
         if task.phase.is_active()
@@ -413,9 +426,13 @@ fn start_scrub_in(env: ScrubEnvironment) -> Result<String> {
         };
     }
 
-    update_integrity_state(&env.state_path, &fsid, |entry| {
+    if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
         entry.active_run_origin = Some(ScrubRunOrigin::Manual);
-    });
+    }) {
+        log::warn!(
+            "Could not update Btrfs integrity state for manual check start on {fsid}: {error:#}"
+        );
+    }
 
     let speed_limit_guard = SpeedLimitGuard::noop(&env.sysfs_btrfs_root, &env.state_path);
     if let Err(error) = thread::Builder::new()
@@ -457,13 +474,48 @@ fn run_scheduled_integrity_check_in(
     policy: &IntegrityPolicy,
     now: DateTime<Utc>,
 ) -> Result<ScheduledIntegrityOutcome> {
-    if let Err(error) = reconcile_stale_scrub_speed_limits_in(&env) {
-        log::warn!("Could not reconcile stale scrub speed limit before scheduled check: {error:#}");
-    }
-
     let (_, mount_options) = btrfs_mount_for_path(&env.mount_point)?;
     let mount_read_only = is_mount_read_only(&mount_options);
     let fsid = btrfs_fsid_for_mount(&env.mount_point)?;
+
+    if !policy.is_auto_scrub_enabled {
+        if let Err(error) = reconcile_stale_scrub_speed_limits_in(&env) {
+            log::warn!(
+                "Could not reconcile stale scrub speed limit before skipped scheduled check: {error:#}"
+            );
+        }
+        return Ok(ScheduledIntegrityOutcome {
+            action: "skipped".into(),
+            fsid: Some(fsid),
+            reason: Some("disabled".into()),
+            started: false,
+        });
+    }
+
+    // Fail closed if persisted state is unreadable or corrupt; never overwrite
+    // existing alerts, cancellation records, or an unrestored speed-limit lease.
+    {
+        let _guard = INTEGRITY_STATE_LOCK
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let _ = IntegrityStateStore::load(&env.state_path)?;
+    }
+
+    if let Err(error) = reconcile_stale_scrub_speed_limits_in(&env) {
+        log::warn!(
+            "Deferring automatic Btrfs integrity check for {fsid}: could not reconcile previous scrub speed limit lease: {error:#}"
+        );
+        let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+            entry.record_deferral(&fsid, now, DeferReason::SpeedLimitUnavailable)
+        })?;
+        emit_integrity_alert(env.emit_alerts, alert);
+        return Ok(ScheduledIntegrityOutcome {
+            action: "deferred".into(),
+            fsid: Some(fsid),
+            reason: Some(DeferReason::SpeedLimitUnavailable.as_str().into()),
+            started: false,
+        });
+    }
 
     let (_, _, mut native_state) = query_native_scrub(&env.mount_point);
     if SCRUB_TASK_RUNNING.load(Ordering::Acquire) {
@@ -474,8 +526,7 @@ fn run_scheduled_integrity_check_in(
         let _guard = INTEGRITY_STATE_LOCK
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
-        IntegrityStateStore::load(&env.state_path)
-            .unwrap_or_default()
+        IntegrityStateStore::load(&env.state_path)?
             .filesystems
             .get(&fsid)
             .cloned()
@@ -516,7 +567,7 @@ fn run_scheduled_integrity_check_in(
                 if entry.first_seen_at.is_none() {
                     entry.first_seen_at = Some(now);
                 }
-            });
+            })?;
             log::info!(
                 "Initialized {}-day first-install integrity grace period for root Btrfs {fsid}",
                 policy.scrub_interval_days
@@ -531,7 +582,7 @@ fn run_scheduled_integrity_check_in(
         AutoScrubDecision::Defer(reason) => {
             let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_deferral(&fsid, now, reason)
-            });
+            })?;
             emit_integrity_alert(env.emit_alerts, alert);
             log::info!(
                 "Deferred automatic Btrfs integrity check for {fsid}: {}",
@@ -594,10 +645,14 @@ fn run_scheduled_integrity_check_in(
                         "Deferring automatic Btrfs integrity check for {fsid}: could not apply scrub_speed_max: {error:#}"
                     );
                     SCRUB_TASK_RUNNING.store(false, Ordering::Release);
-                    let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                    match update_integrity_state(&env.state_path, &fsid, |entry| {
                         entry.record_deferral(&fsid, now, DeferReason::SpeedLimitUnavailable)
-                    });
-                    emit_integrity_alert(env.emit_alerts, alert);
+                    }) {
+                        Ok(alert) => emit_integrity_alert(env.emit_alerts, alert),
+                        Err(state_error) => log::warn!(
+                            "Could not persist Btrfs integrity deferral state for {fsid}: {state_error:#}"
+                        ),
+                    }
                     return Ok(ScheduledIntegrityOutcome {
                         action: "deferred".into(),
                         fsid: Some(fsid),
@@ -625,12 +680,16 @@ fn run_scheduled_integrity_check_in(
                 };
             }
 
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 if entry.first_seen_at.is_none() {
                     entry.first_seen_at = Some(now);
                 }
                 entry.active_run_origin = Some(ScrubRunOrigin::Automatic);
-            });
+            }) {
+                log::warn!(
+                    "Could not persist active automatic Btrfs integrity state for {fsid}: {error:#}"
+                );
+            }
 
             let defer_on_battery = policy.defer_on_battery;
             let fsid_for_thread = fsid.clone();
@@ -700,12 +759,25 @@ fn run_scrub_task(
 
     if cancelled_before_start {
         release_speed_limit_guard(&mut speed_limit_guard);
-        update_integrity_state(&env.state_path, &fsid, |entry| {
+        if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
             entry.record_user_cancel(Utc::now(), None);
-        });
+        }) {
+            log::warn!("Could not persist pre-start cancellation state for {fsid}: {error:#}");
+        }
         SCRUB_TASK_RUNNING.store(false, Ordering::Release);
         return;
     }
+
+    let (_, before_native_details, before_native_state) =
+        if mode.origin() == ScrubRunOrigin::Automatic {
+            query_native_scrub(&env.mount_point)
+        } else {
+            (
+                String::new(),
+                ScrubDetails::default(),
+                NativeScrubState::Unavailable,
+            )
+        };
 
     let watcher_stop = Arc::new(AtomicBool::new(false));
     let battery_watcher = if mode.origin() == ScrubRunOrigin::Automatic && defer_on_battery {
@@ -781,7 +853,7 @@ fn run_scrub_task(
     match final_phase {
         TaskPhase::Finished => {
             let status = scrub_completed_status(&final_details);
-            let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+            match update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_completion(
                     &fsid,
                     finished_at,
@@ -790,45 +862,65 @@ fn run_scrub_task(
                     final_details.unrepaired_error_count(),
                     final_details.bytes_scrubbed,
                 )
-            });
-            emit_integrity_alert(env.emit_alerts, alert);
+            }) {
+                Ok(alert) => emit_integrity_alert(env.emit_alerts, alert),
+                Err(error) => log::warn!(
+                    "Could not persist Btrfs integrity completion state for {fsid}: {error:#}"
+                ),
+            }
         }
         TaskPhase::Cancelled if battery_interrupted && !user_cancelled => {
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_interruption(finished_at, "on_battery");
                 entry.record_deferral(&fsid, finished_at, DeferReason::OnBattery);
-            });
+            }) {
+                log::warn!("Could not persist battery interruption state for {fsid}: {error:#}");
+            }
         }
         TaskPhase::Cancelled if user_cancelled => {
             let started_at = final_details
                 .started_at
                 .clone()
                 .or_else(|| query_native_scrub(&env.mount_point).1.started_at);
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_user_cancel(finished_at, started_at);
-            });
+            }) {
+                log::warn!("Could not persist user cancellation state for {fsid}: {error:#}");
+            }
         }
         TaskPhase::Cancelled => {
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_interruption(finished_at, "interrupted");
-            });
+            }) {
+                log::warn!("Could not persist interruption state for {fsid}: {error:#}");
+            }
         }
         TaskPhase::Failed if mode.origin() == ScrubRunOrigin::Automatic => {
-            if matches!(
-                query_native_scrub(&env.mount_point).2,
-                NativeScrubState::Interrupted { .. }
+            let (_, after_native_details, after_native_state) =
+                query_native_scrub(&env.mount_point);
+            if native_checkpoint_shows_this_run_interrupted(
+                &before_native_state,
+                &before_native_details,
+                &after_native_state,
+                &after_native_details,
             ) {
                 log::info!(
                     "Automatic Btrfs integrity check was interrupted with a resumable checkpoint; preserving resume state without counting a failure"
                 );
-                update_integrity_state(&env.state_path, &fsid, |entry| {
+                if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                     entry.record_interruption(finished_at, "interrupted");
-                });
+                }) {
+                    log::warn!("Could not persist interruption state for {fsid}: {error:#}");
+                }
             } else {
-                let alert = update_integrity_state(&env.state_path, &fsid, |entry| {
+                match update_integrity_state(&env.state_path, &fsid, |entry| {
                     entry.record_maintenance_failure(&fsid, finished_at, "scrub_failed")
-                });
-                emit_integrity_alert(env.emit_alerts, alert);
+                }) {
+                    Ok(alert) => emit_integrity_alert(env.emit_alerts, alert),
+                    Err(error) => log::warn!(
+                        "Could not persist maintenance failure state for {fsid}: {error:#}"
+                    ),
+                }
             }
         }
         TaskPhase::Failed
@@ -836,9 +928,13 @@ fn run_scrub_task(
         | TaskPhase::Starting
         | TaskPhase::Running
         | TaskPhase::Cancelling => {
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.active_run_origin = None;
-            });
+            }) {
+                log::warn!(
+                    "Could not clear active run origin in Btrfs integrity state for {fsid}: {error:#}"
+                );
+            }
         }
     }
 
@@ -901,23 +997,55 @@ fn release_speed_limit_guard(guard: &mut SpeedLimitGuard) {
     }
 }
 
+/// Return `true` only when there is positive evidence that *this* scrub run
+/// itself produced or advanced an interrupted native checkpoint. A stale
+/// pre-existing `Interrupted` checkpoint left over from an earlier run must
+/// never mask a new failure (for example, a transient worker failing to launch).
+fn native_checkpoint_shows_this_run_interrupted(
+    before_state: &NativeScrubState,
+    before_details: &ScrubDetails,
+    after_state: &NativeScrubState,
+    after_details: &ScrubDetails,
+) -> bool {
+    let NativeScrubState::Interrupted {
+        started_at: after_started,
+    } = after_state
+    else {
+        return false;
+    };
+
+    match before_state {
+        NativeScrubState::NeverRun | NativeScrubState::Finished | NativeScrubState::Running => true,
+        NativeScrubState::Unavailable => false,
+        NativeScrubState::Interrupted {
+            started_at: before_started,
+        } => {
+            let started_changed = after_started.is_some() && after_started != before_started;
+            let bytes_advanced = match (before_details.bytes_scrubbed, after_details.bytes_scrubbed)
+            {
+                (Some(before), Some(after)) => after > before,
+                (None, Some(after)) => after > 0,
+                _ => false,
+            };
+            let duration_changed = after_details.duration.is_some()
+                && after_details.duration != before_details.duration;
+            started_changed || bytes_advanced || duration_changed
+        }
+    }
+}
+
 fn update_integrity_state<R>(
     state_path: &Path,
     fsid: &str,
     mutate: impl FnOnce(&mut integrity::FilesystemIntegrityState) -> R,
-) -> R {
+) -> Result<R> {
     let _lock = INTEGRITY_STATE_LOCK
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());
-    let mut store = IntegrityStateStore::load(state_path).unwrap_or_default();
+    let mut store = IntegrityStateStore::load(state_path)?;
     let result = mutate(store.entry_mut(fsid));
-    if let Err(error) = store.save(state_path) {
-        log::warn!(
-            "Could not persist Btrfs integrity state to {}: {error:#}",
-            state_path.display()
-        );
-    }
-    result
+    store.save(state_path)?;
+    Ok(result)
 }
 
 fn run_btrfs_scrub_command(
@@ -1038,9 +1166,11 @@ fn cancel_scrub_in(env: &ScrubEnvironment) -> Result<String> {
         }
         if let Ok(fsid) = btrfs_fsid_for_mount(&env.mount_point) {
             let started_at = query_native_scrub(&env.mount_point).1.started_at;
-            update_integrity_state(&env.state_path, &fsid, |entry| {
+            if let Err(error) = update_integrity_state(&env.state_path, &fsid, |entry| {
                 entry.record_user_cancel(Utc::now(), started_at);
-            });
+            }) {
+                log::warn!("Could not persist cancellation state for {fsid}: {error:#}");
+            }
             let _ = reconcile_stale_scrub_speed_limits_in(env);
         }
         return Ok("The integrity check was cancelled".into());
@@ -2695,7 +2825,8 @@ mod tests {
             entry.last_completed_at = None;
             entry.last_user_cancelled_at = None;
             entry.user_cancelled_started_at = None;
-        });
+        })
+        .unwrap();
 
         let outcome = run_scheduled_integrity_check_in(env.clone(), &policy, Utc::now()).unwrap();
         match expect_mode.as_str() {
@@ -2821,7 +2952,8 @@ mod tests {
         // Case A: User cancel during active automatic scrub -> waits full cycle, restores speed limit.
         update_integrity_state(&state_path, &fsid, |entry| {
             entry.first_seen_at = Some(Utc::now() - chrono::Duration::days(35));
-        });
+        })
+        .unwrap();
         let started = run_scheduled_integrity_check_in(env.clone(), &policy, Utc::now()).unwrap();
         assert_eq!(started.action, "started");
         thread::sleep(Duration::from_millis(200));
@@ -2842,7 +2974,8 @@ mod tests {
             entry.first_seen_at = Some(Utc::now() - chrono::Duration::days(35));
             entry.last_user_cancelled_at = None;
             entry.user_cancelled_started_at = None;
-        });
+        })
+        .unwrap();
         let started = run_scheduled_integrity_check_in(env.clone(), &policy, Utc::now()).unwrap();
         assert!(
             started.started,
@@ -2882,7 +3015,8 @@ mod tests {
                     applied_bytes: stuck_limit,
                 }],
             });
-        });
+        })
+        .unwrap();
         assert!(reconcile_stale_scrub_speed_limits_in(&env).unwrap());
         assert_eq!(
             fs::read_to_string(&speed_file).unwrap().trim(),
@@ -2912,5 +3046,94 @@ mod tests {
         });
         assert_eq!(result.phase, TaskPhase::Cancelled);
         assert!(result.error.is_none());
+    }
+
+    #[test]
+    fn update_integrity_state_preserves_corrupt_file_without_overwriting() {
+        let dir = std::env::temp_dir().join(format!(
+            "anduinos-btrfs-corrupt-state-{}-{}",
+            std::process::id(),
+            uuid::Uuid::new_v4()
+        ));
+        fs::create_dir_all(&dir).unwrap();
+        let state_path = dir.join("integrity-state.json");
+        let corrupt = "{corrupt-json-content";
+        fs::write(&state_path, corrupt).unwrap();
+
+        let err =
+            update_integrity_state(&state_path, "fb243e52-7c79-4261-a9e6-657b745d10c6", |e| {
+                e.consecutive_failures += 1;
+            })
+            .unwrap_err();
+        assert!(
+            err.to_string().contains("integrity state"),
+            "unexpected error: {err:#}"
+        );
+        assert_eq!(
+            fs::read_to_string(&state_path).unwrap(),
+            corrupt,
+            "corrupt state file must never be silently overwritten"
+        );
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn stale_interrupted_checkpoint_does_not_mask_new_maintenance_failure() {
+        let stale_state = NativeScrubState::Interrupted {
+            started_at: Some("Tue Dec  1 03:00:00 2026".into()),
+        };
+        let stale_details = ScrubDetails {
+            started_at: Some("Tue Dec  1 03:00:00 2026".into()),
+            duration: Some("0:01:00".into()),
+            bytes_scrubbed: Some(1024 * 1024),
+            ..ScrubDetails::default()
+        };
+
+        // Unchanged pre-existing checkpoint -> worker failed before advancing scrub -> NOT a normal interruption.
+        assert!(!native_checkpoint_shows_this_run_interrupted(
+            &stale_state,
+            &stale_details,
+            &stale_state,
+            &stale_details,
+        ));
+
+        // Unknown pre-run state cannot prove this run created the checkpoint.
+        assert!(!native_checkpoint_shows_this_run_interrupted(
+            &NativeScrubState::Unavailable,
+            &ScrubDetails::default(),
+            &stale_state,
+            &stale_details,
+        ));
+
+        // Fresh run that became interrupted -> positive evidence this run was interrupted.
+        assert!(native_checkpoint_shows_this_run_interrupted(
+            &NativeScrubState::Finished,
+            &ScrubDetails::default(),
+            &stale_state,
+            &stale_details,
+        ));
+
+        // Resumed run that actually scrubbed more bytes before interrupting -> normal interruption.
+        let advanced_details = ScrubDetails {
+            bytes_scrubbed: Some(2 * 1024 * 1024),
+            ..stale_details.clone()
+        };
+        assert!(native_checkpoint_shows_this_run_interrupted(
+            &stale_state,
+            &stale_details,
+            &stale_state,
+            &advanced_details,
+        ));
+
+        // Resumed run with new started_at timestamp -> normal interruption.
+        let newer_state = NativeScrubState::Interrupted {
+            started_at: Some("Wed Dec  2 03:00:00 2026".into()),
+        };
+        assert!(native_checkpoint_shows_this_run_interrupted(
+            &stale_state,
+            &stale_details,
+            &newer_state,
+            &stale_details,
+        ));
     }
 }
