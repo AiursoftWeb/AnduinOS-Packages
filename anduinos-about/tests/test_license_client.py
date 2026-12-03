@@ -177,15 +177,24 @@ class FakeResponse:
 
 
 class PackageContractTests(unittest.TestCase):
-    def test_no_desktop_entry_shipped_and_core_assets_packaged(self):
+    def test_appstream_desktop_entry_hidden_from_app_grid_and_core_assets_packaged(self):
         project = ET.parse(ROOT / "anduinos-about.aosproj")
         includes = {
             node.attrib.get("Include", "")
             for node in project.findall(".//*[@Include]")
         }
-        # Deliberately NOT in Start Menu / application launcher
-        self.assertFalse(any(inc.endswith(".desktop") for inc in includes))
-        self.assertFalse(list(ROOT.rglob("*.desktop")))
+        # Shipped via AppStreamApplication with NoDisplay=true so it provides
+        # icon, StartupWMClass, and GNOME Software previews without cluttering
+        # the app grid; Start Menu search reaches it via Control Panel.
+        desktop_rel = "data/com.anduinos.AboutAnduinOS.desktop"
+        self.assertIn(desktop_rel, includes)
+        desktop_text = (ROOT / desktop_rel).read_text(encoding="utf-8")
+        self.assertIn("NoDisplay=true", desktop_text)
+        appstream_apps = project.findall(".//AppStreamApplication")
+        self.assertEqual(len(appstream_apps), 1)
+        self.assertEqual(appstream_apps[0].attrib.get("Icon"), "data/com.anduinos.AboutAnduinOS.svg")
+        self.assertIn("screenshots/about-anduinos.png", includes)
+        self.assertIn("screenshots/about-anduinos-community.png", includes)
         self.assertIn("scripts/aosver", includes)
         self.assertIn("scripts/license-helper", includes)
         self.assertIn("scripts/hardware-probe", includes)

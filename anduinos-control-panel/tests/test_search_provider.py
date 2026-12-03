@@ -45,6 +45,18 @@ class SearchProviderTests(unittest.TestCase):
         self.assertIn("swap", serialized[0]["description"].lower())
         self.assertEqual(serialized[0]["gicon"], "com.anduinos.swapcontrol")
 
+    def test_about_anduinos_is_searchable_with_icon_and_launches_aosver(self):
+        for query in ("about", "关于", "aosver", "激活", "pro"):
+            with self.subTest(query=query):
+                identifiers = _result_ids([query])
+                self.assertIn("system.about", identifiers)
+        metas = _result_metas(["system.about"])
+        serialized = GLib.Variant("(aa{sv})", (metas,)).unpack()[0]
+        self.assertEqual(serialized[0]["id"], "system.about")
+        self.assertEqual(serialized[0]["name"], "About AnduinOS")
+        self.assertEqual(serialized[0]["gicon"], "com.anduinos.AboutAnduinOS")
+        self.assertEqual(_activation_arguments("system.about"), ["aosver"])
+
     def test_subsearch_can_only_refine_previous_results(self):
         previous = _result_ids(["memory"])
         refined = _result_ids(["virtual", "memory"], previous)
