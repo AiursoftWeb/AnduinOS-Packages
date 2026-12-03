@@ -3942,21 +3942,50 @@ def _disk_layout_swap_sizing(shared, *, encrypted=False, include_recovery=False)
     )
 
 
-def _disk_encryption_available(shared):
+def _disk_encryption_platform(shared):
     # Both the test bypass and future activation grant the same capability.
     if not shared.get("has_pro_entitlement"):
-        return False
+        return None
     if shared.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
-        return False
+        return None
     if shared.get("filesystem", "btrfs") not in {"btrfs", "ext4"}:
-        return False
+        return None
     platform = shared.get("_platform_probe_result")
     if platform is None:
         try:
             platform = probe_platform()
         except (RuntimeError, ValueError):
-            return False
-    return platform.firmware is Firmware.UEFI
+            return None
+    return platform
+
+
+def _disk_encryption_available(shared):
+    platform = _disk_encryption_platform(shared)
+    return platform is not None and platform.firmware is Firmware.UEFI
+
+
+def _disk_encryption_unavailable_for_bios(shared):
+    platform = _disk_encryption_platform(shared)
+    return platform is not None and platform.firmware is Firmware.BIOS
+
+
+def _disk_encryption_bios_unavailable_group(lang):
+    group = Adw.PreferencesGroup(title=_("Disk encryption", lang))
+    row = Adw.ActionRow(
+        title=_("Disk encryption requires UEFI boot", lang),
+        subtitle=_(
+            "This computer was started in Legacy BIOS (CSM) mode. "
+            "To enable disk encryption, switch your firmware to UEFI mode "
+            "and boot the installer again.",
+            lang,
+        ),
+        activatable=False,
+    )
+    icon = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
+    icon.add_css_class("warning")
+    row.add_prefix(icon)
+    group.add(row)
+    return group
 
 
 def _disk_encryption_control(shared, lang, changed):
@@ -4208,6 +4237,8 @@ def build_disk_layout_page(shared, nav_view):
                 shared, lang, settings_changed
             )
             settings.append(encryption_group)
+        elif _disk_encryption_unavailable_for_bios(shared):
+            settings.append(_disk_encryption_bios_unavailable_group(lang))
 
         recovery_group = Adw.PreferencesGroup(
             title=_("Emergency recovery environment", lang)

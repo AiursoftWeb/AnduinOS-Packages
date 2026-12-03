@@ -174,8 +174,20 @@ class DiskEncryptionPageTests(unittest.TestCase):
                 shared.update(updates)
                 with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
                     page = pages.build_disk_layout_page(shared, Mock())
+                widgets = list(descendants(page))
                 self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow)
-                                     for w in descendants(page)))
+                                     for w in widgets))
+                bios_notice = [
+                    w for w in widgets
+                    if isinstance(w, Adw.ActionRow)
+                    and w.get_title() == "Disk encryption requires UEFI boot"
+                ]
+                if updates.get("has_pro_entitlement"):
+                    self.assertEqual(len(bios_notice), 1)
+                    self.assertIn("Legacy BIOS (CSM)", bios_notice[0].get_subtitle())
+                    self.assertFalse(bios_notice[0].get_activatable())
+                else:
+                    self.assertEqual(bios_notice, [])
 
         disk = manual_disk()
         manual_sel = replace(selection(), new_partitions=selection().new_partitions[:1])
@@ -216,6 +228,32 @@ class DiskEncryptionPageTests(unittest.TestCase):
                 self.assertFalse(shared["include_recovery"])
                 re_check.set_active(True)
                 self.assertTrue(shared["include_recovery"])
+
+    def test_pro_bios_shows_localized_uefi_notice_and_proceeds_without_unencrypted_warning(self):
+        shared = state()
+        shared.update(
+            lang="zh_CN",
+            development_mode=False,
+            has_pro_entitlement=True,
+            _platform_probe_result=PlatformProbe(
+                Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+            ),
+        )
+        nav = Mock()
+        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3), \
+                patch("pages.build_user_page", return_value=Adw.NavigationPage()):
+            page = pages.build_disk_layout_page(shared, nav)
+            widgets = list(descendants(page))
+            self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
+            notice = next(
+                w for w in widgets
+                if isinstance(w, Adw.ActionRow)
+                and w.get_title() == "磁盘加密需要 UEFI 启动"
+            )
+            self.assertIn("BIOS (CSM)", notice.get_subtitle())
+            footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
+            footer.next_button.emit("clicked")
+            nav.push.assert_called_once()
 
     def test_manual_minimal_6gib_root_recovers_when_pro_unchecks_recovery(self):
         from installer_core.manual_layout import HARD_MINIMUM_ROOT_MIB, ManualPartitionRequest, ManualPartitionRole
