@@ -2253,3 +2253,27 @@ msgstr "يتطلب تشفير القرص الإقلاع بوضع UEFI"
 
 msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
 msgstr "تم تشغيل هذا الكمبيوتر بوضع Legacy BIOS (CSM). لتمكين تشفير القرص، بدّل البرنامج الثابت إلى وضع UEFI وأعد إقلاع برنامج التثبيت."
+
+msgid "Switch to UEFI boot mode"
+msgstr "التبديل إلى وضع الإقلاع UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "بدأ تشغيل هذا الكمبيوتر في وضع BIOS التقليدي (CSM)."
+
+msgid "Restart Computer"
+msgstr "إعادة تشغيل الكمبيوتر"
+
+msgid "Could not restart computer"
+msgstr "تعذرت إعادة تشغيل الكمبيوتر"
+
+msgid "The computer could not be restarted automatically."
+msgstr "تعذرت إعادة تشغيل الكمبيوتر تلقائيًا."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "تم إقلاع هذا الكمبيوتر حاليًا في وضع التوافق BIOS التقليدي (CSM). إذا كانت اللوحة الأم تدعم ذلك، نوصي بشدة بالتبديل إلى وضع UEFI الحديث قبل تثبيت AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "يوفر UEFI إدارة إقلاع وأنظمة تشغيل متعددة أكثر موثوقية، وإقلاعًا أسرع، ودعمًا كاملاً للإقلاع الآمن (Secure Boot)، وحماية أقوى لأمان النظام."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "انقر على «إعادة تشغيل الكمبيوتر» أدناه، ثم اضغط على مفتاح إعدادات البرنامج الثابت أثناء بدء التشغيل (غالبًا F2 أو Del أو F12) لفتح إعدادات البرنامج الثابت. عطّل CSM أو الإقلاع التقليدي (Legacy Boot)، وبدّل إلى وضع UEFI، ثم أعد التشغيل من وسائط التثبيت هذه. إذا كانت أجهزتك لا تدعم UEFI، يمكنك تخطي هذه الخطوة ومتابعة التثبيت."
