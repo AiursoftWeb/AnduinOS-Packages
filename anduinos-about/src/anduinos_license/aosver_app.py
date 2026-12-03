@@ -32,7 +32,7 @@ from .client import (
     activate_code_privileged,
     activate_saved_privileged,
 )
-from .code import format_code_partial, try_normalize_code
+from .code import format_code, format_code_partial, try_normalize_code
 from .hardware import BoardModelIdentity, collect_board_model_identity
 from .i18n import N_, _
 from .protocol import (
@@ -585,12 +585,13 @@ def _build_gtk_app():
                     if use_saved:
                         result = self._activate_saved_fn()
                     else:
-                        result = self._activate_code_fn(normalized)
+                        result = self._activate_code_fn(format_code(normalized))
                 except Exception as exc:
                     result = ActivationResult(
                         outcome=ActivationOutcome.NETWORK_ERROR,
+                        granted=False,
                         error_code="NETWORK_UNREACHABLE",
-                        detail=str(exc),
+                        server_message=str(exc),
                     )
                 GLib.idle_add(self._finish_activation, result)
 
@@ -598,7 +599,7 @@ def _build_gtk_app():
 
         def _finish_activation(self, result: ActivationResult) -> bool:
             self._set_busy(False)
-            if result.is_licensed:
+            if result.granted and result.outcome is ActivationOutcome.ONLINE_ACTIVATED:
                 self._show_success(_("AnduinOS 2 Pro is now permanently activated on this device."))
                 self._on_activated(result)
             else:
@@ -1035,6 +1036,7 @@ def _build_gtk_app():
             self._window: AboutAnduinOSWindow | None = None
 
         def do_activate(self) -> None:
+            Gtk.Window.set_default_icon_name(APP_ID)
             if self._window is None:
                 self._window = AboutAnduinOSWindow(self, etc_dir=self._etc_dir)
             else:

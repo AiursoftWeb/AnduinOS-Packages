@@ -239,6 +239,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             )
 
         system_actions = [
+            action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
             action("system.virtual-memory"),

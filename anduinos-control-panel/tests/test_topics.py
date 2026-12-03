@@ -39,6 +39,10 @@ class TopicCatalogTests(unittest.TestCase):
             "高级网络": "network.advanced",
             "软件源": "programs.software-source",
             "mirror": "programs.software-source",
+            "about": "system.about",
+            "关于": "system.about",
+            "aosver": "system.about",
+            "激活": "system.about",
         }
         for query, identifier in expected.items():
             with self.subTest(query=query):

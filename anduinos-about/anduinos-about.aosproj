@@ -1,13 +1,15 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-about</PackageName>
-    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS version viewer (aosver) and shared Pro offline verification, activation client, and hardware probe toolkit</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com/pro</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
     <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
     <TargetDistro>anduinos</TargetDistro>
     <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
     <TargetArchitectures>all</TargetArchitectures>
@@ -49,6 +51,12 @@
     <IncludeFile Include="resources/anduinos-logo.svg" Target="/usr/share/anduinos-license/icons/anduinos-logo.svg" />
     <IncludeFolder Include="locale/" Target="/usr/share/locale/" />
     <IncludeFile Include="README.md" Target="/usr/share/doc/anduinos-about/README.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamApplication Include="data/com.anduinos.AboutAnduinOS.desktop" Icon="data/com.anduinos.AboutAnduinOS.svg" />
+    <AppStreamScreenshot Include="screenshots/about-anduinos.png" Default="true" Caption="View your AnduinOS version, hardware details, and Pro activation status" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/about-anduinos-community.png" Caption="Upgrade AnduinOS to Pro or activate with a license code" Environment="GNOME:dark" />
   </ItemGroup>
 
   <ItemGroup>

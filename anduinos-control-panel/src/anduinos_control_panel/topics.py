@@ -72,6 +72,30 @@ def topics() -> tuple[ControlPanelTopic, ...]:
 
     return (
         _topic(
+            "system.about",
+            "system",
+            N_("About AnduinOS"),
+            N_("View OS version, hardware details, and Pro activation"),
+            (
+                "about",
+                "aosver",
+                "version",
+                "edition",
+                "pro",
+                "license",
+                "activate",
+                "activation",
+                "system info",
+                "关于",
+                "版本",
+                "激活",
+                "许可证",
+                "专业版",
+            ),
+            "com.anduinos.AboutAnduinOS",
+            command=("aosver",),
+        ),
+        _topic(
             "system.settings",
             "system",
             N_("System Settings"),
