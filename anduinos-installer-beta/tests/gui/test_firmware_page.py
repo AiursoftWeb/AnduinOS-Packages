@@ -67,7 +67,7 @@ class FirmwarePageTests(unittest.TestCase):
         self.assertFalse(self.next.get_sensitive())
         self.assertEqual(self.request.start.call_count, 2)
 
-    def test_bios_result_is_shown_without_secure_boot_recommendation(self):
+    def test_bios_result_routes_to_uefi_recommendation_not_secure_boot(self):
         self.build()
         result = PlatformProbe(Architecture.AMD64, Firmware.BIOS,
                                SecureBoot.NOT_APPLICABLE)
@@ -76,6 +76,14 @@ class FirmwarePageTests(unittest.TestCase):
                   if isinstance(w, Gtk.Label)]
         self.assertTrue(any('amd64 / bios / Secure Boot: not-applicable' in label
                             for label in labels))
+        with (patch('pages.build_uefi_recommendation_page', return_value='uefi') as uefi,
+              patch('pages.build_secure_boot_page') as secure_boot,
+              patch('pages._build_keyboard_first_page') as keyboard):
+            self.next.emit('clicked')
+        uefi.assert_called_once_with(self.shared, self.nav)
+        secure_boot.assert_not_called()
+        keyboard.assert_not_called()
+        self.nav.push.assert_called_once_with('uefi')
 
     def test_hidden_page_invalidates_pending_delivery(self):
         self.build()
@@ -101,26 +109,36 @@ class FirmwarePageTests(unittest.TestCase):
                     with patch('pages.LatestBackgroundRequest', return_value=request):
                         page = pages.build_firmware_check_page(shared, nav)
                     nav.push(page)
-                    tag = ('secure-boot-recommendation'
-                           if secure_boot is SecureBoot.DISABLED
-                           else 'keyboard')
+                    if firmware is Firmware.BIOS:
+                        tag = 'uefi-recommendation'
+                    elif secure_boot is SecureBoot.DISABLED:
+                        tag = 'secure-boot-recommendation'
+                    else:
+                        tag = 'keyboard'
                     destination = Adw.NavigationPage(title='Next', tag=tag)
-                    with (patch('pages.build_secure_boot_page', return_value=destination) as recommendation,
+                    with (patch('pages.build_uefi_recommendation_page', return_value=destination) as uefi_recommendation,
+                          patch('pages.build_secure_boot_page', return_value=destination) as recommendation,
                           patch('pages.build_network_page', return_value=destination) as network,
                           patch('pages.build_keyboard_page', return_value=destination) as keyboard):
                         result = PlatformProbe(Architecture.AMD64, firmware, secure_boot)
                         request.start.call_args.args[1](result, None)
                     self.assertIs(nav.get_visible_page(), destination)
                     self.assertEqual(shared['_platform_probe_result'], result)
+                    self.assertEqual(uefi_recommendation.call_count,
+                                     int(firmware is Firmware.BIOS))
                     self.assertEqual(recommendation.call_count,
-                                     int(secure_boot is SecureBoot.DISABLED))
+                                     int(firmware is Firmware.UEFI
+                                         and secure_boot is SecureBoot.DISABLED))
                     self.assertEqual(network.call_count,
                                      int(tag == 'network'))
                     self.assertEqual(keyboard.call_count,
                                      int(tag == 'keyboard'))
                     self.assertNotIn('firmware-check', shared['_planned_page_route'])
+                    self.assertEqual('uefi-recommendation' in shared['_planned_page_route'],
+                                     firmware is Firmware.BIOS)
                     self.assertEqual('secure-boot-recommendation' in shared['_planned_page_route'],
-                                     secure_boot is SecureBoot.DISABLED)
+                                     firmware is Firmware.UEFI
+                                     and secure_boot is SecureBoot.DISABLED)
                     stack = nav.get_navigation_stack()
                     self.assertEqual(stack.get_n_items(), 2)
                     self.assertIs(stack.get_item(0), welcome)
@@ -251,6 +269,78 @@ class FirmwarePageTests(unittest.TestCase):
                     _, next_bounds = self.next.compute_bounds(window)
                     self.assertLessEqual(next_bounds.get_y() + next_bounds.get_height(),
                                          window.get_height())
+                finally:
+                    window.destroy()
+
+
+    def test_uefi_recommendation_page_layout_copy_and_actions(self):
+        shared = {
+            'lang': 'en_US',
+            '_page_route_initialized': True,
+            '_platform_probe_result': PlatformProbe(
+                Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+            ),
+        }
+        nav = Mock()
+        nav.get_root.return_value = None
+        page = pages.build_uefi_recommendation_page(shared, nav)
+        self.assertEqual(page.get_tag(), 'uefi-recommendation')
+        labels = [w.get_label() for w in descendants(page)
+                  if isinstance(w, Gtk.Label) and w.get_label()]
+        full_text = ' \n '.join(labels)
+        self.assertIn('Switch to UEFI boot mode', full_text)
+        self.assertIn('Legacy BIOS (CSM)', full_text)
+        # Copy must explain UEFI experience benefits without referencing Pro.
+        self.assertNotIn('Pro', full_text)
+        self.assertNotIn('license', full_text.lower())
+
+        buttons = [w for w in descendants(page) if isinstance(w, Gtk.Button)]
+        restart_btn = next(
+            w for w in buttons if w.get_label() == 'Restart Computer'
+        )
+        self.assertTrue(restart_btn.has_css_class('suggested-action'))
+        skip_buttons = [w for w in buttons if w.get_label() == 'Skip']
+        self.assertEqual(len(skip_buttons), 2)
+
+        with (patch('pages.reboot_computer', return_value=(True, '')) as plain_reboot,
+              patch('pages.reboot_to_firmware_settings') as fw_reboot):
+            restart_btn.emit('clicked')
+        plain_reboot.assert_called_once_with()
+        fw_reboot.assert_not_called()
+
+        with patch('pages._build_keyboard_first_page', return_value='kb') as kb:
+            skip_buttons[0].emit('clicked')
+        kb.assert_called_once_with(shared, nav)
+        nav.push.assert_called_once_with('kb')
+
+    def test_uefi_recommendation_page_fits_normal_and_small_windows(self):
+        for width, height in ((960, 740), (800, 600)):
+            with self.subTest(size=(width, height)):
+                shared = {
+                    'lang': 'en_US',
+                    '_page_route_initialized': True,
+                    '_platform_probe_result': PlatformProbe(
+                        Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+                    ),
+                }
+                window = Adw.Window(default_width=width, default_height=height)
+                try:
+                    load_visual_style(window.get_display())
+                    toolbar = Adw.ToolbarView()
+                    toolbar.add_top_bar(Adw.HeaderBar())
+                    navigation = Adw.NavigationView()
+                    page = pages.build_uefi_recommendation_page(shared, navigation)
+                    navigation.add(page)
+                    toolbar.set_content(navigation)
+                    window.set_content(toolbar)
+                    window.present()
+                    self.settle()
+                    buttons = [w for w in descendants(page)
+                               if isinstance(w, Gtk.Button)]
+                    restart_btn = next(
+                        w for w in buttons if w.get_label() == 'Restart Computer'
+                    )
+                    self.assertTrue(restart_btn.get_mapped())
                 finally:
                     window.destroy()
 

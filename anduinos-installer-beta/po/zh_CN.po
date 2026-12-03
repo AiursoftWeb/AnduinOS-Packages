@@ -2254,3 +2254,27 @@ msgstr "磁盘加密需要 UEFI 启动"
 
 msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
 msgstr "此计算机当前以传统 BIOS (CSM) 模式启动。如需启用磁盘加密，请在主板固件设置中切换为 UEFI 模式后重新启动安装程序。"
+
+msgid "Switch to UEFI boot mode"
+msgstr "切换为 UEFI 启动模式"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "此计算机当前以传统 BIOS (CSM) 模式启动。"
+
+msgid "Restart Computer"
+msgstr "重启计算机"
+
+msgid "Could not restart computer"
+msgstr "无法重启计算机"
+
+msgid "The computer could not be restarted automatically."
+msgstr "无法自动重启此计算机。"
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "此计算机目前正通过传统 BIOS (CSM) 兼容模式启动。如果主板支持，强烈建议在安装 AnduinOS 前切换为现代 UEFI 启动模式。"
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI 模式能够提供更可靠的多系统与引导管理、更快的启动速度、完整的安全启动（Secure Boot）支持，以及更完善的系统安全保护能力。"
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "请点击下方「重启计算机」，在开机画面按下主板设置键（通常为 F2、Del 或 F12）进入固件设置，关闭 CSM 或传统 BIOS 启动并切换为 UEFI 模式，然后重新从此安装介质启动。如果您的硬件不支持 UEFI，也可以跳过此步骤并继续安装。"

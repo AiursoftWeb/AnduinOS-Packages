@@ -641,6 +641,34 @@ _SECURE_BOOT_BODY_MESSAGES = (
         "Secure Boot on. Firmware wording varies by manufacturer."
     ),
 )
+_UEFI_PAGE_TITLE = N_("Switch to UEFI boot mode")
+_UEFI_PAGE_SUBTITLE = N_(
+    "This computer started in Legacy BIOS (CSM) mode."
+)
+_UEFI_REBOOT_LABEL = N_("Restart Computer")
+_UEFI_REBOOT_ERROR_TITLE = N_("Could not restart computer")
+_UEFI_REBOOT_ERROR = N_(
+    "The computer could not be restarted automatically."
+)
+_UEFI_BODY_MESSAGES = (
+    N_(
+        "This computer is currently booted in Legacy BIOS (CSM) compatibility "
+        "mode. If your motherboard supports it, we strongly recommend "
+        "switching to modern UEFI mode before installing AnduinOS."
+    ),
+    N_(
+        "UEFI provides more reliable boot and multi-OS management, faster "
+        "startup, full Secure Boot support, and stronger system security "
+        "protection."
+    ),
+    N_(
+        "Click Restart Computer below, then press your firmware setup key "
+        "during startup (commonly F2, Del, or F12) to open firmware settings. "
+        "Disable CSM or Legacy Boot, switch to UEFI mode, and start from "
+        "this installation media again. If your hardware does not support "
+        "UEFI, you can skip this step and continue installing."
+    ),
+)
 _POWER_SAFE_MESSAGE = N_(
     "Battery power is sufficient or reliable power is connected. "
     "You can continue with the installation."
@@ -731,9 +759,9 @@ def _planned_page_route(shared):
     platform = shared.get("_platform_probe_result")
     if platform is None and not bool(shared.get("development_mode")):
         route.append("firmware-check")
-    if bool(shared.get("development_mode")) or (
-        platform is not None and platform.secure_boot is SecureBoot.DISABLED
-    ):
+    if uefi_recommendation_needed(shared, platform):
+        route.append("uefi-recommendation")
+    elif secure_boot_recommendation_needed(shared, platform):
         route.append("secure-boot-recommendation")
     route.append("keyboard")
     if bool(shared.get("_network_page_planned")):
@@ -857,14 +885,25 @@ def _build_keyboard_first_page(shared, nav_view):
     return build_keyboard_page(shared, nav_view)
 
 
-def secure_boot_recommendation_needed(shared, platform=None) -> bool:
-    """Recommend enabling only when Secure Boot is known to be disabled."""
+def uefi_recommendation_needed(shared, platform=None) -> bool:
+    """Recommend switching to UEFI when booted in Legacy BIOS (CSM) mode."""
 
-    if bool(shared.get("development_mode")):
-        return True
     if platform is None:
         _ensure_initial_page_route(shared)
         platform = shared.get("_platform_probe_result")
+    return platform is not None and platform.firmware is Firmware.BIOS
+
+
+def secure_boot_recommendation_needed(shared, platform=None) -> bool:
+    """Recommend enabling only when UEFI Secure Boot is known to be disabled."""
+
+    if platform is None:
+        _ensure_initial_page_route(shared)
+        platform = shared.get("_platform_probe_result")
+    if platform is not None and platform.firmware is Firmware.BIOS:
+        return False
+    if bool(shared.get("development_mode")):
+        return True
     return platform is not None and platform.secure_boot is SecureBoot.DISABLED
 
 
@@ -872,6 +911,8 @@ def _build_secure_boot_or_keyboard_page(shared, nav_view, *, platform=None):
     if (platform is None and shared.get("_platform_probe_result") is None
             and not shared.get("development_mode")):
         return build_firmware_check_page(shared, nav_view)
+    if uefi_recommendation_needed(shared, platform):
+        return build_uefi_recommendation_page(shared, nav_view)
     if secure_boot_recommendation_needed(shared, platform):
         return build_secure_boot_page(shared, nav_view)
     return _build_keyboard_first_page(shared, nav_view)
@@ -1482,21 +1523,43 @@ def reboot_to_firmware_settings(run=subprocess.run) -> tuple[bool, str]:
     )
 
 
-def build_secure_boot_page(shared, nav_view):
-    """Recommend enabling Secure Boot before network configuration."""
+def reboot_computer(run=subprocess.run) -> tuple[bool, str]:
+    """Ask systemd to restart the computer (used in Legacy BIOS/CSM mode)."""
+
+    try:
+        result = run(
+            ["systemctl", "reboot"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return False, str(error)
+    if result.returncode == 0:
+        return True, ""
+    return False, (result.stderr or result.stdout).strip() or _UEFI_REBOOT_ERROR
+
+
+def _build_firmware_recommendation_page(
+    shared,
+    nav_view,
+    *,
+    page_tag: str,
+    title: str,
+    subtitle: str,
+    body_messages: tuple[str, ...],
+    reboot_label: str,
+    reboot_error_title: str,
+    reboot_fn,
+):
+    """Build a shared firmware-mode recommendation page before installation."""
 
     lang = shared.get("lang", DEFAULT_LANGUAGE)
-    page = Adw.NavigationPage(title=_(_SECURE_BOOT_PAGE_TITLE, lang))
-    page.set_tag("secure-boot-recommendation")
+    page = Adw.NavigationPage(title=_(title, lang))
+    page.set_tag(page_tag)
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    content.append(
-        _page_header(
-            _SECURE_BOOT_PAGE_TITLE,
-            _SECURE_BOOT_PAGE_SUBTITLE,
-            "secure-boot",
-            lang,
-        )
-    )
+    content.append(_page_header(title, subtitle, "secure-boot", lang))
 
     body = card(spacing=16)
     body.set_vexpand(True)
@@ -1505,7 +1568,7 @@ def build_secure_boot_page(shared, nav_view):
     body.set_margin_start(32)
     body.set_margin_end(32)
 
-    for message in _SECURE_BOOT_BODY_MESSAGES:
+    for message in body_messages:
         label = Gtk.Label(
             label=_(message, lang),
             halign=Gtk.Align.START,
@@ -1521,14 +1584,14 @@ def build_secure_boot_page(shared, nav_view):
     def _show_reboot_error(message):
         dialog = Adw.MessageDialog(
             transient_for=nav_view.get_root(),
-            heading=_(_SECURE_BOOT_REBOOT_ERROR_TITLE, lang),
+            heading=_(reboot_error_title, lang),
             body=_(message, lang),
         )
         dialog.add_response("ok", _("OK", lang))
         dialog.present()
 
-    def _restart_to_firmware():
-        succeeded, error = reboot_to_firmware_settings()
+    def _restart():
+        succeeded, error = reboot_fn()
         if not succeeded:
             _show_reboot_error(error)
 
@@ -1539,9 +1602,9 @@ def build_secure_boot_page(shared, nav_view):
         margin_top=8,
     )
     restart_button = _nav_btn(
-        _SECURE_BOOT_REBOOT_LABEL,
+        reboot_label,
         lang,
-        _restart_to_firmware,
+        _restart,
         css_classes=["suggested-action"],
     )
     skip_button = _nav_btn(_SECURE_BOOT_SKIP_LABEL, lang, _continue)
@@ -1557,12 +1620,44 @@ def build_secure_boot_page(shared, nav_view):
         next_label=_SECURE_BOOT_SKIP_LABEL,
         stage=0,
         shared=shared,
-        page_tag="secure-boot-recommendation",
+        page_tag=page_tag,
     )
     navigation.next_button.remove_css_class("suggested-action")
     content.append(navigation)
     _set_page_content(page, content, scroll_body=True)
     return page
+
+
+def build_uefi_recommendation_page(shared, nav_view):
+    """Recommend switching from Legacy BIOS (CSM) to UEFI before configuring."""
+
+    return _build_firmware_recommendation_page(
+        shared,
+        nav_view,
+        page_tag="uefi-recommendation",
+        title=_UEFI_PAGE_TITLE,
+        subtitle=_UEFI_PAGE_SUBTITLE,
+        body_messages=_UEFI_BODY_MESSAGES,
+        reboot_label=_UEFI_REBOOT_LABEL,
+        reboot_error_title=_UEFI_REBOOT_ERROR_TITLE,
+        reboot_fn=lambda: reboot_computer(),
+    )
+
+
+def build_secure_boot_page(shared, nav_view):
+    """Recommend enabling Secure Boot before network configuration."""
+
+    return _build_firmware_recommendation_page(
+        shared,
+        nav_view,
+        page_tag="secure-boot-recommendation",
+        title=_SECURE_BOOT_PAGE_TITLE,
+        subtitle=_SECURE_BOOT_PAGE_SUBTITLE,
+        body_messages=_SECURE_BOOT_BODY_MESSAGES,
+        reboot_label=_SECURE_BOOT_REBOOT_LABEL,
+        reboot_error_title=_SECURE_BOOT_REBOOT_ERROR_TITLE,
+        reboot_fn=lambda: reboot_to_firmware_settings(),
+    )
 
 
 # ── page 2: Network recommendation ───────────────────────────────────────
