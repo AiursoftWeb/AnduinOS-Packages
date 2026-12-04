@@ -19,7 +19,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from .computer_ui import ComputerPage
 from .intel_graphics_ui import IntelGraphicsPage
-from .recovery import RecoveryState, recovery_state, repair_step
+from .recovery import RecoveryState, bootloader_status, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
 from .encryption_ui import create_encryption_page, encryption_summary
 
@@ -520,7 +520,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             recovery_row.page_name = "recovery"
             recovery_row.page_title = _("Recovery Environment")
             self.device_list.append(recovery_row)
-            self.stack.add_named(self._recovery_page(recovery), "recovery")
+            self.stack.add_named(self._recovery_page(recovery, secure_boot), "recovery")
 
         firmware_snapshot = self._firmware_manager.snapshot
         firmware_row = self._device_row(
@@ -1187,7 +1187,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if self.has_pro_entitlement:
             # Reuse this scan's read-only facts. Rendering a home card must not
             # prompt for authorization or start another storage scan.
-            recovery_reason = repair_step(recovery)[1]
+            recovery_reason = repair_step(recovery, secure_boot)[1]
             if encryption.root.filesystem == "ext4":
                 recovery_label = _("Not available")
                 recovery_subtitle = _("Not applicable to ext4. Use Rescue Center from the Live USB.")
@@ -1196,6 +1196,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 recovery_label = _("Ready")
                 recovery_subtitle = _("Configured")
                 recovery_class = "success-pill"
+            elif recovery_reason == "bootloader-required":
+                recovery_label = _("Action required")
+                recovery_subtitle = _("Switch to AnduinOS Bootloader in Secure Boot")
+                recovery_class = "warning-pill"
+            elif recovery_reason == "bootloader-unsupported":
+                recovery_label = _("Not available")
+                recovery_subtitle = _("AnduinOS Bootloader")
+                recovery_class = "installed-pill"
+            elif recovery_reason == "bootloader-unknown":
+                recovery_label = _("Unknown")
+                recovery_subtitle = _("Check recovery configuration")
+                recovery_class = "installed-pill"
             elif recovery.partition is False and not recovery.devices:
                 recovery_label = _("Not installed")
                 recovery_subtitle = _("Recovery partition not found")
@@ -2326,13 +2338,29 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         )
         return page
 
-    def _recovery_page(self, state: RecoveryState) -> Gtk.ScrolledWindow:
+    def _recovery_page(
+        self,
+        state: RecoveryState,
+        secure_boot: SecureBootState | None = None,
+    ) -> Gtk.ScrolledWindow:
         page, content = self._page_shell(
             _("Recovery Environment"),
             _("Package status uses the local APT cache. Software sources are not refreshed."),
         )
         group = Adw.PreferencesGroup()
         content.append(group)
+        bootloader, bootloader_reason = bootloader_status(state, secure_boot)
+        if bootloader is True:
+            bootloader_detail = _("Ready")
+        elif bootloader is None:
+            bootloader_detail = _("Unknown")
+        elif bootloader_reason == "bootloader-unsupported":
+            bootloader_detail = _("Not available")
+        elif secure_boot is not None and secure_boot.grub is not None and secure_boot.grub.installed:
+            bootloader_detail = _("Action required")
+        else:
+            bootloader_detail = _("Not installed")
+
         partition_detail = _("Unknown")
         if state.partition is True:
             partition_detail = _("Present") + " · " + state.devices[0] + " · ext4"
@@ -2353,6 +2381,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 package_detail += " → " + state.candidate
 
         for title, subtitle, good in (
+            (_("AnduinOS Bootloader"), bootloader_detail, bootloader),
             (_("Recovery partition"), partition_detail, state.partition),
             (_("Recovery package"), package_detail, state.up_to_date),
             (_("GRUB menu entry"),
@@ -2376,13 +2405,20 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             indicator.add_css_class("circular")
             row.add_suffix(indicator)
             group.add(row)
-        self._append_recovery_repair(content, state)
+        self._append_recovery_repair(content, state, secure_boot)
         return page
 
-    def _append_recovery_repair(self, content: Gtk.Box, state: RecoveryState) -> None:
-        action, reason = repair_step(state)
+    def _append_recovery_repair(
+        self,
+        content: Gtk.Box,
+        state: RecoveryState,
+        secure_boot: SecureBootState | None = None,
+    ) -> None:
+        action, reason = repair_step(state, secure_boot)
         if reason == "healthy":
             return
+        bootloader, _bootloader_reason = bootloader_status(state, secure_boot)
+        bootloader_label = _("Switch to AnduinOS Bootloader in Secure Boot")
         prepare_label = _("Shrink swap partition and create recovery partition")
         install_label = _("Install or update recovery package")
         boot_label = _("Repair recovery boot menu")
@@ -2392,14 +2428,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         repair.append(heading)
         steps = []
         for number, complete, label in (
-            (1, state.partition, prepare_label),
-            (2, state.up_to_date, install_label),
-            (3, state.grub_entry, boot_label),
+            (1, bootloader, bootloader_label),
+            (2, state.partition, prepare_label),
+            (3, state.up_to_date, install_label),
+            (4, state.grub_entry, boot_label),
         ):
             if complete is not True:
                 steps.append(f"{number}. {label}")
         repair.append(Gtk.Label(label="\n".join(steps), xalign=0, wrap=True))
         descriptions = {
+            "bootloader-required": _("Switch to AnduinOS Bootloader in Secure Boot and finish any pending certificate enrollment or deployment first, then scan again."),
+            "bootloader-unsupported": _("Unable to continue: Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in the current boot mode."),
+            "bootloader-unknown": _("Unable to verify Secure Boot and bootloader status. Scan again and allow the read-only inspection."),
             "no-swap": _("Unable to continue: no ordinary swap partition was found on the system disk."),
             "small-swap": _("Unable to continue: the swap partition is smaller than 512 MiB."),
             "existing-volume": _("Check the configured or duplicate recovery volumes with an administrator, then scan again."),
@@ -2423,8 +2463,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if reason == "interrupted":
             repair.append(Gtk.Label(label=state.preparation.get("backup", ""), xalign=0, wrap=True,
                                     selectable=True))
-        labels = {"prepare": prepare_label, "install": install_label, "boot": boot_label,
-                  "scan": _("Scan again")}
+        labels = {
+            "secure-boot": _("Open Secure Boot"),
+            "prepare": prepare_label,
+            "install": install_label,
+            "boot": boot_label,
+            "scan": _("Scan again"),
+        }
         disabled_prepare = state.partition is False and reason in {
             "no-swap", "small-swap", "multiple-swaps", "memory", "swap-priority", "unsupported-layout",
         }
@@ -2437,6 +2482,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 button.add_css_class("suggested-action")
                 if action == "scan":
                     button.connect("clicked", lambda _button: self.refresh())
+                elif action == "secure-boot":
+                    button.connect("clicked", lambda _button: self._select_page("secure-boot"))
                 else:
                     button.connect("clicked", lambda clicked: self._confirm_recovery_repair(clicked, action, state))
             repair.append(button)

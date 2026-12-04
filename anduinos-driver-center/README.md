@@ -57,8 +57,12 @@ before its predecessor is retired. The internal startup key stays unchanged;
 no GRUB/initrd regeneration is needed for these changes. External keyslot edits,
 TPM/FIDO enrolment and general keyslot editing are outside this first version.
 
-The Recovery Environment page checks the dedicated ext4 partition, the installed
-recovery package against the local APT cache, and the generated GRUB menu entry.
+The Recovery Environment page checks AnduinOS Bootloader readiness first, then
+the dedicated ext4 partition, the installed recovery package against the local
+APT cache, and the generated GRUB menu entry. On UEFI systems, AnduinOS
+Bootloader must be installed, signed, enrolled, and deployed through the Secure
+Boot page before partition preparation, package installation, or boot menu
+repair can run; both the UI and the privileged helper enforce this prerequisite.
 Scanning does not refresh software sources or change the system. A fixed
 read-only polkit probe checks boot information and repair eligibility. Non-green
 checks show ordered repair steps. Explicitly confirmed repairs can prepare a

@@ -290,6 +290,8 @@ def main(arguments: list[str]) -> int:
                 return 0
             case ["recovery-prepare"]:
                 require_pro_license_exact()
+                from anduinos_driver_center.recovery import require_recovery_bootloader
+                require_recovery_bootloader()
                 from anduinos_driver_center.recovery_partition import prepare
                 payload = sys.stdin.read(16385)
                 if len(payload) > 16384:
