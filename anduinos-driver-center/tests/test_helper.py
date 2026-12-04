@@ -53,6 +53,33 @@ class HelperTests(unittest.TestCase):
                 else:
                     pro_gate.assert_not_called()
 
+    def test_recovery_prepare_requires_anduinos_bootloader_before_partitioning(self):
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader",
+                  side_effect=RuntimeError("Switch to AnduinOS Bootloader")) as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 1)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_not_called()
+
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader") as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            patch.object(driver_helper.sys, "stdin", io.StringIO('{"disk": "/dev/vda"}')),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 0)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_called_once_with({"disk": "/dev/vda"})
+
     def test_pro_mutations_require_exact_offline_hardware_license(self):
         for argv in (
             ["encryption-change"],
