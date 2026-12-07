@@ -64,20 +64,7 @@ class PackageTests(unittest.TestCase):
                 machine, sections = assembly.pe_sections(image)  # Also rejects signatures.
                 self.assertEqual(machine, pe_machine)
                 bootnext = read(archive, files, f"usr/lib/anduinos-grub/bootnext{suffix}.efi")
-                bn_machine, bn_sections = assembly.pe_sections(bootnext)  # Also rejects signatures.
-                self.assertEqual(bn_machine, pe_machine)
-                self.assertIn(".text", bn_sections)
-                pe = struct.unpack_from("<I", bootnext, 60)[0]
-                opt = pe + 24
-                subsystem, dll_chars = struct.unpack_from("<HH", bootnext, opt + 68)
-                self.assertEqual(subsystem, 10)
-                self.assertTrue(dll_chars & 0x0100)
-                nsec = struct.unpack_from("<H", bootnext, pe + 6)[0]
-                opt_size = struct.unpack_from("<H", bootnext, pe + 20)[0]
-                for i in range(nsec):
-                    sec_off = opt + opt_size + i * 40
-                    chars = struct.unpack_from("<I", bootnext, sec_off + 36)[0]
-                    self.assertFalse((chars & 0x80000000) and (chars & 0x20000000))
+                assembly.verify_efi_app(bootnext, pe_machine)
                 objects = assembly.grub_objects(sections["mods"])
                 names = {assembly.elf_module_name(data) for kind, data in objects if kind == 0}
                 self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux", "tar",

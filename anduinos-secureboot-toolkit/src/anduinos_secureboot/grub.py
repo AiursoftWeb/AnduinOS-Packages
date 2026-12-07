@@ -242,7 +242,9 @@ def deploy_first_install_companions(runner, esp=boot_chain.ESP, *, store=STORE):
     if not signed.is_file() or not manifest.is_file():
         raise ValueError(f"Signed BootNext helper has not been prepared: {signed}")
     recorded = json.loads(manifest.read_text())
-    if not isinstance(recorded, dict) or not _companion_record_matches(recorded, signed.name, bootnext_src, signed):
+    if (not isinstance(recorded, dict)
+            or recorded.get("certificate_sha256") != digest(certificate)
+            or not _companion_record_matches(recorded, signed.name, bootnext_src, signed)):
         raise ValueError("Prepared BootNext helper does not match the installed package")
     verify_signature(signed, certificate, runner)
     vendor = esp / "EFI/AnduinOS"
@@ -291,6 +293,10 @@ def verify_first_install(runner, esp=boot_chain.ESP):
             deployed_bootnext = vendor / bootnext_src.name
             safe_path(deployed_bootnext)
             verify_signature(deployed_bootnext, certificate, runner)
+            prepared_bootnext = STORE / bootnext_src.name
+            if prepared_bootnext.is_file() and not prepared_bootnext.is_symlink():
+                if digest(deployed_bootnext) != digest(prepared_bootnext):
+                    raise ValueError(f"Installed BootNext helper differs from prepared image: {deployed_bootnext}")
         sources = shim_companions(runner)
         for path in sources.values():
             package_payload(path, runner, {"anduinos-shim-signed"})
@@ -433,6 +439,15 @@ def inspect_active_chain(runner, esp):
         fallback = boot_chain.owned_fallback(runner, esp, target, companions[f"shim{suffix}.efi"])
         if fallback is not None:
             directories.append(fallback)
+        def verify_enrolled(path):
+            for certificate in certificates:
+                try:
+                    verify_signature(path, certificate, runner)
+                    return True
+                except ValueError:
+                    continue
+            return False
+
         for directory in directories:
             for name, source in companions.items():
                 path = directory / (f"BOOT{suffix.upper()}.EFI" if directory == fallback and name.startswith("shim") else name)
@@ -441,25 +456,13 @@ def inspect_active_chain(runner, esp):
             image = directory / f"grub{suffix}.efi"
             if image.is_symlink() or not image.is_file():
                 return "untrusted", f"Installed GRUB is missing or redirected: {image}"
-            for certificate in certificates:
-                try:
-                    verify_signature(image, certificate, runner)
-                    break
-                except ValueError:
-                    continue
-            else:
+            if not verify_enrolled(image):
                 return "untrusted", f"Installed GRUB cannot be verified with an enrolled certificate: {image}"
             bootnext = directory / f"bootnext{suffix}.efi"
             if bootnext.exists() or bootnext.is_symlink():
                 if bootnext.is_symlink() or not bootnext.is_file():
                     return "untrusted", f"Installed BootNext helper is redirected: {bootnext}"
-                for certificate in certificates:
-                    try:
-                        verify_signature(bootnext, certificate, runner)
-                        break
-                    except ValueError:
-                        continue
-                else:
+                if not verify_enrolled(bootnext):
                     return "untrusted", f"Installed BootNext helper cannot be verified with an enrolled certificate: {bootnext}"
         return "trusted", ""
     except (OSError, ValueError, KeyError, TypeError) as error:

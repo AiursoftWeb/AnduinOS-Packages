@@ -59,6 +59,29 @@ def pe_sections(data):
     return machine, sections
 
 
+def verify_efi_app(data, expected_machine):
+    """Verify an unsigned PE32+ EFI application has NX_COMPAT and W^X sections."""
+    machine, sections = pe_sections(data)
+    if machine != expected_machine:
+        raise ValueError(f"Unexpected PE machine: {machine:#x}")
+    if ".text" not in sections:
+        raise ValueError("EFI application is missing .text section")
+    offset, = struct.unpack("<I", region(data, 60, 4))
+    count, = struct.unpack("<H", region(data, offset + 6, 2))
+    optional_size, = struct.unpack("<H", region(data, offset + 20, 2))
+    optional = region(data, offset + 24, optional_size)
+    subsystem, dll_chars = struct.unpack("<HH", region(optional, 68, 4))
+    if subsystem != 10:
+        raise ValueError(f"Expected EFI application subsystem (10), got {subsystem}")
+    if not (dll_chars & 0x0100):
+        raise ValueError("EFI application is missing NX_COMPAT")
+    for index in range(count):
+        header = region(data, offset + 24 + optional_size + index * 40, 40)
+        chars, = struct.unpack_from("<I", header, 36)
+        if (chars & 0x80000000) and (chars & 0x20000000):
+            raise ValueError("EFI application has writable+executable section")
+
+
 def elf_module_name(data):
     if data[:6] != b"\x7fELF\x02\x01":
         raise ValueError("Expected ELF64 little-endian module")

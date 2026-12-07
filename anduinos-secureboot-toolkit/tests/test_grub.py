@@ -350,6 +350,11 @@ class GrubSigningTests(unittest.TestCase):
             self.assertIn(signed_bootnext.name, items)
             self.assertEqual(items[signed_bootnext.name], signed_bootnext)
 
+            # Substituting grub.efi (same MOK signature) for bootnext must fail first-install verification.
+            (vendor / signed_bootnext.name).write_bytes(image.read_bytes())
+            with self.assertRaises(ValueError):
+                grub.verify_first_install(self.runner, esp)
+
             # Tampered bootnext on ESP breaks both active_chain and first-install verification.
             tampered = bytearray(signed_bootnext.read_bytes())
             tampered[0x200] ^= 1

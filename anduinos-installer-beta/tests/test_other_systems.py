@@ -233,12 +233,12 @@ class OtherSystemDiscoveryTests(unittest.TestCase):
         for arch, suffix in ((Architecture.AMD64, "x64"), (Architecture.ARM64, "aa64")):
             with self.subTest(architecture=arch):
                 script = build_windows_grub_script((entry,), architecture=arch)
-                self.assertIn(f'if [ -f "${{fw_path}}/bootnext{suffix}.efi" ]; then', script)
+                self.assertIn(f'if [ -n "${{fw_path}}" -a -f "${{fw_path}}/bootnext{suffix}.efi" ]; then', script)
                 self.assertIn(
-                    f'chainloader "${{fw_path}}/bootnext{suffix}.efi" --partuuid {uuid.lower()} --loader /EFI/Microsoft/Boot/bootmgfw.efi',
+                    f'if chainloader "${{fw_path}}/bootnext{suffix}.efi" --partuuid {uuid.lower()} --loader /EFI/Microsoft/Boot/bootmgfw.efi; then',
                     script,
                 )
-                self.assertIn("        boot\n    fi", script)
+                self.assertIn("            boot\n        fi\n    fi", script)
                 self.assertIn("search --no-floppy --fs-uuid --set=root ABCD-1234", script)
                 self.assertIn("chainloader /EFI/Microsoft/Boot/bootmgfw.efi", script)
                 self.assertLess(

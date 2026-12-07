@@ -449,8 +449,9 @@ def prepare_boot_chain(runner: Runner, esp: Path = ESP, *, payload_loader=None,
             new_number = None
             written = []
             try:
-                # Install shim last so its companion files are available first.
-                for path in sorted(destinations, key=lambda p: p.name.lower().startswith(("shim", "boot"))):
+                # Install shim/BOOT*.EFI last so companion files (including bootnext) land first.
+                last_names = {f"shim{suffix}.efi", f"boot{suffix}.efi"}
+                for path in sorted(destinations, key=lambda p: p.name.lower() in last_names):
                     staged_files[path].replace(path)
                     written.append(path)
                 for parent in {path.parent for path in destinations}:

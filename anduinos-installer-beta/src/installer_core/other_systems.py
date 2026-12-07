@@ -207,9 +207,10 @@ def build_windows_grub_script(
             # if the helper is absent or no matching Boot#### NVRAM entry exists.
             entry_lines.extend(
                 (
-                    f'    if [ -f "${{fw_path}}/bootnext{suffix}.efi" ]; then',
-                    f'        chainloader "${{fw_path}}/bootnext{suffix}.efi" --partuuid {partuuid} --loader {WINDOWS_LOADER_GRUB_PATH}',
-                    "        boot",
+                    f'    if [ -n "${{fw_path}}" -a -f "${{fw_path}}/bootnext{suffix}.efi" ]; then',
+                    f'        if chainloader "${{fw_path}}/bootnext{suffix}.efi" --partuuid {partuuid} --loader {WINDOWS_LOADER_GRUB_PATH}; then',
+                    "            boot",
+                    "        fi",
                     "    fi",
                 )
             )

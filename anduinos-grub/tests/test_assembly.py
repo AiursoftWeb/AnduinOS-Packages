@@ -206,21 +206,7 @@ done
                          "/nodefaultlib", "/nxcompat", "/Brepro", f"/out:{efi}", str(obj)],
                         check=True, capture_output=True, text=True,
                     )
-                    data = efi.read_bytes()
-                    machine, sections = assembly.pe_sections(data)
-                    self.assertEqual(machine, expected_machine)
-                    self.assertIn(".text", sections)
-                    pe = struct.unpack_from("<I", data, 60)[0]
-                    opt = pe + 24
-                    subsystem, dll_chars = struct.unpack_from("<HH", data, opt + 68)
-                    self.assertEqual(subsystem, 10)
-                    self.assertTrue(dll_chars & 0x0100)
-                    nsec = struct.unpack_from("<H", data, pe + 6)[0]
-                    opt_size = struct.unpack_from("<H", data, pe + 20)[0]
-                    for i in range(nsec):
-                        sec_off = opt + opt_size + i * 40
-                        chars = struct.unpack_from("<I", data, sec_off + 36)[0]
-                        self.assertFalse((chars & 0x80000000) and (chars & 0x20000000))
+                    assembly.verify_efi_app(efi.read_bytes(), expected_machine)
 
     def test_project_inputs_follow_suite_and_keep_both_native_tool_payloads(self):
         project = ET.parse(ROOT / "anduinos-grub.aosproj")
