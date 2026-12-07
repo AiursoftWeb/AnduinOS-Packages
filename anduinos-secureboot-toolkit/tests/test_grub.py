@@ -65,6 +65,7 @@ class GrubArchitectureTests(unittest.TestCase):
                 runner = Runner(arch)
                 self.assertEqual(grub.boot_chain.efi_architecture(runner), (suffix, platform, machine))
                 self.assertEqual(grub.source_image(runner).name, f"grub{suffix}.efi")
+                self.assertEqual(grub.bootnext_source_image(runner).name, f"bootnext{suffix}.efi")
                 self.assertEqual(set(grub.shim_companions(runner)), {f"shim{suffix}.efi", f"mm{suffix}.efi"})
                 packages = grub.old_packages(runner)
                 self.assertIn(f"grub-efi-{arch}-signed", packages)
@@ -287,6 +288,76 @@ class GrubSigningTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing"):
                 grub.verify_first_install(self.runner, vendor.parent.parent)
         self.assertEqual(before_identity, (self.key.read_bytes(), self.cert.read_bytes()))
+
+    def test_bootnext_companion_is_signed_deployed_and_inspected(self):
+        previous_umask = os.umask(0o022)
+        self.addCleanup(os.umask, previous_umask)
+        suffix, _, machine = grub.boot_chain.efi_architecture(self.runner)
+        bootnext_src = self.root / f"bootnext{suffix}.efi"
+        data = bytearray(self.source.read_bytes())
+        data[0x201] ^= 0x5A
+        bootnext_src.write_bytes(data)
+        bootnext_src.chmod(0o644)
+
+        image = self.prepare(first_install=True)
+        signed_bootnext = self.store / bootnext_src.name
+        self.assertTrue(signed_bootnext.is_file())
+        grub.verify_signature(signed_bootnext, self.cert, self.runner)
+        manifest = json.loads((self.store / "image.json").read_text())
+        self.assertEqual(manifest["companions"][signed_bootnext.name]["source_sha256"], grub.digest(bootnext_src))
+        self.assertEqual(manifest["companions"][signed_bootnext.name]["image_sha256"], grub.digest(signed_bootnext))
+
+        # Cached retry must not invoke sbsign again.
+        signing_calls = sum(c[0] == "sbsign" for c in self.runner.calls)
+        self.prepare(first_install=True)
+        self.assertEqual(signing_calls, sum(c[0] == "sbsign" for c in self.runner.calls))
+
+        # First-install companion deployment and verification.
+        esp = self.root / "esp"
+        vendor = esp / "EFI/AnduinOS"
+        vendor.mkdir(parents=True)
+        (vendor / image.name).write_bytes(image.read_bytes())
+        companions = {}
+        for name in (f"shim{suffix}.efi", f"mm{suffix}.efi"):
+            source = self.root / name
+            source.write_bytes(image.read_bytes())
+            (vendor / name).write_bytes(source.read_bytes())
+            companions[name] = source
+            self.runner.owners[str(source)] = "anduinos-shim-signed"
+        target = SimpleNamespace(entry=SimpleNamespace(loader=rf"\EFI\AnduinOS\shim{suffix}.efi"))
+        with (patch.object(grub, "STORE", self.store),
+              patch.object(grub, "source_image", return_value=self.source),
+              patch.object(grub, "shim_companions", return_value=companions),
+              patch.object(grub.boot_chain, "resolve_target", return_value=target)):
+            # Missing bootnext on ESP fails first-install verification and reports pending deployment.
+            with self.assertRaises((ValueError, OSError)):
+                grub.verify_first_install(self.runner, esp)
+            pre = grub.inspect_grub(self.runner, privileged=True, esp=esp)
+            self.assertEqual(pre.active_chain, "trusted")
+            self.assertEqual(pre.deployment, "pending")
+            self.assertIn("BootNext", pre.detail)
+
+            # Deploy via first-install companion path.
+            grub.deploy_first_install_companions(self.runner, esp, store=self.store)
+            self.assertEqual((vendor / signed_bootnext.name).read_bytes(), signed_bootnext.read_bytes())
+            grub.verify_first_install(self.runner, esp)
+            self.assertTrue(grub.inspect_grub(self.runner, privileged=True, esp=esp).ready)
+
+            # payloads() includes bootnext for regular upgrades/repairs.
+            with patch.object(grub, "prepare_image", return_value=image):
+                items, actual_machine = grub.payloads(self.runner)
+            self.assertEqual(actual_machine, machine)
+            self.assertIn(signed_bootnext.name, items)
+            self.assertEqual(items[signed_bootnext.name], signed_bootnext)
+
+            # Tampered bootnext on ESP breaks both active_chain and first-install verification.
+            tampered = bytearray(signed_bootnext.read_bytes())
+            tampered[0x200] ^= 1
+            (vendor / signed_bootnext.name).write_bytes(tampered)
+            bad = grub.inspect_grub(self.runner, privileged=True, esp=esp)
+            self.assertEqual(bad.active_chain, "untrusted")
+            with self.assertRaises(ValueError):
+                grub.verify_first_install(self.runner, esp)
 
     def test_offline_verification_uses_managed_signing_identity_instead_of_legacy_copy(self):
         previous_umask = os.umask(0o022)

@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -30,6 +31,18 @@ PACKAGES = ("anduinos-grub", "anduinos-shim-signed")
 def source_image(runner):
     suffix, _, _ = boot_chain.efi_architecture(runner)
     return SOURCE_DIRECTORY / f"grub{suffix}.efi"
+
+
+def bootnext_source_image(runner, *, source=None):
+    suffix, _, _ = boot_chain.efi_architecture(runner)
+    directory = source.parent if source is not None else source_image(runner).parent
+    return directory / f"bootnext{suffix}.efi"
+
+
+def _optional_bootnext_source(runner, *, source=None):
+    path = bootnext_source_image(runner, source=source)
+    safe_path(path)
+    return path if path.is_file() else None
 
 
 def shim_companions(runner):
@@ -97,17 +110,31 @@ def verify_signature(image, certificate, runner):
     boot_chain.verify_image(image, machine, runner)
 
 
+def _companion_record_matches(recorded, name, source, signed):
+    companions = recorded.get("companions")
+    if not isinstance(companions, dict):
+        return False
+    entry = companions.get(name)
+    return (isinstance(entry, dict)
+            and entry.get("source_sha256") == digest(source)
+            and entry.get("image_sha256") == digest(signed))
+
+
 def prepare_image(runner, *, first_install=False, source=None, store=STORE):
     source = source if source is not None else source_image(runner)
     suffix, _, _ = boot_chain.efi_architecture(runner)
     key, certificate = signing_material(runner, first_install=first_install)
     package_payload(source, runner, {"anduinos-grub"})
+    bootnext_src = _optional_bootnext_source(runner, source=source)
+    if bootnext_src is not None:
+        package_payload(bootnext_src, runner, {"anduinos-grub"})
     safe_path(store)
     store.mkdir(parents=True, exist_ok=True, mode=0o755)
     image, public = store / f"grub{suffix}.efi", store / "certificate.der"
     manifest = store / "image.json"
+    bootnext_image = store / bootnext_src.name if bootnext_src is not None else None
     expected = {"source_sha256": digest(source), "certificate_sha256": digest(certificate)}
-    for path in (image, public, manifest):
+    for path in (image, public, manifest, *(p for p in (bootnext_image,) if p is not None)):
         safe_path(path)
     cached = False
     if image.is_file() and public.is_file() and manifest.is_file():
@@ -117,8 +144,15 @@ def prepare_image(runner, *, first_install=False, source=None, store=STORE):
                       and all(recorded.get(k) == v for k, v in expected.items())
                       and recorded.get("image_sha256") == digest(image)
                       and digest(public) == expected["certificate_sha256"])
+            if cached and bootnext_src is not None:
+                cached = (bootnext_image.is_file()
+                          and _companion_record_matches(recorded, bootnext_image.name, bootnext_src, bootnext_image))
+            elif cached and recorded.get("companions"):
+                cached = False
             if cached:
                 verify_signature(image, certificate, runner)
+                if bootnext_image is not None:
+                    verify_signature(bootnext_image, certificate, runner)
         except (OSError, ValueError):
             # Only derived cache validation is recoverable. Authority and
             # pristine package checks above must still fail before signing.
@@ -126,7 +160,7 @@ def prepare_image(runner, *, first_install=False, source=None, store=STORE):
     if cached:
         _compatibility_image(image, runner)
         return image
-    # Sign only a package-owned pristine template. Never bless an ESP file.
+    # Sign only package-owned pristine templates. Never bless an ESP file.
     with tempfile.TemporaryDirectory(prefix=".candidate-", dir=store) as directory:
         candidate = Path(directory) / image.name
         pem = Path(directory) / "certificate.pem"
@@ -137,7 +171,22 @@ def prepare_image(runner, *, first_install=False, source=None, store=STORE):
         verify_signature(candidate, certificate, runner)
         image_bytes = candidate.read_bytes()
         expected["image_sha256"] = hashlib.sha256(image_bytes).hexdigest()
+        bootnext_bytes = None
+        if bootnext_src is not None:
+            bn_candidate = Path(directory) / bootnext_image.name
+            boot_chain.command(runner, ["sbsign", "--key", str(key), "--cert", str(pem),
+                                       "--output", str(bn_candidate), str(bootnext_src)])
+            verify_signature(bn_candidate, certificate, runner)
+            bootnext_bytes = bn_candidate.read_bytes()
+            expected["companions"] = {
+                bootnext_image.name: {
+                    "source_sha256": digest(bootnext_src),
+                    "image_sha256": hashlib.sha256(bootnext_bytes).hexdigest(),
+                },
+            }
         atomic_write(image, image_bytes, 0o644)
+        if bootnext_image is not None and bootnext_bytes is not None:
+            atomic_write(bootnext_image, bootnext_bytes, 0o644)
         atomic_write(public, certificate.read_bytes(), 0o644)
         atomic_write(manifest, json.dumps(expected).encode(), 0o644)
     # Compatibility with grub-install's --uefi-secure-boot and the installer.
@@ -158,11 +207,65 @@ def _compatibility_image(image, runner):
 def payloads(runner):
     image = prepare_image(runner)
     _, _, machine = boot_chain.efi_architecture(runner)
+    items = {image.name: image}
+    bootnext_src = _optional_bootnext_source(runner)
+    if bootnext_src is not None:
+        bootnext = image.parent / bootnext_src.name
+        safe_path(bootnext)
+        boot_chain.verify_image(bootnext, machine, runner)
+        items[bootnext.name] = bootnext
     companions = shim_companions(runner)
     for path in companions.values():
         package_payload(path, runner, {"anduinos-shim-signed"})
         boot_chain.verify_image(path, machine, runner)
-    return {image.name: image, **companions}, machine
+    return {**items, **companions}, machine
+
+
+def _first_install_certificate(runner):
+    certificate = identity.LEGACY_CERTIFICATE
+    if identity.current_identity(identity.ROOT):
+        _, certificate = identity.selected_paths(identity.ROOT, runner=runner)
+    return certificate
+
+
+def deploy_first_install_companions(runner, esp=boot_chain.ESP, *, store=STORE):
+    """Deploy signed GRUB companion EFI images that grub-install does not copy."""
+    bootnext_src = _optional_bootnext_source(runner)
+    if bootnext_src is None:
+        return
+    package_payload(bootnext_src, runner, {"anduinos-grub"})
+    certificate = _first_install_certificate(runner)
+    signed = store / bootnext_src.name
+    manifest = store / "image.json"
+    safe_path(signed)
+    safe_path(manifest)
+    if not signed.is_file() or not manifest.is_file():
+        raise ValueError(f"Signed BootNext helper has not been prepared: {signed}")
+    recorded = json.loads(manifest.read_text())
+    if not isinstance(recorded, dict) or not _companion_record_matches(recorded, signed.name, bootnext_src, signed):
+        raise ValueError("Prepared BootNext helper does not match the installed package")
+    verify_signature(signed, certificate, runner)
+    vendor = esp / "EFI/AnduinOS"
+    safe_path(vendor)
+    if not vendor.is_dir():
+        raise ValueError(f"AnduinOS EFI directory is missing: {vendor}")
+    destination = vendor / signed.name
+    safe_path(destination)
+    if destination.exists() and not destination.is_file():
+        raise ValueError(f"Unsafe EFI destination: {destination}")
+    with tempfile.TemporaryDirectory(prefix=".bootnext-", dir=vendor) as directory:
+        staged = Path(directory) / signed.name
+        shutil.copyfile(signed, staged)
+        verify_signature(staged, certificate, runner)
+        with staged.open("rb") as stream:
+            os.fsync(stream.fileno())
+        staged.replace(destination)
+    descriptor = os.open(vendor, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    boot_chain.command(runner, ["sync", "-f", str(esp)])
 
 
 def verify_first_install(runner, esp=boot_chain.ESP):
@@ -180,10 +283,14 @@ def verify_first_install(runner, esp=boot_chain.ESP):
         package_payload(source, runner, {"anduinos-grub"})
         deployed = vendor / f"grub{suffix}.efi"
         safe_path(deployed)
-        certificate = identity.LEGACY_CERTIFICATE
-        if identity.current_identity(identity.ROOT):
-            _, certificate = identity.selected_paths(identity.ROOT, runner=runner)
+        certificate = _first_install_certificate(runner)
         verify_signature(deployed, certificate, runner)
+        bootnext_src = _optional_bootnext_source(runner, source=source)
+        if bootnext_src is not None:
+            package_payload(bootnext_src, runner, {"anduinos-grub"})
+            deployed_bootnext = vendor / bootnext_src.name
+            safe_path(deployed_bootnext)
+            verify_signature(deployed_bootnext, certificate, runner)
         sources = shim_companions(runner)
         for path in sources.values():
             package_payload(path, runner, {"anduinos-shim-signed"})
@@ -281,7 +388,7 @@ def deploy(runner, *, package_transaction=False, esp=boot_chain.ESP):
     fallback = boot_chain.owned_fallback(runner, esp, target, shim_companions(runner)[f"shim{suffix}.efi"])
     if fallback is not None:
         (backup / "fallback").mkdir(mode=0o700)
-        for name in (f"BOOT{suffix.upper()}.EFI", f"grub{suffix}.efi", f"mm{suffix}.efi", "grub.cfg"):
+        for name in (f"BOOT{suffix.upper()}.EFI", f"grub{suffix}.efi", f"bootnext{suffix}.efi", f"mm{suffix}.efi", "grub.cfg"):
             path = fallback / name
             if path.is_file() and not path.is_symlink():
                 atomic_write(backup / "fallback" / name, path.read_bytes(), 0o600)
@@ -342,6 +449,18 @@ def inspect_active_chain(runner, esp):
                     continue
             else:
                 return "untrusted", f"Installed GRUB cannot be verified with an enrolled certificate: {image}"
+            bootnext = directory / f"bootnext{suffix}.efi"
+            if bootnext.exists() or bootnext.is_symlink():
+                if bootnext.is_symlink() or not bootnext.is_file():
+                    return "untrusted", f"Installed BootNext helper is redirected: {bootnext}"
+                for certificate in certificates:
+                    try:
+                        verify_signature(bootnext, certificate, runner)
+                        break
+                    except ValueError:
+                        continue
+                else:
+                    return "untrusted", f"Installed BootNext helper cannot be verified with an enrolled certificate: {bootnext}"
         return "trusted", ""
     except (OSError, ValueError, KeyError, TypeError) as error:
         return "unknown", str(error)
@@ -371,6 +490,9 @@ def inspect_grub(runner=None, *, privileged=False, esp=boot_chain.ESP):
         source = source_image(runner)
         signed, certificate = STORE / f"grub{suffix}.efi", STORE / "certificate.der"
         package_payload(source, runner, {"anduinos-grub"})
+        bootnext_src = _optional_bootnext_source(runner, source=source)
+        if bootnext_src is not None:
+            package_payload(bootnext_src, runner, {"anduinos-grub"})
         if not signed.is_file() or not certificate.is_file():
             return replace(state, detail="The package GRUB has not been signed")
         verify_signature(signed, certificate, runner)
@@ -384,6 +506,13 @@ def inspect_grub(runner=None, *, privileged=False, esp=boot_chain.ESP):
                 or recorded.get("image_sha256") != digest(signed)
                 or recorded.get("certificate_sha256") != digest(certificate)):
             return replace(state, deployment="pending", detail="A bootloader update needs signing and deployment")
+        signed_bootnext = None
+        if bootnext_src is not None:
+            signed_bootnext = STORE / bootnext_src.name
+            if (not signed_bootnext.is_file()
+                    or not _companion_record_matches(recorded, signed_bootnext.name, bootnext_src, signed_bootnext)):
+                return replace(state, deployment="pending", detail="A bootloader update needs signing and deployment")
+            verify_signature(signed_bootnext, certificate, runner)
         target = boot_chain.resolve_target(runner, esp)
         vendor = boot_chain.vendor_path(esp, target.entry)
         if "\\shim" not in target.entry.loader.lower():
@@ -394,17 +523,26 @@ def inspect_grub(runner=None, *, privileged=False, esp=boot_chain.ESP):
         verify_signature(deployed, certificate, runner)
         if digest(deployed) != digest(signed):
             return replace(state, deployment="pending", detail="The signed GRUB has not been deployed")
+        if signed_bootnext is not None:
+            deployed_bootnext = vendor / signed_bootnext.name
+            if deployed_bootnext.is_symlink() or not deployed_bootnext.is_file():
+                return replace(state, deployment="pending", detail="The signed BootNext helper has not been deployed")
+            verify_signature(deployed_bootnext, certificate, runner)
+            if digest(deployed_bootnext) != digest(signed_bootnext):
+                return replace(state, deployment="pending", detail="The signed BootNext helper has not been deployed")
         for name, source in shim_companions(runner).items():
             package_payload(source, runner, {"anduinos-shim-signed"})
             boot_chain.verify_image(source, machine, runner)
             if (vendor / name).read_bytes() != source.read_bytes():
                 return replace(state, deployment="pending", detail="The official shim companions need deployment")
         sources = {signed.name: signed, **shim_companions(runner)}
+        if signed_bootnext is not None:
+            sources[signed_bootnext.name] = signed_bootnext
         fallback = boot_chain.owned_fallback(runner, esp, target, sources[f"shim{suffix}.efi"])
         if fallback is not None:
             for name, source in sources.items():
                 path = fallback / (f"BOOT{suffix.upper()}.EFI" if name.startswith("shim") else name)
-                if path.is_symlink() or path.read_bytes() != source.read_bytes():
+                if path.is_symlink() or not path.is_file() or path.read_bytes() != source.read_bytes():
                     return replace(state, deployment="pending", detail="The portable bootloader needs deployment")
         return replace(state, deployment="ready")
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -439,7 +577,10 @@ def install_packages(run):
 
 def update_main(arguments):
     from .operations import LOCK_FILE
-    if os.geteuid() != 0 or arguments not in (["check"], ["prepare"], ["deploy"], ["package-deploy"], ["first-install"], ["first-install-check"]):
+    if os.geteuid() != 0 or arguments not in (
+        ["check"], ["prepare"], ["deploy"], ["package-deploy"],
+        ["first-install"], ["first-install-companions"], ["first-install-check"],
+    ):
         return 64
     runner = SubprocessRunner()
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -450,6 +591,8 @@ def update_main(arguments):
             boot_chain.resolve_target(runner)
         elif arguments in (["prepare"], ["first-install"]):
             prepare_image(runner, first_install=arguments == ["first-install"])
+        elif arguments == ["first-install-companions"]:
+            deploy_first_install_companions(runner)
         elif arguments == ["first-install-check"]:
             verify_first_install(runner)
         else:
