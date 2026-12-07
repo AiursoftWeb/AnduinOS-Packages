@@ -63,6 +63,8 @@ class PackageTests(unittest.TestCase):
                 image = read(archive, files, f"usr/lib/anduinos-grub/grub{suffix}.efi")
                 machine, sections = assembly.pe_sections(image)  # Also rejects signatures.
                 self.assertEqual(machine, pe_machine)
+                bootnext = read(archive, files, f"usr/lib/anduinos-grub/bootnext{suffix}.efi")
+                assembly.verify_efi_app(bootnext, pe_machine)
                 objects = assembly.grub_objects(sections["mods"])
                 names = {assembly.elf_module_name(data) for kind, data in objects if kind == 0}
                 self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux", "tar",

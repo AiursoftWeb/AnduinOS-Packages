@@ -19,8 +19,8 @@ resolve_architectures() {
     arch=$(input_field modules Architecture)
     host_arch=$(dpkg --print-architecture)
     case "$arch" in
-        amd64) platform=x86_64-efi; suffix=x64 ;;
-        arm64) platform=arm64-efi; suffix=aa64 ;;
+        amd64) platform=x86_64-efi; suffix=x64; clang_target=x86_64-unknown-windows ;;
+        arm64) platform=arm64-efi; suffix=aa64; clang_target=aarch64-unknown-windows ;;
         *) echo "Unsupported target architecture: $arch" >&2; exit 1 ;;
     esac
     case "$host_arch" in
@@ -70,6 +70,19 @@ assemble_efi() {
         "$work/grub$suffix.efi" "$work" "$inputs" "$work/re-signing-key.gpg"
 }
 
+compile_bootnext() {
+    local arch_flags=(-mno-stack-arg-probe)
+    if [ "$arch" = amd64 ]; then
+        arch_flags+=(-mno-red-zone)
+    fi
+    clang -target "$clang_target" \
+        -ffreestanding -fno-stack-protector -fshort-wchar \
+        "${arch_flags[@]}" -O2 -Wall -Wextra -Werror \
+        -c bootnext/bootnext.c -o "$work/bootnext.o"
+    lld-link /subsystem:efi_application /entry:efi_main /nodefaultlib /nxcompat /Brepro \
+        /out:"$work/bootnext$suffix.efi" "$work/bootnext.o"
+}
+
 stage_package_files() {
     local doc=$APKG_STAGE_DIR/usr/share/doc/anduinos-grub
     local service
@@ -82,6 +95,7 @@ stage_package_files() {
         cp -a "$inputs/bios/usr/." "$APKG_STAGE_DIR/usr/"
     fi
     install -Dm644 "$work/grub$suffix.efi" "$APKG_STAGE_DIR/usr/lib/anduinos-grub/grub$suffix.efi"
+    install -Dm644 "$work/bootnext$suffix.efi" "$APKG_STAGE_DIR/usr/lib/anduinos-grub/bootnext$suffix.efi"
     install -Dm644 "$work/keyboards.tsv" "$APKG_STAGE_DIR/usr/share/anduinos-grub/unlock-keyboards.tsv"
     install -m755 scripts/grub-multi-install "$APKG_STAGE_DIR/usr/lib/grub/grub-multi-install"
     mkdir -p "$doc" deploy
@@ -98,6 +112,7 @@ verify_package_files() {
     for executable in usr/sbin/update-grub usr/sbin/grub-install usr/bin/grub-mkimage etc/grub.d/05_debian_theme; do
         test -x "$APKG_STAGE_DIR/$executable"
     done
+    test -s "$APKG_STAGE_DIR/usr/lib/anduinos-grub/bootnext$suffix.efi"
     test -s "$APKG_STAGE_DIR/usr/share/grub/default/grub"
     if grep -Eq '@(GRUB|DEFAULT)_' "$APKG_STAGE_DIR/usr/share/grub/default/grub"; then
         echo 'Unexpanded GRUB defaults template' >&2; exit 1
@@ -109,5 +124,6 @@ verify_package_files() {
 resolve_architectures
 validate_input_versions
 assemble_efi
+compile_bootnext
 stage_package_files
 verify_package_files

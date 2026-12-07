@@ -26,7 +26,7 @@ from .execution_boundaries import emit_boundary
 from .esp_replacement import replace_esp_vendor
 from .model import Architecture, EncryptionMode, Filesystem, Firmware, InstallMode, InstallPlan
 from .software import verify_driver_boot_payload
-from .secure_boot import prepare_grub_signature
+from .secure_boot import deploy_grub_companions, prepare_grub_signature
 from .steps import FailurePolicy, InstallContext
 from .storage_planning import (
     GuidedCoexistenceExecutionPlan,
@@ -174,6 +174,8 @@ class InstallBootloaderStep:
                 emit_boundary(context, f"{prefix}-boot-files", "before")
                 replace_esp_vendor(context, target, self.runner)
             self.runner.run(command, timeout=300)
+            if any(arg.startswith("--target=") and arg.endswith("-efi") for arg in command):
+                deploy_grub_companions(self.runner, target, context.plan)
             if vendor_only:
                 emit_boundary(context, f"{prefix}-boot-files", "after")
         if context.plan.storage.encryption is EncryptionMode.LUKS2:
@@ -516,12 +518,16 @@ def _portable_fallback_paths(
     boot_name = "BOOTX64.EFI" if suffix == "x64" else "BOOTAA64.EFI"
     vendor = target / "boot/efi/EFI/AnduinOS"
     fallback = target / "boot/efi/EFI/BOOT"
-    return (
+    pairs = [
         (vendor / f"grub{suffix}.efi", fallback / f"grub{suffix}.efi"),
         (vendor / f"mm{suffix}.efi", fallback / f"mm{suffix}.efi"),
         (vendor / "grub.cfg", fallback / "grub.cfg"),
-        (vendor / f"shim{suffix}.efi", fallback / boot_name),
-    )
+    ]
+    bootnext = vendor / f"bootnext{suffix}.efi"
+    if bootnext.is_file() and not bootnext.is_symlink():
+        pairs.append((bootnext, fallback / f"bootnext{suffix}.efi"))
+    pairs.append((vendor / f"shim{suffix}.efi", fallback / boot_name))
+    return tuple(pairs)
 
 
 def _verify_signed_image(
