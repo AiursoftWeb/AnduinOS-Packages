@@ -22,6 +22,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import sys
 import threading
 from typing import Callable
@@ -105,6 +106,19 @@ class SystemOverview:
     os_version: str
     kernel: str
     hardware_model: str
+    os_major: str = ""
+
+
+def format_banner_brand(overview: SystemOverview) -> str:
+    """Build the winver-style brand wordmark with major version, e.g. ``AnduinOS 2``."""
+    major = overview.os_major.strip()
+    if not major:
+        match = re.search(r"\b(\d+)(?:\.\d+)*\b", overview.os_version)
+        if match:
+            major = match.group(1)
+    if major and not re.search(rf"\b{re.escape(major)}\b", overview.os_name):
+        return f"{overview.os_name} {major}"
+    return overview.os_name
 
 
 def read_os_release(os_release_path: Path = Path("/etc/os-release")) -> dict[str, str]:
@@ -137,11 +151,14 @@ def collect_system_overview(
     pretty = release.get("PRETTY_NAME") or f"{os_name} {version_id}"
     board_info = board or collect_board_model_identity()
     kernel = f"Linux {platform.release()}"
+    major_match = re.match(r"(\d+)", version_id.strip())
+    os_major = major_match.group(1) if major_match else ""
     return SystemOverview(
         os_name=os_name,
         os_version=pretty,
         kernel=kernel,
         hardware_model=board_info.motherboard_model,
+        os_major=os_major,
     )
 
 
@@ -736,17 +753,17 @@ def _build_gtk_app():
             """Open the focused modal activation/upgrade dialog for the current state."""
             status = self.current_status or self._status_reader()
             if status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
-                title = _("Activate AnduinOS Pro")
+                title = _("Activate AnduinOS 2 Pro")
                 button_label = _("Activate Online")
                 saved_code_mode = status.has_saved_code
                 show_purchase_link = False
             elif status.state is SystemLicenseState.PRO_UNACTIVATED:
-                title = _("Activate AnduinOS Pro")
+                title = _("Activate AnduinOS 2 Pro")
                 button_label = _("Activate Online")
                 saved_code_mode = False
                 show_purchase_link = True
             else:
-                title = _("Upgrade to AnduinOS Pro")
+                title = _("Upgrade to AnduinOS 2 Pro")
                 button_label = _("Activate & Upgrade")
                 saved_code_mode = False
                 show_purchase_link = True
@@ -802,7 +819,7 @@ def _build_gtk_app():
                 hexpand=True,
                 valign=Gtk.Align.CENTER,
             )
-            brand = Gtk.Label(label="AnduinOS", xalign=0)
+            brand = Gtk.Label(label=format_banner_brand(overview), xalign=0)
             brand.add_css_class("aosver-brand")
             wordmark_row.append(brand)
 
@@ -875,7 +892,7 @@ def _build_gtk_app():
                 )
             elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
                 body_text = _(
-                    "AnduinOS Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+                    "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
                 )
             elif status.state is SystemLicenseState.PRO_UNACTIVATED:
                 if status.hardware_mismatch:
@@ -884,11 +901,11 @@ def _build_gtk_app():
                     )
                 else:
                     body_text = _(
-                        "AnduinOS Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+                        "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
                     )
             else:
                 body_text = _(
-                    "This copy of AnduinOS Pro is permanently activated on this device."
+                    "This copy of AnduinOS 2 Pro is permanently activated on this device."
                 )
 
             license_label = Gtk.Label(

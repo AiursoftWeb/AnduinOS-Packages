@@ -583,7 +583,7 @@ class WindowScanTests(unittest.TestCase):
                                 labels = [label.get_label() for label in descendants(card)
                                           if isinstance(label, Gtk.Label)]
                                 self.assertIn("👑 Pro feature", labels)
-                                self.assertIn("Purchase AnduinOS Pro", labels)
+                                self.assertIn("Purchase AnduinOS 2 Pro", labels)
                                 launch_aosver.assert_called_once_with()
                                 self.assertIsNone(window.stack.get_child_by_name(target))
                                 self.assertEqual(window.stack.get_visible_child_name(), "home")
@@ -845,7 +845,7 @@ class WindowScanTests(unittest.TestCase):
                         )
                         labels = [lbl.get_label() for lbl in descendants(card) if isinstance(lbl, Gtk.Label)]
                         self.assertIn("👑 Pro feature", labels)
-                        self.assertIn("Activate AnduinOS Pro", labels)
+                        self.assertIn("Activate AnduinOS 2 Pro", labels)
                         with patch.object(window, "_open_about_anduinos") as launch_aosver:
                             card.emit("clicked")
                             launch_aosver.assert_called_once_with()

@@ -131,7 +131,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.report = None
         self.back.set_visible(False)
         self.page(
-            _("AnduinOS Pro Required"),
+            _("AnduinOS 2 Pro Required"),
             _("Offline Updater is only available on an activated AnduinOS 2 Pro system. Open About AnduinOS to activate your license."),
             "changes-prevent-symbolic",
             "warning",
@@ -165,7 +165,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         choose.connect("clicked", self.choose_file)
         self.content.append(choose)
         self.content.append(text(_("or drop an .atgz file here"), "caption", "dim-label"))
-        notice = text(_("Official .atgz update packages are a paid AnduinOS Pro benefit."), "caption", "dim-label")
+        notice = text(_("Official .atgz update packages are a paid AnduinOS 2 Pro benefit."), "caption", "dim-label")
         notice.set_margin_top(28)
         self.content.append(notice)
         self.package_link = Gtk.LinkButton.new_with_label(PRO_PACKAGES_URL, _("Get updates from your Pro benefits center"))

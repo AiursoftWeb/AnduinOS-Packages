@@ -267,7 +267,7 @@ def build_activation_widget(
     chooser_box.add_css_class("strategy-options")
 
     community_radio = _edition_choice_card(
-        _("AnduinOS", lang),
+        _("AnduinOS 2", lang),
         _(
             "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities.",
             lang,
@@ -275,7 +275,7 @@ def build_activation_widget(
         "welcome",
     )
     pro_radio = _edition_choice_card(
-        _("AnduinOS Pro", lang),
+        _("AnduinOS 2 Pro", lang),
         _(
             "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features.",
             lang,
@@ -320,7 +320,7 @@ def build_activation_widget(
 
     purchase_link = Gtk.LinkButton.new_with_label(
         PURCHASE_URL,
-        _("Purchase AnduinOS Pro", lang),
+        _("Purchase AnduinOS 2 Pro", lang),
     )
     purchase_link.set_halign(Gtk.Align.END)
     code_header.append(purchase_link)

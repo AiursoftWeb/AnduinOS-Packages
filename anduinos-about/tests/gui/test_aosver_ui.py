@@ -108,7 +108,7 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIsNotNone(win.upgrade_button)
                 self.assertIsNotNone(win.ok_button)
                 labels = _all_labels(win)
-                self.assertIn("AnduinOS", labels)
+                self.assertIn("AnduinOS 2", labels)
                 self.assertTrue(any("free and open-source" in t for t in labels))
 
                 # Clicking Upgrade opens the focused modal activation dialog
@@ -132,7 +132,13 @@ class AosverGuiTests(unittest.TestCase):
                     form.activate_button.emit("clicked")
                     self.assertEqual(win.current_status.state, SystemLicenseState.PRO_ACTIVATED)
                     labels_after = _all_labels(win)
+                    self.assertIn("AnduinOS 2", labels_after)
+                    self.assertIn("Pro", labels_after)
                     self.assertIn("Activated", labels_after)
+                    self.assertIn(
+                        "This copy of AnduinOS 2 Pro is permanently activated on this device.",
+                        labels_after,
+                    )
                     self.assertIn("AB12CD34", labels_after)
                 finally:
                     dialog.destroy()
@@ -244,7 +250,13 @@ class AosverGuiTests(unittest.TestCase):
             )
             try:
                 labels = _all_labels(win)
+                self.assertIn("AnduinOS 2", labels)
+                self.assertIn("Pro", labels)
                 self.assertIn("Activated", labels)
+                self.assertIn(
+                    "This copy of AnduinOS 2 Pro is permanently activated on this device.",
+                    labels,
+                )
                 self.assertIn("•••••-•••••-•••••-7XYZ", labels)
                 self.assertIn("AB12CD34", labels)
                 self.assertIsNotNone(win.manage_button)

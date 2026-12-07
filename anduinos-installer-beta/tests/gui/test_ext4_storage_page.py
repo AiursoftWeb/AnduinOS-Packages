@@ -48,7 +48,7 @@ class DiskEncryptionPageTests(unittest.TestCase):
                 self.assertFalse(shared["include_recovery"])
                 self.assertTrue(any(
                     isinstance(w, Gtk.LinkButton)
-                    and w.get_label() == "AnduinOS Pro 包含磁盘加密与紧急恢复环境功能，请访问 https://www.anduinos.com/pro"
+                    and w.get_label() == "AnduinOS 2 Pro 包含磁盘加密与紧急恢复环境功能，请访问 https://www.anduinos.com/pro"
                     and w.get_uri() == "https://www.anduinos.com/pro"
                     for w in widgets
                 ))
