@@ -4370,12 +4370,12 @@ def build_disk_layout_page(shared, nav_view):
         pro_upsell.append(Gtk.LinkButton.new_with_label(
             "https://www.anduinos.com/pro",
             _(
-                "AnduinOS Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
+                "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
                 lang,
             ),
         ))
         activate_pro_btn = Gtk.Button(
-            label=_("Activate AnduinOS Pro", lang),
+            label=_("Activate AnduinOS 2 Pro", lang),
             halign=Gtk.Align.START,
         )
         activate_pro_btn.add_css_class("suggested-action")
@@ -7713,11 +7713,11 @@ def build_summary_page(shared, nav_view):
     pro_mode = str(shared.get("pro_activation_mode") or "")
     if pro_mode == "online":
         lines.append(
-            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (activated)', lang)}"
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (activated)', lang)}"
         )
     elif pro_mode == "offline":
         lines.append(
-            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS Pro (offline — activate online after installation)', lang)}"
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (offline — activate online after installation)', lang)}"
         )
 
     if shared.get("has_pro_entitlement") and not guided_mode:

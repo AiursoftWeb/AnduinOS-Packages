@@ -1232,9 +1232,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             )
         else:
             subtitle = (
-                _("Purchase AnduinOS Pro")
+                _("Purchase AnduinOS 2 Pro")
                 if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
-                else _("Activate AnduinOS Pro")
+                else _("Activate AnduinOS 2 Pro")
             )
             for icon, title, target in (
                 ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),

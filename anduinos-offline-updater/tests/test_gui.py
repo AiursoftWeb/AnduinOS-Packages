@@ -441,7 +441,7 @@ class DesktopTests(unittest.TestCase):
         with patch.object(self.gui, "is_pro_activated", return_value=False) as licensed:
             self.window.open_updater()
             labels = self.labels()
-            self.assertIn(self.gui._("AnduinOS Pro Required"), labels)
+            self.assertIn(self.gui._("AnduinOS 2 Pro Required"), labels)
             self.assertIn(self.gui._("Open About AnduinOS"), labels)
             self.assertIn(self.gui._("Check Again"), labels)
             self.assertNotIn(self.gui._("Choose Update File"), labels)
@@ -452,7 +452,7 @@ class DesktopTests(unittest.TestCase):
             licensed.return_value = True
             self.window.open_updater()
             self.assertIn(self.gui._("Choose Update File"), self.labels())
-            self.assertNotIn(self.gui._("AnduinOS Pro Required"), self.labels())
+            self.assertNotIn(self.gui._("AnduinOS 2 Pro Required"), self.labels())
 
 if __name__ == "__main__":
     unittest.main()
