@@ -55,10 +55,6 @@ def display_compatibility_entry(linux_entries: str) -> str:
         return ""
 
     return "\n".join((
-        "set timeout_style=menu",
-        'if [ "${timeout}" -ge 0 -a "${timeout}" -lt 5 ]; then',
-        "  set timeout=5",
-        "fi",
         "menuentry 'AnduinOS (Display Compatibility)' --class anduinos "
         f"--class gnu-linux --class gnu --class os $menuentry_id_option '{ENTRY_ID}' {{",
         *body,

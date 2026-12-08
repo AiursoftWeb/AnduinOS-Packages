@@ -9,14 +9,85 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from anduinos_control_panel.model import (  # noqa: E402
-    GRUB_DISPLAY_LARGE_TEXT,
-    GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
+    GRUB_DISPLAY_HIGH_RESOLUTION,
+    GRUB_DISPLAY_LARGE_TEXT,
+    apply_saved_choice_to_inspection,
     flatpak_installed,
     package_installed,
+    preview_boot_policy,
     read_grub_display_mode,
     read_grub_timeouts,
+    request_special_reboot,
 )
+
+
+def make_inspection(
+    *,
+    mode: str = "automatic",
+    seconds: int | None = None,
+    legacy_style: str | None = None,
+    bfd: str = "available",
+    dual_boot: bool = False,
+    grub_cfg_status: str = "synced",
+    external_sections: tuple[str, ...] = (),
+    config_externally_unsupported: bool = False,
+    safety_min: int | None = None,
+    safety_menu: bool = False,
+    boot_state: str = "normal",
+) -> dict:
+    entries = [
+        {
+            "section": "10_linux",
+            "title": "AnduinOS GNU/Linux",
+            "entry_id": "gnulinux-simple-root",
+            "classes": ["anduinos", "gnu-linux", "os"],
+            "is_foreign_os": False,
+            "is_selectable_default": True,
+            "index": 0,
+            "conditional": False,
+        }
+    ]
+    if dual_boot:
+        entries.append(
+            {
+                "section": "30_os-prober",
+                "title": "Windows Boot Manager",
+                "entry_id": "osprober-efi-1234",
+                "classes": ["windows", "os"],
+                "is_foreign_os": True,
+                "is_selectable_default": True,
+                "index": 1,
+                "conditional": False,
+            }
+        )
+    return {
+        "requested": {
+            "mode": mode,
+            "seconds": seconds,
+            "explicit_style": "menu" if mode == "explicit" else None,
+            "recordfail_timeout": 30,
+            "legacy_style": legacy_style,
+        },
+        "capabilities": {
+            "persistent_environment": bfd,
+            "boot_failure_detection": bfd,
+            "one_shot_boot": bfd,
+            "reboot_to_firmware": "available",
+            "reboot_to_boot_menu": "available",
+        },
+        "safety_constraints": {
+            "min_timeout": safety_min,
+            "require_menu": safety_menu,
+            "sources": ["11_anduinos_intel_xe.cfg"] if safety_min else [],
+        },
+        "entries": entries,
+        "operating_systems_known": grub_cfg_status != "unreadable",
+        "grub_cfg_status": grub_cfg_status,
+        "external_timeout_sections": list(external_sections),
+        "config_externally_unsupported": config_externally_unsupported,
+        "boot_state": boot_state,
+    }
 
 
 class ProbeTests(unittest.TestCase):
@@ -113,6 +184,84 @@ class ProbeTests(unittest.TestCase):
             mode = read_grub_display_mode(defaults, root / "missing")
 
         self.assertEqual(mode, GRUB_DISPLAY_LARGE_TEXT)
+
+    def test_preview_boot_policy_resolves_automatic_explicit_and_safety_constraints(self):
+        single_ext4 = make_inspection(bfd="available", dual_boot=False)
+        preview = preview_boot_policy(single_ext4, "automatic")
+        self.assertEqual(preview.status, "resolved")
+        self.assertEqual(preview.effective.predicted_timeout, 3)
+        self.assertEqual(preview.effective.menu_visibility.value, "hidden")
+
+        single_btrfs = make_inspection(bfd="unavailable", dual_boot=False)
+        preview = preview_boot_policy(single_btrfs, "automatic")
+        self.assertEqual(preview.effective.predicted_timeout, 3)
+        self.assertEqual(preview.effective.menu_visibility.value, "visible")
+
+        dual_boot = make_inspection(bfd="unavailable", dual_boot=True)
+        preview = preview_boot_policy(dual_boot, "automatic")
+        self.assertEqual(preview.effective.predicted_timeout, 10)
+        self.assertEqual(preview.effective.menu_visibility.value, "visible")
+
+        explicit_zero = preview_boot_policy(dual_boot, "0")
+        self.assertEqual(explicit_zero.effective.predicted_timeout, 0)
+        self.assertEqual(explicit_zero.effective.menu_visibility.value, "hidden")
+
+        constrained = make_inspection(
+            bfd="available",
+            dual_boot=False,
+            safety_min=5,
+            safety_menu=True,
+        )
+        preview = preview_boot_policy(constrained, "0")
+        self.assertEqual(preview.effective.predicted_timeout, 5)
+        self.assertEqual(preview.effective.menu_visibility.value, "visible")
+        self.assertTrue(preview.effective.safety_constrained)
+
+        indefinite = preview_boot_policy(constrained, "indefinite")
+        self.assertEqual(indefinite.effective.predicted_timeout, -1)
+        self.assertEqual(indefinite.effective.menu_visibility.value, "visible")
+        self.assertFalse(indefinite.effective.safety_constrained)
+
+    def test_preview_boot_policy_preserves_legacy_pending_and_reports_honest_unknown_or_external(self):
+        legacy_dual = make_inspection(mode="legacy-pending", dual_boot=True)
+        preserved = preview_boot_policy(legacy_dual, "unchanged")
+        self.assertEqual(preserved.status, "resolved")
+        self.assertEqual(preserved.effective.predicted_timeout, 10)
+
+        unreadable = make_inspection(grub_cfg_status="unreadable")
+        self.assertEqual(preview_boot_policy(unreadable, "automatic").status, "unknown")
+
+        stale = make_inspection(grub_cfg_status="stale")
+        self.assertEqual(preview_boot_policy(stale, "automatic").status, "unknown")
+        self.assertEqual(preview_boot_policy(stale, "5").status, "resolved")
+        saved = apply_saved_choice_to_inspection(stale, "5")
+        self.assertEqual(saved["grub_cfg_status"], "synced")
+        self.assertEqual(preview_boot_policy(saved, "5").effective.predicted_timeout, 5)
+
+        external = make_inspection(external_sections=("99_custom_timeout",))
+        self.assertEqual(
+            preview_boot_policy(external, "automatic").status,
+            "externally_managed",
+        )
+
+    def test_request_special_reboot_runs_exact_systemctl_targets(self):
+        runner, calls = self.runner_for([0, 0])
+        self.assertEqual(
+            request_special_reboot("boot-loader-menu", runner).returncode, 0
+        )
+        self.assertEqual(
+            request_special_reboot("firmware-setup", runner).returncode, 0
+        )
+        self.assertEqual(
+            calls,
+            [
+                ["/usr/bin/systemctl", "reboot", "--boot-loader-menu=30s"],
+                ["/usr/bin/systemctl", "reboot", "--firmware-setup"],
+            ],
+        )
+        with self.assertRaises(ValueError):
+            request_special_reboot("invalid-target", runner)
+
 
 if __name__ == "__main__":
     unittest.main()

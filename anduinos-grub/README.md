@@ -17,6 +17,19 @@ BIOS modules. Tools and EFI modules come from Ubuntu's separate `grub2` and
 release mismatch fails the build. Host runtime incompatibility also fails;
 there is no silent fallback to an arbitrary installed tool.
 
+The build also packages `/usr/lib/python3/dist-packages/anduinos_boot_policy.py`
+and patches `00_header`, `30_os-prober`, `grub-mkconfig`, and
+`/usr/share/grub/default/grub` so boot timeout and recovery semantics have one
+owner. `grub-mkconfig` finalizes the policy block from the actually generated
+menu entries before `grub-script-check`, probes `/boot/grub`'s backing device
+for read-only storage (`btrfs`, `cryptodisk`, `diskfilter`, `lvm`) instead of
+assuming environment-block writes succeed, replays existing `30_os-prober`
+entries during cache-only refreshes (`ANDUINOS_OS_PROBER_CACHE_ONLY=1` or
+`no-os-prober`), honors declarative driver safety constraints
+(`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT`, `ANDUINOS_BOOT_SAFETY_REQUIRE_MENU`), and
+preserves ambiguous legacy `0s` Control Panel wait behavior as `legacy-pending`
+until confirmed.
+
 `assemble-efi.py` reads the matching official unsigned EFI's module list,
 font and SBAT, adds Btrfs/LUKS2/Argon2 plus OpenPGP/hashsum verification
 modules (`pgp`, `hashsum`, `sleep`), embeds the pinned `anduinos-re-env`

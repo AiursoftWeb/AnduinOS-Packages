@@ -210,8 +210,8 @@ class OtherSystemDiscoveryTests(unittest.TestCase):
 
         self.assertIn("menuentry 'Windows Boot Manager'", script)
         self.assertIn("--class windows --class os", script)
-        self.assertIn("set timeout_style=menu", script)
-        self.assertIn("set timeout=10", script)
+        self.assertNotIn("timeout_style", script)
+        self.assertNotIn("set timeout", script)
         self.assertIn(
             "search --no-floppy --fs-uuid --set=root ABCD-1234",
             script,

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-grub</PackageName>
-    <PackageVersion>2.1.0-8+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-9+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS GRUB with Btrfs, LUKS2, Argon2id, local unified-MOK signing and Recovery Environment verification</PackageDescription>
     <Section>admin</Section>
@@ -13,6 +13,7 @@
     <TargetArchitectures>amd64 arm64</TargetArchitectures>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
     <Component>main</Component>
+    <Breaks>anduinos-control-panel (&lt;&lt; 2.1.0-12)</Breaks>
     <Provides Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Provides>
     <Conflicts Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Conflicts>
     <Replaces Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Replaces>
@@ -53,6 +54,7 @@
     <Dependency Include="python3-apt" />
     <Suggest Include="os-prober" />
     <PrebuildCommand Run="bash build.sh" />
+    <IncludeFile Include="../lib/boot_policy.py" Target="/usr/lib/python3/dist-packages/anduinos_boot_policy.py" />
     <!-- Apkg auto-detects these service files and generates lifecycle scripts.
          SystemdUnit also copies to /lib, duplicating the /usr/lib payload on
          merged-/usr systems and breaking dpkg unpack/reinstall. -->

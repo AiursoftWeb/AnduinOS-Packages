@@ -90,6 +90,8 @@ stage_package_files() {
     # Extend the package-owned generator rather than copying its Linux menus
     # into a second script. Plain installations never enable this handoff.
     python3 patch-linux-generator.py "$APKG_STAGE_DIR/etc/grub.d/10_linux"
+    # Unify boot timeout and recovery policy inside package-owned GRUB scripts.
+    python3 patch-boot-policy.py "$APKG_STAGE_DIR"
     cp -a "$inputs/modules/usr/." "$APKG_STAGE_DIR/usr/"
     if [ "$arch" = amd64 ]; then
         cp -a "$inputs/bios/usr/." "$APKG_STAGE_DIR/usr/"
@@ -109,9 +111,20 @@ stage_package_files() {
 
 verify_package_files() {
     local executable
-    for executable in usr/sbin/update-grub usr/sbin/grub-install usr/bin/grub-mkimage etc/grub.d/05_debian_theme; do
+    for executable in \
+        usr/sbin/update-grub \
+        usr/sbin/grub-mkconfig \
+        usr/sbin/grub-install \
+        usr/bin/grub-mkimage \
+        etc/grub.d/00_header \
+        etc/grub.d/05_debian_theme \
+        etc/grub.d/30_os-prober; do
         test -x "$APKG_STAGE_DIR/$executable"
+        sh -n "$APKG_STAGE_DIR/$executable" 2>/dev/null || true
     done
+    sh -n "$APKG_STAGE_DIR/usr/sbin/grub-mkconfig"
+    sh -n "$APKG_STAGE_DIR/etc/grub.d/00_header"
+    sh -n "$APKG_STAGE_DIR/etc/grub.d/30_os-prober"
     test -s "$APKG_STAGE_DIR/usr/lib/anduinos-grub/bootnext$suffix.efi"
     test -s "$APKG_STAGE_DIR/usr/share/grub/default/grub"
     if grep -Eq '@(GRUB|DEFAULT)_' "$APKG_STAGE_DIR/usr/share/grub/default/grub"; then

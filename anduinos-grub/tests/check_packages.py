@@ -92,6 +92,21 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue(files[name].mode & 0o111)
                 for name in ("etc/kernel/postinst.d/zz-update-grub", "etc/kernel/postrm.d/zz-update-grub", "etc/grub.d/05_debian_theme"):
                     self.assertTrue(files[name].mode & 0o111)
+                self.assertEqual(
+                    read(archive, files, "usr/lib/python3/dist-packages/anduinos_boot_policy.py"),
+                    (ROOT.parent / "lib/boot_policy.py").read_bytes(),
+                )
+                header_text = read(archive, files, "etc/grub.d/00_header").decode()
+                self.assertIn("cryptodisk | diskfilter | lvm)", header_text)
+                self.assertIn("### BEGIN ANDUINOS_BOOT_POLICY ###", header_text)
+                self.assertNotIn('if [ "$recordfail_broken" = 1 ]', header_text)
+                os_prober_text = read(archive, files, "etc/grub.d/30_os-prober").decode()
+                self.assertIn("replay-cached-os-prober", os_prober_text)
+                self.assertNotIn("set timeout=10", os_prober_text)
+                mkconfig_text = read(archive, files, "usr/sbin/grub-mkconfig").decode()
+                self.assertIn("finalize-grub-cfg", mkconfig_text)
+                defaults_text = read(archive, files, "usr/share/grub/default/grub").decode()
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic", defaults_text)
                 self.assertNotIn("etc/default/grub", files)  # Preserve user configuration.
                 self.assertFalse(any("/monolithic/" in name for name in files))
                 self.assertFalse(any("/lib/shim/" in name for name in files))

@@ -59,6 +59,8 @@ class DisplayCompatibilityTests(unittest.TestCase):
                 self.assertNotIn("vmlinuz-old", fallback)
                 self.assertNotIn("enable_psr=1", fallback)
                 self.assertNotIn("enable_psr=2", fallback)
+                self.assertNotIn("timeout_style", fallback)
+                self.assertNotIn("set timeout", fallback)
 
     def test_ignores_incomplete_or_missing_linux_entries(self):
         self.assertEqual(display_compatibility_entry(""), "")

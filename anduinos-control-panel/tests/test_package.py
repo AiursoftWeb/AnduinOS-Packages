@@ -13,6 +13,23 @@ from anduinos_control_panel import app
 
 
 class PackageTests(unittest.TestCase):
+    def test_boot_policy_module_and_anduinos_grub_dependency_are_packaged(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        deps = {
+            node.attrib.get("Include", "")
+            for node in package.findall(".//Dependency")
+        }
+        self.assertIn("anduinos-grub (>= 2.1.0-9)", deps)
+        self.assertNotIn("grub2-common", deps)
+        boot_policy_include = package.find(
+            ".//IncludeFile[@Include='../lib/boot_policy.py']"
+        )
+        self.assertIsNotNone(boot_policy_include)
+        self.assertEqual(
+            boot_policy_include.attrib.get("Target"),
+            "/usr/lib/python3/dist-packages/anduinos_control_panel/_boot_policy.py",
+        )
+
     def test_prediction_package_is_optional_and_shared_settings_are_shipped(self):
         package = ET.parse(ROOT / 'anduinos-control-panel.aosproj')
         self.assertIsNotNone(package.find(".//Recommend[@Include='anduinos-bash-guess-command']"))
