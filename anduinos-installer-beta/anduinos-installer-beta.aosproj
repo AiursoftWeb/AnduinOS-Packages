@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-installer-beta</PackageName>
-    <PackageVersion>2.1.0-41+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-42+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS GTK4 native installer — ground-up rewrite replacing Ubiquity</PackageDescription>
     <Section>admin</Section>
@@ -105,7 +105,7 @@
     <Suggest Include="anduinos-apt-config-for-china" />
     <!-- Required by the gated encrypted-boot path. Suggests records its
          availability without replacing an existing ordinary Ubuntu loader. -->
-    <Suggest Include="anduinos-grub (&gt;= 2.1.0-8)" />
+    <Suggest Include="anduinos-grub (&gt;= 2.1.0-9)" />
   </ItemGroup>
 
   <ItemGroup>

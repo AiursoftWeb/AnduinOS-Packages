@@ -109,7 +109,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             "system",
             N_("Startup and Boot"),
             N_("Change the boot menu wait time"),
-            ("boot", "startup", "grub", "timeout", "default operating system", "dual boot", "启动", "引导", "延时", "默认操作系统", "双系统"),
+            ("boot", "startup", "grub", "timeout", "default operating system", "dual boot", "uefi", "firmware", "recovery", "启动", "引导", "延时", "默认操作系统", "双系统"),
             "system-reboot-symbolic",
             handler="boot-settings",
         ),

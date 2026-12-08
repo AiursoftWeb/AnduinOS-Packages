@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.0-11+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-12+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -31,7 +31,7 @@
     <Dependency Include="gnome-software" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />
-    <Dependency Include="grub2-common" />
+    <Dependency Include="anduinos-grub (&gt;= 2.1.0-9)" />
     <Dependency Include="anduinos-driver-center" />
     <Dependency Include="anduinos-about (&gt;= 2.1.0-2)" />
     <Dependency Include="anduinos-appearance" />
@@ -47,6 +47,7 @@
 
   <ItemGroup>
     <IncludeFile Include="../lib/bash_prediction_settings.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/_prediction_config.py" />
+    <IncludeFile Include="../lib/boot_policy.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/_boot_policy.py" />
     <IncludeScript Include="src/anduinos-control-panel" Target="/usr/bin/anduinos-control-panel" />
     <IncludeFile Include="src/anduinos_control_panel/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/__init__.py" />
     <IncludeFile Include="src/anduinos_control_panel/app.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/app.py" />

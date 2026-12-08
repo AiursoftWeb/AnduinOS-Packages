@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 12:34+0000\n"
+"POT-Creation-Date: 2026-12-08 17:45+0000\n"
 "PO-Revision-Date: 2026-09-09 12:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,171 +17,177 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_control_panel/app.py:82 src/anduinos_control_panel/app.py:102
+#: src/anduinos_control_panel/app.py:93 src/anduinos_control_panel/app.py:113
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "コントロールパネル"
 
-#: src/anduinos_control_panel/app.py:102
+#: src/anduinos_control_panel/app.py:113
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:106 src/anduinos_control_panel/app.py:1955
+#: src/anduinos_control_panel/app.py:117 src/anduinos_control_panel/app.py:2341
 msgid "Search Control Panel"
 msgstr "コントロールパネルを検索"
 
-#: src/anduinos_control_panel/app.py:107
+#: src/anduinos_control_panel/app.py:118
 msgid "Search settings"
 msgstr "設定を検索"
 
-#: src/anduinos_control_panel/app.py:114
+#: src/anduinos_control_panel/app.py:125
+#: src/anduinos_control_panel/topics.py:77
+msgid "About AnduinOS"
+msgstr "AnduinOS について"
+
+#: src/anduinos_control_panel/app.py:126
 msgid "About Control Panel"
 msgstr "コントロールパネルについて"
 
-#: src/anduinos_control_panel/app.py:116
+#: src/anduinos_control_panel/app.py:129
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: src/anduinos_control_panel/app.py:138
+#: src/anduinos_control_panel/app.py:152
 msgid "Adjust your computer's settings"
 msgstr "コンピューターの設定を調整します"
 
-#: src/anduinos_control_panel/app.py:141
+#: src/anduinos_control_panel/app.py:155
 msgid "Choose a category below, or search for a setting."
 msgstr "下のカテゴリを選択するか、設定を検索してください。"
 
-#: src/anduinos_control_panel/app.py:157
+#: src/anduinos_control_panel/app.py:171
 msgid "No settings found"
 msgstr "設定が見つかりません"
 
-#: src/anduinos_control_panel/app.py:158
+#: src/anduinos_control_panel/app.py:172
 msgid "Try a different search."
 msgstr "別のキーワードで検索してください。"
 
-#: src/anduinos_control_panel/app.py:245
-#: src/anduinos_control_panel/topics.py:159
+#: src/anduinos_control_panel/app.py:260
+#: src/anduinos_control_panel/topics.py:183
 msgid "Configure NetworkManager connection profiles"
 msgstr "NetworkManager の接続プロファイルを設定"
 
-#: src/anduinos_control_panel/app.py:247
+#: src/anduinos_control_panel/app.py:262
 msgid "Install Advanced Network Configuration"
 msgstr "高度なネットワーク設定をインストール"
 
-#: src/anduinos_control_panel/app.py:258
-#: src/anduinos_control_panel/topics.py:290
+#: src/anduinos_control_panel/app.py:273
+#: src/anduinos_control_panel/topics.py:314
 msgid "Manage application permissions with Flatseal"
 msgstr "Flatseal を使用してアプリケーションの権限を管理"
 
-#: src/anduinos_control_panel/app.py:260
+#: src/anduinos_control_panel/app.py:275
 msgid "Install Flatseal to manage application permissions"
 msgstr "Flatseal をインストールしてアプリケーションの権限を管理"
 
-#: src/anduinos_control_panel/app.py:270
+#: src/anduinos_control_panel/app.py:284
 msgid "System"
 msgstr "システム"
 
-#: src/anduinos_control_panel/app.py:275
+#: src/anduinos_control_panel/app.py:289
 msgid "Security"
 msgstr "セキュリティ"
 
-#: src/anduinos_control_panel/app.py:280
+#: src/anduinos_control_panel/app.py:294
 msgid "Network and Internet"
 msgstr "ネットワークとインターネット"
 
-#: src/anduinos_control_panel/app.py:285
+#: src/anduinos_control_panel/app.py:299
 msgid "User Accounts"
 msgstr "ユーザーアカウント"
 
-#: src/anduinos_control_panel/app.py:293
+#: src/anduinos_control_panel/app.py:307
 msgid "Hardware and Drivers"
 msgstr "ハードウェアとドライバー"
 
-#: src/anduinos_control_panel/app.py:301
+#: src/anduinos_control_panel/app.py:315
 msgid "Scan documents and select a scanner"
 msgstr "文書をスキャンしてスキャナーを選択"
 
-#: src/anduinos_control_panel/app.py:303
+#: src/anduinos_control_panel/app.py:317
 msgid "Install Document Scanner"
 msgstr "ドキュメントスキャナーをインストール"
 
-#: src/anduinos_control_panel/app.py:309
+#: src/anduinos_control_panel/app.py:323
 msgid "Appearance"
 msgstr "外観"
 
-#: src/anduinos_control_panel/app.py:317
+#: src/anduinos_control_panel/app.py:331
 msgid "Programs"
 msgstr "アプリケーション"
 
-#: src/anduinos_control_panel/app.py:322
+#: src/anduinos_control_panel/app.py:336
 msgid "AI Stack"
 msgstr "AI スタック"
 
-#: src/anduinos_control_panel/app.py:327 src/anduinos_control_panel/app.py:331
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 msgid "Installed"
 msgstr "インストール済み"
 
-#: src/anduinos_control_panel/app.py:327 src/anduinos_control_panel/app.py:331
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 #: src/anduinos_control_panel/prediction_settings.py:44
 msgid "Not installed"
 msgstr "未インストール"
 
-#: src/anduinos_control_panel/app.py:336
+#: src/anduinos_control_panel/app.py:350
 msgid "Configure microphone, language, shortcut, and training"
 msgstr "マイク、言語、ショートカット、音声入力の調整を行う"
 
-#: src/anduinos_control_panel/app.py:338
+#: src/anduinos_control_panel/app.py:352
 msgid "Install private, offline speech-to-text"
 msgstr "プライバシーに配慮したオフライン音声入力をインストール"
 
-#: src/anduinos_control_panel/app.py:344 src/anduinos_control_panel/app.py:1035
+#: src/anduinos_control_panel/app.py:358 src/anduinos_control_panel/app.py:1421
 msgid "Windows Compatibility"
 msgstr "Windows 互換性"
 
-#: src/anduinos_control_panel/app.py:350
+#: src/anduinos_control_panel/app.py:364
 msgid "Open your Windows application environments"
 msgstr "Windows アプリケーション環境を開く"
 
-#: src/anduinos_control_panel/app.py:352
+#: src/anduinos_control_panel/app.py:366
 msgid "Install Bottles to run Windows applications"
 msgstr "Bottles をインストールして Windows アプリケーションを実行"
 
-#: src/anduinos_control_panel/app.py:358
+#: src/anduinos_control_panel/app.py:372
 msgid "Backup and Recovery"
 msgstr "バックアップと復元"
 
-#: src/anduinos_control_panel/app.py:400
+#: src/anduinos_control_panel/app.py:414
 msgid "Open Deja Dup backups"
 msgstr "Deja Dup バックアップを開く"
 
-#: src/anduinos_control_panel/app.py:402
+#: src/anduinos_control_panel/app.py:416
 msgid "Install Deja Dup from the app store"
 msgstr "アプリストアから Deja Dup をインストール"
 
-#: src/anduinos_control_panel/app.py:413 src/anduinos_control_panel/app.py:430
-#: src/anduinos_control_panel/app.py:444 src/anduinos_control_panel/app.py:1986
+#: src/anduinos_control_panel/app.py:427 src/anduinos_control_panel/app.py:432
+#: src/anduinos_control_panel/app.py:449 src/anduinos_control_panel/app.py:463
+#: src/anduinos_control_panel/app.py:2375
 msgid "Setting not found"
 msgstr "設定が見つかりません"
 
-#: src/anduinos_control_panel/app.py:563 src/anduinos_control_panel/app.py:574
-#: src/anduinos_control_panel/app.py:583
+#: src/anduinos_control_panel/app.py:582 src/anduinos_control_panel/app.py:593
+#: src/anduinos_control_panel/app.py:602
 msgid "Could not open this setting"
 msgstr "この設定を開けませんでした"
 
-#: src/anduinos_control_panel/app.py:582
+#: src/anduinos_control_panel/app.py:601 src/anduinos_control_panel/app.py:772
 msgid "The application exited before it could be opened."
 msgstr "アプリケーションは起動が完了する前に終了しました。"
 
-#: src/anduinos_control_panel/app.py:589
+#: src/anduinos_control_panel/app.py:608
 msgid "OK"
 msgstr "OK"
 
-#: src/anduinos_control_panel/app.py:595 src/anduinos_control_panel/app.py:612
-#: src/anduinos_control_panel/app.py:1005
+#: src/anduinos_control_panel/app.py:614 src/anduinos_control_panel/app.py:631
+#: src/anduinos_control_panel/app.py:1391
 #, python-format
 msgid "Install %s?"
 msgstr "%s をインストールしますか？"
 
-#: src/anduinos_control_panel/app.py:597
+#: src/anduinos_control_panel/app.py:616
 #, python-format
 msgid ""
 "%s is a recommended component, but it is not installed. You can reinstall it "
@@ -190,113 +196,164 @@ msgstr ""
 "%s は推奨コンポーネントですが、インストールされていません。今すぐ再インストー"
 "ルできます。"
 
-#: src/anduinos_control_panel/app.py:602 src/anduinos_control_panel/app.py:1008
-#: src/anduinos_control_panel/app.py:1109
-#: src/anduinos_control_panel/app.py:1332
-#: src/anduinos_control_panel/app.py:1533
-#: src/anduinos_control_panel/app.py:1739
+#: src/anduinos_control_panel/app.py:621 src/anduinos_control_panel/app.py:752
+#: src/anduinos_control_panel/app.py:1394
+#: src/anduinos_control_panel/app.py:1495
+#: src/anduinos_control_panel/app.py:1718
+#: src/anduinos_control_panel/app.py:1919
+#: src/anduinos_control_panel/app.py:2125
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/anduinos_control_panel/app.py:603 src/anduinos_control_panel/app.py:1535
+#: src/anduinos_control_panel/app.py:622 src/anduinos_control_panel/app.py:1921
 #: src/anduinos_control_panel/prediction_settings.py:46
 msgid "Install"
 msgstr "インストール"
 
-#: src/anduinos_control_panel/app.py:622
+#: src/anduinos_control_panel/app.py:641
 #, python-format
 msgid "Installing %s…"
 msgstr "%s をインストールしています…"
 
-#: src/anduinos_control_panel/app.py:630 src/anduinos_control_panel/app.py:1077
-#: src/anduinos_control_panel/app.py:1300
-#: src/anduinos_control_panel/app.py:1503
-#: src/anduinos_control_panel/app.py:1707
+#: src/anduinos_control_panel/app.py:649 src/anduinos_control_panel/app.py:1463
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1889
+#: src/anduinos_control_panel/app.py:2093
 #: src/anduinos_control_panel/prediction_settings.py:84
 msgid "Advanced Output"
 msgstr "詳細出力"
 
-#: src/anduinos_control_panel/app.py:633 src/anduinos_control_panel/app.py:794
-#: src/anduinos_control_panel/app.py:1182
-#: src/anduinos_control_panel/app.py:1405
-#: src/anduinos_control_panel/app.py:1632
-#: src/anduinos_control_panel/app.py:1824
+#: src/anduinos_control_panel/app.py:652 src/anduinos_control_panel/app.py:992
+#: src/anduinos_control_panel/app.py:1568
+#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:2018
+#: src/anduinos_control_panel/app.py:2210
 msgid "Close"
 msgstr "閉じる"
 
-#: src/anduinos_control_panel/app.py:659
+#: src/anduinos_control_panel/app.py:678
 msgid "Installation failed"
 msgstr "インストールに失敗しました"
 
-#: src/anduinos_control_panel/app.py:663
+#: src/anduinos_control_panel/app.py:682
 #, python-format
 msgid "%s installed"
 msgstr "インストール完了：%s"
 
-#: src/anduinos_control_panel/app.py:667
+#: src/anduinos_control_panel/app.py:686
 msgid "The recommended component could not be installed."
 msgstr "推奨コンポーネントをインストールできませんでした。"
 
-#: src/anduinos_control_panel/app.py:697
-#: src/anduinos_control_panel/topics.py:86
-msgid "Startup and Boot"
-msgstr "システム起動"
+#: src/anduinos_control_panel/app.py:716 src/anduinos_control_panel/app.py:915
+#: src/anduinos_control_panel/software_sources.py:600
+#: src/anduinos_control_panel/software_sources.py:657
+msgid "Automatic"
+msgstr "自動"
 
-#: src/anduinos_control_panel/app.py:715
-msgid "Boot menu"
-msgstr "ブートメニュー"
-
-#: src/anduinos_control_panel/app.py:717
-msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"ブートメニューがデフォルトのシステムを起動するまでの待機時間を選択します。"
-
-#: src/anduinos_control_panel/app.py:722
-msgid "Default operating system"
-msgstr "デフォルトのオペレーティングシステム"
-
-#: src/anduinos_control_panel/app.py:723
-msgid "Starts automatically when the boot menu wait time ends."
-msgstr "ブートメニューの待機時間が終了すると自動的に開始されます。"
-
-#: src/anduinos_control_panel/app.py:725 src/anduinos_control_panel/app.py:855
-msgid "Current setting (unchanged)"
-msgstr "現在の設定（変更なし）"
-
-#: src/anduinos_control_panel/app.py:729 src/anduinos_control_panel/app.py:1198
-#: src/anduinos_control_panel/app.py:1421
-#: src/anduinos_control_panel/app.py:1650
-#: src/anduinos_control_panel/app.py:1845
-msgid "Retry"
-msgstr "再試行"
-
-#: src/anduinos_control_panel/app.py:733
-msgid "Authentication is required to read the boot menu."
-msgstr "ブートメニューを読み取るには認証が必要です。"
-
-#: src/anduinos_control_panel/app.py:736
-msgid "Boot menu wait time"
-msgstr "ブートメニューの待機時間"
-
-#: src/anduinos_control_panel/app.py:738
-msgid "The same delay is used after an interrupted or unsuccessful startup."
-msgstr "中断または失敗した起動後にも、同じ待機時間が使用されます。"
-
-#: src/anduinos_control_panel/app.py:745
+#: src/anduinos_control_panel/app.py:719 src/anduinos_control_panel/app.py:1065
 #, python-format
 msgid "%d seconds"
 msgstr "%d 秒"
 
-#: src/anduinos_control_panel/app.py:757
+#: src/anduinos_control_panel/app.py:721 src/anduinos_control_panel/app.py:1063
+msgid "Wait indefinitely"
+msgstr "無制限に待機"
+
+#: src/anduinos_control_panel/app.py:735
+msgid "Legacy setting (pending confirmation)"
+msgstr "以前の設定（確認待ち）"
+
+#: src/anduinos_control_panel/app.py:739 src/anduinos_control_panel/app.py:1211
+msgid "Custom setting (unchanged)"
+msgstr "カスタム設定（変更なし）"
+
+#: src/anduinos_control_panel/app.py:750
+msgid "Save or close any open work before restarting."
+msgstr "再起動する前に作業中のファイルを保存または閉じてください。"
+
+#: src/anduinos_control_panel/app.py:753
+msgid "Restart Now"
+msgstr "今すぐ再起動"
+
+#: src/anduinos_control_panel/app.py:766 src/anduinos_control_panel/app.py:774
+msgid "Could not schedule restart"
+msgstr "再起動を予約できませんでした"
+
+#: src/anduinos_control_panel/app.py:799
+#: src/anduinos_control_panel/topics.py:110
+msgid "Startup and Boot"
+msgstr "システム起動"
+
+#: src/anduinos_control_panel/app.py:828
+msgid "Boot menu"
+msgstr "ブートメニュー"
+
+#: src/anduinos_control_panel/app.py:830
+msgid "Choose how long the boot menu waits before starting the default system."
+msgstr ""
+"ブートメニューがデフォルトのシステムを起動するまでの待機時間を選択します。"
+
+#: src/anduinos_control_panel/app.py:835
+msgid "Default operating system"
+msgstr "デフォルトのオペレーティングシステム"
+
+#: src/anduinos_control_panel/app.py:836
+msgid "Starts automatically when the boot menu wait time ends."
+msgstr "ブートメニューの待機時間が終了すると自動的に開始されます。"
+
+#: src/anduinos_control_panel/app.py:838 src/anduinos_control_panel/app.py:1214
+msgid "Current setting (unchanged)"
+msgstr "現在の設定（変更なし）"
+
+#: src/anduinos_control_panel/app.py:843 src/anduinos_control_panel/app.py:1584
+#: src/anduinos_control_panel/app.py:1807
+#: src/anduinos_control_panel/app.py:2036
+#: src/anduinos_control_panel/app.py:2231
+msgid "Retry"
+msgstr "再試行"
+
+#: src/anduinos_control_panel/app.py:848
+msgid "Authentication is required to read the boot menu."
+msgstr "ブートメニューを読み取るには認証が必要です。"
+
+#: src/anduinos_control_panel/app.py:853
+msgid "Boot menu wait time"
+msgstr "ブートメニューの待機時間"
+
+#: src/anduinos_control_panel/app.py:854
+msgid "Time before starting the default operating system."
+msgstr "デフォルトのオペレーティングシステムを起動するまでの待機時間です。"
+
+#: src/anduinos_control_panel/app.py:869
+msgid "System information"
+msgstr "システム情報"
+
+#: src/anduinos_control_panel/app.py:882
+msgid "Operating systems"
+msgstr "オペレーティングシステム"
+
+#: src/anduinos_control_panel/app.py:883
+msgid "Boot failure detection"
+msgstr "起動失敗の検出"
+
+#: src/anduinos_control_panel/app.py:885
+msgid "Effective boot menu timeout"
+msgstr "有効なブートメニュー待機時間"
+
+#: src/anduinos_control_panel/app.py:887
+msgid "Menu visibility"
+msgstr "メニューの表示"
+
+#: src/anduinos_control_panel/app.py:896
 msgid "Boot display"
 msgstr "ブート表示"
 
-#: src/anduinos_control_panel/app.py:759
+#: src/anduinos_control_panel/app.py:898
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "GRUBメニューと起動ロゴのサイズを選択します。"
 
-#: src/anduinos_control_panel/app.py:761
+#: src/anduinos_control_panel/app.py:902
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -304,87 +361,194 @@ msgstr ""
 "高解像度では4Kディスプレイ上のメニュー文字が小さく見えることがあります。起動"
 "時に画面のネイティブ解像度を使用できるとは限りません。"
 
-#: src/anduinos_control_panel/app.py:765
+#: src/anduinos_control_panel/app.py:906
 msgid "Display mode"
 msgstr "表示モード"
 
-#: src/anduinos_control_panel/app.py:772
+#: src/anduinos_control_panel/app.py:914
 msgid "High resolution (if available)"
 msgstr "高解像度（利用可能な場合）"
 
-#: src/anduinos_control_panel/app.py:772
-#: src/anduinos_control_panel/software_sources.py:600
-#: src/anduinos_control_panel/software_sources.py:657
-msgid "Automatic"
-msgstr "自動"
-
-#: src/anduinos_control_panel/app.py:772
+#: src/anduinos_control_panel/app.py:916
 msgid "Large text mode"
 msgstr "大きな文字モード"
 
-#: src/anduinos_control_panel/app.py:796 src/anduinos_control_panel/app.py:1741
-#: src/anduinos_control_panel/app.py:1745
+#: src/anduinos_control_panel/app.py:924
+msgid "Next startup"
+msgstr "次回の起動"
+
+#: src/anduinos_control_panel/app.py:926 src/anduinos_control_panel/app.py:938
+msgid "Restart to Boot Loader Menu"
+msgstr "ブートローダーメニューへ再起動"
+
+#: src/anduinos_control_panel/app.py:927 src/anduinos_control_panel/app.py:939
+msgid "Open the boot loader menu once on the next restart."
+msgstr "次回の再起動時に一度だけブートローダーメニューを開きます。"
+
+#: src/anduinos_control_panel/app.py:945 src/anduinos_control_panel/app.py:959
+msgid "Restart to UEFI Firmware Settings"
+msgstr "UEFI ファームウェア設定へ再起動"
+
+#: src/anduinos_control_panel/app.py:947 src/anduinos_control_panel/app.py:961
+msgid ""
+"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
+"recovery menu."
+msgstr "次回の再起動時にマザーボードの UEFI 設定を開きます。GRUB リカバリメニューは開きません。"
+
+#: src/anduinos_control_panel/app.py:994 src/anduinos_control_panel/app.py:2127
+#: src/anduinos_control_panel/app.py:2131
 msgid "Apply"
 msgstr "適用"
 
-#: src/anduinos_control_panel/app.py:852
-msgid "Custom setting (unchanged)"
-msgstr "カスタム設定（変更なし）"
+#: src/anduinos_control_panel/app.py:1009
+#: src/anduinos_control_panel/app.py:1027
+#: src/anduinos_control_panel/app.py:1046
+#: src/anduinos_control_panel/app.py:1047
+#: src/anduinos_control_panel/app.py:1052
+#: src/anduinos_control_panel/app.py:1072
+msgid "Unknown"
+msgstr "不明"
 
-#: src/anduinos_control_panel/app.py:867
+#: src/anduinos_control_panel/app.py:1011
+msgid "Multiple detected"
+msgstr "複数を検出"
+
+#: src/anduinos_control_panel/app.py:1013
+msgid "Single system"
+msgstr "単一システム"
+
+#: src/anduinos_control_panel/app.py:1017
+msgid "Available"
+msgstr "利用可能"
+
+#: src/anduinos_control_panel/app.py:1020
+msgid "Unavailable"
+msgstr "利用不可"
+
+#: src/anduinos_control_panel/app.py:1023
+msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
+msgstr "/boot/grub が Btrfs、暗号化ストレージ、または LVM 上にある場合はサポートされません。"
+
+#: src/anduinos_control_panel/app.py:1043
+#: src/anduinos_control_panel/app.py:1044
+msgid "Externally managed"
+msgstr "外部で管理"
+
+#: src/anduinos_control_panel/app.py:1056
+msgid "Wait indefinitely (recovery)"
+msgstr "無制限に待機（リカバリ）"
+
+#: src/anduinos_control_panel/app.py:1060
+#, python-format
+msgid "%d seconds (recovery)"
+msgstr "%d 秒（リカバリ）"
+
+#: src/anduinos_control_panel/app.py:1068
+msgid "Visible"
+msgstr "表示"
+
+#: src/anduinos_control_panel/app.py:1070
+msgid "Hidden"
+msgstr "非表示"
+
+#: src/anduinos_control_panel/app.py:1087
+#, python-format
+msgid ""
+"An interrupted startup was detected. The next boot will show the recovery "
+"menu for %d seconds."
+msgstr "前回の起動の中断が検出されました。次回の起動ではリカバリメニューを %d 秒間表示します。"
+
+#: src/anduinos_control_panel/app.py:1099
+#, python-format
+msgid ""
+"An active driver safety policy enforces a visible boot menu for at least %d "
+"seconds."
+msgstr "有効なドライバー安全ポリシーにより、ブートメニューが少なくとも %d 秒間表示されます。"
+
+#: src/anduinos_control_panel/app.py:1109
+msgid ""
+"Your previous effective wait time was preserved after upgrading. Choose "
+"Automatic or a specific wait time to confirm your preference."
+msgstr "アップグレード前の有効な待機時間が保持されています。設定を確定するには「自動」または待機時間を選択してください。"
+
+#: src/anduinos_control_panel/app.py:1115
+msgid ""
+"Boot configuration files changed on disk and have not been applied to the "
+"boot menu yet."
+msgstr "ディスク上のブート設定ファイルが変更されていますが、まだブートメニューに反映されていません。"
+
+#: src/anduinos_control_panel/app.py:1125
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup and other "
+"operating systems cannot be chosen from GRUB."
+msgstr "0 秒に設定すると、通常の起動時にブートメニューがスキップされ、GRUB から他の OS を選択できなくなります。"
+
+#: src/anduinos_control_panel/app.py:1131
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
+"failure detection is unavailable on this storage layout."
+msgstr "0 秒に設定すると、通常の起動時にブートメニューがスキップされます。このストレージ構成では起動失敗の自動検出は利用できません。"
+
+#: src/anduinos_control_panel/app.py:1137
+msgid "With 0 seconds, the boot menu is skipped on normal startup."
+msgstr "0 秒に設定すると、通常の起動時にブートメニューがスキップされます。"
+
+#: src/anduinos_control_panel/app.py:1226
 msgid "Only operating systems already in the boot menu are listed."
 msgstr ""
 "ブートメニューに既に登録されているオペレーティングシステムのみがリストされま"
 "す。"
 
-#: src/anduinos_control_panel/app.py:868
+#: src/anduinos_control_panel/app.py:1229
 msgid "No supported operating systems were found in the boot menu."
 msgstr ""
 "ブートメニューで対応するオペレーティングシステムが見つかりませんでした。"
 
-#: src/anduinos_control_panel/app.py:871 src/anduinos_control_panel/app.py:875
+#: src/anduinos_control_panel/app.py:1233
+#: src/anduinos_control_panel/app.py:1238
 msgid "The boot menu could not be read."
 msgstr "ブートメニューを読み取れません。"
 
-#: src/anduinos_control_panel/app.py:874 src/anduinos_control_panel/app.py:972
-#: src/anduinos_control_panel/app.py:1918
+#: src/anduinos_control_panel/app.py:1236
+#: src/anduinos_control_panel/app.py:1353
+#: src/anduinos_control_panel/app.py:2304
 #: src/anduinos_control_panel/software_sources.py:963
 msgid "Authentication was cancelled."
 msgstr "認証がキャンセルされました。"
 
-#: src/anduinos_control_panel/app.py:886
+#: src/anduinos_control_panel/app.py:1249
 msgid "Reading the boot menu…"
 msgstr "ブートメニューを読み取っています…"
 
-#: src/anduinos_control_panel/app.py:941
+#: src/anduinos_control_panel/app.py:1309
 msgid "Updating the boot menu…"
 msgstr "ブートメニューを更新しています…"
 
-#: src/anduinos_control_panel/app.py:964
+#: src/anduinos_control_panel/app.py:1345
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr "ブート設定が更新されました。変更は次回起動時に適用されます。"
 
-#: src/anduinos_control_panel/app.py:967
+#: src/anduinos_control_panel/app.py:1348
 msgid "Boot settings updated"
 msgstr "ブート設定が更新されました"
 
-#: src/anduinos_control_panel/app.py:974
+#: src/anduinos_control_panel/app.py:1355
 msgid "The boot setting could not be changed."
 msgstr "ブート設定を変更できませんでした。"
 
-#: src/anduinos_control_panel/app.py:1006
+#: src/anduinos_control_panel/app.py:1392
 msgid "This application is available from the app store."
 msgstr "このアプリケーションはアプリストアから利用できます。"
 
-#: src/anduinos_control_panel/app.py:1009
+#: src/anduinos_control_panel/app.py:1395
 msgid "Open App Store"
 msgstr "アプリストアを開く"
 
-#: src/anduinos_control_panel/app.py:1053
+#: src/anduinos_control_panel/app.py:1439
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:1055
+#: src/anduinos_control_panel/app.py:1441
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -392,76 +556,76 @@ msgstr ""
 "Wine と Bottles を使用して、隔離された互換性環境で Windows アプリケーションを"
 "実行します。"
 
-#: src/anduinos_control_panel/app.py:1060
+#: src/anduinos_control_panel/app.py:1446
 msgid "Install Bottles"
 msgstr "Bottles をインストール"
 
-#: src/anduinos_control_panel/app.py:1061
+#: src/anduinos_control_panel/app.py:1447
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Bottles とそのランタイムを Flathub からダウンロードします"
 
-#: src/anduinos_control_panel/app.py:1111
-#: src/anduinos_control_panel/app.py:1334
+#: src/anduinos_control_panel/app.py:1497
+#: src/anduinos_control_panel/app.py:1720
 msgid "Start"
 msgstr "開始"
 
-#: src/anduinos_control_panel/app.py:1153
-#: src/anduinos_control_panel/app.py:1376
-#: src/anduinos_control_panel/app.py:1572
+#: src/anduinos_control_panel/app.py:1539
+#: src/anduinos_control_panel/app.py:1762
+#: src/anduinos_control_panel/app.py:1958
 msgid "Installing…"
 msgstr "インストール中…"
 
-#: src/anduinos_control_panel/app.py:1155
+#: src/anduinos_control_panel/app.py:1541
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr ""
 "Bottles をダウンロードしてインストールしています… 数分かかる場合があります。"
 
-#: src/anduinos_control_panel/app.py:1160
+#: src/anduinos_control_panel/app.py:1546
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Flathub と Bottles のインストール準備中…"
 
-#: src/anduinos_control_panel/app.py:1174
+#: src/anduinos_control_panel/app.py:1560
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles の準備ができました。"
 
-#: src/anduinos_control_panel/app.py:1178
-#: src/anduinos_control_panel/app.py:1401
-#: src/anduinos_control_panel/app.py:1599
-#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:1564
+#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:1985
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Installation completed successfully."
 msgstr "✓ インストールが正常に完了しました。"
 
-#: src/anduinos_control_panel/app.py:1180
+#: src/anduinos_control_panel/app.py:1566
 msgid "Open Bottles"
 msgstr "Bottles を開く"
 
-#: src/anduinos_control_panel/app.py:1185
+#: src/anduinos_control_panel/app.py:1571
 msgid "Bottles installed"
 msgstr "Bottles がインストールされました"
 
-#: src/anduinos_control_panel/app.py:1191
-#: src/anduinos_control_panel/app.py:1414
-#: src/anduinos_control_panel/app.py:1643
+#: src/anduinos_control_panel/app.py:1577
+#: src/anduinos_control_panel/app.py:1800
+#: src/anduinos_control_panel/app.py:2029
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ インストールに失敗しました。詳細出力を確認してください。"
 
-#: src/anduinos_control_panel/app.py:1196
-#: src/anduinos_control_panel/app.py:1419
-#: src/anduinos_control_panel/app.py:1648
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1582
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:2229
 #: src/anduinos_control_panel/software_sources.py:742
 msgid "✗ Operation failed: "
 msgstr "✗ 操作に失敗しました： "
 
-#: src/anduinos_control_panel/app.py:1231
+#: src/anduinos_control_panel/app.py:1617
 msgid "Deja Dup Backups"
 msgstr "Deja Dup バックアップ"
 
-#: src/anduinos_control_panel/app.py:1240
+#: src/anduinos_control_panel/app.py:1626
 msgid "Factory Reset Is Not Available"
 msgstr "工場出荷時設定へのリセットは利用できません"
 
-#: src/anduinos_control_panel/app.py:1242
+#: src/anduinos_control_panel/app.py:1628
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -469,16 +633,16 @@ msgstr ""
 "このシステムでは工場出荷時設定へのリセットを利用できません。有効にするには "
 "AnduinOS を再インストールし、Btrfs ファイルシステムを選択してください。"
 
-#: src/anduinos_control_panel/app.py:1258
-#: src/anduinos_control_panel/topics.py:289
+#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/topics.py:313
 msgid "Permission Settings"
 msgstr "権限設定"
 
-#: src/anduinos_control_panel/app.py:1276
+#: src/anduinos_control_panel/app.py:1662
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:1278
+#: src/anduinos_control_panel/app.py:1664
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -486,43 +650,43 @@ msgstr ""
 "Flatpak アプリケーションがアクセスできるファイル、デバイス、ネットワーク接"
 "続、サービスを確認して管理します。"
 
-#: src/anduinos_control_panel/app.py:1283
+#: src/anduinos_control_panel/app.py:1669
 msgid "Install Flatseal"
 msgstr "Flatseal をインストール"
 
-#: src/anduinos_control_panel/app.py:1285
+#: src/anduinos_control_panel/app.py:1671
 msgid "Administrator authentication is required when installation starts"
 msgstr "インストール開始時に管理者認証が必要です"
 
-#: src/anduinos_control_panel/app.py:1377
+#: src/anduinos_control_panel/app.py:1763
 msgid "Downloading and installing Flatseal…"
 msgstr "Flatseal をダウンロードしてインストールしています…"
 
-#: src/anduinos_control_panel/app.py:1382
+#: src/anduinos_control_panel/app.py:1768
 msgid "Preparing Flatseal installation…"
 msgstr "Flatseal のインストール準備中…"
 
-#: src/anduinos_control_panel/app.py:1397
+#: src/anduinos_control_panel/app.py:1783
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal の準備ができました。"
 
-#: src/anduinos_control_panel/app.py:1403
+#: src/anduinos_control_panel/app.py:1789
 msgid "Open Flatseal"
 msgstr "Flatseal を開く"
 
-#: src/anduinos_control_panel/app.py:1408
+#: src/anduinos_control_panel/app.py:1794
 msgid "Flatseal installed"
 msgstr "Flatseal をインストールしました"
 
-#: src/anduinos_control_panel/app.py:1450
+#: src/anduinos_control_panel/app.py:1836
 msgid "Install Voice Typing"
 msgstr "音声入力機能をインストール"
 
-#: src/anduinos_control_panel/app.py:1468
+#: src/anduinos_control_panel/app.py:1854
 msgid "Offline Voice Typing"
 msgstr "オフライン音声入力"
 
-#: src/anduinos_control_panel/app.py:1470
+#: src/anduinos_control_panel/app.py:1856
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -531,38 +695,38 @@ msgstr ""
 "リケーションに音声入力できます。音声はこのコンピューターの外部には送信されま"
 "せん。"
 
-#: src/anduinos_control_panel/app.py:1475
+#: src/anduinos_control_panel/app.py:1861
 msgid "Private by default"
 msgstr "デフォルトでプライベート"
 
-#: src/anduinos_control_panel/app.py:1476
+#: src/anduinos_control_panel/app.py:1862
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "whisper.cpp を使用して、このコンピューター上で音声を認識します"
 
-#: src/anduinos_control_panel/app.py:1481
+#: src/anduinos_control_panel/app.py:1867
 msgid "About 140 MB to download"
 msgstr "ダウンロードサイズ：約140 MB"
 
-#: src/anduinos_control_panel/app.py:1483
+#: src/anduinos_control_panel/app.py:1869
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr ""
 "多言語 Base モデルが含まれています。オプションのモデルは後で利用できます"
 
-#: src/anduinos_control_panel/app.py:1492
+#: src/anduinos_control_panel/app.py:1878
 #: src/anduinos_control_panel/prediction_settings.py:177
 msgid "Administrator authentication is required when installation starts."
 msgstr "インストール開始時に管理者認証が必要です"
 
-#: src/anduinos_control_panel/app.py:1577
+#: src/anduinos_control_panel/app.py:1963
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "ローカルエンジンと多言語音声モデルをダウンロードしています…"
 
-#: src/anduinos_control_panel/app.py:1583
+#: src/anduinos_control_panel/app.py:1969
 msgid "Preparing Voice Typing installation…"
 msgstr "音声入力のインストール準備中…"
 
-#: src/anduinos_control_panel/app.py:1626
+#: src/anduinos_control_panel/app.py:2012
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -570,25 +734,25 @@ msgstr ""
 "✓ インストールが完了しました。一度サインアウトしてからサインインし、Super + "
 "H を押して音声入力を開始してください。"
 
-#: src/anduinos_control_panel/app.py:1630
+#: src/anduinos_control_panel/app.py:2016
 msgid "Open Settings"
 msgstr "設定を開く"
 
-#: src/anduinos_control_panel/app.py:1636
+#: src/anduinos_control_panel/app.py:2022
 msgid "Voice Typing installed — sign out to finish"
 msgstr ""
 "音声入力がインストールされました — 完了するにはサインアウトしてください"
 
-#: src/anduinos_control_panel/app.py:1667
-#: src/anduinos_control_panel/topics.py:307
+#: src/anduinos_control_panel/app.py:2053
+#: src/anduinos_control_panel/topics.py:331
 msgid "On-device AI"
 msgstr "オンデバイスAI"
 
-#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:2071
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:1687
+#: src/anduinos_control_panel/app.py:2073
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -596,89 +760,89 @@ msgstr ""
 "Why AI アシスタントをこのコンピューター上で実行します。モデルとランタイムは、"
 "このオプションが有効な場合にのみインストールされます。"
 
-#: src/anduinos_control_panel/app.py:1692
+#: src/anduinos_control_panel/app.py:2078
 msgid "Install on-device AI"
 msgstr "オンデバイスAIをインストール"
 
-#: src/anduinos_control_panel/app.py:1693
+#: src/anduinos_control_panel/app.py:2079
 msgid "Enable the local Why AI stack on this computer"
 msgstr "このコンピューター上で Why AI のソフトウェア一式を有効にします"
 
-#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:2173
 msgid "Applying…"
 msgstr "適用中…"
 
-#: src/anduinos_control_panel/app.py:1789
+#: src/anduinos_control_panel/app.py:2175
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr ""
 "Why AI をダウンロードしてインストールしています… 約 10 分かかる場合がありま"
 "す。"
 
-#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:2177
 msgid "Disabling the local Why AI stack…"
 msgstr ""
 "このコンピューター上にある Why AI のソフトウェア一式を無効化しています…"
 
-#: src/anduinos_control_panel/app.py:1798
+#: src/anduinos_control_panel/app.py:2184
 msgid "Preparing package operation…"
 msgstr "パッケージ操作の準備中…"
 
-#: src/anduinos_control_panel/app.py:1812
+#: src/anduinos_control_panel/app.py:2198
 msgid "✓ On-device AI is ready."
 msgstr "✓ オンデバイスAIの準備ができました。"
 
-#: src/anduinos_control_panel/app.py:1814
+#: src/anduinos_control_panel/app.py:2200
 msgid "✓ On-device AI is disabled."
 msgstr "✓ オンデバイスAIが無効化されました。"
 
-#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Change completed successfully."
 msgstr "✓ 変更が正常に完了しました。"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:2215
 msgid "On-device AI enabled"
 msgstr "オンデバイスAIが有効化されました"
 
-#: src/anduinos_control_panel/app.py:1831
+#: src/anduinos_control_panel/app.py:2217
 msgid "On-device AI disabled"
 msgstr "オンデバイスAIが無効化されました"
 
-#: src/anduinos_control_panel/app.py:1839
+#: src/anduinos_control_panel/app.py:2225
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ パッケージ操作に失敗しました。詳細出力を確認してください。"
 
-#: src/anduinos_control_panel/app.py:1920
+#: src/anduinos_control_panel/app.py:2306
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "{command} は終了コード {status} で終了しました"
 
-#: src/anduinos_control_panel/app.py:1947
+#: src/anduinos_control_panel/app.py:2333
 msgid "Open a Control Panel topic"
 msgstr "コントロールパネルの項目を開く"
 
-#: src/anduinos_control_panel/app.py:1948
+#: src/anduinos_control_panel/app.py:2334
 msgid "TOPIC"
 msgstr "項目"
 
-#: src/anduinos_control_panel/app.py:1956
+#: src/anduinos_control_panel/app.py:2342
 msgid "TERMS"
 msgstr "キーワード"
 
-#: src/anduinos_control_panel/app.py:1993
+#: src/anduinos_control_panel/app.py:2392
 msgid "AnduinOS Control Panel"
 msgstr "AnduinOS コントロールパネル"
 
-#: src/anduinos_control_panel/app.py:1995
+#: src/anduinos_control_panel/app.py:2394
 msgid "AnduinOS Team"
 msgstr "AnduinOS チーム"
 
-#: src/anduinos_control_panel/app.py:1997
+#: src/anduinos_control_panel/app.py:2396
 msgid "Find and manage AnduinOS system settings."
 msgstr "AnduinOS のシステム設定を検索して管理します。"
 
 #: src/anduinos_control_panel/prediction_settings.py:25
 #: src/anduinos_control_panel/prediction_settings.py:41
-#: src/anduinos_control_panel/topics.py:196
+#: src/anduinos_control_panel/topics.py:220
 msgid "Bash Command Predictions"
 msgstr "Bash コマンド予測"
 
@@ -817,7 +981,7 @@ msgstr "現在のミラー"
 #: src/anduinos_control_panel/software_sources.py:544
 #: src/anduinos_control_panel/software_sources.py:587
 #: src/anduinos_control_panel/software_sources.py:603
-#: src/anduinos_control_panel/topics.py:260
+#: src/anduinos_control_panel/topics.py:284
 msgid "Software Source"
 msgstr "ソフトウェアソース"
 
@@ -831,7 +995,7 @@ msgid "Keep Your System Up to Date"
 msgstr "システムを最新の状態に保つ"
 
 #: src/anduinos_control_panel/software_sources.py:615
-#: src/anduinos_control_panel/topics.py:261
+#: src/anduinos_control_panel/topics.py:285
 msgid "Security patches and the latest features are just a click away."
 msgstr "セキュリティパッチや最新機能は、クリック一つで入手できます。"
 
@@ -1024,171 +1188,175 @@ msgstr "✓ アップデートのインストールに成功しました！"
 msgid "✗ Installation failed: "
 msgstr "✗ インストール失敗: "
 
-#: src/anduinos_control_panel/topics.py:77
+#: src/anduinos_control_panel/topics.py:78
+msgid "View OS version, hardware details, and Pro activation"
+msgstr "OS バージョン、ハードウェア詳細、Pro アクティベーションを表示"
+
+#: src/anduinos_control_panel/topics.py:101
 msgid "System Settings"
 msgstr "システム設定"
 
-#: src/anduinos_control_panel/topics.py:78
+#: src/anduinos_control_panel/topics.py:102
 msgid "Display, sound, power, privacy, and more"
 msgstr "ディスプレイ、サウンド、電源、プライバシーなど"
 
-#: src/anduinos_control_panel/topics.py:87
+#: src/anduinos_control_panel/topics.py:111
 msgid "Change the boot menu wait time"
 msgstr "ブートメニューの待機時間を変更"
 
-#: src/anduinos_control_panel/topics.py:95
+#: src/anduinos_control_panel/topics.py:119
 msgid "Virtual Memory Settings"
 msgstr "仮想メモリ設定"
 
-#: src/anduinos_control_panel/topics.py:96
+#: src/anduinos_control_panel/topics.py:120
 msgid "Configure Zram, Zswap, swap, and memory pressure"
 msgstr "Zram、Zswap、スワップ、メモリプレッシャーを構成"
 
-#: src/anduinos_control_panel/topics.py:130
+#: src/anduinos_control_panel/topics.py:154
 msgid "Secure Boot Status"
 msgstr "セキュアブートの状態"
 
-#: src/anduinos_control_panel/topics.py:131
+#: src/anduinos_control_panel/topics.py:155
 msgid "Inspect firmware trust and signed drivers"
 msgstr "ファームウェアの信頼性と署名済みドライバーを確認"
 
-#: src/anduinos_control_panel/topics.py:139
+#: src/anduinos_control_panel/topics.py:163
 msgid "Passwords and Keys"
 msgstr "パスワードと鍵"
 
-#: src/anduinos_control_panel/topics.py:140
+#: src/anduinos_control_panel/topics.py:164
 msgid "Manage passwords, encryption keys, and certificates"
 msgstr "パスワード、暗号化キー、証明書を管理します"
 
-#: src/anduinos_control_panel/topics.py:149
+#: src/anduinos_control_panel/topics.py:173
 msgid "Firewall"
 msgstr "ファイアウォール"
 
-#: src/anduinos_control_panel/topics.py:150
+#: src/anduinos_control_panel/topics.py:174
 msgid "Review connections, rules, and network protection"
 msgstr "接続、ルール、ネットワーク保護を確認します"
 
-#: src/anduinos_control_panel/topics.py:158
+#: src/anduinos_control_panel/topics.py:182
 msgid "Advanced Network Configuration"
 msgstr "詳細なネットワーク設定"
 
-#: src/anduinos_control_panel/topics.py:178
+#: src/anduinos_control_panel/topics.py:202
 msgid "User Account Settings"
 msgstr "ユーザーアカウント設定"
 
-#: src/anduinos_control_panel/topics.py:179
+#: src/anduinos_control_panel/topics.py:203
 msgid "Manage users, passwords, and account details"
 msgstr "ユーザー、パスワード、アカウント詳細を管理します"
 
-#: src/anduinos_control_panel/topics.py:187
+#: src/anduinos_control_panel/topics.py:211
 msgid "YubiKey Settings"
 msgstr "YubiKeyの設定"
 
-#: src/anduinos_control_panel/topics.py:188
+#: src/anduinos_control_panel/topics.py:212
 msgid "Configure sign-in, sudo, SSH keys, and Git signing"
 msgstr "サインイン、sudo、SSH鍵、Git署名を構成"
 
-#: src/anduinos_control_panel/topics.py:197
+#: src/anduinos_control_panel/topics.py:221
 msgid "Predict commands locally from history and current context"
 msgstr "履歴と現在の状況からコマンドをローカルで予測"
 
-#: src/anduinos_control_panel/topics.py:205
+#: src/anduinos_control_panel/topics.py:229
 msgid "Voice Typing"
 msgstr "音声入力"
 
-#: src/anduinos_control_panel/topics.py:206
+#: src/anduinos_control_panel/topics.py:230
 msgid "Configure private, offline speech-to-text"
 msgstr "プライベートでオフラインの音声テキスト変換を構成"
 
-#: src/anduinos_control_panel/topics.py:214
+#: src/anduinos_control_panel/topics.py:238
 msgid "Driver Center"
 msgstr "ドライバーセンター"
 
-#: src/anduinos_control_panel/topics.py:215
+#: src/anduinos_control_panel/topics.py:239
 msgid "Graphics, audio, printers, controllers, and firmware"
 msgstr "グラフィックス、オーディオ、プリンタ、コントローラ、ファームウェア"
 
-#: src/anduinos_control_panel/topics.py:223
+#: src/anduinos_control_panel/topics.py:247
 msgid "Printers"
 msgstr "プリンター"
 
-#: src/anduinos_control_panel/topics.py:224
+#: src/anduinos_control_panel/topics.py:248
 msgid "Add, remove, and configure printers"
 msgstr "プリンターの追加、削除、設定"
 
-#: src/anduinos_control_panel/topics.py:232
+#: src/anduinos_control_panel/topics.py:256
 msgid "Scanners"
 msgstr "スキャナー"
 
-#: src/anduinos_control_panel/topics.py:233
+#: src/anduinos_control_panel/topics.py:257
 msgid "Scan documents and add or select a scanner"
 msgstr "文書をスキャンし、スキャナーを追加または選択します"
 
-#: src/anduinos_control_panel/topics.py:242
+#: src/anduinos_control_panel/topics.py:266
 msgid "AnduinOS Appearance Settings"
 msgstr "AnduinOS の外観設定"
 
-#: src/anduinos_control_panel/topics.py:243
+#: src/anduinos_control_panel/topics.py:267
 msgid "Configure the taskbar, panel widgets, and desktop"
 msgstr "タスクバー、パネルウィジェット、デスクトップを構成"
 
-#: src/anduinos_control_panel/topics.py:251
+#: src/anduinos_control_panel/topics.py:275
 msgid "Wallpaper and Accent Color"
 msgstr "壁紙とアクセントカラー"
 
-#: src/anduinos_control_panel/topics.py:252
+#: src/anduinos_control_panel/topics.py:276
 msgid "Choose the desktop background, style, and accent color"
 msgstr "デスクトップの背景、スタイル、アクセントカラーを選択"
 
-#: src/anduinos_control_panel/topics.py:280
+#: src/anduinos_control_panel/topics.py:304
 msgid "Uninstall Applications"
 msgstr "アプリケーションのアンインストール"
 
-#: src/anduinos_control_panel/topics.py:281
+#: src/anduinos_control_panel/topics.py:305
 msgid "Review and remove installed applications"
 msgstr "インストール済みのアプリケーションを確認して削除します"
 
-#: src/anduinos_control_panel/topics.py:298
+#: src/anduinos_control_panel/topics.py:322
 msgid "Offline Update"
 msgstr "オフライン更新"
 
-#: src/anduinos_control_panel/topics.py:299
+#: src/anduinos_control_panel/topics.py:323
 msgid "Open an offline update package"
 msgstr "オフライン更新パッケージを開く"
 
-#: src/anduinos_control_panel/topics.py:308
+#: src/anduinos_control_panel/topics.py:332
 msgid "Configure private AI features that run on this device"
 msgstr "このデバイスで実行されるプライベートなAI機能を構成"
 
-#: src/anduinos_control_panel/topics.py:316
+#: src/anduinos_control_panel/topics.py:340
 msgid "Configure Bottles"
 msgstr "Bottlesの設定"
 
-#: src/anduinos_control_panel/topics.py:317
+#: src/anduinos_control_panel/topics.py:341
 msgid "Run Windows applications in compatibility environments"
 msgstr "互換性環境でWindowsアプリケーションを実行します"
 
-#: src/anduinos_control_panel/topics.py:325
+#: src/anduinos_control_panel/topics.py:349
 msgid "System Snapshots"
 msgstr "システムスナップショット"
 
-#: src/anduinos_control_panel/topics.py:326
+#: src/anduinos_control_panel/topics.py:350
 msgid "Create, browse, and roll back system snapshots"
 msgstr "システムスナップショットの作成、閲覧、ロールバック"
 
-#: src/anduinos_control_panel/topics.py:334
+#: src/anduinos_control_panel/topics.py:358
 msgid "Factory Reset"
 msgstr "工場出荷時設定へのリセット"
 
-#: src/anduinos_control_panel/topics.py:335
+#: src/anduinos_control_panel/topics.py:359
 msgid "Return system files and applications to their initial state"
 msgstr "システムファイルとアプリケーションを初期状態に戻します"
 
-#: src/anduinos_control_panel/topics.py:351
+#: src/anduinos_control_panel/topics.py:375
 msgid "Back Up Home Folder"
 msgstr "ホームフォルダのバックアップ"
 
-#: src/anduinos_control_panel/topics.py:352
+#: src/anduinos_control_panel/topics.py:376
 msgid "Protect personal files with Deja Dup backups"
 msgstr "Deja Dup バックアップで個人ファイルを保護"
 
@@ -1200,6 +1368,9 @@ msgstr "AnduinOS のシステム設定を検索して管理します。"
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr ""
 "設定;コントロール;システム;ハードウェア;ドライバー;アカウント;バックアップ;"
+
+#~ msgid "The same delay is used after an interrupted or unsuccessful startup."
+#~ msgstr "中断または失敗した起動後にも、同じ待機時間が使用されます。"
 
 #~ msgid "The operation failed without an error message."
 #~ msgstr "エラーメッセージなしで操作に失敗しました。"
@@ -1282,9 +1453,3 @@ msgstr ""
 #~ msgstr ""
 #~ "アプリの個人設定の一部を読み込めませんでした。システム設定は引き続き変更で"
 #~ "きます。"
-
-msgid "About AnduinOS"
-msgstr "AnduinOS について"
-
-msgid "View OS version, hardware details, and Pro activation"
-msgstr "OS バージョン、ハードウェア詳細、Pro アクティベーションを表示"

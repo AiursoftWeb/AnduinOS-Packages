@@ -37,9 +37,11 @@ if ! in_chroot \
             ln -s /bin/true "$prober_stub_dir/os-prober"
             ln -s /bin/true "$prober_stub_dir/linux-boot-prober"
             if [ -x /usr/libexec/anduinos-dracut-verify ]; then
+                ANDUINOS_OS_PROBER_CACHE_ONLY=1 \
                 PATH="$prober_stub_dir:/usr/sbin:/usr/bin:/sbin:/bin" \
                     /usr/libexec/anduinos-dracut-verify --update-grub
             else
+                ANDUINOS_OS_PROBER_CACHE_ONLY=1 \
                 PATH="$prober_stub_dir:/usr/sbin:/usr/bin:/sbin:/bin" \
                     /usr/sbin/update-grub || \
                     echo "Warning: Disk Snapshots Manager could not refresh the GRUB configuration" >&2

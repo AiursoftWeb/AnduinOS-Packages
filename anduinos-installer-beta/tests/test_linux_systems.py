@@ -132,6 +132,8 @@ class LinuxSystemsTests(unittest.TestCase):
         self.assertNotIn("/dev/old1", script)
         self.assertNotIn("initrd", script)
         self.assertNotIn("vmlinuz", script)
+        self.assertNotIn("timeout_style", script)
+        self.assertNotIn("set timeout", script)
         result = subprocess.run(["sh"], input=script, text=True, capture_output=True, check=True)
         if shutil.which("grub-script-check"):
             subprocess.run(["grub-script-check"], input=result.stdout, text=True, capture_output=True, check=True)

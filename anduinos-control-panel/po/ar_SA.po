@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 12:34+0000\n"
+"POT-Creation-Date: 2026-12-08 17:45+0000\n"
 "PO-Revision-Date: 2026-09-09 11:50+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,283 +18,340 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 
-#: src/anduinos_control_panel/app.py:82 src/anduinos_control_panel/app.py:102
+#: src/anduinos_control_panel/app.py:93 src/anduinos_control_panel/app.py:113
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "لوحة التحكم"
 
-#: src/anduinos_control_panel/app.py:102
+#: src/anduinos_control_panel/app.py:113
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:106 src/anduinos_control_panel/app.py:1955
+#: src/anduinos_control_panel/app.py:117 src/anduinos_control_panel/app.py:2341
 msgid "Search Control Panel"
 msgstr "البحث في لوحة التحكم"
 
-#: src/anduinos_control_panel/app.py:107
+#: src/anduinos_control_panel/app.py:118
 msgid "Search settings"
 msgstr "البحث في الإعدادات"
 
-#: src/anduinos_control_panel/app.py:114
+#: src/anduinos_control_panel/app.py:125
+#: src/anduinos_control_panel/topics.py:77
+msgid "About AnduinOS"
+msgstr "حول AnduinOS"
+
+#: src/anduinos_control_panel/app.py:126
 msgid "About Control Panel"
 msgstr "حول لوحة التحكم"
 
-#: src/anduinos_control_panel/app.py:116
+#: src/anduinos_control_panel/app.py:129
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
-#: src/anduinos_control_panel/app.py:138
+#: src/anduinos_control_panel/app.py:152
 msgid "Adjust your computer's settings"
 msgstr "اضبط إعدادات حاسوبك"
 
-#: src/anduinos_control_panel/app.py:141
+#: src/anduinos_control_panel/app.py:155
 msgid "Choose a category below, or search for a setting."
 msgstr "اختر فئة أدناه، أو ابحث عن إعداد."
 
-#: src/anduinos_control_panel/app.py:157
+#: src/anduinos_control_panel/app.py:171
 msgid "No settings found"
 msgstr "لم يتم العثور على إعدادات"
 
-#: src/anduinos_control_panel/app.py:158
+#: src/anduinos_control_panel/app.py:172
 msgid "Try a different search."
 msgstr "جرّب بحثًا مختلفًا."
 
-#: src/anduinos_control_panel/app.py:245
-#: src/anduinos_control_panel/topics.py:159
+#: src/anduinos_control_panel/app.py:260
+#: src/anduinos_control_panel/topics.py:183
 msgid "Configure NetworkManager connection profiles"
 msgstr "تكوين ملفات تعريف اتصال NetworkManager"
 
-#: src/anduinos_control_panel/app.py:247
+#: src/anduinos_control_panel/app.py:262
 msgid "Install Advanced Network Configuration"
 msgstr "تثبيت تكوين الشبكة المتقدم"
 
-#: src/anduinos_control_panel/app.py:258
-#: src/anduinos_control_panel/topics.py:290
+#: src/anduinos_control_panel/app.py:273
+#: src/anduinos_control_panel/topics.py:314
 msgid "Manage application permissions with Flatseal"
 msgstr "إدارة أذونات التطبيقات باستخدام Flatseal"
 
-#: src/anduinos_control_panel/app.py:260
+#: src/anduinos_control_panel/app.py:275
 msgid "Install Flatseal to manage application permissions"
 msgstr "تثبيت Flatseal لإدارة أذونات التطبيقات"
 
-#: src/anduinos_control_panel/app.py:270
+#: src/anduinos_control_panel/app.py:284
 msgid "System"
 msgstr "النظام"
 
-#: src/anduinos_control_panel/app.py:275
+#: src/anduinos_control_panel/app.py:289
 msgid "Security"
 msgstr "الأمان"
 
-#: src/anduinos_control_panel/app.py:280
+#: src/anduinos_control_panel/app.py:294
 msgid "Network and Internet"
 msgstr "الشبكة والإنترنت"
 
-#: src/anduinos_control_panel/app.py:285
+#: src/anduinos_control_panel/app.py:299
 msgid "User Accounts"
 msgstr "حسابات المستخدمين"
 
-#: src/anduinos_control_panel/app.py:293
+#: src/anduinos_control_panel/app.py:307
 msgid "Hardware and Drivers"
 msgstr "الأجهزة وبرامج التشغيل"
 
-#: src/anduinos_control_panel/app.py:301
+#: src/anduinos_control_panel/app.py:315
 msgid "Scan documents and select a scanner"
 msgstr "امسح المستندات واختر ماسحًا ضوئيًا"
 
-#: src/anduinos_control_panel/app.py:303
+#: src/anduinos_control_panel/app.py:317
 msgid "Install Document Scanner"
 msgstr "تثبيت ماسح المستندات"
 
-#: src/anduinos_control_panel/app.py:309
+#: src/anduinos_control_panel/app.py:323
 msgid "Appearance"
 msgstr "المظهر"
 
-#: src/anduinos_control_panel/app.py:317
+#: src/anduinos_control_panel/app.py:331
 msgid "Programs"
 msgstr "البرامج"
 
-#: src/anduinos_control_panel/app.py:322
+#: src/anduinos_control_panel/app.py:336
 msgid "AI Stack"
 msgstr "حزمة الذكاء الاصطناعي"
 
-#: src/anduinos_control_panel/app.py:327 src/anduinos_control_panel/app.py:331
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 msgid "Installed"
 msgstr "مثبت"
 
-#: src/anduinos_control_panel/app.py:327 src/anduinos_control_panel/app.py:331
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 #: src/anduinos_control_panel/prediction_settings.py:44
 msgid "Not installed"
 msgstr "غير مثبت"
 
-#: src/anduinos_control_panel/app.py:336
+#: src/anduinos_control_panel/app.py:350
 msgid "Configure microphone, language, shortcut, and training"
 msgstr "تكوين الميكروفون واللغة واختصار لوحة المفاتيح والتدريب"
 
-#: src/anduinos_control_panel/app.py:338
+#: src/anduinos_control_panel/app.py:352
 msgid "Install private, offline speech-to-text"
 msgstr "تثبيت تحويل الكلام إلى نص يحافظ على الخصوصية ويعمل دون اتصال"
 
-#: src/anduinos_control_panel/app.py:344 src/anduinos_control_panel/app.py:1035
+#: src/anduinos_control_panel/app.py:358 src/anduinos_control_panel/app.py:1421
 msgid "Windows Compatibility"
 msgstr "توافق Windows"
 
-#: src/anduinos_control_panel/app.py:350
+#: src/anduinos_control_panel/app.py:364
 msgid "Open your Windows application environments"
 msgstr "افتح بيئات تطبيقات Windows الخاصة بك"
 
-#: src/anduinos_control_panel/app.py:352
+#: src/anduinos_control_panel/app.py:366
 msgid "Install Bottles to run Windows applications"
 msgstr "تثبيت Bottles لتشغيل تطبيقات Windows"
 
-#: src/anduinos_control_panel/app.py:358
+#: src/anduinos_control_panel/app.py:372
 msgid "Backup and Recovery"
 msgstr "النسخ الاحتياطي والاستعادة"
 
-#: src/anduinos_control_panel/app.py:400
+#: src/anduinos_control_panel/app.py:414
 msgid "Open Deja Dup backups"
 msgstr "فتح نسخ Deja Dup الاحتياطية"
 
-#: src/anduinos_control_panel/app.py:402
+#: src/anduinos_control_panel/app.py:416
 msgid "Install Deja Dup from the app store"
 msgstr "تثبيت Deja Dup من متجر التطبيقات"
 
-#: src/anduinos_control_panel/app.py:413 src/anduinos_control_panel/app.py:430
-#: src/anduinos_control_panel/app.py:444 src/anduinos_control_panel/app.py:1986
+#: src/anduinos_control_panel/app.py:427 src/anduinos_control_panel/app.py:432
+#: src/anduinos_control_panel/app.py:449 src/anduinos_control_panel/app.py:463
+#: src/anduinos_control_panel/app.py:2375
 msgid "Setting not found"
 msgstr "تعذر العثور على الإعداد"
 
-#: src/anduinos_control_panel/app.py:563 src/anduinos_control_panel/app.py:574
-#: src/anduinos_control_panel/app.py:583
+#: src/anduinos_control_panel/app.py:582 src/anduinos_control_panel/app.py:593
+#: src/anduinos_control_panel/app.py:602
 msgid "Could not open this setting"
 msgstr "تعذر فتح هذا الإعداد"
 
-#: src/anduinos_control_panel/app.py:582
+#: src/anduinos_control_panel/app.py:601 src/anduinos_control_panel/app.py:772
 msgid "The application exited before it could be opened."
 msgstr "توقف التطبيق قبل أن يتسنى فتحه."
 
-#: src/anduinos_control_panel/app.py:589
+#: src/anduinos_control_panel/app.py:608
 msgid "OK"
 msgstr "موافق"
 
-#: src/anduinos_control_panel/app.py:595 src/anduinos_control_panel/app.py:612
-#: src/anduinos_control_panel/app.py:1005
+#: src/anduinos_control_panel/app.py:614 src/anduinos_control_panel/app.py:631
+#: src/anduinos_control_panel/app.py:1391
 #, python-format
 msgid "Install %s?"
 msgstr "تثبيت %s؟"
 
-#: src/anduinos_control_panel/app.py:597
+#: src/anduinos_control_panel/app.py:616
 #, python-format
 msgid ""
 "%s is a recommended component, but it is not installed. You can reinstall it "
 "now."
 msgstr "المكوّن الموصى به غير مثبّت: %s. يمكنك إعادة تثبيته الآن."
 
-#: src/anduinos_control_panel/app.py:602 src/anduinos_control_panel/app.py:1008
-#: src/anduinos_control_panel/app.py:1109
-#: src/anduinos_control_panel/app.py:1332
-#: src/anduinos_control_panel/app.py:1533
-#: src/anduinos_control_panel/app.py:1739
+#: src/anduinos_control_panel/app.py:621 src/anduinos_control_panel/app.py:752
+#: src/anduinos_control_panel/app.py:1394
+#: src/anduinos_control_panel/app.py:1495
+#: src/anduinos_control_panel/app.py:1718
+#: src/anduinos_control_panel/app.py:1919
+#: src/anduinos_control_panel/app.py:2125
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Cancel"
 msgstr "إلغاء"
 
-#: src/anduinos_control_panel/app.py:603 src/anduinos_control_panel/app.py:1535
+#: src/anduinos_control_panel/app.py:622 src/anduinos_control_panel/app.py:1921
 #: src/anduinos_control_panel/prediction_settings.py:46
 msgid "Install"
 msgstr "تثبيت"
 
-#: src/anduinos_control_panel/app.py:622
+#: src/anduinos_control_panel/app.py:641
 #, python-format
 msgid "Installing %s…"
 msgstr "جارٍ تثبيت %s…"
 
-#: src/anduinos_control_panel/app.py:630 src/anduinos_control_panel/app.py:1077
-#: src/anduinos_control_panel/app.py:1300
-#: src/anduinos_control_panel/app.py:1503
-#: src/anduinos_control_panel/app.py:1707
+#: src/anduinos_control_panel/app.py:649 src/anduinos_control_panel/app.py:1463
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1889
+#: src/anduinos_control_panel/app.py:2093
 #: src/anduinos_control_panel/prediction_settings.py:84
 msgid "Advanced Output"
 msgstr "الإخراج المتقدم"
 
-#: src/anduinos_control_panel/app.py:633 src/anduinos_control_panel/app.py:794
-#: src/anduinos_control_panel/app.py:1182
-#: src/anduinos_control_panel/app.py:1405
-#: src/anduinos_control_panel/app.py:1632
-#: src/anduinos_control_panel/app.py:1824
+#: src/anduinos_control_panel/app.py:652 src/anduinos_control_panel/app.py:992
+#: src/anduinos_control_panel/app.py:1568
+#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:2018
+#: src/anduinos_control_panel/app.py:2210
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/anduinos_control_panel/app.py:659
+#: src/anduinos_control_panel/app.py:678
 msgid "Installation failed"
 msgstr "فشل التثبيت"
 
-#: src/anduinos_control_panel/app.py:663
+#: src/anduinos_control_panel/app.py:682
 #, python-format
 msgid "%s installed"
 msgstr "اكتمل تثبيت %s"
 
-#: src/anduinos_control_panel/app.py:667
+#: src/anduinos_control_panel/app.py:686
 msgid "The recommended component could not be installed."
 msgstr "تعذر تثبيت المكوّن الموصى به."
 
-#: src/anduinos_control_panel/app.py:697
-#: src/anduinos_control_panel/topics.py:86
-msgid "Startup and Boot"
-msgstr "إعدادات الإقلاع"
+#: src/anduinos_control_panel/app.py:716 src/anduinos_control_panel/app.py:915
+#: src/anduinos_control_panel/software_sources.py:600
+#: src/anduinos_control_panel/software_sources.py:657
+msgid "Automatic"
+msgstr "تلقائي"
 
-#: src/anduinos_control_panel/app.py:715
-msgid "Boot menu"
-msgstr "قائمة الإقلاع"
-
-#: src/anduinos_control_panel/app.py:717
-msgid "Choose how long the boot menu waits before starting the default system."
-msgstr "اختر المدة التي تنتظرها قائمة الإقلاع قبل بدء تشغيل النظام الافتراضي."
-
-#: src/anduinos_control_panel/app.py:722
-msgid "Default operating system"
-msgstr "نظام التشغيل الافتراضي"
-
-#: src/anduinos_control_panel/app.py:723
-msgid "Starts automatically when the boot menu wait time ends."
-msgstr "يبدأ تلقائيًا عند انتهاء وقت انتظار قائمة الإقلاع."
-
-#: src/anduinos_control_panel/app.py:725 src/anduinos_control_panel/app.py:855
-msgid "Current setting (unchanged)"
-msgstr "الإعداد الحالي (غير متغير)"
-
-#: src/anduinos_control_panel/app.py:729 src/anduinos_control_panel/app.py:1198
-#: src/anduinos_control_panel/app.py:1421
-#: src/anduinos_control_panel/app.py:1650
-#: src/anduinos_control_panel/app.py:1845
-msgid "Retry"
-msgstr "إعادة المحاولة"
-
-#: src/anduinos_control_panel/app.py:733
-msgid "Authentication is required to read the boot menu."
-msgstr "المصادقة مطلوبة لقراءة قائمة الإقلاع."
-
-#: src/anduinos_control_panel/app.py:736
-msgid "Boot menu wait time"
-msgstr "مدة انتظار قائمة الإقلاع"
-
-#: src/anduinos_control_panel/app.py:738
-msgid "The same delay is used after an interrupted or unsuccessful startup."
-msgstr "يُستخدم نفس التأخير بعد إقلاعٍ مُقاطَع أو غير ناجح."
-
-#: src/anduinos_control_panel/app.py:745
+#: src/anduinos_control_panel/app.py:719 src/anduinos_control_panel/app.py:1065
 #, python-format
 msgid "%d seconds"
 msgstr "%d ث"
 
-#: src/anduinos_control_panel/app.py:757
+#: src/anduinos_control_panel/app.py:721 src/anduinos_control_panel/app.py:1063
+msgid "Wait indefinitely"
+msgstr "انتظار غير محدود"
+
+#: src/anduinos_control_panel/app.py:735
+msgid "Legacy setting (pending confirmation)"
+msgstr "إعداد قديم (بانتظار التأكيد)"
+
+#: src/anduinos_control_panel/app.py:739 src/anduinos_control_panel/app.py:1211
+msgid "Custom setting (unchanged)"
+msgstr "إعداد مخصّص (غير متغير)"
+
+#: src/anduinos_control_panel/app.py:750
+msgid "Save or close any open work before restarting."
+msgstr "احفظ أو أغلق أي عمل مفتوح قبل إعادة التشغيل."
+
+#: src/anduinos_control_panel/app.py:753
+msgid "Restart Now"
+msgstr "إعادة التشغيل الآن"
+
+#: src/anduinos_control_panel/app.py:766 src/anduinos_control_panel/app.py:774
+msgid "Could not schedule restart"
+msgstr "تعذرت جدولة إعادة التشغيل"
+
+#: src/anduinos_control_panel/app.py:799
+#: src/anduinos_control_panel/topics.py:110
+msgid "Startup and Boot"
+msgstr "إعدادات الإقلاع"
+
+#: src/anduinos_control_panel/app.py:828
+msgid "Boot menu"
+msgstr "قائمة الإقلاع"
+
+#: src/anduinos_control_panel/app.py:830
+msgid "Choose how long the boot menu waits before starting the default system."
+msgstr "اختر المدة التي تنتظرها قائمة الإقلاع قبل بدء تشغيل النظام الافتراضي."
+
+#: src/anduinos_control_panel/app.py:835
+msgid "Default operating system"
+msgstr "نظام التشغيل الافتراضي"
+
+#: src/anduinos_control_panel/app.py:836
+msgid "Starts automatically when the boot menu wait time ends."
+msgstr "يبدأ تلقائيًا عند انتهاء وقت انتظار قائمة الإقلاع."
+
+#: src/anduinos_control_panel/app.py:838 src/anduinos_control_panel/app.py:1214
+msgid "Current setting (unchanged)"
+msgstr "الإعداد الحالي (غير متغير)"
+
+#: src/anduinos_control_panel/app.py:843 src/anduinos_control_panel/app.py:1584
+#: src/anduinos_control_panel/app.py:1807
+#: src/anduinos_control_panel/app.py:2036
+#: src/anduinos_control_panel/app.py:2231
+msgid "Retry"
+msgstr "إعادة المحاولة"
+
+#: src/anduinos_control_panel/app.py:848
+msgid "Authentication is required to read the boot menu."
+msgstr "المصادقة مطلوبة لقراءة قائمة الإقلاع."
+
+#: src/anduinos_control_panel/app.py:853
+msgid "Boot menu wait time"
+msgstr "مدة انتظار قائمة الإقلاع"
+
+#: src/anduinos_control_panel/app.py:854
+msgid "Time before starting the default operating system."
+msgstr "الوقت قبل بدء نظام التشغيل الافتراضي."
+
+#: src/anduinos_control_panel/app.py:869
+msgid "System information"
+msgstr "معلومات النظام"
+
+#: src/anduinos_control_panel/app.py:882
+msgid "Operating systems"
+msgstr "أنظمة التشغيل"
+
+#: src/anduinos_control_panel/app.py:883
+msgid "Boot failure detection"
+msgstr "اكتشاف فشل الإقلاع"
+
+#: src/anduinos_control_panel/app.py:885
+msgid "Effective boot menu timeout"
+msgstr "مهلة قائمة الإقلاع الفعلية"
+
+#: src/anduinos_control_panel/app.py:887
+msgid "Menu visibility"
+msgstr "ظهور القائمة"
+
+#: src/anduinos_control_panel/app.py:896
 msgid "Boot display"
 msgstr "عرض الإقلاع"
 
-#: src/anduinos_control_panel/app.py:759
+#: src/anduinos_control_panel/app.py:898
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "اختر حجم قائمة GRUB وشعار الإقلاع."
 
-#: src/anduinos_control_panel/app.py:761
+#: src/anduinos_control_panel/app.py:902
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -302,159 +359,266 @@ msgstr ""
 "قد تجعل الدقة العالية نص القائمة صغيرًا على شاشات 4K؛ ولا يُضمن توفر الدقة "
 "الأصلية للشاشة عند الإقلاع."
 
-#: src/anduinos_control_panel/app.py:765
+#: src/anduinos_control_panel/app.py:906
 msgid "Display mode"
 msgstr "وضع العرض"
 
-#: src/anduinos_control_panel/app.py:772
+#: src/anduinos_control_panel/app.py:914
 msgid "High resolution (if available)"
 msgstr "دقة عالية (إذا كانت متاحة)"
 
-#: src/anduinos_control_panel/app.py:772
-#: src/anduinos_control_panel/software_sources.py:600
-#: src/anduinos_control_panel/software_sources.py:657
-msgid "Automatic"
-msgstr "تلقائي"
-
-#: src/anduinos_control_panel/app.py:772
+#: src/anduinos_control_panel/app.py:916
 msgid "Large text mode"
 msgstr "وضع النص الكبير"
 
-#: src/anduinos_control_panel/app.py:796 src/anduinos_control_panel/app.py:1741
-#: src/anduinos_control_panel/app.py:1745
+#: src/anduinos_control_panel/app.py:924
+msgid "Next startup"
+msgstr "بدء التشغيل القادم"
+
+#: src/anduinos_control_panel/app.py:926 src/anduinos_control_panel/app.py:938
+msgid "Restart to Boot Loader Menu"
+msgstr "إعادة التشغيل إلى قائمة محمّل الإقلاع"
+
+#: src/anduinos_control_panel/app.py:927 src/anduinos_control_panel/app.py:939
+msgid "Open the boot loader menu once on the next restart."
+msgstr "فتح قائمة محمّل الإقلاع مرة واحدة عند إعادة التشغيل القادمة."
+
+#: src/anduinos_control_panel/app.py:945 src/anduinos_control_panel/app.py:959
+msgid "Restart to UEFI Firmware Settings"
+msgstr "إعادة التشغيل إلى إعدادات البرنامج الثابت UEFI"
+
+#: src/anduinos_control_panel/app.py:947 src/anduinos_control_panel/app.py:961
+msgid ""
+"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
+"recovery menu."
+msgstr "يفتح إعدادات UEFI للوحة الأم عند إعادة التشغيل القادمة. لا يفتح قائمة استرداد GRUB."
+
+#: src/anduinos_control_panel/app.py:994 src/anduinos_control_panel/app.py:2127
+#: src/anduinos_control_panel/app.py:2131
 msgid "Apply"
 msgstr "تطبيق"
 
-#: src/anduinos_control_panel/app.py:852
-msgid "Custom setting (unchanged)"
-msgstr "إعداد مخصّص (غير متغير)"
+#: src/anduinos_control_panel/app.py:1009
+#: src/anduinos_control_panel/app.py:1027
+#: src/anduinos_control_panel/app.py:1046
+#: src/anduinos_control_panel/app.py:1047
+#: src/anduinos_control_panel/app.py:1052
+#: src/anduinos_control_panel/app.py:1072
+msgid "Unknown"
+msgstr "غير معروف"
 
-#: src/anduinos_control_panel/app.py:867
+#: src/anduinos_control_panel/app.py:1011
+msgid "Multiple detected"
+msgstr "تم اكتشاف عدة أنظمة"
+
+#: src/anduinos_control_panel/app.py:1013
+msgid "Single system"
+msgstr "نظام واحد"
+
+#: src/anduinos_control_panel/app.py:1017
+msgid "Available"
+msgstr "متاح"
+
+#: src/anduinos_control_panel/app.py:1020
+msgid "Unavailable"
+msgstr "غير متاح"
+
+#: src/anduinos_control_panel/app.py:1023
+msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
+msgstr "غير مدعوم عندما يكون /boot/grub على Btrfs أو تخزين مشفر أو LVM."
+
+#: src/anduinos_control_panel/app.py:1043
+#: src/anduinos_control_panel/app.py:1044
+msgid "Externally managed"
+msgstr "مُدار خارجيًا"
+
+#: src/anduinos_control_panel/app.py:1056
+msgid "Wait indefinitely (recovery)"
+msgstr "انتظار غير محدود (استرداد)"
+
+#: src/anduinos_control_panel/app.py:1060
+#, python-format
+msgid "%d seconds (recovery)"
+msgstr "%d ث (استرداد)"
+
+#: src/anduinos_control_panel/app.py:1068
+msgid "Visible"
+msgstr "مرئية"
+
+#: src/anduinos_control_panel/app.py:1070
+msgid "Hidden"
+msgstr "مخفية"
+
+#: src/anduinos_control_panel/app.py:1087
+#, python-format
+msgid ""
+"An interrupted startup was detected. The next boot will show the recovery "
+"menu for %d seconds."
+msgstr "تم اكتشاف بدء تشغيل متقطع. سيعرض الإقلاع القادم قائمة الاسترداد لمدة %d ثانية."
+
+#: src/anduinos_control_panel/app.py:1099
+#, python-format
+msgid ""
+"An active driver safety policy enforces a visible boot menu for at least %d "
+"seconds."
+msgstr "تفرض سياسة أمان نشطة لبرنامج التشغيل إظهار قائمة الإقلاع لمدة لا تقل عن %d ثانية."
+
+#: src/anduinos_control_panel/app.py:1109
+msgid ""
+"Your previous effective wait time was preserved after upgrading. Choose "
+"Automatic or a specific wait time to confirm your preference."
+msgstr "تم الحفاظ على مدة الانتظار الفعلية السابقة بعد الترقية. اختر «تلقائي» أو مدة محددة لتأكيد تفضيلك."
+
+#: src/anduinos_control_panel/app.py:1115
+msgid ""
+"Boot configuration files changed on disk and have not been applied to the "
+"boot menu yet."
+msgstr "تغيرت ملفات تكوين الإقلاع على القرص ولم يتم تطبيقها على قائمة الإقلاع بعد."
+
+#: src/anduinos_control_panel/app.py:1125
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup and other "
+"operating systems cannot be chosen from GRUB."
+msgstr "عند اختيار 0 ثانية، يتم تخطي قائمة الإقلاع عند التشغيل العادي ولا يمكن اختيار أنظمة التشغيل الأخرى من GRUB."
+
+#: src/anduinos_control_panel/app.py:1131
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
+"failure detection is unavailable on this storage layout."
+msgstr "عند اختيار 0 ثانية، يتم تخطي قائمة الإقلاع عند التشغيل العادي. الاكتشاف التلقائي لفشل الإقلاع غير متاح على تخطيط التخزين هذا."
+
+#: src/anduinos_control_panel/app.py:1137
+msgid "With 0 seconds, the boot menu is skipped on normal startup."
+msgstr "عند اختيار 0 ثانية، يتم تخطي قائمة الإقلاع عند التشغيل العادي."
+
+#: src/anduinos_control_panel/app.py:1226
 msgid "Only operating systems already in the boot menu are listed."
 msgstr "يتم سرد أنظمة التشغيل الموجودة مسبقًا في قائمة الإقلاع فقط."
 
-#: src/anduinos_control_panel/app.py:868
+#: src/anduinos_control_panel/app.py:1229
 msgid "No supported operating systems were found in the boot menu."
 msgstr "لم يتم العثور على أنظمة تشغيل مدعومة في قائمة الإقلاع."
 
-#: src/anduinos_control_panel/app.py:871 src/anduinos_control_panel/app.py:875
+#: src/anduinos_control_panel/app.py:1233
+#: src/anduinos_control_panel/app.py:1238
 msgid "The boot menu could not be read."
 msgstr "تعذر قراءة قائمة الإقلاع."
 
-#: src/anduinos_control_panel/app.py:874 src/anduinos_control_panel/app.py:972
-#: src/anduinos_control_panel/app.py:1918
+#: src/anduinos_control_panel/app.py:1236
+#: src/anduinos_control_panel/app.py:1353
+#: src/anduinos_control_panel/app.py:2304
 #: src/anduinos_control_panel/software_sources.py:963
 msgid "Authentication was cancelled."
 msgstr "تم إلغاء المصادقة."
 
-#: src/anduinos_control_panel/app.py:886
+#: src/anduinos_control_panel/app.py:1249
 msgid "Reading the boot menu…"
 msgstr "جارٍ قراءة قائمة الإقلاع…"
 
-#: src/anduinos_control_panel/app.py:941
+#: src/anduinos_control_panel/app.py:1309
 msgid "Updating the boot menu…"
 msgstr "جارٍ تحديث قائمة الإقلاع…"
 
-#: src/anduinos_control_panel/app.py:964
+#: src/anduinos_control_panel/app.py:1345
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr "تم تحديث إعدادات الإقلاع. سيُطبَّق التغيير عند الإقلاع التالي."
 
-#: src/anduinos_control_panel/app.py:967
+#: src/anduinos_control_panel/app.py:1348
 msgid "Boot settings updated"
 msgstr "تم تحديث إعدادات الإقلاع."
 
-#: src/anduinos_control_panel/app.py:974
+#: src/anduinos_control_panel/app.py:1355
 msgid "The boot setting could not be changed."
 msgstr "تعذر تغيير إعداد الإقلاع."
 
-#: src/anduinos_control_panel/app.py:1006
+#: src/anduinos_control_panel/app.py:1392
 msgid "This application is available from the app store."
 msgstr "هذا التطبيق متاح من متجر التطبيقات."
 
-#: src/anduinos_control_panel/app.py:1009
+#: src/anduinos_control_panel/app.py:1395
 msgid "Open App Store"
 msgstr "فتح متجر التطبيقات"
 
-#: src/anduinos_control_panel/app.py:1053
+#: src/anduinos_control_panel/app.py:1439
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:1055
+#: src/anduinos_control_panel/app.py:1441
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
 msgstr ""
 "تشغيل تطبيقات Windows في بيئات توافق معزولة مدعومة بواسطة Wine وBottles."
 
-#: src/anduinos_control_panel/app.py:1060
+#: src/anduinos_control_panel/app.py:1446
 msgid "Install Bottles"
 msgstr "تثبيت Bottles"
 
-#: src/anduinos_control_panel/app.py:1061
+#: src/anduinos_control_panel/app.py:1447
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "تنزيل Bottles وبيئة تشغيله من Flathub"
 
-#: src/anduinos_control_panel/app.py:1111
-#: src/anduinos_control_panel/app.py:1334
+#: src/anduinos_control_panel/app.py:1497
+#: src/anduinos_control_panel/app.py:1720
 msgid "Start"
 msgstr "بدء"
 
-#: src/anduinos_control_panel/app.py:1153
-#: src/anduinos_control_panel/app.py:1376
-#: src/anduinos_control_panel/app.py:1572
+#: src/anduinos_control_panel/app.py:1539
+#: src/anduinos_control_panel/app.py:1762
+#: src/anduinos_control_panel/app.py:1958
 msgid "Installing…"
 msgstr "جارٍ التثبيت…"
 
-#: src/anduinos_control_panel/app.py:1155
+#: src/anduinos_control_panel/app.py:1541
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "جارٍ تنزيل وتثبيت Bottles… قد يستغرق ذلك بضع دقائق."
 
-#: src/anduinos_control_panel/app.py:1160
+#: src/anduinos_control_panel/app.py:1546
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "جارٍ التحضير لتثبيت Flathub وBottles…"
 
-#: src/anduinos_control_panel/app.py:1174
+#: src/anduinos_control_panel/app.py:1560
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles جاهز."
 
-#: src/anduinos_control_panel/app.py:1178
-#: src/anduinos_control_panel/app.py:1401
-#: src/anduinos_control_panel/app.py:1599
-#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:1564
+#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:1985
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Installation completed successfully."
 msgstr "✓ اكتمل التثبيت بنجاح."
 
-#: src/anduinos_control_panel/app.py:1180
+#: src/anduinos_control_panel/app.py:1566
 msgid "Open Bottles"
 msgstr "فتح Bottles"
 
-#: src/anduinos_control_panel/app.py:1185
+#: src/anduinos_control_panel/app.py:1571
 msgid "Bottles installed"
 msgstr "تم تثبيت Bottles"
 
-#: src/anduinos_control_panel/app.py:1191
-#: src/anduinos_control_panel/app.py:1414
-#: src/anduinos_control_panel/app.py:1643
+#: src/anduinos_control_panel/app.py:1577
+#: src/anduinos_control_panel/app.py:1800
+#: src/anduinos_control_panel/app.py:2029
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ فشل التثبيت. راجع الإخراج المتقدم."
 
-#: src/anduinos_control_panel/app.py:1196
-#: src/anduinos_control_panel/app.py:1419
-#: src/anduinos_control_panel/app.py:1648
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1582
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:2229
 #: src/anduinos_control_panel/software_sources.py:742
 msgid "✗ Operation failed: "
 msgstr "✗ فشلت العملية: "
 
-#: src/anduinos_control_panel/app.py:1231
+#: src/anduinos_control_panel/app.py:1617
 msgid "Deja Dup Backups"
 msgstr "نسخ Deja Dup الاحتياطية"
 
-#: src/anduinos_control_panel/app.py:1240
+#: src/anduinos_control_panel/app.py:1626
 msgid "Factory Reset Is Not Available"
 msgstr "إعادة ضبط المصنع غير متاحة"
 
-#: src/anduinos_control_panel/app.py:1242
+#: src/anduinos_control_panel/app.py:1628
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -462,16 +626,16 @@ msgstr ""
 "هذا النظام لا يدعم إعادة ضبط المصنع. أعد تثبيت AnduinOS واختر نظام ملفات "
 "Btrfs لتمكينها."
 
-#: src/anduinos_control_panel/app.py:1258
-#: src/anduinos_control_panel/topics.py:289
+#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/topics.py:313
 msgid "Permission Settings"
 msgstr "إعدادات الأذونات"
 
-#: src/anduinos_control_panel/app.py:1276
+#: src/anduinos_control_panel/app.py:1662
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:1278
+#: src/anduinos_control_panel/app.py:1664
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -479,43 +643,43 @@ msgstr ""
 "راجع وتحكم في الملفات والأجهزة واتصالات الشبكة والخدمات التي يمكن لتطبيقات "
 "Flatpak الوصول إليها."
 
-#: src/anduinos_control_panel/app.py:1283
+#: src/anduinos_control_panel/app.py:1669
 msgid "Install Flatseal"
 msgstr "تثبيت Flatseal"
 
-#: src/anduinos_control_panel/app.py:1285
+#: src/anduinos_control_panel/app.py:1671
 msgid "Administrator authentication is required when installation starts"
 msgstr "يتطلب بدء التثبيت مصادقة المسؤول"
 
-#: src/anduinos_control_panel/app.py:1377
+#: src/anduinos_control_panel/app.py:1763
 msgid "Downloading and installing Flatseal…"
 msgstr "جارٍ تنزيل وتثبيت Flatseal…"
 
-#: src/anduinos_control_panel/app.py:1382
+#: src/anduinos_control_panel/app.py:1768
 msgid "Preparing Flatseal installation…"
 msgstr "جارٍ التحضير لتثبيت Flatseal…"
 
-#: src/anduinos_control_panel/app.py:1397
+#: src/anduinos_control_panel/app.py:1783
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal جاهز."
 
-#: src/anduinos_control_panel/app.py:1403
+#: src/anduinos_control_panel/app.py:1789
 msgid "Open Flatseal"
 msgstr "فتح Flatseal"
 
-#: src/anduinos_control_panel/app.py:1408
+#: src/anduinos_control_panel/app.py:1794
 msgid "Flatseal installed"
 msgstr "تم تثبيت Flatseal"
 
-#: src/anduinos_control_panel/app.py:1450
+#: src/anduinos_control_panel/app.py:1836
 msgid "Install Voice Typing"
 msgstr "تثبيت الكتابة الصوتية"
 
-#: src/anduinos_control_panel/app.py:1468
+#: src/anduinos_control_panel/app.py:1854
 msgid "Offline Voice Typing"
 msgstr "الكتابة الصوتية دون اتصال بالإنترنت"
 
-#: src/anduinos_control_panel/app.py:1470
+#: src/anduinos_control_panel/app.py:1856
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -523,37 +687,37 @@ msgstr ""
 "اضغط على Super + H لإملاء النص في المتصفحات والمحررات وتطبيقات المراسلة "
 "والطرفيات وغيرها من التطبيقات. لا تغادر البيانات الصوتية هذا الكمبيوتر."
 
-#: src/anduinos_control_panel/app.py:1475
+#: src/anduinos_control_panel/app.py:1861
 msgid "Private by default"
 msgstr "الخصوصية افتراضيًا"
 
-#: src/anduinos_control_panel/app.py:1476
+#: src/anduinos_control_panel/app.py:1862
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "يتم التعرف على الكلام محليًا على هذا الكمبيوتر باستخدام whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:1481
+#: src/anduinos_control_panel/app.py:1867
 msgid "About 140 MB to download"
 msgstr "حجم التنزيل حوالي 140 ميغابايت"
 
-#: src/anduinos_control_panel/app.py:1483
+#: src/anduinos_control_panel/app.py:1869
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr "يتضمن نموذج Base متعدد اللغات؛ تتوفر نماذج اختيارية لاحقًا"
 
-#: src/anduinos_control_panel/app.py:1492
+#: src/anduinos_control_panel/app.py:1878
 #: src/anduinos_control_panel/prediction_settings.py:177
 msgid "Administrator authentication is required when installation starts."
 msgstr "يتطلب بدء التثبيت مصادقة المسؤول."
 
-#: src/anduinos_control_panel/app.py:1577
+#: src/anduinos_control_panel/app.py:1963
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "جارٍ تنزيل المحرك المحلي ونموذج التعرف على الكلام متعدد اللغات…"
 
-#: src/anduinos_control_panel/app.py:1583
+#: src/anduinos_control_panel/app.py:1969
 msgid "Preparing Voice Typing installation…"
 msgstr "جارٍ التحضير لتثبيت الكتابة الصوتية…"
 
-#: src/anduinos_control_panel/app.py:1626
+#: src/anduinos_control_panel/app.py:2012
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -561,24 +725,24 @@ msgstr ""
 "✓ تم التثبيت. سجّل الخروج ثم سجّل الدخول مرة واحدة، ثم اضغط على Super + H لبدء "
 "الكتابة الصوتية."
 
-#: src/anduinos_control_panel/app.py:1630
+#: src/anduinos_control_panel/app.py:2016
 msgid "Open Settings"
 msgstr "فتح الإعدادات"
 
-#: src/anduinos_control_panel/app.py:1636
+#: src/anduinos_control_panel/app.py:2022
 msgid "Voice Typing installed — sign out to finish"
 msgstr "تم تثبيت الكتابة الصوتية — سجّل الخروج لإكمال العملية"
 
-#: src/anduinos_control_panel/app.py:1667
-#: src/anduinos_control_panel/topics.py:307
+#: src/anduinos_control_panel/app.py:2053
+#: src/anduinos_control_panel/topics.py:331
 msgid "On-device AI"
 msgstr "الذكاء الاصطناعي على الجهاز"
 
-#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:2071
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:1687
+#: src/anduinos_control_panel/app.py:2073
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -586,86 +750,86 @@ msgstr ""
 "شغّل مساعد Why AI على هذا الكمبيوتر. يتم تثبيت النموذج وبيئة التشغيل فقط عند "
 "تفعيل هذا الخيار."
 
-#: src/anduinos_control_panel/app.py:1692
+#: src/anduinos_control_panel/app.py:2078
 msgid "Install on-device AI"
 msgstr "تثبيت الذكاء الاصطناعي على الجهاز"
 
-#: src/anduinos_control_panel/app.py:1693
+#: src/anduinos_control_panel/app.py:2079
 msgid "Enable the local Why AI stack on this computer"
 msgstr "تفعيل مجموعة Why AI المحلية على هذا الحاسوب"
 
-#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:2173
 msgid "Applying…"
 msgstr "جارٍ التطبيق…"
 
-#: src/anduinos_control_panel/app.py:1789
+#: src/anduinos_control_panel/app.py:2175
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr "جارٍ تنزيل وتثبيت Why AI… قد يستغرق ذلك حوالي 10 دقائق."
 
-#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:2177
 msgid "Disabling the local Why AI stack…"
 msgstr "جارٍ تعطيل حزمة Why AI المحلية…"
 
-#: src/anduinos_control_panel/app.py:1798
+#: src/anduinos_control_panel/app.py:2184
 msgid "Preparing package operation…"
 msgstr "جارٍ التحضير لعملية الحزم…"
 
-#: src/anduinos_control_panel/app.py:1812
+#: src/anduinos_control_panel/app.py:2198
 msgid "✓ On-device AI is ready."
 msgstr "✓ الذكاء الاصطناعي على الجهاز جاهز."
 
-#: src/anduinos_control_panel/app.py:1814
+#: src/anduinos_control_panel/app.py:2200
 msgid "✓ On-device AI is disabled."
 msgstr "✓ تم تعطيل الذكاء الاصطناعي على الجهاز."
 
-#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Change completed successfully."
 msgstr "✓ اكتمل التغيير بنجاح."
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:2215
 msgid "On-device AI enabled"
 msgstr "تم تفعيل الذكاء الاصطناعي على الجهاز"
 
-#: src/anduinos_control_panel/app.py:1831
+#: src/anduinos_control_panel/app.py:2217
 msgid "On-device AI disabled"
 msgstr "تم تعطيل الذكاء الاصطناعي على الجهاز"
 
-#: src/anduinos_control_panel/app.py:1839
+#: src/anduinos_control_panel/app.py:2225
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ فشلت العملية على الحزمة. راجع الإخراج المتقدم."
 
-#: src/anduinos_control_panel/app.py:1920
+#: src/anduinos_control_panel/app.py:2306
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "انتهى {command} برمز الخروج {status}"
 
-#: src/anduinos_control_panel/app.py:1947
+#: src/anduinos_control_panel/app.py:2333
 msgid "Open a Control Panel topic"
 msgstr "فتح موضوع في لوحة التحكم"
 
-#: src/anduinos_control_panel/app.py:1948
+#: src/anduinos_control_panel/app.py:2334
 msgid "TOPIC"
 msgstr "موضوع"
 
-#: src/anduinos_control_panel/app.py:1956
+#: src/anduinos_control_panel/app.py:2342
 msgid "TERMS"
 msgstr "المصطلحات"
 
-#: src/anduinos_control_panel/app.py:1993
+#: src/anduinos_control_panel/app.py:2392
 msgid "AnduinOS Control Panel"
 msgstr "لوحة تحكم AnduinOS"
 
-#: src/anduinos_control_panel/app.py:1995
+#: src/anduinos_control_panel/app.py:2394
 msgid "AnduinOS Team"
 msgstr "فريق AnduinOS"
 
-#: src/anduinos_control_panel/app.py:1997
+#: src/anduinos_control_panel/app.py:2396
 msgid "Find and manage AnduinOS system settings."
 msgstr "البحث في إعدادات نظام AnduinOS وإدارتها."
 
 #: src/anduinos_control_panel/prediction_settings.py:25
 #: src/anduinos_control_panel/prediction_settings.py:41
-#: src/anduinos_control_panel/topics.py:196
+#: src/anduinos_control_panel/topics.py:220
 msgid "Bash Command Predictions"
 msgstr "توقعات أوامر Bash"
 
@@ -801,7 +965,7 @@ msgstr "خادم المرآة الحالي"
 #: src/anduinos_control_panel/software_sources.py:544
 #: src/anduinos_control_panel/software_sources.py:587
 #: src/anduinos_control_panel/software_sources.py:603
-#: src/anduinos_control_panel/topics.py:260
+#: src/anduinos_control_panel/topics.py:284
 msgid "Software Source"
 msgstr "مصدر البرامج"
 
@@ -815,7 +979,7 @@ msgid "Keep Your System Up to Date"
 msgstr "حافظ على نظامك محدثًا"
 
 #: src/anduinos_control_panel/software_sources.py:615
-#: src/anduinos_control_panel/topics.py:261
+#: src/anduinos_control_panel/topics.py:285
 msgid "Security patches and the latest features are just a click away."
 msgstr "ترقيعات الأمان والميزات الجديدة هي على بعد نقرة واحدة فقط."
 
@@ -1008,171 +1172,175 @@ msgstr "✓ تم تثبيت التحديثات بنجاح!"
 msgid "✗ Installation failed: "
 msgstr "✗ فشل التثبيت: "
 
-#: src/anduinos_control_panel/topics.py:77
+#: src/anduinos_control_panel/topics.py:78
+msgid "View OS version, hardware details, and Pro activation"
+msgstr "عرض إصدار النظام وتفاصيل الأجهزة وتنشيط Pro"
+
+#: src/anduinos_control_panel/topics.py:101
 msgid "System Settings"
 msgstr "إعدادات النظام"
 
-#: src/anduinos_control_panel/topics.py:78
+#: src/anduinos_control_panel/topics.py:102
 msgid "Display, sound, power, privacy, and more"
 msgstr "الشاشة والصوت والطاقة والخصوصية والمزيد"
 
-#: src/anduinos_control_panel/topics.py:87
+#: src/anduinos_control_panel/topics.py:111
 msgid "Change the boot menu wait time"
 msgstr "تغيير وقت انتظار قائمة الإقلاع"
 
-#: src/anduinos_control_panel/topics.py:95
+#: src/anduinos_control_panel/topics.py:119
 msgid "Virtual Memory Settings"
 msgstr "إعدادات الذاكرة الافتراضية"
 
-#: src/anduinos_control_panel/topics.py:96
+#: src/anduinos_control_panel/topics.py:120
 msgid "Configure Zram, Zswap, swap, and memory pressure"
 msgstr "إعداد Zram وZswap والتبديل وضغط الذاكرة"
 
-#: src/anduinos_control_panel/topics.py:130
+#: src/anduinos_control_panel/topics.py:154
 msgid "Secure Boot Status"
 msgstr "حالة الإقلاع الآمن"
 
-#: src/anduinos_control_panel/topics.py:131
+#: src/anduinos_control_panel/topics.py:155
 msgid "Inspect firmware trust and signed drivers"
 msgstr "فحص موثوقية البرامج الثابتة وبرامج التشغيل الموقّعة"
 
-#: src/anduinos_control_panel/topics.py:139
+#: src/anduinos_control_panel/topics.py:163
 msgid "Passwords and Keys"
 msgstr "كلمات المرور والمفاتيح"
 
-#: src/anduinos_control_panel/topics.py:140
+#: src/anduinos_control_panel/topics.py:164
 msgid "Manage passwords, encryption keys, and certificates"
 msgstr "إدارة كلمات المرور ومفاتيح التشفير والشهادات"
 
-#: src/anduinos_control_panel/topics.py:149
+#: src/anduinos_control_panel/topics.py:173
 msgid "Firewall"
 msgstr "جدار الحماية"
 
-#: src/anduinos_control_panel/topics.py:150
+#: src/anduinos_control_panel/topics.py:174
 msgid "Review connections, rules, and network protection"
 msgstr "مراجعة الاتصالات والقواعد وحماية الشبكة"
 
-#: src/anduinos_control_panel/topics.py:158
+#: src/anduinos_control_panel/topics.py:182
 msgid "Advanced Network Configuration"
 msgstr "إعدادات الشبكة المتقدمة"
 
-#: src/anduinos_control_panel/topics.py:178
+#: src/anduinos_control_panel/topics.py:202
 msgid "User Account Settings"
 msgstr "إعدادات حساب المستخدم"
 
-#: src/anduinos_control_panel/topics.py:179
+#: src/anduinos_control_panel/topics.py:203
 msgid "Manage users, passwords, and account details"
 msgstr "إدارة المستخدمين وكلمات المرور وتفاصيل الحساب"
 
-#: src/anduinos_control_panel/topics.py:187
+#: src/anduinos_control_panel/topics.py:211
 msgid "YubiKey Settings"
 msgstr "إعدادات YubiKey"
 
-#: src/anduinos_control_panel/topics.py:188
+#: src/anduinos_control_panel/topics.py:212
 msgid "Configure sign-in, sudo, SSH keys, and Git signing"
 msgstr "إعداد تسجيل الدخول وsudo ومفاتيح SSH وتوقيع Git"
 
-#: src/anduinos_control_panel/topics.py:197
+#: src/anduinos_control_panel/topics.py:221
 msgid "Predict commands locally from history and current context"
 msgstr "توقع الأوامر محليًا من السجل والسياق الحالي"
 
-#: src/anduinos_control_panel/topics.py:205
+#: src/anduinos_control_panel/topics.py:229
 msgid "Voice Typing"
 msgstr "الكتابة الصوتية"
 
-#: src/anduinos_control_panel/topics.py:206
+#: src/anduinos_control_panel/topics.py:230
 msgid "Configure private, offline speech-to-text"
 msgstr "إعداد تحويل الصوت إلى نص خاص وغير متصل"
 
-#: src/anduinos_control_panel/topics.py:214
+#: src/anduinos_control_panel/topics.py:238
 msgid "Driver Center"
 msgstr "مركز برامج التشغيل"
 
-#: src/anduinos_control_panel/topics.py:215
+#: src/anduinos_control_panel/topics.py:239
 msgid "Graphics, audio, printers, controllers, and firmware"
 msgstr "الرسومات والصوت والطابعات ووحدات التحكم والبرامج الثابتة"
 
-#: src/anduinos_control_panel/topics.py:223
+#: src/anduinos_control_panel/topics.py:247
 msgid "Printers"
 msgstr "الطابعات"
 
-#: src/anduinos_control_panel/topics.py:224
+#: src/anduinos_control_panel/topics.py:248
 msgid "Add, remove, and configure printers"
 msgstr "إضافة الطابعات وإزالتها وتكوينها"
 
-#: src/anduinos_control_panel/topics.py:232
+#: src/anduinos_control_panel/topics.py:256
 msgid "Scanners"
 msgstr "الماسحات الضوئية"
 
-#: src/anduinos_control_panel/topics.py:233
+#: src/anduinos_control_panel/topics.py:257
 msgid "Scan documents and add or select a scanner"
 msgstr "مسح المستندات وإضافة أو اختيار ماسح ضوئي"
 
-#: src/anduinos_control_panel/topics.py:242
+#: src/anduinos_control_panel/topics.py:266
 msgid "AnduinOS Appearance Settings"
 msgstr "إعدادات مظهر AnduinOS"
 
-#: src/anduinos_control_panel/topics.py:243
+#: src/anduinos_control_panel/topics.py:267
 msgid "Configure the taskbar, panel widgets, and desktop"
 msgstr "إعداد شريط المهام وأدوات اللوحة وسطح المكتب"
 
-#: src/anduinos_control_panel/topics.py:251
+#: src/anduinos_control_panel/topics.py:275
 msgid "Wallpaper and Accent Color"
 msgstr "خلفية سطح المكتب ولون التمييز"
 
-#: src/anduinos_control_panel/topics.py:252
+#: src/anduinos_control_panel/topics.py:276
 msgid "Choose the desktop background, style, and accent color"
 msgstr "اختر خلفية سطح المكتب والأسلوب ولون التمييز"
 
-#: src/anduinos_control_panel/topics.py:280
+#: src/anduinos_control_panel/topics.py:304
 msgid "Uninstall Applications"
 msgstr "إلغاء تثبيت التطبيقات"
 
-#: src/anduinos_control_panel/topics.py:281
+#: src/anduinos_control_panel/topics.py:305
 msgid "Review and remove installed applications"
 msgstr "مراجعة التطبيقات المثبتة وإزالتها"
 
-#: src/anduinos_control_panel/topics.py:298
+#: src/anduinos_control_panel/topics.py:322
 msgid "Offline Update"
 msgstr "التحديث دون اتصال"
 
-#: src/anduinos_control_panel/topics.py:299
+#: src/anduinos_control_panel/topics.py:323
 msgid "Open an offline update package"
 msgstr "فتح حزمة تحديث دون اتصال"
 
-#: src/anduinos_control_panel/topics.py:308
+#: src/anduinos_control_panel/topics.py:332
 msgid "Configure private AI features that run on this device"
 msgstr "إعداد ميزات الذكاء الاصطناعي الخاصة التي تعمل على هذا الجهاز"
 
-#: src/anduinos_control_panel/topics.py:316
+#: src/anduinos_control_panel/topics.py:340
 msgid "Configure Bottles"
 msgstr "إعداد Bottles"
 
-#: src/anduinos_control_panel/topics.py:317
+#: src/anduinos_control_panel/topics.py:341
 msgid "Run Windows applications in compatibility environments"
 msgstr "تشغيل تطبيقات ويندوز في بيئات التوافق"
 
-#: src/anduinos_control_panel/topics.py:325
+#: src/anduinos_control_panel/topics.py:349
 msgid "System Snapshots"
 msgstr "لقطات النظام"
 
-#: src/anduinos_control_panel/topics.py:326
+#: src/anduinos_control_panel/topics.py:350
 msgid "Create, browse, and roll back system snapshots"
 msgstr "إنشاء صور نظام واستعراضها والرجوع إليها"
 
-#: src/anduinos_control_panel/topics.py:334
+#: src/anduinos_control_panel/topics.py:358
 msgid "Factory Reset"
 msgstr "إعادة ضبط المصنع"
 
-#: src/anduinos_control_panel/topics.py:335
+#: src/anduinos_control_panel/topics.py:359
 msgid "Return system files and applications to their initial state"
 msgstr "إرجاع ملفات النظام والتطبيقات إلى حالتها الأولية"
 
-#: src/anduinos_control_panel/topics.py:351
+#: src/anduinos_control_panel/topics.py:375
 msgid "Back Up Home Folder"
 msgstr "نسخ مجلد المستخدم الرئيسي"
 
-#: src/anduinos_control_panel/topics.py:352
+#: src/anduinos_control_panel/topics.py:376
 msgid "Protect personal files with Deja Dup backups"
 msgstr "حماية الملفات الشخصية عبر نسخ احتياطي بواسطة Deja Dup"
 
@@ -1183,6 +1351,9 @@ msgstr "البحث في إعدادات نظام AnduinOS وإدارتها"
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "إعدادات;تحكم;نظام;أجهزة;برامج تشغيل;حسابات;نسخ احتياطي;"
+
+#~ msgid "The same delay is used after an interrupted or unsuccessful startup."
+#~ msgstr "يُستخدم نفس التأخير بعد إقلاعٍ مُقاطَع أو غير ناجح."
 
 #~ msgid "The operation failed without an error message."
 #~ msgstr "فشلت العملية دون رسالة خطأ."
@@ -1264,9 +1435,3 @@ msgstr "إعدادات;تحكم;نظام;أجهزة;برامج تشغيل;حسا
 #~ msgstr ""
 #~ "تعذّرت قراءة بعض إعدادات التطبيقات الشخصية. لا يزال بإمكانك تغيير إعدادات "
 #~ "النظام."
-
-msgid "About AnduinOS"
-msgstr "حول AnduinOS"
-
-msgid "View OS version, hardware details, and Pro activation"
-msgstr "عرض إصدار النظام وتفاصيل الأجهزة وتنشيط Pro"

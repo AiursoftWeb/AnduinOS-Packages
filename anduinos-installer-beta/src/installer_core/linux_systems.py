@@ -142,8 +142,6 @@ def build_linux_grub_script(bootloaders: tuple[LinuxBootloader, ...]) -> str:
             "insmod part_gpt", "insmod fat", "insmod chain",
             f"if search --no-floppy --fs-uuid --set=anduinos_linux_esp {item.filesystem_uuid}; then",
             f"  if [ -f ($anduinos_linux_esp){path} ]; then",
-            "    set timeout_style=menu",
-            '    if [ "${timeout}" = 0 ]; then set timeout=10; fi',
             f"    menuentry '{title} — ESP {item.filesystem_uuid}' --class gnu-linux --class os {{",
             f"      if search --no-floppy --fs-uuid --set=root {item.filesystem_uuid}; then",
             f"        chainloader {path}",
