@@ -394,10 +394,17 @@ set timeout=25
                     return subprocess.CompletedProcess(cmd, 0, fs_out + "\n", "")
                 if "--target=abstraction" in cmd:
                     return subprocess.CompletedProcess(cmd, 0, abs_out + "\n", "")
-                if "CanRebootToFirmwareSetup" in cmd:
-                    return subprocess.CompletedProcess(cmd, 0, fw + "\n", "")
-                if "CanRebootToBootLoaderMenu" in cmd:
-                    return subprocess.CompletedProcess(cmd, 0, menu + "\n", "")
+                if cmd[:5] == [
+                    "/usr/bin/busctl",
+                    "call",
+                    "org.freedesktop.login1",
+                    "/org/freedesktop/login1",
+                    "org.freedesktop.login1.Manager",
+                ]:
+                    if cmd[5] == "CanRebootToFirmwareSetup":
+                        return subprocess.CompletedProcess(cmd, 0, fw + "\n", "")
+                    if cmd[5] == "CanRebootToBootLoaderMenu":
+                        return subprocess.CompletedProcess(cmd, 0, menu + "\n", "")
                 raise AssertionError(f"Unexpected command: {cmd}")
 
             return runner
@@ -413,6 +420,16 @@ set timeout=25
         self.assertEqual(ext4_caps.one_shot_boot, bp.Capability.AVAILABLE)
         self.assertEqual(ext4_caps.reboot_to_firmware, bp.Capability.AVAILABLE)
         self.assertEqual(ext4_caps.reboot_to_boot_menu, bp.Capability.UNAVAILABLE)
+
+        # Polkit-challenged capability ("challenge") is still supported/available!
+        challenge_caps = bp.detect_capabilities(
+            Path("/boot/grub"),
+            query_logind=True,
+            runner=make_runner("btrfs", "", fw='s "challenge"', menu='s "na"'),
+        )
+        self.assertEqual(challenge_caps.boot_failure_detection, bp.Capability.UNAVAILABLE)
+        self.assertEqual(challenge_caps.reboot_to_firmware, bp.Capability.AVAILABLE)
+        self.assertEqual(challenge_caps.reboot_to_boot_menu, bp.Capability.UNAVAILABLE)
 
         # LUKS2 + ext4 (/boot/grub inside cryptodisk) -> Unavailable!
         luks_ext4_caps = bp.detect_capabilities(

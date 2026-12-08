@@ -956,24 +956,24 @@ def detect_capabilities(
     )
 
 
-def _query_logind_capability(property_name: str, *, runner: Runner) -> Capability:
+def _query_logind_capability(method_name: str, *, runner: Runner) -> Capability:
     result = runner(
         [
             "/usr/bin/busctl",
-            "get-property",
+            "call",
             "org.freedesktop.login1",
             "/org/freedesktop/login1",
             "org.freedesktop.login1.Manager",
-            property_name,
+            method_name,
         ]
     )
     if result.returncode != 0:
         return Capability.UNKNOWN
-    # busctl output format: s "yes" | s "no" | s "na"
+    # busctl output format: s "yes" | s "challenge" | s "no" | s "na"
     parts = result.stdout.strip().split(None, 1)
     if len(parts) == 2 and parts[0] == "s":
         val = parts[1].strip('"')
-        if val == "yes":
+        if val in {"yes", "challenge"}:
             return Capability.AVAILABLE
         if val in {"no", "na"}:
             return Capability.UNAVAILABLE
