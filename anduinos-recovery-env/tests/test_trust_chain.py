@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -342,6 +343,80 @@ class TrustChainTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                 finally:
                     cfg_path.unlink(missing_ok=True)
+
+
+    def test_encrypted_root_accepts_additional_crypttab_options_and_rejects_broken_bindings(self):
+        luks_uuid = "33333333-3333-4333-8333-333333333333"
+
+        def run_encrypted_root(crypttab_text: str):
+            with tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                crypttab = root / "crypttab"
+                crypttab.write_text(crypttab_text, encoding="utf-8")
+                machine_key = root / "machine.key"
+                machine_key.write_bytes(b"k" * 64)
+                machine_key.chmod(0o600)
+                real_path = Path
+
+                def fake_path(arg):
+                    if arg == "/etc/crypttab":
+                        return crypttab
+                    if arg == "/etc/anduinos-luks/machine.key":
+                        return machine_key
+                    return real_path(arg)
+
+                def fake_run(*args, check=True):
+                    if args[0] == "lsblk":
+                        return "/dev/mapper/anduinos-root crypt\n/dev/nvme0n1p3 part\n/dev/nvme0n1 disk"
+                    if args[:2] == ("cryptsetup", "isLuks"):
+                        return ""
+                    if args[:2] == ("cryptsetup", "luksUUID"):
+                        return luks_uuid
+                    if args[:2] == ("cryptsetup", "open"):
+                        return ""
+                    raise AssertionError(f"Unexpected command: {args}")
+
+                stat_result = machine_key.stat()
+                fake_stat = os.stat_result((
+                    stat_result.st_mode,
+                    stat_result.st_ino,
+                    stat_result.st_dev,
+                    stat_result.st_nlink,
+                    0,
+                    stat_result.st_gid,
+                    stat_result.st_size,
+                    stat_result.st_atime,
+                    stat_result.st_mtime,
+                    stat_result.st_ctime,
+                ))
+                with patch.object(deploy, "run", side_effect=fake_run), \
+                        patch.object(deploy, "Path", side_effect=fake_path), \
+                        patch.object(type(machine_key), "stat", return_value=fake_stat):
+                    return deploy.encrypted_root("/dev/mapper/anduinos-root")
+
+        for valid_options in (
+            "luks,x-initrd.attach",
+            "luks,discard,x-initrd.attach",
+            "luks,discard,fido2-device=auto,x-initrd.attach",
+        ):
+            with self.subTest(valid_options=valid_options):
+                result = run_encrypted_root(f"# comment\nanduinos-root UUID={luks_uuid} none {valid_options}\n")
+                self.assertEqual(result, {"luks_uuid": luks_uuid})
+
+        for invalid_entry in (
+            f"anduinos-root UUID={luks_uuid} none luks,discard\n",
+            f"anduinos-root UUID={luks_uuid} none plain,discard,x-initrd.attach\n",
+            f"anduinos-root UUID={luks_uuid} /etc/custom.key luks,discard,x-initrd.attach\n",
+            f"anduinos-root UUID=44444444-4444-4444-8444-444444444444 none luks,discard,x-initrd.attach\n",
+            f"anduinos-root UUID={luks_uuid} none luks,discard,x-initrd.attach extra\n",
+            (
+                f"anduinos-root UUID={luks_uuid} none luks,discard,x-initrd.attach\n"
+                f"anduinos-root UUID={luks_uuid} none luks,x-initrd.attach\n"
+            ),
+        ):
+            with self.subTest(invalid_entry=invalid_entry):
+                with self.assertRaisesRegex(RuntimeError, "installer's root binding"):
+                    run_encrypted_root(invalid_entry)
 
 
 if __name__ == "__main__":
