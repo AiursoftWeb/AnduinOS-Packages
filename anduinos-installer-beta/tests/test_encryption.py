@@ -277,6 +277,8 @@ class EncryptedStorageTests(unittest.TestCase):
         prepare_encrypted_volume(context, runner, volume)
         self.assertEqual(runner.new_keys, [RECOVERY.encode("ascii")])
         self.assertEqual([c[1] for c, _ in runner.commands], ["luksFormat", "luksAddKey", "open", "open"])
+        self.assertIn("--allow-discards", runner.commands[-1][0])
+        self.assertNotIn("--persistent", runner.commands[-1][0])
         for command, options in runner.commands:
             self.assertNotIn(PASSPHRASE, " ".join(command))
             self.assertNotIn(RECOVERY, " ".join(command))
@@ -349,11 +351,12 @@ class EncryptedStorageTests(unittest.TestCase):
                     self.assertEqual((key.stat().st_size, key.stat().st_mode & 0o777), (64, 0o600))
                     self.assertIn("UUID=root-inner-uuid / ", fstab)
                     self.assertNotIn(LUKS_UUID, fstab)
-                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,x-initrd.attach", crypttab)
+                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,discard,x-initrd.attach", crypttab)
                     self.assertNotIn("machine.key", crypttab)
                     if plan.encrypted_swap:
                         self.assertIn(f"PARTUUID={SWAP_PARTUUID} /dev/urandom swap,", crypttab)
-                        self.assertIn("/dev/mapper/anduinos-swap none swap", fstab)
+                        self.assertIn(",discard\n", crypttab)
+                        self.assertIn("/dev/mapper/anduinos-swap none swap sw,discard=once,", fstab)
                         self.assertNotIn("swap-inner-uuid", fstab)
                     else:
                         self.assertNotIn("anduinos-swap", crypttab)

@@ -57,10 +57,12 @@ def encrypted_root(device):
     container = rows[1][0]
     run("cryptsetup", "isLuks", "--type", "luks2", container)
     uuid = read_uuid(run("cryptsetup", "luksUUID", container))
-    expected = ["anduinos-root", f"UUID={uuid}", "none", "luks,x-initrd.attach"]
     entries = [line.split() for line in Path("/etc/crypttab").read_text().splitlines()
                if line.strip() and not line.lstrip().startswith("#")]
-    if [entry for entry in entries if entry[0] == "anduinos-root"] != [expected]:
+    selected = [entry for entry in entries if entry[0] == "anduinos-root"]
+    if (len(selected) != 1 or len(selected[0]) != 4
+            or selected[0][1:3] != [f"UUID={uuid}", "none"]
+            or not {"luks", "x-initrd.attach"}.issubset(selected[0][3].split(","))):
         raise RuntimeError("Encrypted recovery requires the installer's root binding")
     key = Path("/etc/anduinos-luks/machine.key")
     if key.is_symlink() or not key.is_file() or key.stat().st_size != 64:
