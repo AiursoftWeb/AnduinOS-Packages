@@ -39,6 +39,9 @@ except ImportError:
 CONFIGURATION_PATH = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
 UPDATE_GRUB = "/usr/sbin/update-grub"
 GRUB_MENU = Path("/boot/grub/grub.cfg")
+ANDUINOS_BOOT_POLICY_ENGINE = Path(
+    "/usr/lib/python3/dist-packages/anduinos_boot_policy.py"
+)
 MINIMUM_TIMEOUT = 0
 MAXIMUM_TIMEOUT = 300
 TIMEOUT_POLICY_AUTOMATIC = "automatic"
@@ -98,12 +101,71 @@ def _sysconfdir_for_configuration(config_path: Path) -> Path:
     return Path("/etc")
 
 
+def policy_engine_installed() -> bool:
+    """Return whether anduinos-grub's mkconfig boot policy engine is installed.
+
+    AnduinOS must remain fully compatible with BOTH bootloaders:
+    - anduinos-grub (new installs and users who opted in via Secure Boot Status)
+    - Ubuntu upstream GRUB (legacy upgraded users who have not switched, plus
+      the Live/Installer USB which boots Ubuntu's Microsoft-signed shim+GRUB
+      for first-boot Secure Boot).
+
+    Never assume anduinos-grub is installed; probe the mkconfig engine here and
+    emit standard GRUB_TIMEOUT / GRUB_TIMEOUT_STYLE fallbacks when absent.
+    """
+    return ANDUINOS_BOOT_POLICY_ENGINE.is_file()
+
+
 def inspect_boot_policy() -> dict:
-    return boot_policy.inspect_system(
+    inspection = boot_policy.inspect_system(
         sysconfdir=_sysconfdir_for_configuration(CONFIGURATION_PATH),
         grubdir=GRUB_MENU.parent,
         query_logind=True,
     )
+    inspection["policy_engine_installed"] = policy_engine_installed()
+    return inspection
+
+
+def _automatic_upstream_grub_fallback() -> tuple[str, int]:
+    """Resolve standard GRUB timeout/style fallback when anduinos-grub is absent."""
+    sysconfdir = _sysconfdir_for_configuration(CONFIGURATION_PATH)
+    try:
+        _requested, safety = boot_policy.read_config_inputs(sysconfdir=sysconfdir)
+    except (OSError, ValueError):
+        safety = boot_policy.SafetyConstraints()
+
+    try:
+        capabilities = boot_policy.detect_capabilities(
+            GRUB_MENU.parent, query_logind=False
+        )
+    except (OSError, ValueError):
+        capabilities = boot_policy.BootCapabilities()
+
+    entries: tuple = ()
+    try:
+        cfg_text = GRUB_MENU.read_text(encoding="utf-8", errors="surrogateescape")
+        entries = boot_policy.analyze_grub_cfg(cfg_text).entries
+    except (OSError, UnicodeError, ValueError):
+        entries = ()
+
+    effective = boot_policy.resolve(
+        boot_policy.RequestedBootPolicy(mode=boot_policy.TimeoutMode.AUTOMATIC),
+        capabilities,
+        entries,
+        safety,
+        boot_policy.BootFailureState.HEALTHY,
+    )
+    style = (
+        effective.normal_style
+        if effective.normal_style in {"menu", "hidden"}
+        else "menu"
+    )
+    timeout = (
+        effective.normal_timeout
+        if isinstance(effective.normal_timeout, int)
+        else boot_policy.AUTO_SINGLE_OS_TIMEOUT
+    )
+    return (style, timeout)
 
 
 def parse_timeout(value: str) -> int:
@@ -193,6 +255,7 @@ def configuration_for(
     *,
     preferred_mode: str | None = None,
     preserved_timeout_lines: bytes = b"",
+    automatic_fallback: tuple[str, int] | None = None,
 ) -> bytes:
     mode, seconds = parse_timeout_policy(timeout_policy)
     if display_mode == DISPLAY_HIGH_RESOLUTION:
@@ -207,6 +270,13 @@ def configuration_for(
 
     lines = [b"# Managed by AnduinOS Control Panel.\n"]
     if mode == TIMEOUT_POLICY_AUTOMATIC:
+        if automatic_fallback is not None:
+            fallback_style, fallback_timeout = automatic_fallback
+            # Write standard GRUB fallback values before the policy marker so
+            # stock Ubuntu GRUB applies sensible Automatic timing while
+            # boot_policy.read_config_inputs() still resolves mode=automatic.
+            lines.append(f"GRUB_TIMEOUT_STYLE={fallback_style}\n".encode("ascii"))
+            lines.append(f"GRUB_TIMEOUT={fallback_timeout}\n".encode("ascii"))
         lines.append(b"ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n")
     elif mode == TIMEOUT_POLICY_INDEFINITE:
         lines.append(b"ANDUINOS_BOOT_TIMEOUT_POLICY=indefinite\n")
@@ -299,11 +369,17 @@ def set_settings(
     )
     if configuration and not configuration.endswith(b"\n"):
         configuration += b"\n"
+    automatic_fallback = (
+        _automatic_upstream_grub_fallback()
+        if mode == TIMEOUT_POLICY_AUTOMATIC and not policy_engine_installed()
+        else None
+    )
     configuration += configuration_for(
         normalized_policy,
         display_mode,
         preferred_mode=preferred_mode,
         preserved_timeout_lines=preserved_timeout_lines,
+        automatic_fallback=automatic_fallback,
     )
     if default_id is not None:
         if default_id not in {entry["id"] for entry in read_boot_systems()["entries"]}:

@@ -89,6 +89,7 @@ class BootSettingsHelperTests(unittest.TestCase):
             )
             with (
                 patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
+                patch.object(boot_settings_helper, "policy_engine_installed", return_value=True),
                 patch.object(boot_settings_helper, "update_grub") as update_grub,
             ):
                 # Display-only update while legacy-pending is still unconfirmed preserves it.
@@ -111,6 +112,63 @@ class BootSettingsHelperTests(unittest.TestCase):
                 self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=indefinite\n", indef_text)
                 self.assertIn("GRUB_TIMEOUT=-1\n", indef_text)
                 self.assertEqual(update_grub.call_count, 3)
+
+    def test_automatic_policy_on_upstream_grub_writes_fallback_before_policy_marker(self):
+        bp = boot_settings_helper.boot_policy
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "etc/default/grub.d").mkdir(parents=True)
+            (root / "boot/grub").mkdir(parents=True)
+            (root / "etc/default/grub").write_text(
+                "GRUB_DEFAULT=0\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=0\n"
+            )
+            config_path = root / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            grub_cfg = root / "boot/grub/grub.cfg"
+            grub_cfg.write_text(
+                "### BEGIN /etc/grub.d/00_header ###\n"
+                'set default="0"\n'
+                "### END /etc/grub.d/00_header ###\n"
+                "### BEGIN /etc/grub.d/10_linux ###\n"
+                "menuentry 'AnduinOS' --class anduinos --class gnu-linux --class os $menuentry_id_option 'gnulinux-simple-abc' {\n"
+                "  linux /boot/vmlinuz\n"
+                "}\n"
+                "### END /etc/grub.d/10_linux ###\n"
+                "### BEGIN /etc/grub.d/30_os-prober ###\n"
+                "menuentry 'Windows Boot Manager' --class windows --class os $menuentry_id_option 'osprober-efi-1234' {\n"
+                "  chainloader /EFI/Microsoft/Boot/bootmgfw.efi\n"
+                "}\n"
+                "### END /etc/grub.d/30_os-prober ###\n"
+            )
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", config_path),
+                patch.object(boot_settings_helper, "GRUB_MENU", grub_cfg),
+                patch.object(boot_settings_helper, "policy_engine_installed", return_value=False),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+            ):
+                boot_settings_helper.set_settings("automatic", "automatic")
+                text = config_path.read_text()
+                self.assertIn("GRUB_TIMEOUT_STYLE=menu\n", text)
+                self.assertIn("GRUB_TIMEOUT=10\n", text)
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n", text)
+                self.assertLess(
+                    text.index("GRUB_TIMEOUT=10\n"),
+                    text.index("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n"),
+                )
+                requested, _safety = bp.read_config_inputs(root)
+                self.assertIs(requested.mode, bp.TimeoutMode.AUTOMATIC)
+                self.assertIsNone(requested.seconds)
+
+                inspection = boot_settings_helper.inspect_boot_policy()
+                self.assertFalse(inspection["policy_engine_installed"])
+                self.assertEqual(inspection["grub_cfg_status"], "externally_managed")
+
+                # Display-only save preserves both fallback and automatic marker.
+                boot_settings_helper.set_settings("unchanged", "large-text")
+                preserved = config_path.read_text()
+                self.assertIn("GRUB_TIMEOUT_STYLE=menu\n", preserved)
+                self.assertIn("GRUB_TIMEOUT=10\n", preserved)
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n", preserved)
+                self.assertEqual(update_grub.call_count, 2)
 
     def test_end_to_end_helper_and_grub_finalizer_preserve_policy_contract(self):
         bp = boot_settings_helper.boot_policy

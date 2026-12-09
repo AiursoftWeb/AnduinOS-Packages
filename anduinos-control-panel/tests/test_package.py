@@ -13,14 +13,41 @@ from anduinos_control_panel import app
 
 
 class PackageTests(unittest.TestCase):
-    def test_boot_policy_module_and_anduinos_grub_dependency_are_packaged(self):
+    def test_boot_policy_module_and_grub_compatibility_contract_are_packaged(self):
         package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
         deps = {
             node.attrib.get("Include", "")
             for node in package.findall(".//Dependency")
         }
-        self.assertIn("anduinos-grub (>= 2.1.0-9)", deps)
-        self.assertNotIn("grub2-common", deps)
+        # Control Panel must upgrade cleanly on both anduinos-grub and stock
+        # Ubuntu GRUB: depend on grub2-common (provided by both) and enforce
+        # lockstep upgrades for anduinos-grub users via Breaks rather than a
+        # hard Dependency on anduinos-grub.
+        self.assertIn("grub2-common", deps)
+        self.assertFalse(
+            any(dep.startswith("anduinos-grub") for dep in deps),
+            f"anduinos-control-panel must not hard-depend on anduinos-grub: {deps}",
+        )
+        breaks = [
+            (node.text or "").strip()
+            for node in package.findall(".//Breaks")
+        ]
+        self.assertIn("anduinos-grub (<< 2.1.0-9)", breaks)
+
+        grub_package = ET.parse(ROOT.parent / "anduinos-grub/anduinos-grub.aosproj")
+        grub_provides = [
+            (node.text or "")
+            for node in grub_package.findall(".//Provides")
+        ]
+        self.assertTrue(grub_provides)
+        for provides in grub_provides:
+            self.assertIn("grub2-common", {p.strip() for p in provides.split(",")})
+        grub_breaks = [
+            (node.text or "").strip()
+            for node in grub_package.findall(".//Breaks")
+        ]
+        self.assertIn("anduinos-control-panel (<< 2.1.0-12)", grub_breaks)
+
         boot_policy_include = package.find(
             ".//IncludeFile[@Include='../lib/boot_policy.py']"
         )

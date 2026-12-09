@@ -42,6 +42,9 @@ GRUB_DISPLAY_LARGE_TEXT = "large-text"
 DEFAULT_GRUB_DISPLAY_MODE = GRUB_DISPLAY_LARGE_TEXT
 GRUB_DEFAULTS = Path("/etc/default/grub")
 GRUB_DEFAULTS_DIRECTORY = Path("/etc/default/grub.d")
+ANDUINOS_BOOT_POLICY_ENGINE_RELATIVE = Path(
+    "usr/lib/python3/dist-packages/anduinos_boot_policy.py"
+)
 GRUB_TIMEOUT_PATTERN = re.compile(
     r"^\s*(?:export\s+)?(?P<name>GRUB_(?:RECORDFAIL_)?TIMEOUT)\s*=\s*"
     r"(?P<quote>['\"]?)(?P<value>[0-9]+)(?P=quote)\s*(?:#.*)?$"
@@ -169,6 +172,18 @@ def read_grub_display_mode(
     return DEFAULT_GRUB_DISPLAY_MODE
 
 
+def boot_policy_engine_installed(root: Path = Path("/")) -> bool:
+    """Return whether anduinos-grub's mkconfig boot policy engine is installed.
+
+    Control Panel must work cleanly on BOTH anduinos-grub systems AND systems
+    using Ubuntu upstream GRUB (legacy upgraded users who kept Ubuntu GRUB, as
+    well as the Live/Installer USB which uses Ubuntu's Microsoft-signed GRUB +
+    shim for out-of-the-box Secure Boot). Never assume anduinos-grub is present.
+    """
+
+    return (root / ANDUINOS_BOOT_POLICY_ENGINE_RELATIVE).is_file()
+
+
 def inspect_boot_policy(
     root: Path = Path("/"),
     *,
@@ -179,13 +194,15 @@ def inspect_boot_policy(
 ) -> dict:
     """Inspect current boot configuration, capabilities, and effective policy."""
 
-    return boot_policy.inspect_system(
+    inspection = boot_policy.inspect_system(
         root,
         sysconfdir=sysconfdir,
         grubdir=grubdir,
         query_logind=query_logind,
         runner=runner,
     )
+    inspection["policy_engine_installed"] = boot_policy_engine_installed(root)
+    return inspection
 
 
 def _requested_from_dict(raw: dict) -> boot_policy.RequestedBootPolicy:
@@ -315,13 +332,20 @@ def preview_boot_policy(inspection: dict, choice_spec: str) -> BootPolicyPreview
     )
     current_requested = _requested_from_dict(inspection.get("requested") or {})
 
-    # Third-party grub.cfg (without ANDUINOS_BOOT_POLICY), external /etc/grub.d
-    # timeout overrides, or non-Control-Panel unsupported config remain externally managed.
+    # Systems without anduinos-grub's boot policy engine (for example stock
+    # Ubuntu GRUB), third-party grub.cfg files, external /etc/grub.d timeout
+    # overrides, or non-Control-Panel unsupported config remain externally managed.
+    policy_engine_installed = inspection.get("policy_engine_installed", True)
     cfg_structurally_external = (
         cfg_status == "externally_managed"
         and current_requested.mode is not boot_policy.TimeoutMode.CUSTOM_UNSUPPORTED
     )
-    if external_sections or config_ext_unsupported or cfg_structurally_external:
+    if (
+        policy_engine_installed is False
+        or external_sections
+        or config_ext_unsupported
+        or cfg_structurally_external
+    ):
         return BootPolicyPreview(status="externally_managed", effective=None)
 
     requested = requested_policy_for_choice(inspection, choice_spec)
@@ -360,17 +384,26 @@ def apply_saved_choice_to_inspection(inspection: dict, choice_spec: str) -> dict
     """Update cached inspection state after ``set-settings`` succeeds."""
 
     updated = dict(inspection)
+    current_requested = _requested_from_dict(inspection.get("requested") or {})
     requested = requested_policy_for_choice(inspection, choice_spec)
     updated["requested"] = asdict(requested)
     cfg_status = updated.get("grub_cfg_status", "unreadable")
+    policy_engine_installed = updated.get("policy_engine_installed", True)
     external_sections = bool(updated.get("external_timeout_sections"))
     config_ext_unsupported = bool(
         updated.get("config_externally_unsupported", False)
     )
-    if cfg_status == "stale" and not external_sections and not config_ext_unsupported:
+    if (
+        policy_engine_installed is not False
+        and cfg_status == "stale"
+        and not external_sections
+        and not config_ext_unsupported
+    ):
         updated["grub_cfg_status"] = "synced"
     elif (
-        cfg_status == "externally_managed"
+        policy_engine_installed is not False
+        and cfg_status == "externally_managed"
+        and current_requested.mode is boot_policy.TimeoutMode.CUSTOM_UNSUPPORTED
         and not external_sections
         and not config_ext_unsupported
         and requested.mode is not boot_policy.TimeoutMode.CUSTOM_UNSUPPORTED

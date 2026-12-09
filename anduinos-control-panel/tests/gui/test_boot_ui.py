@@ -24,6 +24,7 @@ def build_inspection(
     reboot_to_firmware='available',
     reboot_to_boot_menu='available',
     boot_state='normal',
+    policy_engine_installed=True,
 ):
     entries = [
         {
@@ -76,6 +77,7 @@ def build_inspection(
         'external_timeout_sections': list(external_sections),
         'config_externally_unsupported': False,
         'boot_state': boot_state,
+        'policy_engine_installed': policy_engine_installed,
     }
 
 
@@ -294,6 +296,30 @@ class BootUiTests(unittest.TestCase):
         self.load(inspection=build_inspection(external_sections=('99_custom_timeout',)))
         self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
         self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+
+    def test_upstream_grub_stays_externally_managed_and_guides_to_secure_boot(self):
+        self.load(
+            inspection=build_inspection(
+                grub_cfg_status='externally_managed',
+                policy_engine_installed=False,
+            )
+        )
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
+        self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+        self.assertTrue(self.warning_labels[0].get_visible())
+        self.assertIn('Secure Boot Status', self.warning_labels[0].get_label())
+
+        self.select_timeout_label('5 seconds')
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', '5', 'automatic'],
+        )
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
+        self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+        self.assertIn('Secure Boot Status', self.warning_labels[0].get_label())
 
     def test_next_startup_escape_actions_reflect_capabilities_and_confirm_before_reboot(self):
         self.load(inspection=build_inspection(reboot_to_boot_menu='unavailable', reboot_to_firmware='available'))

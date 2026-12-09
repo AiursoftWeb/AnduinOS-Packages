@@ -35,6 +35,7 @@ def make_inspection(
     safety_min: int | None = None,
     safety_menu: bool = False,
     boot_state: str = "normal",
+    policy_engine_installed: bool = True,
 ) -> dict:
     entries = [
         {
@@ -87,6 +88,7 @@ def make_inspection(
         "external_timeout_sections": list(external_sections),
         "config_externally_unsupported": config_externally_unsupported,
         "boot_state": boot_state,
+        "policy_engine_installed": policy_engine_installed,
     }
 
 
@@ -243,6 +245,48 @@ class ProbeTests(unittest.TestCase):
             preview_boot_policy(external, "automatic").status,
             "externally_managed",
         )
+
+    def test_apply_saved_choice_keeps_upstream_grub_externally_managed(self):
+        upstream = make_inspection(
+            grub_cfg_status="externally_managed",
+            policy_engine_installed=False,
+        )
+        self.assertEqual(
+            preview_boot_policy(upstream, "automatic").status,
+            "externally_managed",
+        )
+        saved_auto = apply_saved_choice_to_inspection(upstream, "automatic")
+        self.assertEqual(saved_auto["grub_cfg_status"], "externally_managed")
+        self.assertEqual(
+            preview_boot_policy(saved_auto, "automatic").status,
+            "externally_managed",
+        )
+        saved_explicit = apply_saved_choice_to_inspection(upstream, "5")
+        self.assertEqual(saved_explicit["grub_cfg_status"], "externally_managed")
+        self.assertEqual(
+            preview_boot_policy(saved_explicit, "5").status,
+            "externally_managed",
+        )
+
+        # Structurally external grub.cfg without CUSTOM_UNSUPPORTED stays external.
+        third_party_cfg = make_inspection(
+            grub_cfg_status="externally_managed",
+            mode="automatic",
+            policy_engine_installed=True,
+        )
+        saved_third_party = apply_saved_choice_to_inspection(third_party_cfg, "5")
+        self.assertEqual(saved_third_party["grub_cfg_status"], "externally_managed")
+
+        # Control Panel CUSTOM_UNSUPPORTED on anduinos-grub recovers to synced.
+        cp_unsupported = make_inspection(
+            grub_cfg_status="externally_managed",
+            mode="custom-unsupported",
+            policy_engine_installed=True,
+        )
+        recovered = apply_saved_choice_to_inspection(cp_unsupported, "5")
+        self.assertEqual(recovered["grub_cfg_status"], "synced")
+        self.assertEqual(preview_boot_policy(recovered, "5").status, "resolved")
+        self.assertEqual(preview_boot_policy(recovered, "5").effective.predicted_timeout, 5)
 
     def test_request_special_reboot_runs_exact_systemctl_targets(self):
         runner, calls = self.runner_for([0, 0])
