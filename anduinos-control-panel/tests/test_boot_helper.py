@@ -365,5 +365,46 @@ class BootSettingsHelperTests(unittest.TestCase):
         )
 
 
+    def test_set_settings_supports_utf8_linux_default_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            cfg = tmp_path / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            menu = tmp_path / "boot/grub/grub.cfg"
+            menu.parent.mkdir(parents=True)
+            linux_title = "Ubuntu \u2014 ESP ABCD-1234"
+            menu.write_text(
+                "### BEGIN /etc/grub.d/00_header ###\n"
+                "set default=\"0\"\n"
+                "### END /etc/grub.d/00_header ###\n"
+                "### BEGIN /etc/grub.d/10_linux ###\n"
+                "menuentry 'AnduinOS' --class anduinos --class os $menuentry_id_option 'gnulinux-simple-1' {\n"
+                "}\n"
+                "### END /etc/grub.d/10_linux ###\n"
+                "### BEGIN /etc/grub.d/43_anduinos_linux ###\n"
+                f"menuentry '{linux_title}' --class gnu-linux --class os {{\n"
+                "}\n"
+                "### END /etc/grub.d/43_anduinos_linux ###\n",
+                encoding="utf-8",
+            )
+            def fake_update() -> None:
+                menu.write_text(
+                    menu.read_text(encoding="utf-8").replace(
+                        'set default="0"', f'set default="{linux_title}"', 1
+                    ),
+                    encoding="utf-8",
+                )
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", cfg),
+                patch.object(boot_settings_helper, "GRUB_MENU", menu),
+                patch.object(boot_settings_helper, "update_grub", side_effect=fake_update),
+            ):
+                boot_settings_helper.set_settings("automatic", "large-text", linux_title)
+                written = cfg.read_text(encoding="utf-8")
+                self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written)
+                boot_settings_helper.set_timeout(5)
+                written2 = cfg.read_text(encoding="utf-8")
+                self.assertIn("GRUB_TIMEOUT=5", written2)
+                self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written2)
+
 if __name__ == "__main__":
     unittest.main()

@@ -771,6 +771,8 @@ class ConfigMigrationAndIntegrationTests(unittest.TestCase):
                 capture_output=True,
             )
             self.assertEqual(res.returncode, 0, res.stderr)
+            import stat as _stat
+            self.assertEqual(_stat.S_IMODE(target_cfg.stat().st_mode), 0o600)
             cfg_text = target_cfg.read_text(encoding="utf-8")
             self.assertIn("# anduinos_policy_normal_timeout=3", cfg_text)
             self.assertIn("# anduinos_policy_normal_style=menu", cfg_text)
