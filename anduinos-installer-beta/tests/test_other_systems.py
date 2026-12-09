@@ -14,6 +14,8 @@ from installer_core.model import Architecture, DiskIdentity
 from installer_core.other_systems import (
     WINDOWS_GRUB_SCRIPT,
     WINDOWS_LOADER_RELATIVE,
+    WINDOWS_RTC_ADJTIME,
+    WINDOWS_RTC_ADJTIME_CONTENT,
     CheckOtherDiskSystemsStep,
     WindowsBootloader,
     build_windows_grub_script,
@@ -359,12 +361,13 @@ class CheckOtherDiskSystemsStepTests(unittest.TestCase):
     def test_writes_only_target_grub_source_and_regenerates_menu(self):
         runner = FakeRunner()
         entry = self.entry()
+        logs = []
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             (target / "boot/grub").mkdir(parents=True)
             context = InstallContext(
                 valid_plan(),
-                lambda _message: None,
+                logs.append,
                 values={
                     "target": target,
                     "chroot_environment_ready": True,
@@ -383,6 +386,7 @@ class CheckOtherDiskSystemsStepTests(unittest.TestCase):
             self.assertEqual(probe.call_args.kwargs["target_esp_device"], "/dev/sda1")
             script_path = target / WINDOWS_GRUB_SCRIPT
             script = script_path.read_text(encoding="utf-8")
+            adjtime_path = target / WINDOWS_RTC_ADJTIME
             (target / "boot/grub/grub.cfg").write_text(
                 "menuentry 'AnduinOS' {}\n"
                 "# AnduinOS Windows entry: ABCD-1234\n",
@@ -393,6 +397,15 @@ class CheckOtherDiskSystemsStepTests(unittest.TestCase):
             self.assertEqual(script_path.stat().st_mode & 0o777, 0o755)
             self.assertIn("Windows Boot Manager", script)
             self.assertIn("bootnextx64.efi", script)
+            self.assertFalse(adjtime_path.is_symlink())
+            self.assertEqual(adjtime_path.stat().st_mode & 0o777, 0o644)
+            self.assertEqual(
+                adjtime_path.read_text(encoding="utf-8"),
+                WINDOWS_RTC_ADJTIME_CONTENT,
+            )
+            self.assertTrue(
+                any("/etc/adjtime" in line and "local time" in line for line in logs)
+            )
 
         commands = [command for command, _kwargs in runner.commands]
         self.assertEqual(
@@ -421,7 +434,84 @@ class CheckOtherDiskSystemsStepTests(unittest.TestCase):
             with self.assertRaisesRegex(StepSkipped, "No UEFI Windows"):
                 step.execute(context)
 
+            self.assertFalse((target / WINDOWS_RTC_ADJTIME).exists())
+
         self.assertEqual(runner.commands, [])
+
+    def test_replaces_existing_utc_adjtime_with_local_when_windows_found(self):
+        runner = FakeRunner()
+        entry = self.entry()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "boot/grub").mkdir(parents=True)
+            adjtime_path = target / WINDOWS_RTC_ADJTIME
+            adjtime_path.parent.mkdir(parents=True, exist_ok=True)
+            adjtime_path.write_text("0.0 0 0\n0\nUTC\n", encoding="utf-8")
+            context = InstallContext(
+                valid_plan(),
+                lambda _message: None,
+                values={
+                    "target": target,
+                    "chroot_environment_ready": True,
+                },
+            )
+            step = CheckOtherDiskSystemsStep(
+                runner,
+                inventory_probe=lambda: StorageInventory((), "inventory"),
+                windows_probe=Mock(return_value=(entry,)),
+            )
+            step.execute(context)
+            (target / "boot/grub/grub.cfg").write_text(
+                "# AnduinOS Windows entry: ABCD-1234\n",
+                encoding="utf-8",
+            )
+            step.verify(context)
+            self.assertEqual(
+                adjtime_path.read_text(encoding="utf-8"),
+                "0.0 0 0\n0\nLOCAL\n",
+            )
+            self.assertEqual(adjtime_path.stat().st_mode & 0o777, 0o644)
+
+    def test_verify_rejects_invalid_windows_rtc_adjtime(self):
+        entry = self.entry()
+        cases = ("missing", "utc", "mode", "symlink")
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                runner = FakeRunner()
+                target = Path(directory)
+                (target / "boot/grub").mkdir(parents=True)
+                context = InstallContext(
+                    valid_plan(),
+                    lambda _message: None,
+                    values={
+                        "target": target,
+                        "chroot_environment_ready": True,
+                    },
+                )
+                step = CheckOtherDiskSystemsStep(
+                    runner,
+                    inventory_probe=lambda: StorageInventory((), "inventory"),
+                    windows_probe=Mock(return_value=(entry,)),
+                )
+                step.execute(context)
+                (target / "boot/grub/grub.cfg").write_text(
+                    "# AnduinOS Windows entry: ABCD-1234\n",
+                    encoding="utf-8",
+                )
+                adjtime_path = target / WINDOWS_RTC_ADJTIME
+                if case == "missing":
+                    adjtime_path.unlink()
+                elif case == "utc":
+                    adjtime_path.write_text("0.0 0 0\n0\nUTC\n", encoding="utf-8")
+                elif case == "mode":
+                    adjtime_path.chmod(0o600)
+                elif case == "symlink":
+                    real = target / "etc/adjtime.real"
+                    adjtime_path.rename(real)
+                    adjtime_path.symlink_to(real)
+
+                with self.assertRaisesRegex(RuntimeError, "/etc/adjtime"):
+                    step.verify(context)
 
 
 if __name__ == "__main__":
