@@ -144,6 +144,27 @@ class LocalizationTests(unittest.TestCase):
                         f"{locale}: {message}",
                     )
 
+    def test_bootloader_upgrade_prompt_is_localized_in_every_non_english_catalog(self):
+        messages = (
+            "Bootloader Upgrade Recommended",
+            "This computer is still using the legacy Ubuntu bootloader, "
+            "which is no longer recommended for AnduinOS. Upstream Ubuntu "
+            "bootloader updates have limitations, such as dropping Btrfs "
+            "boot support in future releases. Switch to the AnduinOS "
+            "bootloader in Driver Center to keep your system ready for "
+            "future updates.",
+            "Learn why this upgrade is recommended",
+            "Fix",
+        )
+        for locale, translations in self.catalogs.items():
+            if not locale.startswith("en_"):
+                for message in messages:
+                    self.assertNotEqual(
+                        translations.gettext(message),
+                        message,
+                        f"{locale}: {message}",
+                    )
+
     def test_boot_resolution_warning_is_localized_in_all_catalogs(self):
         message = (
             "High resolution can make menu text small on 4K displays; "

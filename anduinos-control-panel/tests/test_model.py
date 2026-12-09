@@ -9,11 +9,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from anduinos_control_panel.model import (  # noqa: E402
+    BOOTLOADER_UPGRADE_DOCS_URL,
     GRUB_DISPLAY_AUTOMATIC,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_LARGE_TEXT,
     apply_saved_choice_to_inspection,
     flatpak_installed,
+    is_live_session,
+    legacy_bootloader_upgrade_recommended,
     package_installed,
     preview_boot_policy,
     read_grub_display_mode,
@@ -305,6 +308,94 @@ class ProbeTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             request_special_reboot("invalid-target", runner)
+
+    def test_legacy_bootloader_upgrade_recommended_only_on_installed_supported_uefi(self):
+        self.assertTrue(BOOTLOADER_UPGRADE_DOCS_URL.startswith("https://docs.anduinos.com/"))
+
+        def make_runner(arch: str, installed: set[str]):
+            def run(arguments, **_kwargs):
+                if arguments == ["dpkg", "--print-architecture"]:
+                    return subprocess.CompletedProcess(arguments, 0, stdout=f"{arch}\n")
+                if arguments[:3] == ["dpkg-query", "--show", "--showformat=${db:Status-Abbrev}"]:
+                    pkg = arguments[3]
+                    if pkg in installed:
+                        return subprocess.CompletedProcess(arguments, 0, stdout="ii ")
+                    return subprocess.CompletedProcess(arguments, 1, stdout="")
+                raise AssertionError(f"Unexpected command: {arguments}")
+
+            return run
+
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            efi_dir = tmp / "efi"
+            efi_dir.mkdir()
+            missing_efi = tmp / "no-efi"
+            missing_live = (tmp / "live-a", tmp / "live-b")
+            live_marker = tmp / "live-present"
+            live_marker.write_text("live", encoding="utf-8")
+
+            self.assertFalse(is_live_session(missing_live))
+            self.assertTrue(is_live_session((tmp / "live-a", live_marker)))
+
+            # Legacy UEFI amd64 without AnduinOS bootloader -> prompt
+            self.assertTrue(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=missing_live,
+                    runner=make_runner("amd64", set()),
+                )
+            )
+            # Partial installation (only anduinos-grub) on arm64 -> prompt
+            self.assertTrue(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=missing_live,
+                    runner=make_runner("arm64", {"anduinos-grub"}),
+                )
+            )
+            # Fully migrated UEFI system -> no prompt
+            self.assertFalse(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=missing_live,
+                    runner=make_runner("amd64", {"anduinos-grub", "anduinos-shim-signed"}),
+                )
+            )
+            # Legacy BIOS -> no prompt
+            self.assertFalse(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=missing_efi,
+                    live_markers=missing_live,
+                    runner=make_runner("amd64", set()),
+                )
+            )
+            # Live USB session -> no prompt
+            self.assertFalse(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=(live_marker,),
+                    runner=make_runner("amd64", set()),
+                )
+            )
+            # Unsupported architecture -> no prompt
+            self.assertFalse(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=missing_live,
+                    runner=make_runner("riscv64", set()),
+                )
+            )
+            # OSError from dpkg -> fail closed (no prompt)
+            def failing_runner(_arguments, **_kwargs):
+                raise OSError("dpkg missing")
+
+            self.assertFalse(
+                legacy_bootloader_upgrade_recommended(
+                    efi_dir=efi_dir,
+                    live_markers=missing_live,
+                    runner=failing_runner,
+                )
+            )
 
 
 if __name__ == "__main__":

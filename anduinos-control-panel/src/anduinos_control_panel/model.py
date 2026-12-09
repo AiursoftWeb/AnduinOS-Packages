@@ -57,6 +57,17 @@ SPECIAL_REBOOT_TARGETS = {
     "firmware-setup": ["/usr/bin/systemctl", "reboot", "--firmware-setup"],
     "boot-loader-menu": ["/usr/bin/systemctl", "reboot", "--boot-loader-menu=30s"],
 }
+ANDUINOS_BOOTLOADER_PACKAGES = ("anduinos-grub", "anduinos-shim-signed")
+BOOTLOADER_UPGRADE_SUPPORTED_ARCHITECTURES = frozenset({"amd64", "arm64"})
+BOOTLOADER_UPGRADE_DOCS_URL = (
+    "https://docs.anduinos.com/Install/Secure-Boot-Signing-Architecture.html"
+)
+LIVE_SESSION_MARKERS = (
+    Path("/run/anduinos-live/rootfs.squashfs"),
+    Path("/run/live/medium"),
+    Path("/run/initramfs/live"),
+    Path("/cdrom/casper"),
+)
 
 
 @dataclass(frozen=True)
@@ -170,6 +181,51 @@ def read_grub_display_mode(
     if re.fullmatch(r"[0-9]+x[0-9]+,auto", gfxmode):
         return GRUB_DISPLAY_HIGH_RESOLUTION
     return DEFAULT_GRUB_DISPLAY_MODE
+
+
+def is_live_session(markers: Sequence[Path] = LIVE_SESSION_MARKERS) -> bool:
+    """Return whether the system is running from a Live/installer medium."""
+
+    return any(marker.exists() for marker in markers)
+
+
+def dpkg_architecture(runner: Runner = subprocess.run) -> str:
+    """Return the native dpkg architecture name, or an empty string if unknown."""
+
+    try:
+        result = _run(["dpkg", "--print-architecture"], runner)
+    except OSError:
+        return ""
+    if result.returncode != 0:
+        return ""
+    return result.stdout.strip()
+
+
+def legacy_bootloader_upgrade_recommended(
+    *,
+    efi_dir: Path = Path("/sys/firmware/efi"),
+    live_markers: Sequence[Path] = LIVE_SESSION_MARKERS,
+    runner: Runner = subprocess.run,
+) -> bool:
+    """Return whether this machine should be prompted to upgrade its bootloader.
+
+    Only installed UEFI systems on supported architectures (amd64, arm64) that
+    are missing either ``anduinos-grub`` or ``anduinos-shim-signed`` are
+    recommended to migrate via Driver Center. Legacy BIOS systems and Live USB
+    sessions are excluded.
+    """
+
+    if not efi_dir.exists() or is_live_session(live_markers):
+        return False
+    if dpkg_architecture(runner) not in BOOTLOADER_UPGRADE_SUPPORTED_ARCHITECTURES:
+        return False
+    try:
+        return not all(
+            package_installed(package, runner)
+            for package in ANDUINOS_BOOTLOADER_PACKAGES
+        )
+    except OSError:
+        return False
 
 
 def boot_policy_engine_installed(root: Path = Path("/")) -> bool:
