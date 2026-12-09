@@ -1191,8 +1191,25 @@ def _atomic_write_bytes(path: Path, data: bytes, mode: int) -> None:
         tmp_path.unlink(missing_ok=True)
 
 
-def strip_installer_timeout_overrides(script_text: str) -> str:
-    """Remove legacy timeout/timeout_style mutations from installer GRUB scripts."""
+ANDUINOS_BOOT_POLICY_MODULE_PATH = (
+    "/usr/lib/python3/dist-packages/anduinos_boot_policy.py"
+)
+
+
+def guard_installer_timeout_overrides(script_text: str) -> str:
+    """Guard legacy installer timeout fallbacks so both bootloaders coexist.
+
+    Instead of irreversibly deleting legacy timeout fallbacks from
+    ``11_anduinos_display``, ``42_anduinos_windows``, and ``43_anduinos_linux``,
+    wrap them in a runtime check for ``anduinos_boot_policy.py``:
+    - Under ``anduinos-grub`` (policy module present), no timeout override is
+      emitted and the unified boot policy stays in full control.
+    - Under Ubuntu upstream GRUB (policy module absent, e.g. if a user switches
+      back), the dual-boot/display safety fallback activates automatically.
+    """
+    if ANDUINOS_BOOT_POLICY_MODULE_PATH in script_text:
+        return script_text
+
     if 'ENTRY_ID = "anduinos-display-compatibility"' in script_text:
         for cond in (
             'if [ "${timeout}" -ge 0 -a "${timeout}" -lt 5 ]; then',
@@ -1204,27 +1221,76 @@ def strip_installer_timeout_overrides(script_text: str) -> str:
                 '        "  set timeout=5",\n'
                 '        "fi",\n'
             )
-            script_text = script_text.replace(block, "")
+            if block in script_text:
+                guarded = (
+                    "        *(\n"
+                    "            ()\n"
+                    f'            if __import__("os").path.isfile("{ANDUINOS_BOOT_POLICY_MODULE_PATH}")\n'
+                    "            else (\n"
+                    '                "set timeout_style=menu",\n'
+                    f"                '{cond}',\n"
+                    '                "  set timeout=5",\n'
+                    '                "fi",\n'
+                    "            )\n"
+                    "        ),\n"
+                )
+                script_text = script_text.replace(block, guarded)
         return script_text
+
     if INSTALLER_HEADER not in script_text:
         return script_text
+
+    # 42_anduinos_windows: move the timeout fallback ahead of the heredoc under
+    # a shell guard that checks for anduinos_boot_policy.py at mkconfig time.
     updated = re.sub(
-        r'(?m)^if \[ "\$\{timeout_style\}" = hidden \]; then\n'
+        r"(?m)^cat <<\s*'(?P<tag>[A-Za-z0-9_]+)'\n"
+        r'if \[ "\$\{timeout_style\}" = hidden \]; then\n'
         r"    set timeout_style=menu\n"
         r"fi\n"
         r'if \[ "\$\{timeout\}" = 0 \]; then\n'
         r"    set timeout=10\n"
         r"fi\n",
-        "",
+        lambda m: (
+            f"if [ ! -f {ANDUINOS_BOOT_POLICY_MODULE_PATH} ]; then\n"
+            "cat <<'ANDUINOS_WINDOWS_TIMEOUT_EOF'\n"
+            'if [ "${timeout_style}" = hidden ]; then\n'
+            "    set timeout_style=menu\n"
+            "fi\n"
+            'if [ "${timeout}" = 0 ]; then\n'
+            "    set timeout=10\n"
+            "fi\n"
+            "ANDUINOS_WINDOWS_TIMEOUT_EOF\n"
+            "fi\n"
+            f"cat <<'{m.group('tag')}'\n"
+        ),
         script_text,
     )
-    updated = re.sub(
-        r"(?m)^    set timeout_style=menu\n"
-        r'    if \[ "\$\{timeout\}" = 0 \]; then set timeout=10; fi\n',
-        "",
-        updated,
-    )
+
+    # 43_anduinos_linux: wrap the per-ESP timeout fallback by closing/reopening
+    # the surrounding heredoc around a shell guard.
+    heredoc_match = re.search(r"(?m)^cat <<\s*'(?P<tag>[A-Za-z0-9_]+)'\s*$", updated)
+    if heredoc_match:
+        tag = heredoc_match.group("tag")
+        updated = re.sub(
+            r"(?m)^    set timeout_style=menu\n"
+            r'    if \[ "\$\{timeout\}" = 0 \]; then set timeout=10; fi\n',
+            (
+                f"{tag}\n"
+                f"if [ ! -f {ANDUINOS_BOOT_POLICY_MODULE_PATH} ]; then\n"
+                "cat <<'ANDUINOS_LINUX_TIMEOUT_EOF'\n"
+                "    set timeout_style=menu\n"
+                '    if [ "${timeout}" = 0 ]; then set timeout=10; fi\n'
+                "ANDUINOS_LINUX_TIMEOUT_EOF\n"
+                "fi\n"
+                f"cat <<'{tag}'\n"
+            ),
+            updated,
+        )
     return updated
+
+
+# Backward-compatible alias for existing callers/tests.
+strip_installer_timeout_overrides = guard_installer_timeout_overrides
 
 
 def _has_pre_upgrade_foreign_os(root: Path) -> bool:
@@ -1260,7 +1326,11 @@ def _has_legacy_display_timeout_override(root: Path) -> bool:
         text = _read_regular_text(script_path, MAX_CONFIG_FILE_BYTES)
     except (OSError, UnicodeError, ValueError):
         return False
-    return bool(text and "set timeout=5" in text)
+    return bool(
+        text
+        and "set timeout=5" in text
+        and ANDUINOS_BOOT_POLICY_MODULE_PATH not in text
+    )
 
 
 def migrate_system(root: Path = Path("/")) -> dict[str, bool]:

@@ -23,7 +23,9 @@ case "$1" in
     # Keep this package-owned signing input inaccessible to non-root writers.
     test ! -L /usr/lib/anduinos-grub
     chmod 0755 /usr/lib/anduinos-grub
-    python3 -m anduinos_boot_policy migrate-system
+    if ! in_virtual_build_root; then
+        python3 -m anduinos_boot_policy migrate-system
+    fi
     if [ -s /boot/grub/grub.cfg ] && ! in_virtual_build_root \
         && /usr/sbin/grub-probe --target=device /boot/grub >/dev/null 2>&1; then
         # Preserve any existing os-prober entries without mounting foreign

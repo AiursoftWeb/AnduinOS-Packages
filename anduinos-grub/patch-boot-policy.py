@@ -251,9 +251,17 @@ for i in "${grub_mkconfig_dir}"/* ; do
 done
 ) > "${anduinos_cfg_buf}"
 
+if [ -n "${ANDUINOS_GRUBDIR:-}" ]; then
+  anduinos_grubdir="${ANDUINOS_GRUBDIR}"
+elif [ -n "${grub_cfg}" ]; then
+  anduinos_grubdir="$(dirname "${grub_cfg}")"
+else
+  anduinos_grubdir="/boot/grub"
+fi
+
 python3 -m anduinos_boot_policy finalize-grub-cfg "${anduinos_cfg_buf}" \\
   --sysconfdir "${sysconfdir}" \\
-  --grubdir "${ANDUINOS_GRUBDIR:-/boot/grub}" \\
+  --grubdir "${anduinos_grubdir}" \\
   --grub-probe "${grub_probe}"
 
 if test "x${grub_cfg}" != "x" ; then
