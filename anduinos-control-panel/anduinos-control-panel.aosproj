@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.0-13+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-14+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -15,6 +15,7 @@
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <Breaks>anduinos-grub (&lt;&lt; 2.1.0-9)</Breaks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,7 +32,7 @@
     <Dependency Include="gnome-software" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />
-    <Dependency Include="anduinos-grub (&gt;= 2.1.0-9)" />
+    <Dependency Include="grub2-common" />
     <Dependency Include="anduinos-driver-center" />
     <Dependency Include="anduinos-about (&gt;= 2.1.0-2)" />
     <Dependency Include="anduinos-appearance" />

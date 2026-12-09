@@ -1109,6 +1109,12 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                         "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
                     )
                 )
+            if inspection.get("policy_engine_installed") is False:
+                notices.append(
+                    _(
+                        "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+                    )
+                )
             if inspection.get("grub_cfg_status") == "stale":
                 notices.append(
                     _(
