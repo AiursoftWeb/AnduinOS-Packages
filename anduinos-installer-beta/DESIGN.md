@@ -60,8 +60,12 @@ does not validate payment or provide a tamper-resistant entitlement boundary.
   verified target ESP through its existing mount; inspect other unmounted
   ESPs using temporary read-only mounts. Recognizing a Windows data partition
   is not required. Only valid Windows EFI loaders for the target architecture
-  with unambiguous FAT UUIDs receive GRUB chainloader entries. Discovery does
-  not modify Microsoft EFI files or remount the shared target ESP.
+  with unambiguous FAT UUIDs receive GRUB chainloader entries and configure the
+  installed target's hardware clock (RTC) in local time via `/etc/adjtime`
+  (`LOCAL`, mode `0644`) so switching between Windows and AnduinOS does not
+  shift the clock; installations without Windows leave `/etc/adjtime` unset
+  (standard UTC). Discovery does not modify Microsoft EFI files, Windows
+  volumes/registry, or remount the shared target ESP.
 - Machine identity: the account page accepts one RFC-style ASCII hostname
   label, including upper-case input, digits and internal hyphens. The planner
   converts it to a lower-case systemd static hostname before constructing the

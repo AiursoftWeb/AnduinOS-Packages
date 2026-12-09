@@ -19,6 +19,8 @@ from .storage_inventory import StorageInventory, probe_storage_inventory
 WINDOWS_LOADER_RELATIVE = Path("EFI/Microsoft/Boot/bootmgfw.efi")
 WINDOWS_LOADER_GRUB_PATH = "/EFI/Microsoft/Boot/bootmgfw.efi"
 WINDOWS_GRUB_SCRIPT = Path("etc/grub.d/42_anduinos_windows")
+WINDOWS_RTC_ADJTIME = Path("etc/adjtime")
+WINDOWS_RTC_ADJTIME_CONTENT = "0.0 0 0\n0\nLOCAL\n"
 FAT_UUID_RE = re.compile(r"^[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}$")
 GPT_PARTUUID_RE = re.compile(
     r"^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
@@ -266,11 +268,17 @@ class CheckOtherDiskSystemsStep:
         )
         _write_atomic(script_path, script, mode=0o755)
         context.values["other_disk_windows_script"] = script
+        adjtime_path = target / WINDOWS_RTC_ADJTIME
+        _write_atomic(adjtime_path, WINDOWS_RTC_ADJTIME_CONTENT, mode=0o644)
         for bootloader in bootloaders:
             context.log(
                 "Adding Windows Boot Manager from EFI System "
                 f"Partition {bootloader.partition_path}"
             )
+        context.log(
+            "Configuring hardware clock (RTC) in local time (/etc/adjtime) "
+            "for Windows dual-boot compatibility"
+        )
         self.runner.run(
             ("chroot", str(target), "update-grub"), timeout=300
         )
@@ -305,6 +313,17 @@ class CheckOtherDiskSystemsStep:
             raise RuntimeError(
                 "Windows entries are missing from GRUB configuration: "
                 + ", ".join(missing)
+            )
+        adjtime_path = target / WINDOWS_RTC_ADJTIME
+        if (
+            adjtime_path.is_symlink()
+            or not adjtime_path.is_file()
+            or adjtime_path.stat().st_mode & 0o777 != 0o644
+            or adjtime_path.read_text(encoding="utf-8")
+            != WINDOWS_RTC_ADJTIME_CONTENT
+        ):
+            raise RuntimeError(
+                "Windows dual-boot RTC configuration (/etc/adjtime) is invalid"
             )
 
     def cleanup(self, context: InstallContext) -> None:
