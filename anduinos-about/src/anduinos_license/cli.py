@@ -55,7 +55,7 @@ def _cmd_status(args: argparse.Namespace) -> int:
         elif status.is_pro_edition:
             print("AnduinOS 2 Pro — Not Activated (run 'aosver' to activate online)")
         else:
-            print("AnduinOS — Community Edition")
+            print("AnduinOS 2")
     return 0
 
 

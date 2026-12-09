@@ -247,7 +247,7 @@ def _print_cli_status(etc_dir: Path, *, as_json: bool) -> int:
     elif status.state is SystemLicenseState.PRO_UNACTIVATED:
         print("AnduinOS 2 Pro — Not Activated (Valid License Required)")
     else:
-        print("AnduinOS — Community Edition")
+        print("AnduinOS 2")
     print(f"Version: {overview.os_version}")
     print(f"Kernel: {overview.kernel}")
     print(f"Hardware: {overview.hardware_model}")
