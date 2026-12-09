@@ -17,6 +17,36 @@ BIOS modules. Tools and EFI modules come from Ubuntu's separate `grub2` and
 release mismatch fails the build. Host runtime incompatibility also fails;
 there is no silent fallback to an arbitrary installed tool.
 
+## Dual-bootloader coexistence and Live media
+
+`anduinos-grub` is **never** the only bootloader present across AnduinOS
+deployments, and other packages must never assume it is installed:
+
+- **Users who already switched (or new installs with `anduinos-grub`):** Run
+  `anduinos-grub` in place of Ubuntu's GRUB packages (enabled via `Provides` /
+  `Conflicts` / `Replaces`) to gain disk unlock, verified recovery, and unified
+  boot timeout policy.
+- **Legacy and upgrading users on Ubuntu upstream GRUB:** Users upgrading from
+  earlier AnduinOS versions who have not switched in Secure Boot Status stay on
+  Ubuntu's upstream `grub2-common` + `grub-efi-*-signed` / `grub-pc`. Normal
+  `apt upgrade` operations must continue to work cleanly on those systems, and
+  users must remain able to upgrade into `anduinos-grub` later if they choose.
+- **Installation / Live USB media:** The Live/Installer USB EFI boot chain
+  deliberately uses Ubuntu's upstream Microsoft-signed `shim-signed` and
+  `grub-efi-*-signed` (`AnduinOS-2/build.sh`) so machines with Secure Boot
+  enabled can boot reliably on first power-on before any machine-local MOK key
+  exists.
+
+Because `anduinos-grub` conflicts with Ubuntu's `grub2-common` / `grub-common`
+/ `grub-efi-*`, general desktop and system packages (such as
+`anduinos-control-panel`, `anduinos-driver-center`, and
+`anduinos-installer-beta`) must depend on `grub2-common` (not `anduinos-grub`),
+use `Breaks: anduinos-grub (<< ...)` when enforcing minimum compatible versions,
+and probe `/usr/lib/python3/dist-packages/anduinos_boot_policy.py` at runtime
+with graceful fallback for Ubuntu upstream GRUB. See
+[DEV_GUIDE.md](../DEV_GUIDE.md#dual-bootloader-compatibility-anduinos-grub-and-ubuntu-upstream-grub)
+for the full repository policy.
+
 The build also packages `/usr/lib/python3/dist-packages/anduinos_boot_policy.py`
 and patches `00_header`, `30_os-prober`, `grub-mkconfig`, and
 `/usr/share/grub/default/grub` so boot timeout and recovery semantics have one

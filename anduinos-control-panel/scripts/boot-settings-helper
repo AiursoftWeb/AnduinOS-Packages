@@ -102,7 +102,17 @@ def _sysconfdir_for_configuration(config_path: Path) -> Path:
 
 
 def policy_engine_installed() -> bool:
-    """Return whether anduinos-grub's mkconfig boot policy engine is installed."""
+    """Return whether anduinos-grub's mkconfig boot policy engine is installed.
+
+    AnduinOS must remain fully compatible with BOTH bootloaders:
+    - anduinos-grub (new installs and users who opted in via Secure Boot Status)
+    - Ubuntu upstream GRUB (legacy upgraded users who have not switched, plus
+      the Live/Installer USB which boots Ubuntu's Microsoft-signed shim+GRUB
+      for first-boot Secure Boot).
+
+    Never assume anduinos-grub is installed; probe the mkconfig engine here and
+    emit standard GRUB_TIMEOUT / GRUB_TIMEOUT_STYLE fallbacks when absent.
+    """
     return ANDUINOS_BOOT_POLICY_ENGINE.is_file()
 
 

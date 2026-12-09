@@ -15,6 +15,15 @@
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Dual-bootloader compatibility contract (see DEV_GUIDE.md "Boot stack policy"):
+         AnduinOS serves BOTH systems running anduinos-grub AND systems running
+         Ubuntu upstream GRUB (legacy upgraded users who have not switched, plus
+         the Live/Installer USB which must boot with Ubuntu's Microsoft-signed
+         GRUB + shim for first-boot Secure Boot).
+         Use Breaks (NOT Depends) on anduinos-grub so:
+           - If anduinos-grub IS installed, APT upgrades it to >= 2.1.0-9 together.
+           - If Ubuntu upstream GRUB is installed, APT upgrades Control Panel
+             smoothly without trying to remove Ubuntu GRUB or blocking upgrades. -->
     <Breaks>anduinos-grub (&lt;&lt; 2.1.0-9)</Breaks>
   </PropertyGroup>
 
@@ -32,6 +41,8 @@
     <Dependency Include="gnome-software" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />
+    <!-- Satisfied by BOTH Ubuntu upstream grub2-common AND anduinos-grub (via Provides).
+         NEVER replace this with a hard Dependency on anduinos-grub. -->
     <Dependency Include="grub2-common" />
     <Dependency Include="anduinos-driver-center" />
     <Dependency Include="anduinos-about (&gt;= 2.1.0-2)" />

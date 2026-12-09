@@ -173,7 +173,13 @@ def read_grub_display_mode(
 
 
 def boot_policy_engine_installed(root: Path = Path("/")) -> bool:
-    """Return whether anduinos-grub's mkconfig boot policy engine is installed."""
+    """Return whether anduinos-grub's mkconfig boot policy engine is installed.
+
+    Control Panel must work cleanly on BOTH anduinos-grub systems AND systems
+    using Ubuntu upstream GRUB (legacy upgraded users who kept Ubuntu GRUB, as
+    well as the Live/Installer USB which uses Ubuntu's Microsoft-signed GRUB +
+    shim for out-of-the-box Secure Boot). Never assume anduinos-grub is present.
+    """
 
     return (root / ANDUINOS_BOOT_POLICY_ENGINE_RELATIVE).is_file()
 
