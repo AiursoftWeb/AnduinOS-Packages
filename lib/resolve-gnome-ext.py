@@ -27,14 +27,22 @@ Usage:
 import argparse
 import json
 import os
+import socket
+import ssl
 import sys
 import tempfile
+import time
 import urllib.request
 import urllib.error
 import zipfile
 from typing import Optional
 
 BASE_URL = "https://extensions.gnome.org"
+
+# CI networks occasionally drop TLS handshakes or return 5xx; retry those
+# transient failures instead of failing the whole build.
+RETRY_ATTEMPTS = 4
+RETRY_BACKOFF_SECONDS = 2
 
 
 # ---------------------------------------------------------------------------
@@ -52,12 +60,33 @@ def fetch_extension_info(uuid: str, shell_version: Optional[str] = None) -> dict
     req = urllib.request.Request(url)
     req.add_header("User-Agent", "AnduinOS-GnomeResolver/1.0")
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read())
+        return json.loads(_fetch_bytes_with_retries(req, timeout=15))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             sys.exit(f"Extension '{uuid}' not found on extensions.gnome.org")
         raise
+
+
+def _fetch_bytes_with_retries(req: urllib.request.Request, timeout: float,
+                              attempts: int = RETRY_ATTEMPTS) -> bytes:
+    """Fetch a URL body, retrying transient network failures with backoff."""
+    last_error: Exception = RuntimeError("no attempt made")
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429:
+                raise
+            last_error = e
+        except (urllib.error.URLError, socket.timeout, ssl.SSLError) as e:
+            last_error = e
+        if attempt < attempts:
+            delay = RETRY_BACKOFF_SECONDS * (2 ** (attempt - 1))
+            print(f"  Transient network error ({last_error}); "
+                  f"retrying in {delay}s (attempt {attempt}/{attempts})...")
+            time.sleep(delay)
+    raise last_error
 
 
 # ---------------------------------------------------------------------------
@@ -149,13 +178,13 @@ def download_extension(uuid: str, shell_version: str, out_dir: str) -> str:
     print(f"  GET {url}")
     req = urllib.request.Request(url)
     req.add_header("User-Agent", "AnduinOS-GnomeResolver/1.0")
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        with tempfile.NamedTemporaryFile(prefix="gnome-ext-", suffix=".zip") as archive:
-            archive.write(resp.read())
-            archive.flush()
-            os.makedirs(out_dir, exist_ok=True)
-            with zipfile.ZipFile(archive.name, "r") as zf:
-                zf.extractall(out_dir)
+    data = _fetch_bytes_with_retries(req, timeout=60)
+    with tempfile.NamedTemporaryFile(prefix="gnome-ext-", suffix=".zip") as archive:
+        archive.write(data)
+        archive.flush()
+        os.makedirs(out_dir, exist_ok=True)
+        with zipfile.ZipFile(archive.name, "r") as zf:
+            zf.extractall(out_dir)
     return out_dir
 
 
