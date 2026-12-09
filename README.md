@@ -1,15 +1,35 @@
 <a name="anduinos-packages"></a>
 # Aiursoft AnduinOS Packages
 
-[![GPL licensed](https://img.shields.io/badge/license-GPL-blue.svg)](https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/LICENSE)
+[![GPL licensed](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/LICENSE)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.anduinos.com%2F)](https://www.anduinos.com/)
+[![Documentation](https://img.shields.io/badge/docs-docs.anduinos.com-0d6efd)](https://docs.anduinos.com/)
+[![APKG Toolchain](https://img.shields.io/badge/toolchain-APKG-2b3137)](https://github.com/AiursoftWeb/Apkg)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2)](https://discord.gg/YGBzvmyBrR)
 
-AnduinOS APKG package sources.
+Declarative Debian package sources (`.aosproj`) for AnduinOS 2, built for `amd64` and `arm64` with [APKG](https://github.com/AiursoftWeb/Apkg).
 
 ## Overview
 
 ### What is AnduinOS Packages?
 
-This repository maintains the APKG package sources used by AnduinOS: package definitions, payloads, build helpers, maintainer scripts and package-owned tests. It is distinct from the ISO assembler and from the package-hosting service.
+AnduinOS 2 deliberately separates operating-system engineering into three open-source repositories: **[AnduinOS-Packages](https://github.com/AiursoftWeb/AnduinOS-Packages)** (this repository — the declarative `.deb` package sources published to `packages.anduinos.com`), **[AnduinOS-2](https://github.com/AiursoftWeb/AnduinOS-2)** (the declarative ISO assembler and QEMU acceptance harness that consumes those published packages), and **[APKG](https://github.com/AiursoftWeb/Apkg)** (the open-source MSBuild-based Debian packaging SDK, CLI, and signed APT repository server).
+
+Rather than patching a live root filesystem with ad-hoc chroot scripts during ISO generation, every AnduinOS capability—from bootloader signing and offline snapshot recovery to memory scheduling, desktop tooling, and upstream package overrides—is packaged as an independently versioned, linted, and tested Debian package with explicit `Depends`, `Provides`, `Conflicts`, and `Replaces` contracts. Existing installations therefore receive system improvements through ordinary `apt` transactions, and contributors can build and unit-test individual subsystems in isolation without rebuilding an ISO.
+
+### Architectural subsystems
+
+The repository contains 90+ modular `.aosproj` package projects organized across five primary layers:
+
+| Subsystem | Representative packages | Responsibility |
+| --- | --- | --- |
+| **Boot, signing & offline recovery** | `anduinos-grub`, `anduinos-shim-signed`, `anduinos-secureboot-toolkit`, `anduinos-boot-tools`, `anduinos-recovery-env` | Pure Dracut initramfs integration, AnduinOS-maintained GRUB with Btrfs/LUKS2/Argon2 support, unified machine-local MOK signing (GRUB + DKMS), and the independent 256 MiB offline recovery system (Rust engine + C/LVGL UI). |
+| **Installer & storage** | `anduinos-installer-beta`, `anduinos-btrfs-snapshots-manager`, `anduinos-rescue-center`, `anduinos-live-layers` | Native GTK4 fixed-plan installer, Btrfs subvolume and pre-DPKG snapshot lifecycle management, per-file history recovery, and Factory Reset baselines. |
+| **Resource & kernel policy** | `anduinos-swap-config`, `anduinos-swapcontrol-gtk`, `anduinos-uresourced`, `anduinos-kernel-parameters`, `anduinos-system-tweaks` | Zram-first layered Swap, cgroups v2 desktop resource protection (`uresourced`) + scoped `systemd-oomd`, `preempt=full`, TCP BBR, unprivileged user-namespace AppArmor compatibility, and raised inotify limits. |
+| **Packaging & upstream overrides** | `anduinos-no-snapd`, `firefox-anduinos`, `anduinos-apt-config`, `base-files`, `firmware-sof-anduinos`, `alsa-ucm-conf-anduinos` | Default Snap blocking with explicit opt-out, native Mozilla Firefox `.deb`, signed APT/`unattended-upgrades` policy, OS identity with no-op `50-motd-news`, and updated audio/firmware packages. |
+| **Desktop applications & session** | `anduinos-control-panel`, `anduinos-driver-center`, `anduinos-oobe`, `anduinos-appearance`, `anduinos-yubikey-manager`, `anduinos-gnome-extensions` | First-party GTK administration utilities, Wayland GNOME session defaults, themes, and curated GNOME Shell extensions. |
+
+For the user- and administrator-facing behavioral specification of how these packages differ from stock Ubuntu, see [Differences from Ubuntu](https://docs.anduinos.com/Differences-From-Ubuntu.html).
 
 ## Installation
 
@@ -726,6 +746,10 @@ The root README is repository documentation, not a package payload. Changes to p
 
 - [Package development guide](DEV_GUIDE.md): package ownership, build/test profiles and point-release preparation.
 - [Contribution instructions](CONTRIBUTING.md): the existing project-specific development conventions.
+- [Differences from Ubuntu](https://docs.anduinos.com/Differences-From-Ubuntu.html): technical reference of AnduinOS 2 behavioral departures from stock Ubuntu.
+- [APKG packaging guide](https://docs.anduinos.com/Apkg/Introduction.html) & [APKG source repository](https://github.com/AiursoftWeb/Apkg): `.aosproj` packaging SDK, CLI, and APT repository server.
+- [AnduinOS-2 ISO builder](https://github.com/AiursoftWeb/AnduinOS-2): declarative live/install ISO assembly and QEMU acceptance testing.
+- Community: [GitHub Discussions](https://github.com/Anduin2017/AnduinOS/discussions) · [Discord](https://discord.gg/YGBzvmyBrR) · [Reddit](https://reddit.com/r/AnduinOS/)
 
 ## How to contribute
 
