@@ -51,14 +51,36 @@ def shim_companions(runner):
             f"mm{suffix}.efi": Path(f"/usr/lib/shim/mm{suffix}.efi")}
 
 
-def old_packages(runner):
+def _native_architecture(runner):
     suffix, platform, _ = boot_chain.efi_architecture(runner)
-    architecture = "amd64" if suffix == "x64" else platform
-    packages = {"grub-common", "grub2-common", "shim-signed", "shim"}
-    packages.update(f"grub-efi-{architecture}{ending}" for ending in ("", "-bin", "-unsigned", "-signed"))
+    return "amd64" if suffix == "x64" else platform
+
+
+def old_packages(runner):
+    architecture = _native_architecture(runner)
+    packages = {
+        "grub-common",
+        "grub2-common",
+        "grub-efi",
+        "grub-theme-starfield",
+        "shim-signed",
+        "shim",
+        "shim-dbg",
+    }
+    packages.update(
+        f"grub-efi-{architecture}{ending}"
+        for ending in ("", "-bin", "-unsigned", "-signed", "-dbg")
+    )
     if architecture == "amd64":
-        packages.update(("grub-pc", "grub-pc-bin"))
+        packages.update(
+            ("grub-pc", "grub-pc-bin", "grub-pc-dbg", "grub-gfxpayload-lists", "grub2")
+        )
     return packages
+
+
+def _normalize_removal(package, architecture):
+    suffix = f":{architecture}"
+    return package[:-len(suffix)] if package.endswith(suffix) else package
 
 
 def digest(path):
@@ -556,6 +578,7 @@ def install_packages(run):
     from .operations import CallableRunner, OperationResult, StepResult
     runner = CallableRunner(run)
     signing_material(runner)
+    architecture = _native_architecture(runner)
     allowed_removals = old_packages(runner)
     boot_chain.resolve_target(runner)
     # Protected Ubuntu boot packages need an explicit removal request, even
@@ -565,7 +588,8 @@ def install_packages(run):
            if runner.run(["dpkg-query", "--show", "--showformat=${db:Status-Status}", package]).stdout.strip() == "installed"]
     selection = [*PACKAGES, *old]
     simulation = boot_chain.command(runner, ["apt-get", "--simulate", "--allow-remove-essential", "--no-install-recommends", "install", *selection])
-    removals = set(re.findall(r"^Remv\s+(\S+)", simulation, re.MULTILINE))
+    removals = {_normalize_removal(package, architecture)
+                for package in re.findall(r"^Remv\s+(\S+)", simulation, re.MULTILINE)}
     if removals - allowed_removals:
         raise ValueError("Bootloader replacement would remove unrelated packages: " + ", ".join(sorted(removals - allowed_removals)))
     # Ubuntu marks shim Protected. Permit that exact, prechecked replacement;

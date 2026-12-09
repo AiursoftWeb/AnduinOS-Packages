@@ -68,10 +68,19 @@ class GrubArchitectureTests(unittest.TestCase):
                 self.assertEqual(grub.bootnext_source_image(runner).name, f"bootnext{suffix}.efi")
                 self.assertEqual(set(grub.shim_companions(runner)), {f"shim{suffix}.efi", f"mm{suffix}.efi"})
                 packages = grub.old_packages(runner)
-                self.assertIn(f"grub-efi-{arch}-signed", packages)
+                self.assertTrue(
+                    {"grub-common", "grub2-common", "grub-efi", "grub-theme-starfield",
+                     "shim-signed", "shim", "shim-dbg",
+                     f"grub-efi-{arch}", f"grub-efi-{arch}-bin",
+                     f"grub-efi-{arch}-unsigned", f"grub-efi-{arch}-signed",
+                     f"grub-efi-{arch}-dbg"} <= packages
+                )
                 other = "arm64" if arch == "amd64" else "amd64"
                 self.assertFalse(any(f"grub-efi-{other}" in name for name in packages))
-                self.assertEqual("grub-pc-bin" in packages, arch == "amd64")
+                for legacy in ("grub-pc", "grub-pc-bin", "grub-pc-dbg", "grub-gfxpayload-lists", "grub2"):
+                    self.assertEqual(legacy in packages, arch == "amd64")
+                for preserved in ("os-prober", "memtest86+", "anduinos-desktop"):
+                    self.assertNotIn(preserved, packages)
 
 
 class GrubSigningTests(unittest.TestCase):
@@ -598,6 +607,208 @@ class GrubSigningTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unrelated"):
                 grub.install_packages(self.runner.run)
         self.assertFalse(any(command[:2] == ["apt-get", "-y"] for command in self.runner.calls))
+
+    def test_replacement_allows_legacy_companions_and_native_arch_suffix(self):
+        arch = self.architecture
+        other = "arm64" if arch == "amd64" else "amd64"
+        allowed_lines = [
+            f"Remv shim-signed:{arch} [1.59]",
+            "Remv shim-dbg [15.8]",
+            f"Remv grub-efi:{arch} [2.14]",
+            "Remv grub-theme-starfield [2.14]",
+            f"Remv grub-efi-{arch}-dbg:{arch} [2.14]",
+        ]
+        if arch == "amd64":
+            allowed_lines.extend([
+                "Remv grub-gfxpayload-lists [0.7]",
+                "Remv grub-gfxpayload-lists:amd64 [0.7]",
+                "Remv grub2 [2.14]",
+                "Remv grub-pc [2.14]",
+                "Remv grub-pc-dbg [2.14]",
+            ])
+        self.runner.removals = "\n".join(allowed_lines) + "\n"
+        with patch.object(grub.boot_chain, "resolve_target"):
+            result = grub.install_packages(self.runner.run)
+        self.assertTrue(result.ok)
+
+        self.runner.calls.clear()
+        rejected_cases = [
+            f"Remv grub-efi:i386 [2.14]\n",
+            f"Remv shim-signed:{other} [1.59]\n",
+            f"Remv anduinos-desktop:{arch} [1.0]\n",
+        ]
+        if arch == "arm64":
+            rejected_cases.extend([
+                "Remv grub-gfxpayload-lists [0.7]\n",
+                "Remv grub2 [2.14]\n",
+            ])
+        with patch.object(grub.boot_chain, "resolve_target"):
+            for removals in rejected_cases:
+                with self.subTest(removals=removals.strip()):
+                    self.runner.removals = removals
+                    with self.assertRaisesRegex(ValueError, "unrelated"):
+                        grub.install_packages(self.runner.run)
+        self.assertFalse(any(command[:2] == ["apt-get", "-y"] for command in self.runner.calls))
+
+    def test_real_apt_simulation_replaces_legacy_grub_stack_and_keeps_unrelated_packages(self):
+        arch = self.architecture
+        sandbox = self.root / f"apt-sandbox-{arch}"
+        dpkg_dir = sandbox / "var/lib/dpkg"
+        for sub in (
+            dpkg_dir / "info",
+            dpkg_dir / "updates",
+            sandbox / "etc/apt/apt.conf.d",
+            sandbox / "etc/apt/preferences.d",
+            sandbox / "etc/apt/sources.list.d",
+            sandbox / "var/lib/apt/lists/partial",
+            sandbox / "var/cache/apt/archives/partial",
+            sandbox / "repo",
+        ):
+            sub.mkdir(parents=True, exist_ok=True)
+
+        def stanza(name, version="2.14-1ubuntu1", *, package_arch=arch, extra=""):
+            lines = [
+                f"Package: {name}",
+                "Status: install ok installed",
+                "Priority: optional",
+                "Section: admin",
+                "Installed-Size: 100",
+                "Maintainer: Test <test@example.com>",
+                f"Architecture: {package_arch}",
+                f"Version: {version}",
+            ]
+            if extra:
+                lines.append(extra.strip())
+            lines.append("Description: test fixture")
+            return "\n".join(lines) + "\n\n"
+
+        base_installed = [
+            stanza("libc6", "2.41-1"),
+            stanza("bash", "5.2-1"),
+            stanza("mokutil", "0.7.2-1"),
+            stanza("sbsigntool", "0.9.4-1"),
+            stanza("anduinos-secureboot-toolkit", "2.1.0-9+resolute", package_arch="all"),
+            stanza("grub-common", "2.14-1ubuntu1", extra="Depends: libc6"),
+            stanza("grub2-common", "2.14-1ubuntu1", extra="Depends: grub-common (= 2.14-1ubuntu1)"),
+            stanza(f"grub-efi-{arch}-bin", "2.14-1ubuntu1", extra="Depends: grub-common (= 2.14-1ubuntu1)"),
+            stanza(f"grub-efi-{arch}", "2.14-1ubuntu1", extra=f"Depends: grub-efi-{arch}-bin (= 2.14-1ubuntu1), grub2-common (= 2.14-1ubuntu1)"),
+            stanza(f"grub-efi-{arch}-signed", "1.209+2.14-1ubuntu1", extra=f"Depends: grub-efi-{arch}-bin"),
+            stanza("grub-efi", "2.14-1ubuntu1", extra=f"Depends: grub-efi-{arch} (= 2.14-1ubuntu1)"),
+            stanza("grub-theme-starfield", "2.14-1ubuntu1", extra="Depends: grub-common (= 2.14-1ubuntu1)"),
+            stanza("shim-signed", "1.59+15.8-0ubuntu1", extra=f"Protected: yes\nDepends: grub-efi-{arch}-signed"),
+            stanza("os-prober", "1.83", extra="Depends: grub-common"),
+            stanza("anduinos-desktop", "2.1.0-1", package_arch="all", extra="Depends: libc6"),
+        ]
+        if arch == "amd64":
+            base_installed.extend([
+                stanza("grub-pc-bin", "2.14-1ubuntu1", extra="Depends: grub-common (= 2.14-1ubuntu1)"),
+                stanza("grub-pc", "2.14-1ubuntu1", extra="Depends: grub-pc-bin (= 2.14-1ubuntu1), grub2-common (= 2.14-1ubuntu1)"),
+                stanza("grub-gfxpayload-lists", "0.7", extra="Depends: grub-pc (>= 1.99~20101210-1ubuntu2)"),
+                stanza("grub2", "2.14-1ubuntu1", extra="Depends: grub-pc (= 2.14-1ubuntu1)"),
+            ])
+
+        status_file = dpkg_dir / "status"
+        status_file.write_text("".join(base_installed))
+
+        if arch == "amd64":
+            grub_provides = "grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed"
+            grub_conflicts = "grub-common, grub2-common, grub-pc, grub-pc-bin, grub-gfxpayload-lists, grub2, grub-efi, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed"
+        else:
+            grub_provides = "grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed"
+            grub_conflicts = "grub-common, grub2-common, grub-efi, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed"
+
+        repo_packages = (
+            f"Package: anduinos-grub\n"
+            f"Version: 2.1.0-11+resolute\n"
+            f"Architecture: {arch}\n"
+            f"Maintainer: AnduinOS Team <anduin@aiursoft.com>\n"
+            f"Depends: anduinos-secureboot-toolkit (>= 2.1.0-8), libc6\n"
+            f"Provides: {grub_provides}\n"
+            f"Conflicts: {grub_conflicts}\n"
+            f"Replaces: {grub_conflicts}\n"
+            f"Filename: ./anduinos-grub.deb\n"
+            f"Size: 100\n"
+            f"SHA256: {'0' * 64}\n"
+            f"Description: AnduinOS GRUB fixture\n\n"
+            f"Package: anduinos-shim-signed\n"
+            f"Version: 2.1.0+repack1-1+resolute\n"
+            f"Architecture: {arch}\n"
+            f"Maintainer: AnduinOS Team <anduin@aiursoft.com>\n"
+            f"Depends: anduinos-grub, mokutil, sbsigntool, bash\n"
+            f"Provides: shim-signed\n"
+            f"Conflicts: shim-signed, shim\n"
+            f"Replaces: shim-signed, shim\n"
+            f"Filename: ./anduinos-shim-signed.deb\n"
+            f"Size: 100\n"
+            f"SHA256: {'1' * 64}\n"
+            f"Description: AnduinOS shim fixture\n\n"
+        )
+        (sandbox / "repo/Packages").write_text(repo_packages)
+        (sandbox / "etc/apt/sources.list").write_text(f"deb [trusted=yes] file://{sandbox / 'repo'} ./\n")
+        apt_conf = sandbox / "etc/apt/apt.conf"
+        apt_conf.write_text(
+            f'Dir "{sandbox}";\n'
+            f'Dir::State::status "{status_file}";\n'
+            f'Dir::Etc::main "{apt_conf}";\n'
+            f'Dir::Etc::parts "{sandbox / "etc/apt/apt.conf.d"}";\n'
+            f'Dir::Etc::sourcelist "{sandbox / "etc/apt/sources.list"}";\n'
+            f'Dir::Etc::sourceparts "{sandbox / "etc/apt/sources.list.d"}";\n'
+            f'Dir::Etc::preferences "{sandbox / "etc/apt/preferences"}";\n'
+            f'Dir::Etc::preferencesparts "{sandbox / "etc/apt/preferences.d"}";\n'
+            f'APT::Architecture "{arch}";\n'
+            f'APT::Architectures {{ "{arch}"; }};\n'
+            f'Acquire::Languages "none";\n'
+        )
+        env = {**os.environ, "APT_CONFIG": str(apt_conf), "LC_ALL": "C"}
+        updated = subprocess.run(["apt-get", "update"], capture_output=True, text=True, env=env, timeout=30)
+        self.assertEqual(updated.returncode, 0, updated.stderr)
+
+        real_install_calls = []
+        simulations = []
+
+        def sandbox_run(command, timeout=30):
+            if command == ["dpkg", "--print-architecture"]:
+                return subprocess.CompletedProcess(command, 0, f"{arch}\n", "")
+            if command[0] == "dpkg-query":
+                return subprocess.run(
+                    ["dpkg-query", f"--admindir={dpkg_dir}", *command[1:]],
+                    capture_output=True, text=True, env=env, timeout=timeout,
+                )
+            if command[:2] == ["apt-get", "--simulate"]:
+                completed = subprocess.run(command, capture_output=True, text=True, env=env, timeout=timeout)
+                simulations.append(completed.stdout)
+                return completed
+            if command[:2] == ["apt-get", "-y"]:
+                real_install_calls.append(command)
+                return subprocess.CompletedProcess(command, 0, "Simulated install ok\n", "")
+            return self.runner.run(command, timeout=timeout)
+
+        with patch.object(grub.boot_chain, "resolve_target"):
+            result = grub.install_packages(sandbox_run)
+        self.assertTrue(result.ok)
+        self.assertEqual(len(real_install_calls), 1)
+        sim_output = simulations[-1]
+        self.assertIn("Inst anduinos-grub", sim_output)
+        self.assertIn("Inst anduinos-shim-signed", sim_output)
+        self.assertIn("Remv shim-signed", sim_output)
+        self.assertNotIn("Remv os-prober", sim_output)
+        self.assertNotIn("Remv anduinos-desktop", sim_output)
+        if arch == "amd64":
+            self.assertIn("Remv grub-gfxpayload-lists", sim_output)
+            self.assertIn("Remv grub2 ", sim_output)
+
+        # If an unrelated package pins the old Ubuntu GRUB version, real apt
+        # simulation plans its removal and install_packages must refuse.
+        blocker_dep = "grub-pc (= 2.14-1ubuntu1)" if arch == "amd64" else "grub-efi-arm64 (= 2.14-1ubuntu1)"
+        status_file.write_text(
+            "".join(base_installed)
+            + stanza("unrelated-legacy-tool", "1.0-1", extra=f"Depends: {blocker_dep}")
+        )
+        real_install_calls.clear()
+        with patch.object(grub.boot_chain, "resolve_target"):
+            with self.assertRaisesRegex(ValueError, "unrelated-legacy-tool"):
+                grub.install_packages(sandbox_run)
+        self.assertEqual(real_install_calls, [])
 
     def test_allowed_replacement_runs_after_trust_check(self):
         with patch.object(grub.boot_chain, "resolve_target"):

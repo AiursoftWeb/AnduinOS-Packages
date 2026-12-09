@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-grub</PackageName>
-    <PackageVersion>2.1.0-10+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-11+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS GRUB with Btrfs, LUKS2, Argon2id, local unified-MOK signing and Recovery Environment verification</PackageDescription>
     <Section>admin</Section>
@@ -15,11 +15,11 @@
     <Component>main</Component>
     <Breaks>anduinos-control-panel (&lt;&lt; 2.1.0-12)</Breaks>
     <Provides Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Provides>
-    <Conflicts Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Conflicts>
-    <Replaces Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Replaces>
+    <Conflicts Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-gfxpayload-lists, grub2, grub-efi, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Conflicts>
+    <Replaces Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-gfxpayload-lists, grub2, grub-efi, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Replaces>
     <Provides Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Provides>
-    <Conflicts Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Conflicts>
-    <Replaces Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Replaces>
+    <Conflicts Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Conflicts>
+    <Replaces Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Replaces>
   </PropertyGroup>
   <ItemGroup>
     <BuildSource Name="ubuntu-amd64" Url="https://archive.ubuntu.com/ubuntu" Suites="$(SuiteShortName) $(SuiteShortName)-updates $(SuiteShortName)-security" Components="main" SignedBy="/usr/share/keyrings/ubuntu-archive-keyring.gpg" />
