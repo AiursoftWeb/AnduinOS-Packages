@@ -783,7 +783,6 @@ anduinos-control-panel:
   extends: .publish
   needs:
     - test-all
-    - anduinos-grub
     - anduinos-about
     - anduinos-bash-guess-command
     - anduinos-whisper-gtk
