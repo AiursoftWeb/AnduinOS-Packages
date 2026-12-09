@@ -55,11 +55,21 @@ class PackageTests(unittest.TestCase):
                     "arm64": ("aa64", "arm64-efi", 0xAA64, 183),
                 }[arch]
                 self.assertEqual(subprocess.check_output(["dpkg-deb", "-f", str(deb), "Architecture"], text=True).strip(), arch)
+                other_arch = "arm64" if arch == "amd64" else "amd64"
                 for field in ("Provides", "Conflicts", "Replaces"):
                     value = subprocess.check_output(["dpkg-deb", "-f", str(deb), field], text=True)
-                    self.assertIn(f"grub-efi-{arch}", value)
-                    self.assertNotIn("grub-efi-" + ("arm64" if arch == "amd64" else "amd64"), value)
-                    self.assertEqual("grub-pc-bin" in value, arch == "amd64")
+                    field_names = {part.strip().split()[0] for part in value.split(",") if part.strip()}
+                    self.assertIn(f"grub-efi-{arch}", field_names)
+                    self.assertNotIn(f"grub-efi-{other_arch}", field_names)
+                    self.assertEqual("grub-pc-bin" in field_names, arch == "amd64")
+                    if field == "Provides":
+                        self.assertNotIn("grub-efi", field_names)
+                        self.assertNotIn("grub-gfxpayload-lists", field_names)
+                        self.assertNotIn("grub2", field_names)
+                    else:
+                        self.assertIn("grub-efi", field_names)
+                        self.assertEqual("grub-gfxpayload-lists" in field_names, arch == "amd64")
+                        self.assertEqual("grub2" in field_names, arch == "amd64")
                 image = read(archive, files, f"usr/lib/anduinos-grub/grub{suffix}.efi")
                 machine, sections = assembly.pe_sections(image)  # Also rejects signatures.
                 self.assertEqual(machine, pe_machine)
