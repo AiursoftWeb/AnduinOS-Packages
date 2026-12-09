@@ -51,14 +51,20 @@ The build also packages `/usr/lib/python3/dist-packages/anduinos_boot_policy.py`
 and patches `00_header`, `30_os-prober`, `grub-mkconfig`, and
 `/usr/share/grub/default/grub` so boot timeout and recovery semantics have one
 owner. `grub-mkconfig` finalizes the policy block from the actually generated
-menu entries before `grub-script-check`, probes `/boot/grub`'s backing device
-for read-only storage (`btrfs`, `cryptodisk`, `diskfilter`, `lvm`) instead of
-assuming environment-block writes succeed, replays existing `30_os-prober`
-entries during cache-only refreshes (`ANDUINOS_OS_PROBER_CACHE_ONLY=1` or
-`no-os-prober`), honors declarative driver safety constraints
-(`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT`, `ANDUINOS_BOOT_SAFETY_REQUIRE_MENU`), and
-preserves ambiguous legacy `0s` Control Panel wait behavior as `legacy-pending`
-until confirmed.
+menu entries before `grub-script-check`, probes the target output directory's
+backing device (derived from `-o <grub.cfg>`, falling back to
+`${ANDUINOS_GRUBDIR:-/boot/grub}`) for read-only storage (`btrfs`, `cryptodisk`,
+`diskfilter`, `lvm`) instead of assuming environment-block writes succeed,
+replays existing `30_os-prober` entries during cache-only refreshes
+(`ANDUINOS_OS_PROBER_CACHE_ONLY=1` or `no-os-prober`), honors declarative
+driver safety constraints (`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT`,
+`ANDUINOS_BOOT_SAFETY_REQUIRE_MENU`), and preserves ambiguous legacy `0s`
+Control Panel wait behavior as `legacy-pending` until confirmed. On live hosts
+(skipping virtual/chroot build roots such as ISO builders), `postinst` runs
+`anduinos_boot_policy.py migrate-system`, which wraps legacy installer timeout
+overrides (`11_anduinos_display`, `42_anduinos_windows`, `43_anduinos_linux`)
+behind a runtime guard on `anduinos_boot_policy.py` so switching back to Ubuntu
+upstream GRUB remains reversible.
 
 `assemble-efi.py` reads the matching official unsigned EFI's module list,
 font and SBAT, adds Btrfs/LUKS2/Argon2 plus OpenPGP/hashsum verification
