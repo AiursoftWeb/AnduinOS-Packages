@@ -1341,6 +1341,18 @@ msgstr "设置;控制;系统;硬件;驱动程序;账户;备份;"
 msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
 msgstr "您的系统正在使用标准 GRUB 引导程序。如需统一的自动启动策略，请在“安全启动状态”中切换为 AnduinOS 引导程序。"
 
+
+msgid "Bootloader Upgrade Recommended"
+msgstr "建议升级引导程序"
+
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "此计算机仍在使用旧版 Ubuntu 引导程序，该引导程序已不再推荐用于 AnduinOS。上游 Ubuntu 引导程序存在限制，例如未来版本将不再支持从 Btrfs 启动。请在驱动中心切换到 AnduinOS 引导程序，以确保系统顺利接收后续更新。"
+
+msgid "Learn why this upgrade is recommended"
+msgstr "了解为什么建议升级"
+
+msgid "Fix"
+msgstr "修复"
 #~ msgid "The same delay is used after an interrupted or unsuccessful startup."
 #~ msgstr "启动中断或失败后，也会使用相同的等待时间。"
 

@@ -20,6 +20,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E4
 
 from . import __version__
 from .model import (
+    BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
     DEJA_DUP_APP_ID,
     GRUB_DISPLAY_LARGE_TEXT,
@@ -34,6 +35,7 @@ from .model import (
     command_available,
     flatpak_installed,
     inspect_boot_policy,
+    legacy_bootloader_upgrade_recommended,
     package_installed,
     preview_boot_policy,
     read_grub_display_mode,
@@ -101,6 +103,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._voice_install_window: Adw.Window | None = None
         self._boot_settings_window: Adw.Window | None = None
         self._software_source_window: Adw.Window | None = None
+        self._bootloader_prompt_dialog: Adw.MessageDialog | None = None
 
         self._install_css()
 
@@ -1391,6 +1394,63 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         threading.Thread(target=worker, daemon=True).start()
 
+    def maybe_prompt_bootloader_upgrade(self) -> bool:
+        """Show the bootloader upgrade prompt when this system uses a legacy stack."""
+
+        if not legacy_bootloader_upgrade_recommended():
+            return False
+        self._show_bootloader_upgrade_prompt()
+        return True
+
+    def _show_bootloader_upgrade_prompt(self) -> None:
+        if self._bootloader_prompt_dialog is not None:
+            self._bootloader_prompt_dialog.present()
+            return
+
+        dialog = Adw.MessageDialog(
+            transient_for=self,
+            heading=_("Bootloader Upgrade Recommended"),
+            body=_(
+                "This computer is still using the legacy Ubuntu bootloader, "
+                "which is no longer recommended for AnduinOS. Upstream Ubuntu "
+                "bootloader updates have limitations, such as dropping Btrfs "
+                "boot support in future releases. Switch to the AnduinOS "
+                "bootloader in Driver Center to keep your system ready for "
+                "future updates."
+            ),
+        )
+        link = Gtk.LinkButton.new_with_label(
+            BOOTLOADER_UPGRADE_DOCS_URL,
+            _("Learn why this upgrade is recommended"),
+        )
+        link.set_halign(Gtk.Align.CENTER)
+        dialog.set_extra_child(link)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("fix", _("Fix"))
+        dialog.set_close_response("cancel")
+        dialog.set_default_response("fix")
+        dialog.set_response_appearance(
+            "fix", Adw.ResponseAppearance.SUGGESTED
+        )
+
+        dialog.connect("response", self._on_bootloader_prompt_response)
+        dialog.connect("close-request", self._on_bootloader_prompt_closed)
+        self._bootloader_prompt_dialog = dialog
+        dialog.present()
+
+    def _on_bootloader_prompt_response(
+        self, dialog: Adw.MessageDialog, response: str
+    ) -> None:
+        if self._bootloader_prompt_dialog is dialog:
+            self._bootloader_prompt_dialog = None
+        if response == "fix":
+            self._activate_topic("security.secure-boot")
+
+    def _on_bootloader_prompt_closed(self, dialog: Adw.MessageDialog) -> bool:
+        if self._bootloader_prompt_dialog is dialog:
+            self._bootloader_prompt_dialog = None
+        return False
+
     def _show_store_prompt(self, application_name: str, software_id: str) -> None:
         dialog = Adw.MessageDialog(
             transient_for=self,
@@ -2331,6 +2391,7 @@ class ControlPanelApplication(Adw.Application):
             application_id=APP_ID,
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
+        self._suppress_startup_prompt = False
         self.add_main_option(
             "topic",
             ord("t"),
@@ -2358,15 +2419,26 @@ class ControlPanelApplication(Adw.Application):
         self.add_action(about)
 
     def do_activate(self) -> None:
-        window = self.get_active_window() or ControlPanelWindow(self)
+        existing = self.get_active_window()
+        window = existing or ControlPanelWindow(self)
         window.present()
+        if (
+            existing is None
+            and isinstance(window, ControlPanelWindow)
+            and not self._suppress_startup_prompt
+        ):
+            window.maybe_prompt_bootloader_upgrade()
 
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         options = command_line.get_options_dict()
         topic_value = options.lookup_value("topic", GLib.VariantType.new("s"))
         search_value = options.lookup_value("search", GLib.VariantType.new("s"))
 
-        self.activate()
+        self._suppress_startup_prompt = topic_value is not None
+        try:
+            self.activate()
+        finally:
+            self._suppress_startup_prompt = False
         window = self.get_active_window()
         if not isinstance(window, ControlPanelWindow):
             return 1
