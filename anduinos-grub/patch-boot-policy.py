@@ -213,6 +213,7 @@ oldumask=$(umask); umask 077
 if test "x${grub_cfg}" != "x"; then
   rm -f "${grub_cfg}.new"
   anduinos_cfg_buf="${grub_cfg}.new"
+  : > "${anduinos_cfg_buf}"
 else
   anduinos_cfg_buf="$(mktemp "${TMPDIR:-/tmp}/grub-mkconfig.XXXXXXXXXX")"
   trap 'rm -f "${anduinos_cfg_buf}"' EXIT HUP INT TERM

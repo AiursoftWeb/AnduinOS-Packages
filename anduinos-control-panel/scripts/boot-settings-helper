@@ -309,7 +309,7 @@ def set_settings(
         if default_id not in {entry["id"] for entry in read_boot_systems()["entries"]}:
             raise ValueError("The selected operating system is no longer available. Reopen Startup and Boot to reload the operating systems.")
         # Append the explicit choice last so it overrides previous assignments.
-        configuration += f"GRUB_DEFAULT={shlex.quote(default_id)}\n".encode("ascii")
+        configuration += f"GRUB_DEFAULT={shlex.quote(default_id)}\n".encode("utf-8")
     replace_configuration(configuration)
     try:
         update_grub()
@@ -331,7 +331,7 @@ def set_timeout(timeout: int) -> None:
     """Compatibility action for older Control Panel clients."""
 
     try:
-        current = CONFIGURATION_PATH.read_text(encoding="ascii")
+        current = CONFIGURATION_PATH.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         current = ""
     if 'GRUB_GFXMODE="auto"' in current:
