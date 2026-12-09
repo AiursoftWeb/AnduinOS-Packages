@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Translate untranslated .po entries using the aiursoft-localization API."""
+"""Translate untranslated .po entries using the aiursoft-background-jobs API."""
 
 import re
 import os
@@ -11,7 +11,7 @@ from pathlib import Path
 
 API_URL = "https://ollama.aiursoft.com/v1/chat/completions"
 API_KEY = "a7e939b2a0cc415baa8fd9d05fdaf091"
-MODEL = "aiursoft-localization:latest"
+MODEL = "aiursoft-background-jobs:latest"
 BATCH_SIZE = 15  # translations per API call
 
 # Locale code → language name (for the prompt)
