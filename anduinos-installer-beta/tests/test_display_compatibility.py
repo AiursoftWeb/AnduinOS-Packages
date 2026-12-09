@@ -50,7 +50,9 @@ class DisplayCompatibilityTests(unittest.TestCase):
                     "  }",
                     "}",
                 ))
-                fallback = display_compatibility_entry(entries)
+                fallback = display_compatibility_entry(
+                    entries, policy_engine_installed=True
+                )
                 self.assertIn("'anduinos-display-compatibility' {", fallback)
                 self.assertIn(f"{normal_line} i915.enable_psr=0 xe.enable_psr=0\n", fallback)
                 self.assertIn(f"{initrd}\n", fallback)
@@ -61,6 +63,13 @@ class DisplayCompatibilityTests(unittest.TestCase):
                 self.assertNotIn("enable_psr=2", fallback)
                 self.assertNotIn("timeout_style", fallback)
                 self.assertNotIn("set timeout", fallback)
+
+                stock_fallback = display_compatibility_entry(
+                    entries, policy_engine_installed=False
+                )
+                self.assertIn("set timeout_style=menu", stock_fallback)
+                self.assertIn("set timeout=5", stock_fallback)
+                self.assertIn("'anduinos-display-compatibility' {", stock_fallback)
 
     def test_ignores_incomplete_or_missing_linux_entries(self):
         self.assertEqual(display_compatibility_entry(""), "")

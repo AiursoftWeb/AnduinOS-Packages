@@ -132,11 +132,46 @@ class LinuxSystemsTests(unittest.TestCase):
         self.assertNotIn("/dev/old1", script)
         self.assertNotIn("initrd", script)
         self.assertNotIn("vmlinuz", script)
-        self.assertNotIn("timeout_style", script)
-        self.assertNotIn("set timeout", script)
-        result = subprocess.run(["sh"], input=script, text=True, capture_output=True, check=True)
-        if shutil.which("grub-script-check"):
-            subprocess.run(["grub-script-check"], input=result.stdout, text=True, capture_output=True, check=True)
+        self.assertIn(
+            "if [ ! -f /usr/lib/python3/dist-packages/anduinos_boot_policy.py ]; then",
+            script,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            missing_policy = Path(directory) / "missing_policy.py"
+            present_policy = Path(directory) / "present_policy.py"
+            present_policy.write_text("# stub\n", encoding="utf-8")
+
+            stock_script = script.replace(
+                "/usr/lib/python3/dist-packages/anduinos_boot_policy.py",
+                str(missing_policy),
+            )
+            stock_out = subprocess.run(
+                ["sh"], input=stock_script, text=True, capture_output=True, check=True
+            ).stdout
+            self.assertIn("set timeout_style=menu", stock_out)
+            self.assertIn("set timeout=10", stock_out)
+            self.assertIn("chainloader /EFI/AnduinOS/shimx64.efi", stock_out)
+
+            native_script = script.replace(
+                "/usr/lib/python3/dist-packages/anduinos_boot_policy.py",
+                str(present_policy),
+            )
+            native_out = subprocess.run(
+                ["sh"], input=native_script, text=True, capture_output=True, check=True
+            ).stdout
+            self.assertNotIn("timeout_style", native_out)
+            self.assertNotIn("set timeout", native_out)
+            self.assertIn("chainloader /EFI/AnduinOS/shimx64.efi", native_out)
+
+            if shutil.which("grub-script-check"):
+                for output in (stock_out, native_out):
+                    subprocess.run(
+                        ["grub-script-check"],
+                        input=output,
+                        text=True,
+                        capture_output=True,
+                        check=True,
+                    )
         for bad in (replace(entry, vendor="$(bad)"), replace(entry, suffix="bad"),
                     replace(entry, filesystem_uuid="1234-5678;bad")):
             with self.assertRaises(ValueError):

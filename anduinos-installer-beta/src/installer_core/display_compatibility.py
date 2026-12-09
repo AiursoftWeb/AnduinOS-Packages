@@ -9,6 +9,9 @@ import subprocess
 GRUB_SCRIPT = Path("etc/grub.d/11_anduinos_display")
 ENTRY_ID = "anduinos-display-compatibility"
 PSR_ARGUMENTS = "i915.enable_psr=0 xe.enable_psr=0"
+ANDUINOS_BOOT_POLICY_ENGINE = Path(
+    "/usr/lib/python3/dist-packages/anduinos_boot_policy.py"
+)
 
 
 def intel_integrated_graphics_visible(
@@ -27,7 +30,11 @@ def intel_integrated_graphics_visible(
     return False
 
 
-def display_compatibility_entry(linux_entries: str) -> str:
+def display_compatibility_entry(
+    linux_entries: str,
+    *,
+    policy_engine_installed: bool | None = None,
+) -> str:
     """Copy the first top-level Linux entry produced by the standard generator."""
     lines = iter(linux_entries.splitlines())
     for line in lines:
@@ -54,7 +61,23 @@ def display_compatibility_entry(linux_entries: str) -> str:
     if not has_kernel:
         return ""
 
+    if policy_engine_installed is None:
+        policy_engine_installed = ANDUINOS_BOOT_POLICY_ENGINE.is_file()
+    # Dual-bootloader compatibility: keep the 5s visible safety fallback on
+    # systems running Ubuntu upstream GRUB, while deferring to anduinos-grub's
+    # unified boot policy when installed.
+    timeout_fallback = (
+        ()
+        if policy_engine_installed
+        else (
+            "set timeout_style=menu",
+            'if [ "${timeout}" -ge 0 -a "${timeout}" -lt 5 ]; then',
+            "  set timeout=5",
+            "fi",
+        )
+    )
     return "\n".join((
+        *timeout_fallback,
         "menuentry 'AnduinOS (Display Compatibility)' --class anduinos "
         f"--class gnu-linux --class gnu --class os $menuentry_id_option '{ENTRY_ID}' {{",
         *body,

@@ -125,8 +125,11 @@ Applying settings creates only this managed boot fragment:
 
 The fragment appends fixed, validated parameters to `GRUB_CMDLINE_LINUX_DEFAULT`
 and declares boot safety constraints (`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT=5` and
-`ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true`, with a guarded shell fallback on Noble
-systems lacking `anduinos_boot_policy.py`) so the boot menu stays visible for at
+`ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true`, with a guarded shell fallback on any
+system running Ubuntu upstream GRUB rather than `anduinos-grub`, including
+legacy upgraded installations and Live media; see
+[DEV_GUIDE.md](../DEV_GUIDE.md#dual-bootloader-compatibility-anduinos-grub-and-ubuntu-upstream-grub))
+so the boot menu stays visible for at
 least five seconds while retaining longer or indefinite timeouts. It does not replace `/etc/default/grub`, introduce
 modprobe configuration, rebuild initramfs, or install third-party modules.
 The existing `preempt=full` setting is retained. Other graphics overrides are
