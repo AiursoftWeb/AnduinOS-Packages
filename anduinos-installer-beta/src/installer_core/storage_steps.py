@@ -549,7 +549,7 @@ class MountTargetStep:
     def preflight(self, context: InstallContext) -> None:
         commands = ["mount", "umount", "findmnt"]
         if context.plan.storage.filesystem is Filesystem.BTRFS:
-            commands.append("btrfs")
+            commands.extend(("btrfs", "chattr"))
         self.runner.require_commands(commands)
         result = self.runner.run(
             ("findmnt", "--noheadings", "--mountpoint", str(self.target)),
@@ -567,15 +567,21 @@ class MountTargetStep:
             self.runner.run(("mount", root, str(self.target)), timeout=30)
             context.values["target_top_level_mounted"] = True
             for subvolume in BTRFS_SUBVOLUMES:
+                subvolume_path = self.target / subvolume.name
                 self.runner.run(
                     (
                         "btrfs",
                         "subvolume",
                         "create",
-                        str(self.target / subvolume.name),
+                        str(subvolume_path),
                     ),
                     timeout=30,
                 )
+                if subvolume.nocow:
+                    self.runner.run(
+                        ("chattr", "+C", str(subvolume_path)),
+                        timeout=30,
+                    )
             self.runner.run(("umount", str(self.target)), timeout=30)
             context.values["target_top_level_mounted"] = False
 
@@ -599,6 +605,11 @@ class MountTargetStep:
                     timeout=30,
                 )
                 mounted.append(mount_path)
+
+            var_tmp = self.target / "var/tmp"
+            var_tmp.mkdir(parents=True, exist_ok=True)
+            os.chmod(var_tmp, 0o1777)
+            self.runner.run(("chattr", "+C", str(var_tmp)), timeout=30)
         else:
             self.runner.run(
                 ("mount", "-o", "noatime", root, str(self.target)), timeout=30

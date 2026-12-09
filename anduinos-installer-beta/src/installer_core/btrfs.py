@@ -27,6 +27,7 @@ class BtrfsSubvolume:
     name: str
     mount_point: str
     rollback_with_system: bool
+    nocow: bool = False
 
     def mount_options(
         self, compression: BtrfsCompression = BtrfsCompression.BALANCED,
@@ -40,6 +41,5 @@ BTRFS_SUBVOLUMES = (
     BtrfsSubvolume("@log", "/var/log", False),
     BtrfsSubvolume("@snapshots", "/.snapshots", False),
     BtrfsSubvolume("@containers", "/var/lib/containers", False),
-    BtrfsSubvolume("@libvirt", "/var/lib/libvirt/images", False),
+    BtrfsSubvolume("@libvirt", "/var/lib/libvirt/images", False, nocow=True),
 )
-

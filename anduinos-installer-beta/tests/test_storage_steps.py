@@ -18,7 +18,7 @@ def valid_plan(**kwargs):
     kwargs.setdefault("include_recovery", kwargs.get("filesystem", "btrfs") == "btrfs")
     return _valid_plan(**kwargs)
 from installer_core.esp import NvramInspection
-from installer_core.model import Architecture
+from installer_core.model import Filesystem, Architecture
 from installer_core.steps import InstallContext
 from installer_core.storage_steps import MountTargetStep, PrepareStorageStep
 
@@ -271,6 +271,50 @@ class MountTargetStepTests(unittest.TestCase):
             ("mount", "/dev/nvme0n1p2", str(target / "boot/efi")),
             commands,
         )
+        # @libvirt subvolume root receives +C immediately after creation
+        libvirt_create_idx = commands.index(
+            ("btrfs", "subvolume", "create", str(target / "@libvirt"))
+        )
+        libvirt_nocow_idx = commands.index(
+            ("chattr", "+C", str(target / "@libvirt"))
+        )
+        umount_top_idx = commands.index(("umount", str(target)))
+        self.assertLess(libvirt_create_idx, libvirt_nocow_idx)
+        self.assertLess(libvirt_nocow_idx, umount_top_idx)
+        # /var/tmp receives +C after @root is mounted
+        root_mount_idx = commands.index(
+            ("mount", "-o", "subvol=@root,compress=zstd:3,noatime", "/dev/nvme0n1p4", str(target))
+        )
+        var_tmp_nocow_idx = commands.index(
+            ("chattr", "+C", str(target / "var/tmp"))
+        )
+        self.assertLess(root_mount_idx, var_tmp_nocow_idx)
+        # Container subvolume and other subvolumes stay CoW
+        for cow_subvol in ("@root", "@home", "@log", "@snapshots", "@containers"):
+            self.assertNotIn(("chattr", "+C", str(target / cow_subvol)), commands)
+
+    def test_ext4_mount_skips_btrfs_nocow_commands(self):
+        plan = valid_plan(filesystem=Filesystem.EXT4)
+        runner = FakeRunner()
+        context = _pro_context(
+            plan,
+            lambda _message: None,
+            values={
+                "partition_devices": {
+                    "root": "/dev/nvme0n1p4",
+                    "efi-system": "/dev/nvme0n1p2",
+                }
+            },
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "target"
+            step = MountTargetStep(runner, target=target)
+            runner.outputs[("findmnt", "--noheadings", "--mountpoint", str(target))] = (1, "", "")
+            step.preflight(context)
+            step.execute(context)
+
+        commands = [item[0] for item in runner.commands]
+        self.assertFalse(any(cmd[0] == "chattr" for cmd in commands))
 
     def test_verifies_every_mount_comes_from_selected_disk(self):
         runner = FakeRunner()
