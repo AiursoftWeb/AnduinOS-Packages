@@ -30,4 +30,7 @@
   <ItemGroup>
     <PostInstallScript Include="scripts/postinst.sh" />
   </ItemGroup>
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
+  </ItemGroup>
 </Project>
