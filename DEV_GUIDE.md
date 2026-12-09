@@ -41,6 +41,45 @@ templates: [base-files](base-files/base-files.aosproj) derives system identity
 files, while [plymouth-anduinos](plymouth-anduinos/plymouth-anduinos.aosproj)
 derives and relocates an upstream theme.
 
+## Engineering controllability and scope discipline
+
+Code generation is inexpensive; long-term OS maintenance, security response,
+and cross-release upgrade guarantees are not. Keep this repository compact,
+auditable, and bounded in maintenance surface:
+
+- **Minimal delta (Occam's razor):** Prefer standard Ubuntu LTS, upstream
+  GNOME, and Flatpak capabilities over custom forks or parallel first-party
+  applications. Add a new package or fork only when upstream cannot deliver
+  the required behavior cleanly.
+- **Separate Core OS from Optional add-ons:** Treat boot, signing, installer,
+  snapshot/recovery, driver management, offline updates, and the core desktop
+  session as **Core OS** commitments. Keep optional value-add apps (such as
+  `anduinos-yubikey-manager`, `anduinos-whisper-*`, `anduinos-why-ai`,
+  `anduinos-bash-guess-command`, `anduinos-rime`, `anduinos-ufwall-gtk`, and
+  `anduinos-exe-runner`) decoupled so they never introduce reverse dependencies
+  into the core boot/update path or block OS security releases.
+- **Pin every external dependency and register it:** Every external git repo,
+  tarball, binary, or `<UpstreamPackage>` source must be pinned (full commit
+  SHA, stable release tag, or signed APT upstream) and listed in the
+  [Monthly Update Manual](README.md#monthly-update-manual) — or explicitly
+  documented there as on-demand/offline-only (for example, `carapace-bin`
+  corpus generation and pinned AI model weights).
+- **No fragile assumptions about third-party app internals:** Glue packages
+  that integrate external desktop or Flatpak applications (for example,
+  `anduinos-exe-runner` integrating Bottles) must probe capabilities at runtime
+  and degrade gracefully rather than hardcoding private internal paths or
+  undocumented APIs as OS contracts.
+- **Actively prune each release cycle:** On every Ubuntu/GNOME cycle, review
+  GNOME Shell extensions, legacy compatibility variants (such as GTK-3 fallback
+  extensions), and one-shot migration helpers. Retire extensions once upstream
+  GNOME absorbs the capability and retire migration helpers once their source
+  release is out of support.
+- **Protect safety-critical packages with tests:** Pure static resource
+  packages do not need synthetic tests, but low-level boot, signing, and
+  recovery packages (`anduinos-grub`, `anduinos-shim-signed`,
+  `anduinos-recovery-env`, etc.) should carry meaningful contract or smoke
+  tests rather than remaining untested.
+
 ## Versions and target selection
 
 ### Lazy package version bumps
