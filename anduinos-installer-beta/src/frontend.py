@@ -75,6 +75,10 @@ class FrontendPlanError(RuntimeError):
 
 _STORAGE_PROBE_HELPER = "/usr/bin/anduinos-installer-storage-probe"
 _PARTED_READ_ONLY_SUFFIX = ("unit", "B", "print", "free")
+# The Polkit helper runs both lsblk and parted as root (30s each); keep the
+# outer pkexec deadline wider so inner timeouts fire as root rather than making
+# unprivileged subprocess.run() SIGKILL setuid-root pkexec with EPERM.
+_PKEXEC_PARTED_MIN_TIMEOUT_SECONDS = 75
 
 
 def _run_privileged_parted(
@@ -91,10 +95,19 @@ def _run_privileged_parted(
     disk = command[3]
     if os.geteuid() == 0:
         return subprocess.run(command, **kwargs)
-    return subprocess.run(
-        ["pkexec", _STORAGE_PROBE_HELPER, disk],
-        **kwargs,
-    )
+    pkexec_kwargs = dict(kwargs)
+    timeout = pkexec_kwargs.get("timeout")
+    if isinstance(timeout, (int, float)):
+        pkexec_kwargs["timeout"] = max(timeout, _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS)
+    try:
+        return subprocess.run(
+            ["pkexec", _STORAGE_PROBE_HELPER, disk],
+            **pkexec_kwargs,
+        )
+    except PermissionError as error:
+        if isinstance(error.__context__, subprocess.TimeoutExpired):
+            raise error.__context__ from error
+        raise
 
 
 def probe_storage_inventory():
@@ -180,7 +193,7 @@ def probe_partition_resize(
             timeout=5500 if filesystem == "ext4" else 600,
             check=False,
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired) as error:
+    except (OSError, subprocess.TimeoutExpired) as error:
         raise FrontendPlanError(
             f"Cannot inspect the {filesystem} volume: {error}"
         ) from error

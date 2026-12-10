@@ -223,6 +223,37 @@ class FrontendPlanTests(unittest.TestCase):
             text=True,
         )
 
+    def test_storage_geometry_widens_pkexec_timeout_and_translates_kill_eperm(self):
+        command = [
+            "parted",
+            "--machine",
+            "--script",
+            "/dev/nvme0n1",
+            "unit",
+            "B",
+            "print",
+            "free",
+        ]
+        with (
+            patch("frontend.os.geteuid", return_value=1000),
+            patch("frontend.subprocess.run") as run,
+        ):
+            _run_privileged_parted(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(run.call_args.kwargs["timeout"], 75)
+
+        def timeout_then_eperm(*_args, **_kwargs):
+            try:
+                raise subprocess.TimeoutExpired(["pkexec"], 75)
+            except subprocess.TimeoutExpired:
+                raise PermissionError(1, "Operation not permitted")
+
+        with (
+            patch("frontend.os.geteuid", return_value=1000),
+            patch("frontend.subprocess.run", side_effect=timeout_then_eperm),
+        ):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                _run_privileged_parted(command, capture_output=True, text=True, timeout=30)
+
     def test_storage_geometry_rejects_any_mutating_privileged_command(self):
         with patch("frontend.subprocess.run") as run:
             with self.assertRaisesRegex(ValueError, "non-read-only"):
