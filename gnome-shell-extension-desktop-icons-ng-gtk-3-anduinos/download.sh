@@ -42,11 +42,14 @@ if shell == "51":
 if shell not in metadata.get("shell-version", []):
     raise SystemExit(f"DING v85 does not declare GNOME Shell {shell} support")
 PY
+    patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
+        < "$script_dir/patches/require-dual-gpu-for-discrete-gpu-menu.patch"
     # Retain GTK 3 on GNOME 50/51; do not switch desktop implementations.
     if [[ "$suite" == resolute || "$suite" == stonking ]]; then
         patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
             < "$script_dir/patches/skip-unmapped-focus-targets.patch"
     fi
-    chmod +x "$destination/app/ding.js"
+    chmod 755 "$destination/app/ding.js"
     glib-compile-schemas "$destination/schemas"
+    chmod 644 "$destination/schemas/gschemas.compiled"
 done

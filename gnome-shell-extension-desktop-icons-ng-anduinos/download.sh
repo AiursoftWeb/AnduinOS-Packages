@@ -63,11 +63,15 @@ if shell not in metadata.get("shell-version", []):
     raise SystemExit(f"DING v{expected_version} does not declare GNOME Shell {shell} support")
 PYEOF
 
-    if [[ "$suite" == resolute || "$suite" == stonking ]]; then
+    if [[ "$suite" == noble ]]; then
+        patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
+            < "$script_dir/patches/v85-require-dual-gpu-for-discrete-gpu-menu.patch"
+    elif [[ "$suite" == resolute || "$suite" == stonking ]]; then
         for patch_file in \
             "$script_dir/patches/01-avoid-startup-dbus-blocking-and-watchdog-livelock.patch" \
             "$script_dir/patches/02-stabilize-wayland-desktop-window-and-inhibit-suspend.patch" \
-            "$script_dir/patches/03-reuse-grid-windows-and-fix-wayland-scaling.patch"; do
+            "$script_dir/patches/03-reuse-grid-windows-and-fix-wayland-scaling.patch" \
+            "$script_dir/patches/04-require-dual-gpu-for-discrete-gpu-menu.patch"; do
             patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 < "$patch_file"
         done
     fi

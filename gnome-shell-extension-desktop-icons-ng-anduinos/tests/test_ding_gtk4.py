@@ -59,6 +59,9 @@ class DingGtk4PackageTests(unittest.TestCase):
             self.assertIn("is_stage_views_scaled", ext_js)
             self.assertNotIn("getIntrospectionData(\n        'org.gnome.Nautilus'", dbus_js)
             self.assertIn("DO_NOT_AUTO_START_AT_CONSTRUCTION", dbus_js)
+            self.assertNotIn("discreteGpuAvailable = SwitcherooControl.isAvailable;", dbus_js)
+            self.assertIn("hasDiscreteGpuData(SwitcherooControl.proxyNoCheck)", dbus_js)
+            self.assertIn("SwitcherooControl.connectToProxy('g-properties-changed'", dbus_js)
             self.assertNotIn("['nautilus', '--version']", dm_js)
             self.assertIn("find_program_in_path('nautilus')", dm_js)
             self.assertIn("resizeWindow(", dm_js)
@@ -79,6 +82,32 @@ class DingGtk4PackageTests(unittest.TestCase):
                 )
                 self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
                 self.assertIn("6 GTK4 DING behavioral cases passed", res.stdout)
+
+
+    def test_switcheroo_dual_gpu_behavioral_harness(self):
+        for suite in ("resolute", "stonking"):
+            ext_dir = ROOT / "deploy" / suite / UUID
+            with self.subTest(suite=suite), tempfile.TemporaryDirectory() as tmp_dir:
+                res = subprocess.run(
+                    ["gjs", "-m", str(ROOT / "tests/ding-switcheroo-behavior.js"), str(ext_dir), tmp_dir],
+                    env={**os.environ, "GSETTINGS_BACKEND": "memory"},
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                self.assertIn("6 GTK4 DING switcheroo-control behavioral cases passed", res.stdout)
+
+        noble_dir = ROOT / "deploy" / "noble" / UUID
+        res = subprocess.run(
+            ["gjs", str(ROOT / "tests/ding-v85-switcheroo-behavior.js"), str(noble_dir)],
+            env={**os.environ, "GSETTINGS_BACKEND": "memory"},
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("6 v85 DING switcheroo-control behavioral cases passed", res.stdout)
 
 
 if __name__ == "__main__":
