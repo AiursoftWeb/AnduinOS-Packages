@@ -105,7 +105,7 @@ User **cannot** install both.  Dpkg removes the Ubuntu package at install time.
 | 18 | `plymouth-anduinos` | `plymouth-theme-spinner` | yes | Boot splash in `themes/anduinos/` namespace |
 | 19 | `gnome-shell-extension-appindicator-anduinos` | `gnome-shell-extension-appindicator` | yes | Same UUID: `appindicatorsupport@rgcjonas.gmail.com` |
 | 20 | `gnome-shell-extension-dash-to-panel-anduinos` | `gnome-shell-extension-dash-to-panel` | yes | Same UUID: `dash-to-panel@jderose9.github.com` |
-| 21 | `gnome-shell-extension-desktop-icons-ng-anduinos` | `gnome-shell-extension-desktop-icons-ng` | yes | Same UUID: `ding@rastersoft.com` (original DING) |
+| 21 | `gnome-shell-extension-desktop-icons-ng-anduinos` / `gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos` | `gnome-shell-extension-desktop-icons-ng` | yes | Same UUID: `ding@rastersoft.com` (long-term dual-maintained GTK 4 / GTK 3 variants; see §D.3) |
 
 ---
 
@@ -539,7 +539,11 @@ Each extension has its own `<PackageVersion>` in its `.aosproj`. Bump the Debian
 
 ##### D.3 Special-cased extensions: desktop-icons-ng (`ding@rastersoft.com`)
 
-`gnome-shell-extension-desktop-icons-ng-anduinos` explicitly conflicts with Ubuntu's `gnome-shell-extension-desktop-icons-ng` (same UUID `ding@rastersoft.com`), and `gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos` provides the legacy GTK-3 fallback. Because both `download.sh` scripts pin explicit `extensions.gnome.org/review/download/<pk>.shell-extension.zip` URLs instead of calling `lib/resolve-gnome-ext.py`, check `https://extensions.gnome.org/extension-info/?uuid=ding@rastersoft.com` monthly to confirm the pinned `pk` IDs match the latest compatible release for each supported GNOME Shell version, and review whether the GTK-3 fallback can be retired.
+AnduinOS **long-term dual-maintains** both Desktop Icons NG packages — [`gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos`](gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos/README.md) (v85, GTK 3) and [`gnome-shell-extension-desktop-icons-ng-anduinos`](gnome-shell-extension-desktop-icons-ng-anduinos/README.md) (v105 GTK 4 on Resolute/Stonking; v85 GTK 3 on Noble). Both packages conflict with Ubuntu's `gnome-shell-extension-desktop-icons-ng` (same UUID `ding@rastersoft.com`) and with each other:
+
+- **Suite defaults:** Noble (GNOME 46) and Resolute (AnduinOS 2.0.x, GNOME 50) default to the GTK 3 package for fresh installs because GTK 4 suffered severe regressions on Resolute. Stonking (AnduinOS 2.1.x, GNOME 51) defaults to the GTK 4 package as the long-term forward path.
+- **Upgrade preservation:** `anduinos-gnome-extensions` declares the two packages as `|` `Recommends` alternatives (GTK 3 first on Noble/Resolute; GTK 4 first on Stonking), so ordinary `apt upgrade` preserves whichever variant a user already has installed rather than forcing a swap (for example, existing Resolute 2.0.0–2.0.3 systems that shipped GTK 4 stay on GTK 4 unless the user switches explicitly).
+- **Support & monthly check:** Do **not** retire the GTK 3 package or force-migrate existing users; bugs reported against either variant are investigated and fixed. Because both `download.sh` scripts pin explicit `extensions.gnome.org/review/download/<pk>.shell-extension.zip` URLs instead of calling `lib/resolve-gnome-ext.py`, check `https://extensions.gnome.org/extension-info/?uuid=ding@rastersoft.com` monthly to confirm the pinned `pk` IDs match the latest compatible release for each supported GNOME Shell version.
 
 ---
 

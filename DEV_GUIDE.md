@@ -74,8 +74,10 @@ auditable, and bounded in maintenance surface:
   and degrade gracefully rather than hardcoding private internal paths or
   undocumented APIs as OS contracts.
 - **Actively prune each release cycle:** On every Ubuntu/GNOME cycle, review
-  GNOME Shell extensions, legacy compatibility variants (such as GTK-3 fallback
-  extensions), and one-shot migration helpers. Retire extensions once upstream
+  GNOME Shell extensions, temporary compatibility fallbacks (excluding
+  explicitly dual-maintained pairs such as DING GTK 3 / GTK 4 in
+  [README.md §D.3](README.md#d3-special-cased-extensions-desktop-icons-ng-dingrastersoftcom)),
+  and one-shot migration helpers. Retire extensions once upstream
   GNOME absorbs the capability and retire migration helpers once their source
   release is out of support.
 - **Protect safety-critical packages with tests:** Pure static resource
