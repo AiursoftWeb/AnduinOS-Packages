@@ -30,6 +30,10 @@ class SystemTweaksContractTests(unittest.TestCase):
             "/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf",
         )
         self.assertEqual(
+            includes.get("assets/20-anduinos-spice-vdagent-shutdown-timeout.conf"),
+            "/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf",
+        )
+        self.assertEqual(
             includes.get("assets/20-anduinos-btrfs-nocow.conf"),
             "/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf",
         )
@@ -58,6 +62,15 @@ class SystemTweaksContractTests(unittest.TestCase):
             if line.strip() and not line.lstrip().startswith("#")
         ]
         self.assertEqual(lines, ["[Manager]", "DefaultTimeoutStopSec=10s"])
+
+    def test_spice_vdagent_shutdown_timeout_dropin_sets_15s(self):
+        dropin = PACKAGE_ROOT / "assets/20-anduinos-spice-vdagent-shutdown-timeout.conf"
+        lines = [
+            line.strip()
+            for line in dropin.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(lines, ["[Service]", "TimeoutStopSec=15s"])
 
     def test_btrfs_nocow_tmpfiles_uses_non_creating_h_rules_only(self):
         conf = PACKAGE_ROOT / "assets/20-anduinos-btrfs-nocow.conf"
@@ -107,6 +120,9 @@ class SystemTweaksContractTests(unittest.TestCase):
             body,
         )
         self.assertIn("command -v systemd-tmpfiles", body)
+        self.assertIn("[ -d /run/systemd/system ]", body)
+        self.assertIn("command -v systemctl", body)
+        self.assertIn("systemctl daemon-reload", body)
         self.assertNotIn("mkdir", body)
         self.assertNotIn("chattr", body)
 
