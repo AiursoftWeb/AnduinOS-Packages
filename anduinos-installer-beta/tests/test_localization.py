@@ -147,6 +147,33 @@ class LocalizationTests(unittest.TestCase):
             "svoje podatke.",
         )
 
+    def test_bypass_payment_notice_is_localized_in_all_supported_languages(self):
+        source = (
+            "Friend, using this option lets you skip payment and use AnduinOS's "
+            "paid features directly, and doing so is completely legal. AnduinOS "
+            "itself respects the GPL license. If you are going through hard times "
+            "or urgently need these features, you are welcome to do this. "
+            "However, it leaves our team without return for our development work. "
+            "So if things go better for you in the future, please come back and "
+            "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+            "thank you for choosing our system."
+        )
+        for language in LANGUAGES:
+            with self.subTest(language=language.code):
+                translated = _(source, language.code)
+                self.assertTrue(translated)
+                self.assertIn("https://www.anduinos.com/pro", translated)
+                if language.code not in {DEFAULT_LANGUAGE, "en_GB"}:
+                    self.assertNotEqual(translated, source)
+        self.assertEqual(
+            _(source, "zh_CN"),
+            "朋友，使用这个参数，可以跳过付费，直接使用 AnduinOS 的付费功能，"
+            "而且是完全合法的。AnduinOS 本身也尊重 GPL 协议。如果你的生活有困难，"
+            "或急需这个功能，你可以这么做。但这会让我们团队无法得到开发的回报。"
+            "所以，如果将来你的生活顺利了，请回头再买一份 Pro 版本的授权"
+            "（https://www.anduinos.com/pro）。我们非常感谢你选择我们的系统。",
+        )
+
     def test_external_drive_mode_explanation_is_localized(self):
         source = (
             "External drive mode — AnduinOS will add a portable UEFI boot "
