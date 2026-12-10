@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos</PackageName>
-    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <Section>gnome</Section>
     <PackageDescription>Desktop Icons NG v85 with GTK 3 for GNOME desktop icons.</PackageDescription>
@@ -43,5 +43,10 @@
   <ItemGroup>
     <PrebuildCommand Run="bash download.sh" />
     <IncludeFile Include="dconf/08-desktop-icons-ng.conf" Target="/etc/dconf/db/anduinos.d/08-desktop-icons-ng.conf" />
+  </ItemGroup>
+  <ItemGroup>
+    <TestCommand Name="gtk3-switcheroo-dual-gpu" Profile="anduinos-package-release-test"
+                 Run="bash download.sh &amp;&amp; PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v"
+                 TimeoutSeconds="300" />
   </ItemGroup>
 </Project>
