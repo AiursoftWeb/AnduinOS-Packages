@@ -9,6 +9,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: src/views/swap_view.rs:201
+msgid "0 GiB means no supplementary swap file"
+msgstr "0 GiB หมายความว่าไม่มีไฟล์สวอปเสริม"
+
+#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
+msgid "<i>Recommended swappiness: {0} ({1})</i>"
+msgstr "<i>ค่า swappiness ที่แนะนำ: {0} ({1})</i>"
+
+#: src/views/zram_view.rs:90
+msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
+msgstr "<i>แนะนำ: {0} MiB, lz4, ลำดับความสำคัญ 100 (สำหรับ RAM {1} GiB)</i>"
+
 #: src/window.rs:76
 msgid "About"
 msgstr "เกี่ยวกับ"
@@ -16,6 +28,22 @@ msgstr "เกี่ยวกับ"
 #: src/views/swap_view.rs:305
 msgid "Accept threshold percent"
 msgstr "เกณฑ์การยอมรับ (%)"
+
+#: src/views/swap_view.rs:777
+msgid "Active — {0} GiB used / {1} GiB total"
+msgstr "ใช้งานอยู่ — ใช้งาน {0} GiB / ทั้งหมด {1} GiB"
+
+#: src/views/swap_view.rs:174
+msgid "Additional swap file"
+msgstr "ไฟล์สวอปเพิ่มเติม"
+
+#: src/views/swap_view.rs:200
+msgid "Additional swap file size"
+msgstr "ขนาดไฟล์สวอปเพิ่มเติม"
+
+#: src/views/memory_protection_view.rs:243
+msgid "Advanced Output"
+msgstr "ผลลัพธ์ขั้นสูง"
 
 #: src/views/zram_view.rs:252
 msgid "Advanced options"
@@ -29,6 +57,10 @@ msgstr "การตั้งค่าขั้นสูง"
 msgid "Algorithm"
 msgstr "อัลกอริทึม"
 
+#: src/views/memory_protection_view.rs:130
+msgid "Applies to all graphical users on this computer."
+msgstr "ใช้กับผู้ใช้เซสชันกราฟิกทุกคนในคอมพิวเตอร์เครื่องนี้"
+
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
 msgstr "ใช้การตั้งค่า"
@@ -37,9 +69,22 @@ msgstr "ใช้การตั้งค่า"
 msgid "Applying settings…"
 msgstr "กำลังใช้การตั้งค่า…"
 
+#: src/views/memory_protection_view.rs:675
+#: src/views/memory_protection_view.rs:683
+msgid "Applying…"
+msgstr "กำลังนำไปใช้…"
+
 #: src/views/dashboard_view.rs:392
 msgid "Auth needed"
 msgstr "ต้องการการยืนยันตัวตน"
+
+#: src/swap/exec.rs:26 src/swap/exec.rs:68
+msgid "Authentication cancelled"
+msgstr "การตรวจสอบสิทธิ์ถูกยกเลิก"
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
+msgid "Authentication is required to modify swap, zswap, and zram settings"
+msgstr "จำเป็นต้องมีการตรวจสอบสิทธิ์เพื่อแก้ไขการตั้งค่า swap, zswap และ zram"
 
 #: src/views/dashboard_view.rs:435
 msgid "Buf"
@@ -68,493 +113,6 @@ msgstr "ยกเลิก"
 #: src/views/stress_test_view.rs:606
 msgid "Cancelled by user."
 msgstr "ยกเลิกโดยผู้ใช้"
-
-#: src/views/dashboard_view.rs:209
-msgid "Channels"
-msgstr "ช่องทาง"
-
-#: src/views/stress_test_view.rs:618
-msgid "Completed successfully — memory pressure test passed."
-msgstr "สำเร็จแล้ว — การทดสอบแรงดันหน่วยความจำผ่าน"
-
-#: src/views/swap_view.rs:188
-msgid ""
-"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
-"Zswap, not both."
-msgstr ""
-"บีบอัดหน้าสวอปในพูล RAM — รวดเร็วกว่าสวอปดิสก์ ใช้ Zram หรือ Zswap "
-"อย่างใดอย่างหนึ่งเท่านั้น"
-
-#: src/views/zram_view.rs:73
-msgid "Compressed RAM block device — fast in-memory swap"
-msgstr "อุปกรณ์ RAM แบบบีบอัด — สวอปในหน่วยความจำความเร็วสูง"
-
-#: src/views/swap_view.rs:271
-msgid "Compression algorithm"
-msgstr "อัลกอริทึมการบีบอัด"
-
-#: src/views/zram_view.rs:384
-msgid "Create"
-msgstr "สร้าง"
-
-#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
-msgid "Create Zram Device"
-msgstr "สร้างอุปกรณ์ Zram"
-
-#: src/window.rs:110
-msgid "Dashboard"
-msgstr "แดชบอร์ด"
-
-#: src/views/zram_view.rs:576
-msgid "Destroy Zram Device"
-msgstr "ทำลายอุปกรณ์ Zram"
-
-#: src/views/zram_view.rs:444
-msgid "Device Created"
-msgstr "สร้างอุปกรณ์เสร็จสิ้น"
-
-#: src/views/dashboard_view.rs:525
-msgid "Disabled"
-msgstr "ปิดใช้งาน"
-
-#: src/views/swap_view.rs:526
-msgid "Disabling Zswap..."
-msgstr "กำลังปิดใช้งาน Zswap…"
-
-#: src/views/swap_view.rs:582
-msgid "Disabling swap…"
-msgstr "กำลังปิดใช้งานสวอป…"
-
-#: src/views/swap_view.rs:102
-msgid "Disk Swap Configuration"
-msgstr "การตั้งค่าหน่วยความจำเสมือน"
-
-#: src/views/dashboard_view.rs:636
-msgid ""
-"Disk swap is active with memory compression — your system is well-protected "
-"against memory pressure."
-msgstr ""
-"สวอปบนดิสก์ทำงานร่วมกับการบีบอัดหน่วยความจำ — "
-"ระบบของคุณจึงรับมือกับภาวะหน่วยความจำไม่เพียงพอได้เป็นอย่างดี"
-
-#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
-msgid "Duration:"
-msgstr "ระยะเวลา:"
-
-#: src/views/dashboard_view.rs:631
-msgid ""
-"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
-"swap and dramatically reduces I/O under memory pressure."
-msgstr ""
-"เปิดใช้งาน Zram สำหรับสวอปแบบบีบอัดที่รวดเร็วใน RAM — รวดเร็วกว่าสวอปดิสก์ "
-"10 เท่า และลดการเข้า-ออกข้อมูล (I/O) อย่างมีนัยสำคัญเมื่อหน่วยความจำเต็ม"
-
-#: src/views/swap_view.rs:524
-msgid "Enabling Zswap..."
-msgstr "กำลังเปิดใช้งาน Zswap…"
-
-#: src/views/swap_view.rs:584
-msgid "Enabling swap…"
-msgstr "กำลังเปิดใช้งานสวอป…"
-
-#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
-#: src/views/zram_view.rs:187
-msgid "Error"
-msgstr "เกิดข้อผิดพลาด"
-
-#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
-msgid "Free"
-msgstr "ว่าง"
-
-#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
-#: src/views/stress_test_view.rs:406
-msgid "Growth speed"
-msgstr "อัตราการเติบโต"
-
-#: src/views/dashboard_view.rs:291
-msgid "Hibernation"
-msgstr "จำศีล"
-
-#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
-msgid "Hibernation Warning"
-msgstr "คำเตือนการพักเครื่อง"
-
-#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
-msgid "Inactive"
-msgstr "ไม่ใช้งาน"
-
-#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
-msgid "Loading..."
-msgstr "กำลังโหลด..."
-
-#: src/views/stress_test_view.rs:237
-msgid "Maximum hold time"
-msgstr "เวลาสูงสุดในการถือครอง"
-
-#: src/views/swap_view.rs:287
-msgid "Maximum pool percent"
-msgstr "เปอร์เซ็นต์บ่อสูงสุด"
-
-#: src/views/dashboard_view.rs:147
-msgid "Memory Overview"
-msgstr "ภาพรวมหน่วยความจำ"
-
-#: src/views/zram_view.rs:119
-msgid "No Zram Devices"
-msgstr "ไม่มีอุปกรณ์ Zram"
-
-#: src/views/dashboard_view.rs:478
-msgid "No device"
-msgstr "ไม่มีอุปกรณ์"
-
-#: src/views/dashboard_view.rs:614
-msgid "No disk swap detected"
-msgstr "ไม่ตรวจพบการใช้หน่วยความจำเสมือน"
-
-#: src/views/dashboard_view.rs:630
-msgid "No memory acceleration enabled"
-msgstr "ไม่ได้เปิดใช้งานการเร่งความเร็วหน่วยความจำ"
-
-#: src/views/dashboard_view.rs:568
-msgid "None"
-msgstr "ไม่มี"
-
-#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
-msgid "Off"
-msgstr "ปิด"
-
-#: src/views/dashboard_view.rs:559
-msgid "On"
-msgstr "เปิด"
-
-#: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"จัดเก็บเฉพาะหน้าที่บีบอัดได้ ≤ % นี้ของขนาดเดิม ค่าสูงกว่า = "
-"เก็บหน้าในแคชมากขึ้น แนะนำ: 90%"
-
-#: src/views/dashboard_view.rs:635
-msgid "Optimal memory configuration"
-msgstr "การตั้งค่าหน่วยความจำที่เหมาะสม"
-
-#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
-msgid "Peak allocated:"
-msgstr "จัดสรรสูงสุด:"
-
-#: src/views/zram_view.rs:372
-msgid "Priority"
-msgstr "ลำดับความสำคัญ"
-
-#: src/views/stress_test_view.rs:214
-msgid "RAM"
-msgstr "แรม"
-
-#: src/views/zram_view.rs:559
-msgid "Remove"
-msgstr "ลบ"
-
-#: src/views/stress_test_view.rs:365
-msgid "Run Again"
-msgstr "ทำงานอีกครั้ง"
-
-#: src/views/stress_test_view.rs:284
-msgid "Run Stress Test"
-msgstr "ดำเนินการทดสอบความเครียด"
-
-#: src/views/swap_view.rs:312
-msgid "Shrinker"
-msgstr "ตัวลดขนาดหน่วยความจำ"
-
-#: src/views/zram_view.rs:274
-msgid "Size (MiB)"
-msgstr "ขนาด (MiB)"
-
-#: src/views/dashboard_view.rs:208
-msgid "Speed"
-msgstr "ความเร็ว"
-
-#: src/views/stress_test_view.rs:105 src/window.rs:114
-msgid "Stress Test"
-msgstr "ทดสอบความเครียด"
-
-#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
-#: src/window.rs:112
-msgid "Swap"
-msgstr "สลับ"
-
-#: src/progress_dialog.rs:24 src/window.rs:59
-#: data/com.anduinos.swapcontrol.desktop:24
-msgid "Swap Control"
-msgstr "การควบคุมหน่วยความจำเสมือน"
-
-#: src/views/swap_view.rs:152
-msgid "Swap usage"
-msgstr "การใช้งานหน่วยความจำเสมือน"
-
-#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
-#: src/views/swap_view.rs:682
-msgid "Swappiness"
-msgstr "ระดับความสวอป"
-
-#: src/views/dashboard_view.rs:625
-msgid "Swappiness not optimized for Zram"
-msgstr "Swappiness ไม่ได้ถูกปรับให้เหมาะสมกับ Zram"
-
-#: src/views/stress_test_view.rs:211
-msgid "Target Pressure"
-msgstr "แรงกดดันเป้าหมาย"
-
-#: src/views/stress_test_view.rs:350
-msgid "Test Complete"
-msgstr "ทดสอบเสร็จสมบูรณ์"
-
-#: src/views/dashboard_view.rs:206
-msgid "Total RAM"
-msgstr "RAM ทั้งหมด"
-
-#: src/views/dashboard_view.rs:207
-msgid "Type"
-msgstr "ประเภท"
-
-#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
-msgid "Used"
-msgstr "ใช้แล้ว"
-
-#: src/views/dashboard_view.rs:615
-msgid ""
-"When RAM is full the kernel may kill applications. Enable disk swap for a "
-"reliable safety net."
-msgstr ""
-"เมื่อ RAM เต็ม เคอร์เนลอาจยุติการทำงานของแอปพลิเคชัน "
-"เปิดใช้งานสวอปบนดิสก์เพื่อเป็นมาตรการสำรองที่เชื่อถือได้"
-
-#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
-#: src/window.rs:111
-msgid "Zram"
-msgstr "Zram"
-
-#: src/views/zram_view.rs:66
-msgid "Zram Devices"
-msgstr "อุปกรณ์ Zram"
-
-#: src/views/dashboard_view.rs:619
-msgid "Zram and Zswap are both active"
-msgstr "Zram และ Zswap ทำงานทั้งสองอย่าง"
-
-#: src/views/dashboard_view.rs:620
-msgid ""
-"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
-"pool. Running both wastes CPU and can cause severe memory thrashing. Disable"
-" one of them."
-msgstr ""
-"ไม่สามารถเปิดใช้ Zram และ Zswap พร้อมกันได้ — แต่ละระบบสร้างพูล RAM "
-"แบบบีบอัดของตนเอง การเปิดใช้ทั้งสองพร้อมกันจะสิ้นเปลือง CPU "
-"และอาจทำให้หน่วยความจำสลับไปมาอย่างรุนแรง โปรดปิดใช้งานระบบใดระบบหนึ่ง"
-
-#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
-#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
-msgid "Zswap"
-msgstr "ซิปส์แวก"
-
-#: src/views/stress_test_view.rs:217
-msgid "default"
-msgstr "ค่าเริ่มต้น"
-
-#: src/views/swap_view.rs:272
-msgid ""
-"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires"
-" zswap restart."
-msgstr ""
-"lz4 = เร็ว (แนะนำ), zstd = อัตราส่วนดีที่สุด, lzo = แบบเดิม "
-"การเปลี่ยนจำเป็นต้องรีสตาร์ท zswap"
-
-#: src/views/stress_test_view.rs:216
-msgid "range"
-msgstr "ช่วง"
-
-#: src/views/stress_test_view.rs:238
-msgid "seconds"
-msgstr "วินาที"
-
-#: src/views/swap_view.rs:123
-msgid "with Zram"
-msgstr "พร้อม Zram"
-
-#: src/views/dashboard_view.rs:167
-msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr ""
-"พร้อม Zram เปิดใช้งาน — รังแต่หน่วยความจำแบบบีบอัดที่เร็วเหนือดิสก์แคช"
-
-#: src/views/dashboard_view.rs:574
-msgid "Ready"
-msgstr "พร้อมใช้งาน"
-
-#: src/views/dashboard_view.rs:576
-msgid "Unsupported"
-msgstr "ไม่รองรับ"
-
-#: src/views/dashboard_view.rs:578
-msgid "Not configured"
-msgstr "ยังไม่ได้ตั้งค่า"
-
-#: src/views/dashboard_view.rs:580
-msgid "Resume target missing"
-msgstr "ไม่พบเป้าหมายการกู้คืน"
-
-#: src/views/dashboard_view.rs:582
-msgid "Resume target inactive"
-msgstr "เป้าหมายการกู้คืนไม่ใช้งาน"
-
-#: src/views/dashboard_view.rs:584
-msgid "Swap too small"
-msgstr "สวอปมีขนาดน้อยเกินไป"
-
-#: src/views/dashboard_view.rs:586
-msgid "Not ready"
-msgstr "ยังไม่พร้อม"
-
-#: src/views/swap_view.rs:109
-msgid ""
-"Review installer-managed swap partitions and manage the legacy supplementary"
-" swap file"
-msgstr ""
-"ตรวจสอบพาร์ทิชันสวอปที่ติดตั้งโดยโปรแกรมติดตั้ง "
-"และจัดการไฟล์สวอปเสริมแบบดั้งเดิม"
-
-#: src/views/swap_view.rs:160
-msgid "Swap partition"
-msgstr "พาร์ทิชันสวอป"
-
-#: src/views/swap_view.rs:174
-msgid "Additional swap file"
-msgstr "ไฟล์สวอปเพิ่มเติม"
-
-#: src/views/swap_view.rs:200
-msgid "Additional swap file size"
-msgstr "ขนาดไฟล์สวอปเพิ่มเติม"
-
-#: src/views/swap_view.rs:201
-msgid "0 GiB means no supplementary swap file"
-msgstr "0 GiB หมายความว่าไม่มีไฟล์สวอปเสริม"
-
-#: src/views/swap_view.rs:603
-msgid ""
-"This swap file is the configured resume target. Disabling it will break "
-"hibernation. Continue?"
-msgstr ""
-"ไฟล์สวอปนี้เป็นเป้าหมายการกู้คืนที่ตั้งค่าไว้ "
-"การปิดใช้งานจะทำให้ระบบจำศีลเสียหาย ต้องการดำเนินการต่อหรือไม่?"
-
-#: src/views/swap_view.rs:710
-msgid ""
-"This swap file is the configured resume target. Its physical offset would "
-"change, so resize is blocked until hibernation is disabled."
-msgstr ""
-"ไฟล์สวอปนี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้ "
-"การปรับขนาดจะทำให้ตำแหน่งทางกายภาพเปลี่ยนแปลง "
-"จึงถูกบล็อกจนกว่าจะปิดใช้งานการจำศีล"
-
-#: src/views/swap_view.rs:727
-msgid "unknown"
-msgstr "ไม่ทราบ"
-
-#: src/views/swap_view.rs:743
-msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "ไม่มีพาร์ทิชันสวอป — สามารถจัดการไฟล์สวอปแบบดั้งเดิมได้ด้านล่าง"
-
-#: src/views/swap_view.rs:212
-msgid "Remove incompatible file"
-msgstr "ลบไฟล์สวอปที่ไม่เข้ากันได้"
-
-#: src/views/swap_view.rs:382
-msgid "Removing incompatible swap file…"
-msgstr "กำลังลบไฟล์สวอปที่ไม่เข้ากัน…"
-
-#: src/views/swap_view.rs:795
-msgid "Present but inactive"
-msgstr "มีอยู่แต่ไม่ใช้งาน"
-
-#: src/views/swap_view.rs:797
-msgid "Not created — choose a size below to add one"
-msgstr "ยังไม่ได้สร้าง — เลือกขนาดด้านล่างเพื่อสร้างไฟล์สวอป"
-
-#: src/views/swap_view.rs:799
-msgid "Not created — at least 20 GiB must remain free"
-msgstr "ยังไม่ได้สร้าง — ต้องมีพื้นที่ว่างเหลืออย่างน้อย 20 GiB"
-
-#: src/views/swap_view.rs:835
-msgid ""
-"Resize is locked because this file is the configured hibernation resume "
-"target"
-msgstr "การปรับขนาดถูกล็อกเนื่องจากไฟล์นี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้"
-
-#: src/views/swap_view.rs:837
-msgid ""
-"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
-"for the system"
-msgstr ""
-"ไฟล์สำหรับความเข้ากันได้ตามใจชอบ; 0 GiB จะลบไฟล์นี้ และ 20 GiB "
-"จะถูกสงวนไว้สำหรับระบบ"
-
-#: src/views/swap_view.rs:839
-msgid ""
-"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
-"Snapshots Manager recovery points"
-msgstr ""
-"ปิดใช้งานบน Btrfs เนื่องจากไฟล์สวอปใน subvolume หลักจะขัดขวางจุดกู้คืนของ "
-"Disk Snapshots Manager"
-
-#: src/views/zram_view.rs:120
-msgid ""
-"Create a compressed RAM swap device for faster memory pressure handling."
-msgstr ""
-"สร้างอุปกรณ์สวอป RAM แบบบีบอัดเพื่อจัดการแรงกดดันหน่วยความจำได้เร็วขึ้น"
-
-#: src/views/stress_test_view.rs:176
-msgid "Ensure important work is saved before running this test."
-msgstr "ให้แน่ใจว่าทำงานสำคัญเสร็จแล้วก่อนทำการทดสอบ"
-
-#: src/views/swap_view.rs:288
-msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr "% สูงสุดของแรมที่บ่อข้อมูลแบบบีบอัดอาจใช้ แนะนำ: 20%"
-
-#: src/views/dashboard_view.rs:154
-msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr "สถานะแบบเรียลไทม์ของ RAM สวอป และระบบย่อยการบีบอัด"
-
-#: src/views/swap_view.rs:313
-msgid "Reclaim pool pages under memory pressure. Recommended: ON"
-msgstr "เรียกคืนหน้าในบ่อภายใต้แรงดันหน่วยความจำ แนะนำ: เปิด"
-
-#: src/views/stress_test_view.rs:112
-msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "จำลองแรงกดดันของหน่วยความจำเพื่อทดสอบพฤติกรรมการสลับและ OOM"
-
-#: src/views/stress_test_view.rs:166
-msgid "Warning: This will consume system memory and may cause instability"
-msgstr "คำเตือน: จะใช้หน่วยความจำของระบบและอาจทำให้เกิดความไม่เสถียร"
-
-#: src/views/zram_view.rs:445
-msgid "Zram configuration saved. The device will be created shortly."
-msgstr "บันทึกการตั้งค่า Zram แล้ว อุปกรณ์จะถูกสร้างขึ้นในอีกไม่นาน"
-
-#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
-msgid "<i>Recommended swappiness: {0} ({1})</i>"
-msgstr "<i>ค่า swappiness ที่แนะนำ: {0} ({1})</i>"
-
-#: src/views/zram_view.rs:90
-msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
-msgstr "<i>แนะนำ: {0} MiB, lz4, ลำดับความสำคัญ 100 (สำหรับ RAM {1} GiB)</i>"
-
-#: src/views/swap_view.rs:777
-msgid "Active — {0} GiB used / {1} GiB total"
-msgstr "ใช้งานอยู่ — ใช้งาน {0} GiB / ทั้งหมด {1} GiB"
-
-#: src/swap/exec.rs:26 src/swap/exec.rs:68
-msgid "Authentication cancelled"
-msgstr "การตรวจสอบสิทธิ์ถูกยกเลิก"
 
 #: src/swap/swapfile.rs:113
 msgid "Cannot inspect the root filesystem"
@@ -588,6 +146,124 @@ msgstr "ไม่สามารถอ่าน /proc/swaps: {0}"
 msgid "Cannot read {0}: {1}"
 msgstr "ไม่สามารถอ่าน {0} ได้: {1}"
 
+#: src/views/dashboard_view.rs:209
+msgid "Channels"
+msgstr "ช่องทาง"
+
+#: src/views/stress_test_view.rs:618
+msgid "Completed successfully — memory pressure test passed."
+msgstr "สำเร็จแล้ว — การทดสอบแรงดันหน่วยความจำผ่าน"
+
+#: src/views/swap_view.rs:188
+msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
+msgstr "บีบอัดหน้าสวอปในพูล RAM — รวดเร็วกว่าสวอปดิสก์ ใช้ Zram หรือ Zswap อย่างใดอย่างหนึ่งเท่านั้น"
+
+#: src/views/zram_view.rs:73
+msgid "Compressed RAM block device — fast in-memory swap"
+msgstr "อุปกรณ์ RAM แบบบีบอัด — สวอปในหน่วยความจำความเร็วสูง"
+
+#: src/views/swap_view.rs:271
+msgid "Compression algorithm"
+msgstr "อัลกอริทึมการบีบอัด"
+
+#: src/views/memory_protection_view.rs:708
+msgid "Could not apply settings: {0}"
+msgstr "ไม่สามารถใช้การตั้งค่า: {0}"
+
+#: src/views/memory_protection_view.rs:557
+msgid "Could not read resource settings: {0}"
+msgstr "ไม่สามารถอ่านการตั้งค่าทรัพยากร: {0}"
+
+#: src/views/zram_view.rs:384
+msgid "Create"
+msgstr "สร้าง"
+
+#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
+msgid "Create Zram Device"
+msgstr "สร้างอุปกรณ์ Zram"
+
+#: src/views/zram_view.rs:120
+msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgstr "สร้างอุปกรณ์สวอป RAM แบบบีบอัดเพื่อจัดการแรงกดดันหน่วยความจำได้เร็วขึ้น"
+
+#: src/views/memory_protection_view.rs:213
+#: src/views/memory_protection_view.rs:597
+msgid "Custom (unchanged)"
+msgstr "กำหนดเอง (ไม่เปลี่ยน)"
+
+#: src/window.rs:110
+msgid "Dashboard"
+msgstr "แดชบอร์ด"
+
+#: src/views/memory_protection_view.rs:191
+msgid "Desktop memory protection"
+msgstr "การปกป้องหน่วยความจำเดสก์ท็อป"
+
+#: src/views/memory_protection_view.rs:640
+msgid "Desktop resource priority is disabled."
+msgstr "ปิดการให้ทรัพยากรแก่เดสก์ท็อปเป็นลำดับแรกแล้ว"
+
+#: src/views/memory_protection_view.rs:638
+msgid "Desktop resource priority is enabled."
+msgstr "เปิดการให้ทรัพยากรแก่เดสก์ท็อปเป็นลำดับแรกแล้ว"
+
+#: src/views/zram_view.rs:576
+msgid "Destroy Zram Device"
+msgstr "ทำลายอุปกรณ์ Zram"
+
+#: src/views/zram_view.rs:444
+msgid "Device Created"
+msgstr "สร้างอุปกรณ์เสร็จสิ้น"
+
+#: src/views/dashboard_view.rs:525
+msgid "Disabled"
+msgstr "ปิดใช้งาน"
+
+#: src/views/swap_view.rs:839
+msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
+msgstr "ปิดใช้งานบน Btrfs เนื่องจากไฟล์สวอปใน subvolume หลักจะขัดขวางจุดกู้คืนของ Disk Snapshots Manager"
+
+#: src/views/swap_view.rs:526
+msgid "Disabling Zswap..."
+msgstr "กำลังปิดใช้งาน Zswap…"
+
+#: src/views/swap_view.rs:582
+msgid "Disabling swap…"
+msgstr "กำลังปิดใช้งานสวอป…"
+
+#: src/views/swap_view.rs:102
+msgid "Disk Swap Configuration"
+msgstr "การตั้งค่าหน่วยความจำเสมือน"
+
+#: src/views/dashboard_view.rs:636
+msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
+msgstr "สวอปบนดิสก์ทำงานร่วมกับการบีบอัดหน่วยความจำ — ระบบของคุณจึงรับมือกับภาวะหน่วยความจำไม่เพียงพอได้เป็นอย่างดี"
+
+#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
+msgid "Duration:"
+msgstr "ระยะเวลา:"
+
+#: src/views/dashboard_view.rs:631
+msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
+msgstr "เปิดใช้งาน Zram สำหรับสวอปแบบบีบอัดที่รวดเร็วใน RAM — รวดเร็วกว่าสวอปดิสก์ 10 เท่า และลดการเข้า-ออกข้อมูล (I/O) อย่างมีนัยสำคัญเมื่อหน่วยความจำเต็ม"
+
+#: src/views/swap_view.rs:524
+msgid "Enabling Zswap..."
+msgstr "กำลังเปิดใช้งาน Zswap…"
+
+#: src/views/swap_view.rs:584
+msgid "Enabling swap…"
+msgstr "กำลังเปิดใช้งานสวอป…"
+
+#: src/views/stress_test_view.rs:176
+msgid "Ensure important work is saved before running this test."
+msgstr "ให้แน่ใจว่าทำงานสำคัญเสร็จแล้วก่อนทำการทดสอบ"
+
+#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
+#: src/views/zram_view.rs:187
+msgid "Error"
+msgstr "เกิดข้อผิดพลาด"
+
 #: src/swap/exec.rs:18 src/swap/exec.rs:52
 msgid "Failed to execute pkexec: {0}"
 msgstr "ไม่สามารถดำเนินการ pkexec ได้: {0}"
@@ -604,25 +280,42 @@ msgstr "ไม่สามารถตั้งค่า swappiness ได้: {
 msgid "Failed to wait on pkexec: {0}"
 msgstr "รอการดำเนินการของ pkexec ไม่สำเร็จ: {0}"
 
+#: src/views/memory_protection_view.rs:216
+msgid "Foreground application priority"
+msgstr "ลำดับความสำคัญของแอปเบื้องหน้า"
+
+#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
+msgid "Free"
+msgstr "ว่าง"
+
+#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
+#: src/views/stress_test_view.rs:406
+msgid "Growth speed"
+msgstr "อัตราการเติบโต"
+
 #: src/i18n.rs:24
 msgid "Hello {0}, you have {1} messages"
 msgstr "สวัสดี {0} คุณมีข้อความ {1} ข้อ"
 
+#: src/views/dashboard_view.rs:291
+msgid "Hibernation"
+msgstr "จำศีล"
+
+#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
+msgid "Hibernation Warning"
+msgstr "คำเตือนการพักเครื่อง"
+
+#: src/views/memory_protection_view.rs:212
+msgid "Higher"
+msgstr "สูงขึ้น"
+
 #: src/views/swap_view.rs:239
-msgid ""
-"How aggressively the kernel swaps — lower = stay in RAM longer (recommended:"
-" {0})"
-msgstr ""
-"ระดับความเข้มข้นที่เคอร์เนลสลับข้อมูล — ต่ำกว่า = อยู่ใน RAM นานขึ้น (แนะนำ:"
-" {0})"
+msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
+msgstr "ระดับความเข้มข้นที่เคอร์เนลสลับข้อมูล — ต่ำกว่า = อยู่ใน RAM นานขึ้น (แนะนำ: {0})"
 
 #: src/views/swap_view.rs:236
-msgid ""
-"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
-"fast compressed RAM over disk cache (recommended: {0})"
-msgstr ""
-"ความก้าวร้าวที่เคอร์เนลใช้งานสลับ — เมื่อ Zram เปิดใช้งาน ให้ตั้งค่าเป็น {0}"
-" เพื่อเลือกใช้งานหน่วยความจำแบบบีบอัดที่รวดเร็วเหนือดิสก์แคช (แนะนำ: {0})"
+msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
+msgstr "ความก้าวร้าวที่เคอร์เนลใช้งานสลับ — เมื่อ Zram เปิดใช้งาน ให้ตั้งค่าเป็น {0} เพื่อเลือกใช้งานหน่วยความจำแบบบีบอัดที่รวดเร็วเหนือดิสก์แคช (แนะนำ: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -632,13 +325,141 @@ msgstr "คงที่ (เหลือ {0} GiB)"
 msgid "Idle — {0} MiB available"
 msgstr "คงที่ — เหลือ {0} MiB"
 
+#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
+msgid "Inactive"
+msgstr "ไม่ใช้งาน"
+
+#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
+msgid "Loading..."
+msgstr "กำลังโหลด..."
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
+msgid "Manage virtual memory settings"
+msgstr "จัดการการตั้งค่าหน่วยความจำเสมือน"
+
+#: data/com.anduinos.swapcontrol.desktop:70
+msgid "Manage virtual memory, compression, and swap settings"
+msgstr "จัดการการตั้งค่าหน่วยความจำเสมือน การบีบอัด และสวอป"
+
+#: src/views/swap_view.rs:288
+msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
+msgstr "% สูงสุดของแรมที่บ่อข้อมูลแบบบีบอัดอาจใช้ แนะนำ: 20%"
+
+#: src/views/stress_test_view.rs:237
+msgid "Maximum hold time"
+msgstr "เวลาสูงสุดในการถือครอง"
+
+#: src/views/swap_view.rs:287
+msgid "Maximum pool percent"
+msgstr "เปอร์เซ็นต์บ่อสูงสุด"
+
 #: src/swap/sysctl.rs:83
 msgid "MemTotal not found"
 msgstr "ไม่พบ MemTotal"
 
+#: src/views/dashboard_view.rs:147
+msgid "Memory Overview"
+msgstr "ภาพรวมหน่วยความจำ"
+
+#: src/views/memory_protection_view.rs:102 src/window.rs:135
+msgid "Memory Protection"
+msgstr "การปกป้องหน่วยความจำ"
+
+#: src/views/memory_protection_view.rs:193
+msgid "MiB; protection is capped by the shared memory budget, not reserved."
+msgstr "หน่วย MiB; การปกป้องมีขีดจำกัดตามงบหน่วยความจำร่วม โดยไม่จอง RAM ไว้ล่วงหน้า"
+
+#: src/views/zram_view.rs:119
+msgid "No Zram Devices"
+msgstr "ไม่มีอุปกรณ์ Zram"
+
+#: src/views/dashboard_view.rs:478
+msgid "No device"
+msgstr "ไม่มีอุปกรณ์"
+
+#: src/views/dashboard_view.rs:614
+msgid "No disk swap detected"
+msgstr "ไม่ตรวจพบการใช้หน่วยความจำเสมือน"
+
+#: src/views/dashboard_view.rs:630
+msgid "No memory acceleration enabled"
+msgstr "ไม่ได้เปิดใช้งานการเร่งความเร็วหน่วยความจำ"
+
+#: src/views/swap_view.rs:743
+msgid "No swap partition — a legacy swap file can be managed below"
+msgstr "ไม่มีพาร์ทิชันสวอป — สามารถจัดการไฟล์สวอปแบบดั้งเดิมได้ด้านล่าง"
+
+#: src/views/dashboard_view.rs:568
+msgid "None"
+msgstr "ไม่มี"
+
+#: src/views/memory_protection_view.rs:210
+msgid "Normal"
+msgstr "ปกติ"
+
+#: src/views/dashboard_view.rs:578
+msgid "Not configured"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+#: src/views/swap_view.rs:799
+msgid "Not created — at least 20 GiB must remain free"
+msgstr "ยังไม่ได้สร้าง — ต้องมีพื้นที่ว่างเหลืออย่างน้อย 20 GiB"
+
+#: src/views/swap_view.rs:797
+msgid "Not created — choose a size below to add one"
+msgstr "ยังไม่ได้สร้าง — เลือกขนาดด้านล่างเพื่อสร้างไฟล์สวอป"
+
+#: src/views/dashboard_view.rs:586
+msgid "Not ready"
+msgstr "ยังไม่พร้อม"
+
+#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
+msgid "Off"
+msgstr "ปิด"
+
+#: src/views/dashboard_view.rs:559
+msgid "On"
+msgstr "เปิด"
+
+#: src/views/swap_view.rs:306
+msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
+msgstr "จัดเก็บเฉพาะหน้าที่บีบอัดได้ ≤ % นี้ของขนาดเดิม ค่าสูงกว่า = เก็บหน้าในแคชมากขึ้น แนะนำ: 90%"
+
+#: src/views/dashboard_view.rs:635
+msgid "Optimal memory configuration"
+msgstr "การตั้งค่าหน่วยความจำที่เหมาะสม"
+
+#: src/views/swap_view.rs:837
+msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgstr "ไฟล์สำหรับความเข้ากันได้ตามใจชอบ; 0 GiB จะลบไฟล์นี้ และ 20 GiB จะถูกสงวนไว้สำหรับระบบ"
+
+#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
+msgid "Peak allocated:"
+msgstr "จัดสรรสูงสุด:"
+
+#: src/views/swap_view.rs:795
+msgid "Present but inactive"
+msgstr "มีอยู่แต่ไม่ใช้งาน"
+
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
 msgstr "มีอยู่แต่ไม่ทำงาน — การเปิดใช้งานถูกปิดอยู่บน {0}"
+
+#: src/views/memory_protection_view.rs:134
+msgid "Prioritize resources needed by the desktop (recommended)"
+msgstr "ให้ความสำคัญกับทรัพยากรที่เดสก์ท็อปต้องใช้ก่อน (แนะนำ)"
+
+#: src/views/zram_view.rs:372
+msgid "Priority"
+msgstr "ลำดับความสำคัญ"
+
+#: src/views/memory_protection_view.rs:110
+msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
+msgstr "ปกป้องความลื่นไหลของเดสก์ท็อปภายใต้ภาระงานด้วยการปกป้องการเรียกคืนหน่วยความจำของ cgroup และลำดับความสำคัญของงานด้านหน้า — ไม่มีการล็อก RAM แบบสถิต"
+
+#: src/views/stress_test_view.rs:214
+msgid "RAM"
+msgstr "แรม"
 
 #: src/views/stress_test_view.rs:681
 msgid ""
@@ -648,17 +469,150 @@ msgstr ""
 "RAM: รวม {0} GiB · ใช้แล้ว {1} GiB · ว่าง {2} GiB\n"
 "สวอปที่ใช้: {3} GiB"
 
+#: src/views/dashboard_view.rs:574
+msgid "Ready"
+msgstr "พร้อมใช้งาน"
+
+#: src/views/dashboard_view.rs:154
+msgid "Real-time RAM, swap, and compression subsystem status"
+msgstr "สถานะแบบเรียลไทม์ของ RAM สวอป และระบบย่อยการบีบอัด"
+
+#: src/views/swap_view.rs:313
+msgid "Reclaim pool pages under memory pressure. Recommended: ON"
+msgstr "เรียกคืนหน้าในบ่อภายใต้แรงดันหน่วยความจำ แนะนำ: เปิด"
+
+#: src/views/memory_protection_view.rs:211
+msgid "Recommended"
+msgstr "แนะนำ"
+
+#: src/views/zram_view.rs:559
+msgid "Remove"
+msgstr "ลบ"
+
+#: src/views/swap_view.rs:212
+msgid "Remove incompatible file"
+msgstr "ลบไฟล์สวอปที่ไม่เข้ากันได้"
+
+#: src/views/swap_view.rs:382
+msgid "Removing incompatible swap file…"
+msgstr "กำลังลบไฟล์สวอปที่ไม่เข้ากัน…"
+
 #: src/views/swap_view.rs:678
 msgid "Resize"
 msgstr "ปรับขนาด"
+
+#: src/views/swap_view.rs:835
+msgid "Resize is locked because this file is the configured hibernation resume target"
+msgstr "การปรับขนาดถูกล็อกเนื่องจากไฟล์นี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้"
+
+#: src/views/memory_protection_view.rs:701
+msgid "Resource settings applied."
+msgstr "ใช้การตั้งค่าทรัพยากรแล้ว"
+
+#: src/views/memory_protection_view.rs:223
+#: src/views/memory_protection_view.rs:226
+#: src/views/memory_protection_view.rs:432
+msgid "Restore Recommended Settings"
+msgstr "คืนค่าการตั้งค่าที่แนะนำ"
+
+#: src/views/dashboard_view.rs:582
+msgid "Resume target inactive"
+msgstr "เป้าหมายการกู้คืนไม่ใช้งาน"
+
+#: src/views/dashboard_view.rs:580
+msgid "Resume target missing"
+msgstr "ไม่พบเป้าหมายการกู้คืน"
+
+#: src/views/memory_protection_view.rs:176
+msgid "Retry"
+msgstr "ลองใหม่"
+
+#: src/views/swap_view.rs:109
+msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgstr "ตรวจสอบพาร์ทิชันสวอปที่ติดตั้งโดยโปรแกรมติดตั้ง และจัดการไฟล์สวอปเสริมแบบดั้งเดิม"
+
+#: src/views/stress_test_view.rs:365
+msgid "Run Again"
+msgstr "ทำงานอีกครั้ง"
+
+#: src/views/stress_test_view.rs:284
+msgid "Run Stress Test"
+msgstr "ดำเนินการทดสอบความเครียด"
+
+#: src/views/swap_view.rs:312
+msgid "Shrinker"
+msgstr "ตัวลดขนาดหน่วยความจำ"
+
+#: src/views/stress_test_view.rs:112
+msgid "Simulate memory pressure to test swap and OOM behavior"
+msgstr "จำลองแรงกดดันของหน่วยความจำเพื่อทดสอบพฤติกรรมการสลับและ OOM"
+
+#: src/views/zram_view.rs:274
+msgid "Size (MiB)"
+msgstr "ขนาด (MiB)"
+
+#: src/views/memory_protection_view.rs:164
+msgid "Some choices are overridden by administrator or personal configuration."
+msgstr "ตัวเลือกบางรายการถูกแทนที่ด้วยการตั้งค่าของผู้ดูแลระบบหรือการตั้งค่าส่วนบุคคล"
+
+#: src/views/memory_protection_view.rs:151
+msgid "Some personal application settings could not be read. You can still change the system settings."
+msgstr "ไม่สามารถอ่านการตั้งค่าแอปส่วนตัวบางรายการได้ คุณยังคงเปลี่ยนการตั้งค่าระบบได้"
+
+#: src/views/dashboard_view.rs:208
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: src/views/stress_test_view.rs:105 src/window.rs:114
+msgid "Stress Test"
+msgstr "ทดสอบความเครียด"
+
+#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
+#: src/window.rs:112
+msgid "Swap"
+msgstr "สลับ"
+
+#: src/progress_dialog.rs:24 src/window.rs:59
+#: data/com.anduinos.swapcontrol.desktop:24
+msgid "Swap Control"
+msgstr "การควบคุมหน่วยความจำเสมือน"
 
 #: src/views/swap_view.rs:842
 msgid "Swap file resizing is unsupported on {0}"
 msgstr "การปรับขนาดไฟล์สวอปไม่ได้รับการรองรับบน {0}"
 
+#: src/views/swap_view.rs:160
+msgid "Swap partition"
+msgstr "พาร์ทิชันสวอป"
+
+#: src/views/dashboard_view.rs:584
+msgid "Swap too small"
+msgstr "สวอปมีขนาดน้อยเกินไป"
+
+#: src/views/swap_view.rs:152
+msgid "Swap usage"
+msgstr "การใช้งานหน่วยความจำเสมือน"
+
+#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
+#: src/views/swap_view.rs:682
+msgid "Swappiness"
+msgstr "ระดับความสวอป"
+
+#: src/views/dashboard_view.rs:625
+msgid "Swappiness not optimized for Zram"
+msgstr "Swappiness ไม่ได้ถูกปรับให้เหมาะสมกับ Zram"
+
+#: src/views/stress_test_view.rs:211
+msgid "Target Pressure"
+msgstr "แรงกดดันเป้าหมาย"
+
 #: src/progress_dialog.rs:58
 msgid "Task panicked: {0}"
 msgstr "งานเกิด panic: {0}"
+
+#: src/views/stress_test_view.rs:350
+msgid "Test Complete"
+msgstr "ทดสอบเสร็จสมบูรณ์"
 
 #: src/swap/persist.rs:74
 msgid ""
@@ -684,27 +638,78 @@ msgstr ""
 "ไม่สามารถดำเนินการหรือเก็บถาวรการเปลี่ยนแปลงของ Zswap ได้หากไม่มีแพ็กเกจนี้\n"
 "ติดตั้ง 'anduinos-swap-config' เพื่อจัดการ zswap จาก GUI นี้"
 
+#: src/views/memory_protection_view.rs:634
+msgid "The resource services do not match the saved setting."
+msgstr "สถานะของบริการจัดการทรัพยากรไม่ตรงกับการตั้งค่าที่บันทึกไว้"
+
+#: src/views/swap_view.rs:603
+msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
+msgstr "ไฟล์สวอปนี้เป็นเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปิดใช้งานจะทำให้ระบบจำศีลเสียหาย ต้องการดำเนินการต่อหรือไม่?"
+
+#: src/views/swap_view.rs:710
+msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
+msgstr "ไฟล์สวอปนี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปรับขนาดจะทำให้ตำแหน่งทางกายภาพเปลี่ยนแปลง จึงถูกบล็อกจนกว่าจะปิดใช้งานการจำศีล"
+
 #: src/views/zram_view.rs:578
-msgid ""
-"This will immediately remove {0} and flush its contents to disk swap. "
-"Continue?"
-msgstr ""
-"สิ่งนี้จะลบ {0} ทันทีและเขียนข้อมูลทั้งหมดลงบนสลับดิสก์ "
-"ต้องการดำเนินการต่อหรือไม่?"
+msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgstr "สิ่งนี้จะลบ {0} ทันทีและเขียนข้อมูลทั้งหมดลงบนสลับดิสก์ ต้องการดำเนินการต่อหรือไม่?"
+
+#: src/views/dashboard_view.rs:206
+msgid "Total RAM"
+msgstr "RAM ทั้งหมด"
+
+#: src/views/dashboard_view.rs:207
+msgid "Type"
+msgstr "ประเภท"
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
 msgstr "ไม่พร้อมใช้งานบน {0}; พาร์ทิชันสวอปยังคงทำงานอยู่"
 
+#: src/views/dashboard_view.rs:576
+msgid "Unsupported"
+msgstr "ไม่รองรับ"
+
+#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
+msgid "Used"
+msgstr "ใช้แล้ว"
+
+#: data/com.anduinos.swapcontrol.desktop:47
+msgid "Virtual Memory Settings"
+msgstr "การตั้งค่าหน่วยความจำเสมือน"
+
+#: src/views/stress_test_view.rs:166
+msgid "Warning: This will consume system memory and may cause instability"
+msgstr "คำเตือน: จะใช้หน่วยความจำของระบบและอาจทำให้เกิดความไม่เสถียร"
+
+#: src/views/dashboard_view.rs:615
+msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
+msgstr "เมื่อ RAM เต็ม เคอร์เนลอาจยุติการทำงานของแอปพลิเคชัน เปิดใช้งานสวอปบนดิสก์เพื่อเป็นมาตรการสำรองที่เชื่อถือได้"
+
+#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
+#: src/window.rs:111
+msgid "Zram"
+msgstr "Zram"
+
+#: src/views/zram_view.rs:66
+msgid "Zram Devices"
+msgstr "อุปกรณ์ Zram"
+
+#: src/views/dashboard_view.rs:619
+msgid "Zram and Zswap are both active"
+msgstr "Zram และ Zswap ทำงานทั้งสองอย่าง"
+
+#: src/views/dashboard_view.rs:620
+msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
+msgstr "ไม่สามารถเปิดใช้ Zram และ Zswap พร้อมกันได้ — แต่ละระบบสร้างพูล RAM แบบบีบอัดของตนเอง การเปิดใช้ทั้งสองพร้อมกันจะสิ้นเปลือง CPU และอาจทำให้หน่วยความจำสลับไปมาอย่างรุนแรง โปรดปิดใช้งานระบบใดระบบหนึ่ง"
+
+#: src/views/zram_view.rs:445
+msgid "Zram configuration saved. The device will be created shortly."
+msgstr "บันทึกการตั้งค่า Zram แล้ว อุปกรณ์จะถูกสร้างขึ้นในอีกไม่นาน"
+
 #: src/views/dashboard_view.rs:626
-msgid ""
-"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer"
-" fast compressed RAM swap — dropping file cache when zram is available "
-"wastes I/O performance."
-msgstr ""
-"Zram กำลังใช้งาน แต่ค่า swappiness ตั้งอยู่ที่ {0} แทนที่จะเป็น {1} "
-"ตั้งค่าเป็น {1} เพื่อเลือกใช้งานสลับหน่วยความจำแบบบีบอัดที่รวดเร็ว — "
-"การลดแคชไฟล์เมื่อมี zram ว่างเปล่าเป็นการสูญเสียประสิทธิภาพ I/O"
+msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
+msgstr "Zram กำลังใช้งาน แต่ค่า swappiness ตั้งอยู่ที่ {0} แทนที่จะเป็น {1} ตั้งค่าเป็น {1} เพื่อเลือกใช้งานสลับหน่วยความจำแบบบีบอัดที่รวดเร็ว — การลดแคชไฟล์เมื่อมี zram ว่างเปล่าเป็นการสูญเสียประสิทธิภาพ I/O"
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -714,6 +719,11 @@ msgstr "ปิดใช้งานการเก็บถาวร Zram"
 msgid "Zram persistence enabled"
 msgstr "เปิดใช้งานการเก็บถาวร Zram แล้ว"
 
+#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
+#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
+msgid "Zswap"
+msgstr "ซิปส์แวก"
+
 #: src/swap/persist.rs:148
 msgid "Zswap persistence disabled"
 msgstr "ปิดใช้งานการเก็บถาวร Zswap"
@@ -722,9 +732,29 @@ msgstr "ปิดใช้งานการเก็บถาวร Zswap"
 msgid "Zswap persistence enabled"
 msgstr "เปิดใช้งานการเก็บถาวร Zswap แล้ว"
 
+#: src/views/stress_test_view.rs:217
+msgid "default"
+msgstr "ค่าเริ่มต้น"
+
 #: src/views/dashboard_view.rs:172 src/views/swap_view.rs:127
 msgid "for {0} GiB RAM"
 msgstr "สำหรับ RAM {0} GiB"
+
+#: src/views/swap_view.rs:272
+msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
+msgstr "lz4 = เร็ว (แนะนำ), zstd = อัตราส่วนดีที่สุด, lzo = แบบเดิม การเปลี่ยนจำเป็นต้องรีสตาร์ท zswap"
+
+#: src/views/stress_test_view.rs:216
+msgid "range"
+msgstr "ช่วง"
+
+#: src/views/stress_test_view.rs:238
+msgid "seconds"
+msgstr "วินาที"
+
+#: data/com.anduinos.swapcontrol.desktop:99
+msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
+msgstr "swap;หน่วยความจำ;zswap;zram;swappiness;หน่วยความจำเสมือน;การบีบอัด;RAM;"
 
 #: src/swap/sysctl.rs:133
 msgid "swappiness updated"
@@ -733,6 +763,18 @@ msgstr "อัปเดตค่า swappiness แล้ว"
 #: src/swap/persist.rs:37
 msgid "systemctl {0} failed: {1}"
 msgstr "systemctl {0} ล้มเหลว: {1}"
+
+#: src/views/swap_view.rs:727
+msgid "unknown"
+msgstr "ไม่ทราบ"
+
+#: src/views/swap_view.rs:123
+msgid "with Zram"
+msgstr "พร้อม Zram"
+
+#: src/views/dashboard_view.rs:167
+msgid "with Zram active — prefer fast compressed RAM over disk cache"
+msgstr "พร้อม Zram เปิดใช้งาน — รังแต่หน่วยความจำแบบบีบอัดที่เร็วเหนือดิสก์แคช"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -751,36 +793,11 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · ประหยัด {1}%"
 
 #: src/views/swap_view.rs:759
-msgid ""
-"{0} — installer-managed; size cannot be changed while the system is running"
-msgstr ""
-"{0} — จัดการโดยโปรแกรมติดตั้ง; ไม่สามารถเปลี่ยนขนาดได้ขณะระบบกำลังทำงาน"
-
-#: data/com.anduinos.swapcontrol.desktop:99
-msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
-msgstr ""
-"swap;หน่วยความจำ;zswap;zram;swappiness;หน่วยความจำเสมือน;การบีบอัด;RAM;"
-
-#: data/com.anduinos.swapcontrol.desktop:70
-msgid "Manage virtual memory, compression, and swap settings"
-msgstr "จัดการการตั้งค่าหน่วยความจำเสมือน การบีบอัด และสวอป"
-
-#: data/com.anduinos.swapcontrol.desktop:47
-msgid "Virtual Memory Settings"
-msgstr "การตั้งค่าหน่วยความจำเสมือน"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
-msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr "จำเป็นต้องมีการตรวจสอบสิทธิ์เพื่อแก้ไขการตั้งค่า swap, zswap และ zram"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
-msgid "Manage virtual memory settings"
-msgstr "จัดการการตั้งค่าหน่วยความจำเสมือน"
+msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgstr "{0} — จัดการโดยโปรแกรมติดตั้ง; ไม่สามารถเปลี่ยนขนาดได้ขณะระบบกำลังทำงาน"
 
 #~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr ""
-#~ "การปิดใช้งานหน่วยความจำเสมือนจะส่งผลให้การทำงานสลีปหยุดชะงัก "
-#~ "โปรดดำเนินการต่อ"
+#~ msgstr "การปิดใช้งานหน่วยความจำเสมือนจะส่งผลให้การทำงานสลีปหยุดชะงัก โปรดดำเนินการต่อ"
 
 #~ msgid "Disk Swap"
 #~ msgstr "หน่วยความจำเสมือนบนดิสก์"
@@ -833,12 +850,8 @@ msgstr "จัดการการตั้งค่าหน่วยควา
 #~ msgid "lzo-rle is fastest, zstd saves more space"
 #~ msgstr "lzo-rle มีความเร็วสูงสุด ส่วน zstd ประหยัดพื้นที่มากกว่า"
 
-#~ msgid ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
 
-#~ msgid ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"

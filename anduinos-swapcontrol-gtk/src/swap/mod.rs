@@ -2,6 +2,7 @@ pub mod exec;
 pub mod hibernation;
 pub mod persist;
 pub mod ram_info;
+pub mod resource_protection;
 pub mod stress;
 pub mod swapfile;
 pub mod sysctl;

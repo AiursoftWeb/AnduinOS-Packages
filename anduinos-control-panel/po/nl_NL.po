@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 14:56+0000\n"
+"POT-Creation-Date: 2026-12-08 17:45+0000\n"
 "PO-Revision-Date: 2026-09-09 11:53+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,170 +17,177 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_control_panel/app.py:80 src/anduinos_control_panel/app.py:100
+#: src/anduinos_control_panel/app.py:93 src/anduinos_control_panel/app.py:113
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "Configuratiescherm"
 
-#: src/anduinos_control_panel/app.py:100
+#: src/anduinos_control_panel/app.py:113
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:104 src/anduinos_control_panel/app.py:1926
+#: src/anduinos_control_panel/app.py:117 src/anduinos_control_panel/app.py:2341
 msgid "Search Control Panel"
 msgstr "Configuratiescherm zoeken"
 
-#: src/anduinos_control_panel/app.py:105
+#: src/anduinos_control_panel/app.py:118
 msgid "Search settings"
 msgstr "Instellingen zoeken"
 
-#: src/anduinos_control_panel/app.py:112
+#: src/anduinos_control_panel/app.py:125
+#: src/anduinos_control_panel/topics.py:77
+msgid "About AnduinOS"
+msgstr "Over AnduinOS"
+
+#: src/anduinos_control_panel/app.py:126
 msgid "About Control Panel"
 msgstr "Over het Configuratiescherm"
 
-#: src/anduinos_control_panel/app.py:114
+#: src/anduinos_control_panel/app.py:129
 msgid "Main Menu"
 msgstr "Hoofdmenu"
 
-#: src/anduinos_control_panel/app.py:136
+#: src/anduinos_control_panel/app.py:152
 msgid "Adjust your computer's settings"
 msgstr "Pas de instellingen van uw computer aan"
 
-#: src/anduinos_control_panel/app.py:139
+#: src/anduinos_control_panel/app.py:155
 msgid "Choose a category below, or search for a setting."
 msgstr "Kies hieronder een categorie of zoek een instelling."
 
-#: src/anduinos_control_panel/app.py:155
+#: src/anduinos_control_panel/app.py:171
 msgid "No settings found"
 msgstr "Geen instellingen gevonden"
 
-#: src/anduinos_control_panel/app.py:156
+#: src/anduinos_control_panel/app.py:172
 msgid "Try a different search."
 msgstr "Probeer een andere zoekopdracht."
 
-#: src/anduinos_control_panel/app.py:243
-#: src/anduinos_control_panel/topics.py:144
+#: src/anduinos_control_panel/app.py:260
+#: src/anduinos_control_panel/topics.py:183
 msgid "Configure NetworkManager connection profiles"
 msgstr "NetworkManager-verbindingsprofielen configureren"
 
-#: src/anduinos_control_panel/app.py:245
+#: src/anduinos_control_panel/app.py:262
 msgid "Install Advanced Network Configuration"
 msgstr "Geavanceerde netwerkconfiguratie installeren"
 
-#: src/anduinos_control_panel/app.py:252
-msgid "System"
-msgstr "Systeem"
-
-#: src/anduinos_control_panel/app.py:257
-msgid "Security"
-msgstr "Beveiliging"
-
-#: src/anduinos_control_panel/app.py:262
-msgid "Network and Internet"
-msgstr "Netwerk en internet"
-
-#: src/anduinos_control_panel/app.py:267
-msgid "User Accounts"
-msgstr "Gebruikersaccounts"
-
-#: src/anduinos_control_panel/app.py:275
-msgid "Hardware and Drivers"
-msgstr "Hardware en stuurprogramma's"
-
-#: src/anduinos_control_panel/app.py:283
-msgid "Scan documents and select a scanner"
-msgstr "Documenten scannen en een scanner selecteren"
-
-#: src/anduinos_control_panel/app.py:285
-msgid "Install Document Scanner"
-msgstr "Documentscanner installeren"
-
-#: src/anduinos_control_panel/app.py:291
-msgid "Appearance"
-msgstr "Uiterlijk"
-
-#: src/anduinos_control_panel/app.py:299
-msgid "Programs"
-msgstr "Programma's"
-
-#: src/anduinos_control_panel/app.py:307
-#: src/anduinos_control_panel/topics.py:273
+#: src/anduinos_control_panel/app.py:273
+#: src/anduinos_control_panel/topics.py:314
 msgid "Manage application permissions with Flatseal"
 msgstr "Applicatietoestemmingen beheren met Flatseal"
 
-#: src/anduinos_control_panel/app.py:309
+#: src/anduinos_control_panel/app.py:275
 msgid "Install Flatseal to manage application permissions"
 msgstr "Flatseal installeren om applicatietoestemmingen te beheren"
 
+#: src/anduinos_control_panel/app.py:284
+msgid "System"
+msgstr "Systeem"
+
+#: src/anduinos_control_panel/app.py:289
+msgid "Security"
+msgstr "Beveiliging"
+
+#: src/anduinos_control_panel/app.py:294
+msgid "Network and Internet"
+msgstr "Netwerk en internet"
+
+#: src/anduinos_control_panel/app.py:299
+msgid "User Accounts"
+msgstr "Gebruikersaccounts"
+
+#: src/anduinos_control_panel/app.py:307
+msgid "Hardware and Drivers"
+msgstr "Hardware en stuurprogramma's"
+
 #: src/anduinos_control_panel/app.py:315
+msgid "Scan documents and select a scanner"
+msgstr "Documenten scannen en een scanner selecteren"
+
+#: src/anduinos_control_panel/app.py:317
+msgid "Install Document Scanner"
+msgstr "Documentscanner installeren"
+
+#: src/anduinos_control_panel/app.py:323
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+#: src/anduinos_control_panel/app.py:331
+msgid "Programs"
+msgstr "Programma's"
+
+#: src/anduinos_control_panel/app.py:336
 msgid "AI Stack"
 msgstr "AI-stack"
 
-#: src/anduinos_control_panel/app.py:320 src/anduinos_control_panel/app.py:324
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
-#: src/anduinos_control_panel/app.py:320 src/anduinos_control_panel/app.py:324
+#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
 #: src/anduinos_control_panel/prediction_settings.py:44
 msgid "Not installed"
 msgstr "Niet geïnstalleerd"
 
-#: src/anduinos_control_panel/app.py:329
+#: src/anduinos_control_panel/app.py:350
 msgid "Configure microphone, language, shortcut, and training"
 msgstr "Microfoon, taal, sneltoets en kalibratie configureren"
 
-#: src/anduinos_control_panel/app.py:331
+#: src/anduinos_control_panel/app.py:352
 msgid "Install private, offline speech-to-text"
 msgstr "Privacyvriendelijke offline spraak-naar-tekst installeren"
 
-#: src/anduinos_control_panel/app.py:337 src/anduinos_control_panel/app.py:1010
+#: src/anduinos_control_panel/app.py:358 src/anduinos_control_panel/app.py:1421
 msgid "Windows Compatibility"
 msgstr "Windows-compatibiliteit"
 
-#: src/anduinos_control_panel/app.py:343
+#: src/anduinos_control_panel/app.py:364
 msgid "Open your Windows application environments"
 msgstr "Uw Windows-toepassingsomgevingen openen"
 
-#: src/anduinos_control_panel/app.py:345
+#: src/anduinos_control_panel/app.py:366
 msgid "Install Bottles to run Windows applications"
 msgstr "Bottles installeren om Windows-toepassingen uit te voeren"
 
-#: src/anduinos_control_panel/app.py:351
+#: src/anduinos_control_panel/app.py:372
 msgid "Backup and Recovery"
 msgstr "Back-up en herstel"
 
-#: src/anduinos_control_panel/app.py:393
+#: src/anduinos_control_panel/app.py:414
 msgid "Open Deja Dup backups"
 msgstr "Deja Dup-back-ups openen"
 
-#: src/anduinos_control_panel/app.py:395
+#: src/anduinos_control_panel/app.py:416
 msgid "Install Deja Dup from the app store"
 msgstr "Deja Dup installeren uit de appstore"
 
-#: src/anduinos_control_panel/app.py:406 src/anduinos_control_panel/app.py:423
-#: src/anduinos_control_panel/app.py:437 src/anduinos_control_panel/app.py:1957
+#: src/anduinos_control_panel/app.py:427 src/anduinos_control_panel/app.py:432
+#: src/anduinos_control_panel/app.py:449 src/anduinos_control_panel/app.py:463
+#: src/anduinos_control_panel/app.py:2375
 msgid "Setting not found"
 msgstr "Instelling niet gevonden"
 
-#: src/anduinos_control_panel/app.py:556 src/anduinos_control_panel/app.py:567
-#: src/anduinos_control_panel/app.py:576
+#: src/anduinos_control_panel/app.py:582 src/anduinos_control_panel/app.py:593
+#: src/anduinos_control_panel/app.py:602
 msgid "Could not open this setting"
 msgstr "Deze instelling kon niet worden geopend"
 
-#: src/anduinos_control_panel/app.py:575
+#: src/anduinos_control_panel/app.py:601 src/anduinos_control_panel/app.py:772
 msgid "The application exited before it could be opened."
 msgstr "De toepassing werd beëindigd voordat deze kon worden geopend."
 
-#: src/anduinos_control_panel/app.py:582
+#: src/anduinos_control_panel/app.py:608
 msgid "OK"
 msgstr "OK"
 
-#: src/anduinos_control_panel/app.py:588 src/anduinos_control_panel/app.py:980
+#: src/anduinos_control_panel/app.py:614 src/anduinos_control_panel/app.py:631
+#: src/anduinos_control_panel/app.py:1391
 #, python-format
 msgid "Install %s?"
 msgstr "%s installeren?"
 
-#: src/anduinos_control_panel/app.py:590
+#: src/anduinos_control_panel/app.py:616
 #, python-format
 msgid ""
 "%s is a recommended component, but it is not installed. You can reinstall it "
@@ -189,106 +196,166 @@ msgstr ""
 "Het aanbevolen onderdeel is niet geïnstalleerd: %s. U kunt het nu opnieuw "
 "installeren."
 
-#: src/anduinos_control_panel/app.py:595 src/anduinos_control_panel/app.py:983
-#: src/anduinos_control_panel/app.py:1084
-#: src/anduinos_control_panel/app.py:1307
-#: src/anduinos_control_panel/app.py:1508
-#: src/anduinos_control_panel/app.py:1714
+#: src/anduinos_control_panel/app.py:621 src/anduinos_control_panel/app.py:752
+#: src/anduinos_control_panel/app.py:1394
+#: src/anduinos_control_panel/app.py:1495
+#: src/anduinos_control_panel/app.py:1718
+#: src/anduinos_control_panel/app.py:1919
+#: src/anduinos_control_panel/app.py:2125
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/anduinos_control_panel/app.py:596 src/anduinos_control_panel/app.py:1510
+#: src/anduinos_control_panel/app.py:622 src/anduinos_control_panel/app.py:1921
 #: src/anduinos_control_panel/prediction_settings.py:46
 msgid "Install"
 msgstr "Installeren"
 
-#: src/anduinos_control_panel/app.py:605
+#: src/anduinos_control_panel/app.py:641
 #, python-format
 msgid "Installing %s…"
 msgstr "%s wordt geïnstalleerd…"
 
-#: src/anduinos_control_panel/app.py:614
+#: src/anduinos_control_panel/app.py:649 src/anduinos_control_panel/app.py:1463
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1889
+#: src/anduinos_control_panel/app.py:2093
+#: src/anduinos_control_panel/prediction_settings.py:84
+msgid "Advanced Output"
+msgstr "Geavanceerde uitvoer"
+
+#: src/anduinos_control_panel/app.py:652 src/anduinos_control_panel/app.py:992
+#: src/anduinos_control_panel/app.py:1568
+#: src/anduinos_control_panel/app.py:1791
+#: src/anduinos_control_panel/app.py:2018
+#: src/anduinos_control_panel/app.py:2210
+msgid "Close"
+msgstr "Sluiten"
+
+#: src/anduinos_control_panel/app.py:678
+msgid "Installation failed"
+msgstr "Installatie mislukt"
+
+#: src/anduinos_control_panel/app.py:682
 #, python-format
 msgid "%s installed"
 msgstr "%s geïnstalleerd"
 
-#: src/anduinos_control_panel/app.py:621 src/anduinos_control_panel/app.py:849
-#: src/anduinos_control_panel/app.py:947
-#: src/anduinos_control_panel/software_sources.py:552
-msgid "Authentication was cancelled."
-msgstr "Authenticatie is geannuleerd."
-
-#: src/anduinos_control_panel/app.py:623
+#: src/anduinos_control_panel/app.py:686
 msgid "The recommended component could not be installed."
 msgstr "Het aanbevolen onderdeel kon niet worden geïnstalleerd."
 
-#: src/anduinos_control_panel/app.py:624
-msgid "Installation failed"
-msgstr "Installatie mislukt"
+#: src/anduinos_control_panel/app.py:716 src/anduinos_control_panel/app.py:915
+#: src/anduinos_control_panel/software_sources.py:600
+#: src/anduinos_control_panel/software_sources.py:657
+msgid "Automatic"
+msgstr "Automatisch"
 
-#: src/anduinos_control_panel/app.py:672
-#: src/anduinos_control_panel/topics.py:86
+#: src/anduinos_control_panel/app.py:719 src/anduinos_control_panel/app.py:1065
+#, python-format
+msgid "%d seconds"
+msgstr "%d s"
+
+#: src/anduinos_control_panel/app.py:721 src/anduinos_control_panel/app.py:1063
+msgid "Wait indefinitely"
+msgstr "Onbeperkt wachten"
+
+#: src/anduinos_control_panel/app.py:735
+msgid "Legacy setting (pending confirmation)"
+msgstr "Verouderde instelling (wacht op bevestiging)"
+
+#: src/anduinos_control_panel/app.py:739 src/anduinos_control_panel/app.py:1211
+msgid "Custom setting (unchanged)"
+msgstr "Aangepaste instelling (ongewijzigd)"
+
+#: src/anduinos_control_panel/app.py:750
+msgid "Save or close any open work before restarting."
+msgstr "Sla openstaand werk op of sluit het af voordat u opnieuw opstart."
+
+#: src/anduinos_control_panel/app.py:753
+msgid "Restart Now"
+msgstr "Nu opnieuw opstarten"
+
+#: src/anduinos_control_panel/app.py:766 src/anduinos_control_panel/app.py:774
+msgid "Could not schedule restart"
+msgstr "Kon herstart niet plannen"
+
+#: src/anduinos_control_panel/app.py:799
+#: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "Opstart- en bootinstellingen"
 
-#: src/anduinos_control_panel/app.py:690
+#: src/anduinos_control_panel/app.py:828
 msgid "Boot menu"
 msgstr "Opstartmenu"
 
-#: src/anduinos_control_panel/app.py:692
+#: src/anduinos_control_panel/app.py:830
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr ""
 "Kies hoelang het opstartmenu wacht voordat het standaardsysteem wordt "
 "gestart."
 
-#: src/anduinos_control_panel/app.py:697
+#: src/anduinos_control_panel/app.py:835
 msgid "Default operating system"
 msgstr "Standaard besturingssysteem"
 
-#: src/anduinos_control_panel/app.py:698
+#: src/anduinos_control_panel/app.py:836
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr ""
 "Start automatisch wanneer de wachttijd van het opstartmenu is verstreken."
 
-#: src/anduinos_control_panel/app.py:700 src/anduinos_control_panel/app.py:830
+#: src/anduinos_control_panel/app.py:838 src/anduinos_control_panel/app.py:1214
 msgid "Current setting (unchanged)"
 msgstr "Huidige instelling (ongewijzigd)"
 
-#: src/anduinos_control_panel/app.py:704 src/anduinos_control_panel/app.py:1173
-#: src/anduinos_control_panel/app.py:1396
-#: src/anduinos_control_panel/app.py:1625
-#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:843 src/anduinos_control_panel/app.py:1584
+#: src/anduinos_control_panel/app.py:1807
+#: src/anduinos_control_panel/app.py:2036
+#: src/anduinos_control_panel/app.py:2231
 msgid "Retry"
 msgstr "Opnieuw proberen"
 
-#: src/anduinos_control_panel/app.py:708
+#: src/anduinos_control_panel/app.py:848
 msgid "Authentication is required to read the boot menu."
 msgstr "Authenticatie is vereist om het opstartmenu te lezen."
 
-#: src/anduinos_control_panel/app.py:711
+#: src/anduinos_control_panel/app.py:853
 msgid "Boot menu wait time"
 msgstr "Wachttijd opstartmenu"
 
-#: src/anduinos_control_panel/app.py:713
-msgid "The same delay is used after an interrupted or unsuccessful startup."
-msgstr ""
-"Dezelfde wachttijd wordt gebruikt na een onderbroken of mislukte opstart."
+#: src/anduinos_control_panel/app.py:854
+msgid "Time before starting the default operating system."
+msgstr "Tijd voordat het standaard besturingssysteem wordt gestart."
 
-#: src/anduinos_control_panel/app.py:720
-#, python-format
-msgid "%d seconds"
-msgstr "%d s"
+#: src/anduinos_control_panel/app.py:869
+msgid "System information"
+msgstr "Systeeminformatie"
 
-#: src/anduinos_control_panel/app.py:732
+#: src/anduinos_control_panel/app.py:882
+msgid "Operating systems"
+msgstr "Besturingssystemen"
+
+#: src/anduinos_control_panel/app.py:883
+msgid "Boot failure detection"
+msgstr "Detectie van opstartfouten"
+
+#: src/anduinos_control_panel/app.py:885
+msgid "Effective boot menu timeout"
+msgstr "Effectieve wachttijd opstartmenu"
+
+#: src/anduinos_control_panel/app.py:887
+msgid "Menu visibility"
+msgstr "Zichtbaarheid van menu"
+
+#: src/anduinos_control_panel/app.py:896
 msgid "Boot display"
 msgstr "Opstartweergave"
 
-#: src/anduinos_control_panel/app.py:734
+#: src/anduinos_control_panel/app.py:898
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Kies de grootte van het GRUB-menu en het opstartlogo."
 
-#: src/anduinos_control_panel/app.py:736
+#: src/anduinos_control_panel/app.py:902
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -296,89 +363,196 @@ msgstr ""
 "Een hoge resolutie kan de menutekst op 4K-schermen klein maken; de "
 "oorspronkelijke schermresolutie is tijdens het opstarten niet gegarandeerd."
 
-#: src/anduinos_control_panel/app.py:740
+#: src/anduinos_control_panel/app.py:906
 msgid "Display mode"
 msgstr "Weergavemodus"
 
-#: src/anduinos_control_panel/app.py:747
+#: src/anduinos_control_panel/app.py:914
 msgid "High resolution (if available)"
 msgstr "Hoge resolutie (indien beschikbaar)"
 
-#: src/anduinos_control_panel/app.py:747
-#: src/anduinos_control_panel/software_sources.py:394
-msgid "Automatic"
-msgstr "Automatisch"
-
-#: src/anduinos_control_panel/app.py:747
+#: src/anduinos_control_panel/app.py:916
 msgid "Large text mode"
 msgstr "Modus met grote tekst"
 
-#: src/anduinos_control_panel/app.py:769 src/anduinos_control_panel/app.py:1157
-#: src/anduinos_control_panel/app.py:1380
-#: src/anduinos_control_panel/app.py:1607
-#: src/anduinos_control_panel/app.py:1799
-msgid "Close"
-msgstr "Sluiten"
+#: src/anduinos_control_panel/app.py:924
+msgid "Next startup"
+msgstr "Volgende start"
 
-#: src/anduinos_control_panel/app.py:771 src/anduinos_control_panel/app.py:1716
-#: src/anduinos_control_panel/app.py:1720
+#: src/anduinos_control_panel/app.py:926 src/anduinos_control_panel/app.py:938
+msgid "Restart to Boot Loader Menu"
+msgstr "Opnieuw opstarten naar bootloadermenu"
+
+#: src/anduinos_control_panel/app.py:927 src/anduinos_control_panel/app.py:939
+msgid "Open the boot loader menu once on the next restart."
+msgstr "Open eenmalig het bootloadermenu bij de volgende herstart."
+
+#: src/anduinos_control_panel/app.py:945 src/anduinos_control_panel/app.py:959
+msgid "Restart to UEFI Firmware Settings"
+msgstr "Opnieuw opstarten naar UEFI-firmware-instellingen"
+
+#: src/anduinos_control_panel/app.py:947 src/anduinos_control_panel/app.py:961
+msgid ""
+"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
+"recovery menu."
+msgstr "Opent bij de volgende herstart de UEFI-instellingen van het moederbord. Opent niet het GRUB-herstelmenu."
+
+#: src/anduinos_control_panel/app.py:994 src/anduinos_control_panel/app.py:2127
+#: src/anduinos_control_panel/app.py:2131
 msgid "Apply"
 msgstr "Toepassen"
 
-#: src/anduinos_control_panel/app.py:827
-msgid "Custom setting (unchanged)"
-msgstr "Aangepaste instelling (ongewijzigd)"
+#: src/anduinos_control_panel/app.py:1009
+#: src/anduinos_control_panel/app.py:1027
+#: src/anduinos_control_panel/app.py:1046
+#: src/anduinos_control_panel/app.py:1047
+#: src/anduinos_control_panel/app.py:1052
+#: src/anduinos_control_panel/app.py:1072
+msgid "Unknown"
+msgstr "Onbekend"
 
-#: src/anduinos_control_panel/app.py:842
+#: src/anduinos_control_panel/app.py:1011
+msgid "Multiple detected"
+msgstr "Meerdere gedetecteerd"
+
+#: src/anduinos_control_panel/app.py:1013
+msgid "Single system"
+msgstr "Enkel systeem"
+
+#: src/anduinos_control_panel/app.py:1017
+msgid "Available"
+msgstr "Beschikbaar"
+
+#: src/anduinos_control_panel/app.py:1020
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
+
+#: src/anduinos_control_panel/app.py:1023
+msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
+msgstr "Niet ondersteund wanneer /boot/grub op Btrfs, versleutelde opslag of LVM staat."
+
+#: src/anduinos_control_panel/app.py:1043
+#: src/anduinos_control_panel/app.py:1044
+msgid "Externally managed"
+msgstr "Extern beheerd"
+
+#: src/anduinos_control_panel/app.py:1056
+msgid "Wait indefinitely (recovery)"
+msgstr "Onbeperkt wachten (herstel)"
+
+#: src/anduinos_control_panel/app.py:1060
+#, python-format
+msgid "%d seconds (recovery)"
+msgstr "%d s (herstel)"
+
+#: src/anduinos_control_panel/app.py:1068
+msgid "Visible"
+msgstr "Zichtbaar"
+
+#: src/anduinos_control_panel/app.py:1070
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: src/anduinos_control_panel/app.py:1087
+#, python-format
+msgid ""
+"An interrupted startup was detected. The next boot will show the recovery "
+"menu for %d seconds."
+msgstr "Er is een onderbroken opstart gedetecteerd. Bij de volgende start wordt het herstelmenu %d seconden getoond."
+
+#: src/anduinos_control_panel/app.py:1099
+#, python-format
+msgid ""
+"An active driver safety policy enforces a visible boot menu for at least %d "
+"seconds."
+msgstr "Een actief stuurprogrammaveiligheidsbeleid vereist een zichtbaar opstartmenu gedurende ten minste %d seconden."
+
+#: src/anduinos_control_panel/app.py:1109
+msgid ""
+"Your previous effective wait time was preserved after upgrading. Choose "
+"Automatic or a specific wait time to confirm your preference."
+msgstr "Uw vorige effectieve wachttijd is na de upgrade behouden. Kies Automatisch of een specifieke wachttijd om uw voorkeur te bevestigen."
+
+#: src/anduinos_control_panel/app.py:1115
+msgid ""
+"Boot configuration files changed on disk and have not been applied to the "
+"boot menu yet."
+msgstr "Opstartconfiguratiebestanden op schijf zijn gewijzigd en nog niet toegepast op het opstartmenu."
+
+#: src/anduinos_control_panel/app.py:1125
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup and other "
+"operating systems cannot be chosen from GRUB."
+msgstr "Met 0 seconden wordt het opstartmenu bij normaal opstarten overgeslagen en kunnen andere besturingssystemen niet vanuit GRUB worden gekozen."
+
+#: src/anduinos_control_panel/app.py:1131
+msgid ""
+"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
+"failure detection is unavailable on this storage layout."
+msgstr "Met 0 seconden wordt het opstartmenu bij normaal opstarten overgeslagen. Automatische opstartfoutdetectie is niet beschikbaar op deze opslagindeling."
+
+#: src/anduinos_control_panel/app.py:1137
+msgid "With 0 seconds, the boot menu is skipped on normal startup."
+msgstr "Met 0 seconden wordt het opstartmenu bij normaal opstarten overgeslagen."
+
+#: src/anduinos_control_panel/app.py:1226
 msgid "Only operating systems already in the boot menu are listed."
 msgstr ""
 "Alleen besturingssystemen die al in het opstartmenu staan, worden "
 "weergegeven."
 
-#: src/anduinos_control_panel/app.py:843
+#: src/anduinos_control_panel/app.py:1229
 msgid "No supported operating systems were found in the boot menu."
 msgstr ""
 "Er zijn geen ondersteunde besturingssystemen gevonden in het opstartmenu."
 
-#: src/anduinos_control_panel/app.py:846 src/anduinos_control_panel/app.py:850
+#: src/anduinos_control_panel/app.py:1233
+#: src/anduinos_control_panel/app.py:1238
 msgid "The boot menu could not be read."
 msgstr "Het opstartmenu kon niet worden gelezen."
 
-#: src/anduinos_control_panel/app.py:861
+#: src/anduinos_control_panel/app.py:1236
+#: src/anduinos_control_panel/app.py:1353
+#: src/anduinos_control_panel/app.py:2304
+#: src/anduinos_control_panel/software_sources.py:963
+msgid "Authentication was cancelled."
+msgstr "Authenticatie is geannuleerd."
+
+#: src/anduinos_control_panel/app.py:1249
 msgid "Reading the boot menu…"
 msgstr "Opstartmenu wordt gelezen…"
 
-#: src/anduinos_control_panel/app.py:916
+#: src/anduinos_control_panel/app.py:1309
 msgid "Updating the boot menu…"
 msgstr "Het opstartmenu wordt bijgewerkt…"
 
-#: src/anduinos_control_panel/app.py:939
+#: src/anduinos_control_panel/app.py:1345
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr ""
 "De opstartinstellingen zijn bijgewerkt. De wijziging wordt toegepast bij de "
 "volgende opstart."
 
-#: src/anduinos_control_panel/app.py:942
+#: src/anduinos_control_panel/app.py:1348
 msgid "Boot settings updated"
 msgstr "Opstartinstellingen bijgewerkt"
 
-#: src/anduinos_control_panel/app.py:949
+#: src/anduinos_control_panel/app.py:1355
 msgid "The boot setting could not be changed."
 msgstr "De opstartinstelling kon niet worden gewijzigd."
 
-#: src/anduinos_control_panel/app.py:981
+#: src/anduinos_control_panel/app.py:1392
 msgid "This application is available from the app store."
 msgstr "Deze toepassing is beschikbaar in de appstore."
 
-#: src/anduinos_control_panel/app.py:984
+#: src/anduinos_control_panel/app.py:1395
 msgid "Open App Store"
 msgstr "Appstore openen"
 
-#: src/anduinos_control_panel/app.py:1028
+#: src/anduinos_control_panel/app.py:1439
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:1030
+#: src/anduinos_control_panel/app.py:1441
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -386,83 +560,76 @@ msgstr ""
 "Voer Windows-toepassingen uit in geïsoleerde compatibiliteitsomgevingen op "
 "basis van Wine en Bottles."
 
-#: src/anduinos_control_panel/app.py:1035
+#: src/anduinos_control_panel/app.py:1446
 msgid "Install Bottles"
 msgstr "Bottles installeren"
 
-#: src/anduinos_control_panel/app.py:1036
+#: src/anduinos_control_panel/app.py:1447
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Downloadt Bottles en de bijbehorende runtime van Flathub"
 
-#: src/anduinos_control_panel/app.py:1052
-#: src/anduinos_control_panel/app.py:1275
-#: src/anduinos_control_panel/app.py:1478
-#: src/anduinos_control_panel/app.py:1682
-#: src/anduinos_control_panel/prediction_settings.py:84
-msgid "Advanced Output"
-msgstr "Geavanceerde uitvoer"
-
-#: src/anduinos_control_panel/app.py:1086
-#: src/anduinos_control_panel/app.py:1309
+#: src/anduinos_control_panel/app.py:1497
+#: src/anduinos_control_panel/app.py:1720
 msgid "Start"
 msgstr "Starten"
 
-#: src/anduinos_control_panel/app.py:1128
-#: src/anduinos_control_panel/app.py:1351
-#: src/anduinos_control_panel/app.py:1547
+#: src/anduinos_control_panel/app.py:1539
+#: src/anduinos_control_panel/app.py:1762
+#: src/anduinos_control_panel/app.py:1958
 msgid "Installing…"
 msgstr "Installeren…"
 
-#: src/anduinos_control_panel/app.py:1130
+#: src/anduinos_control_panel/app.py:1541
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr ""
 "Bottles wordt gedownload en geïnstalleerd… Dit kan enkele minuten duren."
 
-#: src/anduinos_control_panel/app.py:1135
+#: src/anduinos_control_panel/app.py:1546
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Installatie van Flathub en Bottles voorbereiden…"
 
-#: src/anduinos_control_panel/app.py:1149
+#: src/anduinos_control_panel/app.py:1560
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles is gereed."
 
-#: src/anduinos_control_panel/app.py:1153
-#: src/anduinos_control_panel/app.py:1376
-#: src/anduinos_control_panel/app.py:1574
-#: src/anduinos_control_panel/app.py:1795
+#: src/anduinos_control_panel/app.py:1564
+#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:1985
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Installation completed successfully."
 msgstr "✓ Installatie met succes voltooid."
 
-#: src/anduinos_control_panel/app.py:1155
+#: src/anduinos_control_panel/app.py:1566
 msgid "Open Bottles"
 msgstr "Bottles openen"
 
-#: src/anduinos_control_panel/app.py:1160
+#: src/anduinos_control_panel/app.py:1571
 msgid "Bottles installed"
 msgstr "Bottles geïnstalleerd"
 
-#: src/anduinos_control_panel/app.py:1166
-#: src/anduinos_control_panel/app.py:1389
-#: src/anduinos_control_panel/app.py:1618
+#: src/anduinos_control_panel/app.py:1577
+#: src/anduinos_control_panel/app.py:1800
+#: src/anduinos_control_panel/app.py:2029
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Installatie mislukt. Bekijk de geavanceerde uitvoer."
 
-#: src/anduinos_control_panel/app.py:1171
-#: src/anduinos_control_panel/app.py:1394
-#: src/anduinos_control_panel/app.py:1623
-#: src/anduinos_control_panel/app.py:1818
+#: src/anduinos_control_panel/app.py:1582
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:2229
+#: src/anduinos_control_panel/software_sources.py:742
 msgid "✗ Operation failed: "
 msgstr "✗ Operatie mislukt: "
 
-#: src/anduinos_control_panel/app.py:1206
+#: src/anduinos_control_panel/app.py:1617
 msgid "Deja Dup Backups"
 msgstr "Deja Dup-back-ups"
 
-#: src/anduinos_control_panel/app.py:1215
+#: src/anduinos_control_panel/app.py:1626
 msgid "Factory Reset Is Not Available"
 msgstr "Fabrieksinstellingen herstellen is niet beschikbaar"
 
-#: src/anduinos_control_panel/app.py:1217
+#: src/anduinos_control_panel/app.py:1628
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -471,16 +638,16 @@ msgstr ""
 "Installeer AnduinOS opnieuw en kies het Btrfs-bestandssysteem om deze "
 "functie in te schakelen."
 
-#: src/anduinos_control_panel/app.py:1233
-#: src/anduinos_control_panel/topics.py:272
+#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/topics.py:313
 msgid "Permission Settings"
 msgstr "Instellingen voor toegangsrechten"
 
-#: src/anduinos_control_panel/app.py:1251
+#: src/anduinos_control_panel/app.py:1662
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:1253
+#: src/anduinos_control_panel/app.py:1664
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -488,43 +655,43 @@ msgstr ""
 "Bekijk en beheer tot welke bestanden, apparaten, netwerkverbindingen en "
 "services Flatpak-toepassingen toegang hebben."
 
-#: src/anduinos_control_panel/app.py:1258
+#: src/anduinos_control_panel/app.py:1669
 msgid "Install Flatseal"
 msgstr "Flatseal installeren"
 
-#: src/anduinos_control_panel/app.py:1260
+#: src/anduinos_control_panel/app.py:1671
 msgid "Administrator authentication is required when installation starts"
 msgstr "Beheerdersauthenticatie is vereist bij het starten van de installatie"
 
-#: src/anduinos_control_panel/app.py:1352
+#: src/anduinos_control_panel/app.py:1763
 msgid "Downloading and installing Flatseal…"
 msgstr "Flatseal wordt gedownload en geïnstalleerd…"
 
-#: src/anduinos_control_panel/app.py:1357
+#: src/anduinos_control_panel/app.py:1768
 msgid "Preparing Flatseal installation…"
 msgstr "Installatie van Flatseal voorbereiden…"
 
-#: src/anduinos_control_panel/app.py:1372
+#: src/anduinos_control_panel/app.py:1783
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal is gereed."
 
-#: src/anduinos_control_panel/app.py:1378
+#: src/anduinos_control_panel/app.py:1789
 msgid "Open Flatseal"
 msgstr "Flatseal openen"
 
-#: src/anduinos_control_panel/app.py:1383
+#: src/anduinos_control_panel/app.py:1794
 msgid "Flatseal installed"
 msgstr "Flatseal geïnstalleerd"
 
-#: src/anduinos_control_panel/app.py:1425
+#: src/anduinos_control_panel/app.py:1836
 msgid "Install Voice Typing"
 msgstr "Spraakinvoer installeren"
 
-#: src/anduinos_control_panel/app.py:1443
+#: src/anduinos_control_panel/app.py:1854
 msgid "Offline Voice Typing"
 msgstr "Offline spraakinvoer"
 
-#: src/anduinos_control_panel/app.py:1445
+#: src/anduinos_control_panel/app.py:1856
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -532,38 +699,38 @@ msgstr ""
 "Druk op Super + H om te dicteren in browsers, editors, berichten, terminals "
 "en andere toepassingen. De audio blijft op deze computer."
 
-#: src/anduinos_control_panel/app.py:1450
+#: src/anduinos_control_panel/app.py:1861
 msgid "Private by default"
 msgstr "Standaard privé"
 
-#: src/anduinos_control_panel/app.py:1451
+#: src/anduinos_control_panel/app.py:1862
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "Spraak wordt herkend op deze computer met whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:1456
+#: src/anduinos_control_panel/app.py:1867
 msgid "About 140 MB to download"
 msgstr "Ongeveer 140 MB te downloaden"
 
-#: src/anduinos_control_panel/app.py:1458
+#: src/anduinos_control_panel/app.py:1869
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr ""
 "Bevat het meertalige Base-model; optionele modellen zijn later beschikbaar"
 
-#: src/anduinos_control_panel/app.py:1467
+#: src/anduinos_control_panel/app.py:1878
 #: src/anduinos_control_panel/prediction_settings.py:177
 msgid "Administrator authentication is required when installation starts."
 msgstr "Beheerdersauthenticatie is vereist bij het starten van de installatie."
 
-#: src/anduinos_control_panel/app.py:1552
+#: src/anduinos_control_panel/app.py:1963
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "De lokale engine en het meertalige spraakmodel downloaden…"
 
-#: src/anduinos_control_panel/app.py:1558
+#: src/anduinos_control_panel/app.py:1969
 msgid "Preparing Voice Typing installation…"
 msgstr "Installatie van spraakinvoer voorbereiden…"
 
-#: src/anduinos_control_panel/app.py:1601
+#: src/anduinos_control_panel/app.py:2012
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -571,24 +738,24 @@ msgstr ""
 "✓ Geïnstalleerd. Meld u eenmalig af en weer aan en druk vervolgens op Super "
 "+ H om spraakinvoer te starten."
 
-#: src/anduinos_control_panel/app.py:1605
+#: src/anduinos_control_panel/app.py:2016
 msgid "Open Settings"
 msgstr "Instellingen openen"
 
-#: src/anduinos_control_panel/app.py:1611
+#: src/anduinos_control_panel/app.py:2022
 msgid "Voice Typing installed — sign out to finish"
 msgstr "Spraakinvoer geïnstalleerd — meld u af om af te ronden"
 
-#: src/anduinos_control_panel/app.py:1642
-#: src/anduinos_control_panel/topics.py:281
+#: src/anduinos_control_panel/app.py:2053
+#: src/anduinos_control_panel/topics.py:331
 msgid "On-device AI"
 msgstr "AI op het apparaat"
 
-#: src/anduinos_control_panel/app.py:1660
+#: src/anduinos_control_panel/app.py:2071
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:1662
+#: src/anduinos_control_panel/app.py:2073
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -596,87 +763,87 @@ msgstr ""
 "Voer de Why AI-assistent uit op deze computer. Het model en de runtime "
 "worden alleen geïnstalleerd als deze optie is ingeschakeld."
 
-#: src/anduinos_control_panel/app.py:1667
+#: src/anduinos_control_panel/app.py:2078
 msgid "Install on-device AI"
 msgstr "AI op het apparaat installeren"
 
-#: src/anduinos_control_panel/app.py:1668
+#: src/anduinos_control_panel/app.py:2079
 msgid "Enable the local Why AI stack on this computer"
 msgstr "De lokale Why AI-stack op deze computer inschakelen"
 
-#: src/anduinos_control_panel/app.py:1762
+#: src/anduinos_control_panel/app.py:2173
 msgid "Applying…"
 msgstr "Toepassen…"
 
-#: src/anduinos_control_panel/app.py:1764
+#: src/anduinos_control_panel/app.py:2175
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr ""
 "Why AI wordt gedownload en geïnstalleerd… Dit kan ongeveer 10 minuten duren."
 
-#: src/anduinos_control_panel/app.py:1766
+#: src/anduinos_control_panel/app.py:2177
 msgid "Disabling the local Why AI stack…"
 msgstr "De lokale Why AI-stack wordt uitgeschakeld…"
 
-#: src/anduinos_control_panel/app.py:1773
+#: src/anduinos_control_panel/app.py:2184
 msgid "Preparing package operation…"
 msgstr "Pakketbewerking voorbereiden…"
 
-#: src/anduinos_control_panel/app.py:1787
+#: src/anduinos_control_panel/app.py:2198
 msgid "✓ On-device AI is ready."
 msgstr "✓ AI op het apparaat is gereed."
 
-#: src/anduinos_control_panel/app.py:1789
+#: src/anduinos_control_panel/app.py:2200
 msgid "✓ On-device AI is disabled."
 msgstr "✓ AI op het apparaat is uitgeschakeld."
 
-#: src/anduinos_control_panel/app.py:1795
+#: src/anduinos_control_panel/app.py:2206
 msgid "✓ Change completed successfully."
 msgstr "✓ Wijziging voltooid."
 
-#: src/anduinos_control_panel/app.py:1804
+#: src/anduinos_control_panel/app.py:2215
 msgid "On-device AI enabled"
 msgstr "AI op het apparaat ingeschakeld"
 
-#: src/anduinos_control_panel/app.py:1806
+#: src/anduinos_control_panel/app.py:2217
 msgid "On-device AI disabled"
 msgstr "AI op het apparaat uitgeschakeld"
 
-#: src/anduinos_control_panel/app.py:1814
+#: src/anduinos_control_panel/app.py:2225
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Pakketoperatie mislukt. Bekijk de geavanceerde uitvoer."
 
-#: src/anduinos_control_panel/app.py:1891
+#: src/anduinos_control_panel/app.py:2306
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "{command} is beëindigd met afsluitstatus {status}"
 
-#: src/anduinos_control_panel/app.py:1918
+#: src/anduinos_control_panel/app.py:2333
 msgid "Open a Control Panel topic"
 msgstr "Een onderdeel van het Configuratiescherm openen"
 
-#: src/anduinos_control_panel/app.py:1919
+#: src/anduinos_control_panel/app.py:2334
 msgid "TOPIC"
 msgstr "ONDERDEEL"
 
-#: src/anduinos_control_panel/app.py:1927
+#: src/anduinos_control_panel/app.py:2342
 msgid "TERMS"
 msgstr "TERMEN"
 
-#: src/anduinos_control_panel/app.py:1964
+#: src/anduinos_control_panel/app.py:2392
 msgid "AnduinOS Control Panel"
 msgstr "AnduinOS Configuratiescherm"
 
-#: src/anduinos_control_panel/app.py:1966
+#: src/anduinos_control_panel/app.py:2394
 msgid "AnduinOS Team"
 msgstr "AnduinOS-team"
 
-#: src/anduinos_control_panel/app.py:1968
+#: src/anduinos_control_panel/app.py:2396
 msgid "Find and manage AnduinOS system settings."
 msgstr "AnduinOS-systeeminstellingen vinden en beheren."
 
 #: src/anduinos_control_panel/prediction_settings.py:25
 #: src/anduinos_control_panel/prediction_settings.py:41
-#: src/anduinos_control_panel/topics.py:181
+#: src/anduinos_control_panel/topics.py:220
 msgid "Bash Command Predictions"
 msgstr "Bash-opdrachtvoorspellingen"
 
@@ -816,352 +983,427 @@ msgstr "Pakketinstallatie kon niet worden bevestigd. Probeer opnieuw."
 msgid "Installation failed: {error}"
 msgstr "Installatie mislukt: {error}"
 
-#: src/anduinos_control_panel/software_sources.py:334
-#: src/anduinos_control_panel/software_sources.py:396
-#: src/anduinos_control_panel/topics.py:245
-msgid "Software Source"
-msgstr "Softwarebron"
-
-#: src/anduinos_control_panel/software_sources.py:371
+#: src/anduinos_control_panel/software_sources.py:527
 msgid "Current mirror"
 msgstr "Huidige spiegelserver"
 
-#: src/anduinos_control_panel/software_sources.py:397
+#: src/anduinos_control_panel/software_sources.py:544
+#: src/anduinos_control_panel/software_sources.py:587
+#: src/anduinos_control_panel/software_sources.py:603
+#: src/anduinos_control_panel/topics.py:284
+msgid "Software Source"
+msgstr "Softwarebron"
+
+#: src/anduinos_control_panel/software_sources.py:604
+#: src/anduinos_control_panel/software_sources.py:663
 msgid "  Switch to Fastest Mirror  "
 msgstr "  Overschakelen naar snelste spiegelserver  "
 
-#: src/anduinos_control_panel/software_sources.py:406
+#: src/anduinos_control_panel/software_sources.py:614
 msgid "Keep Your System Up to Date"
 msgstr "Houd uw systeem bijgewerkt"
 
-#: src/anduinos_control_panel/software_sources.py:407
-#: src/anduinos_control_panel/topics.py:246
+#: src/anduinos_control_panel/software_sources.py:615
+#: src/anduinos_control_panel/topics.py:285
 msgid "Security patches and the latest features are just a click away."
 msgstr ""
 "Beveiligingspatches en de nieuwste functies zijn met één klik bereikbaar."
 
-#: src/anduinos_control_panel/software_sources.py:409
-#: src/anduinos_control_panel/software_sources.py:701
-#: src/anduinos_control_panel/software_sources.py:752
-#: src/anduinos_control_panel/software_sources.py:766
+#: src/anduinos_control_panel/software_sources.py:617
+#: src/anduinos_control_panel/software_sources.py:1112
+#: src/anduinos_control_panel/software_sources.py:1163
+#: src/anduinos_control_panel/software_sources.py:1177
 msgid "  Check for Updates  "
 msgstr "  Controleren op updates  "
 
-#: src/anduinos_control_panel/software_sources.py:417
+#: src/anduinos_control_panel/software_sources.py:626
+#: src/anduinos_control_panel/software_sources.py:671
 msgid "Advanced"
 msgstr "Geavanceerd"
 
-#: src/anduinos_control_panel/software_sources.py:424
-#: src/anduinos_control_panel/software_sources.py:495
+#: src/anduinos_control_panel/software_sources.py:634
+#: src/anduinos_control_panel/software_sources.py:675
+#: src/anduinos_control_panel/software_sources.py:821
+#: src/anduinos_control_panel/software_sources.py:899
 msgid "Custom address…"
 msgstr "Aangepast adres…"
 
-#: src/anduinos_control_panel/software_sources.py:437
+#: src/anduinos_control_panel/software_sources.py:647
+#: src/anduinos_control_panel/software_sources.py:683
 msgid "Test mirror speeds"
 msgstr "Snelheid van spiegelservers testen"
 
-#: src/anduinos_control_panel/software_sources.py:440
-#: src/anduinos_control_panel/software_sources.py:668
+#: src/anduinos_control_panel/software_sources.py:650
+#: src/anduinos_control_panel/software_sources.py:686
+#: src/anduinos_control_panel/software_sources.py:838
+#: src/anduinos_control_panel/software_sources.py:1079
 msgid "Apply selected mirror"
 msgstr "Geselecteerde spiegelserver toepassen"
 
-#: src/anduinos_control_panel/software_sources.py:445
+#: src/anduinos_control_panel/software_sources.py:660
+msgid "Flathub software source"
+msgstr "Flathub-softwarebron"
+
+#: src/anduinos_control_panel/software_sources.py:692
 msgid "Terminal Output"
 msgstr "Terminaluitvoer"
 
-#: src/anduinos_control_panel/software_sources.py:498
-msgid "Mirror speed test complete."
-msgstr "Snelheidstest van spiegelservers voltooid."
+#: src/anduinos_control_panel/software_sources.py:740
+msgid "Could not read the Flathub source."
+msgstr "Kan de Flathub-bron niet lezen."
 
-#: src/anduinos_control_panel/software_sources.py:554
-msgid "The original source was restored, but refreshing it failed."
-msgstr "De oorspronkelijke softwarebron is hersteld, maar het vernieuwen ervan is mislukt."
-
-
-#: src/anduinos_control_panel/software_sources.py:556
-msgid "The original source was restored."
-msgstr "De oorspronkelijke softwarebron is hersteld."
-
-
-#: src/anduinos_control_panel/software_sources.py:557
-#: src/anduinos_control_panel/software_sources.py:615
-#: src/anduinos_control_panel/software_sources.py:744
+#: src/anduinos_control_panel/software_sources.py:742
+#: src/anduinos_control_panel/software_sources.py:812
+#: src/anduinos_control_panel/software_sources.py:968
+#: src/anduinos_control_panel/software_sources.py:1026
+#: src/anduinos_control_panel/software_sources.py:1155
 msgid "Review Terminal Output for details."
 msgstr "Bekijk de terminaluitvoer voor details."
 
+#: src/anduinos_control_panel/software_sources.py:746
+msgid "Flathub is not configured."
+msgstr "Flathub is niet ingesteld."
 
-#: src/anduinos_control_panel/software_sources.py:585
-#: src/anduinos_control_panel/software_sources.py:632
+#: src/anduinos_control_panel/software_sources.py:755
+msgid "Official Flathub"
+msgstr "Officiële Flathub"
+
+#: src/anduinos_control_panel/software_sources.py:755
+msgid "USTC (China)"
+msgstr "USTC (China)"
+
+#: src/anduinos_control_panel/software_sources.py:782
+#: src/anduinos_control_panel/software_sources.py:792
+#: src/anduinos_control_panel/software_sources.py:996
+#: src/anduinos_control_panel/software_sources.py:1043
 msgid "Enter a valid HTTP or HTTPS mirror address."
 msgstr "Voer een geldig HTTP- of HTTPS-adres voor een spiegelserver in."
 
-#: src/anduinos_control_panel/software_sources.py:593
-#: src/anduinos_control_panel/software_sources.py:638
+#: src/anduinos_control_panel/software_sources.py:795
+#: src/anduinos_control_panel/software_sources.py:1004
+#: src/anduinos_control_panel/software_sources.py:1049
 msgid "Testing mirrors…"
 msgstr "Spiegelservers testen…"
 
-#: src/anduinos_control_panel/software_sources.py:595
-msgid "=== Testing mirror speeds ==="
-msgstr "=== Snelheid van spiegelservers testen ==="
-
-#: src/anduinos_control_panel/software_sources.py:613
-msgid "No Ubuntu archive mirror is reachable."
-msgstr "Er is geen bereikbare spiegelserver voor het Ubuntu-archief."
-
-
-#: src/anduinos_control_panel/software_sources.py:619
+#: src/anduinos_control_panel/software_sources.py:812
+#: src/anduinos_control_panel/software_sources.py:1030
 msgid "✗ Mirror test failed: "
 msgstr "✗ Test van spiegelserver mislukt: "
 
-#: src/anduinos_control_panel/software_sources.py:646
+#: src/anduinos_control_panel/software_sources.py:824
+#: src/anduinos_control_panel/software_sources.py:902
+msgid "Mirror speed test complete."
+msgstr "Snelheidstest van spiegelservers voltooid."
+
+#: src/anduinos_control_panel/software_sources.py:832
+#: src/anduinos_control_panel/software_sources.py:1068
+msgid "Latency"
+msgstr "Latentie"
+
+#: src/anduinos_control_panel/software_sources.py:832
+#: src/anduinos_control_panel/software_sources.py:1069
+msgid "Bandwidth"
+msgstr "Bandbreedte"
+
+#: src/anduinos_control_panel/software_sources.py:841
+#: src/anduinos_control_panel/software_sources.py:1085
+msgid "Keep Current"
+msgstr "Huidige behouden"
+
+#: src/anduinos_control_panel/software_sources.py:842
+#: src/anduinos_control_panel/software_sources.py:1086
+msgid "Switch"
+msgstr "Schakelen"
+
+#: src/anduinos_control_panel/software_sources.py:852
+#: src/anduinos_control_panel/software_sources.py:1095
+msgid "Switching mirror…"
+msgstr "Spiegelserver wordt gewisseld…"
+
+#: src/anduinos_control_panel/software_sources.py:862
+#: src/anduinos_control_panel/software_sources.py:1115
+msgid "✗ Switch failed: "
+msgstr "✗ Schakelen mislukt: "
+
+#: src/anduinos_control_panel/software_sources.py:864
+msgid "Flathub source switched."
+msgstr "Flathub-bron gewijzigd."
+
+#: src/anduinos_control_panel/software_sources.py:965
+msgid "The original source was restored, but refreshing it failed."
+msgstr ""
+"De oorspronkelijke softwarebron is hersteld, maar het vernieuwen ervan is "
+"mislukt."
+
+#: src/anduinos_control_panel/software_sources.py:967
+msgid "The original source was restored."
+msgstr "De oorspronkelijke softwarebron is hersteld."
+
+#: src/anduinos_control_panel/software_sources.py:1006
+msgid "=== Testing mirror speeds ==="
+msgstr "=== Snelheid van spiegelservers testen ==="
+
+#: src/anduinos_control_panel/software_sources.py:1024
+msgid "No Ubuntu archive mirror is reachable."
+msgstr "Er is geen bereikbare spiegelserver voor het Ubuntu-archief."
+
+#: src/anduinos_control_panel/software_sources.py:1057
 msgid "Could not validate this mirror for the current system."
 msgstr ""
 "Deze spiegelserver kon niet voor het huidige systeem worden gevalideerd."
 
-#: src/anduinos_control_panel/software_sources.py:657
-msgid "Latency"
-msgstr "Latentie"
-
-#: src/anduinos_control_panel/software_sources.py:658
-msgid "Bandwidth"
-msgstr "Bandbreedte"
-
-#: src/anduinos_control_panel/software_sources.py:663
+#: src/anduinos_control_panel/software_sources.py:1074
 msgid "This is already your current mirror."
 msgstr "Dit is al je huidige spiegelserver."
 
-#: src/anduinos_control_panel/software_sources.py:668
+#: src/anduinos_control_panel/software_sources.py:1079
 msgid "Fastest Mirror Found"
 msgstr "Snelste spiegelserver gevonden"
 
-#: src/anduinos_control_panel/software_sources.py:671
+#: src/anduinos_control_panel/software_sources.py:1082
 msgid "Switch to this mirror and run apt update?"
 msgstr "Overschakelen naar deze spiegelserver en apt update uitvoeren?"
 
-#: src/anduinos_control_panel/software_sources.py:674
-msgid "Keep Current"
-msgstr "Huidige behouden"
-
-#: src/anduinos_control_panel/software_sources.py:675
-msgid "Switch"
-msgstr "Schakelen"
-
-#: src/anduinos_control_panel/software_sources.py:684
-msgid "Switching mirror…"
-msgstr "Spiegelserver wordt gewisseld…"
-
-#: src/anduinos_control_panel/software_sources.py:702
+#: src/anduinos_control_panel/software_sources.py:1113
 msgid "✓ Mirror switched and system updated."
 msgstr "✓ Spiegelserver gewisseld en systeem bijgewerkt."
 
-#: src/anduinos_control_panel/software_sources.py:704
-msgid "✗ Switch failed: "
-msgstr "✗ Schakelen mislukt: "
-
-#: src/anduinos_control_panel/software_sources.py:712
+#: src/anduinos_control_panel/software_sources.py:1123
 msgid "Installing updates…"
 msgstr "Updates installeren…"
 
-#: src/anduinos_control_panel/software_sources.py:715
+#: src/anduinos_control_panel/software_sources.py:1126
 msgid "Checking for updates…"
 msgstr "Controleren op updates…"
 
-#: src/anduinos_control_panel/software_sources.py:723
-#: src/anduinos_control_panel/software_sources.py:744
+#: src/anduinos_control_panel/software_sources.py:1134
+#: src/anduinos_control_panel/software_sources.py:1155
 msgid "✗ Check failed: "
 msgstr "✗ Controle mislukt: "
 
-#: src/anduinos_control_panel/software_sources.py:752
+#: src/anduinos_control_panel/software_sources.py:1163
 msgid "  Install Updates  "
 msgstr "  Updates installeren  "
 
-#: src/anduinos_control_panel/software_sources.py:755
+#: src/anduinos_control_panel/software_sources.py:1166
 msgid "Updates are available."
 msgstr "Er zijn updates beschikbaar."
 
-#: src/anduinos_control_panel/software_sources.py:757
+#: src/anduinos_control_panel/software_sources.py:1168
 msgid "✓ System is up to date."
 msgstr "✓ Systeem is bijgewerkt."
 
-#: src/anduinos_control_panel/software_sources.py:768
+#: src/anduinos_control_panel/software_sources.py:1179
 msgid "✓ Updates installed successfully!"
 msgstr "✓ Updates succesvol geïnstalleerd!"
 
-#: src/anduinos_control_panel/software_sources.py:770
+#: src/anduinos_control_panel/software_sources.py:1181
 msgid "✗ Installation failed: "
 msgstr "✗ Installatie mislukt: "
 
-#: src/anduinos_control_panel/topics.py:77
+#: src/anduinos_control_panel/topics.py:78
+msgid "View OS version, hardware details, and Pro activation"
+msgstr "OS-versie, hardwaredetails en Pro-activering bekijken"
+
+#: src/anduinos_control_panel/topics.py:101
 msgid "System Settings"
 msgstr "Systeeminstellingen"
 
-#: src/anduinos_control_panel/topics.py:78
+#: src/anduinos_control_panel/topics.py:102
 msgid "Display, sound, power, privacy, and more"
 msgstr "Weergave, geluid, energiegebruik, privacy en meer"
 
-#: src/anduinos_control_panel/topics.py:87
+#: src/anduinos_control_panel/topics.py:111
 msgid "Change the boot menu wait time"
 msgstr "Wachttijd van het opstartmenu wijzigen"
 
-#: src/anduinos_control_panel/topics.py:95
+#: src/anduinos_control_panel/topics.py:119
 msgid "Virtual Memory Settings"
 msgstr "Instellingen voor virtueel geheugen"
 
-#: src/anduinos_control_panel/topics.py:96
+#: src/anduinos_control_panel/topics.py:120
 msgid "Configure Zram, Zswap, swap, and memory pressure"
 msgstr "Zram, Zswap, swap en geheugendruk configureren"
 
-#: src/anduinos_control_panel/topics.py:115
+#: src/anduinos_control_panel/topics.py:154
 msgid "Secure Boot Status"
 msgstr "Status van Secure Boot"
 
-#: src/anduinos_control_panel/topics.py:116
+#: src/anduinos_control_panel/topics.py:155
 msgid "Inspect firmware trust and signed drivers"
 msgstr "Firmwarevertrouwen en gesigneerde drivers inspecteren"
 
-#: src/anduinos_control_panel/topics.py:124
+#: src/anduinos_control_panel/topics.py:163
 msgid "Passwords and Keys"
 msgstr "Wachtwoorden en sleutels"
 
-#: src/anduinos_control_panel/topics.py:125
+#: src/anduinos_control_panel/topics.py:164
 msgid "Manage passwords, encryption keys, and certificates"
 msgstr "Wachtwoorden, encryptiesleutels en certificaten beheren"
 
-#: src/anduinos_control_panel/topics.py:134
+#: src/anduinos_control_panel/topics.py:173
 msgid "Firewall"
 msgstr "Firewall"
 
-#: src/anduinos_control_panel/topics.py:135
+#: src/anduinos_control_panel/topics.py:174
 msgid "Review connections, rules, and network protection"
 msgstr "Beoordeel verbindingen, regels en netwerkbeveiliging"
 
-#: src/anduinos_control_panel/topics.py:143
+#: src/anduinos_control_panel/topics.py:182
 msgid "Advanced Network Configuration"
 msgstr "Geavanceerde netwerkconfiguratie"
 
-#: src/anduinos_control_panel/topics.py:163
+#: src/anduinos_control_panel/topics.py:202
 msgid "User Account Settings"
 msgstr "Instellingen voor gebruikersaccount"
 
-#: src/anduinos_control_panel/topics.py:164
+#: src/anduinos_control_panel/topics.py:203
 msgid "Manage users, passwords, and account details"
 msgstr "Gebruikers, wachtwoorden en accountdetails beheren"
 
-#: src/anduinos_control_panel/topics.py:172
+#: src/anduinos_control_panel/topics.py:211
 msgid "YubiKey Settings"
 msgstr "YubiKey-instellingen"
 
-#: src/anduinos_control_panel/topics.py:173
+#: src/anduinos_control_panel/topics.py:212
 msgid "Configure sign-in, sudo, SSH keys, and Git signing"
 msgstr "Inloggen, sudo, SSH-sleutels en Git-handtekening configureren"
 
-#: src/anduinos_control_panel/topics.py:182
+#: src/anduinos_control_panel/topics.py:221
 msgid "Predict commands locally from history and current context"
 msgstr ""
 "Opdrachten lokaal voorspellen op basis van geschiedenis en huidige context"
 
-#: src/anduinos_control_panel/topics.py:190
+#: src/anduinos_control_panel/topics.py:229
 msgid "Voice Typing"
 msgstr "Spraakinvoer"
 
-#: src/anduinos_control_panel/topics.py:191
+#: src/anduinos_control_panel/topics.py:230
 msgid "Configure private, offline speech-to-text"
 msgstr "Private, offline spraak-naar-tekst configureren"
 
-#: src/anduinos_control_panel/topics.py:199
+#: src/anduinos_control_panel/topics.py:238
 msgid "Driver Center"
 msgstr "Drivercentrum"
 
-#: src/anduinos_control_panel/topics.py:200
+#: src/anduinos_control_panel/topics.py:239
 msgid "Graphics, audio, printers, controllers, and firmware"
 msgstr "Grafica, audio, printers, controllers en firmware"
 
-#: src/anduinos_control_panel/topics.py:208
+#: src/anduinos_control_panel/topics.py:247
 msgid "Printers"
 msgstr "Printers"
 
-#: src/anduinos_control_panel/topics.py:209
+#: src/anduinos_control_panel/topics.py:248
 msgid "Add, remove, and configure printers"
 msgstr "Printers toevoegen, verwijderen en configureren"
 
-#: src/anduinos_control_panel/topics.py:217
+#: src/anduinos_control_panel/topics.py:256
 msgid "Scanners"
 msgstr "Scanners"
 
-#: src/anduinos_control_panel/topics.py:218
+#: src/anduinos_control_panel/topics.py:257
 msgid "Scan documents and add or select a scanner"
 msgstr "Documenten scannen en scanner toevoegen of selecteren"
 
-#: src/anduinos_control_panel/topics.py:227
+#: src/anduinos_control_panel/topics.py:266
 msgid "AnduinOS Appearance Settings"
 msgstr "AnduinOS-uiterlijkinstellingen"
 
-#: src/anduinos_control_panel/topics.py:228
+#: src/anduinos_control_panel/topics.py:267
 msgid "Configure the taskbar, panel widgets, and desktop"
 msgstr "Taakbalk, paneelwidgets en bureaublad configureren"
 
-#: src/anduinos_control_panel/topics.py:236
+#: src/anduinos_control_panel/topics.py:275
 msgid "Wallpaper and Accent Color"
 msgstr "Achtergrond en accentkleur"
 
-#: src/anduinos_control_panel/topics.py:237
+#: src/anduinos_control_panel/topics.py:276
 msgid "Choose the desktop background, style, and accent color"
 msgstr "Kies de bureaubladachtergrond, stijl en accentkleur"
 
-#: src/anduinos_control_panel/topics.py:263
+#: src/anduinos_control_panel/topics.py:304
 msgid "Uninstall Applications"
 msgstr "Toepassingen verwijderen"
 
-#: src/anduinos_control_panel/topics.py:264
+#: src/anduinos_control_panel/topics.py:305
 msgid "Review and remove installed applications"
 msgstr "Beoordeel en verwijder geïnstalleerde toepassingen"
 
-#: src/anduinos_control_panel/topics.py:282
+#: src/anduinos_control_panel/topics.py:322
+msgid "Offline Update"
+msgstr "Offline-update"
+
+#: src/anduinos_control_panel/topics.py:323
+msgid "Open an offline update package"
+msgstr "Offline-updatepakket openen"
+
+#: src/anduinos_control_panel/topics.py:332
 msgid "Configure private AI features that run on this device"
 msgstr "Private AI-functies die op dit apparaat draaien configureren"
 
-#: src/anduinos_control_panel/topics.py:290
+#: src/anduinos_control_panel/topics.py:340
 msgid "Configure Bottles"
 msgstr "Bottles configureren"
 
-#: src/anduinos_control_panel/topics.py:291
+#: src/anduinos_control_panel/topics.py:341
 msgid "Run Windows applications in compatibility environments"
 msgstr "Voer Windows-toepassingen uit in compatibiliteitsomgevingen"
 
-#: src/anduinos_control_panel/topics.py:299
+#: src/anduinos_control_panel/topics.py:349
 msgid "System Snapshots"
 msgstr "Systeem-snapshots"
 
-#: src/anduinos_control_panel/topics.py:300
+#: src/anduinos_control_panel/topics.py:350
 msgid "Create, browse, and roll back system snapshots"
 msgstr "Systeem-snapshots maken, bladeren en terugbrengen"
 
-#: src/anduinos_control_panel/topics.py:308
+#: src/anduinos_control_panel/topics.py:358
 msgid "Factory Reset"
 msgstr "Fabrieksinstellingen herstellen"
 
-#: src/anduinos_control_panel/topics.py:309
+#: src/anduinos_control_panel/topics.py:359
 msgid "Return system files and applications to their initial state"
 msgstr ""
 "Systeembestanden en toepassingen terugzetten naar hun oorspronkelijke staat"
 
-#: src/anduinos_control_panel/topics.py:325
+#: src/anduinos_control_panel/topics.py:375
 msgid "Back Up Home Folder"
 msgstr "Huismap back-uppen"
 
-#: src/anduinos_control_panel/topics.py:326
+#: src/anduinos_control_panel/topics.py:376
 msgid "Protect personal files with Deja Dup backups"
 msgstr "Bescherms persoonlijke bestanden met Deja Dup-backups"
 
-#: data/com.anduinos.ControlPanel.desktop:31
+#: data/com.anduinos.ControlPanel.desktop:32
 msgid "Find and manage AnduinOS system settings"
 msgstr "AnduinOS-systeeminstellingen vinden en beheren"
 
-#: data/com.anduinos.ControlPanel.desktop:65
+#: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr ""
 "instellingen;configuratiescherm;systeem;hardware;stuurprogramma's;accounts;back-"
 "up;"
+
+#: src/anduinos_control_panel/app.py:1114
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Uw systeem gebruikt de standaard GRUB-bootloader. Schakel in Status van Secure Boot over naar de AnduinOS-bootloader voor het uniforme automatische opstartbeleid."
+
+
+msgid "Bootloader Upgrade Recommended"
+msgstr "Upgrade van de bootloader aanbevolen"
+
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Deze computer gebruikt nog steeds de oudere Ubuntu-bootloader, die niet langer wordt aanbevolen voor AnduinOS. Upstream-updates van de Ubuntu-bootloader hebben beperkingen, zoals het schrappen van ondersteuning voor opstarten vanaf Btrfs in toekomstige versies. Schakel in het Drivercentrum over naar de AnduinOS-bootloader om uw systeem klaar te houden voor toekomstige updates."
+
+msgid "Learn why this upgrade is recommended"
+msgstr "Lees waarom deze upgrade wordt aanbevolen"
+
+msgid "Fix"
+msgstr "Herstellen"
+#~ msgid "The same delay is used after an interrupted or unsuccessful startup."
+#~ msgstr ""
+#~ "Dezelfde wachttijd wordt gebruikt na een onderbroken of mislukte opstart."
 
 #~ msgid "The operation failed without an error message."
 #~ msgstr "De bewerking is mislukt zonder foutmelding."
@@ -1174,34 +1416,81 @@ msgstr ""
 #~ msgid "Native resolution"
 #~ msgstr "Native resolutie"
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "Flathub software source"
-msgstr "Flathub-softwarebron"
+#~ msgid "Restore Recommended Settings"
+#~ msgstr "Aanbevolen instellingen herstellen"
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "Official Flathub"
-msgstr "Officiële Flathub"
+#~ msgid "Resource Allocation Settings"
+#~ msgstr "Instellingen voor resourcetoewijzing"
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "USTC (China)"
-msgstr "USTC (China)"
+#~ msgid "Applies to all graphical users on this computer."
+#~ msgstr "Geldt voor alle grafische gebruikers op deze computer."
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "Could not read the Flathub source."
-msgstr "Kan de Flathub-bron niet lezen."
+#~ msgid "Prioritize resources needed by the desktop (recommended)"
+#~ msgstr ""
+#~ "Geef voorrang aan de middelen die het bureaublad nodig heeft (aanbevolen)"
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "Flathub is not configured."
-msgstr "Flathub is niet ingesteld."
+#~ msgid "Advanced Options"
+#~ msgstr "Geavanceerde opties"
 
-#: src/anduinos_control_panel/software_sources.py
-msgid "Flathub source switched."
-msgstr "Flathub-bron gewijzigd."
+#~ msgid "Desktop memory protection"
+#~ msgstr "Geheugenbescherming voor het bureaublad"
 
-#: src/anduinos_control_panel/topics.py
-msgid "Offline Update"
-msgstr "Offline-update"
+#~ msgid "MiB; protection is capped by the shared memory budget, not reserved."
+#~ msgstr ""
+#~ "MiB; de bescherming wordt beperkt door het gedeelde geheugenbudget en "
+#~ "reserveert geen RAM."
 
-#: src/anduinos_control_panel/topics.py
-msgid "Open an offline update package"
-msgstr "Offline-updatepakket openen"
+#~ msgid "Foreground application priority"
+#~ msgstr "Prioriteit van de app op de voorgrond"
+
+#~ msgid "Install desktop resource protection to configure it."
+#~ msgstr ""
+#~ "Installeer de bescherming van bureaubladbronnen om deze in te stellen."
+
+#~ msgid ""
+#~ "Some choices are overridden by administrator or personal configuration."
+#~ msgstr ""
+#~ "Sommige keuzes worden overschreven door beheerders- of persoonlijke "
+#~ "instellingen."
+
+#~ msgid "Resource settings applied."
+#~ msgstr "Resource-instellingen toegepast."
+
+#~ msgid "Normal"
+#~ msgstr "Normaal"
+
+#~ msgid "Recommended"
+#~ msgstr "Aanbevolen"
+
+#~ msgid "Higher"
+#~ msgstr "Hoger"
+
+#~ msgid "Custom (unchanged)"
+#~ msgstr "Aangepast (ongewijzigd)"
+
+#~ msgid "Could not read resource settings: {error}"
+#~ msgstr "Kan resource-instellingen niet lezen: {error}"
+
+#~ msgid "The resource services do not match the saved setting."
+#~ msgstr ""
+#~ "De status van de brondiensten komt niet overeen met de opgeslagen "
+#~ "instelling."
+
+#~ msgid "Desktop resource priority is enabled."
+#~ msgstr "Voorrang voor bureaubladbronnen is ingeschakeld."
+
+#~ msgid "Desktop resource priority is disabled."
+#~ msgstr "Voorrang voor bureaubladbronnen is uitgeschakeld."
+
+#~ msgid "Could not apply settings: {error}"
+#~ msgstr "Kan instellingen niet toepassen: {error}"
+
+#~ msgid "Keep the desktop responsive under load"
+#~ msgstr "Houd het bureaublad responsief onder belasting"
+
+#~ msgid ""
+#~ "Some personal application settings could not be read. You can still "
+#~ "change the system settings."
+#~ msgstr ""
+#~ "Sommige persoonlijke toepassingsinstellingen konden niet worden gelezen. "
+#~ "U kunt de systeeminstellingen nog steeds wijzigen."

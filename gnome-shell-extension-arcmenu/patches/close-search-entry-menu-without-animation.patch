@@ -1,0 +1,23 @@
+Subject: Close search entry context menu without animation before opening result menu
+
+When Shift+F10 triggers popup-menu on SearchEntry, ShellEntry.addContextMenu()
+opens this.menu (EntryMenu) first, and SearchEntry's handler immediately closes
+it and opens searchResult.popupMenu(). Calling this.menu.close() with default
+animation leaves EntryMenu fading out over 250ms while AppContextMenu opens.
+
+Close this.menu synchronously without animation (using GNOME 51's {animate: false}
+options object on Shell >= 51 and BoxPointer.PopupAnimation.NONE on earlier shells).
+Remove when the dynamically resolved upstream release includes this fix.
+
+diff --git a/src/menuWidgets.js b/src/menuWidgets.js
+--- a/src/menuWidgets.js
++++ b/src/menuWidgets.js
+@@ -3755,7 +3755,7 @@
+             if (!hasSearchResult)
+                 return;
+ 
+-            this.menu.close();
++            this.menu.close(ShellVersion >= 51 ? {animate: false} : BoxPointer.PopupAnimation.NONE);
+             searchResult.popupMenu();
+         });
+ 

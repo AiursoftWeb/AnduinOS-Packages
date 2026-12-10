@@ -14,8 +14,15 @@ from .intel_graphics import DRIVERS, PARAMETERS, can_switch, discover, module_pa
 CONFIG = Path("etc/default/grub.d/99-anduinos-intel-graphics.cfg")
 HEADER = "# Managed by AnduinOS Driver Center.\n"
 PREFIX = 'GRUB_CMDLINE_LINUX_DEFAULT="${GRUB_CMDLINE_LINUX_DEFAULT}'
-MENU = ('\nGRUB_TIMEOUT_STYLE=menu\n'
-        'case "$GRUB_TIMEOUT" in ""|0|1|2|3|4) GRUB_TIMEOUT=5 ;; esac\n'
+LEGACY_MENU = ('\nGRUB_TIMEOUT_STYLE=menu\n'
+               'case "$GRUB_TIMEOUT" in ""|0|1|2|3|4) GRUB_TIMEOUT=5 ;; esac\n'
+               'GRUB_CMDLINE_LINUX_RECOVERY="systemd.unit=multi-user.target"\n')
+MENU = ('\nANDUINOS_BOOT_SAFETY_MIN_TIMEOUT=5\n'
+        'ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true\n'
+        'if [ ! -f /usr/lib/python3/dist-packages/anduinos_boot_policy.py ]; then\n'
+        '  GRUB_TIMEOUT_STYLE=menu\n'
+        '  case "$GRUB_TIMEOUT" in ""|0|1|2|3|4) GRUB_TIMEOUT=5 ;; esac\n'
+        'fi\n'
         'GRUB_CMDLINE_LINUX_RECOVERY="systemd.unit=multi-user.target"\n')
 TOKEN = re.compile(r"(?:i915|xe)\.(?:enable_psr|enable_fbc|enable_dc|enable_panel_replay)=0|(?:i915|xe)\.force_probe=!?[0-9a-f]{4}(?:,!?[0-9a-f]{4})*")
 CONFLICT = re.compile(r"\b(?:i915|xe)\.(?:enable_\w+|force_probe|modeset)\b|\bnomodeset\b|\b(?:options|blacklist|install|softdep)\s+(?:i915|xe)\b|(?:blacklist|driver\.pre)[^\n]*\b(?:i915|xe)\b|\bGRUB_CMDLINE_LINUX_RECOVERY\s*=")
@@ -36,7 +43,9 @@ def parse(content: str) -> list[str]:
     if len(lines) < 2 or not lines[1].startswith(PREFIX + " ") or not lines[1].endswith('"'):
         raise ValueError("The managed Intel graphics file was modified outside Driver Center")
     tokens = lines[1][len(PREFIX) + 1:-1].split()
-    if render(tokens) != content:
+    expected = render(tokens)
+    legacy_expected = HEADER + PREFIX + " " + " ".join(sorted(tokens)) + '"\n' + LEGACY_MENU
+    if content not in (expected, legacy_expected):
         raise ValueError("The managed Intel graphics file was modified outside Driver Center")
     return tokens
 

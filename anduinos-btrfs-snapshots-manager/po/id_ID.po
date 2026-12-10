@@ -2055,3 +2055,299 @@ msgstr "Pemulihan mungkin memulai ulang komputer ini sekali lagi. Anda mungkin p
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Pulihkan snapshot lama ini menggunakan Live Rescue Center dari USB instalasi, atau gunakan lingkungan pemulihan."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "Periksa lanjutan terjadwal menunggu daya AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Pengaturan lanjutan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "Semua data dan metadata yang diverifikasi cocok dengan checksum-nya."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "Periksa integritas mendeteksi dan memperbaiki {0} salinan yang rusak. Pastikan cadangan selalu terkini dan periksa Kesehatan Disk."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "Periksa integritas menemukan {0} kesalahan yang tidak dapat diperbaiki pada drive sistem. Cadangkan file penting dan periksa perangkat penyimpanan Anda."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "Periksa yang terganggu akan dilanjutkan secara otomatis saat terhubung ke daya AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "Periksa yang terganggu akan dilanjutkan secara otomatis."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Terapkan jadwal dan batas"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Periksa integritas sistem file otomatis tidak dapat menerapkan batas kecepatan dan terus ditunda. Buka Kesehatan Disk untuk meninjau detail."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Periksa integritas sistem file otomatis tidak dapat dijalankan karena sistem file root dipasang hanya-baca. Buka Kesehatan Disk untuk meninjau detail."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Periksa integritas otomatis terus gagal untuk selesai. Buka Kesehatan Disk untuk meninjau detail."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Periksa Integritas Otomatis Perlu Perhatian"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Periksa integritas otomatis"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Periksa integritas otomatis perlu perhatian"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Cadangkan file penting dan periksa drive penyimpanan Anda."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs memperbaiki {0} salinan yang rusak menggunakan data redundan yang valid. Kerusakan data dapat menjadi tanda awal masalah perangkat keras penyimpanan; pastikan cadangan selalu terkini dan pantau kesehatan disk."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Interval periksa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Periksa kecepatan, kebijakan baterai, dan log terperinci"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Memeriksa integritas sistem file…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Kegagalan pemeliharaan berurutan: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Data rusak terdeteksi dan diperbaiki"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Jumlah hari antar pemeriksaan penuh otomatis"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Tunda saat menggunakan daya baterai"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Ditunda saat menggunakan daya baterai. Pemeriksaan pertama akan dijalankan saat menggunakan daya AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Log dan penghitung terperinci"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Log layanan terperinci: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Tidak mengganggu pemeriksaan manual yang sedang berjalan"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Kesalahan Sistem File Diperbaiki"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Integritas Sistem File"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Detail Integritas Sistem File"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Kesalahan Integritas Sistem File Ditemukan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Status integritas sistem file tidak tersedia"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Periksa detail pemeriksaan terakhir, penghitung diagnostik, dan status penundaan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Pemeriksaan integritas sedang berlangsung"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Alasan penundaan terakhir: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Pemeriksaan penuh terakhir"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Pemeriksaan penuh terakhir: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Interrupsi terakhir: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Kegagalan pemeliharaan terakhir: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s per perangkat penyimpanan selama pemeriksaan otomatis"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Pemeriksaan berikutnya dijadwalkan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Pemeriksaan berikutnya dijadwalkan: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Tidak ditemukan kesalahan pada pemeriksaan terakhir"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Pemeriksaan integritas penuh belum selesai."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Pemeriksaan integritas penuh belum selesai. Pemeriksaan otomatis dinonaktifkan."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Belum diperiksa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Jeda pemeriksaan otomatis saat menggunakan baterai dan lanjutkan saat menggunakan listrik AC"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Batas kecepatan per perangkat: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Verifikasi data secara berkala dan perbaiki kerusakan secara otomatis jika memungkinkan."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Batas kecepatan baca"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Membaca jadwal integritas dan hasil terbaru"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Pemeriksaan otomatis terbaru tidak dapat selesai. Buka Pengaturan Lanjutan untuk detail."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Pemeriksaan otomatis terbaru tidak dapat dijalankan karena sistem file root bersifat hanya-baca."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Pemeriksaan otomatis terbaru ditunda karena batas kecepatan tidak dapat diterapkan."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Kesalahan yang diperbaiki"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Perbaikan berhasil, tetapi kerusakan data bisa menjadi peringatan dini masalah perangkat keras. Jaga agar cadangan selalu terkini dan pantau kesehatan drive."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "UUID sistem file root: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Simpan Pengaturan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Dijadwalkan setelah pengaturan awal"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Scrub memverifikasi checksum pada data dan metadata yang dialokasikan serta memperbaiki salinan yang rusak secara otomatis ketika data redundan yang valid tersedia."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Sistem berkas Btrfs root tidak dapat ditanyakan."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Kesalahan yang tidak dapat diperbaiki"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Kesalahan yang tidak dapat diperbaiki ditemukan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Memverifikasi data dan metadata yang dialokasikan di latar belakang"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Lihat Detail"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Menunggu daya AC"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Menunggu untuk dilanjutkan"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} hari"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0}% selesai · {1} dari {2} diperiksa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Pemeriksaan sebelumnya mencatat kesalahan data. Buka Pengaturan Lanjutan untuk detail."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Peringatan integritas yang tercatat"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: pemeriksaan otomatis gagal {1} kali"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} kesalahan diperbaiki"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} kesalahan tidak dapat diperbaiki"

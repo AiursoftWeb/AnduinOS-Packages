@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Vain nimenomaisesti listatut osiot poistetaan tai muotoillaan. Muut osiot pysyvät muuttumattomina; EFI/BOOT ei ylikirjoiteta."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Muokkaa yhtä GPT-levyä. Osioiden aloituskohtia ei koskaan siirretä; salaamattoman NTFS/ext4-tiedostojärjestelmän kokoa voidaan pienentää turvatarkistusten jälkeen."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Ext4:n pienentäminen voi aiheuttaa pysyvän tietojen menetyksen. Varmuuskopioi tärkeät tiedostot. Vähimmäiskoko on arvio; tiedostojärjestelmä tarkistetaan ennen koon muutosta ja sen jälkeen."
 
@@ -1774,14 +1770,6 @@ msgstr "Olen varmuuskopioinut tietoni."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs:n pienentämistä ei tueta."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klassinen, skaalautuva)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (flash-optimoitu)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Salaa levyn sivutusalue"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Jätä tyhjäksi, jos et halua salata levyä. Käytä 8–128 ASCII-merkkiä; käynnistyssalasanassa käytetään Yhdysvaltain näppäimistöasettelua."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Pienennä levyn sivutusaluetta, jotta salaukselle jää tilaa."
 
@@ -2094,29 +2078,8 @@ msgstr "Hätäpalautustunnus tallennettu"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Kuka tahansa, jolla on fyysinen pääsy tähän tietokoneeseen, voi käyttää tietojasi. Suojaa tietosi asettamalla levyn salasana."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Ei RE-osaa. Jos järjestelmä ei käynnisty, pelastus vaatii Live USB -levyn."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Ei levyswapia. ZRAM on edelleen käytettävissä, mutta levyswap-tilaa ei ole."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Ei vielä uusia osioita. Lisää tarvittaessa ESP, yksi Root-osio ja valinnaisesti Swap ja RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE:n on oltava vähintään 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Palautusympäristö (RE)"
-
-msgid "Review optional partitions"
-msgstr "Tarkista valinnaiset osiot"
-
-msgid "Force continue"
-msgstr "Pakota jatku"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE vaatii vähintään 256 MiB. Se voi näyttää järjestelmätietoja myös silloin, kun asennettu järjestelmä ei käynnisty. Snapshot-palautus on käytettävissä vain Btrfs-järjestelmässä. RE on valinnainen; käytä Live USB -levyä pelastukseen, jos sitä ei ole määritetty."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Vaihda Manner-Kiinan ohjelmistolähteisiin"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Joitakin kiinalaisia ohjelmistolähteitä ei voitu määrittää. Asennus jatkuu käytettävissä olevilla lähteillä."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Levyn salaus on Pro-ominaisuus. Käy osoitteessa https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Valmistele näytön yhteensopivuustila"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Kroatia"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Jätä tyhjäksi, jos haluat pitää levyn salaamattomana. Käytä 8–128 tulostettavaa ASCII-merkkiä."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Lukituksen avauksessa voit käyttää valittua asettelua tai laiteohjelmiston asettelua."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Käynnistyksen lukituksen avaus käyttää laiteohjelmiston näppäimistöasettelua, yleensä US."
+
+msgid "Emergency recovery environment"
+msgstr "Hätäpalautusympäristö"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Luo hätäpalautusympäristö (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Varaa 256 MiB järjestelmän tarkistamiseen ja korjaamiseen myös silloin, kun se ei käynnisty."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro sisältää levynsalauksen ja hätäpalautusympäristön. Käy osoitteessa https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Ei vielä uusia osioita. Lisää tarvittaessa ESP-osio ja yksi Root-osio."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Tämä aktivointikoodi ei kelpaa. Tarkista se ja yritä uudelleen."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Tämä aktivointikoodi ei ole vielä aktiivinen. Tarkista ostovahvistuksesi."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Tämä aktivointikoodi on peruutettu eikä sitä voi käyttää."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Tämä aktivointikoodi on hyvitetty eikä ole enää aktiivinen."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Tämä aktivointikoodi on jo käytössä 7 aktiivisessa laitteessa. Poista vanhempi laite osoitteessa licenses.anduinos.com/MyLicenses (jos ostit ilman tiliä, lunasta koodi ensin)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Tämä aktivointikoodi on saavuttanut laiteaktivointirajan. Ota yhteyttä leadership@aiursoft.com tai käytä uutta koodia."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Vahvistusta ei voitu suorittaa loppuun. Tarkista koodisi tai käy osoitteessa licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro -version verkkoaktivointia varten AIURSOFT LIMITED vastaanottaa aktivointikoodisi, yhteyden IP-osoitteen, emolevyn mallin, tietokoneen nimen sekä paikallisesti yksisuuntaisesti tiivistetyn laitteistotunnisteen. Tietoja käytetään vain lisenssin tarkistamiseen, liitettyjen laitteiden hallintaan ja väärinkäytösten estämiseen; niitä ei koskaan myydä tai jaeta, eikä taustatelemetriaa ole. AnduinOS Community ei kerää mitään näistä tiedoista."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Valtuutan AIURSOFT LIMITEDin käsittelemään yllä olevia aktivointitietoja AnduinOS 2 Pro -version aktivoimiseksi"
+
+msgid "Change activation code"
+msgstr "Vaihda aktivointikoodi"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Asenna AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Aktivointikoodi"
+
+msgid "Verify Code"
+msgstr "Tarkista koodi"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Hallitse laitteita osoitteessa licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro vahvistettu offline-asennusta varten"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Aktivointikoodisi tallennetaan turvallisesti, jotta voit viimeistellä verkkoaktivoinnin kohdassa Tietoja AnduinOS:sta yhteyden muodostuttua."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro vahvistettu (päättyy {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro vahvistettu"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Verkkoaktivointi valmistuu automaattisesti, kun tietokoneesi nimi on määritetty."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Anna AnduinOS 2 Pro -aktivointikoodisi avataksesi koko levyn salauksen ja hätäpalautusympäristön."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Aktivoi AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS-versio"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (aktivoitu)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — aktivoi verkossa asennuksen jälkeen)"
+
+msgid "Activate AnduinOS online"
+msgstr "Aktivoi AnduinOS verkossa"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Vapaa AnduinOS. Nauti täysistä tietoturvapäivityksistä, järjestelmän suorituskyvystä ja tilannevedoksista."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS ammattikäyttöön. Saat levyn salauksen, palautusosion ja muita Pro-ominaisuuksia."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Osta AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Valitse versio"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Valitse tähän tietokoneeseen asennettava AnduinOS-versio"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Levyn salaus vaatii UEFI-käynnistyksen"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Tämä tietokone käynnistettiin Legacy BIOS (CSM) -tilassa. Ota levyn salaus käyttöön vaihtamalla laiteohjelmisto UEFI-tilaan ja käynnistämällä asennusohjelma uudelleen."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Vaihda UEFI-käynnistystilaan"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Tämä tietokone käynnistyi Legacy BIOS (CSM) -tilassa."
+
+msgid "Restart Computer"
+msgstr "Käynnistä tietokone uudelleen"
+
+msgid "Could not restart computer"
+msgstr "Tietokonetta ei voitu käynnistää uudelleen"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Tietokonetta ei voitu käynnistää uudelleen automaattisesti."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Tämä tietokone on tällä hetkellä käynnistetty Legacy BIOS (CSM) -yhteensopivuustilassa. Jos emolevysi tukee sitä, suosittelemme vahvasti vaihtamaan moderniin UEFI-tilaan ennen AnduinOS:n asentamista."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI tarjoaa luotettavamman käynnistyksen ja usean käyttöjärjestelmän hallinnan, nopeamman käynnistymisen, täyden Secure Boot -tuen ja vahvemman järjestelmän tietoturvasuojauksen."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Napsauta alla olevaa Käynnistä tietokone uudelleen -painiketta ja paina käynnistyksen aikana laiteohjelmiston asetusnäppäintä (yleensä F2, Del tai F12) avataksesi asetukset. Poista CSM tai Legacy Boot käytöstä, vaihda UEFI-tilaan ja käynnistä uudelleen tästä asennusmediasta. Jos laitteistosi ei tue UEFIa, voit ohittaa tämän vaiheen ja jatkaa asennusta."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Ystävä, tämän valinnan avulla voit ohittaa maksun ja käyttää AnduinOS:n maksullisia ominaisuuksia suoraan, ja se on täysin laillista. AnduinOS itse kunnioittaa GPL-lisenssiä. Jos sinulla on vaikea tilanne tai tarvitset näitä ominaisuuksia kiireellisesti, voit tehdä näin. Tämä jättää kuitenkin tiimimme ilman korvausta kehitystyöstämme. Jos tilanteesi paranee tulevaisuudessa, palaathan ostamaan Pro-lisenssin (https://www.anduinos.com/pro). Kiitämme lämpimästi järjestelmämme valinnasta."

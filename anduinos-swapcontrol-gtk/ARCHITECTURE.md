@@ -8,6 +8,8 @@ AnduinOS 虚拟内存配置的 GTK4 GUI。它必须区分三种完全不同的�
 - 旧版 AnduinOS 的 `/swapfile`：继续支持启停和调整大小；
 - Zram/Zswap/sysctl：写声明式配置，并交给 `anduinos-swap-config` 应用。
 
+当可选的 `anduinos-uresourced` 后端已安装时，它还提供独立的 **Memory Protection（内存保留）** 侧边栏标签页，用于配置桌面 cgroup 内存回收保护与前台应用优先级。
+
 `/proc/swaps` 中发现一个非 Zram 设备，绝不意味着它就是 `/swapfile`。状态读取和
 写入目标必须使用同一个明确的设备身份。
 
@@ -57,11 +59,21 @@ Swap header 后的可用页数，避免将安装器精确创建的容量误报�
 关闭该文件也必须显示明确警告；即使文件暂时 inactive，仍保持目标身份和调整锁。
 无关的 Swap 分区休眠配置不会阻止调整兼容文件。
 
+## 桌面内存保留（Memory Protection）
+
+`anduinos-swapcontrol-gtk` 同时构建 `noble-addon`、`resolute-addon` 与 `stonking-addon`，而 `anduinos-uresourced` 仅提供于 `resolute-addon` 与 `stonking-addon` 且允许用户自行卸载。因此：
+
+- 窗口启动时检测 `/usr/lib/anduinos-uresourced/helper` 是否存在；
+- 不存在时直接隐藏 **Memory Protection** 标签页，不给本包增加对 `anduinos-uresourced` 的硬依赖；
+- 状态读取直接调用 `/usr/lib/anduinos-uresourced/helper status`（无需提权）；
+- 写入与服务应用通过 `pkexec /usr/lib/anduinos-uresourced/helper set|reset|apply` 走 `anduinos-uresourced` 自带的 `com.anduinos.ResourcePolicy.configure` Polkit 动作，不把 `uresourced` 逻辑混入 `/usr/lib/anduinos-swapcontrol/helper`。
+
 ## 提权边界
 
-所有 root 操作通过 `/usr/lib/anduinos-swapcontrol/helper` 和一个 polkit action。Helper
+所有 Swap/Zram/Zswap/sysctl 的 root 操作通过 `/usr/lib/anduinos-swapcontrol/helper` 和一个 polkit action。Helper
 只接受固定语义的 Swapfile 操作，以及固定路径/固定 unit 的 Zram、Zswap、sysctl
 操作。不得重新引入可向 `dd`、`rm`、`tee` 或 `systemctl` 透传任意参数的入口。
+桌面资源保护变更则保持完全解耦，由 `/usr/lib/anduinos-uresourced/helper` 及其独立 polkit action 处理。
 
 ## 与 `anduinos-swap-config` 的关系
 

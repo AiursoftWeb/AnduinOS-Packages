@@ -18,9 +18,11 @@ from uuid import UUID
 
 LABEL = "AOS_RECOVERY"
 PAYLOAD = Path("/usr/lib/anduinos-recovery-env")
+KEYRING = Path("/usr/share/keyrings/anduinos-re-env.gpg")
 STATE = Path("/var/lib/anduinos-recovery-env/volume.json")
 DIRECTORY = "anduinos-recovery-env"
 FILES = ("vmlinuz", "initrd.img")
+PAYLOAD_ARTIFACTS = ("vmlinuz", "initrd.img", "manifest.json", "SHA256SUMS", "SHA256SUMS.sig")
 
 
 def run(*args, check=True):
@@ -55,10 +57,12 @@ def encrypted_root(device):
     container = rows[1][0]
     run("cryptsetup", "isLuks", "--type", "luks2", container)
     uuid = read_uuid(run("cryptsetup", "luksUUID", container))
-    expected = ["anduinos-root", f"UUID={uuid}", "none", "luks,x-initrd.attach"]
     entries = [line.split() for line in Path("/etc/crypttab").read_text().splitlines()
                if line.strip() and not line.lstrip().startswith("#")]
-    if [entry for entry in entries if entry[0] == "anduinos-root"] != [expected]:
+    selected = [entry for entry in entries if entry[0] == "anduinos-root"]
+    if (len(selected) != 1 or len(selected[0]) != 4
+            or selected[0][1:3] != [f"UUID={uuid}", "none"]
+            or not {"luks", "x-initrd.attach"}.issubset(selected[0][3].split(","))):
         raise RuntimeError("Encrypted recovery requires the installer's root binding")
     key = Path("/etc/anduinos-luks/machine.key")
     if key.is_symlink() or not key.is_file() or key.stat().st_size != 64:
@@ -93,15 +97,52 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify_payload(path):
-    manifest = json.loads((path / "manifest.json").read_text())
+def parse_sha256sums(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 4096:
+        raise RuntimeError("Invalid recovery SHA256SUMS manifest")
+    entries = {}
+    for line in path.read_text(encoding="ascii").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9._-]+)", line)
+        if match is None:
+            raise RuntimeError(f"Malformed SHA256SUMS entry: {line!r}")
+        checksum, name = match.groups()
+        if name in entries:
+            raise RuntimeError(f"Duplicate SHA256SUMS entry: {name}")
+        entries[name] = checksum
+    return entries
+
+
+def verify_payload(path, keyring=KEYRING, expected_arch=None):
+    manifest_path = path / "manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise RuntimeError("Missing recovery payload manifest")
+    manifest = json.loads(manifest_path.read_text())
     if manifest.get("schema") != 1 or set(manifest.get("files", {})) != set(FILES):
         raise RuntimeError("Invalid recovery payload manifest")
-    if manifest.get("architecture") != run("dpkg", "--print-architecture"):
+    arch = expected_arch if expected_arch is not None else run("dpkg", "--print-architecture")
+    if manifest.get("architecture") != arch:
         raise RuntimeError("Recovery payload architecture differs from the installed system")
+    sha256sums = path / "SHA256SUMS"
+    signature = path / "SHA256SUMS.sig"
+    if signature.is_symlink() or not signature.is_file() or signature.stat().st_size == 0:
+        raise RuntimeError("Missing recovery payload signature: SHA256SUMS.sig")
+    if keyring.is_symlink() or not keyring.is_file() or keyring.stat().st_size == 0:
+        raise RuntimeError(f"Missing recovery signing keyring: {keyring}")
+    verified = subprocess.run(
+        ["gpgv", "--keyring", str(keyring), str(signature), str(sha256sums)],
+        capture_output=True, text=True,
+    )
+    if verified.returncode != 0:
+        raise RuntimeError("Recovery payload signature verification failed")
+    signed_hashes = parse_sha256sums(sha256sums)
+    if set(signed_hashes) != set(FILES):
+        raise RuntimeError("Signed SHA256SUMS does not match expected recovery payload files")
     for name in FILES:
         file = path / name
-        if file.is_symlink() or not file.is_file() or digest(file) != manifest["files"][name]:
+        if file.is_symlink() or not file.is_file():
+            raise RuntimeError(f"Recovery payload file is missing: {name}")
+        actual = digest(file)
+        if actual != manifest["files"][name] or actual != signed_hashes[name]:
             raise RuntimeError(f"Recovery payload checksum failed: {name}")
     return manifest
 
@@ -231,12 +272,12 @@ printf '%s\\n' "${GRUB_CMDLINE_LINUX:-}" "${GRUB_CMDLINE_LINUX_DEFAULT:-}"
             # those unselected copies before checking space, or repeated
             # interruptions can make every later update fail on a full volume.
             prune_unselected_payloads(owned)
-            required = sum((PAYLOAD / name).stat().st_size for name in (*FILES, "manifest.json")) + 4 * 1024 * 1024
+            required = sum((PAYLOAD / name).stat().st_size for name in PAYLOAD_ARTIFACTS) + 4 * 1024 * 1024
             if shutil.disk_usage(mount).free < required:
                 raise RuntimeError("Not enough recovery space to stage an update while preserving the current image")
             candidate = Path(tempfile.mkdtemp(prefix="payload-", dir=owned))
             try:
-                for name in (*FILES, "manifest.json"):
+                for name in PAYLOAD_ARTIFACTS:
                     shutil.copyfile(PAYLOAD / name, candidate / name)
                     with (candidate / name).open("rb") as stream:
                         os.fsync(stream.fileno())
@@ -252,8 +293,9 @@ printf '%s\\n' "${GRUB_CMDLINE_LINUX:-}" "${GRUB_CMDLINE_LINUX_DEFAULT:-}"
                 if menu.read_text() != recovery_config:
                     raise RuntimeError("Recovery menu read-back failed")
                 run("sync", "-f", str(mount))
-                # One directory pointer selects both files. Never delete the old
-                # image before the complete replacement has been read back.
+                # One directory pointer selects all verified files. Never delete
+                # the previous bootable signed image before the replacement is
+                # completely staged, verified, and read back.
                 link = owned / "current.new"
                 link.unlink(missing_ok=True)
                 link.symlink_to(candidate.name)
@@ -277,37 +319,58 @@ printf '%s\\n' "${GRUB_CMDLINE_LINUX:-}" "${GRUB_CMDLINE_LINUX_DEFAULT:-}"
     print("Recovery environment deployed and volume unmounted.")
 
 
-def recovery_menu(binding, configured):
-    """One boot recipe for the installed and independent recovery menus."""
-    # grub-mkconfig exports the target's configured arguments, including in
-    # installer chroots. Never copy root flags or the running Live command line.
+def _boot_lines(binding, configured, indent):
     configured = shlex.split(configured)
     platform = "".join(" " + flag for flag in
                        ("clk_ignore_unused", "pd_ignore_unused", "arm64.nopauth")
                        if flag in configured)
     luks = binding.get("luks_uuid")
     unlock = f" anduinos.recovery.luks={luks}" if luks else ""
-    # The key is read from the already unlocked root, never copied to the
-    # public recovery volume. Missing keys retain a manual recovery path.
-    initrd = f"    initrd ($recovery)/{DIRECTORY}/current/initrd.img"
+    linux_line = (
+        f"{indent}linux ($recovery)/{DIRECTORY}/current/vmlinuz "
+        f"anduinos.recovery.root={binding['root_uuid']}{unlock} "
+        f"console=tty0 loglevel=3{platform}"
+    )
+    initrd_base = f"{indent}initrd ($recovery)/{DIRECTORY}/current/initrd.img"
     if luks:
-        initrd = f'''    search --no-floppy --fs-uuid --set=system {binding["root_uuid"]}
-    probe --fs --set=system_fs ($system)
-    set machine_key=/etc/anduinos-luks/machine.key
-    if [ "$system_fs" = btrfs ]; then
-        set machine_key=/@root/etc/anduinos-luks/machine.key
-    fi
-    if [ -f ($system)$machine_key ]; then
-{initrd} newc:/anduinos-unlock.key:($system)$machine_key
-    else
-{initrd}
-    fi'''
+        initrd_block = "\n".join([
+            f"{indent}search --no-floppy --fs-uuid --set=system {binding['root_uuid']}",
+            f"{indent}probe --fs --set=system_fs ($system)",
+            f"{indent}set machine_key=/etc/anduinos-luks/machine.key",
+            f'{indent}if [ "$system_fs" = btrfs ]; then',
+            f"{indent}    set machine_key=/@root/etc/anduinos-luks/machine.key",
+            f"{indent}fi",
+            f"{indent}if [ -f ($system)$machine_key ]; then",
+            f"{indent}    initrd ($recovery)/{DIRECTORY}/current/initrd.img newc:/anduinos-unlock.key:($system)$machine_key",
+            f"{indent}else",
+            f"{indent}    initrd ($recovery)/{DIRECTORY}/current/initrd.img",
+            f"{indent}fi",
+        ])
+    else:
+        initrd_block = initrd_base
+    return linux_line + "\n" + initrd_block
+
+
+def recovery_menu(binding, configured):
+    """One boot recipe for the installed and independent recovery menus."""
+    # grub-mkconfig exports the target's configured arguments, including in
+    # installer chroots. Never copy root flags or the running Live command line.
+    efi_boot = _boot_lines(binding, configured, "            ")
+    bios_boot = _boot_lines(binding, configured, "        ")
     return f'''menuentry 'AnduinOS Recovery Environment' --class recovery --id anduinos-recovery-env {{
     insmod part_gpt
     insmod ext2
     search --no-floppy --fs-uuid --set=recovery {binding["volume_uuid"]}
-    linux ($recovery)/{DIRECTORY}/current/vmlinuz anduinos.recovery.root={binding["root_uuid"]}{unlock} console=tty0 loglevel=3{platform}
-{initrd}
+    if [ "$grub_platform" = "efi" ]; then
+        if anduinos_verify_recovery "($recovery)/{DIRECTORY}/current"; then
+{efi_boot}
+        else
+            echo 'Refusing to boot unverified AnduinOS Recovery Environment.'
+            sleep 5
+        fi
+    else
+{bios_boot}
+    fi
 }}\n'''
 
 

@@ -12,9 +12,11 @@ from pages import (
     build_post_welcome_page,
     confirm_low_battery_override,
     low_battery_warning_needed,
+    reboot_computer,
     reboot_to_firmware_settings,
     recheck_power_requirement,
     secure_boot_recommendation_needed,
+    uefi_recommendation_needed,
 )
 
 class PowerPageRoutingTests(unittest.TestCase):
@@ -183,6 +185,83 @@ class PowerPageRoutingTests(unittest.TestCase):
         self.assertFalse(succeeded)
         self.assertEqual(error, "not supported")
 
+    def test_bios_routes_through_uefi_recommendation_not_secure_boot(self):
+        bios_platform = PlatformProbe(
+            Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+        )
+        shared = {
+            "development_mode": False,
+            "_platform_probe_result": bios_platform,
+        }
+        nav = object()
+        uefi_page = object()
+        with (
+            patch("pages.build_low_battery_page") as low,
+            patch(
+                "pages.build_uefi_recommendation_page", return_value=uefi_page
+            ) as uefi,
+            patch("pages.build_secure_boot_page") as secure_boot,
+            patch("pages.probe_platform") as probe,
+        ):
+            result = build_post_welcome_page(shared, nav, result=self.safe())
+        self.assertIs(result, uefi_page)
+        low.assert_not_called()
+        uefi.assert_called_once_with(shared, nav)
+        secure_boot.assert_not_called()
+        probe.assert_not_called()
+
+    def test_uefi_recommendation_routing(self):
+        bios = PlatformProbe(
+            Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+        )
+        bios_disabled = PlatformProbe(
+            Architecture.AMD64, Firmware.BIOS, SecureBoot.DISABLED
+        )
+        with patch("pages.probe_platform") as probe:
+            self.assertTrue(uefi_recommendation_needed({}, bios))
+            self.assertTrue(uefi_recommendation_needed({}, bios_disabled))
+            self.assertFalse(secure_boot_recommendation_needed({}, bios))
+            self.assertFalse(
+                secure_boot_recommendation_needed({}, bios_disabled)
+            )
+            self.assertFalse(
+                secure_boot_recommendation_needed(
+                    {"development_mode": True}, bios
+                )
+            )
+            self.assertFalse(
+                uefi_recommendation_needed(
+                    {}, self.platform(SecureBoot.DISABLED)
+                )
+            )
+            self.assertFalse(
+                uefi_recommendation_needed(
+                    {"development_mode": True},
+                    self.platform(SecureBoot.ENABLED),
+                )
+            )
+        probe.assert_not_called()
+
+    def test_plain_reboot_uses_systemctl_reboot_without_firmware_setup(self):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append((command, kwargs))
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        succeeded, error = reboot_computer(run)
+        self.assertTrue(succeeded)
+        self.assertEqual(error, "")
+        self.assertEqual(calls[0][0], ["systemctl", "reboot"])
+
+    def test_plain_reboot_reports_systemd_failure(self):
+        def run(command, **kwargs):
+            return subprocess.CompletedProcess(command, 1, "", "denied")
+
+        succeeded, error = reboot_computer(run)
+        self.assertFalse(succeeded)
+        self.assertEqual(error, "denied")
+
     def test_risk_override_requires_confirmation_and_is_session_only(self):
         first_session = {}
         self.assertTrue(low_battery_warning_needed(first_session, self.low()))
@@ -236,6 +315,7 @@ class PowerPageRoutingTests(unittest.TestCase):
                 "welcome",
                 "keyboard",
                 "software",
+                "edition",
                 "disk",
                 "storage-strategy",
                 "disk-layout",
@@ -257,7 +337,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "storage_strategy": "advanced-manual",
         }
         route = _planned_page_route(shared)
-        self.assertEqual(len(route), 14)
+        self.assertEqual(len(route), 16)
         self.assertEqual(route[:5], (
             "welcome",
             "low-battery",
@@ -265,7 +345,7 @@ class PowerPageRoutingTests(unittest.TestCase):
             "keyboard",
             "network",
         ))
-        self.assertEqual(route[8], "advanced-storage")
+        self.assertEqual(route[9:11], ("advanced-storage", "disk-layout"))
 
     def test_every_registered_footer_has_a_progress_route_entry(self):
         shared = {
@@ -281,11 +361,23 @@ class PowerPageRoutingTests(unittest.TestCase):
         registered_tags = set(re.findall(r'page_tag="([^"]+)"', source))
         manual_route = set(_planned_page_route(shared))
 
+        bios_shared = {
+            **shared,
+            "_platform_probe_result": PlatformProbe(
+                Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+            ),
+        }
+        bios_route = set(_planned_page_route(bios_shared))
+        self.assertIn("uefi-recommendation", bios_route)
+        self.assertNotIn("secure-boot-recommendation", bios_route)
+        self.assertIn("secure-boot-recommendation", manual_route)
+        self.assertNotIn("uefi-recommendation", manual_route)
+
         self.assertEqual(
-            registered_tags - {"guided-storage", "disk-layout", "firmware-check"},
+            registered_tags - {"guided-storage", "firmware-check"},
             # Installation retains its route position but has a task progress
             # bar instead of the configuration pages' navigation footer.
-            manual_route - {"progress"},
+            (manual_route | bios_route) - {"progress"},
         )
 
         erase_shared = {
@@ -295,6 +387,23 @@ class PowerPageRoutingTests(unittest.TestCase):
         erase_route = set(_planned_page_route(erase_shared))
         self.assertIn("disk-layout", erase_route)
         self.assertNotIn("advanced-storage", erase_route)
+
+    def test_bypass_payment_omits_edition_page_from_route(self):
+        shared = {
+            "_page_route_initialized": True,
+            "_power_probe_result": self.safe(),
+            "_platform_probe_result": self.platform(SecureBoot.ENABLED),
+            "_network_page_planned": False,
+            "storage_strategy": "erase-btrfs",
+            "pro_bypass_payment": True,
+        }
+        route = _planned_page_route(shared)
+        self.assertNotIn("edition", route)
+        self.assertEqual(
+            route[route.index("software") : route.index("disk") + 1],
+            ("software", "disk"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

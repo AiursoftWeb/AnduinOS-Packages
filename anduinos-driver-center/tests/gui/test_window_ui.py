@@ -15,7 +15,7 @@ from anduinos_driver_center.recovery import RecoveryState
 from anduinos_driver_center.core import (
     AudioState, DriverOption, HardwareDevice, GraphicsScan, PackageState, PrintingState, XboxState, XboxStatus,
 )
-from anduinos_secureboot.model import DkmsState, GrubState, SecureBootState
+from anduinos_secureboot.model import DkmsState, GrubState, SecureBootState, SecureBootStatus
 from anduinos_secureboot.identity import IdentityStatus
 
 
@@ -43,26 +43,41 @@ class WindowScanTests(unittest.TestCase):
         if hasattr(cls, "_fwupd_patcher"):
             cls._fwupd_patcher.stop()
 
+    @staticmethod
+    def _ready_secure_boot() -> SecureBootState:
+        return SecureBootState(
+            False, True, True, True, "serial", boot_loader="shim", setup_mode=False,
+            signing_identity=IdentityStatus(
+                purpose="unified", enrollment="enrolled",
+                key_present=True, key_valid=True, defaults_ready=True,
+            ),
+            grub=GrubState(
+                installed=True, signature="valid", enrollment="enrolled",
+                deployment="ready", active_chain="trusted",
+            ),
+        )
+
     def test_recovery_page_distinguishes_missing_update_and_unknown_states(self):
         from dataclasses import replace
+        ready_sb = self._ready_secure_boot()
         missing = RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None),
                                 None, False, False)
         cases = (
-            (missing, ["Recovery partition not found", "Not installed", "Recovery menu entry not found"]),
+            (missing, ["Ready", "Recovery partition not found", "Not installed", "Recovery menu entry not found"]),
             (replace(missing, partition=None, grub_entry=None,
                      package=PackageState("anduinos-recovery-env", True, "1"),
                      candidate="2", up_to_date=False),
-             ["Unknown", "Update available · 1 → 2", "Unable to read the GRUB menu"]),
+             ["Ready", "Unknown", "Update available · 1 → 2", "Unable to read the GRUB menu"]),
             (replace(missing, package=PackageState("anduinos-recovery-env", True, "1"),
                      up_to_date=None),
-             ["Recovery partition not found", "Unknown · 1", "Recovery menu entry not found"]),
+             ["Ready", "Recovery partition not found", "Unknown · 1", "Recovery menu entry not found"]),
         )
         for state, expected in cases:
             with self.subTest(expected=expected), patch.object(app, "_", side_effect=lambda text: text):
                 content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
                 window = Mock()
                 window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
-                app.DriverCenterWindow._recovery_page(window, state)
+                app.DriverCenterWindow._recovery_page(window, state, ready_sb)
                 rows = []
 
                 def visit(widget):
@@ -106,7 +121,10 @@ class WindowScanTests(unittest.TestCase):
             try:
                 for state, recovery, expected, navigation in cases:
                     with self.subTest(state=state):
-                        with patch.object(window, "_add_state_row", wraps=window._add_state_row) as add_row:
+                        with (
+                            patch.object(window, "_add_state_row", wraps=window._add_state_row) as add_row,
+                            patch("anduinos_driver_center.encryption_ui.unlock_keyboards", return_value={"it": "Italian"}),
+                        ):
                             page = create_encryption_page(window, state, recovery)
                         self.assertEqual([call.args[2] for call in add_row.call_args_list], expected)
                         self.assertTrue(all(call.args[3] is not False for call in add_row.call_args_list))
@@ -123,7 +141,7 @@ class WindowScanTests(unittest.TestCase):
                         visit(page)
                         self.assertEqual([button.get_label() for button in buttons],
                                          (["Recovery Environment"] if navigation else [])
-                                         + (["Open", "Open", "Open"] if state.root.encrypted is True else []))
+                                         + (["Open", "Open", "Open", "Open"] if state.root.encrypted is True else []))
                         labels = []
                         def collect_labels(widget):
                             if isinstance(widget, Gtk.Label):
@@ -142,6 +160,36 @@ class WindowScanTests(unittest.TestCase):
                                 buttons[0].emit("clicked")
                                 select.assert_called_once_with("recovery")
             finally:
+                window.destroy()
+
+    def test_boot_keyboard_dialog_applies_only_the_selected_id(self):
+        import json
+        from anduinos_driver_center.encryption_ui import BootKeyboardDialog, HELPER
+
+        def result(arguments, **kwargs):
+            selected = arguments[3] if len(arguments) == 4 else ""
+            return Mock(returncode=0, stdout=json.dumps({
+                "selected": selected, "layouts": {"it": "Italian"},
+            }))
+
+        window = Adw.ApplicationWindow(application=self.application)
+        with (
+            patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
+            patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
+            patch("anduinos_driver_center.encryption_ui.subprocess.run", side_effect=result) as run,
+        ):
+            thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
+            dialog = BootKeyboardDialog(window)
+            try:
+                self.assertFalse(dialog.apply.get_sensitive())
+                dialog.combo.set_selected(1)
+                self.assertTrue(dialog.apply.get_sensitive())
+                dialog.apply.emit("clicked")
+                self.assertEqual(run.call_args.args[0], ["pkexec", HELPER, "encryption-keyboard", "it"])
+                self.assertEqual(dialog.selected, "it")
+                self.assertFalse(dialog.apply.get_sensitive())
+            finally:
+                dialog.destroy()
                 window.destroy()
 
     def test_password_and_recovery_forms_validate_before_sending_secrets(self):
@@ -308,7 +356,7 @@ class WindowScanTests(unittest.TestCase):
                 state = RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None),
                                       None, False, False, {"reason": reason})
                 content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-                app.DriverCenterWindow._append_recovery_repair(Mock(), content, state)
+                app.DriverCenterWindow._append_recovery_repair(Mock(), content, state, self._ready_secure_boot())
                 labels, buttons = [], []
 
                 def visit(widget):
@@ -331,12 +379,140 @@ class WindowScanTests(unittest.TestCase):
             content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             state = RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None),
                                   None, False, False, {"reason": "ready", "plan": {"disk": "/dev/vda"}})
-            app.DriverCenterWindow._append_recovery_repair(window, content, state)
+            app.DriverCenterWindow._append_recovery_repair(window, content, state, self._ready_secure_boot())
             button = content.get_first_child().get_last_child()
             self.assertTrue(button.get_sensitive())
             button.emit("clicked")
             window._confirm_recovery_repair.assert_called_once_with(button, "prepare", state)
             window._run_action.assert_not_called()
+
+    def test_recovery_page_gates_all_steps_behind_anduinos_bootloader(self):
+        def collect(widget):
+            rows, labels, buttons = [], [], []
+            def visit(node):
+                if isinstance(node, Adw.ActionRow):
+                    rows.append(node)
+                if isinstance(node, Gtk.Label):
+                    labels.append(node.get_label())
+                if isinstance(node, Gtk.Button) and node.get_label():
+                    buttons.append(node)
+                child = node.get_first_child()
+                while child:
+                    visit(child)
+                    child = child.get_next_sibling()
+            visit(widget)
+            return rows, labels, buttons
+
+        ready_plan = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None),
+            "2", False, False, {"reason": "ready", "plan": {"disk": "/dev/vda"}},
+            PackageState("anduinos-grub", False, None),
+        )
+
+        # UEFI without AnduinOS Bootloader: blocks prepare and routes to Secure Boot.
+        with patch.object(app, "_", side_effect=lambda text: text):
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            window = Mock()
+            window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
+            window._append_recovery_repair = lambda box, st, sb: app.DriverCenterWindow._append_recovery_repair(window, box, st, sb)
+            sb = SecureBootState(True, True, True, True, "serial", grub=GrubState())
+            app.DriverCenterWindow._recovery_page(window, ready_plan, sb)
+            rows, labels, buttons = collect(content)
+            self.assertEqual(rows[0].get_title(), "AnduinOS Bootloader")
+            self.assertEqual(rows[0].get_subtitle(), "Not installed")
+            self.assertIn("1. Switch to AnduinOS Bootloader in Secure Boot", "\n".join(labels))
+            self.assertEqual([b.get_label() for b in buttons], ["Open Secure Boot"])
+            self.assertTrue(buttons[0].get_sensitive())
+            buttons[0].emit("clicked")
+            window._select_page.assert_called_once_with("secure-boot")
+            window._confirm_recovery_repair.assert_not_called()
+
+        # UEFI with AnduinOS Bootloader installed but pending MOK enrollment: Action required.
+        with patch.object(app, "_", side_effect=lambda text: text):
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            window = Mock()
+            window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
+            window._append_recovery_repair = lambda box, st, sb: app.DriverCenterWindow._append_recovery_repair(window, box, st, sb)
+            sb = SecureBootState(
+                True, True, True, True, "serial",
+                grub=GrubState(installed=True, signature="valid", enrollment="pending",
+                               deployment="ready", active_chain="trusted"),
+            )
+            app.DriverCenterWindow._recovery_page(window, ready_plan, sb)
+            rows, _labels, buttons = collect(content)
+            self.assertEqual(rows[0].get_subtitle(), "Action required")
+            self.assertEqual([b.get_label() for b in buttons], ["Open Secure Boot"])
+
+        # Legacy BIOS without anduinos-grub: Not available and no Secure Boot button.
+        with patch.object(app, "_", side_effect=lambda text: text):
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            window = Mock()
+            window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
+            window._append_recovery_repair = lambda box, st, sb: app.DriverCenterWindow._append_recovery_repair(window, box, st, sb)
+            legacy_sb = SecureBootState(
+                False, False, False, False, None,
+                status=SecureBootStatus.UNSUPPORTED, firmware_reason="legacy-bios",
+            )
+            app.DriverCenterWindow._recovery_page(window, ready_plan, legacy_sb)
+            rows, labels, buttons = collect(content)
+            self.assertEqual(rows[0].get_subtitle(), "Not available")
+            self.assertIn("cannot be switched online", "\n".join(labels))
+            self.assertEqual(buttons, [])
+
+        # Legacy BIOS with anduinos-grub installed: Ready and preparation allowed.
+        with patch.object(app, "_", side_effect=lambda text: text):
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            window = Mock()
+            window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
+            window._append_recovery_repair = lambda box, st, sb: app.DriverCenterWindow._append_recovery_repair(window, box, st, sb)
+            legacy_sb = SecureBootState(
+                False, False, False, False, None,
+                status=SecureBootStatus.UNSUPPORTED, firmware_reason="legacy-bios",
+            )
+            legacy_ready = replace(ready_plan, bootloader_package=PackageState("anduinos-grub", True, "2.1.0-7"))
+            app.DriverCenterWindow._recovery_page(window, legacy_ready, legacy_sb)
+            rows, _labels, buttons = collect(content)
+            self.assertEqual(rows[0].get_subtitle(), "Ready")
+            self.assertEqual([b.get_label() for b in buttons], ["Shrink swap partition and create recovery partition"])
+
+        # Unknown Secure Boot probe: Unknown and Scan again.
+        with patch.object(app, "_", side_effect=lambda text: text):
+            content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            window = Mock()
+            window._page_shell.return_value = (Gtk.ScrolledWindow(), content)
+            window._append_recovery_repair = lambda box, st, sb: app.DriverCenterWindow._append_recovery_repair(window, box, st, sb)
+            unknown_sb = SecureBootState(False, False, False, False, None, status=SecureBootStatus.UNKNOWN)
+            app.DriverCenterWindow._recovery_page(window, ready_plan, unknown_sb)
+            rows, _labels, buttons = collect(content)
+            self.assertEqual(rows[0].get_subtitle(), "Unknown")
+            self.assertEqual([b.get_label() for b in buttons], ["Scan again"])
+            buttons[0].emit("clicked")
+            window.refresh.assert_called_once_with()
+
+        # Home page overview card reflects bootloader-required state for entitled Pro users.
+        from anduinos_driver_center.encryption import EncryptionState, VolumeState
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=True)
+            try:
+                audio = AudioState(PackageState("firmware-sof-anduinos", True, "1"),
+                                   PackageState("alsa-ucm-conf-anduinos", True, "1"), True, True, (), ())
+                printing = PrintingState(True, True, (), (), None, (), (), (), ())
+                xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+                btrfs = EncryptionState(root=VolumeState("/dev/vda3", "btrfs", False))
+                with patch.object(window, "_overview_card", wraps=window._overview_card) as card:
+                    window._home_page(
+                        GraphicsScan(),
+                        SecureBootState(True, True, True, True, "serial", grub=GrubState()),
+                        xbox, audio, printing, DkmsState(), ready_plan, btrfs,
+                    )
+                rec_call = next(c for c in card.call_args_list if c.args[1] == "Recovery Environment")
+                self.assertEqual(rec_call.args[2], "Action required")
+                self.assertEqual(rec_call.args[3], "Switch to AnduinOS Bootloader in Secure Boot")
+                self.assertEqual(rec_call.args[4], "warning-pill")
+            finally:
+                window.destroy()
 
     def test_graphics_subtitle_reports_driver_state_without_vendor_information(self):
         device = HardwareDevice("gpu", "", "", driver_state_known=True,
@@ -362,7 +538,7 @@ class WindowScanTests(unittest.TestCase):
 
     def test_community_pro_cards_and_bypass_management_survive_rescan(self):
         from anduinos_driver_center.encryption import EncryptionState, VolumeState
-        scan = (GraphicsScan(), SecureBootState(False, True, False, False, None),
+        scan = (GraphicsScan(), self._ready_secure_boot(),
                 XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False), DkmsState(),
                 AudioState(PackageState("firmware-sof-anduinos", True, "1"),
                            PackageState("alsa-ucm-conf-anduinos", True, "1"), True, True, (), ()),
@@ -397,18 +573,18 @@ class WindowScanTests(unittest.TestCase):
                                               ("encryption", "Disk Encryption")):
                             card = next(card for card in cards if any(isinstance(label, Gtk.Label)
                                         and label.get_label() == title for label in descendants(card)))
-                            with patch.object(app.Gtk, "show_uri") as uri:
+                            with patch.object(window, "_open_about_anduinos") as launch_aosver:
                                 card.emit("clicked")
                             if entitled:
-                                uri.assert_not_called()
+                                launch_aosver.assert_not_called()
                                 self.assertEqual(window.stack.get_visible_child_name(), target)
                                 self.assertIsNotNone(window.stack.get_child_by_name(target))
                             else:
                                 labels = [label.get_label() for label in descendants(card)
                                           if isinstance(label, Gtk.Label)]
                                 self.assertIn("👑 Pro feature", labels)
-                                self.assertIn("Purchase AnduinOS Pro", labels)
-                                uri.assert_called_once_with(window, "https://www.anduinos.com/pro", 0)
+                                self.assertIn("Purchase AnduinOS 2 Pro", labels)
+                                launch_aosver.assert_called_once_with()
                                 self.assertIsNone(window.stack.get_child_by_name(target))
                                 self.assertEqual(window.stack.get_visible_child_name(), "home")
                                 rows = [window.device_list.get_row_at_index(i)
@@ -504,9 +680,10 @@ class WindowScanTests(unittest.TestCase):
 
                         visit(page)
                         self.assertEqual([row.get_title() for row in rows],
-                                         ["Recovery partition", "Recovery package", "GRUB menu entry"])
-                        self.assertIn("Up to date", rows[1].get_subtitle())
-                        self.assertEqual(rows[2].get_subtitle(), "Present")
+                                         ["AnduinOS Bootloader", "Recovery partition", "Recovery package", "GRUB menu entry"])
+                        self.assertEqual(rows[0].get_subtitle(), "Ready")
+                        self.assertIn("Up to date", rows[2].get_subtitle())
+                        self.assertEqual(rows[3].get_subtitle(), "Present")
             finally:
                 window.destroy()
             firmware_start.assert_called_once()
@@ -595,3 +772,82 @@ class WindowScanTests(unittest.TestCase):
                 self.assertLessEqual(content_min_w, 385)
             finally:
                 window.destroy()
+
+
+    def test_pro_unactivated_states_hide_sidebar_tabs_and_launch_aosver(self):
+        from anduinos_license.state import SystemLicenseState
+
+        scan = (
+            GraphicsScan(),
+            SecureBootState(False, True, False, False, None),
+            XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False),
+            DkmsState(),
+            AudioState(
+                PackageState("firmware-sof-anduinos", True, "1"),
+                PackageState("alsa-ucm-conf-anduinos", True, "1"),
+                True, True, (), (),
+            ),
+            PrintingState(True, True, (), (), None, (), (), (), ()),
+            RecoveryState(False, (), PackageState("anduinos-recovery-env", False, None), None, False, False),
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        for lic_state in (
+            SystemLicenseState.PRO_OFFLINE_UNSIGNED,
+            SystemLicenseState.PRO_UNACTIVATED,
+        ):
+            with (
+                self.subTest(state=lic_state),
+                patch.object(app.DriverCenterWindow, "refresh"),
+                patch.object(app.FirmwareManager, "start"),
+                patch.object(app.ComputerPage, "reload"),
+                patch.object(app, "_", side_effect=lambda s: s),
+            ):
+                window = app.DriverCenterWindow(
+                    self.application,
+                    has_pro_entitlement=False,
+                    license_state=lic_state,
+                )
+                try:
+                    window._apply_scan(*scan)
+                    # Driver Center MUST NOT expose any activation code Gtk.Entry!
+                    self.assertEqual(
+                        [w for w in descendants(window) if isinstance(w, Gtk.Entry)],
+                        [],
+                    )
+                    # Both Pro tabs MUST be hidden from the left sidebar & stack
+                    sidebar_pages = []
+                    idx = 0
+                    while (row := window.device_list.get_row_at_index(idx)) is not None:
+                        sidebar_pages.append(row.page_name)
+                        idx += 1
+                    self.assertNotIn("encryption", sidebar_pages)
+                    self.assertNotIn("recovery", sidebar_pages)
+                    self.assertIsNone(window.stack.get_child_by_name("encryption"))
+                    self.assertIsNone(window.stack.get_child_by_name("recovery"))
+
+                    # Home page still shows Pro feature cards; clicking opens aosver
+                    home = window.stack.get_child_by_name("home")
+                    for title in ("Recovery Environment", "Disk Encryption"):
+                        card = next(
+                            w for w in descendants(home)
+                            if isinstance(w, Gtk.Button)
+                            and any(
+                                isinstance(lbl, Gtk.Label) and lbl.get_label() == title
+                                for lbl in descendants(w)
+                            )
+                        )
+                        labels = [lbl.get_label() for lbl in descendants(card) if isinstance(lbl, Gtk.Label)]
+                        self.assertIn("👑 Pro feature", labels)
+                        self.assertIn("Activate AnduinOS 2 Pro", labels)
+                        with patch.object(window, "_open_about_anduinos") as launch_aosver:
+                            card.emit("clicked")
+                            launch_aosver.assert_called_once_with()
+                finally:
+                    window.destroy()

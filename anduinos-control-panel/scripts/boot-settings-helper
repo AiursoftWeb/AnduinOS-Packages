@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
@@ -12,12 +13,41 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    from anduinos_control_panel import _boot_policy as boot_policy
+except ImportError:
+    try:
+        import anduinos_boot_policy as boot_policy  # type: ignore[no-redef]
+    except ImportError:
+        if "__file__" in globals():
+            _policy_source = Path(__file__).resolve().parents[2] / "lib/boot_policy.py"
+        else:
+            _policy_source = next(
+                (base / "lib/boot_policy.py" for base in (Path.cwd(), *Path.cwd().parents) if (base / "lib/boot_policy.py").is_file()),
+                Path("../lib/boot_policy.py"),
+            )
+        _policy_spec = importlib.util.spec_from_file_location(
+            "_boot_policy", _policy_source
+        )
+        if _policy_spec is None or _policy_spec.loader is None:
+            raise ImportError(f"Cannot load boot policy module from {_policy_source}")
+        boot_policy = importlib.util.module_from_spec(_policy_spec)
+        sys.modules[_policy_spec.name] = boot_policy
+        _policy_spec.loader.exec_module(boot_policy)
+
 
 CONFIGURATION_PATH = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
 UPDATE_GRUB = "/usr/sbin/update-grub"
 GRUB_MENU = Path("/boot/grub/grub.cfg")
+ANDUINOS_BOOT_POLICY_ENGINE = Path(
+    "/usr/lib/python3/dist-packages/anduinos_boot_policy.py"
+)
 MINIMUM_TIMEOUT = 0
 MAXIMUM_TIMEOUT = 300
+TIMEOUT_POLICY_AUTOMATIC = "automatic"
+TIMEOUT_POLICY_EXPLICIT = "explicit"
+TIMEOUT_POLICY_INDEFINITE = "indefinite"
+TIMEOUT_POLICY_UNCHANGED = "unchanged"
 DISPLAY_HIGH_RESOLUTION = "high-resolution"
 DISPLAY_AUTOMATIC = "automatic"
 DISPLAY_LARGE_TEXT = "large-text"
@@ -25,100 +55,117 @@ DISPLAY_MODES = {DISPLAY_HIGH_RESOLUTION, DISPLAY_AUTOMATIC, DISPLAY_LARGE_TEXT}
 LARGE_TEXT_GFXMODE = "1440x900,1280x800,1280x720,1024x768,auto"
 DRM_CONNECTORS = Path("/sys/class/drm")
 RESOLUTION_PATTERN = re.compile(r"([1-9][0-9]{2,3})x([1-9][0-9]{2,3})\Z")
+MANAGED_TIMEOUT_LINE_PATTERN = re.compile(
+    rb"^\s*(?:export\s+)?(?:"
+    rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT)"
+    rb"|ANDUINOS_BOOT_(?:TIMEOUT_POLICY|LEGACY_EFFECTIVE_TIMEOUT|LEGACY_EFFECTIVE_STYLE)"
+    rb")\s*="
+)
+MANAGED_LINE_PATTERN = re.compile(
+    rb"^\s*(?:export\s+)?(?:"
+    rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX)"
+    rb"|ANDUINOS_BOOT_(?:TIMEOUT_POLICY|LEGACY_EFFECTIVE_TIMEOUT|LEGACY_EFFECTIVE_STYLE)"
+    rb")\s*="
+)
 
 
 def boot_systems(content: str) -> dict:
     """Read the standard grub-mkconfig format, never execute GRUB code.
 
-    Offer ordinary top-level Linux/os-prober IDs and the AnduinOS installer's
-    Windows entries. Older installer entries have no ID, so use their unique,
-    fixed English title as the GRUB selector. Never use an unstable menu index
-    for writes. Custom generators and arbitrary GRUB programs are unsupported.
-    Unknown defaults (including saved defaults) are deliberately left alone.
+    Delegates parsing to the shared ``boot_policy.analyze_grub_cfg`` engine so
+    Control Panel and ``anduinos-grub`` share identical selectable-entry rules
+    (top-level ``10_linux``, ``30_os-prober``, ``42_anduinos_windows``, and
+    ``43_anduinos_linux`` entries).
     """
-    entries = []
-    section = ""
-    depth = 0
-    position = 0
-    defaults = []
-    titles = []
-    title_selectors = set()
-    for line in content.splitlines():
-        if line.startswith("### BEGIN /etc/grub.d/"):
-            section = line.removeprefix("### BEGIN /etc/grub.d/").split()[0]
-        elif line.startswith("### END "):
-            section = ""
-        words = shlex.split(line, comments=True)
-        if not words:
-            continue
-        if words[:2] == ["set", "default=${next_entry}"] and section == "00_header":
-            continue
-        if (
-            words == ["set", "default=${btrfs_snapshots_manager_next_entry}"]
-            and section == "01_anduinos_btrfs_snapshots_manager_env"
-        ):
-            # The snapshot manager consumes this override for one boot only;
-            # the UI edits the persistent default from 00_header.
-            continue
-        if words[0] == "set" and len(words) >= 2 and words[1].startswith("default="):
-            defaults.append(words[1][8:] if section == "00_header" else None)
-        header = words[0] in {"menuentry", "submenu"}
-        if header and depth == 0:
-            if len(words) < 3:
-                raise ValueError("Incomplete GRUB menu entry")
-            titles.append(words[1])
-            index = position
-            position += 1
-            identifier = None
-            for offset, word in enumerate(words[2:], 2):
-                if word in {"--id", "$menuentry_id_option", "${menuentry_id_option}"} and offset + 1 < len(words):
-                    identifier = words[offset + 1]
-                elif word.startswith("--id="):
-                    identifier = word[5:]
-            if (
-                words[0] == "menuentry"
-                and len(words) > 2
-                and words[-1] == "{"
-                and section in {"10_linux", "30_os-prober"}
-                and identifier
-                and re.fullmatch(r"(?:gnulinux-simple-|osprober-(?:efi-|chain-|gnulinux-simple-))[A-Za-z0-9_.:+/-]+", identifier)
-            ):
-                entries.append({"id": identifier, "title": words[1], "index": index})
-            elif (
-                section == "42_anduinos_windows"
-                and words[0] == "menuentry"
-                and words[-1] == "{"
-                and identifier is None
-                and re.fullmatch(r"Windows Boot Manager(?: \(disk [1-9][0-9]*\))?", words[1])
-                and words[2:-1] == ["--class", "windows", "--class", "os"]
-            ):
-                title_selectors.add(words[1])
-                entries.append({"id": words[1], "title": words[1], "index": index})
-        # Generated commands put structural braces in separate words. Ignore
-        # the title, which may itself contain braces or escaped apostrophes.
-        structural = words[2:] if header else words
-        depth += structural.count("{") - structural.count("}")
-        if depth < 0:
-            raise ValueError("Unrecognized GRUB menu structure")
-    if depth:
-        raise ValueError("Incomplete GRUB menu structure")
-    ids = [entry["id"] for entry in entries]
-    entries = [
-        entry for entry in entries
-        if ids.count(entry["id"]) == 1
-        and (entry["id"] not in title_selectors or titles.count(entry["title"]) == 1)
-    ]
-    current = None
-    if len(defaults) == 1 and defaults[0] is not None:
-        value = defaults[0]
-        matches = [entry for entry in entries if value in {entry["id"], entry["title"], str(entry["index"])}]
-        if len(matches) == 1:
-            current = matches[0]["id"]
-    return {"entries": entries, "current": current}
+    analysis = boot_policy.analyze_grub_cfg(content)
+    return {
+        "entries": [
+            {"id": entry.entry_id, "title": entry.title, "index": entry.index}
+            for entry in analysis.selectable_entries
+        ],
+        "current": analysis.current_default_id,
+    }
 
 
 def read_boot_systems() -> dict:
     return boot_systems(GRUB_MENU.read_text(encoding="utf-8"))
+
+
+def _sysconfdir_for_configuration(config_path: Path) -> Path:
+    if (
+        len(config_path.parents) >= 3
+        and config_path.parent.name == "grub.d"
+        and config_path.parents[1].name == "default"
+    ):
+        return config_path.parents[2]
+    return Path("/etc")
+
+
+def policy_engine_installed() -> bool:
+    """Return whether anduinos-grub's mkconfig boot policy engine is installed.
+
+    AnduinOS must remain fully compatible with BOTH bootloaders:
+    - anduinos-grub (new installs and users who opted in via Secure Boot Status)
+    - Ubuntu upstream GRUB (legacy upgraded users who have not switched, plus
+      the Live/Installer USB which boots Ubuntu's Microsoft-signed shim+GRUB
+      for first-boot Secure Boot).
+
+    Never assume anduinos-grub is installed; probe the mkconfig engine here and
+    emit standard GRUB_TIMEOUT / GRUB_TIMEOUT_STYLE fallbacks when absent.
+    """
+    return ANDUINOS_BOOT_POLICY_ENGINE.is_file()
+
+
+def inspect_boot_policy() -> dict:
+    inspection = boot_policy.inspect_system(
+        sysconfdir=_sysconfdir_for_configuration(CONFIGURATION_PATH),
+        grubdir=GRUB_MENU.parent,
+        query_logind=True,
+    )
+    inspection["policy_engine_installed"] = policy_engine_installed()
+    return inspection
+
+
+def _automatic_upstream_grub_fallback() -> tuple[str, int]:
+    """Resolve standard GRUB timeout/style fallback when anduinos-grub is absent."""
+    sysconfdir = _sysconfdir_for_configuration(CONFIGURATION_PATH)
+    try:
+        _requested, safety = boot_policy.read_config_inputs(sysconfdir=sysconfdir)
+    except (OSError, ValueError):
+        safety = boot_policy.SafetyConstraints()
+
+    try:
+        capabilities = boot_policy.detect_capabilities(
+            GRUB_MENU.parent, query_logind=False
+        )
+    except (OSError, ValueError):
+        capabilities = boot_policy.BootCapabilities()
+
+    entries: tuple = ()
+    try:
+        cfg_text = GRUB_MENU.read_text(encoding="utf-8", errors="surrogateescape")
+        entries = boot_policy.analyze_grub_cfg(cfg_text).entries
+    except (OSError, UnicodeError, ValueError):
+        entries = ()
+
+    effective = boot_policy.resolve(
+        boot_policy.RequestedBootPolicy(mode=boot_policy.TimeoutMode.AUTOMATIC),
+        capabilities,
+        entries,
+        safety,
+        boot_policy.BootFailureState.HEALTHY,
+    )
+    style = (
+        effective.normal_style
+        if effective.normal_style in {"menu", "hidden"}
+        else "menu"
+    )
+    timeout = (
+        effective.normal_timeout
+        if isinstance(effective.normal_timeout, int)
+        else boot_policy.AUTO_SINGLE_OS_TIMEOUT
+    )
+    return (style, timeout)
 
 
 def parse_timeout(value: str) -> int:
@@ -130,6 +177,35 @@ def parse_timeout(value: str) -> int:
             f"timeout must be between {MINIMUM_TIMEOUT} and {MAXIMUM_TIMEOUT} seconds"
         )
     return timeout
+
+
+def parse_timeout_policy(value: str | int) -> tuple[str, int | None]:
+    """Validate a requested boot wait policy token or numeric timeout."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        if value == -1:
+            return (TIMEOUT_POLICY_INDEFINITE, -1)
+        if MINIMUM_TIMEOUT <= value <= MAXIMUM_TIMEOUT:
+            return (TIMEOUT_POLICY_EXPLICIT, value)
+        raise ValueError(
+            f"timeout must be between {MINIMUM_TIMEOUT} and {MAXIMUM_TIMEOUT} seconds"
+        )
+    if not isinstance(value, str):
+        raise ValueError("invalid boot wait policy")
+    if value == TIMEOUT_POLICY_AUTOMATIC:
+        return (TIMEOUT_POLICY_AUTOMATIC, None)
+    if value in {TIMEOUT_POLICY_INDEFINITE, "-1"}:
+        return (TIMEOUT_POLICY_INDEFINITE, -1)
+    if value == TIMEOUT_POLICY_UNCHANGED:
+        return (TIMEOUT_POLICY_UNCHANGED, None)
+    return (TIMEOUT_POLICY_EXPLICIT, parse_timeout(value))
+
+
+def _canonical_policy_argument(value: str) -> str | int:
+    mode, seconds = parse_timeout_policy(value)
+    if mode == TIMEOUT_POLICY_EXPLICIT:
+        assert seconds is not None
+        return seconds
+    return mode
 
 
 def parse_display_mode(value: str) -> str:
@@ -173,7 +249,15 @@ def preferred_graphics_mode(connectors: Path = DRM_CONNECTORS) -> str:
     return max(candidates)[1]
 
 
-def configuration_for(timeout: int, display_mode: str, *, preferred_mode: str | None = None) -> bytes:
+def configuration_for(
+    timeout_policy: str | int,
+    display_mode: str,
+    *,
+    preferred_mode: str | None = None,
+    preserved_timeout_lines: bytes = b"",
+    automatic_fallback: tuple[str, int] | None = None,
+) -> bytes:
+    mode, seconds = parse_timeout_policy(timeout_policy)
     if display_mode == DISPLAY_HIGH_RESOLUTION:
         resolution = preferred_mode or preferred_graphics_mode()
         if not RESOLUTION_PATTERN.fullmatch(resolution):
@@ -183,13 +267,37 @@ def configuration_for(timeout: int, display_mode: str, *, preferred_mode: str | 
         gfxmode = "auto"
     else:
         gfxmode = LARGE_TEXT_GFXMODE
-    return (
-        "# Managed by AnduinOS Control Panel.\n"
-        f"GRUB_TIMEOUT={timeout}\n"
-        f"GRUB_RECORDFAIL_TIMEOUT={timeout}\n"
-        f'GRUB_GFXMODE="{gfxmode}"\n'
-        'GRUB_GFXPAYLOAD_LINUX="auto"\n'
-    ).encode("ascii")
+
+    lines = [b"# Managed by AnduinOS Control Panel.\n"]
+    if mode == TIMEOUT_POLICY_AUTOMATIC:
+        if automatic_fallback is not None:
+            fallback_style, fallback_timeout = automatic_fallback
+            # Write standard GRUB fallback values before the policy marker so
+            # stock Ubuntu GRUB applies sensible Automatic timing while
+            # boot_policy.read_config_inputs() still resolves mode=automatic.
+            lines.append(f"GRUB_TIMEOUT_STYLE={fallback_style}\n".encode("ascii"))
+            lines.append(f"GRUB_TIMEOUT={fallback_timeout}\n".encode("ascii"))
+        lines.append(b"ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n")
+    elif mode == TIMEOUT_POLICY_INDEFINITE:
+        lines.append(b"ANDUINOS_BOOT_TIMEOUT_POLICY=indefinite\n")
+        lines.append(b"GRUB_TIMEOUT_STYLE=menu\n")
+        lines.append(b"GRUB_TIMEOUT=-1\n")
+    elif mode == TIMEOUT_POLICY_UNCHANGED:
+        if preserved_timeout_lines:
+            lines.append(
+                preserved_timeout_lines
+                if preserved_timeout_lines.endswith(b"\n")
+                else preserved_timeout_lines + b"\n"
+            )
+    else:
+        assert seconds is not None
+        lines.append(b"ANDUINOS_BOOT_TIMEOUT_POLICY=explicit\n")
+        lines.append(b"GRUB_TIMEOUT_STYLE=menu\n")
+        lines.append(f"GRUB_TIMEOUT={seconds}\n".encode("ascii"))
+
+    lines.append(f'GRUB_GFXMODE="{gfxmode}"\n'.encode("ascii"))
+    lines.append(b'GRUB_GFXPAYLOAD_LINUX="auto"\n')
+    return b"".join(lines)
 
 
 def replace_configuration(content: bytes | None) -> None:
@@ -230,34 +338,54 @@ def update_grub() -> None:
 
 
 def set_settings(
-    timeout: int,
+    timeout_policy: str | int,
     display_mode: str,
     default_id: str | None = None,
     *,
     preferred_mode: str | None = None,
 ) -> None:
-    timeout = parse_timeout(str(timeout))
+    mode, seconds = parse_timeout_policy(timeout_policy)
+    normalized_policy: str | int = (
+        seconds if mode == TIMEOUT_POLICY_EXPLICIT and seconds is not None else mode
+    )
     display_mode = parse_display_mode(display_mode)
     try:
         previous = CONFIGURATION_PATH.read_bytes()
     except FileNotFoundError:
         previous = None
 
+    previous_lines = (previous or b"").splitlines(keepends=True)
+    preserved_timeout_lines = b"".join(
+        line for line in previous_lines if MANAGED_TIMEOUT_LINE_PATTERN.match(line)
+    )
+
     # Preserve unrelated lines verbatim. Omitting default_id must preserve even
     # custom/default=saved expressions, including requests from older clients.
-    managed = re.compile(rb"^\s*(?:export\s+)?GRUB_(?:TIMEOUT|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX)\s*=")
     configuration = b"".join(
-        line for line in (previous or b"").splitlines(keepends=True)
-        if not managed.match(line) and line != b"# Managed by AnduinOS Control Panel.\n"
+        line
+        for line in previous_lines
+        if not MANAGED_LINE_PATTERN.match(line)
+        and line != b"# Managed by AnduinOS Control Panel.\n"
     )
     if configuration and not configuration.endswith(b"\n"):
         configuration += b"\n"
-    configuration += configuration_for(timeout, display_mode, preferred_mode=preferred_mode)
+    automatic_fallback = (
+        _automatic_upstream_grub_fallback()
+        if mode == TIMEOUT_POLICY_AUTOMATIC and not policy_engine_installed()
+        else None
+    )
+    configuration += configuration_for(
+        normalized_policy,
+        display_mode,
+        preferred_mode=preferred_mode,
+        preserved_timeout_lines=preserved_timeout_lines,
+        automatic_fallback=automatic_fallback,
+    )
     if default_id is not None:
         if default_id not in {entry["id"] for entry in read_boot_systems()["entries"]}:
             raise ValueError("The selected operating system is no longer available. Reopen Startup and Boot to reload the operating systems.")
         # Append the explicit choice last so it overrides previous assignments.
-        configuration += f"GRUB_DEFAULT={shlex.quote(default_id)}\n".encode("ascii")
+        configuration += f"GRUB_DEFAULT={shlex.quote(default_id)}\n".encode("utf-8")
     replace_configuration(configuration)
     try:
         update_grub()
@@ -279,7 +407,7 @@ def set_timeout(timeout: int) -> None:
     """Compatibility action for older Control Panel clients."""
 
     try:
-        current = CONFIGURATION_PATH.read_text(encoding="ascii")
+        current = CONFIGURATION_PATH.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         current = ""
     if 'GRUB_GFXMODE="auto"' in current:
@@ -302,13 +430,20 @@ def main(arguments: list[str]) -> int:
     try:
         match arguments:
             case ["list-systems"]:
-                print(json.dumps(read_boot_systems(), ensure_ascii=True))
+                payload = dict(read_boot_systems())
+                if "inspection" not in payload:
+                    payload["inspection"] = inspect_boot_policy()
+                print(json.dumps(payload, ensure_ascii=True))
                 return 0
-            case ["set-settings", timeout, display_mode, default_id]:
-                set_settings(parse_timeout(timeout), parse_display_mode(display_mode), default_id)
-            case ["set-settings", timeout, display_mode]:
+            case ["set-settings", timeout_policy, display_mode, default_id]:
                 set_settings(
-                    parse_timeout(timeout),
+                    _canonical_policy_argument(timeout_policy),
+                    parse_display_mode(display_mode),
+                    default_id,
+                )
+            case ["set-settings", timeout_policy, display_mode]:
+                set_settings(
+                    _canonical_policy_argument(timeout_policy),
                     parse_display_mode(display_mode),
                 )
             case ["set-timeout", value]:

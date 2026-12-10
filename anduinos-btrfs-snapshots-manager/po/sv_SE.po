@@ -2055,3 +2055,299 @@ msgstr "Återställningen kan starta om datorn en gång till. Du kan behöva lå
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Återställ denna äldre ögonblicksbild med Live Rescue Center från ett installations-USB, eller använd återställningsmiljön."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "En planerad uppföljningskontroll väntar på nätström."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Avancerade inställningar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "All verifierad data och metadata matchade sina kontrollsummor."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "En integritetskontroll upptäckte och reparerade {0} skadade kopior. Håll säkerhetskopior aktuella och kontrollera diskens hälsa."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "En integritetskontroll hittade {0} okorrigerbara fel på systemdisken. Säkerhetskopiera viktiga filer och kontrollera lagringsenheten."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "En avbruten kontroll återupptas automatiskt när nätström är ansluten."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "En avbruten kontroll återupptas automatiskt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Tillämpa schemaläggning och begränsningar"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Automatiska filsystemsinintegritetskontroller kunde inte tillämpa hastighetsbegränsningen och utsattes upprepade gånger. Öppna Diskhälsa för att granska detaljer."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Automatiska filsystemsinintegritetskontroller kunde inte köras eftersom rotfilsystemet är monterat skrivskyddat. Öppna Diskhälsa för att granska detaljer."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Automatiska filsystemsinintegritetskontroller har upprepade gånger misslyckats med att slutföras. Öppna Diskhälsa för att granska detaljer."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Automatisk integritetskontroll behöver uppmärksamhet"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Automatiska integritetskontroller"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Automatiska integritetskontroller behöver uppmärksamhet"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Säkerhetskopiera viktiga filer och kontrollera lagringsdisken."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs reparerade {0} skadade kopior med hjälp av giltiga redundanta data. Datakorruption kan vara ett tidigt tecken på problem med lagringsmaskinvara; håll säkerhetskopior aktuella och övervaka diskens hälsa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Kontrollintervall"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Kontrollera hastighet, batteripolicy och detaljerade loggar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Kontrollerar filsystemets integritet…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Sammanhängande underhållsmisslyckanden: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Skadad data upptäcktes och återskapades"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Dagar mellan automatiska fullständiga kontroller"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Skjut upp vid batteridrift"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Självsäkerhet vid batteridrift. Den första kontrollen körs med nätdrift."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Detaljerade loggar och räknare"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Detaljerade tjänsteloggar: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Avbryter ingen pågående manuell kontroll"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Filsystemfel återskapade"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Filsystemintegritet"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Detaljer om filsystemintegritet"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Filsystemintegritetsfel upptäckta"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Status för filsystemintegritet är inte tillgänglig"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Inspektera detaljer för den senaste kontrollen, diagnostiska räknare och uppskjutningsstatus"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Integritetskontroll pågår"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Senaste uppskjutningsskäl: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Senaste fullständiga kontroll"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Senaste fullständiga kontroll: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Senaste avbrott: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Senaste underhållsmisslyckande: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s per lagringsenhet under automatiska kontroller"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Nästa kontroll"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Nästa kontroll: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Inga fel hittades vid den senaste kontrollen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Ingen fullständig integritetskontroll är klar ännu."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Ingen fullständig integritetskontroll är klar ännu. Automatiska kontroller är inaktiverade."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Inte kontrollerad ännu"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Pausa automatiska kontroller på batteri och återuppta vid nätverksström"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Hastighetsbegränsning per enhet: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Verifiera data regelbundet och reparera skador automatiskt när det är möjligt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Läshastighetsbegränsning"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Läser in integritetsplan och senaste resultat"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Senaste automatiska kontroller kunde inte slutföras. Öppna Avancerade inställningar för mer information."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Senaste automatiska kontroller kunde inte köras eftersom rotfilsystemet är skrivskyddat."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Senaste automatiska kontroller blev inställda eftersom hastighetsbegränsningen inte kunde tillämpas."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Reparerade fel"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Reparationer lyckades, men dataskador kan vara en tidig varning om hårdvarufel. Håll säkerhetskopior uppdaterade och övervaka enhetens hälsa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "Rotfilsystemets UUID: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Spara inställningar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Schemalagd efter den initiala installationen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Scrub verifierar kontrollsummor på allokerad data och metadata och reparerar automatiskt skadade kopior när giltiga redundanta data finns."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Det grundläggande Btrfs-filsystemet kunde inte hämtas."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Okorrigera fel"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Okorrigera fel hittades"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Verifierar allokerad data och metadata i bakgrunden"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Visa detaljer"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Väntar på nätverksström"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Väntar på att återuppta"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} dagar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0} % slutfört · {1} av {2} kontrollerade"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Tidigare kontroller registrerade datafel. Öppna avancerade inställningar för detaljer."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Registrerade integritetsvarningar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: automatiska kontroller misslyckades {1} gånge(r)"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} reparerade fel"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} okorrigera fel"

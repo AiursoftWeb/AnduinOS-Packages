@@ -170,7 +170,11 @@ class EncryptedStorageTests(unittest.TestCase):
     def test_encrypted_linux_menu_and_efi_stub_use_both_volume_identities(self):
         inner_uuid = "abcdef01-1234-1234-1234-123456789abc"
         for filesystem in (Filesystem.BTRFS, Filesystem.EXT4):
-            context = InstallContext(encrypted_plan(filesystem=filesystem), lambda _: None, values={
+            plan = encrypted_plan(filesystem=filesystem)
+            if filesystem is Filesystem.EXT4:
+                keyboard = replace(plan.regional.keyboard, layout="it", variant="")
+                plan = replace(plan, regional=replace(plan.regional, keyboard=keyboard))
+            context = InstallContext(plan, lambda _: None, values={
                 "root_luks_uuid": LUKS_UUID, "root_filesystem_uuid": inner_uuid,
             })
             prefix = "/@root" if filesystem is Filesystem.BTRFS else ""
@@ -178,6 +182,9 @@ class EncryptedStorageTests(unittest.TestCase):
                 target = Path(directory)
                 stub = target / "boot/efi/EFI/AnduinOS/grub.cfg"
                 stub.parent.mkdir(parents=True)
+                table = target / "usr/share/anduinos-grub/unlock-keyboards.tsv"
+                table.parent.mkdir(parents=True)
+                table.write_text("it\tItalian\n")
                 # The actual upstream grub-install format, including its
                 # cryptouuid search hint and quoted relative prefix.
                 stub.write_text(
@@ -197,7 +204,7 @@ class EncryptedStorageTests(unittest.TestCase):
                 self.assertEqual(stub.read_text().split(), [
                     "anduinos_unlock", LUKS_UUID.replace("-", ""),
                     inner_uuid, prefix + "/boot/grub",
-                ])
+                ] + (["-", "it"] if filesystem is Filesystem.EXT4 else []))
                 _verify_encrypted_boot_output(context, target, menu)
                 if filesystem is Filesystem.BTRFS:
                     recovery = "87654321-1234-1234-1234-123456789abc"
@@ -221,14 +228,21 @@ class EncryptedStorageTests(unittest.TestCase):
 
     def test_encryption_is_limited_to_new_uefi_installations(self):
         plan = encrypted_plan()
-        for mode in (InstallMode.MANUAL, InstallMode.GUIDED_COEXISTENCE):
-            invalid = replace(plan, storage=replace(plan.storage, mode=mode))
-            with self.assertRaisesRegex(PlanValidationError, "whole-disk UEFI"):
-                validate_plan(invalid)
-        invalid = replace(plan, platform=replace(plan.platform, firmware=Firmware.BIOS,
-                                                secure_boot=SecureBoot.NOT_APPLICABLE))
-        with self.assertRaisesRegex(PlanValidationError, "whole-disk UEFI"):
-            validate_plan(invalid)
+        invalid_mode = replace(
+            plan, storage=replace(plan.storage, mode=InstallMode.GUIDED_COEXISTENCE),
+        )
+        with self.assertRaisesRegex(PlanValidationError, "UEFI Btrfs or ext4"):
+            validate_plan(invalid_mode)
+        invalid_bios = replace(
+            plan,
+            platform=replace(
+                plan.platform,
+                firmware=Firmware.BIOS,
+                secure_boot=SecureBoot.NOT_APPLICABLE,
+            ),
+        )
+        with self.assertRaisesRegex(PlanValidationError, "UEFI Btrfs or ext4"):
+            validate_plan(invalid_bios)
 
     def test_missing_credentials_fail_before_disk_writes(self):
         plan = encrypted_plan()
@@ -263,6 +277,8 @@ class EncryptedStorageTests(unittest.TestCase):
         prepare_encrypted_volume(context, runner, volume)
         self.assertEqual(runner.new_keys, [RECOVERY.encode("ascii")])
         self.assertEqual([c[1] for c, _ in runner.commands], ["luksFormat", "luksAddKey", "open", "open"])
+        self.assertIn("--allow-discards", runner.commands[-1][0])
+        self.assertNotIn("--persistent", runner.commands[-1][0])
         for command, options in runner.commands:
             self.assertNotIn(PASSPHRASE, " ".join(command))
             self.assertNotIn(RECOVERY, " ".join(command))
@@ -335,11 +351,12 @@ class EncryptedStorageTests(unittest.TestCase):
                     self.assertEqual((key.stat().st_size, key.stat().st_mode & 0o777), (64, 0o600))
                     self.assertIn("UUID=root-inner-uuid / ", fstab)
                     self.assertNotIn(LUKS_UUID, fstab)
-                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,x-initrd.attach", crypttab)
+                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,discard,x-initrd.attach", crypttab)
                     self.assertNotIn("machine.key", crypttab)
                     if plan.encrypted_swap:
                         self.assertIn(f"PARTUUID={SWAP_PARTUUID} /dev/urandom swap,", crypttab)
-                        self.assertIn("/dev/mapper/anduinos-swap none swap", fstab)
+                        self.assertIn(",discard\n", crypttab)
+                        self.assertIn("/dev/mapper/anduinos-swap none swap sw,discard=once,", fstab)
                         self.assertNotIn("swap-inner-uuid", fstab)
                     else:
                         self.assertNotIn("anduinos-swap", crypttab)

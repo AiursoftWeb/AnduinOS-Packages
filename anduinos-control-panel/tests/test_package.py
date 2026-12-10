@@ -13,6 +13,50 @@ from anduinos_control_panel import app
 
 
 class PackageTests(unittest.TestCase):
+    def test_boot_policy_module_and_grub_compatibility_contract_are_packaged(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        deps = {
+            node.attrib.get("Include", "")
+            for node in package.findall(".//Dependency")
+        }
+        # Control Panel must upgrade cleanly on both anduinos-grub and stock
+        # Ubuntu GRUB: depend on grub2-common (provided by both) and enforce
+        # lockstep upgrades for anduinos-grub users via Breaks rather than a
+        # hard Dependency on anduinos-grub.
+        self.assertIn("grub2-common", deps)
+        self.assertFalse(
+            any(dep.startswith("anduinos-grub") for dep in deps),
+            f"anduinos-control-panel must not hard-depend on anduinos-grub: {deps}",
+        )
+        breaks = [
+            (node.text or "").strip()
+            for node in package.findall(".//Breaks")
+        ]
+        self.assertIn("anduinos-grub (<< 2.1.0-9)", breaks)
+
+        grub_package = ET.parse(ROOT.parent / "anduinos-grub/anduinos-grub.aosproj")
+        grub_provides = [
+            (node.text or "")
+            for node in grub_package.findall(".//Provides")
+        ]
+        self.assertTrue(grub_provides)
+        for provides in grub_provides:
+            self.assertIn("grub2-common", {p.strip() for p in provides.split(",")})
+        grub_breaks = [
+            (node.text or "").strip()
+            for node in grub_package.findall(".//Breaks")
+        ]
+        self.assertIn("anduinos-control-panel (<< 2.1.0-12)", grub_breaks)
+
+        boot_policy_include = package.find(
+            ".//IncludeFile[@Include='../lib/boot_policy.py']"
+        )
+        self.assertIsNotNone(boot_policy_include)
+        self.assertEqual(
+            boot_policy_include.attrib.get("Target"),
+            "/usr/lib/python3/dist-packages/anduinos_control_panel/_boot_policy.py",
+        )
+
     def test_prediction_package_is_optional_and_shared_settings_are_shipped(self):
         package = ET.parse(ROOT / 'anduinos-control-panel.aosproj')
         self.assertIsNotNone(package.find(".//Recommend[@Include='anduinos-bash-guess-command']"))
@@ -55,28 +99,55 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(topic.command)
 
 
+
+    def test_about_anduinos_depends_on_license_client_and_launches_aosver(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        deps = {node.attrib.get("Include", "") for node in package.findall(".//Dependency")}
+        self.assertTrue(any(dep.startswith("anduinos-about") for dep in deps))
+
+        application = Mock()
+        window = Mock(spec=app.ControlPanelWindow)
+        application.get_active_window.return_value = window
+        app.ControlPanelApplication._open_about_anduinos(application, Mock(), None)
+        window._launch.assert_called_once_with(["aosver"])
+
+        application.get_active_window.return_value = None
+        with patch.object(app.Gio.Subprocess, "new") as spawn:
+            app.ControlPanelApplication._open_about_anduinos(application, Mock(), None)
+        spawn.assert_called_once_with(["aosver"], app.Gio.SubprocessFlags.NONE)
+
+
 class LaunchTests(unittest.TestCase):
     def setUp(self):
         self.window = Mock()
         self.enterContext(patch.object(app, "_", side_effect=lambda text: text))
 
-    def test_offline_update_entry_is_hidden_even_when_installed(self):
+    def test_offline_update_entry_requires_pro_activation_and_package(self):
         self.window._activate_topic.side_effect = lambda identifier: (
             app.ControlPanelWindow._activate_topic(self.window, identifier)
         )
-        for installed in (False, True, False):
-            with self.subTest(installed=installed), \
-                    patch.object(app, "package_installed", side_effect=lambda name: installed if name == "anduinos-offline-updater" else False), \
-                    patch.object(app, "flatpak_installed", return_value=False), \
-                    patch.object(app, "command_available", return_value=False):
-                self.window.reset_mock()
-                app.ControlPanelWindow._rebuild_categories(self.window)
-                actions = next(call.args[2] for call in self.window._append_category.call_args_list
-                               if call.args[0] == "Programs")
-                entries = [action for action in actions if action[0] == "Offline Update"]
-                self.assertEqual(entries, [])
-                self.window._launch.assert_not_called()
-                self.window._offer_recommended_install.assert_not_called()
+        for licensed in (False, True):
+            for installed in (False, True):
+                with self.subTest(licensed=licensed, installed=installed), \
+                        patch.object(app, "is_system_licensed", return_value=licensed), \
+                        patch.object(app, "package_installed", side_effect=lambda name: installed if name == "anduinos-offline-updater" else False), \
+                        patch.object(app, "flatpak_installed", return_value=False), \
+                        patch.object(app, "command_available", return_value=False):
+                    self.window.reset_mock()
+                    app.ControlPanelWindow._rebuild_categories(self.window)
+                    actions = next(call.args[2] for call in self.window._append_category.call_args_list
+                                   if call.args[0] == "Programs")
+                    entries = [action for action in actions if action[0] == "Offline Update"]
+                    if licensed and installed:
+                        self.assertEqual(len(entries), 1)
+                        entries[0][2]()
+                        self.window._launch.assert_called_once_with(["anduinos-offline-updater", "gui"])
+                    else:
+                        self.assertEqual(entries, [])
+                        app.ControlPanelWindow._activate_topic(self.window, "programs.offline-update")
+                        self.window._launch.assert_not_called()
+                        self.window._show_error.assert_called_once_with("Setting not found", "Offline Update")
+                    self.window._offer_recommended_install.assert_not_called()
 
     def test_launch_reports_failed_process_output_but_not_success(self):
         for successful, stdout, stderr, detail in (

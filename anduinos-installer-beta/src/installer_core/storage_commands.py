@@ -306,9 +306,14 @@ def build_manual_storage_commands(
     filesystems = {
         item.block_id: item.filesystem for item in graph.filesystems
     }
+    encrypted_by_partition = {
+        item.partition_id: item for item in graph.encrypted_volumes
+    }
     devices: dict[str, str] = {}
     for part in graph.partitions:
-        filesystem = filesystems[part.partition_id]
+        volume = encrypted_by_partition.get(part.partition_id)
+        block_id = volume.volume_id if volume is not None else part.partition_id
+        filesystem = filesystems[block_id]
         command = [
             "parted",
             "--script",
@@ -355,21 +360,46 @@ def build_manual_storage_commands(
     if set(devices) != expected_devices:
         raise RuntimeError("Manual graph did not resolve target devices")
 
+    part_names = {item.partition_id: item.name for item in graph.partitions}
+    encrypted_volumes = tuple(
+        EncryptedVolumeCommandPlan(
+            part_names[item.partition_id],
+            devices[part_names[item.partition_id]],
+            installation_mapper_name(part_names[item.partition_id]),
+            item.volume_type,
+        )
+        for item in graph.encrypted_volumes
+    )
+    filesystem_devices = dict(devices)
+    filesystem_devices.update(
+        (item.name, item.device) for item in encrypted_volumes
+    )
+
     formatted_ids = {
         item.target_id
         for item in graph.operations
         if item.action is StorageGraphAction.FORMAT
     }
-    format_commands = tuple(
-        ("mkfs.ext4", "-F", "-L", RECOVERY_LABEL, devices[part.name])
-        if part.name == "recovery" else
-        _format_command(
-            filesystems[part.partition_id],
-            devices[part.name],
+    format_commands_list: list[tuple[str, ...]] = []
+    for part in graph.partitions:
+        volume = encrypted_by_partition.get(part.partition_id)
+        target_id = (
+            volume.volume_id if volume is not None else part.partition_id
         )
-        for part in graph.partitions
-        if part.partition_id in formatted_ids
-    )
+        if target_id not in formatted_ids:
+            continue
+        if part.name == "recovery":
+            format_commands_list.append(
+                ("mkfs.ext4", "-F", "-L", RECOVERY_LABEL, devices[part.name])
+            )
+        else:
+            format_commands_list.append(
+                _format_command(
+                    filesystems[target_id],
+                    filesystem_devices[part.name],
+                )
+            )
+    format_commands = tuple(format_commands_list)
     deactivate_swap_devices = tuple(
         item.identity.path
         for item in disk.partitions
@@ -406,6 +436,7 @@ def build_manual_storage_commands(
         devices=devices,
         deactivate_swap_devices=deactivate_swap_devices,
         partition_resizes=partition_resizes,
+        encrypted_volumes=encrypted_volumes,
     )
 
 
@@ -426,11 +457,6 @@ def _graph_parted_filesystem_hint(
         GraphFilesystem.SWAP: "linux-swap",
         GraphFilesystem.BTRFS: "btrfs",
         GraphFilesystem.EXT4: "ext4",
-        # GNU Parted does not need a filesystem hint for GPT Linux data
-        # partitions. Avoid passing newer filesystem names that older Parted
-        # parsers may reject; the real formatter runs in a separate command.
-        GraphFilesystem.XFS: None,
-        GraphFilesystem.F2FS: None,
     }[filesystem]
 
 
@@ -446,10 +472,6 @@ def _format_command(
         return ("mkfs.btrfs", "--force", "--label", "AnduinOS", device)
     if filesystem is GraphFilesystem.EXT4:
         return ("mkfs.ext4", "-F", "-L", "AnduinOS", device)
-    if filesystem is GraphFilesystem.XFS:
-        return ("mkfs.xfs", "-f", "-L", "AnduinOS", device)
-    if filesystem is GraphFilesystem.F2FS:
-        return ("mkfs.f2fs", "-f", "-l", "AnduinOS", device)
     raise RuntimeError(f"Unsupported target filesystem: {filesystem}")
 
 

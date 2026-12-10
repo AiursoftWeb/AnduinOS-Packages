@@ -44,9 +44,57 @@ class HelperTests(unittest.TestCase):
     def test_encryption_dispatch_uses_the_same_guarded_helper_and_private_stream(self):
         for action in ("inspect", "change"):
             with self.subTest(action=action), patch.object(driver_helper.os, "geteuid", return_value=0), \
+                 patch.object(driver_helper, "require_pro_license_exact") as pro_gate, \
                  patch("anduinos_driver_center.encryption_credentials.main", return_value=0) as operation:
                 self.assertEqual(driver_helper.main(["encryption-" + action]), 0)
                 operation.assert_called_once_with(action, driver_helper.sys.stdin)
+                if action == "change":
+                    pro_gate.assert_called_once_with()
+                else:
+                    pro_gate.assert_not_called()
+
+    def test_recovery_prepare_requires_anduinos_bootloader_before_partitioning(self):
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader",
+                  side_effect=RuntimeError("Switch to AnduinOS Bootloader")) as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 1)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_not_called()
+
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader") as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            patch.object(driver_helper.sys, "stdin", io.StringIO('{"disk": "/dev/vda"}')),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 0)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_called_once_with({"disk": "/dev/vda"})
+
+    def test_pro_mutations_require_exact_offline_hardware_license(self):
+        for argv in (
+            ["encryption-change"],
+            ["encryption-keyboard", "us"],
+            ["recovery-prepare"],
+            ["recovery-install", "anduinos-recovery-env"],
+            ["recovery-boot"],
+        ):
+            with self.subTest(argv=argv), \
+                 patch.object(driver_helper.os, "geteuid", return_value=0), \
+                 patch.object(driver_helper, "require_pro_license_exact", side_effect=PermissionError("Not activated")), \
+                 patch.object(driver_helper.subprocess, "run") as run, \
+                 contextlib.redirect_stderr(io.StringIO()):
+                self.assertNotEqual(driver_helper.main(argv), 0)
+                run.assert_not_called()
 
     def test_command_boundary_preserves_arguments_and_reports_failure(self):
         arguments = ["test-program", "literal; $(not-a-command)"]

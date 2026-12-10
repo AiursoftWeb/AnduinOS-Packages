@@ -2055,3 +2055,299 @@ msgstr "復元中にこのコンピューターがもう一度再起動する場
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "この古いスナップショットを復元するには、インストール USB から Live Rescue Center を起動するか、復元環境を使用してください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "スケジュールされた定期チェックがAC電源を待っています。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "詳細設定"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "すべての検証済みデータとメタデータがチェックサムと一致しました。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "整合性チェックにより、{0} 個の破損したコピーが検出され修復されました。バックアップを最新に保ち、ディスクの健全性を確認してください。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "整合性チェックにより、システムドライブ上で {0} 件の修復不能なエラーが見つかりました。重要なファイルをバックアップし、ストレージデバイスを確認してください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "中断されたチェックは、AC電源接続時に自動的に再開されます。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "中断されたチェックは自動的に再開されます。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "スケジュールと制限を適用"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "ファイルシステムの自動整合性チェックは速度制限を適用できず、繰り返し保留されました。詳細を確認するにはディスクの健全性を開いてください。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "ルートファイルシステムが読み取り専用でマウントされているため、ファイルシステムの自動整合性チェックを実行できませんでした。詳細を確認するにはディスクの健全性を開いてください。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "ファイルシステムの自動整合性チェックが繰り返し完了に失敗しています。詳細を確認するにはディスクの健全性を開いてください。"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "自動整合性チェックに注意が必要です"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "自動整合性チェック"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "自動整合性チェックに注意が必要です"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "重要なファイルをバックアップし、ストレージドライブを確認してください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs は有効な冗長データを使用して {0} 個の破損したコピーを修復しました。データ破損はストレージハードウェアの問題の初期症状である可能性があります。バックアップを最新に保ち、ディスクの健全性を監視してください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "チェック間隔"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "チェック速度、バッテリーポリシー、詳細ログ"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "ファイルシステムの整合性をチェック中…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "連続メンテナンス失敗数: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "破損したデータが検出され、修復されました"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "自動フルチェックの間隔（日）"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "バッテリー駆動時は延期"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "バッテリー駆動中は延期されました。最初のチェックはAC電源時に実行されます。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "詳細なログとカウンター"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "詳細なサービスログ: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "実行中の手動チェックを中断しません"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "修復されたファイルシステムエラー"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "ファイルシステム整合性"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "ファイルシステム整合性の詳細"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "検出されたファイルシステム整合性エラー"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "ファイルシステム整合性のステータスは利用できません"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "最後のチェックの詳細、診断カウンター、および延期ステータスを検査"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "整合性チェックを実行中"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "最後の延期理由: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "最後のフルチェック"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "最後のフルチェック: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "最後の中断: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "最後のメンテナンス失敗: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "自動チェック中のストレージデバイスごとのMiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "次のチェック予定"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "次のチェック予定: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "前回のチェックでエラーは見つかりませんでした"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "完全な整合性チェックがまだ完了していません。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "完全な整合性チェックがまだ完了していません。自動チェックは無効になっています。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "まだチェックされていません"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "バッテリー駆動中は自動チェックを一時停止し、AC電源接続時に再開します"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "デバイスごとの速度制限: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "定期的にデータを検証し、可能な場合は自動的に破損を修復します。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "読み取り速度制限"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "整合性スケジュールと最新の結果を読み込んでいます"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "最近の自動チェックが完了できませんでした。詳細は詳細設定を開いてください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "ルートファイルシステムが読み取り専用であるため、最近の自動チェックを実行できませんでした。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "速度制限を適用できなかったため、最近の自動チェックが延期されました。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "修復されたエラー"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "修復は成功しましたが、データ破損はハードウェアの初期段階の警告である可能性があります。バックアップを最新に保ち、ドライブの健康状態を確認してください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "ルートファイルシステムUUID: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "設定を保存"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "初期設定後にスケジュール"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "スクラブは割り当てられたデータとメタデータのチェックサムを検証し、有効な冗長データが存在する場合、破損したコピーを自動的に修復します。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "ルート Btrfs ファイルシステムを照会できませんでした。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "修正不能なエラー"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "修正不能なエラーが見つかりました"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "割り当てられたデータとメタデータをバックグラウンドで検証中"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "詳細を表示"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "AC 電源を待機中"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "再開を待機中"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} 日"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0}% 完了 · {1}/{2} 件確認済み"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "以前のチェックでデータエラーが記録されました。詳細は詳細設定を開いてください。"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "記録された整合性のアラート"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: 自動チェックが {1} 回失敗しました"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} 件のエラーを修復しました"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} 件の修正不能なエラー"

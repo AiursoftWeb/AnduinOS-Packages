@@ -1423,6 +1423,63 @@ msgstr ""
 "Optional: create a new resident key only when you need another SSH identity."
 " Its private key never leaves the selected YubiKey."
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Password at boot · YubiKey on lock screen"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Password and YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Sign-in mode"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Lock screen only (Recommended)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Password + YubiKey (Two-factor)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Passwordless (YubiKey or password)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "Enable two-factor sign-in without a backup key?"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+
+msgid "Enable Two-Factor"
+msgstr "Enable Two-Factor"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "Yubico Authenticator must be installed before you can use Passkeys."
 

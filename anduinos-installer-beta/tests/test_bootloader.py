@@ -7,16 +7,18 @@ from unittest.mock import patch
 
 from fakes import FakeRunner
 from helpers import valid_plan
+from installer_core import display_compatibility
 from installer_core.bootloader import (
     InstallBootloaderStep,
     CreateFallbackBootChainStep,
+    PrepareDisplayCompatibilityStep,
     _deploy_portable_fallback,
     _ensure_vendor_nvram_first,
     _portable_fallback_paths,
     _verify_signed_image,
     _verify_portable_fallback,
-    _verify_grub_filesystem_modules,
 )
+from installer_core.executor import InstallerExecutor
 from installer_core.boot_commands import build_boot_commands
 from installer_core.esp import (
     NvramInspection,
@@ -93,6 +95,40 @@ def erase_context_values(target: Path) -> dict[str, object]:
 
 
 class InstallBootloaderTests(unittest.TestCase):
+    def test_only_intel_integrated_graphics_installs_display_compatibility_generator(self):
+        for visible in (False, True):
+            with self.subTest(visible=visible), tempfile.TemporaryDirectory() as directory:
+                target = Path(directory)
+                prepare_target(target)
+                prepare_vendor(target)
+                script = target / display_compatibility.GRUB_SCRIPT
+                script.parent.mkdir(parents=True)
+                runner = self.compatible_runner(target)
+                update_grub = ("chroot", str(target), "update-grub")
+                run = runner.run
+
+                def check_generator(command, **kwargs):
+                    if tuple(command) == update_grub:
+                        self.assertEqual(script.is_file(), visible)
+                    return run(command, **kwargs)
+
+                context = InstallContext(valid_plan(), lambda _msg: None, erase_context_values(target))
+                with patch(
+                    "installer_core.executor.intel_integrated_graphics_visible", return_value=visible
+                ), patch.object(runner, "run", side_effect=check_generator):
+                    for step in InstallerExecutor(context.log, runner=runner).build_steps(context.plan):
+                        if isinstance(step, PrepareDisplayCompatibilityStep):
+                            step.execute(context)
+                            step.verify(context)
+                        if isinstance(step, InstallBootloaderStep):
+                            step.execute(context)
+                self.assertEqual(script.exists(), visible)
+                if visible:
+                    self.assertEqual(script.stat().st_mode & 0o777, 0o755)
+                    self.assertEqual(
+                        script.read_bytes(), Path(display_compatibility.__file__).read_bytes()
+                    )
+
     def test_package_upgrade_is_signed_before_final_bootloader_installation(self):
         for arch in Architecture:
             for filesystem in (Filesystem.BTRFS, Filesystem.EXT4):
@@ -474,119 +510,6 @@ class InstallBootloaderTests(unittest.TestCase):
             ],
             ["--target=i386-pc", "--target=x86_64-efi"],
         )
-
-    def test_advanced_root_filesystems_require_grub_and_initrd_drivers(self):
-        cases = {
-            Filesystem.XFS: "kernel/fs/xfs/xfs.ko.zst",
-            Filesystem.F2FS: "kernel/fs/f2fs/f2fs.ko.zst",
-        }
-        for filesystem, initrd_module in cases.items():
-            with self.subTest(filesystem=filesystem.value):
-                with tempfile.TemporaryDirectory() as directory:
-                    target = Path(directory)
-                    prepare_target(target)
-                    grub_module = (
-                        target
-                        / "usr/lib/grub/x86_64-efi"
-                        / f"{filesystem.value}.mod"
-                    )
-                    grub_module.touch()
-                    plan, inventory = manual_plan(filesystem=filesystem)
-                    execution = build_manual_storage_execution_plan(
-                        plan,
-                        inventory,
-                        esp_inspection=healthy_manual_esp(inventory),
-                        nvram_inspection=NvramInspection(True),
-                        target=str(target),
-                    )
-                    runner = self.compatible_runner(target)
-                    esp = execution.commands.devices["efi-system"]
-                    runner.outputs[
-                        ("blkid", "-s", "PARTUUID", "-o", "value", esp)
-                    ] = ("part-1\n", "", 0)
-                    runner.outputs[execution.boot_commands.nvram_verify] = (
-                        "BootOrder: 0007\n"
-                        "Boot0007* AnduinOS "
-                        "HD(1,GPT,part-1,0x800,0x100000)/"
-                        "File(\\EFI\\AnduinOS\\shimx64.efi)\n",
-                        "",
-                        0,
-                    )
-                    context = InstallContext(
-                        plan,
-                        lambda _message: None,
-                        values={
-                            "target": target,
-                            "target_efi_mounted": True,
-                            "partition_devices": execution.commands.devices,
-                            "manual_storage_execution_plan": execution,
-                        },
-                    )
-                    step = InstallBootloaderStep(runner)
-                    step.execute(context)
-
-                    (target / "boot/vmlinuz-test").touch()
-                    (target / "boot/initrd.img-test").touch()
-                    (target / "boot/grub").mkdir(exist_ok=True)
-                    (target / "boot/grub/grub.cfg").write_text(
-                        "menuentry 'AnduinOS' { linux /boot/vmlinuz-test }\n"
-                    )
-                    vendor = target / "boot/efi/EFI/AnduinOS/shimx64.efi"
-                    vendor.parent.mkdir(parents=True)
-                    write_pe(vendor, 0x8664)
-                    runner.outputs[
-                        ("chroot", str(target), "dpkg", "--print-architecture")
-                    ] = ("amd64\n", "", 0)
-                    runner.outputs[
-                        (
-                            "chroot",
-                            str(target),
-                            "lsinitrd",
-                            "-m",
-                            "/boot/initrd.img-test",
-                        )
-                    ] = ("rootfs-block\n", "", 0)
-                    initrd_command = (
-                        "chroot",
-                        str(target),
-                        "lsinitrd",
-                        "/boot/initrd.img-test",
-                    )
-                    runner.outputs[initrd_command] = (
-                        initrd_module + "\n",
-                        "",
-                        0,
-                    )
-                    step.verify(context)
-
-                    runner.outputs[initrd_command] = ("", "", 0)
-                    with self.assertRaisesRegex(
-                        RuntimeError,
-                        "missing its root filesystem driver",
-                    ):
-                        step.verify(context)
-
-    def test_missing_advanced_grub_filesystem_module_is_fatal(self):
-        with tempfile.TemporaryDirectory() as directory:
-            target = Path(directory)
-            prepare_target(target)
-            installs = (
-                (
-                    "chroot",
-                    str(target),
-                    "grub-install",
-                    "--target=x86_64-efi",
-                ),
-            )
-            with self.assertRaisesRegex(
-                RuntimeError,
-                "GRUB xfs modules are missing",
-            ):
-                _verify_grub_filesystem_modules(
-                    target,
-                    installs,
-                    Filesystem.XFS,
-                )
 
     @patch("installer_core.bootloader._verify_signed_image")
     def test_verifies_matching_kernel_grub_bios_and_efi_artifacts(self, _verify_signature):

@@ -40,5 +40,6 @@ if [ "$missing" -gt 0 ]; then
     exit 1
 fi
 
+install -m 644 /tmp/Fluent-gtk-theme/COPYING "$SCRIPT_DIR/deploy/COPYING"
 rm -rf /tmp/Fluent-gtk-theme
 echo "Done. Pre-built GTK themes are in deploy/themes/."

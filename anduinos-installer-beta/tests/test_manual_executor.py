@@ -143,8 +143,8 @@ def resized_only_inventory(plan, inventory):
 class ManualExecutorTests(unittest.TestCase):
     def test_preflight_requires_the_selected_advanced_formatter(self):
         for filesystem, formatter in (
-            (Filesystem.XFS, "mkfs.xfs"),
-            (Filesystem.F2FS, "mkfs.f2fs"),
+            (Filesystem.BTRFS, "mkfs.btrfs"),
+            (Filesystem.EXT4, "mkfs.ext4"),
         ):
             with self.subTest(filesystem=filesystem.value):
                 plan, inventory = manual_plan(filesystem=filesystem)
@@ -305,6 +305,7 @@ class ManualExecutorTests(unittest.TestCase):
         step.preflight(context)
         execution = context.values["manual_storage_execution_plan"]
         self.assertIs(context.values["storage_execution_plan"], execution)
+        self.assertIn("wipefs", runner.required)
         for name, device in execution.commands.devices.items():
             filesystem = {
                 "efi-system": "vfat",
@@ -317,6 +318,24 @@ class ManualExecutorTests(unittest.TestCase):
         with patch("installer_core.storage_steps.Path.exists", return_value=True):
             step.execute(context)
         step.verify(context)
+        commands = [command for command, _ in runner.commands]
+        expected = [("wipefs", "--all", "--", cmd[-1]) for cmd in execution.commands.format]
+        self.assertEqual([cmd for cmd in commands if cmd[0] == "wipefs"], expected)
+        for wipe, formatter in zip(expected, execution.commands.format):
+            self.assertEqual(commands[commands.index(formatter) - 1], wipe)
+        expected_trigger = (
+            "udevadm",
+            "trigger",
+            "--action=change",
+            "--settle",
+            *(cmd[-1] for cmd in execution.commands.format),
+        )
+        self.assertIn(expected_trigger, commands)
+        last_format_idx = max(commands.index(cmd) for cmd in execution.commands.format)
+        trigger_idx = commands.index(expected_trigger)
+        self.assertGreater(trigger_idx, last_format_idx)
+        self.assertEqual(commands[trigger_idx + 1], ("udevadm", "settle", "--timeout=30"))
+        self.assertNotIn(execution.commands.devices["efi-system"], expected_trigger)
         flattened = {
             argument
             for command, _kwargs in runner.commands

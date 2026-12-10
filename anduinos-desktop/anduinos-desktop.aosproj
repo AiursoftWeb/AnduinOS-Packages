@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-desktop</PackageName>
-    <PackageVersion>2.1.0-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-6+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS complete desktop — metapackage that pulls in all AnduinOS components</PackageDescription>
     <Section>metapackages</Section>
@@ -47,11 +47,13 @@
 
     <!-- Zram swap (compressed RAM) — 50% RAM, lz4. User can override via swapcontrol-gtk. -->
     <Recommend Include="anduinos-swap-config" />
+    <Recommend Include="anduinos-uresourced" />
 
     <!-- These are the "core" brand packages that are essential to the AnduinOS experience. -->
     <Recommend Include="anduinos-deskmon" />
     <Recommend Include="anduinos-theme-sync" />
     <Recommend Include="anduinos-templates" />
+    <Recommend Include="anduinos-copy-file-path" Condition="'$(Suite)' == 'resolute-addon' Or '$(Suite)' == 'stonking-addon'" />
     <!-- Brand packages the user may want to swap or remove -->
     <Recommend Include="anduinos-software-properties-common" />
 

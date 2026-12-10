@@ -242,6 +242,19 @@ class ConfigurationTests(unittest.TestCase):
         snapshot = self.grub.read_text().split("menuentry 'snapshot'", 1)[1]
         self.assertNotIn("i915.enable_psr", snapshot)
 
+    def test_renders_declarative_boot_safety_constraints_and_parses_legacy_format(self):
+        rendered = settings.render(["i915.enable_psr=0"])
+        self.assertIn("ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT=5\n", rendered)
+        self.assertIn("ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true\n", rendered)
+        self.assertEqual(settings.parse(rendered), ["i915.enable_psr=0"])
+        legacy = (
+            settings.HEADER
+            + settings.PREFIX
+            + ' i915.enable_psr=0"\n'
+            + settings.LEGACY_MENU
+        )
+        self.assertEqual(settings.parse(legacy), ["i915.enable_psr=0"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2561,5 +2561,78 @@ msgid "Pro feature"
 msgstr "Pro 限定機能"
 
 #: src/anduinos_driver_center/app.py
-msgid "Purchase AnduinOS Pro"
-msgstr "AnduinOS Pro を購入してください"
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro を購入してください"
+
+msgid "Boot unlock keyboard layout"
+msgstr "起動時のロック解除用キーボード配列"
+
+msgid "Firmware default (usually US)"
+msgstr "ファームウェアの既定値（通常は US 配列）"
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "起動時のロック解除には、選択したキーボード配列とファームウェアの配列を使用できます。"
+
+msgid "Use 8 to 128 printable ASCII characters. The unlock screen shows the keyboard layout in use."
+msgstr "印刷可能な ASCII 文字を 8～128 文字使用してください。ロック解除画面に使用中のキーボード配列が表示されます。"
+
+msgid "German"
+msgstr "ドイツ語"
+
+msgid "French"
+msgstr "フランス語"
+
+msgid "English (UK)"
+msgstr "英語 (UK)"
+
+msgid "Italian"
+msgstr "イタリア語"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+msgid "Not activated"
+msgstr "未認証"
+
+msgid "Online Activation Needed"
+msgstr "オンライン認証が必要です"
+
+msgid "Your system was installed offline with AnduinOS 2 Pro and has not been activated online yet. Connect to the internet and open About AnduinOS to activate online and enable management features."
+msgstr "このシステムは AnduinOS 2 Pro でオフラインインストールされており、まだオンライン認証が完了していません。インターネットに接続し、「AnduinOS について」を開いてオンライン認証を行うと管理機能が有効になります。"
+
+msgid "Valid License Required"
+msgstr "有効なライセンスが必要です"
+
+msgid "No valid online activation was found (if you replaced your motherboard, please activate online again). Open About AnduinOS to enter your activation code, or purchase AnduinOS 2 Pro."
+msgstr "有効なオンライン認証が見つかりません（マザーボードを交換した場合は再度オンライン認証を行ってください）。「AnduinOS について」を開いてコードを入力するか、AnduinOS 2 Pro をご購入ください。"
+
+msgid "Open About AnduinOS"
+msgstr "AnduinOS についてを開く"
+
+msgid "Open About AnduinOS to activate online"
+msgstr "「AnduinOS について」を開いてオンライン認証"
+
+msgid "Open About AnduinOS to activate"
+msgstr "「AnduinOS について」を開いて認証"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro を認証"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot"
+msgstr "Secure Boot で AnduinOS Bootloader に切り替える"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot and finish any pending certificate enrollment or deployment first, then scan again."
+msgstr "まず Secure Boot で AnduinOS Bootloader に切り替え、保留中の証明書登録や展開を完了してから再度スキャンしてください。"
+
+msgid "Unable to continue: Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in the current boot mode."
+msgstr "続行できません: 復旧環境には AnduinOS Bootloader が必要ですが、現在の起動モードではオンラインで切り替えることができません。"
+
+msgid "Unable to verify Secure Boot and bootloader status. Scan again and allow the read-only inspection."
+msgstr "Secure Boot とブートローダーの状態を確認できませんでした。再度スキャンして読み取り専用検査を許可してください。"
+
+msgid "Open Secure Boot"
+msgstr "Secure Boot を開く"
+
+#: src/anduinos_driver_center/app.py:2915
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "このオプションを使うと、支払いをスキップして AnduinOS の有料機能をそのまま利用でき、これは完全に合法です。AnduinOS 自身も GPL ライセンスを尊重しています。生活が厳しい場合や、この機能が緊急に必要な場合は、このままご利用いただけます。ただし、これにより開発チームは開発への対価を得られなくなります。そのため、将来状況が良くなりましたら、ぜひ戻って Pro ライセンス（https://www.anduinos.com/pro）をご購入ください。本システムをお選びいただき心より感謝いたします。"

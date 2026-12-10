@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Будут удалены или отформатированы только явно перечисленные разделы. Невключённые разделы останутся без изменений; EFI/BOOT не будет перезаписан."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Изменить один диск GPT. Начальные секторы разделов никогда не перемещаются; обычный том NTFS/ext4 может быть уменьшен после проверок безопасности."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Уменьшение ext4 может привести к безвозвратной потере данных. Сохраните важные файлы. Минимальный размер является оценкой; файловая система проверяется до и после изменения размера."
 
@@ -1774,14 +1770,6 @@ msgstr "Я создал резервную копию своих данных."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Уменьшение Btrfs не поддерживается."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (классическая, масштабируемая)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (оптимизированная для флеш-накопителей)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Зашифровать раздел подкачки на диске"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Оставьте поле пустым, чтобы не шифровать диск. Используйте от 8 до 128 символов ASCII; для пароля при загрузке используется раскладка клавиатуры US."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Уменьшите раздел подкачки на диске, чтобы освободить место для шифрования."
 
@@ -2094,29 +2078,8 @@ msgstr "Аварийный ключ восстановления сохранё�
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Любой, кто имеет физический доступ к этому компьютеру, сможет получить доступ к вашим данным. Задайте пароль диска для защиты данных."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Нет раздела RE. Если система не может запуститься, для восстановления потребуется загрузочная флешка Live USB."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Нет swap на диске. ZRAM по-прежнему будет доступен, но пространства swap на диске не будет."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Новых разделов пока нет. Добавьте ESP при необходимости, один раздел Root и, при желании, Swap и RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "Раздел RE должен быть не менее 256 МБ"
-
 msgid "Recovery environment (RE)"
 msgstr "Среда восстановления (RE)"
-
-msgid "Review optional partitions"
-msgstr "Проверьте опциональные разделы"
-
-msgid "Force continue"
-msgstr "Принудительно продолжить"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "Для RE требуется минимум 256 МБ. Он может отображать информацию о системе, даже если установленная система не может быть запущена. Восстановление из снимков доступно только для Btrfs. RE является необязательным; используйте загрузочную USB-флешку для аварийного восстановления, если он не настроен."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Перейти на источники программ в матери�
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Не удалось настроить некоторые китайские источники программ. Установка продолжится с доступными источниками."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Шифрование диска доступно в Pro. Перейдите на https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Подготовить режим совместимости дисплея"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Хорватский"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Оставьте поле пустым, чтобы не шифровать диск. Используйте 8–128 печатных символов ASCII."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "При разблокировке во время запуска можно выбрать заданную раскладку или раскладку прошивки."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "При разблокировке во время запуска используется раскладка прошивки, обычно США."
+
+msgid "Emergency recovery environment"
+msgstr "Аварийная среда восстановления"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Создать аварийную среду восстановления (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Резервирует 256 МиБ для проверки и восстановления системы, даже если она не может загрузиться."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro включает шифрование диска и аварийную среду восстановления. Посетите https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Новых разделов пока нет. При необходимости добавьте ESP и один раздел Root."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Этот код активации недействителен. Проверьте его и повторите попытку."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Этот код активации ещё не активирован. Проверьте подтверждение покупки."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Этот код активации отозван и не может быть использован."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "По этому коду активации выполнен возврат средств, он больше не активен."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Этот код активации уже используется на 7 активных устройствах. Перейдите на licenses.anduinos.com/MyLicenses, чтобы удалить старое устройство (если вы покупали без аккаунта, сначала привяжите код)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Этот код активации достиг лимита активаций устройств. Обратитесь по адресу leadership@aiursoft.com или используйте новый код."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Не удалось выполнить проверку. Проверьте код или перейдите на licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Для онлайн-активации AnduinOS 2 Pro компания AIURSOFT LIMITED получает ваш код активации, IP-адрес подключения, модель материнской платы, имя компьютера и локально вычисленный односторонний хеш-идентификатор оборудования. Эти сведения используются исключительно для проверки лицензии, управления привязанными устройствами и предотвращения злоупотреблений, никогда не продаются и не передаются третьим лицам и не содержат фоновой телеметрии. AnduinOS Community не собирает никакие из этих данных."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Я разрешаю AIURSOFT LIMITED обработать указанные выше данные для активации AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Изменить код активации"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Установить AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Код активации"
+
+msgid "Verify Code"
+msgstr "Проверить код"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Управление устройствами на licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro проверен для автономной установки"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Ваш код активации будет надёжно сохранён, чтобы завершить онлайн-активацию в «Об AnduinOS» после подключения к сети."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro проверен (оканчивается на {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro проверен"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Онлайн-активация завершится автоматически сразу после настройки имени компьютера."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Введите код активации AnduinOS 2 Pro, чтобы открыть полное шифрование диска и среду аварийного восстановления."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Активировать AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "Выпуск AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (активирован)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (автономно — активируйте онлайн после установки)"
+
+msgid "Activate AnduinOS online"
+msgstr "Активировать AnduinOS онлайн"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Свободная AnduinOS. Полные обновления безопасности, максимальная производительность системы и снимки."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS для профессиональных задач. Дополнительно доступны шифрование диска, раздел восстановления и другие Pro-функции."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Купить AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Выберите выпуск"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Выберите выпуск AnduinOS для установки на этот компьютер"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Для шифрования диска требуется загрузка в режиме UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Этот компьютер запущен в режиме Legacy BIOS (CSM). Чтобы включить шифрование диска, переключите прошивку в режим UEFI и снова загрузите установщик."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Переключитесь в режим загрузки UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Этот компьютер загружен в режиме Legacy BIOS (CSM)."
+
+msgid "Restart Computer"
+msgstr "Перезагрузить компьютер"
+
+msgid "Could not restart computer"
+msgstr "Не удалось перезагрузить компьютер"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Не удалось автоматически перезагрузить компьютер."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Этот компьютер сейчас загружен в режиме совместимости Legacy BIOS (CSM). Если ваша материнская плата поддерживает UEFI, настоятельно рекомендуем переключиться в современный режим UEFI перед установкой AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI обеспечивает более надёжное управление загрузкой и несколькими ОС, более быстрый запуск, полную поддержку Secure Boot и более высокий уровень защиты безопасности системы."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Нажмите «Перезагрузить компьютер» ниже, затем во время запуска нажмите клавишу входа в настройки прошивки (обычно F2, Del или F12). Отключите CSM или Legacy Boot, переключитесь в режим UEFI и снова загрузитесь с этого установочного носителя. Если ваше оборудование не поддерживает UEFI, вы можете пропустить этот шаг и продолжить установку."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Друг, этот параметр позволяет пропустить оплату и сразу использовать платные функции AnduinOS, и это абсолютно законно. Сам AnduinOS уважает лицензию GPL. Если у вас сейчас трудные времена или эти функции срочно необходимы, вы можете так поступить. Однако наша команда при этом остаётся без вознаграждения за разработку. Поэтому, если в будущем ваша ситуация улучшится, пожалуйста, вернитесь и приобретите лицензию Pro (https://www.anduinos.com/pro). Мы искренне благодарим вас за выбор нашей системы."

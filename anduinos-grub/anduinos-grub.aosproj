@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-grub</PackageName>
-    <PackageVersion>2.1.0-5+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-12+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>AnduinOS GRUB with Btrfs, LUKS2, Argon2id and local unified-MOK signing</PackageDescription>
+    <PackageDescription>AnduinOS GRUB with Btrfs, LUKS2, Argon2id, local unified-MOK signing and Recovery Environment verification</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
@@ -13,12 +13,13 @@
     <TargetArchitectures>amd64 arm64</TargetArchitectures>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
     <Component>main</Component>
+    <Breaks>anduinos-control-panel (&lt;&lt; 2.1.0-12)</Breaks>
     <Provides Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Provides>
-    <Conflicts Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Conflicts>
-    <Replaces Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Replaces>
+    <Conflicts Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-gfxpayload-lists, grub2, grub-efi, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Conflicts>
+    <Replaces Condition="'$(Arch)' == 'amd64'">grub-common, grub2-common, grub-pc, grub-pc-bin, grub-gfxpayload-lists, grub2, grub-efi, grub-efi-amd64, grub-efi-amd64-bin, grub-efi-amd64-unsigned, grub-efi-amd64-signed</Replaces>
     <Provides Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Provides>
-    <Conflicts Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Conflicts>
-    <Replaces Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Replaces>
+    <Conflicts Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Conflicts>
+    <Replaces Condition="'$(Arch)' == 'arm64'">grub-common, grub2-common, grub-efi, grub-efi-arm64, grub-efi-arm64-bin, grub-efi-arm64-unsigned, grub-efi-arm64-signed</Replaces>
   </PropertyGroup>
   <ItemGroup>
     <BuildSource Name="ubuntu-amd64" Url="https://archive.ubuntu.com/ubuntu" Suites="$(SuiteShortName) $(SuiteShortName)-updates $(SuiteShortName)-security" Components="main" SignedBy="/usr/share/keyrings/ubuntu-archive-keyring.gpg" />
@@ -27,13 +28,15 @@
          This works on either Linux build host without foreign-architecture execution. -->
     <BuildInput Include="grub2-common" Id="tools-amd64" Sources="ubuntu-amd64" Arch="amd64" />
     <BuildInput Include="grub2-common" Id="tools-arm64" Sources="ubuntu-arm64" Arch="arm64" />
+    <BuildInput Include="console-setup" Id="console-setup" Sources="ubuntu-amd64" Arch="amd64" />
+    <BuildInput Include="xkb-data" Id="xkb-data" Sources="ubuntu-amd64" Arch="amd64" />
     <BuildInput Include="grub-efi-$(Arch)-bin" Id="modules" Sources="ubuntu-amd64" Arch="$(Arch)" Condition="'$(Arch)' == 'amd64'" />
     <BuildInput Include="grub-efi-$(Arch)-bin" Id="modules" Sources="ubuntu-arm64" Arch="$(Arch)" Condition="'$(Arch)' == 'arm64'" />
     <BuildInput Include="grub-efi-$(Arch)-unsigned" Id="baseline" Sources="ubuntu-amd64" Arch="$(Arch)" Condition="'$(Arch)' == 'amd64'" />
     <BuildInput Include="grub-efi-$(Arch)-unsigned" Id="baseline" Sources="ubuntu-arm64" Arch="$(Arch)" Condition="'$(Arch)' == 'arm64'" />
     <BuildInput Include="grub-pc-bin" Id="bios" Sources="ubuntu-amd64" Arch="amd64" Condition="'$(Arch)' == 'amd64'" />
     <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
-    <Dependency Include="anduinos-secureboot-toolkit (&gt;= 2.1.0-4)" />
+    <Dependency Include="anduinos-secureboot-toolkit (&gt;= 2.1.0-8)" />
     <Dependency Include="libc6" />
     <Dependency Include="libdevmapper1.02.1" />
     <Dependency Include="libefiboot1t64" />
@@ -51,6 +54,7 @@
     <Dependency Include="python3-apt" />
     <Suggest Include="os-prober" />
     <PrebuildCommand Run="bash build.sh" />
+    <IncludeFile Include="../lib/boot_policy.py" Target="/usr/lib/python3/dist-packages/anduinos_boot_policy.py" />
     <!-- Apkg auto-detects these service files and generates lifecycle scripts.
          SystemdUnit also copies to /lib, duplicating the /usr/lib payload on
          merged-/usr systems and breaking dpkg unpack/reinstall. -->

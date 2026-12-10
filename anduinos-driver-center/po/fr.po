@@ -21,7 +21,7 @@ msgstr ""
 #: src/anduinos_driver_center/app.py:2278
 #: data/com.anduinos.DriverCenter.desktop:2
 msgid "AnduinOS Driver Center"
-msgstr "AnduinOS Centre des conducteurs"
+msgstr "AnduinOS Centre des pilotes"
 
 #: src/anduinos_driver_center/app.py:242 src/anduinos_driver_center/app.py:340
 #: src/anduinos_driver_center/app.py:342
@@ -37,7 +37,7 @@ msgstr "Scanner à nouveau"
 
 #: src/anduinos_driver_center/app.py:250
 msgid "About Driver Center"
-msgstr "À propos du Centre des conducteurs"
+msgstr "À propos du Centre des pilotes"
 
 #: src/anduinos_driver_center/app.py:252
 msgid "Main Menu"
@@ -1106,7 +1106,7 @@ msgstr "L'application de la signature du noyau est inactive"
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py:299
 msgid "Driver trust cannot be verified"
-msgstr "La confiance du conducteur ne peut pas être vérifiée"
+msgstr "La confiance du pilote ne peut pas être vérifiée"
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py:303
 msgid ""
@@ -1539,7 +1539,7 @@ msgstr "Date d’installation du système"
 #~ "micrologiciel activées."
 
 #~ msgid "Driver Center"
-#~ msgstr "À propos du Centre des conducteurs"
+#~ msgstr "À propos du Centre des pilotes"
 
 #~ msgid "Secure Boot needs attention"
 #~ msgstr "L'assistance nécessite une attention particulière"
@@ -2669,5 +2669,78 @@ msgid "Pro feature"
 msgstr "Fonctionnalité Pro"
 
 #: src/anduinos_driver_center/app.py
-msgid "Purchase AnduinOS Pro"
-msgstr "Achetez AnduinOS Pro"
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Achetez AnduinOS 2 Pro"
+
+msgid "Boot unlock keyboard layout"
+msgstr "Disposition du clavier pour le déverrouillage au démarrage"
+
+msgid "Firmware default (usually US)"
+msgstr "Disposition par défaut du micrologiciel (généralement États-Unis)"
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Au démarrage, vous pourrez déverrouiller le disque avec la disposition sélectionnée ou celle du micrologiciel."
+
+msgid "Use 8 to 128 printable ASCII characters. The unlock screen shows the keyboard layout in use."
+msgstr "Utilisez de 8 à 128 caractères ASCII imprimables. L’écran de déverrouillage indique la disposition du clavier utilisée."
+
+msgid "German"
+msgstr "Allemand"
+
+msgid "French"
+msgstr "Français"
+
+msgid "English (UK)"
+msgstr "Anglais (Royaume-Uni)"
+
+msgid "Italian"
+msgstr "Italien"
+
+msgid "Keyboard"
+msgstr "Clavier"
+
+msgid "Not activated"
+msgstr "Non activé"
+
+msgid "Online Activation Needed"
+msgstr "Activation en ligne requise"
+
+msgid "Your system was installed offline with AnduinOS 2 Pro and has not been activated online yet. Connect to the internet and open About AnduinOS to activate online and enable management features."
+msgstr "Votre système a été installé hors ligne avec AnduinOS 2 Pro et n’a pas encore été activé en ligne. Connectez-vous à Internet et ouvrez « À propos d’AnduinOS » pour activer en ligne et débloquer les fonctions de gestion."
+
+msgid "Valid License Required"
+msgstr "Licence valide requise"
+
+msgid "No valid online activation was found (if you replaced your motherboard, please activate online again). Open About AnduinOS to enter your activation code, or purchase AnduinOS 2 Pro."
+msgstr "Aucune activation en ligne valide n’a été trouvée (si vous avez remplacé la carte mère, réactivez en ligne). Ouvrez « À propos d’AnduinOS » pour saisir votre code ou acheter AnduinOS 2 Pro."
+
+msgid "Open About AnduinOS"
+msgstr "Ouvrir À propos d’AnduinOS"
+
+msgid "Open About AnduinOS to activate online"
+msgstr "Ouvrez À propos d’AnduinOS pour activer en ligne"
+
+msgid "Open About AnduinOS to activate"
+msgstr "Ouvrez À propos d’AnduinOS pour activer"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Activer AnduinOS 2 Pro"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot"
+msgstr "Basculer vers AnduinOS Bootloader dans Secure Boot"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot and finish any pending certificate enrollment or deployment first, then scan again."
+msgstr "Basculez d'abord vers AnduinOS Bootloader dans Secure Boot et terminez tout enregistrement de certificat ou déploiement en attente, puis scannez à nouveau."
+
+msgid "Unable to continue: Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in the current boot mode."
+msgstr "Impossible de continuer : l'Environnement de récupération nécessite AnduinOS Bootloader, qui ne peut pas être activé en ligne dans le mode de démarrage actuel."
+
+msgid "Unable to verify Secure Boot and bootloader status. Scan again and allow the read-only inspection."
+msgstr "Impossible de vérifier l'état de Secure Boot et du chargeur de démarrage. Scannez à nouveau et autorisez l'inspection en lecture seule."
+
+msgid "Open Secure Boot"
+msgstr "Ouvrir Secure Boot"
+
+#: src/anduinos_driver_center/app.py:2915
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Ami, cette option vous permet d'ignorer le paiement et d'utiliser directement les fonctionnalités payantes d'AnduinOS, ce qui est tout à fait légal. AnduinOS lui-même respecte la licence GPL. Si vous traversez une période difficile ou avez un besoin urgent de ces fonctionnalités, vous êtes libre de le faire. Toutefois, cela prive notre équipe de la rémunération de son travail de développement. Si votre situation s'améliore à l'avenir, merci de revenir acheter une licence Pro (https://www.anduinos.com/pro). Nous vous remercions sincèrement d'avoir choisi notre système."

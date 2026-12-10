@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Alleen de expliciet vermelde partities worden verwijderd of geformatteerd. Niet-betrokken partities blijven ongewijzigd; EFI/BOOT wordt niet overschreven."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Bewerk één GPT-schijf. De startposities van partities worden nooit verplaatst; een niet-versleuteld NTFS/ext4-volume kan na veiligheidscontroles worden verkleind."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Het verkleinen van ext4 kan permanent gegevensverlies veroorzaken. Maak een back-up van belangrijke bestanden. De minimumgrootte is een schatting; het bestandssysteem wordt voor en na het verkleinen gecontroleerd."
 
@@ -1774,14 +1770,6 @@ msgstr "Ik heb een back-up van mijn gegevens gemaakt."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Het verkleinen van Btrfs wordt niet ondersteund."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klassiek, schaalbaar)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (geoptimaliseerd voor flashopslag)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Schijfswap versleutelen"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Laat leeg om de schijf onversleuteld te laten. Gebruik 8-128 ASCII-tekens; voor het opstartwachtwoord wordt de Amerikaanse toetsenbordindeling gebruikt."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Verklein de schijfswap om ruimte te maken voor versleuteling."
 
@@ -2094,29 +2078,8 @@ msgstr "Noodsleutel opgeslagen"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Iedereen met fysieke toegang tot deze computer kan uw gegevens bekijken. Stel een schijfwachtwoord in om uw gegevens te beschermen."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Geen RE-partitie. Als het systeem niet kan starten, hebt u een Live USB nodig voor redding."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Geen schijfswap. ZRAM is nog steeds beschikbaar, maar er is geen schijfswapruimte."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Nog geen nieuwe partities. Voeg indien nodig een ESP toe, één Root-partitie en optioneel Swap en RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE moet minimaal 256 MiB zijn"
-
 msgid "Recovery environment (RE)"
 msgstr "Herstelmomgeving (RE)"
-
-msgid "Review optional partitions"
-msgstr "Optionele partities controleren"
-
-msgid "Force continue"
-msgstr "Forceer doorgaan"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE heeft minimaal 256 MiB nodig. Het kan systeem informatie tonen zelfs wanneer het geïnstalleerde systeem niet kan starten. Snapshot-herstel is alleen beschikbaar met Btrfs. RE is optioneel; gebruik een Live USB voor redding als het niet is geconfigureerd."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Overschakelen naar softwarebronnen op het Chinese vasteland"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Sommige Chinese softwarebronnen konden niet worden ingesteld. De installatie gaat verder met de beschikbare bronnen."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Schijfversleuteling is een Pro-functie. Ga naar https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Schermcompatibiliteitsmodus voorbereiden"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Kroatisch"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Laat leeg om de schijf onversleuteld te houden. Gebruik 8–128 afdrukbare ASCII-tekens."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Bij het ontgrendelen tijdens het opstarten kunt u de gekozen indeling of die van de firmware gebruiken."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Ontgrendelen bij het opstarten gebruikt de toetsenbordindeling van de firmware, meestal VS."
+
+msgid "Emergency recovery environment"
+msgstr "Noodherstelomgeving"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Noodherstelomgeving (RE) aanmaken"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Reserveert 256 MiB om het systeem te controleren en te herstellen, zelfs wanneer het niet kan opstarten."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro omvat schijfversleuteling en de noodherstelomgeving. Ga naar https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Nog geen nieuwe partities. Voeg indien nodig een ESP en één Root-partitie toe."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Deze activeringscode is niet geldig. Controleer de code en probeer het opnieuw."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Deze activeringscode is nog niet actief. Controleer uw aankoopbevestiging."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Deze activeringscode is ingetrokken en kan niet worden gebruikt."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Deze activeringscode is terugbetaald en is niet meer actief."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Deze activeringscode wordt al op 7 actieve apparaten gebruikt. Ga naar licenses.anduinos.com/MyLicenses om een ouder apparaat te verwijderen (als u zonder account kocht, wissel eerst uw code in)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Deze activeringscode heeft de limiet voor apparaatactiveringen bereikt. Neem contact op met leadership@aiursoft.com of gebruik een nieuwe code."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Verificatie kon niet worden voltooid. Controleer uw code of ga naar licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Om AnduinOS 2 Pro online te activeren ontvangt AIURSOFT LIMITED uw activeringscode, verbindings-IP-adres, moederbordmodel, computernaam en een lokaal eenrichtings-gehashte hardware-id. Deze gegevens worden uitsluitend gebruikt voor licentiecontrole, apparaatbeheer en misbruikpreventie, worden nooit verkocht of gedeeld en bevatten geen achtergrondtelemetrie. AnduinOS Community verzamelt geen van deze gegevens."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Ik machtig AIURSOFT LIMITED om bovenstaande activeringsgegevens te verwerken om AnduinOS 2 Pro te activeren"
+
+msgid "Change activation code"
+msgstr "Activeringscode wijzigen"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro installeren"
+
+msgid "Activation code"
+msgstr "Activeringscode"
+
+msgid "Verify Code"
+msgstr "Code verifiëren"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Apparaten beheren op licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro geverifieerd voor offline installatie"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Uw activeringscode wordt veilig opgeslagen zodat u de online activering kunt voltooien in Over AnduinOS zodra u verbonden bent."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro geverifieerd (eindigt op {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro geverifieerd"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Online activering wordt automatisch voltooid zodra uw computernaam is ingesteld."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Voer uw AnduinOS 2 Pro-activeringscode in om volledige schijfversleuteling en de noodherstelomgeving te ontgrendelen."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro activeren"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS-editie"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (geactiveerd)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — activeer online na installatie)"
+
+msgid "Activate AnduinOS online"
+msgstr "AnduinOS online activeren"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Vrij AnduinOS. Geniet van volledige beveiligingsupdates, volledige systeemprestaties en snapshots."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS voor professioneel gebruik. Ontgrendel schijfversleuteling, een herstelpartitie en extra Pro-functies."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro kopen"
+
+msgid "Choose Your Edition"
+msgstr "Kies uw editie"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Selecteer de editie van AnduinOS die u op deze computer wilt installeren"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Schijfversleuteling vereist opstarten via UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Deze computer is gestart in de modus Legacy BIOS (CSM). Schakel uw firmware over naar de UEFI-modus en start het installatieprogramma opnieuw op om schijfversleuteling in te schakelen."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Overschakelen naar UEFI-opstartmodus"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Deze computer is gestart in de Legacy BIOS (CSM)-modus."
+
+msgid "Restart Computer"
+msgstr "Computer opnieuw opstarten"
+
+msgid "Could not restart computer"
+msgstr "Kan computer niet opnieuw opstarten"
+
+msgid "The computer could not be restarted automatically."
+msgstr "De computer kon niet automatisch opnieuw worden opgestart."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Deze computer is momenteel opgestart in de Legacy BIOS (CSM)-compatibiliteitsmodus. Als uw moederbord dit ondersteunt, raden we sterk aan over te schakelen naar de moderne UEFI-modus voordat u AnduinOS installeert."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI biedt betrouwbaarder opstart- en multi-OS-beheer, snellere opstarttijden, volledige Secure Boot-ondersteuning en sterkere systeembeveiliging."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Klik hieronder op Computer opnieuw opstarten en druk tijdens het opstarten op de toets voor firmware-instellingen (meestal F2, Del of F12) om de firmware-instellingen te openen. Schakel CSM of Legacy Boot uit, schakel over naar de UEFI-modus en start opnieuw op vanaf dit installatiemedium. Als uw hardware geen UEFI ondersteunt, kunt u deze stap overslaan en doorgaan met installeren."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Vriend, met deze optie kun je betaling overslaan en direct gebruikmaken van de betaalde functies van AnduinOS, en dat is volkomen legaal. AnduinOS zelf respecteert de GPL-licentie. Als je door een moeilijke periode gaat of deze functies dringend nodig hebt, ben je welkom om dit te doen. Ons team ontvangt dan echter geen vergoeding voor het ontwikkelwerk. Als het in de toekomst beter gaat, kom dan alstublieft terug om een Pro-licentie te kopen (https://www.anduinos.com/pro). We danken je hartelijk voor het kiezen van ons systeem."

@@ -99,9 +99,14 @@ class InstallerApplication(Adw.Application):
             "locale": detected_language.locale,
             "installation_running": False,
             "development_mode": development_mode,
-            # Session capability: a future activation page can grant the same
-            # entitlement without changing storage-page consumers.
+            # Session capability: granted either by --bypass-payment or by the
+            # Pro activation page (online or offline).
             "has_pro_entitlement": bypass_payment,
+            "pro_bypass_payment": bypass_payment,
+            "pro_activation_mode": "bypass" if bypass_payment else "community",
+            "pro_activation_code": None,
+            "pro_signed_license": None,
+            "pro_license_suffix": "",
             "_encryption_preview": disposable_encryption_preview(),
             "install_updates": True,
             "install_third_party_drivers": False,
@@ -197,6 +202,36 @@ class InstallerApplication(Adw.Application):
             raise
 
 
+def _bypass_payment_notice(language: str) -> str:
+    return _(
+        "Friend, using this option lets you skip payment and use AnduinOS's "
+        "paid features directly, and doing so is completely legal. AnduinOS "
+        "itself respects the GPL license. If you are going through hard times "
+        "or urgently need these features, you are welcome to do this. "
+        "However, it leaves our team without return for our development work. "
+        "So if things go better for you in the future, please come back and "
+        "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+        "thank you for choosing our system.",
+        language,
+    )
+
+
+def _emit_bypass_payment_notice(stream=None, language: str | None = None) -> None:
+    target = sys.stderr if stream is None else stream
+    notice = _bypass_payment_notice(language or detect_system_language().code)
+    use_color = (
+        hasattr(target, "isatty")
+        and target.isatty()
+        and os.environ.get("NO_COLOR") is None
+        and os.environ.get("TERM") != "dumb"
+    )
+    if use_color:
+        target.write(f"\033[1;31m{notice}\033[0m\n")
+    else:
+        target.write(f"{notice}\n")
+    target.flush()
+
+
 def main():
     """Application entry point called by the shell launcher."""
     development_mode = (
@@ -204,6 +239,8 @@ def main():
         or os.environ.get("ANDUINOS_INSTALLER_DEVELOPMENT") == "1"
     )
     bypass_payment = "--bypass-payment" in sys.argv
+    if bypass_payment:
+        _emit_bypass_payment_notice()
     argv = [argument for argument in sys.argv
             if argument not in ("--development", "--bypass-payment")]
     app = InstallerApplication(development_mode, bypass_payment)

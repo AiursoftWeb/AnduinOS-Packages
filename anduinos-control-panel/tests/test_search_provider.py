@@ -45,6 +45,18 @@ class SearchProviderTests(unittest.TestCase):
         self.assertIn("swap", serialized[0]["description"].lower())
         self.assertEqual(serialized[0]["gicon"], "com.anduinos.swapcontrol")
 
+    def test_about_anduinos_is_searchable_with_icon_and_launches_aosver(self):
+        for query in ("about", "关于", "aosver", "激活", "pro"):
+            with self.subTest(query=query):
+                identifiers = _result_ids([query])
+                self.assertIn("system.about", identifiers)
+        metas = _result_metas(["system.about"])
+        serialized = GLib.Variant("(aa{sv})", (metas,)).unpack()[0]
+        self.assertEqual(serialized[0]["id"], "system.about")
+        self.assertEqual(serialized[0]["name"], "About AnduinOS")
+        self.assertEqual(serialized[0]["gicon"], "com.anduinos.AboutAnduinOS")
+        self.assertEqual(_activation_arguments("system.about"), ["aosver"])
+
     def test_subsearch_can_only_refine_previous_results(self):
         previous = _result_ids(["memory"])
         refined = _result_ids(["virtual", "memory"], previous)
@@ -102,18 +114,29 @@ class SearchProviderTests(unittest.TestCase):
         results = invocation.return_value.call_args.args[0].unpack()[0]
         self.assertEqual(results, ["hardware.drivers", "security.secure-boot"])
 
-    def test_offline_update_search_tracks_package_installation_and_removal(self):
+    def test_offline_update_search_tracks_pro_activation_and_package_installation(self):
         identifier = "programs.offline-update"
-        with patch("anduinos_control_panel.search_provider.package_installed", return_value=False) as installed:
+        with patch("anduinos_control_panel.search_provider.is_system_licensed", return_value=False) as licensed, \
+                patch("anduinos_control_panel.search_provider.package_installed", return_value=True) as installed:
+            # Hidden when system is not Pro-activated even if the package is installed.
             self.assertEqual(_result_ids(["atgz"]), [])
             self.assertEqual(_result_metas([identifier]), [])
             self.assertIsNone(_activation_arguments(identifier))
-            installed.return_value = True
+
+            # Visible once Pro-activated and installed.
+            licensed.return_value = True
             results = _result_ids(["atgz"])
             self.assertEqual(results, [identifier])
             self.assertEqual(_result_metas(results)[0]["name"].unpack(), "Offline Update")
             self.assertEqual(_activation_arguments(identifier), ["anduinos-offline-updater", "gui"])
+
+            # Hidden again if the package is removed or license becomes inactive.
             installed.return_value = False
+            self.assertEqual(_result_ids(["atgz"], results), [])
+            self.assertEqual(_result_metas(results), [])
+            self.assertIsNone(_activation_arguments(identifier))
+            installed.return_value = True
+            licensed.return_value = False
             self.assertEqual(_result_ids(["atgz"], results), [])
             self.assertEqual(_result_metas(results), [])
             self.assertIsNone(_activation_arguments(identifier))

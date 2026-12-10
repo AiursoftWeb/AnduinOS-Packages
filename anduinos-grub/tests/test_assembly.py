@@ -1,6 +1,7 @@
 import importlib.util
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -177,6 +178,35 @@ done
             assembly.sbat_with_identity(b"grub,1,missing,columns", "unused")
         with self.assertRaises(ValueError):
             assembly.sbat_with_identity(result.encode(), "unused")
+
+    def test_bootstrap_exports_fw_path(self):
+        bootstrap = (ROOT / "bootstrap.cfg").read_text()
+        self.assertIn("export fw_path", bootstrap)
+
+    def test_bootnext_compiles_for_both_architectures(self):
+        if not (shutil.which("clang") and shutil.which("lld-link")):
+            self.skipTest("clang/lld-link not available in test environment")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for target, extra, expected_machine in (
+                ("x86_64-unknown-windows", ["-mno-red-zone", "-mno-stack-arg-probe"], 0x8664),
+                ("aarch64-unknown-windows", ["-mno-stack-arg-probe"], 0xAA64),
+            ):
+                with self.subTest(target=target):
+                    obj = root / f"{target}.o"
+                    efi = root / f"{target}.efi"
+                    subprocess.run(
+                        ["clang", "-target", target, "-ffreestanding", "-fno-stack-protector",
+                         "-fshort-wchar", *extra, "-O2", "-Wall", "-Wextra", "-Werror",
+                         "-c", str(ROOT / "bootnext/bootnext.c"), "-o", str(obj)],
+                        check=True, capture_output=True, text=True,
+                    )
+                    subprocess.run(
+                        ["lld-link", "/subsystem:efi_application", "/entry:efi_main",
+                         "/nodefaultlib", "/nxcompat", "/Brepro", f"/out:{efi}", str(obj)],
+                        check=True, capture_output=True, text=True,
+                    )
+                    assembly.verify_efi_app(efi.read_bytes(), expected_machine)
 
     def test_project_inputs_follow_suite_and_keep_both_native_tool_payloads(self):
         project = ET.parse(ROOT / "anduinos-grub.aosproj")

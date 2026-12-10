@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-recovery-env</PackageName>
-    <PackageVersion>2.1.0-13+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-15+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Independent offline system information and Btrfs snapshot recovery environment</PackageDescription>
     <Section>admin</Section>
@@ -61,8 +61,10 @@
     <Dependency Include="util-linux" />
     <Dependency Include="btrfs-progs" />
     <Dependency Include="cryptsetup-bin" />
-    <Dependency Include="grub2-common" />
+    <Dependency Include="gpgv" />
+    <Dependency Include="anduinos-grub (&gt;= 2.1.0-7)" />
     <PrebuildCommand Run="python3 build.py" />
+    <TestCommand Name="recovery-trust" Profile="anduinos-package-release-test" Run="python3 -m unittest discover -s tests -v" TimeoutSeconds="120" />
     <PostInstallScript Include="data/postinst" />
     <PostRemoveScript Include="data/postrm" />
     <IncludeScript Include="src/deploy.py" Target="/usr/libexec/anduinos-recovery-env" />

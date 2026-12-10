@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "เฉพาะพาร์ติชันที่ระบุไว้เท่านั้นที่จะถูกลบหรือจัดรูปแบบ พาร์ติชันที่ไม่เกี่ยวข้องจะยังคงเดิม ไม่เขียนทับ EFI/BOOT"
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "แก้ไขดิสก์ GPT หนึ่งตัว จุดเริ่มต้นของพาร์ทิชันจะไม่ถูกเคลื่อนย้าย และสามารถย่อขนาด NTFS/ext4 ที่ไม่ได้เข้ารหัสได้หลังผ่านการตรวจสอบความปลอดภัยเท่านั้น"
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "การย่อ ext4 อาจทำให้ข้อมูลสูญหายถาวร โปรดสำรองไฟล์สำคัญ ขนาดต่ำสุดเป็นค่าประมาณ และจะตรวจสอบระบบไฟล์ก่อนและหลังปรับขนาด"
 
@@ -1774,14 +1770,6 @@ msgstr "ฉันสำรองข้อมูลแล้ว"
 
 msgid "Btrfs shrinking is not supported."
 msgstr "ยังไม่รองรับการย่อ Btrfs"
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (คลาสสิก, ขยายขนาดได้)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (ปรับให้เหมาะสำหรับหน่วยความจำแฟลช)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "เข้ารหัสพื้นที่สว็อปของดิสก์"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "เว้นว่างไว้เพื่อไม่เข้ารหัสดิสก์ ใช้อักขระ ASCII 8-128 ตัว; รหัสผ่านตอนบูตใช้รูปแบบแป้นพิมพ์ US"
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "ลดพื้นที่สว็อปของดิสก์เพื่อให้มีพื้นที่สำหรับการเข้ารหัส"
 
@@ -2094,29 +2078,8 @@ msgstr "บันทึกคีย์กู้ภัยฉุกเฉินแ
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "ผู้ที่เข้าถึงคอมพิวเตอร์เครื่องนี้ได้ทางกายภาพจะสามารถเข้าถึงข้อมูลของคุณได้ ตั้งรหัสผ่านดิสก์เพื่อปกป้องข้อมูลของคุณ"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "ไม่มีพาร์ทิชัน RE หากระบบไม่สามารถเริ่มต้นได้ คุณจะต้องใช้ Live USB เพื่อกู้คืนระบบ"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "ไม่มีสวอปบนดิสก์ ZRAM ยังคงพร้อมใช้งาน แต่จะไม่มีพื้นที่สวอปบนดิสก์"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "ยังไม่มีพาร์ทิชันใหม่ เพิ่ม ESP หากจำเป็น พาร์ทิชัน Root หนึ่งพาร์ทิชัน และสวอปกับ RE เป็นตัวเลือก"
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE ต้องมีขนาดอย่างน้อย 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "สภาพแวดล้อมกู้คืน (RE)"
-
-msgid "Review optional partitions"
-msgstr "ตรวจสอบพาร์ทิชันที่เป็นตัวเลือก"
-
-msgid "Force continue"
-msgstr "บังคับดำเนินการต่อ"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE ต้องมีขนาดอย่างน้อย 256 MiB สามารถแสดงข้อมูลระบบได้แม้ระบบที่ติดตั้งไว้ไม่สามารถเริ่มต้นทำงานได้ การกู้คืนจากภาพสำรอง (Snapshot) ใช้งานเฉพาะกับ Btrfs เท่านั้น RE เป็นส่วนเสริม หากไม่ได้กำหนดค่าไว้ ให้ใช้ USB แบบ Live เพื่อช่วยเหลือ"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "เปลี่ยนไปใช้แหล่งซอฟต์แว
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "ไม่สามารถกำหนดค่าแหล่งซอฟต์แวร์จีนบางแห่งได้ การติดตั้งจะดำเนินต่อด้วยแหล่งที่พร้อมใช้งาน"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "การเข้ารหัสดิสก์เป็นฟีเจอร์ Pro โปรดไปที่ https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "เตรียมโหมดความเข้ากันได้ของจอแสดงผล"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "ภาษาโครเอเชีย"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "เว้นว่างไว้เพื่อไม่เข้ารหัสดิสก์ ใช้อักขระ ASCII ที่พิมพ์ได้ 8 ถึง 128 ตัว"
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "เมื่อปลดล็อกตอนเริ่มระบบ คุณสามารถใช้รูปแบบแป้นพิมพ์ที่เลือกหรือของเฟิร์มแวร์ได้"
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "การปลดล็อกตอนเริ่มระบบใช้รูปแบบแป้นพิมพ์ของเฟิร์มแวร์ โดยทั่วไปคือสหรัฐฯ"
+
+msgid "Emergency recovery environment"
+msgstr "สภาพแวดล้อมการกู้คืนฉุกเฉิน"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "สร้างสภาพแวดล้อมการกู้คืนฉุกเฉิน (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "สำรองพื้นที่ 256 MiB เพื่อตรวจสอบและซ่อมแซมระบบแม้เมื่อไม่สามารถเริ่มต้นระบบได้"
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro มาพร้อมการเข้ารหัสดิสก์และสภาพแวดล้อมการกู้คืนฉุกเฉิน เยี่ยมชม https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "ยังไม่มีพาร์ติชันใหม่ เพิ่ม ESP หากจำเป็น และเพิ่มพาร์ติชัน Root หนึ่งพาร์ติชัน"
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "รหัสเปิดใช้งานนี้ไม่ถูกต้อง โปรดตรวจสอบแล้วลองอีกครั้ง"
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "รหัสเปิดใช้งานนี้ยังไม่เปิดใช้งาน โปรดตรวจสอบการยืนยันการสั่งซื้อของคุณ"
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "รหัสเปิดใช้งานนี้ถูกเพิกถอนแล้วและไม่สามารถใช้งานได้"
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "รหัสเปิดใช้งานนี้ได้รับการคืนเงินแล้วและไม่สามารถใช้งานได้อีกต่อไป"
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "รหัสเปิดใช้งานนี้ถูกใช้งานบนอุปกรณ์ที่ใช้งานอยู่ครบ 7 เครื่องแล้ว โปรดไปที่ licenses.anduinos.com/MyLicenses เพื่อลบอุปกรณ์เก่าออก (หากซื้อโดยไม่มีบัญชี ให้แลกรหัสก่อน)"
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "รหัสเปิดใช้งานนี้ถึงขีดจำกัดการเปิดใช้งานอุปกรณ์แล้ว โปรดติดต่อ leadership@aiursoft.com หรือใช้รหัสใหม่"
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "ไม่สามารถตรวจสอบให้เสร็จสมบูรณ์ได้ โปรดตรวจสอบรหัสหรือไปที่ licenses.anduinos.com"
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "ในการเปิดใช้งาน AnduinOS 2 Pro ออนไลน์ AIURSOFT LIMITED จะได้รับรหัสเปิดใช้งาน ที่อยู่ IP การเชื่อมต่อ รุ่นเมนบอร์ด ชื่อคอมพิวเตอร์ และตัวระบุฮาร์ดแวร์ที่แฮชทางเดียวในเครื่อง ข้อมูลนี้ใช้เพื่อตรวจสอบสิทธิ์ จัดการอุปกรณ์ที่ผูกไว้ และป้องกันการใช้งานผิดวัตถุประสงค์เท่านั้น จะไม่ถูกขายหรือแบ่งปัน และไม่มีการเก็บข้อมูลเบื้องหลัง AnduinOS Community ไม่เก็บข้อมูลเหล่านี้เลย"
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "ฉันอนุญาตให้ AIURSOFT LIMITED ประมวลผลข้อมูลการเปิดใช้งานข้างต้นเพื่อเปิดใช้งาน AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "เปลี่ยนรหัสเปิดใช้งาน"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "ติดตั้ง AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "รหัสเปิดใช้งาน"
+
+msgid "Verify Code"
+msgstr "ตรวจสอบรหัส"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "จัดการอุปกรณ์ที่ licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "ยืนยัน AnduinOS 2 Pro สำหรับการติดตั้งแบบออฟไลน์แล้ว"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "รหัสเปิดใช้งานของคุณจะถูกบันทึกไว้อย่างปลอดภัยเพื่อให้คุณเปิดใช้งานออนไลน์ให้เสร็จใน เกี่ยวกับ AnduinOS เมื่อเชื่อมต่ออินเทอร์เน็ต"
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "ยืนยัน AnduinOS 2 Pro แล้ว (ลงท้ายด้วย {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "ยืนยัน AnduinOS 2 Pro แล้ว"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "การเปิดใช้งานออนไลน์จะเสร็จสิ้นโดยอัตโนมัติเมื่อตั้งชื่อคอมพิวเตอร์เรียบร้อยแล้ว"
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "กรอกรหัสเปิดใช้งาน AnduinOS 2 Pro เพื่อปลดล็อกการเข้ารหัสดิสก์ทั้งลูกและสภาพแวดล้อมกู้คืนฉุกเฉิน"
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "เปิดใช้งาน AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "รุ่น AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (เปิดใช้งานแล้ว)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (ออฟไลน์ — เปิดใช้งานออนไลน์หลังติดตั้ง)"
+
+msgid "Activate AnduinOS online"
+msgstr "เปิดใช้งาน AnduinOS ออนไลน์"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS เสรี เพลิดเพลินกับการอัปเดตความปลอดภัยครบถ้วน ประสิทธิภาพระบบเต็มรูปแบบ และความสามารถสแนปช็อต"
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS สำหรับการใช้งานระดับมืออาชีพ ปลดล็อกการเข้ารหัสดิสก์ พาร์ติชันกู้คืน และฟีเจอร์ Pro เพิ่มเติม"
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "ซื้อ AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "เลือกรุ่นของคุณ"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "เลือกรุ่นของ AnduinOS ที่จะติดตั้งบนคอมพิวเตอร์เครื่องนี้"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "การเข้ารหัสดิสก์ต้องบูตแบบ UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "คอมพิวเตอร์เครื่องนี้เริ่มต้นในโหมด Legacy BIOS (CSM) หากต้องการเปิดใช้การเข้ารหัสดิสก์ โปรดเปลี่ยนเฟิร์มแวร์เป็นโหมด UEFI แล้วบูตตัวติดตั้งอีกครั้ง"
+
+msgid "Switch to UEFI boot mode"
+msgstr "เปลี่ยนไปใช้โหมดบูต UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "คอมพิวเตอร์เครื่องนี้เริ่มต้นในโหมด Legacy BIOS (CSM)"
+
+msgid "Restart Computer"
+msgstr "รีสตาร์ตคอมพิวเตอร์"
+
+msgid "Could not restart computer"
+msgstr "ไม่สามารถรีสตาร์ตคอมพิวเตอร์ได้"
+
+msgid "The computer could not be restarted automatically."
+msgstr "ไม่สามารถรีสตาร์ตคอมพิวเตอร์โดยอัตโนมัติได้"
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "ขณะนี้คอมพิวเตอร์เครื่องนี้บูตอยู่ในโหมดความเข้ากันได้ Legacy BIOS (CSM) หากเมนบอร์ดของคุณรองรับ เราขอแนะนำอย่างยิ่งให้เปลี่ยนเป็นโหมด UEFI สมัยใหม่ก่อนติดตั้ง AnduinOS"
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI มอบการจัดการการบูตและหลายระบบปฏิบัติการที่เชื่อถือได้มากขึ้น เริ่มต้นระบบได้เร็วขึ้น รองรับ Secure Boot อย่างเต็มรูปแบบ และปกป้องความปลอดภัยของระบบได้ดียิ่งขึ้น"
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "คลิก รีสตาร์ตคอมพิวเตอร์ ด้านล่าง จากนั้นกดปุ่มตั้งค่าเฟิร์มแวร์ระหว่างเปิดเครื่อง (โดยทั่วไปคือ F2, Del หรือ F12) เพื่อเปิดการตั้งค่าเฟิร์มแวร์ ปิด CSM หรือ Legacy Boot เปลี่ยนเป็นโหมด UEFI แล้วบูตจากสื่อการติดตั้งนี้อีกครั้ง หากฮาร์ดแวร์ของคุณไม่รองรับ UEFI คุณสามารถข้ามขั้นตอนนี้และติดตั้งต่อได้"
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "เพื่อน การใช้ตัวเลือกนี้ช่วยให้คุณข้ามการชำระเงินและใช้งานฟีเจอร์แบบชำระเงินของ AnduinOS ได้โดยตรง ซึ่งถูกต้องตามกฎหมายโดยสมบูรณ์ ตัวระบบ AnduinOS เองก็เคารพ สัญญาอนุญาต GPL หากคุณกำลังเผชิญช่วงเวลาที่ยากลำบากหรือจำเป็นต้องใช้ฟีเจอร์เหล่านี้อย่างเร่งด่วน คุณสามารถทำเช่นนี้ได้ อย่างไรก็ตาม สิ่งนี้ทำให้ทีมของเราไม่ได้รับผลตอบแทนจากการพัฒนา ดังนั้นหากในอนาคตชีวิตคุณราบรื่นขึ้นแล้ว โปรดกลับมาซื้อใบอนุญาต Pro (https://www.anduinos.com/pro) เราขอขอบคุณอย่างยิ่งที่คุณเลือกใช้ระบบของเรา"

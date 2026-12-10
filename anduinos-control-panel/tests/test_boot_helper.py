@@ -1,8 +1,11 @@
 import importlib.machinery
 from contextlib import redirect_stderr, redirect_stdout
 import io
+import json
 from pathlib import Path
+import re
 import stat
+import subprocess
 import tempfile
 import types
 import unittest
@@ -24,7 +27,32 @@ class BootSettingsHelperTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 boot_settings_helper.parse_timeout(value)
 
-    def test_setting_timeout_updates_normal_and_interrupted_boot_delays(self):
+    def test_timeout_policy_accepts_automatic_indefinite_unchanged_and_explicit(self):
+        self.assertEqual(
+            boot_settings_helper.parse_timeout_policy("automatic"),
+            ("automatic", None),
+        )
+        self.assertEqual(
+            boot_settings_helper.parse_timeout_policy("indefinite"),
+            ("indefinite", -1),
+        )
+        self.assertEqual(
+            boot_settings_helper.parse_timeout_policy("-1"),
+            ("indefinite", -1),
+        )
+        self.assertEqual(
+            boot_settings_helper.parse_timeout_policy("unchanged"),
+            ("unchanged", None),
+        )
+        self.assertEqual(
+            boot_settings_helper.parse_timeout_policy("0"),
+            ("explicit", 0),
+        )
+        for bad in ("-2", "301", "automatic;reboot", "3.5", True):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                boot_settings_helper.parse_timeout_policy(bad)
+
+    def test_setting_timeout_writes_explicit_policy_without_overwriting_recordfail(self):
         with tempfile.TemporaryDirectory() as directory:
             configuration = Path(directory) / "grub.d" / "99-test.cfg"
             with (
@@ -36,15 +64,213 @@ class BootSettingsHelperTests(unittest.TestCase):
             self.assertEqual(
                 configuration.read_text(),
                 "# Managed by AnduinOS Control Panel.\n"
+                "ANDUINOS_BOOT_TIMEOUT_POLICY=explicit\n"
+                "GRUB_TIMEOUT_STYLE=menu\n"
                 "GRUB_TIMEOUT=10\n"
-                "GRUB_RECORDFAIL_TIMEOUT=10\n"
                 'GRUB_GFXMODE="1440x900,1280x800,1280x720,1024x768,auto"\n'
                 'GRUB_GFXPAYLOAD_LINUX="auto"\n',
             )
+            self.assertNotIn("GRUB_RECORDFAIL_TIMEOUT", configuration.read_text())
             self.assertEqual(
                 stat.S_IMODE(configuration.stat().st_mode), 0o644
             )
             update_grub.assert_called_once_with()
+
+    def test_automatic_and_indefinite_policies_clean_up_legacy_pending_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            configuration = Path(directory) / "99-test.cfg"
+            configuration.write_text(
+                "# Managed by AnduinOS Control Panel.\n"
+                "ANDUINOS_BOOT_TIMEOUT_POLICY=legacy-pending\n"
+                "ANDUINOS_BOOT_LEGACY_EFFECTIVE_TIMEOUT=10\n"
+                "ANDUINOS_BOOT_LEGACY_EFFECTIVE_STYLE=menu\n"
+                "GRUB_RECORDFAIL_TIMEOUT=0\n"
+                'GRUB_GFXMODE="auto"\n'
+            )
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
+                patch.object(boot_settings_helper, "policy_engine_installed", return_value=True),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+            ):
+                # Display-only update while legacy-pending is still unconfirmed preserves it.
+                boot_settings_helper.set_settings("unchanged", "large-text")
+                preserved = configuration.read_text()
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=legacy-pending\n", preserved)
+                self.assertIn("ANDUINOS_BOOT_LEGACY_EFFECTIVE_TIMEOUT=10\n", preserved)
+
+                # Confirming Automatic replaces legacy-pending cleanly without GRUB_TIMEOUT.
+                boot_settings_helper.set_settings("automatic", "automatic")
+                auto_text = configuration.read_text()
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n", auto_text)
+                self.assertNotIn("ANDUINOS_BOOT_LEGACY_EFFECTIVE_TIMEOUT", auto_text)
+                self.assertNotIn("GRUB_TIMEOUT=", auto_text)
+                self.assertNotIn("GRUB_RECORDFAIL_TIMEOUT", auto_text)
+
+                # Confirming Indefinite writes GRUB_TIMEOUT=-1.
+                boot_settings_helper.set_settings("indefinite", "automatic")
+                indef_text = configuration.read_text()
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=indefinite\n", indef_text)
+                self.assertIn("GRUB_TIMEOUT=-1\n", indef_text)
+                self.assertEqual(update_grub.call_count, 3)
+
+    def test_automatic_policy_on_upstream_grub_writes_fallback_before_policy_marker(self):
+        bp = boot_settings_helper.boot_policy
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "etc/default/grub.d").mkdir(parents=True)
+            (root / "boot/grub").mkdir(parents=True)
+            (root / "etc/default/grub").write_text(
+                "GRUB_DEFAULT=0\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=0\n"
+            )
+            config_path = root / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            grub_cfg = root / "boot/grub/grub.cfg"
+            grub_cfg.write_text(
+                "### BEGIN /etc/grub.d/00_header ###\n"
+                'set default="0"\n'
+                "### END /etc/grub.d/00_header ###\n"
+                "### BEGIN /etc/grub.d/10_linux ###\n"
+                "menuentry 'AnduinOS' --class anduinos --class gnu-linux --class os $menuentry_id_option 'gnulinux-simple-abc' {\n"
+                "  linux /boot/vmlinuz\n"
+                "}\n"
+                "### END /etc/grub.d/10_linux ###\n"
+                "### BEGIN /etc/grub.d/30_os-prober ###\n"
+                "menuentry 'Windows Boot Manager' --class windows --class os $menuentry_id_option 'osprober-efi-1234' {\n"
+                "  chainloader /EFI/Microsoft/Boot/bootmgfw.efi\n"
+                "}\n"
+                "### END /etc/grub.d/30_os-prober ###\n"
+            )
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", config_path),
+                patch.object(boot_settings_helper, "GRUB_MENU", grub_cfg),
+                patch.object(boot_settings_helper, "policy_engine_installed", return_value=False),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+            ):
+                boot_settings_helper.set_settings("automatic", "automatic")
+                text = config_path.read_text()
+                self.assertIn("GRUB_TIMEOUT_STYLE=menu\n", text)
+                self.assertIn("GRUB_TIMEOUT=10\n", text)
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n", text)
+                self.assertLess(
+                    text.index("GRUB_TIMEOUT=10\n"),
+                    text.index("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n"),
+                )
+                requested, _safety = bp.read_config_inputs(root)
+                self.assertIs(requested.mode, bp.TimeoutMode.AUTOMATIC)
+                self.assertIsNone(requested.seconds)
+
+                inspection = boot_settings_helper.inspect_boot_policy()
+                self.assertFalse(inspection["policy_engine_installed"])
+                self.assertEqual(inspection["grub_cfg_status"], "externally_managed")
+
+                # Display-only save preserves both fallback and automatic marker.
+                boot_settings_helper.set_settings("unchanged", "large-text")
+                preserved = config_path.read_text()
+                self.assertIn("GRUB_TIMEOUT_STYLE=menu\n", preserved)
+                self.assertIn("GRUB_TIMEOUT=10\n", preserved)
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n", preserved)
+                self.assertEqual(update_grub.call_count, 2)
+
+    def test_end_to_end_helper_and_grub_finalizer_preserve_policy_contract(self):
+        bp = boot_settings_helper.boot_policy
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "etc/default/grub.d").mkdir(parents=True)
+            (root / "boot/grub").mkdir(parents=True)
+            (root / "etc/default/grub").write_text(
+                "GRUB_DEFAULT=0\nGRUB_TIMEOUT_STYLE=hidden\nGRUB_TIMEOUT=0\n"
+            )
+            (root / "etc/default/grub.d/10_anduinos.cfg").write_text(
+                "ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n"
+            )
+            config_path = root / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            grub_cfg = root / "boot/grub/grub.cfg"
+
+            def fake_runner(argv):
+                if argv[1:2] == ["--target=fs"]:
+                    return subprocess.CompletedProcess(argv, 0, "btrfs\n", "")
+                if argv[1:2] == ["--target=abstraction"]:
+                    return subprocess.CompletedProcess(argv, 0, "\n", "")
+                return subprocess.CompletedProcess(argv, 1, "", "")
+
+            def fake_update_grub():
+                requested, safety = bp.read_config_inputs(root)
+                default_val = "0"
+                if config_path.is_file():
+                    match = re.search(
+                        r"^GRUB_DEFAULT=['\"]?([^'\"\n]+)['\"]?",
+                        config_path.read_text(),
+                        re.MULTILINE,
+                    )
+                    if match:
+                        default_val = match.group(1)
+                assembled = (
+                    "### BEGIN /etc/grub.d/00_header ###\n"
+                    f'set default="{default_val}"\n'
+                    f"{bp.POLICY_BEGIN}\n"
+                    "set timeout=0\n"
+                    f"{bp.POLICY_END}\n"
+                    "### END /etc/grub.d/00_header ###\n"
+                    "### BEGIN /etc/grub.d/10_linux ###\n"
+                    "menuentry 'AnduinOS' --class anduinos --class gnu-linux --class os $menuentry_id_option 'gnulinux-simple-abc' {\n"
+                    "  linux /boot/vmlinuz\n"
+                    "}\n"
+                    "### END /etc/grub.d/10_linux ###\n"
+                    "### BEGIN /etc/grub.d/30_os-prober ###\n"
+                    "menuentry 'Windows Boot Manager' --class windows --class os $menuentry_id_option 'osprober-efi-1234' {\n"
+                    "  chainloader /EFI/Microsoft/Boot/bootmgfw.efi\n"
+                    "}\n"
+                    "### END /etc/grub.d/30_os-prober ###\n"
+                )
+                caps = bp.detect_capabilities(
+                    root / "boot/grub", query_logind=False, runner=fake_runner
+                )
+                finalized = bp.finalize_grub_cfg_text(
+                    assembled,
+                    requested=requested,
+                    safety_constraints=safety,
+                    capabilities=caps,
+                )
+                grub_cfg.write_text(finalized)
+
+            fake_update_grub()
+            orig_inspect = bp.inspect_system
+            with (
+                patch.object(boot_settings_helper.os, "geteuid", return_value=0),
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", config_path),
+                patch.object(boot_settings_helper, "GRUB_MENU", grub_cfg),
+                patch.object(boot_settings_helper, "update_grub", side_effect=fake_update_grub),
+                patch.object(
+                    bp,
+                    "inspect_system",
+                    side_effect=lambda *_a, **_kw: orig_inspect(
+                        root, query_logind=False, runner=fake_runner
+                    ),
+                ),
+            ):
+                # Automatic on dual-boot -> 10s visible, synced.
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(boot_settings_helper.main(["list-systems"]), 0)
+                listed = json.loads(out.getvalue())
+                self.assertEqual(listed["inspection"]["grub_cfg_status"], "synced")
+                self.assertEqual(
+                    listed["inspection"]["effective"]["predicted_timeout"], 10
+                )
+
+                # Explicit 0s on dual-boot -> 0s menu/0, recordfail 30s intact!
+                boot_settings_helper.set_settings("0", "automatic", "osprober-efi-1234")
+                rendered_cfg = grub_cfg.read_text()
+                self.assertIn("set timeout=30\n", rendered_cfg)
+                self.assertIn("    set timeout_style=menu\n    set timeout=0\n", rendered_cfg)
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    self.assertEqual(boot_settings_helper.main(["list-systems"]), 0)
+                listed = json.loads(out.getvalue())
+                self.assertEqual(listed["current"], "osprober-efi-1234")
+                self.assertEqual(listed["inspection"]["grub_cfg_status"], "synced")
+                self.assertEqual(
+                    listed["inspection"]["effective"]["predicted_timeout"], 0
+                )
 
     def test_legacy_timeout_change_preserves_high_resolution_when_display_is_gone(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -163,7 +389,7 @@ class BootSettingsHelperTests(unittest.TestCase):
             )
         set_timeout.assert_called_once_with(10)
 
-    def test_main_passes_validated_combined_settings(self):
+    def test_main_passes_validated_combined_settings_and_policy_tokens(self):
         with (
             patch.object(boot_settings_helper.os, "geteuid", return_value=0),
             patch.object(boot_settings_helper, "set_settings") as set_settings,
@@ -175,8 +401,68 @@ class BootSettingsHelperTests(unittest.TestCase):
                 ),
                 0,
             )
-        set_settings.assert_called_once_with(10, "automatic")
+            self.assertEqual(
+                boot_settings_helper.main(
+                    ["set-settings", "automatic", "large-text"]
+                ),
+                0,
+            )
+            self.assertEqual(
+                boot_settings_helper.main(
+                    ["set-settings", "indefinite", "automatic", "gnulinux-simple-abc"]
+                ),
+                0,
+            )
+        self.assertEqual(
+            [call.args for call in set_settings.call_args_list],
+            [
+                (10, "automatic"),
+                ("automatic", "large-text"),
+                ("indefinite", "automatic", "gnulinux-simple-abc"),
+            ],
+        )
 
+
+    def test_set_settings_supports_utf8_linux_default_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            cfg = tmp_path / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            menu = tmp_path / "boot/grub/grub.cfg"
+            menu.parent.mkdir(parents=True)
+            linux_title = "Ubuntu \u2014 ESP ABCD-1234"
+            menu.write_text(
+                "### BEGIN /etc/grub.d/00_header ###\n"
+                "set default=\"0\"\n"
+                "### END /etc/grub.d/00_header ###\n"
+                "### BEGIN /etc/grub.d/10_linux ###\n"
+                "menuentry 'AnduinOS' --class anduinos --class os $menuentry_id_option 'gnulinux-simple-1' {\n"
+                "}\n"
+                "### END /etc/grub.d/10_linux ###\n"
+                "### BEGIN /etc/grub.d/43_anduinos_linux ###\n"
+                f"menuentry '{linux_title}' --class gnu-linux --class os {{\n"
+                "}\n"
+                "### END /etc/grub.d/43_anduinos_linux ###\n",
+                encoding="utf-8",
+            )
+            def fake_update() -> None:
+                menu.write_text(
+                    menu.read_text(encoding="utf-8").replace(
+                        'set default="0"', f'set default="{linux_title}"', 1
+                    ),
+                    encoding="utf-8",
+                )
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", cfg),
+                patch.object(boot_settings_helper, "GRUB_MENU", menu),
+                patch.object(boot_settings_helper, "update_grub", side_effect=fake_update),
+            ):
+                boot_settings_helper.set_settings("automatic", "large-text", linux_title)
+                written = cfg.read_text(encoding="utf-8")
+                self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written)
+                boot_settings_helper.set_timeout(5)
+                written2 = cfg.read_text(encoding="utf-8")
+                self.assertIn("GRUB_TIMEOUT=5", written2)
+                self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written2)
 
 if __name__ == "__main__":
     unittest.main()

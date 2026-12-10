@@ -16,6 +16,7 @@ const context = {
         },
         Source: {remove: id => timers.delete(id)},
     },
+    Meta: {WindowType: {NORMAL: 0, DESKTOP: 1, DOCK: 2}},
 };
 let source = fs.readFileSync(new URL('../data/voice-typing@anduinos.com/extension.js', import.meta.url), 'utf8');
 source = source.replace(/^import .*;\n/gm, '').replace('export default class ', 'class ');
@@ -23,8 +24,8 @@ const className = source.match(/class (\w+) extends Extension/)[1];
 vm.runInNewContext(source + `\nglobalThis.Controller = ${className};`, context);
 const controller = new context.Controller();
 Object.assign(controller, {
-    _enabled: true, _uiState: 'listening', _finishPending: false,
-    _finalQueue: [], _previewTimer: 0, _pasteTimer: 0, _proxy: {},
+    _enabled: true, _uiState: 'listening', _finishPending: false, _clientError: null,
+    _finalQueue: [], _previewTimer: 0, _pasteTimer: 0, _repositionTimer: 0, _proxy: {},
     _settings: {get_boolean: () => false, get_uint: () => 0},
     _hidePreview: () => {}, _showPreview: () => {},
     _setUiState(state) { this._uiState = state; },
@@ -104,10 +105,121 @@ assert.deepEqual(pasted, ['one ', 'two ']);
 assert.deepEqual(acknowledged, [41, 42]);
 console.log('Finish retains final text; final bursts stay ordered; close cancels pending/late text.');
 
+// Target-window filtering, fallback reactivation, and trailing-idle error retention.
+context.Main.inputMethod.content_purpose = 0;
+const dingDesktop = {
+    get_window_type: () => 0,
+    get_wm_class: () => 'gjs',
+    get_title: () => 'Desktop Icons 1',
+    customJS_ding: {keepAtBottom: true},
+};
+const dingPreAttach = {
+    get_window_type: () => 0,
+    get_wm_class: () => 'gjs',
+    get_title: () => 'Desktop Icons 1',
+};
+const dingRenamePopup = {
+    get_window_type: () => 0,
+    get_wm_class: () => 'gjs',
+    get_title: () => 'Rename…',
+    customJS_ding: {keepAtBottom: false},
+};
+const settingsWin = {
+    get_window_type: () => 0,
+    get_wm_class: () => 'com.anduinos.VoiceTyping.Settings',
+    get_title: () => 'Voice Typing',
+};
+const editorWin = {
+    get_window_type: () => 0,
+    get_wm_class: () => 'org.gnome.TextEditor',
+    get_title: () => 'Document 1',
+    minimized: false,
+};
+context.global.display.list_all_windows = () => [dingDesktop, dingPreAttach, dingRenamePopup, settingsWin, editorWin];
+assert.equal(controller._isValidTargetWindow(dingDesktop), false);
+assert.equal(controller._isValidTargetWindow(dingPreAttach), false);
+assert.equal(controller._isValidTargetWindow(settingsWin), false);
+assert.equal(controller._isValidTargetWindow({get_window_type: () => 1}), false);
+assert.equal(controller._isValidTargetWindow(dingRenamePopup), true);
+assert.equal(controller._isValidTargetWindow(editorWin), true);
+
+// When focus is on DING desktop or null, _insertText reactivates _targetWindow and pastes.
+let activatedCalls = 0;
+context.Main.activateWindow = win => {
+    activatedCalls++;
+    // Simulate asynchronous XWayland/Wayland activation completing on the second check.
+    if (activatedCalls >= 2)
+        context.global.display.focus_window = win;
+};
+context.global.display.focus_window = dingDesktop;
+controller._targetWindow = editorWin;
+controller._uiState = 'ready';
+controller._finishPending = true;
+controller._previewAndInsert('hello', 50);
+drain();
+assert.equal(activatedCalls, 2);
+assert.equal(pasted.at(-1), 'hello ');
+assert.equal(terminalPasteModes.at(-1), false);
+assert.equal(acknowledged.at(-1), 50);
+
+// Top-taskbar overlay positioning (permanent & auto-hidden), Z-order raising, and live reposition scheduling.
+let raised = 0;
+let lastPos = null;
+const mockParent = {
+    get_last_child: () => null,
+    set_child_above_sibling: (_actor, sibling) => {
+        assert.equal(sibling, null);
+        raised++;
+    },
+};
+controller._root = {
+    visible: true, width: 520,
+    get_parent: () => mockParent,
+    set_position: (x, y) => { lastPos = [x, y]; },
+    show() { this.visible = true; },
+    hide() { this.visible = false; },
+};
+controller._settings.get_int = () => 0;
+context.Main.layoutManager = {
+    primaryMonitor: {index: 0, x: 0, y: 0, width: 1920, height: 1080},
+    panelBox: {
+        width: 1920, height: 48, translation_y: 48,
+        get_transformed_position: () => [0, 1080],
+    },
+};
+context.global.workspace_manager = {
+    get_active_workspace: () => ({
+        get_work_area_for_monitor: () => ({x: 0, y: 0, width: 1920, height: 1080}),
+    }),
+};
+// Bottom auto-hidden taskbar keeps overlay at y = 4.
+controller._positionOverlay();
+assert.deepEqual(lastPos, [700, 4]);
+assert.equal(raised, 1);
+// Top auto-hidden taskbar (hidden at panelY = -48, translation_y = -48) offsets overlay to y = 52 via _scheduleReposition().
+context.Main.layoutManager.panelBox = {
+    width: 1920, height: 48, translation_y: -48,
+    get_transformed_position: () => [0, -48],
+};
+controller._scheduleReposition();
+controller._scheduleReposition();
+assert.equal(timers.size, 1);
+drain();
+assert.equal(controller._repositionTimer, 0);
+assert.deepEqual(lastPos, [700, 52]);
+assert.equal(raised, 2);
+// Left vertical taskbar (width 48, height 1080) must NOT push overlay off-screen.
+context.Main.layoutManager.panelBox = {
+    width: 48, height: 1080, translation_y: 0,
+    get_transformed_position: () => [0, 0],
+};
+controller._positionOverlay();
+assert.deepEqual(lastPos, [700, 4]);
+
 // Calibration is cancellable active preparation, not recording or an error.
 const statuses = [], invoked = [];
 Object.assign(controller, {
-    _uiState: 'listening', _finishPending: false,
+    _uiState: 'listening', _finishPending: false, _clientError: null,
     _root: {show() {}, hide() {}},
     _bar: {add_style_class_name() {}, remove_style_class_name() {}},
     _micButton: {add_style_class_name() {}, remove_style_class_name() {}},
@@ -138,6 +250,19 @@ controller._setState('calibrating', 'late calibration notice');
 assert.equal(invoked.at(-1), 'Quit');
 assert.equal(controller._uiState, 'closed');
 console.log('Calibration localizes the countdown and remains cancellable.');
+
+// Dictating on an empty desktop with no valid target window stops active capture and retains error across trailing idle.
+context.global.display.focus_window = dingDesktop;
+controller._targetWindow = null;
+controller._uiState = 'listening';
+controller._state = 'listening';
+controller._finishPending = false;
+controller._previewAndInsert('lost on desktop', 51);
+drain();
+assert.equal(invoked.at(-1), 'Stop');
+assert.equal(controller._statusLabel.text, 'translated:Select a text field before dictating');
+controller._setState('idle', 'Ready');
+assert.equal(controller._statusLabel.text, 'translated:Select a text field before dictating');
 
 // Shell shutdown can arrive after chrome actors have already been disposed.
 controller._root = {hide() { throw new Error('actor already disposed'); }};

@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Tylko wyraźnie wymienione partycje zostaną usunięte lub sformatowane. Niezwiązane partycje pozostaną bez zmian; EFI/BOOT nie zostanie nadpisane."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Edytuj jeden dysk GPT. Położenia początkowe partycji nigdy nie są przesuwane; nieszyfrowany wolumin NTFS/ext4 można zmniejszyć po przeprowadzeniu kontroli bezpieczeństwa."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Zmniejszenie ext4 może spowodować trwałą utratę danych. Utwórz kopię ważnych plików. Minimalny rozmiar jest szacunkowy; system plików jest sprawdzany przed zmianą rozmiaru i po niej."
 
@@ -1774,14 +1770,6 @@ msgstr "Mam kopię zapasową swoich danych."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Zmniejszanie Btrfs nie jest obsługiwane."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klasyczny, skalowalny)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (optymalizowany pod nośniki flash)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Szyfruj swap dysku"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Pozostaw puste, aby nie szyfrować dysku. Użyj od 8 do 128 znaków ASCII; podczas uruchamiania obowiązuje układ klawiatury US."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Zmniejsz swap dysku, aby zwolnić miejsce na szyfrowanie."
 
@@ -2094,29 +2078,8 @@ msgstr "Awaryjny klucz odzyskiwania został zapisany"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Każda osoba mająca fizyczny dostęp do tego komputera będzie mogła uzyskać dostęp do Twoich danych. Ustaw hasło dysku, aby chronić swoje dane."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Brak partycji RE. Jeśli system nie może się uruchomić, będzie potrzebna Live USB do ratowania."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Brak swapu na dysku. ZRAM nadal będzie dostępne, ale nie będzie przestrzeni swap na dysku."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Jeszcze brak nowych partycji. Dodaj ESP, jeśli to konieczne, jedną partycję Root oraz opcjonalnie Swap i RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE musi mieć co najmniej 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Środowisko odzyskiwania (RE)"
-
-msgid "Review optional partitions"
-msgstr "Przejrzyj opcjonalne partycje"
-
-msgid "Force continue"
-msgstr "Wymuś kontynuowanie"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE wymaga co najmniej 256 MiB. Może wyświetlać informacje o systemie nawet wtedy, gdy zainstalowany system nie może się uruchomić. Odzyskiwanie migawek jest dostępne wyłącznie w przypadku Btrfs. RE jest opcjonalne; jeśli nie jest skonfigurowane, użyj nośnika Live USB do ratowania."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Przełącz na źródła oprogramowania w Chinach kontynentalnych"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Nie udało się skonfigurować niektórych chińskich źródeł oprogramowania. Instalacja będzie kontynuowana z dostępnymi źródłami."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Szyfrowanie dysku to funkcja Pro. Odwiedź https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Przygotuj tryb zgodności wyświetlania"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Chorwacki"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Pozostaw puste, aby nie szyfrować dysku. Użyj 8–128 drukowalnych znaków ASCII."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Podczas odblokowywania przy rozruchu można użyć wybranego układu klawiatury albo układu oprogramowania układowego."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Podczas odblokowywania przy rozruchu używany jest układ oprogramowania układowego, zwykle USA."
+
+msgid "Emergency recovery environment"
+msgstr "Środowisko odzyskiwania awaryjnego"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Utwórz środowisko odzyskiwania awaryjnego (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Rezerwuje 256 MiB na diagnostykę i naprawę systemu, nawet gdy nie może się uruchomić."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro obejmuje szyfrowanie dysku oraz środowisko odzyskiwania awaryjnego. Odwiedź https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Brak nowych partycji. W razie potrzeby dodaj partycję ESP oraz jedną partycję Root."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Ten kod aktywacyjny jest nieprawidłowy. Sprawdź go i spróbuj ponownie."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Ten kod aktywacyjny nie jest jeszcze aktywny. Sprawdź potwierdzenie zakupu."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Ten kod aktywacyjny został unieważniony i nie można go użyć."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Ten kod aktywacyjny został zwrócony i nie jest już aktywny."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Ten kod aktywacyjny jest już używany na 7 aktywnych urządzeniach. Odwiedź licenses.anduinos.com/MyLicenses, aby usunąć starsze urządzenie (jeśli kupiono bez konta, najpierw zrealizuj kod)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Ten kod aktywacyjny osiągnął limit aktywacji urządzeń. Skontaktuj się z leadership@aiursoft.com lub użyj nowego kodu."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Nie udało się ukończyć weryfikacji. Sprawdź kod lub odwiedź licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Aby aktywować AnduinOS 2 Pro online, AIURSOFT LIMITED otrzymuje Twój kod aktywacyjny, adres IP połączenia, model płyty głównej, nazwę komputera oraz lokalnie zahaszowany jednokierunkowo identyfikator sprzętu. Dane te służą wyłącznie do weryfikacji licencji, zarządzania urządzeniami i zapobiegania nadużyciom, nigdy nie są sprzedawane ani udostępniane i nie zawierają żadnej telemetrii w tle. AnduinOS Community nie zbiera żadnej z tych informacji."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Upoważniam AIURSOFT LIMITED do przetwarzania powyższych danych aktywacyjnych w celu aktywacji AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Zmień kod aktywacyjny"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Zainstaluj AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Kod aktywacyjny"
+
+msgid "Verify Code"
+msgstr "Zweryfikuj kod"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Zarządzaj urządzeniami w licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "Zweryfikowano AnduinOS 2 Pro do instalacji offline"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Twój kod aktywacyjny zostanie bezpiecznie zapisany, abyś mógł dokończyć aktywację online w „O AnduinOS” po połączeniu."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "Zweryfikowano AnduinOS 2 Pro (końcówka {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "Zweryfikowano AnduinOS 2 Pro"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Aktywacja online zakończy się automatycznie po skonfigurowaniu nazwy komputera."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Wpisz kod aktywacyjny AnduinOS 2 Pro, aby odblokować pełne szyfrowanie dysku i środowisko odzyskiwania awaryjnego."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Aktywuj AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "Edycja AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (aktywowano)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — aktywuj online po instalacji)"
+
+msgid "Activate AnduinOS online"
+msgstr "Aktywuj AnduinOS online"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Wolny AnduinOS. Korzystaj z pełnych aktualizacji bezpieczeństwa, pełnej wydajności i migawek systemu."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS do zastosowań profesjonalnych. Odblokuj szyfrowanie dysku, partycję odzyskiwania i dodatkowe funkcje Pro."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Kup AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Wybierz edycję"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Wybierz edycję AnduinOS do zainstalowania na tym komputerze"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Szyfrowanie dysku wymaga rozruchu UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Ten komputer został uruchomiony w trybie Legacy BIOS (CSM). Aby włączyć szyfrowanie dysku, przełącz oprogramowanie układowe w tryb UEFI i uruchom instalator ponownie."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Przełącz na tryb rozruchu UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Ten komputer został uruchomiony w trybie Legacy BIOS (CSM)."
+
+msgid "Restart Computer"
+msgstr "Uruchom ponownie komputer"
+
+msgid "Could not restart computer"
+msgstr "Nie można uruchomić ponownie komputera"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Nie udało się automatycznie uruchomić ponownie komputera."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Ten komputer jest obecnie uruchomiony w trybie zgodności Legacy BIOS (CSM). Jeśli płyta główna to obsługuje, zdecydowanie zalecamy przełączenie na nowoczesny tryb UEFI przed zainstalowaniem AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI zapewnia bardziej niezawodne zarządzanie rozruchem i wieloma systemami, szybsze uruchamianie, pełną obsługę Secure Boot oraz silniejszą ochronę bezpieczeństwa systemu."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Kliknij poniżej „Uruchom ponownie komputer”, a następnie podczas uruchamiania naciśnij klawisz ustawień oprogramowania układowego (zwykle F2, Del lub F12). Wyłącz CSM lub Legacy Boot, przełącz na tryb UEFI i uruchom ponownie komputer z tego nośnika instalacyjnego. Jeśli sprzęt nie obsługuje UEFI, możesz pominąć ten krok i kontynuować instalację."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Przyjacielu, użycie tej opcji pozwala pominąć płatność i bezpośrednio korzystać z płatnych funkcji systemu AnduinOS — i jest to w pełni legalne. Sam AnduinOS szanuje licencję GPL. Jeśli masz trudną sytuację życiową lub pilnie potrzebujesz tych funkcji, możesz z tego skorzystać. Pozbawia to jednak nasz zespół wynagrodzenia za pracę rozwojową. Jeśli więc w przyszłości Twoja sytuacja się poprawi, wróć proszę i kup licencję Pro (https://www.anduinos.com/pro). Serdecznie dziękujemy za wybór naszego systemu."

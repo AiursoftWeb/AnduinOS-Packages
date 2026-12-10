@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-tweaks</PackageName>
-    <PackageVersion>2.0.2-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.0.2-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS system performance and compatibility tweaks — optimized for interactive desktop responsiveness</PackageDescription>
     <Section>admin</Section>
@@ -23,9 +23,15 @@
 
   <ItemGroup>
     <IncludeFile Include="assets/20-anduinos-tweaks.conf" Target="/etc/sysctl.d/20-anduinos-tweaks.conf" />
+    <IncludeFile Include="assets/20-anduinos-shutdown-timeout.conf" Target="/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf" />
+    <IncludeFile Include="assets/20-anduinos-spice-vdagent-shutdown-timeout.conf" Target="/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf" />
+    <IncludeFile Include="assets/20-anduinos-btrfs-nocow.conf" Target="/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf" />
   </ItemGroup>
 
   <ItemGroup>
     <PostInstallScript Include="scripts/postinst.sh" />
+  </ItemGroup>
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>

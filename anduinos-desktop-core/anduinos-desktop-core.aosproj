@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-desktop-core</PackageName>
-    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-3+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS desktop core metapackage — pure upstream GNOME desktop environment with multimedia, printing, and input method support. No AnduinOS branding.</PackageDescription>
     <Section>metapackages</Section>
@@ -107,7 +107,6 @@
     <!-- ============================================================
          System Essentials
          ============================================================ -->
-    <Dependency Include="apt-transport-https" />
     <Dependency Include="systemd-timesyncd" />
   </ItemGroup>
 
@@ -165,6 +164,13 @@
     <Recommend Include="power-profiles-daemon" />
     <Recommend Include="fwupd" />
     <Recommend Include="fwupd-signed" />
+
+    <!-- ============================================================
+         Recommends: Hybrid GPU switching (dual-GPU discrete offload)
+         Exposes "Launch using Discrete Graphics Card" in GNOME Shell,
+         ArcMenu, Dash-to-Panel, and desktop icons when two GPUs exist.
+         ============================================================ -->
+    <Recommend Include="switcheroo-control" />
 
     <!-- ============================================================
          Recommends: IBus input method addons
@@ -272,5 +278,8 @@
     <Recommend Include="fprintd" />
     <Recommend Include="bolt" />
     <Recommend Include="iio-sensor-proxy" />
+  </ItemGroup>
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>

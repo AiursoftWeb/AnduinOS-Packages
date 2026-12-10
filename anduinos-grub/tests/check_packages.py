@@ -3,6 +3,7 @@
 Unlike the source unit tests, this command requires real .deb artifacts and
 verified apkg inputs. It never installs a package or runs a maintainer script.
 """
+import hashlib
 import importlib.util
 import io
 import json
@@ -15,6 +16,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+RE_SIGNING_KEY_SHA256 = "5032bc2ad2a42a553c26fff7a5455949a41073cf2391f2a9a42e62c3c98f8553"
 spec = importlib.util.spec_from_file_location("assembly", ROOT / "assemble-efi.py")
 assembly = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(assembly)
@@ -53,21 +55,36 @@ class PackageTests(unittest.TestCase):
                     "arm64": ("aa64", "arm64-efi", 0xAA64, 183),
                 }[arch]
                 self.assertEqual(subprocess.check_output(["dpkg-deb", "-f", str(deb), "Architecture"], text=True).strip(), arch)
+                other_arch = "arm64" if arch == "amd64" else "amd64"
                 for field in ("Provides", "Conflicts", "Replaces"):
                     value = subprocess.check_output(["dpkg-deb", "-f", str(deb), field], text=True)
-                    self.assertIn(f"grub-efi-{arch}", value)
-                    self.assertNotIn("grub-efi-" + ("arm64" if arch == "amd64" else "amd64"), value)
-                    self.assertEqual("grub-pc-bin" in value, arch == "amd64")
+                    field_names = {part.strip().split()[0] for part in value.split(",") if part.strip()}
+                    self.assertIn(f"grub-efi-{arch}", field_names)
+                    self.assertNotIn(f"grub-efi-{other_arch}", field_names)
+                    self.assertEqual("grub-pc-bin" in field_names, arch == "amd64")
+                    if field == "Provides":
+                        self.assertNotIn("grub-efi", field_names)
+                        self.assertNotIn("grub-gfxpayload-lists", field_names)
+                        self.assertNotIn("grub2", field_names)
+                    else:
+                        self.assertIn("grub-efi", field_names)
+                        self.assertEqual("grub-gfxpayload-lists" in field_names, arch == "amd64")
+                        self.assertEqual("grub2" in field_names, arch == "amd64")
                 image = read(archive, files, f"usr/lib/anduinos-grub/grub{suffix}.efi")
                 machine, sections = assembly.pe_sections(image)  # Also rejects signatures.
                 self.assertEqual(machine, pe_machine)
+                bootnext = read(archive, files, f"usr/lib/anduinos-grub/bootnext{suffix}.efi")
+                assembly.verify_efi_app(bootnext, pe_machine)
                 objects = assembly.grub_objects(sections["mods"])
                 names = {assembly.elf_module_name(data) for kind, data in objects if kind == 0}
-                self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux"} <= names)
-                self.assertIn("tar", names)
+                self.assertTrue({"btrfs", "luks2", "argon2", "peimage", "linux", "tar",
+                                 "pgp", "hashsum", "sleep", "gcry_rsa", "gcry_sha256",
+                                 "gcry_sha512", "gcry_sha1", "pubkey", "mpi", "crypto"} <= names)
                 memdisk = next(data for kind, data in objects if kind == 1)
                 with tarfile.open(fileobj=io.BytesIO(memdisk)) as embedded:
                     self.assertTrue(embedded.extractfile("fonts/unicode.pf2").read().startswith(b"FILE"))
+                    re_key = embedded.extractfile("anduinos-recovery/re-signing-key.gpg").read()
+                    self.assertEqual(hashlib.sha256(re_key).hexdigest(), RE_SIGNING_KEY_SHA256)
                     for resource in (ROOT / "unlock").iterdir():
                         if resource.suffix in (".cfg", ".txt", ".png", ".pf2"):
                             self.assertEqual(embedded.extractfile("anduinos-unlock/" + resource.name).read(),
@@ -85,6 +102,21 @@ class PackageTests(unittest.TestCase):
                     self.assertTrue(files[name].mode & 0o111)
                 for name in ("etc/kernel/postinst.d/zz-update-grub", "etc/kernel/postrm.d/zz-update-grub", "etc/grub.d/05_debian_theme"):
                     self.assertTrue(files[name].mode & 0o111)
+                self.assertEqual(
+                    read(archive, files, "usr/lib/python3/dist-packages/anduinos_boot_policy.py"),
+                    (ROOT.parent / "lib/boot_policy.py").read_bytes(),
+                )
+                header_text = read(archive, files, "etc/grub.d/00_header").decode()
+                self.assertIn("cryptodisk | diskfilter | lvm)", header_text)
+                self.assertIn("### BEGIN ANDUINOS_BOOT_POLICY ###", header_text)
+                self.assertNotIn('if [ "$recordfail_broken" = 1 ]', header_text)
+                os_prober_text = read(archive, files, "etc/grub.d/30_os-prober").decode()
+                self.assertIn("replay-cached-os-prober", os_prober_text)
+                self.assertNotIn("set timeout=10", os_prober_text)
+                mkconfig_text = read(archive, files, "usr/sbin/grub-mkconfig").decode()
+                self.assertIn("finalize-grub-cfg", mkconfig_text)
+                defaults_text = read(archive, files, "usr/share/grub/default/grub").decode()
+                self.assertIn("ANDUINOS_BOOT_TIMEOUT_POLICY=automatic", defaults_text)
                 self.assertNotIn("etc/default/grub", files)  # Preserve user configuration.
                 self.assertFalse(any("/monolithic/" in name for name in files))
                 self.assertFalse(any("/lib/shim/" in name for name in files))

@@ -1763,10 +1763,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 
@@ -1775,14 +1771,6 @@ msgstr "I have backed up my data."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs shrinking is not supported."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (classic, scalable)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (flash-optimised)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2054,10 +2042,6 @@ msgid "Encrypt disk swap"
 msgstr "Encrypt disk swap"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Reduce disk swap to leave room for encryption."
 
@@ -2095,29 +2079,8 @@ msgstr "Emergency recovery key saved"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE must be at least 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Recovery environment (RE)"
-
-msgid "Review optional partitions"
-msgstr "Review optional partitions"
-
-msgid "Force continue"
-msgstr "Force continue"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2159,5 +2122,163 @@ msgstr "Switch to mainland China software sources"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Prepare display compatibility mode"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Croatian"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Boot unlock uses the firmware keyboard layout, usually US."
+
+msgid "Emergency recovery environment"
+msgstr "Emergency recovery environment"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Create emergency recovery environment (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "No new partitions yet. Add an ESP if needed and one Root partition."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "This activation code is not valid. Please check it and try again."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "This activation code is not active yet. Please check your purchase confirmation."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "This activation code has been revoked and cannot be used."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "This activation code was refunded and is no longer active."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your licence, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "I authorise AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Change activation code"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Install AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Activation code"
+
+msgid "Verify Code"
+msgstr "Verify Code"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Manage Devices on licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro verified for offline installation"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro verified (ending {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro verified"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Online activation will finish automatically once your computer name is configured."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Activate AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS edition"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (activated)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — activate online after installation)"
+
+msgid "Activate AnduinOS online"
+msgstr "Activate AnduinOS online"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Purchase AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Choose Your Edition"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Select the edition of AnduinOS to install on this computer"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Disk encryption requires UEFI boot"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Switch to UEFI boot mode"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "This computer started in Legacy BIOS (CSM) mode."
+
+msgid "Restart Computer"
+msgstr "Restart Computer"
+
+msgid "Could not restart computer"
+msgstr "Could not restart computer"
+
+msgid "The computer could not be restarted automatically."
+msgstr "The computer could not be restarted automatically."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL licence. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro licence (https://www.anduinos.com/pro). We truly thank you for choosing our system."

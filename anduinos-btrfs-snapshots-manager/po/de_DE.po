@@ -2055,3 +2055,299 @@ msgstr "Die Wiederherstellung kann diesen Computer erneut starten. Möglicherwei
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Stellen Sie diesen älteren Schnappschuss mit dem Live Rescue Center von einem Installations-USB-Stick oder mit der Wiederherstellungsumgebung wieder her."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "Ein geplantes Folge-Prüfung wartet auf Netzstrom."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Erweiterte Einstellungen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "Alle verifizierten Daten und Metadaten entsprachen ihren Prüfsummen."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "Ein Integritätscheck hat {0} beschädigte Kopie(n) erkannt und repariert. Halten Sie Ihre Sicherungen auf dem neuesten Stand und prüfen Sie die Festplatten-Integrität."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "Ein Integritätscheck hat {0} nicht korrigierbare Fehler auf der Systemlaufwerk festgestellt. Sichern Sie wichtige Dateien und prüfen Sie Ihr Speichergerät."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "Ein unterbrochener Check wird bei Netzstrom automatisch fortgesetzt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "Ein unterbrochener Check wird automatisch fortgesetzt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Zeitplan und Limits anwenden"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Automatische Dateisystem-Integritätsprüfungen konnten das Geschwindigkeitslimit nicht anwenden und wurden wiederholt aufgeschoben. Öffnen Sie die Festplatten-Integrität, um Details anzuzeigen."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Automatische Dateisystem-Integritätsprüfungen konnten nicht ausgeführt werden, da das Wurzel-Dateisystem schreibgeschützt eingebunden ist. Öffnen Sie die Festplatten-Integrität, um Details anzuzeigen."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Automatische Dateisystem-Integritätsprüfungen konnten wiederholt nicht abgeschlossen werden. Öffnen Sie die Festplatten-Integrität, um Details anzuzeigen."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Automatischer Integritätscheck benötigt Aufmerksamkeit"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Automatische Integritätsprüfungen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Automatische Integritätsprüfungen benötigen Aufmerksamkeit"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Sichern Sie wichtige Dateien und prüfen Sie Ihre Speicherfestplatte."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs hat {0} beschädigte Kopien mit gültigen redundanten Daten repariert. Datenkorruption kann ein frühes Anzeichen für Probleme mit der Speicherhardware sein; halten Sie Ihre Sicherungen auf dem neuesten Stand und überwachen Sie die Festplatten-Integrität."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Prüfintervall"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Prüfgeschwindigkeit, Batterierichtlinie und detaillierte Protokolle"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Dateisystem-Integrität wird geprüft…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Aufeinanderfolgende Wartungsfehler: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Beschädigte Daten wurden erkannt und repariert"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Tage zwischen automatischen Vollprüfungen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Auf Akku verzögern"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Auf Akku verzögert. Die erste Prüfung wird bei Netzstrom ausgeführt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Detaillierte Protokolle und Zähler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Detaillierte Dienstprotokolle: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Unterbricht keine laufende manuelle Prüfung"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Reparierte Dateisystemfehler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Dateisystemintegrität"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Details zur Dateisystemintegrität"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Gefundene Dateisystemintegritätsfehler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Der Status der Dateisystemintegrität ist nicht verfügbar"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Details der letzten Prüfung, Diagnosezähler und Verzögerungsstatus anzeigen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Integritätsprüfung läuft"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Letzter Verzögerungsgrund: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Letzte Vollprüfung"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Letzte Vollprüfung: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Letzte Unterbrechung: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Letzter Wartungsfehler: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s pro Speichergerät bei automatischen Prüfungen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Nächste Prüfung fällig"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Nächste Prüfung fällig: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Bei der letzten Prüfung wurden keine Fehler gefunden"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Noch keine vollständige Integritätsprüfung abgeschlossen."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Noch keine vollständige Integritätsprüfung abgeschlossen. Automatische Prüfungen sind deaktiviert."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Noch nicht geprüft"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Automatische Prüfungen bei Akku-Betrieb pausieren und bei Netzstrom wieder aufnehmen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Geschwindigkeitsbegrenzung pro Gerät: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Daten regelmäßig prüfen und Beschädigungen automatisch reparieren, wenn möglich."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Lesegeschwindigkeitsbegrenzung"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Integritätsplan und neueste Ergebnisse werden geladen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Die letzten automatischen Prüfungen konnten nicht abgeschlossen werden. Öffnen Sie die erweiterten Einstellungen für Details."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Die letzten automatischen Prüfungen konnten nicht ausgeführt werden, da das Wurzeldateisystem nur lesbar ist."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Die letzten automatischen Prüfungen wurden verschoben, da die Geschwindigkeitsbegrenzung nicht angewendet werden konnte."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Reparierte Fehler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Reparaturen waren erfolgreich, aber Datenbeschädigungen können ein frühes Warnsignal für Hardwareprobleme sein. Halten Sie Ihre Sicherungen aktuell und überwachen Sie die Festplatten-Integrität."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "UUID des Wurzeldateisystems: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Geplant nach der ersten Einrichtung"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Der Scrub prüft die Prüfsummen der zugewiesenen Daten und Metadaten und repariert beschädigte Kopien automatisch, wenn gültige redundante Daten vorhanden sind."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Das Btrfs-Wurzele Dateisystem konnte nicht abgefragt werden."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Nicht korrigierbare Fehler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Nicht korrigierbare Fehler gefunden"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Prüfung der zugewiesenen Daten und Metadaten im Hintergrund"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Details anzeigen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Warten auf Wechselstrom"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Warten auf Fortsetzung"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} Tage"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0} % abgeschlossen · {1} von {2} geprüft"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Frühere Prüfungen haben Dateneintragungen festgestellt. Öffnen Sie die erweiterten Einstellungen für Details."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Aufgezeichnete Integritätswarnungen"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: Automatische Prüfungen fehlgeschlagen ({1}×)"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} reparierte Fehler"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} nicht korrigierbare Fehler"

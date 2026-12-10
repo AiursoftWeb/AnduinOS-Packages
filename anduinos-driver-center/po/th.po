@@ -2606,5 +2606,78 @@ msgid "Pro feature"
 msgstr "คุณสมบัติ Pro"
 
 #: src/anduinos_driver_center/app.py
-msgid "Purchase AnduinOS Pro"
-msgstr "ซื้อ AnduinOS Pro"
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "ซื้อ AnduinOS 2 Pro"
+
+msgid "Boot unlock keyboard layout"
+msgstr "รูปแบบแป้นพิมพ์สำหรับปลดล็อกเมื่อเริ่มระบบ"
+
+msgid "Firmware default (usually US)"
+msgstr "ค่าเริ่มต้นของเฟิร์มแวร์ (โดยทั่วไปคือสหรัฐฯ)"
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "เมื่อปลดล็อกตอนเริ่มระบบ คุณสามารถใช้รูปแบบแป้นพิมพ์ที่เลือกหรือของเฟิร์มแวร์ได้"
+
+msgid "Use 8 to 128 printable ASCII characters. The unlock screen shows the keyboard layout in use."
+msgstr "ใช้อักขระ ASCII ที่พิมพ์ได้ 8 ถึง 128 ตัว หน้าจอปลดล็อกจะแสดงรูปแบบแป้นพิมพ์ที่ใช้อยู่"
+
+msgid "German"
+msgstr "ภาษาเยอรมัน"
+
+msgid "French"
+msgstr "ภาษาฝรั่งเศส"
+
+msgid "English (UK)"
+msgstr "ภาษาอังกฤษ (สหราชอาณาจักร)"
+
+msgid "Italian"
+msgstr "ภาษาอิตาลี"
+
+msgid "Keyboard"
+msgstr "คีย์บอร์ด"
+
+msgid "Not activated"
+msgstr "ยังไม่เปิดใช้งาน"
+
+msgid "Online Activation Needed"
+msgstr "จำเป็นต้องเปิดใช้งานออนไลน์"
+
+msgid "Your system was installed offline with AnduinOS 2 Pro and has not been activated online yet. Connect to the internet and open About AnduinOS to activate online and enable management features."
+msgstr "ระบบของคุณติดตั้ง AnduinOS 2 Pro แบบออฟไลน์และยังไม่ได้เปิดใช้งานออนไลน์ โปรดเชื่อมต่ออินเทอร์เน็ตแล้วเปิด เกี่ยวกับ AnduinOS เพื่อเปิดใช้งานออนไลน์และเปิดฟีเจอร์การจัดการ"
+
+msgid "Valid License Required"
+msgstr "ต้องใช้สิทธิ์การใช้งานที่ถูกต้อง"
+
+msgid "No valid online activation was found (if you replaced your motherboard, please activate online again). Open About AnduinOS to enter your activation code, or purchase AnduinOS 2 Pro."
+msgstr "ไม่พบการเปิดใช้งานออนไลน์ที่ถูกต้อง (หากคุณเปลี่ยนเมนบอร์ด โปรดเปิดใช้งานออนไลน์อีกครั้ง) เปิด เกี่ยวกับ AnduinOS เพื่อกรอกรหัสหรือซื้อ AnduinOS 2 Pro"
+
+msgid "Open About AnduinOS"
+msgstr "เปิด เกี่ยวกับ AnduinOS"
+
+msgid "Open About AnduinOS to activate online"
+msgstr "เปิด เกี่ยวกับ AnduinOS เพื่อเปิดใช้งานออนไลน์"
+
+msgid "Open About AnduinOS to activate"
+msgstr "เปิด เกี่ยวกับ AnduinOS เพื่อเปิดใช้งาน"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "เปิดใช้งาน AnduinOS 2 Pro"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot"
+msgstr "สลับไปยัง AnduinOS Bootloader ใน Secure Boot"
+
+msgid "Switch to AnduinOS Bootloader in Secure Boot and finish any pending certificate enrollment or deployment first, then scan again."
+msgstr "สลับไปยัง AnduinOS Bootloader ใน Secure Boot และดำเนินการลงทะเบียนใบรับรองหรือการติดตั้งที่ค้างอยู่ให้เสร็จก่อน แล้วสแกนอีกครั้ง"
+
+msgid "Unable to continue: Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in the current boot mode."
+msgstr "ไม่สามารถดำเนินการต่อได้: สภาพแวดล้อมการกู้คืนต้องใช้ AnduinOS Bootloader ซึ่งไม่สามารถสลับแบบออนไลน์ได้ในโหมดการบูตปัจจุบัน"
+
+msgid "Unable to verify Secure Boot and bootloader status. Scan again and allow the read-only inspection."
+msgstr "ไม่สามารถตรวจสอบสถานะ Secure Boot และบูตโหลดเดอร์ได้ สแกนอีกครั้งและอนุญาตการตรวจสอบแบบอ่านอย่างเดียว"
+
+msgid "Open Secure Boot"
+msgstr "เปิด Secure Boot"
+
+#: src/anduinos_driver_center/app.py:2915
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "เพื่อน การใช้ตัวเลือกนี้ช่วยให้คุณข้ามการชำระเงินและใช้งานฟีเจอร์แบบชำระเงินของ AnduinOS ได้โดยตรง ซึ่งถูกต้องตามกฎหมายโดยสมบูรณ์ ตัวระบบ AnduinOS เองก็เคารพ สัญญาอนุญาต GPL หากคุณกำลังเผชิญช่วงเวลาที่ยากลำบากหรือจำเป็นต้องใช้ฟีเจอร์เหล่านี้อย่างเร่งด่วน คุณสามารถทำเช่นนี้ได้ อย่างไรก็ตาม สิ่งนี้ทำให้ทีมของเราไม่ได้รับผลตอบแทนจากการพัฒนา ดังนั้นหากในอนาคตชีวิตคุณราบรื่นขึ้นแล้ว โปรดกลับมาซื้อใบอนุญาต Pro (https://www.anduinos.com/pro) เราขอขอบคุณอย่างยิ่งที่คุณเลือกใช้ระบบของเรา"

@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Sadece açıkça listelenen bölümler silinecek veya biçimlendirilecektir. İlişkisiz bölümler değişmeden kalır; EFI/BOOT üzerine yazılmaz."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Tek bir GPT diskini düzenleyin. Bölüm başlangıçları asla taşınmaz; şifrelenmemiş NTFS/ext4, güvenlik kontrollerinden sonra küçültülebilir."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "ext4 küçültme kalıcı veri kaybına yol açabilir. Önemli dosyaları yedekleyin. En küçük boyut bir tahmindir; dosya sistemi boyut değişiminden önce ve sonra denetlenir."
 
@@ -1774,14 +1770,6 @@ msgstr "Verilerimi yedekledim."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs küçültme desteklenmiyor."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klasik, ölçeklenebilir)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (flaş bellek için optimize edilmiş)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Disk takas alanını şifrele"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Diski şifrelememek için boş bırakın. 8-128 ASCII karakteri kullanın; önyükleme parolası US klavye düzenini kullanır."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Şifrelemeye yer açmak için disk takas alanını küçültün."
 
@@ -2094,29 +2078,8 @@ msgstr "Acil durum kurtarma anahtarı kaydedildi"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Bu bilgisayara fiziksel erişimi olan herkes verilerinize erişebilecektir. Verilerinizi korumak için bir disk parolası belirleyin."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "RE bölümü yok. Sistem başlatılamazsa, kurtarma için bir Live USB'ye ihtiyacınız olacak."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Disk swap yok. ZRAM hâlâ kullanılabilir olacak, ancak disk swap alanı olmayacak."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Henüz yeni bölümler yok. Gerekirse bir ESP, bir Root bölümü ve isteğe bağlı olarak Swap ve RE ekleyin."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE en az 256 MiB olmalıdır"
-
 msgid "Recovery environment (RE)"
 msgstr "Kurtarma ortamı (RE)"
-
-msgid "Review optional partitions"
-msgstr "İsteğe bağlı bölümleri gözden geçirin"
-
-msgid "Force continue"
-msgstr "Devam et"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE en az 256 MiB gerektirir. Kurulu sistem başlatılamasa bile sistem bilgilerini gösterebilir. Görüntü kurtarması yalnızca Btrfs ile kullanılabilir. RE isteğe bağlıdır; yapılandırılmadıysa kurtarma için Canlı USB kullanın."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Çin ana karası yazılım kaynaklarına geç"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Bazı Çin yazılım kaynakları yapılandırılamadı. Kurulum kullanılabilir kaynaklarla devam edecek."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Disk şifreleme bir Pro özelliğidir. https://www.anduinos.com/pro adresini ziyaret edin"
+msgid "Prepare display compatibility mode"
+msgstr "Ekran uyumluluk modunu hazırla"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Hırvatça"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Diski şifrelemeden bırakmak için boş bırakın. 8–128 yazdırılabilir ASCII karakteri kullanın."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Başlangıçta diskin kilidini açarken seçtiğiniz düzeni veya aygıt yazılımının düzenini kullanabilirsiniz."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Başlangıçta kilit açma, genellikle ABD düzeni olan aygıt yazılımı klavye düzenini kullanır."
+
+msgid "Emergency recovery environment"
+msgstr "Acil kurtarma ortamı"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Acil kurtarma ortamı (RE) oluştur"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Sistem başlatılamadığında bile sistemi incelemek ve onarmak için 256 MiB ayırır."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro, disk şifreleme ve acil kurtarma ortamını içerir. https://www.anduinos.com/pro adresini ziyaret edin"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Henüz yeni bölüm yok. Gerekirse bir ESP ve bir Root bölümü ekleyin."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Bu etkinleştirme kodu geçerli değil. Lütfen kontrol edip tekrar deneyin."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Bu etkinleştirme kodu henüz etkin değil. Lütfen satın alma onayınızı kontrol edin."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Bu etkinleştirme kodu iptal edildi ve kullanılamaz."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Bu etkinleştirme kodu iade edildi ve artık etkin değil."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Bu etkinleştirme kodu zaten 7 etkin cihazda kullanılıyor. Eski bir cihazı kaldırmak için licenses.anduinos.com/MyLicenses adresini ziyaret edin (hesapsız satın aldıysanız önce kodunuzu tanımlayın)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Bu etkinleştirme kodu cihaz etkinleştirme sınırına ulaştı. Lütfen leadership@aiursoft.com ile iletişime geçin veya yeni bir kod kullanın."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Doğrulama tamamlanamadı. Lütfen kodunuzu kontrol edin veya licenses.anduinos.com adresini ziyaret edin."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro'yu çevrimiçi etkinleştirmek için AIURSOFT LIMITED etkinleştirme kodunuzu, bağlantı IP adresinizi, anakart modelinizi, bilgisayar adınızı ve yerel olarak tek yönlü özetlenmiş donanım tanımlayıcısını alır. Bu bilgiler yalnızca lisans doğrulama, bağlı cihazları yönetme ve kötüye kullanımı önleme amacıyla kullanılır; asla satılmaz veya paylaşılmaz ve arka plan telemetrisi içermez. AnduinOS Community bu bilgilerin hiçbirini toplamaz."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'yu etkinleştirmek için yukarıdaki etkinleştirme bilgilerinin AIURSOFT LIMITED tarafından işlenmesine izin veriyorum"
+
+msgid "Change activation code"
+msgstr "Etkinleştirme kodunu değiştir"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'yu Kur"
+
+msgid "Activation code"
+msgstr "Etkinleştirme kodu"
+
+msgid "Verify Code"
+msgstr "Kodu Doğrula"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "licenses.anduinos.com üzerinde cihazları yönet"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro çevrimdışı kurulum için doğrulandı"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Etkinleştirme kodunuz güvenle kaydedilecek; bağlandığınızda AnduinOS Hakkında üzerinden çevrimiçi etkinleştirmeyi tamamlayabilirsiniz."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro doğrulandı ({suffix} ile bitiyor)"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro doğrulandı"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Bilgisayar adınız yapılandırıldığında çevrimiçi etkinleştirme otomatik olarak tamamlanacaktır."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Tam disk şifreleme ve acil kurtarma ortamının kilidini açmak için AnduinOS 2 Pro etkinleştirme kodunuzu girin."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'yu Etkinleştir"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS sürümü"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (etkinleştirildi)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (çevrimdışı — kurulumdan sonra çevrimiçi etkinleştirin)"
+
+msgid "Activate AnduinOS online"
+msgstr "AnduinOS'u çevrimiçi etkinleştir"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Özgür AnduinOS. Tam güvenlik güncellemelerinin, tam sistem performansının ve anlık görüntü özelliklerinin keyfini çıkarın."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "Profesyonel kullanım için AnduinOS. Disk şifreleme, kurtarma bölümü ve ek Pro özelliklerinin kilidini açın."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro Satın Al"
+
+msgid "Choose Your Edition"
+msgstr "Sürümünüzü Seçin"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Bu bilgisayara kurulacak AnduinOS sürümünü seçin"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Disk şifreleme UEFI önyükleme gerektirir"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Bu bilgisayar Legacy BIOS (CSM) modunda başlatıldı. Disk şifrelemeyi etkinleştirmek için aygıt yazılımınızı UEFI moduna geçirin ve yükleyiciyi yeniden başlatın."
+
+msgid "Switch to UEFI boot mode"
+msgstr "UEFI önyükleme moduna geçin"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Bu bilgisayar Legacy BIOS (CSM) modunda başlatıldı."
+
+msgid "Restart Computer"
+msgstr "Bilgisayarı Yeniden Başlat"
+
+msgid "Could not restart computer"
+msgstr "Bilgisayar yeniden başlatılamadı"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Bilgisayar otomatik olarak yeniden başlatılamadı."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Bu bilgisayar şu anda Legacy BIOS (CSM) uyumluluk modunda başlatılmış durumda. Anakartınız destekliyorsa, AnduinOS kurmadan önce modern UEFI moduna geçmenizi önemle tavsiye ederiz."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI daha güvenilir önyükleme ve çoklu işletim sistemi yönetimi, daha hızlı açılış, tam Secure Boot desteği ve daha güçlü sistem güvenlik koruması sunar."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Aşağıdaki Bilgisayarı Yeniden Başlat düğmesine tıklayın ve açılış sırasında üretici yazılımı ayarları tuşuna (genellikle F2, Del veya F12) basarak ayarları açın. CSM veya Legacy Boot seçeneğini kapatın, UEFI moduna geçin ve bu kurulum medyasından yeniden başlatın. Donanımınız UEFI desteklemiyorsa bu adımı atlayıp kuruluma devam edebilirsiniz."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Dostum, bu seçeneği kullanmak ödemeyi atlayarak AnduinOS'un ücretli özelliklerini doğrudan kullanmanı sağlar ve bunu yapmak tamamen yasaldır. AnduinOS da GPL lisansına saygı duyar. Zor bir dönemden geçiyorsan veya bu özelliklere acilen ihtiyacın varsa bunu yapabilirsin. Ancak bu durum ekibimizi geliştirme emeğinin karşılığından mahrum bırakır. Bu yüzden gelecekte koşulların düzelirse lütfen geri dönüp bir Pro lisansı satın al (https://www.anduinos.com/pro). Sistemimizi seçtiğin için çok teşekkür ederiz."

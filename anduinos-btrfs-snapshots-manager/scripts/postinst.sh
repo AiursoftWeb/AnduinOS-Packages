@@ -41,7 +41,8 @@ fi
 
 if [ -x /usr/libexec/anduinos-dracut-verify ] && ! in_chroot; then
     # Disk Snapshots Manager must not inspect or mount unrelated disks while installing.
-    # Its generated entries are independent of os-prober results.
+    # Replay cached os-prober entries so existing dual-boot entries remain intact.
+    ANDUINOS_OS_PROBER_CACHE_ONLY=1 \
     PATH="/usr/libexec/anduinos-btrfs-snapshots-manager/no-os-prober:/usr/sbin:/usr/bin:/sbin:/bin" \
         /usr/libexec/anduinos-dracut-verify --update-grub
 fi
@@ -57,6 +58,7 @@ rm -f -- \
 systemctl daemon-reload || true
 if [ -d /run/systemd/system ]; then
     systemctl enable --now anduinos-btrfs-snapshots-manager-scheduler.timer || true
+    systemctl enable --now anduinos-btrfs-snapshots-manager-scrub.timer || true
     systemctl enable anduinos-btrfs-snapshots-manager-confirm.service || true
     systemctl start anduinos-btrfs-snapshots-manager-confirm.service || true
 fi

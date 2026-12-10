@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "명시적으로 나열된 파티션만 삭제 또는 포맷됩니다. 관련 없는 파티션은 변경되지 않으며, EFI/BOOT는 덮어쓰지 않습니다."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "GPT 디스크 하나를 편집합니다. 파티션의 시작 위치는 절대 이동하지 않으며, 암호화되지 않은 NTFS/ext4는 안전성 검사를 통과한 후에만 축소할 수 있습니다."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "ext4를 축소하면 데이터가 영구적으로 손실될 수 있습니다. 중요한 파일을 백업하세요. 최소 크기는 추정값이며 크기 변경 전후에 파일 시스템을 검사합니다."
 
@@ -1774,14 +1770,6 @@ msgstr "데이터를 백업했습니다."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Btrfs 축소는 지원하지 않습니다."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (클래식, 확장 가능)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (플래시 최적화)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "디스크 스왑 암호화"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "디스크를 암호화하지 않으려면 비워 두세요. ASCII 문자 8~128자를 사용하세요. 부팅 암호 입력에는 US 키보드 배열이 사용됩니다."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "암호화를 위한 공간을 확보하려면 디스크 스왑을 줄이세요."
 
@@ -2094,29 +2078,8 @@ msgstr "비상 복구 키 저장됨"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "이 컴퓨터에 물리적으로 접근할 수 있는 사람은 누구나 데이터에 접근할 수 있습니다. 데이터를 보호하려면 디스크 암호를 설정하세요."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "RE 파티션이 없습니다. 시스템이 시작할 수 없는 경우 구제를 위해 Live USB가 필요합니다."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "디스크 스왑이 없습니다. ZRAM은 여전히 사용할 수 있지만, 디스크 스왑 공간은 없습니다."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "아직 새 파티션이 없습니다. 필요에 따라 ESP를 추가하고, Root 파티션을 하나, 그리고 선택적으로 Swap 및 RE를 추가하세요."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE는 최소 256 MiB 이상이어야 합니다"
-
 msgid "Recovery environment (RE)"
 msgstr "재covery 환경 (RE)"
-
-msgid "Review optional partitions"
-msgstr "선택적 파티션 검토"
-
-msgid "Force continue"
-msgstr "강제 계속"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE는 최소 256 MiB가 필요합니다. 설치된 시스템이 시작되지 않을 때에도 시스템 정보를 표시할 수 있습니다. 스냅샷 복원은 Btrfs에서만 사용할 수 있습니다. RE는 선택 사항이며, 구성되지 않은 경우 구호를 위해 라이브 USB를 사용하십시오."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "중국 본토 소프트웨어 소스로 전환"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "일부 중국 소프트웨어 소스를 구성할 수 없습니다. 사용 가능한 소스로 설치를 계속합니다."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "디스크 암호화는 Pro 기능입니다. https://www.anduinos.com/pro 를 방문하세요"
+msgid "Prepare display compatibility mode"
+msgstr "디스플레이 호환 모드 준비"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "크로아티아어"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "디스크를 암호화하지 않으려면 비워 두세요. 인쇄 가능한 ASCII 문자 8~128자를 사용하세요."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "부팅 시 디스크 잠금을 해제할 때 선택한 배열이나 펌웨어 배열을 사용할 수 있습니다."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "부팅 시 잠금을 해제할 때 펌웨어의 키보드 배열(일반적으로 미국식)을 사용합니다."
+
+msgid "Emergency recovery environment"
+msgstr "긴급 복구 환경"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "긴급 복구 환경 (RE) 만들기"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "시스템을 시작할 수 없을 때도 점검하고 복구할 수 있도록 256 MiB를 예약합니다."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro에는 디스크 암호화와 긴급 복구 환경이 포함됩니다. https://www.anduinos.com/pro 를 방문하세요"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "아직 새 파티션이 없습니다. 필요하면 ESP와 하나의 Root 파티션을 추가하세요."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "이 정품 인증 코드는 유효하지 않습니다. 코드를 확인하고 다시 시도해 주세요."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "이 정품 인증 코드는 아직 활성화되지 않았습니다. 구매 확인 내역을 확인해 주세요."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "이 정품 인증 코드는 해지되어 사용할 수 없습니다."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "이 정품 인증 코드는 환불되어 더 이상 유효하지 않습니다."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "이 정품 인증 코드는 이미 7대의 활성 기기에서 사용 중입니다. licenses.anduinos.com/MyLicenses에서 이전 기기를 삭제해 주세요(계정 없이 구매한 경우 먼저 코드를 등록하세요)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "이 정품 인증 코드는 기기 인증 한도에 도달했습니다. leadership@aiursoft.com에 문의하거나 새 코드를 사용해 주세요."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "확인을 완료할 수 없습니다. 코드를 확인하거나 licenses.anduinos.com을 방문하세요."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro를 온라인으로 정품 인증할 때 AIURSOFT LIMITED는 정품 인증 코드, 연결 IP 주소, 메인보드 모델, 컴퓨터 이름 및 로컬에서 단방향 해시된 하드웨어 식별자를 수신합니다. 이 정보는 라이선스 확인, 연결된 기기 관리 및 오남용 방지 목적으로만 사용되며 절대 판매되거나 공유되지 않고 백그라운드 원격 분석도 포함하지 않습니다. AnduinOS 커뮤니티 에디션은 이러한 정보를 전혀 수집하지 않습니다."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro 정품 인증을 완료하기 위해 AIURSOFT LIMITED가 위 인증 정보를 처리하는 데 동의합니다"
+
+msgid "Change activation code"
+msgstr "정품 인증 코드 변경"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro 설치"
+
+msgid "Activation code"
+msgstr "정품 인증 코드"
+
+msgid "Verify Code"
+msgstr "코드 확인"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "licenses.anduinos.com에서 기기 관리"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "오프라인 설치용 AnduinOS 2 Pro 확인 완료"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "정품 인증 코드가 안전하게 저장되며, 인터넷 연결 후 'AnduinOS 정보'에서 온라인 정품 인증을 완료할 수 있습니다."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro 확인 완료(끝자리 {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro 확인 완료"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "컴퓨터 이름이 설정되면 온라인 정품 인증이 자동으로 완료됩니다."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "전체 디스크 암호화와 비상 복구 환경을 잠금 해제하려면 AnduinOS 2 Pro 정품 인증 코드를 입력하세요."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro 정품 인증"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS 에디션"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro(정품 인증됨)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro(오프라인 — 설치 후 온라인 인증)"
+
+msgid "Activate AnduinOS online"
+msgstr "AnduinOS 온라인 정품 인증"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "자유로운 AnduinOS. 완전한 보안 업데이트, 시스템 성능 최적화 및 스냅샷 기능을 누리세요."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "전문가용 AnduinOS. 디스크 암호화, 복구 파티션 및 추가 Pro 기능을 사용할 수 있습니다."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro 구매"
+
+msgid "Choose Your Edition"
+msgstr "에디션 선택"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "이 컴퓨터에 설치할 AnduinOS 에디션을 선택하세요"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "디스크 암호화에는 UEFI 부팅이 필요합니다"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "이 컴퓨터가 Legacy BIOS (CSM) 모드로 시작되었습니다. 디스크 암호화를 사용하려면 펌웨어를 UEFI 모드로 전환한 뒤 설치 프로그램을 다시 부팅하세요."
+
+msgid "Switch to UEFI boot mode"
+msgstr "UEFI 부팅 모드로 전환"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "이 컴퓨터는 레거시 BIOS (CSM) 모드로 시작되었습니다."
+
+msgid "Restart Computer"
+msgstr "컴퓨터 다시 시작"
+
+msgid "Could not restart computer"
+msgstr "컴퓨터를 다시 시작할 수 없습니다"
+
+msgid "The computer could not be restarted automatically."
+msgstr "컴퓨터를 자동으로 다시 시작할 수 없습니다."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "이 컴퓨터는 현재 레거시 BIOS (CSM) 호환 모드로 부팅되어 있습니다. 메인보드가 지원한다면 AnduinOS를 설치하기 전에 최신 UEFI 모드로 전환하는 것을 강력히 권장합니다."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI는 더욱 안정적인 부팅 및 멀티 OS 관리, 더 빠른 시작, 완전한 Secure Boot 지원 및 더욱 강력한 시스템 보안 보호를 제공합니다."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "아래의 '컴퓨터 다시 시작'을 클릭한 다음 시작 시 펌웨어 설정 키(일반적으로 F2, Del 또는 F12)를 눌러 펌웨어 설정을 여세요. CSM 또는 레거시 부팅을 비활성화하고 UEFI 모드로 전환한 뒤 이 설치 미디어로 다시 부팅하세요. 하드웨어가 UEFI를 지원하지 않는 경우 이 단계를 건너뛰고 설치를 계속할 수 있습니다."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "이 옵션을 사용하면 결제를 건너뛰고 AnduinOS의 유료 기능을 바로 사용할 수 있으며, 이는 완전히 합법적입니다. AnduinOS 역시 GPL 라이선스를 존중합니다. 경제적으로 어렵거나 이 기능이 시급히 필요하다면 이렇게 사용하셔도 됩니다. 다만 이 경우 개발팀이 개발에 대한 보상을 받을 수 없게 됩니다. 그러니 앞으로 여건이 나아지시면 다시 방문해 Pro 라이선스(https://www.anduinos.com/pro)를 구매해 주세요. 저희 시스템을 선택해 주셔서 진심으로 감사드립니다."

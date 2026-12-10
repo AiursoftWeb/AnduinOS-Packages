@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "只會刪除或格式化明確列出的分割區。未涉及的分割區保持不變；EFI/BOOT 不會被覆寫。"
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "編輯單一 GPT 磁碟。分割區的起始位置絕不會移動；未加密的 NTFS/ext4 磁碟區在通過安全檢查後可被縮小。"
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "縮小 ext4 可能導致永久資料遺失。請備份重要檔案。最小容量為估算值；縮容前後都會檢查檔案系統。"
 
@@ -1774,14 +1770,6 @@ msgstr "我已備份資料。"
 
 msgid "Btrfs shrinking is not supported."
 msgstr "暫不支援 Btrfs 縮容。"
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS（傳統、可擴展）"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS（快閃記憶體最佳化）"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "加密磁碟交換空間"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "留空則保持磁碟未加密。請使用 8–128 個 ASCII 字元；啟動密碼使用 US 鍵盤配置。"
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "縮小磁碟交換空間以騰出加密所需空間。"
 
@@ -2094,29 +2078,8 @@ msgstr "已儲存緊急恢復金鑰"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "任何能實際接觸這部電腦的人都可以存取你的資料。建議設定硬碟密碼以保護資料。"
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "無 RE 分區。如果系統無法啟動，你需要使用 Live USB 進行救援。"
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "無磁碟 swap。ZRAM 仍會可用，但沒有磁碟 swap 空間。"
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "尚無新分區。如有需要，請加入 ESP、一個 Root 分區，以及可選的 Swap 和 RE。"
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE 必須至少為 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "恢復環境 (RE)"
-
-msgid "Review optional partitions"
-msgstr "檢視可選分區"
-
-msgid "Force continue"
-msgstr "強制繼續"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE 最少需要 256 MiB。即使已安裝的系統無法啟動，它也能顯示系統資訊。只有使用 Btrfs 時支援快照恢復。RE 是可選的；如果未設定，請使用 Live USB 進行救援。"
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "切換至中國大陸軟件來源"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "部分中國大陸軟件來源未能設定。安裝將使用可用的來源繼續。"
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "磁碟加密是專業版獨有的功能，請前往 https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "準備顯示相容模式"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "克羅地亞語"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "留空則不加密磁碟。請使用 8 至 128 個可列印 ASCII 字元。"
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "開機解鎖時可選擇安裝時選定的配置或韌體鍵盤配置。"
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "開機解鎖使用韌體鍵盤配置，通常為美式。"
+
+msgid "Emergency recovery environment"
+msgstr "緊急恢復環境"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "建立緊急恢復環境 (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "預留 256 MiB 空間，即使系統無法啟動亦可用於檢查及修復系統。"
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro 包含磁碟加密及緊急恢復環境功能，請瀏覽 https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "尚未新增任何分割區。請按需要新增一個 ESP 分割區，以及一個根分割區。"
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "此啟用碼無效，請核對後重試。"
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "此啟用碼尚未生效，請檢查您的購買確認資訊。"
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "此啟用碼已被作廢，無法使用。"
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "此啟用碼已退款，不再有效。"
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "此啟用碼已達 7 部活躍裝置上限。請前往 licenses.anduinos.com/MyLicenses 移除一部舊裝置（如為匿名購買，請先兌換綁定啟用碼）。"
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "此啟用碼已達裝置啟用上限。請聯絡 leadership@aiursoft.com 或更換新的啟用碼。"
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "無法完成驗證，請核對啟用碼或造訪 licenses.anduinos.com。"
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "連線啟用 AnduinOS 2 Pro 時，AIURSOFT LIMITED 會接收您的啟用碼、連線 IP、底板型號、主機名稱以及本地單向加鹽雜湊後的硬件指紋；僅用於驗證授權、管理已綁定裝置與防濫用，絕不出售或共享，亦不包含任何背景遙測；普通社群版不會收集上述任何資料。"
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "我授權 AIURSOFT LIMITED 處理上述啟用資訊以完成 AnduinOS 2 Pro 啟用"
+
+msgid "Change activation code"
+msgstr "更換啟用碼"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "安裝 AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "啟用碼"
+
+msgid "Verify Code"
+msgstr "驗證啟用碼"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "前往 licenses.anduinos.com 管理裝置"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "已離線驗證 AnduinOS 2 Pro 啟用碼"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "您的啟用碼將安全儲存在系統中；安裝完成後聯網開啟「關於 AnduinOS」即可一鍵完成連線啟用。"
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "已驗證 AnduinOS 2 Pro 啟用碼（尾號 {suffix}）"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "已驗證 AnduinOS 2 Pro 啟用碼"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "建立帳戶並設定主機名稱後，安裝程式將自動完成連線啟用。"
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "輸入您的 AnduinOS 2 Pro 啟用碼以解鎖全碟加密與緊急恢復環境。"
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "啟用 AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "AnduinOS 版本"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro（已驗證）"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro（離線 — 安裝後連線啟用）"
+
+msgid "Activate AnduinOS online"
+msgstr "聯網啟用 AnduinOS"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "自由的 AnduinOS。享受完整的安全更新、系統效能釋放和快照能力。"
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "面向專業場景的 AnduinOS。額外可以享受到磁碟加密、還原分區和更多付費能力。"
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "購買 AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "選擇 AnduinOS 版本"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "選擇要在此電腦上安裝的 AnduinOS 版本"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "磁碟加密需要 UEFI 啟動"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "此電腦目前以傳統 BIOS (CSM) 模式啟動。如要啟用磁碟加密，請在主機板韌體設定中切換為 UEFI 模式，然後重新啟動安裝程式。"
+
+msgid "Switch to UEFI boot mode"
+msgstr "切換至 UEFI 啟動模式"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "此電腦目前以傳統 BIOS (CSM) 模式啟動。"
+
+msgid "Restart Computer"
+msgstr "重新啟動電腦"
+
+msgid "Could not restart computer"
+msgstr "無法重新啟動電腦"
+
+msgid "The computer could not be restarted automatically."
+msgstr "無法自動重新啟動此電腦。"
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "此電腦目前正透過傳統 BIOS (CSM) 相容模式啟動。如果主機板支援，強烈建議在安裝 AnduinOS 前切換至現代 UEFI 啟動模式。"
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI 模式提供更可靠的多系統及開機管理、更快的啟動速度、完整的安全啟動（Secure Boot）支援，以及更強大的系統安全保護能力。"
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "請點擊下方「重新啟動電腦」，於開機畫面按下主機板設定鍵（通常為 F2、Del 或 F12）進入韌體設定，關閉 CSM 或傳統 BIOS 啟動並切換為 UEFI 模式，然後重新從此安裝媒體啟動。如果您的硬件不支援 UEFI，亦可略過此步驟並繼續安裝。"
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "朋友，使用呢個參數可以跳過付費，直接使用 AnduinOS 的付費功能，而且完全合法。AnduinOS 本身亦尊重 GPL 協議。如果你生活有困難，或急需呢項功能，你可以咁做。但咁會令我哋團隊無法得到開發回報。所以，如果將來你生活順境，請返嚟補購一份 Pro 版本授權（https://www.anduinos.com/pro）。我哋非常感謝你選擇我哋嘅系統。"

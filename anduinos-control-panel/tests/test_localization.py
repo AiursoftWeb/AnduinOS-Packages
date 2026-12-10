@@ -13,17 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = ROOT.parent
 
 
-def official_locale_names():
+def application_locale_names():
     policy = json.loads(
         (REPOSITORY / "anduinos-installer-beta/data/languages.json").read_text(
             encoding="utf-8"
         )
     )
-    return {
-        language["locale"].split(".", 1)[0]
-        for language in policy["languages"]
-        if language["code"] != policy["default_language"]
-    }
+    names = set()
+    for language in policy["languages"]:
+        code = language["code"]
+        if code == policy["default_language"]:
+            continue
+        regional_locale = language["locale"].split(".", 1)[0]
+        # Control Panel supports both regional and language-only catalog names.
+        names.add(regional_locale if (ROOT / "po" / f"{regional_locale}.po").is_file() else code)
+    return names
 
 
 class LocalizationTests(unittest.TestCase):
@@ -45,8 +49,8 @@ class LocalizationTests(unittest.TestCase):
                 with compiled.open("rb") as stream:
                     cls.catalogs[catalog.stem] = gettext.GNUTranslations(stream)
 
-    def test_catalogs_cover_all_official_locales_and_messages(self):
-        self.assertEqual(set(self.catalogs), official_locale_names() | {"en_US"})
+    def test_catalogs_cover_all_application_locales_and_messages(self):
+        self.assertEqual(set(self.catalogs), application_locale_names() | {"en_US"})
         for locale in self.catalogs:
             with self.subTest(locale=locale):
                 # English source fallback is intentional; all other catalogs
@@ -77,6 +81,7 @@ class LocalizationTests(unittest.TestCase):
             "fi_FI": r"peilipalveli",
             "fr_FR": r"miroir",
             "hi_IN": r"मिरर",
+            "hr": r"zrcaln\w+ poslužitelj",
             "id_ID": r"server cermin",
             "it_IT": r"mirror",
             "ja_JP": r"ミラー",
@@ -139,12 +144,32 @@ class LocalizationTests(unittest.TestCase):
                         f"{locale}: {message}",
                     )
 
-    def test_boot_resolution_warning_is_localized_in_all_28_catalogs(self):
+    def test_bootloader_upgrade_prompt_is_localized_in_every_non_english_catalog(self):
+        messages = (
+            "Bootloader Upgrade Recommended",
+            "This computer is still using the legacy Ubuntu bootloader, "
+            "which is no longer recommended for AnduinOS. Upstream Ubuntu "
+            "bootloader updates have limitations, such as dropping Btrfs "
+            "boot support in future releases. Switch to the AnduinOS "
+            "bootloader in Driver Center to keep your system ready for "
+            "future updates.",
+            "Learn why this upgrade is recommended",
+            "Fix",
+        )
+        for locale, translations in self.catalogs.items():
+            if not locale.startswith("en_"):
+                for message in messages:
+                    self.assertNotEqual(
+                        translations.gettext(message),
+                        message,
+                        f"{locale}: {message}",
+                    )
+
+    def test_boot_resolution_warning_is_localized_in_all_catalogs(self):
         message = (
             "High resolution can make menu text small on 4K displays; "
             "the screen's native resolution is not guaranteed at boot."
         )
-        self.assertEqual(len(self.catalogs), 28)
         for locale, translations in self.catalogs.items():
             with self.subTest(locale=locale):
                 translated = translations.gettext(message)
@@ -219,7 +244,7 @@ class LocalizationTests(unittest.TestCase):
             self.assertIn(f"msgid {json.dumps(message)}", template)
 
     def test_desktop_and_polkit_assets_cover_every_non_source_locale(self):
-        expected = official_locale_names()
+        expected = application_locale_names()
         desktop = (ROOT / "data/com.anduinos.ControlPanel.desktop").read_text(
             encoding="utf-8"
         )

@@ -18,19 +18,41 @@ from test_manual_layout import manual_disk, selection
 
 
 class DiskEncryptionPageTests(unittest.TestCase):
-    def test_free_session_hides_passwords_and_displays_chinese_message(self):
-        shared = state()
-        shared.update(lang="zh_CN", development_mode=False,
-                      has_pro_entitlement=False,
-                      _platform_probe_result=PlatformProbe(
-                          Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED))
-        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
-            page = pages.build_disk_layout_page(shared, Mock())
-        widgets = list(descendants(page))
-        self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
-        self.assertTrue(any(isinstance(w, Gtk.LinkButton) and w.get_label() == "磁盘加密是专业版独有的功能 请去 https://www.anduinos.com/pro" and w.get_uri() == "https://www.anduinos.com/pro" for w in widgets))
-        self.assertEqual(len(pages._manual_role_choices("en_US")), 3)
-        self.assertEqual(len(pages._manual_role_choices("en_US", has_pro_entitlement=True)), 4)
+    def test_free_session_hides_pro_controls_and_displays_chinese_message(self):
+        disk = manual_disk()
+        manual_sel = replace(selection(), new_partitions=selection().new_partitions[:1])
+        for mode_updates in (
+            {"storage_mode": "erase-disk"},
+            {"storage_mode": "manual", "manual_storage_selection_model": manual_sel,
+             "disk": disk.identity.path, "disk_size_bytes": disk.identity.expected_size_bytes},
+        ):
+            with self.subTest(mode_updates=mode_updates):
+                shared = state()
+                shared.update(lang="zh_CN", development_mode=False,
+                              has_pro_entitlement=False,
+                              _platform_probe_result=PlatformProbe(
+                                  Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED))
+                shared.update(mode_updates)
+                with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
+                    page = pages.build_disk_layout_page(shared, Mock())
+                widgets = list(descendants(page))
+                self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
+                self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+                self.assertTrue(any(
+                    isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                    and w.get_text() == "配置存储和交换空间"
+                    for w in widgets
+                ))
+                self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
+                self.assertFalse(any(isinstance(w, Gtk.CheckButton) for w in widgets))
+                self.assertFalse(shared["include_recovery"])
+                self.assertTrue(any(
+                    isinstance(w, Gtk.LinkButton)
+                    and w.get_label() == "AnduinOS 2 Pro 包含磁盘加密与紧急恢复环境功能，请访问 https://www.anduinos.com/pro"
+                    and w.get_uri() == "https://www.anduinos.com/pro"
+                    for w in widgets
+                ))
+        self.assertEqual(pages._manual_role_choices("en_US"), ["ESP", "Root"])
 
     def test_unencrypted_next_requires_confirmation_and_encrypted_next_does_not(self):
         for filesystem in ("btrfs", "ext4"):
@@ -139,10 +161,12 @@ class DiskEncryptionPageTests(unittest.TestCase):
                     self.assertFalse(saved.get_active())
                     self.assertEqual(shared["disk_recovery_key"], "")
 
-    def test_release_bios_and_manual_layouts_hide_encryption_controls(self):
-        for updates in ({"development_mode": False}, {"storage_mode": "manual"},
-                        {"_platform_probe_result": PlatformProbe(
-                            Architecture.AMD64, Firmware.BIOS, SecureBoot.DISABLED)}):
+    def test_non_pro_and_bios_hide_encryption_controls_while_pro_manual_exposes_them(self):
+        for updates in (
+            {"has_pro_entitlement": False},
+            {"has_pro_entitlement": True, "_platform_probe_result": PlatformProbe(
+                Architecture.AMD64, Firmware.BIOS, SecureBoot.DISABLED)},
+        ):
             with self.subTest(updates=updates):
                 shared = state()
                 shared.update(development_mode=True, _platform_probe_result=PlatformProbe(
@@ -150,12 +174,126 @@ class DiskEncryptionPageTests(unittest.TestCase):
                 shared.update(updates)
                 with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
                     page = pages.build_disk_layout_page(shared, Mock())
+                widgets = list(descendants(page))
                 self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow)
-                                     for w in descendants(page)))
+                                     for w in widgets))
+                bios_notice = [
+                    w for w in widgets
+                    if isinstance(w, Adw.ActionRow)
+                    and w.get_title() == "Disk encryption requires UEFI boot"
+                ]
+                if updates.get("has_pro_entitlement"):
+                    self.assertEqual(len(bios_notice), 1)
+                    self.assertIn("Legacy BIOS (CSM)", bios_notice[0].get_subtitle())
+                    self.assertFalse(bios_notice[0].get_activatable())
+                else:
+                    self.assertEqual(bios_notice, [])
+
+        disk = manual_disk()
+        manual_sel = replace(selection(), new_partitions=selection().new_partitions[:1])
+        for filesystem in ("btrfs", "ext4"):
+            with self.subTest(manual_pro_filesystem=filesystem):
+                shared = state()
+                shared.update(
+                    development_mode=True,
+                    has_pro_entitlement=True,
+                    storage_mode="manual",
+                    filesystem=filesystem,
+                    disk=disk.identity.path,
+                    disk_size_bytes=disk.identity.expected_size_bytes,
+                    manual_storage_selection_model=manual_sel,
+                    _platform_probe_result=PlatformProbe(
+                        Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED
+                    ),
+                )
+                with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
+                    page = pages.build_disk_layout_page(shared, Mock())
+                widgets = list(descendants(page))
+                self.assertEqual(
+                    sum(isinstance(w, Adw.PasswordEntryRow) for w in widgets), 2
+                )
+                self.assertEqual(
+                    any(isinstance(w, Adw.ComboRow) and w.get_title() == "Btrfs file compression" for w in widgets),
+                    filesystem == "btrfs",
+                )
+                self.assertTrue(shared["include_recovery"])
+                re_row = next(
+                    w for w in widgets
+                    if isinstance(w, Adw.ActionRow)
+                    and w.get_title() == "Create emergency recovery environment (RE)"
+                )
+                re_check = re_row.get_activatable_widget()
+                self.assertTrue(re_check.get_active())
+                re_check.set_active(False)
+                self.assertFalse(shared["include_recovery"])
+                re_check.set_active(True)
+                self.assertTrue(shared["include_recovery"])
+
+    def test_pro_bios_shows_localized_uefi_notice_and_proceeds_without_unencrypted_warning(self):
+        shared = state()
+        shared.update(
+            lang="zh_CN",
+            development_mode=False,
+            has_pro_entitlement=True,
+            _platform_probe_result=PlatformProbe(
+                Architecture.AMD64, Firmware.BIOS, SecureBoot.NOT_APPLICABLE
+            ),
+        )
+        nav = Mock()
+        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3), \
+                patch("pages.build_user_page", return_value=Adw.NavigationPage()):
+            page = pages.build_disk_layout_page(shared, nav)
+            widgets = list(descendants(page))
+            self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
+            notice = next(
+                w for w in widgets
+                if isinstance(w, Adw.ActionRow)
+                and w.get_title() == "磁盘加密需要 UEFI 启动"
+            )
+            self.assertIn("BIOS (CSM)", notice.get_subtitle())
+            footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
+            footer.next_button.emit("clicked")
+            nav.push.assert_called_once()
+
+    def test_manual_minimal_6gib_root_recovers_when_pro_unchecks_recovery(self):
+        from installer_core.manual_layout import HARD_MINIMUM_ROOT_MIB, ManualPartitionRequest, ManualPartitionRole
+        disk = manual_disk()
+        small_sel = replace(
+            selection(),
+            new_partitions=(ManualPartitionRequest(ManualPartitionRole.ROOT, 81 * 1024, 81 * 1024 + HARD_MINIMUM_ROOT_MIB),),
+        )
+        shared = state()
+        shared.update(
+            development_mode=True,
+            has_pro_entitlement=True,
+            storage_mode="manual",
+            filesystem="btrfs",
+            disk=disk.identity.path,
+            disk_size_bytes=disk.identity.expected_size_bytes,
+            manual_storage_selection_model=small_sel,
+            _platform_probe_result=PlatformProbe(
+                Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED
+            ),
+        )
+        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
+            page = pages.build_disk_layout_page(shared, Mock())
+        widgets = list(descendants(page))
+        footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
+        # 6 GiB Root + 256 MiB RE cannot fit -> Next disabled until RE is unchecked.
+        self.assertFalse(footer.next_button.get_sensitive())
+        re_row = next(
+            w for w in widgets
+            if isinstance(w, Adw.ActionRow)
+            and w.get_title() == "Create emergency recovery environment (RE)"
+        )
+        re_row.get_activatable_widget().set_active(False)
+        self.assertTrue(footer.next_button.get_sensitive())
+        self.assertEqual(shared["swap_size_mib"], 0)
 
     def test_encrypted_summary_shows_policy_without_credentials(self):
         shared = state()
-        shared.update(development_mode=True, disk_password="example-disk-password",
+        shared.update(development_mode=True, has_pro_entitlement=True, include_recovery=True,
+            disk_password="example-disk-password",
             disk_password_confirmation="example-disk-password",
             disk_recovery_key="1234567890abcdef" * 3, disk_recovery_key_saved=True,
             swap_size_mib=4096, _platform_probe_result=PlatformProbe(
@@ -165,7 +303,48 @@ class DiskEncryptionPageTests(unittest.TestCase):
         text = "\n".join(w.get_text() for w in descendants(page) if isinstance(w, Gtk.Label))
         self.assertIn("LUKS2", text)
         self.assertIn("Emergency recovery key saved", text)
+        self.assertIn("Emergency recovery environment", text)
         self.assertIn("crypto_LUKS", text)
+        self.assertNotIn(shared["disk_password"], text)
+        self.assertNotIn(shared["disk_recovery_key"], text)
+
+    def test_manual_encrypted_summary_shows_carved_swap_re_and_mapper(self):
+        from installer_core.storage_ui import build_manual_storage_preview
+        disk = manual_disk()
+        platform = PlatformProbe(Architecture.AMD64, Firmware.UEFI, SecureBoot.ENABLED)
+        workflow = build_storage_workflow(
+            StorageInventory((disk,), "e" * 64),
+            platform,
+            physical_memory_probe=lambda: 8 * 1024**3,
+        )
+        base_sel = replace(selection(), new_partitions=selection().new_partitions[:1])
+        preview = build_manual_storage_preview(workflow, base_sel)
+        shared = state()
+        shared.update(
+            development_mode=True,
+            has_pro_entitlement=True,
+            storage_mode="manual",
+            filesystem="btrfs",
+            disk=disk.identity.path,
+            disk_size_bytes=disk.identity.expected_size_bytes,
+            manual_storage_preview_model=preview,
+            _manual_storage_workflow_model=workflow,
+            include_recovery=True,
+            swap_size_mib=4096,
+            disk_password="example-disk-password",
+            disk_password_confirmation="example-disk-password",
+            disk_recovery_key="1234567890abcdef" * 3,
+            disk_recovery_key_saved=True,
+            _platform_probe_result=platform,
+        )
+        with patch("pages.probe_physical_memory_bytes", return_value=8 * 1024**3):
+            page = pages.build_summary_page(shared, Mock())
+        text = "\n".join(w.get_text() for w in descendants(page) if isinstance(w, Gtk.Label))
+        self.assertIn("LUKS2", text)
+        self.assertIn("/dev/mapper/anduinos-install-root", text)
+        self.assertIn("/dev/mapper/anduinos-install-swap", text)
+        self.assertIn("recovery", text)
+        self.assertIn("Emergency recovery key saved", text)
         self.assertNotIn(shared["disk_password"], text)
         self.assertNotIn(shared["disk_recovery_key"], text)
 
@@ -269,5 +448,13 @@ class Ext4StoragePageTests(unittest.TestCase):
             dispatch_refresh()
             self.assertFalse(any(isinstance(w, Gtk.Button) and w.get_label() == "Change Size"
                                  for w in descendants(page)))
+            widgets = list(descendants(page))
+            self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
+            self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+            self.assertTrue(any(
+                isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                and w.get_text() == "Advanced: Manual Partitioning"
+                for w in widgets
+            ))
             self.assertTrue(any(isinstance(w, Gtk.Label) and "Btrfs shrinking is not supported" in w.get_text()
-                                for w in descendants(page)))
+                                for w in widgets))

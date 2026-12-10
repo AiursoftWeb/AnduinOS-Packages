@@ -1,14 +1,18 @@
 """Read-only recovery checks using disk metadata and the local APT cache."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import shlex
 
-from .core import PackageState, SubprocessRunner, package_candidate_version, package_state
+from .core import PackageState, SecureBootState, SubprocessRunner, package_candidate_version, package_state
+from anduinos_secureboot.model import SecureBootStatus
 
 
 PACKAGE = "anduinos-recovery-env"
+BOOTLOADER_PACKAGE = "anduinos-grub"
 PROBE = "/usr/libexec/anduinos-driver-center/recovery-probe"
 
 
@@ -21,6 +25,7 @@ class RecoveryState:
     up_to_date: bool | None
     grub_entry: bool | None
     preparation: dict = field(default_factory=dict)
+    bootloader_package: PackageState | None = None
 
 
 def grub_entry_present(path=Path("/boot/grub/grub.cfg")) -> bool | None:
@@ -50,6 +55,7 @@ def recovery_state(runner=None, *, binding_path=Path("/var/lib/anduinos-recovery
                    grub_path=Path("/boot/grub/grub.cfg")) -> RecoveryState:
     runner = runner or SubprocessRunner()
     package = package_state(PACKAGE, runner)
+    bootloader_package = package_state(BOOTLOADER_PACKAGE, runner)
     candidate = package_candidate_version(PACKAGE, runner)
     up_to_date = False if not package.installed else None
     if package.installed and package.version and candidate:
@@ -96,14 +102,50 @@ def recovery_state(runner=None, *, binding_path=Path("/var/lib/anduinos-recovery
             pass
     if preparation.get("reason") == "interrupted":
         partition = None
-    return RecoveryState(partition, devices, package, candidate, up_to_date, grub_entry, preparation)
+    return RecoveryState(
+        partition, devices, package, candidate, up_to_date, grub_entry,
+        preparation, bootloader_package,
+    )
 
 
-def repair_step(state: RecoveryState) -> tuple[str | None, str]:
-    """Choose one next step from the same facts shown by the three checks."""
+def bootloader_status(
+    state: RecoveryState,
+    secure_boot: SecureBootState | None,
+) -> tuple[bool | None, str]:
+    """Return whether AnduinOS Bootloader satisfies the recovery prerequisite."""
+    if secure_boot is None or secure_boot.status is SecureBootStatus.UNKNOWN:
+        return None, "bootloader-unknown"
+    if secure_boot.status is SecureBootStatus.UNSUPPORTED:
+        if secure_boot.firmware_reason == "legacy-bios":
+            if state.bootloader_package is None:
+                return None, "bootloader-unknown"
+            if state.bootloader_package.installed:
+                return True, "bootloader-ready"
+            return False, "bootloader-unsupported"
+        return False, "bootloader-unsupported"
+    boot = secure_boot.grub
+    if boot is not None and not boot.supported:
+        return False, "bootloader-unsupported"
+    if boot is None or (boot.installed and boot.active_chain == "unknown"):
+        return None, "bootloader-unknown"
+    if boot.ready:
+        return True, "bootloader-ready"
+    return False, "bootloader-required"
+
+
+def repair_step(
+    state: RecoveryState,
+    secure_boot: SecureBootState | None = None,
+) -> tuple[str | None, str]:
+    """Choose one next step from the same facts shown by the four checks."""
     reason = state.preparation.get("reason", "inspection-failed")
     if reason == "interrupted":
         return None, reason
+    bootloader, bootloader_reason = bootloader_status(state, secure_boot)
+    if bootloader is None:
+        return "scan", bootloader_reason
+    if bootloader is False:
+        return ("secure-boot" if bootloader_reason == "bootloader-required" else None), bootloader_reason
     if state.partition is None:
         return "scan", "inspection-failed"
     if state.partition is False:
@@ -130,6 +172,38 @@ def repair_step(state: RecoveryState) -> tuple[str | None, str]:
     if state.grub_entry is None:
         return "scan", "menu-unknown"
     return "boot", "menu-missing"
+
+
+def require_recovery_bootloader(runner=None, *, efi_path: Path = Path("/sys/firmware/efi")) -> None:
+    """Refuse recovery mutations until AnduinOS Bootloader is ready."""
+    from anduinos_secureboot.firmware import probe_firmware
+    from anduinos_secureboot.grub import inspect_grub
+    from anduinos_secureboot.inspect import SubprocessRunner as SecureBootRunner
+
+    sb_runner = runner if runner is not None else SecureBootRunner()
+    evidence = probe_firmware(
+        run=lambda command, **kwargs: sb_runner.run(command),
+        efi_path=efi_path,
+    )
+    if evidence.status is SecureBootStatus.UNKNOWN:
+        raise RuntimeError(
+            "Unable to verify Secure Boot and bootloader status. Open Secure Boot and check again."
+        )
+    if evidence.status is SecureBootStatus.UNSUPPORTED:
+        if evidence.reason == "legacy-bios" and package_state(BOOTLOADER_PACKAGE, sb_runner).installed:
+            return
+        raise RuntimeError(
+            "Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in this boot mode."
+        )
+    grub = inspect_grub(sb_runner, privileged=True)
+    if not grub.supported:
+        raise RuntimeError(
+            "Recovery Environment requires AnduinOS Bootloader, which is not supported in this boot mode."
+        )
+    if not grub.ready:
+        raise RuntimeError(
+            "Switch to AnduinOS Bootloader in Secure Boot before setting up Recovery Environment."
+        )
 
 
 def require_recovery_volume(commands):
@@ -180,6 +254,7 @@ def install_recovery(commands=None):
     from .recovery_partition import Commands, operation_lock
     commands = commands or Commands(verbose=True)
     with operation_lock():
+        require_recovery_bootloader()
         require_recovery_volume(commands)
         # Opening/scanning never refreshes APT, and this fixed action does not
         # hide a source refresh either. A missing cache is reported by APT.
@@ -203,6 +278,7 @@ def repair_boot(commands=None):
                 fcntl.lockf(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as error:
                 raise RuntimeError("A package operation is running. Wait for it to finish, then try again.") from error
+        require_recovery_bootloader()
         volume_uuid = require_recovery_volume(commands)
         commands.run("/usr/libexec/anduinos-recovery-env", "deploy", "--volume-uuid", volume_uuid,
                      stream=True, timeout=None)

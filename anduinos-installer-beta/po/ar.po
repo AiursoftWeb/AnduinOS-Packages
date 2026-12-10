@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "سيتم حذف أو تنسيق التقسيمات المدرجة صراحةً فقط. تبقى التقسيمات غير المعنية دون تغيير؛ لن يتم تجاوز EFI/BOOT."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "تحرير قرص GPT واحد. لا تُنقل بدايات الأقسام مطلقًا؛ يمكن تقليص وحدة تخزين NTFS/ext4 غير مشفّرة بعد فحوصات الأمان."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "قد يؤدي تقليص ext4 إلى فقدان دائم للبيانات. انسخ الملفات المهمة احتياطياً. الحد الأدنى للحجم تقديري؛ يُفحص نظام الملفات قبل تغيير الحجم وبعده."
 
@@ -1774,14 +1770,6 @@ msgstr "لقد نسخت بياناتي احتياطياً."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "تقليص Btrfs غير مدعوم."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (كلاسيكي، قابل للتوسع)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (مُحسّن للذاكرة الفلاشية)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "تشفير مساحة التبديل على القرص"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "اترك الحقل فارغًا لإبقاء القرص غير مشفّر. استخدم من 8 إلى 128 حرفًا من ASCII؛ تُستخدم لوحة المفاتيح الأمريكية لإدخال كلمة مرور الإقلاع."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "قلّل مساحة التبديل على القرص لتوفير مساحة للتشفير."
 
@@ -2094,29 +2078,8 @@ msgstr "تم حفظ مفتاح الاسترداد للطوارئ"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "سيتمكن أي شخص يمكنه الوصول فعليًا إلى هذا الكمبيوتر من الوصول إلى بياناتك. عيّن كلمة مرور للقرص لحماية بياناتك."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "لا توجد وحدة نظام استرداد. إذا تعذر بدء تشغيل النظام، فستحتاج إلى وحدة USB حية للإنقاذ."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "لا توجد ذاكرة تبديل على القرص. ستظل ZRAM متاحة، لكن لن يكون هناك مساحة تبديل على القرص."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "لا توجد وحدات جديدة بعد. أضف ESP إذا لزم الأمر، ووحدة جذر واحدة، وخيارياً Swap وRE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "يجب أن تكون RE بحجم 256 ميغابايت على الأقل"
-
 msgid "Recovery environment (RE)"
 msgstr "بيئة الاسترداد (RE)"
-
-msgid "Review optional partitions"
-msgstr "راجع الوحدات الاختيارية"
-
-msgid "Force continue"
-msgstr "المتابعة القسرية"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "يتطلب RE مساحة لا تقل عن 256 ميغابايت. يمكنه عرض معلومات النظام حتى عندما لا يعمل النظام المثبت. التعافي عبر اللقطات متاح فقط مع Btrfs. RE اختياري؛ استخدم وحدة USB حية للإنقاذ إذا لم يتم تكوينه."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "التبديل إلى مصادر البرامج في بر الصين ا�
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "تعذر إعداد بعض مصادر البرامج الصينية. سيستمر التثبيت باستخدام المصادر المتاحة."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "تشفير القرص ميزة Pro. تفضل بزيارة https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "تحضير وضع توافق العرض"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "الكرواتية"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "اترك الحقل فارغًا لإبقاء القرص دون تشفير. استخدم من 8 إلى 128 حرف ASCII قابلًا للطباعة."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "يمكنك اختيار التخطيط المحدد أو تخطيط البرنامج الثابت عند فتح القرص أثناء الإقلاع."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "يستخدم فتح القفل أثناء الإقلاع تخطيط لوحة مفاتيح البرنامج الثابت، وهو عادةً التخطيط الأمريكي."
+
+msgid "Emergency recovery environment"
+msgstr "بيئة الاسترداد الطارئة"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "إنشاء بيئة الاسترداد الطارئة (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "يحتجز 256 ميبيبايت لفحص النظام وإصلاحه حتى عندما يتعذر تشغيله."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "يتضمن AnduinOS 2 Pro تشفير القرص وبيئة الاسترداد الطارئة. تفضّل بزيارة https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "لا توجد أقسام جديدة بعد. أضف قسم ESP عند الحاجة وقسم جذر واحد."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "رمز التفعيل هذا غير صالح. يرجى التحقق منه والمحاولة مرة أخرى."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "رمز التفعيل هذا غير نشط بعد. يرجى التحقق من تأكيد الشراء."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "تم إلغاء رمز التفعيل هذا ولا يمكن استخدامه."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "تم استرداد قيمة رمز التفعيل هذا ولم يعد نشطاً."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "رمز التفعيل هذا مستخدم بالفعل على 7 أجهزة نشطة. تفضل بزيارة licenses.anduinos.com/MyLicenses لإزالة جهاز قديم (إذا اشتريت بدون حساب، قم باسترداد الرمز أولاً)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "بلغ رمز التفعيل هذا الحد الأقصى لتفعيل الأجهزة. يرجى التواصل على leadership@aiursoft.com أو استخدام رمز جديد."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "تعذر إكمال التحقق. يرجى التحقق من الرمز أو زيارة licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "لتفعيل AnduinOS 2 Pro عبر الإنترنت، تتلقى AIURSOFT LIMITED رمز التفعيل الخاص بك، وعنوان IP للاتصال، وطراز اللوحة الأم، واسم الكمبيوتر، ومعرّف عتاد محلي مجزأ باتجاه واحد. تُستخدم هذه المعلومات فقط للتحقق من الترخيص وإدارة الأجهزة المرتبطة ومنع إساءة الاستخدام، ولا تُباع أو تُشارك أبداً، ولا تتضمن أي تتبع في الخلفية. لا يجمع إصدار AnduinOS المجتمعي أياً من هذه المعلومات."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "أفوّض AIURSOFT LIMITED بمعالجة تفاصيل التفعيل أعلاه لتفعيل AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "تغيير رمز التفعيل"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "تثبيت AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "رمز التفعيل"
+
+msgid "Verify Code"
+msgstr "التحقق من الرمز"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "إدارة الأجهزة على licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "تم التحقق من AnduinOS 2 Pro للتثبيت دون اتصال"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "سيتم حفظ رمز التفعيل بأمان لتتمكن من إكمال التفعيل عبر الإنترنت في «حول AnduinOS» عند الاتصال."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "تم التحقق من AnduinOS 2 Pro (ينتهي بـ {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "تم التحقق من AnduinOS 2 Pro"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "سيكتمل التفعيل عبر الإنترنت تلقائياً فور تهيئة اسم الكمبيوتر."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "أدخل رمز تفعيل AnduinOS 2 Pro لفتح تشفير القرص الكامل وبيئة استرداد الطوارئ."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "تفعيل AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "إصدار AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (مُفعَّل)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (دون اتصال — فعّله عبر الإنترنت بعد التثبيت)"
+
+msgid "Activate AnduinOS online"
+msgstr "تفعيل AnduinOS عبر الإنترنت"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS الحر. استمتع بتحديثات الأمان الكاملة وأداء النظام الكامل وميزات اللقطات."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS للاستخدام الاحترافي. احصل على تشفير القرص وقسم الاسترداد ومزايا Pro إضافية."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "شراء AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "اختر نسختك"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "اختر إصدار AnduinOS الذي تريد تثبيته على هذا الحاسوب"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "يتطلب تشفير القرص الإقلاع بوضع UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "تم تشغيل هذا الكمبيوتر بوضع Legacy BIOS (CSM). لتمكين تشفير القرص، بدّل البرنامج الثابت إلى وضع UEFI وأعد إقلاع برنامج التثبيت."
+
+msgid "Switch to UEFI boot mode"
+msgstr "التبديل إلى وضع الإقلاع UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "بدأ تشغيل هذا الكمبيوتر في وضع BIOS التقليدي (CSM)."
+
+msgid "Restart Computer"
+msgstr "إعادة تشغيل الكمبيوتر"
+
+msgid "Could not restart computer"
+msgstr "تعذرت إعادة تشغيل الكمبيوتر"
+
+msgid "The computer could not be restarted automatically."
+msgstr "تعذرت إعادة تشغيل الكمبيوتر تلقائيًا."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "تم إقلاع هذا الكمبيوتر حاليًا في وضع التوافق BIOS التقليدي (CSM). إذا كانت اللوحة الأم تدعم ذلك، نوصي بشدة بالتبديل إلى وضع UEFI الحديث قبل تثبيت AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "يوفر UEFI إدارة إقلاع وأنظمة تشغيل متعددة أكثر موثوقية، وإقلاعًا أسرع، ودعمًا كاملاً للإقلاع الآمن (Secure Boot)، وحماية أقوى لأمان النظام."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "انقر على «إعادة تشغيل الكمبيوتر» أدناه، ثم اضغط على مفتاح إعدادات البرنامج الثابت أثناء بدء التشغيل (غالبًا F2 أو Del أو F12) لفتح إعدادات البرنامج الثابت. عطّل CSM أو الإقلاع التقليدي (Legacy Boot)، وبدّل إلى وضع UEFI، ثم أعد التشغيل من وسائط التثبيت هذه. إذا كانت أجهزتك لا تدعم UEFI، يمكنك تخطي هذه الخطوة ومتابعة التثبيت."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "صديقي، يتيح لك استخدام هذا الخيار تخطي الدفع واستخدام ميزات AnduinOS المدفوعة مباشرةً، وهذا أمر قانوني تمامًا. يحترم AnduinOS نفسه رخصة GPL. إذا كنت تمر بظروف صعبة أو تحتاج إلى هذه الميزات بشكل عاجل، يمكنك فعل ذلك. لكن ذلك يحرم فريقنا من عائد عملنا التطويري. لذلك، إذا تحسنت ظروفك في المستقبل، يرجى العودة وشراء ترخيص Pro ‏(https://www.anduinos.com/pro). نشكرك جزيل الشكر على اختيار نظامنا."

@@ -93,7 +93,7 @@ class ExecutorPipelineTests(unittest.TestCase):
         described = tuple(
             step_id
             for step_id, _weight in describe_installation_pipeline(
-                valid_plan()
+                valid_plan(), execution_policy=ExecutionPolicy.PRO
             )
         )
         self.assertEqual(described, pipeline)

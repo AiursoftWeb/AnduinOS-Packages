@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Μόνο τα ρητά καταγεγραμμένα διαμερίσματα θα διαγραφούν ή θα μορφοποιηθούν. Τα διαμερίσματα που δεν εμπλέκονται παραμένουν αμετάβλητα· το EFI/BOOT δεν επαναγράφεται."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Επεξεργασία ενός δίσκου GPT. Οι αρχές των διαμερισμάτων δεν μετακινούνται ποτέ· ένας απλός τόμος NTFS/ext4 μπορεί να συρρικνωθεί μετά από ελέγχους ασφαλείας."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Η συρρίκνωση ext4 μπορεί να προκαλέσει μόνιμη απώλεια δεδομένων. Αντιγράψτε τα σημαντικά αρχεία. Το ελάχιστο μέγεθος είναι εκτίμηση· το σύστημα αρχείων ελέγχεται πριν και μετά την αλλαγή μεγέθους."
 
@@ -1774,14 +1770,6 @@ msgstr "Έχω δημιουργήσει αντίγραφο ασφαλείας τ
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Η συρρίκνωση Btrfs δεν υποστηρίζεται."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (κλασικό, κλιμακούμενο)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (βελτιστοποιημένο για flash)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Κρυπτογράφηση χώρου swap δίσκου"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Αφήστε το κενό για να παραμείνει ο δίσκος μη κρυπτογραφημένος. Χρησιμοποιήστε 8–128 χαρακτήρες ASCII· για τον κωδικό εκκίνησης χρησιμοποιείται η διάταξη πληκτρολογίου ΗΠΑ."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Μειώστε τον χώρο swap του δίσκου για να δημιουργήσετε χώρο για την κρυπτογράφηση."
 
@@ -2094,29 +2078,8 @@ msgstr "Ο κλειδί έκτακτης ανάγκης αποθηκεύτηκε
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Οποιοσδήποτε έχει φυσική πρόσβαση σε αυτόν τον υπολογιστή θα μπορεί να έχει πρόσβαση στα δεδομένα σας. Ορίστε έναν κωδικό δίσκου για να προστατεύσετε τα δεδομένα σας."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Δεν υπάρχει διαμέρισμα RE. Αν το σύστημα δεν μπορεί να ξεκινήσει, θα χρειαστείτε ένα Live USB για διάσωση."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Δεν υπάρχει swap δίσκου. Το ZRAM θα παραμείνει διαθέσιμο, αλλά δεν θα υπάρχει χώρος swap στον δίσκο."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Δεν υπάρχουν νέα διαμερίσματα ακόμα. Προσθέστε ένα ESP αν χρειάζεται, ένα διαμέρισμα Root και προαιρετικά Swap και RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "Το RE πρέπει να είναι τουλάχιστον 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Περιβάλλον ανάρρωσης (RE)"
-
-msgid "Review optional partitions"
-msgstr "Ελέγξτε τα προαιρετικά διαμερίσματα"
-
-msgid "Force continue"
-msgstr "Εξαναγκαστική συνέχιση"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "Το RE απαιτεί τουλάχιστον 256 MiB. Μπορεί να εμφανίζει πληροφορίες συστήματος ακόμα και όταν το εγκατεστημένο σύστημα δεν μπορεί να ξεκινήσει. Η ανάκτηση μέσω στιγμιοτύπων είναι διαθέσιμη μόνο με Btrfs. Το RE είναι προαιρετικό; χρησιμοποιήστε ένα Live USB για διάσωση εάν δεν έχει ρυθμιστεί."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Μετάβαση σε πηγές λογισμικού της ηπειρ�
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Δεν ήταν δυνατή η ρύθμιση ορισμένων κινεζικών πηγών λογισμικού. Η εγκατάσταση θα συνεχιστεί με τις διαθέσιμες πηγές."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Η κρυπτογράφηση δίσκου είναι δυνατότητα Pro. Επισκεφθείτε https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Προετοιμασία λειτουργίας συμβατότητας οθόνης"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Κροατικά"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Αφήστε το πεδίο κενό για να παραμείνει ο δίσκος χωρίς κρυπτογράφηση. Χρησιμοποιήστε 8–128 εκτυπώσιμους χαρακτήρες ASCII."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Στο ξεκλείδωμα κατά την εκκίνηση διατίθενται η επιλεγμένη διάταξη πληκτρολογίου και η διάταξη υλικολογισμικού."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Το ξεκλείδωμα κατά την εκκίνηση χρησιμοποιεί τη διάταξη του υλικολογισμικού, συνήθως των ΗΠΑ."
+
+msgid "Emergency recovery environment"
+msgstr "Περιβάλλον έκτακτης ανάκτησης"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Δημιουργία περιβάλλοντος έκτακτης ανάκτησης (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Δεσμεύει 256 MiB για έλεγχο και επισκευή του συστήματος ακόμη και όταν δεν μπορεί να εκκινήσει."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "Το AnduinOS 2 Pro περιλαμβάνει κρυπτογράφηση δίσκου και το περιβάλλον έκτακτης ανάκτησης. Επισκεφθείτε https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Δεν υπάρχουν ακόμη νέα διαμερίσματα. Προσθέστε ένα ESP αν χρειάζεται και ένα διαμέρισμα Root."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Αυτός ο κωδικός ενεργοποίησης δεν είναι έγκυρος. Ελέγξτε τον και δοκιμάστε ξανά."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Αυτός ο κωδικός ενεργοποίησης δεν είναι ακόμη ενεργός. Ελέγξτε την επιβεβαίωση αγοράς σας."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Αυτός ο κωδικός ενεργοποίησης έχει ανακληθεί και δεν μπορεί να χρησιμοποιηθεί."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Για αυτόν τον κωδικό ενεργοποίησης έγινε επιστροφή χρημάτων και δεν είναι πλέον ενεργός."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Αυτός ο κωδικός χρησιμοποιείται ήδη σε 7 ενεργές συσκευές. Επισκεφθείτε το licenses.anduinos.com/MyLicenses για να αφαιρέσετε μια παλαιότερη συσκευή (αν αγοράσατε χωρίς λογαριασμό, εξαργυρώστε πρώτα τον κωδικό)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Αυτός ο κωδικός έφτασε στο όριο ενεργοποιήσεων συσκευών. Επικοινωνήστε στο leadership@aiursoft.com ή χρησιμοποιήστε νέο κωδικό."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Η επαλήθευση δεν ολοκληρώθηκε. Ελέγξτε τον κωδικό σας ή επισκεφθείτε το licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Για την ηλεκτρονική ενεργοποίηση του AnduinOS 2 Pro, η AIURSOFT LIMITED λαμβάνει τον κωδικό ενεργοποίησης, τη διεύθυνση IP σύνδεσης, το μοντέλο μητρικής, το όνομα υπολογιστή και ένα τοπικά κρυπτογραφημένο αναγνωριστικό υλικού μονής κατεύθυνσης. Αυτά τα στοιχεία χρησιμοποιούνται αποκλειστικά για επαλήθευση άδειας, διαχείριση συσκευών και αποτροπή κατάχρησης, δεν πωλούνται ούτε κοινοποιούνται ποτέ και δεν περιλαμβάνουν τηλεμετρία παρασκηνίου. Το AnduinOS Community δεν συλλέγει κανένα από αυτά τα στοιχεία."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Εξουσιοδοτώ την AIURSOFT LIMITED να επεξεργαστεί τα παραπάνω στοιχεία ενεργοποίησης για την ενεργοποίηση του AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Αλλαγή κωδικού ενεργοποίησης"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Εγκατάσταση AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Κωδικός ενεργοποίησης"
+
+msgid "Verify Code"
+msgstr "Επαλήθευση κωδικού"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Διαχείριση συσκευών στο licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "Το AnduinOS 2 Pro επαληθεύτηκε για εγκατάσταση εκτός σύνδεσης"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Ο κωδικός σας θα αποθηκευτεί με ασφάλεια ώστε να ολοκληρώσετε την online ενεργοποίηση στο «Σχετικά με το AnduinOS» μόλις συνδεθείτε."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "Το AnduinOS 2 Pro επαληθεύτηκε (λήγει σε {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "Το AnduinOS 2 Pro επαληθεύτηκε"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Η ηλεκτρονική ενεργοποίηση θα ολοκληρωθεί αυτόματα μόλις ρυθμιστεί το όνομα του υπολογιστή σας."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Εισαγάγετε τον κωδικό AnduinOS 2 Pro για να ξεκλειδώσετε την πλήρη κρυπτογράφηση δίσκου και το περιβάλλον ανάκτησης."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Ενεργοποίηση AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "Έκδοση AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (ενεργοποιημένο)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (εκτός σύνδεσης — ενεργοποιήστε online μετά την εγκατάσταση)"
+
+msgid "Activate AnduinOS online"
+msgstr "Ηλεκτρονική ενεργοποίηση του AnduinOS"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "Ελεύθερο AnduinOS. Απολαύστε πλήρεις ενημερώσεις ασφαλείας, πλήρη απόδοση συστήματος και στιγμιότυπα."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS για επαγγελματική χρήση. Ξεκλειδώστε κρυπτογράφηση δίσκου, διαμέρισμα αποκατάστασης και πρόσθετες δυνατότητες Pro."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Αγορά AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Επιλέξτε την έκδοσή σας"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Επιλέξτε την έκδοση του AnduinOS για εγκατάσταση σε αυτόν τον υπολογιστή"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Η κρυπτογράφηση δίσκου απαιτεί εκκίνηση UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Αυτός ο υπολογιστής εκκινήθηκε σε λειτουργία Legacy BIOS (CSM). Για να ενεργοποιήσετε την κρυπτογράφηση δίσκου, αλλάξτε το υλικολογισμικό σε λειτουργία UEFI και εκκινήστε ξανά το πρόγραμμα εγκατάστασης."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Μετάβαση σε λειτουργία εκκίνησης UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Αυτός ο υπολογιστής εκκίνησε σε λειτουργία Legacy BIOS (CSM)."
+
+msgid "Restart Computer"
+msgstr "Επανεκκίνηση υπολογιστή"
+
+msgid "Could not restart computer"
+msgstr "Δεν ήταν δυνατή η επανεκκίνηση του υπολογιστή"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Δεν ήταν δυνατή η αυτόματη επανεκκίνηση του υπολογιστή."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Αυτός ο υπολογιστής έχει εκκινήσει αυτήν τη στιγμή σε λειτουργία συμβατότητας Legacy BIOS (CSM). Εάν το υποστηρίζει η μητρική σας πλακέτα, συνιστούμε ανεπιφύλακτα τη μετάβαση στη σύγχρονη λειτουργία UEFI πριν από την εγκατάσταση του AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "Το UEFI προσφέρει πιο αξιόπιστη διαχείριση εκκίνησης και πολλαπλών λειτουργικών συστημάτων, ταχύτερη εκκίνηση, πλήρη υποστήριξη Secure Boot και ισχυρότερη προστασία ασφαλείας συστήματος."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Κάντε κλικ στην «Επανεκκίνηση υπολογιστή» παρακάτω και, στη συνέχεια, πατήστε το πλήκτρο ρυθμίσεων υλικολογισμικού κατά την εκκίνηση (συνήθως F2, Del ή F12) για να ανοίξετε τις ρυθμίσεις υλικολογισμικού. Απενεργοποιήστε το CSM ή το Legacy Boot, μεταβείτε σε λειτουργία UEFI και εκκινήστε ξανά από αυτό το μέσο εγκατάστασης. Εάν το υλικό σας δεν υποστηρίζει UEFI, μπορείτε να παραλείψετε αυτό το βήμα και να συνεχίσετε την εγκατάσταση."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Φίλε, με αυτήν την επιλογή μπορείς να παρακάμψεις την πληρωμή και να χρησιμοποιήσεις απευθείας τις επί πληρωμή λειτουργίες του AnduinOS, και αυτό είναι απολύτως νόμιμο. Το ίδιο το AnduinOS σέβεται την άδεια GPL. Αν αντιμετωπίζεις δυσκολίες ή χρειάζεσαι επειγόντως αυτές τις λειτουργίες, μπορείς να το κάνεις. Ωστόσο, αυτό αφήνει την ομάδα μας χωρίς ανταμοιβή για την ανάπτυξη. Οπότε, αν τα πράγματα πάνε καλύτερα στο μέλλον, σε παρακαλούμε να επιστρέψεις και να αγοράσεις μια άδεια Pro (https://www.anduinos.com/pro). Σε ευχαριστούμε θερμά που επέλεξες το σύστημά μας."

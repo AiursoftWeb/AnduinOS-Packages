@@ -19,7 +19,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from .computer_ui import ComputerPage
 from .intel_graphics_ui import IntelGraphicsPage
-from .recovery import RecoveryState, recovery_state, repair_step
+from .recovery import RecoveryState, bootloader_status, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
 from .encryption_ui import create_encryption_page, encryption_summary
 
@@ -50,6 +50,14 @@ except ModuleNotFoundError:
 
 from anduinos_secureboot.model import SecureBootStatus
 from anduinos_secureboot.decision import Facts, decide
+
+try:
+    from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import SystemLicenseState, is_system_licensed, read_system_license
 
 
 APP_ID = "com.anduinos.DriverCenter"
@@ -146,9 +154,20 @@ def _scrolled_window(**properties) -> Gtk.ScrolledWindow:
 
 class DriverCenterWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application, initial_page: str = "home",
-                 *, has_pro_entitlement: bool = False):
+                 *, has_pro_entitlement: bool = False,
+                 license_state: SystemLicenseState | None = None):
         super().__init__(application=app, title=_("AnduinOS Driver Center"))
-        self.has_pro_entitlement = has_pro_entitlement
+        if license_state is not None:
+            self.license_state = license_state
+        else:
+            self.license_state = (
+                SystemLicenseState.PRO_ACTIVATED
+                if has_pro_entitlement
+                else SystemLicenseState.COMMUNITY
+            )
+        self.has_pro_entitlement = bool(
+            has_pro_entitlement or self.license_state is SystemLicenseState.PRO_ACTIVATED
+        )
         self.set_default_size(1250, 810)
         self.set_size_request(380, 500)
         self._computer_page: ComputerPage | None = None
@@ -345,6 +364,16 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self._rebuilding_navigation = True
         self._show_loading()
 
+        app_obj = self.get_application()
+        if app_obj is not None and not getattr(app_obj, "_bypass_payment", False):
+            refreshed = read_system_license()
+            self.license_state = refreshed.state
+            self.has_pro_entitlement = refreshed.licensed
+            if hasattr(app_obj, "license_state"):
+                app_obj.license_state = refreshed.state
+            if hasattr(app_obj, "has_pro_entitlement"):
+                app_obj.has_pro_entitlement = refreshed.licensed
+
         def worker() -> None:
             result = scan_system()
             recovery = RecoveryState(None, (), PackageState("anduinos-recovery-env", False, None),
@@ -491,7 +520,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             recovery_row.page_name = "recovery"
             recovery_row.page_title = _("Recovery Environment")
             self.device_list.append(recovery_row)
-            self.stack.add_named(self._recovery_page(recovery), "recovery")
+            self.stack.add_named(self._recovery_page(recovery, secure_boot), "recovery")
 
         firmware_snapshot = self._firmware_manager.snapshot
         firmware_row = self._device_row(
@@ -558,9 +587,15 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             if self.split.get_collapsed():
                 self.split.set_show_sidebar(False)
 
+    def _open_about_anduinos(self) -> None:
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error as error:
+            self._toast(str(error))
+
     def _select_page(self, page_name: str) -> None:
         if page_name in {"encryption", "recovery"} and not self.has_pro_entitlement:
-            Gtk.show_uri(self, PRO_URL, 0)
+            self._open_about_anduinos()
             return
         row = self.device_list.get_row_at_index(0)
         while row:
@@ -1152,7 +1187,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if self.has_pro_entitlement:
             # Reuse this scan's read-only facts. Rendering a home card must not
             # prompt for authorization or start another storage scan.
-            recovery_reason = repair_step(recovery)[1]
+            recovery_reason = repair_step(recovery, secure_boot)[1]
             if encryption.root.filesystem == "ext4":
                 recovery_label = _("Not available")
                 recovery_subtitle = _("Not applicable to ext4. Use Rescue Center from the Live USB.")
@@ -1161,6 +1196,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 recovery_label = _("Ready")
                 recovery_subtitle = _("Configured")
                 recovery_class = "success-pill"
+            elif recovery_reason == "bootloader-required":
+                recovery_label = _("Action required")
+                recovery_subtitle = _("Switch to AnduinOS Bootloader in Secure Boot")
+                recovery_class = "warning-pill"
+            elif recovery_reason == "bootloader-unsupported":
+                recovery_label = _("Not available")
+                recovery_subtitle = _("AnduinOS Bootloader")
+                recovery_class = "installed-pill"
+            elif recovery_reason == "bootloader-unknown":
+                recovery_label = _("Unknown")
+                recovery_subtitle = _("Check recovery configuration")
+                recovery_class = "installed-pill"
             elif recovery.partition is False and not recovery.devices:
                 recovery_label = _("Not installed")
                 recovery_subtitle = _("Recovery partition not found")
@@ -1184,12 +1231,17 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 ), -1,
             )
         else:
+            subtitle = (
+                _("Purchase AnduinOS 2 Pro")
+                if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
+                else _("Activate AnduinOS 2 Pro")
+            )
             for icon, title, target in (
                 ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
                 ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
             ):
                 cards.insert(self._overview_card(
-                    icon, title, "👑 " + _("Pro feature"), _("Purchase AnduinOS Pro"),
+                    icon, title, "👑 " + _("Pro feature"), subtitle,
                     "pro-pill", target,
                 ), -1)
         content.append(cards)
@@ -2286,13 +2338,29 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         )
         return page
 
-    def _recovery_page(self, state: RecoveryState) -> Gtk.ScrolledWindow:
+    def _recovery_page(
+        self,
+        state: RecoveryState,
+        secure_boot: SecureBootState | None = None,
+    ) -> Gtk.ScrolledWindow:
         page, content = self._page_shell(
             _("Recovery Environment"),
             _("Package status uses the local APT cache. Software sources are not refreshed."),
         )
         group = Adw.PreferencesGroup()
         content.append(group)
+        bootloader, bootloader_reason = bootloader_status(state, secure_boot)
+        if bootloader is True:
+            bootloader_detail = _("Ready")
+        elif bootloader is None:
+            bootloader_detail = _("Unknown")
+        elif bootloader_reason == "bootloader-unsupported":
+            bootloader_detail = _("Not available")
+        elif secure_boot is not None and secure_boot.grub is not None and secure_boot.grub.installed:
+            bootloader_detail = _("Action required")
+        else:
+            bootloader_detail = _("Not installed")
+
         partition_detail = _("Unknown")
         if state.partition is True:
             partition_detail = _("Present") + " · " + state.devices[0] + " · ext4"
@@ -2313,6 +2381,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 package_detail += " → " + state.candidate
 
         for title, subtitle, good in (
+            (_("AnduinOS Bootloader"), bootloader_detail, bootloader),
             (_("Recovery partition"), partition_detail, state.partition),
             (_("Recovery package"), package_detail, state.up_to_date),
             (_("GRUB menu entry"),
@@ -2336,13 +2405,20 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             indicator.add_css_class("circular")
             row.add_suffix(indicator)
             group.add(row)
-        self._append_recovery_repair(content, state)
+        self._append_recovery_repair(content, state, secure_boot)
         return page
 
-    def _append_recovery_repair(self, content: Gtk.Box, state: RecoveryState) -> None:
-        action, reason = repair_step(state)
+    def _append_recovery_repair(
+        self,
+        content: Gtk.Box,
+        state: RecoveryState,
+        secure_boot: SecureBootState | None = None,
+    ) -> None:
+        action, reason = repair_step(state, secure_boot)
         if reason == "healthy":
             return
+        bootloader, _bootloader_reason = bootloader_status(state, secure_boot)
+        bootloader_label = _("Switch to AnduinOS Bootloader in Secure Boot")
         prepare_label = _("Shrink swap partition and create recovery partition")
         install_label = _("Install or update recovery package")
         boot_label = _("Repair recovery boot menu")
@@ -2352,14 +2428,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         repair.append(heading)
         steps = []
         for number, complete, label in (
-            (1, state.partition, prepare_label),
-            (2, state.up_to_date, install_label),
-            (3, state.grub_entry, boot_label),
+            (1, bootloader, bootloader_label),
+            (2, state.partition, prepare_label),
+            (3, state.up_to_date, install_label),
+            (4, state.grub_entry, boot_label),
         ):
             if complete is not True:
                 steps.append(f"{number}. {label}")
         repair.append(Gtk.Label(label="\n".join(steps), xalign=0, wrap=True))
         descriptions = {
+            "bootloader-required": _("Switch to AnduinOS Bootloader in Secure Boot and finish any pending certificate enrollment or deployment first, then scan again."),
+            "bootloader-unsupported": _("Unable to continue: Recovery Environment requires AnduinOS Bootloader, which cannot be switched online in the current boot mode."),
+            "bootloader-unknown": _("Unable to verify Secure Boot and bootloader status. Scan again and allow the read-only inspection."),
             "no-swap": _("Unable to continue: no ordinary swap partition was found on the system disk."),
             "small-swap": _("Unable to continue: the swap partition is smaller than 512 MiB."),
             "existing-volume": _("Check the configured or duplicate recovery volumes with an administrator, then scan again."),
@@ -2383,8 +2463,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if reason == "interrupted":
             repair.append(Gtk.Label(label=state.preparation.get("backup", ""), xalign=0, wrap=True,
                                     selectable=True))
-        labels = {"prepare": prepare_label, "install": install_label, "boot": boot_label,
-                  "scan": _("Scan again")}
+        labels = {
+            "secure-boot": _("Open Secure Boot"),
+            "prepare": prepare_label,
+            "install": install_label,
+            "boot": boot_label,
+            "scan": _("Scan again"),
+        }
         disabled_prepare = state.partition is False and reason in {
             "no-swap", "small-swap", "multiple-swaps", "memory", "swap-priority", "unsupported-layout",
         }
@@ -2397,6 +2482,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 button.add_css_class("suggested-action")
                 if action == "scan":
                     button.connect("clicked", lambda _button: self.refresh())
+                elif action == "secure-boot":
+                    button.connect("clicked", lambda _button: self._select_page("secure-boot"))
                 else:
                     button.connect("clicked", lambda clicked: self._confirm_recovery_repair(clicked, action, state))
             repair.append(button)
@@ -2741,7 +2828,14 @@ class DriverCenterApplication(Adw.Application):
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
 
-        self.has_pro_entitlement = bypass_payment
+        self._bypass_payment = bypass_payment
+        if bypass_payment:
+            self.license_state = SystemLicenseState.PRO_ACTIVATED
+            self.has_pro_entitlement = True
+        else:
+            status = read_system_license()
+            self.license_state = status.state
+            self.has_pro_entitlement = status.licensed
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
@@ -2768,7 +2862,9 @@ class DriverCenterApplication(Adw.Application):
 
     def do_activate(self) -> None:
         window = self.get_active_window() or DriverCenterWindow(
-            self, has_pro_entitlement=self.has_pro_entitlement
+            self,
+            has_pro_entitlement=self.has_pro_entitlement,
+            license_state=self.license_state,
         )
         window.present()
 
@@ -2799,8 +2895,12 @@ class DriverCenterApplication(Adw.Application):
             requested_page = "home"
         window = self.get_active_window()
         if window is None:
-            window = DriverCenterWindow(self, initial_page=requested_page,
-                                        has_pro_entitlement=self.has_pro_entitlement)
+            window = DriverCenterWindow(
+                self,
+                initial_page=requested_page,
+                has_pro_entitlement=self.has_pro_entitlement,
+                license_state=getattr(self, "license_state", None),
+            )
         else:
             window._selected_page_name = requested_page
             window._select_page(requested_page)
@@ -2808,6 +2908,38 @@ class DriverCenterApplication(Adw.Application):
         return 0
 
 
+def _bypass_payment_notice() -> str:
+    return _(
+        "Friend, using this option lets you skip payment and use AnduinOS's "
+        "paid features directly, and doing so is completely legal. AnduinOS "
+        "itself respects the GPL license. If you are going through hard times "
+        "or urgently need these features, you are welcome to do this. "
+        "However, it leaves our team without return for our development work. "
+        "So if things go better for you in the future, please come back and "
+        "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+        "thank you for choosing our system."
+    )
+
+
+def _emit_bypass_payment_notice(stream=None) -> None:
+    target = sys.stderr if stream is None else stream
+    notice = _bypass_payment_notice()
+    use_color = (
+        hasattr(target, "isatty")
+        and target.isatty()
+        and os.environ.get("NO_COLOR") is None
+        and os.environ.get("TERM") != "dumb"
+    )
+    if use_color:
+        target.write(f"\033[1;31m{notice}\033[0m\n")
+    else:
+        target.write(f"{notice}\n")
+    target.flush()
+
+
 def main() -> int:
+    bypass_payment = "--bypass-payment" in sys.argv
+    if bypass_payment:
+        _emit_bypass_payment_notice()
     Adw.init()
-    return DriverCenterApplication(bypass_payment="--bypass-payment" in sys.argv).run(sys.argv)
+    return DriverCenterApplication(bypass_payment=bypass_payment).run(sys.argv)

@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Hanya partisi yang secara eksplisit terdaftar yang akan dihapus atau diformat. Partisi yang tidak terlibat tetap tidak berubah; EFI/BOOT tidak ditimpa."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Sunting satu disk GPT. Titik awal partisi tidak pernah dipindahkan; partisi NTFS/ext4 biasa dapat diperkecil setelah pemeriksaan keamanan."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Memperkecil ext4 dapat menyebabkan kehilangan data permanen. Cadangkan berkas penting. Ukuran minimum adalah perkiraan; sistem berkas diperiksa sebelum dan setelah perubahan ukuran."
 
@@ -1774,14 +1770,6 @@ msgstr "Saya telah mencadangkan data saya."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Memperkecil Btrfs tidak didukung."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (klasik, dapat diskalakan)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (dioptimalkan untuk flash)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Enkripsi swap disk"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Biarkan kosong agar disk tidak dienkripsi. Gunakan 8–128 karakter ASCII; kata sandi saat boot menggunakan tata letak keyboard US."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Kurangi swap disk untuk menyediakan ruang bagi enkripsi."
 
@@ -2094,29 +2078,8 @@ msgstr "Kunci pemulihan darurat disimpan"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Siapa pun yang memiliki akses fisik ke komputer ini akan dapat mengakses data Anda. Tetapkan kata sandi disk untuk melindungi data Anda."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Tidak ada partisi RE. Jika sistem tidak dapat dimulai, Anda akan membutuhkan Live USB untuk penyelamatan."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Tidak ada swap disk. ZRAM masih akan tersedia, tetapi tidak akan ada ruang swap disk."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan, satu partisi Root, dan secara opsional Swap dan RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE harus minimal 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Lingkungan pemulihan (RE)"
-
-msgid "Review optional partitions"
-msgstr "Tinjau partisi opsional"
-
-msgid "Force continue"
-msgstr "Lanjutkan dengan memaksa"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE membutuhkan minimal 256 MiB. Ini dapat menampilkan informasi sistem bahkan jika sistem yang diinstal tidak dapat dimulai. Pemulihan snapshot hanya tersedia dengan Btrfs. RE bersifat opsional; gunakan USB Live untuk penyelamatan jika tidak dikonfigurasi."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Beralih ke sumber perangkat lunak Tiongkok daratan"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Beberapa sumber perangkat lunak Tiongkok tidak dapat dikonfigurasi. Instalasi akan dilanjutkan dengan sumber yang tersedia."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Enkripsi disk adalah fitur Pro. Kunjungi https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Siapkan mode kompatibilitas tampilan"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Kroasia"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Biarkan kosong agar disk tetap tidak terenkripsi. Gunakan 8–128 karakter ASCII yang dapat dicetak."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "Saat membuka kunci disk, Anda dapat memilih tata letak papan ketik yang dipilih atau bawaan firmware."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Pembukaan kunci saat mulai menggunakan tata letak papan ketik firmware, biasanya AS."
+
+msgid "Emergency recovery environment"
+msgstr "Lingkungan pemulihan darurat"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Buat lingkungan pemulihan darurat (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Menyediakan 256 MiB untuk memeriksa dan memperbaiki sistem meskipun tidak dapat dimulai."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro menyertakan enkripsi disk dan lingkungan pemulihan darurat. Kunjungi https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan dan satu partisi Root."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Kode aktivasi ini tidak valid. Harap periksa dan coba lagi."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Kode aktivasi ini belum aktif. Harap periksa konfirmasi pembelian Anda."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Kode aktivasi ini telah dicabut dan tidak dapat digunakan."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Kode aktivasi ini telah dikembalikan dananya dan tidak lagi aktif."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Kode aktivasi ini sudah digunakan di 7 perangkat aktif. Kunjungi licenses.anduinos.com/MyLicenses untuk menghapus perangkat lama (jika membeli tanpa akun, tukarkan kode Anda terlebih dahulu)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Kode aktivasi ini telah mencapai batas aktivasi perangkat. Hubungi leadership@aiursoft.com atau gunakan kode baru."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Verifikasi tidak dapat diselesaikan. Periksa kode Anda atau kunjungi licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Untuk mengaktifkan AnduinOS 2 Pro secara online, AIURSOFT LIMITED menerima kode aktivasi Anda, alamat IP koneksi, model motherboard, nama komputer, dan pengenal perangkat keras yang di-hash satu arah secara lokal. Informasi ini hanya digunakan untuk memverifikasi lisensi, mengelola perangkat tertaut, dan mencegah penyalahgunaan; tidak pernah dijual atau dibagikan, serta tanpa telemetri latar belakang. AnduinOS Community tidak mengumpulkan informasi ini."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Saya memberi wewenang kepada AIURSOFT LIMITED untuk memproses detail aktivasi di atas guna mengaktifkan AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Ubah kode aktivasi"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Pasang AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Kode aktivasi"
+
+msgid "Verify Code"
+msgstr "Verifikasi Kode"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Kelola Perangkat di licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro terverifikasi untuk pemasangan offline"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Kode aktivasi Anda akan disimpan dengan aman agar Anda dapat menyelesaikan aktivasi online di Tentang AnduinOS setelah terhubung."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro terverifikasi (berakhiran {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro terverifikasi"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Aktivasi online akan selesai otomatis setelah nama komputer Anda dikonfigurasi."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Masukkan kode aktivasi AnduinOS 2 Pro Anda untuk membuka enkripsi disk penuh dan lingkungan pemulihan darurat."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Aktifkan AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "Edisi AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (aktif)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — aktifkan online setelah pemasangan)"
+
+msgid "Activate AnduinOS online"
+msgstr "Aktifkan AnduinOS secara online"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS bebas. Nikmati pembaruan keamanan lengkap, performa sistem penuh, dan fitur snapshot."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS untuk kebutuhan profesional. Dapatkan enkripsi disk, partisi pemulihan, dan fitur Pro tambahan."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Beli AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Pilih Edisi Anda"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Pilih edisi AnduinOS yang akan dipasang di komputer ini"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Enkripsi disk memerlukan boot UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Komputer ini dijalankan dalam mode Legacy BIOS (CSM). Untuk mengaktifkan enkripsi disk, ubah firmware Anda ke mode UEFI dan boot ulang penginstal."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Beralih ke mode boot UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Komputer ini dimulai dalam mode Legacy BIOS (CSM)."
+
+msgid "Restart Computer"
+msgstr "Mulai Ulang Komputer"
+
+msgid "Could not restart computer"
+msgstr "Tidak dapat memulai ulang komputer"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Komputer tidak dapat dimulai ulang secara otomatis."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Komputer ini saat ini sedang berjalan dalam mode kompatibilitas Legacy BIOS (CSM). Jika motherboard Anda mendukungnya, kami sangat menyarankan beralih ke mode UEFI modern sebelum memasang AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI menyediakan pengelolaan boot dan multi-OS yang lebih andal, waktu mulai yang lebih cepat, dukungan Secure Boot penuh, serta perlindungan keamanan sistem yang lebih kuat."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Klik Mulai Ulang Komputer di bawah ini, lalu tekan tombol pengaturan firmware saat memulai (umumnya F2, Del, atau F12) untuk membuka pengaturan firmware. Nonaktifkan CSM atau Legacy Boot, beralih ke mode UEFI, lalu mulai lagi dari media instalasi ini. Jika perangkat keras Anda tidak mendukung UEFI, Anda dapat melewati langkah ini dan melanjutkan pemasangan."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Sahabat, menggunakan opsi ini memungkinkan Anda melewati pembayaran dan langsung menggunakan fitur berbayar AnduinOS, dan hal ini sepenuhnya legal. AnduinOS sendiri menghormati lisensi GPL. Jika Anda sedang mengalami kesulitan atau sangat membutuhkan fitur ini, Anda dipersilakan melakukannya. Namun, hal ini membuat tim kami tidak memperoleh imbalan atas pekerjaan pengembangan kami. Jadi jika keadaan Anda membaik di masa mendatang, silakan kembali dan beli lisensi Pro (https://www.anduinos.com/pro). Kami sangat berterima kasih Anda telah memilih sistem kami."

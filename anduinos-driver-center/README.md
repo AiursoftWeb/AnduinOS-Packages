@@ -7,18 +7,24 @@ authentication, and release-upgrade user interfaces.
 
 The responsive home page summarizes automatic driver recommendations and the
 health of graphics, audio, printing, Xbox controller, Secure Boot, device firmware,
-Recovery Environment, and disk encryption. By default, the last two cards show
-**Pro feature** and **Purchase AnduinOS Pro** and open
-<https://www.anduinos.com/pro>; their management pages are hidden.
+Recovery Environment, and disk encryption. When AnduinOS Pro is activated on the system (`/etc/anduinos/license.json`
+verified locally by `anduinos-about`), the Recovery Environment and
+Disk Encryption pages are enabled automatically with no network calls required.
+When unactivated, the last two cards show **Pro feature** and **Purchase AnduinOS Pro**
+and open the in-app **Activate AnduinOS Pro** dialog where a user can enter a
+20-character Pro activation code (activating online via `licenses.anduinos.com`
+and saving `/etc/anduinos/license.json` through the restricted `anduinos-license`
+polkit helper) or open <https://www.anduinos.com/pro>; their management pages
+remain hidden until activated.
 
 For internal qualification, launch `anduinos-driver-center --bypass-payment`.
 This enables the existing recovery and encryption pages for that application
 session. It uses a separate application instance from the community mode and
 does not save an activation or change the default launcher. Recovery retains
 its swap-shrinking preparation workflow, while unencrypted systems are directed
-to reinstall for encryption. Community mode does not run the recovery or
+to reinstall for encryption. Unactivated mode does not run the recovery or
 encryption storage probes. `--page recovery` and `--page encryption` require
-the bypass flag; otherwise they open Home.
+either an active Pro license or `--bypass-payment`; otherwise they open Home.
 It compares installed and candidate versions of the recommended graphics
 driver, can refresh package information, and exposes the equivalent of
 `ubuntu-drivers install` through the same restricted privileged helper used by
@@ -51,8 +57,12 @@ before its predecessor is retired. The internal startup key stays unchanged;
 no GRUB/initrd regeneration is needed for these changes. External keyslot edits,
 TPM/FIDO enrolment and general keyslot editing are outside this first version.
 
-The Recovery Environment page checks the dedicated ext4 partition, the installed
-recovery package against the local APT cache, and the generated GRUB menu entry.
+The Recovery Environment page checks AnduinOS Bootloader readiness first, then
+the dedicated ext4 partition, the installed recovery package against the local
+APT cache, and the generated GRUB menu entry. On UEFI systems, AnduinOS
+Bootloader must be installed, signed, enrolled, and deployed through the Secure
+Boot page before partition preparation, package installation, or boot menu
+repair can run; both the UI and the privileged helper enforce this prerequisite.
 Scanning does not refresh software sources or change the system. A fixed
 read-only polkit probe checks boot information and repair eligibility. Non-green
 checks show ordered repair steps. Explicitly confirmed repairs can prepare a
@@ -114,8 +124,13 @@ Applying settings creates only this managed boot fragment:
 ```
 
 The fragment appends fixed, validated parameters to `GRUB_CMDLINE_LINUX_DEFAULT`
-and makes the boot menu visible for at least five seconds. Existing longer
-timeouts are retained. It does not replace `/etc/default/grub`, introduce
+and declares boot safety constraints (`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT=5` and
+`ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true`, with a guarded shell fallback on any
+system running Ubuntu upstream GRUB rather than `anduinos-grub`, including
+legacy upgraded installations and Live media; see
+[DEV_GUIDE.md](../DEV_GUIDE.md#dual-bootloader-compatibility-anduinos-grub-and-ubuntu-upstream-grub))
+so the boot menu stays visible for at
+least five seconds while retaining longer or indefinite timeouts. It does not replace `/etc/default/grub`, introduce
 modprobe configuration, rebuild initramfs, or install third-party modules.
 The existing `preempt=full` setting is retained. Other graphics overrides are
 reported as conflicts instead of being overwritten. Capability validation

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-offline-updater</PackageName>
-    <PackageVersion>2.1.0-14+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-20+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Preview and install cumulative AnduinOS offline update bundles</PackageDescription>
     <Section>admin</Section>
@@ -30,10 +30,12 @@
     <Dependency Include="util-linux" />
     <Dependency Include="pkexec" />
     <Dependency Include="systemd" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-1)" />
   </ItemGroup>
   <ItemGroup>
     <IncludeScript Include="src/anduinos-offline-updater" Target="/usr/bin/anduinos-offline-updater" />
     <IncludeScript Include="scripts/anduinos-offline-updater-helper" Target="/usr/libexec/anduinos-offline-updater-helper" />
+    <IncludeScript Include="scripts/anduinos-offline-updater-cleanup" Target="/usr/libexec/anduinos-offline-updater-cleanup" />
     <IncludeFile Include="data/com.anduinos.OfflineUpdater.policy" Target="/usr/share/polkit-1/actions/com.anduinos.OfflineUpdater.policy" Mode="644" />
     <IncludeFolder Include="src/anduinos_offline_updater/" Target="/usr/lib/python3/dist-packages/anduinos_offline_updater/" />
     <IncludeFile Include="README.md" Target="/usr/share/doc/anduinos-offline-updater/README.md" Mode="644" />
@@ -47,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
+    <TestCommand Name="publisher-contract" Profile="publisher-contract" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 tests/publisher_contract.py -v" TimeoutSeconds="300" />
     <TestCommand Name="desktop" Profile="gui" Run="LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 GTK_A11Y=none PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests -p test_gui.py -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>

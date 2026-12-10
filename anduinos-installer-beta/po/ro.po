@@ -1762,10 +1762,6 @@ msgstr ""
 msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
 msgstr "Doar partițiile explicit enumerate vor fi șterse sau formate. Partițiile neimplicate rămân neschimbate; EFI/BOOT nu este suprascris."
 
-#: src/pages.py:4072
-msgid "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 may be shrunk after safety checks."
-msgstr "Editați un singur disc GPT. Pozițiile de început ale partițiilor nu sunt mutate niciodată; volumele NTFS/ext4 necriptate pot fi micșorate după verificările de siguranță."
-
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Micșorarea ext4 poate cauza pierderea permanentă a datelor. Salvați fișierele importante. Dimensiunea minimă este o estimare; sistemul de fișiere este verificat înainte și după redimensionare."
 
@@ -1774,14 +1770,6 @@ msgstr "Am făcut o copie de siguranță a datelor mele."
 
 msgid "Btrfs shrinking is not supported."
 msgstr "Micșorarea Btrfs nu este acceptată."
-
-#: src/pages.py:5119
-msgid "XFS (classic, scalable)"
-msgstr "XFS (clasic, scalabil)"
-
-#: src/pages.py:5120
-msgid "F2FS (flash-optimized)"
-msgstr "F2FS (optimizat pentru flash)"
 
 #: src/pages.py:3004
 msgid "0 GiB · ZRAM only"
@@ -2053,10 +2041,6 @@ msgid "Encrypt disk swap"
 msgstr "Criptați spațiul de swap al discului"
 
 
-msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
-msgstr "Lăsați necompletat pentru a păstra discul necriptat. Folosiți între 8 și 128 de caractere ASCII; parola de pornire folosește aranjamentul de tastatură US."
-
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Reduceți spațiul de swap al discului pentru a face loc criptării."
 
@@ -2094,29 +2078,8 @@ msgstr "Cheia de recuperare de urgență a fost salvată"
 msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Oricine are acces fizic la acest computer va putea accesa datele dvs. Setați o parolă pentru disc pentru a vă proteja datele."
 
-msgid "No RE partition. If the system cannot start, you will need a Live USB for rescue."
-msgstr "Fără partiție RE. Dacă sistemul nu poate porni, va fi nevoie de un stick USB Live pentru recuperare."
-
-msgid "No disk swap. ZRAM will still be available, but there will be no disk swap space."
-msgstr "Fără swap pe disc. ZRAM va rămâne disponibil, dar nu va exista spațiu de swap pe disc."
-
-msgid "No new partitions yet. Add an ESP if needed, one Root partition, and optionally Swap and RE."
-msgstr "Încă nu există partiții noi. Adăugați un ESP dacă este necesar, o partiție Root și, opțional, Swap și RE."
-
-msgid "RE must be at least 256 MiB"
-msgstr "RE trebuie să aibă cel puțin 256 MiB"
-
 msgid "Recovery environment (RE)"
 msgstr "Mediu de recuperare (RE)"
-
-msgid "Review optional partitions"
-msgstr "Verificați partițiile opționale"
-
-msgid "Force continue"
-msgstr "Forțează continuarea"
-
-msgid "RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured."
-msgstr "RE are nevoie de cel puțin 256 MiB. Poate afișa informații despre sistem chiar dacă sistemul instalat nu se poate porni. Recuperarea prin instantanee este disponibilă doar cu Btrfs. RE este opțional; folosiți un USB Live pentru recuperare dacă nu este configurat."
 
 #: src/pages.py
 msgid "Are you in mainland China?"
@@ -2158,5 +2121,163 @@ msgstr "Comutați la surse software din China continentală"
 msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
 msgstr "Unele surse software chinezești nu au putut fi configurate. Instalarea va continua cu sursele disponibile."
 
-msgid "Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro"
-msgstr "Criptarea discului este o funcție Pro. Vizitați https://www.anduinos.com/pro"
+msgid "Prepare display compatibility mode"
+msgstr "Pregătește modul de compatibilitate a afișajului"
+
+#: data/languages.json
+msgid "Croatian"
+msgstr "Croată"
+
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
+msgstr "Lăsați câmpul gol pentru a păstra discul necriptat. Folosiți de la 8 la 128 de caractere ASCII imprimabile."
+
+msgid "Boot unlock will offer the selected keyboard layout and the firmware keyboard."
+msgstr "La deblocarea în timpul pornirii puteți folosi aranjamentul selectat sau cel al firmware-ului."
+
+msgid "Boot unlock uses the firmware keyboard layout, usually US."
+msgstr "Deblocarea la pornire folosește aranjamentul tastaturii din firmware, de obicei SUA."
+
+msgid "Emergency recovery environment"
+msgstr "Mediu de recuperare de urgență"
+
+msgid "Create emergency recovery environment (RE)"
+msgstr "Creează mediul de recuperare de urgență (RE)"
+
+msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
+msgstr "Rezervă 256 MiB pentru a inspecta și repara sistemul chiar și atunci când nu poate porni."
+
+msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
+msgstr "AnduinOS 2 Pro include criptarea discului și mediul de recuperare de urgență. Vizitați https://www.anduinos.com/pro"
+
+msgid "No new partitions yet. Add an ESP if needed and one Root partition."
+msgstr "Nu există încă partiții noi. Adăugați o partiție ESP dacă este necesar și o partiție Root."
+
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Acest cod de activare nu este valid. Verificați-l și încercați din nou."
+
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Acest cod de activare nu este încă activ. Verificați confirmarea achiziției."
+
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Acest cod de activare a fost revocat și nu poate fi utilizat."
+
+msgid "This activation code was refunded and is no longer active."
+msgstr "Acest cod de activare a fost rambursat și nu mai este activ."
+
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com/MyLicenses to remove an older device (if you purchased without an account, redeem your code first)."
+msgstr "Acest cod de activare este deja utilizat pe 7 dispozitive active. Vizitați licenses.anduinos.com/MyLicenses pentru a elimina un dispozitiv mai vechi (dacă ați cumpărat fără cont, revendicați mai întâi codul)."
+
+msgid "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
+msgstr "Acest cod de activare a atins limita de activări de dispozitive. Contactați leadership@aiursoft.com sau folosiți un cod nou."
+
+msgid "Verification could not be completed. Please check your code or visit licenses.anduinos.com."
+msgstr "Verificarea nu a putut fi finalizată. Verificați codul sau vizitați licenses.anduinos.com."
+
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Pentru activarea online a AnduinOS 2 Pro, AIURSOFT LIMITED primește codul de activare, adresa IP de conectare, modelul plăcii de bază, numele computerului și un identificator hardware procesat local printr-un hash unidirecțional. Aceste informații sunt utilizate exclusiv pentru verificarea licenței, gestionarea dispozitivelor asociate și prevenirea abuzurilor, nu sunt vândute sau partajate niciodată și nu includ telemetrie în fundal. AnduinOS Community nu colectează niciuna dintre aceste informații."
+
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Autorizez AIURSOFT LIMITED să prelucreze detaliile de activare de mai sus pentru a activa AnduinOS 2 Pro"
+
+msgid "Change activation code"
+msgstr "Schimbă codul de activare"
+
+msgid "Install AnduinOS 2 Pro"
+msgstr "Instalează AnduinOS 2 Pro"
+
+msgid "Activation code"
+msgstr "Cod de activare"
+
+msgid "Verify Code"
+msgstr "Verifică codul"
+
+msgid "Manage Devices on licenses.anduinos.com"
+msgstr "Gestionează dispozitivele pe licenses.anduinos.com"
+
+msgid "AnduinOS 2 Pro verified for offline installation"
+msgstr "AnduinOS 2 Pro verificat pentru instalare offline"
+
+msgid "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected."
+msgstr "Codul de activare va fi salvat în siguranță pentru a finaliza activarea online în Despre AnduinOS odată conectat."
+
+msgid "AnduinOS 2 Pro verified (ending {suffix})"
+msgstr "AnduinOS 2 Pro verificat (se termină cu {suffix})"
+
+msgid "AnduinOS 2 Pro verified"
+msgstr "AnduinOS 2 Pro verificat"
+
+msgid "Online activation will finish automatically once your computer name is configured."
+msgstr "Activarea online se va finaliza automat odată ce numele computerului este configurat."
+
+msgid "Enter your AnduinOS 2 Pro activation code to unlock full-disk encryption and the emergency recovery environment."
+msgstr "Introduceți codul de activare AnduinOS 2 Pro pentru a debloca criptarea completă a discului și mediul de recuperare de urgență."
+
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Activează AnduinOS 2 Pro"
+
+msgid "AnduinOS edition"
+msgstr "Ediția AnduinOS"
+
+msgid "AnduinOS 2 Pro (activated)"
+msgstr "AnduinOS 2 Pro (activat)"
+
+msgid "AnduinOS 2 Pro (offline — activate online after installation)"
+msgstr "AnduinOS 2 Pro (offline — activați online după instalare)"
+
+msgid "Activate AnduinOS online"
+msgstr "Activează AnduinOS online"
+
+msgid "AnduinOS 2"
+msgstr "AnduinOS 2"
+
+msgid "Free AnduinOS. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS liber. Bucurați-vă de actualizări complete de securitate, performanță deplină și instantanee."
+
+msgid "AnduinOS for professional use. Unlock disk encryption, a recovery partition, and additional Pro features."
+msgstr "AnduinOS pentru utilizare profesională. Deblocați criptarea discului, partiția de recuperare și funcții Pro suplimentare."
+
+msgid "Purchase AnduinOS 2 Pro"
+msgstr "Cumpără AnduinOS 2 Pro"
+
+msgid "Choose Your Edition"
+msgstr "Alege ediția"
+
+msgid "Select the edition of AnduinOS to install on this computer"
+msgstr "Selectați ediția AnduinOS de instalat pe acest computer"
+
+msgid "Disk encryption requires UEFI boot"
+msgstr "Criptarea discului necesită pornire UEFI"
+
+msgid "This computer was started in Legacy BIOS (CSM) mode. To enable disk encryption, switch your firmware to UEFI mode and boot the installer again."
+msgstr "Acest computer a fost pornit în modul Legacy BIOS (CSM). Pentru a activa criptarea discului, comutați firmware-ul în modul UEFI și porniți din nou programul de instalare."
+
+msgid "Switch to UEFI boot mode"
+msgstr "Comutați la modul de pornire UEFI"
+
+msgid "This computer started in Legacy BIOS (CSM) mode."
+msgstr "Acest computer a pornit în modul Legacy BIOS (CSM)."
+
+msgid "Restart Computer"
+msgstr "Reporniți computerul"
+
+msgid "Could not restart computer"
+msgstr "Nu s-a putut reporni computerul"
+
+msgid "The computer could not be restarted automatically."
+msgstr "Computerul nu a putut fi repornit automat."
+
+msgid "This computer is currently booted in Legacy BIOS (CSM) compatibility mode. If your motherboard supports it, we strongly recommend switching to modern UEFI mode before installing AnduinOS."
+msgstr "Acest computer este pornit în prezent în modul de compatibilitate Legacy BIOS (CSM). Dacă placa de bază permite, vă recomandăm insistent să comutați la modul modern UEFI înainte de a instala AnduinOS."
+
+msgid "UEFI provides more reliable boot and multi-OS management, faster startup, full Secure Boot support, and stronger system security protection."
+msgstr "UEFI oferă o gestionare mai fiabilă a pornirii și a sistemelor multiple, pornire mai rapidă, suport complet pentru Secure Boot și o protecție mai puternică a securității sistemului."
+
+msgid "Click Restart Computer below, then press your firmware setup key during startup (commonly F2, Del, or F12) to open firmware settings. Disable CSM or Legacy Boot, switch to UEFI mode, and start from this installation media again. If your hardware does not support UEFI, you can skip this step and continue installing."
+msgstr "Faceți clic pe Reporniți computerul mai jos, apoi apăsați tasta de configurare a firmware-ului la pornire (de obicei F2, Del sau F12) pentru a deschide setările firmware-ului. Dezactivați CSM sau Legacy Boot, comutați la modul UEFI și porniți din nou de pe acest mediu de instalare. Dacă hardware-ul nu acceptă UEFI, puteți omite acest pas și continua instalarea."
+
+#: src/main.py
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Prietene, folosirea acestei opțiuni îți permite să sari peste plată și să utilizezi direct funcțiile plătite ale AnduinOS, iar acest lucru este complet legal. AnduinOS însuși respectă licența GPL. Dacă treci printr-o perioadă grea sau ai nevoie urgentă de aceste funcții, poți face acest lucru. Totuși, echipa noastră rămâne astfel fără recompensă pentru munca de dezvoltare. Așadar, dacă pe viitor lucrurile vor merge mai bine, te rugăm să revii și să cumperi o licență Pro (https://www.anduinos.com/pro). Îți mulțumim sincer că ai ales sistemul nostru."

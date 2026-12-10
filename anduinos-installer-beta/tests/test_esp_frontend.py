@@ -120,7 +120,7 @@ class EspPageGateTests(unittest.TestCase):
                                          disk.partitions[0].filesystem_uuid, "a" * 64)
                           if scenario == "occupied" else None))}
                 for name in ("page", "nav_view", "workflow", "pulse", "loading", "status", "_set_next",
-                             "_replace_draft", "_queue_refresh", "_esp_conflict_dialog", "build_user_page"):
+                             "_replace_draft", "_queue_refresh", "_esp_conflict_dialog", "build_disk_layout_page"):
                     ns[name] = Mock()
                 exec(self.code("build_advanced_storage_page"), ns)
                 ns["on_next"]()
@@ -183,7 +183,7 @@ class EspPageGateTests(unittest.TestCase):
                       "probe_esp_replacement": Mock(return_value=authorization)}
                 for name in ("page", "nav_view", "workflow", "pulse", "loading", "status",
                              "_set_next", "_replace_draft", "_queue_refresh", "requests",
-                             "_esp_conflict_dialog", "build_user_page"):
+                             "_esp_conflict_dialog", "build_disk_layout_page"):
                     ns[name] = Mock()
                 exec(self.code("build_advanced_storage_page"), ns)
                 ns["on_next"]()

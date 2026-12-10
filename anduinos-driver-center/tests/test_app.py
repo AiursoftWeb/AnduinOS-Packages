@@ -120,11 +120,12 @@ class AppTests(unittest.TestCase):
                     with self.subTest(entitled=entitled, existing=existing, arguments=arguments):
                         page = arguments[-1].removeprefix("--page=") if arguments else "home"
                         expected = "home" if not entitled and page in {"recovery", "encryption"} else page
-                        application, command_line = Mock(has_pro_entitlement=entitled), Mock()
+                        lic_state = app.SystemLicenseState.PRO_ACTIVATED if entitled else app.SystemLicenseState.COMMUNITY
+                        application, command_line = Mock(has_pro_entitlement=entitled, license_state=lic_state), Mock()
                         command_line.get_arguments.return_value = ["driver-center", *arguments,
                                                                   *(["--bypass-payment"] if entitled else [])]
                         with patch.object(app, "DriverCenterWindow") as constructor:
-                            window = Mock(has_pro_entitlement=entitled) if existing else constructor.return_value
+                            window = Mock(has_pro_entitlement=entitled, license_state=lic_state) if existing else constructor.return_value
                             application.get_active_window.return_value = window if existing else None
                             self.assertEqual(app.DriverCenterApplication.do_command_line(application, command_line), 0)
                         if existing:
@@ -132,17 +133,26 @@ class AppTests(unittest.TestCase):
                             window._select_page.assert_called_once_with(expected)
                         else:
                             constructor.assert_called_once_with(application, initial_page=expected,
-                                                                has_pro_entitlement=entitled)
+                                                                has_pro_entitlement=entitled,
+                                                                license_state=lic_state)
                         window.present.assert_called_once()
 
     def test_main_selects_separate_community_and_bypass_sessions(self):
         for entitled in (False, True):
             arguments = ["driver-center"] + (["--bypass-payment"] if entitled else [])
+            stderr = io.StringIO()
             with self.subTest(entitled=entitled), patch.object(app.sys, "argv", arguments), \
+                 patch.object(app.sys, "stderr", stderr), \
                  patch.object(app.Adw, "init"), patch.object(app, "DriverCenterApplication") as factory:
                 app.main()
                 factory.assert_called_once_with(bypass_payment=entitled)
                 factory.return_value.run.assert_called_once_with(arguments)
+            output = stderr.getvalue()
+            if entitled:
+                self.assertIn("GPL", output)
+                self.assertIn("https://www.anduinos.com/pro", output)
+            else:
+                self.assertEqual(output, "")
         normal, preview = app.DriverCenterApplication(), app.DriverCenterApplication(True)
         self.assertEqual(normal.get_application_id(), app.APP_ID)
         self.assertEqual(preview.get_application_id(), app.APP_ID + ".ProTest")
@@ -151,8 +161,10 @@ class AppTests(unittest.TestCase):
 
     def test_community_scan_does_not_run_paid_storage_probes(self):
         for entitled in (False, True):
-            window = Mock(has_pro_entitlement=entitled)
+            window = Mock(has_pro_entitlement=entitled, _bypass_payment=entitled,
+                          license_state=app.SystemLicenseState.PRO_ACTIVATED if entitled else app.SystemLicenseState.COMMUNITY)
             with self.subTest(entitled=entitled), \
+                 patch.object(app, "read_system_license", return_value=Mock(state=app.SystemLicenseState.COMMUNITY, licensed=False)), \
                  patch.object(app, "scan_system", return_value=()) as scan, \
                  patch.object(app, "recovery_state") as recovery, \
                  patch.object(app, "encryption_state") as encryption, \
@@ -267,6 +279,63 @@ Driver operation completed successfully.
                 "Driver operation completed successfully.",
                 "+ ubuntu-drivers install",
             )
+        )
+
+
+    def test_system_license_grants_pro_entitlement_without_bypass_flag(self):
+        activated = Mock(state=app.SystemLicenseState.PRO_ACTIVATED, licensed=True)
+        with patch.object(app, "read_system_license", return_value=activated):
+            licensed = app.DriverCenterApplication(bypass_payment=False)
+        self.assertEqual(licensed.get_application_id(), app.APP_ID)
+        self.assertTrue(licensed.has_pro_entitlement)
+        self.assertEqual(licensed.license_state, app.SystemLicenseState.PRO_ACTIVATED)
+
+        community_status = Mock(state=app.SystemLicenseState.COMMUNITY, licensed=False)
+        with patch.object(app, "read_system_license", return_value=community_status):
+            community = app.DriverCenterApplication(bypass_payment=False)
+        self.assertFalse(community.has_pro_entitlement)
+        self.assertEqual(community.license_state, app.SystemLicenseState.COMMUNITY)
+
+    def test_open_about_anduinos_launches_aosver(self):
+        window = Mock()
+        with patch.object(app.Gio.Subprocess, "new") as spawn:
+            app.DriverCenterWindow._open_about_anduinos(window)
+        spawn.assert_called_once_with(["aosver"], app.Gio.SubprocessFlags.NONE)
+
+
+    def test_bypass_payment_notice_uses_red_ansi_only_on_color_tty_and_is_localized(self):
+        import gettext
+        import os
+
+        class TtyStringIO(io.StringIO):
+            def isatty(self):
+                return True
+
+        tty_stream = TtyStringIO()
+        with patch.dict(os.environ, {"TERM": "xterm-256color"}, clear=False):
+            os.environ.pop("NO_COLOR", None)
+            app._emit_bypass_payment_notice(stream=tty_stream)
+        self.assertTrue(tty_stream.getvalue().startswith("\033[1;31m"))
+        self.assertTrue(tty_stream.getvalue().endswith("\033[0m\n"))
+
+        no_color_stream = TtyStringIO()
+        with patch.dict(os.environ, {"NO_COLOR": "1", "TERM": "xterm-256color"}, clear=False):
+            app._emit_bypass_payment_notice(stream=no_color_stream)
+        self.assertNotIn("\033[", no_color_stream.getvalue())
+
+        pipe_stream = io.StringIO()
+        app._emit_bypass_payment_notice(stream=pipe_stream)
+        self.assertNotIn("\033[", pipe_stream.getvalue())
+
+        locale_dir = Path(__file__).resolve().parents[1] / "locale"
+        catalog = gettext.translation("anduinos-driver-center", localedir=str(locale_dir), languages=["zh_CN"])
+        self.assertEqual(
+            catalog.gettext(app._bypass_payment_notice()),
+            "朋友，使用这个参数，可以跳过付费，直接使用 AnduinOS 的付费功能，"
+            "而且是完全合法的。AnduinOS 本身也尊重 GPL 协议。如果你的生活有困难，"
+            "或急需这个功能，你可以这么做。但这会让我们团队无法得到开发的回报。"
+            "所以，如果将来你的生活顺利了，请回头再买一份 Pro 版本的授权"
+            "（https://www.anduinos.com/pro）。我们非常感谢你选择我们的系统。",
         )
 
 

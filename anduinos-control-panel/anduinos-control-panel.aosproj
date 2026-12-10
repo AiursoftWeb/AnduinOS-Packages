@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.0-4+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-15+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -15,6 +15,16 @@
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Dual-bootloader compatibility contract (see DEV_GUIDE.md "Boot stack policy"):
+         AnduinOS serves BOTH systems running anduinos-grub AND systems running
+         Ubuntu upstream GRUB (legacy upgraded users who have not switched, plus
+         the Live/Installer USB which must boot with Ubuntu's Microsoft-signed
+         GRUB + shim for first-boot Secure Boot).
+         Use Breaks (NOT Depends) on anduinos-grub so:
+           - If anduinos-grub IS installed, APT upgrades it to >= 2.1.0-9 together.
+           - If Ubuntu upstream GRUB is installed, APT upgrades Control Panel
+             smoothly without trying to remove Ubuntu GRUB or blocking upgrades. -->
+    <Breaks>anduinos-grub (&lt;&lt; 2.1.0-9)</Breaks>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,8 +41,11 @@
     <Dependency Include="gnome-software" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />
+    <!-- Satisfied by BOTH Ubuntu upstream grub2-common AND anduinos-grub (via Provides).
+         NEVER replace this with a hard Dependency on anduinos-grub. -->
     <Dependency Include="grub2-common" />
     <Dependency Include="anduinos-driver-center" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-2)" />
     <Dependency Include="anduinos-appearance" />
     <Dependency Include="anduinos-ufwall-gtk" />
     <Dependency Include="anduinos-swapcontrol-gtk" />
@@ -46,6 +59,7 @@
 
   <ItemGroup>
     <IncludeFile Include="../lib/bash_prediction_settings.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/_prediction_config.py" />
+    <IncludeFile Include="../lib/boot_policy.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/_boot_policy.py" />
     <IncludeScript Include="src/anduinos-control-panel" Target="/usr/bin/anduinos-control-panel" />
     <IncludeFile Include="src/anduinos_control_panel/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/__init__.py" />
     <IncludeFile Include="src/anduinos_control_panel/app.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/app.py" />

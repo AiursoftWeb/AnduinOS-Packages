@@ -32,6 +32,7 @@ class LifecycleTests(unittest.TestCase):
             (self.root / "defaults" / name).write_bytes((ROOT / "assets" / name).read_bytes())
         self.log = self.root / "run/test-commands"
         self.program(self.root / "libexec/anduinos-dracut-verify", """
+[ "${ANDUINOS_OS_PROBER_CACHE_ONLY:-}" = "1" ] || { echo "missing ANDUINOS_OS_PROBER_CACHE_ONLY" >&2; exit 41; }
 printf 'verify %s\\n' "$*" >> "$TEST_COMMAND_LOG"
 [ "${TEST_FAIL:-}" != "$1" ] || exit 31
 """)
@@ -39,7 +40,10 @@ printf 'verify %s\\n' "$*" >> "$TEST_COMMAND_LOG"
 printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
 [ "${TEST_FAIL:-}" != initramfs ] || exit 31
 """)
-        self.program(self.root / "sbin/update-grub", "printf 'update-grub\\n' >> \"$TEST_COMMAND_LOG\"\n")
+        self.program(self.root / "sbin/update-grub", """
+[ "${ANDUINOS_OS_PROBER_CACHE_ONLY:-}" = "1" ] || { echo "missing ANDUINOS_OS_PROBER_CACHE_ONLY" >&2; exit 41; }
+printf 'update-grub\\n' >> "$TEST_COMMAND_LOG"
+""")
         self.program(self.root / "bin/grub-editenv", "printf 'grub-editenv %s\\n' \"$*\" >> \"$TEST_COMMAND_LOG\"\n")
         self.program(self.root / "bin/systemd-detect-virt", 'exit "${TEST_CHROOT_EXIT:-1}"\n')
         self.program(self.root / "bin/mountpoint", "exit 1\n")
@@ -128,6 +132,12 @@ printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
                 self.assertEqual(image.read_bytes(), b"working initrd")
                 self.assertEqual(self.snapshot.read_bytes(), b"irreplaceable snapshot")
 
+    def test_removal_without_dracut_verify_falls_back_to_cache_only_update_grub(self):
+        (self.root / "libexec/anduinos-dracut-verify").unlink()
+        result, calls = self.run_script("postrm.sh", "remove")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("update-grub", calls)
+
     def test_abort_upgrade_does_not_rebuild_or_change_configuration(self):
         result, calls = self.run_script("postinst.sh", "abort-upgrade")
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -145,6 +155,7 @@ printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
         self.assertEqual(self.admin.read_text(), "administrator override\n")
         self.assertEqual(self.snapshot.read_bytes(), b"irreplaceable snapshot")
         self.assertIn("verify --update-grub", calls)
+        self.assertIn("systemctl enable --now anduinos-btrfs-snapshots-manager-scrub.timer", calls)
 
     def test_configuration_rejects_symlink_without_overwriting_destination(self):
         destination = self.root / "etc/private-data"
@@ -167,12 +178,15 @@ printf 'initramfs %s\\n' "$*" >> "$TEST_COMMAND_LOG"
     def test_purge_preserves_snapshot_data_and_administrator_overrides(self):
         (self.config / "apt-snapshots.toml").write_text("old settings")
         (self.config / "automation.toml").write_text("old settings")
+        state_dir = self.root / "var/lib/anduinos-btrfs-snapshots-manager"
+        state_dir.mkdir(parents=True, exist_ok=True)
+        (state_dir / "integrity-state.json").write_text("{}")
         result, _ = self.run_script("postrm.sh", "purge")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(self.config.exists())
+        self.assertFalse(state_dir.exists())
         self.assertEqual(self.snapshot.read_bytes(), b"irreplaceable snapshot")
         self.assertEqual(self.admin.read_text(), "administrator override\n")
-
 
 
 class BootMenuOrderingTests(unittest.TestCase):

@@ -14,7 +14,7 @@ from .manual_layout import (
     ManualStorageSelection,
     validate_manual_selection,
 )
-from .model import Filesystem, Firmware, InstallMode, InstallPlan
+from .model import EncryptionMode, Filesystem, Firmware, InstallMode, InstallPlan
 from .storage_graph import (
     STORAGE_GRAPH_SCHEMA_VERSION,
     BlockReference,
@@ -33,7 +33,7 @@ from .storage_graph import (
     StorageGraphOperation,
     SubvolumeDeclaration,
 )
-from .storage_graph_planning import with_new_esp_fallback
+from .storage_graph_planning import with_encrypted_volumes, with_new_esp_fallback
 from .storage_inventory import (
     DiskInventory,
     DiskTopologyBinding,
@@ -354,7 +354,8 @@ def build_manual_storage_graph(
         operations=tuple(operations),
         requested_capabilities=tuple(capabilities),
     )
-    return with_new_esp_fallback(graph, plan.platform.architecture)
+    graph = with_new_esp_fallback(graph, plan.platform.architecture)
+    return with_encrypted_volumes(plan, graph)
 
 
 def validate_manual_graph_structure(
@@ -533,13 +534,26 @@ def validate_manual_graph_structure(
         ):
             raise ManualStorageGraphError("Manual partition geometry is invalid")
         previous_end = item.end_mib
-    new_ids = {item.partition_id for item in graph.partitions}
+    if bool(graph.encrypted_volumes) != (
+        plan.storage.encryption is EncryptionMode.LUKS2
+    ):
+        raise ManualStorageGraphError(
+            "Manual encrypted volumes do not match the encryption plan"
+        )
+    encrypted_by_partition = {
+        item.partition_id: item.volume_id
+        for item in graph.encrypted_volumes
+    }
+    expected_formatted = {
+        encrypted_by_partition.get(item.partition_id, item.partition_id)
+        for item in graph.partitions
+    }
     formatted = {
         item.target_id
         for item in graph.operations
         if item.action is StorageGraphAction.FORMAT
     }
-    if formatted != new_ids:
+    if formatted != expected_formatted:
         raise ManualStorageGraphError(
             "Manual mode formats every new partition and no existing partition"
         )
@@ -587,16 +601,6 @@ def validate_manual_storage_graph(
             "Storage graph does not match the canonical manual layout"
         )
     return disk
-
-
-def manual_selection_from_graph(
-    plan: InstallPlan,
-    disk: DiskInventory,
-) -> ManualStorageSelection:
-    graph = plan.storage.graph
-    if graph is None or graph.mode is not StorageGraphMode.MANUAL:
-        raise ManualStorageGraphError("Manual storage graph is missing")
-    return _selection_from_graph(plan, disk, graph)
 
 
 def _selection_from_graph(

@@ -60,6 +60,13 @@ class CryptHandoffTests(unittest.TestCase):
         self.assertEqual(self.run_module("install").returncode, 0)
         self.assertEqual((self.image / "etc/crypttab").read_text(), ENTRY)
 
+    def test_reserved_root_with_discard_preserves_options_in_initramfs(self):
+        discard_entry = f"anduinos-root UUID={UUID} none luks,discard,x-initrd.attach\n"
+        self.crypttab(discard_entry)
+        self.assertEqual(self.run_module("check").returncode, 0)
+        self.assertEqual(self.run_module("install").returncode, 0)
+        self.assertEqual((self.image / "etc/crypttab").read_text(), discard_entry)
+
     def test_duplicate_or_nonstandard_root_is_not_silently_accepted(self):
         for entry in (
             ENTRY + ENTRY,

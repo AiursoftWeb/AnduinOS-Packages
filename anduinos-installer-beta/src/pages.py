@@ -25,6 +25,7 @@ gi.require_version("Gdk", "4.0")
 gi.require_version("Adw", "1")
 
 from gi.repository import Gtk, Gdk, Adw, GLib, Gio, Pango, GObject
+from anduinos_secureboot.boot_chain import unlock_keyboards
 from anduinos_secureboot.enrollment import EnrollmentTutorial
 
 from languages import (
@@ -37,6 +38,7 @@ from languages import (
     Language as LangData,
 )
 from i18n import _, N_
+from license_ui import build_activation_widget, open_pro_activation_dialog
 from keyboard_layouts import (
     keyboard_layouts,
     translate_xkb_description,
@@ -75,16 +77,20 @@ from installer_core.model import (
     InstallMode,
     InstallPlan,
     SecureBoot,
+    SwapEncryption,
 )
 from installer_core.manual_layout import (
     HARD_MINIMUM_ROOT_MIB,
+    LUKS2_OVERHEAD_MIB,
     ManualPartitionRequest,
     ManualPartitionResizeRequest,
     ManualPartitionRole,
     ManualStorageSelection,
+    apply_manual_storage_options,
     manual_available_extents,
     resize_for_partuuid,
 )
+from installer_core.storage_inventory import StorageInventory
 from installer_core.ntfs_resize import NtfsResizeBlockReason
 from installer_core.power import PowerProbeResult, probe_power_supply
 from installer_core.probe import ProbeError, probe_platform
@@ -109,6 +115,7 @@ from installer_core.validation import (
 )
 from installer_core.layout import erase_disk_overhead_mib
 from installer_core.swap_policy import (
+    calculate_manual_swap_sizing,
     calculate_swap_sizing,
     disk_swap_choices_mib,
     probe_physical_memory_bytes,
@@ -149,8 +156,6 @@ from async_work import LatestBackgroundRequest, ProgressPulse
 _MANUAL_ROOT_FILESYSTEMS = (
     Filesystem.BTRFS,
     Filesystem.EXT4,
-    Filesystem.XFS,
-    Filesystem.F2FS,
 )
 
 
@@ -489,6 +494,27 @@ def _page_header(title, subtitle, icon, lang):
     return page_hero(_(title, lang), _(subtitle, lang), icon)
 
 
+def _compact_page_header(title, subtitle=None):
+    """Create a text-only page header without the tall gradient hero banner."""
+
+    box = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=4,
+        margin_top=12,
+        margin_start=24,
+        margin_end=24,
+    )
+    box.add_css_class("installer-compact-header")
+    title_label = Gtk.Label(label=title, wrap=True)
+    title_label.add_css_class("title-3")
+    box.append(title_label)
+    if subtitle:
+        subtitle_label = Gtk.Label(label=subtitle, wrap=True)
+        subtitle_label.add_css_class("dim-label")
+        box.append(subtitle_label)
+    return box
+
+
 def _set_page_content(page, content, *, scroll_body=False):
     """Keep the page title and navigation reachable on short displays."""
 
@@ -530,14 +556,34 @@ def _set_page_content(page, content, *, scroll_body=False):
     compact = Adw.Breakpoint.new(
         Adw.BreakpointCondition.parse("max-height: 620px")
     )
-    compact.add_setter(hero, "visible", False)
-    compact.add_setter(compact_title, "visible", True)
+    compact_state = {"small_screen": False, "force_compact": False}
+
+    def _apply_hero_visibility():
+        is_compact = compact_state["small_screen"] or compact_state["force_compact"]
+        hero.set_visible(not is_compact)
+        compact_title.set_visible(is_compact)
+
+    def _on_compact_apply(_bp):
+        compact_state["small_screen"] = True
+        _apply_hero_visibility()
+
+    def _on_compact_unapply(_bp):
+        compact_state["small_screen"] = False
+        _apply_hero_visibility()
+
+    def _set_force_compact(force: bool) -> None:
+        compact_state["force_compact"] = bool(force)
+        _apply_hero_visibility()
+
+    compact.connect("apply", _on_compact_apply)
+    compact.connect("unapply", _on_compact_unapply)
     child = content.get_first_child()
     while child is not None:
         if isinstance(child, Gtk.ScrolledWindow):
             compact.add_setter(child, "vscrollbar-policy", Gtk.PolicyType.ALWAYS)
         child = child.get_next_sibling()
     responsive.add_breakpoint(compact)
+    page._set_force_compact = _set_force_compact
     page.set_child(responsive)
 
 
@@ -593,6 +639,34 @@ _SECURE_BOOT_BODY_MESSAGES = (
         "To enable it, open the UEFI firmware settings and look under Boot, "
         "Security, or Secure Boot. Select Microsoft & 3rd-party CA or turn "
         "Secure Boot on. Firmware wording varies by manufacturer."
+    ),
+)
+_UEFI_PAGE_TITLE = N_("Switch to UEFI boot mode")
+_UEFI_PAGE_SUBTITLE = N_(
+    "This computer started in Legacy BIOS (CSM) mode."
+)
+_UEFI_REBOOT_LABEL = N_("Restart Computer")
+_UEFI_REBOOT_ERROR_TITLE = N_("Could not restart computer")
+_UEFI_REBOOT_ERROR = N_(
+    "The computer could not be restarted automatically."
+)
+_UEFI_BODY_MESSAGES = (
+    N_(
+        "This computer is currently booted in Legacy BIOS (CSM) compatibility "
+        "mode. If your motherboard supports it, we strongly recommend "
+        "switching to modern UEFI mode before installing AnduinOS."
+    ),
+    N_(
+        "UEFI provides more reliable boot and multi-OS management, faster "
+        "startup, full Secure Boot support, and stronger system security "
+        "protection."
+    ),
+    N_(
+        "Click Restart Computer below, then press your firmware setup key "
+        "during startup (commonly F2, Del, or F12) to open firmware settings. "
+        "Disable CSM or Legacy Boot, switch to UEFI mode, and start from "
+        "this installation media again. If your hardware does not support "
+        "UEFI, you can skip this step and continue installing."
     ),
 )
 _POWER_SAFE_MESSAGE = N_(
@@ -685,17 +759,20 @@ def _planned_page_route(shared):
     platform = shared.get("_platform_probe_result")
     if platform is None and not bool(shared.get("development_mode")):
         route.append("firmware-check")
-    if bool(shared.get("development_mode")) or (
-        platform is not None and platform.secure_boot is SecureBoot.DISABLED
-    ):
+    if uefi_recommendation_needed(shared, platform):
+        route.append("uefi-recommendation")
+    elif secure_boot_recommendation_needed(shared, platform):
         route.append("secure-boot-recommendation")
     route.append("keyboard")
     if bool(shared.get("_network_page_planned")):
         route.append("network")
-    route.extend(_UNCONDITIONAL_PAGE_ROUTE[2:5])
+    route.append("software")
+    if not bool(shared.get("pro_bypass_payment")):
+        route.append("edition")
+    route.extend(_UNCONDITIONAL_PAGE_ROUTE[3:5])
     storage_strategy = shared.get("storage_strategy")
     if storage_strategy == StorageStrategy.ADVANCED.value:
-        route.append("advanced-storage")
+        route.extend(("advanced-storage", "disk-layout"))
     elif storage_strategy in {
         StorageStrategy.ERASE_BTRFS.value,
         StorageStrategy.ERASE_EXT4.value,
@@ -808,14 +885,25 @@ def _build_keyboard_first_page(shared, nav_view):
     return build_keyboard_page(shared, nav_view)
 
 
-def secure_boot_recommendation_needed(shared, platform=None) -> bool:
-    """Recommend enabling only when Secure Boot is known to be disabled."""
+def uefi_recommendation_needed(shared, platform=None) -> bool:
+    """Recommend switching to UEFI when booted in Legacy BIOS (CSM) mode."""
 
-    if bool(shared.get("development_mode")):
-        return True
     if platform is None:
         _ensure_initial_page_route(shared)
         platform = shared.get("_platform_probe_result")
+    return platform is not None and platform.firmware is Firmware.BIOS
+
+
+def secure_boot_recommendation_needed(shared, platform=None) -> bool:
+    """Recommend enabling only when UEFI Secure Boot is known to be disabled."""
+
+    if platform is None:
+        _ensure_initial_page_route(shared)
+        platform = shared.get("_platform_probe_result")
+    if platform is not None and platform.firmware is Firmware.BIOS:
+        return False
+    if bool(shared.get("development_mode")):
+        return True
     return platform is not None and platform.secure_boot is SecureBoot.DISABLED
 
 
@@ -823,6 +911,8 @@ def _build_secure_boot_or_keyboard_page(shared, nav_view, *, platform=None):
     if (platform is None and shared.get("_platform_probe_result") is None
             and not shared.get("development_mode")):
         return build_firmware_check_page(shared, nav_view)
+    if uefi_recommendation_needed(shared, platform):
+        return build_uefi_recommendation_page(shared, nav_view)
     if secure_boot_recommendation_needed(shared, platform):
         return build_secure_boot_page(shared, nav_view)
     return _build_keyboard_first_page(shared, nav_view)
@@ -1433,21 +1523,43 @@ def reboot_to_firmware_settings(run=subprocess.run) -> tuple[bool, str]:
     )
 
 
-def build_secure_boot_page(shared, nav_view):
-    """Recommend enabling Secure Boot before network configuration."""
+def reboot_computer(run=subprocess.run) -> tuple[bool, str]:
+    """Ask systemd to restart the computer (used in Legacy BIOS/CSM mode)."""
+
+    try:
+        result = run(
+            ["systemctl", "reboot"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return False, str(error)
+    if result.returncode == 0:
+        return True, ""
+    return False, (result.stderr or result.stdout).strip() or _UEFI_REBOOT_ERROR
+
+
+def _build_firmware_recommendation_page(
+    shared,
+    nav_view,
+    *,
+    page_tag: str,
+    title: str,
+    subtitle: str,
+    body_messages: tuple[str, ...],
+    reboot_label: str,
+    reboot_error_title: str,
+    reboot_fn,
+):
+    """Build a shared firmware-mode recommendation page before installation."""
 
     lang = shared.get("lang", DEFAULT_LANGUAGE)
-    page = Adw.NavigationPage(title=_(_SECURE_BOOT_PAGE_TITLE, lang))
-    page.set_tag("secure-boot-recommendation")
+    page = Adw.NavigationPage(title=_(title, lang))
+    page.set_tag(page_tag)
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    content.append(
-        _page_header(
-            _SECURE_BOOT_PAGE_TITLE,
-            _SECURE_BOOT_PAGE_SUBTITLE,
-            "secure-boot",
-            lang,
-        )
-    )
+    content.append(_page_header(title, subtitle, "secure-boot", lang))
 
     body = card(spacing=16)
     body.set_vexpand(True)
@@ -1456,7 +1568,7 @@ def build_secure_boot_page(shared, nav_view):
     body.set_margin_start(32)
     body.set_margin_end(32)
 
-    for message in _SECURE_BOOT_BODY_MESSAGES:
+    for message in body_messages:
         label = Gtk.Label(
             label=_(message, lang),
             halign=Gtk.Align.START,
@@ -1472,14 +1584,14 @@ def build_secure_boot_page(shared, nav_view):
     def _show_reboot_error(message):
         dialog = Adw.MessageDialog(
             transient_for=nav_view.get_root(),
-            heading=_(_SECURE_BOOT_REBOOT_ERROR_TITLE, lang),
+            heading=_(reboot_error_title, lang),
             body=_(message, lang),
         )
         dialog.add_response("ok", _("OK", lang))
         dialog.present()
 
-    def _restart_to_firmware():
-        succeeded, error = reboot_to_firmware_settings()
+    def _restart():
+        succeeded, error = reboot_fn()
         if not succeeded:
             _show_reboot_error(error)
 
@@ -1490,9 +1602,9 @@ def build_secure_boot_page(shared, nav_view):
         margin_top=8,
     )
     restart_button = _nav_btn(
-        _SECURE_BOOT_REBOOT_LABEL,
+        reboot_label,
         lang,
-        _restart_to_firmware,
+        _restart,
         css_classes=["suggested-action"],
     )
     skip_button = _nav_btn(_SECURE_BOOT_SKIP_LABEL, lang, _continue)
@@ -1508,12 +1620,44 @@ def build_secure_boot_page(shared, nav_view):
         next_label=_SECURE_BOOT_SKIP_LABEL,
         stage=0,
         shared=shared,
-        page_tag="secure-boot-recommendation",
+        page_tag=page_tag,
     )
     navigation.next_button.remove_css_class("suggested-action")
     content.append(navigation)
     _set_page_content(page, content, scroll_body=True)
     return page
+
+
+def build_uefi_recommendation_page(shared, nav_view):
+    """Recommend switching from Legacy BIOS (CSM) to UEFI before configuring."""
+
+    return _build_firmware_recommendation_page(
+        shared,
+        nav_view,
+        page_tag="uefi-recommendation",
+        title=_UEFI_PAGE_TITLE,
+        subtitle=_UEFI_PAGE_SUBTITLE,
+        body_messages=_UEFI_BODY_MESSAGES,
+        reboot_label=_UEFI_REBOOT_LABEL,
+        reboot_error_title=_UEFI_REBOOT_ERROR_TITLE,
+        reboot_fn=lambda: reboot_computer(),
+    )
+
+
+def build_secure_boot_page(shared, nav_view):
+    """Recommend enabling Secure Boot before network configuration."""
+
+    return _build_firmware_recommendation_page(
+        shared,
+        nav_view,
+        page_tag="secure-boot-recommendation",
+        title=_SECURE_BOOT_PAGE_TITLE,
+        subtitle=_SECURE_BOOT_PAGE_SUBTITLE,
+        body_messages=_SECURE_BOOT_BODY_MESSAGES,
+        reboot_label=_SECURE_BOOT_REBOOT_LABEL,
+        reboot_error_title=_SECURE_BOOT_REBOOT_ERROR_TITLE,
+        reboot_fn=lambda: reboot_to_firmware_settings(),
+    )
 
 
 # ── page 2: Network recommendation ───────────────────────────────────────
@@ -2780,7 +2924,10 @@ def build_software_page(shared, nav_view):
 
     def on_next():
         _save()
-        nav_view.push(build_disk_page(shared, nav_view))
+        if shared.get("pro_bypass_payment"):
+            nav_view.push(build_disk_page(shared, nav_view))
+        else:
+            nav_view.push(build_edition_page(shared, nav_view))
 
     def on_back():
         _save()
@@ -2793,6 +2940,81 @@ def build_software_page(shared, nav_view):
         )
     )
     _set_page_content(page, content)
+    return page
+
+
+def build_edition_page(shared, nav_view):
+    lang = shared.get("lang", DEFAULT_LANGUAGE)
+    page = Adw.NavigationPage(title=_("Choose Your Edition", lang))
+    page.set_tag("edition")
+
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    hero = _page_header(
+        "Choose Your Edition",
+        "Select the edition of AnduinOS to install on this computer",
+        "edition-box",
+        lang,
+    )
+    content.append(hero)
+
+    body = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=16,
+        margin_top=12,
+        margin_bottom=16,
+    )
+
+    nav_holder = {"nav": None}
+    widget_holder = {"widget": None}
+
+    def _sync_edition_chrome():
+        nav = nav_holder["nav"]
+        if nav is not None:
+            nav.next_button.set_sensitive(can_continue())
+        widget = widget_holder["widget"]
+        if widget is not None and hasattr(page, "_set_force_compact"):
+            pro_panel_open = (
+                not bool(shared.get("has_pro_entitlement"))
+                and bool(widget.pro_radio.get_active())
+            )
+            page._set_force_compact(pro_panel_open)
+
+    activation_widget, can_continue = build_activation_widget(
+        shared,
+        lang,
+        on_state_changed=_sync_edition_chrome,
+    )
+    widget_holder["widget"] = activation_widget
+    body.append(activation_widget)
+
+    scroll = _scrolled_window(
+        vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
+    )
+    scroll.set_child(clamp_content(body, 820))
+    content.append(scroll)
+
+    def on_next():
+        if not can_continue():
+            return
+        nav_view.push(build_disk_page(shared, nav_view))
+
+    def on_back():
+        nav_view.pop()
+
+    nav = _nav_box(
+        lang,
+        on_back=on_back,
+        on_next=on_next,
+        next_sensitive=can_continue(),
+        stage=1,
+        shared=shared,
+        page_tag="edition",
+    )
+    nav_holder["nav"] = nav
+    content.append(nav)
+    _set_page_content(page, content)
+    page.activation_widget = activation_widget
+    _sync_edition_chrome()
     return page
 
 
@@ -3355,6 +3577,7 @@ def _swap_control(swap_sizing, selected_swap_size_mib, lang, on_changed,
         hexpand=True,
     )
     scale.set_round_digits(0)
+    scale.set_sensitive(len(swap_choices) > 1)
     scale.add_mark(
         recommended_index,
         Gtk.PositionType.BOTTOM,
@@ -3768,28 +3991,108 @@ _DISK_ENCRYPTION_ERRORS = (
 )
 
 
-def _disk_encryption_available(shared):
+def _manual_root_request(shared):
+    preview = shared.get("manual_storage_preview_model")
+    selection = (
+        preview.selection
+        if isinstance(preview, ManualStoragePreview)
+        else shared.get("manual_storage_selection_model")
+    )
+    if not isinstance(selection, ManualStorageSelection):
+        return None
+    return next(
+        (
+            item
+            for item in selection.new_partitions
+            if item.role is ManualPartitionRole.ROOT
+        ),
+        None,
+    )
+
+
+def _disk_layout_swap_sizing(shared, *, encrypted=False, include_recovery=False):
+    storage_mode = str(shared.get("storage_mode", "erase-disk"))
+    filesystem = Filesystem(str(shared.get("filesystem", "btrfs")))
+    memory_bytes = probe_physical_memory_bytes()
+    if storage_mode == InstallMode.MANUAL.value:
+        root = _manual_root_request(shared)
+        if root is None:
+            raise ValueError("Manual Root partition is missing")
+        overhead = (RECOVERY_SIZE_MIB if include_recovery else 0) + (
+            LUKS2_OVERHEAD_MIB if encrypted else 0
+        )
+        return calculate_manual_swap_sizing(
+            memory_bytes,
+            root.size_mib * MIB,
+            layout_overhead_mib=overhead,
+        )
+    return calculate_swap_sizing(
+        memory_bytes,
+        int(shared.get("disk_size_bytes") or 0),
+        layout_overhead_mib=erase_disk_overhead_mib(
+            filesystem,
+            encrypted=encrypted,
+            include_recovery=include_recovery,
+        ),
+    )
+
+
+def _disk_encryption_platform(shared):
     # Both the test bypass and future activation grant the same capability.
     if not shared.get("has_pro_entitlement"):
-        return False
-    if shared.get("storage_mode", "erase-disk") != "erase-disk":
-        return False
+        return None
+    if shared.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
+        return None
     if shared.get("filesystem", "btrfs") not in {"btrfs", "ext4"}:
-        return False
+        return None
     platform = shared.get("_platform_probe_result")
     if platform is None:
         try:
             platform = probe_platform()
         except (RuntimeError, ValueError):
-            return False
-    return platform.firmware is Firmware.UEFI
+            return None
+    return platform
+
+
+def _disk_encryption_available(shared):
+    platform = _disk_encryption_platform(shared)
+    return platform is not None and platform.firmware is Firmware.UEFI
+
+
+def _disk_encryption_unavailable_for_bios(shared):
+    platform = _disk_encryption_platform(shared)
+    return platform is not None and platform.firmware is Firmware.BIOS
+
+
+def _disk_encryption_bios_unavailable_group(lang):
+    group = Adw.PreferencesGroup(title=_("Disk encryption", lang))
+    row = Adw.ActionRow(
+        title=_("Disk encryption requires UEFI boot", lang),
+        subtitle=_(
+            "This computer was started in Legacy BIOS (CSM) mode. "
+            "To enable disk encryption, switch your firmware to UEFI mode "
+            "and boot the installer again.",
+            lang,
+        ),
+        activatable=False,
+    )
+    icon = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
+    icon.add_css_class("warning")
+    row.add_prefix(icon)
+    group.add(row)
+    return group
 
 
 def _disk_encryption_control(shared, lang, changed):
     group = Adw.PreferencesGroup(title=_("Disk encryption", lang))
-    group.set_description(_(
-        "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; "
-        "the boot password uses the US keyboard layout.", lang))
+    layout = str(shared.get("keyboard", "us"))
+    layouts = unlock_keyboards()
+    help_text = _("Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters.", lang)
+    if not shared.get("keyboard_variant") and layout in layouts:
+        help_text += "\n" + _("Boot unlock will offer the selected keyboard layout and the firmware keyboard.", lang)
+    else:
+        help_text += "\n" + _("Boot unlock uses the firmware keyboard layout, usually US.", lang)
+    group.set_description(help_text)
     password = Adw.PasswordEntryRow(title=_("Disk password (optional)", lang))
     confirmation = Adw.PasswordEntryRow(title=_("Confirm disk password", lang))
     password.set_text(str(shared.get("disk_password") or ""))
@@ -3831,13 +4134,16 @@ def _disk_encryption_control(shared, lang, changed):
             if credentials is not None:
                 credentials.clear()
                 if "swap_size_mib" in shared:
-                    sizing = calculate_swap_sizing(
-                        probe_physical_memory_bytes(), int(shared.get("disk_size_bytes") or 0),
-                        layout_overhead_mib=erase_disk_overhead_mib(
-                            Filesystem(shared.get("filesystem", "btrfs")), encrypted=True,
-                            include_recovery=bool(shared.get("has_pro_entitlement"))),
+                    include_re = (
+                        bool(shared.get("has_pro_entitlement"))
+                        and bool(shared.get("include_recovery", True))
                     )
                     try:
+                        sizing = _disk_layout_swap_sizing(
+                            shared,
+                            encrypted=True,
+                            include_recovery=include_re,
+                        )
                         validate_disk_swap_selection(shared["swap_size_mib"], sizing)
                     except ValueError:
                         error_label.set_label(_("Reduce disk swap to leave room for encryption.", lang))
@@ -3927,21 +4233,26 @@ def build_disk_layout_page(shared, nav_view):
     page.set_tag("disk-layout")
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
     filesystem = str(shared.get("filesystem", "btrfs"))
+    manual_mode = shared.get("storage_mode") == InstallMode.MANUAL.value
+    manual_root = _manual_root_request(shared) if manual_mode else None
+    size_summary = (
+        _human_size(manual_root.size_mib * MIB)
+        if manual_root is not None
+        else str(shared.get("disk_size", "?"))
+    )
     layout_subtitle = " · ".join(
         value
         for value in (
             filesystem.upper() if filesystem == "ext4" else filesystem.title(),
-            str(shared.get("disk_size", "?")),
+            size_summary,
             str(shared.get("disk", "?")),
         )
         if value
     )
     content.append(
-        _page_header(
-            "Configure storage and swap",
+        _compact_page_header(
+            _("Configure storage and swap", lang),
             layout_subtitle,
-            "disk",
-            lang,
         )
     )
 
@@ -3956,57 +4267,135 @@ def build_disk_layout_page(shared, nav_view):
     )
     if filesystem == "btrfs":
         settings.append(_btrfs_compression_control(shared, lang))
+
+    has_pro = bool(shared.get("has_pro_entitlement"))
+    if has_pro:
+        shared["include_recovery"] = bool(shared.get("include_recovery", True))
+    else:
+        shared["include_recovery"] = False
+
     next_button = None
     error_message = ""
     validate_encryption = lambda: True
     refresh_encrypted_swap = lambda: None
+    swap_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
 
     def settings_changed():
         if next_button is not None:
             next_button.set_sensitive(not error_message and validate_encryption())
 
-    if _disk_encryption_available(shared):
-        encryption_group, validate_encryption, refresh_encrypted_swap = _disk_encryption_control(
-            shared, lang, settings_changed)
-        settings.append(encryption_group)
-    elif not shared.get("has_pro_entitlement"):
-        settings.append(Gtk.LinkButton.new_with_label(
-            "https://www.anduinos.com/pro",
-            _("Disk encryption is a Pro feature. Visit https://www.anduinos.com/pro", lang),
-        ))
-    try:
-        swap_sizing = calculate_swap_sizing(
-            probe_physical_memory_bytes(),
-            int(shared.get("disk_size_bytes") or 0),
-            layout_overhead_mib=erase_disk_overhead_mib(Filesystem(filesystem), include_recovery=bool(shared.get("has_pro_entitlement"))),
-        )
-        selected_swap_size_mib = _validated_swap_size(
-            shared, swap_sizing
-        )
-
-        def _swap_changed(swap_size_mib):
-            shared["swap_size_mib"] = swap_size_mib
-            refresh_encrypted_swap()
-            settings_changed()
-
-        settings.append(
-            _swap_control(
-                swap_sizing,
-                selected_swap_size_mib,
-                lang,
-                _swap_changed,
-                standalone=True,
+    def _rebuild_swap_control():
+        nonlocal error_message
+        child = swap_container.get_first_child()
+        while child is not None:
+            following = child.get_next_sibling()
+            swap_container.remove(child)
+            child = following
+        error_message = ""
+        try:
+            swap_sizing = _disk_layout_swap_sizing(
+                shared,
+                encrypted=False,
+                include_recovery=bool(shared.get("include_recovery")),
             )
+            selected_swap_size_mib = _validated_swap_size(shared, swap_sizing)
+
+            def _swap_changed(swap_size_mib):
+                shared["swap_size_mib"] = swap_size_mib
+                refresh_encrypted_swap()
+                settings_changed()
+
+            swap_container.append(
+                _swap_control(
+                    swap_sizing,
+                    selected_swap_size_mib,
+                    lang,
+                    _swap_changed,
+                    standalone=True,
+                )
+            )
+        except (RuntimeError, ValueError) as error:
+            error_message = str(error)
+            failure = Gtk.Label(
+                label=error_message,
+                xalign=0,
+                wrap=True,
+            )
+            failure.add_css_class("installer-danger-card")
+            swap_container.append(failure)
+        refresh_encrypted_swap()
+        settings_changed()
+
+    if has_pro:
+        if _disk_encryption_available(shared):
+            encryption_group, validate_encryption, refresh_encrypted_swap = _disk_encryption_control(
+                shared, lang, settings_changed
+            )
+            settings.append(encryption_group)
+        elif _disk_encryption_unavailable_for_bios(shared):
+            settings.append(_disk_encryption_bios_unavailable_group(lang))
+
+        recovery_group = Adw.PreferencesGroup(
+            title=_("Emergency recovery environment", lang)
         )
-    except (RuntimeError, ValueError) as error:
-        error_message = str(error)
-        failure = Gtk.Label(
-            label=error_message,
-            xalign=0,
-            wrap=True,
+        recovery_check = Gtk.CheckButton(valign=Gtk.Align.CENTER)
+        recovery_check.set_active(bool(shared.get("include_recovery", True)))
+        recovery_check.update_property(
+            [Gtk.AccessibleProperty.LABEL],
+            [_("Create emergency recovery environment (RE)", lang)],
         )
-        failure.add_css_class("installer-danger-card")
-        settings.append(failure)
+        recovery_row = Adw.ActionRow(
+            title=_("Create emergency recovery environment (RE)", lang),
+            subtitle=_(
+                "Reserves 256 MiB to inspect and repair the system even when it cannot start.",
+                lang,
+            ),
+        )
+        recovery_row.add_prefix(recovery_check)
+        recovery_row.set_activatable_widget(recovery_check)
+        recovery_group.add(recovery_row)
+
+        def _recovery_toggled(button):
+            shared["include_recovery"] = button.get_active()
+            _rebuild_swap_control()
+
+        recovery_check.connect("toggled", _recovery_toggled)
+        settings.append(recovery_group)
+    else:
+        pro_upsell = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
+            halign=Gtk.Align.START,
+        )
+        pro_upsell.append(Gtk.LinkButton.new_with_label(
+            "https://www.anduinos.com/pro",
+            _(
+                "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
+                lang,
+            ),
+        ))
+        activate_pro_btn = Gtk.Button(
+            label=_("Activate AnduinOS 2 Pro", lang),
+            halign=Gtk.Align.START,
+        )
+        activate_pro_btn.add_css_class("suggested-action")
+
+        def _activate_from_layout(_button):
+            def _reopen():
+                if nav_view is not None and hasattr(nav_view, "pop") and hasattr(nav_view, "push"):
+                    nav_view.pop()
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
+
+            parent = page.get_root() if isinstance(page.get_root(), Gtk.Window) else None
+            open_pro_activation_dialog(parent, shared, lang, _reopen)
+
+        activate_pro_btn.connect("clicked", _activate_from_layout)
+        pro_upsell.append(activate_pro_btn)
+        settings.append(pro_upsell)
+
+    settings.append(swap_container)
+    _rebuild_swap_control()
+
     scroll = _scrolled_window(
         hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
     )
@@ -4523,18 +4912,11 @@ def build_guided_storage_page(shared, nav_view):
 MANUAL_PARTITION_ROLES = (
     ManualPartitionRole.EFI_SYSTEM,
     ManualPartitionRole.ROOT,
-    ManualPartitionRole.SWAP,
-    ManualPartitionRole.RECOVERY,
 )
 
-_MANUAL_RECOVERY_ERRORS = {
-    "RE must be at least 256 MiB": N_("RE must be at least 256 MiB"),
-}
 
-
-def _manual_role_choices(lang, *, has_pro_entitlement=False):
-    roles = MANUAL_PARTITION_ROLES if has_pro_entitlement else MANUAL_PARTITION_ROLES[:-1]
-    return [_manual_role_title(role, lang) for role in roles]
+def _manual_role_choices(lang):
+    return [_manual_role_title(role, lang) for role in MANUAL_PARTITION_ROLES]
 
 
 def _manual_role_title(role, lang):
@@ -4544,16 +4926,6 @@ def _manual_role_title(role, lang):
         ManualPartitionRole.SWAP: _("Swap", lang),
         ManualPartitionRole.RECOVERY: _("Recovery environment (RE)", lang),
     }[role]
-
-
-def _manual_optional_partition_notices(selection, lang, *, has_pro_entitlement=True):
-    roles = {item.role for item in selection.new_partitions}
-    notices = []
-    if has_pro_entitlement and selection.filesystem is Filesystem.BTRFS and ManualPartitionRole.RECOVERY not in roles:
-        notices.append(_("No RE partition. If the system cannot start, you will need a Live USB for rescue.", lang))
-    if ManualPartitionRole.SWAP not in roles:
-        notices.append(_("No disk swap. ZRAM will still be available, but there will be no disk swap space.", lang))
-    return notices
 
 
 def _manual_segment_title(segment, lang, *, compact=False):
@@ -4776,18 +5148,11 @@ def build_advanced_storage_page(shared, nav_view):
     page.set_tag("advanced-storage")
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     content.append(
-        _page_header(
-            "Advanced: Manual Partitioning",
-            "Edit one GPT disk. Partition starts are never moved; plain NTFS/ext4 "
-            "may be shrunk after safety checks.",
-            "advanced",
-            lang,
+        _compact_page_header(
+            _("Advanced: Manual Partitioning", lang),
+            _("Btrfs shrinking is not supported.", lang),
         )
     )
-
-    shrink_hint = Gtk.Label(label=_("Btrfs shrinking is not supported.", lang), wrap=True)
-    shrink_hint.add_css_class("dim-label")
-    content.append(shrink_hint)
 
     disk_notice = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,
@@ -4953,14 +5318,6 @@ def build_advanced_storage_page(shared, nav_view):
         spacing=6,
     )
     editor.append(planned_box)
-    if shared.get("has_pro_entitlement"):
-        editor.append(Gtk.Label(
-            label=_("RE needs at least 256 MiB. It can show system information even when the installed system cannot start. Snapshot recovery is available only with Btrfs. RE is optional; use a Live USB for rescue if it is not configured.", lang),
-            xalign=0, wrap=True, css_classes=["dim-label"],
-        ))
-    compression_control = _btrfs_compression_control(shared, lang)
-    compression_control.set_visible(False)
-    editor.append(compression_control)
 
     creator_heading = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
@@ -4989,9 +5346,9 @@ def build_advanced_storage_page(shared, nav_view):
     create_grid.attach(Gtk.Label(label=_("Available space", lang)), 1, 0, 3, 1)
     create_grid.attach(Gtk.Label(label=_("Start (MiB)", lang)), 0, 2, 1, 1)
     create_grid.attach(Gtk.Label(label=_("Size (MiB)", lang)), 1, 2, 1, 1)
-    available_roles = MANUAL_PARTITION_ROLES if shared.get("has_pro_entitlement") else MANUAL_PARTITION_ROLES[:-1]
+    available_roles = MANUAL_PARTITION_ROLES
     role_dropdown = Gtk.DropDown(
-        model=Gtk.StringList.new(_manual_role_choices(lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))),
+        model=Gtk.StringList.new(_manual_role_choices(lang)),
         sensitive=False,
     )
     role_dropdown.update_property(
@@ -5031,8 +5388,6 @@ def build_advanced_storage_page(shared, nav_view):
     status = Gtk.Label(xalign=0, wrap=True, selectable=True)
     status.add_css_class("installer-callout")
     editor.append(status)
-    optional_notices = Gtk.Label(xalign=0, wrap=True, css_classes=["warning"])
-    editor.append(optional_notices)
 
     loading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     loading.append(
@@ -5187,32 +5542,6 @@ def build_advanced_storage_page(shared, nav_view):
     def _recommended_partition_size(role, maximum):
         if role is ManualPartitionRole.EFI_SYSTEM:
             return min(maximum, 1024)
-        if role is ManualPartitionRole.RECOVERY:
-            return min(maximum, RECOVERY_SIZE_MIB)
-        recommended_swap = min(maximum, 4096)
-        if workflow is not None:
-            try:
-                recommended_swap = calculate_swap_sizing(
-                    workflow.physical_memory_bytes,
-                    maximum * MIB,
-                    esp_size_mib=0,
-                ).swap_size_mib
-            except (RuntimeError, ValueError):
-                pass
-        if role is ManualPartitionRole.SWAP:
-            return min(maximum, max(1, recommended_swap))
-        has_swap = any(
-            item.role is ManualPartitionRole.SWAP
-            for item in draft.new_partitions
-        )
-        minimum = _minimum_partition_size(role)
-        reserved = 0 if has_swap else recommended_swap
-        if not any(
-            item.role is ManualPartitionRole.RECOVERY for item in draft.new_partitions
-        ):
-            reserved += RECOVERY_SIZE_MIB
-        if maximum - reserved >= minimum:
-            return maximum - reserved
         return maximum
 
     def _refresh_geometry(*, reset_start=False, reset_size=False):
@@ -5748,13 +6077,6 @@ def build_advanced_storage_page(shared, nav_view):
         updating = True
         table_button.set_sensitive(True)
         shared["filesystem"] = draft.filesystem.value
-        compression_control.set_visible(
-            draft.filesystem is Filesystem.BTRFS
-            and any(
-                item.role is ManualPartitionRole.ROOT
-                for item in draft.new_partitions
-            )
-        )
         table_label.set_label(
             _("New empty GPT — every existing partition will be deleted", lang)
             if draft.reinitialize_gpt
@@ -5924,8 +6246,6 @@ def build_advanced_storage_page(shared, nav_view):
                         [
                             _("Btrfs (recommended)", lang),
                             _("ext4 (classic)", lang),
-                            _("XFS (classic, scalable)", lang),
-                            _("F2FS (flash-optimized)", lang),
                         ]
                     )
                 )
@@ -5961,10 +6281,9 @@ def build_advanced_storage_page(shared, nav_view):
         if not draft.new_partitions:
             empty = Gtk.Label(
                 label=_(
-                    "No new partitions yet. Add an ESP if needed, one Root "
-                    "partition, and optionally Swap and RE.",
+                    "No new partitions yet. Add an ESP if needed and one Root partition.",
                     lang,
-                ) if shared.get("has_pro_entitlement") else _("Add a partition", lang),
+                ),
                 xalign=0,
                 wrap=True,
             )
@@ -5993,13 +6312,6 @@ def build_advanced_storage_page(shared, nav_view):
             role_dropdown.set_selected(0)
         elif ManualPartitionRole.ROOT not in planned_roles:
             role_dropdown.set_selected(1)
-        elif ManualPartitionRole.SWAP not in planned_roles:
-            role_dropdown.set_selected(2)
-        elif shared.get("has_pro_entitlement") and ManualPartitionRole.RECOVERY not in planned_roles:
-            role_dropdown.set_selected(3)
-        notices = _manual_optional_partition_notices(draft, lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
-        optional_notices.set_label("\n".join(notices))
-        optional_notices.set_visible(bool(notices))
         updating = False
         esp_dropdown.set_sensitive(True)
         role_dropdown.set_sensitive(True)
@@ -6023,7 +6335,7 @@ def build_advanced_storage_page(shared, nav_view):
                     requirements=", ".join(missing)
                 )
                 if missing
-                else _(_MANUAL_RECOVERY_ERRORS.get(str(error), str(error)), lang)
+                else str(error)
             )
             status.remove_css_class("installer-success-card")
             status.add_css_class("installer-warning-card")
@@ -6280,7 +6592,7 @@ def build_advanced_storage_page(shared, nav_view):
                         return
                     shared["esp_replacement"] = authorization
                     shared["_manual_storage_workflow_model"] = workflow
-                    nav_view.push(build_user_page(shared, nav_view))
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
 
                 def back():
                     if shared.get("manual_storage_preview_model") is not preview:
@@ -7036,15 +7348,21 @@ def build_summary_page(shared, nav_view):
             else f"single {filesystem.upper()} root filesystem"
         )
     )
+    include_recovery = bool(shared.get("has_pro_entitlement")) and bool(
+        shared.get("include_recovery", False if manual_mode else True)
+    )
+    disk_encrypted = bool(
+        shared.get("disk_password") or shared.get("disk_password_confirmation")
+    )
     swap_sizing = None
     try:
-        swap_sizing = None if manual_mode else (
+        swap_sizing = (
             guided_preview.swap_sizing
             if guided_mode and isinstance(guided_preview, GuidedStoragePreview)
-            else calculate_swap_sizing(
-                probe_physical_memory_bytes(),
-                int(shared.get("disk_size_bytes") or 0),
-                layout_overhead_mib=erase_disk_overhead_mib(Filesystem(filesystem), include_recovery=bool(shared.get("has_pro_entitlement"))),
+            else _disk_layout_swap_sizing(
+                shared,
+                encrypted=disk_encrypted,
+                include_recovery=include_recovery,
             )
         )
     except (RuntimeError, ValueError):
@@ -7271,7 +7589,7 @@ def build_summary_page(shared, nav_view):
             filesystem=Filesystem(filesystem),
             esp_size_mib=1024,
             swap_size_mib=swap_size_mib,
-            include_recovery=bool(shared.get("has_pro_entitlement")),
+            include_recovery=include_recovery,
         )
         disk_size_mib = int(shared.get("disk_size_bytes") or 0) // MIB
         partition_rows = []
@@ -7323,7 +7641,46 @@ def build_summary_page(shared, nav_view):
                 lang,
             )
         else:
-            storage_lines = _manual_storage_lines(manual_preview)
+            effective_manual_preview = manual_preview
+            has_explicit_aux = any(
+                item.role in {ManualPartitionRole.SWAP, ManualPartitionRole.RECOVERY}
+                for item in manual_preview.selection.new_partitions
+            )
+            if not has_explicit_aux and (
+                (selected_swap_size_mib or 0) > 0
+                or include_recovery
+                or disk_encrypted
+            ):
+                try:
+                    workflow = shared.get("_manual_storage_workflow_model")
+                    if not isinstance(workflow, StorageWorkflow) and platform is not None:
+                        workflow = build_storage_workflow(
+                            StorageInventory((manual_preview.disk,), manual_preview.graph.inventory_digest),
+                            platform,
+                            physical_memory_probe=probe_physical_memory_bytes,
+                        )
+                    if isinstance(workflow, StorageWorkflow):
+                        carved_selection = apply_manual_storage_options(
+                            replace(manual_preview.selection, filesystem=Filesystem(filesystem)),
+                            swap_size_mib=int(selected_swap_size_mib or 0),
+                            include_recovery=include_recovery,
+                            encrypted=disk_encrypted,
+                        )
+                        effective_manual_preview = build_manual_storage_preview(
+                            workflow,
+                            carved_selection,
+                            encryption=(
+                                EncryptionMode.LUKS2
+                                if disk_encrypted
+                                else EncryptionMode.NONE
+                            ),
+                            swap_encryption=SwapEncryption(
+                                str(shared.get("swap_encryption", "auto"))
+                            ),
+                        )
+                except (RuntimeError, ValueError):
+                    pass
+            storage_lines = _manual_storage_lines(effective_manual_preview)
     elif (
         platform is not None
         and selected_swap_size_mib is not None
@@ -7353,18 +7710,28 @@ def build_summary_page(shared, nav_view):
             f"<b>{_('Btrfs file compression', lang)}:</b> {escape(_(compression_title, lang))}",
         )
 
-    if shared.get("disk_password") or shared.get("disk_password_confirmation"):
+    pro_mode = str(shared.get("pro_activation_mode") or "")
+    if pro_mode == "online":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (activated)', lang)}"
+        )
+    elif pro_mode == "offline":
+        lines.append(
+            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (offline — activate online after installation)', lang)}"
+        )
+
+    if shared.get("has_pro_entitlement") and not guided_mode:
+        lines.append(
+            f"<b>{_('Emergency recovery environment', lang)}:</b> "
+            + (_("enabled", lang) if include_recovery else _("disabled", lang))
+        )
+
+    if disk_encrypted:
         lines.append(f"<b>{_('Disk encryption', lang)}:</b> LUKS2")
         lines.append(_("Emergency recovery key saved", lang))
         if selected_swap_size_mib:
             lines.append(_("Disk swap is unencrypted", lang) if shared.get("swap_encryption") == "plain"
                          else _("Disk swap is encrypted; hibernation is unavailable", lang))
-
-    manual_notices = (
-        _manual_optional_partition_notices(manual_preview.selection, lang, has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
-        if manual_mode and isinstance(manual_preview, ManualStoragePreview) else []
-    )
-    lines.extend(escape(notice) for notice in manual_notices)
 
     if lang == "zh_CN":
         lines.append(f"<b>{_('Software sources', lang)}:</b> " + (
@@ -7701,22 +8068,21 @@ def build_summary_page(shared, nav_view):
             return
         assert install_button is not None
         install_button.set_sensitive(False)
-        if swap_warning_for_install is None and not manual_notices:
+        if swap_warning_for_install is None:
             _start_recheck()
             return
         warning = Adw.MessageDialog(
             transient_for=nav_view.get_root(),
-            heading=_("Review optional partitions", lang) if manual_notices else _("Review your custom Swap size", lang),
+            heading=_("Review your custom Swap size", lang),
             body=(
-                "\n\n".join(manual_notices) if manual_notices else
                 f"{swap_warning_for_install}\n\n"
                 + _("ZRAM will remain enabled regardless of this choice.", lang)
             ),
         )
-        warning.add_response("back", _("Cancel", lang) if manual_notices else _("Back", lang))
-        warning.add_response("continue", _("Force continue", lang) if manual_notices else _("Continue", lang))
+        warning.add_response("back", _("Back", lang))
+        warning.add_response("continue", _("Continue", lang))
         warning.set_response_appearance(
-            "continue", Adw.ResponseAppearance.DESTRUCTIVE if manual_notices else Adw.ResponseAppearance.SUGGESTED
+            "continue", Adw.ResponseAppearance.SUGGESTED
         )
         warning.set_default_response("back")
         warning.set_close_response("back")
@@ -7781,10 +8147,13 @@ def incomplete_feature_steps(outcomes):
     )
 
 
-def ordered_progress_steps(plan: InstallPlan, step_titles):
+def ordered_progress_steps(plan: InstallPlan, step_titles, *, execution_policy=None):
     """Return localized progress rows in canonical executor order."""
 
-    pipeline = describe_installation_pipeline(plan)
+    if execution_policy is not None:
+        pipeline = describe_installation_pipeline(plan, execution_policy=execution_policy)
+    else:
+        pipeline = describe_installation_pipeline(plan)
     missing_titles = tuple(
         step_id for step_id, _weight in pipeline if step_id not in step_titles
     )
@@ -7849,6 +8218,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "configure-system": _(
             "Configure account, region, timezone, and machine identity", lang
         ),
+        "activate-pro-license": _(
+            "Activate AnduinOS online", lang
+        ),
         "select-fastest-apt-mirror": _(
             "Select fastest package mirror", lang
         ),
@@ -7870,6 +8242,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "verify-dkms-signatures": _(
             "Verify kernel module signatures", lang
         ),
+        "prepare-display-compatibility": _(
+            "Prepare display compatibility mode", lang
+        ),
         "install-bootloader": _("Install bootloader", lang),
         "create-fallback-boot-chain": _("Create fallback boot chain", lang),
         "deploy-recovery-environment": _("Deploy recovery environment", lang),
@@ -7890,7 +8265,15 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         margin_start=12,
         margin_end=12,
     )
-    for step_id, title in ordered_progress_steps(plan, step_titles):
+    from installer_core.validation import ExecutionPolicy
+    _exec_policy = (
+        ExecutionPolicy.PRO
+        if shared.get("has_pro_entitlement")
+        else ExecutionPolicy.RELEASE
+    )
+    for step_id, title in ordered_progress_steps(
+        plan, step_titles, execution_policy=_exec_policy
+    ):
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         light = Gtk.Label(label="○", width_chars=2)
         light.add_css_class("step-light")
@@ -8350,9 +8733,14 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
             else ExecutorClient(destructive_test=bool(shared.get("_encryption_preview")),
                                 has_pro_entitlement=bool(shared.get("has_pro_entitlement")))
         )
+        run_kwargs = {"encryption_credentials": encryption_credentials}
+        if shared.get("pro_activation_code") is not None:
+            run_kwargs["pro_activation_code"] = shared["pro_activation_code"]
+        elif shared.get("pro_signed_license") is not None:
+            run_kwargs["signed_license"] = shared["pro_signed_license"]
         success, error = client.run(
             plan, log, update_progress, update_step_status,
-            encryption_credentials=encryption_credentials,
+            **run_kwargs,
         )
         on_done(success, error)
 
@@ -8431,15 +8819,6 @@ def _copy_log(log_buf, widget):
 
 
 # ── page 11: Done (standalone, for future use) ───────────────────────────
-
-def build_done_page(shared, nav_view):
-    """Simple post-install page. Currently unused — progress page handles both states."""
-    lang = shared.get("lang", DEFAULT_LANGUAGE)
-    page = Adw.NavigationPage(title=_("Installation Complete", lang))
-    page.set_tag("done")
-    page.set_child(Gtk.Label(label=_("Installation Complete", lang)))
-    return page
-
 
 # ── build all pages (called from main.py) ─────────────────────────────────
 

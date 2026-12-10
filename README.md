@@ -1,15 +1,35 @@
 <a name="anduinos-packages"></a>
 # Aiursoft AnduinOS Packages
 
-[![GPL licensed](https://img.shields.io/badge/license-GPL-blue.svg)](https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/LICENSE)
+[![GPL licensed](https://img.shields.io/badge/license-GPLv3-blue.svg)](https://github.com/AiursoftWeb/AnduinOS-Packages/blob/master/LICENSE)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.anduinos.com%2F)](https://www.anduinos.com/)
+[![Documentation](https://img.shields.io/badge/docs-docs.anduinos.com-0d6efd)](https://docs.anduinos.com/)
+[![APKG Toolchain](https://img.shields.io/badge/toolchain-APKG-2b3137)](https://github.com/AiursoftWeb/Apkg)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2)](https://discord.gg/YGBzvmyBrR)
 
-AnduinOS APKG package sources.
+Declarative Debian package sources (`.aosproj`) for AnduinOS 2, built for `amd64` and `arm64` with [APKG](https://github.com/AiursoftWeb/Apkg).
 
 ## Overview
 
 ### What is AnduinOS Packages?
 
-This repository maintains the APKG package sources used by AnduinOS: package definitions, payloads, build helpers, maintainer scripts and package-owned tests. It is distinct from the ISO assembler and from the package-hosting service.
+AnduinOS 2 deliberately separates operating-system engineering into three open-source repositories: **[AnduinOS-Packages](https://github.com/AiursoftWeb/AnduinOS-Packages)** (this repository — the declarative `.deb` package sources published to `packages.anduinos.com`), **[AnduinOS-2](https://github.com/AiursoftWeb/AnduinOS-2)** (the declarative ISO assembler and QEMU acceptance harness that consumes those published packages), and **[APKG](https://github.com/AiursoftWeb/Apkg)** (the open-source MSBuild-based Debian packaging SDK, CLI, and signed APT repository server).
+
+Rather than patching a live root filesystem with ad-hoc chroot scripts during ISO generation, every AnduinOS capability—from bootloader signing and offline snapshot recovery to memory scheduling, desktop tooling, and upstream package overrides—is packaged as an independently versioned, linted, and tested Debian package with explicit `Depends`, `Provides`, `Conflicts`, and `Replaces` contracts. Existing installations therefore receive system improvements through ordinary `apt` transactions, and contributors can build and unit-test individual subsystems in isolation without rebuilding an ISO.
+
+### Architectural subsystems
+
+The repository contains 90+ modular `.aosproj` package projects organized across five primary layers:
+
+| Subsystem | Representative packages | Responsibility |
+| --- | --- | --- |
+| **Boot, signing & offline recovery** | `anduinos-grub`, `anduinos-shim-signed`, `anduinos-secureboot-toolkit`, `anduinos-boot-tools`, `anduinos-recovery-env` | Pure Dracut initramfs integration, AnduinOS-maintained GRUB with Btrfs/LUKS2/Argon2 support, unified machine-local MOK signing (GRUB + DKMS), and the independent 256 MiB offline recovery system (Rust engine + C/LVGL UI). |
+| **Installer & storage** | `anduinos-installer-beta`, `anduinos-btrfs-snapshots-manager`, `anduinos-rescue-center`, `anduinos-live-layers` | Native GTK4 fixed-plan installer, Btrfs subvolume and pre-DPKG snapshot lifecycle management, per-file history recovery, and Factory Reset baselines. |
+| **Resource & kernel policy** | `anduinos-swap-config`, `anduinos-swapcontrol-gtk`, `anduinos-uresourced`, `anduinos-kernel-parameters`, `anduinos-system-tweaks` | Zram-first layered Swap, cgroups v2 desktop resource protection (`uresourced`) + scoped `systemd-oomd`, `preempt=full`, TCP BBR, unprivileged user-namespace AppArmor compatibility, and raised inotify limits. |
+| **Packaging & upstream overrides** | `anduinos-no-snapd`, `firefox-anduinos`, `anduinos-apt-config`, `base-files`, `firmware-sof-anduinos`, `alsa-ucm-conf-anduinos` | Default Snap blocking with explicit opt-out, native Mozilla Firefox `.deb`, signed APT/`unattended-upgrades` policy, OS identity with no-op `50-motd-news`, and updated audio/firmware packages. |
+| **Desktop applications & session** | `anduinos-control-panel`, `anduinos-driver-center`, `anduinos-oobe`, `anduinos-appearance`, `anduinos-yubikey-manager`, `anduinos-gnome-extensions` | First-party GTK administration utilities, Wayland GNOME session defaults, themes, and curated GNOME Shell extensions. |
+
+For the user- and administrator-facing behavioral specification of how these packages differ from stock Ubuntu, see [Differences from Ubuntu](https://docs.anduinos.com/Differences-From-Ubuntu.html).
 
 ## Installation
 
@@ -85,7 +105,7 @@ User **cannot** install both.  Dpkg removes the Ubuntu package at install time.
 | 18 | `plymouth-anduinos` | `plymouth-theme-spinner` | yes | Boot splash in `themes/anduinos/` namespace |
 | 19 | `gnome-shell-extension-appindicator-anduinos` | `gnome-shell-extension-appindicator` | yes | Same UUID: `appindicatorsupport@rgcjonas.gmail.com` |
 | 20 | `gnome-shell-extension-dash-to-panel-anduinos` | `gnome-shell-extension-dash-to-panel` | yes | Same UUID: `dash-to-panel@jderose9.github.com` |
-| 21 | `gnome-shell-extension-desktop-icons-ng-anduinos` | `gnome-shell-extension-desktop-icons-ng` | yes | Same UUID: `ding@rastersoft.com` (original DING) |
+| 21 | `gnome-shell-extension-desktop-icons-ng-anduinos` / `gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos` | `gnome-shell-extension-desktop-icons-ng` | yes | Same UUID: `ding@rastersoft.com` (long-term dual-maintained GTK 4 / GTK 3 variants; see §D.3) |
 
 ---
 
@@ -301,13 +321,17 @@ Run through this table each month. If anything has changed upstream, follow the 
 | # | What | Where to check | Update action |
 |---|---|---|---|
 | 1 | **Apkg client** | `apkg/download.sh` (`VERSION`) + [apkg-nuget] | Update version and checksums → section B.4 |
-| 2 | **Fluent GTK theme** | `anduinos-fluent-gtk-theme/download.sh:5` (commit) + [gtk-repo] | Update commit → section B |
-| 3 | **Fluent icon theme** | `anduinos-fluent-icon-theme/download.sh:5` (commit) + [icon-repo] | Update commit → section B |
-| 4 | **ALSA UCM Conf** | `alsa-ucm-conf-anduinos/download.sh:5` (commit) + upstream [alsa-repo] | Update commit → section B |
-| 5 | **SOF firmware** | `firmware-sof-anduinos/download.sh:5` (`SOF_VERSION`) + upstream [sof-releases] | Update version → section C |
-| 6 | **Xbox Controller Driver** | `anduinos-xbox-controller-driver/download.sh` (`COMMIT_ID`) + [xpadneo-repo] | Update commit → section B |
-| 7 | **GNOME Shell version map** | `lib/gnome-versions.sh:3-7` — compare with Ubuntu's `gnome-shell` package for each supported suite | Update map → section D |
-| 8 | **GNOME Shell extensions** | Run a CI build — the resolver fetches the latest compatible version dynamically | Update version → section D |
+| 2 | **Fluent GTK theme** | `anduinos-fluent-gtk-theme/download.sh` **and** `anduinos-gdm3-wallpaper/download.sh` (commit) + [gtk-repo] | Update both commits & revisions together → section B |
+| 3 | **Fluent icon theme** | `anduinos-fluent-icon-theme/download.sh` (commit) + [icon-repo] | Update commit → section B |
+| 4 | **ALSA UCM Conf** | `alsa-ucm-conf-anduinos/download.sh` (commit + `MAX_UCM_SYNTAX`) + [alsa-repo] | Update commit only within `libasound2t64` syntax ceiling → section B |
+| 5 | **SOF firmware** | `firmware-sof-anduinos/download.sh` (`SOF_VERSION`) + [sof-releases] | Update version → section C |
+| 6 | **Xbox Controller Driver** | `anduinos-xbox-controller-driver/download.sh` (`COMMIT_ID`, `VERSION`) + [xpadneo-repo] | Update commit + DKMS version in scripts → section B |
+| 7 | **Pinned native upstream builds** | `anduinos-uresourced/build.sh` ([uresourced-tags]) + `anduinos-recovery-env/build.py` (`LVGL_VERSION`, [lvgl-releases]) | Check stable tags; update when relevant fixes ship → section B.5 |
+| 8 | **GNOME Shell version map** | `lib/gnome-versions.sh` — compare with Ubuntu's `gnome-shell` package for each supported suite | Update map & audit extensions for pruning → section D |
+| 9 | **GNOME Shell extensions (13 auto + 2 DING)** | 13 packages via `lib/resolve-gnome-ext.py`; **2 DING packages** (`gnome-shell-extension-desktop-icons-ng*-anduinos/download.sh`) use hardcoded EGO review zip IDs | Check EGO `pk` IDs for `ding@rastersoft.com`; bump revisions when publishing updates → section D |
+| 10 | **Upstream-derived `.deb` & `prod` freshness** | `firefox-anduinos` (Mozilla APT) + 4 Ubuntu-derived `.aosproj` packages (`base-files`, `plymouth-anduinos`, `anduinos-software-properties-common`, `firmware-sof-anduinos`) | Verify mirrors **and** check that `packages.anduinos.com` (`prod`) is not lagging behind `apkg-dev` / Mozilla → section E |
+
+**Explicitly excluded from the monthly routine (on-demand only):** `anduinos-bash-guess-command` (`carapace-bin` is an offline corpus generator, not packaged into the `.deb`), `anduinos-why-ai` (pinned GGUF weight), and `anduinos-whisper-worker` (pinned Whisper weight). Keep their versions and hashes pinned; upgrade only when intentionally refreshing the corpus or model.
 
 [sof-releases]: https://github.com/thesofproject/sof-bin/releases
 [alsa-repo]: https://github.com/alsa-project/alsa-ucm-conf
@@ -315,12 +339,14 @@ Run through this table each month. If anything has changed upstream, follow the 
 [icon-repo]: https://github.com/vinceliuice/Fluent-icon-theme/
 [xpadneo-repo]: https://github.com/atar-axis/xpadneo/
 [apkg-nuget]: https://www.nuget.org/packages/Aiursoft.Apkg.Client
+[uresourced-tags]: https://gitlab.freedesktop.org/benzea/uresourced/-/tags
+[lvgl-releases]: https://github.com/lvgl/lvgl/releases
 
 ---
 
 #### B. Pinned Upstream Packages
 
-Four packages clone a git repo and pin to a specific commit hash. Both the **commit hash** and the **`.aosproj` PackageVersion** must be updated together. The Apkg client is pinned to a NuGet release and is covered separately in section B.4.
+Five `download.sh` scripts across four upstream git repos (`anduinos-fluent-gtk-theme`, `anduinos-gdm3-wallpaper`, `anduinos-fluent-icon-theme`, `alsa-ucm-conf-anduinos`, and `anduinos-xbox-controller-driver`) pin to a specific commit hash. Both the **commit hash** and the **`.aosproj` PackageVersion** must be updated together. The Apkg client (NuGet) and low-frequency native source builds (`uresourced`, `lvgl`) are covered in sections B.4 and B.5.
 
 ##### B.1 Check for updates
 
@@ -341,6 +367,8 @@ git ls-remote https://github.com/atar-axis/xpadneo.git HEAD
 Compare upstream HEAD with the pinned commit in each `download.sh`, then select a reference according to the policy above. A different HEAD does not automatically authorize a development snapshot after a package has switched to stable releases.
 
 For **ALSA UCM Conf**, check the upstream `configure.ac` for the version. For **Fluent** packages, check [GitHub releases](https://github.com/vinceliuice/Fluent-gtk-theme/releases) for the current upstream version (informational — not encoded in PackageVersion).
+
+> **⚠️ ALSA UCM2 Syntax compatibility trap:** Do **not** blindly advance `alsa-ucm-conf-anduinos` to upstream `HEAD`. Upstream UCM2 profiles can adopt a newer `Syntax N` level (for example, commit `4bbf5cc` bumped `HDA.conf` and `sof-hda-dsp.conf` to `Syntax 10` for an unreleased `alsa-lib`) before Ubuntu's `libasound2t64` supports it (Resolute `1.2.15.3` and Stonking `1.2.16.1` support up to `Syntax 8`), which causes `alsaucm` to fail with `Incompatible syntax` (`-22`) and breaks Intel SOF/HDA audio routing on real hardware. Keep `MAX_UCM_SYNTAX` in `alsa-ucm-conf-anduinos/download.sh` aligned with target suites' `libasound2t64`, keep `scripts/verify-ucm-syntax.py` enforced, and verify `sudo alsaucm listcards` on a real machine after upgrading.
 
 ##### B.2 Apply the update
 
@@ -417,6 +445,15 @@ sudo apt install -y --allow-downgrades ./bin/apkg_*_amd64.deb
 
 Do not commit `apkg/deploy/`; it is regenerated by `download.sh` during the build.
 
+##### B.5 Low-frequency pinned native builds (`uresourced`, `lvgl`)
+
+Two native packages fetch a pinned upstream source tag during build:
+
+- `anduinos-uresourced/build.sh` — pins a `benzea/uresourced` release tag (`uresourced-vX.Y.Z.tar.bz2`).
+- `anduinos-recovery-env/build.py` — pins `LVGL_VERSION` from `lvgl/lvgl`.
+
+Check their upstream stable tags monthly. Upgrade only when a new stable tag carries relevant bug, security, or compatibility fixes, bump `<PackageVersion>` in the corresponding `.aosproj`, and run that package's release tests.
+
 ---
 
 #### C. Firmware SOF (Version-Pinned Tarball)
@@ -454,11 +491,15 @@ apkg publish
 
 ---
 
-#### D. GNOME Shell Extensions (14 dynamically resolved packages)
+#### D. GNOME Shell Extensions (19 packages: 13 auto-resolved, 2 pinned-ID DING, 4 first-party)
 
-These are resolved **dynamically at build time**: the resolver (`lib/resolve-gnome-ext.py`) queries `extensions.gnome.org` for the best compatible version for each target GNOME Shell version. This means extension code is always up-to-date on every build — no monthly check needed for the extension code itself.
+Of the 19 `gnome-shell-extension-*` packages in this repository:
 
-However, two things still need attention:
+- **13 packages** are resolved dynamically at build time via `lib/resolve-gnome-ext.py` against `extensions.gnome.org`.
+- **2 DING packages** (`gnome-shell-extension-desktop-icons-ng-anduinos` and `gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos`) currently pin explicit `extensions.gnome.org` review download zip IDs in `download.sh` and must be checked explicitly.
+- **4 first-party extensions** (`anduinos-loc`, `no-power-icon`, `noti-bottom-right`, `proxy-switcher`) are maintained directly in `assets/`.
+
+Three things need regular attention:
 
 ##### D.1 GNOME Shell version map (`lib/gnome-versions.sh`)
 
@@ -485,7 +526,7 @@ declare -A GNOME_TARGETS=(
 )
 ```
 
-After bumping the affected package versions, CI will build them with the updated GNOME version map; the resolver selects the appropriate upstream extension during each build.
+After bumping the affected package versions, CI will build them with the updated GNOME version map; the resolver selects the appropriate upstream extension during each build. On every GNOME Shell major bump, also run a **pruning audit** (see [DEV_GUIDE.md](DEV_GUIDE.md#engineering-controllability-and-scope-discipline)): retire any extension whose capability is absorbed upstream and evaluate consolidating trivial single-purpose patches.
 
 ##### D.2 Extension `.aosproj` version numbers
 
@@ -496,9 +537,13 @@ Each extension has its own `<PackageVersion>` in its `.aosproj`. Bump the Debian
 +<PackageVersion>2.0.3-2+$(SuiteShortName)</PackageVersion>
 ```
 
-##### D.3 Special-cased extension: desktop-icons-ng-anduinos
+##### D.3 Special-cased extensions: desktop-icons-ng (`ding@rastersoft.com`)
 
-`gnome-shell-extension-desktop-icons-ng-anduinos` explicitly conflicts with Ubuntu's `gnome-shell-extension-desktop-icons-ng` (same UUID `ding@rastersoft.com`). Its pre-build script downloads the upstream extension for each supported GNOME version and makes `app/ding.js` executable. The desktop context menu and its translations are left upstream.
+AnduinOS **long-term dual-maintains** both Desktop Icons NG packages — [`gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos`](gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos/README.md) (v85, GTK 3) and [`gnome-shell-extension-desktop-icons-ng-anduinos`](gnome-shell-extension-desktop-icons-ng-anduinos/README.md) (v105 GTK 4 on Resolute/Stonking; v85 GTK 3 on Noble). Both packages conflict with Ubuntu's `gnome-shell-extension-desktop-icons-ng` (same UUID `ding@rastersoft.com`) and with each other:
+
+- **Suite defaults:** Noble (GNOME 46) and Resolute (AnduinOS 2.0.x, GNOME 50) default to the GTK 3 package for fresh installs because GTK 4 suffered severe regressions on Resolute. Stonking (AnduinOS 2.1.x, GNOME 51) defaults to the GTK 4 package as the long-term forward path.
+- **Upgrade preservation:** `anduinos-gnome-extensions` declares the two packages as `|` `Recommends` alternatives (GTK 3 first on Noble/Resolute; GTK 4 first on Stonking), so ordinary `apt upgrade` preserves whichever variant a user already has installed rather than forcing a swap (for example, existing Resolute 2.0.0–2.0.3 systems that shipped GTK 4 stay on GTK 4 unless the user switches explicitly).
+- **Support & monthly check:** Do **not** retire the GTK 3 package or force-migrate existing users; bugs reported against either variant are investigated and fixed. Because both `download.sh` scripts pin explicit `extensions.gnome.org/review/download/<pk>.shell-extension.zip` URLs instead of calling `lib/resolve-gnome-ext.py`, check `https://extensions.gnome.org/extension-info/?uuid=ding@rastersoft.com` monthly to confirm the pinned `pk` IDs match the latest compatible release for each supported GNOME Shell version.
 
 ---
 
@@ -516,7 +561,7 @@ Five packages derive from upstream `.deb` packages at build time via `UpstreamUr
 
 These are rebuilt by CI and pull the latest upstream source at build time, so the **upstream base** stays up-to-date. `firmware-sof-anduinos` still needs the separate Intel release check from section C.
 
-**Monthly check**: confirm the mirrors (`https://mirror.aiursoft.com/ubuntu` and Mozilla APT) are syncing correctly. No code changes needed unless the upstream changes the package name or the mirror URL changes.
+**Monthly check**: confirm the mirrors (`https://mirror.aiursoft.com/ubuntu` and `https://packages.mozilla.org/apt`) are syncing correctly, **and** compare published versions on `packages.anduinos.com` (`prod`) against `apkg-dev.aiursoft.com` (`master`) and Mozilla APT. Because `firefox-anduinos` encodes `$(UpstreamVersion)` dynamically, `master` picks up new Mozilla releases whenever CI runs, whereas `prod` only advances when the `prod` branch is promoted/rebuilt — do not let production Firefox fall behind Mozilla security releases.
 
 ---
 
@@ -682,19 +727,20 @@ skips duplicate uploads after building and is not a substitute. Bump
 Package `needs` include both internal dependencies and all mandatory gates.
 See [DEV_GUIDE.md](DEV_GUIDE.md) for profile selection and the current workflow.
 For a new OS point release, follow the
-[selective version-bump checklist](DEV_GUIDE.md#preparing-a-new-anduinos-point-release).
+[selective version-bump checklist](DEV_GUIDE.md#preparing-a-new-anduinos-release).
 
 <a name="tldr-what-needs-manual-effort-vs-what-auto-builds"></a>
 **TL;DR: What needs manual effort vs what auto-builds**
 
 | Category | Packages | Monthly action |
 |---|---|---|
-| 🔧 **Manual — update commit/version** | Apkg client, Fluent GTK theme, Fluent icon theme, ALSA UCM Conf, Firmware SOF, Xbox Driver | Edit `download.sh` + bump `.aosproj` |
-| 🤖 **Auto — CI resolves at build time** | 14 GNOME Shell extensions | Bump their package versions and run CI; the resolver pulls compatible releases from extensions.gnome.org |
-| 🤖 **Auto — pulls latest upstream .deb** | base-files, plymouth, software-properties-common, firefox | Bump their package versions and run CI; the build pulls from Ubuntu/Mozilla mirrors |
-| 🤖 **Auto — metapackages** | anduinos-desktop, theme, desktop-core, etc. | Bump the package version and run CI when the dependency list changes |
+| 🔧 **Manual — update commit/version** | Apkg client, Fluent GTK (+ GDM wallpaper), Fluent icon, ALSA UCM (within `MAX_UCM_SYNTAX`), Firmware SOF, Xbox Driver (`xpadneo`), plus low-frequency `uresourced`/`lvgl` & pinned-ID DING extensions | Check upstream, edit `download.sh`/`build.*`, bump `.aosproj` |
+| 🤖 **Auto — CI resolves at build time** | 13 GNOME Shell extensions (`resolve-gnome-ext.py`) | Verify `lib/gnome-versions.sh`; bump package versions when publishing updated upstream extensions |
+| 🤖 **Auto — pulls latest upstream .deb** | `base-files`, `plymouth-anduinos`, `anduinos-software-properties-common`, `firefox-anduinos` | Verify mirrors and confirm `prod` (`packages.anduinos.com`) is promoted so Firefox stays current |
+| 🤖 **Auto — metapackages** | `anduinos-desktop`, `anduinos-theme`, `anduinos-desktop-core`, etc. | Bump `<PackageVersion>` and run CI only when the dependency list changes |
+| ⏸️ **On-demand only (not monthly)** | `carapace-bin` (`anduinos-bash-guess-command`), GGUF/Whisper weights (`anduinos-why-ai`, `anduinos-whisper-worker`) | Keep pinned; refresh only when deliberately updating the corpus or model |
 
-**Bottom line:** Check the 6 pinned packages monthly. Any changed package needs a new version before CI can publish it; existing published versions are skipped.
+**Bottom line:** Check the pinned upstreams, DING zip IDs, GNOME version map, and `prod` Firefox freshness monthly. Any changed package needs a higher `<PackageVersion>` before CI publishes it; unchanged published versions are skipped.
 
 ---
 
@@ -704,6 +750,10 @@ The root README is repository documentation, not a package payload. Changes to p
 
 - [Package development guide](DEV_GUIDE.md): package ownership, build/test profiles and point-release preparation.
 - [Contribution instructions](CONTRIBUTING.md): the existing project-specific development conventions.
+- [Differences from Ubuntu](https://docs.anduinos.com/Differences-From-Ubuntu.html): technical reference of AnduinOS 2 behavioral departures from stock Ubuntu.
+- [APKG packaging guide](https://docs.anduinos.com/Apkg/Introduction.html) & [APKG source repository](https://github.com/AiursoftWeb/Apkg): `.aosproj` packaging SDK, CLI, and APT repository server.
+- [AnduinOS-2 ISO builder](https://github.com/AiursoftWeb/AnduinOS-2): declarative live/install ISO assembly and QEMU acceptance testing.
+- Community: [GitHub Discussions](https://github.com/Anduin2017/AnduinOS/discussions) · [Discord](https://discord.gg/YGBzvmyBrR) · [Reddit](https://reddit.com/r/AnduinOS/)
 
 ## How to contribute
 

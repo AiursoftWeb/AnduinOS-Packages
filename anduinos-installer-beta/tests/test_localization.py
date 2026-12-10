@@ -55,7 +55,7 @@ class LocalizationTests(unittest.TestCase):
             block_reason=NtfsResizeBlockReason.CHECK_REQUIRED,
             message="Run chkdsk /f and please try again, or see option -f.",
         )
-        self.assertEqual(len(LANGUAGES), 28)
+        self.assertEqual(len(LANGUAGES), 29)
         for language in LANGUAGES:
             with self.subTest(language=language.code):
                 namespace = {"_": _, "lang": language.code,
@@ -132,6 +132,47 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(_("Next", DEFAULT_LANGUAGE), "Next")
         self.assertNotEqual(_("Next", "zh_CN"), "Next")
         self.assertNotEqual(_("Next", "de"), "Next")
+        self.assertEqual(_("Next", "hr"), "Dalje")
+        self.assertEqual(_("Croatian", "hr"), "Hrvatski")
+
+    def test_croatian_unencrypted_installation_warning_is_localized(self):
+        source = (
+            "Anyone with physical access to this computer will be able to access "
+            "your data. Set a disk password to protect your data."
+        )
+        self.assertEqual(
+            _(source, "hr"),
+            "Svatko tko ima fizički pristup ovom računalu moći će pristupiti "
+            "vašim podacima. Postavite lozinku diska kako biste zaštitili "
+            "svoje podatke.",
+        )
+
+    def test_bypass_payment_notice_is_localized_in_all_supported_languages(self):
+        source = (
+            "Friend, using this option lets you skip payment and use AnduinOS's "
+            "paid features directly, and doing so is completely legal. AnduinOS "
+            "itself respects the GPL license. If you are going through hard times "
+            "or urgently need these features, you are welcome to do this. "
+            "However, it leaves our team without return for our development work. "
+            "So if things go better for you in the future, please come back and "
+            "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+            "thank you for choosing our system."
+        )
+        for language in LANGUAGES:
+            with self.subTest(language=language.code):
+                translated = _(source, language.code)
+                self.assertTrue(translated)
+                self.assertIn("https://www.anduinos.com/pro", translated)
+                if language.code not in {DEFAULT_LANGUAGE, "en_GB"}:
+                    self.assertNotEqual(translated, source)
+        self.assertEqual(
+            _(source, "zh_CN"),
+            "朋友，使用这个参数，可以跳过付费，直接使用 AnduinOS 的付费功能，"
+            "而且是完全合法的。AnduinOS 本身也尊重 GPL 协议。如果你的生活有困难，"
+            "或急需这个功能，你可以这么做。但这会让我们团队无法得到开发的回报。"
+            "所以，如果将来你的生活顺利了，请回头再买一份 Pro 版本的授权"
+            "（https://www.anduinos.com/pro）。我们非常感谢你选择我们的系统。",
+        )
 
     def test_external_drive_mode_explanation_is_localized(self):
         source = (
