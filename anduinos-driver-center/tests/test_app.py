@@ -140,11 +140,19 @@ class AppTests(unittest.TestCase):
     def test_main_selects_separate_community_and_bypass_sessions(self):
         for entitled in (False, True):
             arguments = ["driver-center"] + (["--bypass-payment"] if entitled else [])
+            stderr = io.StringIO()
             with self.subTest(entitled=entitled), patch.object(app.sys, "argv", arguments), \
+                 patch.object(app.sys, "stderr", stderr), \
                  patch.object(app.Adw, "init"), patch.object(app, "DriverCenterApplication") as factory:
                 app.main()
                 factory.assert_called_once_with(bypass_payment=entitled)
                 factory.return_value.run.assert_called_once_with(arguments)
+            output = stderr.getvalue()
+            if entitled:
+                self.assertIn("GPL", output)
+                self.assertIn("https://www.anduinos.com/pro", output)
+            else:
+                self.assertEqual(output, "")
         normal, preview = app.DriverCenterApplication(), app.DriverCenterApplication(True)
         self.assertEqual(normal.get_application_id(), app.APP_ID)
         self.assertEqual(preview.get_application_id(), app.APP_ID + ".ProTest")
@@ -293,6 +301,42 @@ Driver operation completed successfully.
         with patch.object(app.Gio.Subprocess, "new") as spawn:
             app.DriverCenterWindow._open_about_anduinos(window)
         spawn.assert_called_once_with(["aosver"], app.Gio.SubprocessFlags.NONE)
+
+
+    def test_bypass_payment_notice_uses_red_ansi_only_on_color_tty_and_is_localized(self):
+        import gettext
+        import os
+
+        class TtyStringIO(io.StringIO):
+            def isatty(self):
+                return True
+
+        tty_stream = TtyStringIO()
+        with patch.dict(os.environ, {"TERM": "xterm-256color"}, clear=False):
+            os.environ.pop("NO_COLOR", None)
+            app._emit_bypass_payment_notice(stream=tty_stream)
+        self.assertTrue(tty_stream.getvalue().startswith("\033[1;31m"))
+        self.assertTrue(tty_stream.getvalue().endswith("\033[0m\n"))
+
+        no_color_stream = TtyStringIO()
+        with patch.dict(os.environ, {"NO_COLOR": "1", "TERM": "xterm-256color"}, clear=False):
+            app._emit_bypass_payment_notice(stream=no_color_stream)
+        self.assertNotIn("\033[", no_color_stream.getvalue())
+
+        pipe_stream = io.StringIO()
+        app._emit_bypass_payment_notice(stream=pipe_stream)
+        self.assertNotIn("\033[", pipe_stream.getvalue())
+
+        locale_dir = Path(__file__).resolve().parents[1] / "locale"
+        catalog = gettext.translation("anduinos-driver-center", localedir=str(locale_dir), languages=["zh_CN"])
+        self.assertEqual(
+            catalog.gettext(app._bypass_payment_notice()),
+            "朋友，使用这个参数，可以跳过付费，直接使用 AnduinOS 的付费功能，"
+            "而且是完全合法的。AnduinOS 本身也尊重 GPL 协议。如果你的生活有困难，"
+            "或急需这个功能，你可以这么做。但这会让我们团队无法得到开发的回报。"
+            "所以，如果将来你的生活顺利了，请回头再买一份 Pro 版本的授权"
+            "（https://www.anduinos.com/pro）。我们非常感谢你选择我们的系统。",
+        )
 
 
 if __name__ == "__main__":
