@@ -64,7 +64,9 @@ Control Panel wait behavior as `legacy-pending` until confirmed. On live hosts
 `anduinos_boot_policy.py migrate-system`, which wraps legacy installer timeout
 overrides (`11_anduinos_display`, `42_anduinos_windows`, `43_anduinos_linux`)
 behind a runtime guard on `anduinos_boot_policy.py` so switching back to Ubuntu
-upstream GRUB remains reversible.
+upstream GRUB remains reversible. See [ARCHITECTURE.md](./ARCHITECTURE.md) for
+the full boot policy architecture, priority matrix, environment variable
+contract, and upstream GRUB invariants.
 
 `assemble-efi.py` reads the matching official unsigned EFI's module list,
 font and SBAT, adds Btrfs/LUKS2/Argon2 plus OpenPGP/hashsum verification
