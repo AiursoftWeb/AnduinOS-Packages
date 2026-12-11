@@ -975,3 +975,105 @@ class WindowScanTests(unittest.TestCase):
                 self.assertEqual(ambiguous_banners[0].get_button_label(), "Apply Changes")
             finally:
                 window.destroy()
+
+
+    def test_broken_nvidia_beats_secure_boot_and_new_recommendation_and_repairs_unlisted_branch(self):
+        from anduinos_driver_center.encryption import EncryptionState
+        unready_sb = SecureBootState(True, False, False, False, None)
+        xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+        dkms = DkmsState()
+        audio = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        printing = PrintingState(True, True, (), (), None, (), (), (), ())
+        recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application)
+            try:
+                # Case 1: old branch (595-open) installed, 620-open is newly recommended, Secure Boot MOK unready.
+                old_branch_device = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "TU106 [GeForce RTX 2060 SUPER]",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=False,
+                    active_driver_error="NVIDIA kernel module is missing for the running kernel",
+                    nvidia_module_available=False,
+                    options=(
+                        DriverOption("nvidia-driver-620-open", "distro non-free recommended", recommended=True, installed=False),
+                        DriverOption("nvidia-driver-595-open", "distro non-free", installed=True),
+                    ),
+                )
+                self.assertEqual(
+                    app.DriverCenterWindow._graphics_navigation_summary(old_branch_device),
+                    "Driver status: Support needs attention",
+                )
+                home = window._home_page(
+                    GraphicsScan(devices=(old_branch_device,)),
+                    unready_sb, xbox, audio, printing, dkms, recovery, EncryptionState(),
+                )
+                labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
+                self.assertIn("Support needs attention", labels)
+                self.assertIn("NVIDIA kernel module is missing for the running kernel", labels)
+
+                gpu_page = window._graphics_page(old_branch_device, unready_sb)
+                banners = [w for w in descendants(gpu_page) if isinstance(w, Adw.Banner)]
+                repair_banner = next(b for b in banners if b.get_button_label() == "Repair & Reinstall")
+                with patch.object(window, "_run_action") as run_action:
+                    repair_banner.emit("button-clicked")
+                    run_action.assert_called_once()
+                    self.assertEqual(run_action.call_args.args[1], ["repair-nvidia", "nvidia-driver-595-open"])
+
+                # Case 2: obsolete transitional branch (e.g. 615-open) dropped from ubuntu-drivers devices.
+                unlisted_device = replace(
+                    old_branch_device,
+                    options=(
+                        DriverOption("nvidia-driver-620-open", "distro non-free recommended", recommended=True, installed=False),
+                    ),
+                )
+                unlisted_page = window._graphics_page(unlisted_device, unready_sb)
+                unlisted_banners = [w for w in descendants(unlisted_page) if isinstance(w, Adw.Banner)]
+                unlisted_repair = next(b for b in unlisted_banners if b.get_button_label() == "Repair & Reinstall")
+                with patch.object(window, "_run_action") as run_action:
+                    unlisted_repair.emit("button-clicked")
+                    run_action.assert_called_once()
+                    self.assertEqual(run_action.call_args.args[1], ["repair-nvidia", "nvidia-driver-620-open"])
+
+                # Case 3: fresh install on nouveau (healthy, no NVIDIA installed) still prompts Secure Boot first.
+                fresh_device = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "TU106 [GeForce RTX 2060 SUPER]",
+                    active_driver="nouveau",
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    options=(
+                        DriverOption("nvidia-driver-620-open", "distro non-free recommended", recommended=True, installed=False),
+                    ),
+                )
+                fresh_home = window._home_page(
+                    GraphicsScan(devices=(fresh_device,)),
+                    unready_sb, xbox, audio, printing, dkms, recovery, EncryptionState(),
+                )
+                fresh_hero = next(w for w in descendants(fresh_home) if w.has_css_class("hero-card"))
+                fresh_hero_labels = [w.get_label() for w in descendants(fresh_hero) if isinstance(w, Gtk.Label)]
+                self.assertIn("Secure Boot", fresh_hero_labels)
+                self.assertNotIn("Support needs attention", fresh_hero_labels)
+            finally:
+                window.destroy()

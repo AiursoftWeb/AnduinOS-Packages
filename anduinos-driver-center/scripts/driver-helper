@@ -264,10 +264,17 @@ def install_driver(package: str) -> None:
         repair_nvidia_stack(package)
 
 
+def has_installed_nvidia_driver() -> bool:
+    return any(
+        NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+        for pkg in installed_nvidia_packages()
+    )
+
+
 def repair_nvidia_driver(package: str) -> None:
     if package not in available_driver_packages():
         raise ValueError("The selected package is not offered by ubuntu-drivers")
-    if not package_is_installed(package):
+    if not package_is_installed(package) and not has_installed_nvidia_driver():
         raise ValueError("The selected NVIDIA driver is not installed")
     apt_update()
     run(["ubuntu-drivers", "install", package])
@@ -277,6 +284,13 @@ def repair_nvidia_driver(package: str) -> None:
 def install_recommended() -> None:
     apt_update()
     run(["ubuntu-drivers", "install"])
+    installed_drivers = [
+        pkg.split(":", 1)[0]
+        for pkg in installed_nvidia_packages()
+        if NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+    ]
+    if len(installed_drivers) == 1 and not kernel_has_nvidia_module(os.uname().release):
+        repair_nvidia_stack(installed_drivers[0])
 
 
 def update_driver(package: str) -> None:

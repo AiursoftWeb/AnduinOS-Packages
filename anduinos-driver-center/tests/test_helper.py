@@ -506,5 +506,64 @@ class HelperTests(unittest.TestCase):
         candidate.assert_not_called()
 
 
+    def test_repair_nvidia_driver_allows_switching_from_installed_obsolete_branch(self):
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"nvidia-driver-620-open"},
+            ),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                return_value=["nvidia-driver-615-open"],
+            ),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "repair_nvidia_stack") as repair,
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_driver("nvidia-driver-620-open")
+        update.assert_called_once_with()
+        run.assert_called_once_with(["ubuntu-drivers", "install", "nvidia-driver-620-open"])
+        repair.assert_called_once_with("nvidia-driver-620-open")
+
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"nvidia-driver-620-open"},
+            ),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(driver_helper, "installed_nvidia_packages", return_value=[]),
+            patch.object(driver_helper, "run") as run,
+        ):
+            with self.assertRaises(ValueError):
+                driver_helper.repair_nvidia_driver("nvidia-driver-620-open")
+            run.assert_not_called()
+
+    def test_install_recommended_repairs_missing_nvidia_module_for_running_kernel(self):
+        with (
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                return_value=["nvidia-driver-620-open", "nvidia-utils-620"],
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "kernel_has_nvidia_module", return_value=False),
+            patch.object(driver_helper, "repair_nvidia_stack") as repair,
+        ):
+            driver_helper.install_recommended()
+        update.assert_called_once_with()
+        run.assert_called_once_with(["ubuntu-drivers", "install"])
+        repair.assert_called_once_with("nvidia-driver-620-open")
+
+
 if __name__ == "__main__":
     unittest.main()

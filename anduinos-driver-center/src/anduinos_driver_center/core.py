@@ -459,6 +459,37 @@ def _active_graphics_driver(
     return True, None
 
 
+def _has_installed_nvidia_driver(
+    options: Sequence[DriverOption], runner: Runner
+) -> bool:
+    if any(
+        option.installed and option.package.startswith("nvidia-driver-")
+        for option in options
+    ):
+        return True
+    if not any(option.package.startswith("nvidia-driver-") for option in options):
+        return False
+    result = runner.run(
+        [
+            "dpkg-query",
+            "-W",
+            "-f=${binary:Package}\t${db:Status-Abbrev}\n",
+            "nvidia-driver-*",
+        ]
+    )
+    if result.returncode != 0:
+        return False
+    for line in result.stdout.splitlines():
+        fields = line.split("\t", 1)
+        if (
+            len(fields) == 2
+            and fields[0].startswith("nvidia-driver-")
+            and fields[1].startswith("ii ")
+        ):
+            return True
+    return False
+
+
 def _nvidia_module_version(runner: Runner) -> tuple[str | None, str | None]:
     module = runner.run(["modinfo", "-F", "version", "nvidia"])
     module_version = module.stdout.strip().splitlines()[0] if (
@@ -579,10 +610,7 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
             driver_state_known, active_driver = _active_graphics_driver(
                 identifier, runner
             )
-            has_installed_nvidia = any(
-                option.installed and option.package.startswith("nvidia-driver-")
-                for option in options
-            )
+            has_installed_nvidia = _has_installed_nvidia_driver(options, runner)
             driver_healthy, driver_version, driver_error, nvidia_module_available = _active_driver_health(
                 active_driver,
                 driver_state_known,
