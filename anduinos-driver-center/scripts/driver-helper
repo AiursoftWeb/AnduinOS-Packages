@@ -144,12 +144,108 @@ def nvidia_repair_packages(package: str, kernel_release: str) -> list[str]:
     return sorted(set(selected))
 
 
+def package_has_candidate(package: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["apt-cache", "policy", package],
+            capture_output=True,
+            text=True,
+            check=False,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except FileNotFoundError:
+        return False
+    if result.returncode != 0:
+        return False
+    for line in result.stdout.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("Candidate:"):
+            candidate = stripped.split(":", 1)[1].strip()
+            return bool(candidate) and candidate != "(none)"
+    return False
+
+
+def kernel_has_nvidia_module(kernel_release: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["modinfo", "-k", kernel_release, "nvidia"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError:
+        return False
+    return result.returncode == 0
+
+
+def nvidia_missing_kernel_packages(
+    package: str,
+    kernel_release: str,
+    installed: list[str] | None = None,
+) -> list[str]:
+    """Return prebuilt NVIDIA packages needed when the running kernel lacks a module."""
+    match = NVIDIA_DRIVER_PATTERN.fullmatch(package)
+    if not match:
+        raise ValueError("The selected package is not an NVIDIA driver metapackage")
+    family = match.group("series") + match.group("variant")
+    installed_packages = installed_nvidia_packages() if installed is None else installed
+    installed_names = {pkg.split(":", 1)[0] for pkg in installed_packages}
+    running_module_pkg = f"linux-modules-nvidia-{family}-{kernel_release}"
+    if running_module_pkg in installed_names:
+        return []
+    prefix = f"linux-modules-nvidia-{family}-"
+    has_prebuilt = any(name.startswith(prefix) for name in installed_names)
+    if f"nvidia-dkms-{family}" in installed_names and not has_prebuilt:
+        return []
+    flavor_metapackages = [
+        name
+        for name in sorted(installed_names)
+        if name.startswith(prefix)
+        and len(name) > len(prefix)
+        and name[len(prefix)].isalpha()
+    ]
+    targets: list[str] = []
+    if package_has_candidate(running_module_pkg):
+        targets.append(running_module_pkg)
+    for meta in flavor_metapackages:
+        if package_has_candidate(meta):
+            targets.append(meta)
+    if not targets:
+        return []
+    return sorted(set([package, *targets]))
+
+
 def repair_nvidia_stack(package: str) -> None:
     kernel_release = os.uname().release
+    installed = installed_nvidia_packages()
+    missing_kernel_packages = nvidia_missing_kernel_packages(
+        package, kernel_release, installed
+    )
+    if missing_kernel_packages:
+        run(["apt-get", "install", "-y", *missing_kernel_packages])
+    else:
+        match = NVIDIA_DRIVER_PATTERN.fullmatch(package)
+        family = match.group("series") + match.group("variant") if match else ""
+        installed_names = {pkg.split(":", 1)[0] for pkg in installed}
+        has_prebuilt = any(
+            name.startswith(f"linux-modules-nvidia-{family}-")
+            for name in installed_names
+        )
+        if (
+            family
+            and f"nvidia-dkms-{family}" in installed_names
+            and not has_prebuilt
+            and not kernel_has_nvidia_module(kernel_release)
+        ):
+            headers = f"linux-headers-{kernel_release}"
+            if not package_is_installed(headers) and package_has_candidate(headers):
+                run(["apt-get", "install", "-y", headers])
+            run(["dkms", "autoinstall", "-k", kernel_release])
     packages = nvidia_repair_packages(package, kernel_release)
-    if not packages:
+    if not packages and not missing_kernel_packages:
         raise RuntimeError("no installed packages from the selected NVIDIA family were found")
-    run(["apt-get", "install", "-y", "--reinstall", *packages])
+    if packages:
+        run(["apt-get", "install", "-y", "--reinstall", *packages])
     run(["depmod", "-a", kernel_release])
     # Static inspection only: loading a graphics module in the live desktop can
     # terminate the compositor. Activation is deliberately deferred to reboot.
@@ -168,10 +264,17 @@ def install_driver(package: str) -> None:
         repair_nvidia_stack(package)
 
 
+def has_installed_nvidia_driver() -> bool:
+    return any(
+        NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+        for pkg in installed_nvidia_packages()
+    )
+
+
 def repair_nvidia_driver(package: str) -> None:
     if package not in available_driver_packages():
         raise ValueError("The selected package is not offered by ubuntu-drivers")
-    if not package_is_installed(package):
+    if not package_is_installed(package) and not has_installed_nvidia_driver():
         raise ValueError("The selected NVIDIA driver is not installed")
     apt_update()
     run(["ubuntu-drivers", "install", package])
@@ -181,6 +284,13 @@ def repair_nvidia_driver(package: str) -> None:
 def install_recommended() -> None:
     apt_update()
     run(["ubuntu-drivers", "install"])
+    installed_drivers = [
+        pkg.split(":", 1)[0]
+        for pkg in installed_nvidia_packages()
+        if NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+    ]
+    if len(installed_drivers) == 1 and not kernel_has_nvidia_module(os.uname().release):
+        repair_nvidia_stack(installed_drivers[0])
 
 
 def update_driver(package: str) -> None:

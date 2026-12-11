@@ -641,5 +641,101 @@ driver   : nvidia-driver-595-server-open - distro non-free
         self.assertEqual(len(state.missing_required_packages), 6)
 
 
+    def test_graphics_reports_missing_nvidia_module_when_unbound(self):
+        path = "/sys/devices/pci0000:00/0000:01:00.0"
+        output = f"""== {path} ==
+vendor   : NVIDIA Corporation
+model    : TU106 [GeForce RTX 2060 SUPER]
+driver   : nvidia-driver-595-open - distro non-free recommended
+driver   : xserver-xorg-video-nouveau - distro free builtin
+"""
+        responses = {
+            ("lspci", "-k", "-s", "0000:01:00.0"): subprocess.CompletedProcess(
+                [],
+                0,
+                "01:00.0 VGA compatible controller: NVIDIA TU106\n"
+                "\tKernel modules: nvidiafb, nouveau\n",
+                "",
+            ),
+            ("modinfo", "-F", "version", "nvidia"): subprocess.CompletedProcess(
+                [], 1, "", "modinfo: ERROR: Module nvidia not found.\n"
+            ),
+        }
+        device = parse_ubuntu_driver_devices(
+            output,
+            FakeRunner(responses, installed={"nvidia-driver-595-open"}),
+        )[0]
+        self.assertTrue(device.driver_state_known)
+        self.assertIsNone(device.active_driver)
+        self.assertFalse(device.active_driver_healthy)
+        self.assertIs(device.nvidia_module_available, False)
+        self.assertIn("missing for the running kernel", device.active_driver_error)
+
+    def test_graphics_distinguishes_unbound_nvidia_with_available_module(self):
+        path = "/sys/devices/pci0000:00/0000:01:00.0"
+        output = f"""== {path} ==
+vendor   : NVIDIA Corporation
+model    : TU106 [GeForce RTX 2060 SUPER]
+driver   : nvidia-driver-595-open - distro non-free recommended
+"""
+        responses = {
+            ("lspci", "-k", "-s", "0000:01:00.0"): subprocess.CompletedProcess(
+                [],
+                0,
+                "01:00.0 VGA compatible controller: NVIDIA TU106\n"
+                "\tKernel modules: nvidiafb, nouveau, nvidia\n",
+                "",
+            ),
+            ("modinfo", "-F", "version", "nvidia"): subprocess.CompletedProcess(
+                [], 0, "595.112.07\n", ""
+            ),
+        }
+        device = parse_ubuntu_driver_devices(
+            output,
+            FakeRunner(responses, installed={"nvidia-driver-595-open"}),
+        )[0]
+        self.assertTrue(device.driver_state_known)
+        self.assertIsNone(device.active_driver)
+        self.assertFalse(device.active_driver_healthy)
+        self.assertIs(device.nvidia_module_available, True)
+        self.assertEqual(device.active_driver_error, "No kernel driver is bound to this device")
+
+
+    def test_graphics_detects_missing_nvidia_module_for_obsolete_unlisted_branch(self):
+        path = "/sys/devices/pci0000:00/0000:01:00.0"
+        output = f"""== {path} ==
+vendor   : NVIDIA Corporation
+model    : TU106 [GeForce RTX 2060 SUPER]
+driver   : nvidia-driver-620-open - distro non-free recommended
+driver   : xserver-xorg-video-nouveau - distro free builtin
+"""
+        responses = {
+            ("lspci", "-k", "-s", "0000:01:00.0"): subprocess.CompletedProcess(
+                [],
+                0,
+                "01:00.0 VGA compatible controller: NVIDIA TU106\n"
+                "\tKernel modules: nvidiafb, nouveau\n",
+                "",
+            ),
+            (
+                "dpkg-query",
+                "-W",
+                "-f=${binary:Package}\t${db:Status-Abbrev}\n",
+                "nvidia-driver-*",
+            ): subprocess.CompletedProcess(
+                [], 0, "nvidia-driver-615-open\tii \n", ""
+            ),
+            ("modinfo", "-F", "version", "nvidia"): subprocess.CompletedProcess(
+                [], 1, "", "modinfo: ERROR: Module nvidia not found.\n"
+            ),
+        }
+        device = parse_ubuntu_driver_devices(output, FakeRunner(responses))[0]
+        self.assertTrue(device.driver_state_known)
+        self.assertIsNone(device.active_driver)
+        self.assertFalse(device.active_driver_healthy)
+        self.assertIs(device.nvidia_module_available, False)
+        self.assertIn("missing for the running kernel", device.active_driver_error)
+
+
 if __name__ == "__main__":
     unittest.main()
