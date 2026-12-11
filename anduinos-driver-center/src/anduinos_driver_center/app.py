@@ -983,8 +983,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             title = nvidia_broken[0].title
             description = nvidia_broken[0].active_driver_error or _("Support needs attention")
             action = Gtk.Button(label=_("Available drivers"))
-            target = graphics_page_name(nvidia_broken[0])
-            action.connect("clicked", lambda _button: self._select_page(target))
+            hero_target = graphics_page_name(nvidia_broken[0])
+            action.connect("clicked", lambda _button, page=hero_target: self._select_page(page))
         elif (missing or updates) and not secure_boot.ready:
             badge_text = _("Action required")
             badge_class = "warning-pill"
@@ -1014,8 +1014,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             title = unhealthy[0].title
             description = unhealthy[0].active_driver_error or _("Support needs attention")
             action = Gtk.Button(label=_("Available drivers"))
-            target = graphics_page_name(unhealthy[0])
-            action.connect("clicked", lambda _button: self._select_page(target))
+            hero_target = graphics_page_name(unhealthy[0])
+            action.connect("clicked", lambda _button, page=hero_target: self._select_page(page))
         elif updates:
             badge_text = _("Update available")
             badge_class = "recommended-pill"
@@ -1272,13 +1272,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 if getattr(self, "license_state", SystemLicenseState.COMMUNITY) is SystemLicenseState.COMMUNITY
                 else _("Activate AnduinOS 2 Pro")
             )
-            for icon, title, target in (
+            for icon, title, pro_target in (
                 ("drive-harddisk-symbolic", _("Recovery Environment"), "recovery"),
                 ("changes-prevent-symbolic", _("Disk Encryption"), "encryption"),
             ):
                 cards.insert(self._overview_card(
                     icon, title, "👑 " + _("Pro feature"), subtitle,
-                    "pro-pill", target,
+                    "pro-pill", pro_target,
                 ), -1)
         content.append(cards)
 

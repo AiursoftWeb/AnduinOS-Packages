@@ -1031,6 +1031,13 @@ class WindowScanTests(unittest.TestCase):
                 labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
                 self.assertIn("Support needs attention", labels)
                 self.assertIn("NVIDIA kernel module is missing for the running kernel", labels)
+                hero_button = next(
+                    w for w in descendants(home)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Available drivers"
+                )
+                with patch.object(window, "_select_page") as select_page:
+                    hero_button.emit("clicked")
+                    select_page.assert_called_once_with("graphics-0")
 
                 gpu_page = window._graphics_page(old_branch_device, unready_sb)
                 banners = [w for w in descendants(gpu_page) if isinstance(w, Adw.Banner)]
