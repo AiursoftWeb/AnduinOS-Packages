@@ -898,6 +898,10 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             and not item[1].update_available
             and (item[0].restart_required or not item[1].active)
             and item[0].driver_state_known
+            and (
+                item[0].restart_required
+                or item[0].nvidia_module_available is not False
+            )
             and (item[0].restart_required or not (
                 item[0].active_driver
                 and item[0].active_driver.lower().replace("_", "-").startswith("nvidia")
@@ -906,7 +910,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         unhealthy = [
             device
             for device in graphics_scan.devices
-            if device.active_driver_healthy is False
+            if device.active_driver_healthy is False and not device.restart_required
         ]
 
         def graphics_page_name(device: HardwareDevice) -> str:
@@ -972,18 +976,6 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 "clicked",
                 lambda button: self._confirm_recommended_install(button),
             )
-        elif updates:
-            badge_text = _("Update available")
-            badge_class = "recommended-pill"
-            title = updates[0][0].title
-            description = version_summary(updates[0][1])
-            action = Gtk.Button(label=_("Update"))
-            action.add_css_class("suggested-action")
-            action.add_css_class("pill")
-            action.connect(
-                "clicked",
-                lambda button: self._confirm_driver_update(button, updates[0][1]),
-            )
         elif waiting_for_restart:
             badge_text = _("Reboot Required")
             badge_class = "warning-pill"
@@ -997,6 +989,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             action = Gtk.Button(label=_("Available drivers"))
             target = graphics_page_name(unhealthy[0])
             action.connect("clicked", lambda _button: self._select_page(target))
+        elif updates:
+            badge_text = _("Update available")
+            badge_class = "recommended-pill"
+            title = updates[0][0].title
+            description = version_summary(updates[0][1])
+            action = Gtk.Button(label=_("Update"))
+            action.add_css_class("suggested-action")
+            action.add_css_class("pill")
+            action.connect(
+                "clicked",
+                lambda button: self._confirm_driver_update(button, updates[0][1]),
+            )
         else:
             badge_text = _("Ready")
             badge_class = "success-pill"
@@ -1046,11 +1050,6 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             graphics_subtitle = missing[0][0].title
             graphics_class = "recommended-pill"
             graphics_target = graphics_page_name(missing[0][0])
-        elif updates:
-            graphics_state = _("Update available")
-            graphics_subtitle = version_summary(updates[0][1])
-            graphics_class = "recommended-pill"
-            graphics_target = graphics_page_name(updates[0][0])
         elif waiting_for_restart:
             graphics_state = _("Reboot Required")
             graphics_subtitle = waiting_for_restart[0][0].title
@@ -1061,6 +1060,11 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             graphics_subtitle = unhealthy[0].title
             graphics_class = "warning-pill"
             graphics_target = graphics_page_name(unhealthy[0])
+        elif updates:
+            graphics_state = _("Update available")
+            graphics_subtitle = version_summary(updates[0][1])
+            graphics_class = "recommended-pill"
+            graphics_target = graphics_page_name(updates[0][0])
         else:
             graphics_state = _("Ready")
             graphics_subtitle = (
@@ -1852,6 +1856,16 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         active_package = next(
             (option.package for option in device.options if option.active), None
         )
+        installed_nvidia = [
+            option.package
+            for option in device.options
+            if option.installed and option.package.startswith("nvidia-driver-")
+        ]
+        repairable_nvidia = (
+            active_package
+            if active_package and active_package.startswith("nvidia-driver-")
+            else installed_nvidia[0] if len(installed_nvidia) == 1 else None
+        )
         button = Gtk.Button(label=_("Apply Changes"))
         button.add_css_class("suggested-action")
         button.set_sensitive(False)
@@ -1945,6 +1959,22 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     )
                     if active_package
                     else lambda: button.emit("clicked")
+                ),
+            )
+            content.append(warning)
+        elif (
+            device.active_driver_healthy is False
+            and device.nvidia_module_available is False
+            and repairable_nvidia
+        ):
+            warning = self._warning_banner(
+                f'{_("Kernel module")}: {_("Missing")} · '
+                f'{device.active_driver_error or repairable_nvidia}',
+                _("Repair & Reinstall"),
+                lambda: self._run_action(
+                    button,
+                    ["repair-nvidia", repairable_nvidia],
+                    success_message=_("Restart required after installation"),
                 ),
             )
             content.append(warning)

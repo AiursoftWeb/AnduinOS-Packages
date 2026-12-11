@@ -851,3 +851,127 @@ class WindowScanTests(unittest.TestCase):
                             launch_aosver.assert_called_once_with()
                 finally:
                     window.destroy()
+
+
+    def test_missing_nvidia_module_reports_attention_instead_of_reboot_and_offers_repair(self):
+        from anduinos_driver_center.encryption import EncryptionState
+        ready_sb = self._ready_secure_boot()
+        xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+        dkms = DkmsState()
+        audio = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        printing = PrintingState(True, True, (), (), None, (), (), (), ())
+        recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application)
+            try:
+                for update_available in (False, True):
+                    with self.subTest(update_available=update_available):
+                        option = DriverOption(
+                            "nvidia-driver-595-open",
+                            "distro non-free recommended",
+                            recommended=True,
+                            installed=True,
+                            installed_version="595.58.03",
+                            candidate_version="595.112.07" if update_available else "595.58.03",
+                            update_available=update_available,
+                        )
+                        device = HardwareDevice(
+                            "/sys/devices/pci0000:00/0000:01:00.0",
+                            "NVIDIA Corporation",
+                            "TU106 [GeForce RTX 2060 SUPER]",
+                            active_driver=None,
+                            driver_state_known=True,
+                            active_driver_healthy=False,
+                            active_driver_error="NVIDIA kernel module is missing for the running kernel",
+                            nvidia_module_available=False,
+                            options=(option,),
+                        )
+                        home = window._home_page(
+                            GraphicsScan(devices=(device,)),
+                            ready_sb, xbox, audio, printing, dkms, recovery, EncryptionState(),
+                        )
+                        labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
+                        self.assertIn("Support needs attention", labels)
+                        self.assertIn("NVIDIA kernel module is missing for the running kernel", labels)
+                        self.assertNotIn("Reboot Required", labels)
+
+                        gpu_page = window._graphics_page(device, ready_sb)
+                        banners = [w for w in descendants(gpu_page) if isinstance(w, Adw.Banner)]
+                        self.assertEqual(len(banners), 1)
+                        self.assertEqual(banners[0].get_button_label(), "Repair & Reinstall")
+                        self.assertIn("Missing", banners[0].get_title())
+                        with patch.object(window, "_run_action") as run_action:
+                            banners[0].emit("button-clicked")
+                            run_action.assert_called_once()
+                            self.assertEqual(
+                                run_action.call_args.args[1],
+                                ["repair-nvidia", "nvidia-driver-595-open"],
+                            )
+                            self.assertEqual(
+                                run_action.call_args.kwargs.get("success_message"),
+                                "Restart required after installation",
+                            )
+
+                # When the module IS present for the running kernel, rebooting is still recommended.
+                reboot_option = DriverOption(
+                    "nvidia-driver-595-open",
+                    "distro non-free recommended",
+                    recommended=True,
+                    installed=True,
+                )
+                reboot_device = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "TU106 [GeForce RTX 2060 SUPER]",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=False,
+                    active_driver_error="No kernel driver is bound to this device",
+                    nvidia_module_available=True,
+                    options=(reboot_option,),
+                )
+                reboot_home = window._home_page(
+                    GraphicsScan(devices=(reboot_device,)),
+                    ready_sb, xbox, audio, printing, dkms, recovery, EncryptionState(),
+                )
+                reboot_labels = [w.get_label() for w in descendants(reboot_home) if isinstance(w, Gtk.Label)]
+                self.assertIn("Reboot Required", reboot_labels)
+
+                # Two co-installed NVIDIA variants refuse to guess which package to repair.
+                ambiguous_device = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "TU106 [GeForce RTX 2060 SUPER]",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=False,
+                    active_driver_error="NVIDIA kernel module is missing for the running kernel",
+                    nvidia_module_available=False,
+                    options=(
+                        DriverOption("nvidia-driver-595-open", "distro non-free recommended", recommended=True, installed=True),
+                        DriverOption("nvidia-driver-580-open", "distro non-free", installed=True),
+                    ),
+                )
+                ambiguous_page = window._graphics_page(ambiguous_device, ready_sb)
+                ambiguous_banners = [w for w in descendants(ambiguous_page) if isinstance(w, Adw.Banner)]
+                self.assertEqual(len(ambiguous_banners), 1)
+                self.assertEqual(ambiguous_banners[0].get_button_label(), "Apply Changes")
+            finally:
+                window.destroy()

@@ -363,5 +363,148 @@ class HelperTests(unittest.TestCase):
         run.assert_called_once_with(["cupsenable", "Lab"])
 
 
+    def test_nvidia_repair_installs_missing_prebuilt_module_and_flavor_metapackage(self):
+        before = [
+            "nvidia-driver-595-open",
+            "nvidia-utils-595",
+            "linux-modules-nvidia-595-open-7.0.0-44-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        after = [
+            "nvidia-driver-595-open",
+            "nvidia-utils-595",
+            "linux-modules-nvidia-595-open-7.0.0-48-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        with (
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                side_effect=[before, after],
+            ),
+            patch.object(
+                driver_helper,
+                "package_has_candidate",
+                side_effect=lambda pkg: pkg in {
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "linux-modules-nvidia-595-open-generic-hwe-26.04",
+                },
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-595-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call([
+                    "apt-get", "install", "-y",
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "linux-modules-nvidia-595-open-generic-hwe-26.04",
+                    "nvidia-driver-595-open",
+                ]),
+                call([
+                    "apt-get", "install", "-y", "--reinstall",
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "nvidia-driver-595-open",
+                    "nvidia-utils-595",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_repair_supports_transitional_branch_upgrade(self):
+        before = [
+            "nvidia-driver-615-open",
+            "linux-modules-nvidia-615-open-7.0.0-44-generic",
+            "linux-modules-nvidia-615-open-generic-hwe-26.04",
+        ]
+        after = [
+            "nvidia-driver-620-open",
+            "linux-modules-nvidia-620-open-7.0.0-48-generic",
+            "linux-modules-nvidia-620-open-generic-hwe-26.04",
+        ]
+        with (
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                side_effect=[before, after],
+            ),
+            patch.object(
+                driver_helper,
+                "package_has_candidate",
+                side_effect=lambda pkg: pkg == "linux-modules-nvidia-615-open-generic-hwe-26.04",
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-615-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call([
+                    "apt-get", "install", "-y",
+                    "linux-modules-nvidia-615-open-generic-hwe-26.04",
+                    "nvidia-driver-615-open",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_repair_builds_missing_dkms_module_for_running_kernel(self):
+        installed = ["nvidia-driver-595-open", "nvidia-dkms-595-open", "nvidia-utils-595"]
+        with (
+            patch.object(driver_helper, "installed_nvidia_packages", return_value=installed),
+            patch.object(driver_helper, "kernel_has_nvidia_module", return_value=False),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(driver_helper, "package_has_candidate", return_value=True),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-595-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call(["apt-get", "install", "-y", "linux-headers-7.0.0-48-generic"]),
+                call(["dkms", "autoinstall", "-k", "7.0.0-48-generic"]),
+                call([
+                    "apt-get", "install", "-y", "--reinstall",
+                    "nvidia-dkms-595-open",
+                    "nvidia-driver-595-open",
+                    "nvidia-utils-595",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_missing_kernel_packages_is_empty_when_running_module_is_installed(self):
+        installed = [
+            "nvidia-driver-595-open",
+            "linux-modules-nvidia-595-open-7.0.0-48-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        with patch.object(driver_helper, "package_has_candidate") as candidate:
+            result = driver_helper.nvidia_missing_kernel_packages(
+                "nvidia-driver-595-open", "7.0.0-48-generic", installed
+            )
+        self.assertEqual(result, [])
+        candidate.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

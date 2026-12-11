@@ -104,6 +104,7 @@ class HardwareDevice:
     active_driver_version: str | None = None
     active_driver_error: str | None = None
     restart_required: bool = False
+    nvidia_module_available: bool | None = None
     options: tuple[DriverOption, ...] = field(default_factory=tuple)
 
     @property
@@ -458,26 +459,48 @@ def _active_graphics_driver(
     return True, None
 
 
-def _active_driver_health(
-    active_driver: str | None,
-    driver_state_known: bool,
-    runner: Runner,
-) -> tuple[bool | None, str | None, str | None]:
-    """Verify the bound graphics driver without loading or switching modules."""
-    if not driver_state_known:
-        return None, None, "Kernel driver binding could not be determined"
-    if not active_driver:
-        return False, None, "No kernel driver is bound to this device"
-    if not active_driver.lower().replace("_", "-").startswith("nvidia"):
-        return True, None, None
-
+def _nvidia_module_version(runner: Runner) -> tuple[str | None, str | None]:
     module = runner.run(["modinfo", "-F", "version", "nvidia"])
     module_version = module.stdout.strip().splitlines()[0] if (
         module.returncode == 0 and module.stdout.strip()
     ) else None
+    if module_version:
+        return module_version, None
+    detail = (module.stderr or module.stdout).strip()
+    return None, detail or None
+
+
+def _active_driver_health(
+    active_driver: str | None,
+    driver_state_known: bool,
+    runner: Runner,
+    *,
+    has_installed_nvidia: bool = False,
+) -> tuple[bool | None, str | None, str | None, bool | None]:
+    """Verify the bound graphics driver without loading or switching modules."""
+    if not driver_state_known:
+        return None, None, "Kernel driver binding could not be determined", None
+    if not active_driver:
+        if has_installed_nvidia:
+            module_version, _detail = _nvidia_module_version(runner)
+            if not module_version:
+                return (
+                    False,
+                    None,
+                    "NVIDIA kernel module is missing for the running kernel",
+                    False,
+                )
+            return False, None, "No kernel driver is bound to this device", True
+        return False, None, "No kernel driver is bound to this device", None
+    if not active_driver.lower().replace("_", "-").startswith("nvidia"):
+        if has_installed_nvidia:
+            module_version, _detail = _nvidia_module_version(runner)
+            return True, None, None, module_version is not None
+        return True, None, None, None
+
+    module_version, detail = _nvidia_module_version(runner)
     if not module_version:
-        detail = (module.stderr or module.stdout).strip()
-        return False, None, detail or "NVIDIA kernel module metadata is unavailable"
+        return False, None, detail or "NVIDIA kernel module metadata is unavailable", False
 
     userspace = runner.run(
         [
@@ -492,14 +515,15 @@ def _active_driver_health(
     ) else None
     if not userspace_version:
         detail = (userspace.stderr or userspace.stdout).strip()
-        return False, module_version, detail or "nvidia-smi could not communicate with the driver"
+        return False, module_version, detail or "nvidia-smi could not communicate with the driver", True
     if userspace_version != module_version:
         return (
             False,
             module_version,
             f"NVIDIA version mismatch: kernel {module_version}, userspace {userspace_version}",
+            True,
         )
-    return True, module_version, None
+    return True, module_version, None, True
 
 
 def _options_with_active_driver(
@@ -555,8 +579,15 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
             driver_state_known, active_driver = _active_graphics_driver(
                 identifier, runner
             )
-            driver_healthy, driver_version, driver_error = _active_driver_health(
-                active_driver, driver_state_known, runner
+            has_installed_nvidia = any(
+                option.installed and option.package.startswith("nvidia-driver-")
+                for option in options
+            )
+            driver_healthy, driver_version, driver_error, nvidia_module_available = _active_driver_health(
+                active_driver,
+                driver_state_known,
+                runner,
+                has_installed_nvidia=has_installed_nvidia,
             )
             devices.append(
                 HardwareDevice(
@@ -570,6 +601,7 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
                     active_driver_version=driver_version,
                     active_driver_error=driver_error,
                     restart_required=nvidia_restart_required(active_driver, driver_version, runner),
+                    nvidia_module_available=nvidia_module_available,
                     options=_options_with_active_driver(
                         options, active_driver, driver_version
                     ),
