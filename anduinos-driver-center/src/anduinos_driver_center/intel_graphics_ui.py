@@ -177,6 +177,7 @@ class IntelGraphicsPage(Gtk.Box):
     def add_acceleration_group(self, content):
         group = Adw.PreferencesGroup(title=_("Intel acceleration packages"), description=_(
             "These optional packages provide video or compute acceleration on supported Intel GPUs."))
+        group.add_css_class("intel-acceleration")
         content.append(group)
         titles = {
             "intel-media-va-driver-non-free": _("VA-API video acceleration (non-free)"),

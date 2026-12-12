@@ -97,7 +97,7 @@ class IntelPageTests(unittest.TestCase):
                 installed = index == 1
                 self.assertEqual(rows[name].get_subtitle(), f"{name} · {'Installed' if installed else 'Not installed'}")
                 icons = {w.get_icon_name() for w in self.widgets(rows[name]) if isinstance(w, Gtk.Image)}
-                self.assertIn("emblem-ok-symbolic" if installed else "dialog-warning-symbolic", icons)
+                self.assertIn("object-select-symbolic" if installed else "dialog-warning-symbolic", icons)
                 buttons = [w for w in self.widgets(rows[name]) if isinstance(w, Gtk.Button) and w.get_label() == "Install"]
                 if installed:
                     self.assertEqual(buttons, [])

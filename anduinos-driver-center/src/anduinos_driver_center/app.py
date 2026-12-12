@@ -257,6 +257,14 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 border-top: 1px solid alpha(@borders, 0.7);
                 background-color: alpha(@window_bg_color, 0.96);
             }
+            .intel-acceleration button.suggested-action:not(:disabled) {
+                background-color: @blue_4;
+                color: white;
+            }
+            .intel-acceleration button.suggested-action:hover:not(:disabled),
+            .intel-acceleration button.suggested-action:active:not(:disabled) {
+                background-color: @blue_5;
+            }
             """
         )
         Gtk.StyleContext.add_provider_for_display(
@@ -2732,7 +2740,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if good is None:
             row.add_suffix(_status_icon("dialog-information-symbolic", "dim-label"))
         else:
-            row.add_suffix(_status_icon("emblem-ok-symbolic" if good else "dialog-warning-symbolic", "success" if good else "warning"))
+            row.add_suffix(_status_icon("object-select-symbolic" if good else "dialog-warning-symbolic", "success" if good else "warning"))
         if action_label and action:
             button = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
             button.add_css_class("suggested-action")
