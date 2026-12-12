@@ -439,7 +439,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             row.page_name = "intel-graphics"
             row.page_title = "Intel Graphics"
             self.device_list.append(row)
-            self.stack.add_named(IntelGraphicsPage(self, graphics_scan.intel), row.page_name)
+            self.stack.add_named(
+                IntelGraphicsPage(
+                    self, graphics_scan.intel, graphics_scan.intel_acceleration_packages,
+                ),
+                row.page_name,
+            )
 
         audio_row = self._device_row(
             "audio-card-symbolic", _("Audio"),

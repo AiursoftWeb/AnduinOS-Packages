@@ -11,6 +11,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gtk
 from anduinos_driver_center import intel_graphics_ui as ui
+from anduinos_driver_center.app import DriverCenterWindow
+from anduinos_driver_center.core import PackageState
 from anduinos_driver_center.intel_graphics import IntelDevice, IntelSnapshot, PARAMETERS
 
 
@@ -22,12 +24,13 @@ class IntelPageTests(unittest.TestCase):
         if Gdk.Display.get_default() is None:
             raise RuntimeError("The GUI profile requires an isolated display")
 
-    def build(self, driver="i915", tokens=(), conflicts=(), pending=False):
+    def build(self, driver="i915", tokens=(), conflicts=(), pending=False, acceleration_packages=()):
         snapshot = IntelSnapshot(
             devices=[IntelDevice("0000:00:02.0", "46a6", "Intel fixture", driver, "pci:fixture", True)],
             kernel="test-kernel", parameters={driver: list(PARAMETERS)},
             loaded_values={f"{driver}.enable_psr": "-1"})
         window = Mock()
+        window._add_state_row.side_effect = lambda *args: DriverCenterWindow._add_state_row(window, *args)
         def shell(*args):
             content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             scroll = Gtk.ScrolledWindow()
@@ -38,7 +41,7 @@ class IntelPageTests(unittest.TestCase):
              patch.object(ui, "installed_kernels", return_value=["test-kernel"]), \
              patch.object(ui, "can_switch", return_value=False), \
              patch.object(ui.subprocess, "run") as run:
-            page = ui.IntelGraphicsPage(window, snapshot)
+            page = ui.IntelGraphicsPage(window, snapshot, acceleration_packages)
             run.assert_not_called()
         return page, window
 
@@ -75,6 +78,37 @@ class IntelPageTests(unittest.TestCase):
         self.assertIn("Loaded parameter: -1", subtitles)
         self.assertIn("Saved settings differ from this boot.", subtitles)
         self.assertIn("Unknown", subtitles)
+
+    def test_acceleration_rows_report_installation_and_send_only_the_clicked_package(self):
+        package_names = ("intel-media-va-driver-non-free", "libmfx-gen1.2", "intel-opencl-icd")
+        page, window = self.build(acceleration_packages=tuple(
+            PackageState(f"{name}:amd64", index == 1, None)
+            for index, name in enumerate(package_names)
+        ))
+        rows = {
+            widget.get_subtitle().split(" · ")[0]: widget
+            for widget in self.widgets(page)
+            if isinstance(widget, Adw.ActionRow) and widget.get_subtitle().split(" · ")[0] in package_names
+        }
+        self.assertEqual(set(rows), set(package_names))
+        for index, name in enumerate(package_names):
+            with self.subTest(package=name):
+                window._run_action.reset_mock()
+                installed = index == 1
+                self.assertEqual(rows[name].get_subtitle(), f"{name} · {'Installed' if installed else 'Not installed'}")
+                icons = {w.get_icon_name() for w in self.widgets(rows[name]) if isinstance(w, Gtk.Image)}
+                self.assertIn("emblem-ok-symbolic" if installed else "dialog-warning-symbolic", icons)
+                buttons = [w for w in self.widgets(rows[name]) if isinstance(w, Gtk.Button) and w.get_label() == "Install"]
+                if installed:
+                    self.assertEqual(buttons, [])
+                    window._run_action.assert_not_called()
+                else:
+                    button, = buttons
+                    self.assertTrue(button.has_css_class("suggested-action"))
+                    button.emit("clicked")
+                    window._run_action.assert_called_once_with(
+                        button, ["install-intel-acceleration", name], success_message="Installed",
+                    )
 
     def test_refreshing_diagnostics_keeps_unsaved_choices(self):
         page, _window = self.build()

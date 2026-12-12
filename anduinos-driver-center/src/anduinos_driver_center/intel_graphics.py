@@ -9,6 +9,11 @@ import re
 import subprocess
 
 DRIVERS = ("i915", "xe")
+INTEL_ACCELERATION_PACKAGES = (
+    "intel-media-va-driver-non-free",
+    "libmfx-gen1.2",
+    "intel-opencl-icd",
+)
 PARAMETERS = ("enable_psr", "enable_fbc", "enable_dc", "enable_panel_replay")
 PCI_ADDRESS = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]")
 # Add only after hardware acceptance, keyed by exact kernel release and PCI ID.
@@ -39,6 +44,13 @@ class IntelDevice:
     driver: str
     modalias: str
     internal_panel: bool
+
+
+def supports_acceleration_packages(devices: list[IntelDevice]) -> bool:
+    # CPU-integrated Intel graphics use device 2, function 0 on the root bus.
+    return os.uname().machine == "x86_64" and any(
+        device.address.endswith(":00:02.0") for device in devices
+    )
 
 
 def discover(root: Path = Path("/"), runner=run) -> list[IntelDevice]:

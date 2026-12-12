@@ -31,6 +31,8 @@ class HelperTests(unittest.TestCase):
             ["recovery-prepare", "/dev/sda"], ["recovery-install", "other-package"],
             ["recovery-boot", "extra"], ["encryption-change", "/dev/sda"],
             ["encryption-inspect", "extra"],
+            ["install-intel-acceleration", "linux-image-generic"],
+            ["install-intel-acceleration", "--allow-unauthenticated"],
         ):
             with (
                 self.subTest(arguments=arguments),
@@ -40,6 +42,30 @@ class HelperTests(unittest.TestCase):
             ):
                 self.assertNotEqual(driver_helper.main(arguments), 0)
                 run.assert_not_called()
+
+    def test_intel_acceleration_install_requires_eligible_hardware_and_verifies_dpkg(self):
+        package = "intel-opencl-icd"
+        for eligible, installed, code in ((False, False, 1), (True, False, 1), (True, True, 0)):
+            with (
+                self.subTest(eligible=eligible, installed=installed),
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch("anduinos_driver_center.intel_graphics.discover", return_value=[]),
+                patch("anduinos_driver_center.intel_graphics.supports_acceleration_packages", return_value=eligible),
+                patch.object(driver_helper, "run") as run,
+                patch.object(driver_helper, "package_is_installed", return_value=installed) as verify,
+                contextlib.redirect_stdout(io.StringIO()),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(driver_helper.main(["install-intel-acceleration", package]), code)
+                if eligible:
+                    self.assertEqual(run.call_args_list, [
+                        call(["apt-get", "update"]),
+                        call(["apt-get", "install", "-y", f"{package}:amd64"]),
+                    ])
+                    verify.assert_called_once_with(f"{package}:amd64")
+                else:
+                    run.assert_not_called()
+                    verify.assert_not_called()
 
     def test_encryption_dispatch_uses_the_same_guarded_helper_and_private_stream(self):
         for action in ("inspect", "change"):

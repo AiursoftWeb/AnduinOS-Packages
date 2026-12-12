@@ -18,6 +18,7 @@ from .steps import (
 
 
 MULTIMEDIA_CODECS_PACKAGE = "anduinos-multimedia-codecs"
+INTEL_MEDIA_PACKAGES = ("intel-media-va-driver-non-free", "libmfx-gen1.2")
 
 
 def _target(context: InstallContext) -> Path:
@@ -275,7 +276,7 @@ def _package_is_installed(
         check=False,
         timeout=60,
     )
-    return result.returncode == 0 and result.stdout.strip() == "ii"
+    return result.returncode == 0 and result.stdout.strip() in ("ii", "hi")
 
 
 def _package_state_is_consistent(
@@ -382,6 +383,57 @@ class InstallMultimediaCodecsStep:
             raise RuntimeError(
                 "Extended multimedia format metapackage is not installed"
             )
+
+    def cleanup(self, context: InstallContext) -> None:
+        return None
+
+
+@dataclass
+class InstallIntelMediaStep:
+    """Add Intel video acceleration to the target when both options are selected."""
+
+    runner: CommandRunner
+    id: str = "install-intel-media"
+    title: str = "Install Intel video acceleration"
+    failure_policy: FailurePolicy = FailurePolicy.FATAL
+    progress_weight: int = 3
+    destructive: bool = False
+
+    def preflight(self, context: InstallContext) -> None:
+        self.runner.require_commands(("chroot",))
+
+    def execute(self, context: InstallContext) -> None:
+        target = _target(context)
+        missing = tuple(
+            package for package in INTEL_MEDIA_PACKAGES
+            if not _package_is_installed(target, package, self.runner)
+        )
+        if not missing:
+            return
+        if context.values.get("network_online") is False:
+            raise StepWarning("Skipped Intel video acceleration because the installer is offline")
+
+        if not context.values.get("package_indexes_refreshed"):
+            try:
+                refresh_package_indexes(context, self.runner)
+            except CommandError as error:
+                raise StepWarning("Could not refresh package indexes for Intel video acceleration") from error
+
+        try:
+            result = install_target_packages(context, self.runner, missing)
+            if result.returncode:
+                raise CommandError("Could not download or install Intel video acceleration")
+        except CommandError as error:
+            if not _package_state_is_consistent(target, self.runner):
+                raise CommandError("Intel video acceleration installation left an inconsistent package state") from error
+            raise StepWarning("Could not download or install Intel video acceleration") from error
+
+    def verify(self, context: InstallContext) -> None:
+        target = _target(context)
+        if not all(_package_is_installed(target, package, self.runner) for package in INTEL_MEDIA_PACKAGES):
+            if not _package_state_is_consistent(target, self.runner):
+                raise CommandError("Intel video acceleration installation left an inconsistent package state")
+            raise StepWarning("Intel video acceleration packages are missing after installation")
 
     def cleanup(self, context: InstallContext) -> None:
         return None

@@ -1495,9 +1495,6 @@ msgstr "システムのインストール日"
 #~ msgid "Install Recommended Drivers?"
 #~ msgstr "ドライバーのインストール"
 
-#~ msgid "Install"
-#~ msgstr "インストール済み"
-
 #~ msgid "Hardware"
 #~ msgstr "ハードウェア"
 
@@ -2636,3 +2633,27 @@ msgstr "Secure Boot を開く"
 #: src/anduinos_driver_center/app.py:2915
 msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
 msgstr "このオプションを使うと、支払いをスキップして AnduinOS の有料機能をそのまま利用でき、これは完全に合法です。AnduinOS 自身も GPL ライセンスを尊重しています。生活が厳しい場合や、この機能が緊急に必要な場合は、このままご利用いただけます。ただし、これにより開発チームは開発への対価を得られなくなります。そのため、将来状況が良くなりましたら、ぜひ戻って Pro ライセンス（https://www.anduinos.com/pro）をご購入ください。本システムをお選びいただき心より感謝いたします。"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "Intel acceleration packages"
+msgstr "Intel アクセラレーションパッケージ"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "These optional packages provide video or compute acceleration on supported Intel GPUs."
+msgstr "これらのオプションパッケージは、対応する Intel GPU で動画処理や計算を高速化します。"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "VA-API video acceleration (non-free)"
+msgstr "VA-API 動画アクセラレーション（非フリー）"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "Quick Sync Video runtime (oneVPL)"
+msgstr "Quick Sync Video ランタイム（oneVPL）"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "OpenCL compute runtime"
+msgstr "OpenCL コンピューティングランタイム"
+
+#: src/anduinos_driver_center/intel_graphics_ui.py
+msgid "Install"
+msgstr "インストール"

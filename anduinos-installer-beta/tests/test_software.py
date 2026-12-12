@@ -1,18 +1,24 @@
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 import subprocess
+from unittest.mock import Mock, patch
 
 from fakes import FakeRunner
 from helpers import valid_plan
 from installer_core.software import (
+    INTEL_MEDIA_PACKAGES,
     MULTIMEDIA_CODECS_PACKAGE,
+    InstallIntelMediaStep,
     InstallMultimediaCodecsStep,
     InstallThirdPartyDriversStep,
     RefreshPackageIndexesStep,
     UpgradeSystemStep,
 )
 from installer_core.command import CommandError
+from installer_core.executor import InstallerExecutor
+from installer_core.model import Architecture
 from installer_core.steps import InstallContext, StepSkipped, StepWarning
 
 
@@ -49,6 +55,57 @@ class CodecInstallRunner(FakeRunner):
 
 
 class PackageUpdateTests(unittest.TestCase):
+    def test_intel_media_requires_both_choices_and_an_amd64_intel_igpu(self):
+        for arch, intel, drivers, codecs in product(Architecture, (False, True), (False, True), (False, True)):
+            plan = valid_plan(
+                architecture=arch, install_third_party_drivers=drivers, install_multimedia_codecs=codecs,
+            )
+            with (
+                self.subTest(arch=arch, intel=intel, drivers=drivers, codecs=codecs),
+                patch("installer_core.executor.intel_integrated_graphics_visible", return_value=intel),
+            ):
+                steps = [step.id for step in InstallerExecutor(Mock()).build_steps(plan)]
+                expected = arch is Architecture.AMD64 and intel and drivers and codecs
+                self.assertEqual("install-intel-media" in steps, expected)
+                if expected:
+                    self.assertLess(steps.index("install-multimedia-codecs"), steps.index("install-intel-media"))
+
+    def test_intel_media_reuses_indexes_and_only_installs_missing_video_packages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            prepare_apt(target)
+            runner = FakeRunner()
+            context = context_for(target)
+            context.values["package_indexes_refreshed"] = True
+            with patch("installer_core.software._package_is_installed", side_effect=(True, False, True, True)):
+                step = InstallIntelMediaStep(runner)
+                step.execute(context)
+                step.verify(context)
+            commands = [command for command, _ in runner.commands]
+            self.assertEqual(len(commands), 2)
+            self.assertTrue(all(command[-2:] == ("install", INTEL_MEDIA_PACKAGES[1]) for command in commands))
+            self.assertIn("--download-only", commands[0])
+            self.assertIn("--no-download", commands[1])
+
+    def test_intel_media_failures_preserve_optional_install_and_package_health(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            runner = FakeRunner()
+            context = context_for(target)
+            context.values.update(network_online=False, package_indexes_refreshed=True)
+            step = InstallIntelMediaStep(runner)
+            with patch("installer_core.software._package_is_installed", return_value=False):
+                with self.assertRaisesRegex(StepWarning, "offline"):
+                    step.execute(context)
+                self.assertEqual(runner.commands, [])
+                context.values["network_online"] = True
+                with patch("installer_core.software.install_target_packages", side_effect=CommandError("APT failed")):
+                    with self.assertRaisesRegex(StepWarning, "Could not download or install"):
+                        step.execute(context)
+                    with patch("installer_core.software._package_state_is_consistent", return_value=False):
+                        with self.assertRaisesRegex(CommandError, "inconsistent"):
+                            step.execute(context)
+
     def test_selected_multimedia_formats_install_one_owned_metapackage(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)

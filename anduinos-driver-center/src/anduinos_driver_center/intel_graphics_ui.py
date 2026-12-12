@@ -9,6 +9,7 @@ import threading
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
+from .core import PackageState
 from .intel_graphics import DRIVERS, PARAMETERS, IntelDevice, IntelSnapshot, can_switch
 from .intel_graphics_settings import installed_kernels, status
 
@@ -17,10 +18,11 @@ HELPER = "/usr/libexec/anduinos-driver-center/driver-helper"
 
 
 class IntelGraphicsPage(Gtk.Box):
-    def __init__(self, window, snapshot: IntelSnapshot):
+    def __init__(self, window, snapshot: IntelSnapshot, acceleration_packages: tuple[PackageState, ...]):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.window = window
         self.snapshot = snapshot
+        self.acceleration_packages = acceleration_packages
         self.settings = {}
         self.switches = {}
         self.apply_button = None
@@ -51,6 +53,8 @@ class IntelGraphicsPage(Gtk.Box):
         for device in self.snapshot.devices:
             self.row(inventory, device.model,
                      f"8086:{device.device_id} · {device.address} · {device.driver or _('Not detected')}")
+        if self.acceleration_packages:
+            self.add_acceleration_group(content)
         self.info = {}
         error = ""
         try:
@@ -169,6 +173,30 @@ class IntelGraphicsPage(Gtk.Box):
         export = Gtk.Button(label=_("Export diagnostics"))
         export.connect("clicked", self.export)
         content.append(export)
+
+    def add_acceleration_group(self, content):
+        group = Adw.PreferencesGroup(title=_("Intel acceleration packages"), description=_(
+            "These optional packages provide video or compute acceleration on supported Intel GPUs."))
+        content.append(group)
+        titles = {
+            "intel-media-va-driver-non-free": _("VA-API video acceleration (non-free)"),
+            "libmfx-gen1.2": _("Quick Sync Video runtime (oneVPL)"),
+            "intel-opencl-icd": _("OpenCL compute runtime"),
+        }
+        for package in self.acceleration_packages:
+            name = package.name.removesuffix(":amd64")
+            status = _("Installed") if package.installed else _("Not installed")
+
+            def install(button, name=name):
+                self.window._run_action(
+                    button, ["install-intel-acceleration", name], success_message=_("Installed"),
+                )
+
+            self.window._add_state_row(
+                group, titles[name], f"{name} · {status}", package.installed,
+                _("Install") if not package.installed else None,
+                install if not package.installed else None,
+            )
 
     def select(self, group, key, value):
         getattr(self, group)[key] = value

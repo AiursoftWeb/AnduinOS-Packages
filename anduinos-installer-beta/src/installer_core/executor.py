@@ -21,6 +21,7 @@ from .secure_boot import (
     VerifyDkmsSignaturesStep,
 )
 from .software import (
+    InstallIntelMediaStep,
     InstallMultimediaCodecsStep,
     InstallThirdPartyDriversStep,
     RefreshPackageIndexesStep,
@@ -37,7 +38,7 @@ from .language_support import InstallLanguagePacksStep
 from .live_cleanup import RemoveLivePackagesStep
 from .mirrors import SelectFastestAptMirrorStep
 from .network import DetectNetworkConnectivityStep, RecheckNetworkConnectivityStep
-from .model import Filesystem, Firmware, InstallMode, InstallPlan
+from .model import Architecture, Filesystem, Firmware, InstallMode, InstallPlan
 from .other_systems import CheckOtherDiskSystemsStep
 from .linux_systems import CheckLinuxSystemsStep
 from .regional_config import ConfigureKeyboardStep, InstallInputMethodStep
@@ -112,6 +113,7 @@ class InstallerExecutor:
     def build_steps(self, plan: InstallPlan) -> list[InstallStep]:
         """Build the canonical ordered pipeline without executing it."""
 
+        intel_integrated = intel_integrated_graphics_visible()
         steps: list[InstallStep] = [
             DetectBootEnvironmentStep(self.runner),
             DetectNetworkConnectivityStep(),
@@ -140,6 +142,12 @@ class InstallerExecutor:
         ))
         if plan.software.install_multimedia_codecs:
             steps.append(InstallMultimediaCodecsStep(self.runner))
+            if (
+                plan.software.install_third_party_drivers
+                and plan.platform.architecture is Architecture.AMD64
+                and intel_integrated
+            ):
+                steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
         if self.execution_policy in (
             ExecutionPolicy.PRO,
@@ -164,7 +172,7 @@ class InstallerExecutor:
         if plan.recovery_enabled:
             steps.append(DeployRecoveryEnvironmentStep(self.runner))
         steps.append(VerifyDkmsSignaturesStep(self.runner))
-        if intel_integrated_graphics_visible():
+        if intel_integrated:
             steps.append(PrepareDisplayCompatibilityStep())
         steps.append(InstallBootloaderStep(self.runner))
         if plan.platform.firmware is Firmware.UEFI and plan.boot.install_fallback_path:
