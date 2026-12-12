@@ -106,9 +106,36 @@ class IntelPageTests(unittest.TestCase):
                     button, = buttons
                     self.assertTrue(button.has_css_class("suggested-action"))
                     button.emit("clicked")
-                    window._run_action.assert_called_once_with(
-                        button, ["install-intel-acceleration", name], success_message="Installed",
-                    )
+                    self.assertEqual(window._run_action.call_args.args, (button, ["install-intel-acceleration", name]))
+                    self.assertIsNone(window._run_action.call_args.kwargs["stdin"])
+                    self.assertTrue(callable(window._run_action.call_args.kwargs["on_confirmation"]))
+
+    def test_acceleration_removal_dialog_lists_packages_and_preserves_the_approved_plan(self):
+        page, _window = self.build()
+        parent = Adw.Window()
+        self.addCleanup(parent.destroy)
+        parent._run_action = Mock()
+        page.window = parent
+        button = Gtk.Button(label="Install")
+        package = "intel-media-va-driver-non-free"
+        payload = json.dumps({"package": f"{package}:amd64", "changes": [
+            {"package": "intel-media-va-driver:amd64", "before": "1", "after": None},
+            {"package": f"{package}:amd64", "before": None, "after": "2"},
+        ]})
+        for response in ("cancel", "continue"):
+            page.confirm_acceleration_removals(button, package, payload)
+            dialog, = [item for item in Gtk.Window.list_toplevels()
+                       if isinstance(item, Adw.MessageDialog) and item.get_transient_for() == parent]
+            self.assertEqual(dialog.get_default_response(), "cancel")
+            text, = [item for item in self.widgets(dialog.get_extra_child()) if isinstance(item, Gtk.TextView)]
+            buf = text.get_buffer()
+            self.assertEqual(buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False), "intel-media-va-driver:amd64")
+            dialog.emit("response", response)
+            dialog.destroy()
+            if response == "cancel":
+                parent._run_action.assert_not_called()
+        self.assertEqual(parent._run_action.call_args.args, (button, ["install-intel-acceleration", package]))
+        self.assertEqual(parent._run_action.call_args.kwargs["stdin"], payload)
 
     def test_refreshing_diagnostics_keeps_unsaved_choices(self):
         page, _window = self.build()

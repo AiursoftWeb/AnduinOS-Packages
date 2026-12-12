@@ -88,6 +88,7 @@ class PackageUpdateTests(unittest.TestCase):
             commands = [command for command, _ in runner.commands]
             self.assertEqual(len(commands), 2)
             self.assertTrue(all(command[-2:] == ("install", INTEL_MEDIA_PACKAGES[1]) for command in commands))
+            self.assertTrue(all("--no-remove" in command for command in commands))
             self.assertIn("--download-only", commands[0])
             self.assertIn("--no-download", commands[1])
 
@@ -109,6 +110,25 @@ class PackageUpdateTests(unittest.TestCase):
                     with patch("installer_core.software._package_state_is_consistent", return_value=False):
                         with self.assertRaisesRegex(CommandError, "inconsistent"):
                             step.execute(context)
+
+    def test_intel_media_skips_a_package_requiring_removals_and_installs_the_other(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            runner = FakeRunner()
+            context = context_for(target)
+            context.values["package_indexes_refreshed"] = True
+            refused = subprocess.CompletedProcess([], 100, "", "Packages need to be removed")
+            installed = subprocess.CompletedProcess([], 0, "", "")
+            with (
+                patch("installer_core.software._package_is_installed", return_value=False),
+                patch("installer_core.software.install_target_packages", side_effect=(refused, installed)) as install,
+            ):
+                with self.assertRaisesRegex(StepWarning, INTEL_MEDIA_PACKAGES[0]):
+                    InstallIntelMediaStep(runner).execute(context)
+            self.assertEqual(
+                [(call.args[2], call.kwargs) for call in install.call_args_list],
+                [((package,), {"no_remove": True}) for package in INTEL_MEDIA_PACKAGES],
+            )
 
     def test_selected_multimedia_formats_install_one_owned_metapackage(self):
         with tempfile.TemporaryDirectory() as directory:

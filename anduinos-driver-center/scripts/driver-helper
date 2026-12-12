@@ -334,17 +334,30 @@ def install_audio(reinstall: bool = False) -> None:
 
 
 def install_intel_acceleration(package: str) -> None:
+    from anduinos_driver_center.driver_update import install
     from anduinos_driver_center.intel_graphics import (
-        INTEL_ACCELERATION_PACKAGES, discover, supports_acceleration_packages,
+        INTEL_ACCELERATION_PACKAGES, INTEL_INSTALL_CONFIRMATION, discover,
+        supports_acceleration_packages,
     )
 
     if package not in INTEL_ACCELERATION_PACKAGES:
         raise ValueError("Unknown Intel acceleration package")
     if not supports_acceleration_packages(discover()):
         raise RuntimeError("Intel integrated graphics on amd64 are required")
-    apt_update()
+    payload = sys.stdin.read(262145)
+    if len(payload) > 262144:
+        raise ValueError("Intel installation request is too large")
+    approved = json.loads(payload) if payload else None
+    if payload and not isinstance(approved, dict):
+        raise ValueError("Invalid Intel installation request")
+    if approved is None:
+        apt_update()
     native_package = f"{package}:amd64"
-    run(["apt-get", "install", "-y", native_package])
+    pending = install(native_package, approved)
+    if pending is not None:
+        print(INTEL_INSTALL_CONFIRMATION, flush=True)
+        print(json.dumps(pending), flush=True)
+        return
     if not package_is_installed(native_package):
         raise RuntimeError(f"{package} is not installed")
 

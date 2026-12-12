@@ -10,7 +10,9 @@ import threading
 from gi.repository import Adw, Gio, GLib, Gtk
 
 from .core import PackageState
-from .intel_graphics import DRIVERS, PARAMETERS, IntelDevice, IntelSnapshot, can_switch
+from .intel_graphics import (
+    DRIVERS, INTEL_INSTALL_CONFIRMATION, PARAMETERS, IntelDevice, IntelSnapshot, can_switch,
+)
 from .intel_graphics_settings import installed_kernels, status
 
 _ = gettext.gettext
@@ -189,15 +191,48 @@ class IntelGraphicsPage(Gtk.Box):
             status = _("Installed") if package.installed else _("Not installed")
 
             def install(button, name=name):
-                self.window._run_action(
-                    button, ["install-intel-acceleration", name], success_message=_("Installed"),
-                )
+                self.install_acceleration(button, name)
 
             self.window._add_state_row(
                 group, titles[name], f"{name} · {status}", package.installed,
                 _("Install") if not package.installed else None,
                 install if not package.installed else None,
             )
+
+    def install_acceleration(self, button, package, approved=None):
+        self.window._run_action(
+            button, ["install-intel-acceleration", package], stdin=approved, success_message=_("Installed"),
+            success_output_marker=INTEL_INSTALL_CONFIRMATION,
+            on_confirmation=lambda payload: self.confirm_acceleration_removals(button, package, payload),
+        )
+
+    def confirm_acceleration_removals(self, button, package, payload):
+        try:
+            plan = json.loads(payload)
+            removals = [change["package"] for change in plan["changes"] if change["after"] is None]
+            if plan["package"] != f"{package}:amd64" or not removals:
+                raise ValueError("Unexpected Intel installation plan")
+        except (ValueError, KeyError, TypeError) as error:
+            self.window._action_error(str(error))
+            return
+
+        dialog = Adw.MessageDialog(
+            transient_for=self.window, heading=_("Install"),
+            body=_("Continuing will remove the following packages."),
+        )
+        details = Gtk.TextView(editable=False, cursor_visible=False, wrap_mode=Gtk.WrapMode.WORD_CHAR)
+        details.get_buffer().set_text("\n".join(removals))
+        scroll = Gtk.ScrolledWindow(propagate_natural_height=True, max_content_height=220)
+        scroll.set_child(details)
+        dialog.set_extra_child(scroll)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("continue", _("Continue"))
+        dialog.set_close_response("cancel")
+        dialog.set_default_response("cancel")
+        dialog.set_response_appearance("continue", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.connect("response", lambda _dialog, response: self.install_acceleration(button, package, payload)
+                       if response == "continue" else None)
+        dialog.present()
 
     def select(self, group, key, value):
         getattr(self, group)[key] = value

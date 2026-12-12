@@ -113,6 +113,8 @@ def install_target_packages(
     context: InstallContext,
     runner: CommandRunner,
     packages: tuple[str, ...],
+    *,
+    no_remove: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     """Download optional packages with failover, then configure exactly once."""
     target = _target(context)
@@ -125,6 +127,8 @@ def install_target_packages(
         "-o", "Acquire::http::Timeout=15",
         "-o", "Acquire::https::Timeout=15",
     )
+    if no_remove:
+        prefix += ("--no-remove",)
     download = _download_with_mirror_fallback(
         context, runner, (*prefix, "--download-only", "install", *packages),
         timeout=3600,
@@ -419,14 +423,18 @@ class InstallIntelMediaStep:
             except CommandError as error:
                 raise StepWarning("Could not refresh package indexes for Intel video acceleration") from error
 
-        try:
-            result = install_target_packages(context, self.runner, missing)
-            if result.returncode:
-                raise CommandError("Could not download or install Intel video acceleration")
-        except CommandError as error:
-            if not _package_state_is_consistent(target, self.runner):
-                raise CommandError("Intel video acceleration installation left an inconsistent package state") from error
-            raise StepWarning("Could not download or install Intel video acceleration") from error
+        skipped = []
+        for package in missing:
+            try:
+                result = install_target_packages(context, self.runner, (package,), no_remove=True)
+                if result.returncode:
+                    raise CommandError(f"APT could not install {package}")
+            except CommandError as error:
+                if not _package_state_is_consistent(target, self.runner):
+                    raise CommandError("Intel video acceleration installation left an inconsistent package state") from error
+                skipped.append(package)
+        if skipped:
+            raise StepWarning("Could not download or install Intel video acceleration: " + ", ".join(skipped))
 
     def verify(self, context: InstallContext) -> None:
         target = _target(context)

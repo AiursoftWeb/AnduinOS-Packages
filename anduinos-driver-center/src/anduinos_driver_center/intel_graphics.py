@@ -14,6 +14,7 @@ INTEL_ACCELERATION_PACKAGES = (
     "libmfx-gen1.2",
     "intel-opencl-icd",
 )
+INTEL_INSTALL_CONFIRMATION = "Intel package removal requires confirmation"
 PARAMETERS = ("enable_psr", "enable_fbc", "enable_dc", "enable_panel_replay")
 PCI_ADDRESS = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]")
 # Add only after hardware acceptance, keyed by exact kernel release and PCI ID.
