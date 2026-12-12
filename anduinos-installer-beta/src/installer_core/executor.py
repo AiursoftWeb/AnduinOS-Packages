@@ -142,12 +142,12 @@ class InstallerExecutor:
         ))
         if plan.software.install_multimedia_codecs:
             steps.append(InstallMultimediaCodecsStep(self.runner))
-            if (
-                plan.software.install_third_party_drivers
-                and plan.platform.architecture is Architecture.AMD64
-                and intel_integrated
-            ):
-                steps.append(InstallIntelMediaStep(self.runner))
+        if (
+            plan.software.install_third_party_drivers
+            and plan.platform.architecture is Architecture.AMD64
+            and intel_integrated
+        ):
+            steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
         if self.execution_policy in (
             ExecutionPolicy.PRO,

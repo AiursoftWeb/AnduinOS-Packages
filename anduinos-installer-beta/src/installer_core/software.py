@@ -390,7 +390,7 @@ class InstallMultimediaCodecsStep:
 
 @dataclass
 class InstallIntelMediaStep:
-    """Add Intel video acceleration to the target when both options are selected."""
+    """Add Intel video acceleration to the target when third-party drivers are selected."""
 
     runner: CommandRunner
     id: str = "install-intel-media"

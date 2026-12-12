@@ -55,7 +55,7 @@ class CodecInstallRunner(FakeRunner):
 
 
 class PackageUpdateTests(unittest.TestCase):
-    def test_intel_media_requires_both_choices_and_an_amd64_intel_igpu(self):
+    def test_intel_media_requires_third_party_drivers_and_an_amd64_intel_igpu(self):
         for arch, intel, drivers, codecs in product(Architecture, (False, True), (False, True), (False, True)):
             plan = valid_plan(
                 architecture=arch, install_third_party_drivers=drivers, install_multimedia_codecs=codecs,
@@ -65,10 +65,14 @@ class PackageUpdateTests(unittest.TestCase):
                 patch("installer_core.executor.intel_integrated_graphics_visible", return_value=intel),
             ):
                 steps = [step.id for step in InstallerExecutor(Mock()).build_steps(plan)]
-                expected = arch is Architecture.AMD64 and intel and drivers and codecs
+                expected = arch is Architecture.AMD64 and intel and drivers
                 self.assertEqual("install-intel-media" in steps, expected)
+                self.assertEqual("install-multimedia-codecs" in steps, codecs)
                 if expected:
-                    self.assertLess(steps.index("install-multimedia-codecs"), steps.index("install-intel-media"))
+                    self.assertLess(
+                        steps.index("install-intel-media"),
+                        steps.index("install-third-party-drivers"),
+                    )
 
     def test_intel_media_reuses_indexes_and_only_installs_missing_video_packages(self):
         with tempfile.TemporaryDirectory() as directory:
