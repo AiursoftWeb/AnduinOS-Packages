@@ -5,7 +5,7 @@ from dataclasses import replace
 from unittest.mock import Mock, patch
 
 import pages
-from gi.repository import Adw, Gtk
+from gi.repository import Adw, Gdk, Gtk
 from installer_core.model import Architecture, Firmware, SecureBoot
 from installer_core.probe import PlatformProbe
 from installer_core.storage_inventory import StorageInventory
@@ -458,3 +458,129 @@ class Ext4StoragePageTests(unittest.TestCase):
             ))
             self.assertTrue(any(isinstance(w, Gtk.Label) and "Btrfs shrinking is not supported" in w.get_text()
                                 for w in widgets))
+
+    def test_resize_spin_guards_against_space_and_blank_focus_out_clamp(self):
+        self.addCleanup(dispatch_refresh)
+        disk = manual_disk()
+        workflow = build_storage_workflow(StorageInventory((disk,), "e" * 64),
+            PlatformProbe(Architecture.AMD64, Firmware.UEFI, SecureBoot.DISABLED),
+            physical_memory_probe=lambda: 8 * 1024**3)
+        shared = state()
+        shared.update(disk_stable_id=disk.identity.stable_id,
+            disk_topology_digest=disk.topology_digest,
+            disk_size_bytes=disk.identity.expected_size_bytes,
+            manual_storage_selection_model=selection())
+        requests, resize_requests = Mock(), Mock()
+        window = Gtk.Window(default_width=1200, default_height=1000)
+        self.addCleanup(window.destroy)
+        nav = Mock()
+        nav.get_root.return_value = window
+
+        def current_dialog():
+            instance = next(w for w in Gtk.Window.get_toplevels()
+                            if isinstance(w, Adw.MessageDialog) and w.get_visible())
+            self.addCleanup(instance.destroy)
+            return instance
+
+        partition = disk.partitions[1]
+        inspection = inspect_ext4_resize(partition.identity.path,
+            partition.identity.size_bytes, run=readonly_run)
+        with patch("pages.LatestBackgroundRequest", side_effect=(requests, resize_requests)), \
+                patch("pages.bind_storage_target", return_value=False), \
+                patch("pages.probe_partition_resize", return_value=inspection):
+            page = pages.build_advanced_storage_page(shared, nav)
+            window.set_child(page)
+            window.present()
+            dispatch_refresh()
+            requests.start.call_args.args[1](workflow, None)
+            dispatch_refresh()
+
+            # Verify manual partition creator spinbuttons also reject blank clamp.
+            creator_spins = [w for w in descendants(page) if isinstance(w, Gtk.SpinButton)]
+            self.assertEqual(len(creator_spins), 2)
+            for spin in creator_spins:
+                self.assertTrue(spin.get_numeric())
+
+            button = next(w for w in descendants(page)
+                          if isinstance(w, Gtk.Button) and w.get_label() == "Change Size")
+            button.emit("clicked")
+            worker, complete = resize_requests.start.call_args.args
+            complete(worker(), None)
+            dispatch_refresh()
+
+            popup = current_dialog()
+            form = popup.get_extra_child()
+            size_spin = next(w for w in descendants(form) if isinstance(w, Gtk.SpinButton))
+            ack = next(w for w in descendants(form) if isinstance(w, Gtk.CheckButton))
+            size_spin.set_value(40 * 1024)
+            dispatch_refresh()
+
+            # Key controller must block non-digit printable keys (Space, letters)
+            # while allowing digits, navigation/editing keys, and Ctrl shortcuts.
+            controllers = size_spin.observe_controllers()
+            key_ctrl = next(
+                controllers.get_item(i)
+                for i in range(controllers.get_n_items())
+                if isinstance(controllers.get_item(i), Gtk.EventControllerKey)
+            )
+            self.assertTrue(key_ctrl.emit("key-pressed", Gdk.KEY_space, 0, Gdk.ModifierType(0)))
+            self.assertTrue(key_ctrl.emit("key-pressed", Gdk.KEY_a, 0, Gdk.ModifierType(0)))
+            self.assertFalse(key_ctrl.emit("key-pressed", Gdk.KEY_3, 0, Gdk.ModifierType(0)))
+            self.assertFalse(key_ctrl.emit("key-pressed", Gdk.KEY_KP_4, 0, Gdk.ModifierType(0)))
+            self.assertFalse(key_ctrl.emit("key-pressed", Gdk.KEY_Tab, 0, Gdk.ModifierType(0)))
+            self.assertFalse(key_ctrl.emit("key-pressed", Gdk.KEY_BackSpace, 0, Gdk.ModifierType(0)))
+            self.assertFalse(key_ctrl.emit("key-pressed", Gdk.KEY_a, 0, Gdk.ModifierType.CONTROL_MASK))
+
+            # Clearing the field and moving focus away must restore 40960 instead
+            # of parsing "" as 0 and clamping to the filesystem minimum.
+            size_spin.grab_focus()
+            dispatch_refresh()
+            size_spin.set_text("")
+            ack.grab_focus()
+            dispatch_refresh()
+            self.assertEqual(size_spin.get_value_as_int(), 40 * 1024)
+            self.assertEqual(size_spin.get_text(), str(40 * 1024))
+
+            # Pressing Enter on blank text must also restore 40960.
+            size_spin.grab_focus()
+            dispatch_refresh()
+            size_spin.set_text("")
+            key_ctrl.emit("key-pressed", Gdk.KEY_Return, 0, Gdk.ModifierType(0))
+            dispatch_refresh()
+            self.assertEqual(size_spin.get_value_as_int(), 40 * 1024)
+            self.assertEqual(size_spin.get_text(), str(40 * 1024))
+
+            # Applying while the field is whitespace-only must still plan 40960.
+            size_spin.set_text("   ")
+            ack.set_active(True)
+            popup.response("apply")
+            popup.destroy()
+            dispatch_refresh()
+            planned = shared["manual_storage_selection_model"].resized_partitions
+            self.assertEqual(len(planned), 1)
+            self.assertEqual(planned[0].target_size_mib, 40 * 1024)
+
+            # Valid numeric typing still updates the planned target cleanly.
+            button = next(w for w in descendants(page)
+                          if isinstance(w, Gtk.Button) and w.get_label() == "Change Size")
+            button.emit("clicked")
+            worker, complete = resize_requests.start.call_args.args
+            complete(worker(), None)
+            dispatch_refresh()
+            popup = current_dialog()
+            form = popup.get_extra_child()
+            size_spin = next(w for w in descendants(form) if isinstance(w, Gtk.SpinButton))
+            ack = next(w for w in descendants(form) if isinstance(w, Gtk.CheckButton))
+            size_spin.grab_focus()
+            dispatch_refresh()
+            size_spin.set_text("30000")
+            ack.grab_focus()
+            dispatch_refresh()
+            self.assertEqual(size_spin.get_value_as_int(), 30000)
+            ack.set_active(True)
+            popup.response("apply")
+            popup.destroy()
+            dispatch_refresh()
+            planned = shared["manual_storage_selection_model"].resized_partitions
+            self.assertEqual(len(planned), 1)
+            self.assertEqual(planned[0].target_size_mib, 30000)
