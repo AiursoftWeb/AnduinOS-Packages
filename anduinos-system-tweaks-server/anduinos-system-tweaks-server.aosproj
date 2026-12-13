@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-tweaks-server</PackageName>
-    <PackageVersion>2.0.2-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.0.2-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS server performance and high-concurrency tweaks — optimized for throughput and strict security</PackageDescription>
     <Section>admin</Section>
@@ -15,6 +15,7 @@
     <SuiteShortNameMap>noble-addon=noble resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
     <Conflicts>anduinos-system-tweaks</Conflicts>
     <Replaces>anduinos-system-tweaks</Replaces>
+    <Breaks>anduinos-swap-config (&lt;&lt; 2.0.2-2)</Breaks>
   </PropertyGroup>
   <ItemGroup>
     <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="noble-addon=noble resolute-addon=resolute stonking-addon=stonking" />
@@ -22,7 +23,7 @@
 
 
   <ItemGroup>
-    <IncludeFile Include="assets/20-anduinos-tweaks-server.conf" Target="/etc/sysctl.d/20-anduinos-tweaks-server.conf" />
+    <IncludeFile Include="assets/60-anduinos-tweaks-server.conf" Target="/etc/sysctl.d/60-anduinos-tweaks-server.conf" />
   </ItemGroup>
 
   <ItemGroup>
