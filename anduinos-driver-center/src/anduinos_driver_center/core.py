@@ -11,7 +11,12 @@ import re
 import subprocess
 import sys
 from typing import Protocol, Sequence
-from .intel_graphics import IntelSnapshot, inspect as inspect_intel
+from .intel_graphics import (
+    INTEL_ACCELERATION_PACKAGES,
+    IntelSnapshot,
+    inspect as inspect_intel,
+    supports_acceleration_packages,
+)
 
 _ = gettext.gettext
 
@@ -124,6 +129,7 @@ class GraphicsScan:
     devices: tuple[HardwareDevice, ...] = field(default_factory=tuple)
     error: str | None = None
     intel: IntelSnapshot | None = None
+    intel_acceleration_packages: tuple[PackageState, ...] = ()
 
     @property
     def successful(self) -> bool:
@@ -235,7 +241,7 @@ def nvidia_restart_required(driver, installed_module_version, runner) -> bool:
 
 def package_is_installed(package: str, runner: Runner) -> bool:
     result = runner.run(["dpkg-query", "-W", "-f=${db:Status-Abbrev}", package])
-    return result.returncode == 0 and result.stdout.startswith("ii ")
+    return result.returncode == 0 and result.stdout.startswith(("ii ", "hi "))
 
 
 def package_state(package: str, runner: Runner) -> PackageState:
@@ -750,7 +756,15 @@ def scan_system(
 ]:
     runner = runner or SubprocessRunner()
     secure_boot = secure_boot_state(runner)
-    graphics = replace(graphics_scan(runner), intel=inspect_intel(runner=runner.run))
+    graphics = graphics_scan(runner)
+    intel = inspect_intel(runner=runner.run)
+    intel_packages = ()
+    if supports_acceleration_packages(intel.devices):
+        intel_packages = tuple(
+            package_state(f"{package}:amd64", runner)
+            for package in INTEL_ACCELERATION_PACKAGES
+        )
+    graphics = replace(graphics, intel=intel, intel_acceleration_packages=intel_packages)
     return (
         graphics,
         secure_boot,

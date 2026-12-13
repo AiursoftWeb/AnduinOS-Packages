@@ -4,6 +4,7 @@ from pathlib import Path
 
 from installer_core.display_compatibility import (
     display_compatibility_entry,
+    intel_graphics_visible,
     intel_integrated_graphics_visible,
 )
 
@@ -12,10 +13,20 @@ class DisplayCompatibilityTests(unittest.TestCase):
     def test_detects_unbound_intel_igd_on_root_bus(self):
         with tempfile.TemporaryDirectory() as directory:
             devices = Path(directory)
+            other = devices / "0000:01:00.0"
+            other.mkdir()
+            (other / "vendor").write_text("0x10de\n")
+            (other / "class").write_text("0x030000\n")
+            self.assertFalse(intel_graphics_visible(devices))
+            self.assertFalse(intel_integrated_graphics_visible(devices))
+
             arc = devices / "0000:03:00.0"
             arc.mkdir()
             (arc / "vendor").write_text("0x8086\n")
+            (arc / "class").write_text("0x020000\n")
+            self.assertFalse(intel_graphics_visible(devices))
             (arc / "class").write_text("0x030000\n")
+            self.assertTrue(intel_graphics_visible(devices))
             self.assertFalse(intel_integrated_graphics_visible(devices))
 
             igd = devices / "0000:00:02.0"
@@ -25,6 +36,7 @@ class DisplayCompatibilityTests(unittest.TestCase):
             self.assertFalse(intel_integrated_graphics_visible(devices))
             (igd / "class").write_text("0x030000\n")
             self.assertTrue(intel_integrated_graphics_visible(devices))
+            self.assertTrue(intel_graphics_visible(devices))
 
     def test_clones_default_kernel_and_preserves_unlock_and_initramfs(self):
         for version in ("7.0.0-44-generic", "7.0.0-45-generic"):

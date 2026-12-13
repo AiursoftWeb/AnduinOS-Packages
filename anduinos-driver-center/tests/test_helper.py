@@ -1,6 +1,7 @@
 from importlib.machinery import SourceFileLoader
 import contextlib
 import io
+import json
 from pathlib import Path
 import types
 import unittest
@@ -31,6 +32,8 @@ class HelperTests(unittest.TestCase):
             ["recovery-prepare", "/dev/sda"], ["recovery-install", "other-package"],
             ["recovery-boot", "extra"], ["encryption-change", "/dev/sda"],
             ["encryption-inspect", "extra"],
+            ["install-intel-acceleration", "linux-image-generic"],
+            ["install-intel-acceleration", "--allow-unauthenticated"],
         ):
             with (
                 self.subTest(arguments=arguments),
@@ -40,6 +43,62 @@ class HelperTests(unittest.TestCase):
             ):
                 self.assertNotEqual(driver_helper.main(arguments), 0)
                 run.assert_not_called()
+
+    def test_intel_acceleration_install_requires_eligible_hardware_and_verifies_dpkg(self):
+        package = "intel-opencl-icd"
+        for eligible, installed, code in ((False, False, 1), (True, False, 1), (True, True, 0)):
+            with (
+                self.subTest(eligible=eligible, installed=installed),
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch("anduinos_driver_center.intel_graphics.discover", return_value=[]),
+                patch("anduinos_driver_center.intel_graphics.supports_acceleration_packages", return_value=eligible),
+                patch.object(driver_helper, "run") as run,
+                patch("anduinos_driver_center.driver_update.install", return_value=None) as install,
+                patch.object(driver_helper, "package_is_installed", return_value=installed) as verify,
+                patch.object(driver_helper.sys, "stdin", io.StringIO("")),
+                contextlib.redirect_stdout(io.StringIO()),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(driver_helper.main(["install-intel-acceleration", package]), code)
+                if eligible:
+                    run.assert_called_once_with(["apt-get", "update"])
+                    install.assert_called_once_with(f"{package}:amd64", None)
+                    verify.assert_called_once_with(f"{package}:amd64")
+                else:
+                    run.assert_not_called()
+                    install.assert_not_called()
+                    verify.assert_not_called()
+
+    def test_install_intel_acceleration_sends_and_reuses_removal_plan(self):
+        from anduinos_driver_center.intel_graphics import INTEL_INSTALL_CONFIRMATION
+
+        package = "intel-media-va-driver-non-free"
+        native = f"{package}:amd64"
+        plan = {"package": native, "changes": [
+            {"package": "intel-media-va-driver:amd64", "before": "1", "after": None},
+        ]}
+        for approved in (False, True):
+            with (
+                self.subTest(approved=approved),
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch("anduinos_driver_center.intel_graphics.discover", return_value=[]),
+                patch("anduinos_driver_center.intel_graphics.supports_acceleration_packages", return_value=True),
+                patch("anduinos_driver_center.driver_update.install", return_value=None if approved else plan) as install,
+                patch.object(driver_helper, "apt_update") as refresh,
+                patch.object(driver_helper, "package_is_installed", return_value=True) as verify,
+                patch.object(driver_helper.sys, "stdin", io.StringIO(json.dumps(plan) if approved else "")),
+                contextlib.redirect_stdout(io.StringIO()) as output,
+            ):
+                self.assertEqual(driver_helper.main(["install-intel-acceleration", package]), 0)
+                install.assert_called_once_with(native, plan if approved else None)
+                if approved:
+                    refresh.assert_not_called()
+                    verify.assert_called_once_with(native)
+                else:
+                    refresh.assert_called_once_with()
+                    verify.assert_not_called()
+                    lines = output.getvalue().splitlines()
+                    self.assertEqual(json.loads(lines[lines.index(INTEL_INSTALL_CONFIRMATION) + 1]), plan)
 
     def test_encryption_dispatch_uses_the_same_guarded_helper_and_private_stream(self):
         for action in ("inspect", "change"):

@@ -14,8 +14,8 @@ def package(name, old='1.0', new='2.0', remove=False):
                installed=Obj(version=old) if old else None,
                candidate=Obj(version=new, origins=[Obj(trusted=True)]),
                essential=False, marked_delete=remove,
-               _pkg=Obj(selected_state=apt_pkg.SELSTATE_INSTALL),
-               mark_upgrade=lambda **kw: None)
+               _pkg=Obj(selected_state=apt_pkg.SELSTATE_INSTALL, important=False),
+               mark_upgrade=lambda **kw: None, mark_install=lambda **kw: None)
 
 
 class Cache(dict):
@@ -64,6 +64,36 @@ class UpdateTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 update.execute('nvidia-driver-595-open', approved)
         self.assertFalse(cache.committed)
+
+    def test_intel_install_requires_confirmation_for_exact_removals(self):
+        selected = package("intel-media-va-driver-non-free", old=None)
+        removed = package("intel-media-va-driver", remove=True)
+        cache = Cache({item.name: item for item in (selected, removed)})
+        with patch.object(update.apt, "Cache", return_value=cache), \
+             patch.object(update.apt_pkg, "SystemLock", return_value=nullcontext()), \
+             patch.dict(update.os.environ, {}):
+            proposal = update.install(selected.fullname, None)
+            self.assertEqual([item["package"] for item in proposal["changes"] if item["after"] is None],
+                             [removed.fullname])
+            self.assertFalse(cache.committed)
+            another = package("media-profile", remove=True)
+            cache[another.name] = another
+            with self.assertRaisesRegex(RuntimeError, "plan changed"):
+                update.install(selected.fullname, proposal)
+            self.assertFalse(cache.committed)
+            del cache[another.name]
+            self.assertIsNone(update.install(selected.fullname, proposal))
+            self.assertTrue(cache.committed)
+            self.assertIsNone(removed.installed)
+
+    def test_intel_install_without_removals_needs_no_confirmation(self):
+        selected = package("libmfx-gen1.2", old=None)
+        cache = Cache({selected.name: selected})
+        with patch.object(update.apt, "Cache", return_value=cache), \
+             patch.object(update.apt_pkg, "SystemLock", return_value=nullcontext()), \
+             patch.dict(update.os.environ, {}):
+            self.assertIsNone(update.install(selected.fullname, None))
+        self.assertTrue(cache.committed)
 
     def test_commit_success_is_not_enough_without_actual_package_changes(self):
         for complete in (True, False):

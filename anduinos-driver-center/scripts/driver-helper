@@ -77,7 +77,7 @@ def package_is_installed(package: str) -> bool:
         text=True,
         check=False,
     )
-    return result.returncode == 0 and result.stdout.startswith("ii ")
+    return result.returncode == 0 and result.stdout.startswith(("ii ", "hi "))
 
 
 def installed_nvidia_packages() -> list[str]:
@@ -333,6 +333,35 @@ def install_audio(reinstall: bool = False) -> None:
     run([*command, *AUDIO_PACKAGES])
 
 
+def install_intel_acceleration(package: str) -> None:
+    from anduinos_driver_center.driver_update import install
+    from anduinos_driver_center.intel_graphics import (
+        INTEL_ACCELERATION_PACKAGES, INTEL_INSTALL_CONFIRMATION, discover,
+        supports_acceleration_packages,
+    )
+
+    if package not in INTEL_ACCELERATION_PACKAGES:
+        raise ValueError("Unknown Intel acceleration package")
+    if not supports_acceleration_packages(discover()):
+        raise RuntimeError("Intel graphics on amd64 are required")
+    payload = sys.stdin.read(262145)
+    if len(payload) > 262144:
+        raise ValueError("Intel installation request is too large")
+    approved = json.loads(payload) if payload else None
+    if payload and not isinstance(approved, dict):
+        raise ValueError("Invalid Intel installation request")
+    if approved is None:
+        apt_update()
+    native_package = f"{package}:amd64"
+    pending = install(native_package, approved)
+    if pending is not None:
+        print(INTEL_INSTALL_CONFIRMATION, flush=True)
+        print(json.dumps(pending), flush=True)
+        return
+    if not package_is_installed(native_package):
+        raise RuntimeError(f"{package} is not installed")
+
+
 def install_printing_support() -> None:
     apt_update()
     run(["apt-get", "install", "-y", *PRINTING_PACKAGES])
@@ -428,6 +457,8 @@ def main(arguments: list[str]) -> int:
             case ["intel-reset"]:
                 from anduinos_driver_center.intel_graphics_settings import apply
                 apply(None)
+            case ["install-intel-acceleration", package]:
+                install_intel_acceleration(package)
             case ["install", package]:
                 install_driver(package)
             case ["install-recommended"]:

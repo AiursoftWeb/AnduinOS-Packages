@@ -257,6 +257,14 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 border-top: 1px solid alpha(@borders, 0.7);
                 background-color: alpha(@window_bg_color, 0.96);
             }
+            .intel-acceleration button.suggested-action:not(:disabled) {
+                background-color: @blue_4;
+                color: white;
+            }
+            .intel-acceleration button.suggested-action:hover:not(:disabled),
+            .intel-acceleration button.suggested-action:active:not(:disabled) {
+                background-color: @blue_5;
+            }
             """
         )
         Gtk.StyleContext.add_provider_for_display(
@@ -439,7 +447,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             row.page_name = "intel-graphics"
             row.page_title = "Intel Graphics"
             self.device_list.append(row)
-            self.stack.add_named(IntelGraphicsPage(self, graphics_scan.intel), row.page_name)
+            self.stack.add_named(
+                IntelGraphicsPage(
+                    self, graphics_scan.intel, graphics_scan.intel_acceleration_packages,
+                ),
+                row.page_name,
+            )
 
         audio_row = self._device_row(
             "audio-card-symbolic", _("Audio"),
@@ -2727,7 +2740,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if good is None:
             row.add_suffix(_status_icon("dialog-information-symbolic", "dim-label"))
         else:
-            row.add_suffix(_status_icon("emblem-ok-symbolic" if good else "dialog-warning-symbolic", "success" if good else "warning"))
+            row.add_suffix(_status_icon("object-select-symbolic" if good else "dialog-warning-symbolic", "success" if good else "warning"))
         if action_label and action:
             button = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
             button.add_css_class("suggested-action")
@@ -2756,8 +2769,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         stdin: str | None = None,
         success_message: str | None = None,
         success_output_marker: str | None = None,
+        on_confirmation: Callable[[str], None] | None = None,
     ) -> None:
-        self._run_update_action(button, arguments, stdin, success_message, success_output_marker)
+        self._run_update_action(button, arguments, stdin, success_message, success_output_marker, on_confirmation)
 
     def _run_update_action(
         self,
@@ -2766,6 +2780,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         stdin: str | None = None,
         success_message: str | None = None,
         success_output_marker: str | None = None,
+        on_confirmation: Callable[[str], None] | None = None,
     ) -> None:
         if not arguments: return
         if getattr(self, '_operation_running', False):
@@ -2815,10 +2830,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 else:
                     message = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else result.stderr.strip()
                 resolved_success_message = success_message
+                confirmation = None
                 if result.returncode == 0 and success_output_marker:
-                    resolved_success_message = _command_output_summary(
-                        result.stdout, success_output_marker
-                    ) or success_message
+                    summary = _command_output_summary(result.stdout, success_output_marker)
+                    if on_confirmation is not None:
+                        confirmation = summary
+                    else:
+                        resolved_success_message = summary or success_message
                 GLib.idle_add(
                     finish,
                     button,
@@ -2826,6 +2844,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     result.returncode,
                     message,
                     resolved_success_message,
+                    confirmation,
                 )
             except Exception as error:
                 GLib.idle_add(operation.append, '\n' + str(error))
@@ -2837,11 +2856,19 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     str(error),
                     success_message,
                 )
-        def finish(button, original, code, message, resolved_success):
+        def finish(button, original, code, message, resolved_success, confirmation=None):
             self._operation_running = False
             self.disconnect(parent_guard)
             button.set_label(original)
             button.set_sensitive(True)
+            if on_confirmation is not None and confirmation is not None:
+                operation.finish(0, "")
+                operation.close()
+                try:
+                    on_confirmation(confirmation)
+                finally:
+                    application.release()
+                return GLib.SOURCE_REMOVE
             operation.finish(code, (resolved_success or _("Driver changes completed. Restart may be required."))
                              if code == 0 else _("Driver operation failed: ") + message[-2000:])
             try:

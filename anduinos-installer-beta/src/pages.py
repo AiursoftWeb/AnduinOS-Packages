@@ -8136,7 +8136,7 @@ def incomplete_feature_steps(outcomes):
     """Report missing features, not a transient probe that later recovered."""
     features = {
         "install-language-packs", "install-input-method",
-        "install-multimedia-codecs", "refresh-package-indexes",
+        "install-multimedia-codecs", "install-intel-media", "refresh-package-indexes",
         "upgrade-system", "ensure-snapshots-manager",
         "create-factory-snapshot", "deploy-recovery-environment",
         "install-third-party-drivers",
@@ -8215,6 +8215,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "install-multimedia-codecs": _(
             "Install extended multimedia format support", lang
         ),
+        "install-intel-media": _("Install Intel video acceleration", lang),
         "configure-system": _(
             "Configure account, region, timezone, and machine identity", lang
         ),

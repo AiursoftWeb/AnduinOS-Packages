@@ -194,7 +194,7 @@ class AppTests(unittest.TestCase):
             with self.subTest(action=action):
                 window, button = Mock(), Mock()
                 DriverCenterWindow._run_action(window, button, [action])
-                window._run_update_action.assert_called_once_with(button, [action], None, None, None)
+                window._run_update_action.assert_called_once_with(button, [action], None, None, None, None)
 
     def run_action_result(self, result):
         window = Mock(_operation_running=False)

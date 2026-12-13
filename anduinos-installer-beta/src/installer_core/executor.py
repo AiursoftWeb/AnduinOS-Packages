@@ -7,7 +7,10 @@ from pathlib import Path
 
 from .china_mirrors import SwitchChinaSourcesStep
 from .command import CommandRunner
-from .display_compatibility import intel_integrated_graphics_visible
+from .display_compatibility import (
+    intel_graphics_visible,
+    intel_integrated_graphics_visible,
+)
 from .encryption import EncryptionCredentials
 from .chroot_env import EnterChrootStep, LeaveChrootStep
 from .bootloader import (
@@ -21,6 +24,7 @@ from .secure_boot import (
     VerifyDkmsSignaturesStep,
 )
 from .software import (
+    InstallIntelMediaStep,
     InstallMultimediaCodecsStep,
     InstallThirdPartyDriversStep,
     RefreshPackageIndexesStep,
@@ -37,7 +41,7 @@ from .language_support import InstallLanguagePacksStep
 from .live_cleanup import RemoveLivePackagesStep
 from .mirrors import SelectFastestAptMirrorStep
 from .network import DetectNetworkConnectivityStep, RecheckNetworkConnectivityStep
-from .model import Filesystem, Firmware, InstallMode, InstallPlan
+from .model import Architecture, Filesystem, Firmware, InstallMode, InstallPlan
 from .other_systems import CheckOtherDiskSystemsStep
 from .linux_systems import CheckLinuxSystemsStep
 from .regional_config import ConfigureKeyboardStep, InstallInputMethodStep
@@ -140,6 +144,12 @@ class InstallerExecutor:
         ))
         if plan.software.install_multimedia_codecs:
             steps.append(InstallMultimediaCodecsStep(self.runner))
+        if (
+            plan.software.install_third_party_drivers
+            and plan.platform.architecture is Architecture.AMD64
+            and intel_graphics_visible()
+        ):
+            steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
         if self.execution_policy in (
             ExecutionPolicy.PRO,

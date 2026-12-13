@@ -14,20 +14,35 @@ ANDUINOS_BOOT_POLICY_ENGINE = Path(
 )
 
 
+def _is_intel_display_device(device: Path) -> bool:
+    try:
+        vendor = (device / "vendor").read_text().strip()
+        device_class = (device / "class").read_text().strip()
+    except OSError:
+        return False
+    return vendor == "0x8086" and device_class.startswith("0x03")
+
+
 def intel_integrated_graphics_visible(
     pci_devices: Path = Path("/sys/bus/pci/devices"),
 ) -> bool:
     # CPU-integrated Intel graphics use device 2, function 0 on the root bus.
     # Query PCI identity directly so this also works in Live Safe Graphics.
-    for device in pci_devices.glob("????:00:02.0"):
-        try:
-            vendor = (device / "vendor").read_text().strip()
-            device_class = (device / "class").read_text().strip()
-        except FileNotFoundError:
-            continue
-        if vendor == "0x8086" and device_class.startswith("0x03"):
-            return True
-    return False
+    return any(
+        _is_intel_display_device(device)
+        for device in pci_devices.glob("????:00:02.0")
+    )
+
+
+def intel_graphics_visible(
+    pci_devices: Path = Path("/sys/bus/pci/devices"),
+) -> bool:
+    # Match any Intel PCI display controller (integrated graphics or discrete Arc).
+    # Query PCI identity directly so this also works in Live Safe Graphics.
+    return any(
+        _is_intel_display_device(device)
+        for device in pci_devices.glob("????:??:??.?")
+    )
 
 
 def display_compatibility_entry(
