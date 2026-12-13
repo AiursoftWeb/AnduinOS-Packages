@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-swap-config</PackageName>
-    <PackageVersion>2.0.2-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.0.2-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Swap default configuration — enables 50%-of-RAM lz4 zram and swappiness=100 on boot. Zswap support is installed but remains opt-in via the GUI. Services are installed to /usr/lib/systemd/system/ so anduinos-swapcontrol-gtk controls them via declarative config files without dpkg conflicts.</PackageDescription>
     <Section>admin</Section>
@@ -42,8 +42,9 @@
     <IncludeFile Include="data/setup-zswap.sh" Target="/usr/lib/anduinos-swap-config/setup-zswap.sh" Mode="755" />
     <!-- Sysctl optimized for zram: swappiness=100 prefers fast LZ4-compressed RAM over
          dropping file cache; page-cluster=0 disables swap readahead (useless for RAM).
-         Installed as 30- so it overrides 20-anduinos-tweaks.conf from system-tweaks. -->
-    <IncludeFile Include="data/30-anduinos-swap.conf" Target="/etc/sysctl.d/30-anduinos-swap.conf" />
+         Installed as 70- so it overrides 60-anduinos-tweaks*.conf from system-tweaks
+         while staying below 90-anduinos-swapcontrol.conf from the GUI. -->
+    <IncludeFile Include="data/70-anduinos-swap.conf" Target="/etc/sysctl.d/70-anduinos-swap.conf" />
     <!-- Reload sysctl after install so swappiness=100 takes effect immediately -->
     <PostInstallScript Include="scripts/postinst.sh" />
     <!-- Reload sysctl after removal: falls back to system-tweaks (swappiness=10)

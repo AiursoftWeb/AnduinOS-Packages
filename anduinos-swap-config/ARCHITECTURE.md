@@ -15,7 +15,7 @@
 | `anduinos-zram.service` | `setup-zram.sh` | `/etc/default/anduinos-zram` |
 | `anduinos-zswap.service` | `setup-zswap.sh` | `/etc/default/anduinos-zswap` |
 
-Sysctl drop-in: `30-anduinos-swap.conf` → swappiness=100, page-cluster=0
+Sysctl drop-in: `70-anduinos-swap.conf` → swappiness=100, page-cluster=0
 
 ---
 
