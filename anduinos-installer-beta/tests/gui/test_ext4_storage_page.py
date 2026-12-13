@@ -550,6 +550,13 @@ class Ext4StoragePageTests(unittest.TestCase):
             self.assertEqual(size_spin.get_value_as_int(), 40 * 1024)
             self.assertEqual(size_spin.get_text(), str(40 * 1024))
 
+            # Pressing Up/Down on blank text must restore 40960 before stepping.
+            size_spin.set_text("")
+            key_ctrl.emit("key-pressed", Gdk.KEY_Up, 0, Gdk.ModifierType(0))
+            dispatch_refresh()
+            self.assertEqual(size_spin.get_value_as_int(), 40 * 1024)
+            self.assertEqual(size_spin.get_text(), str(40 * 1024))
+
             # Applying while the field is whitespace-only must still plan 40960.
             size_spin.set_text("   ")
             ack.set_active(True)

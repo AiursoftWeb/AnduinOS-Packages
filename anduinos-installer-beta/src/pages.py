@@ -5149,10 +5149,18 @@ _INTEGER_SPIN_MODIFIER_MASK = (
     | Gdk.ModifierType.SUPER_MASK
     | Gdk.ModifierType.META_MASK
 )
-_INTEGER_SPIN_SUBMIT_KEYS = (
+_INTEGER_SPIN_UPDATE_KEYS = (
     Gdk.KEY_Return,
     Gdk.KEY_KP_Enter,
     Gdk.KEY_ISO_Enter,
+    Gdk.KEY_Up,
+    Gdk.KEY_Down,
+    Gdk.KEY_Page_Up,
+    Gdk.KEY_Page_Down,
+    Gdk.KEY_KP_Up,
+    Gdk.KEY_KP_Down,
+    Gdk.KEY_KP_Page_Up,
+    Gdk.KEY_KP_Page_Down,
 )
 
 
@@ -5180,7 +5188,7 @@ def _configure_integer_spin_button(spin):
     def filter_key(_controller, keyval, _keycode, state):
         if state & _INTEGER_SPIN_MODIFIER_MASK:
             return False
-        if keyval in _INTEGER_SPIN_SUBMIT_KEYS:
+        if keyval in _INTEGER_SPIN_UPDATE_KEYS:
             _restore_integer_spin_if_invalid(spin)
             return False
         codepoint = Gdk.keyval_to_unicode(keyval)
@@ -6463,8 +6471,8 @@ def build_advanced_storage_page(shared, nav_view):
         if any(item.role is role for item in draft.new_partitions):
             status.set_label(_("That partition role already exists.", lang))
             return
-        size_mib = _read_integer_spin_value(size_input)
         start_mib = _read_integer_spin_value(start_input)
+        size_mib = _read_integer_spin_value(size_input)
         request = ManualPartitionRequest(
             role,
             start_mib,
