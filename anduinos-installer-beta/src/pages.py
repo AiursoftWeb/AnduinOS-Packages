@@ -5142,6 +5142,84 @@ def _manual_disk_map_panel(disk, draft, lang):
         )
     return panel
 
+
+_INTEGER_SPIN_MODIFIER_MASK = (
+    Gdk.ModifierType.CONTROL_MASK
+    | Gdk.ModifierType.ALT_MASK
+    | Gdk.ModifierType.SUPER_MASK
+    | Gdk.ModifierType.META_MASK
+)
+_INTEGER_SPIN_UPDATE_KEYS = (
+    Gdk.KEY_Return,
+    Gdk.KEY_KP_Enter,
+    Gdk.KEY_ISO_Enter,
+    Gdk.KEY_Up,
+    Gdk.KEY_Down,
+    Gdk.KEY_Page_Up,
+    Gdk.KEY_Page_Down,
+    Gdk.KEY_KP_Up,
+    Gdk.KEY_KP_Down,
+    Gdk.KEY_KP_Page_Up,
+    Gdk.KEY_KP_Page_Down,
+)
+
+
+def _restore_integer_spin_if_invalid(spin):
+    text = spin.get_text().strip()
+    if text and text.isascii() and text.isdigit():
+        return
+    adjustment = spin.get_adjustment()
+    lower = int(round(adjustment.get_lower()))
+    upper = int(round(adjustment.get_upper()))
+    last_valid = getattr(spin, "_last_valid_integer", spin.get_value_as_int())
+    restored = min(max(int(last_valid), lower), upper)
+    spin.set_text(str(restored))
+    spin.set_value(restored)
+
+
+def _configure_integer_spin_button(spin):
+    """Guard an integer MiB SpinButton against blank/non-digit clamp-to-min."""
+    spin.set_numeric(True)
+    spin._last_valid_integer = spin.get_value_as_int()
+
+    def remember_valid(_widget):
+        spin._last_valid_integer = spin.get_value_as_int()
+
+    def filter_key(_controller, keyval, _keycode, state):
+        if state & _INTEGER_SPIN_MODIFIER_MASK:
+            return False
+        if keyval in _INTEGER_SPIN_UPDATE_KEYS:
+            _restore_integer_spin_if_invalid(spin)
+            return False
+        codepoint = Gdk.keyval_to_unicode(keyval)
+        if codepoint >= 0x20 and codepoint != 0x7F:
+            character = chr(codepoint)
+            if not ("0" <= character <= "9"):
+                return True
+        return False
+
+    key_controller = Gtk.EventControllerKey()
+    key_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    key_controller.connect("key-pressed", filter_key)
+    spin.add_controller(key_controller)
+
+    focus_controller = Gtk.EventControllerFocus()
+    focus_controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+    focus_controller.connect(
+        "leave", lambda _controller: _restore_integer_spin_if_invalid(spin)
+    )
+    spin.add_controller(focus_controller)
+
+    spin.connect("value-changed", remember_valid)
+    return spin
+
+
+def _read_integer_spin_value(spin):
+    _restore_integer_spin_if_invalid(spin)
+    spin.update()
+    return spin.get_value_as_int()
+
+
 def build_advanced_storage_page(shared, nav_view):
     lang = shared.get("lang", DEFAULT_LANGUAGE)
     page = Adw.NavigationPage(title=_("Advanced Storage", lang))
@@ -5356,17 +5434,19 @@ def build_advanced_storage_page(shared, nav_view):
     )
     role_dropdown.set_selected(1)
     extent_dropdown = Gtk.DropDown(hexpand=True, sensitive=False)
-    start_input = Gtk.SpinButton.new_with_range(1, 1, 1)
+    start_input = _configure_integer_spin_button(
+        Gtk.SpinButton.new_with_range(1, 1, 1)
+    )
     start_input.update_property(
         [Gtk.AccessibleProperty.LABEL], [_('Start (MiB)', lang)]
     )
-    start_input.set_numeric(True)
     start_input.set_sensitive(False)
-    size_input = Gtk.SpinButton.new_with_range(1, 1, 1)
+    size_input = _configure_integer_spin_button(
+        Gtk.SpinButton.new_with_range(1, 1, 1)
+    )
     size_input.update_property(
         [Gtk.AccessibleProperty.LABEL], [_('Size (MiB)', lang)]
     )
-    size_input.set_numeric(True)
     size_input.set_sensitive(False)
     fill_button = Gtk.Button(
         label=_("Use All", lang),
@@ -5635,10 +5715,12 @@ def build_advanced_storage_page(shared, nav_view):
             1,
             1,
         )
-        edit_start = Gtk.SpinButton.new_with_range(
-            container.start_mib,
-            container.end_mib - minimum,
-            1,
+        edit_start = _configure_integer_spin_button(
+            Gtk.SpinButton.new_with_range(
+                container.start_mib,
+                container.end_mib - minimum,
+                1,
+            )
         )
         edit_start.set_value(selected.start_mib)
         form.attach(edit_start, 1, 0, 1, 1)
@@ -5649,10 +5731,12 @@ def build_advanced_storage_page(shared, nav_view):
             1,
             1,
         )
-        edit_size = Gtk.SpinButton.new_with_range(
-            minimum,
-            container.end_mib - selected.start_mib,
-            1,
+        edit_size = _configure_integer_spin_button(
+            Gtk.SpinButton.new_with_range(
+                minimum,
+                container.end_mib - selected.start_mib,
+                1,
+            )
         )
         edit_size.set_value(selected.size_mib)
         form.attach(edit_size, 1, 1, 1, 1)
@@ -5702,11 +5786,11 @@ def build_advanced_storage_page(shared, nav_view):
         def apply_edit(_dialog, response):
             if response != "apply":
                 return
-            start_mib = edit_start.get_value_as_int()
+            start_mib = _read_integer_spin_value(edit_start)
             edited = ManualPartitionRequest(
                 selected.role,
                 start_mib,
-                start_mib + edit_size.get_value_as_int(),
+                start_mib + _read_integer_spin_value(edit_size),
             )
             _replace_draft(
                 new_partitions=tuple(
@@ -5883,12 +5967,13 @@ def build_advanced_storage_page(shared, nav_view):
         scale.set_value(initial_mib)
         form.append(scale)
         size_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        size_spin = Gtk.SpinButton.new_with_range(
-            minimum_mib,
-            maximum_mib,
-            1,
+        size_spin = _configure_integer_spin_button(
+            Gtk.SpinButton.new_with_range(
+                minimum_mib,
+                maximum_mib,
+                1,
+            )
         )
-        size_spin.set_numeric(True)
         size_spin.update_property([Gtk.AccessibleProperty.LABEL], [_("Size (MiB)", lang)])
         size_spin.set_value(initial_mib)
         size_row.append(size_spin)
@@ -6003,7 +6088,7 @@ def build_advanced_storage_page(shared, nav_view):
             planned = ManualPartitionResizeRequest(
                 partuuid=partition.identity.partuuid,
                 original_size_bytes=partition.identity.size_bytes,
-                target_size_mib=size_spin.get_value_as_int(),
+                target_size_mib=_read_integer_spin_value(size_spin),
             )
             by_partuuid = {
                 item.partuuid: item for item in (*remaining, planned)
@@ -6386,8 +6471,8 @@ def build_advanced_storage_page(shared, nav_view):
         if any(item.role is role for item in draft.new_partitions):
             status.set_label(_("That partition role already exists.", lang))
             return
-        size_mib = size_input.get_value_as_int()
-        start_mib = start_input.get_value_as_int()
+        start_mib = _read_integer_spin_value(start_input)
+        size_mib = _read_integer_spin_value(size_input)
         request = ManualPartitionRequest(
             role,
             start_mib,
