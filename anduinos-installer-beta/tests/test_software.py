@@ -55,19 +55,21 @@ class CodecInstallRunner(FakeRunner):
 
 
 class PackageUpdateTests(unittest.TestCase):
-    def test_intel_media_requires_third_party_drivers_and_an_amd64_intel_igpu(self):
+    def test_intel_media_requires_third_party_drivers_and_an_amd64_intel_gpu(self):
         for arch, intel, drivers, codecs in product(Architecture, (False, True), (False, True), (False, True)):
             plan = valid_plan(
                 architecture=arch, install_third_party_drivers=drivers, install_multimedia_codecs=codecs,
             )
             with (
                 self.subTest(arch=arch, intel=intel, drivers=drivers, codecs=codecs),
-                patch("installer_core.executor.intel_integrated_graphics_visible", return_value=intel),
+                patch("installer_core.executor.intel_graphics_visible", return_value=intel),
+                patch("installer_core.executor.intel_integrated_graphics_visible", return_value=False),
             ):
                 steps = [step.id for step in InstallerExecutor(Mock()).build_steps(plan)]
                 expected = arch is Architecture.AMD64 and intel and drivers
                 self.assertEqual("install-intel-media" in steps, expected)
                 self.assertEqual("install-multimedia-codecs" in steps, codecs)
+                self.assertNotIn("prepare-display-compatibility", steps)
                 if expected:
                     self.assertLess(
                         steps.index("install-intel-media"),

@@ -17,14 +17,16 @@ def completed(command, output="", code=0):
 
 
 class InventoryTests(unittest.TestCase):
-    def test_acceleration_packages_are_only_offered_for_amd64_integrated_graphics(self):
+    def test_acceleration_packages_are_offered_for_amd64_intel_gpus(self):
         integrated = intel.IntelDevice("0000:00:02.0", "46a6", "Intel", "i915", "pci:fixture", True)
         discrete = replace(integrated, address="0000:03:00.0")
         for machine, devices, expected in (
             ("x86_64", [integrated, discrete], True),
-            ("x86_64", [discrete], False),
+            ("x86_64", [integrated], True),
+            ("x86_64", [discrete], True),
             ("x86_64", [], False),
             ("aarch64", [integrated], False),
+            ("aarch64", [discrete], False),
         ):
             with self.subTest(machine=machine, devices=devices), patch.object(intel.os, "uname") as uname:
                 uname.return_value.machine = machine

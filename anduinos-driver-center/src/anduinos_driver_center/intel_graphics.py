@@ -48,10 +48,8 @@ class IntelDevice:
 
 
 def supports_acceleration_packages(devices: list[IntelDevice]) -> bool:
-    # CPU-integrated Intel graphics use device 2, function 0 on the root bus.
-    return os.uname().machine == "x86_64" and any(
-        device.address.endswith(":00:02.0") for device in devices
-    )
+    # Support both integrated Intel graphics and discrete Intel Arc GPUs on amd64.
+    return os.uname().machine == "x86_64" and bool(devices)
 
 
 def discover(root: Path = Path("/"), runner=run) -> list[IntelDevice]:

@@ -7,7 +7,10 @@ from pathlib import Path
 
 from .china_mirrors import SwitchChinaSourcesStep
 from .command import CommandRunner
-from .display_compatibility import intel_integrated_graphics_visible
+from .display_compatibility import (
+    intel_graphics_visible,
+    intel_integrated_graphics_visible,
+)
 from .encryption import EncryptionCredentials
 from .chroot_env import EnterChrootStep, LeaveChrootStep
 from .bootloader import (
@@ -113,7 +116,6 @@ class InstallerExecutor:
     def build_steps(self, plan: InstallPlan) -> list[InstallStep]:
         """Build the canonical ordered pipeline without executing it."""
 
-        intel_integrated = intel_integrated_graphics_visible()
         steps: list[InstallStep] = [
             DetectBootEnvironmentStep(self.runner),
             DetectNetworkConnectivityStep(),
@@ -145,7 +147,7 @@ class InstallerExecutor:
         if (
             plan.software.install_third_party_drivers
             and plan.platform.architecture is Architecture.AMD64
-            and intel_integrated
+            and intel_graphics_visible()
         ):
             steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
@@ -172,7 +174,7 @@ class InstallerExecutor:
         if plan.recovery_enabled:
             steps.append(DeployRecoveryEnvironmentStep(self.runner))
         steps.append(VerifyDkmsSignaturesStep(self.runner))
-        if intel_integrated:
+        if intel_integrated_graphics_visible():
             steps.append(PrepareDisplayCompatibilityStep())
         steps.append(InstallBootloaderStep(self.runner))
         if plan.platform.firmware is Firmware.UEFI and plan.boot.install_fallback_path:

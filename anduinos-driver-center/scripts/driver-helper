@@ -343,7 +343,7 @@ def install_intel_acceleration(package: str) -> None:
     if package not in INTEL_ACCELERATION_PACKAGES:
         raise ValueError("Unknown Intel acceleration package")
     if not supports_acceleration_packages(discover()):
-        raise RuntimeError("Intel integrated graphics on amd64 are required")
+        raise RuntimeError("Intel graphics on amd64 are required")
     payload = sys.stdin.read(262145)
     if len(payload) > 262144:
         raise ValueError("Intel installation request is too large")
