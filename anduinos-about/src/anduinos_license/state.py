@@ -13,6 +13,7 @@ Zero daemon, zero boot service, zero setuid binary, zero ``/run`` cache.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from enum import Enum
 import json
 import os
@@ -113,6 +114,7 @@ def read_system_license(
     hw_fingerprint_hash: str | None = None,
     public_keys: dict[str, str] | None = None,
     openssl_bin: str = "openssl",
+    now: datetime | None = None,
 ) -> LicenseStatus:
     """Inspect ``/etc/anduinos/`` offline and classify into the 4 canonical states.
 
@@ -143,6 +145,29 @@ def read_system_license(
                 public_keys=public_keys,
                 openssl_bin=openssl_bin,
             )
+
+            # Check expiration before hardware checks so an expired time-limited
+            # license always returns cleanly to COMMUNITY even after hardware swaps.
+            if envelope.is_expired(now=now):
+                if unsigned_exists:
+                    return LicenseStatus(
+                        state=SystemLicenseState.PRO_OFFLINE_UNSIGNED,
+                        licensed=False,
+                        is_pro_edition=True,
+                        has_saved_code=True,
+                        envelope=None,
+                        error="License has expired",
+                        hardware_mismatch=False,
+                    )
+                return LicenseStatus(
+                    state=SystemLicenseState.COMMUNITY,
+                    licensed=False,
+                    is_pro_edition=False,
+                    has_saved_code=False,
+                    envelope=None,
+                    error=None,
+                    hardware_mismatch=False,
+                )
 
             if verify_board_model:
                 local_board_hash = (
@@ -218,6 +243,7 @@ def is_system_licensed(
     hw_fingerprint_hash: str | None = None,
     public_keys: dict[str, str] | None = None,
     openssl_bin: str = "openssl",
+    now: datetime | None = None,
 ) -> bool:
     """Return ``True`` if the local system is in State 4 (Pro · Activated)."""
     return read_system_license(
@@ -228,6 +254,7 @@ def is_system_licensed(
         hw_fingerprint_hash=hw_fingerprint_hash,
         public_keys=public_keys,
         openssl_bin=openssl_bin,
+        now=now,
     ).licensed
 
 
@@ -332,6 +359,8 @@ def write_verified_license(
         public_keys=public_keys,
         openssl_bin=openssl_bin,
     )
+    if verified.is_expired():
+        raise LicenseVerificationError("License has already expired")
     destination = Path(target_path)
     if destination.suffix != ".json":
         destination = destination / SIGNED_LICENSE_NAME

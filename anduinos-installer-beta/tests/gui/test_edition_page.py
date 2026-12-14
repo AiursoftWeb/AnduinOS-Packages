@@ -109,6 +109,45 @@ class EditionPageGuiTests(unittest.TestCase):
                 "",
             ),
             (
+                "rejected-preview-ended",
+                ActivationResult(
+                    outcome=ActivationOutcome.SERVER_REJECTED,
+                    granted=False,
+                    error_code="PREVIEW_ENDED",
+                ),
+                False,
+                "community",
+                None,
+                "Public Preview has ended",
+            ),
+            (
+                "rejected-preview-already-used",
+                ActivationResult(
+                    outcome=ActivationOutcome.SERVER_REJECTED,
+                    granted=False,
+                    error_code="PREVIEW_ALREADY_USED",
+                ),
+                False,
+                "community",
+                None,
+                "already completed",
+            ),
+            (
+                "online-preview-eligible",
+                ActivationResult(
+                    outcome=ActivationOutcome.ONLINE_ELIGIBLE,
+                    granted=True,
+                    signed_license=None,
+                    license_code_suffix="1111",
+                    is_preview=True,
+                    expires_at="2027-01-13T12:00:00Z",
+                ),
+                True,
+                "online",
+                "A1B2CD3E4F567897XYZ0",
+                "",
+            ),
+            (
                 "online-eligible",
                 ActivationResult(
                     outcome=ActivationOutcome.ONLINE_ELIGIBLE,
@@ -161,8 +200,16 @@ class EditionPageGuiTests(unittest.TestCase):
                     if expected_err:
                         self.assertTrue(widget.error_label.get_visible())
                         self.assertIn(expected_err, widget.error_label.get_label())
+                        if result.error_code in ("PREVIEW_ENDED", "PREVIEW_ALREADY_USED"):
+                            self.assertTrue(widget.preview_purchase_link.get_visible())
+                            self.assertFalse(widget.portal_link.get_visible())
                     else:
                         self.assertFalse(widget.error_label.get_visible())
+                        self.assertFalse(widget.preview_purchase_link.get_visible())
+                        if result.is_preview:
+                            self.assertTrue(shared["pro_is_preview"])
+                            self.assertIn("Preview", widget.status_title.get_text())
+                            self.assertIn("stays yours", widget.status_detail.get_text())
 
 
     def test_hero_banner_visible_by_default_and_hides_on_pro_or_small_screen(self):

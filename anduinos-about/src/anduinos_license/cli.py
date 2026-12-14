@@ -38,6 +38,10 @@ def _cmd_status(args: argparse.Namespace) -> int:
             "license_code_suffix": status.envelope.license_code_suffix,
             "short_device_id": status.envelope.short_device_id,
             "activated_at": status.envelope.activated_at,
+            "expires_at": status.envelope.expires_at,
+            "license_type": status.envelope.license_type,
+            "is_preview": status.envelope.is_preview,
+            "permanent_display": status.envelope.is_permanent_display(),
         })
     elif status.error:
         payload["error"] = status.error
@@ -46,10 +50,20 @@ def _cmd_status(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2))
     else:
         if status.licensed and status.envelope:
-            print(
-                f"AnduinOS 2 Pro — Activated (code ending {status.envelope.license_code_suffix}, "
-                f"device {status.envelope.short_device_id})"
-            )
+            env = status.envelope
+            if env.is_permanent_display():
+                print(
+                    f"AnduinOS 2 Pro — Activated (code ending {env.license_code_suffix}, "
+                    f"device {env.short_device_id})"
+                )
+            else:
+                exp_date = (env.expires_at or "")[:10]
+                days = env.remaining_days()
+                label = "AnduinOS 2 Pro (Preview)" if env.is_preview else "AnduinOS 2 Pro"
+                print(
+                    f"{label} — Activated until {exp_date} ({days} days remaining, "
+                    f"code ending {env.license_code_suffix}, device {env.short_device_id})"
+                )
         elif status.has_saved_code:
             print("AnduinOS 2 Pro — Not Activated (activation code saved; run 'aosver' to activate online)")
         elif status.is_pro_edition:

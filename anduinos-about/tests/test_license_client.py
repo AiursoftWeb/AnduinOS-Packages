@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+from datetime import datetime, timedelta, timezone
 import hashlib
 import io
 import json
@@ -17,8 +18,13 @@ from unittest.mock import patch
 
 from anduinos_license.archive import lookup_code_in_archive, verify_archive_integrity
 from anduinos_license.cli import main as cli_main
+from anduinos_license.aosver_app import (
+    aosver_error_message,
+    format_expiration_display,
+)
 from anduinos_license.client import (
     ActivationOutcome,
+    ActivationResult,
     activate_for_installer,
     activate_online,
     activate_saved_code_as_root,
@@ -35,6 +41,7 @@ from anduinos_license.code import (
 )
 from anduinos_license.crypto import (
     LicenseVerificationError,
+    parse_utc_timestamp,
     verify_ed25519,
     verify_signed_license,
 )
@@ -117,8 +124,11 @@ def _make_signed_envelope(
     suffix: str = "7XYZ",
     board_model_hash: str = "a" * 64,
     hw_fingerprint_hash: str = "b" * 64,
+    activated_at: str = "2026-12-02T14:00:00Z",
+    expires_at: str | None = None,
+    license_type: str | None = None,
 ) -> dict[str, str]:
-    payload_obj = {
+    payload_obj: dict[str, object] = {
         "schema_version": schema_version,
         "key_id": key_id,
         "product_edition": edition,
@@ -126,8 +136,12 @@ def _make_signed_envelope(
         "license_code_suffix": suffix,
         "board_model_hash": board_model_hash,
         "hw_fingerprint_hash": hw_fingerprint_hash,
-        "activated_at": "2026-12-02T14:00:00Z",
+        "activated_at": activated_at,
     }
+    if expires_at is not None:
+        payload_obj["expires_at"] = expires_at
+    if license_type is not None:
+        payload_obj["license_type"] = license_type
     payload_bytes = json.dumps(payload_obj, separators=(",", ":")).encode("utf-8")
     sig_b64 = _sign_ed25519(priv_pem, payload_bytes, tmp)
     return {
@@ -378,6 +392,166 @@ class CryptoAndFourStateTests(unittest.TestCase):
             with self.assertRaises(LicenseInstallError):
                 write_verified_license(envelope, sym, public_keys=keys)
 
+    def test_preview_schema_v2_expiry_permanent_display_and_clean_community_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            priv, pub_b64 = _generate_ed25519_keypair(tmp)
+            keys = {"test-key-v1": pub_b64}
+            etc_dir = tmp / "etc" / "anduinos"
+            board_h = "a" * 64
+            exact_h = "b" * 64
+
+            # .NET 7-digit fractional seconds ISO-8601 UTC timestamp parses cleanly
+            parsed_dotnet = parse_utc_timestamp("2027-01-13T10:15:30.1234567Z")
+            self.assertEqual(parsed_dotnet.year, 2027)
+            self.assertEqual(parsed_dotnet.month, 1)
+            self.assertEqual(parsed_dotnet.day, 13)
+            self.assertEqual(parsed_dotnet.tzinfo, timezone.utc)
+
+            now = datetime(2026, 12, 14, 12, 0, 0, tzinfo=timezone.utc)
+            hundred_years_later = "2126-12-14T12:00:00.0000000Z"
+            thirty_days_later = (now + timedelta(days=30) - timedelta(seconds=1)).strftime(
+                "%Y-%m-%dT%H:%M:%S.1234567Z"
+            )
+
+            # Standard 100-year schema v1 displays as permanently activated
+            std_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=1,
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=hundred_years_later,
+                license_type="standard",
+            )
+            std_verified = verify_signed_license(std_env, public_keys=keys)
+            self.assertFalse(std_verified.is_preview)
+            self.assertFalse(std_verified.is_expired(now=now))
+            self.assertTrue(std_verified.is_permanent_display(now=now))
+            self.assertEqual(format_expiration_display(std_verified, now=now), "Permanently activated")
+
+            # Preview schema v2 requires expires_at
+            bad_v2 = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=2,
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=None,
+                license_type="preview",
+            )
+            with self.assertRaises(LicenseVerificationError):
+                verify_signed_license(bad_v2, public_keys=keys)
+
+            # Unsupported schema v3 is rejected
+            bad_v3 = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=3,
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=thirty_days_later,
+            )
+            with self.assertRaises(LicenseVerificationError):
+                verify_signed_license(bad_v3, public_keys=keys)
+
+            # Valid 30-day Preview schema v2 license
+            preview_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=2,
+                suffix="1111",
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=thirty_days_later,
+                license_type="preview",
+            )
+            preview_verified = verify_signed_license(preview_env, public_keys=keys)
+            self.assertTrue(preview_verified.is_preview)
+            self.assertFalse(preview_verified.is_permanent_display(now=now))
+            self.assertEqual(preview_verified.remaining_days(now=now), 30)
+            self.assertEqual(
+                format_expiration_display(preview_verified, now=now),
+                "2027-01-13 (30 days left)",
+            )
+
+            # Persist preview license (use future expiry relative to real wall clock)
+            real_future = (datetime.now(timezone.utc) + timedelta(days=30)).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            live_preview_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=2,
+                suffix="1111",
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=real_future,
+                license_type="preview",
+            )
+            write_verified_license(live_preview_env, etc_dir, public_keys=keys)
+            self.assertTrue((etc_dir / "pro-edition").is_file())
+
+            # Before expiry -> PRO_ACTIVATED with is_preview=True
+            st_active = read_system_license(
+                etc_dir,
+                board_model_hash=board_h,
+                public_keys=keys,
+                now=datetime.now(timezone.utc) + timedelta(days=5),
+            )
+            self.assertEqual(st_active.state, SystemLicenseState.PRO_ACTIVATED)
+            self.assertTrue(st_active.licensed)
+            self.assertTrue(st_active.is_pro_edition)
+            self.assertIsNotNone(st_active.envelope)
+            self.assertTrue(st_active.envelope.is_preview)
+
+            # After expiry -> cleanly behaves as COMMUNITY (identical to never activated!)
+            after_expiry = datetime.now(timezone.utc) + timedelta(days=31)
+            st_expired = read_system_license(
+                etc_dir,
+                board_model_hash=board_h,
+                public_keys=keys,
+                now=after_expiry,
+            )
+            self.assertEqual(st_expired.state, SystemLicenseState.COMMUNITY)
+            self.assertFalse(st_expired.licensed)
+            self.assertFalse(st_expired.is_pro_edition)
+            self.assertIsNone(st_expired.envelope)
+            self.assertIsNone(st_expired.error)
+            self.assertFalse(
+                is_system_licensed(
+                    etc_dir,
+                    board_model_hash=board_h,
+                    public_keys=keys,
+                    now=after_expiry,
+                )
+            )
+
+            # Even on a different motherboard after expiry, cleanly returns COMMUNITY (no hw_mismatch nag!)
+            st_expired_other_board = read_system_license(
+                etc_dir,
+                board_model_hash="f" * 64,
+                public_keys=keys,
+                now=after_expiry,
+            )
+            self.assertEqual(st_expired_other_board.state, SystemLicenseState.COMMUNITY)
+            self.assertFalse(st_expired_other_board.licensed)
+            self.assertFalse(st_expired_other_board.hardware_mismatch)
+
+            # Writing an already-expired envelope is refused
+            past_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=2,
+                suffix="1111",
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at="2020-01-01T00:00:00Z",
+                license_type="preview",
+            )
+            with self.assertRaises(LicenseVerificationError):
+                write_verified_license(past_env, tmp / "expired-dir", public_keys=keys)
+
 
 class InstallerPrecheckAndActivationTests(unittest.TestCase):
     def setUp(self):
@@ -479,6 +653,8 @@ class InstallerPrecheckAndActivationTests(unittest.TestCase):
             (403, "NOT_ISSUED"),
             (403, "REVOKED"),
             (403, "REFUNDED"),
+            (403, "PREVIEW_ENDED"),
+            (403, "PREVIEW_ALREADY_USED"),
             (409, "ACTIVE_LIMIT_REACHED"),
             (409, "LIFETIME_LIMIT_REACHED"),
         ):
@@ -669,6 +845,56 @@ class InstallerPrecheckAndActivationTests(unittest.TestCase):
             opener=ok_open,
         )
         self.assertEqual(res_legacy.outcome, ActivationOutcome.ONLINE_ACTIVATED)
+
+    def test_preview_precheck_and_error_messages(self):
+        def preview_ok(_req, _timeout):
+            return FakeResponse(
+                200,
+                {
+                    "valid": True,
+                    "eligible": True,
+                    "message": "30-day preview",
+                    "active_devices": 0,
+                    "max_active_devices": 1,
+                    "already_activated": False,
+                    "license_id": None,
+                    "license_code_suffix": "1111",
+                    "is_preview": True,
+                    "expires_at": "2027-01-13T12:00:00Z",
+                },
+            )
+
+        res = precheck_for_installer(
+            "11111-11111-11111-11111",
+            archive_dir=self.archive_dir,
+            hardware=self.hw,
+            public_keys=self.keys,
+            opener=preview_ok,
+        )
+        self.assertEqual(res.outcome, ActivationOutcome.ONLINE_ELIGIBLE)
+        self.assertTrue(res.granted)
+        self.assertTrue(res.is_preview)
+        self.assertEqual(res.expires_at, "2027-01-13T12:00:00Z")
+
+        ended_msg = aosver_error_message(
+            ActivationResult(
+                outcome=ActivationOutcome.SERVER_REJECTED,
+                granted=False,
+                error_code="PREVIEW_ENDED",
+            )
+        )
+        self.assertIn("Public Preview has ended", ended_msg)
+        self.assertIn("www.anduinos.com/pro", ended_msg)
+
+        used_msg = aosver_error_message(
+            ActivationResult(
+                outcome=ActivationOutcome.SERVER_REJECTED,
+                granted=False,
+                error_code="PREVIEW_ALREADY_USED",
+            )
+        )
+        self.assertIn("already completed", used_msg)
+        self.assertIn("www.anduinos.com/pro", used_msg)
 
 
 class HardwareIdentityTests(unittest.TestCase):

@@ -22,6 +22,12 @@ PRODUCT_EDITION = "anduinos-pro-2"
 HASH_DOMAIN_PREFIX = "AnduinOS-Pro-2:"
 ARCHIVE_SIG_VERSION = "v1"
 SCHEMA_VERSION = 1
+PREVIEW_SCHEMA_VERSION = 2
+SUPPORTED_SCHEMA_VERSIONS: frozenset[int] = frozenset({
+    SCHEMA_VERSION,
+    PREVIEW_SCHEMA_VERSION,
+})
+PERMANENT_DISPLAY_THRESHOLD_DAYS = 30 * 365
 
 # Static files in /etc/anduinos/ (0755 root:root) — zero daemon, zero boot service.
 SYSTEM_ETC_DIR = Path("/etc/anduinos")
@@ -62,6 +68,8 @@ EXPLICIT_REJECTION_CODES: frozenset[str] = frozenset({
     "REFUNDED",
     "ACTIVE_LIMIT_REACHED",
     "LIFETIME_LIMIT_REACHED",
+    "PREVIEW_ENDED",
+    "PREVIEW_ALREADY_USED",
 })
 
 

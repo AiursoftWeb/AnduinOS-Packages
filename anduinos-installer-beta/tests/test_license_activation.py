@@ -297,12 +297,56 @@ class InstallerLicenseHandoffTests(unittest.TestCase):
         self.assertEqual(shared["pro_activation_mode"], "offline")
         self.assertEqual(shared["pro_activation_code"], "A1B2CD3E4F5678905678")
 
-        # Clear returns to community
+        # Preview precheck marks pro_is_preview and expires_at
+        preview_ok = ActivationResult(
+            outcome=ActivationOutcome.ONLINE_ELIGIBLE,
+            granted=True,
+            license_code_suffix="1111",
+            is_preview=True,
+            expires_at="2027-01-13T12:00:00Z",
+        )
+        self.assertTrue(
+            apply_activation_result(shared, preview_ok, normalized_code="11111111111111111111")
+        )
+        self.assertTrue(shared["has_pro_entitlement"])
+        self.assertTrue(shared["pro_is_preview"])
+        self.assertEqual(shared["pro_preview_expires_at"], "2027-01-13T12:00:00Z")
+
+        # Clear returns to community and clears preview metadata
         clear_pro_activation(shared)
         self.assertFalse(shared["has_pro_entitlement"])
         self.assertEqual(shared["pro_activation_mode"], "community")
         self.assertIsNone(shared["pro_activation_code"])
         self.assertIsNone(shared["pro_signed_license"])
+        self.assertFalse(shared["pro_is_preview"])
+        self.assertIsNone(shared["pro_preview_expires_at"])
+
+    def test_preview_error_messages_localized(self):
+        from license_ui import activation_error_message
+
+        ended = ActivationResult(
+            outcome=ActivationOutcome.SERVER_REJECTED,
+            granted=False,
+            error_code="PREVIEW_ENDED",
+        )
+        used = ActivationResult(
+            outcome=ActivationOutcome.SERVER_REJECTED,
+            granted=False,
+            error_code="PREVIEW_ALREADY_USED",
+        )
+        en_ended = activation_error_message(ended, "en_US")
+        self.assertIn("Public Preview has ended", en_ended)
+        self.assertIn("www.anduinos.com/pro", en_ended)
+        zh_ended = activation_error_message(ended, "zh_CN")
+        self.assertIn("www.anduinos.com/pro", zh_ended)
+        self.assertNotEqual(zh_ended, en_ended)
+
+        en_used = activation_error_message(used, "en_US")
+        self.assertIn("already completed", en_used)
+        self.assertIn("www.anduinos.com/pro", en_used)
+        zh_used = activation_error_message(used, "zh_CN")
+        self.assertIn("www.anduinos.com/pro", zh_used)
+        self.assertNotEqual(zh_used, en_used)
 
 
     def test_step_b_pro_without_code_writes_only_pro_edition_marker_for_state_3(self):

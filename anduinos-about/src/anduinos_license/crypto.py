@@ -4,15 +4,20 @@ from __future__ import annotations
 
 import base64
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 import json
+import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
 from .protocol import (
+    PERMANENT_DISPLAY_THRESHOLD_DAYS,
+    PREVIEW_SCHEMA_VERSION,
     PRODUCT_EDITION,
-    SCHEMA_VERSION,
+    SUPPORTED_SCHEMA_VERSIONS,
     load_pinned_public_keys,
 )
 
@@ -20,10 +25,29 @@ from .protocol import (
 _ED25519_SPKI_PREFIX = bytes.fromhex("302a300506032b6570032100")
 _ED25519_PUBKEY_LEN = 32
 _ED25519_SIG_LEN = 64
+_FRACTIONAL_RE = re.compile(r"(\.\d{6})\d+")
 
 
 class LicenseVerificationError(ValueError):
     """Raised when a signed license envelope or archive signature is invalid."""
+
+
+def parse_utc_timestamp(raw: str) -> datetime:
+    """Parse an ISO-8601 timestamp string into a timezone-aware UTC ``datetime``."""
+    if not isinstance(raw, str) or not raw.strip():
+        raise LicenseVerificationError("Timestamp must be a non-empty string")
+    text = raw.strip()
+    if text.endswith(("Z", "z")):
+        text = text[:-1] + "+00:00"
+    # .NET's round-trip "O" format emits 7 fractional digits; truncate to microseconds.
+    text = _FRACTIONAL_RE.sub(r"\1", text)
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError as error:
+        raise LicenseVerificationError(f"Invalid ISO-8601 timestamp: {raw}") from error
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 
 @dataclass(frozen=True)
@@ -40,11 +64,50 @@ class LicenseEnvelope:
     board_model_hash: str
     hw_fingerprint_hash: str
     activated_at: str
+    expires_at: str | None = None
+    license_type: str | None = None
 
     @property
     def short_device_id(self) -> str:
         """Return the 8-character short Device ID shown in aosver and MyLicenses."""
         return self.hw_fingerprint_hash[:8].upper()
+
+    @property
+    def expires_at_dt(self) -> datetime | None:
+        if not self.expires_at:
+            return None
+        return parse_utc_timestamp(self.expires_at)
+
+    @property
+    def is_preview(self) -> bool:
+        if self.license_type is not None:
+            return self.license_type.strip().lower() == "preview"
+        return self.schema_version == PREVIEW_SCHEMA_VERSION
+
+    def is_expired(self, now: datetime | None = None) -> bool:
+        exp = self.expires_at_dt
+        if exp is None:
+            return False
+        current = now.astimezone(timezone.utc) if now is not None else datetime.now(timezone.utc)
+        return current >= exp
+
+    def is_permanent_display(self, now: datetime | None = None) -> bool:
+        """Show as permanent when no expiry exists or expiry is >30 years away."""
+        exp = self.expires_at_dt
+        if exp is None:
+            return True
+        current = now.astimezone(timezone.utc) if now is not None else datetime.now(timezone.utc)
+        return (exp - current) > timedelta(days=PERMANENT_DISPLAY_THRESHOLD_DAYS)
+
+    def remaining_days(self, now: datetime | None = None) -> int | None:
+        exp = self.expires_at_dt
+        if exp is None:
+            return None
+        current = now.astimezone(timezone.utc) if now is not None else datetime.now(timezone.utc)
+        delta_seconds = (exp - current).total_seconds()
+        if delta_seconds <= 0:
+            return 0
+        return int(math.ceil(delta_seconds / 86400.0))
 
     def to_dict(self) -> dict[str, str]:
         return {
@@ -161,7 +224,7 @@ def verify_signed_license(
         raise LicenseVerificationError("License payload must be a JSON object")
 
     schema_version = payload.get("schema_version")
-    if schema_version != SCHEMA_VERSION or isinstance(schema_version, bool):
+    if isinstance(schema_version, bool) or schema_version not in SUPPORTED_SCHEMA_VERSIONS:
         raise LicenseVerificationError("Unsupported license schema version")
 
     product_edition = payload.get("product_edition")
@@ -190,6 +253,26 @@ def verify_signed_license(
         if not isinstance(value, str) or not value.strip():
             raise LicenseVerificationError(f"Missing required license field: {field_name}")
 
+    raw_expires_at = payload.get("expires_at")
+    expires_at: str | None = None
+    if schema_version == PREVIEW_SCHEMA_VERSION:
+        if not isinstance(raw_expires_at, str) or not raw_expires_at.strip():
+            raise LicenseVerificationError("Missing required license field: expires_at")
+        parse_utc_timestamp(raw_expires_at)
+        expires_at = raw_expires_at.strip()
+    elif raw_expires_at is not None:
+        if not isinstance(raw_expires_at, str) or not raw_expires_at.strip():
+            raise LicenseVerificationError("Invalid license field: expires_at")
+        parse_utc_timestamp(raw_expires_at)
+        expires_at = raw_expires_at.strip()
+
+    raw_license_type = payload.get("license_type")
+    license_type: str | None = None
+    if raw_license_type is not None:
+        if not isinstance(raw_license_type, str) or not raw_license_type.strip():
+            raise LicenseVerificationError("Invalid license field: license_type")
+        license_type = raw_license_type.strip()
+
     if not verify_ed25519(
         payload_bytes,
         signature_b64,
@@ -209,4 +292,6 @@ def verify_signed_license(
         board_model_hash=board_hash,
         hw_fingerprint_hash=hw_hash,
         activated_at=activated_at,
+        expires_at=expires_at,
+        license_type=license_type,
     )
