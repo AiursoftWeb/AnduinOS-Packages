@@ -201,18 +201,17 @@ class EditionPageGuiTests(unittest.TestCase):
                         self.assertTrue(widget.error_label.get_visible())
                         self.assertIn(expected_err, widget.error_label.get_label())
                         if result.error_code in ("PREVIEW_ENDED", "PREVIEW_ALREADY_USED"):
-                            self.assertTrue(widget.preview_purchase_link.get_visible())
+                            self.assertTrue(widget.purchase_link.get_visible())
                             self.assertFalse(widget.portal_link.get_visible())
                     else:
                         self.assertFalse(widget.error_label.get_visible())
-                        self.assertFalse(widget.preview_purchase_link.get_visible())
                         if result.is_preview:
                             self.assertTrue(shared["pro_is_preview"])
                             self.assertIn("Preview", widget.status_title.get_text())
                             self.assertIn("stays yours", widget.status_detail.get_text())
 
 
-    def test_hero_banner_visible_by_default_and_hides_on_pro_or_small_screen(self):
+    def test_hero_banner_stays_visible_on_pro_and_hides_only_on_small_screen(self):
         import time
 
         def _settle(duration=0.15):
@@ -223,7 +222,7 @@ class EditionPageGuiTests(unittest.TestCase):
                     ctx.iteration(False)
                 time.sleep(0.01)
 
-        # Normal desktop size (960x680): hero visible for Community, collapses when Pro selected
+        # Normal desktop size (960x680): hero stays visible for both Community and Pro
         shared = {"lang": "en_US", "has_pro_entitlement": False, "pro_bypass_payment": False, "pro_activation_mode": "community"}
         nav = Adw.NavigationView()
         page = pages.build_edition_page(shared, nav)
@@ -241,7 +240,7 @@ class EditionPageGuiTests(unittest.TestCase):
 
             page.activation_widget.pro_radio.set_active(True)
             _settle(0.05)
-            self.assertFalse(hero.get_visible())
+            self.assertTrue(hero.get_visible())
 
             page.activation_widget.community_radio.set_active(True)
             _settle(0.05)

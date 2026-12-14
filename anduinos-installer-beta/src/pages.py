@@ -2965,26 +2965,17 @@ def build_edition_page(shared, nav_view):
     )
 
     nav_holder = {"nav": None}
-    widget_holder = {"widget": None}
 
     def _sync_edition_chrome():
         nav = nav_holder["nav"]
         if nav is not None:
             nav.next_button.set_sensitive(can_continue())
-        widget = widget_holder["widget"]
-        if widget is not None and hasattr(page, "_set_force_compact"):
-            pro_panel_open = (
-                not bool(shared.get("has_pro_entitlement"))
-                and bool(widget.pro_radio.get_active())
-            )
-            page._set_force_compact(pro_panel_open)
 
     activation_widget, can_continue = build_activation_widget(
         shared,
         lang,
         on_state_changed=_sync_edition_chrome,
     )
-    widget_holder["widget"] = activation_widget
     body.append(activation_widget)
 
     scroll = _scrolled_window(
