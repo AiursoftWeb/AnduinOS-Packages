@@ -64,6 +64,8 @@ class ActivationResult:
     active_devices: int | None = None
     max_active_devices: int | None = None
     already_activated: bool = False
+    is_preview: bool = False
+    expires_at: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -77,6 +79,8 @@ class ActivationResult:
             "active_devices": self.active_devices,
             "max_active_devices": self.max_active_devices,
             "already_activated": self.already_activated,
+            "is_preview": self.is_preview,
+            "expires_at": self.expires_at,
         }
 
     @classmethod
@@ -104,6 +108,12 @@ class ActivationResult:
                 else None
             ),
             already_activated=bool(data.get("already_activated", False)),
+            is_preview=bool(data.get("is_preview", False)),
+            expires_at=(
+                str(data["expires_at"])
+                if isinstance(data.get("expires_at"), str) and data.get("expires_at")
+                else None
+            ),
         )
 
 
@@ -209,6 +219,12 @@ def precheck_online(
         suffix = data.get("license_code_suffix") if isinstance(data.get("license_code_suffix"), str) else code_suffix(normalized)
         message = str(data.get("message") or "")
         already = bool(data.get("already_activated", False))
+        is_preview = bool(data.get("is_preview", False))
+        expires_at = (
+            str(data["expires_at"])
+            if isinstance(data.get("expires_at"), str) and data.get("expires_at")
+            else None
+        )
 
         if valid and eligible:
             return ActivationResult(
@@ -221,6 +237,8 @@ def precheck_online(
                 active_devices=active_devices,
                 max_active_devices=max_active,
                 already_activated=already,
+                is_preview=is_preview,
+                expires_at=expires_at,
             )
 
         error_code = str(data.get("error_code") or "INVALID_CODE")
@@ -234,6 +252,8 @@ def precheck_online(
             active_devices=active_devices,
             max_active_devices=max_active,
             already_activated=already,
+            is_preview=is_preview,
+            expires_at=expires_at,
         )
 
     if status in (400, 403, 409) and data is not None:
@@ -244,6 +264,12 @@ def precheck_online(
             server_message=str(data.get("message") or ""),
             active_devices=data.get("active_devices") if isinstance(data.get("active_devices"), int) else None,
             max_active_devices=data.get("max_active_devices") if isinstance(data.get("max_active_devices"), int) else None,
+            is_preview=bool(data.get("is_preview", False)),
+            expires_at=(
+                str(data["expires_at"])
+                if isinstance(data.get("expires_at"), str) and data.get("expires_at")
+                else None
+            ),
         )
 
     return ActivationResult(
@@ -387,6 +413,12 @@ def activate_online(
             server_message=str(data.get("message") or ""),
             active_devices=data.get("active_devices") if isinstance(data.get("active_devices"), int) else None,
             max_active_devices=data.get("max_active_devices") if isinstance(data.get("max_active_devices"), int) else None,
+            is_preview=bool(data.get("is_preview", False)),
+            expires_at=(
+                str(data["expires_at"])
+                if isinstance(data.get("expires_at"), str) and data.get("expires_at")
+                else None
+            ),
         )
 
     if status != 200:
@@ -435,6 +467,8 @@ def activate_online(
         license_code_suffix=verified.license_code_suffix,
         active_devices=data.get("active_devices") if isinstance(data.get("active_devices"), int) else None,
         max_active_devices=data.get("max_active_devices") if isinstance(data.get("max_active_devices"), int) else None,
+        is_preview=verified.is_preview,
+        expires_at=verified.expires_at,
     )
 
 

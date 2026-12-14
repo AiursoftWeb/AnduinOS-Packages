@@ -34,6 +34,7 @@ from .client import (
     activate_saved_privileged,
 )
 from .code import format_code, format_code_partial, try_normalize_code
+from .crypto import LicenseEnvelope, LicenseVerificationError, parse_utc_timestamp
 from .hardware import BoardModelIdentity, collect_board_model_identity
 from .i18n import N_, _
 from .protocol import (
@@ -76,6 +77,12 @@ _ERROR_MESSAGES: dict[str, str] = {
     ),
     "LIFETIME_LIMIT_REACHED": N_(
         "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
+    ),
+    "PREVIEW_ENDED": N_(
+        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
+    ),
+    "PREVIEW_ALREADY_USED": N_(
+        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
     ),
     "NETWORK_UNREACHABLE": N_(
         "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
@@ -168,11 +175,33 @@ def format_activated_timestamp(raw_iso: str) -> str:
     if not text:
         return ""
     try:
-        normalized = text[:-1] + "+00:00" if text.endswith("Z") else text
-        parsed = datetime.fromisoformat(normalized)
+        parsed = parse_utc_timestamp(text)
         return parsed.strftime("%Y-%m-%d %H:%M UTC")
-    except ValueError:
+    except (ValueError, LicenseVerificationError):
         return text
+
+
+def format_expiration_display(
+    envelope: LicenseEnvelope,
+    *,
+    now: datetime | None = None,
+) -> str:
+    """Format license expiration for ``aosver``.
+
+    Licenses with no expiry or an expiry more than 30 years away display as
+    permanently activated. Shorter licenses display their UTC expiration date
+    and remaining days.
+    """
+    if envelope.is_permanent_display(now=now):
+        return _("Permanently activated")
+    exp_dt = envelope.expires_at_dt
+    if exp_dt is None:
+        return _("Permanently activated")
+    date_str = exp_dt.strftime("%Y-%m-%d")
+    days = envelope.remaining_days(now=now)
+    if days is not None:
+        return _("{date} ({days} days left)").format(date=date_str, days=days)
+    return date_str
 
 
 def format_masked_code(suffix: str) -> str:
@@ -233,15 +262,26 @@ def _print_cli_status(etc_dir: Path, *, as_json: bool) -> int:
                 "license_code_suffix": status.envelope.license_code_suffix,
                 "short_device_id": status.envelope.short_device_id,
                 "activated_at": status.envelope.activated_at,
+                "expires_at": status.envelope.expires_at,
+                "license_type": status.envelope.license_type,
+                "is_preview": status.envelope.is_preview,
+                "permanent_display": status.envelope.is_permanent_display(),
             })
         print(json.dumps(payload, indent=2))
         return 0
 
     if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
-        print("AnduinOS 2 Pro — Activated (Permanent Offline License)")
-        print(f"License: {format_masked_code(status.envelope.license_code_suffix)}")
-        print(f"Device ID: {status.envelope.short_device_id}")
-        print(f"Activated: {format_activated_timestamp(status.envelope.activated_at)}")
+        env = status.envelope
+        if env.is_permanent_display():
+            print("AnduinOS 2 Pro — Activated (Permanent Offline License)")
+        elif env.is_preview:
+            print(f"AnduinOS 2 Pro (Preview) — {format_expiration_display(env)}")
+        else:
+            print(f"AnduinOS 2 Pro — Activated ({format_expiration_display(env)})")
+        print(f"License: {format_masked_code(env.license_code_suffix)}")
+        print(f"Device ID: {env.short_device_id}")
+        print(f"Activated: {format_activated_timestamp(env.activated_at)}")
+        print(f"Valid Until: {format_expiration_display(env)}")
     elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
         print("AnduinOS 2 Pro — Not Activated (Activation Code Saved)")
     elif status.state is SystemLicenseState.PRO_UNACTIVATED:
@@ -282,6 +322,10 @@ def _build_gtk_app():
     .aosver-pill-success {
         background: alpha(@success_color, 0.16);
         color: @success_color;
+    }
+    .aosver-pill-accent {
+        background: alpha(@accent_color, 0.16);
+        color: @accent_color;
     }
     .aosver-pill-warning {
         background: alpha(@warning_color, 0.18);
@@ -831,7 +875,10 @@ def _build_gtk_app():
             banner.append(wordmark_row)
 
             if status.state is SystemLicenseState.PRO_ACTIVATED:
-                banner.append(_make_pill(_("Activated"), "aosver-pill-success"))
+                if status.envelope and status.envelope.is_preview:
+                    banner.append(_make_pill(_("Preview"), "aosver-pill-accent"))
+                else:
+                    banner.append(_make_pill(_("Activated"), "aosver-pill-success"))
             elif status.state in (
                 SystemLicenseState.PRO_OFFLINE_UNSIGNED,
                 SystemLicenseState.PRO_UNACTIVATED,
@@ -904,9 +951,19 @@ def _build_gtk_app():
                         "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
                     )
             else:
-                body_text = _(
-                    "This copy of AnduinOS 2 Pro is permanently activated on this device."
-                )
+                env = status.envelope
+                if env is not None and env.is_preview:
+                    body_text = _(
+                        "This device is running the AnduinOS 2 Pro Public Preview. Official support tickets are not included during preview. When the preview ends, this device returns to AnduinOS 2 while keeping everything you installed."
+                    )
+                elif env is not None and not env.is_permanent_display():
+                    body_text = _(
+                        "This copy of AnduinOS 2 Pro is activated on this device until {date}."
+                    ).format(date=format_expiration_display(env))
+                else:
+                    body_text = _(
+                        "This copy of AnduinOS 2 Pro is permanently activated on this device."
+                    )
 
             license_label = Gtk.Label(
                 label=body_text,
@@ -916,12 +973,12 @@ def _build_gtk_app():
             )
             info.append(license_label)
 
-            # State 4 compact horizontal license metadata bar
+            # State 4 compact 2x2 license metadata grid (fits cleanly in 580px across all 28 locales)
             if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
                 env = status.envelope
-                meta_bar = Gtk.Box(
-                    orientation=Gtk.Orientation.HORIZONTAL,
-                    spacing=20,
+                meta_bar = Gtk.Grid(
+                    column_spacing=24,
+                    row_spacing=10,
                     margin_top=4,
                 )
                 meta_bar.add_css_class("aosver-meta-bar")
@@ -938,12 +995,16 @@ def _build_gtk_app():
                     col.append(v_lbl)
                     return col
 
-                meta_bar.append(
+                meta_bar.attach(
                     _meta_col(
                         _("Activation Code"),
                         format_masked_code(env.license_code_suffix),
                         monospace=True,
-                    )
+                    ),
+                    0,
+                    0,
+                    1,
+                    1,
                 )
 
                 dev_box = Gtk.Box(
@@ -965,13 +1026,27 @@ def _build_gtk_app():
                     lambda _b, sid=env.short_device_id: self._copy_device_id(sid),
                 )
                 dev_box.append(copy_btn)
-                meta_bar.append(dev_box)
+                meta_bar.attach(dev_box, 1, 0, 1, 1)
 
-                meta_bar.append(
+                meta_bar.attach(
                     _meta_col(
                         _("Activated On"),
                         format_activated_timestamp(env.activated_at),
-                    )
+                    ),
+                    0,
+                    1,
+                    1,
+                    1,
+                )
+                meta_bar.attach(
+                    _meta_col(
+                        _("Valid Until"),
+                        format_expiration_display(env),
+                    ),
+                    1,
+                    1,
+                    1,
+                    1,
                 )
                 info.append(meta_bar)
 
@@ -1022,11 +1097,25 @@ def _build_gtk_app():
                 )
                 footer.append(self.manage_button)
             else:
-                self.manage_button = Gtk.Button(label=_("Manage Devices"))
-                self.manage_button.connect(
-                    "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
-                )
-                footer.append(self.manage_button)
+                if status.envelope and status.envelope.is_preview:
+                    self.activate_button = Gtk.Button(label=_("Activate Full Pro…"))
+                    self.activate_button.connect(
+                        "clicked", lambda _b: self.open_activation_dialog()
+                    )
+                    footer.append(self.activate_button)
+
+                    self.learn_button = Gtk.Button(label=_("Learn More"))
+                    self.learn_button.add_css_class("flat")
+                    self.learn_button.connect(
+                        "clicked", lambda _b: _open_url(self, PURCHASE_URL)
+                    )
+                    footer.append(self.learn_button)
+                else:
+                    self.manage_button = Gtk.Button(label=_("Manage Devices"))
+                    self.manage_button.connect(
+                        "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
+                    )
+                    footer.append(self.manage_button)
 
             footer.append(Gtk.Box(hexpand=True))
 

@@ -78,6 +78,12 @@ _ERROR_MESSAGES: dict[str, str] = {
     "LIFETIME_LIMIT_REACHED": N_(
         "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
     ),
+    "PREVIEW_ENDED": N_(
+        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
+    ),
+    "PREVIEW_ALREADY_USED": N_(
+        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
+    ),
 }
 
 _FALLBACK_ERROR_MESSAGE = N_(
@@ -117,6 +123,8 @@ def apply_activation_result(
         shared["pro_activation_code"] = normalized_code
         shared["pro_signed_license"] = None
         shared["pro_license_suffix"] = result.license_code_suffix or ""
+        shared["pro_is_preview"] = bool(result.is_preview)
+        shared["pro_preview_expires_at"] = result.expires_at
         return True
     if result.outcome is ActivationOutcome.ONLINE_ACTIVATED and result.signed_license:
         shared["has_pro_entitlement"] = True
@@ -124,6 +132,8 @@ def apply_activation_result(
         shared["pro_activation_code"] = normalized_code
         shared["pro_signed_license"] = dict(result.signed_license)
         shared["pro_license_suffix"] = result.license_code_suffix or ""
+        shared["pro_is_preview"] = bool(result.is_preview)
+        shared["pro_preview_expires_at"] = result.expires_at
         return True
     if result.outcome is ActivationOutcome.OFFLINE_APPROVED:
         shared["has_pro_entitlement"] = True
@@ -131,6 +141,8 @@ def apply_activation_result(
         shared["pro_activation_code"] = normalized_code
         shared["pro_signed_license"] = None
         shared["pro_license_suffix"] = result.license_code_suffix or ""
+        shared["pro_is_preview"] = False
+        shared["pro_preview_expires_at"] = None
         return True
     return False
 
@@ -143,12 +155,16 @@ def clear_pro_activation(shared: dict[str, object]) -> None:
         shared["pro_activation_code"] = None
         shared["pro_signed_license"] = None
         shared["pro_license_suffix"] = ""
+        shared["pro_is_preview"] = False
+        shared["pro_preview_expires_at"] = None
         return
     shared["has_pro_entitlement"] = False
     shared["pro_activation_mode"] = "community"
     shared["pro_activation_code"] = None
     shared["pro_signed_license"] = None
     shared["pro_license_suffix"] = ""
+    shared["pro_is_preview"] = False
+    shared["pro_preview_expires_at"] = None
 
 
 def _wire_code_entry(entry: Gtk.Entry) -> None:
@@ -371,12 +387,20 @@ def build_activation_widget(
     portal_link.set_halign(Gtk.Align.START)
     portal_link.set_visible(False)
 
+    preview_purchase_link = Gtk.LinkButton.new_with_label(
+        PURCHASE_URL,
+        _("Get AnduinOS 2 Pro at www.anduinos.com/pro", lang),
+    )
+    preview_purchase_link.set_halign(Gtk.Align.START)
+    preview_purchase_link.set_visible(False)
+
     code_inner.append(code_header)
     code_inner.append(code_row)
     code_inner.append(privacy_body)
     code_inner.append(consent_check)
     code_inner.append(error_label)
     code_inner.append(portal_link)
+    code_inner.append(preview_purchase_link)
     container.append(code_box)
 
     def _notify() -> None:
@@ -397,6 +421,15 @@ def build_activation_widget(
                 status_detail.set_text(
                     _(
                         "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected.",
+                        lang,
+                    )
+                )
+                change_button.set_visible(True)
+            elif bool(shared.get("pro_is_preview")):
+                status_title.set_text(_("AnduinOS 2 Pro (Preview) verified", lang))
+                status_detail.set_text(
+                    _(
+                        "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends.",
                         lang,
                     )
                 )
@@ -435,11 +468,13 @@ def build_activation_widget(
         if community_radio.get_active():
             error_label.set_visible(False)
             portal_link.set_visible(False)
+            preview_purchase_link.set_visible(False)
         _refresh_ui()
 
     def _on_code_changed(_entry: Gtk.Entry) -> None:
         error_label.set_visible(False)
         portal_link.set_visible(False)
+        preview_purchase_link.set_visible(False)
         _refresh_ui()
 
     def _on_consent_toggled(_button: Gtk.CheckButton) -> None:
@@ -453,6 +488,7 @@ def build_activation_widget(
         consent_check.set_active(False)
         error_label.set_visible(False)
         portal_link.set_visible(False)
+        preview_purchase_link.set_visible(False)
         _refresh_ui()
         code_entry.grab_focus()
 
@@ -472,6 +508,7 @@ def build_activation_widget(
         busy["active"] = True
         error_label.set_visible(False)
         portal_link.set_visible(False)
+        preview_purchase_link.set_visible(False)
         spinner.set_visible(True)
         spinner.start()
         _refresh_ui()
@@ -496,11 +533,14 @@ def build_activation_widget(
             if apply_activation_result(shared, result, normalized_code=code_str):
                 error_label.set_visible(False)
                 portal_link.set_visible(False)
+                preview_purchase_link.set_visible(False)
             else:
                 error_label.set_text(activation_error_message(result, lang))
                 error_label.set_visible(True)
                 if result.error_code == "ACTIVE_LIMIT_REACHED":
                     portal_link.set_visible(True)
+                elif result.error_code in ("PREVIEW_ENDED", "PREVIEW_ALREADY_USED"):
+                    preview_purchase_link.set_visible(True)
             _refresh_ui()
             return GLib.SOURCE_REMOVE
 
@@ -533,7 +573,10 @@ def build_activation_widget(
     container.consent_check = consent_check  # type: ignore[attr-defined]
     container.activate_button = activate_button  # type: ignore[attr-defined]
     container.error_label = error_label  # type: ignore[attr-defined]
+    container.portal_link = portal_link  # type: ignore[attr-defined]
+    container.preview_purchase_link = preview_purchase_link  # type: ignore[attr-defined]
     container.status_title = status_title  # type: ignore[attr-defined]
+    container.status_detail = status_detail  # type: ignore[attr-defined]
     container.change_button = change_button  # type: ignore[attr-defined]
     return container, can_continue
 

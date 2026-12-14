@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import unittest
 from unittest.mock import Mock, patch
 
@@ -47,16 +48,25 @@ class AosverGuiTests(unittest.TestCase):
             hardware_model="ASUS ROG STRIX Z790-E",
         )
 
-    def _activated_status(self) -> LicenseStatus:
+    def _activated_status(
+        self,
+        *,
+        expires_at: str | None = "2126-12-14T14:30:00Z",
+        license_type: str | None = "standard",
+        schema_version: int = 1,
+        suffix: str = "7XYZ",
+    ) -> LicenseStatus:
         env = LicenseEnvelope(
-            schema_version=1,
+            schema_version=schema_version,
             key_id="pro-2026-v1",
             product_edition="anduinos-2-pro",
             license_id=88,
-            license_code_suffix="7XYZ",
+            license_code_suffix=suffix,
             board_model_hash="a" * 64,
             hw_fingerprint_hash="ab12cd34" + "0" * 56,
             activated_at="2026-12-02T14:30:00Z",
+            expires_at=expires_at,
+            license_type=license_type,
             payload_b64="cA==",
             signature_b64="cw==",
         )
@@ -259,11 +269,104 @@ class AosverGuiTests(unittest.TestCase):
                 )
                 self.assertIn("•••••-•••••-•••••-7XYZ", labels)
                 self.assertIn("AB12CD34", labels)
+                self.assertIn("Valid Until", labels)
+                self.assertIn("Permanently activated", labels)
                 self.assertIsNotNone(win.manage_button)
                 self.assertIsNotNone(win.ok_button)
                 all_text = " ".join(labels).lower()
                 for forbidden in ("ed25519", "rsa", "signature", "certificate", "public key", "sha-256"):
                     self.assertNotIn(forbidden, all_text)
+            finally:
+                win.destroy()
+
+    def test_state4_preview_displays_expiry_pill_notice_and_allows_upgrade_to_full_pro(self):
+        exp = (datetime.now(timezone.utc) + timedelta(days=20)).strftime("%Y-%m-%dT12:00:00Z")
+        state = {
+            "current": self._activated_status(
+                expires_at=exp,
+                license_type="preview",
+                schema_version=2,
+                suffix="1111",
+            )
+        }
+        full_pro = self._activated_status()
+
+        def fake_activate(code: str) -> ActivationResult:
+            self.assertEqual(code, "A1B2C-D3E4F-56789-7XYZ0")
+            state["current"] = full_pro
+            return ActivationResult(
+                outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                granted=True,
+                license_code_suffix="7XYZ",
+            )
+
+        with (
+            patch.object(aosver_app, "_", side_effect=lambda s: s),
+            patch.object(aosver_app.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
+            patch.object(GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
+        ):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=lambda: state["current"],
+                overview_reader=lambda: self.overview,
+                activate_code_fn=fake_activate,
+            )
+            try:
+                labels = _all_labels(win)
+                self.assertIn("Preview", labels)
+                self.assertNotIn("Activated", labels)
+                self.assertIn("Valid Until", labels)
+                self.assertTrue(any("days left" in t for t in labels))
+                self.assertTrue(any("Official support tickets are not included" in t for t in labels))
+                self.assertIsNotNone(win.activate_button)
+                self.assertIsNone(win.manage_button)
+
+                # Upgrade directly from Preview to permanent Pro
+                dialog = win.open_activation_dialog()
+                try:
+                    form = dialog.activation_form
+                    form.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                    form.consent_check.set_active(True)
+                    form.activate_button.emit("clicked")
+                    labels_after = _all_labels(win)
+                    self.assertIn("Activated", labels_after)
+                    self.assertIn("Permanently activated", labels_after)
+                    self.assertIsNotNone(win.manage_button)
+                finally:
+                    dialog.destroy()
+            finally:
+                win.destroy()
+
+    def test_preview_ended_error_renders_cleanly_in_dialog(self):
+        community = LicenseStatus(SystemLicenseState.COMMUNITY, False, False)
+        reject = ActivationResult(
+            outcome=ActivationOutcome.SERVER_REJECTED,
+            granted=False,
+            error_code="PREVIEW_ENDED",
+        )
+        with (
+            patch.object(aosver_app, "_", side_effect=lambda s: s),
+            patch.object(aosver_app.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
+            patch.object(GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
+        ):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=lambda: community,
+                overview_reader=lambda: self.overview,
+                activate_code_fn=lambda _code: reject,
+            )
+            try:
+                dialog = win.open_activation_dialog()
+                try:
+                    form = dialog.activation_form
+                    form.code_entry.set_text("11111-11111-11111-11111")
+                    form.consent_check.set_active(True)
+                    form.activate_button.emit("clicked")
+                    self.assertTrue(form.status_box.get_visible())
+                    self.assertIn("Public Preview has ended", form.status_label.get_label())
+                    self.assertIn("www.anduinos.com/pro", form.status_label.get_label())
+                finally:
+                    dialog.destroy()
             finally:
                 win.destroy()
 
