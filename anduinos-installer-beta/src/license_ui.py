@@ -387,20 +387,12 @@ def build_activation_widget(
     portal_link.set_halign(Gtk.Align.START)
     portal_link.set_visible(False)
 
-    preview_purchase_link = Gtk.LinkButton.new_with_label(
-        PURCHASE_URL,
-        _("Get AnduinOS 2 Pro at www.anduinos.com/pro", lang),
-    )
-    preview_purchase_link.set_halign(Gtk.Align.START)
-    preview_purchase_link.set_visible(False)
-
     code_inner.append(code_header)
     code_inner.append(code_row)
-    code_inner.append(privacy_body)
-    code_inner.append(consent_check)
     code_inner.append(error_label)
     code_inner.append(portal_link)
-    code_inner.append(preview_purchase_link)
+    code_inner.append(privacy_body)
+    code_inner.append(consent_check)
     container.append(code_box)
 
     def _notify() -> None:
@@ -468,13 +460,11 @@ def build_activation_widget(
         if community_radio.get_active():
             error_label.set_visible(False)
             portal_link.set_visible(False)
-            preview_purchase_link.set_visible(False)
         _refresh_ui()
 
     def _on_code_changed(_entry: Gtk.Entry) -> None:
         error_label.set_visible(False)
         portal_link.set_visible(False)
-        preview_purchase_link.set_visible(False)
         _refresh_ui()
 
     def _on_consent_toggled(_button: Gtk.CheckButton) -> None:
@@ -488,7 +478,6 @@ def build_activation_widget(
         consent_check.set_active(False)
         error_label.set_visible(False)
         portal_link.set_visible(False)
-        preview_purchase_link.set_visible(False)
         _refresh_ui()
         code_entry.grab_focus()
 
@@ -508,7 +497,6 @@ def build_activation_widget(
         busy["active"] = True
         error_label.set_visible(False)
         portal_link.set_visible(False)
-        preview_purchase_link.set_visible(False)
         spinner.set_visible(True)
         spinner.start()
         _refresh_ui()
@@ -533,14 +521,11 @@ def build_activation_widget(
             if apply_activation_result(shared, result, normalized_code=code_str):
                 error_label.set_visible(False)
                 portal_link.set_visible(False)
-                preview_purchase_link.set_visible(False)
             else:
                 error_label.set_text(activation_error_message(result, lang))
                 error_label.set_visible(True)
                 if result.error_code == "ACTIVE_LIMIT_REACHED":
                     portal_link.set_visible(True)
-                elif result.error_code in ("PREVIEW_ENDED", "PREVIEW_ALREADY_USED"):
-                    preview_purchase_link.set_visible(True)
             _refresh_ui()
             return GLib.SOURCE_REMOVE
 
@@ -574,7 +559,7 @@ def build_activation_widget(
     container.activate_button = activate_button  # type: ignore[attr-defined]
     container.error_label = error_label  # type: ignore[attr-defined]
     container.portal_link = portal_link  # type: ignore[attr-defined]
-    container.preview_purchase_link = preview_purchase_link  # type: ignore[attr-defined]
+    container.purchase_link = purchase_link  # type: ignore[attr-defined]
     container.status_title = status_title  # type: ignore[attr-defined]
     container.status_detail = status_detail  # type: ignore[attr-defined]
     container.change_button = change_button  # type: ignore[attr-defined]
