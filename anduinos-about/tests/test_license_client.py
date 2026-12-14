@@ -527,6 +527,17 @@ class CryptoAndFourStateTests(unittest.TestCase):
                 )
             )
 
+            # Even on a different motherboard after expiry, cleanly returns COMMUNITY (no hw_mismatch nag!)
+            st_expired_other_board = read_system_license(
+                etc_dir,
+                board_model_hash="f" * 64,
+                public_keys=keys,
+                now=after_expiry,
+            )
+            self.assertEqual(st_expired_other_board.state, SystemLicenseState.COMMUNITY)
+            self.assertFalse(st_expired_other_board.licensed)
+            self.assertFalse(st_expired_other_board.hardware_mismatch)
+
             # Writing an already-expired envelope is refused
             past_env = _make_signed_envelope(
                 priv,

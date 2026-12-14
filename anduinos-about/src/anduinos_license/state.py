@@ -146,26 +146,8 @@ def read_system_license(
                 openssl_bin=openssl_bin,
             )
 
-            if verify_board_model:
-                local_board_hash = (
-                    board_model_hash
-                    if board_model_hash is not None
-                    else collect_board_model_identity().board_model_hash
-                )
-                if envelope.board_model_hash.lower() != local_board_hash.lower():
-                    hardware_mismatch = True
-                    raise LicenseVerificationError("Motherboard model does not match license")
-
-            if require_exact_hardware:
-                local_hw_hash = (
-                    hw_fingerprint_hash
-                    if hw_fingerprint_hash is not None
-                    else collect_hardware_identity_privileged().hw_fingerprint_hash
-                )
-                if envelope.hw_fingerprint_hash.lower() != local_hw_hash.lower():
-                    hardware_mismatch = True
-                    raise LicenseVerificationError("Hardware fingerprint does not match license")
-
+            # Check expiration before hardware checks so an expired time-limited
+            # license always returns cleanly to COMMUNITY even after hardware swaps.
             if envelope.is_expired(now=now):
                 if unsigned_exists:
                     return LicenseStatus(
@@ -186,6 +168,26 @@ def read_system_license(
                     error=None,
                     hardware_mismatch=False,
                 )
+
+            if verify_board_model:
+                local_board_hash = (
+                    board_model_hash
+                    if board_model_hash is not None
+                    else collect_board_model_identity().board_model_hash
+                )
+                if envelope.board_model_hash.lower() != local_board_hash.lower():
+                    hardware_mismatch = True
+                    raise LicenseVerificationError("Motherboard model does not match license")
+
+            if require_exact_hardware:
+                local_hw_hash = (
+                    hw_fingerprint_hash
+                    if hw_fingerprint_hash is not None
+                    else collect_hardware_identity_privileged().hw_fingerprint_hash
+                )
+                if envelope.hw_fingerprint_hash.lower() != local_hw_hash.lower():
+                    hardware_mismatch = True
+                    raise LicenseVerificationError("Hardware fingerprint does not match license")
 
             return LicenseStatus(
                 state=SystemLicenseState.PRO_ACTIVATED,

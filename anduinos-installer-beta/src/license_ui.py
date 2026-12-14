@@ -123,8 +123,8 @@ def apply_activation_result(
         shared["pro_activation_code"] = normalized_code
         shared["pro_signed_license"] = None
         shared["pro_license_suffix"] = result.license_code_suffix or ""
-        shared["pro_is_preview"] = bool(result.is_preview)
-        shared["pro_preview_expires_at"] = result.expires_at
+        shared["pro_is_preview"] = bool(getattr(result, "is_preview", False))
+        shared["pro_preview_expires_at"] = getattr(result, "expires_at", None)
         return True
     if result.outcome is ActivationOutcome.ONLINE_ACTIVATED and result.signed_license:
         shared["has_pro_entitlement"] = True
@@ -132,8 +132,8 @@ def apply_activation_result(
         shared["pro_activation_code"] = normalized_code
         shared["pro_signed_license"] = dict(result.signed_license)
         shared["pro_license_suffix"] = result.license_code_suffix or ""
-        shared["pro_is_preview"] = bool(result.is_preview)
-        shared["pro_preview_expires_at"] = result.expires_at
+        shared["pro_is_preview"] = bool(getattr(result, "is_preview", False))
+        shared["pro_preview_expires_at"] = getattr(result, "expires_at", None)
         return True
     if result.outcome is ActivationOutcome.OFFLINE_APPROVED:
         shared["has_pro_entitlement"] = True
