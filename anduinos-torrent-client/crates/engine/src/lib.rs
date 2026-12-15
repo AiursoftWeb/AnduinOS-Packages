@@ -1347,4 +1347,300 @@ mod tests {
         engine.shutdown();
         let _ = std::fs::remove_dir_all(&tmp);
     }
+
+    #[test]
+    fn test_redownload_immediate_shutdown_preserves_torrent_on_restart() {
+        let tmp = unique_test_dir("redownload-shutdown");
+        let resume_dir = tmp.join("resume");
+        let save_dir = tmp.join("downloads");
+        std::fs::create_dir_all(&save_dir).expect("create save dir");
+
+        let payload_path = save_dir.join("retry.bin");
+        std::fs::write(&payload_path, vec![0xBBu8; 4096]).expect("write existing payload");
+
+        let torrent_path = tmp.join("retry.torrent");
+        let raw = make_raw_torrent(b"retry.bin", b"", b"", None, 4096);
+        std::fs::write(&torrent_path, raw).expect("write torrent");
+
+        let hash = {
+            let engine =
+                TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+                    .expect("start engine 1");
+            let hash = engine
+                .add_torrent_file(
+                    torrent_path.to_string_lossy().into_owned(),
+                    save_dir.to_string_lossy().into_owned(),
+                    vec![FilePriority::Normal],
+                    true,
+                    true,
+                )
+                .expect("add torrent");
+            engine.add_tracker(&hash, "http://127.0.0.1:9111/announce", 0);
+            engine.set_torrent_limits(&hash, 64 * 1024, 32 * 1024);
+
+            wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+                torrents.iter().any(|t| t.info_hash == hash)
+            })
+            .expect("torrent visible before redownload");
+
+            // Trigger redownload and shut down immediately before async deletion finishes
+            engine.redownload_torrent(&hash);
+            engine.shutdown();
+            hash
+        };
+
+        assert!(
+            resume_dir.join(format!("{hash}.resume")).is_file(),
+            "in-flight redownload must persist resume file on shutdown"
+        );
+        assert!(
+            resume_dir.join(format!("{hash}.torrent")).is_file(),
+            "in-flight redownload must persist torrent metadata on shutdown"
+        );
+
+        let engine2 = TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+            .expect("start engine 2");
+        engine2.watch_details(Some(hash.clone()));
+        let (_, details2) = wait_for_snapshot(&engine2, Duration::from_secs(5), |torrents, det| {
+            torrents.iter().any(|t| t.info_hash == hash)
+                && det
+                    .as_ref()
+                    .is_some_and(|d| d.summary.info_hash == hash)
+        })
+        .expect("torrent must be restored after quitting mid-redownload");
+        let det2 = details2.unwrap();
+        assert_eq!(det2.summary.download_limit, 64 * 1024);
+        assert_eq!(det2.summary.upload_limit, 32 * 1024);
+        assert!(det2
+            .trackers
+            .iter()
+            .any(|t| t.url == "http://127.0.0.1:9111/announce"));
+
+        engine2.remove_torrent(&hash, false);
+        engine2.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_duplicate_magnet_merges_trackers_without_overwriting_existing() {
+        let tmp = unique_test_dir("dup-magnet");
+        let save_dir_a = tmp.join("dir_a");
+        let save_dir_b = tmp.join("dir_b");
+        std::fs::create_dir_all(&save_dir_a).expect("create dir a");
+        std::fs::create_dir_all(&save_dir_b).expect("create dir b");
+
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), offline_test_config())
+            .expect("start engine");
+
+        let hash_hex = "1111111111222222222233333333334444444444";
+        let uri_a = format!(
+            "magnet:?xt=urn:btih:{hash_hex}&dn=DupTest&tr=http%3A%2F%2F127.0.0.1%3A9001%2Fannounce"
+        );
+        let uri_b = format!(
+            "magnet:?xt=urn:btih:{hash_hex}&dn=DupTest&tr=http%3A%2F%2F127.0.0.1%3A9001%2Fannounce&tr=http%3A%2F%2F127.0.0.1%3A9002%2Fannounce"
+        );
+
+        let h1 = engine
+            .add_magnet(
+                uri_a,
+                save_dir_a.to_string_lossy().into_owned(),
+                true,
+                true,
+            )
+            .expect("add first magnet");
+        assert_eq!(h1, hash_hex);
+
+        // Re-adding the same magnet with a different save path & new tracker must merge trackers only
+        let h2 = engine
+            .add_magnet(
+                uri_b,
+                save_dir_b.to_string_lossy().into_owned(),
+                false,
+                false,
+            )
+            .expect("add duplicate magnet");
+        assert_eq!(h2, hash_hex);
+
+        engine.watch_details(Some(h1.clone()));
+        let (torrents, details) =
+            wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, det| {
+                torrents.len() == 1
+                    && det.as_ref().is_some_and(|d| {
+                        d.summary.info_hash == hash_hex && d.trackers.len() >= 2
+                    })
+            })
+            .expect("duplicate magnet merged trackers");
+        assert_eq!(torrents.len(), 1);
+        let det = details.unwrap();
+        assert_eq!(det.summary.save_path, save_dir_a.to_string_lossy());
+        assert!(det.summary.is_paused, "existing paused state must remain intact");
+        assert!(det
+            .trackers
+            .iter()
+            .any(|t| t.url == "http://127.0.0.1:9001/announce"));
+        assert!(det
+            .trackers
+            .iter()
+            .any(|t| t.url == "http://127.0.0.1:9002/announce"));
+
+        engine.remove_torrent(&h1, false);
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_remove_torrent_does_not_resurrect_after_pending_resume_save() {
+        let tmp = unique_test_dir("remove-race");
+        let resume_dir = tmp.join("resume");
+        let save_dir = tmp.join("downloads");
+        let torrent_path = tmp.join("race.torrent");
+        let raw = make_raw_torrent(b"race.bin", b"", b"", None, 4096);
+        std::fs::write(&torrent_path, raw).expect("write torrent");
+
+        let hash = {
+            let engine =
+                TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+                    .expect("start engine 1");
+            let hash = engine
+                .add_torrent_file(
+                    torrent_path.to_string_lossy().into_owned(),
+                    save_dir.to_string_lossy().into_owned(),
+                    vec![FilePriority::Normal],
+                    false,
+                    true,
+                )
+                .expect("add torrent");
+
+            wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+                torrents.iter().any(|t| t.info_hash == hash)
+            })
+            .expect("torrent present");
+
+            // Queue async save_resume_data via pause + limits, then immediately remove
+            engine.set_torrent_limits(&hash, 128 * 1024, 64 * 1024);
+            engine.pause_torrent(&hash);
+            engine.remove_torrent(&hash, false);
+
+            wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+                torrents.is_empty()
+            })
+            .expect("torrent removed from live list");
+
+            // Give libtorrent time to emit any late save_resume_data_alert before shutdown
+            thread::sleep(Duration::from_millis(400));
+            engine.shutdown();
+            hash
+        };
+
+        assert!(
+            !resume_dir.join(format!("{hash}.resume")).exists(),
+            "late save_resume_data_alert must not resurrect .resume file"
+        );
+        assert!(
+            !resume_dir.join(format!("{hash}.torrent")).exists(),
+            "removed torrent metadata must not remain"
+        );
+
+        let engine2 = TorrentEngine::start_with_config(resume_dir, offline_test_config())
+            .expect("start engine 2");
+        let (torrents, _) = wait_for_snapshot(&engine2, Duration::from_secs(3), |_, _| true)
+            .expect("initial snapshot after restart");
+        assert!(
+            torrents.is_empty(),
+            "removed torrent must not resurrect after restart"
+        );
+        engine2.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_resume_completed_no_seed_torrent_clears_no_seed_for_recheck() {
+        let tmp = unique_test_dir("no-seed-recheck");
+        let resume_dir = tmp.join("resume");
+        let release_dir = tmp.join("releases");
+        std::fs::create_dir_all(&release_dir).expect("create release dir");
+
+        let piece_len = 16384usize;
+        let payload: Vec<u8> = (0..(piece_len * 2))
+            .map(|i| ((i * 19 + 7) & 0xFF) as u8)
+            .collect();
+        let iso_path = release_dir.join("VerifyOnly.iso");
+        std::fs::write(&iso_path, &payload).expect("write existing iso");
+
+        let mut pieces = Vec::with_capacity(40);
+        for piece in payload.chunks(piece_len) {
+            pieces.extend_from_slice(&sha1_digest(piece));
+        }
+
+        let mut info = Vec::new();
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"length"));
+        info.extend_from_slice(format!("i{}e", payload.len()).as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"name"));
+        info.extend_from_slice(&bencode_bytes(b"VerifyOnly.iso"));
+        info.extend_from_slice(&bencode_bytes(b"piece length"));
+        info.extend_from_slice(format!("i{piece_len}e").as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"pieces"));
+        info.extend_from_slice(&bencode_bytes(&pieces));
+        info.push(b'e');
+
+        let mut root = Vec::new();
+        root.push(b'd');
+        root.extend_from_slice(&bencode_bytes(b"info"));
+        root.extend_from_slice(&info);
+        root.push(b'e');
+
+        let torrent_path = release_dir.join("VerifyOnly.torrent");
+        std::fs::write(&torrent_path, &root).expect("write torrent");
+
+        let engine = TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+            .expect("start engine");
+        // auto_seed = false: verifies existing ISO and auto-pauses when complete
+        let hash = engine
+            .add_torrent_file(
+                torrent_path.to_string_lossy().into_owned(),
+                release_dir.to_string_lossy().into_owned(),
+                Vec::new(),
+                false,
+                false,
+            )
+            .expect("add torrent");
+
+        wait_for_snapshot(&engine, Duration::from_secs(8), |torrents, _| {
+            torrents.iter().any(|t| {
+                t.info_hash == hash && t.is_paused && t.total_done == payload.len() as i64
+            })
+        })
+        .expect("auto_seed=false torrent should verify and auto-pause at 100%");
+
+        // User explicitly clicks Start Seeding -> must clear no_seed suppression
+        engine.resume_torrent(&hash);
+        wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+            torrents
+                .iter()
+                .any(|t| t.info_hash == hash && t.state == TorrentState::Seeding && !t.is_paused)
+        })
+        .expect("resumed completed torrent should enter Seeding");
+
+        assert!(
+            !std::fs::read_to_string(resume_dir.join("no_seed.list"))
+                .unwrap_or_default()
+                .contains(&hash),
+            "resuming a completed torrent must clear no_seed.list"
+        );
+
+        // Force recheck afterwards -> must return to Seeding instead of re-pausing
+        engine.force_recheck(&hash);
+        thread::sleep(Duration::from_millis(400));
+        wait_for_snapshot(&engine, Duration::from_secs(8), |torrents, _| {
+            torrents
+                .iter()
+                .any(|t| t.info_hash == hash && t.state == TorrentState::Seeding && !t.is_paused)
+        })
+        .expect("rechecked torrent should remain Seeding after user resumed seeding");
+
+        engine.remove_torrent(&hash, false);
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
 }

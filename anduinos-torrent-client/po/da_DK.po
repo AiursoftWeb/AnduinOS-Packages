@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/app/src/ui/window.blp:137
-msgid "0 items"
-msgstr "0 elementer"
-
 #: crates/app/src/ui/inspector-view.blp:416
 msgid "0 peers"
 msgstr "0 peers"
@@ -176,10 +172,6 @@ msgstr "Slet “{name}” og tilhørende filer?"
 msgid "Details"
 msgstr "Detaljer"
 
-#: crates/engine/src/types.rs
-msgid "Disabled"
-msgstr "Deaktiveret"
-
 #: crates/app/src/window.rs:1513
 msgid "Do you want to minimize to the system tray or quit completely?"
 msgstr "Vil du minimere til statusfeltet eller afslutte helt?"
@@ -308,10 +300,6 @@ msgstr "Globale hastighedsgrænser"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: crates/app/src/ui/inspector-view.blp:20
-msgid "Hide Inspector"
-msgstr "Skjul inspektør"
-
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
 msgstr "Skjul Torrent-klient"
@@ -423,10 +411,6 @@ msgstr "Ingen endnu"
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "Normal"
 msgstr "Normal"
-
-#: crates/engine/src/types.rs
-msgid "Not contacted"
-msgstr "Ikke kontaktet"
 
 #: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
 msgid "Not seeding"
@@ -884,14 +868,6 @@ msgstr "Du har 1 aktiv overførsel. Vil du minimere til statusfeltet eller afslu
 msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
 msgstr "Du har {count} aktive overførsler. Vil du minimere til statusfeltet eller afslutte helt?"
 
-#: crates/app/src/window.rs:1002
-msgid "{count} item"
-msgstr "{count} element"
-
-#: crates/app/src/window.rs:1004
-msgid "{count} items"
-msgstr "{count} elementer"
-
 #: crates/app/src/widgets/inspector_view.rs:734
 msgid "{count} peer"
 msgstr "{count} peer"
@@ -1019,3 +995,60 @@ msgstr "Verificér og seed"
 
 msgid "Verify Files"
 msgstr "Verificér filer"
+
+msgid "1 transfer needs attention"
+msgstr "1 overførsel kræver opmærksomhed"
+
+msgid "Already in Transfer List"
+msgstr "Allerede i overførselslisten"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Klik for at bringe Torrent-klient frem og bekræfte din overførsel."
+
+msgid "Errors"
+msgstr "Fejl"
+
+msgid "Merge Trackers"
+msgstr "Flet trackere"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Trackere flettet ind i eksisterende overførsel"
+
+msgid "No Matching Transfers"
+msgstr "Ingen matchende overførsler"
+
+msgid "No Transfer Errors"
+msgstr "Ingen overførselsfejl"
+
+msgid "No errors"
+msgstr "Ingen fejl"
+
+msgid "Ready to Add Transfer"
+msgstr "Klar til at tilføje overførsel"
+
+msgid "Show Transfer"
+msgstr "Vis overførsel"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Denne overførsel findes allerede på din liste. Klik nedenfor for at se den."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Denne overførsel findes allerede på din liste. Bekræftelse fletter eventuelle nye trackere og viser den."
+
+msgid "Tracker already exists"
+msgstr "Tracker findes allerede"
+
+msgid "Transfer is already in your list"
+msgstr "Overførslen findes allerede på din liste"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Overførsler med lagrings- eller trackerfejl vises her."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Prøv et andet søgeord eller ryd filteret."
+
+msgid "{count} transfers need attention"
+msgstr "{count} overførsler kræver opmærksomhed"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} overførsel"

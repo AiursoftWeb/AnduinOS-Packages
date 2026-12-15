@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 
-#: crates/app/src/ui/window.blp:137
-msgid "0 items"
-msgstr "0 elemente"
-
 #: crates/app/src/ui/inspector-view.blp:416
 msgid "0 peers"
 msgstr "0 parteneri"
@@ -176,10 +172,6 @@ msgstr "Ștergeți „{name}” și fișierele asociate?"
 msgid "Details"
 msgstr "Detalii"
 
-#: crates/engine/src/types.rs
-msgid "Disabled"
-msgstr "Dezactivat"
-
 #: crates/app/src/window.rs:1513
 msgid "Do you want to minimize to the system tray or quit completely?"
 msgstr "Doriți să minimizați în zona de notificare sau să ieșiți complet?"
@@ -308,10 +300,6 @@ msgstr "Limite globale de viteză"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: crates/app/src/ui/inspector-view.blp:20
-msgid "Hide Inspector"
-msgstr "Ascunde inspectorul"
-
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
 msgstr "Ascunde Client Torrent"
@@ -423,10 +411,6 @@ msgstr "Niciunul încă"
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "Normal"
 msgstr "Normală"
-
-#: crates/engine/src/types.rs
-msgid "Not contacted"
-msgstr "Necontactat"
 
 #: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
 msgid "Not seeding"
@@ -884,14 +868,6 @@ msgstr "Aveți 1 transfer activ. Doriți să minimizați în zona de notificare 
 msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
 msgstr "Aveți {count} transferuri active. Doriți să minimizați în zona de notificare sau să ieșiți complet?"
 
-#: crates/app/src/window.rs:1002
-msgid "{count} item"
-msgstr "{count} element"
-
-#: crates/app/src/window.rs:1004
-msgid "{count} items"
-msgstr "{count} elemente"
-
 #: crates/app/src/widgets/inspector_view.rs:734
 msgid "{count} peer"
 msgstr "{count} partener"
@@ -1019,3 +995,60 @@ msgstr "Verifică și partajează"
 
 msgid "Verify Files"
 msgstr "Verifică fișierele"
+
+msgid "1 transfer needs attention"
+msgstr "1 transfer necesită atenție"
+
+msgid "Already in Transfer List"
+msgstr "Deja în lista de transferuri"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Faceți clic pentru a aduce Client Torrent în prim-plan și a confirma transferul."
+
+msgid "Errors"
+msgstr "Erori"
+
+msgid "Merge Trackers"
+msgstr "Combină trackerele"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Trackerele au fost combinate în transferul existent"
+
+msgid "No Matching Transfers"
+msgstr "Niciun transfer corespunzător"
+
+msgid "No Transfer Errors"
+msgstr "Fără erori de transfer"
+
+msgid "No errors"
+msgstr "Fără erori"
+
+msgid "Ready to Add Transfer"
+msgstr "Gata de adăugat transferul"
+
+msgid "Show Transfer"
+msgstr "Afișează transferul"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Acest transfer este deja în lista dvs. Faceți clic mai jos pentru a-l vizualiza."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Acest transfer este deja în lista dvs. Confirmarea va combina eventualele trackere noi și îl va afișa."
+
+msgid "Tracker already exists"
+msgstr "Trackerul există deja"
+
+msgid "Transfer is already in your list"
+msgstr "Transferul este deja în lista dvs."
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Transferurile cu erori de stocare sau tracker apar aici."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Încercați un alt termen de căutare sau goliți filtrul."
+
+msgid "{count} transfers need attention"
+msgstr "{count} transferuri necesită atenție"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} transfer"

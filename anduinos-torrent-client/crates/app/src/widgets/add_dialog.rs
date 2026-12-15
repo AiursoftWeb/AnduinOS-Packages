@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::RefCell;
+use std::collections::HashSet;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 
@@ -19,7 +20,14 @@ enum PendingSource {
     TorrentFile(PathBuf),
 }
 
-type AddedCallback = Box<dyn Fn(Result<String, String>)>;
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AddOutcome {
+    Added(String),
+    DuplicateShown(String),
+    DuplicateTrackersMerged(String),
+}
+
+type AddedCallback = Box<dyn Fn(Result<AddOutcome, String>)>;
 
 fn is_safe_relative_path(rel: &str) -> bool {
     let p = Path::new(rel);
@@ -83,6 +91,8 @@ mod imp {
         #[template_child]
         pub source_summary_row: TemplateChild<adw::ActionRow>,
         #[template_child]
+        pub duplicate_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
         pub save_dir_row: TemplateChild<adw::ActionRow>,
         #[template_child]
         pub browse_dir_btn: TemplateChild<gtk::Button>,
@@ -101,6 +111,7 @@ mod imp {
 
         pub engine: RefCell<Option<Arc<TorrentEngine>>>,
         pub save_dir: RefCell<PathBuf>,
+        pub existing_hashes: RefCell<HashSet<String>>,
         pub(super) source: RefCell<Option<PendingSource>>,
         pub preview: RefCell<Option<TorrentPreview>>,
         pub file_checks: RefCell<Vec<(i32, gtk::CheckButton)>>,
@@ -140,11 +151,16 @@ glib::wrapper! {
 }
 
 impl AddDialog {
-    pub fn new(engine: Arc<TorrentEngine>, default_save_dir: PathBuf) -> Self {
+    pub fn new(
+        engine: Arc<TorrentEngine>,
+        default_save_dir: PathBuf,
+        existing_hashes: HashSet<String>,
+    ) -> Self {
         let obj: Self = glib::Object::new();
         {
             let imp = obj.imp();
             imp.engine.replace(Some(engine));
+            imp.existing_hashes.replace(existing_hashes);
             imp.save_dir_row
                 .set_subtitle(&default_save_dir.to_string_lossy());
             imp.save_dir.replace(default_save_dir);
@@ -152,7 +168,7 @@ impl AddDialog {
         obj
     }
 
-    pub fn connect_added<F: Fn(Result<String, String>) + 'static>(&self, f: F) {
+    pub fn connect_added<F: Fn(Result<AddOutcome, String>) + 'static>(&self, f: F) {
         self.imp().on_added.replace(Some(Box::new(f)));
     }
 
@@ -356,8 +372,44 @@ impl AddDialog {
         self.refresh_existing_files_ui();
     }
 
+    fn is_duplicate_preview(&self) -> Option<(String, bool)> {
+        let imp = self.imp();
+        let existing = imp.existing_hashes.borrow();
+        imp.preview.borrow().as_ref().and_then(|preview| {
+            if existing.contains(&preview.info_hash) {
+                Some((preview.info_hash.clone(), preview.is_magnet))
+            } else {
+                None
+            }
+        })
+    }
+
     fn refresh_existing_files_ui(&self) {
         let imp = self.imp();
+        if let Some((_, is_magnet)) = self.is_duplicate_preview() {
+            imp.duplicate_row.set_visible(true);
+            let sub = if is_magnet {
+                i18n("This transfer is already in your list. Confirming will merge any new trackers and show it.")
+            } else {
+                i18n("This transfer is already in your list. Click below to view it.")
+            };
+            imp.duplicate_row.set_subtitle(&sub);
+            imp.existing_files_row.set_visible(false);
+            imp.files_section.set_visible(false);
+            imp.save_dir_row.set_sensitive(false);
+            imp.auto_seed_row.set_sensitive(false);
+            let label = if is_magnet {
+                i18n("Merge Trackers")
+            } else {
+                i18n("Show Transfer")
+            };
+            imp.confirm_btn.set_label(&label);
+            return;
+        }
+
+        imp.duplicate_row.set_visible(false);
+        imp.save_dir_row.set_sensitive(true);
+        imp.auto_seed_row.set_sensitive(true);
         let has_existing = imp
             .preview
             .borrow()
@@ -407,8 +459,9 @@ impl AddDialog {
                 imp.preview_files_list.remove(&child);
             }
 
-            // Only show file selection list for multi-file torrents
-            if preview.files.len() > 1 {
+            // Only show file selection list for new multi-file torrents
+            let is_duplicate = imp.existing_hashes.borrow().contains(&preview.info_hash);
+            if !is_duplicate && preview.files.len() > 1 {
                 let mut checks = Vec::with_capacity(preview.files.len());
                 for f in &preview.files {
                     let display_path = display_torrent_file_path(&preview.name, &f.path);
@@ -452,6 +505,10 @@ impl AddDialog {
             imp.confirm_btn.set_sensitive(false);
             return;
         }
+        if self.is_duplicate_preview().is_some() {
+            imp.confirm_btn.set_sensitive(true);
+            return;
+        }
         let checks = imp.file_checks.borrow();
         let has_selected_file = checks.is_empty() || checks.iter().any(|(_, c)| c.is_active());
         imp.confirm_btn.set_sensitive(has_selected_file);
@@ -459,6 +516,16 @@ impl AddDialog {
 
     fn submit(&self) {
         let imp = self.imp();
+        if let Some((dup_hash, false)) = self.is_duplicate_preview() {
+            if let Some(cb) = imp.on_added.borrow().as_ref() {
+                cb(Ok(AddOutcome::DuplicateShown(dup_hash)));
+            }
+            self.close();
+            return;
+        }
+        let is_dup_magnet = self
+            .is_duplicate_preview()
+            .is_some_and(|(_, is_magnet)| is_magnet);
         let Some(engine) = imp.engine.borrow().clone() else {
             return;
         };
@@ -497,16 +564,24 @@ impl AddDialog {
             self,
             async move {
                 let result = gio::spawn_blocking(move || match source {
-                    PendingSource::Magnet(uri) => {
-                        engine.add_magnet(uri, save_dir, false, auto_seed)
-                    }
-                    PendingSource::TorrentFile(path) => engine.add_torrent_file(
-                        path.to_string_lossy().to_string(),
-                        save_dir,
-                        priorities,
-                        false,
-                        auto_seed,
-                    ),
+                    PendingSource::Magnet(uri) => engine
+                        .add_magnet(uri, save_dir, false, auto_seed)
+                        .map(|h| {
+                            if is_dup_magnet {
+                                AddOutcome::DuplicateTrackersMerged(h)
+                            } else {
+                                AddOutcome::Added(h)
+                            }
+                        }),
+                    PendingSource::TorrentFile(path) => engine
+                        .add_torrent_file(
+                            path.to_string_lossy().to_string(),
+                            save_dir,
+                            priorities,
+                            false,
+                            auto_seed,
+                        )
+                        .map(AddOutcome::Added),
                 })
                 .await
                 .unwrap_or_else(|_| Err("Worker task failed".to_string()));

@@ -17,7 +17,9 @@ use crate::config::{
 use crate::format::format_speed;
 use crate::i18n::{i18n, i18n_f};
 use crate::tray::{TrayAction, TrayHandle};
-use crate::window::AtcWindow;
+use crate::window::{AtcWindow, PendingAddRequest};
+
+const INCOMING_TRANSFER_NOTIF_ID: &str = "incoming-transfer";
 
 /// Normalizes a BitTorrent magnet URI, including GLib/GVfs `GFile` forms such as
 /// `magnet:///?xt=...` produced when `GApplication` parses `%U` command-line arguments.
@@ -106,13 +108,38 @@ mod imp {
         fn open(&self, files: &[gio::File], _hint: &str) {
             let app = self.obj();
             let win = app.present_main_window();
+            let mut requests = Vec::new();
             for file in files {
                 let uri = file.uri();
                 if let Some(magnet) = normalize_magnet_uri(uri.as_str()) {
-                    win.open_add_magnet_dialog(Some(&magnet));
+                    requests.push(PendingAddRequest::Magnet(magnet));
                 } else if let Some(path) = file.path() {
-                    win.open_add_file_dialog(Some(path));
+                    requests.push(PendingAddRequest::from_torrent_path(path));
                 }
+            }
+            if !requests.is_empty() {
+                win.enqueue_add_requests(requests);
+                // On Wayland, browsers launching magnet: links often omit an xdg-activation
+                // token, causing GNOME Shell to leave the window in the background. If we still
+                // lack foreground focus shortly after open(), offer a clickable notification
+                // whose activation carries a valid compositor token.
+                let weak_app = app.downgrade();
+                let weak_win = win.downgrade();
+                glib::timeout_add_local_once(
+                    std::time::Duration::from_millis(400),
+                    move || {
+                        if let (Some(app), Some(win)) = (weak_app.upgrade(), weak_win.upgrade()) {
+                            if !win.is_active() {
+                                let notif = gio::Notification::new(&i18n("Ready to Add Transfer"));
+                                notif.set_body(Some(&i18n(
+                                    "Click to bring Torrent Client to the front and confirm your transfer.",
+                                )));
+                                notif.set_default_action("app.present");
+                                app.send_notification(Some(INCOMING_TRANSFER_NOTIF_ID), &notif);
+                            }
+                        }
+                    },
+                );
             }
         }
 
@@ -186,6 +213,15 @@ impl AtcApplication {
             existing
         } else {
             let created = AtcWindow::new(self);
+            created.connect_is_active_notify(glib::clone!(
+                #[weak(rename_to = app)]
+                self,
+                move |w| {
+                    if w.is_active() {
+                        app.withdraw_notification(INCOMING_TRANSFER_NOTIF_ID);
+                    }
+                }
+            ));
             created.connect_destroy(glib::clone!(
                 #[weak(rename_to = app)]
                 self,
@@ -208,6 +244,9 @@ impl AtcApplication {
 
         win.set_visible(true);
         win.present();
+        if win.is_active() {
+            self.withdraw_notification(INCOMING_TRANSFER_NOTIF_ID);
+        }
         if let Some(tray) = self.imp().tray.borrow().as_ref() {
             tray.set_window_visible(true);
         }
@@ -394,11 +433,20 @@ impl AtcApplication {
                     let ul: i64 = torrents.iter().map(|t| t.upload_rate.max(0) as i64).sum();
                     let dl_s = format_speed(dl);
                     let ul_s = format_speed(ul);
-                    let count_s = torrents.len().to_string();
-                    tray.update_tooltip(i18n_f(
-                        "↓ {dl} · ↑ {ul} · {count} transfers",
-                        &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
-                    ));
+                    let count = torrents.len();
+                    let count_s = count.to_string();
+                    let tooltip = if count == 1 {
+                        i18n_f(
+                            "↓ {dl} · ↑ {ul} · {count} transfer",
+                            &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
+                        )
+                    } else {
+                        i18n_f(
+                            "↓ {dl} · ↑ {ul} · {count} transfers",
+                            &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
+                        )
+                    };
+                    tray.update_tooltip(tooltip);
                 }
                 if let Some(win) = self.imp().main_window.borrow().as_ref() {
                     win.apply_snapshot(torrents, selected_details);

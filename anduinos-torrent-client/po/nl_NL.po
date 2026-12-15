@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/app/src/ui/window.blp:137
-msgid "0 items"
-msgstr "0 items"
-
 #: crates/app/src/ui/inspector-view.blp:416
 msgid "0 peers"
 msgstr "0 peers"
@@ -176,10 +172,6 @@ msgstr "“{name}” en bijbehorende bestanden verwijderen?"
 msgid "Details"
 msgstr "Details"
 
-#: crates/engine/src/types.rs
-msgid "Disabled"
-msgstr "Uitgeschakeld"
-
 #: crates/app/src/window.rs:1513
 msgid "Do you want to minimize to the system tray or quit completely?"
 msgstr "Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
@@ -308,10 +300,6 @@ msgstr "Globale snelheidslimieten"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: crates/app/src/ui/inspector-view.blp:20
-msgid "Hide Inspector"
-msgstr "Inspecteur verbergen"
-
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
 msgstr "Torrent-client verbergen"
@@ -423,10 +411,6 @@ msgstr "Nog geen"
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "Normal"
 msgstr "Normaal"
-
-#: crates/engine/src/types.rs
-msgid "Not contacted"
-msgstr "Niet gecontacteerd"
 
 #: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
 msgid "Not seeding"
@@ -884,14 +868,6 @@ msgstr "U heeft 1 actieve overdracht. Wilt u minimaliseren naar het systeemvak o
 msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
 msgstr "U heeft {count} actieve overdrachten. Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
 
-#: crates/app/src/window.rs:1002
-msgid "{count} item"
-msgstr "{count} item"
-
-#: crates/app/src/window.rs:1004
-msgid "{count} items"
-msgstr "{count} items"
-
 #: crates/app/src/widgets/inspector_view.rs:734
 msgid "{count} peer"
 msgstr "{count} peer"
@@ -1019,3 +995,60 @@ msgstr "Controleren en seeden"
 
 msgid "Verify Files"
 msgstr "Bestanden controleren"
+
+msgid "1 transfer needs attention"
+msgstr "1 overdracht vereist aandacht"
+
+msgid "Already in Transfer List"
+msgstr "Al in overdrachtslijst"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Klik om Torrent-client naar voren te halen en uw overdracht te bevestigen."
+
+msgid "Errors"
+msgstr "Fouten"
+
+msgid "Merge Trackers"
+msgstr "Trackers samenvoegen"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Trackers samengevoegd met bestaande overdracht"
+
+msgid "No Matching Transfers"
+msgstr "Geen overeenkomende overdrachten"
+
+msgid "No Transfer Errors"
+msgstr "Geen overdrachtsfouten"
+
+msgid "No errors"
+msgstr "Geen fouten"
+
+msgid "Ready to Add Transfer"
+msgstr "Klaar om overdracht toe te voegen"
+
+msgid "Show Transfer"
+msgstr "Overdracht tonen"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Deze overdracht staat al in uw lijst. Klik hieronder om deze te bekijken."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Deze overdracht staat al in uw lijst. Bevestigen voegt nieuwe trackers samen en toont de overdracht."
+
+msgid "Tracker already exists"
+msgstr "Tracker bestaat al"
+
+msgid "Transfer is already in your list"
+msgstr "Overdracht staat al in uw lijst"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Overdrachten met opslag- of trackerfouten verschijnen hier."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Probeer een andere zoekterm of wis het filter."
+
+msgid "{count} transfers need attention"
+msgstr "{count} overdrachten vereisen aandacht"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} overdracht"

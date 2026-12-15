@@ -7,7 +7,7 @@ mod piece_map;
 mod preferences_dialog;
 mod torrent_row;
 
-pub use add_dialog::AddDialog;
+pub use add_dialog::{AddDialog, AddOutcome};
 pub use drag_overlay::DragOverlay;
 pub use inspector_view::InspectorView;
 pub use piece_map::{PieceMap, PieceMapTone};

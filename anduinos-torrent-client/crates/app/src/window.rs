@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::{Cell, RefCell};
-use std::collections::{HashMap, HashSet};
-use std::path::PathBuf;
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 
 use adw::prelude::*;
@@ -16,8 +16,71 @@ use crate::format::{effective_target_size, format_bytes, format_speed};
 use crate::i18n::{i18n, i18n_f};
 use crate::model::TorrentObject;
 use crate::widgets::{
-    AddDialog, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
+    AddDialog, AddOutcome, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
 };
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PendingAddRequest {
+    Magnet(String),
+    TorrentFile(PathBuf),
+}
+
+impl PendingAddRequest {
+    pub fn from_torrent_path(path: PathBuf) -> Self {
+        Self::TorrentFile(std::fs::canonicalize(&path).unwrap_or(path))
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum EnqueueAction {
+    OpenNow,
+    Queued,
+    DuplicateIgnored,
+}
+
+fn enqueue_add_request(
+    active_dialog_open: bool,
+    active_key: &Option<PendingAddRequest>,
+    queue: &mut VecDeque<PendingAddRequest>,
+    req: PendingAddRequest,
+) -> EnqueueAction {
+    if active_dialog_open {
+        if active_key.as_ref() == Some(&req) || queue.iter().any(|q| q == &req) {
+            return EnqueueAction::DuplicateIgnored;
+        }
+        queue.push_back(req);
+        EnqueueAction::Queued
+    } else {
+        EnqueueAction::OpenNow
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum OpenFolderTarget {
+    HighlightFile(PathBuf),
+    OpenDirectory(PathBuf),
+}
+
+fn resolve_open_folder_target(save_path: &str, name: &str) -> OpenFolderTarget {
+    let base = PathBuf::from(save_path);
+    let name_path = Path::new(name);
+    let is_single_safe_component = !name.is_empty()
+        && !name_path.is_absolute()
+        && name_path.components().count() == 1
+        && matches!(name_path.components().next(), Some(Component::Normal(_)));
+    if is_single_safe_component {
+        let candidate = base.join(name_path);
+        if let Ok(meta) = std::fs::metadata(&candidate) {
+            if meta.is_file() {
+                return OpenFolderTarget::HighlightFile(candidate);
+            }
+            if meta.is_dir() {
+                return OpenFolderTarget::OpenDirectory(candidate);
+            }
+        }
+    }
+    OpenFolderTarget::OpenDirectory(base)
+}
 
 pub(crate) fn is_torrent_completed(s: &TorrentSummary) -> bool {
     s.total_wanted > 0 && s.total_done >= s.total_wanted
@@ -37,6 +100,7 @@ fn matches_filter(s: &TorrentSummary, mode: FilterMode, query: &str) -> bool {
         FilterMode::Completed => is_torrent_completed(s),
         FilterMode::Stalled => s.state == TorrentState::Stalled,
         FilterMode::Paused => s.state == TorrentState::Paused,
+        FilterMode::Error => s.state == TorrentState::Error,
     };
     if !state_ok {
         return false;
@@ -55,7 +119,10 @@ fn compare_summaries(sa: &TorrentSummary, sb: &TorrentSummary, mode: SortMode) -
             .progress
             .partial_cmp(&sa.progress)
             .unwrap_or(std::cmp::Ordering::Equal),
-        SortMode::Speed => sb.download_rate.cmp(&sa.download_rate),
+        SortMode::Speed => sb
+            .download_rate
+            .cmp(&sa.download_rate)
+            .then_with(|| sb.upload_rate.cmp(&sa.upload_rate)),
         SortMode::Size => sb.total_wanted.cmp(&sa.total_wanted),
         SortMode::Ratio => sb
             .ratio
@@ -74,6 +141,7 @@ enum FilterMode {
     Completed,
     Stalled,
     Paused,
+    Error,
 }
 
 impl FilterMode {
@@ -85,6 +153,7 @@ impl FilterMode {
             Self::Completed => i18n("Completed"),
             Self::Stalled => i18n("Stalled"),
             Self::Paused => i18n("Paused"),
+            Self::Error => i18n("Errors"),
         }
     }
 
@@ -96,6 +165,7 @@ impl FilterMode {
             Self::Completed => "tint-completed",
             Self::Stalled => "tint-stalled",
             Self::Paused => "tint-paused",
+            Self::Error => "tint-error",
         }
     }
 
@@ -130,6 +200,11 @@ impl FilterMode {
                 "media-playback-pause-symbolic",
                 i18n("No Paused Transfers"),
                 i18n("Paused transfers will appear here."),
+            ),
+            Self::Error => (
+                "emblem-ok-symbolic",
+                i18n("No Transfer Errors"),
+                i18n("Transfers with storage or tracker errors appear here."),
             ),
         }
     }
@@ -179,6 +254,8 @@ mod imp {
         #[template_child]
         pub nav_row_paused: TemplateChild<gtk::ListBoxRow>,
         #[template_child]
+        pub nav_row_error: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
         pub sub_all_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub sub_downloading_label: TemplateChild<gtk::Label>,
@@ -191,6 +268,8 @@ mod imp {
         #[template_child]
         pub sub_paused_label: TemplateChild<gtk::Label>,
         #[template_child]
+        pub sub_error_label: TemplateChild<gtk::Label>,
+        #[template_child]
         pub count_all_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub count_downloading_label: TemplateChild<gtk::Label>,
@@ -202,6 +281,8 @@ mod imp {
         pub count_stalled_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub count_paused_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_error_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub split_view: TemplateChild<adw::OverlaySplitView>,
         #[template_child]
@@ -258,8 +339,12 @@ mod imp {
         pub search_query: RefCell<String>,
         pub selection_mode: Cell<bool>,
         pub active_count: Cell<usize>,
+        pub last_error_count: Cell<usize>,
         pub close_dialog_open: Cell<bool>,
         pub force_close: Cell<bool>,
+        pub active_add_dialog: RefCell<Option<glib::WeakRef<AddDialog>>>,
+        pub active_add_key: RefCell<Option<PendingAddRequest>>,
+        pub pending_add_queue: RefCell<VecDeque<PendingAddRequest>>,
         pub last_filter_sig: RefCell<Vec<(String, TorrentState, bool, String)>>,
         pub last_sort_sig: RefCell<Vec<(String, i64)>>,
     }
@@ -389,6 +474,7 @@ impl AtcWindow {
             "tint-completed",
             "tint-stalled",
             "tint-paused",
+            "tint-error",
         ] {
             self.remove_css_class(cls);
         }
@@ -455,41 +541,125 @@ impl AtcWindow {
         self.imp().toast_overlay.add_toast(toast);
     }
 
-    pub fn open_add_magnet_dialog(&self, initial_magnet: Option<&str>) {
+    fn has_active_add_dialog(&self) -> bool {
+        self.imp()
+            .active_add_dialog
+            .borrow()
+            .as_ref()
+            .and_then(|w| w.upgrade())
+            .is_some()
+    }
+
+    pub fn enqueue_add_requests(&self, requests: Vec<PendingAddRequest>) {
+        for req in requests {
+            let action = {
+                let imp = self.imp();
+                let open = self.has_active_add_dialog();
+                let active_key = imp.active_add_key.borrow();
+                let mut queue = imp.pending_add_queue.borrow_mut();
+                enqueue_add_request(open, &active_key, &mut queue, req.clone())
+            };
+            if action == EnqueueAction::OpenNow {
+                self.present_add_dialog(Some(req));
+            }
+        }
+    }
+
+    fn present_add_dialog(&self, request: Option<PendingAddRequest>) {
         let Some(app) = self.atc_app() else { return };
         let save_dir = effective_download_dir(&app.settings());
-        let dialog = AddDialog::new(app.engine(), save_dir);
-        if let Some(m) = initial_magnet {
-            dialog.set_initial_magnet(m);
-        } else {
-            dialog.prefill_from_clipboard_if_magnet();
+        let existing_hashes: HashSet<String> = self
+            .imp()
+            .items_by_hash
+            .borrow()
+            .keys()
+            .cloned()
+            .collect();
+        let dialog = AddDialog::new(app.engine(), save_dir, existing_hashes);
+        match &request {
+            Some(PendingAddRequest::Magnet(m)) => dialog.set_initial_magnet(m),
+            Some(PendingAddRequest::TorrentFile(p)) => dialog.set_initial_torrent_file(p.clone()),
+            None => dialog.prefill_from_clipboard_if_magnet(),
         }
+
+        self.imp().active_add_key.replace(request);
+        self.imp()
+            .active_add_dialog
+            .replace(Some(dialog.downgrade()));
+
+        dialog.connect_closed(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |closing| {
+                let is_current = this
+                    .imp()
+                    .active_add_dialog
+                    .borrow()
+                    .as_ref()
+                    .and_then(|w| w.upgrade())
+                    .is_none_or(|active| active == *closing);
+                if is_current {
+                    this.imp().active_add_dialog.replace(None);
+                    this.imp().active_add_key.replace(None);
+                    let next = this.imp().pending_add_queue.borrow_mut().pop_front();
+                    if let Some(req) = next {
+                        this.present_add_dialog(Some(req));
+                    }
+                }
+            }
+        ));
+
         dialog.connect_added(glib::clone!(
             #[weak(rename_to = this)]
             self,
             move |res| match res {
-                Ok(_) => this.show_toast(&i18n("Transfer added")),
+                Ok(AddOutcome::Added(_)) => this.show_toast(&i18n("Transfer added")),
+                Ok(AddOutcome::DuplicateShown(hash)) => {
+                    this.reveal_transfer_by_hash(&hash);
+                    this.show_toast(&i18n("Transfer is already in your list"));
+                }
+                Ok(AddOutcome::DuplicateTrackersMerged(hash)) => {
+                    this.reveal_transfer_by_hash(&hash);
+                    this.show_toast(&i18n("Merged trackers into existing transfer"));
+                }
                 Err(e) => this.show_toast(&i18n_f("Failed to add: {err}", &[("err", &e)])),
             }
         ));
+
         dialog.present(Some(self));
+    }
+
+    fn reveal_transfer_by_hash(&self, hash: &str) {
+        let imp = self.imp();
+        let visible = self.visible_objects().iter().any(|o| o.info_hash() == hash);
+        if !visible {
+            if !imp.search_query.borrow().is_empty() {
+                imp.search_entry.set_text("");
+            }
+            if imp.filter_mode.get() != FilterMode::All {
+                imp.nav_list.select_row(Some(&*imp.nav_row_all));
+            }
+        }
+        self.open_inspector_for(hash);
+    }
+
+    pub fn open_add_magnet_dialog(&self, initial_magnet: Option<&str>) {
+        if let Some(m) = initial_magnet {
+            self.enqueue_add_requests(vec![PendingAddRequest::Magnet(m.to_string())]);
+            return;
+        }
+        if self.has_active_add_dialog() {
+            return;
+        }
+        self.present_add_dialog(None);
     }
 
     pub fn open_add_file_dialog(&self, path: Option<PathBuf>) {
         if let Some(p) = path {
-            let Some(app) = self.atc_app() else { return };
-            let save_dir = effective_download_dir(&app.settings());
-            let dialog = AddDialog::new(app.engine(), save_dir);
-            dialog.set_initial_torrent_file(p);
-            dialog.connect_added(glib::clone!(
-                #[weak(rename_to = this)]
-                self,
-                move |res| match res {
-                    Ok(_) => this.show_toast(&i18n("Transfer added")),
-                    Err(e) => this.show_toast(&i18n_f("Failed to add: {err}", &[("err", &e)])),
-                }
-            ));
-            dialog.present(Some(self));
+            self.enqueue_add_requests(vec![PendingAddRequest::from_torrent_path(p)]);
+            return;
+        }
+        if self.has_active_add_dialog() {
             return;
         }
 
@@ -527,6 +697,32 @@ impl AtcWindow {
         let Some(app) = self.atc_app() else { return };
         let dialog = PreferencesDialog::new(app.settings(), app.engine());
         dialog.present(Some(self));
+    }
+
+    pub fn open_folder_for(&self, save_path: &str, name: &str) {
+        match resolve_open_folder_target(save_path, name) {
+            OpenFolderTarget::HighlightFile(file_path) => {
+                let file = gio::File::for_path(&file_path);
+                let launcher = gtk::FileLauncher::new(Some(&file));
+                let fallback_dir = save_path.to_string();
+                launcher.open_containing_folder(
+                    Some(self),
+                    gio::Cancellable::NONE,
+                    glib::clone!(
+                        #[weak(rename_to = this)]
+                        self,
+                        move |res| {
+                            if res.is_err() {
+                                this.open_folder_path(&fallback_dir);
+                            }
+                        }
+                    ),
+                );
+            }
+            OpenFolderTarget::OpenDirectory(dir_path) => {
+                self.open_folder_path(&dir_path.to_string_lossy());
+            }
+        }
     }
 
     pub fn open_folder_path(&self, path: &str) {
@@ -578,6 +774,7 @@ impl AtcWindow {
         let mut done_cat_ratio_sum: f64 = 0.0;
         let mut cnt_stalled = 0usize;
         let mut cnt_paused = 0usize;
+        let mut cnt_error = 0usize;
         let mut paused_cat_done: i64 = 0;
         let mut paused_cat_wanted: i64 = 0;
         let mut seen = HashSet::with_capacity(torrents.len());
@@ -614,7 +811,7 @@ impl AtcWindow {
                         paused_cat_done += summary.total_done.max(0);
                         paused_cat_wanted += wanted;
                     }
-                    TorrentState::Error => {}
+                    TorrentState::Error => cnt_error += 1,
                 }
                 if is_torrent_completed(&summary) {
                     cnt_completed += 1;
@@ -658,6 +855,7 @@ impl AtcWindow {
         }
 
         imp.active_count.set(active);
+        imp.last_error_count.set(cnt_error);
 
         // Update sidebar navigation titles, subtitles, and badges
         let count = store.n_items();
@@ -677,6 +875,7 @@ impl AtcWindow {
             .set_text(&cnt_completed.to_string());
         imp.count_stalled_label.set_text(&cnt_stalled.to_string());
         imp.count_paused_label.set_text(&cnt_paused.to_string());
+        imp.count_error_label.set_text(&cnt_error.to_string());
 
         let all_sub = if total_dl > 0 || total_ul > 0 {
             format!(
@@ -755,11 +954,29 @@ impl AtcWindow {
         };
         imp.sub_paused_label.set_text(&paused_sub);
 
+        let error_sub = if cnt_error == 1 {
+            i18n("1 transfer needs attention")
+        } else if cnt_error > 1 {
+            let err_s = cnt_error.to_string();
+            i18n_f("{count} transfers need attention", &[("count", &err_s)])
+        } else {
+            i18n("No errors")
+        };
+        imp.sub_error_label.set_text(&error_sub);
+
         if cnt_stalled > 0 {
             imp.count_stalled_label.add_css_class("stalled-alert");
         } else {
             imp.count_stalled_label.remove_css_class("stalled-alert");
         }
+
+        if cnt_error > 0 {
+            imp.count_error_label.add_css_class("error-alert");
+        } else {
+            imp.count_error_label.remove_css_class("error-alert");
+        }
+        imp.nav_row_error
+            .set_visible(cnt_error > 0 || imp.filter_mode.get() == FilterMode::Error);
 
         // Switch empty vs main page smoothly
         let desired_page = if count == 0 { "empty" } else { "main" };
@@ -804,7 +1021,9 @@ impl AtcWindow {
                     SortMode::Added => s.added_time,
                     SortMode::Name => 0,
                     SortMode::Progress => (s.progress * 10_000.0) as i64,
-                    SortMode::Speed => s.download_rate as i64,
+                    SortMode::Speed => {
+                        ((s.download_rate.max(0) as i64) << 32) | (s.upload_rate.max(0) as i64)
+                    }
                     SortMode::Size => s.total_wanted,
                     SortMode::Ratio => (s.ratio * 1000.0) as i64,
                 };
@@ -832,9 +1051,17 @@ impl AtcWindow {
         // Update inspector details
         if let Some(details) = selected_details {
             imp.inspector_view.update_details(&details);
-        } else if count == 0 {
+        } else if count == 0
+            || imp
+                .inspector_view
+                .current_hash()
+                .is_some_and(|h| !seen.contains(&h))
+        {
             imp.inspector_view.clear();
             imp.split_view.set_show_sidebar(false);
+            if let Some(engine) = self.engine() {
+                engine.watch_details(None);
+            }
         }
 
         self.update_selection_count_label();
@@ -1050,7 +1277,15 @@ impl AtcWindow {
             imp.view_title.set_subtitle(&sub);
 
             if n == 0 {
-                let (icon, title, desc) = mode.empty_copy();
+                let (icon, title, desc) = if !imp.search_query.borrow().is_empty() {
+                    (
+                        "system-search-symbolic",
+                        i18n("No Matching Transfers"),
+                        i18n("Try a different search term or clear the filter."),
+                    )
+                } else {
+                    mode.empty_copy()
+                };
                 imp.category_empty_status.set_icon_name(Some(icon));
                 imp.category_empty_status.set_title(&title);
                 imp.category_empty_status.set_description(Some(&desc));
@@ -1092,11 +1327,15 @@ impl AtcWindow {
                     FilterMode::Stalled
                 } else if row == &*imp.nav_row_paused {
                     FilterMode::Paused
+                } else if row == &*imp.nav_row_error {
+                    FilterMode::Error
                 } else {
                     FilterMode::All
                 };
 
                 imp.filter_mode.set(mode);
+                imp.nav_row_error
+                    .set_visible(imp.last_error_count.get() > 0 || mode == FilterMode::Error);
                 if let Some(f) = imp.filter.borrow().as_ref() {
                     f.changed(gtk::FilterChange::Different);
                 }
@@ -1168,8 +1407,8 @@ impl AtcWindow {
         imp.inspector_view.connect_open_folder(glib::clone!(
             #[weak(rename_to = this)]
             self,
-            move |path| {
-                this.open_folder_path(&path);
+            move |save_path, name| {
+                this.open_folder_for(&save_path, &name);
             }
         ));
 
@@ -1346,22 +1585,24 @@ impl AtcWindow {
             false,
             move |_, value, _, _| {
                 if let Ok(file_list) = value.get::<gdk::FileList>() {
-                    for file in file_list.files() {
-                        if let Some(path) = file.path() {
-                            if path
-                                .extension()
+                    let requests: Vec<PendingAddRequest> = file_list
+                        .files()
+                        .into_iter()
+                        .filter_map(|file| file.path())
+                        .filter(|path| {
+                            path.extension()
                                 .and_then(|e| e.to_str())
-                                .map(|e| e.eq_ignore_ascii_case("torrent"))
-                                .unwrap_or(false)
-                            {
-                                this.open_add_file_dialog(Some(path));
-                                return true;
-                            }
-                        }
+                                .is_some_and(|e| e.eq_ignore_ascii_case("torrent"))
+                        })
+                        .map(PendingAddRequest::from_torrent_path)
+                        .collect();
+                    if !requests.is_empty() {
+                        this.enqueue_add_requests(requests);
+                        return true;
                     }
                 } else if let Ok(text) = value.get::<String>() {
                     if let Some(magnet) = normalize_magnet_uri(&text) {
-                        this.open_add_magnet_dialog(Some(&magnet));
+                        this.enqueue_add_requests(vec![PendingAddRequest::Magnet(magnet)]);
                         return true;
                     }
                 }
@@ -1409,8 +1650,8 @@ impl AtcWindow {
             RowAction::Inspect(hash) => {
                 self.open_inspector_for(&hash);
             }
-            RowAction::OpenFolder(path) => {
-                self.open_folder_path(&path);
+            RowAction::OpenFolder { save_path, name } => {
+                self.open_folder_for(&save_path, &name);
             }
             RowAction::CopyMagnet(magnet) => {
                 if !magnet.is_empty() {
@@ -1704,5 +1945,85 @@ mod tests {
         assert!(matches_filter(&b, FilterMode::Paused, "ubuntu"));
         assert!(!matches_filter(&b, FilterMode::Downloading, ""));
         assert_eq!(compare_summaries(&a, &b, SortMode::Name), std::cmp::Ordering::Less);
+    }
+
+    #[test]
+    fn sort_by_speed_breaks_ties_using_upload_rate_and_filters_errors() {
+        let mut s1 = sample_summary("1", "SeedSlow", TorrentState::Seeding, 1000, 1000);
+        s1.upload_rate = 10_000;
+        let mut s2 = sample_summary("2", "SeedFast", TorrentState::Seeding, 1000, 1000);
+        s2.upload_rate = 90_000;
+        assert_eq!(
+            compare_summaries(&s2, &s1, SortMode::Speed),
+            std::cmp::Ordering::Less
+        );
+
+        let err = sample_summary("3", "Broken", TorrentState::Error, 1000, 100);
+        assert!(matches_filter(&err, FilterMode::Error, ""));
+        assert!(!matches_filter(&s1, FilterMode::Error, ""));
+    }
+
+    #[test]
+    fn add_request_queue_deduplicates_active_and_pending_items() {
+        let m1 = PendingAddRequest::Magnet("magnet:?xt=urn:btih:aaaa".to_string());
+        let m2 = PendingAddRequest::Magnet("magnet:?xt=urn:btih:bbbb".to_string());
+        let mut queue = VecDeque::new();
+
+        // No dialog open -> opens immediately
+        assert_eq!(
+            enqueue_add_request(false, &None, &mut queue, m1.clone()),
+            EnqueueAction::OpenNow
+        );
+        assert!(queue.is_empty());
+
+        // Same magnet clicked again while dialog is active -> ignored
+        let active = Some(m1.clone());
+        assert_eq!(
+            enqueue_add_request(true, &active, &mut queue, m1.clone()),
+            EnqueueAction::DuplicateIgnored
+        );
+
+        // Distinct magnet arrives while dialog is active -> queued
+        assert_eq!(
+            enqueue_add_request(true, &active, &mut queue, m2.clone()),
+            EnqueueAction::Queued
+        );
+        assert_eq!(queue.len(), 1);
+
+        // Duplicate of already-queued magnet -> ignored
+        assert_eq!(
+            enqueue_add_request(true, &active, &mut queue, m2.clone()),
+            EnqueueAction::DuplicateIgnored
+        );
+        assert_eq!(queue.len(), 1);
+    }
+
+    #[test]
+    fn open_folder_target_highlights_file_enters_dir_and_rejects_traversal() {
+        let root = std::env::temp_dir().join(format!("atc-open-folder-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let subdir = root.join("MultiAlbum");
+        std::fs::create_dir_all(&subdir).unwrap();
+        let iso = root.join("AnduinOS.iso");
+        std::fs::write(&iso, b"iso").unwrap();
+
+        assert_eq!(
+            resolve_open_folder_target(root.to_str().unwrap(), "AnduinOS.iso"),
+            OpenFolderTarget::HighlightFile(iso)
+        );
+        assert_eq!(
+            resolve_open_folder_target(root.to_str().unwrap(), "MultiAlbum"),
+            OpenFolderTarget::OpenDirectory(subdir)
+        );
+        assert_eq!(
+            resolve_open_folder_target(root.to_str().unwrap(), "Missing.iso"),
+            OpenFolderTarget::OpenDirectory(root.clone())
+        );
+        assert_eq!(
+            resolve_open_folder_target(root.to_str().unwrap(), "../etc"),
+            OpenFolderTarget::OpenDirectory(root.clone())
+        );
+
+        let _ = std::fs::remove_dir_all(&root);
     }
 }
