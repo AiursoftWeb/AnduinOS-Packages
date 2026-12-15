@@ -38,7 +38,7 @@ from languages import (
     Language as LangData,
 )
 from i18n import _, N_
-from license_ui import build_activation_widget, open_pro_activation_dialog
+from license_ui import build_activation_widget
 from keyboard_layouts import (
     keyboard_layouts,
     translate_xkb_description,
@@ -3461,9 +3461,9 @@ def _swap_control(swap_sizing, selected_swap_size_mib, lang, on_changed,
     control = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=10,
-        margin_start=12,
-        margin_end=12,
-        margin_top=14,
+        margin_start=0 if standalone else 12,
+        margin_end=0 if standalone else 12,
+        margin_top=4 if standalone else 14,
         margin_bottom=12,
     )
     control.add_css_class(
@@ -4174,18 +4174,21 @@ def build_disk_layout_page(shared, nav_view):
         if value
     )
     content.append(
-        _compact_page_header(
-            _("Configure storage and swap", lang),
+        _page_header(
+            "Configure storage and swap",
             layout_subtitle,
+            "disk",
+            lang,
         )
     )
 
     settings = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=12,
-        margin_start=72,
-        margin_end=72,
-        margin_top=18,
+        spacing=14,
+        margin_start=48,
+        margin_end=48,
+        margin_top=12,
+        margin_bottom=16,
         vexpand=True,
         valign=Gtk.Align.START,
     )
@@ -4285,37 +4288,6 @@ def build_disk_layout_page(shared, nav_view):
 
         recovery_check.connect("toggled", _recovery_toggled)
         settings.append(recovery_group)
-    else:
-        pro_upsell = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=8,
-            halign=Gtk.Align.START,
-        )
-        pro_upsell.append(Gtk.LinkButton.new_with_label(
-            "https://www.anduinos.com/pro",
-            _(
-                "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
-                lang,
-            ),
-        ))
-        activate_pro_btn = Gtk.Button(
-            label=_("Activate AnduinOS 2 Pro", lang),
-            halign=Gtk.Align.START,
-        )
-        activate_pro_btn.add_css_class("suggested-action")
-
-        def _activate_from_layout(_button):
-            def _reopen():
-                if nav_view is not None and hasattr(nav_view, "pop") and hasattr(nav_view, "push"):
-                    nav_view.pop()
-                    nav_view.push(build_disk_layout_page(shared, nav_view))
-
-            parent = page.get_root() if isinstance(page.get_root(), Gtk.Window) else None
-            open_pro_activation_dialog(parent, shared, lang, _reopen)
-
-        activate_pro_btn.connect("clicked", _activate_from_layout)
-        pro_upsell.append(activate_pro_btn)
-        settings.append(pro_upsell)
 
     settings.append(swap_container)
     _rebuild_swap_control()
@@ -4323,7 +4295,7 @@ def build_disk_layout_page(shared, nav_view):
     scroll = _scrolled_window(
         hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
     )
-    scroll.set_child(settings)
+    scroll.set_child(clamp_content(settings, 760))
     content.append(scroll)
 
     def next_page():
