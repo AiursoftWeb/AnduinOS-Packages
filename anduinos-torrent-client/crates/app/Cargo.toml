@@ -1,0 +1,19 @@
+[package]
+name = "anduinos-torrent-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+anduinos-torrent-engine = { path = "../engine" }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_6"] }
+ashpd = { version = "0.13", default-features = false, features = ["gtk4", "background", "async-io"] }
+async-channel = "2.3"
+dirs = "6"
+futures = "0.3"
+gettext-rs = { version = "0.7", features = ["gettext-system"] }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+log = "0.4"
+pretty_env_logger = "0.5"
+zbus = { version = "5", default-features = false }

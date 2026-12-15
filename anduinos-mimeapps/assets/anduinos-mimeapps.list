@@ -151,8 +151,9 @@ text/plain=org.gnome.TextEditor.desktop;
 text/markdown=org.gnome.TextEditor.desktop;
 
 # Torrent
-application/x-bittorrent=transmission-gtk.desktop;
-application/x-utorrent=transmission-gtk.desktop;
+application/x-bittorrent=com.anduinos.TorrentClient.desktop;transmission-gtk.desktop;
+application/x-utorrent=com.anduinos.TorrentClient.desktop;transmission-gtk.desktop;
+x-scheme-handler/magnet=com.anduinos.TorrentClient.desktop;transmission-gtk.desktop;
 
 # Disk Images with GNOME Disk Image Mounter
 application/x-cd-image=gnome-disk-image-mounter.desktop;

@@ -1,0 +1,54 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-torrent-client</PackageName>
+    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS Torrent Client — a clean, single-process BitTorrent client built with GTK4, Libadwaita, and libtorrent-rasterbar.</PackageDescription>
+    <Section>net</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>amd64 arm64</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="libgtk-4-1" />
+    <Dependency Include="libadwaita-1-0" />
+    <Dependency Include="libtorrent-rasterbar2.0t64" />
+    <Recommend Include="geoip-database" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="bash build.sh amd64" Condition="'$(Arch)' == 'amd64'" />
+    <PrebuildCommand Run="bash build.sh arm64" Condition="'$(Arch)' == 'arm64'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="obj/anduinos-torrent-client" Target="/usr/bin/anduinos-torrent-client" />
+    <IncludeFile Include="obj/RUST-THIRD-PARTY-NOTICES.gz" Target="/usr/share/doc/anduinos-torrent-client/RUST-THIRD-PARTY-NOTICES.gz" />
+    <IncludeFile Include="data/com.anduinos.TorrentClient.gschema.xml" Target="/usr/share/glib-2.0/schemas/com.anduinos.TorrentClient.gschema.xml" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamApplication Include="data/com.anduinos.TorrentClient.desktop" Icon="data/com.anduinos.TorrentClient.svg" />
+    <AppStreamScreenshot Include="screenshots/overview.png" Default="true" Caption="Manage BitTorrent transfers from a clean, uncluttered dashboard" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/inspector.png" Caption="Inspect piece maps, files, trackers, and peers in a slide-out sheet" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/seeding.png" Caption="Dynamic category ambient tinting with live upload and download telemetry" Environment="GNOME:dark" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
+    <TestCommand Name="native" Profile="anduinos-package-release-test" Run="cargo test --locked" TimeoutSeconds="3600" />
+  </ItemGroup>
+</Project>

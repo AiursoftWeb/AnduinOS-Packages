@@ -1,0 +1,1565 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+use std::cell::{Cell, RefCell};
+use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use adw::prelude::*;
+use adw::subclass::prelude::*;
+use anduinos_torrent_engine::{TorrentDetails, TorrentEngine, TorrentState, TorrentSummary};
+use gtk::{gdk, gio, glib};
+
+use crate::application::AtcApplication;
+use crate::config::effective_download_dir;
+use crate::format::{format_bytes, format_speed};
+use crate::i18n::{i18n, i18n_f};
+use crate::model::TorrentObject;
+use crate::widgets::{
+    AddDialog, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
+};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum FilterMode {
+    #[default]
+    All,
+    Downloading,
+    Seeding,
+    Completed,
+    Stalled,
+    Paused,
+}
+
+impl FilterMode {
+    fn title(self) -> String {
+        match self {
+            Self::All => i18n("All Transfers"),
+            Self::Downloading => i18n("Downloading"),
+            Self::Seeding => i18n("Seeding"),
+            Self::Completed => i18n("Completed"),
+            Self::Stalled => i18n("Stalled"),
+            Self::Paused => i18n("Paused"),
+        }
+    }
+
+    fn tint_class(self) -> &'static str {
+        match self {
+            Self::All => "tint-all",
+            Self::Downloading => "tint-downloading",
+            Self::Seeding => "tint-seeding",
+            Self::Completed => "tint-completed",
+            Self::Stalled => "tint-stalled",
+            Self::Paused => "tint-paused",
+        }
+    }
+
+    fn empty_copy(self) -> (&'static str, String, String) {
+        match self {
+            Self::All => (
+                "view-list-symbolic",
+                i18n("No Transfers"),
+                i18n("Add a torrent file or magnet link to get started."),
+            ),
+            Self::Downloading => (
+                "folder-download-symbolic",
+                i18n("No Active Downloads"),
+                i18n("All your downloads have finished or are currently paused."),
+            ),
+            Self::Seeding => (
+                "go-up-symbolic",
+                i18n("Nothing Seeding"),
+                i18n("Completed transfers that are sharing with peers appear here."),
+            ),
+            Self::Completed => (
+                "emblem-ok-symbolic",
+                i18n("No Completed Transfers"),
+                i18n("Finished downloads will appear here."),
+            ),
+            Self::Stalled => (
+                "emblem-ok-symbolic",
+                i18n("Nothing Stalled"),
+                i18n("Transfers with no download activity for 30 seconds appear here."),
+            ),
+            Self::Paused => (
+                "media-playback-pause-symbolic",
+                i18n("No Paused Transfers"),
+                i18n("Paused transfers will appear here."),
+            ),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum SortMode {
+    #[default]
+    Added,
+    Name,
+    Progress,
+    Speed,
+    Size,
+    Ratio,
+}
+
+mod imp {
+    use super::*;
+
+    #[derive(Default, gtk::CompositeTemplate)]
+    #[template(resource = "/com/anduinos/TorrentClient/window.ui")]
+    pub struct AtcWindow {
+        #[template_child]
+        pub drag_overlay: TemplateChild<DragOverlay>,
+        #[template_child]
+        pub toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
+        pub main_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub nav_split_view: TemplateChild<adw::OverlaySplitView>,
+        #[template_child]
+        pub sidebar_title: TemplateChild<adw::WindowTitle>,
+        #[template_child]
+        pub nav_toggle_btn: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_list: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        pub nav_row_all: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub nav_row_downloading: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub nav_row_seeding: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub nav_row_completed: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub nav_row_stalled: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub nav_row_paused: TemplateChild<gtk::ListBoxRow>,
+        #[template_child]
+        pub sub_all_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub sub_downloading_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub sub_seeding_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub sub_completed_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub sub_stalled_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub sub_paused_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_all_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_downloading_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_seeding_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_completed_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_stalled_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub count_paused_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub split_view: TemplateChild<adw::OverlaySplitView>,
+        #[template_child]
+        pub main_header_bar: TemplateChild<adw::HeaderBar>,
+        #[template_child]
+        pub view_title: TemplateChild<adw::WindowTitle>,
+        #[template_child]
+        pub inspector_view: TemplateChild<InspectorView>,
+        #[template_child]
+        pub search_toggle_btn: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub select_mode_btn: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub search_bar: TemplateChild<gtk::SearchBar>,
+        #[template_child]
+        pub search_entry: TemplateChild<gtk::SearchEntry>,
+        #[template_child]
+        pub list_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub category_empty_status: TemplateChild<adw::StatusPage>,
+        #[template_child]
+        pub torrent_list_view: TemplateChild<gtk::ListView>,
+        #[template_child]
+        pub selection_action_bar: TemplateChild<gtk::ActionBar>,
+        #[template_child]
+        pub batch_select_all_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub selection_count_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub batch_resume_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub batch_pause_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub batch_remove_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub status_count_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub status_dl_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub status_dl_total_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub status_ul_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub status_ul_total_label: TemplateChild<gtk::Label>,
+
+        pub store: RefCell<Option<gio::ListStore>>,
+        pub filter: RefCell<Option<gtk::CustomFilter>>,
+        pub sorter: RefCell<Option<gtk::CustomSorter>>,
+        pub selection: RefCell<Option<gtk::NoSelection>>,
+        pub items_by_hash: RefCell<HashMap<String, TorrentObject>>,
+
+        pub(super) filter_mode: Cell<FilterMode>,
+        pub(super) sort_mode: Cell<SortMode>,
+        pub search_query: RefCell<String>,
+        pub selection_mode: Cell<bool>,
+        pub active_count: Cell<usize>,
+        pub close_dialog_open: Cell<bool>,
+        pub force_close: Cell<bool>,
+    }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for AtcWindow {
+        const NAME: &'static str = "AtcWindow";
+        type Type = super::AtcWindow;
+        type ParentType = adw::ApplicationWindow;
+
+        fn class_init(klass: &mut Self::Class) {
+            DragOverlay::ensure_type();
+            InspectorView::ensure_type();
+            klass.bind_template();
+        }
+
+        fn instance_init(obj: &glib::subclass::InitializingObject<Self>) {
+            obj.init_template();
+        }
+    }
+
+    impl ObjectImpl for AtcWindow {
+        fn constructed(&self) {
+            self.parent_constructed();
+            self.obj().setup_actions();
+            self.obj().setup_list_model();
+            self.obj().setup_ui_signals();
+            self.obj().setup_drop_target();
+        }
+    }
+
+    impl WidgetImpl for AtcWindow {}
+
+    impl WindowImpl for AtcWindow {
+        fn close_request(&self) -> glib::Propagation {
+            let obj = self.obj();
+            obj.save_window_geometry();
+
+            if self.force_close.get() {
+                obj.set_hide_on_close(false);
+                return self.parent_close_request();
+            }
+
+            let Some(app) = obj.atc_app() else {
+                return self.parent_close_request();
+            };
+            let behavior = app.settings().string("close-behavior");
+            match behavior.as_str() {
+                "background" => {
+                    app.hide_to_tray();
+                    glib::Propagation::Stop
+                }
+                "quit" => {
+                    app.quit_cleanly();
+                    glib::Propagation::Stop
+                }
+                _ => {
+                    obj.show_close_confirmation();
+                    glib::Propagation::Stop
+                }
+            }
+        }
+    }
+
+    impl ApplicationWindowImpl for AtcWindow {}
+    impl AdwApplicationWindowImpl for AtcWindow {}
+}
+
+glib::wrapper! {
+    pub struct AtcWindow(ObjectSubclass<imp::AtcWindow>)
+        @extends gtk::Widget, gtk::Window, gtk::ApplicationWindow, adw::ApplicationWindow,
+        @implements gio::ActionGroup, gio::ActionMap, gtk::Accessible, gtk::Buildable,
+                    gtk::ConstraintTarget, gtk::Native, gtk::Root, gtk::ShortcutManager;
+}
+
+impl AtcWindow {
+    pub fn new(app: &AtcApplication) -> Self {
+        let win: Self = glib::Object::builder().property("application", app).build();
+        win.restore_window_geometry();
+        win.imp().inspector_view.set_engine(app.engine());
+        win.bind_tinting_setting();
+        win.imp().nav_list.select_row(Some(&*win.imp().nav_row_all));
+        win.apply_ambient_tint();
+        gtk::prelude::GtkWindowExt::set_focus(&win, gtk::Widget::NONE);
+        win
+    }
+
+    fn bind_tinting_setting(&self) {
+        let style_mgr = adw::StyleManager::default();
+        style_mgr.connect_dark_notify(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                this.apply_ambient_tint();
+            }
+        ));
+
+        if let Some(app) = self.atc_app() {
+            app.settings().connect_changed(
+                Some("dynamic-tinting"),
+                glib::clone!(
+                    #[weak(rename_to = this)]
+                    self,
+                    move |_, _| {
+                        this.apply_ambient_tint();
+                    }
+                ),
+            );
+        }
+    }
+
+    fn apply_ambient_tint(&self) {
+        let is_dark = adw::StyleManager::default().is_dark();
+        if is_dark {
+            self.add_css_class("atc-dark");
+            self.remove_css_class("atc-light");
+        } else {
+            self.add_css_class("atc-light");
+            self.remove_css_class("atc-dark");
+        }
+
+        for cls in [
+            "tinted",
+            "tint-all",
+            "tint-downloading",
+            "tint-seeding",
+            "tint-completed",
+            "tint-stalled",
+            "tint-paused",
+        ] {
+            self.remove_css_class(cls);
+        }
+
+        let enabled = self
+            .atc_app()
+            .map(|a| a.settings().boolean("dynamic-tinting"))
+            .unwrap_or(true);
+        if !enabled {
+            return;
+        }
+
+        let mode = self.imp().filter_mode.get();
+        self.add_css_class("tinted");
+        self.add_css_class(mode.tint_class());
+    }
+
+    pub fn allow_force_close(&self) {
+        self.imp().force_close.set(true);
+        self.set_hide_on_close(false);
+    }
+
+    fn atc_app(&self) -> Option<AtcApplication> {
+        self.application().and_downcast::<AtcApplication>()
+    }
+
+    fn engine(&self) -> Option<Arc<TorrentEngine>> {
+        self.atc_app().map(|a| a.engine())
+    }
+
+    fn restore_window_geometry(&self) {
+        if let Some(app) = self.atc_app() {
+            let s = app.settings();
+            let w = s.int("window-width").max(380);
+            let h = s.int("window-height").max(520);
+            self.set_default_size(w, h);
+            if s.boolean("window-maximized") {
+                self.maximize();
+            }
+        }
+    }
+
+    fn save_window_geometry(&self) {
+        if let Some(app) = self.atc_app() {
+            let s = app.settings();
+            let is_max = self.is_maximized();
+            let _ = s.set_boolean("window-maximized", is_max);
+            if !is_max {
+                let (w, h) = self.default_size();
+                if w >= 380 && h >= 520 {
+                    let _ = s.set_int("window-width", w);
+                    let _ = s.set_int("window-height", h);
+                }
+            }
+        }
+    }
+
+    pub fn show_toast(&self, message: &str) {
+        let toast = adw::Toast::builder()
+            .title(message)
+            .use_markup(false)
+            .timeout(3)
+            .build();
+        self.imp().toast_overlay.add_toast(toast);
+    }
+
+    pub fn open_add_magnet_dialog(&self, initial_magnet: Option<&str>) {
+        let Some(app) = self.atc_app() else { return };
+        let save_dir = effective_download_dir(&app.settings());
+        let dialog = AddDialog::new(app.engine(), save_dir);
+        if let Some(m) = initial_magnet {
+            dialog.set_initial_magnet(m);
+        } else {
+            dialog.prefill_from_clipboard_if_magnet();
+        }
+        dialog.connect_added(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |res| match res {
+                Ok(_) => this.show_toast(&i18n("Transfer added")),
+                Err(e) => this.show_toast(&i18n_f("Failed to add: {err}", &[("err", &e)])),
+            }
+        ));
+        dialog.present(Some(self));
+    }
+
+    pub fn open_add_file_dialog(&self, path: Option<PathBuf>) {
+        if let Some(p) = path {
+            let Some(app) = self.atc_app() else { return };
+            let save_dir = effective_download_dir(&app.settings());
+            let dialog = AddDialog::new(app.engine(), save_dir);
+            dialog.set_initial_torrent_file(p);
+            dialog.connect_added(glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |res| match res {
+                    Ok(_) => this.show_toast(&i18n("Transfer added")),
+                    Err(e) => this.show_toast(&i18n_f("Failed to add: {err}", &[("err", &e)])),
+                }
+            ));
+            dialog.present(Some(self));
+            return;
+        }
+
+        let filter = gtk::FileFilter::new();
+        filter.set_name(Some(&i18n("BitTorrent Files (*.torrent)")));
+        filter.add_pattern("*.torrent");
+        filter.add_mime_type("application/x-bittorrent");
+
+        let filters = gio::ListStore::new::<gtk::FileFilter>();
+        filters.append(&filter);
+
+        let file_dialog = gtk::FileDialog::builder()
+            .title(i18n("Open Torrent File"))
+            .filters(&filters)
+            .build();
+
+        file_dialog.open(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |res| {
+                    if let Ok(file) = res {
+                        if let Some(p) = file.path() {
+                            this.open_add_file_dialog(Some(p));
+                        }
+                    }
+                }
+            ),
+        );
+    }
+
+    pub fn open_preferences(&self) {
+        let Some(app) = self.atc_app() else { return };
+        let dialog = PreferencesDialog::new(app.settings(), app.engine());
+        dialog.present(Some(self));
+    }
+
+    pub fn open_folder_path(&self, path: &str) {
+        let file = gio::File::for_path(path);
+        let launcher = gtk::FileLauncher::new(Some(&file));
+        launcher.launch(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |res| {
+                    if let Err(e) = res {
+                        let err_s = e.to_string();
+                        this.show_toast(&i18n_f(
+                            "Could not open folder: {err}",
+                            &[("err", &err_s)],
+                        ));
+                    }
+                }
+            ),
+        );
+    }
+
+    pub fn apply_snapshot(
+        &self,
+        torrents: Vec<TorrentSummary>,
+        selected_details: Option<TorrentDetails>,
+    ) {
+        let imp = self.imp();
+        let Some(store) = imp.store.borrow().clone() else {
+            return;
+        };
+
+        let mut total_dl: i64 = 0;
+        let mut total_ul: i64 = 0;
+        let mut sum_downloaded: i64 = 0;
+        let mut sum_uploaded: i64 = 0;
+        let mut active = 0usize;
+        let mut cnt_downloading = 0usize;
+        let mut dl_cat_rate: i64 = 0;
+        let mut dl_cat_done: i64 = 0;
+        let mut dl_cat_wanted: i64 = 0;
+        let mut cnt_seeding = 0usize;
+        let mut seed_cat_rate: i64 = 0;
+        let mut seed_cat_uploaded: i64 = 0;
+        let mut cnt_completed = 0usize;
+        let mut done_cat_size: i64 = 0;
+        let mut done_cat_ratio_sum: f64 = 0.0;
+        let mut cnt_stalled = 0usize;
+        let mut cnt_paused = 0usize;
+        let mut paused_cat_done: i64 = 0;
+        let mut paused_cat_wanted: i64 = 0;
+        let mut seen = HashSet::with_capacity(torrents.len());
+
+        {
+            let mut map = imp.items_by_hash.borrow_mut();
+            for summary in torrents {
+                total_dl += summary.download_rate.max(0) as i64;
+                total_ul += summary.upload_rate.max(0) as i64;
+                sum_downloaded += summary.total_done.max(0);
+                sum_uploaded += summary.total_uploaded.max(0);
+                if summary.state.is_active() {
+                    active += 1;
+                }
+                let wanted = summary.total_wanted.max(summary.total_size).max(0);
+                match summary.state {
+                    TorrentState::Downloading
+                    | TorrentState::DownloadingMetadata
+                    | TorrentState::Checking
+                    | TorrentState::Queued => {
+                        cnt_downloading += 1;
+                        dl_cat_rate += summary.download_rate.max(0) as i64;
+                        dl_cat_done += summary.total_done.max(0);
+                        dl_cat_wanted += wanted;
+                    }
+                    TorrentState::Seeding => {
+                        cnt_seeding += 1;
+                        seed_cat_rate += summary.upload_rate.max(0) as i64;
+                        seed_cat_uploaded += summary.total_uploaded.max(0);
+                    }
+                    TorrentState::Stalled => cnt_stalled += 1,
+                    TorrentState::Paused => {
+                        cnt_paused += 1;
+                        paused_cat_done += summary.total_done.max(0);
+                        paused_cat_wanted += wanted;
+                    }
+                    TorrentState::Error => {}
+                }
+                if summary.progress >= 0.9999 {
+                    cnt_completed += 1;
+                    done_cat_size += wanted;
+                    done_cat_ratio_sum += summary.ratio;
+                }
+
+                let hash = summary.info_hash.clone();
+                seen.insert(hash.clone());
+                if let Some(existing) = map.get(&hash) {
+                    existing.update(summary);
+                } else {
+                    let obj = TorrentObject::new(summary);
+                    obj.connect_notify_local(
+                        Some("selected"),
+                        glib::clone!(
+                            #[weak(rename_to = this)]
+                            self,
+                            move |_, _| {
+                                this.update_selection_count_label();
+                            }
+                        ),
+                    );
+                    map.insert(hash, obj.clone());
+                    store.append(&obj);
+                }
+            }
+
+            // Remove vanished torrents
+            let mut idx = 0;
+            while idx < store.n_items() {
+                if let Some(obj) = store.item(idx).and_downcast::<TorrentObject>() {
+                    if !seen.contains(&obj.info_hash()) {
+                        map.remove(&obj.info_hash());
+                        store.remove(idx);
+                        continue;
+                    }
+                }
+                idx += 1;
+            }
+        }
+
+        imp.active_count.set(active);
+
+        // Update sidebar navigation titles, subtitles, and badges
+        let count = store.n_items();
+        imp.sidebar_title.set_subtitle(&format!(
+            "{} {}",
+            count,
+            if count == 1 { "item" } else { "items" }
+        ));
+
+        imp.count_all_label.set_text(&count.to_string());
+        imp.count_downloading_label
+            .set_text(&cnt_downloading.to_string());
+        imp.count_seeding_label.set_text(&cnt_seeding.to_string());
+        imp.count_completed_label
+            .set_text(&cnt_completed.to_string());
+        imp.count_stalled_label.set_text(&cnt_stalled.to_string());
+        imp.count_paused_label.set_text(&cnt_paused.to_string());
+
+        let all_sub = if total_dl > 0 || total_ul > 0 {
+            format!(
+                "↓ {} · ↑ {}",
+                format_speed(total_dl as i32),
+                format_speed(total_ul as i32)
+            )
+        } else {
+            let size_s = format_bytes(sum_downloaded);
+            let active_s = active.to_string();
+            i18n_f(
+                "{size} · {active} active",
+                &[("size", &size_s), ("active", &active_s)],
+            )
+        };
+        imp.sub_all_label.set_text(&all_sub);
+
+        let dl_sub = if cnt_downloading > 0 {
+            if dl_cat_rate > 0 {
+                format!(
+                    "↓ {} · {} / {}",
+                    format_speed(dl_cat_rate as i32),
+                    format_bytes(dl_cat_done),
+                    format_bytes(dl_cat_wanted)
+                )
+            } else {
+                format!(
+                    "{} / {}",
+                    format_bytes(dl_cat_done),
+                    format_bytes(dl_cat_wanted)
+                )
+            }
+        } else {
+            i18n("No active downloads")
+        };
+        imp.sub_downloading_label.set_text(&dl_sub);
+
+        let seed_sub = if cnt_seeding > 0 {
+            let rate_s = format_speed(seed_cat_rate as i32);
+            let up_s = format_bytes(seed_cat_uploaded);
+            i18n_f("↑ {rate} · {up} up", &[("rate", &rate_s), ("up", &up_s)])
+        } else {
+            i18n("Not seeding")
+        };
+        imp.sub_seeding_label.set_text(&seed_sub);
+
+        let done_sub = if cnt_completed > 0 {
+            let avg_ratio = done_cat_ratio_sum / cnt_completed as f64;
+            let size_s = format_bytes(done_cat_size);
+            let ratio_s = format!("{avg_ratio:.2}");
+            i18n_f(
+                "{size} · Ratio {ratio}",
+                &[("size", &size_s), ("ratio", &ratio_s)],
+            )
+        } else {
+            i18n("None yet")
+        };
+        imp.sub_completed_label.set_text(&done_sub);
+
+        let stalled_sub = if cnt_stalled > 0 {
+            let stalled_s = cnt_stalled.to_string();
+            i18n_f("{count} waiting for peers", &[("count", &stalled_s)])
+        } else {
+            i18n("All transfers healthy")
+        };
+        imp.sub_stalled_label.set_text(&stalled_sub);
+
+        let paused_sub = if cnt_paused > 0 {
+            format!(
+                "{} / {}",
+                format_bytes(paused_cat_done),
+                format_bytes(paused_cat_wanted)
+            )
+        } else {
+            i18n("None paused")
+        };
+        imp.sub_paused_label.set_text(&paused_sub);
+
+        if cnt_stalled > 0 {
+            imp.count_stalled_label.add_css_class("stalled-alert");
+        } else {
+            imp.count_stalled_label.remove_css_class("stalled-alert");
+        }
+
+        // Switch empty vs main page smoothly
+        let desired_page = if count == 0 { "empty" } else { "main" };
+        if imp.main_stack.visible_child_name().as_deref() != Some(desired_page) {
+            imp.main_stack.set_visible_child_name(desired_page);
+        }
+
+        // Update sidebar telemetry card
+        let count_s = count.to_string();
+        let active_s = active.to_string();
+        let status_summary = if count == 1 {
+            i18n_f(
+                "{count} transfer · {active} active",
+                &[("count", &count_s), ("active", &active_s)],
+            )
+        } else {
+            i18n_f(
+                "{count} transfers · {active} active",
+                &[("count", &count_s), ("active", &active_s)],
+            )
+        };
+        imp.status_count_label.set_text(&status_summary);
+        imp.status_dl_label
+            .set_text(&format!("↓ {}", format_speed(total_dl as i32)));
+        imp.status_dl_total_label
+            .set_text(&format!("({})", format_bytes(sum_downloaded)));
+        imp.status_ul_label
+            .set_text(&format!("↑ {}", format_speed(total_ul as i32)));
+        imp.status_ul_total_label
+            .set_text(&format!("({})", format_bytes(sum_uploaded)));
+
+        // Re-evaluate filter & sort smoothly
+        if let Some(f) = imp.filter.borrow().as_ref() {
+            f.changed(gtk::FilterChange::Different);
+        }
+        if let Some(s) = imp.sorter.borrow().as_ref() {
+            s.changed(gtk::SorterChange::Different);
+        }
+
+        self.update_view_title();
+
+        // Update inspector details
+        if let Some(details) = selected_details {
+            imp.inspector_view.update_details(&details);
+        } else if count == 0 {
+            imp.inspector_view.clear();
+            imp.split_view.set_show_sidebar(false);
+        }
+
+        self.update_selection_count_label();
+    }
+
+    fn setup_actions(&self) {
+        let add_file = gio::ActionEntry::builder("add-file")
+            .activate(|win: &AtcWindow, _, _| {
+                win.open_add_file_dialog(None);
+            })
+            .build();
+
+        let add_magnet = gio::ActionEntry::builder("add-magnet")
+            .activate(|win: &AtcWindow, _, _| {
+                win.open_add_magnet_dialog(None);
+            })
+            .build();
+
+        let preferences = gio::ActionEntry::builder("preferences")
+            .activate(|win: &AtcWindow, _, _| {
+                win.open_preferences();
+            })
+            .build();
+
+        let toggle_search = gio::ActionEntry::builder("toggle-search")
+            .activate(|win: &AtcWindow, _, _| {
+                let btn = &win.imp().search_toggle_btn;
+                btn.set_active(!btn.is_active());
+            })
+            .build();
+
+        let pause_all = gio::ActionEntry::builder("pause-all")
+            .activate(|win: &AtcWindow, _, _| {
+                if let Some(engine) = win.engine() {
+                    for hash in win.imp().items_by_hash.borrow().keys() {
+                        engine.pause_torrent(hash);
+                    }
+                    win.show_toast(&i18n("Paused all transfers"));
+                }
+            })
+            .build();
+
+        let resume_all = gio::ActionEntry::builder("resume-all")
+            .activate(|win: &AtcWindow, _, _| {
+                if let Some(engine) = win.engine() {
+                    for hash in win.imp().items_by_hash.borrow().keys() {
+                        engine.resume_torrent(hash);
+                    }
+                    win.show_toast(&i18n("Resumed all transfers"));
+                }
+            })
+            .build();
+
+        let sort_action = gio::ActionEntry::builder("sort")
+            .parameter_type(Some(glib::VariantTy::STRING))
+            .state("added".to_variant())
+            .activate(|win: &AtcWindow, action, param| {
+                if let Some(val) = param.and_then(|p| p.str()) {
+                    action.set_state(&val.to_variant());
+                    let mode = match val {
+                        "name" => SortMode::Name,
+                        "progress" => SortMode::Progress,
+                        "speed" => SortMode::Speed,
+                        "size" => SortMode::Size,
+                        "ratio" => SortMode::Ratio,
+                        _ => SortMode::Added,
+                    };
+                    win.imp().sort_mode.set(mode);
+                    if let Some(sorter) = win.imp().sorter.borrow().as_ref() {
+                        sorter.changed(gtk::SorterChange::Different);
+                    }
+                }
+            })
+            .build();
+
+        let close_window = gio::ActionEntry::builder("close")
+            .activate(|win: &AtcWindow, _, _| {
+                win.close();
+            })
+            .build();
+
+        self.add_action_entries([
+            add_file,
+            add_magnet,
+            preferences,
+            toggle_search,
+            pause_all,
+            resume_all,
+            sort_action,
+            close_window,
+        ]);
+    }
+
+    fn setup_list_model(&self) {
+        let imp = self.imp();
+        let store = gio::ListStore::new::<TorrentObject>();
+
+        let filter = gtk::CustomFilter::new(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            #[upgrade_or]
+            true,
+            move |obj| {
+                let Some(t) = obj.downcast_ref::<TorrentObject>() else {
+                    return false;
+                };
+                let s = t.summary();
+                let mode = this.imp().filter_mode.get();
+                let state_ok = match mode {
+                    FilterMode::All => true,
+                    FilterMode::Downloading => matches!(
+                        s.state,
+                        TorrentState::Downloading
+                            | TorrentState::DownloadingMetadata
+                            | TorrentState::Checking
+                            | TorrentState::Queued
+                    ),
+                    FilterMode::Seeding => s.state == TorrentState::Seeding,
+                    FilterMode::Completed => s.progress >= 0.9999,
+                    FilterMode::Stalled => s.state == TorrentState::Stalled,
+                    FilterMode::Paused => s.state == TorrentState::Paused,
+                };
+                if !state_ok {
+                    return false;
+                }
+                let q = this.imp().search_query.borrow();
+                if q.is_empty() {
+                    return true;
+                }
+                s.name.to_lowercase().contains(q.as_str())
+            }
+        ));
+
+        let sorter = gtk::CustomSorter::new(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            #[upgrade_or]
+            gtk::Ordering::Equal,
+            move |a, b| {
+                let (Some(ta), Some(tb)) = (
+                    a.downcast_ref::<TorrentObject>(),
+                    b.downcast_ref::<TorrentObject>(),
+                ) else {
+                    return gtk::Ordering::Equal;
+                };
+                let sa = ta.summary();
+                let sb = tb.summary();
+                let ord = match this.imp().sort_mode.get() {
+                    SortMode::Added => sb.added_time.cmp(&sa.added_time),
+                    SortMode::Name => sa.name.to_lowercase().cmp(&sb.name.to_lowercase()),
+                    SortMode::Progress => sb
+                        .progress
+                        .partial_cmp(&sa.progress)
+                        .unwrap_or(std::cmp::Ordering::Equal),
+                    SortMode::Speed => sb.download_rate.cmp(&sa.download_rate),
+                    SortMode::Size => sb.total_wanted.cmp(&sa.total_wanted),
+                    SortMode::Ratio => sb
+                        .ratio
+                        .partial_cmp(&sa.ratio)
+                        .unwrap_or(std::cmp::Ordering::Equal),
+                };
+                ord.into()
+            }
+        ));
+
+        let filter_model = gtk::FilterListModel::new(Some(store.clone()), Some(filter.clone()));
+        let sort_model = gtk::SortListModel::new(Some(filter_model), Some(sorter.clone()));
+        let selection = gtk::NoSelection::new(Some(sort_model));
+
+        imp.torrent_list_view.connect_activate(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_, pos| {
+                let Some(sel) = this.imp().selection.borrow().clone() else {
+                    return;
+                };
+                let Some(obj) = sel.item(pos).and_downcast::<TorrentObject>() else {
+                    return;
+                };
+                if this.imp().selection_mode.get() {
+                    obj.set_selected(!obj.selected());
+                } else {
+                    this.open_inspector_for(&obj.info_hash());
+                }
+            }
+        ));
+
+        let factory = gtk::SignalListItemFactory::new();
+        factory.connect_setup(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_, item| {
+                let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+                let row = TorrentRow::new();
+
+                row.connect_action(glib::clone!(
+                    #[weak]
+                    this,
+                    move |action| {
+                        this.handle_row_action(action);
+                    }
+                ));
+
+                list_item.set_child(Some(&row));
+            }
+        ));
+
+        factory.connect_bind(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_, item| {
+                let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+                let row = list_item.child().and_downcast::<TorrentRow>().unwrap();
+                let obj = list_item.item().and_downcast::<TorrentObject>().unwrap();
+                row.bind(&obj, this.imp().selection_mode.get());
+            }
+        ));
+
+        factory.connect_unbind(move |_, item| {
+            let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+            if let Some(row) = list_item.child().and_downcast::<TorrentRow>() {
+                row.unbind();
+            }
+        });
+
+        imp.torrent_list_view.set_model(Some(&selection));
+        imp.torrent_list_view.set_factory(Some(&factory));
+
+        imp.store.replace(Some(store));
+        imp.filter.replace(Some(filter));
+        imp.sorter.replace(Some(sorter));
+        imp.selection.replace(Some(selection));
+    }
+
+    fn update_view_title(&self) {
+        let imp = self.imp();
+        let mode = imp.filter_mode.get();
+        imp.view_title.set_title(&mode.title());
+        if let Some(sel) = imp.selection.borrow().as_ref() {
+            let n = sel.n_items();
+            let n_s = n.to_string();
+            let sub = if n == 1 {
+                i18n_f("{count} item", &[("count", &n_s)])
+            } else {
+                i18n_f("{count} items", &[("count", &n_s)])
+            };
+            imp.view_title.set_subtitle(&sub);
+
+            if n == 0 {
+                let (icon, title, desc) = mode.empty_copy();
+                imp.category_empty_status.set_icon_name(Some(icon));
+                imp.category_empty_status.set_title(&title);
+                imp.category_empty_status.set_description(Some(&desc));
+                imp.list_stack.set_visible_child_name("empty-category");
+            } else {
+                imp.list_stack.set_visible_child_name("list");
+            }
+        }
+    }
+
+    fn setup_ui_signals(&self) {
+        let imp = self.imp();
+
+        // Left navigation sidebar toggle: only visible when collapsed on narrow windows
+        imp.nav_split_view
+            .bind_property("collapsed", &*imp.nav_toggle_btn, "visible")
+            .sync_create()
+            .build();
+        imp.nav_split_view
+            .bind_property("show-sidebar", &*imp.nav_toggle_btn, "active")
+            .bidirectional()
+            .sync_create()
+            .build();
+
+        // Left navigation category selection -> filter + ambient tint
+        imp.nav_list.connect_row_selected(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_, row| {
+                let Some(row) = row else { return };
+                let imp = this.imp();
+                let mode = if row == &*imp.nav_row_downloading {
+                    FilterMode::Downloading
+                } else if row == &*imp.nav_row_seeding {
+                    FilterMode::Seeding
+                } else if row == &*imp.nav_row_completed {
+                    FilterMode::Completed
+                } else if row == &*imp.nav_row_stalled {
+                    FilterMode::Stalled
+                } else if row == &*imp.nav_row_paused {
+                    FilterMode::Paused
+                } else {
+                    FilterMode::All
+                };
+
+                imp.filter_mode.set(mode);
+                if let Some(f) = imp.filter.borrow().as_ref() {
+                    f.changed(gtk::FilterChange::Different);
+                }
+                this.apply_ambient_tint();
+                this.update_view_title();
+
+                // Dismiss right-side inspector sheet when switching categories
+                imp.split_view.set_show_sidebar(false);
+
+                if imp.nav_split_view.is_collapsed() {
+                    imp.nav_split_view.set_show_sidebar(false);
+                }
+            }
+        ));
+
+        // Search bar toggle
+        imp.search_toggle_btn
+            .bind_property("active", &*imp.search_bar, "search-mode-enabled")
+            .bidirectional()
+            .sync_create()
+            .build();
+        imp.search_bar.connect_entry(&*imp.search_entry);
+        imp.search_entry.connect_search_changed(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |entry| {
+                this.imp()
+                    .search_query
+                    .replace(entry.text().trim().to_lowercase());
+                if let Some(f) = this.imp().filter.borrow().as_ref() {
+                    f.changed(gtk::FilterChange::Different);
+                }
+                this.update_view_title();
+            }
+        ));
+
+        // When overlay sheet is dismissed, stop polling details
+        imp.split_view.connect_show_sidebar_notify(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |sv| {
+                if !sv.shows_sidebar() {
+                    if let Some(engine) = this.engine() {
+                        engine.watch_details(None);
+                    }
+                }
+            }
+        ));
+
+        // Keep exactly one set of window controls in the top-right corner
+        imp.split_view
+            .bind_property("show-sidebar", &*imp.main_header_bar, "show-end-title-buttons")
+            .invert_boolean()
+            .sync_create()
+            .build();
+
+        imp.inspector_view.connect_close(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move || {
+                this.imp().split_view.set_show_sidebar(false);
+            }
+        ));
+
+        imp.inspector_view.connect_open_folder(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |path| {
+                this.open_folder_path(&path);
+            }
+        ));
+
+        imp.inspector_view.connect_toast(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |msg| {
+                this.show_toast(&msg);
+            }
+        ));
+
+        imp.inspector_view.connect_remove(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |hash, name| {
+                this.confirm_remove_torrents(vec![(hash, name)]);
+            }
+        ));
+
+        // Selection mode (Amberol pattern)
+        imp.select_mode_btn.connect_toggled(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |btn| {
+                let active = btn.is_active();
+                this.imp().selection_mode.set(active);
+                this.imp().selection_action_bar.set_revealed(active);
+                if !active {
+                    for obj in this.imp().items_by_hash.borrow().values() {
+                        obj.set_selected(false);
+                    }
+                }
+                // Force rows to update check visibility via revision bump or visible children
+                this.refresh_row_selection_mode(active);
+                this.update_selection_count_label();
+            }
+        ));
+
+        imp.batch_select_all_btn.connect_clicked(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                let map = this.imp().items_by_hash.borrow();
+                let all_selected = !map.is_empty() && map.values().all(|o| o.selected());
+                for obj in map.values() {
+                    obj.set_selected(!all_selected);
+                }
+                this.update_selection_count_label();
+            }
+        ));
+
+        imp.batch_resume_btn.connect_clicked(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                let hashes = this.selected_hashes();
+                if let Some(engine) = this.engine() {
+                    for h in &hashes {
+                        engine.resume_torrent(h);
+                    }
+                    if !hashes.is_empty() {
+                        let count_s = hashes.len().to_string();
+                        this.show_toast(&i18n_f(
+                            "Resumed {count} transfer(s)",
+                            &[("count", &count_s)],
+                        ));
+                    }
+                }
+            }
+        ));
+
+        imp.batch_pause_btn.connect_clicked(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                let hashes = this.selected_hashes();
+                if let Some(engine) = this.engine() {
+                    for h in &hashes {
+                        engine.pause_torrent(h);
+                    }
+                    if !hashes.is_empty() {
+                        let count_s = hashes.len().to_string();
+                        this.show_toast(&i18n_f(
+                            "Paused {count} transfer(s)",
+                            &[("count", &count_s)],
+                        ));
+                    }
+                }
+            }
+        ));
+
+        imp.batch_remove_btn.connect_clicked(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                let targets: Vec<(String, String)> = this
+                    .imp()
+                    .items_by_hash
+                    .borrow()
+                    .values()
+                    .filter(|o| o.selected())
+                    .map(|o| (o.info_hash(), o.name()))
+                    .collect();
+                if !targets.is_empty() {
+                    this.confirm_remove_torrents(targets);
+                }
+            }
+        ));
+    }
+
+    fn refresh_row_selection_mode(&self, active: bool) {
+        let mut child = self.imp().torrent_list_view.first_child();
+        while let Some(c) = child {
+            if let Some(row_widget) = c.first_child().and_downcast::<TorrentRow>() {
+                row_widget.set_selection_mode(active);
+            }
+            child = c.next_sibling();
+        }
+    }
+
+    fn selected_hashes(&self) -> Vec<String> {
+        self.imp()
+            .items_by_hash
+            .borrow()
+            .values()
+            .filter(|o| o.selected())
+            .map(|o| o.info_hash())
+            .collect()
+    }
+
+    fn update_selection_count_label(&self) {
+        let count = self
+            .imp()
+            .items_by_hash
+            .borrow()
+            .values()
+            .filter(|o| o.selected())
+            .count();
+        let count_s = count.to_string();
+        self.imp()
+            .selection_count_label
+            .set_text(&i18n_f("{count} selected", &[("count", &count_s)]));
+    }
+
+    fn setup_drop_target(&self) {
+        let drop_target = gtk::DropTarget::new(glib::Type::INVALID, gdk::DragAction::COPY);
+        drop_target.set_types(&[gdk::FileList::static_type(), glib::Type::STRING]);
+
+        drop_target.connect_drop(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            #[upgrade_or]
+            false,
+            move |_, value, _, _| {
+                if let Ok(file_list) = value.get::<gdk::FileList>() {
+                    for file in file_list.files() {
+                        if let Some(path) = file.path() {
+                            if path
+                                .extension()
+                                .and_then(|e| e.to_str())
+                                .map(|e| e.eq_ignore_ascii_case("torrent"))
+                                .unwrap_or(false)
+                            {
+                                this.open_add_file_dialog(Some(path));
+                                return true;
+                            }
+                        }
+                    }
+                } else if let Ok(text) = value.get::<String>() {
+                    let trimmed = text.trim();
+                    if trimmed.starts_with("magnet:?") {
+                        this.open_add_magnet_dialog(Some(trimmed));
+                        return true;
+                    }
+                }
+                this.show_toast(&i18n("Drop a .torrent file or magnet link"));
+                false
+            }
+        ));
+
+        self.imp().drag_overlay.set_drop_target(drop_target);
+    }
+
+    fn open_inspector_for(&self, hash: &str) {
+        if let Some(engine) = self.engine() {
+            engine.watch_details(Some(hash.to_string()));
+        }
+        self.imp().split_view.set_show_sidebar(true);
+    }
+
+    fn handle_row_action(&self, action: RowAction) {
+        match action {
+            RowAction::TogglePause { hash, is_paused } => {
+                if let Some(engine) = self.engine() {
+                    if is_paused {
+                        engine.resume_torrent(&hash);
+                    } else {
+                        engine.pause_torrent(&hash);
+                    }
+                }
+            }
+            RowAction::ForceReannounce(hash) => {
+                if let Some(engine) = self.engine() {
+                    engine.force_reannounce(&hash);
+                    self.show_toast(&i18n("Reannouncing to trackers & DHT…"));
+                }
+            }
+            RowAction::ForceRecheck(hash) => {
+                if let Some(engine) = self.engine() {
+                    engine.force_recheck(&hash);
+                    self.show_toast(&i18n("Started file verification"));
+                }
+            }
+            RowAction::Redownload { hash, name } => {
+                self.confirm_redownload(hash, name);
+            }
+            RowAction::Inspect(hash) => {
+                self.open_inspector_for(&hash);
+            }
+            RowAction::OpenFolder(path) => {
+                self.open_folder_path(&path);
+            }
+            RowAction::CopyMagnet(magnet) => {
+                if !magnet.is_empty() {
+                    self.clipboard().set_text(&magnet);
+                    self.show_toast(&i18n("Magnet link copied to clipboard"));
+                }
+            }
+            RowAction::RemoveKeepFiles { hash, name } => {
+                if let Some(engine) = self.engine() {
+                    engine.remove_torrent(&hash, false);
+                    self.show_toast(&i18n_f(
+                        "Removed “{name}” (files kept)",
+                        &[("name", &name)],
+                    ));
+                }
+            }
+            RowAction::RemoveWithFiles { hash, name } => {
+                self.confirm_delete_with_files(hash, name);
+            }
+        }
+    }
+
+    fn confirm_delete_with_files(&self, hash: String, name: String) {
+        let dialog = adw::AlertDialog::builder()
+            .heading(i18n_f(
+                "Delete “{name}” and its files?",
+                &[("name", &name)],
+            ))
+            .body(i18n(
+                "This permanently deletes the downloaded files from disk and removes the transfer.",
+            ))
+            .build();
+
+        let cancel_lbl = i18n("Cancel");
+        let delete_lbl = i18n("Delete Files");
+        dialog.add_responses(&[("cancel", &cancel_lbl), ("delete", &delete_lbl)]);
+        dialog.set_response_appearance("delete", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+
+        dialog.choose(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |response| {
+                    if response == "delete" {
+                        if let Some(engine) = this.engine() {
+                            engine.remove_torrent(&hash, true);
+                        }
+                        this.show_toast(&i18n("Removed transfer and deleted files"));
+                    }
+                }
+            ),
+        );
+    }
+
+    fn confirm_redownload(&self, hash: String, name: String) {
+        let dialog = adw::AlertDialog::builder()
+            .heading(i18n_f("Redownload “{name}”?", &[("name", &name)]))
+            .body(i18n(
+                "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning.",
+            ))
+            .build();
+
+        let cancel_lbl = i18n("Cancel");
+        let redownload_lbl = i18n("Redownload");
+        dialog.add_responses(&[("cancel", &cancel_lbl), ("redownload", &redownload_lbl)]);
+        dialog.set_response_appearance("redownload", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+
+        dialog.choose(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |response| {
+                    if response == "redownload" {
+                        if let Some(engine) = this.engine() {
+                            engine.redownload_torrent(&hash);
+                        }
+                        this.show_toast(&i18n("Restarting download from scratch…"));
+                    }
+                }
+            ),
+        );
+    }
+
+    fn confirm_remove_torrents(&self, targets: Vec<(String, String)>) {
+        if targets.is_empty() {
+            return;
+        }
+        let heading = if targets.len() == 1 {
+            i18n_f("Remove “{name}”?", &[("name", &targets[0].1)])
+        } else {
+            let count_s = targets.len().to_string();
+            i18n_f("Remove {count} transfers?", &[("count", &count_s)])
+        };
+
+        let delete_files_check = gtk::CheckButton::builder()
+            .label(i18n("Also delete downloaded files from disk"))
+            .halign(gtk::Align::Center)
+            .build();
+
+        let dialog = adw::AlertDialog::builder()
+            .heading(&heading)
+            .body(i18n("This removes the transfer from your list."))
+            .extra_child(&delete_files_check)
+            .build();
+
+        let cancel_lbl = i18n("Cancel");
+        let remove_lbl = i18n("Remove");
+        dialog.add_responses(&[("cancel", &cancel_lbl), ("remove", &remove_lbl)]);
+        dialog.set_response_appearance("remove", adw::ResponseAppearance::Destructive);
+        dialog.set_default_response(Some("cancel"));
+        dialog.set_close_response("cancel");
+
+        dialog.choose(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |response| {
+                    if response == "remove" {
+                        let delete_files = delete_files_check.is_active();
+                        if let Some(engine) = this.engine() {
+                            for (hash, _) in &targets {
+                                engine.remove_torrent(hash, delete_files);
+                            }
+                        }
+                        this.imp().select_mode_btn.set_active(false);
+                        this.show_toast(&if delete_files {
+                            i18n("Removed transfer and deleted files")
+                        } else {
+                            i18n("Removed transfer")
+                        });
+                    }
+                }
+            ),
+        );
+    }
+
+    fn show_close_confirmation(&self) {
+        if self.imp().close_dialog_open.get() {
+            return;
+        }
+        self.imp().close_dialog_open.set(true);
+
+        let dont_ask_check = gtk::CheckButton::builder()
+            .label(i18n("Don't ask me again"))
+            .halign(gtk::Align::Center)
+            .build();
+
+        let active = self.imp().active_count.get();
+        let body = if active == 1 {
+            i18n("You have 1 active transfer. Do you want to minimize to the system tray or quit completely?")
+        } else if active > 1 {
+            let active_s = active.to_string();
+            i18n_f(
+                "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?",
+                &[("count", &active_s)],
+            )
+        } else {
+            i18n("Do you want to minimize to the system tray or quit completely?")
+        };
+
+        let dialog = adw::AlertDialog::builder()
+            .heading(i18n("Close Torrent Client?"))
+            .body(&body)
+            .extra_child(&dont_ask_check)
+            .build();
+
+        let cancel_lbl = i18n("Cancel");
+        let quit_lbl = i18n("Quit");
+        let tray_lbl = i18n("Minimize to Tray");
+        dialog.add_responses(&[
+            ("cancel", &cancel_lbl),
+            ("quit", &quit_lbl),
+            ("background", &tray_lbl),
+        ]);
+        dialog.set_response_appearance("quit", adw::ResponseAppearance::Destructive);
+        dialog.set_response_appearance("background", adw::ResponseAppearance::Suggested);
+        dialog.set_default_response(Some("background"));
+        dialog.set_close_response("cancel");
+
+        dialog.choose(
+            Some(self),
+            gio::Cancellable::NONE,
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move |response| {
+                    this.imp().close_dialog_open.set(false);
+                    let remember = dont_ask_check.is_active();
+                    let Some(app) = this.atc_app() else { return };
+
+                    match response.as_str() {
+                        "quit" => {
+                            if remember {
+                                let _ = app.settings().set_string("close-behavior", "quit");
+                            }
+                            app.quit_cleanly();
+                        }
+                        "background" => {
+                            if remember {
+                                let _ = app.settings().set_string("close-behavior", "background");
+                            }
+                            app.hide_to_tray();
+                        }
+                        _ => {}
+                    }
+                }
+            ),
+        );
+    }
+}

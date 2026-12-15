@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1a5fb4"/>
+    </linearGradient>
+    <linearGradient id="bg-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c71d8"/>
+      <stop offset="100%" stop-color="#144480"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8ecff"/>
+    </linearGradient>
+  </defs>
+  <!-- Bottom bevel -->
+  <rect x="12" y="18" width="104" height="100" rx="24" fill="url(#bg-bottom)"/>
+  <!-- Main squircle -->
+  <rect x="12" y="12" width="104" height="100" rx="24" fill="url(#bg)"/>
+  <!-- Subtle peer network arcs -->
+  <circle cx="64" cy="62" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-dasharray="10 8"/>
+  <circle cx="34" cy="44" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
+  <circle cx="94" cy="44" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
+  <circle cx="94" cy="80" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
+  <circle cx="34" cy="80" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
+  <!-- Crisp download arrow -->
+  <path d="M56 32 h16 a4 4 0 0 1 4 4 v26 h12 c3.2 0 4.8 3.9 2.5 6.1 L66.5 91.2 a3.6 3.6 0 0 1 -5 0 L37.5 68.1 C35.2 65.9 36.8 62 40 62 h12 V36 a4 4 0 0 1 4 -4 z" fill="url(#arrow)"/>
+  <!-- Base tray bar -->
+  <rect x="38" y="96" width="52" height="6" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+</svg>
