@@ -7627,11 +7627,16 @@ def build_summary_page(shared, nav_view):
     pro_mode = str(shared.get("pro_activation_mode") or "")
     def _summary_row(title_text: str, value_text: str, *, subtitle_text: str = "") -> Adw.ActionRow:
         clean_value = str(value_text).strip()
+        accessible_summary = f"{title_text}: {clean_value}"
         # Keep short values crisp on a single right-aligned line; place long descriptions in subtitle.
         if not subtitle_text and len(clean_value) > 28:
             row = Adw.ActionRow(title=escape(title_text), subtitle=escape(clean_value))
             row.set_activatable(False)
             row.add_css_class("property")
+            # Clear Adw.ActionRow's default title-only LABELLED_BY so assistive
+            # tech announces both key and value together.
+            row.reset_relation(Gtk.AccessibleRelation.LABELLED_BY)
+            row.update_property([Gtk.AccessibleProperty.LABEL], [accessible_summary])
             return row
         row = Adw.ActionRow(title=escape(title_text), subtitle=escape(subtitle_text))
         row.set_activatable(False)
@@ -7643,6 +7648,8 @@ def build_summary_page(shared, nav_view):
         )
         value_lbl.add_css_class("summary-value-label")
         row.add_suffix(value_lbl)
+        row.reset_relation(Gtk.AccessibleRelation.LABELLED_BY)
+        row.update_property([Gtk.AccessibleProperty.LABEL], [accessible_summary])
         return row
 
     summary_box = Gtk.Box(
