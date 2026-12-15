@@ -1193,10 +1193,155 @@ mod tests {
                 d.summary.info_hash == hash
                     && d.files.len() == 2
                     && d.files[1].priority == FilePriority::High
+                    && d.summary.total_wanted == 4096 + 16384
             })
         })
-        .expect("priority update applied to real file index 2");
+        .expect("priority update and total_wanted applied to real file index 2");
         assert_eq!(updated.unwrap().summary.total_wanted, 4096 + 16384);
+
+        engine.remove_torrent(&hash, false);
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    fn sha1_digest(data: &[u8]) -> [u8; 20] {
+        let mut h: [u32; 5] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+        let bit_len = (data.len() as u64) * 8;
+        let mut padded = data.to_vec();
+        padded.push(0x80);
+        while (padded.len() % 64) != 56 {
+            padded.push(0);
+        }
+        padded.extend_from_slice(&bit_len.to_be_bytes());
+
+        for chunk in padded.chunks_exact(64) {
+            let mut w = [0u32; 80];
+            for i in 0..16 {
+                w[i] = u32::from_be_bytes([
+                    chunk[i * 4],
+                    chunk[i * 4 + 1],
+                    chunk[i * 4 + 2],
+                    chunk[i * 4 + 3],
+                ]);
+            }
+            for i in 16..80 {
+                w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+            }
+            let [mut a, mut b, mut c, mut d, mut e] = h;
+            for (i, &wi) in w.iter().enumerate() {
+                let (f, k) = match i {
+                    0..=19 => ((b & c) | ((!b) & d), 0x5A827999),
+                    20..=39 => (b ^ c ^ d, 0x6ED9EBA1),
+                    40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1BBCDC),
+                    _ => (b ^ c ^ d, 0xCA62C1D6),
+                };
+                let temp = a
+                    .rotate_left(5)
+                    .wrapping_add(f)
+                    .wrapping_add(e)
+                    .wrapping_add(k)
+                    .wrapping_add(wi);
+                e = d;
+                d = c;
+                c = b.rotate_left(30);
+                b = a;
+                a = temp;
+            }
+            h[0] = h[0].wrapping_add(a);
+            h[1] = h[1].wrapping_add(b);
+            h[2] = h[2].wrapping_add(c);
+            h[3] = h[3].wrapping_add(d);
+            h[4] = h[4].wrapping_add(e);
+        }
+        let mut out = [0u8; 20];
+        for (i, word) in h.iter().enumerate() {
+            out[i * 4..i * 4 + 4].copy_from_slice(&word.to_be_bytes());
+        }
+        out
+    }
+
+    #[test]
+    fn test_existing_files_verify_and_transition_directly_to_seeding() {
+        let tmp = unique_test_dir("seed-existing");
+        let release_dir = tmp.join("releases");
+        std::fs::create_dir_all(&release_dir).expect("create release dir");
+
+        let piece_len = 16384usize;
+        let payload: Vec<u8> = (0..(piece_len * 2))
+            .map(|i| ((i * 31 + 17) & 0xFF) as u8)
+            .collect();
+        let iso_path = release_dir.join("AnduinOS-Demo.iso");
+        std::fs::write(&iso_path, &payload).expect("write existing iso");
+
+        let mut pieces = Vec::with_capacity(40);
+        for piece in payload.chunks(piece_len) {
+            pieces.extend_from_slice(&sha1_digest(piece));
+        }
+
+        let mut info = Vec::new();
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"length"));
+        info.extend_from_slice(format!("i{}e", payload.len()).as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"name"));
+        info.extend_from_slice(&bencode_bytes(b"AnduinOS-Demo.iso"));
+        info.extend_from_slice(&bencode_bytes(b"piece length"));
+        info.extend_from_slice(format!("i{piece_len}e").as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"pieces"));
+        info.extend_from_slice(&bencode_bytes(&pieces));
+        info.push(b'e');
+
+        let mut root = Vec::new();
+        root.push(b'd');
+        root.extend_from_slice(&bencode_bytes(b"info"));
+        root.extend_from_slice(&info);
+        root.push(b'e');
+
+        let torrent_path = release_dir.join("AnduinOS-Demo.torrent");
+        std::fs::write(&torrent_path, &root).expect("write torrent");
+
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), offline_test_config())
+            .expect("start engine");
+        let hash = engine
+            .add_torrent_file(
+                torrent_path.to_string_lossy().into_owned(),
+                release_dir.to_string_lossy().into_owned(),
+                Vec::new(),
+                false,
+                true,
+            )
+            .expect("add existing-file torrent");
+
+        let rx = engine.event_receiver();
+        let deadline = Instant::now() + Duration::from_secs(8);
+        let mut seeded = None;
+        let mut saw_finished_notif = false;
+        while Instant::now() < deadline {
+            match rx.try_recv() {
+                Ok(EngineEvent::TorrentFinished { .. }) => {
+                    saw_finished_notif = true;
+                }
+                Ok(EngineEvent::Snapshot { torrents, .. }) => {
+                    if let Some(t) = torrents.into_iter().find(|t| t.info_hash == hash) {
+                        if t.state == TorrentState::Seeding && t.total_done == payload.len() as i64 {
+                            seeded = Some(t);
+                            break;
+                        }
+                    }
+                }
+                _ => thread::sleep(Duration::from_millis(40)),
+            }
+        }
+
+        let summary = seeded.expect("existing ISO must hash-verify and enter Seeding directly");
+        assert!(summary.progress >= 0.999);
+        assert_eq!(summary.total_size, payload.len() as i64);
+        assert_eq!(summary.total_wanted, payload.len() as i64);
+        assert!(!saw_finished_notif, "0-byte local verify should not fire Download Complete");
+        assert_eq!(
+            std::fs::read(&iso_path).expect("read back iso"),
+            payload,
+            "existing ISO file bytes must stay untouched"
+        );
 
         engine.remove_torrent(&hash, false);
         engine.shutdown();
