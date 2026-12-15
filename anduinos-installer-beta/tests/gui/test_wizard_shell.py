@@ -157,6 +157,33 @@ class WizardShellTests(unittest.TestCase):
         self.assertTrue(window.has_css_class("installer-light"))
         self.assertFalse(window.has_css_class("installer-dark"))
 
+    def test_os_version_footer_reads_os_release(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            os_rel = Path(tmp) / "os-release"
+            os_rel.write_text('NAME="AnduinOS"\nVERSION_ID="2.1.1"\nPRETTY_NAME="AnduinOS 2.1.1"\n', encoding="utf-8")
+            self.assertEqual(ui.read_os_version_text(os_rel), "AnduinOS 2.1.1")
+            os_rel.write_text('NAME="AnduinOS"\nVERSION_ID="2.1.1"\n', encoding="utf-8")
+            self.assertEqual(ui.read_os_version_text(os_rel), "AnduinOS 2.1.1")
+            self.assertEqual(ui.read_os_version_text(Path(tmp) / "missing"), "")
+
+        shared = {"lang": "zh_CN", "installation_running": False}
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        with patch("ui.read_os_version_text", return_value="AnduinOS 2.1.1"):
+            nav, _split, sidebar = installer_main.build_installer_shell(
+                window, shared, "AnduinOS Installer"
+            )
+            nav.push(_dummy_page("welcome", "Welcome"))
+            nav.push(_dummy_page("disk", "Disk"))
+            window.present()
+            _settle(0.1)
+            self.assertEqual(sidebar._version_label.get_label(), "AnduinOS 2.1.1")
+            self.assertTrue(sidebar._version_label.get_visible())
+
 
 if __name__ == "__main__":
     unittest.main()

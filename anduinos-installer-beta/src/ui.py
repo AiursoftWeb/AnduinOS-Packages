@@ -298,6 +298,33 @@ def _stage_summary(stage_key: str, shared: dict, lang: str, state: str) -> str:
     return _("Ready to review", lang)
 
 
+def read_os_version_text(os_release_path: Path = Path("/etc/os-release")) -> str:
+    """Read a concise OS version label from /etc/os-release without raising."""
+
+    fields: dict[str, str] = {}
+    try:
+        for raw_line in os_release_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                value = value[1:-1]
+            fields[key.strip()] = value.strip()
+    except OSError:
+        return ""
+    pretty = fields.get("PRETTY_NAME", "")
+    if pretty:
+        return pretty
+    name = fields.get("NAME", "")
+    version_id = fields.get("VERSION_ID", "")
+    combined = " ".join(part for part in (name, version_id) if part)
+    if combined:
+        return combined
+    return fields.get("VERSION", "")
+
+
 def _platform_footer_text(shared: dict, lang: str) -> str:
     """Return quiet factual firmware info for the sidebar footer."""
 
@@ -395,13 +422,14 @@ class WizardStepSidebar(Gtk.Box):
 
         footer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         footer.add_css_class("installer-sidebar-footer")
+        self._version_label = Gtk.Label(xalign=0, ellipsize=3, visible=False)
+        self._version_label.add_css_class("installer-sidebar-footer-text")
+        self._version_label.add_css_class("numeric")
         self._platform_label = Gtk.Label(xalign=0, ellipsize=3, visible=False)
         self._platform_label.add_css_class("installer-sidebar-footer-text")
         self._platform_label.add_css_class("numeric")
-        self._hint_label = Gtk.Label(xalign=0, wrap=True)
-        self._hint_label.add_css_class("installer-sidebar-footer-text")
+        footer.append(self._version_label)
         footer.append(self._platform_label)
-        footer.append(self._hint_label)
         self.append(footer)
 
     def _find_stage_target_page(self, stage: WizardStage):
@@ -444,7 +472,9 @@ class WizardStepSidebar(Gtk.Box):
             active_idx = 0
 
         self._brand_title.set_label(_("AnduinOS Installer", lang))
-        self._hint_label.set_label(_("Click a completed step to go back", lang))
+        version_text = read_os_version_text()
+        self._version_label.set_label(version_text)
+        self._version_label.set_visible(bool(version_text))
         platform_text = _platform_footer_text(self._shared, lang)
         self._platform_label.set_label(platform_text)
         self._platform_label.set_visible(bool(platform_text))

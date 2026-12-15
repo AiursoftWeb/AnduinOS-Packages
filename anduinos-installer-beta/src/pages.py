@@ -2891,6 +2891,8 @@ def build_edition_page(shared, nav_view):
     body = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=16,
+        margin_start=48,
+        margin_end=48,
         margin_top=12,
         margin_bottom=16,
     )
@@ -2912,7 +2914,7 @@ def build_edition_page(shared, nav_view):
     scroll = _scrolled_window(
         vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
     )
-    scroll.set_child(clamp_content(body, 820))
+    scroll.set_child(clamp_content(body, 760))
     content.append(scroll)
 
     def on_next():
@@ -7216,6 +7218,7 @@ def build_china_sources_page(shared, nav_view):
         "location", lang,
     ))
     choices = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16,
+                      margin_start=48, margin_end=48,
                       margin_top=16, margin_bottom=16)
     first_button = None
     for enabled, icon, message in (
@@ -7262,7 +7265,7 @@ def build_china_sources_page(shared, nav_view):
     notice.add_css_class("caption")
     choices.append(notice)
     scroll = _scrolled_window(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
-    scroll.set_child(clamp_content(choices, 860))
+    scroll.set_child(clamp_content(choices, 760))
     content.append(scroll)
     navigation = _nav_box(
         lang, on_back=lambda: nav_view.pop(),
