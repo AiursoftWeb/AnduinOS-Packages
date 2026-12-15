@@ -160,7 +160,7 @@ impl TorrentRow {
         menu.append_section(None, &s2);
 
         let s3 = gio::Menu::new();
-        s3.append(Some(&i18n("Remove Transfer")), Some("row.remove"));
+        s3.append(Some(&i18n("Remove from List")), Some("row.remove"));
         s3.append(
             Some(&i18n("Remove & Delete Files…")),
             Some("row.remove-with-files"),
