@@ -13,6 +13,7 @@ DEFAULT_SERVER_URL = "https://licenses.anduinos.com"
 PURCHASE_URL = "https://www.anduinos.com/pro"
 PORTAL_URL = "https://licenses.anduinos.com"
 PORTAL_MY_LICENSES_URL = "https://licenses.anduinos.com/MyLicenses"
+PORTAL_MY_SUPPORT_URL = "https://licenses.anduinos.com/MySupport"
 SUPPORT_EMAIL = "leadership@aiursoft.com"
 
 # Cloudflare blocks Python's default urllib User-Agent on licenses.anduinos.com.
