@@ -10,9 +10,9 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{TorrentDetails, TorrentEngine, TorrentState, TorrentSummary};
 use gtk::{gdk, gio, glib};
 
-use crate::application::{is_magnet_uri, AtcApplication};
+use crate::application::{normalize_magnet_uri, AtcApplication};
 use crate::config::effective_download_dir;
-use crate::format::{format_bytes, format_speed};
+use crate::format::{effective_target_size, format_bytes, format_speed};
 use crate::i18n::{i18n, i18n_f};
 use crate::model::TorrentObject;
 use crate::widgets::{
@@ -592,7 +592,7 @@ impl AtcWindow {
                 if summary.state.is_active() {
                     active += 1;
                 }
-                let wanted = summary.total_wanted.max(summary.total_size).max(0);
+                let wanted = effective_target_size(summary.total_wanted, summary.total_size);
                 match summary.state {
                     TorrentState::Downloading
                     | TorrentState::DownloadingMetadata
@@ -663,9 +663,9 @@ impl AtcWindow {
         let count = store.n_items();
         let count_s_nav = count.to_string();
         let nav_sub = if count == 1 {
-            i18n_f("{count} item", &[("count", &count_s_nav)])
+            i18n_f("{count} transfer", &[("count", &count_s_nav)])
         } else {
-            i18n_f("{count} items", &[("count", &count_s_nav)])
+            i18n_f("{count} transfers", &[("count", &count_s_nav)])
         };
         imp.sidebar_title.set_subtitle(&nav_sub);
 
@@ -1043,9 +1043,9 @@ impl AtcWindow {
             let n = sel.n_items();
             let n_s = n.to_string();
             let sub = if n == 1 {
-                i18n_f("{count} item", &[("count", &n_s)])
+                i18n_f("{count} transfer", &[("count", &n_s)])
             } else {
-                i18n_f("{count} items", &[("count", &n_s)])
+                i18n_f("{count} transfers", &[("count", &n_s)])
             };
             imp.view_title.set_subtitle(&sub);
 
@@ -1360,9 +1360,8 @@ impl AtcWindow {
                         }
                     }
                 } else if let Ok(text) = value.get::<String>() {
-                    let trimmed = text.trim();
-                    if is_magnet_uri(trimmed) {
-                        this.open_add_magnet_dialog(Some(trimmed));
+                    if let Some(magnet) = normalize_magnet_uri(&text) {
+                        this.open_add_magnet_dialog(Some(&magnet));
                         return true;
                     }
                 }

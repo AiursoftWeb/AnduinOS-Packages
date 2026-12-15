@@ -160,6 +160,43 @@ void apply_proxy_to_pack(
     pack.set_bool(lt::settings_pack::anonymous_mode, proxy_active && proxy.proxy_peer_connections);
 }
 
+int64_t real_content_size(const lt::torrent_info& ti) {
+    const auto& fs_storage = ti.files();
+    int64_t total = 0;
+    const int n = fs_storage.num_files();
+    for (int i = 0; i < n; ++i) {
+        lt::file_index_t idx{i};
+        if (!fs_storage.pad_file_at(idx)) {
+            total += fs_storage.file_size(idx);
+        }
+    }
+    return total;
+}
+
+std::string normalize_magnet_uri_cpp(const std::string& raw) {
+    std::string trimmed = trim_ascii(raw);
+    if (trimmed.size() < 8) {
+        return trimmed;
+    }
+    auto lower_ascii = [](char c) -> char {
+        return (c >= 'A' && c <= 'Z') ? static_cast<char>(c - 'A' + 'a') : c;
+    };
+    const char prefix[7] = {'m', 'a', 'g', 'n', 'e', 't', ':'};
+    for (size_t i = 0; i < 7; ++i) {
+        if (lower_ascii(trimmed[i]) != prefix[i]) {
+            return trimmed;
+        }
+    }
+    size_t pos = 7;
+    while (pos < trimmed.size() && trimmed[pos] == '/') {
+        ++pos;
+    }
+    if (pos < trimmed.size() && trimmed[pos] == '?') {
+        return "magnet:" + trimmed.substr(pos);
+    }
+    return trimmed;
+}
+
 FfiTorrentSummary build_summary(const lt::torrent_handle& handle, const lt::torrent_status& st) {
     FfiTorrentSummary out;
     std::string hash = info_hash_to_hex(st.info_hashes);
@@ -170,7 +207,7 @@ FfiTorrentSummary build_summary(const lt::torrent_handle& handle, const lt::torr
     out.total_wanted = st.total_wanted;
     out.total_done = st.total_wanted_done;
     auto ti = st.torrent_file.lock();
-    out.total_size = ti ? ti->total_size() : st.total_wanted;
+    out.total_size = ti ? real_content_size(*ti) : st.total_wanted;
     out.download_rate = st.download_payload_rate;
     out.upload_rate = st.upload_payload_rate;
     out.total_uploaded = st.all_time_upload;
@@ -473,7 +510,7 @@ rust::String LibtorrentSession::add_magnet(
     bool auto_seed
 ) {
     lt::error_code ec;
-    lt::add_torrent_params atp = lt::parse_magnet_uri(std::string(magnet_uri), ec);
+    lt::add_torrent_params atp = lt::parse_magnet_uri(normalize_magnet_uri_cpp(std::string(magnet_uri)), ec);
     if (ec) {
         throw std::runtime_error("Invalid magnet URI: " + ec.message());
     }
@@ -512,9 +549,18 @@ rust::String LibtorrentSession::add_torrent_file(
     atp.ti = ti;
     atp.save_path = std::string(save_path);
     if (!file_priorities.empty()) {
-        atp.file_priorities.reserve(file_priorities.size());
-        for (uint8_t p : file_priorities) {
-            atp.file_priorities.push_back(static_cast<lt::download_priority_t>(p));
+        const auto& fs_storage = ti->files();
+        const int num_files = fs_storage.num_files();
+        atp.file_priorities.reserve(static_cast<size_t>(num_files));
+        for (int i = 0; i < num_files; ++i) {
+            lt::file_index_t idx{i};
+            if (fs_storage.pad_file_at(idx)) {
+                atp.file_priorities.push_back(lt::default_priority);
+            } else if (static_cast<size_t>(i) < file_priorities.size()) {
+                atp.file_priorities.push_back(static_cast<lt::download_priority_t>(file_priorities[static_cast<size_t>(i)]));
+            } else {
+                atp.file_priorities.push_back(lt::default_priority);
+            }
         }
     }
     if (start_paused) {
@@ -861,6 +907,9 @@ FfiTorrentDetails LibtorrentSession::get_torrent_details(rust::Str info_hash) {
             out.files.reserve(static_cast<size_t>(num_files));
             for (int i = 0; i < num_files; ++i) {
                 lt::file_index_t idx{i};
+                if (fs_storage.pad_file_at(idx)) {
+                    continue;
+                }
                 int64_t fsize = fs_storage.file_size(idx);
                 int64_t fdone = i < static_cast<int>(file_progress.size()) ? file_progress[i] : 0;
                 uint8_t prio = i < static_cast<int>(priorities.size()) ? static_cast<uint8_t>(priorities[i]) : 4;
@@ -1039,7 +1088,7 @@ FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
     FfiTorrentPreview preview;
     preview.info_hash = to_rust_string_lossy(info_hash_to_hex(ti.info_hashes()));
     preview.name = to_rust_string_lossy(ti.name());
-    preview.total_size = ti.total_size();
+    preview.total_size = real_content_size(ti);
     preview.is_magnet = false;
 
     const auto& fs_storage = ti.files();
@@ -1047,6 +1096,9 @@ FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
     preview.files.reserve(static_cast<size_t>(n));
     for (int i = 0; i < n; ++i) {
         lt::file_index_t idx{i};
+        if (fs_storage.pad_file_at(idx)) {
+            continue;
+        }
         FfiPreviewFile pf;
         pf.index = i;
         pf.path = to_rust_string_lossy(fs_storage.file_path(idx));
@@ -1058,7 +1110,7 @@ FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
 
 FfiTorrentPreview inspect_magnet_uri(rust::Str magnet_uri) {
     lt::error_code ec;
-    lt::add_torrent_params atp = lt::parse_magnet_uri(std::string(magnet_uri), ec);
+    lt::add_torrent_params atp = lt::parse_magnet_uri(normalize_magnet_uri_cpp(std::string(magnet_uri)), ec);
     if (ec) {
         throw std::runtime_error("Invalid magnet URI: " + ec.message());
     }

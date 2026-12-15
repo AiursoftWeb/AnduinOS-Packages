@@ -1048,4 +1048,158 @@ mod tests {
 
         let _ = std::fs::remove_dir_all(&tmp);
     }
+
+    #[test]
+    fn test_inspect_and_add_gio_mangled_magnet_uri() {
+        let mangled =
+            "magnet:///?xt=urn:btih:fedcba9876543210fedcba9876543210fedcba98&dn=GioMangled";
+        let preview = TorrentEngine::inspect_magnet_uri(mangled)
+            .expect("GIO-mangled magnet:///? URI should normalize and inspect cleanly");
+        assert!(preview.is_magnet);
+        assert_eq!(preview.name, "GioMangled");
+        assert_eq!(
+            preview.info_hash,
+            "fedcba9876543210fedcba9876543210fedcba98"
+        );
+
+        let tmp = unique_test_dir("gio-magnet");
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), offline_test_config())
+            .expect("start engine");
+        let hash = engine
+            .add_magnet(
+                mangled.to_string(),
+                tmp.join("dl").to_string_lossy().into_owned(),
+                true,
+                true,
+            )
+            .expect("add GIO-mangled magnet");
+        assert_eq!(hash, "fedcba9876543210fedcba9876543210fedcba98");
+        engine.remove_torrent(&hash, false);
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_pad_files_are_filtered_and_real_indices_preserved() {
+        let tmp = unique_test_dir("pad-files");
+        let torrent_path = tmp.join("padded.torrent");
+
+        // Build a BEP-47 multi-file torrent:
+        //   index 0: readme.txt (4096 B)
+        //   index 1: .pad/12288 (12288 B, attr="p")
+        //   index 2: payload.bin (16384 B)
+        let piece_len = 16384usize;
+        let num_pieces = 2usize;
+        let pieces = vec![0x33u8; num_pieces * 20];
+
+        let mut info = Vec::new();
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"files"));
+        info.push(b'l');
+
+        // index 0: readme.txt
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"length"));
+        info.extend_from_slice(b"i4096e");
+        info.extend_from_slice(&bencode_bytes(b"path"));
+        info.push(b'l');
+        info.extend_from_slice(&bencode_bytes(b"readme.txt"));
+        info.push(b'e');
+        info.push(b'e');
+
+        // index 1: BEP-47 pad file (keys sorted: attr < length < path)
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"attr"));
+        info.extend_from_slice(&bencode_bytes(b"p"));
+        info.extend_from_slice(&bencode_bytes(b"length"));
+        info.extend_from_slice(b"i12288e");
+        info.extend_from_slice(&bencode_bytes(b"path"));
+        info.push(b'l');
+        info.extend_from_slice(&bencode_bytes(b".pad"));
+        info.extend_from_slice(&bencode_bytes(b"12288"));
+        info.push(b'e');
+        info.push(b'e');
+
+        // index 2: payload.bin
+        info.push(b'd');
+        info.extend_from_slice(&bencode_bytes(b"length"));
+        info.extend_from_slice(b"i16384e");
+        info.extend_from_slice(&bencode_bytes(b"path"));
+        info.push(b'l');
+        info.extend_from_slice(&bencode_bytes(b"payload.bin"));
+        info.push(b'e');
+        info.push(b'e');
+
+        info.push(b'e'); // end files list
+        info.extend_from_slice(&bencode_bytes(b"name"));
+        info.extend_from_slice(&bencode_bytes(b"PaddedSample"));
+        info.extend_from_slice(&bencode_bytes(b"piece length"));
+        info.extend_from_slice(format!("i{piece_len}e").as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"pieces"));
+        info.extend_from_slice(&bencode_bytes(&pieces));
+        info.push(b'e');
+
+        let mut root = Vec::new();
+        root.push(b'd');
+        root.extend_from_slice(&bencode_bytes(b"info"));
+        root.extend_from_slice(&info);
+        root.push(b'e');
+        std::fs::write(&torrent_path, root).expect("write padded torrent");
+
+        let preview = TorrentEngine::inspect_torrent_file(torrent_path.to_str().unwrap())
+            .expect("inspect padded torrent");
+        assert_eq!(preview.files.len(), 2, "pad file must be hidden from preview");
+        assert_eq!(preview.total_size, 4096 + 16384, "total_size must exclude pad bytes");
+        assert_eq!(preview.files[0].index, 0);
+        assert!(preview.files[0].path.ends_with("readme.txt"));
+        assert_eq!(preview.files[1].index, 2, "real libtorrent index must be preserved");
+        assert!(preview.files[1].path.ends_with("payload.bin"));
+
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), offline_test_config())
+            .expect("start engine");
+        // Simulate AddDialog building priority slots keyed by real libtorrent index:
+        // index 0 -> Normal, index 1 (pad) -> Normal, index 2 -> Skip
+        let hash = engine
+            .add_torrent_file(
+                torrent_path.to_string_lossy().into_owned(),
+                tmp.join("dl").to_string_lossy().into_owned(),
+                vec![FilePriority::Normal, FilePriority::Normal, FilePriority::Skip],
+                true,
+                true,
+            )
+            .expect("add padded torrent");
+        engine.watch_details(Some(hash.clone()));
+
+        let (_, details) = wait_for_snapshot(&engine, Duration::from_secs(5), |_, det| {
+            det.as_ref().is_some_and(|d| {
+                d.summary.info_hash == hash
+                    && d.files.len() == 2
+                    && d.files[1].priority == FilePriority::Skip
+            })
+        })
+        .expect("padded torrent details received");
+        let det = details.unwrap();
+        assert_eq!(det.summary.total_size, 4096 + 16384);
+        assert_eq!(det.summary.total_wanted, 4096);
+        assert_eq!(det.files[0].index, 0);
+        assert_eq!(det.files[0].priority, FilePriority::Normal);
+        assert_eq!(det.files[1].index, 2);
+        assert_eq!(det.files[1].priority, FilePriority::Skip);
+
+        // Changing priority via the preserved real file_index (2) must target payload.bin
+        engine.set_file_priority(&hash, 2, FilePriority::High);
+        let (_, updated) = wait_for_snapshot(&engine, Duration::from_secs(5), |_, det| {
+            det.as_ref().is_some_and(|d| {
+                d.summary.info_hash == hash
+                    && d.files.len() == 2
+                    && d.files[1].priority == FilePriority::High
+            })
+        })
+        .expect("priority update applied to real file index 2");
+        assert_eq!(updated.unwrap().summary.total_wanted, 4096 + 16384);
+
+        engine.remove_torrent(&hash, false);
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
 }

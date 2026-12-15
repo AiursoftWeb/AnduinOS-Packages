@@ -7,7 +7,7 @@ use gtk::{gdk, gio, glib};
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 
-use crate::format::{format_bytes, format_eta, format_percent, format_speed};
+use crate::format::{effective_target_size, format_bytes, format_eta, format_percent, format_speed};
 use crate::i18n::{i18n, i18n_f};
 use crate::model::TorrentObject;
 use crate::window::is_torrent_completed;
@@ -484,7 +484,7 @@ impl TorrentRow {
         }
 
         let done_s = format_bytes(s.total_done);
-        let total_s = format_bytes(s.total_wanted.max(s.total_size));
+        let total_s = format_bytes(effective_target_size(s.total_wanted, s.total_size));
         let dl_s = format_speed(s.download_rate as i64);
         let ul_s = format_speed(s.upload_rate as i64);
         let ratio_s = format!("{:.2}", s.ratio);

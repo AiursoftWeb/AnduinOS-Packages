@@ -40,6 +40,13 @@ class LocalizationSourceTests(unittest.TestCase):
                 if match.group(1) not in pot_ids:
                     line = prod_text.count("\n", 0, match.start()) + 1
                     missing.append(f"{source.relative_to(ROOT)}:{line}: {match.group(1)}")
+        blp_re = re.compile(r'_\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
+        for blp in (ROOT / "crates/app/src/ui").rglob("*.blp"):
+            text = blp.read_text(encoding="utf-8")
+            for match in blp_re.finditer(text):
+                if match.group(1) not in pot_ids:
+                    line = text.count("\n", 0, match.start()) + 1
+                    missing.append(f"{blp.relative_to(ROOT)}:{line}: {match.group(1)}")
         for dynamic_status in ("Idle", "Working", "Updating", "Error"):
             if dynamic_status not in pot_ids:
                 missing.append(f"tracker status missing from POT: {dynamic_status}")

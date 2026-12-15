@@ -134,7 +134,7 @@ template $AtcWindow: Adw.ApplicationWindow {
 
                 title-widget: Adw.WindowTitle sidebar_title {
                   title: _("Transfers");
-                  subtitle: _("0 items");
+                  subtitle: _("0 transfers");
                 };
 
                 [end]
@@ -586,7 +586,7 @@ template $AtcWindow: Adw.ApplicationWindow {
 
             content: Adw.OverlaySplitView split_view {
               sidebar-position: end;
-              collapsed: true;
+              collapsed: false;
               show-sidebar: false;
               enable-show-gesture: false;
               enable-hide-gesture: true;
@@ -738,10 +738,19 @@ template $AtcWindow: Adw.ApplicationWindow {
   };
 
   Adw.Breakpoint {
+    condition ("max-width: 980sp")
+
+    setters {
+      split_view.collapsed: true;
+    }
+  }
+
+  Adw.Breakpoint {
     condition ("max-width: 720sp")
 
     setters {
       nav_split_view.collapsed: true;
+      split_view.collapsed: true;
     }
   }
 }

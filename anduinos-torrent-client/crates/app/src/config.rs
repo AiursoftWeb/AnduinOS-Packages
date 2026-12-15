@@ -13,7 +13,7 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn default_download_dir() -> PathBuf {
     dirs::download_dir()
-        .or_else(dirs::home_dir)
+        .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))
         .unwrap_or_else(|| PathBuf::from("."))
 }
 

@@ -33,7 +33,8 @@ template $AtcAddDialog: Adw.Dialog {
     content: ScrolledWindow {
       hscrollbar-policy: never;
       propagate-natural-height: true;
-      max-content-height: 520;
+      min-content-height: 360;
+      max-content-height: 560;
 
       child: Box {
         orientation: vertical;
@@ -115,7 +116,7 @@ template $AtcAddDialog: Adw.Dialog {
               spacing: 6;
 
               Button select_all_files_btn {
-                label: _("All");
+                label: _("Select All");
 
                 styles [
                   "flat",
@@ -123,7 +124,7 @@ template $AtcAddDialog: Adw.Dialog {
               }
 
               Button select_none_files_btn {
-                label: _("None");
+                label: _("Select None");
 
                 styles [
                   "flat",
