@@ -353,8 +353,21 @@ image.installer-step-icon-upcoming {
   border-radius: 16px;
 }
 
+.installer-list-card > scrolledwindow,
+listview.installer-list-view {
+  background-color: transparent;
+}
+
 .installer-list-row {
   padding: 2px 0;
+}
+
+.installer-list-view row {
+  background-color: transparent;
+}
+
+.installer-list-view row:hover {
+  background-color: var(--installer-surface-hover, alpha(@window_fg_color, 0.08));
 }
 
 .installer-list-view row:selected {
@@ -432,21 +445,22 @@ image.installer-step-icon-upcoming {
 }
 
 .strategy-card {
-  background-color: alpha(@window_fg_color, 0.055);
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.055));
   background-image: none;
-  border: none;
-  border-radius: 18px;
-  box-shadow: 0 5px 16px alpha(black, 0.08);
-  padding: 11px 16px;
+  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 13px 18px;
 }
 
 .strategy-card:hover {
-  background-color: alpha(@accent_bg_color, 0.10);
+  background-color: var(--installer-surface-hover, alpha(@accent_bg_color, 0.10));
 }
 
 .strategy-card:checked {
-  background-color: alpha(@accent_bg_color, 0.20);
-  box-shadow: 0 7px 20px alpha(black, 0.12);
+  background-color: var(--installer-active-bg, alpha(@accent_bg_color, 0.18));
+  border-color: color-mix(in srgb, var(--accent-color, @accent_color) 30%, transparent);
+  box-shadow: none;
 }
 
 .strategy-card:disabled {
@@ -454,14 +468,14 @@ image.installer-step-icon-upcoming {
 }
 
 .strategy-card-title {
-  font-size: 1.08em;
+  font-size: 1.06em;
   font-weight: 800;
 }
 
 .strategy-check {
-  background-color: @accent_bg_color;
+  background-color: var(--accent-bg-color, @accent_bg_color);
   border-radius: 999px;
-  color: @accent_fg_color;
+  color: white;
   opacity: 0;
   padding: 5px;
 }
@@ -471,9 +485,14 @@ image.installer-step-icon-upcoming {
 }
 
 .strategy-warning {
-  background-color: alpha(@warning_color, 0.11);
-  border-radius: 16px;
-  padding: 9px 14px;
+  background-color: alpha(@warning_color, 0.10);
+  border: 1px solid alpha(@warning_color, 0.22);
+  border-radius: 14px;
+  padding: 11px 16px;
+}
+
+.strategy-warning image {
+  color: @warning_color;
 }
 
 .installer-callout {
@@ -747,30 +766,41 @@ image.installer-step-icon-upcoming {
 }
 
 .legacy-slide {
-  background-color: #101925;
+  background-color: #0b1322;
   color: white;
+}
+
+.slide-overlay-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 16, 28, 0.56) 0%,
+    rgba(10, 16, 28, 0.22) 26%,
+    transparent 56%
+  );
 }
 
 .legacy-slide-title {
-  background-color: #3c3b37;
+  background-color: transparent;
   color: white;
-  font-size: 24px;
-  font-weight: 400;
-  padding: 18px 25px;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  padding: 26px 44px 6px;
 }
 
 .legacy-slide-paragraph {
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-  padding: 6px 12px;
-  color: white;
-  font-size: 13px;
+  background-color: rgba(10, 16, 28, 0.34);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
 }
 
 .legacy-slide-wide .legacy-slide-paragraph {
   background-color: transparent;
+  padding: 4px 0;
   font-size: 16px;
-  text-shadow: 0 1px 3px black;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 .legacy-slide-picture {
@@ -778,16 +808,28 @@ image.installer-step-icon-upcoming {
 }
 
 .legacy-slide-arrow {
-  background: rgba(255, 255, 255, 0.85);
-  color: #3c3b37;
-  border-radius: 0 32px 32px 0;
-  min-width: 24px;
-  min-height: 64px;
-  padding: 0 4px;
+  background-color: rgba(15, 23, 36, 0.48);
+  background-image: none;
+  color: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: none;
+  border-radius: 0 28px 28px 0;
+  box-shadow: none;
+  min-width: 28px;
+  min-height: 58px;
+  padding: 0 5px;
+  transition: background-color 180ms ease;
+}
+
+.legacy-slide-arrow:hover {
+  background-color: rgba(24, 38, 60, 0.72);
+  color: white;
 }
 
 .legacy-slide-arrow:last-child {
-  border-radius: 32px 0 0 32px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: none;
+  border-radius: 28px 0 0 28px;
 }
 
 .installer-progress trough,

@@ -1103,12 +1103,20 @@ def _bind_list_item_row(row, title, subtitle=""):
 # ── page 1: Welcome / Language selection ─────────────────────────────────
 
 def build_welcome_page(shared, nav_view):
-    """Language list on the left, native GTK4 welcome panel on the right."""
+    """Unified welcome and language selection page inside the 6-stage shell."""
     lang = shared.get("lang", DEFAULT_LANGUAGE)
     page = Adw.NavigationPage(title=_("AnduinOS Installer", lang))
     page.set_tag("welcome")
 
-    # ── left: language list ──
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    header = _page_header(
+        "Welcome to AnduinOS",
+        "Choose your language to begin installation",
+        "welcome",
+        lang,
+    )
+    content.append(header)
+
     list_store = Gio.ListStore(item_type=LanguageItem)
     lang_items = []  # keep parallel list for index-based lookup
     for l in LANGUAGES:
@@ -1134,62 +1142,30 @@ def build_welcome_page(shared, nav_view):
     lang_list.set_vexpand(True)
 
     lang_scroll = _scrolled_window(
-        min_content_width=300,
         hscrollbar_policy=Gtk.PolicyType.NEVER,
+        vexpand=True,
     )
     lang_scroll.set_child(lang_list)
     lang_frame = Gtk.Frame()
     lang_frame.set_child(lang_scroll)
     lang_frame.add_css_class("installer-list-card")
+    lang_frame.set_vexpand(True)
+    lang_frame.set_margin_start(48)
+    lang_frame.set_margin_end(48)
+    lang_frame.set_margin_top(12)
+    lang_frame.set_margin_bottom(12)
 
-    # ── right: native GTK4 welcome panel ──
-    right_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
-                        spacing=24, vexpand=True, hexpand=True,
-                        halign=Gtk.Align.CENTER,
-                        valign=Gtk.Align.CENTER)
-
-    # AnduinOS logo / icon
-    welcome_icon = icon_picture("welcome", 160)
-    right_box.append(welcome_icon)
-
-    # Welcome text (changes with language selection)
-    welcome_title = Gtk.Label()
-    welcome_title.add_css_class("title-1")
-    welcome_title.set_justify(Gtk.Justification.CENTER)
-
-    welcome_desc = Gtk.Label()
-    welcome_desc.add_css_class("dim-label")
-    welcome_desc.set_justify(Gtk.Justification.CENTER)
-    welcome_desc.set_wrap(True)
-    welcome_desc.set_max_width_chars(40)
-
-    right_box.append(welcome_title)
-    right_box.append(welcome_desc)
-
-    # ── layout ──
-    layout = Gtk.Box(
-        orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=24,
-        vexpand=True,
-        margin_start=32,
-        margin_end=32,
-        margin_top=18,
-        margin_bottom=12,
-    )
-    lang_frame.set_size_request(340, -1)
-    layout.append(lang_frame)
-    layout.append(right_box)
-
-    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-    content.append(layout)
+    body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)
+    body.append(clamp_content(lang_frame, 760))
+    content.append(body)
 
     # ── handlers ──
     sel = lang_list.get_model()
     navigation_widgets = {}
 
     def _update_welcome(lang_code: str):
-        welcome_title.set_label(_("Welcome to AnduinOS", lang_code))
-        welcome_desc.set_label(
+        header._title_label.set_label(_("Welcome to AnduinOS", lang_code))
+        header._subtitle_label.set_label(
             _("Choose your language to begin installation", lang_code)
         )
         page.set_title(_("AnduinOS Installer", lang_code))
@@ -3634,11 +3610,11 @@ def build_storage_strategy_page(shared, nav_view):
 
     options = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=8,
-        margin_start=72,
-        margin_end=72,
-        margin_top=4,
-        vexpand=True,
+        spacing=10,
+        margin_start=48,
+        margin_end=48,
+        margin_top=12,
+        margin_bottom=12,
     )
     options.add_css_class("strategy-options")
     strategy_buttons: dict[StorageStrategy, Gtk.ToggleButton] = {}
@@ -3662,9 +3638,9 @@ def build_storage_strategy_page(shared, nav_view):
 
         row = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=16,
+            spacing=14,
         )
-        row.append(fixed_icon(icon, 56))
+        row.append(fixed_icon(icon, 42))
         copy = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=4,
@@ -3734,22 +3710,26 @@ def build_storage_strategy_page(shared, nav_view):
         ),
         "flashing-disk",
     )
-    content.append(options)
-
     warning_box = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=12,
-        halign=Gtk.Align.CENTER,
-        margin_start=72,
-        margin_end=72,
+        spacing=10,
+        halign=Gtk.Align.FILL,
+        margin_top=6,
     )
     warning_box.add_css_class("strategy-warning")
-    warning_icon = icon_picture("flashing-disk", 38)
-    warning = Gtk.Label(wrap=True, xalign=0)
+    warning_icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
+    warning_icon.set_pixel_size(18)
+    warning_icon.set_valign(Gtk.Align.CENTER)
+    warning_icon.add_css_class("warning")
+    warning = Gtk.Label(wrap=True, xalign=0, hexpand=True)
     warning.add_css_class("warning")
     warning_box.append(warning_icon)
     warning_box.append(warning)
-    content.append(warning_box)
+    options.append(warning_box)
+
+    options_area = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)
+    options_area.append(clamp_content(options, 760))
+    content.append(options_area)
     next_button = None
 
     def _set_next(enabled):
@@ -3765,11 +3745,8 @@ def build_storage_strategy_page(shared, nav_view):
             None,
         )
 
-    def _set_warning(message, icon):
+    def _set_warning(message, _icon=None):
         warning.set_label(message)
-        warning_icon.set_paintable(
-            icon_picture(icon, 38).get_paintable()
-        )
 
     def _show_strategy(strategy):
         apply_storage_strategy(shared, strategy)
@@ -8504,16 +8481,29 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         background.set_content_fit(Gtk.ContentFit.COVER)
         background.set_can_shrink(True)
         stage.set_child(background)
-        columns = Gtk.Box(spacing=20, margin_start=36, margin_end=30,
-                          margin_top=25, margin_bottom=35)
-        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        overlay_content = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=0,
+            vexpand=True,
+        )
+        overlay_content.add_css_class("slide-overlay-scrim")
+        overlay_content.append(title)
+        columns = Gtk.Box(
+            spacing=24,
+            margin_start=44,
+            margin_end=44,
+            margin_top=12,
+            margin_bottom=32,
+            vexpand=True,
+        )
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         for paragraph in slide.paragraphs_markup:
             body = Gtk.Label(label=paragraph, use_markup=True, wrap=True, xalign=0,
                              wrap_mode=Pango.WrapMode.WORD_CHAR)
             body.add_css_class("legacy-slide-paragraph")
             text.append(body)
         text_scroll = _scrolled_window(hscrollbar_policy=Gtk.PolicyType.NEVER)
-        text_scroll.set_size_request(350 if wide else 248, -1)
+        text_scroll.set_size_request(380 if wide else 270, -1)
         text_scroll.set_child(text)
         columns.append(text_scroll)
         picture = Gtk.Picture.new_for_filename(str(slide.image))
@@ -8526,9 +8516,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
             columns.append(picture)
         else:
             columns.append(Gtk.Box(hexpand=True))
-        stage.add_overlay(columns)
-        stage.set_measure_overlay(columns, False)
-        slide_box.append(title)
+        overlay_content.append(columns)
+        stage.add_overlay(overlay_content)
+        stage.set_measure_overlay(overlay_content, False)
         slide_box.append(stage)
         slide_stack.add_named(slide_box, slide.key)
 
