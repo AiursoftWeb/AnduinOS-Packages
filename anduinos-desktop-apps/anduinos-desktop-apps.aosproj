@@ -26,8 +26,8 @@
     <Recommend Include="gnome-online-accounts" />
     <Recommend Include="remmina" />
     <Recommend Include="remmina-plugin-rdp" />
-    <Recommend Include="transmission-gtk" Condition="'$(Suite)' == 'noble-addon'" />
-    <Recommend Include="anduinos-torrent-client" Condition="'$(Suite)' == 'resolute-addon' Or '$(Suite)' == 'stonking-addon'" />
+    <Recommend Include="transmission-gtk" Condition="'$(Suite)' == 'noble-addon' Or '$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="anduinos-torrent-client" Condition="'$(Suite)' == 'stonking-addon'" />
 
     <!-- Mail -->
     <Recommend Include="geary" />
