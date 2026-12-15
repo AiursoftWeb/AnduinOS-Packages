@@ -34,7 +34,7 @@ template $AtcAddDialog: Adw.Dialog {
       hscrollbar-policy: never;
       propagate-natural-height: true;
       min-content-height: 360;
-      max-content-height: 560;
+      max-content-height: 580;
 
       child: Box {
         orientation: vertical;
@@ -85,6 +85,25 @@ template $AtcAddDialog: Adw.Dialog {
 
               styles [
                 "flat",
+              ]
+            }
+          }
+
+          Adw.ActionRow existing_files_row {
+            title: _("Existing Local Files Found");
+            subtitle: _("Existing files in this folder will be verified before seeding or downloading any missing pieces.");
+            subtitle-lines: 3;
+            visible: false;
+
+            [prefix]
+            Image {
+              icon-name: "emblem-ok-symbolic";
+              pixel-size: 16;
+              valign: center;
+
+              styles [
+                "status-badge",
+                "completed",
               ]
             }
           }

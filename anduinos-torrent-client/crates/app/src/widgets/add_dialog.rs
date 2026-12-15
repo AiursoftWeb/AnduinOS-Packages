@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::RefCell;
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 
 use adw::prelude::*;
@@ -20,6 +20,53 @@ enum PendingSource {
 }
 
 type AddedCallback = Box<dyn Fn(Result<String, String>)>;
+
+fn is_safe_relative_path(rel: &str) -> bool {
+    let p = Path::new(rel);
+    !rel.is_empty()
+        && !p.is_absolute()
+        && p.components().all(|c| matches!(c, Component::Normal(_)))
+}
+
+/// Returns `true` if `dir` already contains at least one non-empty payload file
+/// belonging to `preview` (so libtorrent can hash-verify and seed/resume in place).
+pub fn payload_exists_in_dir(dir: &Path, preview: &TorrentPreview) -> bool {
+    if preview.is_magnet {
+        return false;
+    }
+    if !preview.files.is_empty() {
+        return preview.files.iter().any(|f| {
+            is_safe_relative_path(&f.path)
+                && dir
+                    .join(&f.path)
+                    .metadata()
+                    .ok()
+                    .is_some_and(|m| m.is_file() && (m.len() > 0 || f.size == 0))
+        });
+    }
+    is_safe_relative_path(&preview.name)
+        && dir
+            .join(&preview.name)
+            .metadata()
+            .ok()
+            .is_some_and(|m| m.is_file() && (m.len() > 0 || preview.total_size == 0))
+}
+
+/// Picks the initial save location when opening a `.torrent` file: if the payload
+/// already exists alongside the `.torrent` file (for example an ISO sitting next
+/// to its `.torrent` for seeding), prefer that sibling directory automatically.
+pub fn resolve_initial_save_dir(
+    default_save_dir: &Path,
+    torrent_file_path: &Path,
+    preview: &TorrentPreview,
+) -> PathBuf {
+    if let Some(sibling_dir) = torrent_file_path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        if payload_exists_in_dir(sibling_dir, preview) {
+            return sibling_dir.to_path_buf();
+        }
+    }
+    default_save_dir.to_path_buf()
+}
 
 mod imp {
     use super::*;
@@ -40,6 +87,8 @@ mod imp {
         #[template_child]
         pub browse_dir_btn: TemplateChild<gtk::Button>,
         #[template_child]
+        pub existing_files_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
         pub auto_seed_row: TemplateChild<adw::SwitchRow>,
         #[template_child]
         pub files_section: TemplateChild<gtk::Box>,
@@ -53,6 +102,7 @@ mod imp {
         pub engine: RefCell<Option<Arc<TorrentEngine>>>,
         pub save_dir: RefCell<PathBuf>,
         pub(super) source: RefCell<Option<PendingSource>>,
+        pub preview: RefCell<Option<TorrentPreview>>,
         pub file_checks: RefCell<Vec<(i32, gtk::CheckButton)>>,
         pub on_added: RefCell<Option<AddedCallback>>,
     }
@@ -178,11 +228,13 @@ impl AddDialog {
                     }
                     Err(err) => {
                         this.imp().source.replace(None);
+                        this.imp().preview.replace(None);
                         this.imp().confirm_btn.set_sensitive(false);
                         this.imp().files_section.set_visible(false);
                         this.imp().source_summary_row.set_visible(true);
                         this.imp().source_summary_row.set_title(&i18n("Invalid magnet link"));
                         this.imp().source_summary_row.set_subtitle(&err);
+                        this.refresh_existing_files_ui();
                     }
                 }
             }
@@ -210,6 +262,7 @@ impl AddDialog {
                                 if let Some(path) = folder.path() {
                                     this.imp().save_dir_row.set_subtitle(&path.to_string_lossy());
                                     this.imp().save_dir.replace(path);
+                                    this.refresh_existing_files_ui();
                                 }
                             }
                         }
@@ -240,6 +293,14 @@ impl AddDialog {
             }
         ));
 
+        imp.auto_seed_row.connect_active_notify(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                this.refresh_existing_files_ui();
+            }
+        ));
+
         imp.confirm_btn.connect_clicked(glib::clone!(
             #[weak(rename_to = this)]
             self,
@@ -253,6 +314,14 @@ impl AddDialog {
         let path_str = path.to_string_lossy().to_string();
         match TorrentEngine::inspect_torrent_file(&path_str) {
             Ok(preview) => {
+                let resolved_dir = {
+                    let current_dir = self.imp().save_dir.borrow();
+                    resolve_initial_save_dir(&current_dir, &path, &preview)
+                };
+                self.imp()
+                    .save_dir_row
+                    .set_subtitle(&resolved_dir.to_string_lossy());
+                self.imp().save_dir.replace(resolved_dir);
                 self.imp()
                     .source
                     .replace(Some(PendingSource::TorrentFile(path)));
@@ -260,6 +329,7 @@ impl AddDialog {
             }
             Err(err) => {
                 self.imp().source.replace(None);
+                self.imp().preview.replace(None);
                 self.imp().confirm_btn.set_sensitive(false);
                 self.imp().files_section.set_visible(false);
                 self.imp().source_summary_row.set_visible(true);
@@ -267,6 +337,7 @@ impl AddDialog {
                     .source_summary_row
                     .set_title(&i18n("Could not open torrent file"));
                 self.imp().source_summary_row.set_subtitle(&err);
+                self.refresh_existing_files_ui();
             }
         }
     }
@@ -274,6 +345,7 @@ impl AddDialog {
     fn clear_preview(&self) {
         let imp = self.imp();
         imp.source.replace(None);
+        imp.preview.replace(None);
         imp.confirm_btn.set_sensitive(false);
         imp.files_section.set_visible(false);
         imp.source_summary_row.set_visible(false);
@@ -281,10 +353,32 @@ impl AddDialog {
         while let Some(child) = imp.preview_files_list.first_child() {
             imp.preview_files_list.remove(&child);
         }
+        self.refresh_existing_files_ui();
+    }
+
+    fn refresh_existing_files_ui(&self) {
+        let imp = self.imp();
+        let has_existing = imp
+            .preview
+            .borrow()
+            .as_ref()
+            .is_some_and(|preview| payload_exists_in_dir(&imp.save_dir.borrow(), preview));
+        imp.existing_files_row.set_visible(has_existing);
+        let label = if has_existing {
+            if imp.auto_seed_row.is_active() {
+                i18n("Verify & Seed")
+            } else {
+                i18n("Verify Files")
+            }
+        } else {
+            i18n("Download")
+        };
+        imp.confirm_btn.set_label(&label);
     }
 
     fn apply_preview(&self, preview: &TorrentPreview) {
         let imp = self.imp();
+        imp.preview.replace(Some(preview.clone()));
         imp.source_summary_row.set_visible(true);
         imp.source_summary_row.set_title(&preview.name);
 
@@ -348,6 +442,7 @@ impl AddDialog {
             }
         }
 
+        self.refresh_existing_files_ui();
         self.update_confirm_sensitivity();
     }
 
@@ -422,5 +517,124 @@ impl AddDialog {
                 this.close();
             }
         ));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use anduinos_torrent_engine::PreviewFile;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn unique_dir(tag: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!("atc-add-dialog-{tag}-{nanos}"));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn single_file_preview(name: &str, size: i64) -> TorrentPreview {
+        TorrentPreview {
+            info_hash: "0123456789abcdef0123456789abcdef01234567".to_string(),
+            name: name.to_string(),
+            total_size: size,
+            files: vec![PreviewFile {
+                index: 0,
+                path: name.to_string(),
+                size,
+            }],
+            is_magnet: false,
+        }
+    }
+
+    #[test]
+    fn resolves_sibling_dir_when_iso_sits_next_to_torrent() {
+        let root = unique_dir("sibling-iso");
+        let default_dl = root.join("Downloads");
+        let release_dir = root.join("Releases");
+        std::fs::create_dir_all(&default_dl).unwrap();
+        std::fs::create_dir_all(&release_dir).unwrap();
+
+        let iso_path = release_dir.join("AnduinOS-2.0.7.iso");
+        std::fs::write(&iso_path, vec![0x5Au8; 4096]).unwrap();
+        let torrent_path = release_dir.join("AnduinOS-2.0.7.torrent");
+        let preview = single_file_preview("AnduinOS-2.0.7.iso", 4096);
+
+        assert!(payload_exists_in_dir(&release_dir, &preview));
+        assert!(!payload_exists_in_dir(&default_dl, &preview));
+        assert_eq!(
+            resolve_initial_save_dir(&default_dl, &torrent_path, &preview),
+            release_dir
+        );
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn keeps_default_dir_when_sibling_has_no_payload_or_only_empty_placeholder() {
+        let root = unique_dir("no-sibling");
+        let default_dl = root.join("Downloads");
+        let tmp_dir = root.join("Temp");
+        std::fs::create_dir_all(&default_dl).unwrap();
+        std::fs::create_dir_all(&tmp_dir).unwrap();
+
+        // A 0-byte placeholder must not trigger existing-file detection for a non-empty ISO
+        std::fs::write(tmp_dir.join("AnduinOS-2.0.7.iso"), []).unwrap();
+        let torrent_path = tmp_dir.join("AnduinOS-2.0.7.torrent");
+        let preview = single_file_preview("AnduinOS-2.0.7.iso", 4096);
+
+        assert!(!payload_exists_in_dir(&tmp_dir, &preview));
+        assert_eq!(
+            resolve_initial_save_dir(&default_dl, &torrent_path, &preview),
+            default_dl
+        );
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn detects_existing_multi_file_payload_and_ignores_unsafe_paths() {
+        let root = unique_dir("multi-file");
+        let bundle_dir = root.join("Bundle");
+        std::fs::create_dir_all(&bundle_dir).unwrap();
+        std::fs::write(bundle_dir.join("readme.txt"), b"hello").unwrap();
+
+        let preview = TorrentPreview {
+            info_hash: "0123456789abcdef0123456789abcdef01234567".to_string(),
+            name: "Bundle".to_string(),
+            total_size: 1024,
+            files: vec![
+                PreviewFile {
+                    index: 0,
+                    path: "Bundle/readme.txt".to_string(),
+                    size: 5,
+                },
+                PreviewFile {
+                    index: 1,
+                    path: "Bundle/data.bin".to_string(),
+                    size: 1019,
+                },
+            ],
+            is_magnet: false,
+        };
+        assert!(payload_exists_in_dir(&root, &preview));
+
+        let unsafe_preview = TorrentPreview {
+            info_hash: "0123456789abcdef0123456789abcdef01234567".to_string(),
+            name: "../etc".to_string(),
+            total_size: 16,
+            files: vec![PreviewFile {
+                index: 0,
+                path: "../etc/passwd".to_string(),
+                size: 16,
+            }],
+            is_magnet: false,
+        };
+        assert!(!payload_exists_in_dir(&root, &unsafe_preview));
+
+        let _ = std::fs::remove_dir_all(&root);
     }
 }
