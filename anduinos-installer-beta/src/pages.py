@@ -3610,11 +3610,11 @@ def build_storage_strategy_page(shared, nav_view):
 
     options = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=8,
-        margin_start=72,
-        margin_end=72,
-        margin_top=4,
-        vexpand=True,
+        spacing=10,
+        margin_start=48,
+        margin_end=48,
+        margin_top=12,
+        margin_bottom=12,
     )
     options.add_css_class("strategy-options")
     strategy_buttons: dict[StorageStrategy, Gtk.ToggleButton] = {}
@@ -3638,9 +3638,9 @@ def build_storage_strategy_page(shared, nav_view):
 
         row = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=16,
+            spacing=14,
         )
-        row.append(fixed_icon(icon, 56))
+        row.append(fixed_icon(icon, 42))
         copy = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=4,
@@ -3710,22 +3710,26 @@ def build_storage_strategy_page(shared, nav_view):
         ),
         "flashing-disk",
     )
-    content.append(options)
-
     warning_box = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=12,
-        halign=Gtk.Align.CENTER,
-        margin_start=72,
-        margin_end=72,
+        spacing=10,
+        halign=Gtk.Align.FILL,
+        margin_top=6,
     )
     warning_box.add_css_class("strategy-warning")
-    warning_icon = icon_picture("flashing-disk", 38)
-    warning = Gtk.Label(wrap=True, xalign=0)
+    warning_icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
+    warning_icon.set_pixel_size(18)
+    warning_icon.set_valign(Gtk.Align.CENTER)
+    warning_icon.add_css_class("warning")
+    warning = Gtk.Label(wrap=True, xalign=0, hexpand=True)
     warning.add_css_class("warning")
     warning_box.append(warning_icon)
     warning_box.append(warning)
-    content.append(warning_box)
+    options.append(warning_box)
+
+    options_area = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)
+    options_area.append(clamp_content(options, 760))
+    content.append(options_area)
     next_button = None
 
     def _set_next(enabled):
@@ -3741,11 +3745,8 @@ def build_storage_strategy_page(shared, nav_view):
             None,
         )
 
-    def _set_warning(message, icon):
+    def _set_warning(message, _icon=None):
         warning.set_label(message)
-        warning_icon.set_paintable(
-            icon_picture(icon, 38).get_paintable()
-        )
 
     def _show_strategy(strategy):
         apply_storage_strategy(shared, strategy)

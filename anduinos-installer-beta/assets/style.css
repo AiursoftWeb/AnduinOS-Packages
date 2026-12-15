@@ -445,21 +445,22 @@ listview.installer-list-view {
 }
 
 .strategy-card {
-  background-color: alpha(@window_fg_color, 0.055);
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.055));
   background-image: none;
-  border: none;
-  border-radius: 18px;
-  box-shadow: 0 5px 16px alpha(black, 0.08);
-  padding: 11px 16px;
+  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 13px 18px;
 }
 
 .strategy-card:hover {
-  background-color: alpha(@accent_bg_color, 0.10);
+  background-color: var(--installer-surface-hover, alpha(@accent_bg_color, 0.10));
 }
 
 .strategy-card:checked {
-  background-color: alpha(@accent_bg_color, 0.20);
-  box-shadow: 0 7px 20px alpha(black, 0.12);
+  background-color: var(--installer-active-bg, alpha(@accent_bg_color, 0.18));
+  border-color: color-mix(in srgb, var(--accent-color, @accent_color) 30%, transparent);
+  box-shadow: none;
 }
 
 .strategy-card:disabled {
@@ -467,14 +468,14 @@ listview.installer-list-view {
 }
 
 .strategy-card-title {
-  font-size: 1.08em;
+  font-size: 1.06em;
   font-weight: 800;
 }
 
 .strategy-check {
-  background-color: @accent_bg_color;
+  background-color: var(--accent-bg-color, @accent_bg_color);
   border-radius: 999px;
-  color: @accent_fg_color;
+  color: white;
   opacity: 0;
   padding: 5px;
 }
@@ -484,9 +485,14 @@ listview.installer-list-view {
 }
 
 .strategy-warning {
-  background-color: alpha(@warning_color, 0.11);
-  border-radius: 16px;
-  padding: 9px 14px;
+  background-color: alpha(@warning_color, 0.10);
+  border: 1px solid alpha(@warning_color, 0.22);
+  border-radius: 14px;
+  padding: 11px 16px;
+}
+
+.strategy-warning image {
+  color: @warning_color;
 }
 
 .installer-callout {
