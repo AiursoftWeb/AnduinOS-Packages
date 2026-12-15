@@ -46,6 +46,7 @@ from .hardware import BoardModelIdentity, collect_board_model_identity
 from .i18n import N_, _
 from .protocol import (
     PORTAL_MY_LICENSES_URL,
+    PORTAL_MY_SUPPORT_URL,
     PURCHASE_URL,
     SYSTEM_ETC_DIR,
 )
@@ -816,6 +817,7 @@ def _build_gtk_app():
             self.upgrade_button: Gtk.Button | None = None
             self.activate_button: Gtk.Button | None = None
             self.manage_button: Gtk.Button | None = None
+            self.support_button: Gtk.Button | None = None
             self.learn_button: Gtk.Button | None = None
             self.ok_button: Gtk.Button | None = None
             self.entitlement_buttons: dict[str, Gtk.Button] = {}
@@ -853,6 +855,7 @@ def _build_gtk_app():
             self.upgrade_button = None
             self.activate_button = None
             self.manage_button = None
+            self.support_button = None
             self.learn_button = None
             self.ok_button = None
             self.entitlement_buttons = {}
@@ -1477,6 +1480,13 @@ def _build_gtk_app():
                         "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
                     )
                     footer.append(self.manage_button)
+
+                    self.support_button = Gtk.Button(label=_("Official Support"))
+                    self.support_button.add_css_class("flat")
+                    self.support_button.connect(
+                        "clicked", lambda _b: _open_url(self, PORTAL_MY_SUPPORT_URL)
+                    )
+                    footer.append(self.support_button)
 
             footer.append(Gtk.Box(hexpand=True))
 

@@ -273,6 +273,7 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIn("Valid Until", labels)
                 self.assertIn("Permanently activated", labels)
                 self.assertIsNotNone(win.manage_button)
+                self.assertIsNotNone(win.support_button)
                 self.assertIsNotNone(win.ok_button)
                 all_text = " ".join(labels).lower()
                 for forbidden in ("ed25519", "rsa", "signature", "certificate", "public key", "sha-256"):
@@ -321,6 +322,7 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertTrue(any("Official support tickets are not included" in t for t in labels))
                 self.assertIsNotNone(win.activate_button)
                 self.assertIsNone(win.manage_button)
+                self.assertIsNone(win.support_button)
 
                 # Upgrade directly from Preview to permanent Pro
                 dialog = win.open_activation_dialog()
@@ -333,6 +335,7 @@ class AosverGuiTests(unittest.TestCase):
                     self.assertIn("Activated", labels_after)
                     self.assertIn("Permanently activated", labels_after)
                     self.assertIsNotNone(win.manage_button)
+                    self.assertIsNotNone(win.support_button)
                 finally:
                     dialog.destroy()
             finally:
