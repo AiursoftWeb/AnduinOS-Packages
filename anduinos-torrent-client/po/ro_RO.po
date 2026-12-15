@@ -1,0 +1,997 @@
+# Romanian translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: Romanian <ro@li.org>\n"
+"Language: ro_RO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+#: crates/app/src/ui/window.blp:137
+msgid "0 items"
+msgstr "0 elemente"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "0 parteneri"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "0 transferuri"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "Un client BitTorrent curat, cu un singur proces, bazat pe GTK4, libadwaita și libtorrent-rasterbar."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "Despre Client Torrent"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "Adaugă"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "Adaugă legătură magnet"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "Adaugă legătură magnet…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "Adaugă transfer"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "Adăugați un fișier torrent sau o legătură magnet pentru a începe."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "Data adăugării"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "Toate"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "Toate transferurile"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "Toate transferurile sunt sănătoase"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "Toate descărcările s-au finalizat sau sunt momentan în pauză."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "Șterge și fișierele descărcate de pe disc"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "Aspect"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "Întreabă de fiecare dată"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "Autentificare (opțional)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "Partajează automat cu alți parteneri după finalizare"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "Fișiere BitTorrent (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "Anulează"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "Verificare"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "Se verifică fișierele… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "Alege dosarul implicit de descărcare"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "Alege dosarul"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "Alege locația de salvare"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "Alegeți ce se întâmplă când apăsați butonul de închidere al ferestrei."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "Închideți Client Torrent?"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "Finalizate"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "Transferurile finalizate care sunt partajate cu partenerii apar aici."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "Finalizat: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "Se continuă descărcările și distribuirile BitTorrent active"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "Copiază legătura magnet"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "Nu s-a putut deschide dosarul: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "Nu s-a putut deschide fișierul torrent"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "Locație implicită de salvare"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "Șterge fișierele"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "Ștergeți „{name}” și fișierele asociate?"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "Detalii"
+
+#: crates/engine/src/types.rs
+msgid "Disabled"
+msgstr "Dezactivat"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "Doriți să minimizați în zona de notificare sau să ieșiți complet?"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "Nu mă mai întreba"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "Gata"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "Descarcă"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "Descărcare finalizată"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "Limită descărcare (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "Viteză de descărcare"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "Descărcat"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "Se descarcă"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "Descărcări"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "Trageți un fișier .torrent oriunde în această fereastră, deschideți un fișier sau lipiți o legătură magnet pentru a începe."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr "Trageți un fișier .torrent sau o legătură magnet"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "Trageți un fișier torrent sau o legătură magnet pentru a adăuga"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "Nuanțare ambientală dinamică"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "Eroare"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "Eroare: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "Fișierele descărcate existente pentru acest transfer vor fi șterse și descărcate din nou de la început."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "Adăugarea a eșuat: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "Se preiau metadatele"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "Se preiau metadatele… · {peers} parteneri"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "Lista de fișiere va apărea după preluarea metadatelor magnet."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "Fișiere"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "Fișiere de descărcat"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "Filtrează transferurile după nume…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "Descărcările finalizate vor apărea aici."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "Forțează reanunțarea"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "Forțează reanunțarea tuturor trackerelor"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "Forțează reanunțarea către trackere și DHT"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "Forțează reverificarea"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "General"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "Limite globale de viteză"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/ui/inspector-view.blp:20
+msgid "Hide Inspector"
+msgstr "Ascunde inspectorul"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "Ascunde Client Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "Ridicată"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "Gazdă"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "Hash informații"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "Legătură magnet nevalidă"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "Scăzută"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "Legătură magnet"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "Legătura magnet a fost copiată în clipboard"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "Magnet · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "Meniu principal"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "Metadate"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "Minimizează în zona de notificare"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "Mai multe acțiuni"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "Nume"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "Rețea și confidențialitate"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "Nicio descărcare activă"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "Niciun transfer finalizat"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "Niciun transfer în pauză"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "Niciun transfer selectat"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "Niciun transfer"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "Nicio descărcare activă"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "Niciun partener conectat"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "Niciun tracker"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "Niciun transfer nu corespunde acestui filtru."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "Niciunul"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "Niciunul în pauză"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "Niciunul încă"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "Normală"
+
+#: crates/engine/src/types.rs
+msgid "Not contacted"
+msgstr "Necontactat"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "Nu se distribuie"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "Nimic aici încă"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "Nimic în distribuire"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "Nimic stagnat"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "La închiderea ferestrei"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "Deschide dosarul"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "Deschide dosarul de salvare"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "Deschide torrent"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "Deschide fișier torrent"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "Deschide fișier torrent…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "Prezentare generală"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "Parolă"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "Pauză"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "Pauză / Reluare"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "Pune totul în pauză"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "Pune selecția în pauză"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "În pauză"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "Toate transferurile au fost puse în pauză"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "Transferurile puse în pauză vor apărea aici."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "{count} transfer(uri) puse în pauză"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "Parteneri"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "Partenerii vor apărea aici în timpul transferului activ."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "Limite de viteză per transfer"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "Port"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "Preferințe"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "Previne scurgerile DNS prin rezolvarea numelor de gazdă ale trackerelor prin proxy"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "Progres"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "Rezolvă numele de gazdă prin proxy"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "Conexiuni cu partenerii prin proxy"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "Domeniu proxy"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "Server proxy"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "Tip proxy"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "În coadă"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "Ieșire"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "Ieși imediat"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "Raport"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "Reanunță"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "Se reanunță către trackere și DHT…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "Reverifică"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "Descarcă din nou"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "Descărcați din nou „{name}”?"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "Descarcă din nou…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "Elimină"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "Elimină și șterge fișierele…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "Elimină selecția"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "Elimină trackerul"
+
+#: crates/app/src/widgets/torrent_row.rs:162
+msgid "Remove Transfer"
+msgstr "Elimină transferul"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "Eliminați {count} transferuri?"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "Eliminați „{name}”?"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "Transfer eliminat"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "Transfer eliminat și fișiere șterse"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "Eliminat „{name}” (fișierele au fost păstrate)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "Elimină…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "Se repornește descărcarea de la zero…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "Reia"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "Reia tot"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "Reia selecția"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "Toate transferurile au fost reluate"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "{count} transfer(uri) reluate"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "Direcționează traficul BitTorrent printr-un proxy SOCKS5 sau HTTP."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "Rulează în fundal"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "Locație de salvare"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "Salvează în"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "Caută transferuri (Ctrl+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "Distribuie după descărcare"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "Se distribuie"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "Surse / Parteneri"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "Selectează tot"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "Selectează mai multe transferuri"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "Selectați un transfer din listă pentru a inspecta fragmentele, fișierele, trackerele și partenerii."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "Trimite traficul peer-to-peer prin proxy"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "Setați la 0 KiB/s pentru viteză nelimitată."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "Setați la 0 KiB/s pentru nelimitat."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "Raport de partajare"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "Afișează detalii"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "Afișează Client Torrent"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "Dimensiune"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "Dimensiune și progres"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "Omite"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "Sortează transferurile"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "Stagnat"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "Pornește distribuirea"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "A început verificarea fișierelor"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "Stare"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "Oprește distribuirea"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "Nuanțează subtil fundalul ferestrei pentru a se potrivi cu categoria activă"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "Aceasta șterge definitiv fișierele descărcate de pe disc și elimină transferul."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "Aceasta elimină transferul din lista dvs."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "Nivel {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "Nivel {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "Nivel {tier} · {seeds} surse · {leechers} descărcători"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "Comută crescător / descrescător"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "Comută navigarea"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "Client Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "Tracker adăugat"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "Trackere"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "Informații transfer"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "Transfer adăugat"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "Transferuri"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "Transferurile fără activitate de descărcare timp de 30 de secunde apar aici."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "Client necunoscut"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "Se actualizează"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "Încărcare"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "Limită încărcare (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "Viteză de încărcare"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "Încărcat"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "Nume de utilizator"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "Se folosește DHT / PEX / Descoperire locală a serviciilor."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "Se așteaptă metadatele…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "Comportament la închiderea ferestrei"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "Funcționează"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "Aveți 1 transfer activ. Doriți să minimizați în zona de notificare sau să ieșiți complet?"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "Aveți {count} transferuri active. Doriți să minimizați în zona de notificare sau să ieșiți complet?"
+
+#: crates/app/src/window.rs:1002
+msgid "{count} item"
+msgstr "{count} element"
+
+#: crates/app/src/window.rs:1004
+msgid "{count} items"
+msgstr "{count} elemente"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "{count} partener"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "{count} parteneri"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "{count} selectate"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "{count} transfer · {active} activ"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "{count} transferuri · {active} active"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "{count} în așteptarea partenerilor"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (Încărcat {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · În pauză · Raport {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · În coadă"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · Stagnat · {peers} parteneri"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} parteneri"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "„{name}” s-a terminat de descărcat și acum se distribuie."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "„{name}” s-a terminat de descărcat."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "{seeds} surse ({total_seeds} total) · {peers} parteneri ({total_peers} total)"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "{size} fiecare"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · Raport {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · {active} active"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · {count} fișiere"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · Timp rămas {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · Finalizat · Raport {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · Se distribuie · ↑ {ul} · Raport {ratio} · {peers} parteneri"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · {up} încărcat"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · {count} transferuri"
+
+msgid "Idle"
+msgstr "Inactiv"
+
+msgid "Invalid tracker URL"
+msgstr "URL de tracker nevalid"
+
+msgid "Local Network"
+msgstr "Rețea locală"
+
+msgid "Unknown"
+msgstr "Necunoscut"

@@ -1,0 +1,997 @@
+# German translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: German <anduin@aiursoft.com>\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/app/src/ui/window.blp:137
+msgid "0 items"
+msgstr "0 Einträge"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "0 Peers"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "0 Übertragungen"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "Ein übersichtlicher Einzelprozess-BitTorrent-Client auf Basis von GTK4, libadwaita und libtorrent-rasterbar."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "Info zu Torrent-Client"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "Magnet-Link hinzufügen"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "Magnet-Link hinzufügen…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "Übertragung hinzufügen"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "Fügen Sie eine Torrent-Datei oder einen Magnet-Link hinzu, um zu beginnen."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "Hinzugefügt am"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "Alle"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "Alle Übertragungen"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "Alle Übertragungen intakt"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "Alle Downloads sind abgeschlossen oder derzeit pausiert."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "Heruntergeladene Dateien auch vom Datenträger löschen"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "Jedes Mal fragen"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "Authentifizierung (optional)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "Nach Abschluss automatisch mit anderen Peers teilen"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "BitTorrent-Dateien (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "Wird geprüft"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "Dateien werden geprüft… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "Standard-Downloadordner auswählen"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "Ordner auswählen"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "Speicherort auswählen"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "Legen Sie fest, was beim Klicken auf die Schaltfläche zum Schließen des Fensters geschieht."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "Torrent-Client schließen?"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "Abgeschlossene Übertragungen, die mit Peers geteilt werden, erscheinen hier."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "Abgeschlossen: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "Aktive BitTorrent-Downloads und Seeding werden fortgesetzt"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "Magnet-Link kopieren"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "Ordner konnte nicht geöffnet werden: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "Torrent-Datei konnte nicht geöffnet werden"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "Standard-Speicherort"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "Dateien löschen"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "„{name}“ und zugehörige Dateien löschen?"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "Details"
+
+#: crates/engine/src/types.rs
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "Möchten Sie das Fenster in den Infobereich minimieren oder die Anwendung vollständig beenden?"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "Nicht mehr fragen"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "Fertig"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "Herunterladen"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "Download abgeschlossen"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "Download-Limit (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "Download-Geschwindigkeit"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "Heruntergeladen"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "Wird heruntergeladen"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "Downloads"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "Ziehen Sie eine .torrent-Datei in dieses Fenster, öffnen Sie eine Datei oder fügen Sie einen Magnet-Link ein, um zu beginnen."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr ".torrent-Datei oder Magnet-Link hier ablegen"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "Torrent-Datei oder Magnet-Link zum Hinzufügen ablegen"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "Dynamische Hintergrundtönung"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "Fehler"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "Fehler: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "Vorhandene heruntergeladene Dateien dieser Übertragung werden gelöscht und von Anfang an neu heruntergeladen."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "Hinzufügen fehlgeschlagen: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "Metadaten werden abgerufen"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "Metadaten werden abgerufen… · {peers} Peers"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "Die Dateiliste erscheint, sobald die Magnet-Metadaten abgerufen wurden."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "Dateien"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "Herunterzuladende Dateien"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "Übertragungen nach Name filtern…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "Abgeschlossene Downloads erscheinen hier."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "Erneutes Ankündigen erzwingen"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "Alle Tracker erneut ankündigen"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "Bei Trackern & DHT erneut ankündigen"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "Erneute Prüfung erzwingen"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "Allgemein"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "Globale Geschwindigkeitslimits"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/ui/inspector-view.blp:20
+msgid "Hide Inspector"
+msgstr "Inspektor ausblenden"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "Torrent-Client ausblenden"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "Hoch"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "Host"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "Info-Hash"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "Ungültiger Magnet-Link"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "Niedrig"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "Magnet-Link"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "Magnet-Link in die Zwischenablage kopiert"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "Magnet · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "Metadaten"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "In Infobereich minimieren"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "Weitere Aktionen"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "Name"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "Netzwerk & Datenschutz"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "Keine aktiven Downloads"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "Keine abgeschlossenen Übertragungen"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "Keine pausierten Übertragungen"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "Keine Übertragung ausgewählt"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "Keine Übertragungen"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "Keine aktiven Downloads"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "Keine verbundenen Peers"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "Keine Tracker"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "Keine Übertragungen entsprechen diesem Filter."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "Keine"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "Keine pausiert"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "Noch keine"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/engine/src/types.rs
+msgid "Not contacted"
+msgstr "Nicht kontaktiert"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "Kein Seeding"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "Hier ist noch nichts"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "Kein Seeding aktiv"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "Nichts stockend"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "Beim Schließen des Fensters"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "Ordner öffnen"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "Speicherordner öffnen"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "Torrent öffnen"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "Torrent-Datei öffnen"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "Torrent-Datei öffnen…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "Übersicht"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "Passwort"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "Pausieren"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "Pausieren / Fortsetzen"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "Alle pausieren"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "Auswahl pausieren"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "Pausiert"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "Alle Übertragungen pausiert"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "Pausierte Übertragungen erscheinen hier."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "{count} Übertragung(en) pausiert"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "Peers"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "Peers erscheinen hier während einer aktiven Übertragung."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "Geschwindigkeitslimits pro Übertragung"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "Port"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "Einstellungen"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "DNS-Lecks verhindern, indem Tracker-Hostnamen über den Proxy aufgelöst werden"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "Hostnamen über Proxy auflösen"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "Peer-Verbindungen über Proxy leiten"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "Proxy-Bereich"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "Proxy-Server"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "Proxy-Typ"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "In Warteschlange"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "Beenden"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "Sofort beenden"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "Verhältnis"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "Neu ankündigen"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "Erneutes Ankündigen bei Trackern & DHT…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "Erneut prüfen"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "Erneut herunterladen"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "„{name}“ erneut herunterladen?"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "Erneut herunterladen…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "Entfernen"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "Entfernen & Dateien löschen…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "Auswahl entfernen"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "Tracker entfernen"
+
+#: crates/app/src/widgets/torrent_row.rs:162
+msgid "Remove Transfer"
+msgstr "Übertragung entfernen"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "{count} Übertragungen entfernen?"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "„{name}“ entfernen?"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "Übertragung entfernt"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "Übertragung entfernt und Dateien gelöscht"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "„{name}“ entfernt (Dateien behalten)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "Entfernen…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "Download wird von Anfang an neu gestartet…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "Alle fortsetzen"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "Auswahl fortsetzen"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "Alle Übertragungen fortgesetzt"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "{count} Übertragung(en) fortgesetzt"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "BitTorrent-Datenverkehr über einen SOCKS5- oder HTTP-Proxy leiten."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "Läuft im Hintergrund"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "Speicherort"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "Speichern unter"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "Übertragungen durchsuchen (Strg+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "Nach Download seeden"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "Seeding"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "Seeds / Peers"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "Alle auswählen"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "Mehrere Übertragungen auswählen"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "Wählen Sie eine Übertragung aus der Liste aus, um Teile, Dateien, Tracker und Peers zu untersuchen."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "Peer-to-Peer-Datenverkehr über den Proxy senden"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "Auf 0 KiB/s für unbegrenzte Geschwindigkeit setzen."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "Auf 0 KiB/s für unbegrenzt setzen."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "Teilverhältnis"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "Details anzeigen"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "Torrent-Client anzeigen"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "Größe"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "Größe & Fortschritt"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "Überspringen"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "Übertragungen sortieren"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "Stockend"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "Seeding starten"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "Dateiüberprüfung gestartet"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "Status"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "Seeding stoppen"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "Fensterhintergrund dezent passend zur aktiven Kategorie einfärben"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "Dadurch werden die heruntergeladenen Dateien dauerhaft vom Datenträger gelöscht und die Übertragung entfernt."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "Dadurch wird die Übertragung aus Ihrer Liste entfernt."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "Ebene {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "Ebene {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "Ebene {tier} · {seeds} Seeds · {leechers} Leecher"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "Aufsteigend / Absteigend umschalten"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "Navigation umschalten"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "Torrent-Client"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "Tracker hinzugefügt"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "Tracker"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "Übertragungsinformationen"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "Übertragung hinzugefügt"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "Übertragungen"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "Übertragungen ohne Download-Aktivität seit 30 Sekunden erscheinen hier."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "Unbekannter Client"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "Wird aktualisiert"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "Upload"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "Upload-Limit (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "Upload-Geschwindigkeit"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "Hochgeladen"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "Benutzername"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "Verwendet DHT / PEX / Lokale Peer-Erkennung."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "Warte auf Metadaten…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "Verhalten beim Schließen"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "Aktiv"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "Sie haben 1 aktive Übertragung. Möchten Sie in den Infobereich minimieren oder vollständig beenden?"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "Sie haben {count} aktive Übertragungen. Möchten Sie in den Infobereich minimieren oder vollständig beenden?"
+
+#: crates/app/src/window.rs:1002
+msgid "{count} item"
+msgstr "{count} Eintrag"
+
+#: crates/app/src/window.rs:1004
+msgid "{count} items"
+msgstr "{count} Einträge"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "{count} Peer"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "{count} Peers"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "{count} ausgewählt"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "{count} Übertragung · {active} aktiv"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "{count} Übertragungen · {active} aktiv"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "{count} warten auf Peers"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (Hochgeladen {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · Pausiert · Verhältnis {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · In Warteschlange"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · Stockend · {peers} Peers"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} Peers"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "{name} wurde vollständig heruntergeladen und wird nun geseedet."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "{name} wurde vollständig heruntergeladen."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "{seeds} Seeds ({total_seeds} gesamt) · {peers} Peers ({total_peers} gesamt)"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "je {size}"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · Verhältnis {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · {active} aktiv"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · {count} Dateien"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · Restzeit {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · Abgeschlossen · Verhältnis {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · Seeding · ↑ {ul} · Verhältnis {ratio} · {peers} Peers"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · {up} hochgeladen"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · {count} Übertragungen"
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Invalid tracker URL"
+msgstr "Ungültige Tracker-URL"
+
+msgid "Local Network"
+msgstr "Lokales Netzwerk"
+
+msgid "Unknown"
+msgstr "Unbekannt"

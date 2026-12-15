@@ -1,0 +1,747 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using Gtk 4.0;
+using Adw 1;
+
+menu add_menu {
+  section {
+    item (_("Open Torrent File…"), "win.add-file")
+    item (_("Add Magnet Link…"), "win.add-magnet")
+  }
+}
+
+menu primary_menu {
+  section {
+    item (_("Open Torrent File…"), "win.add-file")
+    item (_("Add Magnet Link…"), "win.add-magnet")
+  }
+
+  section {
+    item (_("Resume All"), "win.resume-all")
+    item (_("Pause All"), "win.pause-all")
+  }
+
+  section {
+    item (_("Preferences"), "win.preferences")
+    item (_("About Torrent Client"), "app.about")
+    item (_("Quit"), "app.quit")
+  }
+}
+
+menu sort_menu {
+  section {
+    item (_("Added Date"), "win.sort::added")
+    item (_("Name"), "win.sort::name")
+    item (_("Progress"), "win.sort::progress")
+    item (_("Download Speed"), "win.sort::speed")
+    item (_("Size"), "win.sort::size")
+    item (_("Share Ratio"), "win.sort::ratio")
+  }
+}
+
+template $AtcWindow: Adw.ApplicationWindow {
+  title: _("Torrent Client");
+  width-request: 380;
+  height-request: 540;
+  default-width: 1180;
+  default-height: 720;
+
+  styles [
+    "atc-window",
+  ]
+
+  content: $AtcDragOverlay drag_overlay {
+    title: _("Drop a torrent file or magnet link to add");
+
+    child: Adw.ToastOverlay toast_overlay {
+      child: Stack main_stack {
+        transition-type: crossfade;
+
+        StackPage {
+          name: "empty";
+
+          child: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              show-title: false;
+
+              [end]
+              MenuButton {
+                icon-name: "open-menu-symbolic";
+                menu-model: primary_menu;
+                tooltip-text: _("Main Menu");
+              }
+            }
+
+            content: Adw.Clamp {
+              maximum-size: 460;
+              vexpand: true;
+              valign: fill;
+
+              child: Adw.StatusPage empty_status {
+                icon-name: "com.anduinos.TorrentClient";
+                title: _("Torrent Client");
+                description: _("Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin.");
+
+                child: Box {
+                  orientation: vertical;
+                  halign: center;
+                  homogeneous: true;
+                  spacing: 12;
+
+                  Button {
+                    label: _("Open Torrent File…");
+                    action-name: "win.add-file";
+
+                    styles [
+                      "suggested-action",
+                      "pill",
+                    ]
+                  }
+
+                  Button {
+                    label: _("Add Magnet Link…");
+                    action-name: "win.add-magnet";
+
+                    styles [
+                      "pill",
+                    ]
+                  }
+                };
+              };
+            };
+          };
+        }
+
+        StackPage {
+          name: "main";
+
+          child: Adw.OverlaySplitView nav_split_view {
+            sidebar-position: start;
+            show-sidebar: true;
+            min-sidebar-width: 252;
+            max-sidebar-width: 276;
+            sidebar-width-fraction: 0.24;
+
+            sidebar: Adw.ToolbarView {
+              styles [
+                "nav-sidebar",
+              ]
+
+              [top]
+              Adw.HeaderBar {
+                show-end-title-buttons: false;
+
+                title-widget: Adw.WindowTitle sidebar_title {
+                  title: _("Transfers");
+                  subtitle: _("0 items");
+                };
+
+                [end]
+                MenuButton add_button {
+                  icon-name: "list-add-symbolic";
+                  menu-model: add_menu;
+                  tooltip-text: _("Add Transfer");
+                }
+              }
+
+              content: ScrolledWindow {
+                hscrollbar-policy: never;
+                vscrollbar-policy: automatic;
+                vexpand: true;
+
+                child: ListBox nav_list {
+                  selection-mode: single;
+
+                  styles [
+                    "navigation-sidebar",
+                    "nav-list",
+                  ]
+
+                  ListBoxRow nav_row_all {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "view-list-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("All");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_all_label {
+                          label: "0 B · 0 active";
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_all_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+
+                  ListBoxRow nav_row_downloading {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "folder-download-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "downloading",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Downloading");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_downloading_label {
+                          label: _("No active downloads");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_downloading_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+
+                  ListBoxRow nav_row_seeding {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "go-up-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "seeding",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Seeding");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_seeding_label {
+                          label: _("Not seeding");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_seeding_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+
+                  ListBoxRow nav_row_completed {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "emblem-ok-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "completed",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Completed");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_completed_label {
+                          label: _("None yet");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_completed_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+
+                  ListBoxRow nav_row_stalled {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "alarm-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "stalled",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Stalled");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_stalled_label {
+                          label: _("All transfers healthy");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_stalled_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+
+                  ListBoxRow nav_row_paused {
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "media-playback-pause-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "paused",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Paused");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_paused_label {
+                          label: _("None paused");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_paused_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
+                };
+              };
+
+              [bottom]
+              Box {
+                orientation: vertical;
+                spacing: 5;
+
+                styles [
+                  "telemetry-footer",
+                ]
+
+                Box {
+                  orientation: horizontal;
+                  spacing: 6;
+
+                  Label status_dl_label {
+                    label: "↓ 0 B/s";
+                    xalign: 0;
+                    hexpand: true;
+
+                    styles [
+                      "telemetry-dl",
+                      "numeric",
+                    ]
+                  }
+
+                  Label status_dl_total_label {
+                    label: "(0 B)";
+                    xalign: 1;
+
+                    styles [
+                      "caption",
+                      "dim-label",
+                      "numeric",
+                    ]
+                  }
+                }
+
+                Box {
+                  orientation: horizontal;
+                  spacing: 6;
+
+                  Label status_ul_label {
+                    label: "↑ 0 B/s";
+                    xalign: 0;
+                    hexpand: true;
+
+                    styles [
+                      "telemetry-ul",
+                      "numeric",
+                    ]
+                  }
+
+                  Label status_ul_total_label {
+                    label: "(0 B)";
+                    xalign: 1;
+
+                    styles [
+                      "caption",
+                      "dim-label",
+                      "numeric",
+                    ]
+                  }
+                }
+
+                Label status_count_label {
+                  label: _("0 transfers");
+                  xalign: 0;
+                  margin-top: 3;
+
+                  styles [
+                    "caption",
+                    "dim-label",
+                    "numeric",
+                  ]
+                }
+              }
+            };
+
+            content: Adw.OverlaySplitView split_view {
+              sidebar-position: end;
+              collapsed: true;
+              show-sidebar: false;
+              enable-show-gesture: false;
+              enable-hide-gesture: true;
+              min-sidebar-width: 370;
+              max-sidebar-width: 440;
+              sidebar-width-fraction: 0.40;
+
+              content: Adw.ToolbarView {
+                [top]
+                Adw.HeaderBar main_header_bar {
+                  [start]
+                  ToggleButton nav_toggle_btn {
+                    icon-name: "sidebar-show-symbolic";
+                    tooltip-text: _("Toggle Navigation");
+                    visible: false;
+
+                    styles [
+                      "flat",
+                    ]
+                  }
+
+                  title-widget: Adw.WindowTitle view_title {
+                    title: _("All Transfers");
+                    subtitle: "";
+                  };
+
+                  [end]
+                  MenuButton {
+                    icon-name: "open-menu-symbolic";
+                    menu-model: primary_menu;
+                    tooltip-text: _("Main Menu");
+                  }
+
+                  [end]
+                  ToggleButton select_mode_btn {
+                    icon-name: "selection-mode-symbolic";
+                    tooltip-text: _("Select Multiple Transfers");
+                  }
+
+                  [end]
+                  MenuButton {
+                    icon-name: "view-sort-descending-symbolic";
+                    menu-model: sort_menu;
+                    tooltip-text: _("Sort Transfers");
+                  }
+
+                  [end]
+                  ToggleButton search_toggle_btn {
+                    icon-name: "system-search-symbolic";
+                    tooltip-text: _("Search Transfers (Ctrl+F)");
+                  }
+                }
+
+                [top]
+                SearchBar search_bar {
+                  child: Adw.Clamp {
+                    maximum-size: 520;
+
+                    child: SearchEntry search_entry {
+                      placeholder-text: _("Filter transfers by name…");
+                      hexpand: true;
+                    };
+                  };
+                }
+
+                content: Stack list_stack {
+                  transition-type: crossfade;
+
+                  StackPage {
+                    name: "list";
+
+                    child: ScrolledWindow {
+                      hscrollbar-policy: never;
+                      vscrollbar-policy: automatic;
+                      vexpand: true;
+
+                      child: Adw.Clamp {
+                        maximum-size: 860;
+                        tightening-threshold: 600;
+
+                        child: ListView torrent_list_view {
+                          single-click-activate: true;
+
+                          styles [
+                            "torrent-list",
+                          ]
+                        };
+                      };
+                    };
+                  }
+
+                  StackPage {
+                    name: "empty-category";
+
+                    child: Adw.StatusPage category_empty_status {
+                      icon-name: "folder-download-symbolic";
+                      title: _("Nothing Here Yet");
+                      description: _("No transfers match this filter.");
+                    };
+                  }
+                };
+
+                [bottom]
+                ActionBar selection_action_bar {
+                  revealed: false;
+
+                  Button batch_select_all_btn {
+                    icon-name: "edit-select-all-symbolic";
+                    tooltip-text: _("Select All");
+                  }
+
+                  [center]
+                  Label selection_count_label {
+                    styles [
+                      "caption",
+                    ]
+                  }
+
+                  [end]
+                  Button batch_resume_btn {
+                    icon-name: "media-playback-start-symbolic";
+                    tooltip-text: _("Resume Selected");
+                  }
+
+                  [end]
+                  Button batch_pause_btn {
+                    icon-name: "media-playback-pause-symbolic";
+                    tooltip-text: _("Pause Selected");
+                  }
+
+                  [end]
+                  Button batch_remove_btn {
+                    icon-name: "user-trash-symbolic";
+                    tooltip-text: _("Remove Selected");
+
+                    styles [
+                      "destructive-action",
+                    ]
+                  }
+                }
+              };
+
+              sidebar: $AtcInspectorView inspector_view {};
+            };
+          };
+        }
+      };
+    };
+  };
+
+  Adw.Breakpoint {
+    condition ("max-width: 720sp")
+
+    setters {
+      nav_split_view.collapsed: true;
+    }
+  }
+}

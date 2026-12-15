@@ -1,0 +1,617 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* ============================================================================
+ * AnduinOS Torrent Client — Studio-Grade Amberol / libadwaita Aesthetic
+ * Principles:
+ * 1. Directional velvet lighting (luminous top-right -> deep rich bottom-left)
+ * 2. Zero wireframe borders — surfaces separate via gentle luminance steps
+ * 3. Generous breathing room, calm matte tiles, crisp typography & pill badges
+ * ============================================================================ */
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+window.atc-window {
+  transition-property: background;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+/* Make libadwaita chrome completely transparent over the velvet canvas */
+window.atc-window.tinted {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
+  --window-fg-color: rgb(255 255 255 / 92%);
+}
+
+window.atc-window.atc-light.tinted {
+  --window-fg-color: rgb(0 0 0 / 88%);
+}
+
+window.atc-window.tinted headerbar,
+window.atc-window.tinted toolbarview,
+window.atc-window.tinted scrolledwindow,
+window.atc-window.tinted listview.torrent-list,
+window.atc-window.tinted listbox.nav-list {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Remove jarring default blue focus box on headerbar buttons on startup */
+window.atc-window headerbar button:focus:not(:focus-visible),
+window.atc-window headerbar togglebutton:focus:not(:focus-visible),
+window.atc-window headerbar menubutton > togglebutton:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ============================================================================
+ * DARK MODE — Directional Luminous Velvet Gradients
+ * (Rich warm/cool top-right illumination fading into deep velvety shadow)
+ * ============================================================================ */
+window.atc-window.atc-dark.tinted {
+  --sidebar-bg-color: rgb(0 0 0 / 24%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 20%);
+  --sidebar-shade-color: rgb(0 0 0 / 18%);
+  --sidebar-border-color: rgb(255 255 255 / 6%);
+
+  --atc-surface: rgb(255 255 255 / 5.5%);
+  --atc-surface-hover: rgb(255 255 255 / 9.5%);
+  --atc-surface-selected: rgb(255 255 255 / 13%);
+  --atc-pill-bg: rgb(255 255 255 / 9%);
+  --atc-divider: rgb(255 255 255 / 7%);
+
+  --atc-dl-text: #7ccdff;
+  --atc-ul-text: #c2b3ff;
+  --atc-done-text: #6de0ac;
+  --atc-stall-text: #f5a182;
+  --atc-muted-text: rgb(255 255 255 / 56%);
+}
+
+/* All: Deep Ocean Slate with luminous top-right directional glow */
+window.atc-window.atc-dark.tint-all {
+  --accent-bg-color: #4a8fd6;
+  --accent-color: #7ccdff;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #4472ad 46%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #0b111c 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #1d2e47 0%, #141f30 55%, #0f1724 100%);
+}
+
+/* Downloading: Deep Luminous Ocean Teal */
+window.atc-window.atc-dark.tint-downloading {
+  --accent-bg-color: #3da5d9;
+  --accent-color: #7ccdff;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #2d9ec2 52%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #081921 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #17495c 0%, #103242 55%, #0b222e 100%);
+}
+
+/* Seeding: Royal Velvety Amethyst */
+window.atc-window.atc-dark.tint-seeding {
+  --accent-bg-color: #8b74dc;
+  --accent-color: #c2b3ff;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #744ec2 54%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #140d26 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #3f286b 0%, #2b1c4c 55%, #1d1336 100%);
+}
+
+/* Completed: Deep Luminous Forest Emerald */
+window.atc-window.atc-dark.tint-completed {
+  --accent-bg-color: #32b37c;
+  --accent-color: #6de0ac;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #299e74 52%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #091c16 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #1b5441 0%, #133b2e 55%, #0d2920 100%);
+}
+
+/* Stalled: Rich Warm Burnt Copper */
+window.atc-window.atc-dark.tint-stalled {
+  --accent-bg-color: #d9704a;
+  --accent-color: #f5a182;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #ba6130 54%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #1f0e08 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #63331b 0%, #452314 55%, #2e170e 100%);
+}
+
+/* Paused: Calm Deep Velvet Graphite */
+window.atc-window.atc-dark.tint-paused {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #686e82 38%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #2a2d36 0%, #1e2128 55%, #16181e 100%);
+}
+
+/* ============================================================================
+ * LIGHT MODE — Soft Airy Studio Pastels
+ * ============================================================================ */
+window.atc-window.atc-light.tinted {
+  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
+  --sidebar-shade-color: rgb(0 0 0 / 6%);
+  --sidebar-border-color: rgb(0 0 0 / 7%);
+
+  --atc-surface: rgb(255 255 255 / 62%);
+  --atc-surface-hover: rgb(255 255 255 / 82%);
+  --atc-surface-selected: rgb(255 255 255 / 94%);
+  --atc-pill-bg: rgb(0 0 0 / 6%);
+  --atc-divider: rgb(0 0 0 / 8%);
+
+  --atc-dl-text: #156594;
+  --atc-ul-text: #563d99;
+  --atc-done-text: #16734d;
+  --atc-stall-text: #a84220;
+  --atc-muted-text: rgb(0 0 0 / 54%);
+}
+
+window.atc-window.atc-light.tint-all {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #bad4f5 52%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #eef3fa 0%, #f5f7fb 100%);
+}
+
+window.atc-window.atc-light.tint-downloading {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #a2dcf2 52%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #ebf6fa 0%, #f3f9fc 100%);
+}
+
+window.atc-window.atc-light.tint-seeding {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #d0c2f8 52%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #f2eefc 0%, #f7f5fc 100%);
+}
+
+window.atc-window.atc-light.tint-completed {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #a6e8cc 50%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #ecf8f2 0%, #f4fbf8 100%);
+}
+
+window.atc-window.atc-light.tint-stalled {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #f6c6b0 52%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #fbf2ed 0%, #fdf7f4 100%);
+}
+
+window.atc-window.atc-light.tint-paused {
+  background: linear-gradient(155deg, #eef0f4 0%, #f5f6f8 100%);
+}
+
+/* Fallback when dynamic tinting is turned off */
+window.atc-window:not(.tinted) {
+  --atc-surface: color-mix(in srgb, var(--card-bg-color) 80%, transparent);
+  --atc-surface-hover: var(--card-bg-color);
+  --atc-surface-selected: color-mix(in srgb, var(--accent-bg-color) 15%, var(--card-bg-color));
+  --atc-pill-bg: color-mix(in srgb, currentColor 8%, transparent);
+  --atc-divider: color-mix(in srgb, currentColor 8%, transparent);
+  --atc-dl-text: #4db8e8;
+  --atc-ul-text: #a594f9;
+  --atc-done-text: #48cf94;
+  --atc-stall-text: #e8825a;
+  --atc-muted-text: color-mix(in srgb, currentColor 58%, transparent);
+}
+
+/* Full-window drag overlay */
+.drag-overlay-status-page {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 82%, transparent);
+  color: var(--accent-fg-color);
+  padding: 32px;
+}
+
+.blurred {
+  filter: blur(6px);
+}
+
+/* ============================================================================
+ * Left Navigation Sidebar — Spacious, Matte Tiles, Borderless Footer
+ * ============================================================================ */
+.nav-sidebar {
+  background: transparent;
+}
+
+window.atc-window listbox.nav-list {
+  padding: 6px 6px;
+}
+
+window.atc-window listbox.nav-list > row {
+  margin: 4px 6px;
+  padding: 9px 10px;
+  min-height: 50px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  outline: none;
+  transition: background-color 150ms ease;
+}
+
+window.atc-window listbox.nav-list > row:hover {
+  background-color: var(--atc-surface);
+}
+
+window.atc-window listbox.nav-list > row:selected,
+window.atc-window listbox.nav-list > row:selected:hover {
+  background-color: var(--atc-surface-selected);
+  color: inherit;
+}
+
+/* Calm Matte 28x28 Rounded Swatch Tiles (zero glossy plastic bevel!) */
+.nav-icon-badge {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 7px;
+  color: rgb(255 255 255 / 92%);
+  background: linear-gradient(145deg, #3f6096, #2b436b);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 22%);
+}
+
+.nav-icon-badge.downloading {
+  background: linear-gradient(145deg, #257ea1, #195b78);
+}
+
+.nav-icon-badge.seeding {
+  background: linear-gradient(145deg, #6b4cb0, #4e358a);
+}
+
+.nav-icon-badge.completed {
+  background: linear-gradient(145deg, #238c60, #176645);
+}
+
+.nav-icon-badge.stalled {
+  background: linear-gradient(145deg, #b85835, #8a3c20);
+}
+
+.nav-icon-badge.paused {
+  background: linear-gradient(145deg, #565d6b, #3e434f);
+}
+
+.nav-title {
+  font-weight: 600;
+  font-size: 9.6pt;
+}
+
+.nav-subtitle {
+  font-size: 7.8pt;
+  color: var(--atc-muted-text);
+}
+
+.nav-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-size: 8pt;
+  font-weight: 600;
+  background-color: var(--atc-pill-bg);
+  color: var(--atc-muted-text);
+}
+
+.nav-count.stalled-alert {
+  background-color: rgb(184 88 53 / 36%);
+  color: var(--atc-stall-text);
+}
+
+/* Clean Borderless Telemetry Footer at Bottom of Sidebar */
+.telemetry-footer {
+  padding: 12px 16px 14px 16px;
+  border-top: 1px solid var(--atc-divider);
+}
+
+.telemetry-dl {
+  color: var(--atc-dl-text);
+  font-weight: 650;
+  font-size: 9.4pt;
+}
+
+.telemetry-ul {
+  color: var(--atc-ul-text);
+  font-weight: 650;
+  font-size: 9.4pt;
+}
+
+/* ============================================================================
+ * Main Torrent List — Borderless Frosted Cards Inside AdwClamp
+ * ============================================================================ */
+window.atc-window listview.torrent-list {
+  padding: 8px 20px 24px 20px;
+}
+
+window.atc-window listview.torrent-list > row {
+  border-radius: 14px;
+  margin-bottom: 10px;
+  padding: 2px 8px;
+  background-color: var(--atc-surface);
+  border: none;
+  outline: none;
+  transition: background-color 160ms ease;
+}
+
+window.atc-window listview.torrent-list > row:hover {
+  background-color: var(--atc-surface-hover);
+}
+
+window.atc-window listview.torrent-list > row:active {
+  background-color: var(--atc-surface-selected);
+}
+
+.torrent-row-box {
+  padding: 12px 6px;
+}
+
+.torrent-title {
+  font-weight: 650;
+  font-size: 10.4pt;
+}
+
+.torrent-meta {
+  font-size: 8.6pt;
+  color: var(--atc-muted-text);
+}
+
+/* Calm Matte 34x34 Status Tiles for Torrent Rows */
+.status-badge {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 9px;
+  color: rgb(255 255 255 / 92%);
+  background: linear-gradient(145deg, #257ea1, #195b78);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+}
+
+.status-badge.seeding {
+  background: linear-gradient(145deg, #6b4cb0, #4e358a);
+}
+
+.status-badge.completed {
+  background: linear-gradient(145deg, #238c60, #176645);
+}
+
+.status-badge.stalled {
+  background: linear-gradient(145deg, #b85835, #8a3c20);
+}
+
+.status-badge.paused {
+  background: linear-gradient(145deg, #565d6b, #3e434f);
+}
+
+.status-badge.checking {
+  background: linear-gradient(145deg, #b8872c, #876018);
+}
+
+.status-badge.error {
+  background: linear-gradient(145deg, #b83b3b, #852222);
+}
+
+/* Compact State Pill Badge on Torrent Row */
+.row-state-pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 7.8pt;
+  font-weight: 650;
+  background-color: var(--atc-pill-bg);
+  color: var(--atc-muted-text);
+}
+
+.row-state-pill.downloading {
+  background-color: rgb(61 165 217 / 22%);
+  color: var(--atc-dl-text);
+}
+
+.row-state-pill.seeding {
+  background-color: rgb(139 116 220 / 24%);
+  color: var(--atc-ul-text);
+}
+
+.row-state-pill.completed {
+  background-color: rgb(50 179 124 / 22%);
+  color: var(--atc-done-text);
+}
+
+.row-state-pill.stalled {
+  background-color: rgb(217 112 74 / 26%);
+  color: var(--atc-stall-text);
+}
+
+.row-state-pill.checking {
+  background-color: rgb(201 148 50 / 26%);
+  color: #f0c975;
+}
+
+.row-state-pill.error {
+  background-color: rgb(217 83 79 / 28%);
+  color: #ff8c87;
+}
+
+window.atc-window.atc-light .row-state-pill.checking {
+  color: #8a5c0a;
+}
+
+window.atc-window.atc-light .row-state-pill.error {
+  color: #a82420;
+}
+
+/* Whisper-Thin 3px Progress Bars */
+progressbar.torrent-progress trough {
+  min-height: 3px;
+  border-radius: 99px;
+  background-color: rgb(255 255 255 / 11%);
+}
+
+window.atc-window.atc-light progressbar.torrent-progress trough {
+  background-color: rgb(0 0 0 / 9%);
+}
+
+progressbar.torrent-progress progress {
+  min-height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3da5d9, #7ccdff);
+}
+
+progressbar.torrent-progress.seeding progress {
+  background: linear-gradient(90deg, #7c64cc, #b4a2f8);
+}
+
+progressbar.torrent-progress.completed progress {
+  background: linear-gradient(90deg, #2eb078, #6be0ad);
+}
+
+progressbar.torrent-progress.stalled progress {
+  background: linear-gradient(90deg, #cf653c, #f29d79);
+}
+
+progressbar.torrent-progress.paused progress {
+  background: rgb(255 255 255 / 34%);
+}
+
+window.atc-window.atc-light progressbar.torrent-progress.paused progress {
+  background: rgb(0 0 0 / 28%);
+}
+
+progressbar.torrent-progress.checking progress {
+  background: linear-gradient(90deg, #c99432, #edc36b);
+}
+
+progressbar.torrent-progress.error progress {
+  background: #d9534f;
+}
+
+/* ============================================================================
+ * Right Inspector Slide-Over Sheet — Matching Directional Velvet Glass
+ * ============================================================================ */
+.inspector-pane {
+  background-color: #141e2e;
+  border-left: 1px solid var(--atc-divider);
+  box-shadow: -14px 0 38px rgb(0 0 0 / 45%);
+}
+
+window.atc-window.atc-dark.tint-all .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #4472ad 36%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #1b2a40 0%, #121b29 100%);
+}
+
+window.atc-window.atc-dark.tint-downloading .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #2d9ec2 40%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #154052 0%, #0d2530 100%);
+}
+
+window.atc-window.atc-dark.tint-seeding .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #744ec2 42%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #35225c 0%, #1e1436 100%);
+}
+
+window.atc-window.atc-dark.tint-completed .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #299e74 40%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #174536 0%, #0e2920 100%);
+}
+
+window.atc-window.atc-dark.tint-stalled .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #ba6130 42%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #542b17 0%, #2f170e 100%);
+}
+
+window.atc-window.atc-dark.tint-paused .inspector-pane {
+  background: linear-gradient(165deg, #252831 0%, #17191f 100%);
+}
+
+window.atc-window.atc-light .inspector-pane {
+  background-color: #f4f6fa;
+  box-shadow: -10px 0 28px rgb(0 0 0 / 12%);
+}
+
+/* Borderless Frosted Cards Inside Inspector */
+window.atc-window.tinted .inspector-pane list.boxed-list {
+  background: transparent;
+  box-shadow: none;
+}
+
+window.atc-window.tinted .inspector-pane list.boxed-list > row {
+  background-color: var(--atc-surface);
+}
+
+.hero-card {
+  padding: 14px;
+  border-radius: 14px;
+  background-color: var(--atc-surface);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+}
+
+.hero-state-pill {
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 8.2pt;
+  font-weight: 650;
+  color: #ffffff;
+  background: linear-gradient(145deg, #257ea1, #195b78);
+}
+
+.hero-state-pill.seeding {
+  background: linear-gradient(145deg, #6b4cb0, #4e358a);
+}
+
+.hero-state-pill.completed {
+  background: linear-gradient(145deg, #238c60, #176645);
+}
+
+.hero-state-pill.stalled {
+  background: linear-gradient(145deg, #b85835, #8a3c20);
+}
+
+.hero-state-pill.paused {
+  background: linear-gradient(145deg, #565d6b, #3e434f);
+}
+
+.hero-state-pill.error {
+  background: linear-gradient(145deg, #b83b3b, #852222);
+}
+
+.stat-tile {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: var(--atc-surface);
+}
+
+.stat-value {
+  font-size: 11.2pt;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 8.2pt;
+  color: var(--atc-muted-text);
+}
+
+.tracker-status-pill {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 8pt;
+  font-weight: 600;
+  background-color: var(--atc-pill-bg);
+}
+
+.tracker-status-pill.working {
+  background-color: rgb(35 140 96 / 28%);
+  color: var(--atc-done-text);
+}
+
+.tracker-status-pill.error {
+  background-color: rgb(184 88 53 / 30%);
+  color: var(--atc-stall-text);
+}
+
+.peer-flag {
+  font-size: 15pt;
+  min-width: 26px;
+}

@@ -453,6 +453,13 @@ anduinos-ufwall-gtk:
   variables:
     PACKAGE_DIR: anduinos-ufwall-gtk
 
+anduinos-torrent-client:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-torrent-client
+
 anduinos-swapcontrol-gtk:
   extends: .publish
   needs:
@@ -816,6 +823,7 @@ anduinos-desktop-apps:
     - anduinos-mimeapps
     - firefox-anduinos
     - anduinos-ufwall-gtk
+    - anduinos-torrent-client
     - anduinos-swapcontrol-gtk
     - anduinos-yubikey-manager
     - anduinos-exe-runner
