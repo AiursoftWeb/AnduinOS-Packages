@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        sync_wallpapers(
+        synced, count = sync_wallpapers(
             staging_dir=args.staging_dir,
             target_dir=args.target_dir,
             xml_target=args.xml_target,
@@ -198,6 +198,29 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"anduinos-wallpapers-pro: sync skipped ({exc})", file=sys.stderr)
         return 1
+
+    if synced:
+        print(
+            f"anduinos-wallpapers-pro: Installed {count} exclusive Pro wallpapers into Appearance Settings.",
+            file=sys.stderr,
+        )
+    elif args.xml_target.is_file():
+        print(
+            "anduinos-wallpapers-pro: AnduinOS 2 Pro is not currently active on this device.\n"
+            "anduinos-wallpapers-pro: Your previously installed Pro wallpapers have been kept. "
+            "Activate AnduinOS 2 Pro (https://www.anduinos.com/pro) and reinstall this package to receive wallpaper updates:\n"
+            "anduinos-wallpapers-pro:   sudo apt install --reinstall anduinos-wallpapers-pro",
+            file=sys.stderr,
+        )
+    else:
+        print(
+            "anduinos-wallpapers-pro: AnduinOS 2 Pro is not activated on this device, "
+            "so the exclusive wallpapers were not installed into Appearance Settings.\n"
+            "anduinos-wallpapers-pro: Please activate AnduinOS 2 Pro in About AnduinOS (aosver) "
+            "or visit https://www.anduinos.com/pro, then reinstall this package to use these wallpapers:\n"
+            "anduinos-wallpapers-pro:   sudo apt install --reinstall anduinos-wallpapers-pro",
+            file=sys.stderr,
+        )
     return 0
 
 

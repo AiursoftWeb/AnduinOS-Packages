@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import base64
+import contextlib
 from datetime import datetime, timedelta, timezone
 import importlib.machinery
 import importlib.util
+import io
 import json
 from pathlib import Path
 import struct
@@ -235,6 +237,49 @@ class ProWallpapersPackageTests(unittest.TestCase):
             sync_mod.remove_published_wallpapers(target_dir=target_dir, xml_target=xml_target)
             self.assertFalse(target_dir.exists())
             self.assertFalse(xml_target.exists())
+
+    def test_cli_prints_friendly_activation_notice_for_non_pro_and_exits_zero(self):
+        sync_mod = _load_sync_module()
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            staging_dir = tmp / "staging"
+            (staging_dir / "wallpapers").mkdir(parents=True)
+            (staging_dir / "wallpapers" / "wall-a.jpg").write_bytes(b"IMG-A")
+            (staging_dir / "anduinos-pro.xml").write_text("<wallpapers/>\n", encoding="utf-8")
+            target_dir = tmp / "backgrounds" / "anduinos-pro"
+            xml_target = tmp / "gnome-bg" / "anduinos-pro.xml"
+            etc_dir = tmp / "etc" / "anduinos"
+
+            # 1. Unactivated / non-Pro install: exits 0 cleanly and instructs user to activate & reinstall
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = sync_mod.main([
+                    "--staging-dir", str(staging_dir),
+                    "--target-dir", str(target_dir),
+                    "--xml-target", str(xml_target),
+                    "--etc-dir", str(etc_dir),
+                ])
+            self.assertEqual(rc, 0)
+            msg = err.getvalue()
+            self.assertIn("not activated", msg)
+            self.assertIn("www.anduinos.com/pro", msg)
+            self.assertIn("sudo apt install --reinstall anduinos-wallpapers-pro", msg)
+            self.assertFalse(target_dir.exists())
+
+            # 2. Previously published (e.g. expired Preview): exits 0, preserves files, and notes kept wallpapers
+            xml_target.parent.mkdir(parents=True, exist_ok=True)
+            xml_target.write_text("<wallpapers/>\n", encoding="utf-8")
+            err2 = io.StringIO()
+            with contextlib.redirect_stderr(err2):
+                rc2 = sync_mod.main([
+                    "--staging-dir", str(staging_dir),
+                    "--target-dir", str(target_dir),
+                    "--xml-target", str(xml_target),
+                    "--etc-dir", str(etc_dir),
+                ])
+            self.assertEqual(rc2, 0)
+            self.assertIn("previously installed Pro wallpapers have been kept", err2.getvalue())
+            self.assertTrue(xml_target.is_file())
 
 
 if __name__ == "__main__":
