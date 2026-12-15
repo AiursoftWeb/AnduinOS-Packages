@@ -18,6 +18,7 @@ from .steps import (
 
 
 MULTIMEDIA_CODECS_PACKAGE = "anduinos-multimedia-codecs"
+PRO_EXTRA_PACKAGES: tuple[str, ...] = ("anduinos-wallpapers-pro",)
 INTEL_MEDIA_PACKAGES = ("intel-media-va-driver-non-free", "libmfx-gen1.2")
 
 
@@ -387,6 +388,99 @@ class InstallMultimediaCodecsStep:
             raise RuntimeError(
                 "Extended multimedia format metapackage is not installed"
             )
+
+
+@dataclass
+class InstallProPackagesStep:
+    """Download and install Pro-exclusive optional packages after activation.
+
+    Runs only for AnduinOS 2 Pro installations and only after
+    ``ActivateProLicenseStep`` has written a verified signed license.
+    Tolerates offline installations and transient download failures so the
+    system install is never blocked; missing packages can be installed later
+    from About AnduinOS (``aosver``).
+    """
+
+    runner: CommandRunner
+    packages: tuple[str, ...] = PRO_EXTRA_PACKAGES
+    id: str = "install-pro-packages"
+    title: str = "Install AnduinOS Pro packages"
+    failure_policy: FailurePolicy = FailurePolicy.WARNING
+    progress_weight: int = 2
+    destructive: bool = False
+
+    def preflight(self, context: InstallContext) -> None:
+        context.validate_plan()
+        self.runner.require_commands(("chroot",))
+
+    def execute(self, context: InstallContext) -> None:
+        context.values["pro_packages_installed"] = False
+        if not self.packages:
+            raise StepSkipped("No extra AnduinOS Pro packages configured")
+
+        if context.values.get("network_online") is False:
+            raise StepSkipped(
+                "Skipped AnduinOS Pro packages because the installer is offline; "
+                "you can install them later in About AnduinOS"
+            )
+
+        if context.values.get("pro_license_written") != "signed":
+            raise StepSkipped(
+                "Skipped AnduinOS Pro packages because online activation did not "
+                "complete during installation; you can install them in About "
+                "AnduinOS once activated"
+            )
+
+        target = _target(context)
+        missing = tuple(
+            pkg
+            for pkg in self.packages
+            if not _package_is_installed(target, pkg, self.runner)
+        )
+        if not missing:
+            context.values["pro_packages_installed"] = True
+            context.log("AnduinOS Pro packages are already installed")
+            return
+
+        _require_target_command(target, "usr/bin/apt-get")
+        try:
+            if not context.values.get("package_indexes_refreshed"):
+                refresh_package_indexes(context, self.runner)
+        except CommandError as error:
+            raise StepWarning(
+                "Could not refresh package indexes for AnduinOS Pro packages; "
+                "you can install them later in About AnduinOS"
+            ) from error
+
+        result = install_target_packages(context, self.runner, missing)
+        if result.returncode != 0:
+            if not _package_state_is_consistent(target, self.runner):
+                raise StepWarning(
+                    "AnduinOS Pro package installation returned an error; "
+                    "you can retry from About AnduinOS after reboot"
+                )
+            raise StepWarning(
+                "Could not download or install AnduinOS Pro packages; "
+                "you can install them later in About AnduinOS"
+            )
+
+        context.values["pro_packages_installed"] = True
+        context.log(
+            "Installed AnduinOS Pro packages: " + ", ".join(missing)
+        )
+
+    def verify(self, context: InstallContext) -> None:
+        if context.values.get("pro_packages_installed") is not True:
+            return
+        target = _target(context)
+        for pkg in self.packages:
+            if not _package_is_installed(target, pkg, self.runner):
+                raise RuntimeError(
+                    f"AnduinOS Pro package {pkg} is not installed after verification"
+                )
+
+    def cleanup(self, context: InstallContext) -> None:
+        return None
 
     def cleanup(self, context: InstallContext) -> None:
         return None

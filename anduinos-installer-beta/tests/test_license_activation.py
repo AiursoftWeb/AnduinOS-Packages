@@ -377,6 +377,102 @@ class InstallerLicenseHandoffTests(unittest.TestCase):
             self.assertFalse(status.licensed)
             self.assertFalse(status.has_saved_code)
 
+    def test_install_pro_packages_step_only_in_pro_pipeline_and_tolerates_offline_or_errors(self):
+        from installer_core.executor import InstallerExecutor
+        from installer_core.software import InstallProPackagesStep, PRO_EXTRA_PACKAGES
+
+        plan_community = valid_plan(include_recovery=False)
+        community_steps = [
+            s.id for s in InstallerExecutor(lambda _m: None, execution_policy=ExecutionPolicy.RELEASE).build_steps(plan_community)
+        ]
+        self.assertNotIn("activate-pro-license", community_steps)
+        self.assertNotIn("install-pro-packages", community_steps)
+
+        plan_pro = valid_plan(include_recovery=True)
+        pro_steps = [
+            s.id for s in InstallerExecutor(lambda _m: None, execution_policy=ExecutionPolicy.PRO).build_steps(plan_pro)
+        ]
+        self.assertIn("activate-pro-license", pro_steps)
+        self.assertIn("install-pro-packages", pro_steps)
+        self.assertEqual(
+            pro_steps.index("install-pro-packages"),
+            pro_steps.index("activate-pro-license") + 1,
+        )
+
+        class FakeRunner:
+            def __init__(self, *, install_rc: int = 0):
+                self.calls: list[tuple[str, ...]] = []
+                self.installed: set[str] = set()
+                self.install_rc = install_rc
+
+            def require_commands(self, _cmds):
+                return None
+
+            def run(self, argv, *, check=True, timeout=None, env=None):
+                cmd = tuple(str(x) for x in argv)
+                self.calls.append(cmd)
+                if "dpkg-query" in cmd:
+                    pkg = cmd[-1]
+                    if pkg in self.installed:
+                        return subprocess.CompletedProcess(cmd, 0, "ii\n", "")
+                    return subprocess.CompletedProcess(cmd, 1, "", "not installed")
+                if "apt-get" in cmd and "install" in cmd:
+                    if self.install_rc == 0:
+                        for pkg in PRO_EXTRA_PACKAGES:
+                            self.installed.add(pkg)
+                    return subprocess.CompletedProcess(cmd, self.install_rc, "", "" if self.install_rc == 0 else "network fail")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            (target / "usr/bin").mkdir(parents=True)
+            (target / "usr/bin/apt-get").write_text("#!/bin/sh\n", encoding="utf-8")
+
+            # 1. Offline -> StepSkipped
+            step_off = InstallProPackagesStep(FakeRunner())
+            ctx_off = InstallContext(
+                plan_pro, lambda _m: None,
+                values={"target": target, "network_online": False, "pro_license_written": "signed"},
+                execution_policy=ExecutionPolicy.PRO,
+            )
+            with self.assertRaises(StepSkipped):
+                step_off.execute(ctx_off)
+
+            # 2. Unsigned / unactivated -> StepSkipped
+            step_unact = InstallProPackagesStep(FakeRunner())
+            ctx_unact = InstallContext(
+                plan_pro, lambda _m: None,
+                values={"target": target, "network_online": True, "pro_license_written": "unsigned"},
+                execution_policy=ExecutionPolicy.PRO,
+            )
+            with self.assertRaises(StepSkipped):
+                step_unact.execute(ctx_unact)
+
+            # 3. Online + signed -> installs anduinos-wallpapers-pro cleanly
+            runner_ok = FakeRunner(install_rc=0)
+            step_ok = InstallProPackagesStep(runner_ok)
+            ctx_ok = InstallContext(
+                plan_pro, lambda _m: None,
+                values={"target": target, "chroot_environment_ready": True, "network_online": True, "pro_license_written": "signed"},
+                execution_policy=ExecutionPolicy.PRO,
+            )
+            step_ok.execute(ctx_ok)
+            step_ok.verify(ctx_ok)
+            self.assertTrue(ctx_ok.values["pro_packages_installed"])
+            self.assertTrue(any("anduinos-wallpapers-pro" in c for c in runner_ok.calls))
+
+            # 4. Download error -> StepWarning (never aborts installation!)
+            runner_fail = FakeRunner(install_rc=100)
+            step_fail = InstallProPackagesStep(runner_fail)
+            ctx_fail = InstallContext(
+                plan_pro, lambda _m: None,
+                values={"target": target, "chroot_environment_ready": True, "network_online": True, "pro_license_written": "signed"},
+                execution_policy=ExecutionPolicy.PRO,
+            )
+            with self.assertRaises(StepWarning):
+                step_fail.execute(ctx_fail)
+            self.assertFalse(ctx_fail.values["pro_packages_installed"])
+
 
 if __name__ == "__main__":
     unittest.main()

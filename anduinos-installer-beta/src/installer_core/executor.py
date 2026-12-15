@@ -26,6 +26,7 @@ from .secure_boot import (
 from .software import (
     InstallIntelMediaStep,
     InstallMultimediaCodecsStep,
+    InstallProPackagesStep,
     InstallThirdPartyDriversStep,
     RefreshPackageIndexesStep,
     UpgradeSystemStep,
@@ -156,6 +157,7 @@ class InstallerExecutor:
             ExecutionPolicy.GUIDED_DESTRUCTIVE_TEST_PRO,
         ):
             steps.append(ActivateProLicenseStep())
+            steps.append(InstallProPackagesStep(self.runner))
         if plan.software.install_updates:
             steps.extend(
                 (

@@ -23,9 +23,10 @@ import os
 from pathlib import Path
 import platform
 import re
+import subprocess
 import sys
 import threading
-from typing import Callable
+from typing import Callable, Sequence
 
 from .client import (
     ActivationOutcome,
@@ -35,6 +36,12 @@ from .client import (
 )
 from .code import format_code, format_code_partial, try_normalize_code
 from .crypto import LicenseEnvelope, LicenseVerificationError, parse_utc_timestamp
+from .entitlements import (
+    PackageInstallResult,
+    ProEntitlements,
+    detect_pro_entitlements,
+    install_pro_package_privileged,
+)
 from .hardware import BoardModelIdentity, collect_board_model_identity
 from .i18n import N_, _
 from .protocol import (
@@ -345,6 +352,38 @@ def _build_gtk_app():
         font-size: 12.5px;
         font-weight: 600;
     }
+    .aosver-section-title {
+        font-size: 11px;
+        font-weight: 700;
+        opacity: 0.68;
+        letter-spacing: 0.03em;
+    }
+    .aosver-entitlements-box {
+        background: alpha(@window_fg_color, 0.045);
+        border: 1px solid alpha(@window_fg_color, 0.08);
+        border-radius: 10px;
+        padding: 4px 12px;
+    }
+    .aosver-entitlement-row {
+        padding: 5px 2px;
+    }
+    .aosver-entitlement-title {
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+    .aosver-entitlement-sub {
+        font-size: 11px;
+        opacity: 0.72;
+    }
+    .aosver-entitlement-warn {
+        font-size: 11px;
+        color: @warning_color;
+    }
+    .aosver-entitlement-btn {
+        min-height: 26px;
+        padding: 2px 10px;
+        font-size: 12px;
+    }
     .aosver-code-entry {
         font-family: monospace;
         font-size: 15px;
@@ -387,6 +426,18 @@ def _build_gtk_app():
             Gtk.show_uri(window, url, Gdk.CURRENT_TIME)
         except Exception:
             pass
+
+    def _default_launch_app(argv: Sequence[str]) -> bool:
+        try:
+            subprocess.Popen(
+                list(argv),
+                start_new_session=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return True
+        except OSError:
+            return False
 
     def _make_pill(text: str, css_class: str) -> Gtk.Label:
         label = Gtk.Label(label=text)
@@ -440,7 +491,7 @@ def _build_gtk_app():
                 valign=Gtk.Align.CENTER,
             )
             self.saved_box.add_css_class("aosver-meta-bar")
-            saved_icon = Gtk.Image.new_from_icon_name("emblem-ok-symbolic")
+            saved_icon = Gtk.Image.new_from_icon_name("object-select-symbolic")
             saved_icon.set_pixel_size(18)
             saved_icon.add_css_class("success")
             self.saved_box.append(saved_icon)
@@ -736,13 +787,16 @@ def _build_gtk_app():
             etc_dir: Path | None = None,
             status_reader: Callable[[], LicenseStatus] | None = None,
             overview_reader: Callable[[], SystemOverview] | None = None,
+            entitlements_reader: Callable[[], ProEntitlements] | None = None,
             activate_code_fn: Callable[[str], ActivationResult] = activate_code_privileged,
             activate_saved_fn: Callable[[], ActivationResult] = activate_saved_privileged,
+            install_package_fn: Callable[[str], PackageInstallResult] = install_pro_package_privileged,
+            launch_app_fn: Callable[[Sequence[str]], bool] | None = None,
         ) -> None:
             super().__init__(
                 application=app,
                 title=_("About AnduinOS"),
-                default_width=580,
+                default_width=600,
                 default_height=340,
                 resizable=False,
             )
@@ -752,10 +806,15 @@ def _build_gtk_app():
                 lambda: read_system_license(self._etc_dir)
             )
             self._overview_reader = overview_reader or collect_system_overview
+            self._entitlements_reader = entitlements_reader or detect_pro_entitlements
             self._activate_code_fn = activate_code_fn
             self._activate_saved_fn = activate_saved_fn
+            self._install_package_fn = install_package_fn
+            self._launch_app_fn = launch_app_fn or _default_launch_app
             self._active_dialog: ActivationDialog | None = None
+            self._installing_pkg: str | None = None
             self.current_status: LicenseStatus | None = None
+            self.current_entitlements: ProEntitlements | None = None
 
             # Public widget references for clean inspection & tests
             self.upgrade_button: Gtk.Button | None = None
@@ -763,6 +822,8 @@ def _build_gtk_app():
             self.manage_button: Gtk.Button | None = None
             self.learn_button: Gtk.Button | None = None
             self.ok_button: Gtk.Button | None = None
+            self.entitlement_buttons: dict[str, Gtk.Button] = {}
+            self._install_buttons: dict[str, tuple[Gtk.Button, Gtk.Spinner, str]] = {}
 
             self.toast_overlay = Adw.ToastOverlay()
             self.set_content(self.toast_overlay)
@@ -782,6 +843,7 @@ def _build_gtk_app():
             self.refresh()
 
         def _clear_content(self) -> None:
+            self.set_default_widget(None)
             child = self.content_box.get_first_child()
             while child is not None:
                 nxt = child.get_next_sibling()
@@ -792,6 +854,8 @@ def _build_gtk_app():
             self.manage_button = None
             self.learn_button = None
             self.ok_button = None
+            self.entitlement_buttons = {}
+            self._install_buttons = {}
 
         def open_activation_dialog(self) -> ActivationDialog:
             """Open the focused modal activation/upgrade dialog for the current state."""
@@ -837,6 +901,249 @@ def _build_gtk_app():
             self.toast_overlay.add_toast(
                 Adw.Toast(title=_("AnduinOS 2 Pro activated"))
             )
+
+        def _launch_feature_app(self, argv: Sequence[str], feature_name: str) -> None:
+            if not self._launch_app_fn(argv):
+                self.toast_overlay.add_toast(
+                    Adw.Toast(
+                        title=_("Could not open {feature}.").format(feature=feature_name)
+                    )
+                )
+
+        def _start_package_install(self, package: str, feature_name: str) -> None:
+            if self._installing_pkg is not None:
+                return
+            self._installing_pkg = package
+            for pkg_name, (btn, spinner, _fname) in self._install_buttons.items():
+                btn.set_sensitive(False)
+                if pkg_name == package:
+                    btn.set_label(_("Installing…"))
+                    spinner.set_visible(True)
+                    spinner.start()
+
+            def _worker() -> None:
+                try:
+                    result = self._install_package_fn(package)
+                except Exception as exc:
+                    result = PackageInstallResult(ok=False, package=package, error=str(exc))
+                GLib.idle_add(self._finish_package_install, result, feature_name)
+
+            threading.Thread(target=_worker, daemon=True).start()
+
+        def _finish_package_install(
+            self, result: PackageInstallResult, feature_name: str
+        ) -> bool:
+            self._installing_pkg = None
+            if result.ok:
+                self.refresh()
+                self.toast_overlay.add_toast(
+                    Adw.Toast(
+                        title=_("{feature} installed").format(feature=feature_name)
+                    )
+                )
+                return False
+
+            for _pkg_name, (btn, spinner, _fname) in self._install_buttons.items():
+                btn.set_sensitive(True)
+                btn.set_label(_("Install…"))
+                spinner.stop()
+                spinner.set_visible(False)
+
+            if result.cancelled:
+                msg = _("Administrator authorization was cancelled.")
+            else:
+                msg = _(
+                    "Could not install {feature}. Please check your internet connection."
+                ).format(feature=feature_name)
+            self.toast_overlay.add_toast(Adw.Toast(title=msg))
+            return False
+
+        def _build_entitlements_section(
+            self, entitlements: ProEntitlements
+        ) -> Gtk.Box:
+            section = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=6,
+                margin_top=6,
+            )
+            title = Gtk.Label(label=_("Pro Features"), xalign=0)
+            title.add_css_class("aosver-section-title")
+            section.append(title)
+
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+            card.add_css_class("aosver-entitlements-box")
+
+            def _add_row(
+                key: str,
+                *,
+                icon_name: str,
+                icon_class: str,
+                label: str,
+                subtitle: str,
+                subtitle_warning: bool = False,
+                action_label: str | None = None,
+                on_click: Callable[[], None] | None = None,
+                install_package: str | None = None,
+                is_last: bool = False,
+            ) -> None:
+                row = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=10,
+                    valign=Gtk.Align.CENTER,
+                )
+                row.add_css_class("aosver-entitlement-row")
+
+                icon = Gtk.Image.new_from_icon_name(icon_name)
+                icon.set_pixel_size(16)
+                icon.add_css_class(icon_class)
+                icon.set_valign(Gtk.Align.CENTER)
+                row.append(icon)
+
+                text_col = Gtk.Box(
+                    orientation=Gtk.Orientation.VERTICAL,
+                    spacing=1,
+                    hexpand=True,
+                )
+                t_lbl = Gtk.Label(label=label, xalign=0)
+                t_lbl.add_css_class("aosver-entitlement-title")
+                text_col.append(t_lbl)
+
+                s_lbl = Gtk.Label(label=subtitle, xalign=0, wrap=True)
+                s_lbl.add_css_class(
+                    "aosver-entitlement-warn" if subtitle_warning else "aosver-entitlement-sub"
+                )
+                text_col.append(s_lbl)
+                row.append(text_col)
+
+                if action_label and on_click is not None:
+                    spinner: Gtk.Spinner | None = None
+                    if install_package is not None:
+                        spinner = Gtk.Spinner()
+                        spinner.set_visible(False)
+                        row.append(spinner)
+
+                    btn = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
+                    btn.add_css_class("aosver-entitlement-btn")
+                    if install_package is None:
+                        btn.add_css_class("flat")
+                    btn.connect("clicked", lambda _b, cb=on_click: cb())
+                    row.append(btn)
+                    self.entitlement_buttons[key] = btn
+                    if install_package is not None and spinner is not None:
+                        self._install_buttons[install_package] = (btn, spinner, label)
+
+                card.append(row)
+                if not is_last:
+                    divider = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+                    card.append(divider)
+
+            wp_name = _("Exclusive Wallpapers")
+            if entitlements.wallpapers_ready:
+                _add_row(
+                    "wallpapers",
+                    icon_name="object-select-symbolic",
+                    icon_class="success",
+                    label=wp_name,
+                    subtitle=_("Installed"),
+                    action_label=_("Open Settings"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["gnome-control-center", "background"], wp_name
+                    ),
+                )
+            else:
+                _add_row(
+                    "wallpapers",
+                    icon_name="window-close-symbolic",
+                    icon_class="dim-label",
+                    label=wp_name,
+                    subtitle=_("Not installed"),
+                    action_label=_("Install…"),
+                    on_click=lambda: self._start_package_install(
+                        "anduinos-wallpapers-pro", wp_name
+                    ),
+                    install_package="anduinos-wallpapers-pro",
+                )
+
+            upd_name = _("Offline Updater")
+            if entitlements.offline_updater_installed:
+                _add_row(
+                    "offline-updater",
+                    icon_name="object-select-symbolic",
+                    icon_class="success",
+                    label=upd_name,
+                    subtitle=_("Installed"),
+                    action_label=_("Open"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["anduinos-offline-updater"], upd_name
+                    ),
+                )
+            else:
+                _add_row(
+                    "offline-updater",
+                    icon_name="window-close-symbolic",
+                    icon_class="dim-label",
+                    label=upd_name,
+                    subtitle=_("Not installed"),
+                    action_label=_("Install…"),
+                    on_click=lambda: self._start_package_install(
+                        "anduinos-offline-updater", upd_name
+                    ),
+                    install_package="anduinos-offline-updater",
+                )
+
+            rec_name = _("Recovery Environment")
+            if entitlements.recovery_ready:
+                _add_row(
+                    "recovery",
+                    icon_name="object-select-symbolic",
+                    icon_class="success",
+                    label=rec_name,
+                    subtitle=_("Ready"),
+                    action_label=_("Manage…"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["anduinos-driver-center", "--page", "recovery"], rec_name
+                    ),
+                )
+            else:
+                _add_row(
+                    "recovery",
+                    icon_name="window-close-symbolic",
+                    icon_class="dim-label",
+                    label=rec_name,
+                    subtitle=_("Not set up"),
+                    action_label=_("Set Up…"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["anduinos-driver-center", "--page", "recovery"], rec_name
+                    ),
+                )
+
+            enc_name = _("Full-Disk Encryption")
+            if entitlements.disk_encrypted:
+                _add_row(
+                    "encryption",
+                    icon_name="object-select-symbolic",
+                    icon_class="success",
+                    label=enc_name,
+                    subtitle=_("Enabled"),
+                    action_label=_("Manage…"),
+                    on_click=lambda: self._launch_feature_app(
+                        ["anduinos-driver-center", "--page", "encryption"], enc_name
+                    ),
+                    is_last=True,
+                )
+            else:
+                _add_row(
+                    "encryption",
+                    icon_name="dialog-warning-symbolic",
+                    icon_class="warning",
+                    label=enc_name,
+                    subtitle=_("Requires a fresh installation to configure"),
+                    subtitle_warning=True,
+                    is_last=True,
+                )
+
+            section.append(card)
+            return section
 
         def refresh(self) -> None:
             """Re-read local license files (zero network calls) and rebuild UI."""
@@ -1049,6 +1356,12 @@ def _build_gtk_app():
                     1,
                 )
                 info.append(meta_bar)
+
+                entitlements = self._entitlements_reader()
+                self.current_entitlements = entitlements
+                info.append(self._build_entitlements_section(entitlements))
+            else:
+                self.current_entitlements = None
 
             self.content_box.append(info)
 

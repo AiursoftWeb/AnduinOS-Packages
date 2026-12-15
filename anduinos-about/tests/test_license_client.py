@@ -45,6 +45,11 @@ from anduinos_license.crypto import (
     verify_ed25519,
     verify_signed_license,
 )
+from anduinos_license.entitlements import (
+    ProEntitlements,
+    detect_pro_entitlements,
+    install_pro_package_as_root,
+)
 from anduinos_license.hardware import (
     HardwareIdentity,
     collect_board_model_identity,
@@ -975,6 +980,156 @@ class CliTests(unittest.TestCase):
             missing = tmp / "missing"
             self.assertEqual(cli_main(["status", "--path", str(missing), "--json"]), 0)
             self.assertEqual(cli_main(["check-archive", "A1B2C-D3E4F-56789-7XYZ0", "--archive-dir", str(missing)]), 2)
+
+
+class ProEntitlementsTests(unittest.TestCase):
+    def test_detect_pro_entitlements_all_missing_and_all_ready(self):
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            xml_path = tmp / "anduinos-pro.xml"
+            wp_dir = tmp / "wallpapers"
+            upd_bin = tmp / "anduinos-offline-updater"
+
+            def empty_runner(argv, _timeout):
+                if argv[0] == "dpkg-query":
+                    return subprocess.CompletedProcess(list(argv), 1, "", "not installed")
+                if argv[0] == "lsblk":
+                    return subprocess.CompletedProcess(
+                        list(argv),
+                        0,
+                        json.dumps({
+                            "blockdevices": [
+                                {"name": "/dev/nvme0n1", "type": "disk", "fstype": None, "label": None, "uuid": None, "pkname": None},
+                                {"name": "/dev/nvme0n1p2", "type": "part", "fstype": "btrfs", "label": None, "uuid": "root-uuid-1", "pkname": "nvme0n1"},
+                            ]
+                        }),
+                        "",
+                    )
+                if argv[0] == "findmnt":
+                    return subprocess.CompletedProcess(
+                        list(argv),
+                        0,
+                        json.dumps({
+                            "filesystems": [
+                                {"source": "/dev/nvme0n1p2[/@]", "fstype": "btrfs", "uuid": "root-uuid-1"}
+                            ]
+                        }),
+                        "",
+                    )
+                return subprocess.CompletedProcess(list(argv), 1, "", "")
+
+            missing = detect_pro_entitlements(
+                runner=empty_runner,
+                wallpapers_xml=xml_path,
+                wallpapers_dir=wp_dir,
+                offline_updater_bin=upd_bin,
+            )
+            self.assertEqual(
+                missing,
+                ProEntitlements(
+                    wallpapers_ready=False,
+                    offline_updater_installed=False,
+                    recovery_ready=False,
+                    disk_encrypted=False,
+                ),
+            )
+
+            # Now populate all 4 Pro capabilities
+            wp_dir.mkdir()
+            (wp_dir / "aurora.jpg").write_bytes(b"fake-jpg")
+            xml_path.write_text("<wallpapers/>\n", encoding="utf-8")
+            upd_bin.write_text("#!/bin/sh\n", encoding="utf-8")
+
+            def ready_runner(argv, _timeout):
+                if argv[0] == "dpkg-query":
+                    return subprocess.CompletedProcess(list(argv), 0, "ii \n", "")
+                if argv[0] == "lsblk":
+                    return subprocess.CompletedProcess(
+                        list(argv),
+                        0,
+                        json.dumps({
+                            "blockdevices": [
+                                {"name": "/dev/nvme0n1", "type": "disk", "fstype": None, "label": None, "uuid": None, "pkname": None},
+                                {"name": "/dev/nvme0n1p2", "type": "part", "fstype": "ext4", "label": "AOS_RECOVERY", "uuid": "rec-uuid", "pkname": "nvme0n1"},
+                                {"name": "/dev/nvme0n1p3", "type": "part", "fstype": "crypto_LUKS", "label": None, "uuid": "luks-uuid", "pkname": "nvme0n1"},
+                                {"name": "/dev/mapper/cryptroot", "type": "crypt", "fstype": "btrfs", "label": None, "uuid": "root-uuid-enc", "pkname": "nvme0n1p3"},
+                            ]
+                        }),
+                        "",
+                    )
+                if argv[0] == "findmnt":
+                    return subprocess.CompletedProcess(
+                        list(argv),
+                        0,
+                        json.dumps({
+                            "filesystems": [
+                                {"source": "/dev/mapper/cryptroot[/@]", "fstype": "btrfs", "uuid": "root-uuid-enc"}
+                            ]
+                        }),
+                        "",
+                    )
+                return subprocess.CompletedProcess(list(argv), 0, "", "")
+
+            ready = detect_pro_entitlements(
+                runner=ready_runner,
+                wallpapers_xml=xml_path,
+                wallpapers_dir=wp_dir,
+                offline_updater_bin=upd_bin,
+            )
+            self.assertEqual(
+                ready,
+                ProEntitlements(
+                    wallpapers_ready=True,
+                    offline_updater_installed=True,
+                    recovery_ready=True,
+                    disk_encrypted=True,
+                ),
+            )
+
+    def test_install_pro_package_as_root_allowlist_license_gate_and_sync(self):
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            sync_helper = tmp / "sync-wallpapers"
+            sync_helper.write_text("#!/bin/sh\n", encoding="utf-8")
+            sync_helper.chmod(0o755)
+            calls: list[list[str]] = []
+
+            def fake_runner(argv, _timeout):
+                calls.append(list(argv))
+                return subprocess.CompletedProcess(list(argv), 0, "", "")
+
+            # 1. Arbitrary package name rejected before touching APT
+            bad = install_pro_package_as_root(
+                "bash",
+                sync_helper=sync_helper,
+                runner=fake_runner,
+                license_checker=lambda _p: True,
+            )
+            self.assertFalse(bad.ok)
+            self.assertEqual(bad.error, "PACKAGE_NOT_ALLOWED")
+            self.assertEqual(calls, [])
+
+            # 2. Unlicensed system rejected before touching APT
+            unlicensed = install_pro_package_as_root(
+                "anduinos-wallpapers-pro",
+                sync_helper=sync_helper,
+                runner=fake_runner,
+                license_checker=lambda _p: False,
+            )
+            self.assertFalse(unlicensed.ok)
+            self.assertEqual(unlicensed.error, "NOT_ACTIVATED")
+            self.assertEqual(calls, [])
+
+            # 3. Licensed system installs anduinos-wallpapers-pro and runs sync helper
+            ok = install_pro_package_as_root(
+                "anduinos-wallpapers-pro",
+                sync_helper=sync_helper,
+                runner=fake_runner,
+                license_checker=lambda _p: True,
+            )
+            self.assertTrue(ok.ok)
+            self.assertTrue(any("apt-get" in c and "anduinos-wallpapers-pro" in c for c in calls))
+            self.assertIn([str(sync_helper)], calls)
 
 
 if __name__ == "__main__":
