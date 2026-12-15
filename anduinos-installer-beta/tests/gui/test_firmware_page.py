@@ -300,7 +300,7 @@ class FirmwarePageTests(unittest.TestCase):
         )
         self.assertTrue(restart_btn.has_css_class('suggested-action'))
         skip_buttons = [w for w in buttons if w.get_label() == 'Skip']
-        self.assertEqual(len(skip_buttons), 2)
+        self.assertEqual(len(skip_buttons), 1)
 
         with (patch('pages.reboot_computer', return_value=(True, '')) as plain_reboot,
               patch('pages.reboot_to_firmware_settings') as fw_reboot):

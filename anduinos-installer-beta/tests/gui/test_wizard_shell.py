@@ -184,6 +184,22 @@ class WizardShellTests(unittest.TestCase):
             self.assertEqual(sidebar._version_label.get_label(), "AnduinOS 2.1.1")
             self.assertTrue(sidebar._version_label.get_visible())
 
+    def test_partition_bar_classification_and_rendering(self):
+        self.assertEqual(ui.classify_partition_kind("vfat", ("esp",), 512 * 1024**2), "efi")
+        self.assertEqual(ui.classify_partition_kind("ntfs", (), 60 * 1024**3), "windows")
+        self.assertEqual(ui.classify_partition_kind("btrfs", (), 100 * 1024**3), "linux")
+        self.assertEqual(ui.classify_partition_kind("linux-swap", (), 8 * 1024**3), "swap")
+        bar = ui.PartitionBar(
+            (
+                ui.PartitionSegment(512 * 1024**2, "efi"),
+                ui.PartitionSegment(60 * 1024**3, "windows"),
+                ui.PartitionSegment(67 * 1024**3, "free"),
+            ),
+            128 * 1024**3,
+        )
+        self.assertTrue(bar.has_css_class("partition-bar"))
+        self.assertEqual(bar.get_content_height(), 14)
+
 
 if __name__ == "__main__":
     unittest.main()

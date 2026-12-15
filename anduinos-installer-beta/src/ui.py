@@ -530,3 +530,111 @@ def card(*, spacing: int = 12) -> Gtk.Box:
     )
     box.add_css_class("installer-card")
     return box
+
+
+@dataclass(frozen=True)
+class PartitionSegment:
+    """One proportional slice rendered inside a disk card's PartitionBar."""
+
+    size_bytes: int
+    kind: str  # "efi" | "windows" | "linux" | "swap" | "other" | "free"
+    label: str = ""
+
+
+_PARTITION_RGB = {
+    "efi": (0.898, 0.647, 0.039),       # #e5a50a warm amber
+    "windows": (0.208, 0.518, 0.894),   # #3584e4 calm blue
+    "linux": (0.180, 0.761, 0.494),     # #2ec27e emerald
+    "swap": (0.569, 0.255, 0.675),      # #9141ac muted violet
+    "other": (0.467, 0.463, 0.482),     # #77767b cool steel
+}
+
+
+def classify_partition_kind(
+    filesystem_type: str,
+    flags: tuple[str, ...] = (),
+    size_bytes: int = 0,
+) -> str:
+    """Map filesystem metadata to a calm visual category."""
+
+    fs = (filesystem_type or "").strip().lower()
+    flag_set = {f.strip().lower() for f in flags}
+    if "esp" in flag_set or "boot" in flag_set and fs in ("vfat", "fat32", "fat16"):
+        return "efi"
+    if fs in ("vfat", "fat32", "fat16") and 0 < size_bytes <= 2 * 1024**3:
+        return "efi"
+    if fs in ("ntfs", "exfat"):
+        return "windows"
+    if fs in ("btrfs", "ext4", "ext3", "ext2", "xfs", "f2fs", "zfs", "crypto_luks"):
+        return "linux"
+    if "swap" in fs:
+        return "swap"
+    return "other"
+
+
+def _rounded_rect_path(cr, x: float, y: float, w: float, h: float, r: float) -> None:
+    import math
+
+    r = min(r, w / 2.0, h / 2.0)
+    if r <= 0:
+        cr.rectangle(x, y, w, h)
+        return
+    cr.new_sub_path()
+    cr.arc(x + w - r, y + r, r, -math.pi / 2.0, 0.0)
+    cr.arc(x + w - r, y + h - r, r, 0.0, math.pi / 2.0)
+    cr.arc(x + r, y + h - r, r, math.pi / 2.0, math.pi)
+    cr.arc(x + r, y + r, r, math.pi, 3.0 * math.pi / 2.0)
+    cr.close_path()
+
+
+class PartitionBar(Gtk.DrawingArea):
+    """Proportional rounded-pill partition layout bar drawn via Cairo."""
+
+    def __init__(self, segments: tuple[PartitionSegment, ...], total_bytes: int):
+        super().__init__(hexpand=True)
+        self._segments = tuple(s for s in segments if s.size_bytes > 0)
+        self._total_bytes = max(int(total_bytes), 1)
+        self.set_content_height(14)
+        self.add_css_class("partition-bar")
+        self.set_draw_func(self._on_draw)
+
+    def _on_draw(self, _area, cr, width: int, height: int) -> None:
+        if width <= 4 or height <= 2:
+            return
+        sm = Adw.StyleManager.get_default()
+        is_dark = sm.get_dark()
+        track_rgba = (1.0, 1.0, 1.0, 0.09) if is_dark else (0.0, 0.0, 0.0, 0.08)
+        free_rgba = (1.0, 1.0, 1.0, 0.14) if is_dark else (0.0, 0.0, 0.0, 0.11)
+
+        radius = min(height / 2.0, 6.0)
+        # Clip everything to one clean outer pill track
+        _rounded_rect_path(cr, 0.0, 0.0, float(width), float(height), radius)
+        cr.set_source_rgba(*track_rgba)
+        cr.fill_preserve()
+        cr.clip()
+
+        if not self._segments:
+            return
+
+        gap = 2.0 if len(self._segments) > 1 else 0.0
+        usable = max(1.0, float(width) - gap * (len(self._segments) - 1))
+        total_seg_bytes = max(self._total_bytes, sum(s.size_bytes for s in self._segments))
+        min_px = 6.0 if usable >= 12.0 * len(self._segments) else 2.0
+
+        raw_widths = [max(min_px, usable * (s.size_bytes / total_seg_bytes)) for s in self._segments]
+        total_raw = sum(raw_widths)
+        # Only scale down if minimum widths exceed usable width; otherwise preserve true free-tail proportion.
+        scale = usable / total_raw if total_raw > usable else 1.0
+        widths = [w * scale for w in raw_widths]
+
+        x = 0.0
+        for seg, seg_w in zip(self._segments, widths):
+            if seg.kind == "free":
+                cr.set_source_rgba(*free_rgba)
+            else:
+                r, g, b = _PARTITION_RGB.get(seg.kind, _PARTITION_RGB["other"])
+                cr.set_source_rgba(r, g, b, 0.92 if is_dark else 0.88)
+            cr.rectangle(x, 0.0, seg_w, float(height))
+            cr.fill()
+            x += seg_w + gap
+

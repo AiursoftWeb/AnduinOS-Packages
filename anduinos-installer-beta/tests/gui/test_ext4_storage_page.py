@@ -445,9 +445,9 @@ class Ext4StoragePageTests(unittest.TestCase):
                                  for w in descendants(page)))
             widgets = list(descendants(page))
             self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
-            self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+            self.assertTrue(any(w.has_css_class("installer-page-header") for w in widgets))
             self.assertTrue(any(
-                isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                isinstance(w, Gtk.Label) and w.has_css_class("installer-page-header-title")
                 and w.get_text() == "Advanced: Manual Partitioning"
                 for w in widgets
             ))
