@@ -1,0 +1,162 @@
+"""Verify the velvet shell, 6-stage step sidebar, jump-back, and breakpoints."""
+
+import time
+import unittest
+
+import main as installer_main
+import ui
+from gi.repository import Adw, GLib, Gtk
+
+
+def _settle(duration: float = 0.25) -> None:
+    deadline = time.monotonic() + duration
+    context = GLib.MainContext.default()
+    while time.monotonic() < deadline:
+        while context.pending():
+            context.iteration(False)
+        time.sleep(0.005)
+
+
+def _dummy_page(tag: str, title: str) -> Adw.NavigationPage:
+    page = Adw.NavigationPage(title=title)
+    page.set_tag(tag)
+    page.set_child(Gtk.Label(label=title))
+    return page
+
+
+class WizardShellTests(unittest.TestCase):
+    def test_six_stage_mapping_covers_real_route_without_reordering(self):
+        self.assertEqual(len(ui.WIZARD_STAGES), 6)
+        ordered_tags = (
+            "welcome",
+            "keyboard",
+            "network",
+            "software",
+            "edition",
+            "disk",
+            "storage-strategy",
+            "disk-layout",
+            "user",
+            "advanced-options",
+            "timezone",
+            "china-sources",
+            "summary",
+        )
+        indices = [ui.stage_index_for_page(tag) for tag in ordered_tags]
+        self.assertTrue(all(idx is not None for idx in indices))
+        self.assertEqual(indices, sorted(indices))
+        self.assertFalse(ui.sidebar_visible_for_page("welcome"))
+        self.assertFalse(ui.sidebar_visible_for_page("progress"))
+        self.assertTrue(ui.sidebar_visible_for_page("keyboard"))
+        self.assertTrue(ui.sidebar_visible_for_page("disk"))
+        self.assertTrue(ui.sidebar_visible_for_page("summary"))
+
+    def test_sidebar_hides_on_welcome_and_progress_and_jumps_back_cleanly(self):
+        shared = {
+            "lang": "zh_CN",
+            "keyboard": "cn",
+            "network_connected": True,
+            "has_pro_entitlement": False,
+            "disk": "/dev/nvme0n1",
+            "filesystem": "btrfs",
+            "username": "anduin",
+            "timezone": "Asia/Shanghai",
+            "installation_running": False,
+        }
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        nav, split, sidebar = installer_main.build_installer_shell(
+            window, shared, "AnduinOS Installer"
+        )
+        nav.set_animate_transitions(False)
+        welcome = _dummy_page("welcome", "Welcome")
+        keyboard = _dummy_page("keyboard", "Keyboard")
+        software = _dummy_page("software", "Software")
+        disk = _dummy_page("disk", "Disk")
+        user = _dummy_page("user", "Account")
+        summary = _dummy_page("summary", "Summary")
+        progress = _dummy_page("progress", "Progress")
+
+        nav.push(welcome)
+        window.present()
+        _settle()
+        self.assertFalse(split.get_show_sidebar())
+        self.assertFalse(window._sidebar_toggle.get_visible())
+
+        for page in (keyboard, software, disk, user, summary):
+            nav.push(page)
+        _settle()
+        self.assertTrue(split.get_show_sidebar())
+        self.assertFalse(split.get_collapsed())
+
+        # Completed steps 0..4 are clickable; active step 5 is bright but non-interactive.
+        rows = sidebar._rows
+        for idx in range(5):
+            self.assertTrue(rows[idx][1].get_can_target())
+            self.assertTrue(rows[idx][1].has_css_class("installer-step-done"))
+            self.assertEqual(rows[idx][2].get_icon_name(), "object-select-symbolic")
+            self.assertTrue(rows[idx][2].has_css_class("installer-step-icon"))
+        self.assertFalse(rows[5][1].get_can_target())
+        self.assertTrue(rows[5][1].has_css_class("installer-step-active"))
+
+        # Check live completed summaries.
+        self.assertIn("nvme0n1", rows[3][4].get_label())
+        self.assertIn("Btrfs", rows[3][4].get_label())
+        self.assertIn("anduin", rows[4][4].get_label())
+
+        # Click completed stage 3 (Disk & Storage) -> pops back to disk while preserving username.
+        rows[3][1].emit("clicked")
+        _settle()
+        self.assertIs(nav.get_visible_page(), disk)
+        self.assertEqual(shared["username"], "anduin")
+        self.assertTrue(rows[3][1].has_css_class("installer-step-active"))
+        self.assertTrue(rows[4][1].has_css_class("installer-step-upcoming"))
+        self.assertFalse(rows[4][1].get_can_target())
+        # Emitting clicked on an upcoming stage is ignored.
+        rows[4][1].emit("clicked")
+        _settle()
+        self.assertIs(nav.get_visible_page(), disk)
+
+        # Pushing progress hides sidebar again so Slides stay full width.
+        nav.push(progress)
+        _settle()
+        self.assertFalse(split.get_show_sidebar())
+        self.assertFalse(window._sidebar_toggle.get_visible())
+
+    def test_narrow_window_collapses_sidebar_and_shows_toggle(self):
+        shared = {"lang": "en_US", "installation_running": False}
+        window = Adw.Window(default_width=800, default_height=600)
+        self.addCleanup(window.destroy)
+        nav, split, _sidebar = installer_main.build_installer_shell(
+            window, shared, "AnduinOS Installer"
+        )
+        nav.push(_dummy_page("welcome", "Welcome"))
+        nav.push(_dummy_page("disk", "Disk"))
+        window.present()
+        _settle()
+        self.assertTrue(split.get_collapsed())
+        self.assertFalse(split.get_show_sidebar())
+        self.assertTrue(window._sidebar_toggle.get_visible())
+
+    def test_window_theme_syncs_dark_and_light_classes(self):
+        sm = Adw.StyleManager.get_default()
+        previous = sm.get_color_scheme()
+        self.addCleanup(sm.set_color_scheme, previous)
+
+        window = Adw.Window(default_width=900, default_height=640)
+        self.addCleanup(window.destroy)
+        ui.bind_window_theme(window)
+
+        sm.set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        _settle(0.05)
+        self.assertTrue(window.has_css_class("installer-dark"))
+        self.assertFalse(window.has_css_class("installer-light"))
+
+        sm.set_color_scheme(Adw.ColorScheme.FORCE_LIGHT)
+        _settle(0.05)
+        self.assertTrue(window.has_css_class("installer-light"))
+        self.assertFalse(window.has_css_class("installer-dark"))
+
+
+if __name__ == "__main__":
+    unittest.main()

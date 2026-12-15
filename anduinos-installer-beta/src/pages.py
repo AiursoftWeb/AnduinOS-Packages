@@ -453,7 +453,7 @@ def _page_subtitle(key: str, lang: str) -> Gtk.Label:
 def _nav_box(lang, on_back, on_next, next_label=N_("Next"),
              next_sensitive=True, next_destructive=False, stage=0,
              show_back=True, shared=None, page_tag=""):
-    """Persistent-looking bottom bar with guarded navigation and progress."""
+    """Clean bottom navigation bar with Back and primary Next actions."""
     box = Gtk.CenterBox()
     box.add_css_class("wizard-navigation")
 
@@ -461,25 +461,8 @@ def _nav_box(lang, on_back, on_next, next_label=N_("Next"),
     back.set_visible(show_back)
     box.set_start_widget(back)
 
-    dots = Gtk.Box(
-        orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=8,
-        halign=Gtk.Align.CENTER,
-        valign=Gtk.Align.CENTER,
-    )
-    dots.add_css_class("wizard-dots")
     if shared is not None and page_tag:
-        _wizard_progress_controller(shared).register(dots, page_tag)
-    else:
-        for index in range(5):
-            dot = Gtk.Box()
-            dot.add_css_class("wizard-dot")
-            if index < stage:
-                dot.add_css_class("wizard-dot-complete")
-            elif index == stage:
-                dot.add_css_class("wizard-dot-active")
-            dots.append(dot)
-    box.set_center_widget(dots)
+        _wizard_progress_controller(shared).refresh()
 
     css = ["destructive-action"] if next_destructive else ["suggested-action"]
     nxt = _nav_btn(next_label, lang, on_next,
@@ -516,74 +499,42 @@ def _compact_page_header(title, subtitle=None):
 
 
 def _set_page_content(page, content, *, scroll_body=False):
-    """Keep the page title and navigation reachable on short displays."""
+    """Keep the page header and navigation reachable on short displays."""
 
     children = []
     child = content.get_first_child()
     while child is not None:
         children.append(child)
         child = child.get_next_sibling()
-    hero = next((child for child in children
-                 if child.has_css_class("installer-hero")), None)
-    if hero is None:
+    header = next((child for child in children
+                   if child.has_css_class("installer-page-header")), None)
+    if header is None:
         page.set_child(content)
         return
-
-    compact_title = Gtk.Label(
-        visible=False, wrap=True, margin_top=8,
-        margin_start=24, margin_end=24,
-    )
-    compact_title.add_css_class("title-3")
-    hero._title_label.bind_property(
-        "label", compact_title, "label", GObject.BindingFlags.SYNC_CREATE
-    )
-    content.insert_child_after(compact_title, hero)
 
     if scroll_body:
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
                        spacing=content.get_spacing())
-        for child in children[children.index(hero) + 1:-1]:
+        for child in children[children.index(header) + 1:-1]:
             content.remove(child)
             body.append(child)
         scroll = _scrolled_window(
             vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
         )
         scroll.set_child(body)
-        content.insert_child_after(scroll, compact_title)
+        content.insert_child_after(scroll, header)
 
-    responsive = Adw.BreakpointBin(width_request=720, height_request=360)
+    responsive = Adw.BreakpointBin(width_request=480, height_request=360)
     responsive.set_child(content)
     compact = Adw.Breakpoint.new(
         Adw.BreakpointCondition.parse("max-height: 620px")
     )
-    compact_state = {"small_screen": False, "force_compact": False}
-
-    def _apply_hero_visibility():
-        is_compact = compact_state["small_screen"] or compact_state["force_compact"]
-        hero.set_visible(not is_compact)
-        compact_title.set_visible(is_compact)
-
-    def _on_compact_apply(_bp):
-        compact_state["small_screen"] = True
-        _apply_hero_visibility()
-
-    def _on_compact_unapply(_bp):
-        compact_state["small_screen"] = False
-        _apply_hero_visibility()
-
-    def _set_force_compact(force: bool) -> None:
-        compact_state["force_compact"] = bool(force)
-        _apply_hero_visibility()
-
-    compact.connect("apply", _on_compact_apply)
-    compact.connect("unapply", _on_compact_unapply)
     child = content.get_first_child()
     while child is not None:
         if isinstance(child, Gtk.ScrolledWindow):
             compact.add_setter(child, "vscrollbar-policy", Gtk.PolicyType.ALWAYS)
         child = child.get_next_sibling()
     responsive.add_breakpoint(compact)
-    page._set_force_compact = _set_force_compact
     page.set_child(responsive)
 
 
@@ -695,37 +646,17 @@ _UNCONDITIONAL_PAGE_ROUTE = (
 
 
 class _WizardProgressController:
-    """Keep every footer synchronized with one actual planned page route."""
+    """Keep the planned page route and left step sidebar synchronized."""
 
     def __init__(self, shared):
         self.shared = shared
-        self.views = []
-
-    def register(self, dots, page_tag):
-        self.views.append((dots, page_tag))
-        self.refresh()
 
     def refresh(self):
         route = _planned_page_route(self.shared)
         self.shared["_planned_page_route"] = route
-        for dots, page_tag in self.views:
-            child = dots.get_first_child()
-            while child is not None:
-                next_child = child.get_next_sibling()
-                dots.remove(child)
-                child = next_child
-            try:
-                current = route.index(page_tag)
-            except ValueError:
-                continue
-            for index, tag in enumerate(route):
-                dot = Gtk.Box(tooltip_text=tag.replace("-", " ").title())
-                dot.add_css_class("wizard-dot")
-                if index < current:
-                    dot.add_css_class("wizard-dot-complete")
-                elif index == current:
-                    dot.add_css_class("wizard-dot-active")
-                dots.append(dot)
+        refresh_sidebar = self.shared.get("_refresh_wizard_sidebar")
+        if callable(refresh_sidebar):
+            refresh_sidebar()
 
 
 def _wizard_progress_controller(shared):
@@ -1420,8 +1351,8 @@ def build_low_battery_page(shared, nav_view, result: PowerProbeResult):
             hero._icon_box.remove(old_hero_icon)
         hero._icon_box.append(
             icon_picture(
-                "emblem-ok-symbolic" if safe else "battery-caution-symbolic",
-                62,
+                "object-select-symbolic" if safe else "battery-caution-symbolic",
+                28,
             )
         )
         status_heading.set_label(

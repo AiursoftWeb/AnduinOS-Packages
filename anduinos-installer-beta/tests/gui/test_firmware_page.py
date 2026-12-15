@@ -226,16 +226,16 @@ class FirmwarePageTests(unittest.TestCase):
                     self.settle()
 
                     widgets = list(descendants(self.page))
-                    hero = next(w for w in widgets
-                                if w.has_css_class('installer-hero'))
+                    header = next(w for w in widgets
+                                  if w.has_css_class('installer-page-header'))
                     result = next(w for w in widgets if isinstance(w, Gtk.Label)
                                   and 'firmware I/O error' in w.get_label())
                     heading = next(w for w in widgets if isinstance(w, Gtk.Label)
                                    and w.has_css_class('heading'))
                     scroll = next(w for w in widgets
                                   if isinstance(w, Gtk.ScrolledWindow))
-                    self.assertEqual(hero.get_visible(), height > 620)
-                    self.assertEqual(hero._title_label.get_label(),
+                    self.assertTrue(header.get_visible())
+                    self.assertEqual(header._title_label.get_label(),
                                      'Unable to determine Secure Boot support')
                     self.assertTrue(any(w.has_css_class('installer-card')
                                         and w.get_mapped() for w in widgets))
