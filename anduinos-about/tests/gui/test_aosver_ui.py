@@ -15,6 +15,7 @@ from gi.repository import Adw, Gio, GLib, Gtk
 from anduinos_license import aosver_app
 from anduinos_license.client import ActivationOutcome, ActivationResult
 from anduinos_license.crypto import LicenseEnvelope
+from anduinos_license.entitlements import PackageInstallResult, ProEntitlements
 from anduinos_license.state import LicenseStatus, SystemLicenseState
 
 
@@ -367,6 +368,109 @@ class AosverGuiTests(unittest.TestCase):
                     self.assertIn("www.anduinos.com/pro", form.status_label.get_label())
                 finally:
                     dialog.destroy()
+            finally:
+                win.destroy()
+
+    def test_state4_pro_features_all_ready_launch_expected_apps(self):
+        launched: list[list[str]] = []
+        ready = ProEntitlements(
+            wallpapers_ready=True,
+            offline_updater_installed=True,
+            recovery_ready=True,
+            disk_encrypted=True,
+        )
+        with patch.object(aosver_app, "_", side_effect=lambda s: s):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=self._activated_status,
+                overview_reader=lambda: self.overview,
+                entitlements_reader=lambda: ready,
+                launch_app_fn=lambda cmd: (launched.append(list(cmd)) or True),
+            )
+            try:
+                labels = _all_labels(win)
+                self.assertIn("Pro Features", labels)
+                self.assertIn("Exclusive Wallpapers", labels)
+                self.assertIn("Offline Updater", labels)
+                self.assertIn("Recovery Environment", labels)
+                self.assertIn("Full-Disk Encryption", labels)
+                self.assertIn("Enabled", labels)
+                self.assertNotIn("Requires a fresh installation to configure", labels)
+
+                self.assertEqual(
+                    set(win.entitlement_buttons.keys()),
+                    {"wallpapers", "offline-updater", "recovery", "encryption"},
+                )
+                win.entitlement_buttons["wallpapers"].emit("clicked")
+                win.entitlement_buttons["offline-updater"].emit("clicked")
+                win.entitlement_buttons["recovery"].emit("clicked")
+                win.entitlement_buttons["encryption"].emit("clicked")
+                self.assertEqual(
+                    launched,
+                    [
+                        ["gnome-control-center", "background"],
+                        ["anduinos-offline-updater"],
+                        ["anduinos-driver-center", "--page", "recovery"],
+                        ["anduinos-driver-center", "--page", "encryption"],
+                    ],
+                )
+            finally:
+                win.destroy()
+
+    def test_state4_upgraded_pro_shows_encryption_warning_and_installs_wallpapers(self):
+        ent_state = {
+            "current": ProEntitlements(
+                wallpapers_ready=False,
+                offline_updater_installed=False,
+                recovery_ready=False,
+                disk_encrypted=False,
+            )
+        }
+        installed_pkgs: list[str] = []
+
+        def fake_install(pkg: str) -> PackageInstallResult:
+            installed_pkgs.append(pkg)
+            if pkg == "anduinos-wallpapers-pro":
+                ent_state["current"] = ProEntitlements(
+                    wallpapers_ready=True,
+                    offline_updater_installed=False,
+                    recovery_ready=False,
+                    disk_encrypted=False,
+                )
+            return PackageInstallResult(ok=True, package=pkg)
+
+        with (
+            patch.object(aosver_app, "_", side_effect=lambda s: s),
+            patch.object(aosver_app.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
+            patch.object(GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
+        ):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=self._activated_status,
+                overview_reader=lambda: self.overview,
+                entitlements_reader=lambda: ent_state["current"],
+                install_package_fn=fake_install,
+            )
+            try:
+                labels = _all_labels(win)
+                self.assertIn("Requires a fresh installation to configure", labels)
+                self.assertNotIn("encryption", win.entitlement_buttons)
+                self.assertEqual(win.entitlement_buttons["wallpapers"].get_label(), "Install…")
+                self.assertEqual(win.entitlement_buttons["offline-updater"].get_label(), "Install…")
+                self.assertEqual(win.entitlement_buttons["recovery"].get_label(), "Set Up…")
+
+                warning_icons = [
+                    w for w in _descendants(win)
+                    if isinstance(w, Gtk.Image)
+                    and w.get_icon_name() == "dialog-warning-symbolic"
+                    and w.has_css_class("warning")
+                ]
+                self.assertEqual(len(warning_icons), 1)
+
+                # Clicking Install… installs anduinos-wallpapers-pro and refreshes UI
+                win.entitlement_buttons["wallpapers"].emit("clicked")
+                self.assertEqual(installed_pkgs, ["anduinos-wallpapers-pro"])
+                self.assertEqual(win.entitlement_buttons["wallpapers"].get_label(), "Open Settings")
             finally:
                 win.destroy()
 

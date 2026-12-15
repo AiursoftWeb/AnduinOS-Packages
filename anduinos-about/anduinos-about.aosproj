@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-about</PackageName>
-    <PackageVersion>2.1.0-5+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-6+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS version viewer (aosver) and shared Pro offline verification, activation client, and hardware probe toolkit</PackageDescription>
     <Section>admin</Section>
@@ -41,6 +41,7 @@
     <IncludeFile Include="src/anduinos_license/client.py" Target="/usr/lib/python3/dist-packages/anduinos_license/client.py" />
     <IncludeFile Include="src/anduinos_license/cli.py" Target="/usr/lib/python3/dist-packages/anduinos_license/cli.py" />
     <IncludeFile Include="src/anduinos_license/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_license/i18n.py" />
+    <IncludeFile Include="src/anduinos_license/entitlements.py" Target="/usr/lib/python3/dist-packages/anduinos_license/entitlements.py" />
     <IncludeFile Include="src/anduinos_license/aosver_app.py" Target="/usr/lib/python3/dist-packages/anduinos_license/aosver_app.py" />
     <IncludeScript Include="scripts/aosver" Target="/usr/bin/aosver" />
     <IncludeScript Include="scripts/anduinos-license" Target="/usr/bin/anduinos-license" />

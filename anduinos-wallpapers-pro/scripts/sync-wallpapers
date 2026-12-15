@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Sync staged AnduinOS Pro wallpapers into GNOME's wallpaper library.
+
+Design rules:
+- Package assets are staged in ``/usr/share/anduinos-pro-wallpapers/`` so that
+  installing the package on an unactivated / Community system does not expose
+  the wallpapers in GNOME Settings automatically.
+- When the local system has an active AnduinOS 2 Pro license (permanent or
+  active Preview, verified offline via ``anduinos_license``), this script
+  publishes all staged wallpapers into ``/usr/share/backgrounds/anduinos-pro/``
+  using COW reflink copies when supported (zero extra space on Btrfs), prunes
+  retired wallpaper files from upgrades, and publishes
+  ``/usr/share/gnome-background-properties/anduinos-pro.xml``.
+- When the system is NOT currently licensed (e.g. Community install or an
+  expired 30-day Preview), this script does nothing and NEVER deletes
+  previously published wallpapers, honoring the promise that wallpapers
+  installed during Pro Preview stay permanently usable.
+- Passing ``--remove`` (invoked by ``postrm`` on package removal/purge) cleans
+  up the published target directory and XML file.
+"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+DEFAULT_STAGING_DIR = Path("/usr/share/anduinos-pro-wallpapers")
+DEFAULT_TARGET_DIR = Path("/usr/share/backgrounds/anduinos-pro")
+DEFAULT_XML_TARGET = Path("/usr/share/gnome-background-properties/anduinos-pro.xml")
+DEFAULT_ETC_DIR = Path("/etc/anduinos")
+_ALLOWED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp"})
+
+
+def _load_license_reader():
+    try:
+        from anduinos_license.state import read_system_license
+        return read_system_license
+    except ModuleNotFoundError:
+        repo_src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+        if repo_src.is_dir() and str(repo_src) not in sys.path:
+            sys.path.insert(0, str(repo_src))
+        from anduinos_license.state import read_system_license
+        return read_system_license
+
+
+def _file_sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _files_identical(src: Path, dst: Path) -> bool:
+    if not dst.is_file() or dst.is_symlink():
+        return False
+    try:
+        if src.stat().st_size != dst.stat().st_size:
+            return False
+        return _file_sha256(src) == _file_sha256(dst)
+    except OSError:
+        return False
+
+
+def _copy_atomic_reflink(src: Path, dst: Path, mode: int = 0o644) -> None:
+    parent = dst.parent
+    if parent.is_symlink():
+        raise RuntimeError(f"Refusing to write through symlink directory: {parent}")
+    parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_symlink():
+        raise RuntimeError(f"Refusing to overwrite symlink: {dst}")
+
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dst.name}-", suffix=".tmp", dir=str(parent))
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        cp_res = subprocess.run(
+            ["cp", "--reflink=auto", "--no-preserve=ownership", str(src), str(tmp_path)],
+            capture_output=True,
+            check=False,
+        )
+        if cp_res.returncode != 0:
+            shutil.copyfile(src, tmp_path)
+        os.chmod(tmp_path, mode)
+        os.replace(tmp_path, dst)
+    except BaseException:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
+def sync_wallpapers(
+    *,
+    staging_dir: Path = DEFAULT_STAGING_DIR,
+    target_dir: Path = DEFAULT_TARGET_DIR,
+    xml_target: Path = DEFAULT_XML_TARGET,
+    etc_dir: Path = DEFAULT_ETC_DIR,
+    verify_board_model: bool = True,
+    board_model_hash: str | None = None,
+    public_keys: dict[str, str] | None = None,
+    now: datetime | None = None,
+) -> tuple[bool, int]:
+    """Publish staged wallpapers when licensed; preserve existing files if unlicensed.
+
+    Returns ``(synced, count)`` where ``synced`` is True when the system is
+    licensed and wallpapers were synchronized.
+    """
+    read_system_license = _load_license_reader()
+    status = read_system_license(
+        etc_dir,
+        verify_board_model=verify_board_model,
+        board_model_hash=board_model_hash,
+        public_keys=public_keys,
+        now=now,
+    )
+    if not status.licensed:
+        return False, 0
+
+    wallpapers_src = staging_dir / "wallpapers"
+    xml_src = staging_dir / "anduinos-pro.xml"
+    if not wallpapers_src.is_dir() or not xml_src.is_file():
+        return False, 0
+
+    if target_dir.is_symlink():
+        raise RuntimeError(f"Refusing to sync into symlink directory: {target_dir}")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    os.chmod(target_dir, 0o755)
+
+    staged_files = {
+        p.name: p
+        for p in sorted(wallpapers_src.iterdir())
+        if p.is_file() and not p.is_symlink() and p.suffix.lower() in _ALLOWED_EXTENSIONS
+    }
+
+    for name, src_path in staged_files.items():
+        dst_path = target_dir / name
+        if not _files_identical(src_path, dst_path):
+            _copy_atomic_reflink(src_path, dst_path, mode=0o644)
+
+    # Prune retired wallpapers on package upgrades
+    for existing in list(target_dir.iterdir()):
+        if existing.name.startswith("."):
+            continue
+        if existing.name not in staged_files:
+            if existing.is_file() or existing.is_symlink():
+                existing.unlink(missing_ok=True)
+
+    if not _files_identical(xml_src, xml_target):
+        _copy_atomic_reflink(xml_src, xml_target, mode=0o644)
+
+    return True, len(staged_files)
+
+
+def remove_published_wallpapers(
+    *,
+    target_dir: Path = DEFAULT_TARGET_DIR,
+    xml_target: Path = DEFAULT_XML_TARGET,
+) -> None:
+    """Remove published wallpapers and GNOME XML on package removal/purge."""
+    if xml_target.is_file() or xml_target.is_symlink():
+        xml_target.unlink(missing_ok=True)
+    if target_dir.is_dir() and not target_dir.is_symlink():
+        shutil.rmtree(target_dir, ignore_errors=True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="sync-wallpapers",
+        description="Synchronize AnduinOS Pro exclusive wallpapers when Pro is activated.",
+    )
+    parser.add_argument("--staging-dir", type=Path, default=DEFAULT_STAGING_DIR)
+    parser.add_argument("--target-dir", type=Path, default=DEFAULT_TARGET_DIR)
+    parser.add_argument("--xml-target", type=Path, default=DEFAULT_XML_TARGET)
+    parser.add_argument("--etc-dir", type=Path, default=DEFAULT_ETC_DIR)
+    parser.add_argument("--remove", action="store_true", help="Remove published wallpapers on package uninstall.")
+    args = parser.parse_args(argv)
+
+    if args.remove:
+        remove_published_wallpapers(target_dir=args.target_dir, xml_target=args.xml_target)
+        return 0
+
+    try:
+        synced, count = sync_wallpapers(
+            staging_dir=args.staging_dir,
+            target_dir=args.target_dir,
+            xml_target=args.xml_target,
+            etc_dir=args.etc_dir,
+        )
+    except Exception as exc:
+        print(f"anduinos-wallpapers-pro: sync skipped ({exc})", file=sys.stderr)
+        return 1
+
+    if synced:
+        print(
+            f"anduinos-wallpapers-pro: Installed {count} exclusive Pro wallpapers into Appearance Settings.",
+            file=sys.stderr,
+        )
+    elif args.xml_target.is_file():
+        print(
+            "anduinos-wallpapers-pro: AnduinOS 2 Pro is not currently active on this device.\n"
+            "anduinos-wallpapers-pro: Your previously installed Pro wallpapers have been kept. "
+            "Activate AnduinOS 2 Pro (https://www.anduinos.com/pro) and reinstall this package to receive wallpaper updates:\n"
+            "anduinos-wallpapers-pro:   sudo apt install --reinstall anduinos-wallpapers-pro",
+            file=sys.stderr,
+        )
+    else:
+        print(
+            "anduinos-wallpapers-pro: AnduinOS 2 Pro is not activated on this device, "
+            "so the exclusive wallpapers were not installed into Appearance Settings.\n"
+            "anduinos-wallpapers-pro: Please activate AnduinOS 2 Pro in About AnduinOS (aosver) "
+            "or visit https://www.anduinos.com/pro, then reinstall this package to use these wallpapers:\n"
+            "anduinos-wallpapers-pro:   sudo apt install --reinstall anduinos-wallpapers-pro",
+            file=sys.stderr,
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -8212,7 +8212,8 @@ def incomplete_feature_steps(outcomes):
     """Report missing features, not a transient probe that later recovered."""
     features = {
         "install-language-packs", "install-input-method",
-        "install-multimedia-codecs", "install-intel-media", "refresh-package-indexes",
+        "install-multimedia-codecs", "install-intel-media", "install-pro-packages",
+        "refresh-package-indexes",
         "upgrade-system", "ensure-snapshots-manager",
         "create-factory-snapshot", "deploy-recovery-environment",
         "install-third-party-drivers",
@@ -8297,6 +8298,9 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         ),
         "activate-pro-license": _(
             "Activate AnduinOS online", lang
+        ),
+        "install-pro-packages": _(
+            "Install AnduinOS Pro packages", lang
         ),
         "select-fastest-apt-mirror": _(
             "Select fastest package mirror", lang

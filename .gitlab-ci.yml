@@ -372,6 +372,14 @@ anduinos-wallpapers:
   variables:
     PACKAGE_DIR: anduinos-wallpapers
 
+anduinos-wallpapers-pro:
+  extends: .publish
+  needs:
+    - test-all
+    - anduinos-about
+  variables:
+    PACKAGE_DIR: anduinos-wallpapers-pro
+
 alsa-ucm-conf-anduinos:
   extends: .publish
   needs:
@@ -660,6 +668,7 @@ anduinos-installer-beta:
     - anduinos-swap-config
     - anduinos-secureboot-toolkit
     - anduinos-about
+    - anduinos-wallpapers-pro
   variables:
     PACKAGE_DIR: anduinos-installer-beta
 

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-installer-beta</PackageName>
-    <PackageVersion>2.1.0-51+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-52+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS GTK4 native installer — ground-up rewrite replacing Ubiquity</PackageDescription>
     <Section>admin</Section>
@@ -103,6 +103,8 @@
     <Suggest Include="anduinos-multimedia-codecs" />
     <!-- Bundled for the optional regional-source installation step. -->
     <Suggest Include="anduinos-apt-config-for-china" />
+    <!-- Downloaded online during Pro installation after activation succeeds. -->
+    <Suggest Include="anduinos-wallpapers-pro" />
     <!-- Required by the gated encrypted-boot path. Suggests records its
          availability without replacing an existing ordinary Ubuntu loader. -->
     <Suggest Include="anduinos-grub (&gt;= 2.1.0-9)" />

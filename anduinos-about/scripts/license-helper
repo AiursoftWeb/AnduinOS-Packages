@@ -10,6 +10,9 @@ Subcommands (invoked via Polkit):
   delete ``license-unsigned.bin`` ONLY on success.
 - ``activate-code``: read ``{"code": "..."}`` on stdin (never argv), activate
   online with exact root hardware identity, and write signed license on success.
+- ``install-pro-package <package>``: verify local Pro license and install an
+  allowlisted Pro add-on package (``anduinos-wallpapers-pro`` or
+  ``anduinos-offline-updater``) via APT.
 """
 
 from __future__ import annotations
@@ -24,6 +27,11 @@ from anduinos_license.client import (
 )
 from anduinos_license.code import try_normalize_code
 from anduinos_license.crypto import LicenseVerificationError
+from anduinos_license.entitlements import (
+    PRO_INSTALLABLE_PACKAGES,
+    install_pro_package_as_root,
+    trigger_wallpaper_sync,
+)
 from anduinos_license.hardware import collect_hardware_identity_privileged
 from anduinos_license.protocol import DEFAULT_SERVER_URL
 from anduinos_license.state import LicenseInstallError, write_verified_license
@@ -44,7 +52,10 @@ def _parse_server_url(args: list[str]) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
-        print("Usage: license-helper <install|activate-saved|activate-code>", file=sys.stderr)
+        print(
+            "Usage: license-helper <install|activate-saved|activate-code|install-pro-package>",
+            file=sys.stderr,
+        )
         return 2
     if os.geteuid() != 0:
         print("license-helper must run as root.", file=sys.stderr)
@@ -64,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             envelope = json.loads(raw)
             verified = write_verified_license(envelope)
+            trigger_wallpaper_sync()
         except (ValueError, LicenseVerificationError, LicenseInstallError) as error:
             print(str(error), file=sys.stderr)
             return 1
@@ -78,6 +90,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             server_url = _parse_server_url(rest)
             result = activate_saved_code_as_root(server_url=server_url)
+            if result.granted:
+                trigger_wallpaper_sync()
         except (ValueError, LicenseInstallError, LicenseVerificationError) as error:
             print(str(error), file=sys.stderr)
             return 1
@@ -109,13 +123,29 @@ def main(argv: list[str] | None = None) -> int:
             )
             if result.granted and result.signed_license:
                 write_verified_license(result.signed_license, remove_unsigned=True)
+                trigger_wallpaper_sync()
         except (ValueError, LicenseInstallError, LicenseVerificationError) as error:
             print(str(error), file=sys.stderr)
             return 1
         print(json.dumps(result.to_dict()))
         return 0 if result.granted else 1
 
-    print("Usage: license-helper <install|activate-saved|activate-code>", file=sys.stderr)
+    if action == "install-pro-package":
+        if len(rest) != 1 or rest[0] not in PRO_INSTALLABLE_PACKAGES:
+            print("Usage: license-helper install-pro-package <package>", file=sys.stderr)
+            return 2
+        pkg_result = install_pro_package_as_root(rest[0])
+        print(json.dumps({
+            "ok": pkg_result.ok,
+            "package": pkg_result.package,
+            "error": pkg_result.error,
+        }))
+        return 0 if pkg_result.ok else 1
+
+    print(
+        "Usage: license-helper <install|activate-saved|activate-code|install-pro-package>",
+        file=sys.stderr,
+    )
     return 2
 
 
