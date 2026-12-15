@@ -342,7 +342,7 @@ def _build_gtk_app():
         background: alpha(@window_fg_color, 0.045);
         border: 1px solid alpha(@window_fg_color, 0.08);
         border-radius: 10px;
-        padding: 10px 14px;
+        padding: 7px 12px;
     }
     .aosver-meta-key {
         font-size: 11px;
@@ -358,14 +358,11 @@ def _build_gtk_app():
         opacity: 0.68;
         letter-spacing: 0.03em;
     }
-    .aosver-entitlements-box {
+    .aosver-entitlement-tile {
         background: alpha(@window_fg_color, 0.045);
         border: 1px solid alpha(@window_fg_color, 0.08);
         border-radius: 10px;
-        padding: 4px 12px;
-    }
-    .aosver-entitlement-row {
-        padding: 5px 2px;
+        padding: 6px 10px;
     }
     .aosver-entitlement-title {
         font-size: 12.5px;
@@ -380,9 +377,9 @@ def _build_gtk_app():
         color: @warning_color;
     }
     .aosver-entitlement-btn {
-        min-height: 26px;
-        padding: 2px 10px;
-        font-size: 12px;
+        min-height: 24px;
+        padding: 1px 9px;
+        font-size: 11.5px;
     }
     .aosver-code-entry {
         font-family: monospace;
@@ -446,14 +443,13 @@ def _build_gtk_app():
         label.set_valign(Gtk.Align.CENTER)
         return label
 
-    def _make_logo(pixel_size: int = 56) -> Gtk.Widget:
+    def _make_logo(pixel_size: int = 48) -> Gtk.Widget:
         logo_path = _icon_path()
         if logo_path is not None:
-            pic = Gtk.Picture.new_for_filename(str(logo_path))
-            pic.set_size_request(pixel_size, pixel_size)
-            pic.set_can_shrink(True)
-            pic.set_valign(Gtk.Align.CENTER)
-            return pic
+            img = Gtk.Image.new_from_file(str(logo_path))
+            img.set_pixel_size(pixel_size)
+            img.set_valign(Gtk.Align.CENTER)
+            return img
         img = Gtk.Image.new_from_icon_name("computer-symbolic")
         img.set_pixel_size(pixel_size)
         return img
@@ -796,7 +792,7 @@ def _build_gtk_app():
             super().__init__(
                 application=app,
                 title=_("About AnduinOS"),
-                default_width=600,
+                default_width=640,
                 default_height=340,
                 resizable=False,
             )
@@ -839,7 +835,12 @@ def _build_gtk_app():
                 orientation=Gtk.Orientation.VERTICAL,
                 spacing=0,
             )
-            toolbar.set_content(self.content_box)
+            clamp = Adw.Clamp(
+                maximum_size=640,
+                tightening_threshold=640,
+                child=self.content_box,
+            )
+            toolbar.set_content(clamp)
             self.refresh()
 
         def _clear_content(self) -> None:
@@ -963,17 +964,22 @@ def _build_gtk_app():
         ) -> Gtk.Box:
             section = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
-                spacing=6,
-                margin_top=6,
+                spacing=5,
+                margin_top=2,
             )
             title = Gtk.Label(label=_("Pro Features"), xalign=0)
             title.add_css_class("aosver-section-title")
             section.append(title)
 
-            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-            card.add_css_class("aosver-entitlements-box")
+            grid = Gtk.Grid(
+                column_spacing=8,
+                row_spacing=8,
+                column_homogeneous=True,
+            )
 
-            def _add_row(
+            def _add_tile(
+                col: int,
+                row_idx: int,
                 key: str,
                 *,
                 icon_name: str,
@@ -985,62 +991,80 @@ def _build_gtk_app():
                 on_click: Callable[[], None] | None = None,
                 install_package: str | None = None,
                 flat_action: bool = True,
-                is_last: bool = False,
             ) -> None:
-                row = Gtk.Box(
-                    orientation=Gtk.Orientation.HORIZONTAL,
-                    spacing=10,
-                    valign=Gtk.Align.CENTER,
-                )
-                row.add_css_class("aosver-entitlement-row")
-
-                icon = Gtk.Image.new_from_icon_name(icon_name)
-                icon.set_pixel_size(16)
-                icon.add_css_class(icon_class)
-                icon.set_valign(Gtk.Align.CENTER)
-                row.append(icon)
-
-                text_col = Gtk.Box(
+                tile = Gtk.Box(
                     orientation=Gtk.Orientation.VERTICAL,
-                    spacing=1,
+                    spacing=2,
                     hexpand=True,
                 )
-                t_lbl = Gtk.Label(label=label, xalign=0)
-                t_lbl.add_css_class("aosver-entitlement-title")
-                text_col.append(t_lbl)
+                tile.add_css_class("aosver-entitlement-tile")
 
-                s_lbl = Gtk.Label(label=subtitle, xalign=0, wrap=True)
+                top_row = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=8,
+                    valign=Gtk.Align.CENTER,
+                )
+                icon = Gtk.Image.new_from_icon_name(icon_name)
+                icon.set_pixel_size(15)
+                icon.add_css_class(icon_class)
+                icon.set_valign(Gtk.Align.CENTER)
+                top_row.append(icon)
+
+                t_lbl = Gtk.Label(
+                    label=label,
+                    xalign=0,
+                    hexpand=True,
+                    wrap=True,
+                    max_width_chars=24,
+                )
+                t_lbl.add_css_class("aosver-entitlement-title")
+                top_row.append(t_lbl)
+                tile.append(top_row)
+
+                bottom_row = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=6,
+                    valign=Gtk.Align.CENTER,
+                    margin_start=23,
+                )
+                s_lbl = Gtk.Label(
+                    label=subtitle,
+                    xalign=0,
+                    hexpand=True,
+                    wrap=True,
+                    max_width_chars=26,
+                    valign=Gtk.Align.CENTER,
+                )
                 s_lbl.add_css_class(
                     "aosver-entitlement-warn" if subtitle_warning else "aosver-entitlement-sub"
                 )
-                text_col.append(s_lbl)
-                row.append(text_col)
+                bottom_row.append(s_lbl)
 
                 if action_label and on_click is not None:
                     spinner: Gtk.Spinner | None = None
                     if install_package is not None:
                         spinner = Gtk.Spinner()
                         spinner.set_visible(False)
-                        row.append(spinner)
+                        bottom_row.append(spinner)
 
                     btn = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
                     btn.add_css_class("aosver-entitlement-btn")
                     if flat_action:
                         btn.add_css_class("flat")
                     btn.connect("clicked", lambda _b, cb=on_click: cb())
-                    row.append(btn)
+                    bottom_row.append(btn)
                     self.entitlement_buttons[key] = btn
                     if install_package is not None and spinner is not None:
                         self._install_buttons[install_package] = (btn, spinner, label)
 
-                card.append(row)
-                if not is_last:
-                    divider = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-                    card.append(divider)
+                tile.append(bottom_row)
+                grid.attach(tile, col, row_idx, 1, 1)
 
             wp_name = _("Exclusive Wallpapers")
             if entitlements.wallpapers_ready:
-                _add_row(
+                _add_tile(
+                    0,
+                    0,
                     "wallpapers",
                     icon_name="object-select-symbolic",
                     icon_class="success",
@@ -1052,7 +1076,9 @@ def _build_gtk_app():
                     ),
                 )
             else:
-                _add_row(
+                _add_tile(
+                    0,
+                    0,
                     "wallpapers",
                     icon_name="window-close-symbolic",
                     icon_class="dim-label",
@@ -1068,7 +1094,9 @@ def _build_gtk_app():
 
             upd_name = _("Offline Updater")
             if entitlements.offline_updater_installed:
-                _add_row(
+                _add_tile(
+                    1,
+                    0,
                     "offline-updater",
                     icon_name="object-select-symbolic",
                     icon_class="success",
@@ -1080,7 +1108,9 @@ def _build_gtk_app():
                     ),
                 )
             else:
-                _add_row(
+                _add_tile(
+                    1,
+                    0,
                     "offline-updater",
                     icon_name="window-close-symbolic",
                     icon_class="dim-label",
@@ -1096,7 +1126,9 @@ def _build_gtk_app():
 
             rec_name = _("Recovery Environment")
             if entitlements.recovery_ready:
-                _add_row(
+                _add_tile(
+                    0,
+                    1,
                     "recovery",
                     icon_name="object-select-symbolic",
                     icon_class="success",
@@ -1108,7 +1140,9 @@ def _build_gtk_app():
                     ),
                 )
             else:
-                _add_row(
+                _add_tile(
+                    0,
+                    1,
                     "recovery",
                     icon_name="window-close-symbolic",
                     icon_class="dim-label",
@@ -1123,7 +1157,9 @@ def _build_gtk_app():
 
             enc_name = _("Full-Disk Encryption")
             if entitlements.disk_encrypted:
-                _add_row(
+                _add_tile(
+                    1,
+                    1,
                     "encryption",
                     icon_name="object-select-symbolic",
                     icon_class="success",
@@ -1133,20 +1169,20 @@ def _build_gtk_app():
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-driver-center", "--page", "encryption"], enc_name
                     ),
-                    is_last=True,
                 )
             else:
-                _add_row(
+                _add_tile(
+                    1,
+                    1,
                     "encryption",
                     icon_name="dialog-warning-symbolic",
                     icon_class="warning",
                     label=enc_name,
                     subtitle=_("Requires a fresh installation to configure"),
                     subtitle_warning=True,
-                    is_last=True,
                 )
 
-            section.append(card)
+            section.append(grid)
             return section
 
         def refresh(self) -> None:
@@ -1159,14 +1195,14 @@ def _build_gtk_app():
             # 1. Top Horizontal Brand Banner (winver style: Logo + Wordmark)
             banner = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
-                spacing=18,
-                margin_start=32,
-                margin_end=32,
-                margin_top=14,
-                margin_bottom=14,
+                spacing=14,
+                margin_start=28,
+                margin_end=28,
+                margin_top=8,
+                margin_bottom=8,
                 valign=Gtk.Align.CENTER,
             )
-            banner.append(_make_logo(56))
+            banner.append(_make_logo(48))
 
             wordmark_row = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
@@ -1209,11 +1245,11 @@ def _build_gtk_app():
             # 3. Indented Middle Info Block (winver typography)
             info = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
-                spacing=10,
-                margin_start=44,
-                margin_end=32,
-                margin_top=16,
-                margin_bottom=14,
+                spacing=7,
+                margin_start=30,
+                margin_end=30,
+                margin_top=10,
+                margin_bottom=8,
                 vexpand=True,
             )
 
@@ -1280,7 +1316,9 @@ def _build_gtk_app():
                 label=body_text,
                 xalign=0,
                 wrap=True,
-                margin_top=4,
+                width_chars=1,
+                max_width_chars=62,
+                margin_top=2,
             )
             info.append(license_label)
 
@@ -1289,8 +1327,8 @@ def _build_gtk_app():
                 env = status.envelope
                 meta_bar = Gtk.Grid(
                     column_spacing=24,
-                    row_spacing=10,
-                    margin_top=4,
+                    row_spacing=6,
+                    margin_top=2,
                 )
                 meta_bar.add_css_class("aosver-meta-bar")
 
@@ -1379,10 +1417,10 @@ def _build_gtk_app():
             footer = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
                 spacing=10,
-                margin_start=32,
-                margin_end=32,
-                margin_top=4,
-                margin_bottom=20,
+                margin_start=28,
+                margin_end=28,
+                margin_top=2,
+                margin_bottom=14,
             )
 
             if status.state is SystemLicenseState.COMMUNITY:
@@ -1454,6 +1492,10 @@ def _build_gtk_app():
             self.set_default_widget(self.ok_button)
 
             self.content_box.append(footer)
+            if status.state is SystemLicenseState.PRO_ACTIVATED:
+                self.set_default_size(640, -1)
+            else:
+                self.set_default_size(640, 340)
             self.ok_button.grab_focus()
 
     class AboutAnduinOSApplication(Adw.Application):
