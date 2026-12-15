@@ -984,6 +984,7 @@ def _build_gtk_app():
                 action_label: str | None = None,
                 on_click: Callable[[], None] | None = None,
                 install_package: str | None = None,
+                flat_action: bool = True,
                 is_last: bool = False,
             ) -> None:
                 row = Gtk.Box(
@@ -1024,7 +1025,7 @@ def _build_gtk_app():
 
                     btn = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
                     btn.add_css_class("aosver-entitlement-btn")
-                    if install_package is None:
+                    if flat_action:
                         btn.add_css_class("flat")
                     btn.connect("clicked", lambda _b, cb=on_click: cb())
                     row.append(btn)
@@ -1062,6 +1063,7 @@ def _build_gtk_app():
                         "anduinos-wallpapers-pro", wp_name
                     ),
                     install_package="anduinos-wallpapers-pro",
+                    flat_action=False,
                 )
 
             upd_name = _("Offline Updater")
@@ -1089,6 +1091,7 @@ def _build_gtk_app():
                         "anduinos-offline-updater", upd_name
                     ),
                     install_package="anduinos-offline-updater",
+                    flat_action=False,
                 )
 
             rec_name = _("Recovery Environment")
@@ -1115,6 +1118,7 @@ def _build_gtk_app():
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-driver-center", "--page", "recovery"], rec_name
                     ),
+                    flat_action=False,
                 )
 
             enc_name = _("Full-Disk Encryption")
@@ -1290,11 +1294,17 @@ def _build_gtk_app():
                 )
                 meta_bar.add_css_class("aosver-meta-bar")
 
-                def _meta_col(key: str, value: str, *, monospace: bool = False) -> Gtk.Box:
+                def _meta_col(
+                    key: str,
+                    value: str,
+                    *,
+                    monospace: bool = False,
+                    selectable: bool = False,
+                ) -> Gtk.Box:
                     col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
                     k_lbl = Gtk.Label(label=key, xalign=0)
                     k_lbl.add_css_class("aosver-meta-key")
-                    v_lbl = Gtk.Label(label=value, xalign=0, selectable=True)
+                    v_lbl = Gtk.Label(label=value, xalign=0, selectable=selectable)
                     v_lbl.add_css_class("aosver-meta-val")
                     if monospace:
                         v_lbl.add_css_class("monospace")
@@ -1444,6 +1454,7 @@ def _build_gtk_app():
             self.set_default_widget(self.ok_button)
 
             self.content_box.append(footer)
+            self.ok_button.grab_focus()
 
     class AboutAnduinOSApplication(Adw.Application):
         def __init__(self, etc_dir: Path | None = None) -> None:
