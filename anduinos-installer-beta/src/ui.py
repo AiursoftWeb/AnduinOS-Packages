@@ -193,6 +193,29 @@ def icon_picture(name: str, size: int) -> Gtk.Picture:
     return picture
 
 
+def fixed_icon(name: str, size: int) -> Gtk.Image:
+    """Return a fixed size×size icon widget immune to GTK4 height-for-width growth."""
+
+    image = Gtk.Image(
+        pixel_size=size,
+        width_request=size,
+        height_request=size,
+        hexpand=False,
+        vexpand=False,
+        halign=Gtk.Align.CENTER,
+        valign=Gtk.Align.CENTER,
+    )
+    path = icon_path(name)
+    if path is not None:
+        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+            str(path), size, size, True
+        )
+        image.set_from_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
+    else:
+        image.set_from_icon_name(name)
+    return image
+
+
 def page_hero(title: str, subtitle: str, icon: str) -> Gtk.Box:
     """Create the calm, borderless heading shared by wizard pages."""
 
@@ -208,7 +231,7 @@ def page_hero(title: str, subtitle: str, icon: str) -> Gtk.Box:
         valign=Gtk.Align.CENTER,
     )
     emblem.add_css_class("installer-page-header-icon")
-    emblem.append(icon_picture(icon, 28))
+    emblem.append(fixed_icon(icon, 28))
 
     copy = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,

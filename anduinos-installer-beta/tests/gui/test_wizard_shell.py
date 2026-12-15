@@ -203,6 +203,39 @@ class WizardShellTests(unittest.TestCase):
         self.assertTrue(bar.has_css_class("partition-bar"))
         self.assertEqual(bar.get_content_height(), 14)
 
+    def test_edition_cards_align_title_left_edges_exactly(self):
+        import pages
+
+        shared = {"lang": "zh_CN", "has_pro_entitlement": False, "pro_bypass_payment": False}
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        nav, _split, _sidebar = installer_main.build_installer_shell(
+            window, shared, "AnduinOS Installer"
+        )
+        nav.set_animate_transitions(False)
+        nav.push(_dummy_page("welcome", "Welcome"))
+        edition = pages.build_edition_page(shared, nav)
+        nav.push(edition)
+        window.present()
+        _settle(0.35)
+
+        def walk(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child is not None:
+                yield from walk(child)
+                child = child.get_next_sibling()
+
+        titles = [
+            w for w in walk(edition)
+            if isinstance(w, Gtk.Label) and w.has_css_class("strategy-card-title")
+        ]
+        self.assertEqual(len(titles), 2)
+        ok0, b0 = titles[0].compute_bounds(window)
+        ok1, b1 = titles[1].compute_bounds(window)
+        self.assertTrue(ok0 and ok1)
+        self.assertAlmostEqual(b0.get_x(), b1.get_x(), delta=0.5)
+
 
 if __name__ == "__main__":
     unittest.main()

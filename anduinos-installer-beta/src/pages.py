@@ -155,6 +155,7 @@ from ui import (
     card,
     clamp_content,
     classify_partition_kind,
+    fixed_icon,
     icon_picture,
     page_hero,
 )
@@ -2964,7 +2965,7 @@ def _disk_card_button(
     body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     body.add_css_class("disk-card")
     header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-    header.append(icon_picture("one-single-disk", 58))
+    header.append(fixed_icon("one-single-disk", 58))
 
     identity_box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
@@ -3663,24 +3664,28 @@ def build_storage_strategy_page(shared, nav_view):
             orientation=Gtk.Orientation.HORIZONTAL,
             spacing=16,
         )
-        row.append(icon_picture(icon, 56))
+        row.append(fixed_icon(icon, 56))
         copy = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=4,
             hexpand=True,
+            halign=Gtk.Align.FILL,
             valign=Gtk.Align.CENTER,
         )
         title_label = Gtk.Label(
             label=title,
-            halign=Gtk.Align.START,
+            halign=Gtk.Align.FILL,
+            hexpand=True,
             xalign=0,
         )
         title_label.add_css_class("strategy-card-title")
         subtitle_label = Gtk.Label(
             label=subtitle,
-            halign=Gtk.Align.START,
+            halign=Gtk.Align.FILL,
+            hexpand=True,
             xalign=0,
             wrap=True,
+            natural_wrap_mode=Gtk.NaturalWrapMode.NONE,
         )
         subtitle_label.add_css_class("dim-label")
         copy.append(title_label)
@@ -6970,7 +6975,7 @@ def build_advanced_options_page(shared, nav_view):
             title=_(title, lang),
             subtitle=_(subtitle, lang),
         )
-        icon = icon_picture(icon_name, 40)
+        icon = fixed_icon(icon_name, 40)
         row.add_prefix(icon)
         row.set_active(bool(shared.get(state_key, False)))
         group.add(row)
