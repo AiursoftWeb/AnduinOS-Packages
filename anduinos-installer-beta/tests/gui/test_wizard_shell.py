@@ -45,13 +45,13 @@ class WizardShellTests(unittest.TestCase):
         indices = [ui.stage_index_for_page(tag) for tag in ordered_tags]
         self.assertTrue(all(idx is not None for idx in indices))
         self.assertEqual(indices, sorted(indices))
-        self.assertFalse(ui.sidebar_visible_for_page("welcome"))
+        self.assertTrue(ui.sidebar_visible_for_page("welcome"))
         self.assertFalse(ui.sidebar_visible_for_page("progress"))
         self.assertTrue(ui.sidebar_visible_for_page("keyboard"))
         self.assertTrue(ui.sidebar_visible_for_page("disk"))
         self.assertTrue(ui.sidebar_visible_for_page("summary"))
 
-    def test_sidebar_hides_on_welcome_and_progress_and_jumps_back_cleanly(self):
+    def test_sidebar_shows_on_welcome_hides_on_progress_and_jumps_back_cleanly(self):
         shared = {
             "lang": "zh_CN",
             "keyboard": "cn",
@@ -80,9 +80,11 @@ class WizardShellTests(unittest.TestCase):
         nav.push(welcome)
         window.present()
         _settle()
-        self.assertFalse(split.get_show_sidebar())
+        self.assertTrue(split.get_show_sidebar())
+        self.assertFalse(split.get_collapsed())
         self.assertFalse(window._sidebar_toggle.get_visible())
         self.assertTrue(window.has_css_class("installer-stage-0"))
+        self.assertTrue(sidebar._rows[0][1].has_css_class("installer-step-active"))
 
         for page in (keyboard, software, disk, user, summary):
             nav.push(page)

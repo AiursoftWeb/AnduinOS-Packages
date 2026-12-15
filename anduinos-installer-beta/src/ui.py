@@ -91,7 +91,7 @@ WIZARD_STAGES: tuple[WizardStage, ...] = (
     ),
 )
 
-_SIDEBAR_HIDDEN_PAGES = frozenset({"welcome", "progress"})
+_SIDEBAR_HIDDEN_PAGES = frozenset({"progress"})
 _LANGUAGE_BY_CODE = {item.code: item for item in LANGUAGES}
 
 
@@ -107,7 +107,7 @@ def stage_index_for_page(page_tag: str | None) -> int | None:
 
 
 def sidebar_visible_for_page(page_tag: str | None) -> bool:
-    """Show the step sidebar on intermediate wizard pages, not welcome/slides."""
+    """Show the step sidebar on all wizard pages except installation slides."""
 
     if not page_tag or page_tag in _SIDEBAR_HIDDEN_PAGES:
         return False

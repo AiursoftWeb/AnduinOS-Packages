@@ -353,8 +353,21 @@ image.installer-step-icon-upcoming {
   border-radius: 16px;
 }
 
+.installer-list-card > scrolledwindow,
+listview.installer-list-view {
+  background-color: transparent;
+}
+
 .installer-list-row {
   padding: 2px 0;
+}
+
+.installer-list-view row {
+  background-color: transparent;
+}
+
+.installer-list-view row:hover {
+  background-color: var(--installer-surface-hover, alpha(@window_fg_color, 0.08));
 }
 
 .installer-list-view row:selected {
@@ -747,30 +760,41 @@ image.installer-step-icon-upcoming {
 }
 
 .legacy-slide {
-  background-color: #101925;
+  background-color: #0b1322;
   color: white;
+}
+
+.slide-overlay-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 16, 28, 0.56) 0%,
+    rgba(10, 16, 28, 0.22) 26%,
+    transparent 56%
+  );
 }
 
 .legacy-slide-title {
-  background-color: #3c3b37;
+  background-color: transparent;
   color: white;
-  font-size: 24px;
-  font-weight: 400;
-  padding: 18px 25px;
+  font-size: 26px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  padding: 26px 44px 6px;
 }
 
 .legacy-slide-paragraph {
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-  padding: 6px 12px;
-  color: white;
-  font-size: 13px;
+  background-color: rgba(10, 16, 28, 0.34);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 13.5px;
 }
 
 .legacy-slide-wide .legacy-slide-paragraph {
   background-color: transparent;
+  padding: 4px 0;
   font-size: 16px;
-  text-shadow: 0 1px 3px black;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 .legacy-slide-picture {
@@ -778,16 +802,28 @@ image.installer-step-icon-upcoming {
 }
 
 .legacy-slide-arrow {
-  background: rgba(255, 255, 255, 0.85);
-  color: #3c3b37;
-  border-radius: 0 32px 32px 0;
-  min-width: 24px;
-  min-height: 64px;
-  padding: 0 4px;
+  background-color: rgba(15, 23, 36, 0.48);
+  background-image: none;
+  color: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: none;
+  border-radius: 0 28px 28px 0;
+  box-shadow: none;
+  min-width: 28px;
+  min-height: 58px;
+  padding: 0 5px;
+  transition: background-color 180ms ease;
+}
+
+.legacy-slide-arrow:hover {
+  background-color: rgba(24, 38, 60, 0.72);
+  color: white;
 }
 
 .legacy-slide-arrow:last-child {
-  border-radius: 32px 0 0 32px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: none;
+  border-radius: 28px 0 0 28px;
 }
 
 .installer-progress trough,
