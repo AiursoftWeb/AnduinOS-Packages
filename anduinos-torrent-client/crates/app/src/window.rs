@@ -10,7 +10,7 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{TorrentDetails, TorrentEngine, TorrentState, TorrentSummary};
 use gtk::{gdk, gio, glib};
 
-use crate::application::AtcApplication;
+use crate::application::{is_magnet_uri, AtcApplication};
 use crate::config::effective_download_dir;
 use crate::format::{format_bytes, format_speed};
 use crate::i18n::{i18n, i18n_f};
@@ -18,6 +18,52 @@ use crate::model::TorrentObject;
 use crate::widgets::{
     AddDialog, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
 };
+
+pub(crate) fn is_torrent_completed(s: &TorrentSummary) -> bool {
+    s.total_wanted > 0 && s.total_done >= s.total_wanted
+}
+
+fn matches_filter(s: &TorrentSummary, mode: FilterMode, query: &str) -> bool {
+    let state_ok = match mode {
+        FilterMode::All => true,
+        FilterMode::Downloading => matches!(
+            s.state,
+            TorrentState::Downloading
+                | TorrentState::DownloadingMetadata
+                | TorrentState::Checking
+                | TorrentState::Queued
+        ),
+        FilterMode::Seeding => s.state == TorrentState::Seeding,
+        FilterMode::Completed => is_torrent_completed(s),
+        FilterMode::Stalled => s.state == TorrentState::Stalled,
+        FilterMode::Paused => s.state == TorrentState::Paused,
+    };
+    if !state_ok {
+        return false;
+    }
+    if query.is_empty() {
+        return true;
+    }
+    s.name.to_lowercase().contains(query)
+}
+
+fn compare_summaries(sa: &TorrentSummary, sb: &TorrentSummary, mode: SortMode) -> std::cmp::Ordering {
+    let ord = match mode {
+        SortMode::Added => sb.added_time.cmp(&sa.added_time),
+        SortMode::Name => sa.name.to_lowercase().cmp(&sb.name.to_lowercase()),
+        SortMode::Progress => sb
+            .progress
+            .partial_cmp(&sa.progress)
+            .unwrap_or(std::cmp::Ordering::Equal),
+        SortMode::Speed => sb.download_rate.cmp(&sa.download_rate),
+        SortMode::Size => sb.total_wanted.cmp(&sa.total_wanted),
+        SortMode::Ratio => sb
+            .ratio
+            .partial_cmp(&sa.ratio)
+            .unwrap_or(std::cmp::Ordering::Equal),
+    };
+    ord.then_with(|| sa.info_hash.cmp(&sb.info_hash))
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 enum FilterMode {
@@ -214,6 +260,8 @@ mod imp {
         pub active_count: Cell<usize>,
         pub close_dialog_open: Cell<bool>,
         pub force_close: Cell<bool>,
+        pub last_filter_sig: RefCell<Vec<(String, TorrentState, bool, String)>>,
+        pub last_sort_sig: RefCell<Vec<(String, i64)>>,
     }
 
     #[glib::object_subclass]
@@ -568,7 +616,7 @@ impl AtcWindow {
                     }
                     TorrentState::Error => {}
                 }
-                if summary.progress >= 0.9999 {
+                if is_torrent_completed(&summary) {
                     cnt_completed += 1;
                     done_cat_size += wanted;
                     done_cat_ratio_sum += summary.ratio;
@@ -613,11 +661,13 @@ impl AtcWindow {
 
         // Update sidebar navigation titles, subtitles, and badges
         let count = store.n_items();
-        imp.sidebar_title.set_subtitle(&format!(
-            "{} {}",
-            count,
-            if count == 1 { "item" } else { "items" }
-        ));
+        let count_s_nav = count.to_string();
+        let nav_sub = if count == 1 {
+            i18n_f("{count} item", &[("count", &count_s_nav)])
+        } else {
+            i18n_f("{count} items", &[("count", &count_s_nav)])
+        };
+        imp.sidebar_title.set_subtitle(&nav_sub);
 
         imp.count_all_label.set_text(&count.to_string());
         imp.count_downloading_label
@@ -631,8 +681,8 @@ impl AtcWindow {
         let all_sub = if total_dl > 0 || total_ul > 0 {
             format!(
                 "↓ {} · ↑ {}",
-                format_speed(total_dl as i32),
-                format_speed(total_ul as i32)
+                format_speed(total_dl),
+                format_speed(total_ul)
             )
         } else {
             let size_s = format_bytes(sum_downloaded);
@@ -648,7 +698,7 @@ impl AtcWindow {
             if dl_cat_rate > 0 {
                 format!(
                     "↓ {} · {} / {}",
-                    format_speed(dl_cat_rate as i32),
+                    format_speed(dl_cat_rate),
                     format_bytes(dl_cat_done),
                     format_bytes(dl_cat_wanted)
                 )
@@ -665,7 +715,7 @@ impl AtcWindow {
         imp.sub_downloading_label.set_text(&dl_sub);
 
         let seed_sub = if cnt_seeding > 0 {
-            let rate_s = format_speed(seed_cat_rate as i32);
+            let rate_s = format_speed(seed_cat_rate);
             let up_s = format_bytes(seed_cat_uploaded);
             i18n_f("↑ {rate} · {up} up", &[("rate", &rate_s), ("up", &up_s)])
         } else {
@@ -733,20 +783,48 @@ impl AtcWindow {
         };
         imp.status_count_label.set_text(&status_summary);
         imp.status_dl_label
-            .set_text(&format!("↓ {}", format_speed(total_dl as i32)));
+            .set_text(&format!("↓ {}", format_speed(total_dl)));
         imp.status_dl_total_label
             .set_text(&format!("({})", format_bytes(sum_downloaded)));
         imp.status_ul_label
-            .set_text(&format!("↑ {}", format_speed(total_ul as i32)));
+            .set_text(&format!("↑ {}", format_speed(total_ul)));
         imp.status_ul_total_label
             .set_text(&format!("({})", format_bytes(sum_uploaded)));
 
-        // Re-evaluate filter & sort smoothly
-        if let Some(f) = imp.filter.borrow().as_ref() {
-            f.changed(gtk::FilterChange::Different);
+        // Re-evaluate filter & sort only when relevant membership or sort keys actually changed.
+        let mut filter_sig: Vec<(String, TorrentState, bool, String)> =
+            Vec::with_capacity(store.n_items() as usize);
+        let sort_mode = imp.sort_mode.get();
+        let mut sort_sig: Vec<(String, i64)> = Vec::with_capacity(store.n_items() as usize);
+        for i in 0..store.n_items() {
+            if let Some(obj) = store.item(i).and_downcast::<TorrentObject>() {
+                let s = obj.summary();
+                let completed = is_torrent_completed(&s);
+                let sort_key = match sort_mode {
+                    SortMode::Added => s.added_time,
+                    SortMode::Name => 0,
+                    SortMode::Progress => (s.progress * 10_000.0) as i64,
+                    SortMode::Speed => s.download_rate as i64,
+                    SortMode::Size => s.total_wanted,
+                    SortMode::Ratio => (s.ratio * 1000.0) as i64,
+                };
+                sort_sig.push((s.info_hash.clone(), sort_key));
+                filter_sig.push((s.info_hash, s.state, completed, s.name));
+            }
         }
-        if let Some(s) = imp.sorter.borrow().as_ref() {
-            s.changed(gtk::SorterChange::Different);
+        let filter_changed = *imp.last_filter_sig.borrow() != filter_sig;
+        if filter_changed {
+            imp.last_filter_sig.replace(filter_sig);
+            if let Some(f) = imp.filter.borrow().as_ref() {
+                f.changed(gtk::FilterChange::Different);
+            }
+        }
+        let sort_changed = filter_changed || *imp.last_sort_sig.borrow() != sort_sig;
+        if sort_changed {
+            imp.last_sort_sig.replace(sort_sig);
+            if let Some(s) = imp.sorter.borrow().as_ref() {
+                s.changed(gtk::SorterChange::Different);
+            }
         }
 
         self.update_view_title();
@@ -865,28 +943,8 @@ impl AtcWindow {
                 };
                 let s = t.summary();
                 let mode = this.imp().filter_mode.get();
-                let state_ok = match mode {
-                    FilterMode::All => true,
-                    FilterMode::Downloading => matches!(
-                        s.state,
-                        TorrentState::Downloading
-                            | TorrentState::DownloadingMetadata
-                            | TorrentState::Checking
-                            | TorrentState::Queued
-                    ),
-                    FilterMode::Seeding => s.state == TorrentState::Seeding,
-                    FilterMode::Completed => s.progress >= 0.9999,
-                    FilterMode::Stalled => s.state == TorrentState::Stalled,
-                    FilterMode::Paused => s.state == TorrentState::Paused,
-                };
-                if !state_ok {
-                    return false;
-                }
                 let q = this.imp().search_query.borrow();
-                if q.is_empty() {
-                    return true;
-                }
-                s.name.to_lowercase().contains(q.as_str())
+                matches_filter(&s, mode, q.as_str())
             }
         ));
 
@@ -904,21 +962,7 @@ impl AtcWindow {
                 };
                 let sa = ta.summary();
                 let sb = tb.summary();
-                let ord = match this.imp().sort_mode.get() {
-                    SortMode::Added => sb.added_time.cmp(&sa.added_time),
-                    SortMode::Name => sa.name.to_lowercase().cmp(&sb.name.to_lowercase()),
-                    SortMode::Progress => sb
-                        .progress
-                        .partial_cmp(&sa.progress)
-                        .unwrap_or(std::cmp::Ordering::Equal),
-                    SortMode::Speed => sb.download_rate.cmp(&sa.download_rate),
-                    SortMode::Size => sb.total_wanted.cmp(&sa.total_wanted),
-                    SortMode::Ratio => sb
-                        .ratio
-                        .partial_cmp(&sa.ratio)
-                        .unwrap_or(std::cmp::Ordering::Equal),
-                };
-                ord.into()
+                compare_summaries(&sa, &sb, this.imp().sort_mode.get()).into()
             }
         ));
 
@@ -1056,8 +1100,10 @@ impl AtcWindow {
                 if let Some(f) = imp.filter.borrow().as_ref() {
                     f.changed(gtk::FilterChange::Different);
                 }
+                this.clear_hidden_selections();
                 this.apply_ambient_tint();
                 this.update_view_title();
+                this.update_selection_count_label();
 
                 // Dismiss right-side inspector sheet when switching categories
                 imp.split_view.set_show_sidebar(false);
@@ -1085,7 +1131,9 @@ impl AtcWindow {
                 if let Some(f) = this.imp().filter.borrow().as_ref() {
                     f.changed(gtk::FilterChange::Different);
                 }
+                this.clear_hidden_selections();
                 this.update_view_title();
+                this.update_selection_count_label();
             }
         ));
 
@@ -1164,9 +1212,9 @@ impl AtcWindow {
             #[weak(rename_to = this)]
             self,
             move |_| {
-                let map = this.imp().items_by_hash.borrow();
-                let all_selected = !map.is_empty() && map.values().all(|o| o.selected());
-                for obj in map.values() {
+                let visible = this.visible_objects();
+                let all_selected = !visible.is_empty() && visible.iter().all(|o| o.selected());
+                for obj in &visible {
                     obj.set_selected(!all_selected);
                 }
                 this.update_selection_count_label();
@@ -1218,10 +1266,8 @@ impl AtcWindow {
             self,
             move |_| {
                 let targets: Vec<(String, String)> = this
-                    .imp()
-                    .items_by_hash
-                    .borrow()
-                    .values()
+                    .visible_objects()
+                    .into_iter()
                     .filter(|o| o.selected())
                     .map(|o| (o.info_hash(), o.name()))
                     .collect();
@@ -1230,6 +1276,33 @@ impl AtcWindow {
                 }
             }
         ));
+    }
+
+    fn visible_objects(&self) -> Vec<TorrentObject> {
+        let Some(sel) = self.imp().selection.borrow().clone() else {
+            return Vec::new();
+        };
+        let n = sel.n_items();
+        let mut out = Vec::with_capacity(n as usize);
+        for i in 0..n {
+            if let Some(obj) = sel.item(i).and_downcast::<TorrentObject>() {
+                out.push(obj);
+            }
+        }
+        out
+    }
+
+    fn clear_hidden_selections(&self) {
+        let visible_hashes: HashSet<String> = self
+            .visible_objects()
+            .into_iter()
+            .map(|o| o.info_hash())
+            .collect();
+        for (hash, obj) in self.imp().items_by_hash.borrow().iter() {
+            if !visible_hashes.contains(hash) && obj.selected() {
+                obj.set_selected(false);
+            }
+        }
     }
 
     fn refresh_row_selection_mode(&self, active: bool) {
@@ -1243,10 +1316,8 @@ impl AtcWindow {
     }
 
     fn selected_hashes(&self) -> Vec<String> {
-        self.imp()
-            .items_by_hash
-            .borrow()
-            .values()
+        self.visible_objects()
+            .into_iter()
             .filter(|o| o.selected())
             .map(|o| o.info_hash())
             .collect()
@@ -1254,10 +1325,8 @@ impl AtcWindow {
 
     fn update_selection_count_label(&self) {
         let count = self
-            .imp()
-            .items_by_hash
-            .borrow()
-            .values()
+            .visible_objects()
+            .into_iter()
             .filter(|o| o.selected())
             .count();
         let count_s = count.to_string();
@@ -1292,7 +1361,7 @@ impl AtcWindow {
                     }
                 } else if let Ok(text) = value.get::<String>() {
                     let trimmed = text.trim();
-                    if trimmed.starts_with("magnet:?") {
+                    if is_magnet_uri(trimmed) {
                         this.open_add_magnet_dialog(Some(trimmed));
                         return true;
                     }
@@ -1561,5 +1630,80 @@ impl AtcWindow {
                 }
             ),
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_summary(
+        hash: &str,
+        name: &str,
+        state: TorrentState,
+        total_wanted: i64,
+        total_done: i64,
+    ) -> TorrentSummary {
+        let progress = if total_wanted > 0 {
+            total_done as f64 / total_wanted as f64
+        } else {
+            0.0
+        };
+        TorrentSummary {
+            info_hash: hash.to_string(),
+            name: name.to_string(),
+            state,
+            progress,
+            total_size: total_wanted,
+            total_wanted,
+            total_done,
+            download_rate: 0,
+            upload_rate: 0,
+            total_uploaded: 0,
+            ratio: 0.0,
+            eta_secs: -1,
+            num_peers: 0,
+            num_seeds: 0,
+            list_peers: 0,
+            list_seeds: 0,
+            added_time: 100,
+            save_path: "/tmp".to_string(),
+            error_message: String::new(),
+            is_paused: state == TorrentState::Paused,
+            download_limit: 0,
+            upload_limit: 0,
+            magnet_uri: String::new(),
+        }
+    }
+
+    #[test]
+    fn completed_requires_nonzero_wanted_and_exact_done_bytes() {
+        // Large 100 GiB torrent missing final 5 MiB (progress 0.99995) is NOT completed
+        let large = 100 * 1024 * 1024 * 1024_i64;
+        let almost = sample_summary("a", "BigISO", TorrentState::Downloading, large, large - 5_000_000);
+        assert!(!is_torrent_completed(&almost));
+
+        // Zero-wanted (all files skipped or metadata pending) is NOT completed
+        let skipped = sample_summary("b", "Skipped", TorrentState::Seeding, 0, 0);
+        assert!(!is_torrent_completed(&skipped));
+
+        // Exact completion matches Completed filter
+        let done = sample_summary("c", "DoneISO", TorrentState::Seeding, large, large);
+        assert!(is_torrent_completed(&done));
+        assert!(matches_filter(&done, FilterMode::Completed, ""));
+        assert!(matches_filter(&done, FilterMode::Seeding, ""));
+        assert!(!matches_filter(&done, FilterMode::Paused, ""));
+    }
+
+    #[test]
+    fn filter_and_sort_respect_category_and_search_query() {
+        let a = sample_summary("1", "AnduinOS-2.1.iso", TorrentState::Downloading, 1000, 500);
+        let b = sample_summary("2", "Ubuntu-26.04.iso", TorrentState::Paused, 1000, 100);
+
+        assert!(matches_filter(&a, FilterMode::Downloading, "anduinos"));
+        assert!(!matches_filter(&a, FilterMode::Paused, ""));
+        assert!(matches_filter(&b, FilterMode::Paused, "ubuntu"));
+        assert!(!matches_filter(&b, FilterMode::Downloading, ""));
+        assert_eq!(compare_summaries(&a, &b, SortMode::Name), std::cmp::Ordering::Less);
     }
 }

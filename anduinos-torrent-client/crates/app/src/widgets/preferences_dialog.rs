@@ -2,13 +2,14 @@
 
 use std::cell::{Cell, RefCell};
 use std::sync::Arc;
+use std::time::Duration;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use anduinos_torrent_engine::TorrentEngine;
 use gtk::{gio, glib};
 
-use crate::config::{effective_download_dir, read_proxy_settings};
+use crate::config::{effective_download_dir, kib_to_bps, read_proxy_settings};
 use crate::i18n::i18n;
 
 mod imp {
@@ -51,6 +52,7 @@ mod imp {
         pub settings: RefCell<Option<gio::Settings>>,
         pub engine: RefCell<Option<Arc<TorrentEngine>>>,
         pub loading: Cell<bool>,
+        pub proxy_debounce: RefCell<Option<glib::SourceId>>,
     }
 
     #[glib::object_subclass]
@@ -151,6 +153,9 @@ impl PreferencesDialog {
 
     fn sync_proxy_to_engine(&self) {
         let imp = self.imp();
+        if let Some(id) = imp.proxy_debounce.borrow_mut().take() {
+            id.remove();
+        }
         if imp.loading.get() {
             return;
         }
@@ -176,6 +181,28 @@ impl PreferencesDialog {
         if let Some(engine) = imp.engine.borrow().as_ref() {
             engine.apply_proxy(read_proxy_settings(&settings));
         }
+    }
+
+    fn schedule_proxy_sync(&self) {
+        let imp = self.imp();
+        if imp.loading.get() {
+            return;
+        }
+        if let Some(id) = imp.proxy_debounce.borrow_mut().take() {
+            id.remove();
+        }
+        let source_id = glib::timeout_add_local_once(
+            Duration::from_millis(400),
+            glib::clone!(
+                #[weak(rename_to = this)]
+                self,
+                move || {
+                    this.imp().proxy_debounce.borrow_mut().take();
+                    this.sync_proxy_to_engine();
+                }
+            ),
+        );
+        imp.proxy_debounce.replace(Some(source_id));
     }
 
     fn bind_signals(&self) {
@@ -261,7 +288,7 @@ impl PreferencesDialog {
                     let _ = settings.set_int("upload-limit-kib", ul);
                 }
                 if let Some(engine) = imp.engine.borrow().as_ref() {
-                    engine.apply_global_limits(dl * 1024, ul * 1024);
+                    engine.apply_global_limits(kib_to_bps(dl), kib_to_bps(ul));
                 }
             }
         );
@@ -280,22 +307,22 @@ impl PreferencesDialog {
         imp.proxy_host_row.connect_changed(glib::clone!(
             #[weak(rename_to = this)]
             self,
-            move |_| this.sync_proxy_to_engine()
+            move |_| this.schedule_proxy_sync()
         ));
         imp.proxy_port_row.connect_value_notify(glib::clone!(
             #[weak(rename_to = this)]
             self,
-            move |_| this.sync_proxy_to_engine()
+            move |_| this.schedule_proxy_sync()
         ));
         imp.proxy_username_row.connect_changed(glib::clone!(
             #[weak(rename_to = this)]
             self,
-            move |_| this.sync_proxy_to_engine()
+            move |_| this.schedule_proxy_sync()
         ));
         imp.proxy_password_row.connect_changed(glib::clone!(
             #[weak(rename_to = this)]
             self,
-            move |_| this.sync_proxy_to_engine()
+            move |_| this.schedule_proxy_sync()
         ));
         imp.proxy_peers_row.connect_active_notify(glib::clone!(
             #[weak(rename_to = this)]
@@ -306,6 +333,15 @@ impl PreferencesDialog {
             #[weak(rename_to = this)]
             self,
             move |_| this.sync_proxy_to_engine()
+        ));
+        self.connect_closed(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                if this.imp().proxy_debounce.borrow().is_some() {
+                    this.sync_proxy_to_engine();
+                }
+            }
         ));
     }
 }

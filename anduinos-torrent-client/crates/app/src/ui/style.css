@@ -420,6 +420,24 @@ window.atc-window listview.torrent-list > row:active {
   color: var(--atc-stall-text);
 }
 
+.row-state-pill.checking {
+  background-color: rgb(201 148 50 / 26%);
+  color: #f0c975;
+}
+
+.row-state-pill.error {
+  background-color: rgb(217 83 79 / 28%);
+  color: #ff8c87;
+}
+
+window.atc-window.atc-light .row-state-pill.checking {
+  color: #8a5c0a;
+}
+
+window.atc-window.atc-light .row-state-pill.error {
+  color: #a82420;
+}
+
 /* Whisper-Thin 3px Progress Bars */
 progressbar.torrent-progress trough {
   min-height: 3px;
@@ -553,6 +571,10 @@ window.atc-window.tinted .inspector-pane list.boxed-list > row {
 
 .hero-state-pill.paused {
   background: linear-gradient(145deg, #565d6b, #3e434f);
+}
+
+.hero-state-pill.error {
+  background: linear-gradient(145deg, #b83b3b, #852222);
 }
 
 .stat-tile {

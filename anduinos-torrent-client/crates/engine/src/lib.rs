@@ -77,6 +77,10 @@ pub struct TorrentEngine {
 
 impl TorrentEngine {
     pub fn start(resume_dir: PathBuf) -> Result<Self, String> {
+        Self::start_with_config(resume_dir, SessionConfig::default())
+    }
+
+    pub fn start_with_config(resume_dir: PathBuf, config: SessionConfig) -> Result<Self, String> {
         let resume_str = resume_dir
             .to_str()
             .ok_or_else(|| "Resume directory path is not valid UTF-8".to_string())?
@@ -89,7 +93,7 @@ impl TorrentEngine {
         let worker = thread::Builder::new()
             .name("libtorrent-engine".to_string())
             .spawn(move || {
-                run_engine_loop(resume_str, cmd_rx, event_tx, init_tx);
+                run_engine_loop(resume_str, config, cmd_rx, event_tx, init_tx);
             })
             .map_err(|e| format!("Failed to spawn engine thread: {e}"))?;
 
@@ -338,11 +342,13 @@ fn convert_details(raw: ffi::FfiTorrentDetails) -> Option<TorrentDetails> {
 
 fn run_engine_loop(
     resume_dir: String,
+    config: SessionConfig,
     cmd_rx: mpsc::Receiver<EngineCommand>,
     event_tx: Sender<EngineEvent>,
     init_tx: mpsc::Sender<Result<(), String>>,
 ) {
-    let mut session = match ffi::create_session(&resume_dir) {
+    let ffi_config = config.to_ffi();
+    let mut session = match ffi::create_session(&resume_dir, &ffi_config) {
         Ok(s) => {
             let _ = init_tx.send(Ok(()));
             s
@@ -447,8 +453,9 @@ fn run_engine_loop(
 
             for t in &mut torrents {
                 active_hashes.insert(t.info_hash.clone());
+                let is_incomplete = t.total_wanted == 0 || t.total_done < t.total_wanted;
                 let is_trying_to_download = !t.is_paused
-                    && t.progress < 0.9999
+                    && is_incomplete
                     && matches!(
                         t.state,
                         TorrentState::Downloading | TorrentState::DownloadingMetadata
@@ -550,7 +557,9 @@ fn handle_command(
             *dirty = true;
         }
         EngineCommand::Redownload(hash) => {
-            session.redownload_torrent(&hash);
+            if let Err(err) = session.redownload_torrent(&hash) {
+                warn!("Failed to redownload torrent {hash}: {err}");
+            }
             *dirty = true;
         }
         EngineCommand::Remove {
@@ -610,6 +619,126 @@ fn handle_command(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static TEST_COUNTER: AtomicU64 = AtomicU64::new(1);
+
+    fn unique_test_dir(tag: &str) -> PathBuf {
+        let n = TEST_COUNTER.fetch_add(1, Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!(
+            "anduinos-torrent-test-{}-{}-{}",
+            std::process::id(),
+            tag,
+            n
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).expect("create temp test dir");
+        dir
+    }
+
+    fn offline_test_config() -> SessionConfig {
+        SessionConfig {
+            download_limit: 0,
+            upload_limit: 0,
+            proxy: ProxySettings::default(),
+            enable_network_discovery: false,
+            listen_interfaces: "127.0.0.1:0".to_string(),
+        }
+    }
+
+    fn bencode_bytes(data: &[u8]) -> Vec<u8> {
+        let mut out = format!("{}:", data.len()).into_bytes();
+        out.extend_from_slice(data);
+        out
+    }
+
+    /// Build a minimal valid bencoded single-file or multi-file .torrent payload.
+    /// Allows raw non-UTF-8 byte slices in name/comment/creator/paths to test FFI safety.
+    fn make_raw_torrent(
+        name: &[u8],
+        comment: &[u8],
+        creator: &[u8],
+        files: Option<&[(&[u8], usize)]>,
+        single_len: usize,
+    ) -> Vec<u8> {
+        let piece_len = 16384usize;
+        let total_len: usize = match files {
+            Some(list) => list.iter().map(|(_, len)| *len).sum(),
+            None => single_len,
+        };
+        let num_pieces = (total_len.max(1) + piece_len - 1) / piece_len;
+        let pieces = vec![0x42u8; num_pieces * 20];
+
+        let mut info = Vec::new();
+        info.push(b'd');
+        if let Some(list) = files {
+            info.extend_from_slice(&bencode_bytes(b"files"));
+            info.push(b'l');
+            for (path_part, len) in list {
+                info.push(b'd');
+                info.extend_from_slice(&bencode_bytes(b"length"));
+                info.extend_from_slice(format!("i{len}e").as_bytes());
+                info.extend_from_slice(&bencode_bytes(b"path"));
+                info.push(b'l');
+                info.extend_from_slice(&bencode_bytes(path_part));
+                info.push(b'e');
+                info.push(b'e');
+            }
+            info.push(b'e');
+        } else {
+            info.extend_from_slice(&bencode_bytes(b"length"));
+            info.extend_from_slice(format!("i{single_len}e").as_bytes());
+        }
+        info.extend_from_slice(&bencode_bytes(b"name"));
+        info.extend_from_slice(&bencode_bytes(name));
+        info.extend_from_slice(&bencode_bytes(b"piece length"));
+        info.extend_from_slice(format!("i{piece_len}e").as_bytes());
+        info.extend_from_slice(&bencode_bytes(b"pieces"));
+        info.extend_from_slice(&bencode_bytes(&pieces));
+        info.push(b'e');
+
+        let mut root = Vec::new();
+        root.push(b'd');
+        if !comment.is_empty() {
+            root.extend_from_slice(&bencode_bytes(b"comment"));
+            root.extend_from_slice(&bencode_bytes(comment));
+        }
+        if !creator.is_empty() {
+            root.extend_from_slice(&bencode_bytes(b"created by"));
+            root.extend_from_slice(&bencode_bytes(creator));
+        }
+        root.extend_from_slice(&bencode_bytes(b"info"));
+        root.extend_from_slice(&info);
+        root.push(b'e');
+        root
+    }
+
+    fn wait_for_snapshot<F>(
+        engine: &TorrentEngine,
+        timeout: Duration,
+        mut predicate: F,
+    ) -> Option<(Vec<TorrentSummary>, Option<TorrentDetails>)>
+    where
+        F: FnMut(&[TorrentSummary], &Option<TorrentDetails>) -> bool,
+    {
+        let rx = engine.event_receiver();
+        let deadline = Instant::now() + timeout;
+        engine.refresh_now();
+        while Instant::now() < deadline {
+            if let Ok(EngineEvent::Snapshot {
+                torrents,
+                selected_details,
+            }) = rx.try_recv()
+            {
+                if predicate(&torrents, &selected_details) {
+                    return Some((torrents, selected_details));
+                }
+            } else {
+                thread::sleep(Duration::from_millis(40));
+            }
+        }
+        None
+    }
 
     #[test]
     fn test_inspect_magnet_uri() {
@@ -624,24 +753,273 @@ mod tests {
     }
 
     #[test]
+    fn test_inspect_v2_magnet_uri_preserves_full_sha256_hash() {
+        let v2_hash = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let uri = format!("magnet:?xt=urn:btmh:1220{v2_hash}&dn=V2Sample");
+        let preview = TorrentEngine::inspect_magnet_uri(&uri).expect("valid v2 magnet");
+        assert!(preview.is_magnet);
+        assert_eq!(preview.name, "V2Sample");
+        assert_eq!(preview.info_hash, v2_hash);
+    }
+
+    #[test]
     fn test_inspect_invalid_magnet_fails() {
         assert!(TorrentEngine::inspect_magnet_uri("https://example.com").is_err());
     }
 
     #[test]
-    fn test_engine_lifecycle_and_proxy() {
-        let tmp = std::env::temp_dir().join(format!(
-            "anduinos-torrent-test-{}",
-            std::process::id()
-        ));
-        let _ = std::fs::remove_dir_all(&tmp);
+    fn test_non_utf8_torrent_metadata_converts_lossily_without_aborting() {
+        let tmp = unique_test_dir("nonutf8");
+        let torrent_path = tmp.join("gbk.torrent");
+        // Raw invalid UTF-8 bytes (e.g. GBK / Latin-1) in name, comment, creator, and filename
+        let raw = make_raw_torrent(
+            b"Archive-\xD6\xD0\xCE\xC4",
+            b"Comment-\xFF\xFE\x80",
+            b"Creator-\xC0\xAF",
+            Some(&[(b"track-\xB0\xA1.bin", 1024)]),
+            0,
+        );
+        std::fs::write(&torrent_path, raw).expect("write torrent");
 
-        let engine = TorrentEngine::start(tmp.clone()).expect("start engine");
-        engine.apply_global_limits(1024 * 1024, 512 * 1024);
-        engine.apply_proxy(ProxySettings {
+        let preview = TorrentEngine::inspect_torrent_file(torrent_path.to_str().unwrap())
+            .expect("inspect non-utf8 torrent");
+        assert!(preview.name.starts_with("Archive-"));
+        assert_eq!(preview.files.len(), 1);
+        assert!(preview.files[0].path.contains("track-"));
+
+        // Non-UTF-8 percent-encoded magnet dn= must also convert lossily instead of aborting
+        let mag_preview = TorrentEngine::inspect_magnet_uri(
+            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Bad%FF%FEName",
+        )
+        .expect("inspect non-utf8 magnet");
+        assert!(mag_preview.name.contains('\u{FFFD}'));
+
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), offline_test_config())
+            .expect("start engine");
+        let hash = engine
+            .add_torrent_file(
+                torrent_path.to_string_lossy().into_owned(),
+                tmp.join("downloads").to_string_lossy().into_owned(),
+                vec![FilePriority::Normal],
+                true,
+                true,
+            )
+            .expect("add non-utf8 torrent");
+        engine.watch_details(Some(hash.clone()));
+
+        let (_, details) = wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, det| {
+            torrents.iter().any(|t| t.info_hash == hash)
+                && det
+                    .as_ref()
+                    .is_some_and(|d| d.summary.info_hash == hash && !d.files.is_empty())
+        })
+        .expect("received snapshot with non-utf8 details");
+
+        let det = details.expect("details present");
+        assert!(det.summary.name.starts_with("Archive-"));
+        assert!(det.comment.starts_with("Comment-"));
+        assert!(det.creator.starts_with("Creator-"));
+        assert!(det.files[0].path.contains("track-"));
+
+        // Adding a non-UTF-8 magnet URI into the live session exercises non-Result FFI
+        // list_torrents() / get_torrent_details() paths that would std::abort() without lossy UTF-8.
+        let mag_hash = engine
+            .add_magnet(
+                "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Bad%FF%FEName"
+                    .to_string(),
+                tmp.join("downloads").to_string_lossy().into_owned(),
+                true,
+                true,
+            )
+            .expect("add non-utf8 magnet");
+        engine.watch_details(Some(mag_hash.clone()));
+
+        let (_, mag_details) =
+            wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, det| {
+                torrents
+                    .iter()
+                    .any(|t| t.info_hash == mag_hash && t.name.contains('\u{FFFD}'))
+                    && det
+                        .as_ref()
+                        .is_some_and(|d| d.summary.info_hash == mag_hash)
+            })
+            .expect("received snapshot for non-utf8 magnet without aborting");
+        assert!(mag_details.unwrap().summary.name.contains('\u{FFFD}'));
+
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_torrent_file_priorities_limits_trackers_and_restart_persistence() {
+        let tmp = unique_test_dir("persist");
+        let resume_dir = tmp.join("resume");
+        let save_dir = tmp.join("downloads");
+        let torrent_path = tmp.join("multi.torrent");
+        let raw = make_raw_torrent(
+            b"MultiBundle",
+            b"Test bundle",
+            b"TestSuite",
+            Some(&[(b"first.bin", 8192), (b"second.bin", 8192)]),
+            0,
+        );
+        std::fs::write(&torrent_path, raw).expect("write multi torrent");
+
+        let hash = {
+            let engine = TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+                .expect("start engine 1");
+            let hash = engine
+                .add_torrent_file(
+                    torrent_path.to_string_lossy().into_owned(),
+                    save_dir.to_string_lossy().into_owned(),
+                    vec![FilePriority::Normal, FilePriority::Skip],
+                    true,
+                    false,
+                )
+                .expect("add multi torrent");
+
+            engine.set_torrent_limits(&hash, 256 * 1024, 128 * 1024);
+            engine.add_tracker(&hash, "http://127.0.0.1:9999/announce", 0);
+            engine.set_file_priority(&hash, 0, FilePriority::High);
+            engine.watch_details(Some(hash.clone()));
+
+            let (_, details) =
+                wait_for_snapshot(&engine, Duration::from_secs(5), |_, det| {
+                    det.as_ref().is_some_and(|d| {
+                        d.summary.info_hash == hash
+                            && d.summary.download_limit == 256 * 1024
+                            && d.files.len() == 2
+                            && d.files[0].priority == FilePriority::High
+                            && d.files[1].priority == FilePriority::Skip
+                            && d.trackers
+                                .iter()
+                                .any(|t| t.url == "http://127.0.0.1:9999/announce")
+                    })
+                })
+                .expect("initial state applied");
+            assert!(details.unwrap().summary.is_paused);
+
+            engine.shutdown();
+            hash
+        };
+
+        assert!(resume_dir.join(format!("{hash}.resume")).is_file());
+        assert!(resume_dir.join(format!("{hash}.torrent")).is_file());
+        assert!(std::fs::read_to_string(resume_dir.join("no_seed.list"))
+            .unwrap_or_default()
+            .contains(&hash));
+
+        // Restart a fresh engine against the same resume_dir and verify state persisted
+        let engine2 = TorrentEngine::start_with_config(resume_dir.clone(), offline_test_config())
+            .expect("start engine 2");
+        engine2.watch_details(Some(hash.clone()));
+        let (_, details2) = wait_for_snapshot(&engine2, Duration::from_secs(5), |torrents, det| {
+            torrents.iter().any(|t| t.info_hash == hash)
+                && det
+                    .as_ref()
+                    .is_some_and(|d| d.summary.info_hash == hash && d.files.len() == 2)
+        })
+        .expect("torrent restored after restart");
+
+        let det2 = details2.unwrap();
+        assert!(det2.summary.is_paused);
+        assert_eq!(det2.summary.download_limit, 256 * 1024);
+        assert_eq!(det2.summary.upload_limit, 128 * 1024);
+        assert_eq!(det2.files[0].priority, FilePriority::High);
+        assert_eq!(det2.files[1].priority, FilePriority::Skip);
+        assert!(det2
+            .trackers
+            .iter()
+            .any(|t| t.url == "http://127.0.0.1:9999/announce"));
+
+        // Removing cleans up resume/torrent/no_seed state
+        engine2.remove_torrent(&hash, false);
+        wait_for_snapshot(&engine2, Duration::from_secs(5), |torrents, _| {
+            torrents.is_empty()
+        })
+        .expect("torrent removed");
+        assert!(!resume_dir.join(format!("{hash}.resume")).exists());
+        assert!(!resume_dir.join(format!("{hash}.torrent")).exists());
+        assert!(!std::fs::read_to_string(resume_dir.join("no_seed.list"))
+            .unwrap_or_default()
+            .contains(&hash));
+
+        engine2.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_redownload_async_deletes_old_file_and_readds_cleanly() {
+        let tmp = unique_test_dir("redownload");
+        let resume_dir = tmp.join("resume");
+        let save_dir = tmp.join("downloads");
+        std::fs::create_dir_all(&save_dir).expect("create save dir");
+
+        let payload_path = save_dir.join("payload.bin");
+        std::fs::write(&payload_path, vec![0xAAu8; 4096]).expect("write existing payload");
+
+        let torrent_path = tmp.join("single.torrent");
+        let raw = make_raw_torrent(b"payload.bin", b"", b"", None, 4096);
+        std::fs::write(&torrent_path, raw).expect("write single torrent");
+
+        let engine = TorrentEngine::start_with_config(resume_dir, offline_test_config())
+            .expect("start engine");
+        let hash = engine
+            .add_torrent_file(
+                torrent_path.to_string_lossy().into_owned(),
+                save_dir.to_string_lossy().into_owned(),
+                vec![FilePriority::Normal],
+                true,
+                true,
+            )
+            .expect("add torrent");
+
+        wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+            torrents.iter().any(|t| t.info_hash == hash)
+        })
+        .expect("torrent present before redownload");
+
+        engine.redownload_torrent(&hash);
+
+        // Wait until async removal + deletion + re-add finishes cleanly
+        let (torrents, _) = wait_for_snapshot(&engine, Duration::from_secs(6), |torrents, _| {
+            !payload_path.exists()
+                && torrents
+                    .iter()
+                    .any(|t| t.info_hash == hash && !t.is_paused)
+        })
+        .expect("redownload completed without racing or dropping torrent");
+        assert_eq!(torrents.len(), 1);
+        assert!(!payload_path.exists());
+
+        engine.shutdown();
+        let _ = std::fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_initial_proxy_config_and_invalid_proxy_fallback() {
+        let tmp = unique_test_dir("proxy");
+        let mut cfg = offline_test_config();
+        cfg.download_limit = 1024 * 1024;
+        cfg.upload_limit = 512 * 1024;
+        cfg.proxy = ProxySettings {
             proxy_type: ProxyType::Socks5,
             host: "127.0.0.1".to_string(),
             port: 1080,
+            username: String::new(),
+            password: String::new(),
+            proxy_peer_connections: true,
+            proxy_hostnames: true,
+        };
+
+        let engine = TorrentEngine::start_with_config(tmp.join("resume"), cfg)
+            .expect("start engine with initial proxy");
+
+        // Empty host with proxy enabled must degrade safely without crashing
+        engine.apply_proxy(ProxySettings {
+            proxy_type: ProxyType::Http,
+            host: "   ".to_string(),
+            port: 8080,
             username: String::new(),
             password: String::new(),
             proxy_peer_connections: true,
@@ -651,15 +1029,20 @@ mod tests {
         let hash = engine
             .add_magnet(
                 "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=TestItem".into(),
-                tmp.to_string_lossy().into_owned(),
+                tmp.join("dl").to_string_lossy().into_owned(),
                 true,
                 true,
             )
             .expect("add magnet paused");
         assert_eq!(hash, "0123456789abcdef0123456789abcdef01234567");
 
-        engine.add_tracker(&hash, "udp://tracker.opentrackr.org:1337/announce", 0);
-        engine.pause_torrent(&hash);
+        let (torrents, _) = wait_for_snapshot(&engine, Duration::from_secs(5), |torrents, _| {
+            torrents.iter().any(|t| t.info_hash == hash)
+        })
+        .expect("magnet appears in snapshot");
+        // Metadata-less magnet must report unknown ETA (-1), not 0 ("Done")
+        assert_eq!(torrents[0].eta_secs, -1);
+
         engine.remove_torrent(&hash, false);
         engine.shutdown();
 

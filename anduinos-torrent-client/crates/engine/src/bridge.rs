@@ -15,6 +15,15 @@ pub mod ffi {
     }
 
     #[derive(Debug, Clone)]
+    struct FfiSessionConfig {
+        download_limit: i32,
+        upload_limit: i32,
+        proxy: FfiProxyConfig,
+        enable_network_discovery: bool,
+        listen_interfaces: String,
+    }
+
+    #[derive(Debug, Clone)]
     struct FfiTorrentSummary {
         info_hash: String,
         name: String,
@@ -119,7 +128,10 @@ pub mod ffi {
 
         type LibtorrentSession;
 
-        fn create_session(resume_dir: &str) -> Result<UniquePtr<LibtorrentSession>>;
+        fn create_session(
+            resume_dir: &str,
+            config: &FfiSessionConfig,
+        ) -> Result<UniquePtr<LibtorrentSession>>;
         fn inspect_torrent_file(torrent_path: &str) -> Result<FfiTorrentPreview>;
         fn inspect_magnet_uri(magnet_uri: &str) -> Result<FfiTorrentPreview>;
 
@@ -151,7 +163,7 @@ pub mod ffi {
         fn resume_torrent(self: Pin<&mut LibtorrentSession>, info_hash: &str);
         fn force_recheck(self: Pin<&mut LibtorrentSession>, info_hash: &str);
         fn force_reannounce(self: Pin<&mut LibtorrentSession>, info_hash: &str);
-        fn redownload_torrent(self: Pin<&mut LibtorrentSession>, info_hash: &str);
+        fn redownload_torrent(self: Pin<&mut LibtorrentSession>, info_hash: &str) -> Result<()>;
         fn remove_torrent(self: Pin<&mut LibtorrentSession>, info_hash: &str, delete_files: bool);
 
         fn set_torrent_limits(

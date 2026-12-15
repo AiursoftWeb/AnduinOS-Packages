@@ -10,6 +10,7 @@ use gtk::subclass::prelude::*;
 use crate::format::{format_bytes, format_eta, format_percent, format_speed};
 use crate::i18n::{i18n, i18n_f};
 use crate::model::TorrentObject;
+use crate::window::is_torrent_completed;
 
 #[derive(Debug, Clone)]
 pub enum RowAction {
@@ -129,7 +130,7 @@ impl TorrentRow {
         let pause_label = if let Some(obj) = self.imp().bound_object.borrow().as_ref() {
             let s = obj.summary();
             if s.is_paused {
-                if s.progress >= 0.9999 {
+                if is_torrent_completed(&s) {
                     i18n("Start Seeding")
                 } else {
                     i18n("Resume")
@@ -421,7 +422,7 @@ impl TorrentRow {
             imp.state_pill.remove_css_class(cls);
         }
 
-        let is_completed_paused = s.state == TorrentState::Paused && s.progress >= 0.9999;
+        let is_completed_paused = s.state == TorrentState::Paused && is_torrent_completed(&s);
         let (icon_name, badge_cls, pill_text) = if is_completed_paused {
             ("emblem-ok-symbolic", Some("completed"), i18n("Completed"))
         } else {
@@ -465,7 +466,7 @@ impl TorrentRow {
         if s.is_paused {
             imp.toggle_pause_btn
                 .set_icon_name("media-playback-start-symbolic");
-            let tip = if s.progress >= 0.9999 {
+            let tip = if is_torrent_completed(&s) {
                 i18n("Start Seeding")
             } else {
                 i18n("Resume")
@@ -484,8 +485,8 @@ impl TorrentRow {
 
         let done_s = format_bytes(s.total_done);
         let total_s = format_bytes(s.total_wanted.max(s.total_size));
-        let dl_s = format_speed(s.download_rate);
-        let ul_s = format_speed(s.upload_rate);
+        let dl_s = format_speed(s.download_rate as i64);
+        let ul_s = format_speed(s.upload_rate as i64);
         let ratio_s = format!("{:.2}", s.ratio);
         let peers_s = s.num_peers.to_string();
         let meta = match s.state {
@@ -511,7 +512,7 @@ impl TorrentRow {
                 ],
             ),
             TorrentState::Paused => {
-                if s.progress >= 0.9999 {
+                if is_torrent_completed(&s) {
                     i18n_f(
                         "{total} · Completed · Ratio {ratio}",
                         &[("total", &total_s), ("ratio", &ratio_s)],

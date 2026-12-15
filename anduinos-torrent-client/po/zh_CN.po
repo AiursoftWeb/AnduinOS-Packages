@@ -34,7 +34,7 @@ msgstr "简洁的单进程 BitTorrent 客户端，基于 GTK4、libadwaita 和 l
 
 #: crates/app/src/ui/window.blp:26
 msgid "About Torrent Client"
-msgstr "关于种子客户端"
+msgstr "关于种子下载器"
 
 #: crates/app/src/ui/inspector-view.blp:370
 msgid "Add"
@@ -130,7 +130,7 @@ msgstr "选择点击窗口关闭按钮时的操作。"
 
 #: crates/app/src/window.rs:1517
 msgid "Close Torrent Client?"
-msgstr "关闭种子客户端？"
+msgstr "关闭种子下载器？"
 
 #: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
 msgid "Completed"
@@ -314,7 +314,7 @@ msgstr "隐藏检查器"
 
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
-msgstr "隐藏种子客户端"
+msgstr "隐藏种子下载器"
 
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "High"
@@ -734,7 +734,7 @@ msgstr "显示详情"
 
 #: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
 msgid "Show Torrent Client"
-msgstr "显示种子客户端"
+msgstr "显示种子下载器"
 
 #: crates/app/src/ui/window.blp:37
 msgid "Size"
@@ -806,7 +806,7 @@ msgstr "切换导航栏"
 
 #: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
 msgid "Torrent Client"
-msgstr "种子客户端"
+msgstr "种子下载器"
 
 #: crates/app/src/widgets/inspector_view.rs:326
 msgid "Tracker added"
@@ -983,3 +983,15 @@ msgstr "↑ {rate} · 已上传 {up}"
 #: crates/app/src/application.rs:373
 msgid "↓ {dl} · ↑ {ul} · {count} transfers"
 msgstr "↓ {dl} · ↑ {ul} · {count} 个传输"
+
+msgid "Idle"
+msgstr "空闲"
+
+msgid "Invalid tracker URL"
+msgstr "无效的 Tracker URL"
+
+msgid "Local Network"
+msgstr "局域网"
+
+msgid "Unknown"
+msgstr "未知"

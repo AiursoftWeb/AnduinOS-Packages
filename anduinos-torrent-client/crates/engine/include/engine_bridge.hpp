@@ -16,10 +16,11 @@ struct FfiTorrentDetails;
 struct FfiTorrentPreview;
 struct FfiEngineEvent;
 struct FfiProxyConfig;
+struct FfiSessionConfig;
 
 class LibtorrentSession {
 public:
-    explicit LibtorrentSession(std::string resume_dir);
+    explicit LibtorrentSession(std::string resume_dir, const FfiSessionConfig& config);
     ~LibtorrentSession();
 
     LibtorrentSession(const LibtorrentSession&) = delete;
@@ -67,7 +68,7 @@ private:
     std::unique_ptr<Impl> impl_;
 };
 
-std::unique_ptr<LibtorrentSession> create_session(rust::Str resume_dir);
+std::unique_ptr<LibtorrentSession> create_session(rust::Str resume_dir, const FfiSessionConfig& config);
 FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path);
 FfiTorrentPreview inspect_magnet_uri(rust::Str magnet_uri);
 

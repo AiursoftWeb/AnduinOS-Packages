@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::{Cell, RefCell};
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::Duration;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -14,24 +12,33 @@ use gtk::{gdk, gio, glib};
 use log::{debug, info, warn};
 
 use crate::config::{
-    load_settings, read_proxy_settings, resume_data_dir, APP_ID, APP_NAME, VERSION,
+    load_settings, read_session_config, resume_data_dir, APP_ID, APP_NAME, VERSION,
 };
 use crate::format::format_speed;
 use crate::i18n::{i18n, i18n_f};
 use crate::tray::{TrayAction, TrayHandle};
 use crate::window::AtcWindow;
 
+pub fn is_magnet_uri(uri: &str) -> bool {
+    uri.trim()
+        .as_bytes()
+        .get(..8)
+        .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"magnet:?"))
+}
+
 mod imp {
     use super::*;
 
+    #[derive(Default)]
     pub struct AtcApplication {
-        pub engine: Arc<TorrentEngine>,
-        pub settings: gio::Settings,
+        pub engine: RefCell<Option<Arc<TorrentEngine>>>,
+        pub settings: RefCell<Option<gio::Settings>>,
         pub main_window: RefCell<Option<AtcWindow>>,
         pub background_hold: RefCell<Option<gio::ApplicationHoldGuard>>,
         pub tray: RefCell<Option<TrayHandle>>,
         pub pending_activation_token: RefCell<Option<String>>,
-        pub portal_requested: Cell<bool>,
+        pub portal_granted: Cell<bool>,
+        pub portal_in_flight: Cell<bool>,
     }
 
     #[glib::object_subclass]
@@ -39,47 +46,34 @@ mod imp {
         const NAME: &'static str = "AtcApplication";
         type Type = super::AtcApplication;
         type ParentType = adw::Application;
-
-        fn new() -> Self {
-            let settings = load_settings();
-            let engine = Arc::new(
-                TorrentEngine::start(resume_data_dir())
-                    .expect("Failed to start libtorrent engine"),
-            );
-
-            // Apply saved global speed limits and proxy settings immediately
-            let dl_kib = settings.int("download-limit-kib");
-            let ul_kib = settings.int("upload-limit-kib");
-            engine.apply_global_limits(dl_kib * 1024, ul_kib * 1024);
-            engine.apply_proxy(read_proxy_settings(&settings));
-
-            Self {
-                engine,
-                settings,
-                main_window: RefCell::new(None),
-                background_hold: RefCell::new(None),
-                tray: RefCell::new(None),
-                pending_activation_token: RefCell::new(None),
-                portal_requested: Cell::new(false),
-            }
-        }
     }
 
-    impl ObjectImpl for AtcApplication {
-        fn constructed(&self) {
-            self.parent_constructed();
+    impl ObjectImpl for AtcApplication {}
+
+    impl ApplicationImpl for AtcApplication {
+        fn startup(&self) {
+            self.parent_startup();
             let obj = self.obj();
+
+            // Initialize GSettings, libtorrent engine, tray, and signal handlers ONLY
+            // inside startup(), which GIO runs exclusively in the primary instance.
+            // Secondary invocations forwarding .torrent/magnet: open() exit without
+            // spawning a duplicate libtorrent session or touching resume_data_dir().
+            let settings = load_settings();
+            let session_config = read_session_config(&settings);
+            let engine = Arc::new(
+                TorrentEngine::start_with_config(resume_data_dir(), session_config)
+                    .expect("Failed to start libtorrent engine"),
+            );
+            self.settings.replace(Some(settings));
+            self.engine.replace(Some(engine));
+
             obj.setup_actions();
             obj.setup_accels();
             obj.setup_unix_signals();
             obj.setup_tray();
             obj.setup_engine_event_loop();
-        }
-    }
 
-    impl ApplicationImpl for AtcApplication {
-        fn startup(&self) {
-            self.parent_startup();
             gtk::Window::set_default_icon_name(APP_ID);
 
             let provider = gtk::CssProvider::new();
@@ -105,7 +99,7 @@ mod imp {
             let win = app.present_main_window();
             for file in files {
                 let uri = file.uri();
-                if uri.starts_with("magnet:?") {
+                if is_magnet_uri(uri.as_str()) {
                     win.open_add_magnet_dialog(Some(uri.as_str()));
                 } else if let Some(path) = file.path() {
                     win.open_add_file_dialog(Some(path));
@@ -117,7 +111,9 @@ mod imp {
             info!("Shutting down AnduinOS Torrent Client cleanly...");
             self.tray.replace(None);
             self.background_hold.replace(None);
-            self.engine.shutdown();
+            if let Some(engine) = self.engine.borrow_mut().take() {
+                engine.shutdown();
+            }
             self.parent_shutdown();
         }
     }
@@ -148,11 +144,21 @@ impl AtcApplication {
     }
 
     pub fn engine(&self) -> Arc<TorrentEngine> {
-        self.imp().engine.clone()
+        self.imp()
+            .engine
+            .borrow()
+            .as_ref()
+            .expect("AtcApplication engine is initialized during startup")
+            .clone()
     }
 
     pub fn settings(&self) -> gio::Settings {
-        self.imp().settings.clone()
+        self.imp()
+            .settings
+            .borrow()
+            .as_ref()
+            .expect("AtcApplication settings are initialized during startup")
+            .clone()
     }
 
     pub fn is_window_visible(&self) -> bool {
@@ -196,7 +202,9 @@ impl AtcApplication {
         if let Some(tray) = self.imp().tray.borrow().as_ref() {
             tray.set_window_visible(true);
         }
-        self.imp().engine.refresh_now();
+        if let Some(engine) = self.imp().engine.borrow().as_ref() {
+            engine.refresh_now();
+        }
         win
     }
 
@@ -268,39 +276,47 @@ impl AtcApplication {
     }
 
     fn setup_unix_signals(&self) {
-        static QUIT_REQUESTED: AtomicBool = AtomicBool::new(false);
-
-        extern "C" fn on_signal(_sig: i32) {
-            QUIT_REQUESTED.store(true, Ordering::Relaxed);
-        }
+        const G_PRIORITY_DEFAULT: i32 = 0;
+        const SIGINT: i32 = 2;
+        const SIGTERM: i32 = 15;
 
         unsafe extern "C" {
-            fn signal(sig: i32, handler: extern "C" fn(i32)) -> usize;
+            fn g_unix_signal_add_full(
+                priority: i32,
+                signum: i32,
+                function: unsafe extern "C" fn(*mut std::ffi::c_void) -> i32,
+                user_data: *mut std::ffi::c_void,
+                notify: Option<unsafe extern "C" fn(*mut std::ffi::c_void)>,
+            ) -> u32;
         }
 
-        // SIGINT (2) and SIGTERM (15): async-signal-safe flag -> graceful quit on GTK main loop
-        unsafe {
-            signal(2, on_signal);
-            signal(15, on_signal);
+        unsafe extern "C" fn on_unix_signal(data: *mut std::ffi::c_void) -> i32 {
+            let weak = unsafe { &*(data as *const glib::WeakRef<AtcApplication>) };
+            if let Some(app) = weak.upgrade() {
+                info!("Received termination signal, flushing resume data and exiting cleanly...");
+                app.quit_cleanly();
+            }
+            0 // G_SOURCE_REMOVE
         }
 
-        glib::timeout_add_local(
-            Duration::from_millis(250),
-            glib::clone!(
-                #[weak(rename_to = app)]
-                self,
-                #[upgrade_or]
-                glib::ControlFlow::Break,
-                move || {
-                    if QUIT_REQUESTED.swap(false, Ordering::Relaxed) {
-                        info!("Received termination signal, flushing resume data and exiting cleanly...");
-                        app.quit_cleanly();
-                        return glib::ControlFlow::Break;
-                    }
-                    glib::ControlFlow::Continue
-                }
-            ),
-        );
+        unsafe extern "C" fn drop_weak_app(data: *mut std::ffi::c_void) {
+            unsafe {
+                drop(Box::from_raw(data as *mut glib::WeakRef<AtcApplication>));
+            }
+        }
+
+        for sig in [SIGINT, SIGTERM] {
+            let boxed = Box::into_raw(Box::new(self.downgrade()));
+            unsafe {
+                g_unix_signal_add_full(
+                    G_PRIORITY_DEFAULT,
+                    sig,
+                    on_unix_signal,
+                    boxed.cast(),
+                    Some(drop_weak_app),
+                );
+            }
+        }
     }
 
     fn setup_tray(&self) {
@@ -345,7 +361,7 @@ impl AtcApplication {
     }
 
     fn setup_engine_event_loop(&self) {
-        let rx = self.imp().engine.event_receiver();
+        let rx = self.engine().event_receiver();
         glib::MainContext::default().spawn_local(glib::clone!(
             #[weak(rename_to = app)]
             self,
@@ -367,8 +383,8 @@ impl AtcApplication {
                 if let Some(tray) = self.imp().tray.borrow().as_ref() {
                     let dl: i64 = torrents.iter().map(|t| t.download_rate.max(0) as i64).sum();
                     let ul: i64 = torrents.iter().map(|t| t.upload_rate.max(0) as i64).sum();
-                    let dl_s = format_speed(dl as i32);
-                    let ul_s = format_speed(ul as i32);
+                    let dl_s = format_speed(dl);
+                    let ul_s = format_speed(ul);
                     let count_s = torrents.len().to_string();
                     tray.update_tooltip(i18n_f(
                         "↓ {dl} · ↑ {ul} · {count} transfers",
@@ -420,26 +436,37 @@ impl AtcApplication {
     }
 
     fn request_background_portal(&self) {
-        if self.imp().portal_requested.replace(true) {
+        let imp = self.imp();
+        if imp.portal_granted.get() || imp.portal_in_flight.replace(true) {
             return;
         }
         // Do NOT export a Wayland WindowIdentifier while hiding/unmapping the window,
         // as zxdg_exporter_v2 on an unmapping surface triggers Wayland Error 71.
-        glib::MainContext::default().spawn_local(async move {
-            let reason = i18n("Continuing active BitTorrent downloads and seeding");
-            let res = Background::request()
-                .reason(reason.as_str())
-                .auto_start(false)
-                .send()
-                .await;
+        glib::MainContext::default().spawn_local(glib::clone!(
+            #[weak(rename_to = app)]
+            self,
+            async move {
+                let reason = i18n("Continuing active BitTorrent downloads and seeding");
+                let res = Background::request()
+                    .reason(reason.as_str())
+                    .auto_start(false)
+                    .send()
+                    .await;
 
-            match res {
-                Ok(_) => debug!("Background portal permission granted"),
-                Err(e) => {
-                    warn!("Background portal request failed (continuing with hold guard): {e}")
+                app.imp().portal_in_flight.set(false);
+                match res {
+                    Ok(_) => {
+                        app.imp().portal_granted.set(true);
+                        debug!("Background portal permission granted");
+                    }
+                    Err(e) => {
+                        warn!(
+                            "Background portal request failed (continuing with hold guard): {e}"
+                        )
+                    }
                 }
             }
-        });
+        ));
     }
 
     fn show_about(&self) {
@@ -456,5 +483,20 @@ impl AtcApplication {
         if let Some(win) = self.active_window() {
             dialog.present(Some(&win));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn magnet_uri_detection_is_case_insensitive_and_strict() {
+        assert!(is_magnet_uri("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"));
+        assert!(is_magnet_uri("  MAGNET:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567  "));
+        assert!(!is_magnet_uri("https://example.com/file.torrent"));
+        assert!(!is_magnet_uri("种子测试链接内容"));
+        assert!(!is_magnet_uri("magnet:"));
+        assert!(!is_magnet_uri(""));
     }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use std::sync::Arc;
 
 use adw::prelude::*;
@@ -8,10 +9,52 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{FilePriority, TorrentDetails, TorrentEngine, TorrentState};
 use gtk::glib;
 
+use crate::config::kib_to_bps;
 use crate::format::{format_bytes, format_eta, format_percent, format_speed};
 use crate::geoip;
 use crate::i18n::{i18n, i18n_f};
 use crate::widgets::{PieceMap, PieceMapTone};
+use crate::window::is_torrent_completed;
+
+fn is_valid_tracker_url(url: &str) -> bool {
+    let trimmed = url.trim();
+    if trimmed.is_empty() || trimmed.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    for prefix in ["http://", "https://", "udp://", "ws://", "wss://"] {
+        if let Some(rest) = lower.strip_prefix(prefix) {
+            let host = rest.split('/').next().unwrap_or("");
+            return !host.is_empty() && !host.starts_with(':');
+        }
+    }
+    false
+}
+
+fn priority_to_index(prio: FilePriority) -> u32 {
+    match prio {
+        FilePriority::Skip => 0,
+        FilePriority::Low => 1,
+        FilePriority::Normal => 2,
+        FilePriority::High => 3,
+    }
+}
+
+fn index_to_priority(idx: u32) -> FilePriority {
+    match idx {
+        0 => FilePriority::Skip,
+        1 => FilePriority::Low,
+        2 => FilePriority::Normal,
+        _ => FilePriority::High,
+    }
+}
+
+pub struct FileRowWidgets {
+    pub row: adw::ActionRow,
+    pub check: gtk::CheckButton,
+    pub dropdown: gtk::DropDown,
+    pub syncing: Rc<Cell<bool>>,
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 enum PeerSortField {
@@ -39,6 +82,8 @@ mod imp {
         pub header_title: TemplateChild<adw::WindowTitle>,
         #[template_child]
         pub content_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub details_stack: TemplateChild<adw::ViewStack>,
         #[template_child]
         pub hero_card: TemplateChild<gtk::Box>,
         #[template_child]
@@ -107,6 +152,9 @@ mod imp {
         pub updating_limits: Cell<bool>,
         pub last_files_sig: RefCell<String>,
         pub last_trackers_sig: RefCell<String>,
+        pub last_peers_sig: RefCell<String>,
+        pub file_rows_key: RefCell<Option<(String, usize)>>,
+        pub file_rows: RefCell<Vec<FileRowWidgets>>,
         pub last_details: RefCell<Option<TorrentDetails>>,
         pub(super) peer_sort_field: Cell<PeerSortField>,
         pub peer_sort_asc: Cell<bool>,
@@ -295,8 +343,8 @@ impl InspectorView {
                     imp.engine.borrow().as_ref(),
                     imp.current_hash.borrow().as_ref(),
                 ) {
-                    let dl_bps = (imp.dl_limit_row.value() as i32) * 1024;
-                    let ul_bps = (imp.ul_limit_row.value() as i32) * 1024;
+                    let dl_bps = kib_to_bps(imp.dl_limit_row.value() as i32);
+                    let ul_bps = kib_to_bps(imp.ul_limit_row.value() as i32);
                     engine.set_torrent_limits(hash, dl_bps, ul_bps);
                 }
             }
@@ -314,6 +362,12 @@ impl InspectorView {
                 let imp = this.imp();
                 let url = imp.add_tracker_entry.text().trim().to_string();
                 if url.is_empty() {
+                    return;
+                }
+                if !is_valid_tracker_url(&url) {
+                    if let Some(cb) = imp.on_toast.borrow().as_ref() {
+                        cb(i18n("Invalid tracker URL"));
+                    }
                     return;
                 }
                 if let (Some(engine), Some(hash)) = (
@@ -345,8 +399,9 @@ impl InspectorView {
                     _ => PeerSortField::DownloadSpeed,
                 };
                 this.imp().peer_sort_field.set(field);
+                this.imp().last_peers_sig.replace(String::new());
                 if let Some(details) = this.imp().last_details.borrow().clone() {
-                    this.rebuild_peers(&details);
+                    this.rebuild_peers(&details, true);
                 }
             }
         ));
@@ -362,8 +417,19 @@ impl InspectorView {
                 } else {
                     "view-sort-descending-symbolic"
                 });
+                this.imp().last_peers_sig.replace(String::new());
                 if let Some(details) = this.imp().last_details.borrow().clone() {
-                    this.rebuild_peers(&details);
+                    this.rebuild_peers(&details, true);
+                }
+            }
+        ));
+
+        imp.details_stack.connect_visible_child_name_notify(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_| {
+                if let Some(details) = this.imp().last_details.borrow().clone() {
+                    this.sync_active_tab(&details, false);
                 }
             }
         ));
@@ -375,6 +441,9 @@ impl InspectorView {
         imp.last_details.replace(None);
         imp.last_files_sig.replace(String::new());
         imp.last_trackers_sig.replace(String::new());
+        imp.last_peers_sig.replace(String::new());
+        imp.file_rows_key.replace(None);
+        imp.file_rows.borrow_mut().clear();
         imp.header_title.set_title(&i18n("Details"));
         imp.header_title.set_subtitle("");
         imp.content_stack.set_visible_child_name("empty");
@@ -398,12 +467,12 @@ impl InspectorView {
             .set_subtitle(&format!("{} · {}", state_label, format_percent(s.progress)));
 
         // Hero card tone & piece map
-        for cls in ["seeding", "completed", "stalled", "paused"] {
+        for cls in ["seeding", "completed", "stalled", "paused", "error"] {
             imp.hero_card.remove_css_class(cls);
             imp.hero_state_pill.remove_css_class(cls);
         }
 
-        let is_completed_paused = s.state == TorrentState::Paused && s.progress >= 0.9999;
+        let is_completed_paused = s.state == TorrentState::Paused && is_torrent_completed(s);
         let (hero_cls, pill_text, map_tone) = if is_completed_paused {
             (
                 Some("completed"),
@@ -417,7 +486,7 @@ impl InspectorView {
                 TorrentState::Paused | TorrentState::Queued => {
                     (Some("paused"), state_label.clone(), PieceMapTone::Paused)
                 }
-                TorrentState::Error => (Some("stalled"), i18n("Error"), PieceMapTone::Stalled),
+                TorrentState::Error => (Some("error"), i18n("Error"), PieceMapTone::Stalled),
                 _ => (None, state_label.clone(), PieceMapTone::Downloading),
             }
         };
@@ -448,13 +517,15 @@ impl InspectorView {
         imp.piece_map.set_pieces(details.pieces_have.clone(), map_tone);
 
         // Stat tiles
-        imp.stat_dl_label.set_text(&format_speed(s.download_rate));
-        imp.stat_ul_label.set_text(&format_speed(s.upload_rate));
+        imp.stat_dl_label
+            .set_text(&format_speed(s.download_rate as i64));
+        imp.stat_ul_label
+            .set_text(&format_speed(s.upload_rate as i64));
         imp.stat_ratio_label.set_text(&format!("{:.2}", s.ratio));
 
         // Quick action button label
         let pause_label = if s.is_paused {
-            if s.progress >= 0.9999 {
+            if is_torrent_completed(s) {
                 i18n("Start Seeding")
             } else {
                 i18n("Resume")
@@ -513,12 +584,22 @@ impl InspectorView {
             imp.ul_limit_row
                 .set_value((s.upload_limit / 1024) as f64);
             imp.updating_limits.set(false);
+            imp.last_files_sig.replace(String::new());
+            imp.last_trackers_sig.replace(String::new());
+            imp.last_peers_sig.replace(String::new());
         }
 
         imp.last_details.replace(Some(details.clone()));
-        self.rebuild_files(details, hash_changed);
-        self.rebuild_trackers(details, hash_changed);
-        self.rebuild_peers(details);
+        self.sync_active_tab(details, hash_changed);
+    }
+
+    fn sync_active_tab(&self, details: &TorrentDetails, force: bool) {
+        match self.imp().details_stack.visible_child_name().as_deref() {
+            Some("files") => self.rebuild_files(details, force),
+            Some("trackers") => self.rebuild_trackers(details, force),
+            Some("peers") => self.rebuild_peers(details, force),
+            _ => {}
+        }
     }
 
     fn rebuild_files(&self, details: &TorrentDetails, force: bool) {
@@ -541,11 +622,39 @@ impl InspectorView {
         }
         imp.last_files_sig.replace(sig);
 
+        let key = (details.summary.info_hash.clone(), details.files.len());
+        if !details.files.is_empty() && imp.file_rows_key.borrow().as_ref() == Some(&key) {
+            // Update existing rows in place so open priority dropdowns and scroll position survive.
+            let rows = imp.file_rows.borrow();
+            if rows.len() == details.files.len() {
+                for (widgets, f) in rows.iter().zip(details.files.iter()) {
+                    widgets.row.set_subtitle(&format!(
+                        "{} · {}",
+                        format_bytes(f.size),
+                        format_percent(f.progress)
+                    ));
+                    widgets.syncing.set(true);
+                    let want_active = f.priority != FilePriority::Skip;
+                    if widgets.check.is_active() != want_active {
+                        widgets.check.set_active(want_active);
+                    }
+                    let want_idx = priority_to_index(f.priority);
+                    if widgets.dropdown.selected() != want_idx {
+                        widgets.dropdown.set_selected(want_idx);
+                    }
+                    widgets.syncing.set(false);
+                }
+                return;
+            }
+        }
+
         while let Some(child) = imp.files_list.first_child() {
             imp.files_list.remove(&child);
         }
+        imp.file_rows.borrow_mut().clear();
 
         if details.files.is_empty() {
+            imp.file_rows_key.replace(None);
             let empty_row = adw::ActionRow::builder()
                 .title(i18n("Waiting for metadata…"))
                 .subtitle(i18n("File list will appear once magnet metadata is retrieved."))
@@ -555,6 +664,10 @@ impl InspectorView {
         }
 
         let hash = details.summary.info_hash.clone();
+        let prio_labels = [i18n("Skip"), i18n("Low"), i18n("Normal"), i18n("High")];
+        let prio_refs: Vec<&str> = prio_labels.iter().map(String::as_str).collect();
+        let mut created_rows = Vec::with_capacity(details.files.len());
+
         for f in &details.files {
             let row = adw::ActionRow::builder()
                 .title(&f.path)
@@ -572,31 +685,32 @@ impl InspectorView {
                 .valign(gtk::Align::Center)
                 .build();
 
-            let prio_labels = [i18n("Skip"), i18n("Low"), i18n("Normal"), i18n("High")];
-            let prio_refs: Vec<&str> = prio_labels.iter().map(String::as_str).collect();
             let prio_dropdown = gtk::DropDown::from_strings(&prio_refs);
             prio_dropdown.set_valign(gtk::Align::Center);
-            let sel_idx = match f.priority {
-                FilePriority::Skip => 0,
-                FilePriority::Low => 1,
-                FilePriority::Normal => 2,
-                FilePriority::High => 3,
-            };
-            prio_dropdown.set_selected(sel_idx);
+            prio_dropdown.set_selected(priority_to_index(f.priority));
 
+            // Shared re-entrancy guard prevents dropdown <-> checkbox cross-overwrite.
+            let syncing = Rc::new(Cell::new(false));
             let file_idx = f.index;
+
             let h1 = hash.clone();
             let dd_ref = prio_dropdown.clone();
+            let sync_chk = syncing.clone();
             check.connect_toggled(glib::clone!(
                 #[weak(rename_to = this)]
                 self,
                 move |btn| {
+                    if sync_chk.get() {
+                        return;
+                    }
                     let target = if btn.is_active() {
                         FilePriority::Normal
                     } else {
                         FilePriority::Skip
                     };
-                    dd_ref.set_selected(if btn.is_active() { 2 } else { 0 });
+                    sync_chk.set(true);
+                    dd_ref.set_selected(priority_to_index(target));
+                    sync_chk.set(false);
                     if let Some(engine) = this.imp().engine.borrow().as_ref() {
                         engine.set_file_priority(&h1, file_idx, target);
                     }
@@ -605,19 +719,20 @@ impl InspectorView {
 
             let h2 = hash.clone();
             let chk_ref = check.clone();
+            let sync_dd = syncing.clone();
             prio_dropdown.connect_selected_notify(glib::clone!(
                 #[weak(rename_to = this)]
                 self,
                 move |dd| {
-                    let prio = match dd.selected() {
-                        0 => FilePriority::Skip,
-                        1 => FilePriority::Low,
-                        2 => FilePriority::Normal,
-                        _ => FilePriority::High,
-                    };
+                    if sync_dd.get() {
+                        return;
+                    }
+                    let prio = index_to_priority(dd.selected());
                     let want_active = prio != FilePriority::Skip;
                     if chk_ref.is_active() != want_active {
+                        sync_dd.set(true);
                         chk_ref.set_active(want_active);
+                        sync_dd.set(false);
                     }
                     if let Some(engine) = this.imp().engine.borrow().as_ref() {
                         engine.set_file_priority(&h2, file_idx, prio);
@@ -628,7 +743,15 @@ impl InspectorView {
             row.add_prefix(&check);
             row.add_suffix(&prio_dropdown);
             imp.files_list.append(&row);
+            created_rows.push(FileRowWidgets {
+                row,
+                check,
+                dropdown: prio_dropdown,
+                syncing,
+            });
         }
+        imp.file_rows.replace(created_rows);
+        imp.file_rows_key.replace(Some(key));
     }
 
     fn rebuild_trackers(&self, details: &TorrentDetails, force: bool) {
@@ -722,29 +845,8 @@ impl InspectorView {
         }
     }
 
-    fn rebuild_peers(&self, details: &TorrentDetails) {
+    fn rebuild_peers(&self, details: &TorrentDetails, force: bool) {
         let imp = self.imp();
-        while let Some(child) = imp.peers_list.first_child() {
-            imp.peers_list.remove(&child);
-        }
-
-        let count = details.peers.len();
-        let count_s = count.to_string();
-        let count_text = if count == 1 {
-            i18n_f("{count} peer", &[("count", &count_s)])
-        } else {
-            i18n_f("{count} peers", &[("count", &count_s)])
-        };
-        imp.peers_count_label.set_text(&count_text);
-
-        if details.peers.is_empty() {
-            let row = adw::ActionRow::builder()
-                .title(i18n("No connected peers"))
-                .subtitle(i18n("Peers will appear here while actively transferring."))
-                .build();
-            imp.peers_list.append(&row);
-            return;
-        }
 
         let mut sorted = details.peers.clone();
         let field = imp.peer_sort_field.get();
@@ -771,6 +873,50 @@ impl InspectorView {
             let ordered = if asc { cmp } else { cmp.reverse() };
             ordered.then_with(|| a.ip.cmp(&b.ip))
         });
+
+        let sig: String = sorted
+            .iter()
+            .map(|p| {
+                format!(
+                    "{}:{}|{}|{:.1}|{}|{}|{}|{}|{};",
+                    p.ip,
+                    p.port,
+                    p.client,
+                    p.progress * 100.0,
+                    p.download_rate,
+                    p.upload_rate,
+                    p.total_download,
+                    p.total_upload,
+                    p.flags
+                )
+            })
+            .collect();
+        if !force && *imp.last_peers_sig.borrow() == sig && imp.peers_list.first_child().is_some() {
+            return;
+        }
+        imp.last_peers_sig.replace(sig);
+
+        while let Some(child) = imp.peers_list.first_child() {
+            imp.peers_list.remove(&child);
+        }
+
+        let count = sorted.len();
+        let count_s = count.to_string();
+        let count_text = if count == 1 {
+            i18n_f("{count} peer", &[("count", &count_s)])
+        } else {
+            i18n_f("{count} peers", &[("count", &count_s)])
+        };
+        imp.peers_count_label.set_text(&count_text);
+
+        if sorted.is_empty() {
+            let row = adw::ActionRow::builder()
+                .title(i18n("No connected peers"))
+                .subtitle(i18n("Peers will appear here while actively transferring."))
+                .build();
+            imp.peers_list.append(&row);
+            return;
+        }
 
         for p in &sorted {
             let country = geoip::lookup_ip(&p.ip);
@@ -808,8 +954,8 @@ impl InspectorView {
 
             let speed_label = gtk::Label::new(Some(&format!(
                 "↓ {}  ↑ {}",
-                format_speed(p.download_rate),
-                format_speed(p.upload_rate)
+                format_speed(p.download_rate as i64),
+                format_speed(p.upload_rate as i64)
             )));
             speed_label.set_xalign(1.0);
             speed_label.add_css_class("caption");
@@ -830,6 +976,39 @@ impl InspectorView {
 
             row.add_suffix(&stats_box);
             imp.peers_list.append(&row);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tracker_url_validation_accepts_known_schemes_and_rejects_junk() {
+        assert!(is_valid_tracker_url("udp://tracker.opentrackr.org:1337/announce"));
+        assert!(is_valid_tracker_url("https://tracker.example.org/announce"));
+        assert!(is_valid_tracker_url("HTTP://example.com:80/announce"));
+        assert!(is_valid_tracker_url("wss://tracker.openwebtorrent.com"));
+
+        assert!(!is_valid_tracker_url(""));
+        assert!(!is_valid_tracker_url("   "));
+        assert!(!is_valid_tracker_url("not a url"));
+        assert!(!is_valid_tracker_url("ftp://example.com/announce"));
+        assert!(!is_valid_tracker_url("udp://"));
+        assert!(!is_valid_tracker_url("http://:8080/announce"));
+        assert!(!is_valid_tracker_url("udp://tracker.example.org/announce extra"));
+    }
+
+    #[test]
+    fn file_priority_index_roundtrips() {
+        for prio in [
+            FilePriority::Skip,
+            FilePriority::Low,
+            FilePriority::Normal,
+            FilePriority::High,
+        ] {
+            assert_eq!(index_to_priority(priority_to_index(prio)), prio);
         }
     }
 }

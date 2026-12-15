@@ -9,6 +9,7 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{FilePriority, TorrentEngine, TorrentPreview};
 use gtk::{gio, glib};
 
+use crate::application::is_magnet_uri;
 use crate::format::format_bytes;
 use crate::i18n::{i18n, i18n_f};
 
@@ -129,7 +130,7 @@ impl AddDialog {
                 move |res| {
                     if let Ok(Some(text)) = res {
                         let trimmed = text.trim();
-                        if trimmed.starts_with("magnet:?")
+                        if is_magnet_uri(trimmed)
                             && this.imp().magnet_entry.text().is_empty()
                             && this.imp().source.borrow().is_none()
                         {
@@ -221,6 +222,7 @@ impl AddDialog {
                 for chk in this.imp().file_checks.borrow().iter() {
                     chk.set_active(true);
                 }
+                this.update_confirm_sensitivity();
             }
         ));
 
@@ -231,6 +233,7 @@ impl AddDialog {
                 for chk in this.imp().file_checks.borrow().iter() {
                     chk.set_active(false);
                 }
+                this.update_confirm_sensitivity();
             }
         ));
 
@@ -321,6 +324,13 @@ impl AddDialog {
                         .active(true)
                         .valign(gtk::Align::Center)
                         .build();
+                    chk.connect_toggled(glib::clone!(
+                        #[weak(rename_to = this)]
+                        self,
+                        move |_| {
+                            this.update_confirm_sensitivity();
+                        }
+                    ));
                     row.add_prefix(&chk);
                     imp.preview_files_list.append(&row);
                     checks.push(chk);
@@ -333,7 +343,18 @@ impl AddDialog {
             }
         }
 
-        imp.confirm_btn.set_sensitive(true);
+        self.update_confirm_sensitivity();
+    }
+
+    fn update_confirm_sensitivity(&self) {
+        let imp = self.imp();
+        if imp.source.borrow().is_none() {
+            imp.confirm_btn.set_sensitive(false);
+            return;
+        }
+        let checks = imp.file_checks.borrow();
+        let has_selected_file = checks.is_empty() || checks.iter().any(|c| c.is_active());
+        imp.confirm_btn.set_sensitive(has_selected_file);
     }
 
     fn submit(&self) {
@@ -346,35 +367,44 @@ impl AddDialog {
         };
         let save_dir = imp.save_dir.borrow().to_string_lossy().to_string();
         let auto_seed = imp.auto_seed_row.is_active();
+        let priorities: Vec<FilePriority> = imp
+            .file_checks
+            .borrow()
+            .iter()
+            .map(|chk| {
+                if chk.is_active() {
+                    FilePriority::Normal
+                } else {
+                    FilePriority::Skip
+                }
+            })
+            .collect();
 
-        let result = match source {
-            PendingSource::Magnet(uri) => engine.add_magnet(uri, save_dir, false, auto_seed),
-            PendingSource::TorrentFile(path) => {
-                let priorities: Vec<FilePriority> = imp
-                    .file_checks
-                    .borrow()
-                    .iter()
-                    .map(|chk| {
-                        if chk.is_active() {
-                            FilePriority::Normal
-                        } else {
-                            FilePriority::Skip
-                        }
-                    })
-                    .collect();
-                engine.add_torrent_file(
-                    path.to_string_lossy().to_string(),
-                    save_dir,
-                    priorities,
-                    false,
-                    auto_seed,
-                )
+        imp.confirm_btn.set_sensitive(false);
+        glib::MainContext::default().spawn_local(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            async move {
+                let result = gio::spawn_blocking(move || match source {
+                    PendingSource::Magnet(uri) => {
+                        engine.add_magnet(uri, save_dir, false, auto_seed)
+                    }
+                    PendingSource::TorrentFile(path) => engine.add_torrent_file(
+                        path.to_string_lossy().to_string(),
+                        save_dir,
+                        priorities,
+                        false,
+                        auto_seed,
+                    ),
+                })
+                .await
+                .unwrap_or_else(|_| Err("Worker task failed".to_string()));
+
+                if let Some(cb) = this.imp().on_added.borrow().as_ref() {
+                    cb(result);
+                }
+                this.close();
             }
-        };
-
-        if let Some(cb) = imp.on_added.borrow().as_ref() {
-            cb(result);
-        }
-        self.close();
+        ));
     }
 }

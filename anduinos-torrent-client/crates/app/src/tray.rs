@@ -38,14 +38,19 @@ fn pixbuf_to_sni_argb(pb: &gdk_pixbuf::Pixbuf) -> Option<(i32, i32, Vec<u8>)> {
     let h = pb.height();
     let stride = pb.rowstride() as usize;
     let n_channels = pb.n_channels() as usize;
-    if w <= 0 || h <= 0 || (n_channels != 3 && n_channels != 4) {
+    if w <= 0 || h <= 0 || pb.bits_per_sample() != 8 || (n_channels != 3 && n_channels != 4) {
         return None;
     }
 
-    let pixels = unsafe { pb.pixels() };
+    let pixel_bytes = pb.read_pixel_bytes();
+    let pixels = pixel_bytes.as_ref();
     let mut out = vec![0u8; (w * h * 4) as usize];
     for y in 0..(h as usize) {
         let row_start = y * stride;
+        let row_end = row_start.checked_add((w as usize).checked_mul(n_channels)?)?;
+        if row_end > pixels.len() {
+            return None;
+        }
         for x in 0..(w as usize) {
             let src = row_start + x * n_channels;
             let dst = (y * (w as usize) + x) * 4;
@@ -525,6 +530,15 @@ pub struct TrayHandle {
     conn: Option<Connection>,
     tooltip: Arc<Mutex<TrayTooltipState>>,
     menu_state: Arc<DBusMenuState>,
+    watcher_stop: Option<async_channel::Sender<()>>,
+}
+
+impl Drop for TrayHandle {
+    fn drop(&mut self) {
+        if let Some(stop) = self.watcher_stop.take() {
+            let _ = stop.try_send(());
+        }
+    }
 }
 
 impl TrayHandle {
@@ -569,23 +583,38 @@ impl TrayHandle {
             }
         };
 
+        let mut watcher_stop = None;
         if let Some(ref c) = conn {
             register_with_watcher(c, &well_known_name).await;
 
             // Watch for StatusNotifierWatcher restarts (e.g. screen lock/unlock or GNOME Shell
             // extension reloads) and automatically re-register immediately.
+            let (stop_tx, stop_rx) = async_channel::bounded::<()>(1);
+            watcher_stop = Some(stop_tx);
             let conn_watch = c.clone();
             let name_watch = well_known_name.clone();
             gtk::glib::MainContext::default().spawn_local(async move {
                 if let Ok(dbus_proxy) = DBusProxy::new(&conn_watch).await {
                     if let Ok(mut stream) = dbus_proxy.receive_name_owner_changed().await {
-                        while let Some(signal) = stream.next().await {
-                            if let Ok(args) = signal.args() {
-                                if args.name() == "org.kde.StatusNotifierWatcher"
-                                    && args.new_owner().is_some()
-                                {
-                                    register_with_watcher(&conn_watch, &name_watch).await;
+                        loop {
+                            let next_sig = stream.next();
+                            let stop_fut = stop_rx.recv();
+                            match futures::future::select(
+                                std::pin::pin!(next_sig),
+                                std::pin::pin!(stop_fut),
+                            )
+                            .await
+                            {
+                                futures::future::Either::Left((Some(signal), _)) => {
+                                    if let Ok(args) = signal.args() {
+                                        if args.name() == "org.kde.StatusNotifierWatcher"
+                                            && args.new_owner().is_some()
+                                        {
+                                            register_with_watcher(&conn_watch, &name_watch).await;
+                                        }
+                                    }
                                 }
+                                _ => break,
                             }
                         }
                     }
@@ -597,12 +626,33 @@ impl TrayHandle {
             conn,
             tooltip,
             menu_state,
+            watcher_stop,
         }
     }
 
     pub fn update_tooltip(&self, description: String) {
-        if let Ok(mut guard) = self.tooltip.lock() {
-            guard.description = description;
+        let changed = if let Ok(mut guard) = self.tooltip.lock() {
+            if guard.description == description {
+                false
+            } else {
+                guard.description = description;
+                true
+            }
+        } else {
+            false
+        };
+        if changed {
+            if let Some(conn) = self.conn.clone() {
+                gtk::glib::MainContext::default().spawn_local(async move {
+                    if let Ok(iface) = conn
+                        .object_server()
+                        .interface::<_, StatusNotifierItem>("/StatusNotifierItem")
+                        .await
+                    {
+                        let _ = StatusNotifierItem::new_tool_tip(iface.signal_emitter()).await;
+                    }
+                });
+            }
         }
     }
 
@@ -638,5 +688,21 @@ impl TrayHandle {
                 }
             });
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fallback_pixmap_produces_valid_argb32_buffer() {
+        let (w, h, data) = build_fallback_pixmap(22);
+        assert_eq!((w, h), (22, 22));
+        assert_eq!(data.len(), 22 * 22 * 4);
+        // Center pixel should be opaque (arrow shaft) and corner pixel transparent
+        let center_idx = ((11 * 22 + 11) * 4) as usize;
+        assert_eq!(data[center_idx], 255);
+        assert_eq!(data[0], 0);
     }
 }

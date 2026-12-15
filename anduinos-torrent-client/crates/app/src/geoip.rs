@@ -5,13 +5,15 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use std::path::PathBuf;
 use std::sync::OnceLock;
 
+use crate::i18n::i18n;
+
 const COUNTRY_BEGIN: u32 = 16_776_960; // 0xFFFF00
 
 #[derive(Debug, Clone)]
 pub struct CountryInfo {
     pub flag: String,
     pub code: &'static str,
-    pub name: &'static str,
+    pub name: String,
 }
 
 struct GeoIpDb {
@@ -126,7 +128,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
         return CountryInfo {
             flag: "🌐".to_string(),
             code: "--",
-            name: "Unknown",
+            name: i18n("Unknown"),
         };
     };
 
@@ -136,7 +138,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
                 return CountryInfo {
                     flag: "🏠".to_string(),
                     code: "LAN",
-                    name: "Local Network",
+                    name: i18n("Local Network"),
                 };
             }
             db().v4.as_deref().and_then(|d| lookup_v4_id(d, v4))
@@ -147,7 +149,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
                     return CountryInfo {
                         flag: "🏠".to_string(),
                         code: "LAN",
-                        name: "Local Network",
+                        name: i18n("Local Network"),
                     };
                 }
                 db().v4.as_deref().and_then(|d| lookup_v4_id(d, mapped_v4))
@@ -155,7 +157,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
                 return CountryInfo {
                     flag: "🏠".to_string(),
                     code: "LAN",
-                    name: "Local Network",
+                    name: i18n("Local Network"),
                 };
             } else {
                 db().v6.as_deref().and_then(|d| lookup_v6_id(d, v6))
@@ -166,7 +168,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
     if let Some(id) = country_id {
         if id > 0 && id < COUNTRY_CODES.len() {
             let code = COUNTRY_CODES[id];
-            let name = COUNTRY_NAMES[id];
+            let name = COUNTRY_NAMES[id].to_string();
             return CountryInfo {
                 flag: country_code_to_flag(code),
                 code,
@@ -178,7 +180,7 @@ pub fn lookup_ip(ip_str: &str) -> CountryInfo {
     CountryInfo {
         flag: "🌐".to_string(),
         code: "--",
-        name: "Unknown",
+        name: i18n("Unknown"),
     }
 }
 
@@ -464,35 +466,92 @@ const COUNTRY_NAMES: [&str; 256] = [
 mod tests {
     use super::*;
 
+    fn encode_node(left: u32, right: u32) -> [u8; 6] {
+        [
+            (left & 0xFF) as u8,
+            ((left >> 8) & 0xFF) as u8,
+            ((left >> 16) & 0xFF) as u8,
+            (right & 0xFF) as u8,
+            ((right >> 8) & 0xFF) as u8,
+            ((right >> 16) & 0xFF) as u8,
+        ]
+    }
+
     #[test]
     fn test_flag_conversion() {
         assert_eq!(country_code_to_flag("US"), "🇺🇸");
         assert_eq!(country_code_to_flag("CN"), "🇨🇳");
         assert_eq!(country_code_to_flag("DE"), "🇩🇪");
+        assert_eq!(country_code_to_flag("A1"), "🌐");
         assert_eq!(country_code_to_flag("--"), "🌐");
     }
 
     #[test]
-    fn test_local_and_geoip_lookup() {
-        let lan = lookup_ip("192.168.1.5");
-        assert_eq!(lan.code, "LAN");
-        assert_eq!(lan.flag, "🏠");
+    fn test_local_and_invalid_addresses() {
+        for addr in [
+            "192.168.1.5",
+            "10.0.0.1",
+            "127.0.0.1",
+            "::1",
+            "fe80::1",
+            "fd12:3456:789a::1",
+            "::ffff:192.168.1.10",
+        ] {
+            let info = lookup_ip(addr);
+            assert_eq!(info.code, "LAN", "expected LAN for {addr}");
+            assert_eq!(info.flag, "🏠", "expected home flag for {addr}");
+        }
 
-        if db().v4.is_some() {
-            let us = lookup_ip("8.8.8.8");
-            assert_eq!(us.code, "US");
-            assert_eq!(us.flag, "🇺🇸");
-            let cn = lookup_ip("114.114.114.114");
-            assert_eq!(cn.code, "CN");
-            assert_eq!(cn.flag, "🇨🇳");
-        }
-        if db().v6.is_some() {
-            let cn6 = lookup_ip("2409:8a30:8843:dca1:c789:2844:d736:64e8");
-            assert_eq!(cn6.code, "CN");
-            assert_eq!(cn6.flag, "🇨🇳");
-            let br6 = lookup_ip("2804:2370:4400:6300:eea1:e294:1638:c8c7");
-            assert_eq!(br6.code, "BR");
-            assert_eq!(br6.flag, "🇧🇷");
-        }
+        let bad = lookup_ip("not-an-ip");
+        assert_eq!(bad.code, "--");
+        assert_eq!(bad.flag, "🌐");
+    }
+
+    #[test]
+    fn test_synthetic_geoip_v4_and_v6_binary_trie_lookup() {
+        let us_id = COUNTRY_CODES.iter().position(|&c| c == "US").unwrap() as u32;
+        let cn_id = COUNTRY_CODES.iter().position(|&c| c == "CN").unwrap() as u32;
+        let de_id = COUNTRY_CODES.iter().position(|&c| c == "DE").unwrap() as u32;
+
+        // Node 0: bit 0 == 0 -> node 1, bit 0 == 1 -> DE leaf
+        // Node 1: bit 1 == 0 -> US leaf, bit 1 == 1 -> CN leaf
+        let mut trie = Vec::new();
+        trie.extend_from_slice(&encode_node(1, COUNTRY_BEGIN + de_id));
+        trie.extend_from_slice(&encode_node(COUNTRY_BEGIN + us_id, COUNTRY_BEGIN + cn_id));
+
+        // 8.8.8.8 starts with bits 00... -> US
+        assert_eq!(
+            lookup_v4_id(&trie, Ipv4Addr::new(8, 8, 8, 8)),
+            Some(us_id as usize)
+        );
+        // 114.114.114.114 (0x72) starts with bits 01... -> CN
+        assert_eq!(
+            lookup_v4_id(&trie, Ipv4Addr::new(114, 114, 114, 114)),
+            Some(cn_id as usize)
+        );
+        // 198.51.100.1 (0xc6) starts with bit 1... -> DE
+        assert_eq!(
+            lookup_v4_id(&trie, Ipv4Addr::new(198, 51, 100, 1)),
+            Some(de_id as usize)
+        );
+
+        // IPv6 uses the same MSB-first 24-bit node layout
+        assert_eq!(
+            lookup_v6_id(&trie, "2001:db8::1".parse().unwrap()),
+            Some(us_id as usize)
+        );
+        assert_eq!(
+            lookup_v6_id(&trie, "4001:db8::1".parse().unwrap()),
+            Some(cn_id as usize)
+        );
+        assert_eq!(
+            lookup_v6_id(&trie, "8001:db8::1".parse().unwrap()),
+            Some(de_id as usize)
+        );
+
+        // Truncated or out-of-bounds offset returns None safely instead of panicking
+        let truncated = encode_node(999, COUNTRY_BEGIN + us_id);
+        assert_eq!(lookup_v4_id(&truncated, Ipv4Addr::new(8, 8, 8, 8)), None);
+        assert_eq!(lookup_v4_id(&[], Ipv4Addr::new(8, 8, 8, 8)), None);
     }
 }

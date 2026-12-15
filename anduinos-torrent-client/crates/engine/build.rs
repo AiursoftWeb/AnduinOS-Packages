@@ -13,7 +13,11 @@ fn main() {
         .flag_if_supported("-Wno-deprecated-declarations");
 
     for path in &lt.include_paths {
-        build.include(path);
+        // Avoid passing -I/usr/include explicitly; native g++ searches it by default,
+        // while cross-compilers must keep their target sysroot headers ahead of /usr/include.
+        if path != std::path::Path::new("/usr/include") {
+            build.include(path);
+        }
     }
     for (k, v) in &lt.defines {
         if let Some(val) = v {

@@ -40,6 +40,17 @@ namespace anduinos_torrent {
 
 namespace {
 
+inline rust::String to_rust_string_lossy(const std::string& s) {
+    return rust::String::lossy(s);
+}
+
+std::string trim_ascii(const std::string& s) {
+    const auto first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return {};
+    const auto last = s.find_last_not_of(" \t\r\n");
+    return s.substr(first, last - first + 1);
+}
+
 std::string sha1_to_hex(const lt::sha1_hash& hash) {
     static constexpr char kHex[] = "0123456789abcdef";
     std::string out;
@@ -52,7 +63,25 @@ std::string sha1_to_hex(const lt::sha1_hash& hash) {
     return out;
 }
 
+std::string sha256_to_hex(const lt::sha256_hash& hash) {
+    static constexpr char kHex[] = "0123456789abcdef";
+    std::string out;
+    out.reserve(64);
+    for (int i = 0; i < 32; ++i) {
+        auto b = static_cast<uint8_t>(hash[i]);
+        out.push_back(kHex[(b >> 4) & 0x0F]);
+        out.push_back(kHex[b & 0x0F]);
+    }
+    return out;
+}
+
 std::string info_hash_to_hex(const lt::info_hash_t& ih) {
+    if (ih.has_v1()) {
+        return sha1_to_hex(ih.v1);
+    }
+    if (ih.has_v2()) {
+        return sha256_to_hex(ih.v2);
+    }
     return sha1_to_hex(ih.get_best());
 }
 
@@ -97,10 +126,45 @@ uint8_t map_torrent_state(const lt::torrent_status& st) {
     }
 }
 
+void apply_proxy_to_pack(
+    lt::settings_pack& pack,
+    const FfiProxyConfig& proxy,
+    bool enable_network_discovery
+) {
+    const std::string host = trim_ascii(std::string(proxy.host));
+    const bool valid_endpoint = !host.empty() && proxy.port > 0 && proxy.port <= 65535;
+    const bool has_auth = !proxy.username.empty();
+
+    int lt_proxy_type = lt::settings_pack::none;
+    if (valid_endpoint && proxy.proxy_type == 1) {
+        lt_proxy_type = has_auth ? lt::settings_pack::socks5_pw : lt::settings_pack::socks5;
+    } else if (valid_endpoint && proxy.proxy_type == 2) {
+        lt_proxy_type = has_auth ? lt::settings_pack::http_pw : lt::settings_pack::http;
+    }
+
+    const bool proxy_active = lt_proxy_type != lt::settings_pack::none;
+    pack.set_int(lt::settings_pack::proxy_type, lt_proxy_type);
+    pack.set_str(lt::settings_pack::proxy_hostname, proxy_active ? host : std::string());
+    pack.set_int(lt::settings_pack::proxy_port, proxy_active ? proxy.port : 0);
+    pack.set_str(lt::settings_pack::proxy_username, proxy_active ? std::string(proxy.username) : std::string());
+    pack.set_str(lt::settings_pack::proxy_password, proxy_active ? std::string(proxy.password) : std::string());
+    pack.set_bool(lt::settings_pack::proxy_peer_connections, proxy_active && proxy.proxy_peer_connections);
+    pack.set_bool(lt::settings_pack::proxy_hostnames, proxy_active && proxy.proxy_hostnames);
+    pack.set_bool(lt::settings_pack::proxy_tracker_connections, proxy_active);
+
+    // Prevent LAN multicast and router port-mapping leaks while routing through a proxy.
+    const bool allow_local_discovery = enable_network_discovery && !proxy_active;
+    pack.set_bool(lt::settings_pack::enable_lsd, allow_local_discovery);
+    pack.set_bool(lt::settings_pack::enable_upnp, allow_local_discovery);
+    pack.set_bool(lt::settings_pack::enable_natpmp, allow_local_discovery);
+    pack.set_bool(lt::settings_pack::anonymous_mode, proxy_active && proxy.proxy_peer_connections);
+}
+
 FfiTorrentSummary build_summary(const lt::torrent_handle& handle, const lt::torrent_status& st) {
     FfiTorrentSummary out;
-    out.info_hash = info_hash_to_hex(st.info_hashes);
-    out.name = st.name.empty() ? out.info_hash : st.name;
+    std::string hash = info_hash_to_hex(st.info_hashes);
+    out.info_hash = to_rust_string_lossy(hash);
+    out.name = to_rust_string_lossy(st.name.empty() ? hash : st.name);
     out.state = map_torrent_state(st);
     out.progress = static_cast<double>(st.progress);
     out.total_wanted = st.total_wanted;
@@ -115,7 +179,9 @@ FfiTorrentSummary build_summary(const lt::torrent_handle& handle, const lt::torr
     out.ratio = denom > 0 ? static_cast<double>(st.all_time_upload) / static_cast<double>(denom) : 0.0;
 
     int64_t remaining = std::max<int64_t>(0, st.total_wanted - st.total_wanted_done);
-    if (remaining == 0) {
+    if (st.total_wanted <= 0) {
+        out.eta_secs = -1;
+    } else if (remaining == 0) {
         out.eta_secs = 0;
     } else if (st.download_payload_rate > 0) {
         out.eta_secs = remaining / st.download_payload_rate;
@@ -128,13 +194,13 @@ FfiTorrentSummary build_summary(const lt::torrent_handle& handle, const lt::torr
     out.list_peers = st.list_peers;
     out.list_seeds = st.list_seeds;
     out.added_time = static_cast<int64_t>(st.added_time);
-    out.save_path = st.save_path;
-    out.error_message = st.errc ? st.errc.message() : std::string();
+    out.save_path = to_rust_string_lossy(st.save_path);
+    out.error_message = st.errc ? to_rust_string_lossy(st.errc.message()) : rust::String();
     out.is_paused = static_cast<bool>(st.flags & lt::torrent_flags::paused) &&
                     !static_cast<bool>(st.flags & lt::torrent_flags::auto_managed);
     out.download_limit = std::max(0, handle.download_limit());
     out.upload_limit = std::max(0, handle.upload_limit());
-    out.magnet_uri = lt::make_magnet_uri(handle);
+    out.magnet_uri = to_rust_string_lossy(lt::make_magnet_uri(handle));
     return out;
 }
 
@@ -168,16 +234,32 @@ std::vector<char> read_all_bytes(const fs::path& path) {
     return buf;
 }
 
+struct PendingRedownload {
+    lt::add_torrent_params atp;
+    std::vector<lt::announce_entry> trackers;
+    int dl_limit = 0;
+    int ul_limit = 0;
+    bool auto_seed = true;
+    std::shared_ptr<lt::torrent_info> ti;
+    bool removed = false;
+    bool deleted = false;
+    std::chrono::steady_clock::time_point requested_at;
+};
+
 } // namespace
 
 struct LibtorrentSession::Impl {
     fs::path resume_dir;
+    bool enable_network_discovery = true;
     std::unique_ptr<lt::session> session;
     std::unordered_map<std::string, lt::torrent_handle> handles;
     std::unordered_set<std::string> no_seed_hashes;
+    std::unordered_map<std::string, PendingRedownload> pending_redownloads;
     bool is_shutdown = false;
 
-    explicit Impl(std::string dir) : resume_dir(std::move(dir)) {
+    explicit Impl(std::string dir, const FfiSessionConfig& config)
+        : resume_dir(std::move(dir)),
+          enable_network_discovery(config.enable_network_discovery) {
         fs::create_directories(resume_dir);
         load_no_seed_list();
 
@@ -191,13 +273,21 @@ struct LibtorrentSession::Impl {
             lt::alert_category::storage |
             lt::alert_category::tracker
         );
-        pack.set_bool(lt::settings_pack::enable_dht, true);
-        pack.set_bool(lt::settings_pack::enable_lsd, true);
-        pack.set_bool(lt::settings_pack::enable_upnp, true);
-        pack.set_bool(lt::settings_pack::enable_natpmp, true);
+        pack.set_bool(lt::settings_pack::enable_dht, enable_network_discovery);
         pack.set_int(lt::settings_pack::active_downloads, 8);
         pack.set_int(lt::settings_pack::active_seeds, 16);
         pack.set_int(lt::settings_pack::active_limit, 32);
+        pack.set_int(lt::settings_pack::download_rate_limit, std::max(0, config.download_limit));
+        pack.set_int(lt::settings_pack::upload_rate_limit, std::max(0, config.upload_limit));
+
+        const std::string listen_if = trim_ascii(std::string(config.listen_interfaces));
+        if (!listen_if.empty()) {
+            pack.set_str(lt::settings_pack::listen_interfaces, listen_if);
+        }
+
+        // Apply proxy settings before session construction and resume loading
+        // so saved torrents never connect directly during startup.
+        apply_proxy_to_pack(pack, config.proxy, enable_network_discovery);
 
         lt::session_params params(std::move(pack));
         session = std::make_unique<lt::session>(std::move(params));
@@ -259,8 +349,10 @@ struct LibtorrentSession::Impl {
     }
 
     void load_resume_files() {
-        if (!fs::exists(resume_dir)) return;
-        for (const auto& entry : fs::directory_iterator(resume_dir)) {
+        std::error_code ec_exists;
+        if (!fs::exists(resume_dir, ec_exists)) return;
+        std::error_code ec_iter;
+        for (const auto& entry : fs::directory_iterator(resume_dir, ec_iter)) {
             if (!entry.is_regular_file()) continue;
             if (entry.path().extension() != ".resume") continue;
 
@@ -273,7 +365,7 @@ struct LibtorrentSession::Impl {
 
             std::string hash = entry.path().stem().string();
             fs::path tpath = torrent_path_for(hash);
-            if (!atp.ti && fs::exists(tpath)) {
+            if (!atp.ti && fs::exists(tpath, ec_exists)) {
                 lt::error_code tec;
                 auto ti = std::make_shared<lt::torrent_info>(tpath.string(), tec);
                 if (!tec) {
@@ -305,44 +397,73 @@ struct LibtorrentSession::Impl {
         }
         return {};
     }
+
+    void complete_pending_redownload(const std::string& hash) {
+        auto it = pending_redownloads.find(hash);
+        if (it == pending_redownloads.end()) return;
+        PendingRedownload pr = std::move(it->second);
+        pending_redownloads.erase(it);
+
+        try {
+            lt::torrent_handle nh = session->add_torrent(std::move(pr.atp));
+            if (nh.is_valid()) {
+                if (!pr.trackers.empty()) {
+                    nh.replace_trackers(pr.trackers);
+                }
+                if (pr.dl_limit > 0) nh.set_download_limit(pr.dl_limit);
+                if (pr.ul_limit > 0) nh.set_upload_limit(pr.ul_limit);
+                std::string new_hash = info_hash_to_hex(nh.info_hashes());
+                handles[new_hash] = nh;
+                set_auto_seed(new_hash, pr.auto_seed);
+                if (pr.ti) {
+                    save_torrent_metadata(new_hash, pr.ti);
+                }
+                nh.save_resume_data(lt::torrent_handle::save_info_dict);
+            }
+        } catch (...) {
+        }
+    }
+
+    void flush_ready_redownloads() {
+        auto now = std::chrono::steady_clock::now();
+        std::vector<std::string> ready;
+        for (const auto& [hash, pr] : pending_redownloads) {
+            if (pr.removed && (pr.deleted || now - pr.requested_at >= std::chrono::seconds(5))) {
+                ready.push_back(hash);
+            }
+        }
+        for (const auto& hash : ready) {
+            complete_pending_redownload(hash);
+        }
+    }
 };
 
-LibtorrentSession::LibtorrentSession(std::string resume_dir)
-    : impl_(std::make_unique<Impl>(std::move(resume_dir))) {}
+LibtorrentSession::LibtorrentSession(std::string resume_dir, const FfiSessionConfig& config)
+    : impl_(std::make_unique<Impl>(std::move(resume_dir), config)) {}
 
 LibtorrentSession::~LibtorrentSession() {
     shutdown();
 }
 
 void LibtorrentSession::apply_global_limits(int32_t download_bytes_per_sec, int32_t upload_bytes_per_sec) {
-    if (!impl_ || !impl_->session) return;
-    lt::settings_pack pack;
-    pack.set_int(lt::settings_pack::download_rate_limit, std::max(0, download_bytes_per_sec));
-    pack.set_int(lt::settings_pack::upload_rate_limit, std::max(0, upload_bytes_per_sec));
-    impl_->session->apply_settings(pack);
+    try {
+        if (!impl_ || !impl_->session) return;
+        lt::settings_pack pack;
+        pack.set_int(lt::settings_pack::download_rate_limit, std::max(0, download_bytes_per_sec));
+        pack.set_int(lt::settings_pack::upload_rate_limit, std::max(0, upload_bytes_per_sec));
+        impl_->session->apply_settings(pack);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::apply_proxy(const FfiProxyConfig& proxy) {
-    if (!impl_ || !impl_->session) return;
-    lt::settings_pack pack;
-
-    const bool has_auth = !proxy.username.empty();
-    int lt_proxy_type = lt::settings_pack::none;
-    if (proxy.proxy_type == 1) {
-        lt_proxy_type = has_auth ? lt::settings_pack::socks5_pw : lt::settings_pack::socks5;
-    } else if (proxy.proxy_type == 2) {
-        lt_proxy_type = has_auth ? lt::settings_pack::http_pw : lt::settings_pack::http;
+    try {
+        if (!impl_ || !impl_->session) return;
+        lt::settings_pack pack;
+        apply_proxy_to_pack(pack, proxy, impl_->enable_network_discovery);
+        impl_->session->apply_settings(pack);
+    } catch (...) {
     }
-
-    pack.set_int(lt::settings_pack::proxy_type, lt_proxy_type);
-    pack.set_str(lt::settings_pack::proxy_hostname, std::string(proxy.host));
-    pack.set_int(lt::settings_pack::proxy_port, proxy.port);
-    pack.set_str(lt::settings_pack::proxy_username, std::string(proxy.username));
-    pack.set_str(lt::settings_pack::proxy_password, std::string(proxy.password));
-    pack.set_bool(lt::settings_pack::proxy_peer_connections, proxy.proxy_peer_connections);
-    pack.set_bool(lt::settings_pack::proxy_hostnames, proxy.proxy_hostnames);
-    pack.set_bool(lt::settings_pack::proxy_tracker_connections, lt_proxy_type != lt::settings_pack::none);
-    impl_->session->apply_settings(pack);
 }
 
 rust::String LibtorrentSession::add_magnet(
@@ -367,10 +488,11 @@ rust::String LibtorrentSession::add_magnet(
 
     lt::torrent_handle h = impl_->session->add_torrent(std::move(atp));
     std::string hash = info_hash_to_hex(h.info_hashes());
+    impl_->pending_redownloads.erase(hash);
     impl_->handles[hash] = h;
     impl_->set_auto_seed(hash, auto_seed);
     h.save_resume_data(lt::torrent_handle::save_info_dict);
-    return rust::String(hash);
+    return to_rust_string_lossy(hash);
 }
 
 rust::String LibtorrentSession::add_torrent_file(
@@ -405,43 +527,57 @@ rust::String LibtorrentSession::add_torrent_file(
 
     lt::torrent_handle h = impl_->session->add_torrent(std::move(atp));
     std::string hash = info_hash_to_hex(h.info_hashes());
+    impl_->pending_redownloads.erase(hash);
     impl_->handles[hash] = h;
     impl_->set_auto_seed(hash, auto_seed);
     impl_->save_torrent_metadata(hash, ti);
     h.save_resume_data(lt::torrent_handle::save_info_dict);
-    return rust::String(hash);
+    return to_rust_string_lossy(hash);
 }
 
 void LibtorrentSession::pause_torrent(rust::Str info_hash) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.unset_flags(lt::torrent_flags::auto_managed);
-    h.pause();
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.unset_flags(lt::torrent_flags::auto_managed);
+        h.pause();
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::resume_torrent(rust::Str info_hash) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.set_flags(lt::torrent_flags::auto_managed);
-    h.resume();
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.set_flags(lt::torrent_flags::auto_managed);
+        h.resume();
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::force_recheck(rust::Str info_hash) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.force_recheck();
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.force_recheck();
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::force_reannounce(rust::Str info_hash) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.force_reannounce(0, -1, lt::torrent_handle::ignore_min_interval);
-    h.force_dht_announce();
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.force_reannounce(0, -1, lt::torrent_handle::ignore_min_interval);
+        h.force_dht_announce();
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::redownload_torrent(rust::Str info_hash) {
+    if (!impl_ || !impl_->session) return;
     std::string hash(info_hash);
     auto h = impl_->find_handle(hash);
     if (!h.is_valid()) return;
@@ -459,346 +595,119 @@ void LibtorrentSession::redownload_torrent(rust::Str info_hash) {
     int ul_limit = h.upload_limit();
     bool auto_seed = impl_->no_seed_hashes.count(hash) == 0;
 
-    // Remove existing torrent and its local files
+    // Validate and prepare the replacement params BEFORE deleting the existing torrent/files.
+    PendingRedownload pr;
+    if (ti) {
+        pr.ti = std::make_shared<lt::torrent_info>(*ti);
+        pr.atp.ti = pr.ti;
+        pr.atp.file_priorities = std::move(priorities);
+        pr.deleted = false;
+    } else {
+        lt::error_code mec;
+        pr.atp = lt::parse_magnet_uri(magnet, mec);
+        if (mec) {
+            throw std::runtime_error("Cannot redownload torrent without valid metadata or magnet URI: " + mec.message());
+        }
+        pr.deleted = true;
+    }
+    pr.atp.save_path = std::move(save_path);
+    pr.atp.flags &= ~lt::torrent_flags::paused;
+    pr.atp.flags |= lt::torrent_flags::auto_managed;
+    pr.trackers = std::move(trackers);
+    pr.dl_limit = dl_limit;
+    pr.ul_limit = ul_limit;
+    pr.auto_seed = auto_seed;
+    pr.requested_at = std::chrono::steady_clock::now();
+
+    impl_->pending_redownloads[hash] = std::move(pr);
+
+    // Queue asynchronous removal + file deletion; poll_events() re-adds once libtorrent finishes.
     impl_->session->remove_torrent(h, lt::session::delete_files);
     impl_->handles.erase(hash);
     std::error_code ec;
     fs::remove(impl_->resume_path_for(hash), ec);
-
-    // Re-add fresh
-    lt::add_torrent_params atp;
-    if (ti) {
-        atp.ti = std::make_shared<lt::torrent_info>(*ti);
-        atp.file_priorities = std::move(priorities);
-    } else {
-        lt::error_code mec;
-        atp = lt::parse_magnet_uri(magnet, mec);
-        if (mec) return;
-    }
-    atp.save_path = save_path;
-    atp.flags &= ~lt::torrent_flags::paused;
-    atp.flags |= lt::torrent_flags::auto_managed;
-
-    lt::torrent_handle nh = impl_->session->add_torrent(std::move(atp));
-    if (nh.is_valid()) {
-        if (!trackers.empty()) {
-            nh.replace_trackers(trackers);
-        }
-        if (dl_limit > 0) nh.set_download_limit(dl_limit);
-        if (ul_limit > 0) nh.set_upload_limit(ul_limit);
-        std::string new_hash = info_hash_to_hex(nh.info_hashes());
-        impl_->handles[new_hash] = nh;
-        impl_->set_auto_seed(new_hash, auto_seed);
-        if (ti) {
-            impl_->save_torrent_metadata(new_hash, ti);
-        }
-        nh.save_resume_data(lt::torrent_handle::save_info_dict);
-    }
 }
 
 void LibtorrentSession::remove_torrent(rust::Str info_hash, bool delete_files) {
-    std::string hash(info_hash);
-    auto h = impl_->find_handle(hash);
-    if (h.is_valid()) {
-        lt::remove_flags_t flags{};
-        if (delete_files) {
-            flags |= lt::session::delete_files;
+    try {
+        std::string hash(info_hash);
+        impl_->pending_redownloads.erase(hash);
+        auto h = impl_->find_handle(hash);
+        if (h.is_valid()) {
+            lt::remove_flags_t flags{};
+            if (delete_files) {
+                flags |= lt::session::delete_files;
+            }
+            impl_->session->remove_torrent(h, flags);
         }
-        impl_->session->remove_torrent(h, flags);
+        impl_->handles.erase(hash);
+        impl_->set_auto_seed(hash, true);
+        std::error_code ec;
+        fs::remove(impl_->resume_path_for(hash), ec);
+        fs::remove(impl_->torrent_path_for(hash), ec);
+    } catch (...) {
     }
-    impl_->handles.erase(hash);
-    impl_->set_auto_seed(hash, true);
-    std::error_code ec;
-    fs::remove(impl_->resume_path_for(hash), ec);
-    fs::remove(impl_->torrent_path_for(hash), ec);
 }
 
 void LibtorrentSession::set_torrent_limits(rust::Str info_hash, int32_t download_bytes_per_sec, int32_t upload_bytes_per_sec) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.set_download_limit(std::max(0, download_bytes_per_sec));
-    h.set_upload_limit(std::max(0, upload_bytes_per_sec));
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.set_download_limit(std::max(0, download_bytes_per_sec));
+        h.set_upload_limit(std::max(0, upload_bytes_per_sec));
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::set_file_priority(rust::Str info_hash, int32_t file_index, uint8_t priority) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    h.file_priority(lt::file_index_t{file_index}, static_cast<lt::download_priority_t>(priority));
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        h.file_priority(lt::file_index_t{file_index}, static_cast<lt::download_priority_t>(priority));
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::add_tracker(rust::Str info_hash, rust::Str url, int32_t tier) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    lt::announce_entry ae{std::string(url)};
-    ae.tier = static_cast<uint8_t>(std::clamp(tier, 0, 255));
-    h.add_tracker(ae);
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        lt::announce_entry ae{std::string(url)};
+        ae.tier = static_cast<uint8_t>(std::clamp(tier, 0, 255));
+        h.add_tracker(ae);
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 void LibtorrentSession::remove_tracker(rust::Str info_hash, rust::Str url) {
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return;
-    std::string target(url);
-    auto trackers = h.trackers();
-    trackers.erase(
-        std::remove_if(trackers.begin(), trackers.end(), [&](const lt::announce_entry& ae) {
-            return ae.url == target;
-        }),
-        trackers.end()
-    );
-    h.replace_trackers(trackers);
-    h.save_resume_data(lt::torrent_handle::save_info_dict);
+    try {
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return;
+        std::string target(url);
+        auto trackers = h.trackers();
+        trackers.erase(
+            std::remove_if(trackers.begin(), trackers.end(), [&](const lt::announce_entry& ae) {
+                return ae.url == target;
+            }),
+            trackers.end()
+        );
+        h.replace_trackers(trackers);
+        h.save_resume_data(lt::torrent_handle::save_info_dict);
+    } catch (...) {
+    }
 }
 
 rust::Vec<FfiEngineEvent> LibtorrentSession::poll_events() {
     rust::Vec<FfiEngineEvent> events;
-    if (!impl_ || !impl_->session) return events;
+    try {
+        if (!impl_ || !impl_->session) return events;
 
-    std::vector<lt::alert*> alerts;
-    impl_->session->pop_alerts(&alerts);
-
-    for (lt::alert* a : alerts) {
-        if (auto* rd = lt::alert_cast<lt::save_resume_data_alert>(a)) {
-            if (rd->handle.is_valid()) {
-                std::string hash = info_hash_to_hex(rd->handle.info_hashes());
-                auto buf = lt::write_resume_data_buf(rd->params);
-                write_bytes_atomic(impl_->resume_path_for(hash), buf);
-            }
-        } else if (auto* md = lt::alert_cast<lt::metadata_received_alert>(a)) {
-            if (md->handle.is_valid()) {
-                std::string hash = info_hash_to_hex(md->handle.info_hashes());
-                impl_->handles[hash] = md->handle;
-                auto ti = md->handle.torrent_file();
-                impl_->save_torrent_metadata(hash, ti);
-                md->handle.save_resume_data(lt::torrent_handle::save_info_dict);
-
-                FfiEngineEvent ev;
-                ev.kind = 1; // MetadataReceived
-                ev.info_hash = hash;
-                ev.name = ti ? ti->name() : hash;
-                ev.message = "";
-                events.push_back(std::move(ev));
-            }
-        } else if (auto* fin = lt::alert_cast<lt::torrent_finished_alert>(a)) {
-            if (fin->handle.is_valid()) {
-                auto st = fin->handle.status();
-                std::string hash = info_hash_to_hex(st.info_hashes);
-                const bool should_pause = impl_->no_seed_hashes.count(hash) > 0;
-                if (should_pause) {
-                    fin->handle.unset_flags(lt::torrent_flags::auto_managed);
-                    fin->handle.pause();
-                }
-                fin->handle.save_resume_data(lt::torrent_handle::save_info_dict);
-
-                // Only notify if actual payload was downloaded during this session
-                if (st.total_payload_download > 0) {
-                    FfiEngineEvent ev;
-                    ev.kind = should_pause ? 3 : 0; // 0 = Finished+Seeding, 3 = Finished+Paused
-                    ev.info_hash = hash;
-                    ev.name = st.name.empty() ? hash : st.name;
-                    ev.message = st.save_path;
-                    events.push_back(std::move(ev));
-                }
-            }
-        } else if (auto* err = lt::alert_cast<lt::torrent_error_alert>(a)) {
-            if (err->handle.is_valid()) {
-                std::string hash = info_hash_to_hex(err->handle.info_hashes());
-                FfiEngineEvent ev;
-                ev.kind = 2; // Error
-                ev.info_hash = hash;
-                ev.name = err->torrent_name();
-                ev.message = err->error.message();
-                events.push_back(std::move(ev));
-            }
-        }
-    }
-
-    return events;
-}
-
-rust::Vec<FfiTorrentSummary> LibtorrentSession::list_torrents() {
-    rust::Vec<FfiTorrentSummary> out;
-    if (!impl_ || !impl_->session) return out;
-
-    auto torrents = impl_->session->get_torrents();
-    out.reserve(torrents.size());
-    for (const auto& h : torrents) {
-        if (!h.is_valid()) continue;
-        auto st = h.status(
-            lt::torrent_handle::query_name |
-            lt::torrent_handle::query_save_path |
-            lt::torrent_handle::query_torrent_file |
-            lt::torrent_handle::query_accurate_download_counters
-        );
-        std::string hash = info_hash_to_hex(st.info_hashes);
-        impl_->handles[hash] = h;
-        out.push_back(build_summary(h, st));
-    }
-    return out;
-}
-
-FfiTorrentDetails LibtorrentSession::get_torrent_details(rust::Str info_hash) {
-    FfiTorrentDetails out;
-    out.found = false;
-    if (!impl_ || !impl_->session) return out;
-
-    auto h = impl_->find_handle(std::string(info_hash));
-    if (!h.is_valid()) return out;
-
-    auto st = h.status(
-        lt::torrent_handle::query_name |
-        lt::torrent_handle::query_save_path |
-        lt::torrent_handle::query_torrent_file |
-        lt::torrent_handle::query_pieces |
-        lt::torrent_handle::query_accurate_download_counters
-    );
-
-    out.found = true;
-    out.summary = build_summary(h, st);
-
-    auto ti = st.torrent_file.lock();
-    if (!ti) {
-        ti = h.torrent_file();
-    }
-    if (ti) {
-        out.num_pieces = ti->num_pieces();
-        out.piece_length = ti->piece_length();
-        out.comment = ti->comment();
-        out.creator = ti->creator();
-
-        out.pieces_have.reserve(static_cast<size_t>(ti->num_pieces()));
-        for (int i = 0; i < ti->num_pieces(); ++i) {
-            bool have = i < static_cast<int>(st.pieces.size()) && st.pieces.get_bit(lt::piece_index_t{i});
-            out.pieces_have.push_back(have ? 1 : 0);
-        }
-
-        const auto& fs_storage = ti->files();
-        std::vector<int64_t> file_progress;
-        h.file_progress(file_progress, lt::torrent_handle::piece_granularity);
-        auto priorities = h.get_file_priorities();
-
-        int num_files = fs_storage.num_files();
-        out.files.reserve(static_cast<size_t>(num_files));
-        for (int i = 0; i < num_files; ++i) {
-            lt::file_index_t idx{i};
-            int64_t fsize = fs_storage.file_size(idx);
-            int64_t fdone = i < static_cast<int>(file_progress.size()) ? file_progress[i] : 0;
-            uint8_t prio = i < static_cast<int>(priorities.size()) ? static_cast<uint8_t>(priorities[i]) : 4;
-
-            FfiFileEntry fe;
-            fe.index = i;
-            fe.path = fs_storage.file_path(idx);
-            fe.size = fsize;
-            fe.progress = fsize > 0 ? std::clamp(static_cast<double>(fdone) / static_cast<double>(fsize), 0.0, 1.0) : 1.0;
-            fe.priority = prio;
-            out.files.push_back(std::move(fe));
-        }
-    }
-
-    auto trackers = h.trackers();
-    out.trackers.reserve(trackers.size());
-    for (const auto& ae : trackers) {
-        FfiTrackerEntry te;
-        te.url = ae.url;
-        te.tier = static_cast<int32_t>(ae.tier);
-        te.status = "Idle";
-        te.message = "";
-        te.peers = 0;
-        te.seeds = -1;
-        te.leechers = -1;
-
-        bool any_working = false;
-        bool any_updating = false;
-        std::string last_err_msg;
-
-        for (const auto& ep : ae.endpoints) {
-            for (const auto& info : ep.info_hashes) {
-                if (info.scrape_complete >= 0) te.seeds = std::max(te.seeds, info.scrape_complete);
-                if (info.scrape_incomplete >= 0) te.leechers = std::max(te.leechers, info.scrape_incomplete);
-
-                if (info.updating) {
-                    any_updating = true;
-                } else if (info.last_error) {
-                    if (last_err_msg.empty()) {
-                        last_err_msg = info.message.empty() ? info.last_error.message() : info.message;
-                    }
-                } else if (info.fails == 0 && (info.scrape_complete >= 0 || info.next_announce != lt::time_point{})) {
-                    any_working = true;
-                }
-            }
-        }
-
-        if (any_working) {
-            te.status = "Working";
-            te.message = "";
-        } else if (any_updating) {
-            te.status = "Updating";
-            te.message = "";
-        } else if (!last_err_msg.empty()) {
-            te.status = "Error";
-            te.message = last_err_msg;
-        }
-        out.trackers.push_back(std::move(te));
-    }
-
-    std::vector<lt::peer_info> peers;
-    h.get_peer_info(peers);
-    out.peers.reserve(peers.size());
-    for (const auto& pi : peers) {
-        FfiPeerEntry pe;
-        pe.ip = pi.ip.address().to_string();
-        pe.port = pi.ip.port();
-        pe.client = pi.client;
-        pe.progress = static_cast<double>(pi.progress);
-        pe.download_rate = pi.payload_down_speed;
-        pe.upload_rate = pi.payload_up_speed;
-        pe.total_download = pi.total_download;
-        pe.total_upload = pi.total_upload;
-        pe.flags = format_peer_flags(pi.flags);
-        out.peers.push_back(std::move(pe));
-    }
-
-    return out;
-}
-
-void LibtorrentSession::save_resume_data_periodic() {
-    if (!impl_ || impl_->is_shutdown || !impl_->session) return;
-    for (const auto& h : impl_->session->get_torrents()) {
-        if (!h.is_valid()) continue;
-        h.save_resume_data(
-            lt::torrent_handle::only_if_modified |
-            lt::torrent_handle::save_info_dict
-        );
-    }
-}
-
-void LibtorrentSession::shutdown() {
-    if (!impl_ || impl_->is_shutdown || !impl_->session) return;
-    impl_->is_shutdown = true;
-
-    impl_->session->pause();
-
-    int outstanding = 0;
-    for (const auto& h : impl_->session->get_torrents()) {
-        if (!h.is_valid()) continue;
-        auto st = h.status();
-        if (!st.has_metadata && !st.need_save_resume) continue;
-        h.save_resume_data(
-            lt::torrent_handle::flush_disk_cache |
-            lt::torrent_handle::save_info_dict
-        );
-        ++outstanding;
-    }
-
-    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
-    while (outstanding > 0 && std::chrono::steady_clock::now() < deadline) {
-        if (!impl_->session->wait_for_alert(std::chrono::milliseconds(100))) {
-            continue;
-        }
         std::vector<lt::alert*> alerts;
         impl_->session->pop_alerts(&alerts);
+
         for (lt::alert* a : alerts) {
             if (auto* rd = lt::alert_cast<lt::save_resume_data_alert>(a)) {
                 if (rd->handle.is_valid()) {
@@ -806,19 +715,319 @@ void LibtorrentSession::shutdown() {
                     auto buf = lt::write_resume_data_buf(rd->params);
                     write_bytes_atomic(impl_->resume_path_for(hash), buf);
                 }
-                --outstanding;
-            } else if (lt::alert_cast<lt::save_resume_data_failed_alert>(a)) {
-                --outstanding;
+            } else if (auto* rem = lt::alert_cast<lt::torrent_removed_alert>(a)) {
+                std::string hash = info_hash_to_hex(rem->info_hashes);
+                auto it = impl_->pending_redownloads.find(hash);
+                if (it != impl_->pending_redownloads.end()) {
+                    it->second.removed = true;
+                }
+            } else if (auto* del = lt::alert_cast<lt::torrent_deleted_alert>(a)) {
+                std::string hash = info_hash_to_hex(del->info_hashes);
+                auto it = impl_->pending_redownloads.find(hash);
+                if (it != impl_->pending_redownloads.end()) {
+                    it->second.deleted = true;
+                }
+            } else if (auto* delfail = lt::alert_cast<lt::torrent_delete_failed_alert>(a)) {
+                std::string hash = info_hash_to_hex(delfail->info_hashes);
+                auto it = impl_->pending_redownloads.find(hash);
+                if (it != impl_->pending_redownloads.end()) {
+                    it->second.deleted = true;
+                }
+            } else if (auto* md = lt::alert_cast<lt::metadata_received_alert>(a)) {
+                if (md->handle.is_valid()) {
+                    std::string hash = info_hash_to_hex(md->handle.info_hashes());
+                    impl_->handles[hash] = md->handle;
+                    auto ti = md->handle.torrent_file();
+                    impl_->save_torrent_metadata(hash, ti);
+                    md->handle.save_resume_data(lt::torrent_handle::save_info_dict);
+
+                    FfiEngineEvent ev;
+                    ev.kind = 1; // MetadataReceived
+                    ev.info_hash = to_rust_string_lossy(hash);
+                    ev.name = to_rust_string_lossy(ti ? ti->name() : hash);
+                    ev.message = rust::String();
+                    events.push_back(std::move(ev));
+                }
+            } else if (auto* fin = lt::alert_cast<lt::torrent_finished_alert>(a)) {
+                if (fin->handle.is_valid()) {
+                    auto st = fin->handle.status();
+                    std::string hash = info_hash_to_hex(st.info_hashes);
+                    const bool should_pause = impl_->no_seed_hashes.count(hash) > 0;
+                    if (should_pause) {
+                        fin->handle.unset_flags(lt::torrent_flags::auto_managed);
+                        fin->handle.pause();
+                    }
+                    fin->handle.save_resume_data(lt::torrent_handle::save_info_dict);
+
+                    // Only notify if actual payload was downloaded during this session
+                    if (st.total_payload_download > 0) {
+                        FfiEngineEvent ev;
+                        ev.kind = should_pause ? 3 : 0; // 0 = Finished+Seeding, 3 = Finished+Paused
+                        ev.info_hash = to_rust_string_lossy(hash);
+                        ev.name = to_rust_string_lossy(st.name.empty() ? hash : st.name);
+                        ev.message = to_rust_string_lossy(st.save_path);
+                        events.push_back(std::move(ev));
+                    }
+                }
+            } else if (auto* err = lt::alert_cast<lt::torrent_error_alert>(a)) {
+                if (err->handle.is_valid()) {
+                    std::string hash = info_hash_to_hex(err->handle.info_hashes());
+                    FfiEngineEvent ev;
+                    ev.kind = 2; // Error
+                    ev.info_hash = to_rust_string_lossy(hash);
+                    ev.name = to_rust_string_lossy(err->torrent_name());
+                    ev.message = to_rust_string_lossy(err->error.message());
+                    events.push_back(std::move(ev));
+                }
             }
         }
+
+        impl_->flush_ready_redownloads();
+    } catch (...) {
     }
 
-    impl_->handles.clear();
-    impl_->session.reset();
+    return events;
 }
 
-std::unique_ptr<LibtorrentSession> create_session(rust::Str resume_dir) {
-    return std::make_unique<LibtorrentSession>(std::string(resume_dir));
+rust::Vec<FfiTorrentSummary> LibtorrentSession::list_torrents() {
+    rust::Vec<FfiTorrentSummary> out;
+    try {
+        if (!impl_ || !impl_->session) return out;
+
+        auto torrents = impl_->session->get_torrents();
+        out.reserve(torrents.size());
+        for (const auto& h : torrents) {
+            if (!h.is_valid()) continue;
+            try {
+                auto st = h.status(
+                    lt::torrent_handle::query_name |
+                    lt::torrent_handle::query_save_path |
+                    lt::torrent_handle::query_torrent_file |
+                    lt::torrent_handle::query_accurate_download_counters
+                );
+                std::string hash = info_hash_to_hex(st.info_hashes);
+                impl_->handles[hash] = h;
+                out.push_back(build_summary(h, st));
+            } catch (...) {
+            }
+        }
+    } catch (...) {
+    }
+    return out;
+}
+
+FfiTorrentDetails LibtorrentSession::get_torrent_details(rust::Str info_hash) {
+    FfiTorrentDetails out;
+    out.found = false;
+    try {
+        if (!impl_ || !impl_->session) return out;
+
+        auto h = impl_->find_handle(std::string(info_hash));
+        if (!h.is_valid()) return out;
+
+        auto st = h.status(
+            lt::torrent_handle::query_name |
+            lt::torrent_handle::query_save_path |
+            lt::torrent_handle::query_torrent_file |
+            lt::torrent_handle::query_pieces |
+            lt::torrent_handle::query_accurate_download_counters
+        );
+
+        out.found = true;
+        out.summary = build_summary(h, st);
+
+        auto ti = st.torrent_file.lock();
+        if (!ti) {
+            ti = h.torrent_file();
+        }
+        if (ti) {
+            out.num_pieces = ti->num_pieces();
+            out.piece_length = ti->piece_length();
+            out.comment = to_rust_string_lossy(ti->comment());
+            out.creator = to_rust_string_lossy(ti->creator());
+
+            out.pieces_have.reserve(static_cast<size_t>(ti->num_pieces()));
+            for (int i = 0; i < ti->num_pieces(); ++i) {
+                bool have = i < static_cast<int>(st.pieces.size()) && st.pieces.get_bit(lt::piece_index_t{i});
+                out.pieces_have.push_back(have ? 1 : 0);
+            }
+
+            const auto& fs_storage = ti->files();
+            std::vector<int64_t> file_progress;
+            h.file_progress(file_progress, lt::torrent_handle::piece_granularity);
+            auto priorities = h.get_file_priorities();
+
+            int num_files = fs_storage.num_files();
+            out.files.reserve(static_cast<size_t>(num_files));
+            for (int i = 0; i < num_files; ++i) {
+                lt::file_index_t idx{i};
+                int64_t fsize = fs_storage.file_size(idx);
+                int64_t fdone = i < static_cast<int>(file_progress.size()) ? file_progress[i] : 0;
+                uint8_t prio = i < static_cast<int>(priorities.size()) ? static_cast<uint8_t>(priorities[i]) : 4;
+
+                FfiFileEntry fe;
+                fe.index = i;
+                fe.path = to_rust_string_lossy(fs_storage.file_path(idx));
+                fe.size = fsize;
+                fe.progress = fsize > 0 ? std::clamp(static_cast<double>(fdone) / static_cast<double>(fsize), 0.0, 1.0) : 1.0;
+                fe.priority = prio;
+                out.files.push_back(std::move(fe));
+            }
+        }
+
+        auto trackers = h.trackers();
+        out.trackers.reserve(trackers.size());
+        for (const auto& ae : trackers) {
+            FfiTrackerEntry te;
+            te.url = to_rust_string_lossy(ae.url);
+            te.tier = static_cast<int32_t>(ae.tier);
+            te.status = rust::String("Idle");
+            te.message = rust::String();
+            te.peers = 0;
+            te.seeds = -1;
+            te.leechers = -1;
+
+            bool any_working = false;
+            bool any_updating = false;
+            std::string last_err_msg;
+
+            for (const auto& ep : ae.endpoints) {
+                for (const auto& info : ep.info_hashes) {
+                    if (info.scrape_complete >= 0) te.seeds = std::max(te.seeds, info.scrape_complete);
+                    if (info.scrape_incomplete >= 0) te.leechers = std::max(te.leechers, info.scrape_incomplete);
+
+                    if (info.updating) {
+                        any_updating = true;
+                    } else if (info.last_error) {
+                        if (last_err_msg.empty()) {
+                            last_err_msg = info.message.empty() ? info.last_error.message() : info.message;
+                        }
+                    } else if (info.fails == 0 && (info.scrape_complete >= 0 || info.next_announce != lt::time_point{})) {
+                        any_working = true;
+                    }
+                }
+            }
+
+            if (any_working) {
+                te.status = rust::String("Working");
+                te.message = rust::String();
+            } else if (any_updating) {
+                te.status = rust::String("Updating");
+                te.message = rust::String();
+            } else if (!last_err_msg.empty()) {
+                te.status = rust::String("Error");
+                te.message = to_rust_string_lossy(last_err_msg);
+            }
+            out.trackers.push_back(std::move(te));
+        }
+
+        std::vector<lt::peer_info> peers;
+        h.get_peer_info(peers);
+        out.peers.reserve(peers.size());
+        for (const auto& pi : peers) {
+            FfiPeerEntry pe;
+            pe.ip = to_rust_string_lossy(pi.ip.address().to_string());
+            pe.port = pi.ip.port();
+            pe.client = to_rust_string_lossy(pi.client);
+            pe.progress = static_cast<double>(pi.progress);
+            pe.download_rate = pi.payload_down_speed;
+            pe.upload_rate = pi.payload_up_speed;
+            pe.total_download = pi.total_download;
+            pe.total_upload = pi.total_upload;
+            pe.flags = to_rust_string_lossy(format_peer_flags(pi.flags));
+            out.peers.push_back(std::move(pe));
+        }
+    } catch (...) {
+        out.found = false;
+    }
+
+    return out;
+}
+
+void LibtorrentSession::save_resume_data_periodic() {
+    try {
+        if (!impl_ || impl_->is_shutdown || !impl_->session) return;
+        for (const auto& h : impl_->session->get_torrents()) {
+            if (!h.is_valid()) continue;
+            h.save_resume_data(
+                lt::torrent_handle::only_if_modified |
+                lt::torrent_handle::save_info_dict
+            );
+        }
+    } catch (...) {
+    }
+}
+
+void LibtorrentSession::shutdown() {
+    try {
+        if (!impl_ || impl_->is_shutdown || !impl_->session) return;
+        impl_->is_shutdown = true;
+        impl_->pending_redownloads.clear();
+
+        impl_->session->pause();
+
+        // Drain stale alerts before requesting final resume data so earlier periodic
+        // save_resume_data_alerts do not prematurely complete the shutdown wait.
+        std::vector<lt::alert*> pre_alerts;
+        impl_->session->pop_alerts(&pre_alerts);
+        for (lt::alert* a : pre_alerts) {
+            if (auto* rd = lt::alert_cast<lt::save_resume_data_alert>(a)) {
+                if (rd->handle.is_valid()) {
+                    std::string hash = info_hash_to_hex(rd->handle.info_hashes());
+                    auto buf = lt::write_resume_data_buf(rd->params);
+                    write_bytes_atomic(impl_->resume_path_for(hash), buf);
+                }
+            }
+        }
+
+        std::unordered_set<std::string> pending_hashes;
+        for (const auto& h : impl_->session->get_torrents()) {
+            if (!h.is_valid()) continue;
+            auto st = h.status();
+            if (!st.has_metadata && !st.need_save_resume) continue;
+            std::string hash = info_hash_to_hex(st.info_hashes);
+            h.save_resume_data(
+                lt::torrent_handle::flush_disk_cache |
+                lt::torrent_handle::save_info_dict
+            );
+            pending_hashes.insert(std::move(hash));
+        }
+
+        auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+        while (!pending_hashes.empty() && std::chrono::steady_clock::now() < deadline) {
+            if (!impl_->session->wait_for_alert(std::chrono::milliseconds(100))) {
+                continue;
+            }
+            std::vector<lt::alert*> alerts;
+            impl_->session->pop_alerts(&alerts);
+            for (lt::alert* a : alerts) {
+                if (auto* rd = lt::alert_cast<lt::save_resume_data_alert>(a)) {
+                    if (rd->handle.is_valid()) {
+                        std::string hash = info_hash_to_hex(rd->handle.info_hashes());
+                        auto buf = lt::write_resume_data_buf(rd->params);
+                        write_bytes_atomic(impl_->resume_path_for(hash), buf);
+                        pending_hashes.erase(hash);
+                    }
+                } else if (auto* rf = lt::alert_cast<lt::save_resume_data_failed_alert>(a)) {
+                    if (rf->handle.is_valid()) {
+                        pending_hashes.erase(info_hash_to_hex(rf->handle.info_hashes()));
+                    }
+                }
+            }
+        }
+
+        impl_->handles.clear();
+        impl_->session.reset();
+    } catch (...) {
+        if (impl_) {
+            impl_->handles.clear();
+            impl_->session.reset();
+        }
+    }
+}
+
+std::unique_ptr<LibtorrentSession> create_session(rust::Str resume_dir, const FfiSessionConfig& config) {
+    return std::make_unique<LibtorrentSession>(std::string(resume_dir), config);
 }
 
 FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
@@ -828,8 +1037,8 @@ FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
         throw std::runtime_error("Cannot open torrent file: " + ec.message());
     }
     FfiTorrentPreview preview;
-    preview.info_hash = info_hash_to_hex(ti.info_hashes());
-    preview.name = ti.name();
+    preview.info_hash = to_rust_string_lossy(info_hash_to_hex(ti.info_hashes()));
+    preview.name = to_rust_string_lossy(ti.name());
     preview.total_size = ti.total_size();
     preview.is_magnet = false;
 
@@ -840,7 +1049,7 @@ FfiTorrentPreview inspect_torrent_file(rust::Str torrent_path) {
         lt::file_index_t idx{i};
         FfiPreviewFile pf;
         pf.index = i;
-        pf.path = fs_storage.file_path(idx);
+        pf.path = to_rust_string_lossy(fs_storage.file_path(idx));
         pf.size = fs_storage.file_size(idx);
         preview.files.push_back(std::move(pf));
     }
@@ -854,8 +1063,9 @@ FfiTorrentPreview inspect_magnet_uri(rust::Str magnet_uri) {
         throw std::runtime_error("Invalid magnet URI: " + ec.message());
     }
     FfiTorrentPreview preview;
-    preview.info_hash = info_hash_to_hex(atp.info_hashes);
-    preview.name = atp.name.empty() ? preview.info_hash : atp.name;
+    std::string hash = info_hash_to_hex(atp.info_hashes);
+    preview.info_hash = to_rust_string_lossy(hash);
+    preview.name = to_rust_string_lossy(atp.name.empty() ? hash : atp.name);
     preview.total_size = 0;
     preview.is_magnet = true;
     return preview;

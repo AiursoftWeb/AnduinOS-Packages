@@ -60,26 +60,29 @@ fn main() {
         .expect("Failed to run glib-compile-resources");
     assert!(status.success(), "glib-compile-resources failed");
 
-    // Also compile local GSettings schema for zero-install `cargo run` development.
-    let schema_dir = manifest_dir.join("../../data");
-    let schema_file = schema_dir.join("com.anduinos.TorrentClient.gschema.xml");
-    println!("cargo:rerun-if-changed={}", schema_file.display());
-    let schema_out_dir = out_dir.join("schemas");
-    fs::create_dir_all(&schema_out_dir).expect("create schema out dir");
-    fs::copy(
-        &schema_file,
-        schema_out_dir.join("com.anduinos.TorrentClient.gschema.xml"),
-    )
-    .expect("copy gschema xml");
+    // Compile local GSettings schema for zero-install debug `cargo run` development only,
+    // avoiding embedding build-host absolute paths into shipped release binaries.
+    if env::var("PROFILE").as_deref() != Ok("release") {
+        let schema_dir = manifest_dir.join("../../data");
+        let schema_file = schema_dir.join("com.anduinos.TorrentClient.gschema.xml");
+        println!("cargo:rerun-if-changed={}", schema_file.display());
+        let schema_out_dir = out_dir.join("schemas");
+        fs::create_dir_all(&schema_out_dir).expect("create schema out dir");
+        fs::copy(
+            &schema_file,
+            schema_out_dir.join("com.anduinos.TorrentClient.gschema.xml"),
+        )
+        .expect("copy gschema xml");
 
-    let status = Command::new("glib-compile-schemas")
-        .arg(&schema_out_dir)
-        .status()
-        .expect("Failed to run glib-compile-schemas");
-    assert!(status.success(), "glib-compile-schemas failed");
+        let status = Command::new("glib-compile-schemas")
+            .arg(&schema_out_dir)
+            .status()
+            .expect("Failed to run glib-compile-schemas");
+        assert!(status.success(), "glib-compile-schemas failed");
 
-    println!(
-        "cargo:rustc-env=LOCAL_SCHEMA_DIR={}",
-        schema_out_dir.display()
-    );
+        println!(
+            "cargo:rustc-env=LOCAL_SCHEMA_DIR={}",
+            schema_out_dir.display()
+        );
+    }
 }

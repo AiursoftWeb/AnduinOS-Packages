@@ -28,7 +28,8 @@ if [ "$ARCH" == "arm64" ]; then
     need_cmd aarch64-linux-gnu-g++ g++-aarch64-linux-gnu
 
     export PKG_CONFIG_ALLOW_CROSS=1
-    export PKG_CONFIG_PATH=/usr/lib/aarch64-linux-gnu/pkgconfig:/usr/share/pkgconfig
+    export PKG_CONFIG_PATH=""
+    export PKG_CONFIG_LIBDIR=/usr/lib/aarch64-linux-gnu/pkgconfig:/usr/share/pkgconfig
 
     if ! pkg-config --exists libtorrent-rasterbar; then
         echo "BUILD ERROR: libtorrent-rasterbar-dev:arm64 is required for arm64 builds. Install with: sudo apt install -y libtorrent-rasterbar-dev:arm64" >&2
@@ -38,6 +39,17 @@ if [ "$ARCH" == "arm64" ]; then
     export CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc
     export CXX_aarch64_unknown_linux_gnu=aarch64-linux-gnu-g++
     export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
+
+    # Use lld so --gc-sections runs before --as-needed; GNU ld.bfd otherwise keeps a
+    # dead DT_NEEDED entry on libcrypto.so.3 from Boost.Asio's unused inline ssl_category,
+    # which breaks startup on suites shipping OpenSSL 4 (libssl4 / libcrypto.so.4).
+    RUSTC_HOST="$(rustc -vV | sed -n 's/^host: //p')"
+    RUST_GCC_LD="$(rustc --print sysroot)/lib/rustlib/${RUSTC_HOST}/bin/gcc-ld"
+    if [ -x "$RUST_GCC_LD/ld.lld" ]; then
+        export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS="${CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS:+$CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS }-C link-arg=-B${RUST_GCC_LD} -C link-arg=-fuse-ld=lld"
+    elif command -v ld.lld >/dev/null 2>&1; then
+        export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS="${CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS:+$CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS }-C link-arg=-fuse-ld=lld"
+    fi
 
     cargo build --locked --release --target aarch64-unknown-linux-gnu
     cp target/aarch64-unknown-linux-gnu/release/anduinos-torrent-client obj/anduinos-torrent-client

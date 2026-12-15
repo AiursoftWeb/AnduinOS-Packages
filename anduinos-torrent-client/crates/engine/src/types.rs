@@ -130,6 +130,39 @@ impl ProxySettings {
 }
 
 #[derive(Debug, Clone)]
+pub struct SessionConfig {
+    pub download_limit: i32,
+    pub upload_limit: i32,
+    pub proxy: ProxySettings,
+    pub enable_network_discovery: bool,
+    pub listen_interfaces: String,
+}
+
+impl Default for SessionConfig {
+    fn default() -> Self {
+        Self {
+            download_limit: 0,
+            upload_limit: 0,
+            proxy: ProxySettings::default(),
+            enable_network_discovery: true,
+            listen_interfaces: String::new(),
+        }
+    }
+}
+
+impl SessionConfig {
+    pub(crate) fn to_ffi(&self) -> ffi::FfiSessionConfig {
+        ffi::FfiSessionConfig {
+            download_limit: self.download_limit.max(0),
+            upload_limit: self.upload_limit.max(0),
+            proxy: self.proxy.to_ffi(),
+            enable_network_discovery: self.enable_network_discovery,
+            listen_interfaces: self.listen_interfaces.clone(),
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
 pub struct TorrentSummary {
     pub info_hash: String,
     pub name: String,
