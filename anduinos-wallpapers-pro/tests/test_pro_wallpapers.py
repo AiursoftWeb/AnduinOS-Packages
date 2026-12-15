@@ -8,18 +8,72 @@ import importlib.machinery
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-
-from PIL import Image
 
 from anduinos_license.protocol import PRODUCT_EDITION
 from anduinos_license.state import write_verified_license
 
 ROOT = Path(__file__).resolve().parents[1]
 SYNC_SCRIPT = ROOT / "scripts" / "sync-wallpapers"
+
+
+def _inspect_image_stdlib(path: Path) -> tuple[str, int, int, bool]:
+    """Return ``(fmt, width, height, has_exif_or_mpo)`` using Python stdlib only."""
+    data = path.read_bytes()
+    # PNG signature
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        if len(data) < 24 or data[12:16] != b"IHDR":
+            raise AssertionError(f"{path.name}: malformed PNG header")
+        w, h = struct.unpack(">II", data[16:24])
+        has_exif = False
+        pos = 8
+        while pos + 8 <= len(data):
+            length, ctype = struct.unpack(">I4s", data[pos:pos + 8])
+            if ctype == b"eXIf":
+                has_exif = True
+            pos += 12 + length
+            if ctype == b"IEND":
+                break
+        return "PNG", w, h, has_exif
+
+    # JPEG SOI
+    if data.startswith(b"\xff\xd8"):
+        pos = 2
+        w = h = 0
+        has_exif_or_mpo = False
+        n = len(data)
+        while pos + 4 <= n:
+            if data[pos] != 0xFF:
+                break
+            while pos < n and data[pos] == 0xFF:
+                pos += 1
+            if pos >= n:
+                break
+            marker = data[pos]
+            pos += 1
+            if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+                continue
+            if marker == 0xDA:  # Start of Scan
+                break
+            if pos + 2 > n:
+                break
+            seg_len = struct.unpack(">H", data[pos:pos + 2])[0]
+            seg = data[pos + 2:pos + seg_len]
+            if marker == 0xE1 and (seg.startswith(b"Exif\x00\x00") or b"http://ns.adobe.com/xap" in seg[:64]):
+                has_exif_or_mpo = True
+            if marker == 0xE2 and seg.startswith(b"MPF\x00"):
+                has_exif_or_mpo = True
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if len(seg) >= 5:
+                    h, w = struct.unpack(">HH", seg[1:5])
+            pos += seg_len
+        return "JPEG", w, h, has_exif_or_mpo
+
+    raise AssertionError(f"{path.name}: unsupported image format")
 
 
 def _load_sync_module():
@@ -84,12 +138,11 @@ class ProWallpapersPackageTests(unittest.TestCase):
         self.assertEqual(xml_filenames, {p.name for p in files})
 
         for path in files:
-            with Image.open(path) as img:
-                self.assertIn(img.format, ("JPEG", "PNG"), f"{path.name} must be standard JPEG/PNG, not {img.format}")
-                self.assertEqual(len(img.getexif()), 0, f"{path.name} must not contain EXIF/GPS metadata")
-                w, h = img.size
-                self.assertGreaterEqual(w, 2560, f"{path.name} width too small")
-                self.assertGreater(w, h, f"{path.name} must be landscape")
+            fmt, w, h, has_exif_or_mpo = _inspect_image_stdlib(path)
+            self.assertIn(fmt, ("JPEG", "PNG"), f"{path.name} must be standard JPEG/PNG, not {fmt}")
+            self.assertFalse(has_exif_or_mpo, f"{path.name} must not contain EXIF/GPS or MPO metadata")
+            self.assertGreaterEqual(w, 2560, f"{path.name} width too small ({w})")
+            self.assertGreater(w, h, f"{path.name} must be landscape ({w}x{h})")
 
     def test_sync_publishes_only_when_licensed_preserves_after_expiry_and_prunes_on_upgrade(self):
         sync_mod = _load_sync_module()
