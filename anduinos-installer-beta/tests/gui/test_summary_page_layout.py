@@ -135,3 +135,93 @@ class SummaryPageLayoutTests(unittest.TestCase):
                                                      window.get_height())
                     finally:
                         window.destroy()
+
+    def test_summary_rows_expose_key_value_accessible_labels(self):
+        recorded_resets = []
+        recorded_labels = []
+        orig_reset = Gtk.Accessible.reset_relation
+        orig_update = Gtk.Accessible.update_property
+
+        def spy_reset(widget, relation):
+            if isinstance(widget, Adw.ActionRow):
+                recorded_resets.append((widget, relation))
+            return orig_reset(widget, relation)
+
+        def spy_update(widget, props, values):
+            if isinstance(widget, Adw.ActionRow) and Gtk.AccessibleProperty.LABEL in props:
+                idx = list(props).index(Gtk.AccessibleProperty.LABEL)
+                recorded_labels.append((widget, values[idx]))
+            return orig_update(widget, props, values)
+
+        for lang, expected_entries in (
+            (
+                "en_US",
+                (
+                    "Filesystem: Btrfs",
+                    "Computer Name: anduinos-test",
+                    "SSH password login: enabled",
+                    "Automatic desktop login: disabled",
+                    "Account security: password required for login; sudo does not require a password",
+                    "System updates: download and install",
+                    "Third-party drivers: detect and install (may include non-free software)",
+                    "Extended multimedia formats: download and install",
+                ),
+            ),
+            (
+                "zh_CN",
+                (
+                    "文件系统: Btrfs",
+                    "计算机名称: anduinos-test",
+                    "SSH 密码登录: 已启用",
+                    "自动登录桌面: 已禁用",
+                    "账户安全: 登录需要密码; sudo 不需要密码",
+                    "系统更新: 下载并安装",
+                    "第三方驱动程序: 检测并安装（可能包含非自由软件）",
+                    "扩展多媒体格式: 下载并安装",
+                ),
+            ),
+        ):
+            recorded_resets.clear()
+            recorded_labels.clear()
+            with self.subTest(lang=lang):
+                window = Adw.Window(default_width=1060, default_height=700)
+                try:
+                    navigation = Adw.NavigationView()
+                    shared = {
+                        "lang": lang,
+                        "keyboard": "us",
+                        "install_updates": True,
+                        "install_third_party_drivers": True,
+                        "install_multimedia_codecs": True,
+                        "disk": "/dev/vda",
+                        "disk_size": "128.0 GiB",
+                        "disk_model": "QEMU HARDDISK",
+                        "disk_stable_id": "wwn:test",
+                        "filesystem": "btrfs",
+                        "btrfs_compression": "balanced",
+                        "full_name": "Anduin User",
+                        "username": "anduin",
+                        "hostname": "anduinos-test",
+                        "timezone": "Asia/Shanghai",
+                        "sudo_without_password": True,
+                        "automatic_login": False,
+                        "ssh_password_login": True,
+                    }
+                    with patch.object(Adw.ActionRow, "reset_relation", spy_reset), \
+                            patch.object(Adw.ActionRow, "update_property", spy_update):
+                        page = pages.build_summary_page(shared, navigation)
+                    navigation.add(page)
+                    window.set_content(navigation)
+                    window.present()
+                    _settle()
+
+                    reset_rows = {
+                        w for w, rel in recorded_resets
+                        if rel == Gtk.AccessibleRelation.LABELLED_BY
+                    }
+                    labels_by_text = {text: w for w, text in recorded_labels}
+                    for expected in expected_entries:
+                        self.assertIn(expected, labels_by_text)
+                        self.assertIn(labels_by_text[expected], reset_rows)
+                finally:
+                    window.destroy()
