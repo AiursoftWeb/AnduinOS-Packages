@@ -31,10 +31,12 @@ from installer_core.hostnames import (
     suggest_hostname,
 )
 from ui import (
+    WIZARD_STAGES,
     WizardStepSidebar,
     bind_window_theme,
     load_visual_style,
     sidebar_visible_for_page,
+    stage_index_for_page,
 )
 from app_menu import InstallerMenu
 
@@ -96,6 +98,16 @@ def build_installer_shell(
     def _sync_sidebar(*_args):
         visible_page = nav.get_visible_page()
         tag = visible_page.get_tag() if visible_page is not None else ""
+        stage_idx = stage_index_for_page(tag)
+        if stage_idx is None:
+            stage_idx = 0
+        for idx in range(len(WIZARD_STAGES)):
+            cls = f"installer-stage-{idx}"
+            if idx == stage_idx:
+                win.add_css_class(cls)
+            else:
+                win.remove_css_class(cls)
+
         show_steps = sidebar_visible_for_page(tag)
         narrow = shell_state["narrow"]
 

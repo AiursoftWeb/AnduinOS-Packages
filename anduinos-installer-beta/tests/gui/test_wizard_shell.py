@@ -82,12 +82,15 @@ class WizardShellTests(unittest.TestCase):
         _settle()
         self.assertFalse(split.get_show_sidebar())
         self.assertFalse(window._sidebar_toggle.get_visible())
+        self.assertTrue(window.has_css_class("installer-stage-0"))
 
         for page in (keyboard, software, disk, user, summary):
             nav.push(page)
         _settle()
         self.assertTrue(split.get_show_sidebar())
         self.assertFalse(split.get_collapsed())
+        self.assertTrue(window.has_css_class("installer-stage-5"))
+        self.assertFalse(window.has_css_class("installer-stage-0"))
 
         # Completed steps 0..4 are clickable; active step 5 is bright but non-interactive.
         rows = sidebar._rows

@@ -40,10 +40,66 @@ window.installer-window.installer-dark {
   --installer-done-bg: rgb(50 179 124 / 20%);
   --installer-done-fg: #58dba1;
 
+  --velvet-glow: #4472ad;
+  --velvet-shadow: #0b111c;
+  --velvet-top: #1d2e47;
+  --velvet-mid: #141f30;
+  --velvet-bot: #0f1724;
+
   background:
-    linear-gradient(220deg, color-mix(in srgb, #4472ad 46%, transparent) 0%, transparent 58%),
-    linear-gradient(40deg, color-mix(in srgb, #0b111c 58%, transparent) 0%, transparent 62%),
-    linear-gradient(155deg, #1d2e47 0%, #141f30 55%, #0f1724 100%);
+    linear-gradient(220deg, color-mix(in srgb, var(--velvet-glow) 46%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, var(--velvet-shadow) 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, var(--velvet-top) 0%, var(--velvet-mid) 55%, var(--velvet-bot) 100%);
+  transition: background 350ms ease;
+}
+
+/* 6-chapter mineral velvet ambient tints (Dark) — subtle hue shift, constant contrast */
+window.installer-window.installer-dark.installer-stage-0 {
+  --velvet-glow: #4472ad;
+  --velvet-shadow: #0b111c;
+  --velvet-top: #1d2e47;
+  --velvet-mid: #141f30;
+  --velvet-bot: #0f1724;
+}
+
+window.installer-window.installer-dark.installer-stage-1 {
+  --velvet-glow: #2f8a9c;
+  --velvet-shadow: #08161c;
+  --velvet-top: #15333d;
+  --velvet-mid: #10232b;
+  --velvet-bot: #0b181f;
+}
+
+window.installer-window.installer-dark.installer-stage-2 {
+  --velvet-glow: #5566b8;
+  --velvet-shadow: #0c0f20;
+  --velvet-top: #202747;
+  --velvet-mid: #161b33;
+  --velvet-bot: #101325;
+}
+
+window.installer-window.installer-dark.installer-stage-3 {
+  --velvet-glow: #348578;
+  --velvet-shadow: #081816;
+  --velvet-top: #16332f;
+  --velvet-mid: #102421;
+  --velvet-bot: #0c1a18;
+}
+
+window.installer-window.installer-dark.installer-stage-4 {
+  --velvet-glow: #785c9e;
+  --velvet-shadow: #130e1c;
+  --velvet-top: #28203a;
+  --velvet-mid: #1c172a;
+  --velvet-bot: #14101f;
+}
+
+window.installer-window.installer-dark.installer-stage-5 {
+  --velvet-glow: #3b6db8;
+  --velvet-shadow: #080e1a;
+  --velvet-top: #182946;
+  --velvet-mid: #101c31;
+  --velvet-bot: #0b1322;
 }
 
 window.installer-window.installer-light {
@@ -72,10 +128,66 @@ window.installer-window.installer-light {
   --installer-done-bg: rgb(28 138 92 / 14%);
   --installer-done-fg: #187a52;
 
+  --velvet-glow: #6ba1e0;
+  --velvet-shadow: #d3dfef;
+  --velvet-top: #f3f7fc;
+  --velvet-mid: #e9f0f9;
+  --velvet-bot: #e1eaf6;
+
   background:
-    linear-gradient(220deg, color-mix(in srgb, #6ba1e0 30%, transparent) 0%, transparent 56%),
-    linear-gradient(40deg, color-mix(in srgb, #d3dfef 45%, transparent) 0%, transparent 60%),
-    linear-gradient(155deg, #f3f7fc 0%, #e9f0f9 55%, #e1eaf6 100%);
+    linear-gradient(220deg, color-mix(in srgb, var(--velvet-glow) 30%, transparent) 0%, transparent 56%),
+    linear-gradient(40deg, color-mix(in srgb, var(--velvet-shadow) 45%, transparent) 0%, transparent 60%),
+    linear-gradient(155deg, var(--velvet-top) 0%, var(--velvet-mid) 55%, var(--velvet-bot) 100%);
+  transition: background 350ms ease;
+}
+
+/* 6-chapter mineral velvet ambient tints (Light) */
+window.installer-window.installer-light.installer-stage-0 {
+  --velvet-glow: #6ba1e0;
+  --velvet-shadow: #d3dfef;
+  --velvet-top: #f3f7fc;
+  --velvet-mid: #e9f0f9;
+  --velvet-bot: #e1eaf6;
+}
+
+window.installer-window.installer-light.installer-stage-1 {
+  --velvet-glow: #5ab2c4;
+  --velvet-shadow: #cde4ea;
+  --velvet-top: #f1f9fb;
+  --velvet-mid: #e5f2f6;
+  --velvet-bot: #dcebf0;
+}
+
+window.installer-window.installer-light.installer-stage-2 {
+  --velvet-glow: #798cd8;
+  --velvet-shadow: #d7dcf2;
+  --velvet-top: #f4f5fd;
+  --velvet-mid: #eaedfa;
+  --velvet-bot: #e2e6f7;
+}
+
+window.installer-window.installer-light.installer-stage-3 {
+  --velvet-glow: #5cb0a2;
+  --velvet-shadow: #cde6e1;
+  --velvet-top: #f1faf8;
+  --velvet-mid: #e5f3f0;
+  --velvet-bot: #dcece8;
+}
+
+window.installer-window.installer-light.installer-stage-4 {
+  --velvet-glow: #9a82c4;
+  --velvet-shadow: #e0d8ef;
+  --velvet-top: #f7f4fc;
+  --velvet-mid: #efeaf8;
+  --velvet-bot: #e7e0f4;
+}
+
+window.installer-window.installer-light.installer-stage-5 {
+  --velvet-glow: #5c92dc;
+  --velvet-shadow: #cddcf0;
+  --velvet-top: #f1f6fc;
+  --velvet-mid: #e6eef9;
+  --velvet-bot: #dce7f5;
 }
 
 window.installer-window.installer-dark headerbar,
