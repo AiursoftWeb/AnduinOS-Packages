@@ -1,3 +1,4 @@
+import gettext
 import json
 import os
 from pathlib import Path
@@ -108,6 +109,118 @@ class DingGtk4PackageTests(unittest.TestCase):
         )
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertIn("6 v85 DING switcheroo-control behavioral cases passed", res.stdout)
+
+    def test_stonking_only_appearance_settings_menu_and_translations(self):
+        stonking_dir = ROOT / "deploy" / "stonking" / UUID
+        resolute_dir = ROOT / "deploy" / "resolute" / UUID
+
+        stonking_menu = (stonking_dir / "app/desktopMenu.js").read_text(encoding="utf-8")
+        resolute_menu = (resolute_dir / "app/desktopMenu.js").read_text(encoding="utf-8")
+        self.assertIn("'appearance-settings'", stonking_menu)
+        self.assertIn("anduinos-appearance.desktop", stonking_menu)
+        self.assertIn("_('Appearance Settings')", stonking_menu)
+        self.assertNotIn("'appearance-settings'", resolute_menu)
+        self.assertNotIn("anduinos-appearance.desktop", resolute_menu)
+
+        # Verify all 28 official non-source languages have Appearance Settings
+        # compiled into Stonking's ding.mo without colliding with Display Settings,
+        # while Resolute's ding.mo stays untouched.
+        policy = json.loads(
+            (ROOT.parent / "anduinos-installer-beta/data/languages.json").read_text(encoding="utf-8")
+        )
+        official_codes = [
+            lang["code"]
+            for lang in policy["languages"]
+            if lang["code"] != policy["default_language"]
+        ]
+        self.assertEqual(len(official_codes), 28)
+
+        for code in official_codes:
+            mo_file = stonking_dir / "locale" / code / "LC_MESSAGES" / "ding.mo"
+            with self.subTest(locale=code):
+                self.assertTrue(mo_file.is_file(), f"missing Stonking ding.mo for {code}")
+                self.assertEqual(stat.S_IMODE(mo_file.stat().st_mode), 0o644)
+                decompiled = subprocess.run(
+                    ["msgunfmt", "--no-wrap", str(mo_file)],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                    timeout=30,
+                ).stdout
+                entries = {}
+                current_msgid = None
+                for line in decompiled.splitlines():
+                    if line.startswith('msgid "') and line.endswith('"'):
+                        current_msgid = line[7:-1]
+                    elif line.startswith('msgstr "') and line.endswith('"') and current_msgid is not None:
+                        entries[current_msgid] = line[8:-1]
+                        current_msgid = None
+                translated = entries.get("Appearance Settings", "")
+                self.assertTrue(translated, f"empty Appearance Settings translation for {code}")
+                if entries.get("Display Settings"):
+                    self.assertNotEqual(
+                        translated,
+                        entries["Display Settings"],
+                        f"{code}: Appearance Settings collides with Display Settings",
+                    )
+
+        resolute_zh = subprocess.run(
+            ["msgunfmt", "--no-wrap", str(resolute_dir / "locale/zh_CN/LC_MESSAGES/ding.mo")],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        ).stdout
+        self.assertNotIn('msgid "Appearance Settings"', resolute_zh)
+
+        # Verify compiled binary .mo catalogs via stdlib gettext (works cleanly
+        # in minimal containers regardless of installed glibc locales),
+        # including existing strings in zh_CN and zh_HK -> zh_TW fallback.
+        locale_root = str(stonking_dir / "locale")
+        zh_cn_tr = gettext.translation("ding", localedir=locale_root, languages=["zh_CN"])
+        self.assertEqual(zh_cn_tr.gettext("Appearance Settings"), "外观设置")
+        self.assertEqual(zh_cn_tr.gettext("Display Settings"), "显示设置")
+
+        zh_hk_tr = gettext.translation("ding", localedir=locale_root, languages=["zh_HK", "zh_TW"])
+        self.assertEqual(zh_hk_tr.gettext("Appearance Settings"), "外觀設定")
+        self.assertEqual(zh_hk_tr.gettext("Display Settings"), "顯示設定")
+
+        for code in official_codes:
+            with self.subTest(runtime_mo=code):
+                tr = gettext.translation("ding", localedir=locale_root, languages=[code])
+                self.assertTrue(tr.gettext("Appearance Settings"))
+                if code != "en_GB":
+                    self.assertNotEqual(tr.gettext("Appearance Settings"), "Appearance Settings")
+
+        # Behavioral GJS test for desktopMenu.js + real NoDisplay=true .desktop lookup.
+        # GLib's GDesktopAppInfo.new() validates that Exec= exists in PATH, so
+        # provide a stub executable in a temporary bin/ alongside XDG_DATA_DIRS.
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            apps_dir = Path(tmp_dir) / "xdg/applications"
+            apps_dir.mkdir(parents=True)
+            bin_dir = Path(tmp_dir) / "bin"
+            bin_dir.mkdir(parents=True)
+            stub_bin = bin_dir / "anduinos-appearance"
+            stub_bin.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            stub_bin.chmod(0o755)
+            real_desktop = (ROOT.parent / "anduinos-appearance/data/anduinos-appearance.desktop").read_text(
+                encoding="utf-8"
+            )
+            (apps_dir / "anduinos-appearance.desktop").write_text(real_desktop, encoding="utf-8")
+            res = subprocess.run(
+                ["gjs", "-m", str(ROOT / "tests/ding-desktop-menu-behavior.js"), str(stonking_dir), tmp_dir],
+                env={
+                    **os.environ,
+                    "GSETTINGS_BACKEND": "memory",
+                    "XDG_DATA_DIRS": str(Path(tmp_dir) / "xdg"),
+                    "PATH": f"{bin_dir}:{os.environ.get('PATH', '')}",
+                },
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            self.assertIn("4 GTK4 DING desktop menu behavioral cases passed", res.stdout)
 
 
 if __name__ == "__main__":

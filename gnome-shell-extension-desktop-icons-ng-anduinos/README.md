@@ -6,8 +6,10 @@ Icons NG (`ding@rastersoft.com`) pair alongside the GTK 3 package
 
 On Resolute (GNOME 50) and Stonking (GNOME 51), it pins GNOME Extensions
 release 105 (GTK 4, verified by SHA-256 at build time) with AnduinOS Wayland
-and D-Bus stability patches applied. On Noble (GNOME 46), it pins release 85
-(GTK 3).
+and D-Bus stability patches applied. Stonking additionally appends an
+`Appearance Settings` entry (`anduinos-appearance.desktop`, localized into all
+28 official non-source languages in `ding.mo`) at the bottom of the desktop
+context menu. On Noble (GNOME 46), it pins release 85 (GTK 3).
 
 ## Maintenance and Suite Policy
 
