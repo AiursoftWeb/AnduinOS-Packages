@@ -376,29 +376,23 @@ class WizardStepSidebar(Gtk.Box):
 
         header = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=10,
+            spacing=11,
             valign=Gtk.Align.CENTER,
         )
         header.add_css_class("installer-sidebar-header")
-        brand_icon = Gtk.Image.new_from_icon_name("computer-symbolic")
-        brand_icon.set_pixel_size(18)
+        brand_icon = fixed_icon("anduinos-logo", 30)
         brand_icon.set_valign(Gtk.Align.CENTER)
         brand_icon.add_css_class("installer-sidebar-brand-icon")
 
-        brand_copy = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=1,
+        self._brand_title = Gtk.Label(
+            xalign=0,
+            ellipsize=3,
             valign=Gtk.Align.CENTER,
             hexpand=True,
         )
-        self._brand_title = Gtk.Label(xalign=0, ellipsize=3)
         self._brand_title.add_css_class("installer-sidebar-title")
-        self._brand_sub = Gtk.Label(label="AnduinOS", xalign=0, ellipsize=3)
-        self._brand_sub.add_css_class("installer-sidebar-subtitle")
-        brand_copy.append(self._brand_title)
-        brand_copy.append(self._brand_sub)
         header.append(brand_icon)
-        header.append(brand_copy)
+        header.append(self._brand_title)
         self.append(header)
 
         steps_box = Gtk.Box(
