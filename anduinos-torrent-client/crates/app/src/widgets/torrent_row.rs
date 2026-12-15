@@ -19,7 +19,7 @@ pub enum RowAction {
     ForceRecheck(String),
     Redownload { hash: String, name: String },
     Inspect(String),
-    OpenFolder(String),
+    OpenFolder { save_path: String, name: String },
     CopyMagnet(String),
     RemoveKeepFiles { hash: String, name: String },
     RemoveWithFiles { hash: String, name: String },
@@ -239,7 +239,11 @@ impl TorrentRow {
             "open-folder",
             Box::new(|row| {
                 if let Some(obj) = row.imp().bound_object.borrow().as_ref() {
-                    row.emit_action(RowAction::OpenFolder(obj.summary().save_path));
+                    let s = obj.summary();
+                    row.emit_action(RowAction::OpenFolder {
+                        save_path: s.save_path,
+                        name: s.name,
+                    });
                 }
             }),
         );
@@ -342,7 +346,11 @@ impl TorrentRow {
             self,
             move |_| {
                 if let Some(obj) = this.imp().bound_object.borrow().as_ref() {
-                    this.emit_action(RowAction::OpenFolder(obj.summary().save_path));
+                    let s = obj.summary();
+                    this.emit_action(RowAction::OpenFolder {
+                        save_path: s.save_path,
+                        name: s.name,
+                    });
                 }
             }
         ));

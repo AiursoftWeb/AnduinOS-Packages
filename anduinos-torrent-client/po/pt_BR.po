@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: crates/app/src/ui/window.blp:137
-msgid "0 items"
-msgstr "0 itens"
-
 #: crates/app/src/ui/inspector-view.blp:416
 msgid "0 peers"
 msgstr "0 pares"
@@ -176,10 +172,6 @@ msgstr "Excluir “{name}” e seus arquivos?"
 msgid "Details"
 msgstr "Detalhes"
 
-#: crates/engine/src/types.rs
-msgid "Disabled"
-msgstr "Desativado"
-
 #: crates/app/src/window.rs:1513
 msgid "Do you want to minimize to the system tray or quit completely?"
 msgstr "Deseja minimizar para a bandeja do sistema ou sair completamente?"
@@ -308,10 +300,6 @@ msgstr "Limites globais de velocidade"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: crates/app/src/ui/inspector-view.blp:20
-msgid "Hide Inspector"
-msgstr "Ocultar inspetor"
-
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
 msgstr "Ocultar Cliente de Torrents"
@@ -423,10 +411,6 @@ msgstr "Nenhuma ainda"
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "Normal"
 msgstr "Normal"
-
-#: crates/engine/src/types.rs
-msgid "Not contacted"
-msgstr "Não contatado"
 
 #: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
 msgid "Not seeding"
@@ -884,14 +868,6 @@ msgstr "Você tem 1 transferência ativa. Deseja minimizar para a bandeja do sis
 msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
 msgstr "Você tem {count} transferências ativas. Deseja minimizar para a bandeja do sistema ou sair completamente?"
 
-#: crates/app/src/window.rs:1002
-msgid "{count} item"
-msgstr "{count} item"
-
-#: crates/app/src/window.rs:1004
-msgid "{count} items"
-msgstr "{count} itens"
-
 #: crates/app/src/widgets/inspector_view.rs:734
 msgid "{count} peer"
 msgstr "{count} par"
@@ -1019,3 +995,60 @@ msgstr "Verificar e semear"
 
 msgid "Verify Files"
 msgstr "Verificar arquivos"
+
+msgid "1 transfer needs attention"
+msgstr "1 transferência precisa de atenção"
+
+msgid "Already in Transfer List"
+msgstr "Já na lista de transferências"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Clique para trazer o Cliente de Torrents para frente e confirmar sua transferência."
+
+msgid "Errors"
+msgstr "Erros"
+
+msgid "Merge Trackers"
+msgstr "Mesclar rastreadores"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Rastreadores mesclados na transferência existente"
+
+msgid "No Matching Transfers"
+msgstr "Nenhuma transferência correspondente"
+
+msgid "No Transfer Errors"
+msgstr "Sem erros de transferência"
+
+msgid "No errors"
+msgstr "Sem erros"
+
+msgid "Ready to Add Transfer"
+msgstr "Pronto para adicionar transferência"
+
+msgid "Show Transfer"
+msgstr "Mostrar transferência"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Esta transferência já está na sua lista. Clique abaixo para visualizá-la."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Esta transferência já está na sua lista. Confirmar mesclará quaisquer novos rastreadores e a exibirá."
+
+msgid "Tracker already exists"
+msgstr "O rastreador já existe"
+
+msgid "Transfer is already in your list"
+msgstr "A transferência já está na sua lista"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Transferências com erros de armazenamento ou rastreador aparecem aqui."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Tente outro termo de pesquisa ou limpe o filtro."
+
+msgid "{count} transfers need attention"
+msgstr "{count} transferências precisam de atenção"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} transferência"

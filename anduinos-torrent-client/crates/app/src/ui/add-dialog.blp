@@ -68,6 +68,25 @@ template $AtcAddDialog: Adw.Dialog {
               ]
             }
           }
+
+          Adw.ActionRow duplicate_row {
+            title: _("Already in Transfer List");
+            subtitle: "";
+            subtitle-lines: 3;
+            use-markup: false;
+            visible: false;
+
+            [prefix]
+            Image {
+              icon-name: "dialog-information-symbolic";
+              pixel-size: 16;
+              valign: center;
+
+              styles [
+                "status-badge",
+              ]
+            }
+          }
         }
 
         Adw.PreferencesGroup {

@@ -69,7 +69,7 @@ enum PeerSortField {
 }
 
 type RemoveCallback = Box<dyn Fn(String, String)>;
-type OpenFolderCallback = Box<dyn Fn(String)>;
+type OpenFolderCallback = Box<dyn Fn(String, String)>;
 type ToastCallback = Box<dyn Fn(String)>;
 type CloseCallback = Box<dyn Fn()>;
 
@@ -206,6 +206,10 @@ impl InspectorView {
         self.imp().engine.replace(Some(engine));
     }
 
+    pub fn current_hash(&self) -> Option<String> {
+        self.imp().current_hash.borrow().clone()
+    }
+
     pub fn connect_close<F: Fn() + 'static>(&self, f: F) {
         self.imp().on_close.replace(Some(Box::new(f)));
     }
@@ -214,7 +218,7 @@ impl InspectorView {
         self.imp().on_remove.replace(Some(Box::new(f)));
     }
 
-    pub fn connect_open_folder<F: Fn(String) + 'static>(&self, f: F) {
+    pub fn connect_open_folder<F: Fn(String, String) + 'static>(&self, f: F) {
         self.imp().on_open_folder.replace(Some(Box::new(f)));
     }
 
@@ -312,9 +316,10 @@ impl InspectorView {
             self,
             move |_| {
                 let path = this.imp().current_save_path.borrow().clone();
+                let name = this.imp().current_name.borrow().clone();
                 if !path.is_empty() {
                     if let Some(cb) = this.imp().on_open_folder.borrow().as_ref() {
-                        cb(path);
+                        cb(path, name);
                     }
                 }
             }
@@ -370,6 +375,17 @@ impl InspectorView {
                 if !is_valid_tracker_url(&url) {
                     if let Some(cb) = imp.on_toast.borrow().as_ref() {
                         cb(i18n("Invalid tracker URL"));
+                    }
+                    return;
+                }
+                let already_exists = imp
+                    .last_details
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|d| d.trackers.iter().any(|t| t.url == url));
+                if already_exists {
+                    if let Some(cb) = imp.on_toast.borrow().as_ref() {
+                        cb(i18n("Tracker already exists"));
                     }
                     return;
                 }
@@ -764,7 +780,12 @@ impl InspectorView {
         let sig: String = details
             .trackers
             .iter()
-            .map(|t| format!("{}|{}|{}|{};", t.url, t.status, t.seeds, t.leechers))
+            .map(|t| {
+                format!(
+                    "{}|{}|{}|{}|{}|{};",
+                    t.url, t.tier, t.status, t.message, t.seeds, t.leechers
+                )
+            })
             .collect();
 
         if !force && *imp.last_trackers_sig.borrow() == sig {

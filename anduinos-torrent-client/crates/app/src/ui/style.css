@@ -71,6 +71,7 @@ window.atc-window.atc-dark.tinted {
   --atc-ul-text: #c2b3ff;
   --atc-done-text: #6de0ac;
   --atc-stall-text: #f5a182;
+  --atc-error-text: #ff8c87;
   --atc-muted-text: rgb(255 255 255 / 56%);
 }
 
@@ -131,6 +132,16 @@ window.atc-window.atc-dark.tint-paused {
     linear-gradient(155deg, #2a2d36 0%, #1e2128 55%, #16181e 100%);
 }
 
+/* Error: Deep Velvet Crimson */
+window.atc-window.atc-dark.tint-error {
+  --accent-bg-color: #c94a4a;
+  --accent-color: #ff8c87;
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #b83b3b 52%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, #210a0a 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, #592020 0%, #3d1616 55%, #290e0e 100%);
+}
+
 /* ============================================================================
  * LIGHT MODE — Soft Airy Studio Pastels
  * ============================================================================ */
@@ -150,6 +161,7 @@ window.atc-window.atc-light.tinted {
   --atc-ul-text: #563d99;
   --atc-done-text: #16734d;
   --atc-stall-text: #a84220;
+  --atc-error-text: #a82420;
   --atc-muted-text: rgb(0 0 0 / 54%);
 }
 
@@ -187,6 +199,12 @@ window.atc-window.atc-light.tint-paused {
   background: linear-gradient(155deg, #eef0f4 0%, #f5f6f8 100%);
 }
 
+window.atc-window.atc-light.tint-error {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #f4b8b8 52%, transparent) 0%, transparent 58%),
+    linear-gradient(155deg, #fbf0f0 0%, #fdf6f6 100%);
+}
+
 /* Fallback when dynamic tinting is turned off */
 window.atc-window:not(.tinted) {
   --atc-surface: color-mix(in srgb, var(--card-bg-color) 80%, transparent);
@@ -198,6 +216,7 @@ window.atc-window:not(.tinted) {
   --atc-ul-text: #a594f9;
   --atc-done-text: #48cf94;
   --atc-stall-text: #e8825a;
+  --atc-error-text: #e5534b;
   --atc-muted-text: color-mix(in srgb, currentColor 58%, transparent);
 }
 
@@ -274,6 +293,10 @@ window.atc-window listbox.nav-list > row:selected:hover {
   background: linear-gradient(145deg, #565d6b, #3e434f);
 }
 
+.nav-icon-badge.error {
+  background: linear-gradient(145deg, #b83b3b, #852222);
+}
+
 .nav-title {
   font-weight: 600;
   font-size: 9.6pt;
@@ -297,6 +320,11 @@ window.atc-window listbox.nav-list > row:selected:hover {
 .nav-count.stalled-alert {
   background-color: rgb(184 88 53 / 36%);
   color: var(--atc-stall-text);
+}
+
+.nav-count.error-alert {
+  background-color: rgb(184 59 59 / 36%);
+  color: var(--atc-error-text);
 }
 
 /* Clean Borderless Telemetry Footer at Bottom of Sidebar */
@@ -524,6 +552,12 @@ window.atc-window.atc-dark.tint-stalled .inspector-pane {
 
 window.atc-window.atc-dark.tint-paused .inspector-pane {
   background: linear-gradient(165deg, #252831 0%, #17191f 100%);
+}
+
+window.atc-window.atc-dark.tint-error .inspector-pane {
+  background:
+    linear-gradient(220deg, color-mix(in srgb, #b83b3b 42%, transparent) 0%, transparent 58%),
+    linear-gradient(165deg, #4a1c1c 0%, #2b0f0f 100%);
 }
 
 window.atc-window.atc-light .inspector-pane {

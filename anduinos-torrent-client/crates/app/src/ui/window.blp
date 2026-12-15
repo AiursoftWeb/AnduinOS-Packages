@@ -504,6 +504,66 @@ template $AtcWindow: Adw.ApplicationWindow {
                       }
                     }
                   }
+
+                  ListBoxRow nav_row_error {
+                    visible: false;
+
+                    Box {
+                      spacing: 12;
+                      valign: center;
+                      margin-top: 4;
+                      margin-bottom: 4;
+
+                      Image {
+                        icon-name: "dialog-error-symbolic";
+                        pixel-size: 14;
+                        valign: center;
+                        halign: center;
+
+                        styles [
+                          "nav-icon-badge",
+                          "error",
+                        ]
+                      }
+
+                      Box {
+                        orientation: vertical;
+                        hexpand: true;
+                        valign: center;
+                        spacing: 1;
+
+                        Label {
+                          label: _("Errors");
+                          xalign: 0;
+
+                          styles [
+                            "nav-title",
+                          ]
+                        }
+
+                        Label sub_error_label {
+                          label: _("No errors");
+                          xalign: 0;
+                          ellipsize: end;
+
+                          styles [
+                            "nav-subtitle",
+                            "numeric",
+                          ]
+                        }
+                      }
+
+                      Label count_error_label {
+                        label: "0";
+                        valign: center;
+
+                        styles [
+                          "nav-count",
+                          "numeric",
+                        ]
+                      }
+                    }
+                  }
                 };
               };
 

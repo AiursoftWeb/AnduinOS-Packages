@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/app/src/ui/window.blp:137
-msgid "0 items"
-msgstr "0 kohdetta"
-
 #: crates/app/src/ui/inspector-view.blp:416
 msgid "0 peers"
 msgstr "0 vertaista"
@@ -176,10 +172,6 @@ msgstr "Poistetaanko ”{name}” ja sen tiedostot?"
 msgid "Details"
 msgstr "Tiedot"
 
-#: crates/engine/src/types.rs
-msgid "Disabled"
-msgstr "Ei käytössä"
-
 #: crates/app/src/window.rs:1513
 msgid "Do you want to minimize to the system tray or quit completely?"
 msgstr "Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
@@ -308,10 +300,6 @@ msgstr "Yleiset nopeusrajat"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: crates/app/src/ui/inspector-view.blp:20
-msgid "Hide Inspector"
-msgstr "Piilota tarkastin"
-
 #: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
 msgid "Hide Torrent Client"
 msgstr "Piilota Torrent-asiakas"
@@ -423,10 +411,6 @@ msgstr "Ei vielä yhtään"
 #: crates/app/src/widgets/inspector_view.rs:575
 msgid "Normal"
 msgstr "Normaali"
-
-#: crates/engine/src/types.rs
-msgid "Not contacted"
-msgstr "Ei yhteyttä"
 
 #: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
 msgid "Not seeding"
@@ -884,14 +868,6 @@ msgstr "Sinulla on 1 aktiivinen siirto. Haluatko pienentää ilmoitusalueelle va
 msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
 msgstr "Sinulla on {count} aktiivista siirtoa. Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
 
-#: crates/app/src/window.rs:1002
-msgid "{count} item"
-msgstr "{count} kohde"
-
-#: crates/app/src/window.rs:1004
-msgid "{count} items"
-msgstr "{count} kohdetta"
-
 #: crates/app/src/widgets/inspector_view.rs:734
 msgid "{count} peer"
 msgstr "{count} vertainen"
@@ -1019,3 +995,60 @@ msgstr "Tarkista ja jaa"
 
 msgid "Verify Files"
 msgstr "Tarkista tiedostot"
+
+msgid "1 transfer needs attention"
+msgstr "1 siirto vaatii huomiota"
+
+msgid "Already in Transfer List"
+msgstr "Jo siirtoluettelossa"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Tuo Torrent-asiakas etualalle ja vahvista siirtosi napsauttamalla."
+
+msgid "Errors"
+msgstr "Virheet"
+
+msgid "Merge Trackers"
+msgstr "Yhdistä seurantapalvelimet"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Seurantapalvelimet yhdistetty olemassa olevaan siirtoon"
+
+msgid "No Matching Transfers"
+msgstr "Ei vastaavia siirtoja"
+
+msgid "No Transfer Errors"
+msgstr "Ei siirtovirheitä"
+
+msgid "No errors"
+msgstr "Ei virheitä"
+
+msgid "Ready to Add Transfer"
+msgstr "Valmis lisäämään siirron"
+
+msgid "Show Transfer"
+msgstr "Näytä siirto"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Tämä siirto on jo luettelossasi. Näytä se napsauttamalla alta."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Tämä siirto on jo luettelossasi. Vahvistaminen yhdistää mahdolliset uudet seurantapalvelimet ja näyttää siirron."
+
+msgid "Tracker already exists"
+msgstr "Seurantapalvelin on jo olemassa"
+
+msgid "Transfer is already in your list"
+msgstr "Siirto on jo luettelossasi"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Tallennus- tai seurantapalvelinvirheitä sisältävät siirrot näkyvät täällä."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Kokeile toista hakusanaa tai tyhjennä suodatin."
+
+msgid "{count} transfers need attention"
+msgstr "{count} siirtoa vaatii huomiota"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} siirto"
