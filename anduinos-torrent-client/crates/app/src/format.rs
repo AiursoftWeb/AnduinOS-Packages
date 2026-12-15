@@ -63,6 +63,32 @@ pub fn format_percent(progress: f64) -> String {
     }
 }
 
+/// Strips a redundant leading `<torrent_name>/` folder prefix from multi-file paths
+/// so narrow file lists stay readable while preserving nested subdirectories.
+pub fn display_torrent_file_path<'a>(torrent_name: &str, file_path: &'a str) -> &'a str {
+    if !torrent_name.is_empty() {
+        if let Some(rest) = file_path.strip_prefix(torrent_name) {
+            if let Some(rel) = rest.strip_prefix('/').or_else(|| rest.strip_prefix('\\')) {
+                if !rel.is_empty() {
+                    return rel;
+                }
+            }
+        }
+    }
+    file_path
+}
+
+/// Returns the user-visible target download size for a torrent: uses `total_wanted`
+/// when available (so selective skipping matches progress and totals consistently),
+/// falling back to `total_size` when metadata is still pending or all files are skipped.
+pub fn effective_target_size(total_wanted: i64, total_size: i64) -> i64 {
+    if total_wanted > 0 {
+        total_wanted
+    } else {
+        total_size.max(0)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -91,5 +117,24 @@ mod tests {
         assert_eq!(format_percent(0.9994), "99.9%");
         assert_eq!(format_percent(1.0), "100%");
         assert_eq!(format_percent(1.5), "100%");
+        assert_eq!(
+            display_torrent_file_path("AnduinOS-QA", "AnduinOS-QA/README.txt"),
+            "README.txt"
+        );
+        assert_eq!(
+            display_torrent_file_path("AnduinOS-QA", "AnduinOS-QA/sub/file.bin"),
+            "sub/file.bin"
+        );
+        assert_eq!(
+            display_torrent_file_path("AnduinOS-QA", "OtherDir/file.bin"),
+            "OtherDir/file.bin"
+        );
+        assert_eq!(
+            display_torrent_file_path("Single.iso", "Single.iso"),
+            "Single.iso"
+        );
+        assert_eq!(effective_target_size(8_000_000, 12_000_000), 8_000_000);
+        assert_eq!(effective_target_size(0, 12_000_000), 12_000_000);
+        assert_eq!(effective_target_size(-1, -5), 0);
     }
 }

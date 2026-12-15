@@ -10,7 +10,10 @@ use anduinos_torrent_engine::{FilePriority, TorrentDetails, TorrentEngine, Torre
 use gtk::glib;
 
 use crate::config::kib_to_bps;
-use crate::format::{format_bytes, format_eta, format_percent, format_speed};
+use crate::format::{
+    display_torrent_file_path, effective_target_size, format_bytes, format_eta, format_percent,
+    format_speed,
+};
 use crate::geoip;
 use crate::i18n::{i18n, i18n_f};
 use crate::widgets::{PieceMap, PieceMapTone};
@@ -551,7 +554,7 @@ impl InspectorView {
         };
         imp.info_status_row.set_subtitle(&status_text);
         let done_s = format_bytes(s.total_done);
-        let total_s = format_bytes(s.total_wanted.max(s.total_size));
+        let total_s = format_bytes(effective_target_size(s.total_wanted, s.total_size));
         let uploaded_s = format_bytes(s.total_uploaded);
         imp.info_size_row.set_subtitle(&i18n_f(
             "{done} / {total} (Uploaded {uploaded})",
@@ -669,8 +672,9 @@ impl InspectorView {
         let mut created_rows = Vec::with_capacity(details.files.len());
 
         for f in &details.files {
+            let display_path = display_torrent_file_path(&details.summary.name, &f.path);
             let row = adw::ActionRow::builder()
-                .title(&f.path)
+                .title(display_path)
                 .subtitle(&format!(
                     "{} · {}",
                     format_bytes(f.size),
@@ -742,6 +746,7 @@ impl InspectorView {
 
             row.add_prefix(&check);
             row.add_suffix(&prio_dropdown);
+            row.set_activatable_widget(Some(&check));
             imp.files_list.append(&row);
             created_rows.push(FileRowWidgets {
                 row,

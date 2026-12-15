@@ -510,18 +510,52 @@ impl DBusMenu {
     ) -> zbus::Result<()>;
 }
 
-async fn register_with_watcher(conn: &Connection, service_name: &str) {
+const SNI_OBJECT_PATH: &str = "/StatusNotifierItem";
+
+async fn watcher_has_owner(conn: &Connection) -> bool {
+    match conn
+        .call_method(
+            Some("org.freedesktop.DBus"),
+            "/org/freedesktop/DBus",
+            Some("org.freedesktop.DBus"),
+            "NameHasOwner",
+            &("org.kde.StatusNotifierWatcher",),
+        )
+        .await
+    {
+        Ok(reply) => reply.body().deserialize::<bool>().unwrap_or(false),
+        Err(_) => false,
+    }
+}
+
+async fn ensure_sni_exported_and_registered(
+    conn: &Connection,
+    pending_sni: &Arc<Mutex<Option<StatusNotifierItem>>>,
+) {
+    // Only export /StatusNotifierItem once StatusNotifierWatcher is present on the bus,
+    // and register by object path ("/StatusNotifierItem") without claiming a separate
+    // org.kde.StatusNotifierItem-<pid>-1 well-known name. This avoids a GNOME
+    // appindicatorsupport startup/reload race where _seekStatusNotifierItems() registers
+    // the unique bus name separately from the well-known name and creates duplicate icons.
+    let to_export = pending_sni.lock().ok().and_then(|mut slot| slot.take());
+    if let Some(sni) = to_export {
+        if let Err(e) = conn.object_server().at(SNI_OBJECT_PATH, sni).await {
+            warn!("Could not export StatusNotifierItem object: {e}");
+            return;
+        }
+    }
+
     match conn
         .call_method(
             Some("org.kde.StatusNotifierWatcher"),
             "/StatusNotifierWatcher",
             Some("org.kde.StatusNotifierWatcher"),
             "RegisterStatusNotifierItem",
-            &(service_name,),
+            &(SNI_OBJECT_PATH,),
         )
         .await
     {
-        Ok(_) => debug!("Registered StatusNotifierItem tray icon ({service_name})"),
+        Ok(_) => debug!("Registered StatusNotifierItem tray icon ({SNI_OBJECT_PATH})"),
         Err(e) => debug!("StatusNotifierWatcher not available: {e}"),
     }
 }
@@ -552,21 +586,17 @@ impl TrayHandle {
             dirty: AtomicBool::new(false),
         });
 
-        let sni = StatusNotifierItem {
+        let pending_sni = Arc::new(Mutex::new(Some(StatusNotifierItem {
             tx: tx.clone(),
             pixmap: build_tray_icon_pixmaps(),
             tooltip: tooltip.clone(),
-        };
+        })));
         let menu = DBusMenu {
             tx,
             state: menu_state.clone(),
         };
 
-        let well_known_name = format!("org.kde.StatusNotifierItem-{}-1", std::process::id());
-
         let conn_res = zbus::connection::Builder::session()
-            .and_then(|b| b.name(well_known_name.as_str()))
-            .and_then(|b| b.serve_at("/StatusNotifierItem", sni))
             .and_then(|b| b.serve_at("/MenuBar", menu));
 
         let conn = match conn_res {
@@ -585,41 +615,47 @@ impl TrayHandle {
 
         let mut watcher_stop = None;
         if let Some(ref c) = conn {
-            register_with_watcher(c, &well_known_name).await;
-
-            // Watch for StatusNotifierWatcher restarts (e.g. screen lock/unlock or GNOME Shell
-            // extension reloads) and automatically re-register immediately.
+            // Subscribe to NameOwnerChanged before checking watcher presence so a watcher
+            // appearing concurrently during desktop startup is never missed.
             let (stop_tx, stop_rx) = async_channel::bounded::<()>(1);
             watcher_stop = Some(stop_tx);
             let conn_watch = c.clone();
-            let name_watch = well_known_name.clone();
-            gtk::glib::MainContext::default().spawn_local(async move {
-                if let Ok(dbus_proxy) = DBusProxy::new(&conn_watch).await {
-                    if let Ok(mut stream) = dbus_proxy.receive_name_owner_changed().await {
-                        loop {
-                            let next_sig = stream.next();
-                            let stop_fut = stop_rx.recv();
-                            match futures::future::select(
-                                std::pin::pin!(next_sig),
-                                std::pin::pin!(stop_fut),
-                            )
-                            .await
-                            {
-                                futures::future::Either::Left((Some(signal), _)) => {
-                                    if let Ok(args) = signal.args() {
-                                        if args.name() == "org.kde.StatusNotifierWatcher"
-                                            && args.new_owner().is_some()
-                                        {
-                                            register_with_watcher(&conn_watch, &name_watch).await;
-                                        }
+            let sni_watch = pending_sni.clone();
+            let stream_opt = match DBusProxy::new(&conn_watch).await {
+                Ok(dbus_proxy) => dbus_proxy.receive_name_owner_changed().await.ok(),
+                Err(_) => None,
+            };
+
+            if watcher_has_owner(c).await {
+                ensure_sni_exported_and_registered(c, &pending_sni).await;
+            }
+
+            if let Some(mut stream) = stream_opt {
+                gtk::glib::MainContext::default().spawn_local(async move {
+                    loop {
+                        let next_sig = stream.next();
+                        let stop_fut = stop_rx.recv();
+                        match futures::future::select(
+                            std::pin::pin!(next_sig),
+                            std::pin::pin!(stop_fut),
+                        )
+                        .await
+                        {
+                            futures::future::Either::Left((Some(signal), _)) => {
+                                if let Ok(args) = signal.args() {
+                                    if args.name() == "org.kde.StatusNotifierWatcher"
+                                        && args.new_owner().is_some()
+                                    {
+                                        ensure_sni_exported_and_registered(&conn_watch, &sni_watch)
+                                            .await;
                                     }
                                 }
-                                _ => break,
                             }
+                            _ => break,
                         }
                     }
-                }
-            });
+                });
+            }
         }
 
         Self {

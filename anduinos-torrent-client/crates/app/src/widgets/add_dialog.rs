@@ -9,8 +9,8 @@ use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{FilePriority, TorrentEngine, TorrentPreview};
 use gtk::{gio, glib};
 
-use crate::application::is_magnet_uri;
-use crate::format::format_bytes;
+use crate::application::normalize_magnet_uri;
+use crate::format::{display_torrent_file_path, format_bytes};
 use crate::i18n::{i18n, i18n_f};
 
 #[derive(Debug, Clone)]
@@ -53,7 +53,7 @@ mod imp {
         pub engine: RefCell<Option<Arc<TorrentEngine>>>,
         pub save_dir: RefCell<PathBuf>,
         pub(super) source: RefCell<Option<PendingSource>>,
-        pub file_checks: RefCell<Vec<gtk::CheckButton>>,
+        pub file_checks: RefCell<Vec<(i32, gtk::CheckButton)>>,
         pub on_added: RefCell<Option<AddedCallback>>,
     }
 
@@ -129,12 +129,12 @@ impl AddDialog {
                 self,
                 move |res| {
                     if let Ok(Some(text)) = res {
-                        let trimmed = text.trim();
-                        if is_magnet_uri(trimmed)
-                            && this.imp().magnet_entry.text().is_empty()
-                            && this.imp().source.borrow().is_none()
-                        {
-                            this.imp().magnet_entry.set_text(trimmed);
+                        if let Some(magnet) = normalize_magnet_uri(&text) {
+                            if this.imp().magnet_entry.text().is_empty()
+                                && this.imp().source.borrow().is_none()
+                            {
+                                this.imp().magnet_entry.set_text(&magnet);
+                            }
                         }
                     }
                 }
@@ -168,9 +168,12 @@ impl AddDialog {
                     }
                     return;
                 }
-                match TorrentEngine::inspect_magnet_uri(&text) {
+                let normalized = normalize_magnet_uri(&text).unwrap_or(text);
+                match TorrentEngine::inspect_magnet_uri(&normalized) {
                     Ok(preview) => {
-                        this.imp().source.replace(Some(PendingSource::Magnet(text)));
+                        this.imp()
+                            .source
+                            .replace(Some(PendingSource::Magnet(normalized)));
                         this.apply_preview(&preview);
                     }
                     Err(err) => {
@@ -219,7 +222,7 @@ impl AddDialog {
             #[weak(rename_to = this)]
             self,
             move |_| {
-                for chk in this.imp().file_checks.borrow().iter() {
+                for (_, chk) in this.imp().file_checks.borrow().iter() {
                     chk.set_active(true);
                 }
                 this.update_confirm_sensitivity();
@@ -230,7 +233,7 @@ impl AddDialog {
             #[weak(rename_to = this)]
             self,
             move |_| {
-                for chk in this.imp().file_checks.borrow().iter() {
+                for (_, chk) in this.imp().file_checks.borrow().iter() {
                     chk.set_active(false);
                 }
                 this.update_confirm_sensitivity();
@@ -314,8 +317,9 @@ impl AddDialog {
             if preview.files.len() > 1 {
                 let mut checks = Vec::with_capacity(preview.files.len());
                 for f in &preview.files {
+                    let display_path = display_torrent_file_path(&preview.name, &f.path);
                     let row = adw::ActionRow::builder()
-                        .title(&f.path)
+                        .title(display_path)
                         .subtitle(&format_bytes(f.size))
                         .title_lines(2)
                         .use_markup(false)
@@ -332,8 +336,9 @@ impl AddDialog {
                         }
                     ));
                     row.add_prefix(&chk);
+                    row.set_activatable_widget(Some(&chk));
                     imp.preview_files_list.append(&row);
-                    checks.push(chk);
+                    checks.push((f.index, chk));
                 }
                 imp.file_checks.replace(checks);
                 imp.files_section.set_visible(true);
@@ -353,7 +358,7 @@ impl AddDialog {
             return;
         }
         let checks = imp.file_checks.borrow();
-        let has_selected_file = checks.is_empty() || checks.iter().any(|c| c.is_active());
+        let has_selected_file = checks.is_empty() || checks.iter().any(|(_, c)| c.is_active());
         imp.confirm_btn.set_sensitive(has_selected_file);
     }
 
@@ -367,18 +372,29 @@ impl AddDialog {
         };
         let save_dir = imp.save_dir.borrow().to_string_lossy().to_string();
         let auto_seed = imp.auto_seed_row.is_active();
-        let priorities: Vec<FilePriority> = imp
-            .file_checks
-            .borrow()
-            .iter()
-            .map(|chk| {
-                if chk.is_active() {
-                    FilePriority::Normal
-                } else {
-                    FilePriority::Skip
+        let priorities: Vec<FilePriority> = {
+            let checks = imp.file_checks.borrow();
+            let max_idx = checks
+                .iter()
+                .filter_map(|(idx, _)| usize::try_from(*idx).ok())
+                .max();
+            match max_idx {
+                Some(m) => {
+                    let mut slots = vec![FilePriority::Normal; m + 1];
+                    for (idx, chk) in checks.iter() {
+                        if let Ok(slot) = usize::try_from(*idx) {
+                            slots[slot] = if chk.is_active() {
+                                FilePriority::Normal
+                            } else {
+                                FilePriority::Skip
+                            };
+                        }
+                    }
+                    slots
                 }
-            })
-            .collect();
+                None => Vec::new(),
+            }
+        };
 
         imp.confirm_btn.set_sensitive(false);
         glib::MainContext::default().spawn_local(glib::clone!(

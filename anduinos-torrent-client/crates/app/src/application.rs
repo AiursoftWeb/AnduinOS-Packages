@@ -19,11 +19,20 @@ use crate::i18n::{i18n, i18n_f};
 use crate::tray::{TrayAction, TrayHandle};
 use crate::window::AtcWindow;
 
-pub fn is_magnet_uri(uri: &str) -> bool {
-    uri.trim()
-        .as_bytes()
-        .get(..8)
-        .is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"magnet:?"))
+/// Normalizes a BitTorrent magnet URI, including GLib/GVfs `GFile` forms such as
+/// `magnet:///?xt=...` produced when `GApplication` parses `%U` command-line arguments.
+pub fn normalize_magnet_uri(uri: &str) -> Option<String> {
+    let trimmed = uri.trim();
+    let rest = trimmed
+        .get(..7)
+        .filter(|prefix| prefix.eq_ignore_ascii_case("magnet:"))
+        .map(|_| &trimmed[7..])?;
+    let after_slashes = rest.trim_start_matches('/');
+    if after_slashes.starts_with('?') && after_slashes.len() > 1 {
+        Some(format!("magnet:{after_slashes}"))
+    } else {
+        None
+    }
 }
 
 mod imp {
@@ -99,8 +108,8 @@ mod imp {
             let win = app.present_main_window();
             for file in files {
                 let uri = file.uri();
-                if is_magnet_uri(uri.as_str()) {
-                    win.open_add_magnet_dialog(Some(uri.as_str()));
+                if let Some(magnet) = normalize_magnet_uri(uri.as_str()) {
+                    win.open_add_magnet_dialog(Some(&magnet));
                 } else if let Some(path) = file.path() {
                     win.open_add_file_dialog(Some(path));
                 }
@@ -491,12 +500,38 @@ mod tests {
     use super::*;
 
     #[test]
-    fn magnet_uri_detection_is_case_insensitive_and_strict() {
-        assert!(is_magnet_uri("magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"));
-        assert!(is_magnet_uri("  MAGNET:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567  "));
-        assert!(!is_magnet_uri("https://example.com/file.torrent"));
-        assert!(!is_magnet_uri("种子测试链接内容"));
-        assert!(!is_magnet_uri("magnet:"));
-        assert!(!is_magnet_uri(""));
+    fn magnet_uri_detection_and_normalization_handles_gio_mangled_uris() {
+        let canonical = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Test";
+        assert_eq!(
+            normalize_magnet_uri(canonical).as_deref(),
+            Some(canonical)
+        );
+        assert_eq!(
+            normalize_magnet_uri("  MAGNET:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Test  ")
+                .as_deref(),
+            Some(canonical)
+        );
+        // GLib GFile::new_for_commandline_arg("magnet:?...") rewrites to "magnet:///?..."
+        assert_eq!(
+            normalize_magnet_uri("magnet:///?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Test")
+                .as_deref(),
+            Some(canonical)
+        );
+        assert_eq!(
+            normalize_magnet_uri("magnet://?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Test")
+                .as_deref(),
+            Some(canonical)
+        );
+        assert_eq!(
+            normalize_magnet_uri("magnet:/?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Test")
+                .as_deref(),
+            Some(canonical)
+        );
+        assert!(normalize_magnet_uri("https://example.com/file.torrent").is_none());
+        assert!(normalize_magnet_uri("种子测试链接内容").is_none());
+        assert!(normalize_magnet_uri("magnet:").is_none());
+        assert!(normalize_magnet_uri("magnet:?").is_none());
+        assert!(normalize_magnet_uri("magnet:///").is_none());
+        assert!(normalize_magnet_uri("").is_none());
     }
 }
