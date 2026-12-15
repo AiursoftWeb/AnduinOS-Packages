@@ -1809,8 +1809,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · 最大值"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ 最佳效能 — AnduinOS 建議的交換空間大小。"
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "最佳效能 — AnduinOS 建議的交換空間大小。"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2147,9 +2147,6 @@ msgstr "建立緊急恢復環境 (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "保留 256 MiB 空間，即使系統無法啟動也可用於檢查與修復系統。"
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro 包含磁碟加密與緊急恢復環境功能，請造訪 https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "尚未新增任何分割區。請依需要新增一個 ESP 分割區，以及一個根分割區。"
 
@@ -2215,9 +2212,6 @@ msgstr "輸入您的 AnduinOS 2 Pro 啟用碼以解鎖全磁碟加密與緊急�
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "啟用 AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS 版本"
@@ -2301,3 +2295,70 @@ msgstr "30 天免費預覽（不含官方工單支援）。預覽結束後，您
 
 msgid "Install AnduinOS Pro packages"
 msgstr "安裝 AnduinOS Pro 專屬套件"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "歡迎與語言"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "鍵盤與網路"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "軟體與版本"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "磁碟與儲存空間"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "帳號與地區"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "確認並安裝"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "展開或收起步驟側欄"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "目前步驟"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "尚未設定"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "待核對"
+
+#: src/ui.py
+msgid "Online"
+msgstr "線上"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "離線"
+
+#: src/ui.py
+msgid "Community"
+msgstr "社群版"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "已設定"
+
+msgid "System & Software"
+msgstr "系統與軟體"
+
+msgid "Storage & Partitioning"
+msgstr "儲存空間與分割區"
+
+msgid "Technical & partition details"
+msgstr "技術與分割區詳情"

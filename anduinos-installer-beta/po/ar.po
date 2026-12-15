@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · الحد الأقصى"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ أفضل أداء — حجم التبديل (Swap) الموصى به من AnduinOS."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "أفضل أداء — حجم التبديل (Swap) الموصى به من AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "إنشاء بيئة الاسترداد الطارئة (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "يحتجز 256 ميبيبايت لفحص النظام وإصلاحه حتى عندما يتعذر تشغيله."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "يتضمن AnduinOS 2 Pro تشفير القرص وبيئة الاسترداد الطارئة. تفضّل بزيارة https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "لا توجد أقسام جديدة بعد. أضف قسم ESP عند الحاجة وقسم جذر واحد."
 
@@ -2214,9 +2211,6 @@ msgstr "أدخل رمز تفعيل AnduinOS 2 Pro لفتح تشفير القرص
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "تفعيل AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "إصدار AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "معاينة مجانية لمدة 30 يومًا (لا تشمل تذاك
 
 msgid "Install AnduinOS Pro packages"
 msgstr "تثبيت حزم AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "الترحيب واللغة"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "لوحة المفاتيح والشبكة"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "البرامج والإصدار"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "القرص والتخزين"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "الحساب والمنطقة"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "المراجعة والتثبيت"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "إظهار أو إخفاء الشريط الجانبي للخطوات"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "الخطوة الحالية"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "لم يُعدّ بعد"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "جاهز للمراجعة"
+
+#: src/ui.py
+msgid "Online"
+msgstr "متصل"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "غير متصل"
+
+#: src/ui.py
+msgid "Community"
+msgstr "إصدار المجتمع"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "تم الإعداد"
+
+msgid "System & Software"
+msgstr "النظام والبرامج"
+
+msgid "Storage & Partitioning"
+msgstr "التخزين والتقسيم"
+
+msgid "Technical & partition details"
+msgstr "التفاصيل التقنية وتفاصيل الأقسام"

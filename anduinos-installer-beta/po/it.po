@@ -2165,8 +2165,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Max"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Prestazioni ottimali — dimensione di swap consigliata da AnduinOS."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Prestazioni ottimali — dimensione di swap consigliata da AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2507,9 +2507,6 @@ msgstr "Crea ambiente di ripristino di emergenza (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Riserva 256 MiB per ispezionare e riparare il sistema anche quando non riesce ad avviarsi."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro include la crittografia del disco e l'ambiente di ripristino di emergenza. Visita https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Nessuna nuova partizione ancora. Aggiungi una ESP se necessario e una partizione Root."
 
@@ -2575,9 +2572,6 @@ msgstr "Inserisci il tuo codice di attivazione AnduinOS 2 Pro per sbloccare la c
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Attiva AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Edizione AnduinOS"
@@ -2661,3 +2655,70 @@ msgstr "Anteprima gratuita di 30 giorni (ticket di supporto ufficiale non inclus
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installa i pacchetti di AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Benvenuto e lingua"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Tastiera e rete"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Software ed edizione"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Disco e archiviazione"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Account e area"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Verifica e installa"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Mostra o nascondi la barra dei passaggi"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Passaggio attuale"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Non ancora configurato"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Pronto per la verifica"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Online"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Offline"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Community"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Configurato"
+
+msgid "System & Software"
+msgstr "Sistema e software"
+
+msgid "Storage & Partitioning"
+msgstr "Archiviazione e partizionamento"
+
+msgid "Technical & partition details"
+msgstr "Dettagli tecnici e partizioni"

@@ -1,52 +1,355 @@
+/* ============================================================================
+ * AnduinOS Installer — Directional Velvet / libadwaita Aesthetic
+ * Aligned with Amberol and AnduinOS Torrent Client:
+ * 1. Directional velvet ambient lighting (dark + light)
+ * 2. Zero wireframe clutter — luminance-stepped translucent surfaces
+ * 3. Left 6-stage clickable step sidebar + calm borderless page headers
+ * ============================================================================ */
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
 .installer-window {
   background-color: @window_bg_color;
 }
 
-.installer-hero {
-  background-image: linear-gradient(125deg, #1769e0, #7357dc);
-  border-radius: 22px;
-  padding: 20px 26px;
-  margin: 18px 32px 10px;
-  box-shadow: 0 8px 28px alpha(black, 0.16);
-  color: white;
+window.installer-window.installer-dark {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
+  --window-fg-color: rgb(255 255 255 / 92%);
+  --accent-bg-color: #4a8fd6;
+  --accent-color: #7ccdff;
+
+  --sidebar-bg-color: rgb(0 0 0 / 24%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 20%);
+  --sidebar-shade-color: rgb(0 0 0 / 18%);
+  --sidebar-border-color: rgb(255 255 255 / 7%);
+
+  --installer-surface: rgb(255 255 255 / 5.5%);
+  --installer-surface-hover: rgb(255 255 255 / 9.5%);
+  --installer-active-bg: rgb(74 143 214 / 18%);
+  --installer-active-border: rgb(124 205 255 / 44%);
+  --installer-hairline: rgb(255 255 255 / 7%);
+  --installer-muted-fg: rgb(255 255 255 / 58%);
+  --installer-subtle-fg: rgb(255 255 255 / 42%);
+  --installer-done-bg: rgb(50 179 124 / 20%);
+  --installer-done-fg: #58dba1;
+
+  --velvet-glow: #4472ad;
+  --velvet-shadow: #0b111c;
+  --velvet-top: #1d2e47;
+  --velvet-mid: #141f30;
+  --velvet-bot: #0f1724;
+
+  background:
+    linear-gradient(220deg, color-mix(in srgb, var(--velvet-glow) 46%, transparent) 0%, transparent 58%),
+    linear-gradient(40deg, color-mix(in srgb, var(--velvet-shadow) 58%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, var(--velvet-top) 0%, var(--velvet-mid) 55%, var(--velvet-bot) 100%);
+  transition: background 350ms ease;
 }
 
-.installer-hero image,
-.installer-hero label {
-  color: white;
+/* 6-chapter mineral velvet ambient tints (Dark) — subtle hue shift, constant contrast */
+window.installer-window.installer-dark.installer-stage-0 {
+  --velvet-glow: #4472ad;
+  --velvet-shadow: #0b111c;
+  --velvet-top: #1d2e47;
+  --velvet-mid: #141f30;
+  --velvet-bot: #0f1724;
 }
 
-.installer-hero-icon {
-  background-color: alpha(white, 0.16);
-  border: 1px solid alpha(white, 0.28);
-  border-radius: 999px;
-  padding: 12px;
+window.installer-window.installer-dark.installer-stage-1 {
+  --velvet-glow: #2f8a9c;
+  --velvet-shadow: #08161c;
+  --velvet-top: #15333d;
+  --velvet-mid: #10232b;
+  --velvet-bot: #0b181f;
 }
 
-.installer-hero-title {
-  font-size: 1.65em;
+window.installer-window.installer-dark.installer-stage-2 {
+  --velvet-glow: #5566b8;
+  --velvet-shadow: #0c0f20;
+  --velvet-top: #202747;
+  --velvet-mid: #161b33;
+  --velvet-bot: #101325;
+}
+
+window.installer-window.installer-dark.installer-stage-3 {
+  --velvet-glow: #348578;
+  --velvet-shadow: #081816;
+  --velvet-top: #16332f;
+  --velvet-mid: #102421;
+  --velvet-bot: #0c1a18;
+}
+
+window.installer-window.installer-dark.installer-stage-4 {
+  --velvet-glow: #785c9e;
+  --velvet-shadow: #130e1c;
+  --velvet-top: #28203a;
+  --velvet-mid: #1c172a;
+  --velvet-bot: #14101f;
+}
+
+window.installer-window.installer-dark.installer-stage-5 {
+  --velvet-glow: #3b6db8;
+  --velvet-shadow: #080e1a;
+  --velvet-top: #182946;
+  --velvet-mid: #101c31;
+  --velvet-bot: #0b1322;
+}
+
+window.installer-window.installer-light {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
+  --window-fg-color: rgb(15 23 36 / 90%);
+  --accent-bg-color: #2c74c7;
+  --accent-color: #1f62b0;
+
+  --sidebar-bg-color: rgb(255 255 255 / 52%);
+  --sidebar-backdrop-color: rgb(255 255 255 / 44%);
+  --sidebar-shade-color: rgb(15 23 36 / 8%);
+  --sidebar-border-color: rgb(15 23 36 / 8%);
+
+  --installer-surface: rgb(255 255 255 / 66%);
+  --installer-surface-hover: rgb(255 255 255 / 84%);
+  --installer-active-bg: rgb(44 116 199 / 13%);
+  --installer-active-border: rgb(44 116 199 / 46%);
+  --installer-hairline: rgb(15 23 36 / 8%);
+  --installer-muted-fg: rgb(15 23 36 / 60%);
+  --installer-subtle-fg: rgb(15 23 36 / 44%);
+  --installer-done-bg: rgb(28 138 92 / 14%);
+  --installer-done-fg: #187a52;
+
+  --velvet-glow: #6ba1e0;
+  --velvet-shadow: #d3dfef;
+  --velvet-top: #f3f7fc;
+  --velvet-mid: #e9f0f9;
+  --velvet-bot: #e1eaf6;
+
+  background:
+    linear-gradient(220deg, color-mix(in srgb, var(--velvet-glow) 30%, transparent) 0%, transparent 56%),
+    linear-gradient(40deg, color-mix(in srgb, var(--velvet-shadow) 45%, transparent) 0%, transparent 60%),
+    linear-gradient(155deg, var(--velvet-top) 0%, var(--velvet-mid) 55%, var(--velvet-bot) 100%);
+  transition: background 350ms ease;
+}
+
+/* 6-chapter mineral velvet ambient tints (Light) */
+window.installer-window.installer-light.installer-stage-0 {
+  --velvet-glow: #6ba1e0;
+  --velvet-shadow: #d3dfef;
+  --velvet-top: #f3f7fc;
+  --velvet-mid: #e9f0f9;
+  --velvet-bot: #e1eaf6;
+}
+
+window.installer-window.installer-light.installer-stage-1 {
+  --velvet-glow: #5ab2c4;
+  --velvet-shadow: #cde4ea;
+  --velvet-top: #f1f9fb;
+  --velvet-mid: #e5f2f6;
+  --velvet-bot: #dcebf0;
+}
+
+window.installer-window.installer-light.installer-stage-2 {
+  --velvet-glow: #798cd8;
+  --velvet-shadow: #d7dcf2;
+  --velvet-top: #f4f5fd;
+  --velvet-mid: #eaedfa;
+  --velvet-bot: #e2e6f7;
+}
+
+window.installer-window.installer-light.installer-stage-3 {
+  --velvet-glow: #5cb0a2;
+  --velvet-shadow: #cde6e1;
+  --velvet-top: #f1faf8;
+  --velvet-mid: #e5f3f0;
+  --velvet-bot: #dcece8;
+}
+
+window.installer-window.installer-light.installer-stage-4 {
+  --velvet-glow: #9a82c4;
+  --velvet-shadow: #e0d8ef;
+  --velvet-top: #f7f4fc;
+  --velvet-mid: #efeaf8;
+  --velvet-bot: #e7e0f4;
+}
+
+window.installer-window.installer-light.installer-stage-5 {
+  --velvet-glow: #5c92dc;
+  --velvet-shadow: #cddcf0;
+  --velvet-top: #f1f6fc;
+  --velvet-mid: #e6eef9;
+  --velvet-bot: #dce7f5;
+}
+
+window.installer-window.installer-dark headerbar,
+window.installer-window.installer-light headerbar,
+window.installer-window.installer-dark toolbarview,
+window.installer-window.installer-light toolbarview,
+window.installer-window.installer-dark scrolledwindow,
+window.installer-window.installer-light scrolledwindow,
+window.installer-window.installer-dark listview.installer-list-view,
+window.installer-window.installer-light listview.installer-list-view {
+  background: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Remove jarring default focus ring on headerbar buttons on initial launch */
+window.installer-window headerbar button:focus:not(:focus-visible),
+window.installer-window headerbar togglebutton:focus:not(:focus-visible),
+window.installer-window headerbar menubutton > togglebutton:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ── Left 6-stage step sidebar ────────────────────────────────────────────── */
+.installer-step-sidebar {
+  background-color: var(--sidebar-bg-color, alpha(@window_fg_color, 0.04));
+  border-right: 1px solid var(--sidebar-border-color, alpha(@window_fg_color, 0.08));
+}
+
+.installer-sidebar-header {
+  padding: 18px 16px 14px 18px;
+}
+
+.installer-sidebar-brand-icon {
+  padding: 6px;
+  border-radius: 9px;
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
+  color: var(--accent-color, @accent_color);
+}
+
+.installer-sidebar-title {
+  font-size: 11pt;
   font-weight: 800;
 }
 
-.installer-hero-subtitle {
-  opacity: 0.88;
-  font-size: 1.02em;
+.installer-sidebar-subtitle {
+  font-size: 8.4pt;
+  color: var(--installer-muted-fg, alpha(@window_fg_color, 0.60));
+}
+
+button.installer-step-row {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 2px 10px;
+  font-weight: 400;
+  color: inherit;
+}
+
+button.installer-step-row.installer-step-done:hover {
+  background-color: var(--installer-surface-hover, alpha(@window_fg_color, 0.08));
+}
+
+button.installer-step-row.installer-step-active,
+button.installer-step-row.installer-step-active:disabled {
+  background-color: var(--installer-active-bg, alpha(@accent_bg_color, 0.18));
+  opacity: 1;
+  filter: none;
+}
+
+button.installer-step-row.installer-step-active:disabled *,
+button.installer-step-row.installer-step-upcoming:disabled * {
+  opacity: 1;
+  filter: none;
+}
+
+button.installer-step-row.installer-step-upcoming,
+button.installer-step-row.installer-step-upcoming:disabled {
+  opacity: 0.55;
+  filter: none;
+}
+
+/* Symmetric padding directly on Gtk.Image guarantees geometric icon centering */
+image.installer-step-icon {
+  padding: 7px;
+  border-radius: 9px;
+}
+
+image.installer-step-icon-done {
+  background-color: var(--installer-done-bg, alpha(@success_color, 0.18));
+  color: var(--installer-done-fg, @success_color);
+}
+
+image.installer-step-icon-active {
+  background-color: var(--accent-bg-color, @accent_bg_color);
+  color: white;
+}
+
+image.installer-step-icon-upcoming {
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
+  color: var(--installer-muted-fg, alpha(@window_fg_color, 0.60));
+}
+
+.installer-step-title {
+  font-size: 9.6pt;
+  font-weight: 700;
+}
+
+.installer-step-summary {
+  font-size: 8.2pt;
+  color: var(--installer-muted-fg, alpha(@window_fg_color, 0.60));
+}
+
+.installer-sidebar-footer {
+  border-top: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
+  padding: 11px 16px 13px;
+}
+
+.installer-sidebar-footer-text {
+  font-size: 8.1pt;
+  color: var(--installer-subtle-fg, alpha(@window_fg_color, 0.48));
+}
+
+/* ── Calm borderless page header (replaces tall purple-blue gradient banner) ── */
+.installer-page-header {
+  padding: 12px 32px 6px;
+  margin: 0;
+}
+
+.installer-page-header-icon {
+  padding: 8px;
+  border-radius: 12px;
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
+}
+
+.installer-page-header-title {
+  font-size: 1.55em;
+  font-weight: 800;
+}
+
+.installer-page-header-subtitle {
+  color: var(--installer-muted-fg, alpha(@window_fg_color, 0.64));
+  font-size: 0.96em;
+}
+
+.installer-compact-header {
+  padding: 4px 8px 2px;
 }
 
 .installer-card {
-  background-color: alpha(@window_fg_color, 0.045);
-  border: 1px solid alpha(@window_fg_color, 0.085);
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.05));
+  border: none;
   border-radius: 16px;
   padding: 16px;
 }
 
-.installer-card:hover {
-  background-color: alpha(@window_fg_color, 0.065);
-}
-
 .installer-list-card {
-  background-color: alpha(@window_fg_color, 0.035);
-  border: 1px solid alpha(@window_fg_color, 0.08);
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.04));
+  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
   border-radius: 16px;
 }
 
@@ -55,7 +358,7 @@
 }
 
 .installer-list-view row:selected {
-  background-color: alpha(@accent_bg_color, 0.12);
+  background-color: var(--installer-active-bg, alpha(@accent_bg_color, 0.14));
   background-image: none;
   color: inherit;
 }
@@ -216,8 +519,8 @@
 }
 
 .wizard-navigation {
-  background-color: alpha(@window_bg_color, 0.96);
-  border-top: 1px solid alpha(@window_fg_color, 0.08);
+  background-color: transparent;
+  border-top: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
   padding: 12px 30px 16px;
 }
 
@@ -514,3 +817,46 @@ button.china-source-choice:checked {
   background: alpha(@accent_color, 0.12);
   box-shadow: inset 0 0 0 2px @accent_color;
 }
+
+/* Proportional disk partition bar & calm inline legend */
+.partition-bar {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.partition-legend-item {
+  font-size: 12px;
+  color: alpha(@window_fg_color, 0.78);
+}
+
+.partition-legend-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+}
+
+.partition-dot-efi { background-color: #e5a50a; }
+.partition-dot-windows { background-color: #3584e4; }
+.partition-dot-linux { background-color: #2ec27e; }
+.partition-dot-swap { background-color: #9141ac; }
+.partition-dot-other { background-color: #77767b; }
+.partition-dot-free {
+  background-color: alpha(@window_fg_color, 0.16);
+  border: 1px solid alpha(@window_fg_color, 0.28);
+}
+
+/* Grouped summary page values & collapsible technical details */
+.summary-value-label {
+  font-weight: 500;
+  color: alpha(@window_fg_color, 0.90);
+}
+
+.summary-tech-body {
+  padding: 10px 16px 12px 16px;
+}
+
+.summary-tech-line {
+  font-size: 12.5px;
+  color: alpha(@window_fg_color, 0.76);
+}
+

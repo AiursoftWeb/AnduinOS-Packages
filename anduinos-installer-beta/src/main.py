@@ -30,12 +30,155 @@ from installer_core.hostnames import (
     generate_random_suffix,
     suggest_hostname,
 )
-from ui import load_visual_style
+from ui import (
+    WIZARD_STAGES,
+    WizardStepSidebar,
+    bind_window_theme,
+    load_visual_style,
+    sidebar_visible_for_page,
+    stage_index_for_page,
+)
 from app_menu import InstallerMenu
 
 
 APP_ID = "com.anduinos.InstallerBeta"
 ICON_NAME = "anduinos-installer-beta"
+
+
+def build_installer_shell(
+    win: Adw.Window,
+    shared_state: dict[str, object],
+    title_message: str,
+) -> tuple[Adw.NavigationView, Adw.OverlaySplitView, WizardStepSidebar]:
+    """Assemble the velvet window chrome, 6-stage step sidebar, and nav view."""
+
+    lang = str(shared_state.get("lang", "en_US"))
+    title = _(title_message, lang)
+    bind_window_theme(win)
+    load_visual_style(win.get_display())
+
+    # Permit source-tree previews to use the same icon as installed builds.
+    Gtk.IconTheme.get_for_display(win.get_display()).add_search_path(
+        os.path.join(_install_dir, "..", "assets")
+    )
+
+    nav = Adw.NavigationView(animate_transitions=True)
+    split = Adw.OverlaySplitView(
+        max_sidebar_width=272,
+        min_sidebar_width=236,
+        sidebar_width_fraction=0.25,
+    )
+
+    toolbar = Adw.ToolbarView()
+    header = Adw.HeaderBar()
+    sidebar_toggle = Gtk.ToggleButton(
+        icon_name="sidebar-show-symbolic",
+        tooltip_text=_("Toggle steps sidebar", lang),
+        visible=False,
+    )
+    header.pack_start(sidebar_toggle)
+    win_title = Adw.WindowTitle(title=title)
+    header.set_title_widget(win_title)
+    menu = InstallerMenu(win, shared_state)
+    header.pack_end(menu)
+    toolbar.add_top_bar(header)
+    toolbar.set_content(nav)
+
+    shell_state = {"narrow": False, "syncing_toggle": False}
+
+    def _on_sidebar_navigate():
+        if shell_state["narrow"]:
+            split.set_show_sidebar(False)
+
+    sidebar = WizardStepSidebar(shared_state, nav, on_navigate=_on_sidebar_navigate)
+    split.set_sidebar(sidebar)
+    split.set_content(toolbar)
+    win.set_content(split)
+
+    def _sync_sidebar(*_args):
+        visible_page = nav.get_visible_page()
+        tag = visible_page.get_tag() if visible_page is not None else ""
+        stage_idx = stage_index_for_page(tag)
+        if stage_idx is None:
+            stage_idx = 0
+        for idx in range(len(WIZARD_STAGES)):
+            cls = f"installer-stage-{idx}"
+            if idx == stage_idx:
+                win.add_css_class(cls)
+            else:
+                win.remove_css_class(cls)
+
+        show_steps = sidebar_visible_for_page(tag)
+        narrow = shell_state["narrow"]
+
+        if not show_steps:
+            split.set_collapsed(True)
+            split.set_show_sidebar(False)
+            sidebar_toggle.set_visible(False)
+            win_title.set_visible(True)
+        elif narrow:
+            split.set_collapsed(True)
+            sidebar_toggle.set_visible(True)
+            win_title.set_visible(True)
+            sidebar.refresh(tag)
+        else:
+            split.set_collapsed(False)
+            split.set_show_sidebar(True)
+            sidebar_toggle.set_visible(False)
+            win_title.set_visible(False)
+            sidebar.refresh(tag)
+
+        shell_state["syncing_toggle"] = True
+        sidebar_toggle.set_active(bool(split.get_show_sidebar()))
+        shell_state["syncing_toggle"] = False
+
+    def _on_toggle_clicked(button):
+        if shell_state["syncing_toggle"]:
+            return
+        split.set_show_sidebar(button.get_active())
+
+    def _on_split_show_changed(*_args):
+        shell_state["syncing_toggle"] = True
+        sidebar_toggle.set_active(bool(split.get_show_sidebar()))
+        shell_state["syncing_toggle"] = False
+
+    sidebar_toggle.connect("toggled", _on_toggle_clicked)
+    split.connect("notify::show-sidebar", _on_split_show_changed)
+    nav.connect("notify::visible-page", _sync_sidebar)
+    nav.connect("pushed", _sync_sidebar)
+    nav.connect("popped", _sync_sidebar)
+    nav.connect("replaced", _sync_sidebar)
+
+    bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 820sp"))
+
+    def _on_narrow_apply(_bp):
+        shell_state["narrow"] = True
+        if split.get_show_sidebar():
+            split.set_show_sidebar(False)
+        _sync_sidebar()
+
+    def _on_narrow_unapply(_bp):
+        shell_state["narrow"] = False
+        _sync_sidebar()
+
+    bp.connect("apply", _on_narrow_apply)
+    bp.connect("unapply", _on_narrow_unapply)
+    win.add_breakpoint(bp)
+
+    def _set_window_language(language: str):
+        localized_title = _(title_message, language)
+        win.set_title(localized_title)
+        win_title.set_title(localized_title)
+        sidebar_toggle.set_tooltip_text(_("Toggle steps sidebar", language))
+        menu.refresh_language(language)
+        sidebar.refresh()
+
+    shared_state["_set_window_language"] = _set_window_language
+    shared_state["_refresh_wizard_sidebar"] = _sync_sidebar
+    win._sidebar_toggle = sidebar_toggle
+    win._wizard_sidebar = sidebar
+    win._split_view = split
+    return nav, split, sidebar
 
 
 class InstallerApplication(Adw.Application):
@@ -140,37 +283,13 @@ class InstallerApplication(Adw.Application):
             title = _(title_message, lang)
             win = Adw.ApplicationWindow(application=self,
                                         title=title,
-                                        default_width=960,
-                                        default_height=680,
+                                        default_width=1060,
+                                        default_height=700,
                                         width_request=720,
                                         height_request=520)
-            win.add_css_class("installer-window")
-            load_visual_style(win.get_display())
-
-            # ToolbarView: header bar (draggable, close button) + content
-            toolbar = Adw.ToolbarView()
-            header = Adw.HeaderBar()
-            win_title = Adw.WindowTitle(title=title)
-            header.set_title_widget(win_title)
-            menu = InstallerMenu(win, self.shared_state)
-            header.pack_end(menu)
-            # Permit source-tree previews to use the same icon as installed builds.
-            Gtk.IconTheme.get_for_display(win.get_display()).add_search_path(
-                os.path.join(_install_dir, "..", "assets")
+            self._nav, self._split_view, self._sidebar = build_installer_shell(
+                win, self.shared_state, title_message
             )
-            toolbar.add_top_bar(header)
-
-            def _set_window_language(language: str):
-                localized_title = _(title_message, language)
-                win.set_title(localized_title)
-                win_title.set_title(localized_title)
-                menu.refresh_language(language)
-
-            self.shared_state["_set_window_language"] = _set_window_language
-
-            self._nav = Adw.NavigationView(animate_transitions=True)
-            toolbar.set_content(self._nav)
-            win.set_content(toolbar)
 
             def _protect_install(_window):
                 if not self.shared_state.get("installation_running"):

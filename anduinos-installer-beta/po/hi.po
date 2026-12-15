@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · अधिकतम"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ सर्वोत्तम प्रदर्शन — AnduinOS द्वारा अनुशंसित स्वैप आकार।"
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "सर्वोत्तम प्रदर्शन — AnduinOS द्वारा अनुशंसित स्वैप आकार।"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "आपातकालीन रिकवरी वातावरण (RE
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "सिस्टम शुरू न होने पर भी उसकी जाँच और मरम्मत के लिए 256 MiB आरक्षित करता है।"
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro में डिस्क एन्क्रिप्शन और आपातकालीन रिकवरी वातावरण शामिल है। https://www.anduinos.com/pro पर जाएँ"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "अभी कोई नया विभाजन नहीं है। आवश्यकतानुसार एक ESP और एक Root विभाजन जोड़ें।"
 
@@ -2214,9 +2211,6 @@ msgstr "पूर्ण-डिस्क एन्क्रिप्शन और
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "AnduinOS 2 Pro सक्रिय करें"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS संस्करण"
@@ -2300,3 +2294,70 @@ msgstr "30-दिन का निःशुल्क पूर्वावलो
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro पैकेज इंस्टॉल करें"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "स्वागत और भाषा"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "कीबोर्ड और नेटवर्क"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "सॉफ़्टवेयर और संस्करण"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "डिस्क और संग्रहण"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "खाता और क्षेत्र"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "समीक्षा और इंस्टॉल"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "चरण साइडबार टॉगल करें"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "वर्तमान चरण"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "अभी कॉन्फ़िगर नहीं"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "समीक्षा के लिए तैयार"
+
+#: src/ui.py
+msgid "Online"
+msgstr "ऑनलाइन"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+#: src/ui.py
+msgid "Community"
+msgstr "कम्युनिटी"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "कॉन्फ़िगर किया गया"
+
+msgid "System & Software"
+msgstr "सिस्टम और सॉफ़्टवेयर"
+
+msgid "Storage & Partitioning"
+msgstr "स्टोरेज और विभाजन"
+
+msgid "Technical & partition details"
+msgstr "तकनीकी और विभाजन विवरण"

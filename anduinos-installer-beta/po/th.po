@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · สูงสุด"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ ประสิทธิภาพสูงสุด — ขนาด Swap ที่ AnduinOS แนะนำ"
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "ประสิทธิภาพสูงสุด — ขนาด Swap ที่ AnduinOS แนะนำ"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "สร้างสภาพแวดล้อมการกู้คื
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "สำรองพื้นที่ 256 MiB เพื่อตรวจสอบและซ่อมแซมระบบแม้เมื่อไม่สามารถเริ่มต้นระบบได้"
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro มาพร้อมการเข้ารหัสดิสก์และสภาพแวดล้อมการกู้คืนฉุกเฉิน เยี่ยมชม https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "ยังไม่มีพาร์ติชันใหม่ เพิ่ม ESP หากจำเป็น และเพิ่มพาร์ติชัน Root หนึ่งพาร์ติชัน"
 
@@ -2214,9 +2211,6 @@ msgstr "กรอกรหัสเปิดใช้งาน AnduinOS 2 Pro �
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "เปิดใช้งาน AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "รุ่น AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "พรีวิวฟรี 30 วัน (ไม่รวมทิกเ
 
 msgid "Install AnduinOS Pro packages"
 msgstr "ติดตั้งแพ็กเกจ AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "ต้อนรับและภาษา"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "แป้นพิมพ์และเครือข่าย"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "ซอฟต์แวร์และรุ่น"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "ดิสก์และพื้นที่จัดเก็บ"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "บัญชีและภูมิภาค"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "ตรวจสอบและติดตั้ง"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "สลับแถบข้างขั้นตอน"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "ขั้นตอนปัจจุบัน"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "ยังไม่ได้ตั้งค่า"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "พร้อมตรวจสอบ"
+
+#: src/ui.py
+msgid "Online"
+msgstr "ออนไลน์"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+#: src/ui.py
+msgid "Community"
+msgstr "คอมมูนิตี้"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "ตั้งค่าแล้ว"
+
+msgid "System & Software"
+msgstr "ระบบและซอฟต์แวร์"
+
+msgid "Storage & Partitioning"
+msgstr "พื้นที่จัดเก็บและพาร์ติชัน"
+
+msgid "Technical & partition details"
+msgstr "รายละเอียดทางเทคนิคและพาร์ติชัน"

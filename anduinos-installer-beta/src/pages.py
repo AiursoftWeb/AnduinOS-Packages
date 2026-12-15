@@ -38,7 +38,7 @@ from languages import (
     Language as LangData,
 )
 from i18n import _, N_
-from license_ui import build_activation_widget, open_pro_activation_dialog
+from license_ui import build_activation_widget
 from keyboard_layouts import (
     keyboard_layouts,
     translate_xkb_description,
@@ -149,7 +149,16 @@ from installer_core.wifi import (
     wifi_radio_enabled,
 )
 from slideshow import load_slides, slideshow_root
-from ui import card, clamp_content, icon_picture, page_hero
+from ui import (
+    PartitionBar,
+    PartitionSegment,
+    card,
+    clamp_content,
+    classify_partition_kind,
+    fixed_icon,
+    icon_picture,
+    page_hero,
+)
 from async_work import LatestBackgroundRequest, ProgressPulse
 
 
@@ -453,7 +462,7 @@ def _page_subtitle(key: str, lang: str) -> Gtk.Label:
 def _nav_box(lang, on_back, on_next, next_label=N_("Next"),
              next_sensitive=True, next_destructive=False, stage=0,
              show_back=True, shared=None, page_tag=""):
-    """Persistent-looking bottom bar with guarded navigation and progress."""
+    """Clean bottom navigation bar with Back and primary Next actions."""
     box = Gtk.CenterBox()
     box.add_css_class("wizard-navigation")
 
@@ -461,25 +470,8 @@ def _nav_box(lang, on_back, on_next, next_label=N_("Next"),
     back.set_visible(show_back)
     box.set_start_widget(back)
 
-    dots = Gtk.Box(
-        orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=8,
-        halign=Gtk.Align.CENTER,
-        valign=Gtk.Align.CENTER,
-    )
-    dots.add_css_class("wizard-dots")
     if shared is not None and page_tag:
-        _wizard_progress_controller(shared).register(dots, page_tag)
-    else:
-        for index in range(5):
-            dot = Gtk.Box()
-            dot.add_css_class("wizard-dot")
-            if index < stage:
-                dot.add_css_class("wizard-dot-complete")
-            elif index == stage:
-                dot.add_css_class("wizard-dot-active")
-            dots.append(dot)
-    box.set_center_widget(dots)
+        _wizard_progress_controller(shared).refresh()
 
     css = ["destructive-action"] if next_destructive else ["suggested-action"]
     nxt = _nav_btn(next_label, lang, on_next,
@@ -516,74 +508,42 @@ def _compact_page_header(title, subtitle=None):
 
 
 def _set_page_content(page, content, *, scroll_body=False):
-    """Keep the page title and navigation reachable on short displays."""
+    """Keep the page header and navigation reachable on short displays."""
 
     children = []
     child = content.get_first_child()
     while child is not None:
         children.append(child)
         child = child.get_next_sibling()
-    hero = next((child for child in children
-                 if child.has_css_class("installer-hero")), None)
-    if hero is None:
+    header = next((child for child in children
+                   if child.has_css_class("installer-page-header")), None)
+    if header is None:
         page.set_child(content)
         return
-
-    compact_title = Gtk.Label(
-        visible=False, wrap=True, margin_top=8,
-        margin_start=24, margin_end=24,
-    )
-    compact_title.add_css_class("title-3")
-    hero._title_label.bind_property(
-        "label", compact_title, "label", GObject.BindingFlags.SYNC_CREATE
-    )
-    content.insert_child_after(compact_title, hero)
 
     if scroll_body:
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
                        spacing=content.get_spacing())
-        for child in children[children.index(hero) + 1:-1]:
+        for child in children[children.index(header) + 1:-1]:
             content.remove(child)
             body.append(child)
         scroll = _scrolled_window(
             vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
         )
         scroll.set_child(body)
-        content.insert_child_after(scroll, compact_title)
+        content.insert_child_after(scroll, header)
 
-    responsive = Adw.BreakpointBin(width_request=720, height_request=360)
+    responsive = Adw.BreakpointBin(width_request=480, height_request=360)
     responsive.set_child(content)
     compact = Adw.Breakpoint.new(
         Adw.BreakpointCondition.parse("max-height: 620px")
     )
-    compact_state = {"small_screen": False, "force_compact": False}
-
-    def _apply_hero_visibility():
-        is_compact = compact_state["small_screen"] or compact_state["force_compact"]
-        hero.set_visible(not is_compact)
-        compact_title.set_visible(is_compact)
-
-    def _on_compact_apply(_bp):
-        compact_state["small_screen"] = True
-        _apply_hero_visibility()
-
-    def _on_compact_unapply(_bp):
-        compact_state["small_screen"] = False
-        _apply_hero_visibility()
-
-    def _set_force_compact(force: bool) -> None:
-        compact_state["force_compact"] = bool(force)
-        _apply_hero_visibility()
-
-    compact.connect("apply", _on_compact_apply)
-    compact.connect("unapply", _on_compact_unapply)
     child = content.get_first_child()
     while child is not None:
         if isinstance(child, Gtk.ScrolledWindow):
             compact.add_setter(child, "vscrollbar-policy", Gtk.PolicyType.ALWAYS)
         child = child.get_next_sibling()
     responsive.add_breakpoint(compact)
-    page._set_force_compact = _set_force_compact
     page.set_child(responsive)
 
 
@@ -695,37 +655,17 @@ _UNCONDITIONAL_PAGE_ROUTE = (
 
 
 class _WizardProgressController:
-    """Keep every footer synchronized with one actual planned page route."""
+    """Keep the planned page route and left step sidebar synchronized."""
 
     def __init__(self, shared):
         self.shared = shared
-        self.views = []
-
-    def register(self, dots, page_tag):
-        self.views.append((dots, page_tag))
-        self.refresh()
 
     def refresh(self):
         route = _planned_page_route(self.shared)
         self.shared["_planned_page_route"] = route
-        for dots, page_tag in self.views:
-            child = dots.get_first_child()
-            while child is not None:
-                next_child = child.get_next_sibling()
-                dots.remove(child)
-                child = next_child
-            try:
-                current = route.index(page_tag)
-            except ValueError:
-                continue
-            for index, tag in enumerate(route):
-                dot = Gtk.Box(tooltip_text=tag.replace("-", " ").title())
-                dot.add_css_class("wizard-dot")
-                if index < current:
-                    dot.add_css_class("wizard-dot-complete")
-                elif index == current:
-                    dot.add_css_class("wizard-dot-active")
-                dots.append(dot)
+        refresh_sidebar = self.shared.get("_refresh_wizard_sidebar")
+        if callable(refresh_sidebar):
+            refresh_sidebar()
 
 
 def _wizard_progress_controller(shared):
@@ -1343,8 +1283,8 @@ def build_low_battery_page(shared, nav_view, result: PowerProbeResult):
     content.append(hero)
 
     body = card(spacing=14)
-    body.set_vexpand(True)
-    body.set_margin_top(28)
+    body.set_valign(Gtk.Align.START)
+    body.set_margin_top(20)
     body.set_margin_bottom(20)
     body.set_margin_start(32)
     body.set_margin_end(32)
@@ -1420,8 +1360,8 @@ def build_low_battery_page(shared, nav_view, result: PowerProbeResult):
             hero._icon_box.remove(old_hero_icon)
         hero._icon_box.append(
             icon_picture(
-                "emblem-ok-symbolic" if safe else "battery-caution-symbolic",
-                62,
+                "object-select-symbolic" if safe else "battery-caution-symbolic",
+                28,
             )
         )
         status_heading.set_label(
@@ -1562,8 +1502,8 @@ def _build_firmware_recommendation_page(
     content.append(_page_header(title, subtitle, "secure-boot", lang))
 
     body = card(spacing=16)
-    body.set_vexpand(True)
-    body.set_margin_top(28)
+    body.set_valign(Gtk.Align.START)
+    body.set_margin_top(20)
     body.set_margin_bottom(20)
     body.set_margin_start(32)
     body.set_margin_end(32)
@@ -1598,8 +1538,8 @@ def _build_firmware_recommendation_page(
     page_actions = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,
         spacing=12,
-        halign=Gtk.Align.CENTER,
-        margin_top=8,
+        halign=Gtk.Align.START,
+        margin_top=6,
     )
     restart_button = _nav_btn(
         reboot_label,
@@ -1607,9 +1547,7 @@ def _build_firmware_recommendation_page(
         _restart,
         css_classes=["suggested-action"],
     )
-    skip_button = _nav_btn(_SECURE_BOOT_SKIP_LABEL, lang, _continue)
     page_actions.append(restart_button)
-    page_actions.append(skip_button)
     body.append(page_actions)
     content.append(clamp_content(body, maximum_size=720))
 
@@ -2960,6 +2898,8 @@ def build_edition_page(shared, nav_view):
     body = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=16,
+        margin_start=48,
+        margin_end=48,
         margin_top=12,
         margin_bottom=16,
     )
@@ -2981,7 +2921,7 @@ def build_edition_page(shared, nav_view):
     scroll = _scrolled_window(
         vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER
     )
-    scroll.set_child(clamp_content(body, 820))
+    scroll.set_child(clamp_content(body, 760))
     content.append(scroll)
 
     def on_next():
@@ -3025,7 +2965,7 @@ def _disk_card_button(
     body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
     body.add_css_class("disk-card")
     header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-    header.append(icon_picture("one-single-disk", 58))
+    header.append(fixed_icon("one-single-disk", 58))
 
     identity_box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
@@ -3075,15 +3015,15 @@ def _disk_card_button(
 
     layout = Gtk.FlowBox(
         selection_mode=Gtk.SelectionMode.NONE,
-        row_spacing=6,
-        column_spacing=6,
+        row_spacing=4,
+        column_spacing=12,
         max_children_per_line=5,
         min_children_per_line=1,
         homogeneous=False,
     )
     layout.set_halign(Gtk.Align.FILL)
 
-    layout_items = []
+    bar_entries: list[tuple[int, PartitionSegment, str]] = []
     for partition in disk.partitions:
         filesystem = partition.filesystem_type.upper() or _(
             "Unknown filesystem", lang
@@ -3096,28 +3036,57 @@ def _disk_card_button(
         if label:
             parts.append(label)
         parts.append(_human_size(partition.identity.size_bytes))
-        layout_items.append("  ·  ".join(parts))
-    if not disk.geometry_probe_error:
-        layout_items.extend(
-            _("Unallocated · {size}", lang).format(
-                size=_human_size(extent.size_bytes)
-            )
-            for extent in disk.free_extents
-            if extent.size_bytes >= _LAYOUT_FREE_SPACE_MINIMUM_BYTES
+        kind = classify_partition_kind(
+            partition.filesystem_type,
+            partition.flags,
+            partition.identity.size_bytes,
         )
-    if not layout_items:
+        bar_entries.append((
+            partition.identity.start_bytes,
+            PartitionSegment(partition.identity.size_bytes, kind, label),
+            " · ".join(parts),
+        ))
+    if not disk.geometry_probe_error:
+        for extent in disk.free_extents:
+            if extent.size_bytes >= _LAYOUT_FREE_SPACE_MINIMUM_BYTES:
+                bar_entries.append((
+                    extent.start_bytes,
+                    PartitionSegment(extent.size_bytes, "free"),
+                    _("Unallocated · {size}", lang).format(
+                        size=_human_size(extent.size_bytes)
+                    ),
+                ))
+    bar_entries.sort(key=lambda item: item[0])
+
+    segments = tuple(entry[1] for entry in bar_entries)
+    if not segments and not disk.geometry_probe_error and identity.expected_size_bytes > 0:
+        segments = (PartitionSegment(identity.expected_size_bytes, "free"),)
+    body.append(PartitionBar(segments, identity.expected_size_bytes))
+
+    if bar_entries:
+        for _start, segment, description in bar_entries:
+            item_box = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=6,
+                valign=Gtk.Align.CENTER,
+            )
+            dot = Gtk.Box(valign=Gtk.Align.CENTER)
+            dot.add_css_class("partition-legend-dot")
+            dot.add_css_class(f"partition-dot-{segment.kind}")
+            lbl = Gtk.Label(label=description, xalign=0)
+            lbl.add_css_class("partition-legend-item")
+            item_box.append(dot)
+            item_box.append(lbl)
+            layout.insert(item_box, -1)
+    else:
         empty_layout = (
             N_("Partition details unavailable")
             if disk.geometry_probe_error
             else N_("Empty disk — no partitions")
         )
-        layout_items.append(
-            _(empty_layout, lang)
-        )
-    for description in layout_items:
-        chip = Gtk.Label(label=description)
-        chip.add_css_class("partition-chip")
-        layout.insert(chip, -1)
+        empty_lbl = Gtk.Label(label=_(empty_layout, lang), xalign=0)
+        empty_lbl.add_css_class("partition-legend-item")
+        layout.insert(empty_lbl, -1)
     body.append(layout)
 
     notices = []
@@ -3466,9 +3435,9 @@ def _validated_swap_size(shared, swap_sizing):
 def _swap_assessment(swap_sizing, swap_size_mib, lang):
     if swap_size_mib == swap_sizing.swap_size_mib:
         return (
-            "emblem-ok-symbolic",
+            "object-select-symbolic",
             "installer-success-card",
-            _("✓ Best performance — AnduinOS recommended Swap size.", lang),
+            _("Best performance — AnduinOS recommended Swap size.", lang),
             None,
         )
     if swap_size_mib == 0:
@@ -3528,9 +3497,9 @@ def _swap_control(swap_sizing, selected_swap_size_mib, lang, on_changed,
     control = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=10,
-        margin_start=12,
-        margin_end=12,
-        margin_top=14,
+        margin_start=0 if standalone else 12,
+        margin_end=0 if standalone else 12,
+        margin_top=4 if standalone else 14,
         margin_bottom=12,
     )
     control.add_css_class(
@@ -3695,24 +3664,28 @@ def build_storage_strategy_page(shared, nav_view):
             orientation=Gtk.Orientation.HORIZONTAL,
             spacing=16,
         )
-        row.append(icon_picture(icon, 56))
+        row.append(fixed_icon(icon, 56))
         copy = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=4,
             hexpand=True,
+            halign=Gtk.Align.FILL,
             valign=Gtk.Align.CENTER,
         )
         title_label = Gtk.Label(
             label=title,
-            halign=Gtk.Align.START,
+            halign=Gtk.Align.FILL,
+            hexpand=True,
             xalign=0,
         )
         title_label.add_css_class("strategy-card-title")
         subtitle_label = Gtk.Label(
             label=subtitle,
-            halign=Gtk.Align.START,
+            halign=Gtk.Align.FILL,
+            hexpand=True,
             xalign=0,
             wrap=True,
+            natural_wrap_mode=Gtk.NaturalWrapMode.NONE,
         )
         subtitle_label.add_css_class("dim-label")
         copy.append(title_label)
@@ -4241,18 +4214,21 @@ def build_disk_layout_page(shared, nav_view):
         if value
     )
     content.append(
-        _compact_page_header(
-            _("Configure storage and swap", lang),
+        _page_header(
+            "Configure storage and swap",
             layout_subtitle,
+            "disk",
+            lang,
         )
     )
 
     settings = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=12,
-        margin_start=72,
-        margin_end=72,
-        margin_top=18,
+        spacing=14,
+        margin_start=48,
+        margin_end=48,
+        margin_top=12,
+        margin_bottom=16,
         vexpand=True,
         valign=Gtk.Align.START,
     )
@@ -4352,37 +4328,6 @@ def build_disk_layout_page(shared, nav_view):
 
         recovery_check.connect("toggled", _recovery_toggled)
         settings.append(recovery_group)
-    else:
-        pro_upsell = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=8,
-            halign=Gtk.Align.START,
-        )
-        pro_upsell.append(Gtk.LinkButton.new_with_label(
-            "https://www.anduinos.com/pro",
-            _(
-                "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro",
-                lang,
-            ),
-        ))
-        activate_pro_btn = Gtk.Button(
-            label=_("Activate AnduinOS 2 Pro", lang),
-            halign=Gtk.Align.START,
-        )
-        activate_pro_btn.add_css_class("suggested-action")
-
-        def _activate_from_layout(_button):
-            def _reopen():
-                if nav_view is not None and hasattr(nav_view, "pop") and hasattr(nav_view, "push"):
-                    nav_view.pop()
-                    nav_view.push(build_disk_layout_page(shared, nav_view))
-
-            parent = page.get_root() if isinstance(page.get_root(), Gtk.Window) else None
-            open_pro_activation_dialog(parent, shared, lang, _reopen)
-
-        activate_pro_btn.connect("clicked", _activate_from_layout)
-        pro_upsell.append(activate_pro_btn)
-        settings.append(pro_upsell)
 
     settings.append(swap_container)
     _rebuild_swap_control()
@@ -4390,7 +4335,7 @@ def build_disk_layout_page(shared, nav_view):
     scroll = _scrolled_window(
         hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
     )
-    scroll.set_child(settings)
+    scroll.set_child(clamp_content(settings, 760))
     content.append(scroll)
 
     def next_page():
@@ -5217,9 +5162,11 @@ def build_advanced_storage_page(shared, nav_view):
     page.set_tag("advanced-storage")
     content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
     content.append(
-        _compact_page_header(
-            _("Advanced: Manual Partitioning", lang),
-            _("Btrfs shrinking is not supported.", lang),
+        _page_header(
+            "Advanced: Manual Partitioning",
+            "Btrfs shrinking is not supported.",
+            "advanced",
+            lang,
         )
     )
 
@@ -7028,7 +6975,7 @@ def build_advanced_options_page(shared, nav_view):
             title=_(title, lang),
             subtitle=_(subtitle, lang),
         )
-        icon = icon_picture(icon_name, 40)
+        icon = fixed_icon(icon_name, 40)
         row.add_prefix(icon)
         row.set_active(bool(shared.get(state_key, False)))
         group.add(row)
@@ -7285,6 +7232,7 @@ def build_china_sources_page(shared, nav_view):
         "location", lang,
     ))
     choices = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16,
+                      margin_start=48, margin_end=48,
                       margin_top=16, margin_bottom=16)
     first_button = None
     for enabled, icon, message in (
@@ -7331,7 +7279,7 @@ def build_china_sources_page(shared, nav_view):
     notice.add_css_class("caption")
     choices.append(notice)
     scroll = _scrolled_window(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
-    scroll.set_child(clamp_content(choices, 860))
+    scroll.set_child(clamp_content(choices, 760))
     content.append(scroll)
     navigation = _nav_box(
         lang, on_back=lambda: nav_view.pop(),
@@ -7454,94 +7402,7 @@ def build_summary_page(shared, nav_view):
         str(shared.get("keyboard", "us")),
         str(shared.get("keyboard_variant", "")),
     )
-    lines = [
-        f"<b>{_('Language', lang)}:</b> {lang_name}",
-        f"<b>{_('Keyboard', lang)}:</b> {escape(keyboard_id)}",
-        f"<b>{_('Target Disk', lang)}:</b> "
-        f"{escape(shared.get('disk', '?'))} "
-        f"({escape(shared.get('disk_size', '?'))} — "
-        f"{escape(shared.get('disk_model', '?'))})",
-        f"<b>{_('Stable disk identity', lang)}:</b> "
-        f"{escape(shared.get('disk_stable_id', '?'))}",
-        f"<b>{_('Platform', lang)}:</b> {escape(platform_text)}",
-        f"<b>{_('Filesystem', lang)}:</b> {escape(filesystem)}",
-        f"<b>{_('Subvolumes', lang)}:</b> {escape(storage_detail)}",
-        f"<b>{_('System updates', lang)}:</b> "
-        + (
-            _("download and install", lang)
-            if shared.get("install_updates", True)
-            else _("do not install", lang)
-        ),
-        f"<b>{_('Third-party drivers', lang)}:</b> "
-        + (
-            _("detect and install (may include non-free software)", lang)
-            if shared.get("install_third_party_drivers", False)
-            else _("do not install", lang)
-        ),
-        f"<b>{_('Extended multimedia formats', lang)}:</b> "
-        + (
-            _("download and install", lang)
-            if shared.get("install_multimedia_codecs", False)
-            else _("do not install", lang)
-        ),
-        f"<b>{_('Secure Boot enrollment', lang)}:</b> "
-        + (
-            _(
-                "create a machine-local MOK; enroll after reboot with "
-                "password 123456",
-                lang,
-            )
-            if secure_boot_enabled
-            else _("not required", lang)
-        ),
-        f"<b>{_('User', lang)}:</b> "
-        f"{escape(shared.get('full_name', '?'))} "
-        f"({escape(shared.get('username', '?'))})",
-        f"<b>{_('Account security', lang)}:</b> "
-        + _("password required for login", lang)
-        + (
-            _("; sudo does not require a password", lang)
-            if shared.get("sudo_without_password", False)
-            else _("; sudo requires the account password", lang)
-        ),
-        f"<b>{_('Automatic desktop login', lang)}:</b> "
-        + (
-            _("enabled", lang)
-            if shared.get("automatic_login", False)
-            else _("disabled", lang)
-        ),
-        f"<b>{_('SSH password login', lang)}:</b> "
-        + (
-            _("enabled", lang)
-            if shared.get("ssh_password_login", False)
-            else _("disabled", lang)
-        ),
-        f"<b>{_('Computer Name', lang)}:</b> "
-        f"{escape(shared.get('hostname', '?'))}",
-        f"<b>{_('Timezone', lang)}:</b> "
-        f"{escape(shared.get('timezone', '?'))}",
-    ]
-
     recommended_methods = _recommended_input_methods(shared)
-    if recommended_methods:
-        selected_methods = tuple(
-            method
-            for method_id in shared.get("input_methods", ())
-            if (method := input_method(method_id)) is not None
-        )
-        method_summary = (
-            escape(
-                ", ".join(
-                    method.display_name for method in selected_methods
-                )
-            )
-            if selected_methods
-            else _("do not install", lang)
-        )
-        lines.insert(
-            2,
-            f"<b>{_('Install input method', lang)}:</b> {method_summary}",
-        )
 
     def _guided_storage_lines(preview):
         confirmation = build_guided_storage_confirmation(preview)
@@ -7762,74 +7623,262 @@ def build_summary_page(shared, nav_view):
         and selected_swap_size_mib is not None
     ):
         storage_lines = _erase_storage_lines(selected_swap_size_mib)
-    storage_lines_start = 5
-    lines[storage_lines_start:storage_lines_start] = storage_lines
     authorization = shared.get("esp_replacement")
-    if authorization is not None and (guided_mode or manual_mode):
-        preview = guided_preview if guided_mode else manual_preview
-        esp = None
-        if isinstance(preview, (GuidedStoragePreview, ManualStoragePreview)):
-            esp = next((p for p in preview.disk.partitions
-                        if p.identity.partuuid == authorization.partuuid), None)
-        if esp is not None:
-            lines.append(escape(_(
-                "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; "
-                "the previous AnduinOS boot entry may no longer start the old system.",
-                lang).format(path=esp.identity.path)))
-
-    if filesystem == "btrfs":
-        selected_compression = BtrfsCompression(shared.get("btrfs_compression", "balanced"))
-        compression_title = next(title for preset, title, _description in BTRFS_COMPRESSION_CHOICES
-                                 if preset is selected_compression)
-        lines.insert(
-            storage_lines_start + len(storage_lines) + 1,
-            f"<b>{_('Btrfs file compression', lang)}:</b> {escape(_(compression_title, lang))}",
-        )
-
     pro_mode = str(shared.get("pro_activation_mode") or "")
-    if pro_mode == "online":
-        lines.append(
-            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (activated)', lang)}"
+    def _summary_row(title_text: str, value_text: str, *, subtitle_text: str = "") -> Adw.ActionRow:
+        clean_value = str(value_text).strip()
+        # Keep short values crisp on a single right-aligned line; place long descriptions in subtitle.
+        if not subtitle_text and len(clean_value) > 28:
+            row = Adw.ActionRow(title=escape(title_text), subtitle=escape(clean_value))
+            row.set_activatable(False)
+            row.add_css_class("property")
+            return row
+        row = Adw.ActionRow(title=escape(title_text), subtitle=escape(subtitle_text))
+        row.set_activatable(False)
+        value_lbl = Gtk.Label(
+            label=clean_value,
+            xalign=1,
+            wrap=False,
+            valign=Gtk.Align.CENTER,
         )
-    elif pro_mode == "offline":
-        lines.append(
-            f"<b>{_('AnduinOS edition', lang)}:</b> {_('AnduinOS 2 Pro (offline — activate online after installation)', lang)}"
-        )
+        value_lbl.add_css_class("summary-value-label")
+        row.add_suffix(value_lbl)
+        return row
 
-    if shared.get("has_pro_entitlement") and not guided_mode:
-        lines.append(
-            f"<b>{_('Emergency recovery environment', lang)}:</b> "
-            + (_("enabled", lang) if include_recovery else _("disabled", lang))
-        )
-
-    if disk_encrypted:
-        lines.append(f"<b>{_('Disk encryption', lang)}:</b> LUKS2")
-        lines.append(_("Emergency recovery key saved", lang))
-        if selected_swap_size_mib:
-            lines.append(_("Disk swap is unencrypted", lang) if shared.get("swap_encryption") == "plain"
-                         else _("Disk swap is encrypted; hibernation is unavailable", lang))
-
-    if lang == "zh_CN":
-        lines.append(f"<b>{_('Software sources', lang)}:</b> " + (
-            _("Mainland China — packages.aiursoft.cn and USTC Flathub", lang)
-            if shared.get("download_from_china", False)
-            else _("Keep existing software sources", lang)
-        ))
-    summary_label = Gtk.Label(
+    summary_box = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=16,
         margin_start=48,
         margin_end=48,
-        margin_top=24,
+        margin_top=8,
+        margin_bottom=12,
+    )
+
+    # ── Group 1: System & Software ───────────────────────────────────────
+    system_group = Adw.PreferencesGroup(title=escape(_("System & Software", lang)))
+    system_group.add(_summary_row(_("Language", lang), lang_name))
+    system_group.add(_summary_row(_("Keyboard", lang), str(keyboard_id)))
+    if recommended_methods:
+        selected_methods = tuple(
+            method
+            for method_id in shared.get("input_methods", ())
+            if (method := input_method(method_id)) is not None
+        )
+        method_val = (
+            ", ".join(method.display_name for method in selected_methods)
+            if selected_methods
+            else _("do not install", lang)
+        )
+        system_group.add(_summary_row(_("Install input method", lang), method_val))
+    if pro_mode == "online":
+        system_group.add(
+            _summary_row(_("AnduinOS edition", lang), _("AnduinOS 2 Pro (activated)", lang))
+        )
+    elif pro_mode == "offline":
+        system_group.add(
+            _summary_row(
+                _("AnduinOS edition", lang),
+                _("AnduinOS 2 Pro (offline — activate online after installation)", lang),
+            )
+        )
+    system_group.add(
+        _summary_row(
+            _("System updates", lang),
+            _("download and install", lang)
+            if shared.get("install_updates", True)
+            else _("do not install", lang),
+        )
+    )
+    system_group.add(
+        _summary_row(
+            _("Third-party drivers", lang),
+            _("detect and install (may include non-free software)", lang)
+            if shared.get("install_third_party_drivers", False)
+            else _("do not install", lang),
+        )
+    )
+    system_group.add(
+        _summary_row(
+            _("Extended multimedia formats", lang),
+            _("download and install", lang)
+            if shared.get("install_multimedia_codecs", False)
+            else _("do not install", lang),
+        )
+    )
+    if lang == "zh_CN":
+        system_group.add(
+            _summary_row(
+                _("Software sources", lang),
+                _("Mainland China — packages.aiursoft.cn and USTC Flathub", lang)
+                if shared.get("download_from_china", False)
+                else _("Keep existing software sources", lang),
+            )
+        )
+    summary_box.append(system_group)
+
+    # ── Group 2: Storage & Partitioning ──────────────────────────────────
+    storage_group = Adw.PreferencesGroup(title=escape(_("Storage & Partitioning", lang)))
+    disk_path_val = str(shared.get("disk", "?"))
+    disk_size_val = str(shared.get("disk_size", "?"))
+    disk_model_val = str(shared.get("disk_model", "")).strip()
+    storage_group.add(
+        _summary_row(
+            _("Target Disk", lang),
+            f"{disk_path_val} · {disk_size_val}",
+            subtitle_text=disk_model_val if disk_model_val and disk_model_val != "?" else "",
+        )
+    )
+    mode_val = (
+        _("Install alongside", lang)
+        if guided_mode
+        else _("Advanced manual GPT", lang)
+        if manual_mode
+        else _("Erase every partition and all data on the selected disk.", lang)
+    )
+    storage_group.add(_summary_row(_("Storage mode", lang), mode_val))
+    fs_display = filesystem.upper() if filesystem == "ext4" else filesystem.title()
+    if filesystem == "btrfs":
+        selected_compression = BtrfsCompression(shared.get("btrfs_compression", "balanced"))
+        compression_title = next(
+            title for preset, title, _description in BTRFS_COMPRESSION_CHOICES
+            if preset is selected_compression
+        )
+        storage_group.add(
+            _summary_row(
+                _("Filesystem", lang),
+                fs_display,
+                subtitle_text=f"{_('Btrfs file compression', lang)}: {_(compression_title, lang)}",
+            )
+        )
+    else:
+        storage_group.add(_summary_row(_("Filesystem", lang), fs_display))
+    if selected_swap_size_mib is not None:
+        swap_text = (
+            _("0 GiB · ZRAM only", lang)
+            if selected_swap_size_mib == 0
+            else f"{selected_swap_size_mib // 1024} GiB"
+        )
+        storage_group.add(_summary_row(_("Swap", lang), swap_text))
+    if shared.get("has_pro_entitlement") and not guided_mode:
+        storage_group.add(
+            _summary_row(
+                _("Emergency recovery environment", lang),
+                _("enabled", lang) if include_recovery else _("disabled", lang),
+            )
+        )
+    if disk_encrypted:
+        enc_notes = [_("Emergency recovery key saved", lang)]
+        if selected_swap_size_mib:
+            enc_notes.append(
+                _("Disk swap is unencrypted", lang)
+                if shared.get("swap_encryption") == "plain"
+                else _("Disk swap is encrypted; hibernation is unavailable", lang)
+            )
+        storage_group.add(
+            _summary_row(
+                _("Disk encryption", lang),
+                "LUKS2",
+                subtitle_text=" · ".join(enc_notes),
+            )
+        )
+
+    # Collapsible technical & partition details (keeps first screen calm & readable)
+    tech_expander = Adw.ExpanderRow(
+        title=escape(_("Technical & partition details", lang)),
+        subtitle=escape(platform_text),
+    )
+    tech_body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    tech_body.add_css_class("summary-tech-body")
+    tech_label = Gtk.Label(
         wrap=True,
-        # Disk identities can contain long tokens without word boundaries.
         wrap_mode=Pango.WrapMode.WORD_CHAR,
         xalign=0,
+        selectable=True,
     )
-    summary_label.set_markup("\n\n".join(lines))
-    summary_card = card()
-    summary_card.set_margin_start(48)
-    summary_card.set_margin_end(48)
-    summary_card.set_margin_top(12)
-    summary_card.append(summary_label)
+    tech_label.add_css_class("summary-tech-line")
+
+    def _build_tech_markup(current_storage_lines: list[str]) -> str:
+        tech_lines = [
+            f"<b>{_('Platform', lang)}:</b> {escape(platform_text)}",
+            f"<b>{_('Secure Boot enrollment', lang)}:</b> "
+            + (
+                _(
+                    "create a machine-local MOK; enroll after reboot with "
+                    "password 123456",
+                    lang,
+                )
+                if secure_boot_enabled
+                else _("not required", lang)
+            ),
+            f"<b>{_('Stable disk identity', lang)}:</b> {escape(shared.get('disk_stable_id', '?'))}",
+            f"<b>{_('Subvolumes', lang)}:</b> {escape(storage_detail)}",
+            *current_storage_lines,
+        ]
+        if authorization is not None and (guided_mode or manual_mode):
+            preview = guided_preview if guided_mode else manual_preview
+            esp = None
+            if isinstance(preview, (GuidedStoragePreview, ManualStoragePreview)):
+                esp = next(
+                    (p for p in preview.disk.partitions if p.identity.partuuid == authorization.partuuid),
+                    None,
+                )
+            if esp is not None:
+                tech_lines.append(
+                    escape(
+                        _(
+                            "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; "
+                            "the previous AnduinOS boot entry may no longer start the old system.",
+                            lang,
+                        ).format(path=esp.identity.path)
+                    )
+                )
+        return "\n\n".join(tech_lines)
+
+    tech_label.set_markup(_build_tech_markup(storage_lines))
+    tech_body.append(tech_label)
+    tech_expander.add_row(tech_body)
+    storage_group.add(tech_expander)
+    summary_box.append(storage_group)
+
+    # ── Group 3: Account & Region ────────────────────────────────────────
+    account_group = Adw.PreferencesGroup(title=escape(_("Account & Region", lang)))
+    account_group.add(
+        _summary_row(
+            _("User", lang),
+            f"{shared.get('full_name', '?')} ({shared.get('username', '?')})",
+        )
+    )
+    account_group.add(
+        _summary_row(_("Computer Name", lang), str(shared.get("hostname", "?")))
+    )
+    account_group.add(
+        _summary_row(_("Timezone", lang), str(shared.get("timezone", "?")))
+    )
+    account_group.add(
+        _summary_row(
+            _("Account security", lang),
+            _("password required for login", lang)
+            + (
+                _("; sudo does not require a password", lang)
+                if shared.get("sudo_without_password", False)
+                else _("; sudo requires the account password", lang)
+            ),
+        )
+    )
+    account_group.add(
+        _summary_row(
+            _("Automatic desktop login", lang),
+            _("enabled", lang) if shared.get("automatic_login", False) else _("disabled", lang),
+        )
+    )
+    account_group.add(
+        _summary_row(
+            _("SSH password login", lang),
+            _("enabled", lang) if shared.get("ssh_password_login", False) else _("disabled", lang),
+        )
+    )
+    summary_box.append(account_group)
+
     swap_warning_for_install = None
     if swap_sizing is not None and selected_swap_size_mib is not None:
         swap_warning_for_install = _swap_assessment(
@@ -7861,22 +7910,16 @@ def build_summary_page(shared, nav_view):
                         swap_size_mib=swap_size_mib,
                     )
                     shared["guided_storage_preview_model"] = guided_preview
-                    updated_storage_lines = _guided_storage_lines(
-                        guided_preview
-                    )
-                    lines[
-                        storage_lines_start:
-                        storage_lines_start + len(storage_lines)
-                    ] = updated_storage_lines
-                    storage_lines = updated_storage_lines
-                    summary_label.set_markup("\n\n".join(lines))
+                    storage_lines = _guided_storage_lines(guided_preview)
+                    tech_label.set_markup(_build_tech_markup(storage_lines))
 
-            summary_card.append(
+            summary_box.append(
                 _swap_control(
                     swap_sizing,
                     selected_swap_size_mib,
                     lang,
                     _guided_swap_changed,
+                    standalone=True,
                 )
             )
     summary_scroll = _scrolled_window(
@@ -7884,7 +7927,7 @@ def build_summary_page(shared, nav_view):
         hscrollbar_policy=Gtk.PolicyType.NEVER,
         vexpand=True,
     )
-    summary_scroll.set_child(clamp_content(summary_card, 860))
+    summary_scroll.set_child(clamp_content(summary_box, 760))
     content.append(summary_scroll)
 
     if _uses_external_drive_mode(shared):

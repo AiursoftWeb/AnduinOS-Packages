@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · 最大"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ 最高のパフォーマンス — AnduinOS 推奨のスワップサイズ。"
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "最高のパフォーマンス — AnduinOS 推奨のスワップサイズ。"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "緊急回復環境 (RE) を作成する"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "システムを起動できない場合でも診断と修復を行えるよう 256 MiB を確保します。"
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro にはディスクの暗号化と緊急回復環境が含まれます。https://www.anduinos.com/pro をご覧ください"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "新しいパーティションはまだありません。必要に応じて ESP と、1 つの Root パーティションを追加してください。"
 
@@ -2214,9 +2211,6 @@ msgstr "AnduinOS 2 Pro のアクティベーションコードを入力して、
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "AnduinOS 2 Pro を認証"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS エディション"
@@ -2300,3 +2294,70 @@ msgstr "30 日間の無料プレビュー（公式サポートチケットは含
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro パッケージをインストール"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "ようこそと言語"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "キーボードとネットワーク"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "ソフトウェアとエディション"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "ディスクとストレージ"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "アカウントと地域"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "確認とインストール"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "手順サイドバーを切り替え"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "現在の手順"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "未設定"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "確認の準備完了"
+
+#: src/ui.py
+msgid "Online"
+msgstr "オンライン"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "オフライン"
+
+#: src/ui.py
+msgid "Community"
+msgstr "コミュニティ"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "設定済み"
+
+msgid "System & Software"
+msgstr "システムとソフトウェア"
+
+msgid "Storage & Partitioning"
+msgstr "ストレージとパーティション"
+
+msgid "Technical & partition details"
+msgstr "技術情報とパーティション詳細"

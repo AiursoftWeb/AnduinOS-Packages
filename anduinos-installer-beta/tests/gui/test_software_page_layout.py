@@ -101,12 +101,8 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
         self.assertTrue(footer.back_button.get_mapped())
         self.assertTrue(footer.next_button.get_mapped())
-        dots = footer.get_center_widget()
-        self.assertTrue(dots.get_mapped())
-        self.assertGreater(dots.get_width(), 0)
-        dot_widgets = list(_descendants(dots))[1:]
-        self.assertEqual(len(dot_widgets), len(pages._planned_page_route(shared)))
-        self.assertEqual(sum(w.has_css_class("wizard-dot-active") for w in dot_widgets), 1)
+        self.assertIsNone(footer.get_center_widget())
+        self.assertIn("china-sources", pages._planned_page_route(shared))
         ok, bounds = footer.compute_bounds(window)
         self.assertTrue(ok)
         self.assertLessEqual(bounds.get_y() + bounds.get_height(), window.get_height())
@@ -150,9 +146,9 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         _settle()
 
         widgets = list(_descendants(page))
-        hero = next(w for w in widgets if w.has_css_class("installer-hero"))
+        header = next(w for w in widgets if w.has_css_class("installer-page-header"))
         footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
-        self.assertFalse(hero.get_visible())
+        self.assertTrue(header.get_visible())
         self.assertTrue(footer.get_mapped())
         self.assertTrue(any(isinstance(w, Gtk.ScrolledWindow)
                             and w.get_vscrollbar().get_mapped() for w in widgets))
@@ -172,13 +168,13 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         _settle()
 
         widgets = list(_descendants(page))
-        hero = next(w for w in widgets if w.has_css_class("installer-hero"))
+        header = next(w for w in widgets if w.has_css_class("installer-page-header"))
         scroll = next(w for w in widgets if isinstance(w, Gtk.ScrolledWindow))
         footer = next(w for w in widgets if w.has_css_class("wizard-navigation"))
         continue_button = next(w for w in widgets
                                if isinstance(w, Gtk.Button) and w.get_label() == "Next")
 
-        self.assertFalse(hero.get_visible())
+        self.assertTrue(header.get_visible())
         self.assertTrue(scroll.get_vscrollbar().get_mapped())
         self.assertTrue(footer.get_mapped())
         self.assertTrue(continue_button.get_mapped())
@@ -217,8 +213,8 @@ class SoftwarePageLayoutTests(unittest.TestCase):
         _settle()
 
         widgets = list(_descendants(page))
-        hero = next(w for w in widgets if w.has_css_class("installer-hero"))
-        self.assertTrue(hero.get_visible())
+        header = next(w for w in widgets if w.has_css_class("installer-page-header"))
+        self.assertTrue(header.get_visible())
 
     def test_bypass_payment_skips_edition_page_directly_to_disk(self):
         navigation = Adw.NavigationView()

@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Maks"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Bedste ydeevne — AnduinOS' anbefalede Swap-størrelse."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Bedste ydeevne — AnduinOS' anbefalede Swap-størrelse."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Opret nødgendarbejdelsesmiljø (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Reserverer 256 MiB til at inspicere og reparere systemet, selv når det ikke kan starte."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro inkluderer diskkryptering og nødgendarbejdelsesmiljøet. Besøg https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Ingen nye partitioner endnu. Tilføj en ESP efter behov og én Root-partition."
 
@@ -2214,9 +2211,6 @@ msgstr "Indtast din AnduinOS 2 Pro-aktiveringskode for at låse fuld diskkrypter
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Aktivér AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS-udgave"
@@ -2300,3 +2294,70 @@ msgstr "30 dages gratis forhåndsvisning (officielle supportsager ikke inkludere
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installer AnduinOS Pro-pakker"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Velkomst og sprog"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Tastatur og netværk"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Software og udgave"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Disk og lagerplads"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Konto og region"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Gennemgå og installér"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Vis eller skjul trinsidebjælke"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Aktuelt trin"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Ikke konfigureret endnu"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Klar til gennemgang"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Online"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Offline"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Community"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Konfigureret"
+
+msgid "System & Software"
+msgstr "System og software"
+
+msgid "Storage & Partitioning"
+msgstr "Lager og partitionering"
+
+msgid "Technical & partition details"
+msgstr "Tekniske oplysninger og partitionsdetaljer"

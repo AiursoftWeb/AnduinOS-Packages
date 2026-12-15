@@ -235,20 +235,20 @@ class EditionPageGuiTests(unittest.TestCase):
         try:
             win.present()
             _settle()
-            hero = next(w for w in _descendants(page) if w.has_css_class("installer-hero"))
-            self.assertTrue(hero.get_visible())
+            header = next(w for w in _descendants(page) if w.has_css_class("installer-page-header"))
+            self.assertTrue(header.get_visible())
 
             page.activation_widget.pro_radio.set_active(True)
             _settle(0.05)
-            self.assertTrue(hero.get_visible())
+            self.assertTrue(header.get_visible())
 
             page.activation_widget.community_radio.set_active(True)
             _settle(0.05)
-            self.assertTrue(hero.get_visible())
+            self.assertTrue(header.get_visible())
         finally:
             win.destroy()
 
-        # Small screen (800x600): hero hides automatically even for Community
+        # Small screen (800x600): calm borderless header stays visible and footer stays reachable
         shared_sm = {"lang": "en_US", "has_pro_entitlement": False, "pro_bypass_payment": False, "pro_activation_mode": "community"}
         nav_sm = Adw.NavigationView()
         page_sm = pages.build_edition_page(shared_sm, nav_sm)
@@ -261,8 +261,10 @@ class EditionPageGuiTests(unittest.TestCase):
         try:
             win_sm.present()
             _settle()
-            hero_sm = next(w for w in _descendants(page_sm) if w.has_css_class("installer-hero"))
-            self.assertFalse(hero_sm.get_visible())
+            header_sm = next(w for w in _descendants(page_sm) if w.has_css_class("installer-page-header"))
+            self.assertTrue(header_sm.get_visible())
+            footer_sm = next(w for w in _descendants(page_sm) if w.has_css_class("wizard-navigation"))
+            self.assertTrue(footer_sm.get_mapped())
         finally:
             win_sm.destroy()
 

@@ -26,7 +26,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk
 
 from i18n import _, N_
-from ui import icon_picture
+from ui import fixed_icon
 
 try:
     from anduinos_license import (
@@ -206,24 +206,28 @@ def _edition_choice_card(
         margin_start=6,
         margin_end=6,
     )
-    row.append(icon_picture(icon_name, 56))
+    row.append(fixed_icon(icon_name, 56))
     copy = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=4,
         hexpand=True,
+        halign=Gtk.Align.FILL,
         valign=Gtk.Align.CENTER,
     )
     title_label = Gtk.Label(
         label=title,
-        halign=Gtk.Align.START,
+        halign=Gtk.Align.FILL,
+        hexpand=True,
         xalign=0,
     )
     title_label.add_css_class("strategy-card-title")
     subtitle_label = Gtk.Label(
         label=subtitle,
-        halign=Gtk.Align.START,
+        halign=Gtk.Align.FILL,
+        hexpand=True,
         xalign=0,
         wrap=True,
+        natural_wrap_mode=Gtk.NaturalWrapMode.NONE,
     )
     subtitle_label.add_css_class("dim-label")
     copy.append(title_label)

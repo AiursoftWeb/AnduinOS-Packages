@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · 최대"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ 최적의 성능 — AnduinOS 권장 스왑 크기."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "최적의 성능 — AnduinOS 권장 스왑 크기."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "긴급 복구 환경 (RE) 만들기"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "시스템을 시작할 수 없을 때도 점검하고 복구할 수 있도록 256 MiB를 예약합니다."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro에는 디스크 암호화와 긴급 복구 환경이 포함됩니다. https://www.anduinos.com/pro 를 방문하세요"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "아직 새 파티션이 없습니다. 필요하면 ESP와 하나의 Root 파티션을 추가하세요."
 
@@ -2214,9 +2211,6 @@ msgstr "전체 디스크 암호화와 비상 복구 환경을 잠금 해제하�
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "AnduinOS 2 Pro 정품 인증"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS 에디션"
@@ -2300,3 +2294,70 @@ msgstr "30일 무료 미리보기(공식 지원 티켓 미포함). 미리보기�
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro 패키지 설치"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "환영 및 언어"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "키보드 및 네트워크"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "소프트웨어 및 에디션"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "디스크 및 저장소"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "계정 및 지역"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "검토 및 설치"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "단계 사이드바 전환"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "현재 단계"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "아직 설정되지 않음"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "검토 준비 완료"
+
+#: src/ui.py
+msgid "Online"
+msgstr "온라인"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "오프라인"
+
+#: src/ui.py
+msgid "Community"
+msgstr "커뮤니티"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "설정됨"
+
+msgid "System & Software"
+msgstr "시스템 및 소프트웨어"
+
+msgid "Storage & Partitioning"
+msgstr "저장소 및 파티션"
+
+msgid "Technical & partition details"
+msgstr "기술 및 파티션 세부 정보"

@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Maximalt"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Bäst prestanda — AnduinOS rekommenderade storlek på växlingsutrymmet."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Bäst prestanda — AnduinOS rekommenderade storlek på växlingsutrymmet."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Skapa nödåterställningsmiljö (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Reserverar 256 MiB för att inspektera och reparera systemet även när det inte kan starta."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro inkluderar diskkryptering och nödåterställningsmiljön. Besök https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Inga nya partitioner ännu. Lägg till en ESP vid behov och en Root-partition."
 
@@ -2214,9 +2211,6 @@ msgstr "Ange din aktiveringskod för AnduinOS 2 Pro för att låsa upp heldiskkr
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Aktivera AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS-utgåva"
@@ -2300,3 +2294,70 @@ msgstr "30 dagars kostnadsfri förhandsvisning (officiella supportärenden ingå
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installera AnduinOS Pro-paket"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Välkommen och språk"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Tangentbord och nätverk"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Programvara och utgåva"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Disk och lagring"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Konto och region"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Granska och installera"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Växla stegsidopanel"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Aktuellt steg"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Inte konfigurerat ännu"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Redo att granska"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Online"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Offline"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Community"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Konfigurerat"
+
+msgid "System & Software"
+msgstr "System och programvara"
+
+msgid "Storage & Partitioning"
+msgstr "Lagring och partitionering"
+
+msgid "Technical & partition details"
+msgstr "Tekniska detaljer och partitioner"

@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Μέγιστο"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Καλύτερη απόδοση — Συνιστώμενο μέγεθος Swap από το AnduinOS."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Καλύτερη απόδοση — Συνιστώμενο μέγεθος Swap από το AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Δημιουργία περιβάλλοντος έκτακτης ανά�
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Δεσμεύει 256 MiB για έλεγχο και επισκευή του συστήματος ακόμη και όταν δεν μπορεί να εκκινήσει."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "Το AnduinOS 2 Pro περιλαμβάνει κρυπτογράφηση δίσκου και το περιβάλλον έκτακτης ανάκτησης. Επισκεφθείτε https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Δεν υπάρχουν ακόμη νέα διαμερίσματα. Προσθέστε ένα ESP αν χρειάζεται και ένα διαμέρισμα Root."
 
@@ -2214,9 +2211,6 @@ msgstr "Εισαγάγετε τον κωδικό AnduinOS 2 Pro για να ξε
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Ενεργοποίηση AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Έκδοση AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "Δωρεάν προεπισκόπηση 30 ημερών (δεν περι
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Εγκατάσταση πακέτων AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Καλωσόρισμα και γλώσσα"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Πληκτρολόγιο και δίκτυο"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Λογισμικό και έκδοση"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Δίσκος και αποθήκευση"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Λογαριασμός και περιοχή"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Έλεγχος και εγκατάσταση"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Εναλλαγή πλαϊνής στήλης βημάτων"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Τρέχον βήμα"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Δεν έχει ρυθμιστεί ακόμη"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Έτοιμο για έλεγχο"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Σε σύνδεση"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Εκτός σύνδεσης"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Κοινότητα"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Ρυθμίστηκε"
+
+msgid "System & Software"
+msgstr "Σύστημα και λογισμικό"
+
+msgid "Storage & Partitioning"
+msgstr "Αποθήκευση και κατατμήσεις"
+
+msgid "Technical & partition details"
+msgstr "Τεχνικές λεπτομέρειες και κατατμήσεις"

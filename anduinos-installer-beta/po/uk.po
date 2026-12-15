@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} ГіБ · Максимум"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Найкраща продуктивність — розмір простору підкачки, рекомендований AnduinOS."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Найкраща продуктивність — розмір простору підкачки, рекомендований AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Створити аварійне середовище відновле�
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Резервує 256 МіБ для перевірки й відновлення системи, навіть якщо вона не може запуститися."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro містить шифрування диска та аварійне середовище відновлення. Відвідайте https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Нових розділів ще немає. За потреби додайте ESP і один розділ Root."
 
@@ -2214,9 +2211,6 @@ msgstr "Введіть код активації AnduinOS 2 Pro, щоб відк
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Активувати AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Випуск AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "30-денний безкоштовний попередній перег
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Встановлення пакунків AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Вітання і мова"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Клавіатура і мережа"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "ПЗ та редакція"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Диск і сховище"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Обліковий запис і регіон"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Перевірка і встановлення"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Показати або приховати панель кроків"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Поточний крок"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Ще не налаштовано"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Готово до перевірки"
+
+#: src/ui.py
+msgid "Online"
+msgstr "У мережі"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Автономно"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Спільнота"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Налаштовано"
+
+msgid "System & Software"
+msgstr "Система та програми"
+
+msgid "Storage & Partitioning"
+msgstr "Сховище та розмітка"
+
+msgid "Technical & partition details"
+msgstr "Технічні відомості та розділи"

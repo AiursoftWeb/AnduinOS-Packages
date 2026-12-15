@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · max"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Paras suorituskyky — AnduinOSin suosittelema swap-koko."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Paras suorituskyky — AnduinOSin suosittelema swap-koko."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Luo hätäpalautusympäristö (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Varaa 256 MiB järjestelmän tarkistamiseen ja korjaamiseen myös silloin, kun se ei käynnisty."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro sisältää levynsalauksen ja hätäpalautusympäristön. Käy osoitteessa https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Ei vielä uusia osioita. Lisää tarvittaessa ESP-osio ja yksi Root-osio."
 
@@ -2214,9 +2211,6 @@ msgstr "Anna AnduinOS 2 Pro -aktivointikoodisi avataksesi koko levyn salauksen j
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Aktivoi AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS-versio"
@@ -2300,3 +2294,70 @@ msgstr "30 päivän maksuton esikatselu (ei sisällä virallisia tukipyyntöjä)
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Asenna AnduinOS Pro -paketit"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Tervetuloa ja kieli"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Näppäimistö ja verkko"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Ohjelmisto ja versio"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Levy ja tallennustila"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Tili ja alue"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Tarkista ja asenna"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Näytä tai piilota vaihepalkki"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Nykyinen vaihe"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Ei vielä määritetty"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Valmis tarkistettavaksi"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Verkossa"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Offline"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Yhteisö"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Määritetty"
+
+msgid "System & Software"
+msgstr "Järjestelmä ja ohjelmisto"
+
+msgid "Storage & Partitioning"
+msgstr "Tallennustila ja osiointi"
+
+msgid "Technical & partition details"
+msgstr "Tekniset tiedot ja osiotiedot"

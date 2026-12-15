@@ -37,21 +37,16 @@ class DiskEncryptionPageTests(unittest.TestCase):
                     page = pages.build_disk_layout_page(shared, Mock())
                 widgets = list(descendants(page))
                 self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
-                self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+                self.assertTrue(any(w.has_css_class("installer-page-header") for w in widgets))
                 self.assertTrue(any(
-                    isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                    isinstance(w, Gtk.Label) and w.has_css_class("installer-page-header-title")
                     and w.get_text() == "配置存储和交换空间"
                     for w in widgets
                 ))
                 self.assertFalse(any(isinstance(w, Adw.PasswordEntryRow) for w in widgets))
                 self.assertFalse(any(isinstance(w, Gtk.CheckButton) for w in widgets))
                 self.assertFalse(shared["include_recovery"])
-                self.assertTrue(any(
-                    isinstance(w, Gtk.LinkButton)
-                    and w.get_label() == "AnduinOS 2 Pro 包含磁盘加密与紧急恢复环境功能，请访问 https://www.anduinos.com/pro"
-                    and w.get_uri() == "https://www.anduinos.com/pro"
-                    for w in widgets
-                ))
+                self.assertFalse(any(isinstance(w, Gtk.LinkButton) for w in widgets))
         self.assertEqual(pages._manual_role_choices("en_US"), ["ESP", "Root"])
 
     def test_unencrypted_next_requires_confirmation_and_encrypted_next_does_not(self):
@@ -450,9 +445,9 @@ class Ext4StoragePageTests(unittest.TestCase):
                                  for w in descendants(page)))
             widgets = list(descendants(page))
             self.assertFalse(any(w.has_css_class("installer-hero") for w in widgets))
-            self.assertTrue(any(w.has_css_class("installer-compact-header") for w in widgets))
+            self.assertTrue(any(w.has_css_class("installer-page-header") for w in widgets))
             self.assertTrue(any(
-                isinstance(w, Gtk.Label) and w.has_css_class("title-3")
+                isinstance(w, Gtk.Label) and w.has_css_class("installer-page-header-title")
                 and w.get_text() == "Advanced: Manual Partitioning"
                 for w in widgets
             ))

@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Maximum"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Beste Leistung – von AnduinOS empfohlene Swap-Größe."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Beste Leistung – von AnduinOS empfohlene Swap-Größe."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Notfall-Wiederherstellungsumgebung (RE) erstellen"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Reserviert 256 MiB, um das System auch dann zu prüfen und zu reparieren, wenn es nicht starten kann."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro enthält Festplattenverschlüsselung und die Notfall-Wiederherstellungsumgebung. Besuchen Sie https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Noch keine neuen Partitionen. Fügen Sie bei Bedarf eine ESP und eine Root-Partition hinzu."
 
@@ -2214,9 +2211,6 @@ msgstr "Geben Sie Ihren AnduinOS 2 Pro-Aktivierungscode ein, um vollständige Fe
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "AnduinOS 2 Pro aktivieren"
 
 msgid "AnduinOS edition"
 msgstr "AnduinOS-Edition"
@@ -2300,3 +2294,70 @@ msgstr "30 Tage kostenlose Vorschau (offizielle Support-Tickets nicht enthalten)
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS-Pro-Pakete installieren"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Willkommen & Sprache"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Tastatur & Netzwerk"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Software & Edition"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Laufwerk & Speicher"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Konto & Region"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Prüfen & Installieren"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Schritt-Seitenleiste umschalten"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Aktueller Schritt"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Noch nicht eingerichtet"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Bereit zur Prüfung"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Online"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Offline"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Community"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Eingerichtet"
+
+msgid "System & Software"
+msgstr "System und Software"
+
+msgid "Storage & Partitioning"
+msgstr "Speicher und Partitionierung"
+
+msgid "Technical & partition details"
+msgstr "Technische Details und Partitionen"

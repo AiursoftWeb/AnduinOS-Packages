@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Tối đa"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Hiệu suất tối ưu — Kích thước Swap được AnduinOS khuyến nghị."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Hiệu suất tối ưu — Kích thước Swap được AnduinOS khuyến nghị."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Tạo môi trường khôi phục khẩn cấp (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Dành riêng 256 MiB để kiểm tra và sửa chữa hệ thống ngay cả khi không thể khởi động."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro bao gồm mã hóa ổ đĩa và môi trường khôi phục khẩn cấp. Truy cập https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Chưa có phân vùng mới nào. Thêm một phân vùng ESP nếu cần và một phân vùng Root."
 
@@ -2214,9 +2211,6 @@ msgstr "Nhập mã kích hoạt AnduinOS 2 Pro để mở khóa mã hóa toàn b
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Kích hoạt AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Phiên bản AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "Dùng thử miễn phí 30 ngày (không bao gồm yêu cầu hỗ trợ
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Cài đặt các gói AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Chào mừng & Ngôn ngữ"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Bàn phím & Mạng"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Phần mềm & Phiên bản"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Đĩa & Lưu trữ"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Tài khoản & Khu vực"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Xem lại & Cài đặt"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Bật/tắt thanh bên các bước"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Bước hiện tại"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Chưa cấu hình"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Sẵn sàng xem lại"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Trực tuyến"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Cộng đồng"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Đã cấu hình"
+
+msgid "System & Software"
+msgstr "Hệ thống & Phần mềm"
+
+msgid "Storage & Partitioning"
+msgstr "Lưu trữ & Phân vùng"
+
+msgid "Technical & partition details"
+msgstr "Chi tiết kỹ thuật & phân vùng"

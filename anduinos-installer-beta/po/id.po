@@ -1808,8 +1808,8 @@ msgid "{size} GiB · Max"
 msgstr "{size} GiB · Maks"
 
 #: src/pages.py:2895
-msgid "✓ Best performance — AnduinOS recommended Swap size."
-msgstr "✓ Kinerja terbaik — ukuran Swap yang direkomendasikan AnduinOS."
+msgid "Best performance — AnduinOS recommended Swap size."
+msgstr "Kinerja terbaik — ukuran Swap yang direkomendasikan AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2146,9 +2146,6 @@ msgstr "Buat lingkungan pemulihan darurat (RE)"
 msgid "Reserves 256 MiB to inspect and repair the system even when it cannot start."
 msgstr "Menyediakan 256 MiB untuk memeriksa dan memperbaiki sistem meskipun tidak dapat dimulai."
 
-msgid "AnduinOS 2 Pro includes disk encryption and the emergency recovery environment. Visit https://www.anduinos.com/pro"
-msgstr "AnduinOS 2 Pro menyertakan enkripsi disk dan lingkungan pemulihan darurat. Kunjungi https://www.anduinos.com/pro"
-
 msgid "No new partitions yet. Add an ESP if needed and one Root partition."
 msgstr "Belum ada partisi baru. Tambahkan ESP jika diperlukan dan satu partisi Root."
 
@@ -2214,9 +2211,6 @@ msgstr "Masukkan kode aktivasi AnduinOS 2 Pro Anda untuk membuka enkripsi disk p
 
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
-
-msgid "Activate AnduinOS 2 Pro"
-msgstr "Aktifkan AnduinOS 2 Pro"
 
 msgid "AnduinOS edition"
 msgstr "Edisi AnduinOS"
@@ -2300,3 +2294,70 @@ msgstr "Pratinjau gratis 30 hari (tidak termasuk tiket dukungan resmi). Semua ya
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Pasang paket AnduinOS Pro"
+
+#: src/ui.py
+msgid "Welcome & Language"
+msgstr "Sambutan & Bahasa"
+
+#: src/ui.py
+msgid "Keyboard & Network"
+msgstr "Papan Tik & Jaringan"
+
+#: src/ui.py
+msgid "Software & Edition"
+msgstr "Perangkat Lunak & Edisi"
+
+#: src/ui.py
+msgid "Disk & Storage"
+msgstr "Disk & Penyimpanan"
+
+#: src/ui.py
+msgid "Account & Region"
+msgstr "Akun & Wilayah"
+
+#: src/ui.py
+msgid "Review & Install"
+msgstr "Tinjau & Pasang"
+
+#: src/ui.py
+
+#: src/main.py
+msgid "Toggle steps sidebar"
+msgstr "Tampilkan atau sembunyikan bilah langkah"
+
+#: src/ui.py
+msgid "Current step"
+msgstr "Langkah saat ini"
+
+#: src/ui.py
+msgid "Not configured yet"
+msgstr "Belum diatur"
+
+#: src/ui.py
+msgid "Ready to review"
+msgstr "Siap ditinjau"
+
+#: src/ui.py
+msgid "Online"
+msgstr "Daring"
+
+#: src/ui.py
+msgid "Offline"
+msgstr "Luring"
+
+#: src/ui.py
+msgid "Community"
+msgstr "Komunitas"
+
+#: src/ui.py
+msgid "Configured"
+msgstr "Diatur"
+
+msgid "System & Software"
+msgstr "Sistem & Perangkat Lunak"
+
+msgid "Storage & Partitioning"
+msgstr "Penyimpanan & Partisi"
+
+msgid "Technical & partition details"
+msgstr "Detail teknis & partisi"
