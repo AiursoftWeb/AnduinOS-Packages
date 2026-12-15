@@ -10,6 +10,8 @@ need_cmd unzip unzip
 need_cmd patch patch
 need_cmd python3 python3
 need_cmd glib-compile-schemas libglib2.0-bin
+need_cmd msgunfmt gettext
+need_cmd msgfmt gettext
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 archive_v85="$(mktemp)"
@@ -74,6 +76,117 @@ PYEOF
             "$script_dir/patches/04-require-dual-gpu-for-discrete-gpu-menu.patch"; do
             patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 < "$patch_file"
         done
+        if [[ "$suite" == stonking ]]; then
+            patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
+                < "$script_dir/patches/05-add-appearance-settings-menu.patch"
+
+            # Inject 28 official non-source language translations for
+            # "Appearance Settings" into ding.mo (Stonking GTK 4 menu only).
+            python3 - "$destination/locale" <<'PYEOF'
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+locale_dir = Path(sys.argv[1])
+MSGID = "Appearance Settings"
+# Translations generated via aiursoft-background-jobs:latest and aligned with
+# AnduinOS' 28 official non-source languages (en_US is the source string).
+TRANSLATIONS = {
+    "ar": "إعدادات المظهر",
+    "zh_CN": "外观设置",
+    "zh_HK": "外觀設定",
+    "zh_TW": "外觀設定",
+    "da": "Udseendesindstillinger",
+    "nl": "Uiterlijkinstellingen",
+    "en_GB": "Appearance Settings",
+    "fi": "Ulkoasuasetukset",
+    "fr": "Paramètres d’apparence",
+    "de": "Aussehen-Einstellungen",
+    "el": "Ρυθμίσεις εμφάνισης",
+    "hr": "Postavke izgleda",
+    "hi": "उपस्थिति सेटिंग्स",
+    "id": "Pengaturan Penampilan",
+    "it": "Impostazioni di aspetto",
+    "ja": "外観設定",
+    "ko": "외관 설정",
+    "pl": "Ustawienia wyglądu",
+    "pt": "Definições de aparência",
+    "pt_BR": "Configurações de aparência",
+    "ro": "Setări aspect",
+    "ru": "Настройки внешнего вида",
+    "es": "Ajustes de apariencia",
+    "sv": "Utseendeanpassningar",
+    "th": "การตั้งค่ารูปลักษณ์",
+    "tr": "Görünüm Ayarları",
+    "uk": "Налаштування оформлення",
+    "vi": "Cài đặt giao diện",
+}
+
+
+def po_escape(value: str) -> str:
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
+existing_count = 0
+created_count = 0
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_po = Path(tmp) / "ding.po"
+    entry_pattern = re.compile(
+        r'(?m)^msgid "' + re.escape(MSGID) + r'"\nmsgstr "(?:[^"\\]|\\.)*"$'
+    )
+    for lang, translated in TRANSLATIONS.items():
+        escaped = po_escape(translated)
+        mo_dir = locale_dir / lang / "LC_MESSAGES"
+        mo_file = mo_dir / "ding.mo"
+        if mo_file.is_file():
+            decompiled = subprocess.run(
+                ["msgunfmt", "--no-wrap", str(mo_file)],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+            replacement = f'msgid "{MSGID}"\nmsgstr "{escaped}"'
+            if entry_pattern.search(decompiled):
+                po_text = entry_pattern.sub(lambda _m: replacement, decompiled, count=1)
+            else:
+                po_text = decompiled.rstrip("\n") + "\n\n" + replacement + "\n"
+            existing_count += 1
+        else:
+            mo_dir.mkdir(parents=True, exist_ok=True)
+            (locale_dir / lang).chmod(0o755)
+            mo_dir.chmod(0o755)
+            po_text = (
+                'msgid ""\n'
+                'msgstr ""\n'
+                '"Project-Id-Version: ding-anduinos\\n"\n'
+                '"PO-Revision-Date: 2026-12-15 00:00+0000\\n"\n'
+                '"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\\n"\n'
+                f'"Language-Team: {lang}\\n"\n'
+                f'"Language: {lang}\\n"\n'
+                '"MIME-Version: 1.0\\n"\n'
+                '"Content-Type: text/plain; charset=UTF-8\\n"\n'
+                '"Content-Transfer-Encoding: 8bit\\n"\n'
+                "\n"
+                f'msgid "{MSGID}"\n'
+                f'msgstr "{escaped}"\n'
+            )
+            created_count += 1
+        tmp_po.write_text(po_text, encoding="utf-8")
+        subprocess.run(
+            ["msgfmt", "--check", "-o", str(mo_file), str(tmp_po)],
+            check=True,
+        )
+        mo_file.chmod(0o644)
+
+print(
+    f"[stonking] Injected '{MSGID}' into ding.mo for "
+    f"{existing_count + created_count} official languages "
+    f"({existing_count} updated, {created_count} created)"
+)
+PYEOF
+        fi
     fi
 
     chmod 755 "$destination/app/ding.js"
