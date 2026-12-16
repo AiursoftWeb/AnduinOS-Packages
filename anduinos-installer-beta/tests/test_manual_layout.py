@@ -11,6 +11,7 @@ from installer_core.manual_layout import (
     ManualPartitionRole,
     ManualStorageSelection,
     manual_available_extents,
+    manual_layout_block_reason,
     validate_manual_selection,
 )
 from installer_core.model import DiskIdentity, Filesystem
@@ -393,6 +394,51 @@ class ManualLayoutTests(unittest.TestCase):
             with self.subTest(disk=blocked):
                 with self.assertRaises(ManualLayoutError):
                     validate_manual_selection(blocked, selection())
+
+    def test_inactive_luks_partition_is_allowed_when_reinitializing_or_deleting(self):
+        disk = manual_disk()
+        luks_disk = replace(
+            disk,
+            partitions=(
+                disk.partitions[0],
+                replace(disk.partitions[1], filesystem_type="crypto_LUKS"),
+            ),
+        )
+
+        # Case 1: Reinitializing GPT wipes the entire disk, including inactive LUKS.
+        reinit_choice = selection(
+            reinitialize=True,
+            reused_esp=None,
+            new_partitions=(
+                ManualPartitionRequest(ManualPartitionRole.EFI_SYSTEM, 1, 1024),
+                ManualPartitionRequest(ManualPartitionRole.ROOT, 1025, 100 * 1024),
+            ),
+        )
+        self.assertEqual(
+            manual_layout_block_reason(luks_disk, reinitialize_gpt=True),
+            "",
+        )
+        validate_manual_selection(luks_disk, reinit_choice)
+
+        # Case 2: Explicitly deleting the inactive LUKS partition while preserving ESP.
+        delete_choice = selection(
+            deleted=("part-2",),
+            new_partitions=(
+                ManualPartitionRequest(ManualPartitionRole.ROOT, 1025, 100 * 1024),
+            ),
+        )
+        self.assertEqual(
+            manual_layout_block_reason(
+                luks_disk, reinitialize_gpt=False, deleted_partuuids=("part-2",)
+            ),
+            "",
+        )
+        validate_manual_selection(luks_disk, delete_choice)
+
+        # Case 3: Active/unlocked LUKS (nested crypt descendant) stays blocked even on GPT reinit.
+        active_luks_disk = replace(luks_disk, unsupported_descendant_types=("crypt",))
+        with self.assertRaisesRegex(ManualLayoutError, "nested storage: crypt"):
+            validate_manual_selection(active_luks_disk, reinit_choice)
 
 
 if __name__ == "__main__":

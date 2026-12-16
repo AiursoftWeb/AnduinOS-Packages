@@ -724,8 +724,13 @@ listview.installer-list-view {
 }
 
 .partition-status-new {
-  background-color: alpha(@accent_bg_color, 0.16);
-  color: @accent_color;
+  background-color: color-mix(in srgb, #06b6d4 18%, transparent);
+  color: #0e7490;
+}
+
+.installer-dark .partition-status-new {
+  background-color: color-mix(in srgb, #06b6d4 22%, transparent);
+  color: #7ee8f7;
 }
 
 .partition-status-resize {
@@ -734,8 +739,8 @@ listview.installer-list-view {
 }
 
 .partition-creator {
-  background-color: alpha(@accent_bg_color, 0.055);
-  border: 1px solid alpha(@accent_bg_color, 0.16);
+  background-color: color-mix(in srgb, var(--accent-bg-color, @accent_bg_color) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-bg-color, @accent_bg_color) 18%, transparent);
   border-radius: 14px;
   padding: 12px;
 }

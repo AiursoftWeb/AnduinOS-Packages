@@ -396,7 +396,9 @@ def manual_layout_block_reason(
                 "Manual editing does not support modifying bitlocker: "
                 f"{partition.identity.path}"
             )
-        if filesystem in UNSUPPORTED_MANUAL_FILESYSTEMS:
+        if filesystem in UNSUPPORTED_MANUAL_FILESYSTEMS and not (
+            reinitialize_gpt or partition.identity.partuuid in deleted
+        ):
             return (
                 "Manual editing does not support "
                 f"{filesystem}: {partition.identity.path}"
