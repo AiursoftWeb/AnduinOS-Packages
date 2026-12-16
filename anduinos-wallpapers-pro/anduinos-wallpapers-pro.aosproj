@@ -1,13 +1,13 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-wallpapers-pro</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Exclusive high-resolution wallpapers for AnduinOS 2 Pro</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com/pro</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
-    <LicenseType>GPL-3.0</LicenseType>
+    <LicenseType>GPL-3.0-only AND LicenseRef-AnduinOS-Wallpapers-Pro</LicenseType>
     <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
     <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
     <TargetDistro>anduinos</TargetDistro>
@@ -29,6 +29,7 @@
   <ItemGroup>
     <IncludeFolder Include="assets/wallpapers/" Target="/usr/share/anduinos-pro-wallpapers/wallpapers/" />
     <IncludeFile Include="assets/anduinos-pro.xml" Target="/usr/share/anduinos-pro-wallpapers/anduinos-pro.xml" Mode="644" />
+    <IncludeFile Include="COPYRIGHT" Target="/usr/share/doc/anduinos-wallpapers-pro/copyright" Mode="644" />
     <IncludeScript Include="scripts/sync-wallpapers" Target="/usr/libexec/anduinos-wallpapers-pro/sync-wallpapers" />
   </ItemGroup>
 

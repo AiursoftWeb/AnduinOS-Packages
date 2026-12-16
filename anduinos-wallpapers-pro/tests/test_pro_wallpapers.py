@@ -281,6 +281,45 @@ class ProWallpapersPackageTests(unittest.TestCase):
             self.assertIn("previously installed Pro wallpapers have been kept", err2.getvalue())
             self.assertTrue(xml_target.is_file())
 
+    def test_copyright_and_license_metadata_split_scripts_from_wallpapers(self):
+        copyright_path = ROOT / "COPYRIGHT"
+        aosproj_path = ROOT / "anduinos-wallpapers-pro.aosproj"
+        self.assertTrue(copyright_path.is_file(), "COPYRIGHT file must exist")
+
+        copyright_text = copyright_path.read_text(encoding="utf-8")
+        aosproj_tree = ET.parse(aosproj_path)
+
+        license_node = aosproj_tree.find(".//LicenseType")
+        self.assertIsNotNone(license_node)
+        license_type = (license_node.text or "").strip()
+        self.assertNotIn(license_type, ("GPL-3.0", "GPL-3.0-only", "GPL-3.0-or-later"))
+        self.assertIn("GPL-3.0-only", license_type)
+        self.assertIn("LicenseRef-AnduinOS-Wallpapers-Pro", license_type)
+
+        include_files = {
+            (node.attrib.get("Include"), node.attrib.get("Target"))
+            for node in aosproj_tree.findall(".//IncludeFile")
+        }
+        self.assertIn(
+            ("COPYRIGHT", "/usr/share/doc/anduinos-wallpapers-pro/copyright"),
+            include_files,
+            "COPYRIGHT must be installed to /usr/share/doc/anduinos-wallpapers-pro/copyright",
+        )
+
+        # Every bundled wallpaper file must be explicitly accounted for in COPYRIGHT.
+        for path in sorted((ROOT / "assets" / "wallpapers").iterdir()):
+            if path.is_file():
+                self.assertIn(
+                    f"assets/wallpapers/{path.name}",
+                    copyright_text,
+                    f"{path.name} missing from COPYRIGHT",
+                )
+
+        # Photographer attribution and non-open-source redistribution restriction must stay intact.
+        self.assertIn("Copyright: 2026 aimeeking", copyright_text)
+        self.assertIn("NOT licensed under the GNU GPL", copyright_text)
+        self.assertIn("third-party commercial redistribution", copyright_text)
+
 
 if __name__ == "__main__":
     unittest.main()
