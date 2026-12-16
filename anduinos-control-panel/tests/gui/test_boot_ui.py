@@ -11,6 +11,76 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 
 
+def build_inspection(
+    *,
+    mode='automatic',
+    seconds=None,
+    bfd='unavailable',
+    dual_boot=True,
+    grub_cfg_status='synced',
+    external_sections=(),
+    safety_min=None,
+    safety_menu=False,
+    reboot_to_firmware='available',
+    reboot_to_boot_menu='available',
+    boot_state='normal',
+    policy_engine_installed=True,
+):
+    entries = [
+        {
+            'section': '10_linux',
+            'title': 'AnduinOS',
+            'entry_id': 'gnulinux-simple-abc',
+            'classes': ['anduinos', 'gnu-linux', 'os'],
+            'is_foreign_os': False,
+            'is_selectable_default': True,
+            'index': 0,
+            'conditional': False,
+        }
+    ]
+    if dual_boot:
+        entries.append(
+            {
+                'section': '30_os-prober',
+                'title': 'Windows Boot Manager (on /dev/nvme0n1p1)',
+                'entry_id': 'osprober-efi-1234',
+                'classes': ['windows', 'os'],
+                'is_foreign_os': True,
+                'is_selectable_default': True,
+                'index': 1,
+                'conditional': False,
+            }
+        )
+    return {
+        'requested': {
+            'mode': mode,
+            'seconds': seconds,
+            'explicit_style': 'menu' if mode == 'explicit' else None,
+            'recordfail_timeout': 30,
+            'legacy_style': None,
+        },
+        'capabilities': {
+            'persistent_environment': bfd,
+            'boot_failure_detection': bfd,
+            'one_shot_boot': bfd,
+            'reboot_to_firmware': reboot_to_firmware,
+            'reboot_to_boot_menu': reboot_to_boot_menu,
+        },
+        'safety_constraints': {
+            'min_timeout': safety_min,
+            'require_menu': safety_menu,
+            'sources': ['11_anduinos_intel_xe.cfg'] if safety_min else [],
+        },
+        'entries': entries if grub_cfg_status != 'unreadable' else [],
+        'operating_systems_known': grub_cfg_status != 'unreadable',
+        'grub_cfg_status': grub_cfg_status,
+        'external_timeout_sections': list(external_sections),
+        'config_externally_unsupported': False,
+        'boot_state': boot_state,
+        'policy_engine_installed': policy_engine_installed,
+    }
+
+
 class BootUiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -24,10 +94,11 @@ class BootUiTests(unittest.TestCase):
 
     def setUp(self):
         app = self.module
+        self.initial_inspection = build_inspection(grub_cfg_status='unreadable')
         self.patches = [
             patch.object(app.ControlPanelWindow, '_rebuild_categories'),
             patch.object(app, '_', side_effect=lambda value: value),
-            patch.object(app, 'read_grub_timeouts', return_value=type('Timeout', (), {'normal': 10, 'after_interrupted_boot': 10})()),
+            patch.object(app, 'inspect_boot_policy', side_effect=lambda: self.initial_inspection),
             patch.object(app, 'read_grub_display_mode', return_value='automatic'),
         ]
         for item in self.patches:
@@ -43,6 +114,9 @@ class BootUiTests(unittest.TestCase):
             child = child.get_next_sibling()
 
     def tearDown(self):
+        for toplevel in list(self.module.Gtk.Window.list_toplevels()):
+            if isinstance(toplevel, self.module.Adw.MessageDialog):
+                toplevel.destroy()
         if self.window._boot_settings_window is not None:
             self.window._boot_settings_window.destroy()
         self.window.destroy()
@@ -58,15 +132,52 @@ class BootUiTests(unittest.TestCase):
                 self.fail('UI worker did not finish')
             time.sleep(.005)
 
-    def load(self, current='gnulinux-simple-abc', return_code=0):
-        data = {'entries': [{'id': 'gnulinux-simple-abc', 'title': 'AnduinOS'}, {'id': 'osprober-efi-1234', 'title': 'Windows Boot Manager (on /dev/nvme0n1p1)'}], 'current': current}
+    def info_value(self, title):
+        row = self.action_rows[title]
+        labels = [
+            w.get_label()
+            for w in self.walk(row)
+            if isinstance(w, self.module.Gtk.Label)
+            and w.get_label()
+            and w.get_label() not in {row.get_title(), row.get_subtitle() or ''}
+        ]
+        self.assertEqual(len(labels), 1, f'Expected 1 suffix label on {title}, got {labels}')
+        return labels[0]
+
+    def load(self, current='gnulinux-simple-abc', return_code=0, inspection=None):
+        resolved_inspection = (
+            inspection if inspection is not None else build_inspection()
+        )
+        entries = [
+            {'id': 'gnulinux-simple-abc', 'title': 'AnduinOS'},
+            *(
+                [{'id': 'osprober-efi-1234', 'title': 'Windows Boot Manager (on /dev/nvme0n1p1)'}]
+                if any(item.get('is_foreign_os') for item in resolved_inspection.get('entries', ()))
+                else []
+            ),
+        ]
+        data = {
+            'entries': entries,
+            'current': current,
+            'inspection': resolved_inspection,
+        }
         with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], return_code, json.dumps(data), '')) as run:
             if self.window._boot_settings_window is None:
                 self.window._show_boot_settings()
                 self.dialog = self.window._boot_settings_window
                 widgets = list(self.walk(self.dialog))
                 self.rows = {w.get_title(): w for w in widgets if isinstance(w, self.module.Adw.ComboRow)}
+                self.action_rows = {
+                    w.get_title(): w
+                    for w in widgets
+                    if isinstance(w, self.module.Adw.ActionRow)
+                    and not isinstance(w, self.module.Adw.ComboRow)
+                }
                 self.buttons = {w.get_label(): w for w in widgets if isinstance(w, self.module.Gtk.Button)}
+                self.warning_labels = [
+                    w for w in widgets
+                    if isinstance(w, self.module.Gtk.Label) and w.has_css_class('warning')
+                ]
             else:
                 self.buttons['Retry'].emit('clicked')
             self.assertFalse(self.buttons['Retry'].get_visible())
@@ -75,10 +186,23 @@ class BootUiTests(unittest.TestCase):
             self.assertEqual(run.call_count, 1)
             self.assertEqual(run.call_args.args[0], ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'list-systems'])
 
-    def test_opening_window_automatically_loads_once(self):
+    def select_timeout_label(self, label):
+        row = self.rows['Boot menu wait time']
+        model = row.get_model()
+        choices = [model.get_string(i) for i in range(model.get_n_items())]
+        row.set_selected(choices.index(label))
+
+    def test_opening_window_automatically_loads_once_and_displays_automatic_summary(self):
         self.load()
         self.assertFalse(self.buttons['Retry'].get_visible())
         self.assertTrue(self.rows['Default operating system'].get_sensitive())
+        timeout = self.rows['Boot menu wait time']
+        self.assertEqual(timeout.get_selected_item().get_string(), 'Automatic')
+        self.assertEqual(self.info_value('Operating systems'), 'Multiple detected')
+        self.assertEqual(self.info_value('Boot failure detection'), 'Unavailable')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '10 seconds')
+        self.assertEqual(self.info_value('Menu visibility'), 'Visible')
+
         display = self.rows['Display mode']
         self.assertEqual([display.get_model().get_string(i) for i in range(3)],
                          ['High resolution (if available)', 'Automatic', 'Large text mode'])
@@ -95,6 +219,132 @@ class BootUiTests(unittest.TestCase):
             run.assert_not_called()
         self.assertIs(self.dialog, self.window._boot_settings_window)
 
+    def test_single_system_automatic_distinguishes_boot_failure_detection_capability(self):
+        self.load(inspection=build_inspection(dual_boot=False, bfd='available'))
+        self.assertEqual(self.info_value('Operating systems'), 'Single system')
+        self.assertEqual(self.info_value('Boot failure detection'), 'Available')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '3 seconds')
+        self.assertEqual(self.info_value('Menu visibility'), 'Hidden')
+
+    def test_explicit_zero_seconds_and_indefinite_are_allowed_on_dual_boot(self):
+        self.load()
+        self.select_timeout_label('0 seconds')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '0 seconds')
+        self.assertEqual(self.info_value('Menu visibility'), 'Hidden')
+        self.assertTrue(self.warning_labels[0].get_visible())
+        self.assertIn('other operating systems cannot be chosen', self.warning_labels[0].get_label())
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', '0', 'automatic'],
+        )
+
+        self.select_timeout_label('Wait indefinitely')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Wait indefinitely')
+        self.assertEqual(self.info_value('Menu visibility'), 'Visible')
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'indefinite', 'automatic'],
+        )
+
+    def test_legacy_pending_preserves_behavior_until_user_confirms(self):
+        self.initial_inspection = build_inspection(mode='legacy-pending', grub_cfg_status='unreadable')
+        self.load(inspection=build_inspection(mode='legacy-pending', dual_boot=True))
+        timeout = self.rows['Boot menu wait time']
+        self.assertEqual(timeout.get_selected_item().get_string(), 'Legacy setting (pending confirmation)')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '10 seconds')
+        self.assertTrue(self.warning_labels[0].get_visible())
+
+        # Display-only save preserves legacy-pending ("unchanged").
+        self.rows['Display mode'].set_selected(0)
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'unchanged', 'high-resolution'],
+        )
+        self.assertEqual(timeout.get_selected_item().get_string(), 'Legacy setting (pending confirmation)')
+
+        # Explicitly confirming Automatic removes the legacy placeholder.
+        self.select_timeout_label('Automatic')
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'high-resolution'],
+        )
+        choices = [timeout.get_model().get_string(i) for i in range(timeout.get_model().get_n_items())]
+        self.assertNotIn('Legacy setting (pending confirmation)', choices)
+        self.assertEqual(timeout.get_selected_item().get_string(), 'Automatic')
+
+    def test_driver_safety_constraint_and_externally_managed_reporting(self):
+        self.load(inspection=build_inspection(dual_boot=False, bfd='available', safety_min=5, safety_menu=True))
+        self.assertEqual(self.info_value('Effective boot menu timeout'), '5 seconds')
+        self.assertEqual(self.info_value('Menu visibility'), 'Visible')
+        self.assertIn('at least 5 seconds', self.warning_labels[0].get_label())
+
+        self.select_timeout_label('Wait indefinitely')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Wait indefinitely')
+
+        self.load(inspection=build_inspection(external_sections=('99_custom_timeout',)))
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
+        self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+
+    def test_upstream_grub_stays_externally_managed_and_guides_to_secure_boot(self):
+        self.load(
+            inspection=build_inspection(
+                grub_cfg_status='externally_managed',
+                policy_engine_installed=False,
+            )
+        )
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
+        self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+        self.assertTrue(self.warning_labels[0].get_visible())
+        self.assertIn('Secure Boot Status', self.warning_labels[0].get_label())
+
+        self.select_timeout_label('5 seconds')
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', '5', 'automatic'],
+        )
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Externally managed')
+        self.assertEqual(self.info_value('Menu visibility'), 'Externally managed')
+        self.assertIn('Secure Boot Status', self.warning_labels[0].get_label())
+
+    def test_next_startup_escape_actions_reflect_capabilities_and_confirm_before_reboot(self):
+        self.load(inspection=build_inspection(reboot_to_boot_menu='unavailable', reboot_to_firmware='available'))
+        self.assertFalse(self.action_rows['Restart to Boot Loader Menu'].get_visible())
+        firmware_row = self.action_rows['Restart to UEFI Firmware Settings']
+        self.assertTrue(firmware_row.get_visible())
+        self.assertIn('Does not open the GRUB recovery menu', firmware_row.get_subtitle())
+
+        with patch.object(self.module, 'request_special_reboot', return_value=subprocess.CompletedProcess([], 0, '', '')) as reboot:
+            firmware_row.emit('activated')
+            confirm = next(
+                w for w in self.module.Gtk.Window.list_toplevels()
+                if isinstance(w, self.module.Adw.MessageDialog)
+            )
+            confirm.response('cancel')
+            reboot.assert_not_called()
+
+            firmware_row.emit('activated')
+            confirm = next(
+                w for w in self.module.Gtk.Window.list_toplevels()
+                if isinstance(w, self.module.Adw.MessageDialog) and w is not confirm
+            )
+            confirm.response('restart')
+            reboot.assert_called_once_with('firmware-setup')
+
     def test_high_resolution_selection_reaches_the_privileged_helper(self):
         self.load()
         self.rows['Display mode'].set_selected(0)
@@ -102,7 +352,7 @@ class BootUiTests(unittest.TestCase):
         with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
             self.buttons['Apply'].emit('clicked')
             self.settle()
-        self.assertEqual(run.call_args.args[0][-1], 'high-resolution')
+        self.assertEqual(run.call_args.args[0], ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'high-resolution'])
         self.assertFalse(self.buttons['Apply'].get_sensitive())
 
     def test_load_select_save_and_later_timeout_edit(self):
@@ -117,10 +367,13 @@ class BootUiTests(unittest.TestCase):
             self.settle()
             self.assertEqual(run.call_args.args[0][-1], 'osprober-efi-1234')
             self.assertFalse(self.buttons['Apply'].get_sensitive())
-            self.rows['Boot menu wait time'].set_selected(1)
+            self.select_timeout_label('5 seconds')
             self.buttons['Apply'].emit('clicked')
             self.settle()
-            self.assertEqual(len(run.call_args.args[0]), 5)
+            self.assertEqual(
+                run.call_args.args[0],
+                ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', '5', 'automatic'],
+            )
 
     def test_custom_default_is_preserved_until_explicit_selection(self):
         self.load(current=None)
@@ -134,12 +387,15 @@ class BootUiTests(unittest.TestCase):
         self.assertEqual(system.get_selected(), 1)
         self.assertFalse(self.buttons['Apply'].get_sensitive())
 
-    def test_cancelled_load_can_retry_and_does_not_disable_other_settings(self):
+    def test_cancelled_load_can_retry_shows_unknown_and_does_not_disable_other_settings(self):
         self.load(return_code=126)
         self.assertTrue(self.buttons['Retry'].get_sensitive())
         self.assertTrue(self.buttons['Retry'].get_visible())
         self.assertFalse(self.rows['Default operating system'].get_sensitive())
-        self.rows['Boot menu wait time'].set_selected(1)
+        self.assertEqual(self.info_value('Operating systems'), 'Unknown')
+        self.assertEqual(self.info_value('Effective boot menu timeout'), 'Unknown')
+        self.assertEqual(self.info_value('Menu visibility'), 'Unknown')
+        self.select_timeout_label('5 seconds')
         self.assertTrue(self.buttons['Apply'].get_sensitive())
         self.load()
 

@@ -20,24 +20,37 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E4
 
 from . import __version__
 from .model import (
+    BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
     DEJA_DUP_APP_ID,
     GRUB_DISPLAY_LARGE_TEXT,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
+    OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
-    # OFFLINE_UPDATER_PACKAGE,  # Restore with the Pro offline-update entry.
     VOICE_TYPING_PACKAGE,
     WHY_AI_PACKAGE,
     WHY_PLACEHOLDER_PACKAGE,
+    apply_saved_choice_to_inspection,
     command_available,
     flatpak_installed,
+    inspect_boot_policy,
+    legacy_bootloader_upgrade_recommended,
     package_installed,
+    preview_boot_policy,
     read_grub_display_mode,
-    read_grub_timeouts,
+    request_special_reboot,
 )
 from .topics import ControlPanelTopic, get_topic
 from .software_sources import SoftwareSourceWindow
+
+try:
+    from anduinos_license.state import is_system_licensed
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import is_system_licensed
 
 
 APP_ID = "com.anduinos.ControlPanel"
@@ -90,6 +103,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._voice_install_window: Adw.Window | None = None
         self._boot_settings_window: Adw.Window | None = None
         self._software_source_window: Adw.Window | None = None
+        self._bootloader_prompt_dialog: Adw.MessageDialog | None = None
 
         self._install_css()
 
@@ -111,11 +125,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         header.pack_end(self.search)
 
         menu = Gio.Menu()
+        menu.append(_("About AnduinOS"), "app.about_anduinos")
         menu.append(_("About Control Panel"), "app.about")
+        self.main_menu = menu
         menu_button = Gtk.MenuButton(
             icon_name="open-menu-symbolic", tooltip_text=_("Main Menu")
         )
         menu_button.set_menu_model(menu)
+        self.menu_button = menu_button
         header.pack_end(menu_button)
 
         scroll = Gtk.ScrolledWindow(
@@ -228,6 +245,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             )
 
         system_actions = [
+            action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
             action("system.virtual-memory"),
@@ -261,9 +279,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 ),
             ),
         ]
-        # Restore this entry when Pro activation is available.
-        # if package_installed(OFFLINE_UPDATER_PACKAGE):
-        #     programs_actions.append(action("programs.offline-update"))
+        if is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE):
+            programs_actions.append(action("programs.offline-update"))
 
         categories = [
             (
@@ -411,6 +428,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         topic = get_topic(identifier)
         if topic is None:
             self._show_error(_("Setting not found"), identifier)
+            return
+        if identifier == "programs.offline-update" and not (
+            is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
+        ):
+            self._show_error(_("Setting not found"), topic.title)
             return
 
         handlers: dict[str, Callable[[], None]] = {
@@ -677,26 +699,109 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         dialog.connect("response", response_received)
         dialog.present()
 
+    @staticmethod
+    def _build_timeout_choices(
+        inspection: dict,
+    ) -> tuple[list[str], list[str], str]:
+        requested = inspection.get("requested") or {}
+        mode = requested.get("mode", "automatic")
+        seconds = requested.get("seconds")
+
+        explicit_values = {0, 3, 5, 10, 30}
+        if (
+            mode == "explicit"
+            and isinstance(seconds, int)
+            and 0 <= seconds <= 300
+        ):
+            explicit_values.add(seconds)
+
+        specs: list[str] = ["automatic"]
+        labels: list[str] = [_("Automatic")]
+        for value in sorted(explicit_values):
+            specs.append(str(value))
+            labels.append(_("%d seconds") % value)
+        specs.append("indefinite")
+        labels.append(_("Wait indefinitely"))
+
+        if mode == "automatic":
+            initial_spec = "automatic"
+        elif mode == "indefinite":
+            initial_spec = "indefinite"
+        elif (
+            mode == "explicit"
+            and isinstance(seconds, int)
+            and 0 <= seconds <= 300
+        ):
+            initial_spec = str(seconds)
+        elif mode == "legacy-pending":
+            specs.insert(0, "unchanged")
+            labels.insert(0, _("Legacy setting (pending confirmation)"))
+            initial_spec = "unchanged"
+        else:
+            specs.insert(0, "unchanged")
+            labels.insert(0, _("Custom setting (unchanged)"))
+            initial_spec = "unchanged"
+
+        return specs, labels, initial_spec
+
+    def _confirm_special_reboot(
+        self, parent: Adw.Window, target: str, heading: str, body: str
+    ) -> None:
+        dialog = Adw.MessageDialog(
+            transient_for=parent,
+            heading=heading,
+            body=body + "\n\n" + _("Save or close any open work before restarting."),
+        )
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("restart", _("Restart Now"))
+        dialog.set_close_response("cancel")
+        dialog.set_default_response("cancel")
+        dialog.set_response_appearance(
+            "restart", Adw.ResponseAppearance.DESTRUCTIVE
+        )
+
+        def on_response(_dialog: Adw.MessageDialog, response: str) -> None:
+            if response != "restart":
+                return
+            try:
+                result = request_special_reboot(target)
+            except (OSError, ValueError) as error:
+                self._show_error(_("Could not schedule restart"), str(error))
+                return
+            if result.returncode != 0:
+                detail = (
+                    (result.stderr or "").strip()
+                    or (result.stdout or "").strip()
+                    or _("The application exited before it could be opened.")
+                )
+                self._show_error(_("Could not schedule restart"), detail)
+
+        dialog.connect("response", on_response)
+        dialog.present()
+
     def _show_boot_settings(self) -> None:
         if self._boot_settings_window is not None:
             self._boot_settings_window.present()
             return
 
-        current = read_grub_timeouts()
+        initial_inspection = inspect_boot_policy()
         current_display_mode = read_grub_display_mode()
-        state = {
-            "normal": current.normal,
-            "after_interrupted_boot": current.after_interrupted_boot,
+        timeout_specs, timeout_labels, initial_timeout_spec = (
+            self._build_timeout_choices(initial_inspection)
+        )
+        state: dict[str, object] = {
+            "timeout_spec": initial_timeout_spec,
             "display_mode": current_display_mode,
             "default_id": None,
+            "inspection": initial_inspection,
         }
-        choices = sorted({0, 3, 5, 10, 30, current.normal})
+
         window = Adw.Window(
             transient_for=self,
             modal=True,
             title=_("Startup and Boot"),
-            default_width=560,
-            default_height=560,
+            default_width=600,
+            default_height=680,
         )
         self._boot_settings_window = window
         window.connect("close-request", self._boot_settings_window_closed)
@@ -704,12 +809,23 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(Adw.HeaderBar())
         window.set_content(toolbar)
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        toolbar.set_content(outer)
+
+        scroll = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vexpand=True,
+        )
+        scroll.set_overlay_scrolling(False)
+        outer.append(scroll)
+
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
         page.set_margin_top(24)
-        page.set_margin_bottom(24)
+        page.set_margin_bottom(18)
         page.set_margin_start(24)
         page.set_margin_end(24)
-        toolbar.set_content(page)
+        scroll.set_child(page)
 
         group = Adw.PreferencesGroup(
             title=_("Boot menu"),
@@ -726,27 +842,53 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         system_row.set_sensitive(False)
         system_row.add_prefix(Gtk.Image.new_from_icon_name("computer-symbolic"))
         group.add(system_row)
+
         load_systems = Gtk.Button(label=_("Retry"))
         load_systems.set_visible(False)
         load_systems.set_halign(Gtk.Align.START)
         load_systems.set_valign(Gtk.Align.CENTER)
-        load_systems.set_tooltip_text(_("Authentication is required to read the boot menu."))
+        load_systems.set_tooltip_text(
+            _("Authentication is required to read the boot menu.")
+        )
         group.set_header_suffix(load_systems)
+
         timeout_row = Adw.ComboRow(
             title=_("Boot menu wait time"),
-            subtitle=_(
-                "The same delay is used after an interrupted or unsuccessful startup."
-            ),
+            subtitle=_("Time before starting the default operating system."),
         )
         timeout_row.add_prefix(
             Gtk.Image.new_from_icon_name("system-reboot-symbolic")
         )
-        timeout_row.set_model(
-            Gtk.StringList.new([_("%d seconds") % value for value in choices])
-        )
-        timeout_row.set_selected(choices.index(current.normal))
+        timeout_row.set_model(Gtk.StringList.new(timeout_labels))
+        timeout_row.set_selected(timeout_specs.index(initial_timeout_spec))
         group.add(timeout_row)
         page.append(group)
+
+        policy_notice = Gtk.Label(xalign=0, wrap=True)
+        policy_notice.add_css_class("warning")
+        policy_notice.set_visible(False)
+        page.append(policy_notice)
+
+        info_group = Adw.PreferencesGroup(title=_("System information"))
+
+        def make_info_row(title: str, *, emphasize: bool = False) -> tuple[Adw.ActionRow, Gtk.Label]:
+            row = Adw.ActionRow(title=title)
+            value = Gtk.Label(valign=Gtk.Align.CENTER)
+            if emphasize:
+                value.add_css_class("heading")
+            else:
+                value.add_css_class("dim-label")
+            row.add_suffix(value)
+            info_group.add(row)
+            return row, value
+
+        _os_row, os_value = make_info_row(_("Operating systems"))
+        failure_row, failure_value = make_info_row(_("Boot failure detection"))
+        _effective_row, effective_value = make_info_row(
+            _("Effective boot menu timeout"), emphasize=True
+        )
+        _visibility_row, visibility_value = make_info_row(_("Menu visibility"))
+        page.append(info_group)
 
         display_modes = [
             GRUB_DISPLAY_HIGH_RESOLUTION,
@@ -757,7 +899,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             title=_("Boot display"),
             description=_(
                 "Choose the size of the GRUB menu and startup logo."
-            ) + " " + _(
+            )
+            + " "
+            + _(
                 "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
             ),
         )
@@ -769,26 +913,83 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         display_row.set_model(
             Gtk.StringList.new(
-                [_("High resolution (if available)"), _("Automatic"), _("Large text mode")]
+                [
+                    _("High resolution (if available)"),
+                    _("Automatic"),
+                    _("Large text mode"),
+                ]
             )
         )
         display_row.set_selected(display_modes.index(current_display_mode))
         display_group.add(display_row)
         page.append(display_group)
 
-        status = Gtk.Label(xalign=0, wrap=True)
-        status.add_css_class("dim-label")
-        status.set_visible(False)
-        page.append(status)
+        next_startup_group = Adw.PreferencesGroup(title=_("Next startup"))
+        boot_menu_reboot_row = Adw.ActionRow(
+            title=_("Restart to Boot Loader Menu"),
+            subtitle=_("Open the boot loader menu once on the next restart."),
+        )
+        boot_menu_reboot_row.set_activatable(True)
+        boot_menu_reboot_row.add_suffix(
+            Gtk.Image.new_from_icon_name("go-next-symbolic")
+        )
+        boot_menu_reboot_row.connect(
+            "activated",
+            lambda _row: self._confirm_special_reboot(
+                window,
+                "boot-loader-menu",
+                _("Restart to Boot Loader Menu"),
+                _("Open the boot loader menu once on the next restart."),
+            ),
+        )
+        next_startup_group.add(boot_menu_reboot_row)
 
+        firmware_reboot_row = Adw.ActionRow(
+            title=_("Restart to UEFI Firmware Settings"),
+            subtitle=_(
+                "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+            ),
+        )
+        firmware_reboot_row.set_activatable(True)
+        firmware_reboot_row.add_suffix(
+            Gtk.Image.new_from_icon_name("go-next-symbolic")
+        )
+        firmware_reboot_row.connect(
+            "activated",
+            lambda _row: self._confirm_special_reboot(
+                window,
+                "firmware-setup",
+                _("Restart to UEFI Firmware Settings"),
+                _(
+                    "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+                ),
+            ),
+        )
+        next_startup_group.add(firmware_reboot_row)
+        next_startup_group.set_visible(False)
+        page.append(next_startup_group)
+
+        footer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        footer.set_margin_top(6)
+        footer.set_margin_bottom(24)
+        footer.set_margin_start(24)
+        footer.set_margin_end(24)
+        outer.append(footer)
+
+        status_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         spinner = Gtk.Spinner()
         spinner.set_halign(Gtk.Align.START)
+        spinner.set_valign(Gtk.Align.CENTER)
         spinner.set_visible(False)
-        page.append(spinner)
+        status_bar.append(spinner)
 
-        spacer = Gtk.Box()
-        spacer.set_vexpand(True)
-        page.append(spacer)
+        status = Gtk.Label(xalign=0, wrap=True)
+        status.add_css_class("dim-label")
+        status.set_hexpand(True)
+        status.set_visible(False)
+        status_bar.append(status)
+        footer.append(status_bar)
+
         buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         buttons.set_halign(Gtk.Align.END)
         close = Gtk.Button(label=_("Close"))
@@ -796,16 +997,179 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         apply = Gtk.Button(label=_("Apply"))
         apply.add_css_class("suggested-action")
 
+        def refresh_policy_summary(selected_spec: str) -> None:
+            inspection = state["inspection"]
+            assert isinstance(inspection, dict)
+            capabilities = inspection.get("capabilities") or {}
+            os_known = bool(inspection.get("operating_systems_known", False))
+            entries = inspection.get("entries") or ()
+            multiple_os = any(
+                isinstance(item, dict) and bool(item.get("is_foreign_os", False))
+                for item in entries
+            )
+
+            if not os_known:
+                os_value.set_label(_("Unknown"))
+            elif multiple_os:
+                os_value.set_label(_("Multiple detected"))
+            else:
+                os_value.set_label(_("Single system"))
+
+            bfd = capabilities.get("boot_failure_detection", "unknown")
+            if bfd == "available":
+                failure_value.set_label(_("Available"))
+                failure_row.set_subtitle("")
+            elif bfd == "unavailable":
+                failure_value.set_label(_("Unavailable"))
+                failure_row.set_subtitle(
+                    _(
+                        "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
+                    )
+                )
+            else:
+                failure_value.set_label(_("Unknown"))
+                failure_row.set_subtitle("")
+
+            can_boot_menu = (
+                capabilities.get("reboot_to_boot_menu") == "available"
+            )
+            can_firmware = (
+                capabilities.get("reboot_to_firmware") == "available"
+            )
+            boot_menu_reboot_row.set_visible(can_boot_menu)
+            firmware_reboot_row.set_visible(can_firmware)
+            next_startup_group.set_visible(can_boot_menu or can_firmware)
+
+            preview = preview_boot_policy(inspection, selected_spec)
+            boot_state = inspection.get("boot_state", "unknown")
+            if preview.status == "externally_managed":
+                effective_value.set_label(_("Externally managed"))
+                visibility_value.set_label(_("Externally managed"))
+            elif preview.status != "resolved" or preview.effective is None:
+                effective_value.set_label(_("Unknown"))
+                visibility_value.set_label(_("Unknown"))
+            else:
+                eff = preview.effective
+                predicted = eff.predicted_timeout
+                if predicted is None:
+                    effective_value.set_label(_("Unknown"))
+                elif boot_state == "failed":
+                    if predicted == -1:
+                        effective_value.set_label(
+                            _("Wait indefinitely (recovery)")
+                        )
+                    else:
+                        effective_value.set_label(
+                            _("%d seconds (recovery)") % predicted
+                        )
+                elif predicted == -1:
+                    effective_value.set_label(_("Wait indefinitely"))
+                else:
+                    effective_value.set_label(_("%d seconds") % predicted)
+
+                if eff.menu_visibility.value == "visible":
+                    visibility_value.set_label(_("Visible"))
+                elif eff.menu_visibility.value == "hidden":
+                    visibility_value.set_label(_("Hidden"))
+                else:
+                    visibility_value.set_label(_("Unknown"))
+
+            notices: list[str] = []
+            requested_raw = inspection.get("requested") or {}
+            safety_raw = inspection.get("safety_constraints") or {}
+            min_timeout = safety_raw.get("min_timeout")
+            if boot_state == "failed":
+                fail_seconds = (
+                    preview.effective.failure_timeout
+                    if preview.effective is not None
+                    else int(requested_raw.get("recordfail_timeout") or 30)
+                )
+                if fail_seconds > 0:
+                    notices.append(
+                        _(
+                            "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+                        )
+                        % fail_seconds
+                    )
+            if (
+                preview.effective is not None
+                and preview.effective.safety_constrained
+                and isinstance(min_timeout, int)
+                and min_timeout > 0
+            ):
+                notices.append(
+                    _(
+                        "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+                    )
+                    % min_timeout
+                )
+            if (
+                selected_spec == "unchanged"
+                and requested_raw.get("mode") == "legacy-pending"
+            ):
+                notices.append(
+                    _(
+                        "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+                    )
+                )
+            if inspection.get("policy_engine_installed") is False:
+                notices.append(
+                    _(
+                        "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+                    )
+                )
+            if inspection.get("grub_cfg_status") == "stale":
+                notices.append(
+                    _(
+                        "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+                    )
+                )
+            if selected_spec == "0" and not (
+                preview.effective is not None
+                and preview.effective.safety_constrained
+            ):
+                if os_known and multiple_os:
+                    notices.append(
+                        _(
+                            "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+                        )
+                    )
+                elif bfd == "unavailable":
+                    notices.append(
+                        _(
+                            "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+                        )
+                    )
+                else:
+                    notices.append(
+                        _(
+                            "With 0 seconds, the boot menu is skipped on normal startup."
+                        )
+                    )
+
+            if notices:
+                policy_notice.set_label(" ".join(notices))
+                policy_notice.set_visible(True)
+            else:
+                policy_notice.set_label("")
+                policy_notice.set_visible(False)
+
         def selection_changed(_row: Adw.ComboRow, _parameter) -> None:
             item = system_row.get_selected_item()
             system_row.set_tooltip_text(item.get_string() if item else None)
-            selected = choices[timeout_row.get_selected()]
+            selected_spec = timeout_specs[timeout_row.get_selected()]
             display_mode = display_modes[display_row.get_selected()]
+            refresh_policy_summary(selected_spec)
+            inspection = state["inspection"]
+            cfg_stale = (
+                isinstance(inspection, dict)
+                and inspection.get("grub_cfg_status") == "stale"
+            )
             apply.set_sensitive(
-                selected != state["normal"]
-                or selected != state["after_interrupted_boot"]
+                selected_spec != state["timeout_spec"]
                 or display_mode != state["display_mode"]
                 or system_ids[system_row.get_selected()] != state["default_id"]
+                or cfg_stale
             )
 
         system_row.connect("notify::selected", selection_changed)
@@ -815,10 +1179,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         apply.connect(
             "clicked",
             lambda _button: self._apply_boot_settings(
-                choices[timeout_row.get_selected()],
+                timeout_specs[timeout_row.get_selected()],
                 display_modes[display_row.get_selected()],
                 window,
                 timeout_row,
+                timeout_specs,
                 display_row,
                 apply,
                 close,
@@ -829,6 +1194,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 system_row,
                 load_systems,
                 system_ids,
+                selection_changed,
             ),
         )
 
@@ -846,6 +1212,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     data = json.loads(output)
                     entries = data["entries"]
                     current_id = data["current"]
+                    if isinstance(data.get("inspection"), dict):
+                        state["inspection"] = data["inspection"]
                     labels = [entry["title"] for entry in entries]
                     identifiers = [entry["id"] for entry in entries]
                     if current_id is None:
@@ -865,13 +1233,17 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     load_systems.set_visible(False)
                     status.set_label(
                         _("Only operating systems already in the boot menu are listed.")
-                        if entries else _("No supported operating systems were found in the boot menu.")
+                        if entries
+                        else _(
+                            "No supported operating systems were found in the boot menu."
+                        )
                     )
                 except (ValueError, KeyError, TypeError):
                     status.set_label(_("The boot menu could not be read."))
             else:
                 status.set_label(
-                    _("Authentication was cancelled.") if return_code == 126
+                    _("Authentication was cancelled.")
+                    if return_code == 126
                     else _("The boot menu could not be read.")
                 )
             selection_changed(timeout_row, None)
@@ -891,7 +1263,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 try:
                     result = subprocess.run(
                         ["/usr/bin/pkexec", BOOT_SETTINGS_HELPER, "list-systems"],
-                        capture_output=True, text=True, timeout=120, check=False,
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                        check=False,
                     )
                     GLib.idle_add(load_completed, result.returncode, result.stdout)
                 except (OSError, subprocess.TimeoutExpired):
@@ -902,7 +1277,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         load_systems.connect("clicked", load_clicked)
         buttons.append(close)
         buttons.append(apply)
-        page.append(buttons)
+        footer.append(buttons)
         window.present()
         load_clicked(load_systems)
 
@@ -912,20 +1287,22 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
     def _apply_boot_settings(
         self,
-        timeout: int,
+        timeout_spec: str,
         display_mode: str,
         window: Adw.Window,
         timeout_row: Adw.ComboRow,
+        timeout_specs: list[str],
         display_row: Adw.ComboRow,
         apply: Gtk.Button,
         close: Gtk.Button,
         status: Gtk.Label,
         spinner: Gtk.Spinner,
-        state: dict[str, int | str | None],
+        state: dict[str, object],
         default_id: str | None,
         system_row: Adw.ComboRow,
         load_systems: Gtk.Button,
         system_ids: list[str | None],
+        selection_changed: Callable[[Adw.ComboRow, object], None],
     ) -> None:
         system_was_sensitive = system_row.get_sensitive()
         system_row.set_sensitive(False)
@@ -950,16 +1327,29 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             close.set_sensitive(True)
             window.set_deletable(True)
             if return_code == 0:
-                state["normal"] = timeout
-                state["after_interrupted_boot"] = timeout
+                state["timeout_spec"] = timeout_spec
                 state["display_mode"] = display_mode
                 state["default_id"] = default_id
+                if isinstance(state.get("inspection"), dict):
+                    state["inspection"] = apply_saved_choice_to_inspection(
+                        state["inspection"], timeout_spec
+                    )
+                if timeout_spec != "unchanged" and "unchanged" in timeout_specs:
+                    # The former unconfirmed/custom placeholder is now confirmed.
+                    timeout_row.handler_block_by_func(selection_changed)
+                    placeholder_idx = timeout_specs.index("unchanged")
+                    timeout_specs.pop(placeholder_idx)
+                    timeout_row.get_model().remove(placeholder_idx)
+                    timeout_row.set_selected(timeout_specs.index(timeout_spec))
+                    timeout_row.handler_unblock_by_func(selection_changed)
                 if default_id is not None and None in system_ids:
                     # The former custom value is no longer a selectable setting.
-                    with system_row.freeze_notify():
-                        system_ids.remove(None)
-                        system_row.get_model().remove(0)
-                        system_row.set_selected(system_ids.index(default_id))
+                    system_row.handler_block_by_func(selection_changed)
+                    system_ids.remove(None)
+                    system_row.get_model().remove(0)
+                    system_row.set_selected(system_ids.index(default_id))
+                    system_row.handler_unblock_by_func(selection_changed)
+                selection_changed(timeout_row, None)
                 status.set_label(
                     _("Boot settings updated. The change applies on the next startup.")
                 )
@@ -983,9 +1373,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                         "/usr/bin/pkexec",
                         BOOT_SETTINGS_HELPER,
                         "set-settings",
-                        str(timeout),
+                        timeout_spec,
                         display_mode,
-                        *([default_id] if default_id is not None and default_id != state["default_id"] else []),
+                        *(
+                            [default_id]
+                            if default_id is not None
+                            and default_id != state["default_id"]
+                            else []
+                        ),
                     ],
                     capture_output=True,
                     text=True,
@@ -998,6 +1393,63 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 GLib.idle_add(completed, 1, str(error))
 
         threading.Thread(target=worker, daemon=True).start()
+
+    def maybe_prompt_bootloader_upgrade(self) -> bool:
+        """Show the bootloader upgrade prompt when this system uses a legacy stack."""
+
+        if not legacy_bootloader_upgrade_recommended():
+            return False
+        self._show_bootloader_upgrade_prompt()
+        return True
+
+    def _show_bootloader_upgrade_prompt(self) -> None:
+        if self._bootloader_prompt_dialog is not None:
+            self._bootloader_prompt_dialog.present()
+            return
+
+        dialog = Adw.MessageDialog(
+            transient_for=self,
+            heading=_("Bootloader Upgrade Recommended"),
+            body=_(
+                "This computer is still using the legacy Ubuntu bootloader, "
+                "which is no longer recommended for AnduinOS. Upstream Ubuntu "
+                "bootloader updates have limitations, such as dropping Btrfs "
+                "boot support in future releases. Switch to the AnduinOS "
+                "bootloader in Driver Center to keep your system ready for "
+                "future updates."
+            ),
+        )
+        link = Gtk.LinkButton.new_with_label(
+            BOOTLOADER_UPGRADE_DOCS_URL,
+            _("Learn why this upgrade is recommended"),
+        )
+        link.set_halign(Gtk.Align.CENTER)
+        dialog.set_extra_child(link)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("fix", _("Fix"))
+        dialog.set_close_response("cancel")
+        dialog.set_default_response("fix")
+        dialog.set_response_appearance(
+            "fix", Adw.ResponseAppearance.SUGGESTED
+        )
+
+        dialog.connect("response", self._on_bootloader_prompt_response)
+        dialog.connect("close-request", self._on_bootloader_prompt_closed)
+        self._bootloader_prompt_dialog = dialog
+        dialog.present()
+
+    def _on_bootloader_prompt_response(
+        self, dialog: Adw.MessageDialog, response: str
+    ) -> None:
+        if self._bootloader_prompt_dialog is dialog:
+            self._bootloader_prompt_dialog = None
+        if response == "fix":
+            self._activate_topic("security.secure-boot")
+
+    def _on_bootloader_prompt_closed(self, dialog: Adw.MessageDialog) -> bool:
+        if self._bootloader_prompt_dialog is dialog:
+            self._bootloader_prompt_dialog = None
+        return False
 
     def _show_store_prompt(self, application_name: str, software_id: str) -> None:
         dialog = Adw.MessageDialog(
@@ -1939,6 +2391,7 @@ class ControlPanelApplication(Adw.Application):
             application_id=APP_ID,
             flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
+        self._suppress_startup_prompt = False
         self.add_main_option(
             "topic",
             ord("t"),
@@ -1958,20 +2411,34 @@ class ControlPanelApplication(Adw.Application):
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
+        about_anduinos = Gio.SimpleAction.new("about_anduinos", None)
+        about_anduinos.connect("activate", self._open_about_anduinos)
+        self.add_action(about_anduinos)
         about = Gio.SimpleAction.new("about", None)
         about.connect("activate", self._show_about)
         self.add_action(about)
 
     def do_activate(self) -> None:
-        window = self.get_active_window() or ControlPanelWindow(self)
+        existing = self.get_active_window()
+        window = existing or ControlPanelWindow(self)
         window.present()
+        if (
+            existing is None
+            and isinstance(window, ControlPanelWindow)
+            and not self._suppress_startup_prompt
+        ):
+            window.maybe_prompt_bootloader_upgrade()
 
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         options = command_line.get_options_dict()
         topic_value = options.lookup_value("topic", GLib.VariantType.new("s"))
         search_value = options.lookup_value("search", GLib.VariantType.new("s"))
 
-        self.activate()
+        self._suppress_startup_prompt = topic_value is not None
+        try:
+            self.activate()
+        finally:
+            self._suppress_startup_prompt = False
         window = self.get_active_window()
         if not isinstance(window, ControlPanelWindow):
             return 1
@@ -1987,6 +2454,16 @@ class ControlPanelApplication(Adw.Application):
                 return 2
             window._activate_topic(identifier)
         return 0
+
+    def _open_about_anduinos(self, _action: Gio.SimpleAction, _parameter) -> None:
+        window = self.get_active_window()
+        if isinstance(window, ControlPanelWindow):
+            window._launch(["aosver"])
+            return
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error:
+            pass
 
     def _show_about(self, _action: Gio.SimpleAction, _parameter) -> None:
         dialog = Adw.AboutDialog()

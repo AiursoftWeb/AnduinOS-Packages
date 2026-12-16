@@ -534,10 +534,10 @@ def build_erase_disk_storage_graph(
         requested_capabilities=tuple(capabilities),
     )
     graph = with_new_esp_fallback(graph, plan.platform.architecture)
-    return _with_encrypted_volumes(plan, graph)
+    return with_encrypted_volumes(plan, graph)
 
 
-def _with_encrypted_volumes(plan: InstallPlan, graph: StorageGraph) -> StorageGraph:
+def with_encrypted_volumes(plan: InstallPlan, graph: StorageGraph) -> StorageGraph:
     """Insert block layers while preserving the existing filesystem policy.
 
     IDs on either side of encryption must differ: formatting the outer
@@ -620,8 +620,13 @@ def validate_storage_graph(plan: InstallPlan) -> None:
         )
     if graph.mode.value != plan.storage.mode.value:
         raise StorageGraphValidationError("Storage graph mode does not match")
-    if graph.encrypted_volumes and plan.storage.mode is not InstallMode.ERASE_DISK:
-        raise StorageGraphValidationError("Encrypted volumes require a new whole-disk layout")
+    if graph.encrypted_volumes and plan.storage.mode not in {
+        InstallMode.ERASE_DISK,
+        InstallMode.MANUAL,
+    }:
+        raise StorageGraphValidationError(
+            "Encrypted volumes require an erase-disk or manual layout"
+        )
     if not SHA256_RE.fullmatch(graph.inventory_digest):
         raise StorageGraphValidationError("Invalid storage inventory digest")
     if len(graph.boot_targets) == 1:

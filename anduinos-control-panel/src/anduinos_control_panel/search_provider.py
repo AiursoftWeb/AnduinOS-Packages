@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import shutil
+import sys
 import warnings
 
 import gi
@@ -12,6 +14,14 @@ from gi.repository import Gio, GLib  # noqa: E402
 
 from .model import OFFLINE_UPDATER_PACKAGE, SNAPSHOT_PACKAGE, package_installed
 from .topics import ControlPanelTopic, get_topic, search_topics
+
+try:
+    from anduinos_license.state import is_system_licensed
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[3] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.state import is_system_licensed
 
 
 BUS_NAME = "com.anduinos.ControlPanel.SearchProvider"
@@ -56,8 +66,8 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
         SNAPSHOT_PACKAGE
     ):
         return False
-    if topic.identifier == "programs.offline-update" and not package_installed(
-        OFFLINE_UPDATER_PACKAGE
+    if topic.identifier == "programs.offline-update" and not (
+        is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
     ):
         return False
     if not topic.availability_command:

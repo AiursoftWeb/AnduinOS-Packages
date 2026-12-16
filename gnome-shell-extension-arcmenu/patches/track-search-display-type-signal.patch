@@ -1,0 +1,24 @@
+Subject: Track notify::search-display-type signal on AppSearchResults
+
+AppSearchResults connects notify::search-display-type on this._menuLayout via
+connectObject() without passing a trailing tracking object. On GNOME Shell 51,
+SignalTracker logs "Error: No object to track signals" with a stack trace on
+every ArcMenu initialization and leaks the signal onto globalThis instead of
+disconnecting it when AppSearchResults is destroyed.
+
+Pass `this` as the tracking object (AppSearchResults inherits from
+St.BoxLayout / Clutter.Actor, a SignalTracker destroyable type).
+Remove when the dynamically resolved upstream release includes this fix.
+
+diff --git a/src/search.js b/src/search.js
+--- a/src/search.js
++++ b/src/search.js
+@@ -347,7 +347,7 @@
+ 
+         this._resultDisplayBin.set_child(this._grid);
+ 
+-        this._menuLayout.connectObject('notify::search-display-type', () => this._setResutlsDisplayType());
++        this._menuLayout.connectObject('notify::search-display-type', () => this._setResutlsDisplayType(), this);
+         this._setResutlsDisplayType();
+     }
+ 

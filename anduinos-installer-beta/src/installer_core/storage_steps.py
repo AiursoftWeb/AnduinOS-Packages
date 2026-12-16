@@ -163,13 +163,12 @@ class PrepareStorageStep:
             "parted",
             "partprobe",
             "udevadm",
+            "wipefs",
             "mkfs.vfat",
             "swapon",
             "swapoff",
             "sync",
         ]
-        if context.plan.storage.mode is InstallMode.ERASE_DISK:
-            commands.append("wipefs")
         if context.plan.boot.esp_replacement is not None:
             commands.append("blkid")
         if context.plan.storage.swap_size_mib:
@@ -180,8 +179,6 @@ class PrepareStorageStep:
             {
                 Filesystem.BTRFS: "mkfs.btrfs",
                 Filesystem.EXT4: "mkfs.ext4",
-                Filesystem.XFS: "mkfs.xfs",
-                Filesystem.F2FS: "mkfs.f2fs",
             }[context.plan.storage.filesystem]
         )
         self.runner.require_commands(commands)
@@ -291,17 +288,42 @@ class PrepareStorageStep:
                 emit_boundary(context, boundary, "before")
             volume = encrypted.get(command[-1])
             if volume is not None:
+                # Clear stale signatures on the raw partition before creating
+                # LUKS2 or opening plain random-key swap so old superblocks
+                # cannot survive outside the initial formatted blocks.
+                self.runner.run(("wipefs", "--all", "--", volume.source), timeout=30)
                 prepare_encrypted_volume(context, self.runner, volume)
-            elif isinstance(execution_plan, EraseDiskExecutionPlan):
-                # mkfs.btrfs --force does not remove LUKS signatures at byte
-                # 0/16384. Reinstalling an encrypted disk as plaintext would
-                # otherwise leave both signatures and still probe as LUKS.
-                # FORMAT already authorizes this exact physical partition;
-                # never clear a preserved/reused ESP or a whole-disk device.
+            else:
+                # A formatter can leave an older filesystem signature intact.
+                # Each entry here authorizes formatting this partition only.
                 self.runner.run(("wipefs", "--all", "--", command[-1]), timeout=30)
             self.runner.run(command, timeout=300)
             if guided or manual:
                 emit_boundary(context, boundary, "after")
+        formatted_partitions = tuple(
+            dict.fromkeys(
+                encrypted[command[-1]].source
+                if command[-1] in encrypted
+                else command[-1]
+                for command in commands.format
+            )
+        )
+        if formatted_partitions:
+            # Force udev to re-probe every newly formatted partition after the
+            # wipefs + formatter pair finishes. Fast formatters such as mkswap
+            # can open, write, and close a partition while systemd-udevd is
+            # still handling the inotify watch event from wipefs, leaving a
+            # stale empty ID_FS_TYPE in udev's database even after settle.
+            self.runner.run(
+                (
+                    "udevadm",
+                    "trigger",
+                    "--action=change",
+                    "--settle",
+                    *formatted_partitions,
+                ),
+                timeout=35,
+            )
         self.runner.run(("udevadm", "settle", "--timeout=30"), timeout=35)
 
     def _execute_partition_resizes(
@@ -527,7 +549,7 @@ class MountTargetStep:
     def preflight(self, context: InstallContext) -> None:
         commands = ["mount", "umount", "findmnt"]
         if context.plan.storage.filesystem is Filesystem.BTRFS:
-            commands.append("btrfs")
+            commands.extend(("btrfs", "chattr"))
         self.runner.require_commands(commands)
         result = self.runner.run(
             ("findmnt", "--noheadings", "--mountpoint", str(self.target)),
@@ -545,15 +567,21 @@ class MountTargetStep:
             self.runner.run(("mount", root, str(self.target)), timeout=30)
             context.values["target_top_level_mounted"] = True
             for subvolume in BTRFS_SUBVOLUMES:
+                subvolume_path = self.target / subvolume.name
                 self.runner.run(
                     (
                         "btrfs",
                         "subvolume",
                         "create",
-                        str(self.target / subvolume.name),
+                        str(subvolume_path),
                     ),
                     timeout=30,
                 )
+                if subvolume.nocow:
+                    self.runner.run(
+                        ("chattr", "+C", str(subvolume_path)),
+                        timeout=30,
+                    )
             self.runner.run(("umount", str(self.target)), timeout=30)
             context.values["target_top_level_mounted"] = False
 
@@ -577,6 +605,11 @@ class MountTargetStep:
                     timeout=30,
                 )
                 mounted.append(mount_path)
+
+            var_tmp = self.target / "var/tmp"
+            var_tmp.mkdir(parents=True, exist_ok=True)
+            os.chmod(var_tmp, 0o1777)
+            self.runner.run(("chattr", "+C", str(var_tmp)), timeout=30)
         else:
             self.runner.run(
                 ("mount", "-o", "noatime", root, str(self.target)), timeout=30

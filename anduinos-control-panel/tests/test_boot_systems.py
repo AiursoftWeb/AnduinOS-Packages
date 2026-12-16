@@ -65,6 +65,18 @@ menuentry 'Windows Boot Manager' --class windows --class os {
 }
 ### END /etc/grub.d/42_anduinos_windows ###
 """
+INSTALLER_LINUX = """### BEGIN /etc/grub.d/43_anduinos_linux ###
+if search --no-floppy --fs-uuid --set=anduinos_linux_esp 1234-ABCD; then
+  if [ -f ($anduinos_linux_esp)/EFI/ubuntu/shimx64.efi ]; then
+    menuentry 'Ubuntu — ESP 1234-ABCD' --class gnu-linux --class os {
+      if search --no-floppy --fs-uuid --set=root 1234-ABCD; then
+        chainloader /EFI/ubuntu/shimx64.efi
+      fi
+    }
+  fi
+fi
+### END /etc/grub.d/43_anduinos_linux ###
+"""
 SNAPSHOT_OVERRIDE = """### BEGIN /etc/grub.d/01_anduinos_btrfs_snapshots_manager_env ###
 if [ -s ($btrfs_snapshots_manager_esp)/EFI/anduinos/btrfs-snapshots-manager-grubenv ]; then
     load_env -f ($btrfs_snapshots_manager_esp)/EFI/anduinos/btrfs-snapshots-manager-grubenv
@@ -80,10 +92,18 @@ fi
 
 
 class BootSystemTests(unittest.TestCase):
-    def test_native_installer_windows_and_snapshot_override(self):
-        systems = helper.boot_systems(MENU + SNAPSHOT_OVERRIDE + INSTALLER_WINDOWS)
+    def test_native_installer_windows_linux_and_snapshot_override(self):
+        systems = helper.boot_systems(
+            MENU + SNAPSHOT_OVERRIDE + INSTALLER_LINUX + INSTALLER_WINDOWS
+        )
         self.assertEqual(systems['current'], 'gnulinux-simple-abc')
-        self.assertEqual(systems['entries'][-1]['id'], 'Windows Boot Manager')
+        self.assertEqual(
+            [entry['id'] for entry in systems['entries'][-2:]],
+            ['Ubuntu — ESP 1234-ABCD', 'Windows Boot Manager'],
+        )
+        # Conditional 43_anduinos_linux entry must not shift unconditional indices.
+        self.assertIsNone(systems['entries'][-2]['index'])
+        self.assertEqual(systems['entries'][-1]['index'], 6)
 
     def test_native_multiple_windows_and_duplicate_titles(self):
         menu = MENU + INSTALLER_WINDOWS.replace('Windows Boot Manager', 'Windows Boot Manager (disk 1)')
@@ -145,12 +165,20 @@ class BootSystemTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             helper.boot_systems(MENU + '\nsubmenu x {')
 
-    def test_list_action_returns_only_json_and_does_not_update_grub(self):
-        with patch.object(helper.os, 'geteuid', return_value=0), patch.object(helper, 'read_boot_systems', return_value=helper.boot_systems(MENU)), patch.object(helper, 'update_grub') as update:
+    def test_list_action_returns_json_with_policy_inspection_and_does_not_update_grub(self):
+        fake_inspection = {'grub_cfg_status': 'synced', 'operating_systems_known': True}
+        with (
+            patch.object(helper.os, 'geteuid', return_value=0),
+            patch.object(helper, 'read_boot_systems', return_value=helper.boot_systems(MENU)),
+            patch.object(helper, 'inspect_boot_policy', return_value=fake_inspection),
+            patch.object(helper, 'update_grub') as update,
+        ):
             output = io.StringIO()
             with redirect_stdout(output):
                 self.assertEqual(helper.main(['list-systems']), 0)
-            self.assertEqual(json.loads(output.getvalue())['current'], 'gnulinux-simple-abc')
+            parsed = json.loads(output.getvalue())
+            self.assertEqual(parsed['current'], 'gnulinux-simple-abc')
+            self.assertEqual(parsed['inspection'], fake_inspection)
             update.assert_not_called()
 
     def test_writes_default_and_checks_regenerated_menu(self):
@@ -162,7 +190,8 @@ class BootSystemTests(unittest.TestCase):
             def regenerate():
                 menu.write_text(MENU.replace('default="0"', f'default="{WINDOWS}"'))
             with patch.object(helper, 'CONFIGURATION_PATH', config), patch.object(helper, 'GRUB_MENU', menu), patch.object(helper, 'update_grub', side_effect=regenerate):
-                helper.set_settings(10, 'native', WINDOWS)
+                helper.set_settings('automatic', 'native', WINDOWS)
+                self.assertIn('ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n', config.read_text())
                 self.assertIn(f'GRUB_DEFAULT={WINDOWS}\n', config.read_text())
                 self.assertIn("GRUB_CMDLINE_LINUX='quiet'", config.read_text())
                 helper.set_timeout(5)

@@ -189,9 +189,25 @@ For directories where CoW is disabled, the installer or owning package must
 set the attribute before the first data file is created. Retrofitting `+C`
 after files exist is not sufficient.
 
-Databases are not automatically marked NOCOW. The choice depends on the
-database, workload, durability settings and value of checksumming. Application
-packages should own those policies rather than the base installer guessing.
+On fresh Btrfs installations, the installer applies `chattr +C` directly to the
+newly created `@libvirt` subvolume root (`/var/lib/libvirt/images`) before any
+image file exists, and to `/var/tmp` (`1777`) on `@root` before rootfs
+extraction. Container image stores (`/var/lib/containers`, `/var/lib/docker`)
+and user home directories intentionally keep CoW so `overlayfs` layers retain
+Btrfs zstd compression and checksums and `$HOME` is not polluted with empty
+application folders.
+
+`anduinos-system-tweaks` also ships a non-creating `systemd-tmpfiles` drop-in
+(`/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf`) using `h ... +C` for
+`/var/lib/libvirt/images`, `/var/tmp`, and existing database directories
+(`/var/lib/postgresql`, `/var/lib/mariadb`, `/var/lib/mysql`). Because database
+packages initialize their initial cluster during `apt install` (`postinst`)
+before a boot-time `tmpfiles` pass and pre-creating empty directories can break
+package migration logic (such as MariaDB's `/var/lib/mysql` legacy check), the
+installer does not pre-create database directories. That `h` drop-in provides a
+zero-risk fallback for newly created files after installation; users running
+heavy local databases on Btrfs are advised to create a dedicated subvolume or
+apply `chattr +C` to the target directory before installing the database package.
 
 Btrfs-specific mount options such as compression and nodatacow apply to the
 whole filesystem even when subvolumes are mounted separately. The custom UI

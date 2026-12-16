@@ -1,6 +1,6 @@
 use crate::config;
 use crate::i18n::{i18n, i18n_fmt};
-use crate::model::{EnrollmentFile, YubiKey};
+use crate::model::{EnrollmentFile, GdmSignInMode, YubiKey};
 use std::fs;
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -287,6 +287,10 @@ pub fn set_passwordless_sudo(username: &str, enabled: bool) -> Result<(), String
     ])
 }
 
+pub fn set_gdm_mode(mode: GdmSignInMode) -> Result<(), String> {
+    run_helper(&["set-gdm-mode", mode.as_arg()])
+}
+
 pub fn install_git() -> Result<(), String> {
     run_helper(&["install-git"])
 }
@@ -398,5 +402,27 @@ mod tests {
         assert_eq!(parse_passwordless_sudo_state(""), Some(Vec::new()));
         assert_eq!(parse_passwordless_sudo_state("Alice\n"), None);
         assert_eq!(parse_passwordless_sudo_state("alice\nalice\n"), None);
+    }
+
+    #[test]
+    fn parses_gdm_sign_in_mode_from_metadata() {
+        let missing: EnrollmentFile = serde_json::from_str(r#"{"enrollments":[]}"#).unwrap();
+        assert_eq!(missing.gdm_sign_in_mode(), GdmSignInMode::LockScreenOnly);
+
+        let lockscreen: EnrollmentFile =
+            serde_json::from_str(r#"{"enrollments":[],"gdm_mode":"lockscreen-only"}"#).unwrap();
+        assert_eq!(lockscreen.gdm_sign_in_mode(), GdmSignInMode::LockScreenOnly);
+
+        let two_factor: EnrollmentFile =
+            serde_json::from_str(r#"{"enrollments":[],"gdm_mode":"two-factor"}"#).unwrap();
+        assert_eq!(two_factor.gdm_sign_in_mode(), GdmSignInMode::TwoFactor);
+
+        let passwordless: EnrollmentFile =
+            serde_json::from_str(r#"{"enrollments":[],"gdm_mode":"passwordless"}"#).unwrap();
+        assert_eq!(passwordless.gdm_sign_in_mode(), GdmSignInMode::Passwordless);
+
+        let unknown: EnrollmentFile =
+            serde_json::from_str(r#"{"enrollments":[],"gdm_mode":"unexpected"}"#).unwrap();
+        assert_eq!(unknown.gdm_sign_in_mode(), GdmSignInMode::LockScreenOnly);
     }
 }

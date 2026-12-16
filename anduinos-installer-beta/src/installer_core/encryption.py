@@ -163,17 +163,17 @@ def prepare_encrypted_volume(
         _add_key(runner, volume.source, credentials.passphrase,
                  credentials.recovery_key.encode("ascii"), HUMAN_PBKDF, 1)
         runner.run(
-            ("cryptsetup", "open", "--type", "luks2", "--key-file", "-",
-             volume.source, volume.mapper_name),
+            ("cryptsetup", "open", "--type", "luks2", "--allow-discards",
+             "--key-file", "-", volume.source, volume.mapper_name),
             input_text=credentials.passphrase, log_output=False, timeout=180,
         )
     elif volume.volume_type is EncryptedVolumeType.RANDOM_SWAP:
         # No LUKS header or persistent key: systemd creates a new swap cipher
         # and runs mkswap at every boot. This deliberately excludes hibernation.
         runner.run(
-            ("cryptsetup", "open", "--batch-mode", "--type", "plain", "--cipher", SWAP_CIPHER,
-             "--key-size", SWAP_KEY_BITS, "--key-file", "/dev/urandom",
-             volume.source, volume.mapper_name),
+            ("cryptsetup", "open", "--batch-mode", "--type", "plain", "--allow-discards",
+             "--cipher", SWAP_CIPHER, "--key-size", SWAP_KEY_BITS,
+             "--key-file", "/dev/urandom", volume.source, volume.mapper_name),
             # A previous layout can leave a recognizable signature at this
             # location. The declared inner FORMAT is destructive already;
             # plain-open must not wait for a second, invisible TTY confirmation.

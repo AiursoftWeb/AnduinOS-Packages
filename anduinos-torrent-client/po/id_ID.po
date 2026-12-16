@@ -1,0 +1,1054 @@
+# Indonesian translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: Indonesian <id@li.org>\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "0 rekan"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "0 transfer"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "Klien BitTorrent proses tunggal yang bersih, didukung oleh GTK4, libadwaita, dan libtorrent-rasterbar."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "Tentang Klien Torrent"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "Tambah"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "Tambah Tautan Magnet"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "Tambah Tautan Magnet…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "Tambah Transfer"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "Tambahkan berkas torrent atau tautan magnet untuk memulai."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "Tanggal Ditambahkan"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "Semua"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "Semua Transfer"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "Semua transfer berjalan baik"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "Semua unduhan Anda telah selesai atau sedang dijeda."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "Hapus juga berkas yang diunduh dari disk"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "Tampilan"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "Selalu Tanyakan"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "Autentikasi (Opsional)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "Bagikan secara otomatis kepada rekan lain setelah selesai"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "Berkas BitTorrent (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "Batal"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "Memeriksa"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "Memeriksa berkas… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "Pilih Folder Unduhan Bawaan"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "Pilih Folder"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "Pilih Lokasi Penyimpanan"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "Pilih tindakan yang dilakukan saat tombol tutup jendela diklik."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "Tutup Klien Torrent?"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "Selesai"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "Transfer yang telah selesai dan sedang dibagikan ke rekan akan muncul di sini."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "Selesai: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "Melanjutkan unduhan dan penyemaian BitTorrent yang aktif"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "Salin Tautan Magnet"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "Tidak dapat membuka folder: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "Tidak dapat membuka berkas torrent"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "Lokasi Penyimpanan Bawaan"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "Hapus Berkas"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "Hapus “{name}” beserta berkas-berkasnya?"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "Detail"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "Jangan tanya lagi"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "Selesai"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "Unduh"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "Unduhan Selesai"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "Batas Unduhan (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "Kecepatan Unduhan"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "Diunduh"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "Mengunduh"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "Unduhan"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "Jatuhkan berkas .torrent di mana saja pada jendela ini, buka berkas, atau tempel tautan magnet untuk memulai."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr "Jatuhkan berkas .torrent atau tautan magnet"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "Jatuhkan berkas torrent atau tautan magnet untuk menambahkan"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "Pewarnaan Ambien Dinamis"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "Galat"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "Galat: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "Berkas yang sudah diunduh untuk transfer ini akan dihapus dan diunduh ulang dari awal."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "Gagal menambahkan: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "Mengambil Metadata"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "Mengambil metadata… · {peers} rekan"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "Daftar berkas akan muncul setelah metadata magnet diperoleh."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "Berkas"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "Berkas yang Akan Diunduh"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "Saring transfer berdasarkan nama…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "Unduhan yang telah selesai akan muncul di sini."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "Paksa Umumkan Ulang"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "Paksa Umumkan Ulang ke Semua Pelacak"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "Paksa Umumkan Ulang ke Pelacak & DHT"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "Paksa Periksa Ulang"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "Umum"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "Batas Kecepatan Global"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "Sembunyikan Klien Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "Tinggi"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "Host"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "Hash Info"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "Tautan magnet tidak valid"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "Rendah"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "Tautan Magnet"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "Tautan magnet disalin ke papan klip"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "Magnet · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "Menu Utama"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "Metadata"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "Kecilkan ke Baki Sistem"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "Tindakan Lainnya"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "Nama"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "Jaringan & Privasi"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "Tidak Ada Unduhan Aktif"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "Tidak Ada Transfer Selesai"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "Tidak Ada Transfer Dijeda"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "Tidak Ada Transfer Dipilih"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "Tidak Ada Transfer"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "Tidak ada unduhan aktif"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "Tidak ada rekan terhubung"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "Tidak ada pelacak"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "Tidak ada transfer yang cocok dengan saringan ini."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "Tidak ada"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "Tidak ada yang dijeda"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "Belum ada"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "Normal"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "Tidak menyemai"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "Belum Ada Apa Pun di Sini"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "Tidak Ada yang Disemai"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "Tidak Ada yang Tersendat"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "Saat Jendela Ditutup"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "Buka Folder"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "Buka Folder Penyimpanan"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "Buka Torrent"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "Buka Berkas Torrent"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "Buka Berkas Torrent…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "Ringkasan"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "Kata Sandi"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "Jeda"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "Jeda / Lanjutkan"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "Jeda Semua"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "Jeda Pilihan"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "Dijeda"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "Semua transfer dijeda"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "Transfer yang dijeda akan muncul di sini."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "{count} transfer dijeda"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "Rekan"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "Rekan akan muncul di sini saat transfer sedang aktif."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "Batas Kecepatan per Transfer"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "Port"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "Preferensi"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "Cegah kebocoran DNS dengan menyelesaikan nama host pelacak melalui proksi"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "Kemajuan"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "Pencarian Nama Host via Proksi"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "Koneksi Rekan via Proksi"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "Cakupan Proksi"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "Server Proksi"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "Jenis Proksi"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "Dalam Antrean"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "Keluar"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "Langsung Keluar"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "Rasio"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "Umumkan Ulang"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "Mengumumkan ulang ke pelacak & DHT…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "Periksa Ulang"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "Unduh Ulang"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "Unduh ulang “{name}”?"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "Unduh Ulang…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "Hapus"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "Hapus & Hapus Berkas…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "Hapus Pilihan"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "Hapus Pelacak"
+
+#: crates/app/src/widgets/torrent_row.rs:163
+msgid "Remove from List"
+msgstr "Hapus dari Daftar"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "Hapus {count} transfer?"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "Transfer dihapus"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "Transfer dihapus dan berkas dihapus"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "“{name}” dihapus (berkas tetap disimpan)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "Hapus…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "Memulai ulang unduhan dari awal…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "Lanjutkan"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "Lanjutkan Semua"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "Lanjutkan Pilihan"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "Semua transfer dilanjutkan"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "{count} transfer dilanjutkan"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "Arahkan lalu lintas BitTorrent melalui proksi SOCKS5 atau HTTP."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "Berjalan di latar belakang"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "Lokasi Penyimpanan"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "Simpan Ke"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "Cari Transfer (Ctrl+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "Semai Setelah Unduhan"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "Menyemai"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "Penyemai / Rekan"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "Pilih Semua"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "Pilih Beberapa Transfer"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "Pilih transfer dari daftar untuk memeriksa bagian, berkas, pelacak, dan rekan."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "Kirim lalu lintas peer-to-peer melalui proksi"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "Atur ke 0 KiB/s untuk kecepatan tanpa batas."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "Atur ke 0 KiB/s untuk tanpa batas."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "Rasio Berbagi"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "Tampilkan Klien Torrent"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "Ukuran"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "Ukuran & Kemajuan"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "Lewati"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "Urutkan Transfer"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "Tersendat"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "Mulai Menyemai"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "Verifikasi berkas dimulai"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "Status"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "Hentikan Penyemaian"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "Warnai latar belakang jendela secara halus agar sesuai dengan kategori aktif"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "Tindakan ini menghapus berkas yang diunduh dari disk secara permanen dan menghapus transfer."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "Tindakan ini menghapus transfer dari daftar Anda."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "Tingkat {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "Tingkat {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "Tingkat {tier} · {seeds} penyemai · {leechers} pengunduh"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "Alihkan Naik / Turun"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "Alihkan Navigasi"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "Klien Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "Pelacak ditambahkan"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "Pelacak"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "Info Transfer"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "Transfer ditambahkan"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "Transfer"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "Transfer tanpa aktivitas unduhan selama 30 detik akan muncul di sini."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "Klien tidak dikenal"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "Memperbarui"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "Unggah"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "Batas Unggahan (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "Kecepatan Unggahan"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "Diunggah"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "Nama Pengguna"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "Menggunakan DHT / PEX / Penemuan Layanan Lokal."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "Menunggu metadata…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "Perilaku Menutup Jendela"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "Berfungsi"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "Anda memiliki 1 transfer aktif. Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "Anda memiliki {count} transfer aktif. Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "{count} rekan"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "{count} rekan"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "{count} dipilih"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "{count} transfer · {active} aktif"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "{count} transfer · {active} aktif"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "{count} menunggu rekan"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (Diunggah {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · Dijeda · Rasio {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · Dalam Antrean"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · Tersendat · {peers} rekan"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} rekan"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "“{name}” selesai diunduh dan sekarang sedang menyemai."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "“{name}” selesai diunduh."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "{seeds} penyemai ({total_seeds} total) · {peers} rekan ({total_peers} total)"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "{size} masing-masing"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · Rasio {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · {active} aktif"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · {count} berkas"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · Perkiraan {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · Selesai · Rasio {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · Menyemai · ↑ {ul} · Rasio {ratio} · {peers} rekan"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · {up} unggah"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · {count} transfer"
+
+msgid "Idle"
+msgstr "Menganggur"
+
+msgid "Invalid tracker URL"
+msgstr "URL pelacak tidak valid"
+
+msgid "Local Network"
+msgstr "Jaringan Lokal"
+
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+msgid "Select None"
+msgstr "Batal Pilih Semua"
+
+msgid "Hide Details"
+msgstr "Sembunyikan Detail"
+
+msgid "{count} transfer"
+msgstr "{count} transfer"
+
+msgid "{count} transfers"
+msgstr "{count} transfer"
+
+msgid "Existing Local Files Found"
+msgstr "Berkas Lokal yang Ada Ditemukan"
+
+msgid "Existing files in this folder will be verified before seeding or downloading any missing pieces."
+msgstr "Berkas yang ada di folder ini akan diverifikasi sebelum melakukan seeding atau mengunduh bagian yang belum lengkap."
+
+msgid "Verify & Seed"
+msgstr "Verifikasi & Seed"
+
+msgid "Verify Files"
+msgstr "Verifikasi Berkas"
+
+msgid "1 transfer needs attention"
+msgstr "1 transfer memerlukan perhatian"
+
+msgid "Already in Transfer List"
+msgstr "Sudah ada di daftar transfer"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Klik untuk menampilkan Klien Torrent ke depan dan konfirmasi transfer Anda."
+
+msgid "Errors"
+msgstr "Galat"
+
+msgid "Merge Trackers"
+msgstr "Gabungkan Pelacak"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Pelacak digabungkan ke transfer yang ada"
+
+msgid "No Matching Transfers"
+msgstr "Tidak Ada Transfer yang Cocok"
+
+msgid "No Transfer Errors"
+msgstr "Tidak Ada Galat Transfer"
+
+msgid "No errors"
+msgstr "Tidak ada galat"
+
+msgid "Ready to Add Transfer"
+msgstr "Siap Menambahkan Transfer"
+
+msgid "Show Transfer"
+msgstr "Tampilkan Transfer"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Transfer ini sudah ada di daftar Anda. Klik di bawah untuk melihatnya."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Transfer ini sudah ada di daftar Anda. Konfirmasi akan menggabungkan pelacak baru dan menampilkannya."
+
+msgid "Tracker already exists"
+msgstr "Pelacak sudah ada"
+
+msgid "Transfer is already in your list"
+msgstr "Transfer sudah ada di daftar Anda"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Transfer dengan galat penyimpanan atau pelacak muncul di sini."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Coba kata pencarian lain atau hapus filter."
+
+msgid "{count} transfers need attention"
+msgstr "{count} transfer memerlukan perhatian"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} transfer"

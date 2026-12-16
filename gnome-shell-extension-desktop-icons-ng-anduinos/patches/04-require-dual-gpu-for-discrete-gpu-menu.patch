@@ -1,0 +1,72 @@
+DING GTK 4: require dual-GPU offload data before exposing discrete GPU menu.
+
+Upstream DING sets discreteGpuAvailable = SwitcherooControl.isAvailable, which
+only checks whether net.hadess.SwitcherooControl is running on the system bus
+and ignores HasDualGpu / GPUs. On single-GPU systems where switcheroo-control
+is installed (e.g. a desktop with a single NVIDIA dGPU, single-GPU VM, or
+iGPU-only laptop), the sole GPU is marked Default=true, so right-clicking a
+desktop shortcut shows "Launch using Dedicated Graphics Card" and clicking it
+always fails with "Could not find discrete GPU data in switcheroo-control".
+
+Check SwitcherooControl.isAvailable together with HasDualGpu and a non-default
+GPU entry carrying offload Environment variables, and subscribe to
+g-properties-changed so runtime GPU/service changes stay synchronized.
+
+Upstream component: https://gitlab.com/rastersoft/desktop-icons-ng
+
+--- a/app/dbusUtils.js
++++ b/app/dbusUtils.js
+@@ -36,6 +36,33 @@
+ export var extensionControl = null;
+ 
+ export var discreteGpuAvailable = false;
++
++export function hasDiscreteGpuData(proxy) {
++    if (!proxy || !proxy.HasDualGpu)
++        return false;
++
++    const gpus = proxy.GPUs;
++    if (!gpus)
++        return false;
++
++    for (const gpu in gpus) {
++        if (!gpus[gpu])
++            continue;
++
++        const defaultVariant = gpus[gpu]['Default'];
++        if (!defaultVariant || defaultVariant.get_boolean())
++            continue;
++
++        const env = gpus[gpu]['Environment'];
++        if (!env)
++            continue;
++
++        const envS = env.get_strv();
++        if (envS.length >= 2)
++            return true;
++    }
++    return false;
++}
+ export var dbusManagerObject;
+ export var RemoteFileOperations;
+ 
+@@ -1011,9 +1038,16 @@
+         Enums.DBusBus.SYSTEM,
+         'Switcheroo control'
+     );
+-    discreteGpuAvailable = SwitcherooControl.isAvailable;
+-    SwitcherooControl.connect('changed-status', (obj, newStatus) => {
+-        discreteGpuAvailable = newStatus;
++    const updateDiscreteGpuAvailability = () => {
++        discreteGpuAvailable = SwitcherooControl.isAvailable &&
++            hasDiscreteGpuData(SwitcherooControl.proxyNoCheck);
++    };
++    updateDiscreteGpuAvailability();
++    SwitcherooControl.connect('changed-status', () => {
++        updateDiscreteGpuAvailability();
++    });
++    SwitcherooControl.connectToProxy('g-properties-changed', () => {
++        updateDiscreteGpuAvailability();
+     });
+ 
+     RemoteFileOperations = new RemoteFileOperationsManager(mainApp, NautilusFileOperations2, FreeDesktopFileManager, GnomeNautilusPreview, GnomeArchiveManager);

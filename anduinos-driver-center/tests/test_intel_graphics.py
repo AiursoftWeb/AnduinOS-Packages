@@ -17,6 +17,21 @@ def completed(command, output="", code=0):
 
 
 class InventoryTests(unittest.TestCase):
+    def test_acceleration_packages_are_offered_for_amd64_intel_gpus(self):
+        integrated = intel.IntelDevice("0000:00:02.0", "46a6", "Intel", "i915", "pci:fixture", True)
+        discrete = replace(integrated, address="0000:03:00.0")
+        for machine, devices, expected in (
+            ("x86_64", [integrated, discrete], True),
+            ("x86_64", [integrated], True),
+            ("x86_64", [discrete], True),
+            ("x86_64", [], False),
+            ("aarch64", [integrated], False),
+            ("aarch64", [discrete], False),
+        ):
+            with self.subTest(machine=machine, devices=devices), patch.object(intel.os, "uname") as uname:
+                uname.return_value.machine = machine
+                self.assertEqual(intel.supports_acceleration_packages(devices), expected)
+
     def test_discovers_intel_without_ubuntu_driver_packages_and_tracks_bound_driver(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -241,6 +256,19 @@ class ConfigurationTests(unittest.TestCase):
         settings.apply(self.request, self.root, runner)
         snapshot = self.grub.read_text().split("menuentry 'snapshot'", 1)[1]
         self.assertNotIn("i915.enable_psr", snapshot)
+
+    def test_renders_declarative_boot_safety_constraints_and_parses_legacy_format(self):
+        rendered = settings.render(["i915.enable_psr=0"])
+        self.assertIn("ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT=5\n", rendered)
+        self.assertIn("ANDUINOS_BOOT_SAFETY_REQUIRE_MENU=true\n", rendered)
+        self.assertEqual(settings.parse(rendered), ["i915.enable_psr=0"])
+        legacy = (
+            settings.HEADER
+            + settings.PREFIX
+            + ' i915.enable_psr=0"\n'
+            + settings.LEGACY_MENU
+        )
+        self.assertEqual(settings.parse(legacy), ["i915.enable_psr=0"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/engine",
+    "crates/app",
+]
+
+[workspace.package]
+version = "2.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+authors = ["AnduinOS Team <anduin@aiursoft.com>"]
+repository = "https://github.com/AiursoftWeb/AnduinOS-Packages"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

@@ -110,6 +110,14 @@ for SUITE in "${!GNOME_TARGETS[@]}"; do
     patch --batch --forward --fuzz=0 --directory="$DEPLOY_DIR" --strip=2 \
         < "$SCRIPT_DIR/patches/keep-opened-menu-below-osk.patch"
 
+    echo "[$SUITE] Tracking AppSearchResults notify::search-display-type signal..."
+    patch --batch --forward --fuzz=0 --directory="$DEPLOY_DIR" --strip=2 \
+        < "$SCRIPT_DIR/patches/track-search-display-type-signal.patch"
+
+    echo "[$SUITE] Closing search entry context menu without animation before opening result menu..."
+    patch --batch --forward --fuzz=0 --directory="$DEPLOY_DIR" --strip=2 \
+        < "$SCRIPT_DIR/patches/close-search-entry-menu-without-animation.patch"
+
     # ── AnduinOS customizations ───────────────────────────────────────
 
     # 1. Replace ArcMenu logo with AnduinOS logo

@@ -1,0 +1,1054 @@
+# Korean translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: Korean <ko@li.org>\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "피어 0"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "전송 0개"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "GTK4, libadwaita, libtorrent-rasterbar 기반의 깔끔한 단일 프로세스 BitTorrent 클라이언트입니다."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "토렌트 클라이언트 정보"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "추가"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "마그넷 링크 추가"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "마그넷 링크 추가…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "전송 추가"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "시작하려면 토렌트 파일이나 마그넷 링크를 추가하세요."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "추가된 날짜"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "모두"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "모든 전송"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "모든 전송 상태 양호"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "모든 다운로드가 완료되었거나 현재 일시 중지되었습니다."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "디스크에서 다운로드한 파일도 함께 삭제"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "모양"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "매번 묻기"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "인증 (선택 사항)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "완료되면 다른 피어와 자동으로 공유"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "BitTorrent 파일 (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "취소"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "검사 중"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "파일 검사 중… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "기본 다운로드 폴더 선택"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "폴더 선택"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "저장 위치 선택"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "창 닫기 버튼을 클릭했을 때의 동작을 선택합니다."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "토렌트 클라이언트를 닫으시겠습니까?"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "완료됨"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "완료되어 피어와 공유 중인 전송이 여기에 표시됩니다."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "완료됨: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "활성 BitTorrent 다운로드 및 시딩 계속 진행 중"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "마그넷 링크 복사"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "폴더를 열 수 없음: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "토렌트 파일을 열 수 없습니다"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "기본 저장 위치"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "파일 삭제"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "“{name}” 및 관련 파일을 삭제하시겠습니까?"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "세부 정보"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "다시 묻지 않기"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "완료"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "다운로드"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "다운로드 완료"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "다운로드 제한 (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "다운로드 속도"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "다운로드 중"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "다운로드"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "이 창 아무 곳에나 .torrent 파일을 끌어다 놓거나, 파일을 열거나, 마그넷 링크를 붙여넣어 시작하세요."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr ".torrent 파일 또는 마그넷 링크를 끌어다 놓기"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "추가할 토렌트 파일이나 마그넷 링크를 끌어다 놓으세요"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "동적 주변 색조"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "오류"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "오류: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "이 전송의 기존 다운로드 파일이 삭제되며 처음부터 다시 다운로드합니다."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "추가 실패: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "메타데이터 가져오는 중"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "메타데이터 가져오는 중… · 피어 {peers}"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "마그넷 메타데이터를 가져오면 파일 목록이 표시됩니다."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "파일"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "다운로드할 파일"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "이름으로 전송 필터링…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "완료된 다운로드가 여기에 표시됩니다."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "강제 재알림"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "모든 트래커에 강제 재알림"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "트래커 및 DHT에 강제 재알림"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "강제 재검사"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "일반"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "전역 속도 제한"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "토렌트 클라이언트 숨기기"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "높음"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "호스트"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "정보 해시"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "유효하지 않은 마그넷 링크"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "낮음"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "마그넷 링크"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "마그넷 링크를 클립보드에 복사했습니다"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "마그넷 · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "기본 메뉴"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "메타데이터"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "트레이로 최소화"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "더 많은 작업"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "이름"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "네트워크 및 개인정보"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "활성 다운로드 없음"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "완료된 전송 없음"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "일시 중지된 전송 없음"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "선택된 전송 없음"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "전송 없음"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "활성 다운로드 없음"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "연결된 피어 없음"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "트래커 없음"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "이 필터와 일치하는 전송이 없습니다."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "없음"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "일시 중지 없음"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "아직 없음"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "보통"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "시딩 안 함"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "아직 항목이 없습니다"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "시딩 중인 전송 없음"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "정체된 전송 없음"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "창 닫기 시"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "저장 폴더 열기"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "토렌트 열기"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "토렌트 파일 열기"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "토렌트 파일 열기…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "개요"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "비밀번호"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "일시 중지"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "일시 중지 / 재개"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "모두 일시 중지"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "선택 항목 일시 중지"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "일시 중지됨"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "모든 전송을 일시 중지했습니다"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "일시 중지된 전송이 여기에 표시됩니다."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "전송 {count}개를 일시 중지했습니다"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "피어"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "활발하게 전송 중일 때 피어가 여기에 표시됩니다."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "전송별 속도 제한"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "포트"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "기본 설정"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "프록시를 통해 트래커 호스트 이름을 확인하여 DNS 유출 방지"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "진행률"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "프록시 호스트 이름 조회"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "피어 연결 프록시 사용"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "프록시 범위"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "프록시 서버"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "프록시 유형"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "대기 중"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "종료"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "즉시 종료"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "비율"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "재알림"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "트래커 및 DHT에 재알림 중…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "재검사"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "다시 다운로드"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "“{name}”을(를) 다시 다운로드하시겠습니까?"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "다시 다운로드…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "제거"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "제거 및 파일 삭제…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "선택 항목 제거"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "트래커 제거"
+
+#: crates/app/src/widgets/torrent_row.rs:163
+msgid "Remove from List"
+msgstr "목록에서 제거"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "전송 {count}개를 제거하시겠습니까?"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "“{name}”을(를) 제거하시겠습니까?"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "전송을 제거했습니다"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "전송을 제거하고 파일을 삭제했습니다"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "“{name}”을(를) 제거했습니다 (파일 유지)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "제거…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "처음부터 다운로드를 다시 시작하는 중…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "재개"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "모두 재개"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "선택 항목 재개"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "모든 전송을 재개했습니다"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "전송 {count}개를 재개했습니다"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "SOCKS5 또는 HTTP 프록시를 통해 BitTorrent 트래픽을 라우팅합니다."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "백그라운드에서 실행 중"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "저장 위치"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "저장 위치"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "전송 검색 (Ctrl+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "다운로드 후 시딩"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "시딩 중"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "시드 / 피어"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "모두 선택"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "여러 전송 선택"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "목록에서 전송을 선택하여 조각, 파일, 트래커 및 피어를 확인하세요."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "프록시를 통해 P2P 트래픽 전송"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "속도 제한을 해제하려면 0 KiB/s로 설정하세요."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "제한을 해제하려면 0 KiB/s로 설정하세요."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "공유 비율"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "세부 정보 표시"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "토렌트 클라이언트 표시"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "크기"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "크기 및 진행률"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "건너뛰기"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "전송 정렬"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "정체됨"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "시딩 시작"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "파일 검증을 시작했습니다"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "상태"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "시딩 중지"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "활성 카테고리에 맞게 창 배경에 은은한 색조를 적용합니다"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "디스크에서 다운로드한 파일을 영구적으로 삭제하고 이 전송을 제거합니다."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "목록에서 이 전송을 제거합니다."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "계층 {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "계층 {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "계층 {tier} · 시드 {seeds} · 리처 {leechers}"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "오름차순 / 내림차순 전환"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "탐색 창 전환"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "토렌트 클라이언트"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "트래커를 추가했습니다"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "트래커"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "전송 정보"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "전송을 추가했습니다"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "전송"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "30초 동안 다운로드 활동이 없는 전송이 여기에 표시됩니다."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "알 수 없는 클라이언트"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "업데이트 중"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "업로드"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "업로드 제한 (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "업로드 속도"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "업로드됨"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "사용자 이름"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "DHT / PEX / 로컬 서비스 검색 사용 중."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "메타데이터 대기 중…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "창 닫기 동작"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "작동 중"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "활성 전송이 1개 있습니다. 시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "활성 전송이 {count}개 있습니다. 시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "피어 {count}"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "피어 {count}"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "{count}개 선택됨"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "전송 {count}개 · {active}개 활성"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "전송 {count}개 · {active}개 활성"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "{count}개 피어 대기 중"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (업로드됨 {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · 일시 중지됨 · 비율 {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · 대기 중"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · 정체됨 · 피어 {peers}"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · 피어 {peers}"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "{name} 다운로드가 완료되어 현재 시딩 중입니다."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "{name} 다운로드가 완료되었습니다."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "시드 {seeds} (총 {total_seeds}) · 피어 {peers} (총 {total_peers})"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "각 {size}"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · 비율 {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · {active}개 활성"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · 파일 {count}개"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · 예상 남은 시간 {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · 완료됨 · 비율 {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · 시딩 중 · ↑ {ul} · 비율 {ratio} · 피어 {peers}"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · {up} 업로드"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · 전송 {count}개"
+
+msgid "Idle"
+msgstr "유휴"
+
+msgid "Invalid tracker URL"
+msgstr "유효하지 않은 트래커 URL입니다"
+
+msgid "Local Network"
+msgstr "로컬 네트워크"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Select None"
+msgstr "모두 해제"
+
+msgid "Hide Details"
+msgstr "세부 정보 숨기기"
+
+msgid "{count} transfer"
+msgstr "전송 {count}개"
+
+msgid "{count} transfers"
+msgstr "전송 {count}개"
+
+msgid "Existing Local Files Found"
+msgstr "기존 로컬 파일 발견"
+
+msgid "Existing files in this folder will be verified before seeding or downloading any missing pieces."
+msgstr "이 폴더의 기존 파일을 먼저 무결성 검사한 후 시딩하거나 누락된 조각을 다운로드합니다."
+
+msgid "Verify & Seed"
+msgstr "검사 및 시딩"
+
+msgid "Verify Files"
+msgstr "파일 검사"
+
+msgid "1 transfer needs attention"
+msgstr "전송 1개에 주의가 필요합니다"
+
+msgid "Already in Transfer List"
+msgstr "이미 전송 목록에 있음"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "토렌트 클라이언트를 앞으로 가져와 전송을 확인하려면 클릭하세요."
+
+msgid "Errors"
+msgstr "오류"
+
+msgid "Merge Trackers"
+msgstr "트래커 병합"
+
+msgid "Merged trackers into existing transfer"
+msgstr "기존 전송에 트래커를 병합했습니다"
+
+msgid "No Matching Transfers"
+msgstr "일치하는 전송 없음"
+
+msgid "No Transfer Errors"
+msgstr "전송 오류 없음"
+
+msgid "No errors"
+msgstr "오류 없음"
+
+msgid "Ready to Add Transfer"
+msgstr "전송을 추가할 준비가 됨"
+
+msgid "Show Transfer"
+msgstr "전송 보기"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "이 전송은 이미 목록에 있습니다. 아래를 클릭하여 확인하세요."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "이 전송은 이미 목록에 있습니다. 확인하면 새 트래커를 병합하고 전송을 표시합니다."
+
+msgid "Tracker already exists"
+msgstr "트래커가 이미 존재합니다"
+
+msgid "Transfer is already in your list"
+msgstr "전송이 이미 목록에 있습니다"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "저장소 또는 트래커 오류가 발생한 전송이 여기에 표시됩니다."
+
+msgid "Try a different search term or clear the filter."
+msgstr "다른 검색어를 입력하거나 필터를 지워 보세요."
+
+msgid "{count} transfers need attention"
+msgstr "전송 {count}개에 주의가 필요합니다"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · 전송 {count}개"

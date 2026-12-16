@@ -120,6 +120,33 @@ cache. They never recursively scan Btrfs extents. An explicit Properties request
 may read an already available level-zero qgroup; it does not enable quotas or force
 a quota rescan, and an unavailable qgroup is shown as unknown.
 
+## Automatic Btrfs integrity maintenance boundary
+
+Automatic integrity checks (`anduinos-btrfs-snapshots-manager-scrub.timer`)
+target only the mounted root Btrfs filesystem identified by its FSID. External
+disks, removable media, and non-root Btrfs filesystems are never scrubbed
+automatically, and non-Btrfs hosts exit cleanly with no side effects.
+
+1. Writable mounts run native Btrfs online checksum verification and
+   redundant-copy self-healing inside the short-lived `systemd_worker` unit,
+   keeping the long-lived D-Bus helper under `ProtectSystem=strict`. Read-only
+   root mounts are never remounted writable, and `btrfs check --repair` is
+   never invoked.
+2. Automatic checks enforce a per-device kernel `scrub_speed_max` limit
+   (default `50 MiB/s`, configurable in `/etc/anduinos-btrfs-snapshots-manager/automation.toml`)
+   through `SpeedLimitGuard` and a persisted lease in
+   `/var/lib/anduinos-btrfs-snapshots-manager/integrity-state.json`. Stricter
+   administrator-configured device limits are preserved, limits are restored on
+   normal exit, cancel, failure, or worker crash reconciliation, and inability
+   to apply a speed limit defers the automatic run rather than scanning at full
+   speed.
+3. Automatic and manual checks on the same FSID are mutually exclusive;
+   disabling automatic checks never affects manual checks.
+4. Historical data-corruption alerts (`uncorrectable` and `repaired`) remain
+   retained across subsequent clean checks so headless sessions receive one
+   deduplicated notification on next desktop login, without conflating current
+   check health with historical incidents.
+
 Notification signals are a separate metadata-minimal channel. They contain only
 the fixed scope and aggregate outcome/count information; snapshot titles,
 caller identities, paths, and filenames are not sent to the desktop notifier.

@@ -1,0 +1,1054 @@
+# Ukrainian translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: Ukrainian <uk@li.org>\n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "0 пірів"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "0 передач"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "Охайний однопроцесний BitTorrent-клієнт на основі GTK4, libadwaita та libtorrent-rasterbar."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "Про Торент-клієнт"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "Додати"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "Додати magnet-посилання"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "Додати magnet-посилання…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "Додати передачу"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "Додайте торент-файл або magnet-посилання, щоб розпочати."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "Дата додавання"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "Усі"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "Усі передачі"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "Усі передачі справні"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "Усі ваші завантаження завершено або призупинено."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "Також видалити завантажені файли з диска"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "Зовнішній вигляд"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "Запитувати щоразу"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "Автентифікація (необов’язково)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "Автоматично роздавати іншим пірам після завершення"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "Файли BitTorrent (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "Перевірка"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "Перевірка файлів… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "Виберіть типову теку завантажень"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "Вибрати теку"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "Виберіть місце збереження"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "Виберіть дію після натискання кнопки закриття вікна."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "Закрити Торент-клієнт?"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "Завершено"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "Тут відображаються завершені передачі, які роздаються пірам."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "Завершено: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "Продовження активних завантажень і роздач BitTorrent"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "Копіювати magnet-посилання"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "Не вдалося відкрити теку: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "Не вдалося відкрити торент-файл"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "Типове місце збереження"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "Видалити файли"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "Видалити «{name}» разом із файлами?"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "Подробиці"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "Згорнути програму до системного лотка чи повністю вийти?"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "Більше не запитувати"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "Готово"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "Завантажити"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "Завантаження завершено"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "Ліміт завантаження (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "Швидкість завантаження"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "Завантажено"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "Завантажується"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "Завантаження"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "Перетягніть файл .torrent у будь-яке місце цього вікна, відкрийте файл або вставте magnet-посилання, щоб почати."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr "Перетягніть файл .torrent або magnet-посилання"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "Перетягніть торент-файл або magnet-посилання, щоб додати"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "Динамічне тонування фону"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "Помилка"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "Помилка: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "Наявні завантажені файли цієї передачі буде видалено й завантажено заново з самого початку."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "Не вдалося додати: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "Отримання метаданих"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "Отримання метаданих… · {peers} пірів"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "Список файлів з’явиться після отримання метаданих із magnet-посилання."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "Файли"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "Файли для завантаження"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "Фільтрувати передачі за назвою…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "Тут відображатимуться завершені завантаження."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "Повторити анонс"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "Повторити анонс на всіх трекерах"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "Повторити анонс на трекерах і в DHT"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "Перевірити знову"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "Загальні"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "Глобальні обмеження швидкості"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "Сховати Торент-клієнт"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "Високий"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "Хост"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "Інфо-хеш"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "Недійсне magnet-посилання"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "Низький"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "Magnet-посилання"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "Magnet-посилання скопійовано до буфера обміну"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "Magnet · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "Головне меню"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "Метадані"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "Згорнути в системний лоток"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "Більше дій"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "Назва"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "Мережа та приватність"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "Немає активних завантажень"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "Немає завершених передач"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "Немає призупинених передач"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "Передачу не вибрано"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "Немає передач"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "Немає активних завантажень"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "Немає підключених пірів"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "Немає трекерів"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "Жодна передача не відповідає цьому фільтру."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "Немає"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "Немає призупинених"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "Поки що немає"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "Звичайний"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "Не роздається"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "Тут поки порожньо"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "Нічого не роздається"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "Немає передач у простої"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "Під час закриття вікна"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "Відкрити теку"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "Відкрити теку збереження"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "Відкрити торент"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "Відкрити торент-файл"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "Відкрити торент-файл…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "Огляд"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "Пароль"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "Пауза"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "Призупинити / Відновити"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "Призупинити всі"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "Призупинити вибрані"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "Призупинено"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "Усі передачі призупинено"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "Тут відображатимуться призупинені передачі."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "Призупинено передач: {count}"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "Піри"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "Піри з’являться тут під час активної передачі."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "Обмеження швидкості для передачі"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "Порт"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "Налаштування"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "Запобігати витокам DNS, розв’язуючи імена хостів трекерів через проксі"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "Поступ"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "Розв’язувати імена хостів через проксі"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "З’єднання з пірами через проксі"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "Область дії проксі"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "Проксі-сервер"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "Тип проксі"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "У черзі"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "Вийти"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "Вийти негайно"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "Рейтинг"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "Повторити анонс"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "Повторний анонс на трекерах і в DHT…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "Перевірити знову"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "Завантажити знову"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "Завантажити «{name}» знову?"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "Завантажити знову…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "Вилучити"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "Вилучити та видалити файли…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "Вилучити вибрані"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "Вилучити трекер"
+
+#: crates/app/src/widgets/torrent_row.rs:163
+msgid "Remove from List"
+msgstr "Вилучити зі списку"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "Вилучити вибрані передачі ({count})?"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "Вилучити «{name}»?"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "Передачу вилучено"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "Передачу вилучено, файли видалено"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "Вилучено «{name}» (файли збережено)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "Вилучити…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "Перезапуск завантаження з початку…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "Відновити"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "Відновити всі"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "Відновити вибрані"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "Усі передачі відновлено"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "Відновлено передач: {count}"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "Спрямовувати трафік BitTorrent через проксі SOCKS5 або HTTP."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "Працює у фоновому режимі"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "Місце збереження"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "Зберегти в"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "Пошук передач (Ctrl+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "Роздавати після завантаження"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "Роздається"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "Сіди / Піри"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "Вибрати все"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "Вибрати кілька передач"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "Виберіть передачу зі списку, щоб переглянути частини, файли, трекери та піри."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "Надсилати P2P-трафік через проксі"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "Вкажіть 0 KiB/s для необмеженої швидкості."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "Вкажіть 0 KiB/s для зняття обмеження."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "Рейтинг роздачі"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "Показати подробиці"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "Показати Торент-клієнт"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "Розмір"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "Розмір і поступ"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "Пропустити"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "Впорядкувати передачі"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "Простоює"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "Почати роздачу"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "Розпочато перевірку файлів"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "Стан"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "Зупинити роздачу"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "Делікатно тонувати фон вікна відповідно до активної категорії"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "Це назавжди видалить завантажені файли з диска та вилучить передачу."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "Це вилучить передачу з вашого списку."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "Рівень {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "Рівень {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "Рівень {tier} · {seeds} сідів · {leechers} лічів"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "Перемкнути за зростанням / за спаданням"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "Показати/сховати бічну панель"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "Торент-клієнт"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "Трекер додано"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "Трекери"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "Відомості про передачу"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "Передачу додано"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "Передачі"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "Тут відображаються передачі без активності завантаження протягом 30 секунд."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "Невідомий клієнт"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "Оновлення"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "Віддача"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "Ліміт віддачі (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "Швидкість віддачі"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "Віддано"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "Ім’я користувача"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "Використовуються DHT / PEX / локальний пошук пірів."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "Очікування метаданих…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "Поведінка під час закриття вікна"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "Працює"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "У вас 1 активна передача. Згорнути до системного лотка чи повністю вийти?"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "Активних передач: {count}. Згорнути до системного лотка чи повністю вийти?"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "{count} пір"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "Пірів: {count}"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "Вибрано: {count}"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "{count} передача · активних: {active}"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "Передач: {count} · активних: {active}"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "Очікують пірів: {count}"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (Віддано {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · Призупинено · Рейтинг {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · У черзі"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · Простоює · {peers} пірів"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} пірів"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "Завантаження «{name}» завершено, триває роздача."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "Завантаження «{name}» завершено."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "{seeds} сідів (усього {total_seeds}) · {peers} пірів (усього {total_peers})"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "по {size}"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · Рейтинг {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · активних: {active}"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · файлів: {count}"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · Залишилось {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · Завершено · Рейтинг {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · Роздається · ↑ {ul} · Рейтинг {ratio} · {peers} пірів"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · віддано {up}"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · передач: {count}"
+
+msgid "Idle"
+msgstr "Очікування"
+
+msgid "Invalid tracker URL"
+msgstr "Некоректна URL-адреса трекера"
+
+msgid "Local Network"
+msgstr "Локальна мережа"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Select None"
+msgstr "Зняти виділення"
+
+msgid "Hide Details"
+msgstr "Сховати подробиці"
+
+msgid "{count} transfer"
+msgstr "{count} передача"
+
+msgid "{count} transfers"
+msgstr "Передач: {count}"
+
+msgid "Existing Local Files Found"
+msgstr "Знайдено наявні локальні файли"
+
+msgid "Existing files in this folder will be verified before seeding or downloading any missing pieces."
+msgstr "Наявні файли в цій теці буде перевірено перед роздачею або завантаженням відсутніх частин."
+
+msgid "Verify & Seed"
+msgstr "Перевірити й роздавати"
+
+msgid "Verify Files"
+msgstr "Перевірити файли"
+
+msgid "1 transfer needs attention"
+msgstr "1 передача потребує уваги"
+
+msgid "Already in Transfer List"
+msgstr "Уже у списку передач"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Натисніть, щоб вивести Торент-клієнт на передній план і підтвердити передачу."
+
+msgid "Errors"
+msgstr "Помилки"
+
+msgid "Merge Trackers"
+msgstr "Об’єднати трекери"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Трекери об’єднано з наявною передачею"
+
+msgid "No Matching Transfers"
+msgstr "Немає відповідних передач"
+
+msgid "No Transfer Errors"
+msgstr "Немає помилок передачі"
+
+msgid "No errors"
+msgstr "Немає помилок"
+
+msgid "Ready to Add Transfer"
+msgstr "Готово до додавання передачі"
+
+msgid "Show Transfer"
+msgstr "Показати передачу"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Ця передача вже є у вашому списку. Натисніть нижче, щоб переглянути її."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Ця передача вже є у вашому списку. Підтвердження об’єднає нові трекери та покаже передачу."
+
+msgid "Tracker already exists"
+msgstr "Трекер уже існує"
+
+msgid "Transfer is already in your list"
+msgstr "Передача вже є у вашому списку"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Тут відображаються передачі з помилками сховища або трекера."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Спробуйте інший пошуковий запит або очистіть фільтр."
+
+msgid "{count} transfers need attention"
+msgstr "Передач, що потребують уваги: {count}"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} передача"

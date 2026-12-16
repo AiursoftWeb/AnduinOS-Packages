@@ -46,6 +46,22 @@ def plan(cache, package: str, kernel: str) -> dict:
         raise RuntimeError("APT has broken dependencies; repair them before updating drivers")
     cache.clear()
     selected.mark_upgrade(from_user=False)
+
+    def allow_removal(item):
+        # Preserve the existing NVIDIA policy for obsolete modules and libraries.
+        name = item.name.split(":", 1)[0]
+        nvidia = re.fullmatch(
+            r"(?:linux-modules-nvidia-[0-9]+(?:-open)?-.+|"
+            r"libnvidia-[a-z0-9-]+|nvidia-[a-z0-9-]+|xserver-xorg-video-nvidia-[0-9]+)", name)
+        return bool(nvidia and name != package and kernel not in name)
+
+    changes = _changes(cache, allow_removal)
+    if not any(c["package"].split(":")[0] == package and c["after"] == after for c in changes):
+        raise RuntimeError("APT did not schedule the requested driver update")
+    return {"package": package, "before": before, "after": after, "changes": changes}
+
+
+def _changes(cache, allow_removal) -> list[dict]:
     if cache.broken_count:
         raise RuntimeError("APT could not resolve the driver update dependencies")
     changes = []
@@ -55,23 +71,29 @@ def plan(cache, package: str, kernel: str) -> dict:
         if item._pkg.selected_state == apt_pkg.SELSTATE_HOLD:
             raise RuntimeError(f"The update would change a held package: {item.name}")
         if new is None:
-            # Allow obsolete NVIDIA module/library replacements, not removal of
-            # kernels, desktop metapackages or unrelated software.
-            name = item.name.split(":", 1)[0]
-            nvidia = re.fullmatch(
-                r"(?:linux-modules-nvidia-[0-9]+(?:-open)?-.+|"
-                r"libnvidia-[a-z0-9-]+|nvidia-[a-z0-9-]+|xserver-xorg-video-nvidia-[0-9]+)", name)
-            if item.essential or not nvidia or name == package or kernel in name:
+            if item.essential or not allow_removal(item):
                 raise RuntimeError(f"Unsafe package removal refused: {item.name}")
         elif old and apt_pkg.version_compare(new, old) < 0:
             raise RuntimeError(f"Package downgrade refused: {item.name}")
         if new is not None and not any(origin.trusted for origin in item.candidate.origins):
             raise RuntimeError(f"Untrusted package source: {item.name}")
         changes.append({"package": item.fullname, "before": old, "after": new})
-    if not any(c["package"].split(":")[0] == package and c["after"] == after for c in changes):
-        raise RuntimeError("APT did not schedule the requested driver update")
-    return {"package": package, "before": before, "after": after,
-            "changes": sorted(changes, key=lambda c: c["package"])}
+    return sorted(changes, key=lambda change: change["package"])
+
+
+def _install_plan(cache, package: str) -> dict:
+    if package not in cache or not cache[package].candidate:
+        raise RuntimeError(f"No APT candidate is available for {package}")
+    if cache.broken_count:
+        raise RuntimeError("APT has broken dependencies; repair them before installing drivers")
+    selected = cache[package]
+    if selected.installed:
+        return {"package": package, "changes": []}
+    selected.mark_install()
+    changes = _changes(cache, lambda item: not item._pkg.important)
+    if not any(c["package"] == selected.fullname and c["after"] is not None for c in changes):
+        raise RuntimeError("APT did not schedule the requested driver installation")
+    return {"package": package, "changes": changes}
 
 
 def preview(package: str) -> dict:
@@ -88,20 +110,38 @@ def execute(package: str, approved: dict) -> dict:
             current = plan(cache, package, os.uname().release)
             if current != approved:
                 raise RuntimeError("The update plan changed. Review the update again; no packages were changed.")
-            os.environ["DEBIAN_FRONTEND"] = "noninteractive"
-            progress = PackageProgress()
-            try:
-                if not cache.commit(fetch_progress=DownloadProgress(),
-                                    install_progress=progress,
-                                    allow_unauthenticated=False):
-                    raise RuntimeError("APT did not complete the driver update")
-            finally:
-                progress.write_stream.close()
-                progress.status_stream.close()
-            cache.open()
-            for change in current["changes"]:
-                item = cache[change["package"]] if change["package"] in cache else None
-                actual = item.installed.version if item and item.installed else None
-                if actual != change["after"]:
-                    raise RuntimeError(f"Update incomplete: {change['package']}: expected {change['after']}, found {actual}")
+            _commit(cache, current["changes"])
             return current
+
+
+def install(package: str, approved: dict | None) -> dict | None:
+    apt_pkg.init()
+    with apt_pkg.SystemLock(), apt.Cache() as cache:
+        current = _install_plan(cache, package)
+        if approved is None:
+            if any(change["after"] is None for change in current["changes"]):
+                return current
+        elif approved != current:
+            raise RuntimeError("The installation plan changed. Review it again; no packages were changed.")
+        if current["changes"]:
+            _commit(cache, current["changes"])
+    return None
+
+
+def _commit(cache, changes: list[dict]) -> None:
+    os.environ["DEBIAN_FRONTEND"] = "noninteractive"
+    progress = PackageProgress()
+    try:
+        if not cache.commit(fetch_progress=DownloadProgress(),
+                            install_progress=progress,
+                            allow_unauthenticated=False):
+            raise RuntimeError("APT did not complete the driver operation")
+    finally:
+        progress.write_stream.close()
+        progress.status_stream.close()
+    cache.open()
+    for change in changes:
+        item = cache[change["package"]] if change["package"] in cache else None
+        actual = item.installed.version if item and item.installed else None
+        if actual != change["after"]:
+            raise RuntimeError(f"Driver operation incomplete: {change['package']}: expected {change['after']}, found {actual}")

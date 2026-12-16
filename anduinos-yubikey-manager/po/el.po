@@ -1873,6 +1873,63 @@ msgstr "Κέντρο ασφαλείας YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Προστατέψτε την είσοδο, το sudo, το SSH και το Git με YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Κωδικός κατά την εκκίνηση · YubiKey στην οθόνη κλειδώματος"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Κωδικός και YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Λειτουργία σύνδεσης"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Επιλέξτε πότε χρησιμοποιείται το YubiKey στις οθόνες σύνδεσης και κλειδώματος. Οι λογαριασμοί χωρίς εγγεγραμμένο κλειδί συνεχίζουν να χρησιμοποιούν τον κωδικό τους."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Μόνο οθόνη κλειδώματος (Συνιστάται)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Συνδεθείτε με τον κωδικό σας μετά την εκκίνηση ώστε η κλειδοθήκη σύνδεσης να ξεκλειδώνει αυτόματα και αγγίξτε το YubiKey για να ξεκλειδώσετε την οθόνη κλειδώματος."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Κωδικός + YubiKey (Δύο παραγόντων)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Απαίτηση τόσο του κωδικού σας όσο και ενός εγγεγραμμένου YubiKey στην οθόνη σύνδεσης. Η κλειδοθήκη σύνδεσης ξεκλειδώνει αυτόματα."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Χωρίς κωδικό (YubiKey ή κωδικός)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Αγγίξτε το YubiKey τόσο για την αρχική σύνδεση όσο και για το ξεκλείδωμα οθόνης. Η αρχική σύνδεση αφήνει την κλειδοθήκη κλειδωμένη έως ότου εισαγάγετε τον κωδικό σας."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Επιλέξτε ποια YubiKey μπορούν να ξεκλειδώνουν τον λογαριασμό {0} στην οθόνη κλειδώματος. Η αρχική σύνδεση χρησιμοποιεί τον κωδικό σας."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Επιλέξτε ποια YubiKey γίνονται δεκτά ως δεύτερος παράγοντας για τον λογαριασμό {0}. Διατηρήστε ένα εφεδρικό κλειδί εγγεγραμμένο για αποφυγή αποκλεισμού."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "Ενεργοποίηση σύνδεσης δύο παραγόντων χωρίς εφεδρικό κλειδί;"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "Έχετε λιγότερα από δύο εγγεγραμμένα YubiKey για σύνδεση. Εάν το μοναδικό σας εγγεγραμμένο YubiKey χαθεί ή καταστραφεί, δεν θα μπορείτε να συνδεθείτε από τη γραφική οθόνη σύνδεσης. Εγγράψτε ένα δεύτερο YubiKey ως εφεδρικό για να αποφύγετε αποκλεισμό."
+
+msgid "Enable Two-Factor"
+msgstr "Ενεργοποίηση δύο παραγόντων"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Το Yubico Authenticator πρέπει να εγκατασταθεί πριν χρησιμοποιήσετε κλειδιά "

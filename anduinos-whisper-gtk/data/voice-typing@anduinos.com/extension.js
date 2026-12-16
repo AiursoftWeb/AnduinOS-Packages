@@ -14,6 +14,7 @@ const UI_OBJECT_PATH = '/com/anduinos/VoiceTyping/UI';
 const UI_INTERFACE = 'com.anduinos.VoiceTyping.UI';
 const SETTINGS_SCHEMA = 'com.anduinos.voice-typing';
 const SHORTCUT = 'toggle-shortcut';
+const SETTINGS_WM_CLASS = 'com.anduinos.VoiceTyping.Settings';
 
 const UI_STATE = Object.freeze({
     CLOSED: 'closed',
@@ -111,9 +112,13 @@ export default class VoiceTypingExtension extends Extension {
         this._state = 'idle';
         this._detail = _('Ready');
         this._uiState = UI_STATE.CLOSED;
-        this._targetWindow = global.display.focus_window;
+        this._clientError = null;
+        this._targetWindow = this._isValidTargetWindow(global.display.focus_window)
+            ? global.display.focus_window
+            : null;
         this._previewTimer = 0;
         this._pasteTimer = 0;
+        this._repositionTimer = 0;
         this._finishPending = false;
         this._finalQueue = [];
         this._deliveryTicket = 0;
@@ -143,7 +148,7 @@ export default class VoiceTypingExtension extends Extension {
         this._clipboard = St.Clipboard.get_default();
         this._focusSignal = global.display.connect('notify::focus-window', () => {
             const focused = global.display.focus_window;
-            if (focused)
+            if (this._isValidTargetWindow(focused))
                 this._targetWindow = focused;
         });
         Main.wm.addKeybinding(
@@ -209,6 +214,7 @@ export default class VoiceTypingExtension extends Extension {
         this._enabled = false;
         this._finalQueue = [];
         this._finishPending = false;
+        this._clientError = null;
         if (this._shutdownSignal)
             global.disconnect(this._shutdownSignal);
         this._shutdownSignal = 0;
@@ -220,6 +226,12 @@ export default class VoiceTypingExtension extends Extension {
         if (this._focusSignal)
             global.display.disconnect(this._focusSignal);
         this._focusSignal = 0;
+        if (this._workareasSignal)
+            global.display.disconnect(this._workareasSignal);
+        this._workareasSignal = 0;
+        if (this._uiGroupSignal)
+            Main.uiGroup.disconnect(this._uiGroupSignal);
+        this._uiGroupSignal = 0;
         if (this._monitorSignal)
             Main.layoutManager.disconnect(this._monitorSignal);
         this._monitorSignal = 0;
@@ -227,8 +239,11 @@ export default class VoiceTypingExtension extends Extension {
             GLib.Source.remove(this._previewTimer);
         if (this._pasteTimer)
             GLib.Source.remove(this._pasteTimer);
+        if (this._repositionTimer)
+            GLib.Source.remove(this._repositionTimer);
         this._previewTimer = 0;
         this._pasteTimer = 0;
+        this._repositionTimer = 0;
         if (this._liveSettingSignal)
             this._settings.disconnect(this._liveSettingSignal);
         this._liveSettingSignal = 0;
@@ -368,7 +383,52 @@ export default class VoiceTypingExtension extends Extension {
         });
         this._root.connect('notify::width', () => this._positionOverlay());
         this._monitorSignal = Main.layoutManager.connect('monitors-changed', () => this._positionOverlay());
+        this._workareasSignal = global.display.connect('workareas-changed', () => this._positionOverlay());
+        this._uiGroupSignal = Main.uiGroup.connect('child-added', (_container, actor) => {
+            if (actor !== this._root && this._root?.visible)
+                this._scheduleReposition();
+        });
         this._setLevel(0);
+    }
+
+    _scheduleReposition() {
+        if (this._repositionTimer)
+            return;
+        this._repositionTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
+            this._repositionTimer = 0;
+            this._positionOverlay();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _isValidTargetWindow(win) {
+        if (!win || win.minimized)
+            return false;
+        if (typeof Meta !== 'undefined' && Meta.WindowType &&
+            typeof win.get_window_type === 'function') {
+            const type = win.get_window_type();
+            if (type === Meta.WindowType.DESKTOP || type === Meta.WindowType.DOCK)
+                return false;
+        }
+        if (win.customJS_ding === true || win.customJS_ding?.keepAtBottom ||
+            win.customJS_ding?._keepAtBottom)
+            return false;
+        const wmClass = win.get_wm_class?.() ?? '';
+        if (wmClass === SETTINGS_WM_CLASS)
+            return false;
+        const title = win.get_title?.() ?? '';
+        if (/^(gjs|.*ding.*)$/i.test(wmClass) && /^Desktop Icons \d+$/.test(title))
+            return false;
+        if (typeof global !== 'undefined') {
+            if (typeof global.display?.list_all_windows === 'function' &&
+                !global.display.list_all_windows().includes(win))
+                return false;
+            const activeWorkspace = global.workspace_manager?.get_active_workspace?.();
+            if (activeWorkspace && typeof win.located_on_workspace === 'function' &&
+                !win.located_on_workspace(activeWorkspace))
+                return false;
+        }
+        return true;
     }
 
     _toggleFromShortcut() {
@@ -386,6 +446,7 @@ export default class VoiceTypingExtension extends Extension {
     _startListening() {
         this._deliveryTicket = 0;
         this._finishPending = false;
+        this._clientError = null;
         this._finalQueue = [];
         if (this._previewTimer)
             GLib.Source.remove(this._previewTimer);
@@ -393,7 +454,11 @@ export default class VoiceTypingExtension extends Extension {
             GLib.Source.remove(this._pasteTimer);
         this._previewTimer = 0;
         this._pasteTimer = 0;
-        this._targetWindow = global.display.focus_window ?? this._targetWindow;
+        const focused = global.display.focus_window;
+        if (this._isValidTargetWindow(focused))
+            this._targetWindow = focused;
+        else if (!this._isValidTargetWindow(this._targetWindow))
+            this._targetWindow = null;
         this._setUiState(UI_STATE.LISTENING, _('Listening…'));
         this._call('Start');
     }
@@ -414,6 +479,7 @@ export default class VoiceTypingExtension extends Extension {
     _closeUi() {
         this._deliveryTicket = 0;
         this._finishPending = false;
+        this._clientError = null;
         this._finalQueue = [];
         this._setUiState(UI_STATE.CLOSED, _('Off'));
         this._hidePreview();
@@ -494,6 +560,13 @@ export default class VoiceTypingExtension extends Extension {
     _setState(state, detail) {
         if (!this._enabled || !this._root)
             return;
+        if (state === 'idle' && this._clientError) {
+            const message = this._clientError;
+            this._clientError = null;
+            this._state = 'idle';
+            this._setState('error', message);
+            return;
+        }
         this._state = state;
         if (state === 'finishing' && this._uiState !== UI_STATE.CLOSED)
             this._finishPending = true;
@@ -593,47 +666,75 @@ export default class VoiceTypingExtension extends Extension {
         this._positionOverlay();
     }
 
+    _reportInsertError(message) {
+        this._finalQueue = [];
+        this._finishPending = false;
+        const daemonActive = ACTIVE_DAEMON_STATES.has(this._state) || this._state === 'finishing';
+        this._clientError = daemonActive ? message : null;
+        if (daemonActive && this._proxyReady)
+            this._invoke('Stop');
+        this._setState('error', message);
+    }
+
     _insertText(text, ticket = 0) {
         const purpose = Main.inputMethod?.content_purpose;
-        if (Clutter.InputContentPurpose &&
+        const currentFocus = global.display.focus_window;
+        const hasValidCurrentFocus = this._isValidTargetWindow(currentFocus);
+        if (hasValidCurrentFocus && Clutter.InputContentPurpose &&
             [Clutter.InputContentPurpose.PASSWORD, Clutter.InputContentPurpose.PIN].includes(purpose)) {
-            this._finalQueue = [];
-            this._setState('error', _('Voice typing is disabled in password fields'));
+            this._reportInsertError(_('Voice typing is disabled in password fields'));
             return;
         }
-        const focused = global.display.focus_window ?? this._targetWindow;
+        const focused = hasValidCurrentFocus
+            ? currentFocus
+            : (this._isValidTargetWindow(this._targetWindow) ? this._targetWindow : null);
         if (!focused) {
-            this._finalQueue = [];
-            this._setState('error', _('Select a text field before dictating'));
+            this._reportInsertError(_('Select a text field before dictating'));
             return;
         }
         this._targetWindow = focused;
+        const needActivate = currentFocus !== focused;
+        if (needActivate)
+            Main.activateWindow?.(focused);
         const prepared = this._prepareSpacing(text);
         this._clipboard.set_text(St.ClipboardType.CLIPBOARD, prepared);
         if (this._pasteTimer)
             GLib.Source.remove(this._pasteTimer);
-        this._pasteTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 35, () => {
-            this._pasteTimer = 0;
-            // Focus/purpose may change during the clipboard-to-paste delay.
-            const purposeNow = Main.inputMethod?.content_purpose;
-            if (global.display.focus_window !== focused ||
-                (Clutter.InputContentPurpose &&
-                 [Clutter.InputContentPurpose.PASSWORD, Clutter.InputContentPurpose.PIN].includes(purposeNow))) {
-                this._finalQueue = [];
+        let activateRetries = needActivate ? 4 : 0;
+        const schedulePaste = () => {
+            this._pasteTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 35, () => {
+                this._pasteTimer = 0;
+                if (global.display.focus_window !== focused) {
+                    if (activateRetries > 0 && this._isValidTargetWindow(focused)) {
+                        activateRetries--;
+                        Main.activateWindow?.(focused);
+                        schedulePaste();
+                        return GLib.SOURCE_REMOVE;
+                    }
+                    this._reportInsertError(_('Select a text field before dictating'));
+                    return GLib.SOURCE_REMOVE;
+                }
+                // Focus/purpose may change during the clipboard-to-paste delay.
+                const purposeNow = Main.inputMethod?.content_purpose;
+                if (Clutter.InputContentPurpose &&
+                    [Clutter.InputContentPurpose.PASSWORD, Clutter.InputContentPurpose.PIN].includes(purposeNow)) {
+                    this._reportInsertError(_('Voice typing is disabled in password fields'));
+                    return GLib.SOURCE_REMOVE;
+                }
+                const windowClass = (focused.get_wm_class() ?? '').toLowerCase();
+                const terminal = ['terminal', 'kgx', 'console', 'ptyxis', 'alacritty', 'kitty', 'konsole']
+                    .some(name => windowClass.includes(name));
+                this._pressPaste(terminal);
+                // This acknowledges dispatch of the compositor paste shortcut, not
+                // proof that a target application accepted or rendered the text.
+                if (ticket && this._proxyReady)
+                    this._proxy.ReportDeliveryRemote(ticket, () => {});
+                if (this._finalQueue.length)
+                    this._previewAndInsert(...this._finalQueue.shift());
                 return GLib.SOURCE_REMOVE;
-            }
-            const windowClass = (focused.get_wm_class() ?? '').toLowerCase();
-            const terminal = ['terminal', 'kgx', 'console', 'ptyxis', 'alacritty', 'kitty', 'konsole']
-                .some(name => windowClass.includes(name));
-            this._pressPaste(terminal);
-            // This acknowledges dispatch of the compositor paste shortcut, not
-            // proof that a target application accepted or rendered the text.
-            if (ticket && this._proxyReady)
-                this._proxy.ReportDeliveryRemote(ticket, () => {});
-            if (this._finalQueue.length)
-                this._previewAndInsert(...this._finalQueue.shift());
-            return GLib.SOURCE_REMOVE;
-        });
+            });
+        };
+        schedulePaste();
     }
 
     _prepareSpacing(text) {
@@ -657,9 +758,39 @@ export default class VoiceTypingExtension extends Extension {
         release(Clutter.KEY_Control_L);
     }
 
+    _raiseOverlay() {
+        const parent = this._root?.get_parent?.();
+        if (parent && parent.get_last_child?.() !== this._root)
+            parent.set_child_above_sibling?.(this._root, null);
+    }
+
+    _topOverlayY(monitor) {
+        let topEdge = monitor.y;
+        const workspace = typeof global !== 'undefined'
+            ? global.workspace_manager?.get_active_workspace?.()
+            : null;
+        const workArea = workspace?.get_work_area_for_monitor?.(monitor.index);
+        if (workArea && workArea.y > topEdge &&
+            workArea.y <= monitor.y + Math.floor(monitor.height / 4))
+            topEdge = workArea.y;
+        const panelBox = Main.layoutManager?.panelBox;
+        if (panelBox && panelBox.height > 0 && panelBox.width > panelBox.height &&
+            panelBox.height <= Math.floor(monitor.height / 4) &&
+            typeof panelBox.get_transformed_position === 'function') {
+            const [panelX, panelY] = panelBox.get_transformed_position();
+            const restingY = panelY - (panelBox.translation_y ?? 0);
+            if (panelX < monitor.x + monitor.width &&
+                panelX + panelBox.width > monitor.x &&
+                Math.abs(restingY - monitor.y) <= 2)
+                topEdge = Math.max(topEdge, monitor.y + panelBox.height);
+        }
+        return topEdge + 4;
+    }
+
     _positionOverlay() {
         if (!this._root || !this._root.visible)
             return;
+        this._raiseOverlay();
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor)
             return;
@@ -669,7 +800,7 @@ export default class VoiceTypingExtension extends Extension {
             Math.min(monitor.x + monitor.width - this._root.width - 8,
                 monitor.x + Math.round((monitor.width - this._root.width) / 2) + offset),
         );
-        this._root.set_position(x, monitor.y + 4);
+        this._root.set_position(x, this._topOverlayY(monitor));
     }
 
     _startDrag(event) {

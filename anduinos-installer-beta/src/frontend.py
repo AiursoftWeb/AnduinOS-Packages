@@ -4,9 +4,21 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
+import sys
 import time
+
+try:
+    from anduinos_license.code import try_normalize_code
+    from anduinos_license.crypto import verify_signed_license
+except ModuleNotFoundError:
+    _license_src = Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+    if str(_license_src) not in sys.path:
+        sys.path.insert(0, str(_license_src))
+    from anduinos_license.code import try_normalize_code
+    from anduinos_license.crypto import verify_signed_license
 from collections.abc import Callable
 from dataclasses import replace
 from enum import Enum
@@ -18,6 +30,10 @@ from installer_core.destructive_test import (
     detect_virtualization,
 )
 from installer_core.btrfs import BtrfsCompression
+from installer_core.manual_layout import (
+    ManualPartitionRole,
+    apply_manual_storage_options,
+)
 from installer_core.model import (
     EncryptionMode,
     Filesystem,
@@ -25,6 +41,7 @@ from installer_core.model import (
     InstallMode,
     InstallPlan,
     StorageSpec,
+    SwapEncryption,
     EspReplacement,
 )
 from installer_core.ntfs_resize import (
@@ -58,6 +75,10 @@ class FrontendPlanError(RuntimeError):
 
 _STORAGE_PROBE_HELPER = "/usr/bin/anduinos-installer-storage-probe"
 _PARTED_READ_ONLY_SUFFIX = ("unit", "B", "print", "free")
+# The Polkit helper runs both lsblk and parted as root (30s each); keep the
+# outer pkexec deadline wider so inner timeouts fire as root rather than making
+# unprivileged subprocess.run() SIGKILL setuid-root pkexec with EPERM.
+_PKEXEC_PARTED_MIN_TIMEOUT_SECONDS = 75
 
 
 def _run_privileged_parted(
@@ -74,10 +95,19 @@ def _run_privileged_parted(
     disk = command[3]
     if os.geteuid() == 0:
         return subprocess.run(command, **kwargs)
-    return subprocess.run(
-        ["pkexec", _STORAGE_PROBE_HELPER, disk],
-        **kwargs,
-    )
+    pkexec_kwargs = dict(kwargs)
+    timeout = pkexec_kwargs.get("timeout")
+    if isinstance(timeout, (int, float)):
+        pkexec_kwargs["timeout"] = max(timeout, _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS)
+    try:
+        return subprocess.run(
+            ["pkexec", _STORAGE_PROBE_HELPER, disk],
+            **pkexec_kwargs,
+        )
+    except PermissionError as error:
+        if isinstance(error.__context__, subprocess.TimeoutExpired):
+            raise error.__context__ from error
+        raise
 
 
 def probe_storage_inventory():
@@ -163,7 +193,7 @@ def probe_partition_resize(
             timeout=5500 if filesystem == "ext4" else 600,
             check=False,
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired) as error:
+    except (OSError, subprocess.TimeoutExpired) as error:
         raise FrontendPlanError(
             f"Cannot inspect the {filesystem} volume: {error}"
         ) from error
@@ -279,6 +309,7 @@ def apply_storage_strategy(
         clear_guided_storage_selection(state)
         clear_manual_storage_selection(state)
         state.pop("swap_size_mib", None)
+        state.pop("include_recovery", None)
     state["storage_strategy"] = strategy.value
     if strategy is StorageStrategy.ERASE_BTRFS:
         state["storage_mode"] = InstallMode.ERASE_DISK.value
@@ -291,8 +322,6 @@ def apply_storage_strategy(
         if changed or state.get("filesystem") not in {
             Filesystem.BTRFS.value,
             Filesystem.EXT4.value,
-            Filesystem.XFS.value,
-            Filesystem.F2FS.value,
         }:
             state["filesystem"] = Filesystem.BTRFS.value
 
@@ -336,8 +365,8 @@ def prepare_encryption_credentials(state: dict[str, object]) -> EncryptionCreden
         return None
     if not state.get("has_pro_entitlement"):
         raise FrontendPlanError("Encrypted installation is not available yet")
-    if state.get("storage_mode", "erase-disk") != "erase-disk":
-        raise FrontendPlanError("Disk encryption requires a new whole-disk installation")
+    if state.get("storage_mode", "erase-disk") not in {"erase-disk", "manual"}:
+        raise FrontendPlanError("Disk encryption requires a supported installation mode")
     if password != confirmation:
         raise FrontendPlanError("The disk passwords do not match")
     credentials = EncryptionCredentials(password, str(state.get("disk_recovery_key") or ""))
@@ -472,9 +501,31 @@ def create_install_plan(
                 previous_preview.selection,
                 filesystem=filesystem,
             )
+            has_explicit_aux = any(
+                item.role in {ManualPartitionRole.SWAP, ManualPartitionRole.RECOVERY}
+                for item in selection.new_partitions
+            )
+            if not has_explicit_aux:
+                requested_swap = state.get("swap_size_mib")
+                requested_swap_mib = (
+                    0 if requested_swap is None else int(requested_swap)
+                )
+                requested_recovery = (
+                    bool(state.get("has_pro_entitlement"))
+                    and bool(state.get("include_recovery", False))
+                )
+                if requested_swap_mib > 0 or requested_recovery or encryption is EncryptionMode.LUKS2:
+                    selection = apply_manual_storage_options(
+                        selection,
+                        swap_size_mib=requested_swap_mib,
+                        include_recovery=requested_recovery,
+                        encrypted=encryption is EncryptionMode.LUKS2,
+                    )
             current_preview = build_manual_storage_preview(
                 build_storage_workflow(inventory, platform),
                 selection,
+                encryption=encryption,
+                swap_encryption=SwapEncryption(swap_encryption),
             )
         except (KeyError, ValueError) as error:
             raise FrontendPlanError(
@@ -488,6 +539,10 @@ def create_install_plan(
             ),
             0,
         )
+        include_recovery = any(
+            item.name == "recovery"
+            for item in current_preview.graph.partitions
+        )
         storage_override = StorageSpec(
             mode=InstallMode.MANUAL,
             disk=selected.identity,
@@ -497,6 +552,8 @@ def create_install_plan(
             btrfs_compression=BtrfsCompression(
                 state.get("btrfs_compression", "balanced")
             ),
+            encryption=encryption,
+            include_recovery=include_recovery,
         )
 
     plan = build_plan(
@@ -598,13 +655,27 @@ class ExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
+        pro_activation_code: str | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
         )
+        verified_license = None
+        normalized_code = None
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if pro_activation_code is not None:
+                if not self.has_pro_entitlement:
+                    raise ValueError("Pro activation code requires Pro entitlement")
+                normalized_code = try_normalize_code(pro_activation_code)
+                if normalized_code is None:
+                    raise ValueError("Invalid Pro activation code format")
+            elif signed_license is not None:
+                if not self.has_pro_entitlement:
+                    raise ValueError("Signed license requires Pro entitlement")
+                verified_license = verify_signed_license(signed_license).to_dict()
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -656,6 +727,14 @@ class ExecutorClient:
                     "passphrase": encryption_credentials.passphrase,
                     "recovery_key": encryption_credentials.recovery_key,
                 }) + "\n")
+            if normalized_code is not None:
+                process.stdin.write(
+                    json.dumps({"pro_activation_code": normalized_code}) + "\n"
+                )
+            elif verified_license is not None:
+                process.stdin.write(
+                    json.dumps({"signed_license": verified_license}) + "\n"
+                )
             process.stdin.close()
             if encryption_credentials is not None:
                 encryption_credentials.clear()
@@ -707,6 +786,8 @@ class DevelopmentExecutorClient:
         step_status: Callable[[str, str, str], None] | None = None,
         *,
         encryption_credentials: EncryptionCredentials | None = None,
+        signed_license: dict[str, str] | None = None,
+        pro_activation_code: str | None = None,
     ) -> tuple[bool, str]:
         step_status = step_status or (
             lambda _step, _status, _message: None
@@ -714,6 +795,11 @@ class DevelopmentExecutorClient:
         try:
             validate_plan(plan)
             _validate_executor_credentials(plan, encryption_credentials)
+            if pro_activation_code is not None:
+                if try_normalize_code(pro_activation_code) is None:
+                    raise ValueError("Invalid Pro activation code format")
+            elif signed_license is not None:
+                verify_signed_license(signed_license)
         except Exception as error:
             if encryption_credentials is not None:
                 encryption_credentials.clear()

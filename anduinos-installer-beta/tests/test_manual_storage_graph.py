@@ -235,33 +235,6 @@ class ManualStorageGraphTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at least 6 GiB"):
             validate_plan(tampered)
 
-    def test_xfs_and_f2fs_are_canonical_single_root_graphs(self):
-        for filesystem in (Filesystem.XFS, Filesystem.F2FS):
-            with self.subTest(filesystem=filesystem.value):
-                plan, inventory = manual_plan(filesystem=filesystem)
-                validate_plan(plan)
-                validate_manual_storage_graph(plan, inventory)
-                graph = plan.storage.graph
-                root = next(
-                    item
-                    for item in graph.filesystems
-                    if item.filesystem.value == filesystem.value
-                )
-                self.assertEqual(root.label, "AnduinOS")
-                self.assertFalse(graph.subvolumes)
-                self.assertEqual(
-                    tuple(
-                        item.target_path
-                        for item in graph.mounts
-                        if item.target_path == "/"
-                    ),
-                    ("/",),
-                )
-                self.assertEqual(
-                    InstallPlan.from_dict(plan.to_dict()),
-                    plan,
-                )
-
     def test_ntfs_resize_is_a_typed_existing_partition_operation(self):
         disk = manual_disk()
         disk = replace(

@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using Gtk 4.0;
+
+template $AtcTorrentRow: Box {
+  orientation: horizontal;
+  spacing: 12;
+  hexpand: true;
+
+  styles [
+    "torrent-row-box",
+  ]
+
+  CheckButton select_check {
+    visible: false;
+    valign: center;
+  }
+
+  Image state_icon {
+    icon-name: "folder-download-symbolic";
+    pixel-size: 16;
+    valign: center;
+
+    styles [
+      "status-badge",
+    ]
+  }
+
+  Box {
+    orientation: vertical;
+    hexpand: true;
+    valign: center;
+    spacing: 6;
+
+    Box {
+      orientation: horizontal;
+      spacing: 8;
+
+      Inscription title_label {
+        hexpand: true;
+        xalign: 0;
+        text-overflow: ellipsize_end;
+
+        styles [
+          "torrent-title",
+        ]
+      }
+
+      Label state_pill {
+        label: "Downloading";
+        valign: center;
+
+        styles [
+          "row-state-pill",
+        ]
+      }
+
+      Label percent_label {
+        label: "0%";
+        valign: center;
+
+        styles [
+          "caption",
+          "numeric",
+          "dim-label",
+        ]
+      }
+    }
+
+    ProgressBar progress_bar {
+      hexpand: true;
+
+      styles [
+        "torrent-progress",
+      ]
+    }
+
+    Inscription meta_label {
+      hexpand: true;
+      xalign: 0;
+      text-overflow: ellipsize_end;
+
+      styles [
+        "torrent-meta",
+        "dim-label",
+        "numeric",
+      ]
+    }
+  }
+
+  Box action_box {
+    orientation: horizontal;
+    valign: center;
+    spacing: 4;
+
+    Button toggle_pause_btn {
+      icon-name: "media-playback-pause-symbolic";
+      tooltip-text: _("Pause / Resume");
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+
+    Button open_folder_btn {
+      icon-name: "folder-open-symbolic";
+      tooltip-text: _("Open Save Folder");
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+
+    MenuButton more_btn {
+      icon-name: "view-more-symbolic";
+      tooltip-text: _("More Actions");
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+  }
+}

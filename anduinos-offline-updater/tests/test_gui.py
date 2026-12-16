@@ -30,6 +30,14 @@ class DesktopTests(unittest.TestCase):
         self.fixture.setUp()
         self.state_patch = patch.object(self.gui.GLib, "get_user_state_dir", return_value=str(self.fixture.work / "state"))
         self.state_patch.start()
+        self.addCleanup(self.state_patch.stop)
+        cache_patch = patch.object(self.gui.GLib, "get_user_cache_dir", return_value=str(self.fixture.work / "cache"))
+        cache_patch.start()
+        self.addCleanup(cache_patch.stop)
+        self.license_patch = patch.object(self.gui, "is_pro_activated", return_value=True)
+        self.license_patch.start()
+        self.addCleanup(self.license_patch.stop)
+        self.legacy_bookmark = self.fixture.work / "state/anduinos-offline-updater/job.json"
         self.window = self.gui.UpdateWindow(self.application)
         self.window.present()
         self.status = Path("/var/lib/dpkg/status")
@@ -37,7 +45,6 @@ class DesktopTests(unittest.TestCase):
 
     def tearDown(self):
         self.window.close()
-        self.state_patch.stop()
         self.fixture.tearDown()
         self.assertEqual(hashlib.sha256(self.status.read_bytes()).hexdigest(), self.before)
 
@@ -80,10 +87,17 @@ class DesktopTests(unittest.TestCase):
         commands = []
         def spawn(argv, flags):
             commands.append(argv[:])
-            # Trust only this fixture in the child. The product UI has no key
-            # picker, root selector, authentication or test mode.
-            return original([*argv, "--keyring", str(self.fixture.keyring),
-                             "--system-root", str(self.fixture.system)], flags)
+            # Trust only this fixture in the child and simulate an activated host
+            # without adding any test mode or bypass flag to production CLI code.
+            cli_args = [*argv[3:], "--keyring", str(self.fixture.keyring),
+                        "--system-root", str(self.fixture.system)]
+            runner = (
+                "import sys; from unittest.mock import patch; "
+                "from anduinos_offline_updater import cli; "
+                "p = patch.object(cli, 'is_pro_activated', return_value=True); "
+                "p.start(); raise SystemExit(cli.main(sys.argv[1:]))"
+            )
+            return original([argv[0], "-c", runner, *cli_args], flags)
         with patch.object(self.gui.Gio.Subprocess, "new", side_effect=spawn):
             if use_picker:
                 dialog = self.choose_dialog()
@@ -208,10 +222,8 @@ class DesktopTests(unittest.TestCase):
         self.assertIn("downgrade", report["compatibility_issues"], "Full diagnostics remain available")
 
     def test_closing_window_allows_child_to_clean_up(self):
-        directory = self.fixture.work / "user-cache"
-        with patch.object(self.gui.GLib, "get_user_cache_dir", return_value=str(directory)):
-            self.complete(self.fixture.bundle, close=True)
-        self.assertFalse(any((directory / "anduinos-offline-updater").iterdir()))
+        self.complete(self.fixture.bundle, close=True)
+        self.assertEqual([p.name for p in self.window.cache.iterdir()], [".boot-id"])
 
     def job_report(self, preview, **fields):
         return dict(job_id="a" * 32, state="prepared", plan_sha256="b" * 64, preview=preview, **fields)
@@ -235,18 +247,65 @@ class DesktopTests(unittest.TestCase):
             prepared = self.job_report(preview)
             self.window.prepared(prepared, None)
             self.assertFalse(self.window.back.get_visible())
-            self.assertEqual(json.loads(self.window.bookmark.read_text())["job_id"], "a" * 32)
+            self.assertFalse(self.legacy_bookmark.exists())
             self.window.start_update()
             self.assertEqual(command.call_args.args[0], ["install", "a" * 32, "--confirm-plan", "b" * 64])
             self.window.start_update()
             self.assertEqual(command.call_count, 2, "Double click must not start another request")
+
+    def test_foreign_removal_lists_dependencies_and_requires_destructive_confirmation(self):
+        self.fixture.foreign_pair(extra=self.fixture.package(
+            "foreign-dev", "1", "paired-library (= 1)", architecture="arm64"))
+        preview = self.complete(self.fixture.bundle)
+        self.assertEqual(preview["state"], "foreign-removal-required", preview)
+        self.assertIn("paired-library:arm64", self.labels())
+        self.assertIn("foreign-dev:arm64", self.labels())
+        with patch.object(self.window, "command") as command:
+            button = self.window.content.get_first_child()
+            while button is not None:
+                if isinstance(button, self.gui.Gtk.Button) and button.get_label() == self.gui._("Cancel"):
+                    button.emit("clicked")
+                    break
+                button = button.get_next_sibling()
+            else:
+                self.fail("Removal review must offer Cancel")
+            self.assertIsNone(self.window.report)
+            self.assertIsNone(self.window.job)
+            command.assert_not_called()
+            self.window.show_report(self.fixture.bundle, preview)
+            self.window.prepare()
+            self.assertEqual(command.call_args.args[0],
+                             ["prepare", str(self.fixture.bundle), "--allow-foreign-removals"])
+            approved = dict(preview, state="update-available", blockers=[])
+            self.window.prepared(self.job_report(approved), None)
+            command.reset_mock()
+            self.window.start_update()
+            dialog = self.window.get_visible_dialog()
+            self.assertIsInstance(dialog, self.gui.Adw.AlertDialog)
+            self.assertEqual(dialog.get_default_response(), "cancel")
+            package_list = dialog.get_extra_child()
+            self.assertEqual(package_list.get_max_content_height(), 240)
+            label = package_list.get_child()
+            if isinstance(label, self.gui.Gtk.Viewport):
+                label = label.get_child()
+            self.assertIn("foreign-dev:arm64", label.get_label())
+            dialog.emit("response", "cancel")
+            dialog.force_close()
+            command.assert_not_called()
+            self.assertFalse(self.window.busy)
+            self.window.start_update()
+            dialog = self.window.get_visible_dialog()
+            dialog.emit("response", "remove")
+            self.assertEqual(command.call_args.args[0],
+                             ["install", "a" * 32, "--confirm-plan", "b" * 64])
+            dialog.force_close()
 
     def test_cancelled_import_does_not_create_a_session_or_offer_install(self):
         self.window.busy = True
         self.window.prepared(None, "Authorization cancelled")
         self.assertFalse(self.window.busy)
         self.assertIsNone(self.window.job)
-        self.assertFalse(self.window.bookmark.exists())
+        self.assertFalse(self.legacy_bookmark.exists())
         self.assertIn(self.gui._("No system packages were changed."), self.labels())
 
     def test_handoff_requires_a_new_confirmation_and_never_autostarts(self):
@@ -315,7 +374,6 @@ class DesktopTests(unittest.TestCase):
 
     def test_done_closes_without_authorization_reboot_or_erasing_diagnostics(self):
         self.window.job = "a" * 32
-        self.window.remember()
         self.window.show_job(dict(state="complete", source_version="2.0.0", target_version="2.0.5", reboot_required=False))
         self.assertIn(self.gui._("You can keep using your computer."), self.labels())
         self.assertNotIn(self.gui._("Restart your computer to finish applying the update."), self.labels())
@@ -325,7 +383,7 @@ class DesktopTests(unittest.TestCase):
             button.emit("clicked")
             command.assert_not_called()
         self.assertTrue(self.window.closed)
-        self.assertTrue(self.window.bookmark.exists())
+        self.assertFalse(self.legacy_bookmark.exists())
         self.assertTrue(self.fixture.bundle.exists())
 
     def test_already_installed_shows_one_version_without_claiming_an_upgrade(self):
@@ -334,49 +392,67 @@ class DesktopTests(unittest.TestCase):
         self.assertIn(self.gui._("AnduinOS {version}").format(version="2.0.5"), self.labels())
         self.assertIn(self.gui._("Done"), self.labels())
 
-    def test_reopen_reconnects_without_reinstalling_or_trusting_a_saved_hash(self):
-        preview = self.complete(self.fixture.bundle)
-        self.window.prepared(self.job_report(preview), None)
+    def test_open_cleans_before_showing_the_file_chooser(self):
         self.window.close()
-        with patch.object(self.gui.UpdateWindow, "command") as command:
+        self.legacy_bookmark.parent.mkdir(parents=True, exist_ok=True)
+        self.legacy_bookmark.write_text(json.dumps({"job_id": "a" * 32}))
+        with patch.object(self.gui.jobs, "needs_cleanup", return_value=True), \
+                patch.object(self.gui.UpdateWindow, "command") as command:
             self.window = self.gui.UpdateWindow(self.application)
             self.window.present()
-            self.assertEqual(command.call_args.args[0], ["status", "a" * 32])
+            self.assertEqual(command.call_args.args[0], ["cleanup"])
+            self.assertNotIn(self.gui._("Choose Update File"), self.labels())
+            self.assertTrue(self.window.busy)
+            self.assertFalse(self.legacy_bookmark.exists())
+            self.window.opened({}, None)
+            self.assertIn(self.gui._("Choose Update File"), self.labels())
+            self.assertIsNone(self.window.job)
+
+    def test_foreground_install_keeps_window_open_until_it_finishes(self):
+        self.window.command_pending = True
+        self.window.job = "a" * 32
         self.window.show_job(dict(state="installing", progress={}))
-        with patch.object(self.window, "command") as command:
-            self.window.close()
-            command.assert_not_called()
-            self.assertIsNone(self.window.poll_source)
-        self.assertTrue(self.window.bookmark.exists())
+        self.assertTrue(self.window.on_close())
+        self.assertFalse(self.window.closed)
+        self.window.command_pending = False
+        self.window.started(dict(state="complete"), None)
+        self.assertFalse(self.window.on_close())
 
-    def test_response_loss_keeps_the_job_and_only_offers_reconnect(self):
-        self.window.job = "a" * 32
-        self.window.started(None, "Caller response was lost")
+    def test_unsuccessful_cleanup_can_be_retried_before_selecting(self):
+        self.window.opened(None, "Cleanup could not finish")
         self.assertTrue(self.window.busy)
-        self.assertIn(self.gui._("Reconnect"), self.labels())
-        self.assertNotIn(self.gui._("Start Update"), self.labels())
+        self.assertIn("Cleanup could not finish", self.labels())
+        self.assertNotIn(self.gui._("Choose Update File"), self.labels())
 
-    def test_session_removed_from_cli_does_not_leave_the_app_stuck(self):
-        self.window.job = "a" * 32
-        self.window.remember()
-        with patch("anduinos_offline_updater.jobs.ROOT", self.fixture.work / "removed-jobs"):
-            self.window.queried(None, "Job no longer exists")
-        self.assertIsNone(self.window.job)
-        self.assertFalse(self.window.bookmark.exists())
-        self.assertFalse(self.window.busy)
-
-    def test_discard_is_explicit_and_only_clears_bookmark_after_success(self):
+    def test_discard_clears_only_the_imported_job(self):
         preview = self.complete(self.fixture.bundle)
         self.window.prepared(self.job_report(preview), None)
         with patch.object(self.window, "command") as command:
             self.window.discard()
             self.assertEqual(command.call_args.args[0], ["discard", "a" * 32])
-            self.assertTrue(self.window.bookmark.exists())
+            self.assertFalse(self.legacy_bookmark.exists())
             self.window.discarded(dict(state="discarded"), None)
         self.assertIsNone(self.window.job)
-        self.assertFalse(self.window.bookmark.exists())
+        self.assertFalse(self.legacy_bookmark.exists())
         self.assertTrue(self.fixture.bundle.exists())
 
+
+    def test_unlicensed_system_shows_pro_required_screen_and_unlocks_after_activation(self):
+        with patch.object(self.gui, "is_pro_activated", return_value=False) as licensed:
+            self.window.open_updater()
+            labels = self.labels()
+            self.assertIn(self.gui._("AnduinOS 2 Pro Required"), labels)
+            self.assertIn(self.gui._("Open About AnduinOS"), labels)
+            self.assertIn(self.gui._("Check Again"), labels)
+            self.assertNotIn(self.gui._("Choose Update File"), labels)
+            self.assertFalse(self.window.inspect_files([self.file(self.fixture.bundle)]))
+            with patch.object(self.gui.Gio.Subprocess, "new") as spawn:
+                self.window.open_about_anduinos()
+                spawn.assert_called_once_with(["aosver"], self.gui.Gio.SubprocessFlags.NONE)
+            licensed.return_value = True
+            self.window.open_updater()
+            self.assertIn(self.gui._("Choose Update File"), self.labels())
+            self.assertNotIn(self.gui._("AnduinOS 2 Pro Required"), self.labels())
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,9 +10,10 @@ import shutil
 import tempfile
 from uuid import UUID
 
-from anduinos_secureboot.boot_chain import graphical_grub_configuration, verify_grub_configuration
+from anduinos_secureboot.boot_chain import graphical_grub_configuration, unlock_keyboards, verify_grub_configuration
 from anduinos_secureboot.defaults import atomic_write
 
+from . import display_compatibility
 from .boot_commands import build_boot_commands
 from .command import CommandRunner
 from .esp import (
@@ -25,7 +26,7 @@ from .execution_boundaries import emit_boundary
 from .esp_replacement import replace_esp_vendor
 from .model import Architecture, EncryptionMode, Filesystem, Firmware, InstallMode, InstallPlan
 from .software import verify_driver_boot_payload
-from .secure_boot import prepare_grub_signature
+from .secure_boot import deploy_grub_companions, prepare_grub_signature
 from .steps import FailurePolicy, InstallContext
 from .storage_planning import (
     GuidedCoexistenceExecutionPlan,
@@ -39,15 +40,31 @@ GRUB_PLATFORM_MODULES = {
     "arm64-efi": Path("usr/lib/grub/arm64-efi/modinfo.sh"),
 }
 
-GRUB_ADVANCED_FILESYSTEM_MODULES = {
-    Filesystem.XFS: "xfs.mod",
-    Filesystem.F2FS: "f2fs.mod",
-}
 
-INITRD_ADVANCED_FILESYSTEM_MODULES = {
-    Filesystem.XFS: "kernel/fs/xfs/xfs.ko",
-    Filesystem.F2FS: "kernel/fs/f2fs/f2fs.ko",
-}
+@dataclass
+class PrepareDisplayCompatibilityStep:
+    id: str = "prepare-display-compatibility"
+    title: str = "Prepare display compatibility mode"
+    failure_policy: FailurePolicy = FailurePolicy.FATAL
+    progress_weight: int = 1
+    destructive: bool = False
+
+    def preflight(self, context: InstallContext) -> None:
+        context.validate_plan()
+
+    def execute(self, context: InstallContext) -> None:
+        atomic_write(
+            _target(context) / display_compatibility.GRUB_SCRIPT,
+            Path(display_compatibility.__file__).read_bytes(),
+            0o755,
+        )
+
+    def verify(self, context: InstallContext) -> None:
+        if not os.access(_target(context) / display_compatibility.GRUB_SCRIPT, os.X_OK):
+            raise RuntimeError("The display compatibility boot generator is missing or not executable")
+
+    def cleanup(self, context: InstallContext) -> None:
+        return None
 
 
 @dataclass
@@ -113,11 +130,6 @@ class InstallBootloaderStep:
         explicit_nvram = bool(commands.nvram_create)
         context.values["boot_command_plan"] = commands
         _verify_grub_platform_modules(target, installs)
-        _verify_grub_filesystem_modules(
-            target,
-            installs,
-            context.plan.storage.filesystem,
-        )
         _verify_grub_install_options(self.runner, target, installs)
         devices = context.values.get("partition_devices", {})
         context.log(
@@ -162,6 +174,8 @@ class InstallBootloaderStep:
                 emit_boundary(context, f"{prefix}-boot-files", "before")
                 replace_esp_vendor(context, target, self.runner)
             self.runner.run(command, timeout=300)
+            if any(arg.startswith("--target=") and arg.endswith("-efi") for arg in command):
+                deploy_grub_companions(self.runner, target, context.plan)
             if vendor_only:
                 emit_boundary(context, f"{prefix}-boot-files", "after")
         if context.plan.storage.encryption is EncryptionMode.LUKS2:
@@ -240,24 +254,6 @@ class InstallBootloaderStep:
                 raise RuntimeError(
                     "Btrfs target initrd is missing Disk Snapshots Manager recovery"
                 )
-            root_module = INITRD_ADVANCED_FILESYSTEM_MODULES.get(
-                context.plan.storage.filesystem
-            )
-            if root_module:
-                initrd_contents = self.runner.run(
-                    (
-                        "chroot",
-                        str(target),
-                        "lsinitrd",
-                        f"/boot/initrd.img-{version}",
-                    ),
-                    timeout=60,
-                ).stdout
-                if root_module not in initrd_contents:
-                    raise RuntimeError(
-                        f"{context.plan.storage.filesystem.value} target "
-                        "initrd is missing its root filesystem driver"
-                    )
 
         grub_cfg = target / "boot/grub/grub.cfg"
         if not grub_cfg.is_file():
@@ -384,10 +380,14 @@ def _configure_graphical_unlock(context: InstallContext, target: Path) -> None:
     stub = target / "boot/efi/EFI/AnduinOS/grub.cfg"
     if stub.is_symlink() or not stub.is_file():
         raise RuntimeError("Encrypted EFI configuration is missing or redirected")
+    keyboard = context.plan.regional.keyboard
+    layouts = unlock_keyboards(target / "usr/share/anduinos-grub/unlock-keyboards.tsv")
+    layout = keyboard.layout if not keyboard.variant and keyboard.layout in layouts else ""
     configured = graphical_grub_configuration(
         stub.read_text(), context.values["root_filesystem_uuid"],
         _encrypted_root_prefix(context) + "/boot/grub", context.values["root_luks_uuid"],
         context.values.get("recovery_volume_uuid", ""),
+        keyboard=layout,
     )
     atomic_write(stub, configured.encode(), 0o644)
 
@@ -518,12 +518,16 @@ def _portable_fallback_paths(
     boot_name = "BOOTX64.EFI" if suffix == "x64" else "BOOTAA64.EFI"
     vendor = target / "boot/efi/EFI/AnduinOS"
     fallback = target / "boot/efi/EFI/BOOT"
-    return (
+    pairs = [
         (vendor / f"grub{suffix}.efi", fallback / f"grub{suffix}.efi"),
         (vendor / f"mm{suffix}.efi", fallback / f"mm{suffix}.efi"),
         (vendor / "grub.cfg", fallback / "grub.cfg"),
-        (vendor / f"shim{suffix}.efi", fallback / boot_name),
-    )
+    ]
+    bootnext = vendor / f"bootnext{suffix}.efi"
+    if bootnext.is_file() and not bootnext.is_symlink():
+        pairs.append((bootnext, fallback / f"bootnext{suffix}.efi"))
+    pairs.append((vendor / f"shim{suffix}.efi", fallback / boot_name))
+    return tuple(pairs)
 
 
 def _verify_signed_image(
@@ -715,32 +719,6 @@ def _verify_grub_platform_modules(
     if missing:
         raise RuntimeError(
             "Target GRUB platform modules are missing: "
-            + ", ".join(str(path) for path in missing)
-        )
-
-
-def _verify_grub_filesystem_modules(
-    target: Path,
-    installs: tuple[tuple[str, ...], ...],
-    filesystem: Filesystem,
-) -> None:
-    module = GRUB_ADVANCED_FILESYSTEM_MODULES.get(filesystem)
-    if module is None:
-        return
-    planned_targets = {
-        argument.split("=", 1)[1]
-        for command in installs
-        for argument in command
-        if argument.startswith("--target=")
-    }
-    missing = tuple(
-        target / "usr/lib/grub" / platform / module
-        for platform in sorted(planned_targets)
-        if not (target / "usr/lib/grub" / platform / module).is_file()
-    )
-    if missing:
-        raise RuntimeError(
-            f"Target GRUB {filesystem.value} modules are missing: "
             + ", ".join(str(path) for path in missing)
         )
 

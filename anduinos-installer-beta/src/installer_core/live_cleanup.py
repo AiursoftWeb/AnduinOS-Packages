@@ -35,14 +35,6 @@ VMWARE_GUEST_PACKAGES = (
 PERSISTENT_TARGET_PACKAGES = ("openssh-server",)
 ENCRYPTED_ROOT_PACKAGES = ("cryptsetup-bin", "systemd-cryptsetup")
 
-# These tools are installed as dependencies of the removable installer, but
-# remain essential administration and repair tools for their selected root
-# filesystem after the installer package is purged and autoremove runs.
-ADVANCED_FILESYSTEM_TOOL_PACKAGES = {
-    Filesystem.XFS: "xfsprogs",
-    Filesystem.F2FS: "f2fs-tools",
-}
-
 # This is a post-autoremove composition contract, not an apt-mark exception.
 # The persistent anduinos-core-system metapackage owns these packages so boot
 # maintenance remains available after the removable Live installer is purged.
@@ -104,16 +96,6 @@ class RemoveLivePackagesStep:
                 if not _is_installed(self.runner, target, package):
                     raise RuntimeError("Encrypted-root tools are missing: " + package)
             retained += ENCRYPTED_ROOT_PACKAGES
-        filesystem_tool = ADVANCED_FILESYSTEM_TOOL_PACKAGES.get(
-            context.plan.storage.filesystem
-        )
-        if filesystem_tool:
-            if not _is_installed(self.runner, target, filesystem_tool):
-                raise RuntimeError(
-                    "Selected root filesystem tools are missing: "
-                    + filesystem_tool
-                )
-            retained += (filesystem_tool,)
         if (
             context.plan.storage.filesystem is Filesystem.BTRFS
             and _is_installed(self.runner, target, SNAPSHOTS_MANAGER_PACKAGE)

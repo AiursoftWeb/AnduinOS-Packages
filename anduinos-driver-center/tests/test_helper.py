@@ -1,6 +1,7 @@
 from importlib.machinery import SourceFileLoader
 import contextlib
 import io
+import json
 from pathlib import Path
 import types
 import unittest
@@ -31,6 +32,8 @@ class HelperTests(unittest.TestCase):
             ["recovery-prepare", "/dev/sda"], ["recovery-install", "other-package"],
             ["recovery-boot", "extra"], ["encryption-change", "/dev/sda"],
             ["encryption-inspect", "extra"],
+            ["install-intel-acceleration", "linux-image-generic"],
+            ["install-intel-acceleration", "--allow-unauthenticated"],
         ):
             with (
                 self.subTest(arguments=arguments),
@@ -41,12 +44,116 @@ class HelperTests(unittest.TestCase):
                 self.assertNotEqual(driver_helper.main(arguments), 0)
                 run.assert_not_called()
 
+    def test_intel_acceleration_install_requires_eligible_hardware_and_verifies_dpkg(self):
+        package = "intel-opencl-icd"
+        for eligible, installed, code in ((False, False, 1), (True, False, 1), (True, True, 0)):
+            with (
+                self.subTest(eligible=eligible, installed=installed),
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch("anduinos_driver_center.intel_graphics.discover", return_value=[]),
+                patch("anduinos_driver_center.intel_graphics.supports_acceleration_packages", return_value=eligible),
+                patch.object(driver_helper, "run") as run,
+                patch("anduinos_driver_center.driver_update.install", return_value=None) as install,
+                patch.object(driver_helper, "package_is_installed", return_value=installed) as verify,
+                patch.object(driver_helper.sys, "stdin", io.StringIO("")),
+                contextlib.redirect_stdout(io.StringIO()),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(driver_helper.main(["install-intel-acceleration", package]), code)
+                if eligible:
+                    run.assert_called_once_with(["apt-get", "update"])
+                    install.assert_called_once_with(f"{package}:amd64", None)
+                    verify.assert_called_once_with(f"{package}:amd64")
+                else:
+                    run.assert_not_called()
+                    install.assert_not_called()
+                    verify.assert_not_called()
+
+    def test_install_intel_acceleration_sends_and_reuses_removal_plan(self):
+        from anduinos_driver_center.intel_graphics import INTEL_INSTALL_CONFIRMATION
+
+        package = "intel-media-va-driver-non-free"
+        native = f"{package}:amd64"
+        plan = {"package": native, "changes": [
+            {"package": "intel-media-va-driver:amd64", "before": "1", "after": None},
+        ]}
+        for approved in (False, True):
+            with (
+                self.subTest(approved=approved),
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch("anduinos_driver_center.intel_graphics.discover", return_value=[]),
+                patch("anduinos_driver_center.intel_graphics.supports_acceleration_packages", return_value=True),
+                patch("anduinos_driver_center.driver_update.install", return_value=None if approved else plan) as install,
+                patch.object(driver_helper, "apt_update") as refresh,
+                patch.object(driver_helper, "package_is_installed", return_value=True) as verify,
+                patch.object(driver_helper.sys, "stdin", io.StringIO(json.dumps(plan) if approved else "")),
+                contextlib.redirect_stdout(io.StringIO()) as output,
+            ):
+                self.assertEqual(driver_helper.main(["install-intel-acceleration", package]), 0)
+                install.assert_called_once_with(native, plan if approved else None)
+                if approved:
+                    refresh.assert_not_called()
+                    verify.assert_called_once_with(native)
+                else:
+                    refresh.assert_called_once_with()
+                    verify.assert_not_called()
+                    lines = output.getvalue().splitlines()
+                    self.assertEqual(json.loads(lines[lines.index(INTEL_INSTALL_CONFIRMATION) + 1]), plan)
+
     def test_encryption_dispatch_uses_the_same_guarded_helper_and_private_stream(self):
         for action in ("inspect", "change"):
             with self.subTest(action=action), patch.object(driver_helper.os, "geteuid", return_value=0), \
+                 patch.object(driver_helper, "require_pro_license_exact") as pro_gate, \
                  patch("anduinos_driver_center.encryption_credentials.main", return_value=0) as operation:
                 self.assertEqual(driver_helper.main(["encryption-" + action]), 0)
                 operation.assert_called_once_with(action, driver_helper.sys.stdin)
+                if action == "change":
+                    pro_gate.assert_called_once_with()
+                else:
+                    pro_gate.assert_not_called()
+
+    def test_recovery_prepare_requires_anduinos_bootloader_before_partitioning(self):
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader",
+                  side_effect=RuntimeError("Switch to AnduinOS Bootloader")) as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 1)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_not_called()
+
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact") as pro_gate,
+            patch("anduinos_driver_center.recovery.require_recovery_bootloader") as boot_gate,
+            patch("anduinos_driver_center.recovery_partition.prepare") as prepare,
+            patch.object(driver_helper.sys, "stdin", io.StringIO('{"disk": "/dev/vda"}')),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(driver_helper.main(["recovery-prepare"]), 0)
+            pro_gate.assert_called_once_with()
+            boot_gate.assert_called_once_with()
+            prepare.assert_called_once_with({"disk": "/dev/vda"})
+
+    def test_pro_mutations_require_exact_offline_hardware_license(self):
+        for argv in (
+            ["encryption-change"],
+            ["encryption-keyboard", "us"],
+            ["recovery-prepare"],
+            ["recovery-install", "anduinos-recovery-env"],
+            ["recovery-boot"],
+        ):
+            with self.subTest(argv=argv), \
+                 patch.object(driver_helper.os, "geteuid", return_value=0), \
+                 patch.object(driver_helper, "require_pro_license_exact", side_effect=PermissionError("Not activated")), \
+                 patch.object(driver_helper.subprocess, "run") as run, \
+                 contextlib.redirect_stderr(io.StringIO()):
+                self.assertNotEqual(driver_helper.main(argv), 0)
+                run.assert_not_called()
 
     def test_command_boundary_preserves_arguments_and_reports_failure(self):
         arguments = ["test-program", "literal; $(not-a-command)"]
@@ -313,6 +420,208 @@ class HelperTests(unittest.TestCase):
         ):
             driver_helper.resume_print_queues()
         run.assert_called_once_with(["cupsenable", "Lab"])
+
+
+    def test_nvidia_repair_installs_missing_prebuilt_module_and_flavor_metapackage(self):
+        before = [
+            "nvidia-driver-595-open",
+            "nvidia-utils-595",
+            "linux-modules-nvidia-595-open-7.0.0-44-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        after = [
+            "nvidia-driver-595-open",
+            "nvidia-utils-595",
+            "linux-modules-nvidia-595-open-7.0.0-48-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        with (
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                side_effect=[before, after],
+            ),
+            patch.object(
+                driver_helper,
+                "package_has_candidate",
+                side_effect=lambda pkg: pkg in {
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "linux-modules-nvidia-595-open-generic-hwe-26.04",
+                },
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-595-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call([
+                    "apt-get", "install", "-y",
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "linux-modules-nvidia-595-open-generic-hwe-26.04",
+                    "nvidia-driver-595-open",
+                ]),
+                call([
+                    "apt-get", "install", "-y", "--reinstall",
+                    "linux-modules-nvidia-595-open-7.0.0-48-generic",
+                    "nvidia-driver-595-open",
+                    "nvidia-utils-595",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_repair_supports_transitional_branch_upgrade(self):
+        before = [
+            "nvidia-driver-615-open",
+            "linux-modules-nvidia-615-open-7.0.0-44-generic",
+            "linux-modules-nvidia-615-open-generic-hwe-26.04",
+        ]
+        after = [
+            "nvidia-driver-620-open",
+            "linux-modules-nvidia-620-open-7.0.0-48-generic",
+            "linux-modules-nvidia-620-open-generic-hwe-26.04",
+        ]
+        with (
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                side_effect=[before, after],
+            ),
+            patch.object(
+                driver_helper,
+                "package_has_candidate",
+                side_effect=lambda pkg: pkg == "linux-modules-nvidia-615-open-generic-hwe-26.04",
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-615-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call([
+                    "apt-get", "install", "-y",
+                    "linux-modules-nvidia-615-open-generic-hwe-26.04",
+                    "nvidia-driver-615-open",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_repair_builds_missing_dkms_module_for_running_kernel(self):
+        installed = ["nvidia-driver-595-open", "nvidia-dkms-595-open", "nvidia-utils-595"]
+        with (
+            patch.object(driver_helper, "installed_nvidia_packages", return_value=installed),
+            patch.object(driver_helper, "kernel_has_nvidia_module", return_value=False),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(driver_helper, "package_has_candidate", return_value=True),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_stack("nvidia-driver-595-open")
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call(["apt-get", "install", "-y", "linux-headers-7.0.0-48-generic"]),
+                call(["dkms", "autoinstall", "-k", "7.0.0-48-generic"]),
+                call([
+                    "apt-get", "install", "-y", "--reinstall",
+                    "nvidia-dkms-595-open",
+                    "nvidia-driver-595-open",
+                    "nvidia-utils-595",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+                call(["modinfo", "-k", "7.0.0-48-generic", "nvidia"]),
+            ],
+        )
+
+    def test_nvidia_missing_kernel_packages_is_empty_when_running_module_is_installed(self):
+        installed = [
+            "nvidia-driver-595-open",
+            "linux-modules-nvidia-595-open-7.0.0-48-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+        ]
+        with patch.object(driver_helper, "package_has_candidate") as candidate:
+            result = driver_helper.nvidia_missing_kernel_packages(
+                "nvidia-driver-595-open", "7.0.0-48-generic", installed
+            )
+        self.assertEqual(result, [])
+        candidate.assert_not_called()
+
+
+    def test_repair_nvidia_driver_allows_switching_from_installed_obsolete_branch(self):
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"nvidia-driver-620-open"},
+            ),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                return_value=["nvidia-driver-615-open"],
+            ),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "repair_nvidia_stack") as repair,
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.repair_nvidia_driver("nvidia-driver-620-open")
+        update.assert_called_once_with()
+        run.assert_called_once_with(["ubuntu-drivers", "install", "nvidia-driver-620-open"])
+        repair.assert_called_once_with("nvidia-driver-620-open")
+
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"nvidia-driver-620-open"},
+            ),
+            patch.object(driver_helper, "package_is_installed", return_value=False),
+            patch.object(driver_helper, "installed_nvidia_packages", return_value=[]),
+            patch.object(driver_helper, "run") as run,
+        ):
+            with self.assertRaises(ValueError):
+                driver_helper.repair_nvidia_driver("nvidia-driver-620-open")
+            run.assert_not_called()
+
+    def test_install_recommended_repairs_missing_nvidia_module_for_running_kernel(self):
+        with (
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+            patch.object(
+                driver_helper,
+                "installed_nvidia_packages",
+                return_value=["nvidia-driver-620-open", "nvidia-utils-620"],
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "kernel_has_nvidia_module", return_value=False),
+            patch.object(driver_helper, "repair_nvidia_stack") as repair,
+        ):
+            driver_helper.install_recommended()
+        update.assert_called_once_with()
+        run.assert_called_once_with(["ubuntu-drivers", "install"])
+        repair.assert_called_once_with("nvidia-driver-620-open")
 
 
 if __name__ == "__main__":

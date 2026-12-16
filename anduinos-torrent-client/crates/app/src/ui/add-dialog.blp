@@ -1,0 +1,185 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using Gtk 4.0;
+using Adw 1;
+
+template $AtcAddDialog: Adw.Dialog {
+  title: _("Add Transfer");
+  content-width: 480;
+  default-widget: confirm_btn;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-end-title-buttons: false;
+      show-start-title-buttons: false;
+
+      [start]
+      Button cancel_btn {
+        label: _("Cancel");
+      }
+
+      [end]
+      Button confirm_btn {
+        label: _("Download");
+        sensitive: false;
+
+        styles [
+          "suggested-action",
+        ]
+      }
+    }
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+      propagate-natural-height: true;
+      min-content-height: 360;
+      max-content-height: 580;
+
+      child: Box {
+        orientation: vertical;
+        spacing: 16;
+        margin-top: 12;
+        margin-bottom: 18;
+        margin-start: 16;
+        margin-end: 16;
+
+        Adw.PreferencesGroup source_group {
+          Adw.EntryRow magnet_entry {
+            title: _("Magnet Link");
+            activates-default: true;
+          }
+
+          Adw.ActionRow source_summary_row {
+            title: "";
+            subtitle: "";
+            title-lines: 2;
+            use-markup: false;
+            visible: false;
+
+            [prefix]
+            Image source_icon {
+              icon-name: "folder-download-symbolic";
+              pixel-size: 20;
+              valign: center;
+
+              styles [
+                "status-badge",
+              ]
+            }
+          }
+
+          Adw.ActionRow duplicate_row {
+            title: _("Already in Transfer List");
+            subtitle: "";
+            subtitle-lines: 3;
+            use-markup: false;
+            visible: false;
+
+            [prefix]
+            Image {
+              icon-name: "dialog-information-symbolic";
+              pixel-size: 16;
+              valign: center;
+
+              styles [
+                "status-badge",
+              ]
+            }
+          }
+        }
+
+        Adw.PreferencesGroup {
+          Adw.ActionRow save_dir_row {
+            title: _("Save To");
+            subtitle: "";
+            subtitle-lines: 2;
+            use-markup: false;
+
+            [suffix]
+            Button browse_dir_btn {
+              icon-name: "folder-open-symbolic";
+              valign: center;
+              tooltip-text: _("Choose Folder");
+
+              styles [
+                "flat",
+              ]
+            }
+          }
+
+          Adw.ActionRow existing_files_row {
+            title: _("Existing Local Files Found");
+            subtitle: _("Existing files in this folder will be verified before seeding or downloading any missing pieces.");
+            subtitle-lines: 3;
+            visible: false;
+
+            [prefix]
+            Image {
+              icon-name: "emblem-ok-symbolic";
+              pixel-size: 16;
+              valign: center;
+
+              styles [
+                "status-badge",
+                "completed",
+              ]
+            }
+          }
+
+          Adw.SwitchRow auto_seed_row {
+            title: _("Seed After Download");
+            subtitle: _("Automatically share with other peers once complete");
+            active: true;
+          }
+        }
+
+        Box files_section {
+          orientation: vertical;
+          spacing: 8;
+          visible: false;
+
+          CenterBox {
+            [start]
+            Label {
+              label: _("Files to Download");
+
+              styles [
+                "heading",
+              ]
+            }
+
+            [end]
+            Box {
+              spacing: 6;
+
+              Button select_all_files_btn {
+                label: _("Select All");
+
+                styles [
+                  "flat",
+                ]
+              }
+
+              Button select_none_files_btn {
+                label: _("Select None");
+
+                styles [
+                  "flat",
+                ]
+              }
+            }
+          }
+
+          ListBox preview_files_list {
+            selection-mode: none;
+
+            styles [
+              "boxed-list",
+            ]
+          }
+        }
+      };
+    };
+  };
+}

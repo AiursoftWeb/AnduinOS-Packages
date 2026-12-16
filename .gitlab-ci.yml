@@ -201,6 +201,15 @@ anduinos-deskmon:
   variables:
     PACKAGE_DIR: anduinos-deskmon
 
+anduinos-uresourced:
+  extends: .publish
+  needs:
+    - lint-all
+    - verify-ci-package-needs
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-uresourced
+
 anduinos-theme-sync:
   extends: .publish
   needs:
@@ -363,6 +372,14 @@ anduinos-wallpapers:
   variables:
     PACKAGE_DIR: anduinos-wallpapers
 
+anduinos-wallpapers-pro:
+  extends: .publish
+  needs:
+    - test-all
+    - anduinos-about
+  variables:
+    PACKAGE_DIR: anduinos-wallpapers-pro
+
 alsa-ucm-conf-anduinos:
   extends: .publish
   needs:
@@ -430,12 +447,26 @@ anduinos-templates:
   variables:
     PACKAGE_DIR: anduinos-templates
 
+anduinos-copy-file-path:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-copy-file-path
+
 anduinos-ufwall-gtk:
   extends: .publish
   needs:
     - test-all
   variables:
     PACKAGE_DIR: anduinos-ufwall-gtk
+
+anduinos-torrent-client:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-torrent-client
 
 anduinos-swapcontrol-gtk:
   extends: .publish
@@ -540,8 +571,16 @@ anduinos-driver-center:
   needs:
     - test-all
     - anduinos-secureboot-toolkit
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-driver-center
+
+anduinos-about:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-about
 
 anduinos-secureboot-toolkit:
   extends: .publish
@@ -628,6 +667,8 @@ anduinos-installer-beta:
     - anduinos-multimedia-codecs
     - anduinos-swap-config
     - anduinos-secureboot-toolkit
+    - anduinos-about
+    - anduinos-wallpapers-pro
   variables:
     PACKAGE_DIR: anduinos-installer-beta
 
@@ -758,6 +799,7 @@ anduinos-control-panel:
   extends: .publish
   needs:
     - test-all
+    - anduinos-about
     - anduinos-bash-guess-command
     - anduinos-whisper-gtk
     - anduinos-driver-center
@@ -775,6 +817,7 @@ anduinos-oobe:
     - test-all
     - anduinos-appearance
     - anduinos-driver-center
+    - anduinos-apt-config
     - anduinos-apt-config-for-china
   variables:
     PACKAGE_DIR: anduinos-oobe
@@ -789,6 +832,7 @@ anduinos-desktop-apps:
     - anduinos-mimeapps
     - firefox-anduinos
     - anduinos-ufwall-gtk
+    - anduinos-torrent-client
     - anduinos-swapcontrol-gtk
     - anduinos-yubikey-manager
     - anduinos-exe-runner
@@ -814,11 +858,13 @@ anduinos-desktop:
     - base-files
     - anduinos-theme
     - anduinos-templates
+    - anduinos-copy-file-path
     - anduinos-software-properties-common
     - anduinos-no-snapd
     - anduinos-kernel-parameters
     - anduinos-input-method-policy
     - anduinos-swap-config
+    - anduinos-uresourced
     - anduinos-desktop-apps
   variables:
     PACKAGE_DIR: anduinos-desktop
@@ -829,6 +875,7 @@ anduinos-recovery-env:
     - lint-all
     - verify-ci-package-needs
     - test-all
+    - anduinos-grub
   variables:
     PACKAGE_DIR: anduinos-recovery-env
 
@@ -836,6 +883,7 @@ anduinos-offline-updater:
   extends: .publish
   needs:
     - test-all
+    - anduinos-about
   variables:
     PACKAGE_DIR: anduinos-offline-updater
 

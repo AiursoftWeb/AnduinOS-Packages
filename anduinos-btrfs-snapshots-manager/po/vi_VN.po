@@ -2055,3 +2055,299 @@ msgstr "Quá trình khôi phục có thể khởi động lại máy tính này 
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Khôi phục bản chụp cũ này bằng Live Rescue Center từ USB cài đặt hoặc dùng môi trường khôi phục."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "Một cuộc kiểm tra theo lịch đang chờ nguồn điện AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Cài đặt nâng cao"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "Tất cả dữ liệu và siêu dữ liệu đã xác minh đều khớp với mã băm."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "Một cuộc kiểm tra tính toàn vẹn đã phát hiện và sửa chữa {0} bản sao bị hỏng. Hãy cập nhật bản sao lưu và kiểm tra Sức khỏe Ổ đĩa."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "Một cuộc kiểm tra tính toàn vẹn đã tìm thấy {0} lỗi không thể sửa trên ổ hệ thống. Hãy sao lưu các tệp quan trọng và kiểm tra thiết bị lưu trữ của bạn."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "Một cuộc kiểm tra bị gián đoạn sẽ tự động tiếp tục khi có nguồn điện AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "Một cuộc kiểm tra bị gián đoạn sẽ tự động tiếp tục."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Áp dụng lịch và giới hạn"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Các cuộc kiểm tra tính toàn vẹn hệ thống tệp tự động không thể áp dụng giới hạn tốc độ và đã bị trì hoãn nhiều lần. Mở Sức khỏe Ổ đĩa để xem chi tiết."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Các cuộc kiểm tra tính toàn vẹn hệ thống tệp tự động không thể chạy vì hệ thống tệp gốc được gắn ở chế độ chỉ đọc. Mở Sức khỏe Ổ đĩa để xem chi tiết."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Các cuộc kiểm tra tính toàn vẹn tự động đã liên tục thất bại trong việc hoàn tất. Mở Sức khỏe Ổ đĩa để xem chi tiết."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Cần chú ý đến kiểm tra tính toàn vẹn tự động"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Kiểm tra tính toàn vẹn tự động"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Kiểm tra tính toàn vẹn tự động cần chú ý"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Hãy sao lưu các tệp quan trọng và kiểm tra ổ lưu trữ của bạn."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Btrfs đã sửa {0} bản sao bị hỏng bằng dữ liệu dự phòng hợp lệ. Sự hỏng hóc dữ liệu có thể là dấu hiệu sớm của sự cố phần cứng lưu trữ; hãy cập nhật bản sao lưu và theo dõi sức khỏe ổ đĩa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Khoảng thời gian kiểm tra"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Kiểm tra tốc độ, chính sách pin và nhật ký chi tiết"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Đang kiểm tra tính toàn vẹn hệ thống tệp…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Số lần bảo trì thất bại liên tiếp: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Đã phát hiện và sửa chữa dữ liệu bị hỏng"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Số ngày giữa các lần kiểm tra đầy đủ tự động"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Hoãn khi dùng pin"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Đã hoãn khi dùng pin. Lần kiểm tra đầu tiên sẽ chạy khi cắm điện AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Nhật ký và bộ đếm chi tiết"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Nhật ký dịch vụ chi tiết: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Không làm gián đoạn bất kỳ lần kiểm tra thủ công nào đang chạy"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Đã sửa lỗi hệ thống tệp"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Tính toàn vẹn hệ thống tệp"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Chi tiết tính toàn vẹn hệ thống tệp"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Đã tìm thấy lỗi tính toàn vẹn hệ thống tệp"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Trạng thái tính toàn vẹn hệ thống tệp không khả dụng"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Xem chi tiết lần kiểm tra cuối, bộ đếm chẩn đoán và trạng thái hoãn"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Đang kiểm tra tính toàn vẹn"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Lý do hoãn cuối: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Lần kiểm tra đầy đủ cuối"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Lần kiểm tra đầy đủ cuối: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Lần gián đoạn cuối: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Lần bảo trì thất bại cuối: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s cho mỗi thiết bị lưu trữ trong các kiểm tra tự động"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Lần kiểm tra tiếp theo"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Lần kiểm tra tiếp theo: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Không tìm thấy lỗi trong lần kiểm tra gần nhất"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Chưa có lần kiểm tra toàn vẹn đầy đủ nào hoàn tất."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Chưa có lần kiểm tra toàn vẹn đầy đủ nào hoàn tất. Các kiểm tra tự động đã bị tắt."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Chưa được kiểm tra"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Tạm dừng kiểm tra tự động khi dùng pin và tiếp tục khi cắm nguồn AC"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Giới hạn tốc độ theo thiết bị: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Định kỳ xác minh dữ liệu và tự động sửa chữa hư hỏng khi có thể."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Giới hạn tốc độ đọc"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Đang đọc lịch kiểm tra toàn vẹn và kết quả gần nhất"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Các kiểm tra tự động gần đây không thể hoàn tất. Mở Cài đặt nâng cao để biết chi tiết."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Các kiểm tra tự động gần đây không thể chạy vì hệ thống tệp gốc chỉ đọc."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Các kiểm tra tự động gần đây đã bị hoãn vì không thể áp dụng giới hạn tốc độ."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Lỗi đã sửa chữa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Sửa chữa thành công, nhưng hư hỏng dữ liệu có thể là dấu hiệu cảnh báo sớm về phần cứng. Hãy cập nhật bản sao lưu và theo dõi tình trạng ổ đĩa."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "UUID của hệ thống tệp gốc: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Lưu Cài đặt"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Được lên lịch sau khi thiết lập ban đầu"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Scrub xác minh các tổng kiểm tra trên dữ liệu và siêu dữ liệu đã cấp phát và tự động sửa chữa các bản sao bị hỏng khi có dữ liệu dự phòng hợp lệ."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Không thể truy vấn hệ thống tệp Btrfs gốc."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Lỗi không thể sửa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Tìm thấy lỗi không thể sửa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Đang xác minh dữ liệu và siêu dữ liệu đã cấp phát trong nền"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Xem chi tiết"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Đang chờ nguồn điện AC"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Đang chờ để tiếp tục"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} ngày"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "Hoàn thành {0}% · Đã kiểm tra {1} trong số {2}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Các lần kiểm tra trước đó đã ghi nhận lỗi dữ liệu. Mở cài đặt Nâng cao để xem chi tiết."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Các cảnh báo toàn vẹn đã ghi lại"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: kiểm tra tự động thất bại {1} lần"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} lỗi đã được sửa"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} lỗi không thể sửa"

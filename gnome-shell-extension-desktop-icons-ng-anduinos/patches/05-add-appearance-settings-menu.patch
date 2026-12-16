@@ -1,0 +1,43 @@
+DING GTK 4 (Stonking): add "Appearance Settings" to the desktop context menu.
+
+AnduinOS 2.1 (Stonking) ships GTK 4 Desktop Icons NG by default. Adding an
+"Appearance Settings" item at the bottom of the desktop context menu (directly
+below "Desktop Icons Settings" and "Display Settings") gives users a direct,
+familiar entry point to AnduinOS Appearance (`anduinos-appearance.desktop`)
+without patching gnome-control-center.
+
+The menu entry is only shown when `anduinos-appearance.desktop` is installed,
+so removing `anduinos-appearance` never leaves a broken item.
+
+Upstream component: https://gitlab.com/rastersoft/desktop-icons-ng
+
+--- a/app/desktopMenu.js
++++ b/app/desktopMenu.js
+@@ -140,6 +140,18 @@
+             context.set_timestamp(Gdk.CURRENT_TIME);
+             desktopFile.launch([], context);
+         });
++        this._addNewAction('appearance-settings', null, () => {
++            const desktopFile = GioUnix.DesktopAppInfo.new('anduinos-appearance.desktop');
++            if (!desktopFile) {
++                console.warn('anduinos-appearance.desktop not found; cannot launch Appearance Settings');
++                return;
++            }
++            const display = Gdk.Display.get_default();
++            const context = display ? display.get_app_launch_context() : null;
++            if (context)
++                context.set_timestamp(Gdk.CURRENT_TIME);
++            desktopFile.launch([], context);
++        });
+     }
+ 
+     async showDesktopMenu(x, y, grid) {
+@@ -231,6 +243,8 @@
+         section = this._newSection(menuContainer);
+         this._newMenuElement(_('Desktop Icons Settings'), 'show-settings', section);
+         this._newMenuElement(_('Display Settings'), 'display-settings', section);
++        if (GioUnix.DesktopAppInfo.new('anduinos-appearance.desktop'))
++            this._newMenuElement(_('Appearance Settings'), 'appearance-settings', section);
+ 
+         return menuContainer;
+     }

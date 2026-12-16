@@ -35,11 +35,56 @@ change is branding.
   `Replaces` alone makes two packages safe to co-install.
 - Check exact-version dependencies between upstream packages before changing
   a replacement package's version or identity.
+- Never add a hard dependency on a mutually exclusive replacement package
+  (especially `anduinos-grub`) from general desktop, UI, or system packages;
+  see [Dual-bootloader compatibility](#dual-bootloader-compatibility-anduinos-grub-and-ubuntu-upstream-grub)
+  below.
 
 Use maintained projects as references rather than copying incomplete XML
 templates: [base-files](base-files/base-files.aosproj) derives system identity
 files, while [plymouth-anduinos](plymouth-anduinos/plymouth-anduinos.aosproj)
 derives and relocates an upstream theme.
+
+## Engineering controllability and scope discipline
+
+Code generation is inexpensive; long-term OS maintenance, security response,
+and cross-release upgrade guarantees are not. Keep this repository compact,
+auditable, and bounded in maintenance surface:
+
+- **Minimal delta (Occam's razor):** Prefer standard Ubuntu LTS, upstream
+  GNOME, and Flatpak capabilities over custom forks or parallel first-party
+  applications. Add a new package or fork only when upstream cannot deliver
+  the required behavior cleanly.
+- **Separate Core OS from Optional add-ons:** Treat boot, signing, installer,
+  snapshot/recovery, driver management, offline updates, and the core desktop
+  session as **Core OS** commitments. Keep optional value-add apps (such as
+  `anduinos-yubikey-manager`, `anduinos-whisper-*`, `anduinos-why-ai`,
+  `anduinos-bash-guess-command`, `anduinos-rime`, `anduinos-ufwall-gtk`, and
+  `anduinos-exe-runner`) decoupled so they never introduce reverse dependencies
+  into the core boot/update path or block OS security releases.
+- **Pin every external dependency and register it:** Every external git repo,
+  tarball, binary, or `<UpstreamPackage>` source must be pinned (full commit
+  SHA, stable release tag, or signed APT upstream) and listed in the
+  [Monthly Update Manual](README.md#monthly-update-manual) — or explicitly
+  documented there as on-demand/offline-only (for example, `carapace-bin`
+  corpus generation and pinned AI model weights).
+- **No fragile assumptions about third-party app internals:** Glue packages
+  that integrate external desktop or Flatpak applications (for example,
+  `anduinos-exe-runner` integrating Bottles) must probe capabilities at runtime
+  and degrade gracefully rather than hardcoding private internal paths or
+  undocumented APIs as OS contracts.
+- **Actively prune each release cycle:** On every Ubuntu/GNOME cycle, review
+  GNOME Shell extensions, temporary compatibility fallbacks (excluding
+  explicitly dual-maintained pairs such as DING GTK 3 / GTK 4 in
+  [README.md §D.3](README.md#d3-special-cased-extensions-desktop-icons-ng-dingrastersoftcom)),
+  and one-shot migration helpers. Retire extensions once upstream
+  GNOME absorbs the capability and retire migration helpers once their source
+  release is out of support.
+- **Protect safety-critical packages with tests:** Pure static resource
+  packages do not need synthetic tests, but low-level boot, signing, and
+  recovery packages (`anduinos-grub`, `anduinos-shim-signed`,
+  `anduinos-recovery-env`, etc.) should carry meaningful contract or smoke
+  tests rather than remaining untested.
 
 ## Versions and target selection
 
@@ -315,6 +360,8 @@ prove the other is correct.
 
 ## Boot stack policy
 
+### Initramfs (Dracut only)
+
 AnduinOS uses Dracut exclusively and no longer supports `initramfs-tools`.
 Package dependencies, initramfs generation, and early-boot hooks must target
 Dracut. Do not introduce dependencies on the legacy stack or add hooks for it.
@@ -323,6 +370,62 @@ not ongoing support for two generators.
 
 See the [Dracut migration design](anduinos-dracut-migration/DESIGN.md) for the
 migration and recovery contracts.
+
+### Dual-bootloader compatibility (`anduinos-grub` and Ubuntu upstream GRUB)
+
+Unlike Dracut, **GRUB is permanently a dual-bootloader environment** across all
+supported AnduinOS 2.x suites (Resolute, Stonking, and beyond). Every desktop,
+UI, installer, driver, snapshot, and system package MUST remain 100% compatible
+with—and upgrade cleanly under—**both** bootloader stacks:
+
+1. **AnduinOS GRUB (`anduinos-grub`):** Used on new installations and systems
+   where the user opted in (for example, through Secure Boot Status) to gain
+   LUKS2 disk-unlock UI, verified Recovery Environment boot, and unified
+   `anduinos_boot_policy` timeout/recovery semantics.
+2. **Ubuntu upstream GRUB (`grub2-common` + `grub-efi-*-signed` / `grub-pc` +
+   `shim-signed`):** Permanently required for **two** real-world environments:
+   - **Existing / upgrading users** who installed earlier AnduinOS releases (or
+     converted from Ubuntu) and have not switched to `anduinos-grub`. They must
+     continue receiving all normal OS, Control Panel, and security updates
+     without APT conflicts or held-back packages, and must remain able to switch
+     to `anduinos-grub` cleanly whenever they choose.
+   - **Installation / Live USB media:** The installer USB **must** boot with
+     Ubuntu's upstream Microsoft-signed `shim-signed` and `grub-efi-*-signed`
+     so machines with Secure Boot enabled can boot out of the box on first
+     power-on without enrolling a machine-local MOK key first.
+
+Follow these non-negotiable engineering rules whenever touching boot-related
+packages or `/etc/grub.d/*` / `/etc/default/grub.d/*` configuration:
+
+- **Packaging — never hard-depend on `anduinos-grub` from desktop/UI/system
+  packages:** Because `anduinos-grub` declares `Conflicts` with Ubuntu's
+  `grub-common`, `grub2-common`, `grub-pc*`, and `grub-efi-*`, adding
+  `<Dependency Include="anduinos-grub" />` to a package such as
+  `anduinos-control-panel` immediately breaks `apt upgrade` for every user on
+  Ubuntu upstream GRUB (and causes APT to refuse the upgrade or try to replace
+  the user's bootloader unexpectedly).
+  - Instead, depend on `grub2-common`, which is satisfied by **both** Ubuntu
+    upstream GRUB and `anduinos-grub` (via `Provides: grub2-common`).
+  - If your package requires a minimum version of `anduinos-grub` *when
+    `anduinos-grub` happens to be installed*, declare
+    `<Breaks>anduinos-grub (&lt;&lt; X.Y.Z)</Breaks>` (paired with a matching
+    `Breaks` on `anduinos-grub` if old versions of your package are
+    incompatible). In APT semantics, `Breaks` enforces co-upgrading when
+    `anduinos-grub` is installed, while doing nothing—and never forcing a
+    bootloader switch—when Ubuntu upstream GRUB is installed.
+- **Runtime — never assume `anduinos-grub` is installed:** Control Panel,
+  Driver Center, Installer, Snapshot Manager, and any generated
+  `/etc/grub.d/*` or `/etc/default/grub.d/*` snippet must probe capabilities at
+  runtime (for example, checking whether
+  `/usr/lib/python3/dist-packages/anduinos_boot_policy.py` exists) and degrade
+  cleanly to standard upstream GRUB variables (`GRUB_TIMEOUT`,
+  `GRUB_TIMEOUT_STYLE`) when `anduinos-grub` is absent. Never emit a config
+  that works only under `anduinos-grub` and silently breaks or becomes a no-op
+  under Ubuntu upstream GRUB.
+- **Testing — test both bootloaders:** Boot-touching packages must verify both
+  the `anduinos-grub` path and the stock Ubuntu GRUB path (and include
+  packaging contract tests ensuring `anduinos-grub` is not introduced as a hard
+  dependency).
 
 ## Settings databases and maintainer scripts
 

@@ -275,6 +275,20 @@ def prepare_grub_signature(runner: CommandRunner, target: Path, plan: InstallPla
         )
 
 
+def deploy_grub_companions(runner: CommandRunner, target: Path, plan: InstallPlan) -> None:
+    """Deploy signed GRUB companions (e.g. bootnext) into EFI/AnduinOS after grub-install."""
+    if not _has_own_grub(plan, target):
+        return
+    result = runner.run(
+        ("chroot", str(target), "/usr/libexec/anduinos-grub-update", "first-install-companions"),
+        timeout=120, check=False,
+    )
+    if result.returncode:
+        raise RuntimeError(
+            "AnduinOS GRUB companion deployment failed: " + (result.stderr or result.stdout).strip()
+        )
+
+
 def _needs_identity(plan: InstallPlan, target: Path | None = None) -> bool:
     # Prepare correct signing material now; only ENABLED schedules enrollment.
     # The native EFI image also needs signing in BIOS or unsupported UEFI.

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="com.anduinos.TorrentClient" path="/com/anduinos/TorrentClient/">
+    <key name="window-width" type="i">
+      <default>1140</default>
+      <summary>Window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>700</default>
+      <summary>Window height</summary>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized state</summary>
+    </key>
+    <key name="dynamic-tinting" type="b">
+      <default>true</default>
+      <summary>Tint window background softly to match the active navigation view</summary>
+    </key>
+    <key name="download-dir" type="s">
+      <default>''</default>
+      <summary>Default download directory (empty uses XDG Downloads)</summary>
+    </key>
+    <key name="download-limit-kib" type="i">
+      <default>0</default>
+      <summary>Global download speed limit in KiB/s (0 = unlimited)</summary>
+    </key>
+    <key name="upload-limit-kib" type="i">
+      <default>0</default>
+      <summary>Global upload speed limit in KiB/s (0 = unlimited)</summary>
+    </key>
+    <key name="close-behavior" type="s">
+      <choices>
+        <choice value="ask"/>
+        <choice value="quit"/>
+        <choice value="background"/>
+      </choices>
+      <default>'ask'</default>
+      <summary>Behavior when closing the window (ask, background, or quit)</summary>
+    </key>
+    <key name="proxy-type" type="s">
+      <choices>
+        <choice value="none"/>
+        <choice value="socks5"/>
+        <choice value="http"/>
+      </choices>
+      <default>'none'</default>
+      <summary>Proxy protocol</summary>
+    </key>
+    <key name="proxy-host" type="s">
+      <default>''</default>
+      <summary>Proxy hostname or IP address</summary>
+    </key>
+    <key name="proxy-port" type="i">
+      <default>1080</default>
+      <summary>Proxy port</summary>
+    </key>
+    <key name="proxy-username" type="s">
+      <default>''</default>
+      <summary>Optional proxy username</summary>
+    </key>
+    <key name="proxy-password" type="s">
+      <default>''</default>
+      <summary>Optional proxy password</summary>
+    </key>
+    <key name="proxy-peer-connections" type="b">
+      <default>true</default>
+      <summary>Route peer connections through proxy</summary>
+    </key>
+    <key name="proxy-hostnames" type="b">
+      <default>true</default>
+      <summary>Resolve hostnames through proxy</summary>
+    </key>
+  </schema>
+</schemalist>

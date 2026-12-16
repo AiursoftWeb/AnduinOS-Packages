@@ -14,6 +14,9 @@ pub struct SnapshotsManagerConfig {
     /// Path to APT snapshot policy (default: /etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml)
     pub apt_snapshot_policy: PathBuf,
 
+    /// Thin scheduling & speed-limit lease state for automatic Btrfs integrity checks.
+    pub integrity_state_file: PathBuf,
+
     /// Minimum free space required before creating snapshots (in bytes)
     pub min_free_space_bytes: u64,
 
@@ -37,6 +40,9 @@ impl Default for SnapshotsManagerConfig {
             apt_snapshot_policy: PathBuf::from(
                 "/etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml",
             ),
+            integrity_state_file: PathBuf::from(
+                "/var/lib/anduinos-btrfs-snapshots-manager/integrity-state.json",
+            ),
             min_free_space_bytes: 1024 * 1024 * 1024, // 1 GB
             ui_window_width: 800,
             ui_window_height: 600,
@@ -54,6 +60,7 @@ impl SnapshotsManagerConfig {
     /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_SCHEDULER_CONFIG: Override scheduler config path (deprecated)
     /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_SCHEDULES_CONFIG: Override schedules TOML config path
     /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_APT_POLICY: Override APT snapshot policy path
+    /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_INTEGRITY_STATE: Override integrity scheduling state path
     /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_SCHEDULER_UNIT: Override the systemd scheduler unit
     /// - ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_MIN_FREE_SPACE_GB: Override minimum free space (in GB)
     pub fn new() -> Self {
@@ -70,6 +77,10 @@ impl SnapshotsManagerConfig {
 
         if let Ok(conf) = std::env::var("ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_APT_POLICY") {
             config.apt_snapshot_policy = PathBuf::from(conf);
+        }
+
+        if let Ok(path) = std::env::var("ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_INTEGRITY_STATE") {
+            config.integrity_state_file = PathBuf::from(path);
         }
 
         if let Ok(space_gb) = std::env::var("ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_MIN_FREE_SPACE_GB")

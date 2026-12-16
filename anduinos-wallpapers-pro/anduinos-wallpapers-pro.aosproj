@@ -1,0 +1,44 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-wallpapers-pro</PackageName>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>Exclusive high-resolution wallpapers for AnduinOS 2 Pro</PackageDescription>
+    <Section>admin</Section>
+    <PackageHomepage>https://www.anduinos.com/pro</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0-only AND LicenseRef-AnduinOS-Wallpapers-Pro</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>noble-addon=noble resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="noble-addon=noble resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-5)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeFolder Include="assets/wallpapers/" Target="/usr/share/anduinos-pro-wallpapers/wallpapers/" />
+    <IncludeFile Include="assets/anduinos-pro.xml" Target="/usr/share/anduinos-pro-wallpapers/anduinos-pro.xml" Mode="644" />
+    <IncludeFile Include="COPYRIGHT" Target="/usr/share/doc/anduinos-wallpapers-pro/copyright" Mode="644" />
+    <IncludeScript Include="scripts/sync-wallpapers" Target="/usr/libexec/anduinos-wallpapers-pro/sync-wallpapers" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PostInstallScript Include="scripts/postinst.sh" />
+    <PostRemoveScript Include="scripts/postrm.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../anduinos-about/src python3 -m unittest discover -s tests -v" TimeoutSeconds="120" />
+  </ItemGroup>
+</Project>

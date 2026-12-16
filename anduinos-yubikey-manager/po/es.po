@@ -1865,6 +1865,63 @@ msgstr "Centro de seguridad de YubiKey"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Protege el inicio de sesión, sudo, SSH y Git con YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Contraseña al iniciar · YubiKey en la pantalla de bloqueo"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Contraseña y YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Modo de inicio de sesión"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Elija cuándo se utiliza su YubiKey en las pantallas de inicio de sesión y bloqueo. Las cuentas sin una llave registrada seguirán usando su contraseña."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Solo pantalla de bloqueo (Recomendado)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Inicie sesión con su contraseña después de arrancar para desbloquear automáticamente el depósito de claves y toque su YubiKey para desbloquear la pantalla."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Contraseña + YubiKey (Doble factor)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Solicitar tanto su contraseña como una YubiKey registrada en la pantalla de inicio de sesión. El depósito de claves se desbloquea automáticamente."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Sin contraseña (YubiKey o contraseña)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Toque su YubiKey tanto para el inicio de sesión inicial como para desbloquear la pantalla. El inicio de sesión inicial deja el depósito de claves bloqueado hasta que introduzca su contraseña."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Elija qué YubiKeys pueden desbloquear a {0} en la pantalla de bloqueo. El inicio de sesión inicial usa su contraseña."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Elija qué YubiKeys se aceptan como segundo factor para {0}. Mantenga una llave de respaldo registrada para evitar bloqueos."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "¿Activar el inicio de sesión en dos factores sin una llave de respaldo?"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "Tiene menos de dos YubiKeys registradas para iniciar sesión. Si pierde o daña su única YubiKey registrada, no podrá iniciar sesión en la pantalla gráfica de inicio. Registre una segunda YubiKey como respaldo para evitar bloqueos."
+
+msgid "Enable Two-Factor"
+msgstr "Activar dos factores"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Debes instalar Yubico Authenticator antes de poder usar las claves de "

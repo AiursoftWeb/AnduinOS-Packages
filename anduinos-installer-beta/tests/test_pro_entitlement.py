@@ -34,10 +34,43 @@ class ProEntitlementTests(unittest.TestCase):
         import main
         for argv, expected in ((["installer"], False),
                                (["installer", "--bypass-payment"], True)):
-            with self.subTest(argv=argv), patch("sys.argv", argv), patch.object(main, "InstallerApplication") as app:
+            stderr = io.StringIO()
+            with self.subTest(argv=argv), patch("sys.argv", argv), \
+                 patch("sys.stderr", stderr), \
+                 patch.object(main, "InstallerApplication") as app:
                 main.main()
                 app.assert_called_once_with(False, expected)
                 app.return_value.run.assert_called_once_with(["installer"])
+            output = stderr.getvalue()
+            if expected:
+                self.assertIn("GPL", output)
+                self.assertIn("https://www.anduinos.com/pro", output)
+            else:
+                self.assertEqual(output, "")
+
+    def test_bypass_payment_notice_uses_red_ansi_only_on_color_tty(self):
+        import os
+        import main
+
+        class TtyStringIO(io.StringIO):
+            def isatty(self):
+                return True
+
+        tty_stream = TtyStringIO()
+        with patch.dict(os.environ, {"TERM": "xterm-256color"}, clear=False):
+            os.environ.pop("NO_COLOR", None)
+            main._emit_bypass_payment_notice(stream=tty_stream, language="en_US")
+        self.assertTrue(tty_stream.getvalue().startswith("\033[1;31m"))
+        self.assertTrue(tty_stream.getvalue().endswith("\033[0m\n"))
+
+        no_color_stream = TtyStringIO()
+        with patch.dict(os.environ, {"NO_COLOR": "1", "TERM": "xterm-256color"}, clear=False):
+            main._emit_bypass_payment_notice(stream=no_color_stream, language="en_US")
+        self.assertNotIn("\033[", no_color_stream.getvalue())
+
+        pipe_stream = io.StringIO()
+        main._emit_bypass_payment_notice(stream=pipe_stream, language="en_US")
+        self.assertNotIn("\033[", pipe_stream.getvalue())
 
     def test_erase_layout_and_executor_agree_on_recovery(self):
         for arch in Architecture:

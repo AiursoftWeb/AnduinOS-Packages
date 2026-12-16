@@ -111,5 +111,40 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
 
 
+    def test_removal_detaches_bounded_lockscreen_and_two_factor_blocks(self):
+        lockscreen_gdm = (
+            "# Managed by anduinos-yubikey-manager (gdm)\n"
+            "auth [success=ok default=1] pam_exec.so quiet seteuid /usr/lib/anduinos-yubikey-manager/pam-session-locked\n"
+            "auth sufficient pam_u2f.so authfile=/etc/anduinos-keys origin=pam://anduinos appid=pam://anduinos cue\n"
+            "# End managed by anduinos-yubikey-manager (gdm)\n"
+            "@include common-auth\n"
+            "# Administrator-managed U2F rule\n"
+            "auth sufficient pam_u2f.so authfile=/etc/admin-keys\n"
+        )
+        (self.root / "etc/pam.d/gdm-password").write_text(lockscreen_gdm)
+        result = self.run_script("prerm.sh", "remove")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            (self.root / "etc/pam.d/gdm-password").read_text(),
+            self.base_pam,
+        )
+
+        two_factor_gdm = (
+            "@include common-auth\n"
+            "# Managed by anduinos-yubikey-manager (gdm)\n"
+            "auth required pam_u2f.so authfile=/etc/anduinos-keys origin=pam://anduinos appid=pam://anduinos nouserok cue\n"
+            "# End managed by anduinos-yubikey-manager (gdm)\n"
+            "# Administrator-managed U2F rule\n"
+            "auth sufficient pam_u2f.so authfile=/etc/admin-keys\n"
+        )
+        (self.root / "etc/pam.d/gdm-password").write_text(two_factor_gdm)
+        result = self.run_script("prerm.sh", "remove")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            (self.root / "etc/pam.d/gdm-password").read_text(),
+            self.base_pam,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

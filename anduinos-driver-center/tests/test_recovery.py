@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 import subprocess
@@ -14,9 +15,12 @@ from anduinos_driver_center import recovery
 
 
 class RecoveryRunner:
-    def __init__(self, *, installed="2.0.5-6", candidate="2.0.5-6", comparison=0,
+    def __init__(self, *, installed="2.0.5-6", bootloader_installed="2.1.0-7",
+                 candidate="2.0.5-6", comparison=0,
                  blocks=None, disk_error=False, probe=None):
-        self.installed, self.candidate, self.comparison = installed, candidate, comparison
+        self.installed = installed
+        self.bootloader_installed = bootloader_installed
+        self.candidate, self.comparison = candidate, comparison
         self.blocks = blocks if blocks is not None else [
             dict(name="/dev/vda4", type="part", fstype="ext4", label="AOS_RECOVERY", uuid="ours")]
         self.disk_error, self.probe = disk_error, probe
@@ -26,8 +30,9 @@ class RecoveryRunner:
         self.commands.append(command)
         code, output = 0, ""
         if command[0] == "dpkg-query":
-            code = 0 if self.installed else 1
-            output = (self.installed if command[2] == "-f=${Version}" else "ii ") if self.installed else ""
+            version = self.bootloader_installed if command[-1] == recovery.BOOTLOADER_PACKAGE else self.installed
+            code = 0 if version else 1
+            output = (version if command[2] == "-f=${Version}" else "ii ") if version else ""
         elif command[0] == "apt-cache":
             output = "Candidate: " + (self.candidate or "(none)")
         elif command[0] == "dpkg":
@@ -131,33 +136,178 @@ class RecoveryTests(unittest.TestCase):
 
     def test_next_repair_step_follows_the_first_unfinished_prerequisite(self):
         from dataclasses import replace
-        from anduinos_driver_center.core import PackageState
+        from anduinos_driver_center.core import PackageState, SecureBootState
+        from anduinos_secureboot.model import GrubState
+        ready_sb = SecureBootState(
+            True, True, True, True, "serial",
+            grub=GrubState(installed=True, signature="valid", enrollment="enrolled",
+                           deployment="ready", active_chain="trusted"),
+        )
         missing = recovery.RecoveryState(False, (), PackageState(recovery.PACKAGE, False, None),
                                          "2", False, False, {"reason": "ready", "plan": {"disk": "/dev/vda"}})
-        self.assertEqual(recovery.repair_step(missing), ("prepare", "ready"))
+        self.assertEqual(recovery.repair_step(missing, ready_sb), ("prepare", "ready"))
         for reason in ("no-swap", "small-swap", "unsupported-layout", "interrupted"):
-            self.assertEqual(recovery.repair_step(replace(missing, preparation={"reason": reason})), (None, reason))
+            self.assertEqual(recovery.repair_step(replace(missing, preparation={"reason": reason}), ready_sb), (None, reason))
         prepared = replace(missing, partition=True, devices=("/dev/vda4",), preparation={"reason": "existing-volume"})
-        self.assertEqual(recovery.repair_step(prepared), ("install", "package-missing"))
+        self.assertEqual(recovery.repair_step(prepared, ready_sb), ("install", "package-missing"))
         installed = replace(prepared, package=PackageState(recovery.PACKAGE, True, "1"))
-        self.assertEqual(recovery.repair_step(installed), ("install", "package-update"))
+        self.assertEqual(recovery.repair_step(installed, ready_sb), ("install", "package-update"))
         current = replace(installed, up_to_date=True)
-        self.assertEqual(recovery.repair_step(current), ("boot", "menu-missing"))
-        self.assertEqual(recovery.repair_step(replace(current, grub_entry=True)), (None, "healthy"))
-        self.assertEqual(recovery.repair_step(replace(current, grub_entry=None)), ("scan", "menu-unknown"))
-        self.assertEqual(recovery.repair_step(replace(current, up_to_date=None)), ("scan", "package-unknown"))
+        self.assertEqual(recovery.repair_step(current, ready_sb), ("boot", "menu-missing"))
+        self.assertEqual(recovery.repair_step(replace(current, grub_entry=True), ready_sb), (None, "healthy"))
+        self.assertEqual(recovery.repair_step(replace(current, grub_entry=None), ready_sb), ("scan", "menu-unknown"))
+        self.assertEqual(recovery.repair_step(replace(current, up_to_date=None), ready_sb), ("scan", "package-unknown"))
+
+    def test_bootloader_prerequisite_gates_all_recovery_steps(self):
+        from dataclasses import replace
+        from anduinos_driver_center.core import PackageState, SecureBootState
+        from anduinos_secureboot.model import GrubState, SecureBootStatus
+        missing = recovery.RecoveryState(
+            False, (), PackageState(recovery.PACKAGE, False, None),
+            "2", False, False, {"reason": "ready", "plan": {"disk": "/dev/vda"}},
+            PackageState(recovery.BOOTLOADER_PACKAGE, False, None),
+        )
+        prepared = replace(missing, partition=True, devices=("/dev/vda4",), preparation={"reason": "existing-volume"})
+        ready_menu = replace(prepared, package=PackageState(recovery.PACKAGE, True, "2"), up_to_date=True)
+
+        for grub in (
+            GrubState(),
+            GrubState(installed=True, signature="missing", enrollment="enrolled", deployment="ready", active_chain="trusted"),
+            GrubState(installed=True, signature="valid", enrollment="pending", deployment="ready", active_chain="trusted"),
+            GrubState(installed=True, signature="valid", enrollment="enrolled", deployment="missing", active_chain="trusted"),
+            GrubState(installed=True, signature="valid", enrollment="enrolled", deployment="ready", active_chain="untrusted"),
+        ):
+            sb = SecureBootState(True, True, True, True, "serial", grub=grub)
+            for state in (missing, prepared, ready_menu):
+                with self.subTest(grub=grub, partition=state.partition):
+                    self.assertEqual(recovery.bootloader_status(state, sb), (False, "bootloader-required"))
+                    self.assertEqual(recovery.repair_step(state, sb), ("secure-boot", "bootloader-required"))
+
+        # Interrupted swap recovery still takes highest priority over bootloader checks.
+        interrupted = replace(missing, preparation={"reason": "interrupted"})
+        self.assertEqual(
+            recovery.repair_step(interrupted, SecureBootState(True, True, True, True, "serial", grub=GrubState())),
+            (None, "interrupted"),
+        )
+
+        # Unknown Secure Boot or bootloader probe fails closed to Scan again.
+        for sb in (
+            None,
+            SecureBootState(False, False, False, False, None, status=SecureBootStatus.UNKNOWN),
+            SecureBootState(True, True, True, True, "serial", grub=None),
+            SecureBootState(True, True, True, True, "serial",
+                            grub=GrubState(installed=True, active_chain="unknown")),
+        ):
+            with self.subTest(unknown_sb=sb):
+                self.assertEqual(recovery.bootloader_status(missing, sb), (None, "bootloader-unknown"))
+                self.assertEqual(recovery.repair_step(missing, sb), ("scan", "bootloader-unknown"))
+
+        # Unsupported UEFI architecture or missing SecureBoot EFI variable cannot switch online.
+        for sb in (
+            SecureBootState(True, True, True, True, "serial", grub=GrubState(supported=False)),
+            SecureBootState(False, False, False, False, None,
+                            status=SecureBootStatus.UNSUPPORTED, firmware_reason="secureboot-variable-absent"),
+        ):
+            with self.subTest(unsupported_sb=sb):
+                self.assertEqual(recovery.bootloader_status(missing, sb), (False, "bootloader-unsupported"))
+                self.assertEqual(recovery.repair_step(missing, sb), (None, "bootloader-unsupported"))
+
+        # Legacy BIOS is allowed only when anduinos-grub is already installed.
+        legacy_sb = SecureBootState(
+            False, False, False, False, None,
+            status=SecureBootStatus.UNSUPPORTED, firmware_reason="legacy-bios",
+        )
+        self.assertEqual(recovery.bootloader_status(missing, legacy_sb), (False, "bootloader-unsupported"))
+        self.assertEqual(recovery.repair_step(missing, legacy_sb), (None, "bootloader-unsupported"))
+        legacy_installed = replace(missing, bootloader_package=PackageState(recovery.BOOTLOADER_PACKAGE, True, "2.1.0-7"))
+        self.assertEqual(recovery.bootloader_status(legacy_installed, legacy_sb), (True, "bootloader-ready"))
+        self.assertEqual(recovery.repair_step(legacy_installed, legacy_sb), ("prepare", "ready"))
+
+    def test_require_recovery_bootloader_enforces_uefi_and_legacy_bios_contract(self):
+        from anduinos_driver_center.core import PackageState
+        from anduinos_secureboot.firmware import FirmwareEvidence
+        from anduinos_secureboot.model import GrubState, SecureBootStatus
+
+        ready_grub = GrubState(installed=True, signature="valid", enrollment="enrolled",
+                               deployment="ready", active_chain="trusted")
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(True, SecureBootStatus.ENABLED, "efi")), \
+             patch("anduinos_secureboot.grub.inspect_grub", return_value=ready_grub) as inspect:
+            recovery.require_recovery_bootloader(runner=object())
+            inspect.assert_called_once()
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(True, SecureBootStatus.DISABLED, "efi")), \
+             patch("anduinos_secureboot.grub.inspect_grub", return_value=GrubState()):
+            with self.assertRaisesRegex(RuntimeError, "Switch to AnduinOS Bootloader"):
+                recovery.require_recovery_bootloader(runner=object())
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(True, SecureBootStatus.ENABLED, "efi")), \
+             patch("anduinos_secureboot.grub.inspect_grub", return_value=GrubState(supported=False)):
+            with self.assertRaisesRegex(RuntimeError, "not supported"):
+                recovery.require_recovery_bootloader(runner=object())
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(True, SecureBootStatus.UNKNOWN, "probe-failed")):
+            with self.assertRaisesRegex(RuntimeError, "Unable to verify"):
+                recovery.require_recovery_bootloader(runner=object())
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(False, SecureBootStatus.UNSUPPORTED, "legacy-bios")), \
+             patch.object(recovery, "package_state",
+                          return_value=PackageState(recovery.BOOTLOADER_PACKAGE, True, "2.1.0-7")):
+            recovery.require_recovery_bootloader(runner=object())
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(False, SecureBootStatus.UNSUPPORTED, "legacy-bios")), \
+             patch.object(recovery, "package_state",
+                          return_value=PackageState(recovery.BOOTLOADER_PACKAGE, False, None)):
+            with self.assertRaisesRegex(RuntimeError, "cannot be switched online"):
+                recovery.require_recovery_bootloader(runner=object())
+
+        with patch("anduinos_secureboot.firmware.probe_firmware",
+                   return_value=FirmwareEvidence(True, SecureBootStatus.UNSUPPORTED, "secureboot-variable-absent")):
+            with self.assertRaisesRegex(RuntimeError, "cannot be switched online"):
+                recovery.require_recovery_bootloader(runner=object())
 
     def test_recovery_package_action_never_refreshes_sources_or_removes_packages(self):
         from contextlib import nullcontext
         from anduinos_driver_center import recovery_partition
         commands = types.SimpleNamespace(run=unittest.mock.Mock(return_value=subprocess.CompletedProcess([], 0, "ii ", "")))
         with patch.object(recovery_partition, "operation_lock", return_value=nullcontext()), \
+             patch.object(recovery, "require_recovery_bootloader") as bootloader_gate, \
              patch.object(recovery, "require_recovery_volume", return_value="uuid"):
             recovery.install_recovery(commands)
+        bootloader_gate.assert_called_once_with()
         self.assertEqual(commands.run.call_args_list, [
             unittest.mock.call("apt-get", "install", "-y", "--no-remove", recovery.PACKAGE,
                                stream=True, timeout=None),
             unittest.mock.call("dpkg-query", "-W", "-f=${db:Status-Abbrev}", recovery.PACKAGE)])
+
+    def test_install_and_repair_boot_refuse_when_bootloader_not_ready(self):
+        from contextlib import nullcontext
+        from anduinos_driver_center import recovery_partition
+        commands = types.SimpleNamespace(run=unittest.mock.Mock())
+        with patch.object(recovery_partition, "operation_lock", return_value=nullcontext()), \
+             patch.object(recovery, "require_recovery_bootloader", side_effect=RuntimeError("bootloader required")), \
+             patch.object(recovery, "require_recovery_volume") as volume_gate:
+            with self.assertRaisesRegex(RuntimeError, "bootloader required"):
+                recovery.install_recovery(commands)
+            volume_gate.assert_not_called()
+            commands.run.assert_not_called()
+
+        lock_file = Path(self.directory.name, "dpkg-lock")
+        lock_file.write_text("")
+        real_open = os.open
+        with patch.object(recovery_partition, "operation_lock", return_value=nullcontext()), \
+             patch("os.open", side_effect=lambda *_args: real_open(lock_file, os.O_RDWR)), \
+             patch.object(recovery, "require_recovery_bootloader", side_effect=RuntimeError("bootloader required")), \
+             patch.object(recovery, "require_recovery_volume") as volume_gate:
+            with self.assertRaisesRegex(RuntimeError, "bootloader required"):
+                recovery.repair_boot(commands)
+            volume_gate.assert_not_called()
+            commands.run.assert_not_called()
 
     def test_repair_requires_the_current_root_and_a_unique_unmounted_owned_volume(self):
         from anduinos_driver_center import recovery_partition

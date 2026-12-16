@@ -9,6 +9,12 @@ import re
 import subprocess
 
 DRIVERS = ("i915", "xe")
+INTEL_ACCELERATION_PACKAGES = (
+    "intel-media-va-driver-non-free",
+    "libmfx-gen1.2",
+    "intel-opencl-icd",
+)
+INTEL_INSTALL_CONFIRMATION = "Intel package removal requires confirmation"
 PARAMETERS = ("enable_psr", "enable_fbc", "enable_dc", "enable_panel_replay")
 PCI_ADDRESS = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]")
 # Add only after hardware acceptance, keyed by exact kernel release and PCI ID.
@@ -39,6 +45,11 @@ class IntelDevice:
     driver: str
     modalias: str
     internal_panel: bool
+
+
+def supports_acceleration_packages(devices: list[IntelDevice]) -> bool:
+    # Support both integrated Intel graphics and discrete Intel Arc GPUs on amd64.
+    return os.uname().machine == "x86_64" and bool(devices)
 
 
 def discover(root: Path = Path("/"), runner=run) -> list[IntelDevice]:

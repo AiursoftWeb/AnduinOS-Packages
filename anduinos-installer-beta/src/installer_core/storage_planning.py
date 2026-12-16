@@ -315,8 +315,6 @@ def _command_formats(commands: StorageCommandPlan) -> dict[str, str]:
         "mkswap": "swap",
         "mkfs.btrfs": "btrfs",
         "mkfs.ext4": "ext4",
-        "mkfs.xfs": "xfs",
-        "mkfs.f2fs": "f2fs",
     }
     for command in commands.format:
         filesystem = command_types.get(command[0])
@@ -610,13 +608,42 @@ def _verify_manual_parity(
         ):
             raise RuntimeError("Manual partition geometry drifted")
 
+    encrypted_by_partition = {
+        item.partition_id: item for item in graph.encrypted_volumes
+    }
+    part_names = {item.partition_id: item.name for item in graph.partitions}
+    expected_volumes = tuple(
+        EncryptedVolumeCommandPlan(
+            part_names[item.partition_id],
+            execution.commands.devices[part_names[item.partition_id]],
+            installation_mapper_name(part_names[item.partition_id]),
+            item.volume_type,
+        )
+        for item in graph.encrypted_volumes
+    )
+    if execution.commands.encrypted_volumes != expected_volumes:
+        raise RuntimeError(
+            "Manual encrypted volume commands drifted from the storage graph"
+        )
     filesystems = {
         item.block_id: item.filesystem.value for item in graph.filesystems
     }
+    fs_devices = execution.commands.filesystem_devices
     expected_formats = {
-        execution.commands.devices[item.name]: filesystems[item.partition_id]
+        fs_devices[item.name]: filesystems[
+            encrypted_by_partition[item.partition_id].volume_id
+            if item.partition_id in encrypted_by_partition
+            else item.partition_id
+        ]
         for item in graph.partitions
     }
+    declared_formats = {
+        item.display_path: item.detail("filesystem")
+        for item in execution.write_set.operations
+        if item.action is StorageAction.FORMAT
+    }
+    if declared_formats != expected_formats:
+        raise RuntimeError("Manual write set formats drifted")
     if _command_formats(execution.commands) != expected_formats:
         raise RuntimeError("Manual format commands drifted")
 

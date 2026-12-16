@@ -400,5 +400,20 @@ class StorageInventoryTests(unittest.TestCase):
         )
 
 
+    def test_probe_uses_30s_timeouts_and_survives_parted_permission_error(self):
+        timeouts = {}
+
+        def run(command, **kwargs):
+            timeouts[command[0]] = kwargs.get("timeout")
+            if command[0] == "lsblk":
+                return completed(json.dumps(self.lsblk_payload()))
+            raise PermissionError(1, "Operation not permitted")
+
+        inventory = probe_storage_inventory(run=run)
+        self.assertEqual(timeouts, {"lsblk": 30, "parted": 30})
+        self.assertEqual(len(inventory.disks), 1)
+        self.assertIn("Operation not permitted", inventory.disks[0].geometry_probe_error)
+
+
 if __name__ == "__main__":
     unittest.main()

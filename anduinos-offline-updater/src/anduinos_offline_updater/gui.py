@@ -1,12 +1,13 @@
-"""Unprivileged GTK frontend for verified, service-owned offline updates."""
+"""Unprivileged GTK frontend for verified, foreground offline updates."""
 import gettext
 import json
 import os
 from pathlib import Path
-import re
 import sys
-import tempfile
 from datetime import datetime, timezone
+
+from . import jobs
+from .license_gate import is_pro_activated
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -46,7 +47,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.job = None
         self.poll_source = None
         self.command_pending = False
-        self.bookmark = Path(GLib.get_user_state_dir()) / "anduinos-offline-updater" / "job.json"
+        self.cache = Path(GLib.get_user_cache_dir()) / "anduinos-offline-updater"
         self.connect("close-request", self.on_close)
         toolbar = Adw.ToolbarView()
         self.set_content(toolbar)
@@ -72,16 +73,38 @@ class UpdateWindow(Adw.ApplicationWindow):
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         drop.connect("drop", self.on_drop)
         self.add_controller(drop)
-        self.home()
+        self.open_updater()
+
+    def open_updater(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
         try:
-            saved = json.loads(self.bookmark.read_text())
-            if re.fullmatch(r"[a-f0-9]{32}", saved["job_id"]):
-                self.job = saved["job_id"]
-                self.back.set_visible(False)
-                self.page(_("Reconnecting to your update…"))
-                self.poll_job()
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
+            # Older clients saved the last job in the user's persistent state.
+            old_bookmark = Path(GLib.get_user_state_dir()) / "anduinos-offline-updater" / "job.json"
+            old_bookmark.unlink(missing_ok=True)
+            if not (jobs.needs_cleanup(self.cache) or jobs.needs_cleanup(jobs.ROOT)):
+                self.busy = False
+                self.home()
+                return
+        except OSError as error:
+            self.opened(None, str(error))
+            return
+        self.busy = True
+        self.back.set_visible(False)
+        self.page(_("Removing the imported file…"))
+        self.command(["cleanup"], self.opened)
+
+    def opened(self, _report, error):
+        self.busy = False
+        if error:
+            self.busy = True
+            self.back.set_visible(False)
+            self.page(_("Removing the imported file…"), error)
+            self.button(_("Continue"), self.open_updater, True)
+            self.button(_("Close"), lambda *_: self.close())
+        else:
+            self.home()
 
     def page(self, title, description=None, icon=None, icon_class="accent"):
         self.progress_bar = None
@@ -103,8 +126,31 @@ class UpdateWindow(Adw.ApplicationWindow):
         if description:
             self.content.append(text(description, "dim-label"))
 
+    def show_pro_required(self):
+        self.busy = False
+        self.report = None
+        self.back.set_visible(False)
+        self.page(
+            _("AnduinOS 2 Pro Required"),
+            _("Offline Updater is only available on an activated AnduinOS 2 Pro system. Open About AnduinOS to activate your license."),
+            "changes-prevent-symbolic",
+            "warning",
+        )
+        self.footer.set_visible(False)
+        self.button(_("Open About AnduinOS"), self.open_about_anduinos, True)
+        self.button(_("Check Again"), self.open_updater)
+
+    def open_about_anduinos(self, *_args):
+        try:
+            Gio.Subprocess.new(["aosver"], Gio.SubprocessFlags.NONE)
+        except GLib.Error:
+            pass
+
     def home(self):
         if self.busy or self.job:
+            return
+        if not is_pro_activated():
+            self.show_pro_required()
             return
         self.report = None
         self.back.set_visible(False)
@@ -119,7 +165,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         choose.connect("clicked", self.choose_file)
         self.content.append(choose)
         self.content.append(text(_("or drop an .atgz file here"), "caption", "dim-label"))
-        notice = text(_("Official .atgz update packages are a paid AnduinOS Pro benefit."), "caption", "dim-label")
+        notice = text(_("Official .atgz update packages are a paid AnduinOS 2 Pro benefit."), "caption", "dim-label")
         notice.set_margin_top(28)
         self.content.append(notice)
         self.package_link = Gtk.LinkButton.new_with_label(PRO_PACKAGES_URL, _("Get updates from your Pro benefits center"))
@@ -144,7 +190,7 @@ class UpdateWindow(Adw.ApplicationWindow):
                 dialog.present(self)
 
     def choose_file(self, *_args):
-        if self.busy:
+        if self.busy or not is_pro_activated():
             return
         filters = Gio.ListStore.new(Gtk.FileFilter)
         file_filter = Gtk.FileFilter(name=_("AnduinOS update packages"))
@@ -167,7 +213,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         return self.inspect_files(value.get_files())
 
     def inspect_files(self, files):
-        if self.busy or self.closed or self.job:
+        if self.busy or self.closed or self.job or not is_pro_activated():
             return False
         if len(files) != 1 or not files[0].is_native() or not files[0].get_path():
             self.error(_("Choose one local .atgz file."))
@@ -185,13 +231,13 @@ class UpdateWindow(Adw.ApplicationWindow):
         # Nothing is elevated, and the child uses only the existing read-only CLI.
         app = self.get_application()
         try:
-            cache = Path(GLib.get_user_cache_dir()) / "anduinos-offline-updater"
-            cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+            self.cache.mkdir(mode=0o700, parents=True, exist_ok=True)
+            jobs.clean_previous_boot(self.cache, jobs.PREVIEW_NAME, os.getuid())
             process = Gio.Subprocess.new(
                 [sys.executable, "-m", "anduinos_offline_updater.cli", "inspect", str(file),
-                 "--work-directory", str(cache), "--json"],
+                 "--work-directory", str(self.cache), "--json"],
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE)
-        except (OSError, GLib.Error) as error:
+        except (OSError, ValueError, GLib.Error) as error:
             self.busy = False
             self.error(str(error))
             return False
@@ -295,7 +341,8 @@ class UpdateWindow(Adw.ApplicationWindow):
         headings = {"update-available": _("Review your update"),
                     "already-installed": _("You already have this update"),
                     "updater-update-required": _("A newer updater is required"),
-                    "blocked": _("Cannot install this update")}
+                    "blocked": _("Cannot install this update"),
+                    "foreign-removal-required": _("Some software must be removed to continue")}
         if state not in headings:
             raise ValueError(_("The update could not be checked. Try choosing the file again."))
         self.report = report
@@ -305,6 +352,20 @@ class UpdateWindow(Adw.ApplicationWindow):
         if state == "blocked":
             self.content.append(text(self.incompatibility(report), "dim-label"))
         self.package_information(file, report)
+        if report.get("foreign_removals"):
+            self.content.append(text(
+                _("This update cannot update the following software for another architecture. Removing it may affect your applications or development tools."),
+                "warning"))
+            removals = Adw.PreferencesGroup(title=_("Packages to remove"))
+            for package in report["foreign_removals"]:
+                removals.add(Adw.ActionRow(title=package["name"] + ":" + package["architecture"],
+                                          subtitle=package["before"]))
+            self.content.append(removals)
+        if state == "foreign-removal-required":
+            self.button(_("Review removal and update"), self.prepare, True)
+            self.button(_("Cancel"), lambda *_: self.home())
+            self.details(report)
+            return
         if state == "blocked":
             self.button(_("Choose another file"), self.choose_file, True)
             self.button(_("Close"), lambda *_: self.close())
@@ -344,8 +405,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         return button
 
     def command(self, arguments, callback):
-        # GTK stays unprivileged. The CLI owns Polkit and the fixed helper;
-        # the existing system service owns the lifetime of dpkg.
+        # GTK stays responsive while the foreground CLI waits for its authorized helper.
         if self.command_pending:
             return
         app = self.get_application()
@@ -364,7 +424,8 @@ class UpdateWindow(Adw.ApplicationWindow):
                 _ok, output, _stderr = child.communicate_utf8_finish(result)
                 if not child.get_if_exited() or child.get_exit_status() != 0:
                     try:
-                        message = "; ".join(json.loads(output).get("blockers", []))
+                        failure = json.loads(output)
+                        message = failure.get("error") or "; ".join(failure.get("blockers", []))
                     except (ValueError, AttributeError, TypeError):
                         message = ""
                     raise ValueError(message or _("The request did not complete. Authorization may have been cancelled."))
@@ -380,27 +441,21 @@ class UpdateWindow(Adw.ApplicationWindow):
         process.communicate_utf8_async(None, None, finished)
 
     def prepare(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
         if (self.busy or self.job or not self.file or not self.report or
-                self.report["state"] not in ("update-available", "updater-update-required")):
+                self.report["state"] not in ("update-available", "updater-update-required", "foreign-removal-required")):
             return
         self.busy = True
         self.back.set_visible(False)
         self.page(_("Preparing your update…"),
                   _("Authorize importing the file and checking the installation plan. No packages are installed yet."))
         self.content.append(Gtk.Spinner(spinning=True, halign=Gtk.Align.CENTER))
-        self.command(["prepare", str(self.file)], self.prepared)
-
-    def remember(self):
-        self.bookmark.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(mode="w", dir=self.bookmark.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-            try:
-                json.dump({"job_id": self.job}, stream)
-                stream.flush()
-                os.fsync(stream.fileno())
-                os.replace(temporary, self.bookmark)
-            finally:
-                temporary.unlink(missing_ok=True)
+        arguments = ["prepare", str(self.file)]
+        if self.report.get("foreign_removals"):
+            arguments.append("--allow-foreign-removals")
+        self.command(arguments, self.prepared)
 
     def prepared(self, report, error):
         self.busy = False
@@ -409,60 +464,69 @@ class UpdateWindow(Adw.ApplicationWindow):
                 self.error(error)
             return
         self.job = report["job_id"]
-        try:
-            self.remember()
-        except OSError:
-            if not self.closed:
-                self.page(_("Could not save the update session"), self.job)
-                self.content.append(text(_("Keep this job ID to reconnect from the command line.")))
-                self.button(_("Continue"), lambda *_: self.show_job(report), True)
-            return
         if not self.closed:
             self.show_job(report)
 
     def start_update(self, *_args):
+        if not is_pro_activated():
+            self.show_pro_required()
+            return
+        if self.busy or not self.job or not self.report:
+            return
+        if self.report.get("foreign_removals"):
+            packages = "\n".join(p["name"] + ":" + p["architecture"]
+                                  for p in self.report["foreign_removals"])
+            dialog = Adw.AlertDialog(
+                heading=_("Remove the listed software and update?"),
+                body=_("These packages will be removed. Applications or development tools that depend on them may stop working."))
+            package_list = Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER, min_content_height=64,
+                max_content_height=240, propagate_natural_height=True)
+            package_list.set_child(text(packages))
+            dialog.set_extra_child(package_list)
+            dialog.add_response("cancel", _("Cancel"))
+            dialog.add_response("remove", _("Remove and update"))
+            dialog.set_response_appearance("remove", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_default_response("cancel")
+            dialog.set_close_response("cancel")
+            dialog.connect("response", lambda _dialog, response: self.start_confirmed() if response == "remove" else None)
+            dialog.present(self)
+            return
+        self.start_confirmed()
+
+    def start_confirmed(self):
         if self.busy or not self.job or not self.report:
             return
         self.busy = True
-        self.page(_("Starting your update…"))
+        self.show_job({"state": "queued"})
         self.command(["install", self.job, "--confirm-plan", self.plan_hash], self.started)
 
     def started(self, report, error):
         if self.closed:
             return
         if error:
-            # A service may have started before its caller lost the response.
-            self.connection_error(error)
-        else:
-            self.show_job(report)
+            try:
+                report = jobs.status(self.job, os.getuid())
+            except (OSError, ValueError):
+                report = None
+            if not report or report.get("state") not in jobs.TERMINAL | {"prepared"}:
+                report = {"state": "interrupted", "error": error}
+        self.show_job(report)
+        if error:
+            self.content.append(text(error, "dim-label"))
 
     def poll_job(self):
         self.poll_source = None
-        if not self.closed and self.job:
-            self.command(["status", self.job], self.queried)
-        return GLib.SOURCE_REMOVE
-
-    def queried(self, report, error):
-        if error and not self.closed:
-            from .jobs import ROOT
+        if not self.closed and self.command_pending:
             try:
-                removed = not (ROOT / self.job).exists()
-            except OSError:
-                removed = False
-            if removed:
-                self.discarded(None, None)
-                return
-        self.started(report, error)
-
-    def connection_error(self, reason):
-        self.busy = True
-        self.back.set_visible(False)
-        self.page(_("Cannot read the update status"),
-                  _("The update may still be running. Reconnect to check it; do not start another installation."),
-                  "dialog-warning-symbolic", "warning")
-        self.content.append(text(reason, "dim-label"))
-        self.content.append(text(self.job, "caption", "dim-label"))
-        self.button(_("Reconnect"), lambda *_: self.poll_job(), True)
+                report = jobs.status(self.job, os.getuid())
+            except (ValueError, OSError):
+                report = {}
+            if report.get("state") in {"queued", "checking", "installing", "handoff"}:
+                self.show_job(report)
+            else:
+                self.poll_source = GLib.timeout_add_seconds(1, self.poll_job)
+        return GLib.SOURCE_REMOVE
 
     def discard(self, *_args):
         if self.busy or not self.job:
@@ -475,13 +539,9 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.busy = False
         if error:
             if not self.closed:
-                self.connection_error(error)
+                self.started(None, error)
             return
         self.job = None
-        try:
-            self.bookmark.unlink(missing_ok=True)
-        except OSError:
-            pass
         if not self.closed:
             self.home()
 
@@ -507,7 +567,7 @@ class UpdateWindow(Adw.ApplicationWindow):
                     self.content.prepend(text(_("The updater has been upgraded. Review and confirm the remaining update."), "accent"))
                 if preview["state"] != "already-installed":
                     self.button(_("Start Update"), self.start_update, True)
-                    self.content.append(text(_("Keep your computer connected to power. You can close this window and return to check progress."), "caption", "dim-label"))
+                    self.content.append(text(_("Keep this window open until the update finishes."), "caption", "dim-label"))
             self.button(_("Remove Imported File"), self.discard)
             return
         if self.busy:
@@ -515,7 +575,7 @@ class UpdateWindow(Adw.ApplicationWindow):
             if state == "handoff":
                 title = _("Restarting the updater…")
             if self.progress_bar is None:
-                self.page(title, _("Keep your computer connected to power. Closing this window will not stop the update."))
+                self.page(title, _("Keep this window open until the update finishes."))
                 self.progress_bar = Gtk.ProgressBar(show_text=True)
                 self.content.append(self.progress_bar)
                 self.package_status = text("", "dim-label")
@@ -576,6 +636,8 @@ class UpdateWindow(Adw.ApplicationWindow):
         return detail
 
     def on_close(self, *_):
+        if self.command_pending:
+            return True
         self.closed = True
         if self.poll_source:
             GLib.source_remove(self.poll_source)

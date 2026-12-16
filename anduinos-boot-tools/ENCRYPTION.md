@@ -7,7 +7,7 @@ replace `/init`. Installing this package does not enable disk encryption.
 The module is selected only for a reserved, unambiguous crypttab entry:
 
 ```text
-anduinos-root UUID=<LUKS UUID> none luks,x-initrd.attach
+anduinos-root UUID=<LUKS UUID> none luks,discard,x-initrd.attach
 ```
 
 The UUID identifies the outer LUKS container. `/etc/fstab` and the kernel's

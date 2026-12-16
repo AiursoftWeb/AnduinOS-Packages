@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using Gtk 4.0;
+using Adw 1;
+
+template $AtcPreferencesDialog: Adw.PreferencesDialog {
+  title: _("Preferences");
+  search-enabled: true;
+
+  Adw.PreferencesPage {
+    title: _("General");
+    icon-name: "preferences-system-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Downloads");
+
+      Adw.ActionRow download_dir_row {
+        title: _("Default Save Location");
+        subtitle: "";
+        subtitle-lines: 2;
+        use-markup: false;
+
+        [suffix]
+        Button choose_download_dir_btn {
+          icon-name: "folder-open-symbolic";
+          valign: center;
+          tooltip-text: _("Choose Folder");
+
+          styles [
+            "flat",
+          ]
+        }
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Appearance");
+
+      Adw.SwitchRow dynamic_tinting_row {
+        title: _("Dynamic Ambient Tinting");
+        subtitle: _("Subtly tint the window background to match the active category");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Window Close Behavior");
+      description: _("Choose what happens when clicking the window close button.");
+
+      Adw.ComboRow close_behavior_row {
+        title: _("On Window Close");
+        model: StringList {
+          strings [
+            _("Ask Every Time"),
+            _("Minimize to Tray"),
+            _("Quit Immediately"),
+          ]
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Global Speed Limits");
+      description: _("Set to 0 KiB/s for unlimited speed.");
+
+      Adw.SpinRow global_dl_limit_row {
+        title: _("Download Limit (KiB/s)");
+        adjustment: Adjustment {
+          lower: 0;
+          upper: 1000000;
+          step-increment: 100;
+          page-increment: 1000;
+        };
+      }
+
+      Adw.SpinRow global_ul_limit_row {
+        title: _("Upload Limit (KiB/s)");
+        adjustment: Adjustment {
+          lower: 0;
+          upper: 1000000;
+          step-increment: 50;
+          page-increment: 500;
+        };
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
+    title: _("Network & Privacy");
+    icon-name: "network-workgroup-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Proxy Server");
+      description: _("Route BitTorrent traffic through a SOCKS5 or HTTP proxy.");
+
+      Adw.ComboRow proxy_type_row {
+        title: _("Proxy Type");
+        model: StringList {
+          strings [
+            _("None"),
+            _("SOCKS5"),
+            _("HTTP"),
+          ]
+        };
+      }
+
+      Adw.EntryRow proxy_host_row {
+        title: _("Host");
+      }
+
+      Adw.SpinRow proxy_port_row {
+        title: _("Port");
+        adjustment: Adjustment {
+          lower: 1;
+          upper: 65535;
+          value: 1080;
+          step-increment: 1;
+          page-increment: 100;
+        };
+      }
+    }
+
+    Adw.PreferencesGroup proxy_auth_group {
+      title: _("Authentication (Optional)");
+
+      Adw.EntryRow proxy_username_row {
+        title: _("Username");
+      }
+
+      Adw.PasswordEntryRow proxy_password_row {
+        title: _("Password");
+      }
+    }
+
+    Adw.PreferencesGroup proxy_privacy_group {
+      title: _("Proxy Scope");
+
+      Adw.SwitchRow proxy_peers_row {
+        title: _("Proxy Peer Connections");
+        subtitle: _("Send peer-to-peer traffic through the proxy");
+      }
+
+      Adw.SwitchRow proxy_hostnames_row {
+        title: _("Proxy Hostname Lookups");
+        subtitle: _("Prevent DNS leaks by resolving tracker hostnames via the proxy");
+      }
+    }
+  }
+}

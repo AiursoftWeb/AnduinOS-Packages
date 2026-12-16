@@ -808,6 +808,7 @@ fn run_command(program: &Path, arguments: &[&OsStr]) -> Result<String, RollbackE
         .env_clear()
         .env("PATH", COMMAND_PATH)
         .env("LC_ALL", "C")
+        .env("ANDUINOS_OS_PROBER_CACHE_ONLY", "1")
         .output()
         .map_err(|error| {
             RollbackError::new(
@@ -1562,5 +1563,18 @@ mod tests {
         fs::write(&root, format!("{line}{line}")).unwrap();
         assert!(verify_grub_config(&root, &transaction).is_err());
         fs::remove_file(root).unwrap();
+    }
+
+    #[test]
+    fn run_command_exports_os_prober_cache_only_for_grub_refresh() {
+        let out = run_command(
+            Path::new("/bin/sh"),
+            &[
+                OsStr::new("-c"),
+                OsStr::new(r#"printf '%s' "${ANDUINOS_OS_PROBER_CACHE_ONLY:-}""#),
+            ],
+        )
+        .unwrap();
+        assert_eq!(out, "1");
     }
 }

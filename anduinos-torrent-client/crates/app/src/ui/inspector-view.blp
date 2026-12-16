@@ -1,0 +1,465 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+using Gtk 4.0;
+using Adw 1;
+
+template $AtcInspectorView: Adw.Bin {
+  styles [
+    "inspector-pane",
+  ]
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-end-title-buttons: true;
+      show-start-title-buttons: false;
+
+      [start]
+      Button close_btn {
+        icon-name: "go-next-symbolic";
+        tooltip-text: _("Hide Details");
+      }
+
+      title-widget: Adw.WindowTitle header_title {
+        title: _("Details");
+        subtitle: "";
+      };
+    }
+
+    [top]
+    Adw.ViewSwitcherBar switcher_bar {
+      stack: details_stack;
+      reveal: true;
+    }
+
+    content: Stack content_stack {
+      StackPage {
+        name: "empty";
+
+        child: Adw.StatusPage {
+          icon-name: "info-outline-symbolic";
+          title: _("No Transfer Selected");
+          description: _("Select a transfer from the list to inspect pieces, files, trackers, and peers.");
+        };
+      }
+
+      StackPage {
+        name: "details";
+
+        child: Adw.ViewStack details_stack {
+          Adw.ViewStackPage {
+            name: "overview";
+            title: _("Overview");
+            icon-name: "view-paged-symbolic";
+
+            child: ScrolledWindow {
+              hscrollbar-policy: never;
+
+              child: Box {
+                orientation: vertical;
+                spacing: 14;
+                margin-top: 12;
+                margin-bottom: 16;
+                margin-start: 14;
+                margin-end: 14;
+
+                Box hero_card {
+                  orientation: vertical;
+                  spacing: 10;
+
+                  styles [
+                    "hero-card",
+                  ]
+
+                  CenterBox {
+                    [start]
+                    Label hero_state_pill {
+                      label: _("Downloading");
+                      valign: center;
+
+                      styles [
+                        "hero-state-pill",
+                      ]
+                    }
+
+                    [end]
+                    Label piece_summary_label {
+                      label: "0 / 0";
+                      valign: center;
+
+                      styles [
+                        "caption",
+                        "dim-label",
+                        "numeric",
+                      ]
+                    }
+                  }
+
+                  $AtcPieceMap piece_map {}
+                }
+
+                Box {
+                  orientation: horizontal;
+                  homogeneous: true;
+                  spacing: 8;
+
+                  Box {
+                    orientation: vertical;
+                    spacing: 2;
+
+                    styles [
+                      "card",
+                      "stat-tile",
+                    ]
+
+                    Label stat_dl_label {
+                      label: "0 B/s";
+                      xalign: 0;
+
+                      styles [
+                        "stat-value",
+                        "numeric",
+                      ]
+                    }
+
+                    Label {
+                      label: _("Download");
+                      xalign: 0;
+
+                      styles [
+                        "stat-label",
+                        "dim-label",
+                      ]
+                    }
+                  }
+
+                  Box {
+                    orientation: vertical;
+                    spacing: 2;
+
+                    styles [
+                      "card",
+                      "stat-tile",
+                    ]
+
+                    Label stat_ul_label {
+                      label: "0 B/s";
+                      xalign: 0;
+
+                      styles [
+                        "stat-value",
+                        "numeric",
+                      ]
+                    }
+
+                    Label {
+                      label: _("Upload");
+                      xalign: 0;
+
+                      styles [
+                        "stat-label",
+                        "dim-label",
+                      ]
+                    }
+                  }
+
+                  Box {
+                    orientation: vertical;
+                    spacing: 2;
+
+                    styles [
+                      "card",
+                      "stat-tile",
+                    ]
+
+                    Label stat_ratio_label {
+                      label: "0.00";
+                      xalign: 0;
+
+                      styles [
+                        "stat-value",
+                        "numeric",
+                      ]
+                    }
+
+                    Label {
+                      label: _("Ratio");
+                      xalign: 0;
+
+                      styles [
+                        "stat-label",
+                        "dim-label",
+                      ]
+                    }
+                  }
+                }
+
+                Box {
+                  orientation: vertical;
+                  spacing: 8;
+
+                  Box {
+                    orientation: horizontal;
+                    spacing: 8;
+                    homogeneous: true;
+
+                    Button overview_pause_btn {
+                      label: _("Pause");
+                    }
+
+                    Button overview_reannounce_btn {
+                      label: _("Reannounce");
+                      tooltip-text: _("Force Reannounce to Trackers & DHT");
+                    }
+                  }
+
+                  Box {
+                    orientation: horizontal;
+                    spacing: 8;
+                    homogeneous: true;
+
+                    Button overview_recheck_btn {
+                      label: _("Recheck");
+                    }
+
+                    Button overview_remove_btn {
+                      label: _("Remove…");
+
+                      styles [
+                        "destructive-action",
+                      ]
+                    }
+                  }
+                }
+
+                Adw.PreferencesGroup {
+                  title: _("Transfer Info");
+
+                  Adw.ActionRow info_status_row {
+                    title: _("Status");
+                    subtitle: "—";
+                    use-markup: false;
+                  }
+
+                  Adw.ActionRow info_size_row {
+                    title: _("Size & Progress");
+                    subtitle: "—";
+                    use-markup: false;
+                  }
+
+                  Adw.ActionRow info_peers_row {
+                    title: _("Seeds / Peers");
+                    subtitle: "—";
+                    use-markup: false;
+                  }
+
+                  Adw.ActionRow info_save_path_row {
+                    title: _("Save Location");
+                    subtitle: "—";
+                    subtitle-lines: 2;
+                    use-markup: false;
+
+                    [suffix]
+                    Button open_path_btn {
+                      icon-name: "folder-open-symbolic";
+                      valign: center;
+                      tooltip-text: _("Open Folder");
+
+                      styles [
+                        "flat",
+                      ]
+                    }
+                  }
+
+                  Adw.ActionRow info_hash_row {
+                    title: _("Info Hash");
+                    subtitle: "—";
+                    subtitle-lines: 1;
+                    use-markup: false;
+
+                    [suffix]
+                    Button copy_magnet_btn {
+                      icon-name: "edit-copy-symbolic";
+                      valign: center;
+                      tooltip-text: _("Copy Magnet Link");
+
+                      styles [
+                        "flat",
+                      ]
+                    }
+                  }
+                }
+
+                Adw.PreferencesGroup {
+                  title: _("Per-Transfer Speed Limits");
+                  description: _("Set to 0 KiB/s for unlimited.");
+
+                  Adw.SpinRow dl_limit_row {
+                    title: _("Download Limit (KiB/s)");
+                    adjustment: Adjustment {
+                      lower: 0;
+                      upper: 1000000;
+                      step-increment: 100;
+                      page-increment: 1000;
+                    };
+                  }
+
+                  Adw.SpinRow ul_limit_row {
+                    title: _("Upload Limit (KiB/s)");
+                    adjustment: Adjustment {
+                      lower: 0;
+                      upper: 1000000;
+                      step-increment: 50;
+                      page-increment: 500;
+                    };
+                  }
+                }
+              };
+            };
+          }
+
+          Adw.ViewStackPage {
+            name: "files";
+            title: _("Files");
+            icon-name: "folder-documents-symbolic";
+
+            child: ScrolledWindow {
+              hscrollbar-policy: never;
+
+              child: Box {
+                orientation: vertical;
+                margin-top: 10;
+                margin-bottom: 14;
+                margin-start: 12;
+                margin-end: 12;
+
+                ListBox files_list {
+                  selection-mode: none;
+
+                  styles [
+                    "boxed-list",
+                  ]
+                }
+              };
+            };
+          }
+
+          Adw.ViewStackPage {
+            name: "trackers";
+            title: _("Trackers");
+            icon-name: "network-server-symbolic";
+
+            child: Box {
+              orientation: vertical;
+              spacing: 10;
+              margin-top: 10;
+              margin-bottom: 12;
+              margin-start: 12;
+              margin-end: 12;
+
+              Box {
+                orientation: horizontal;
+                spacing: 6;
+
+                Entry add_tracker_entry {
+                  hexpand: true;
+                  placeholder-text: "udp://tracker.example.org:1337/announce";
+                }
+
+                Button add_tracker_btn {
+                  label: _("Add");
+
+                  styles [
+                    "suggested-action",
+                  ]
+                }
+
+                Button trackers_reannounce_btn {
+                  icon-name: "view-refresh-symbolic";
+                  tooltip-text: _("Force Reannounce All Trackers");
+                }
+              }
+
+              ScrolledWindow {
+                hscrollbar-policy: never;
+                vexpand: true;
+
+                child: ListBox trackers_list {
+                  selection-mode: none;
+
+                  styles [
+                    "boxed-list",
+                  ]
+                };
+              }
+            };
+          }
+
+          Adw.ViewStackPage {
+            name: "peers";
+            title: _("Peers");
+            icon-name: "system-users-symbolic";
+
+            child: Box {
+              orientation: vertical;
+              spacing: 10;
+              margin-top: 10;
+              margin-bottom: 12;
+              margin-start: 12;
+              margin-end: 12;
+
+              Box {
+                orientation: horizontal;
+                spacing: 6;
+
+                Label peers_count_label {
+                  label: _("0 peers");
+                  xalign: 0;
+                  hexpand: true;
+                  valign: center;
+
+                  styles [
+                    "caption",
+                    "dim-label",
+                    "numeric",
+                  ]
+                }
+
+                DropDown peers_sort_dropdown {
+                  valign: center;
+                  model: StringList {
+                    strings [
+                      _("Download Speed"),
+                      _("Downloaded"),
+                      _("Upload Speed"),
+                      _("Uploaded"),
+                    ]
+                  };
+                }
+
+                ToggleButton peers_sort_dir_btn {
+                  icon-name: "view-sort-descending-symbolic";
+                  valign: center;
+                  tooltip-text: _("Toggle Ascending / Descending");
+                }
+              }
+
+              ScrolledWindow {
+                hscrollbar-policy: never;
+                vexpand: true;
+
+                child: ListBox peers_list {
+                  selection-mode: none;
+
+                  styles [
+                    "boxed-list",
+                  ]
+                };
+              }
+            };
+          }
+        };
+      }
+    };
+  };
+}

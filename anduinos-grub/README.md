@@ -17,22 +17,81 @@ BIOS modules. Tools and EFI modules come from Ubuntu's separate `grub2` and
 release mismatch fails the build. Host runtime incompatibility also fails;
 there is no silent fallback to an arbitrary installed tool.
 
+## Dual-bootloader coexistence and Live media
+
+`anduinos-grub` is **never** the only bootloader present across AnduinOS
+deployments, and other packages must never assume it is installed:
+
+- **Users who already switched (or new installs with `anduinos-grub`):** Run
+  `anduinos-grub` in place of Ubuntu's GRUB packages (enabled via `Provides` /
+  `Conflicts` / `Replaces`) to gain disk unlock, verified recovery, and unified
+  boot timeout policy.
+- **Legacy and upgrading users on Ubuntu upstream GRUB:** Users upgrading from
+  earlier AnduinOS versions who have not switched in Secure Boot Status stay on
+  Ubuntu's upstream `grub2-common` + `grub-efi-*-signed` / `grub-pc`. Normal
+  `apt upgrade` operations must continue to work cleanly on those systems, and
+  users must remain able to upgrade into `anduinos-grub` later if they choose.
+- **Installation / Live USB media:** The Live/Installer USB EFI boot chain
+  deliberately uses Ubuntu's upstream Microsoft-signed `shim-signed` and
+  `grub-efi-*-signed` (`AnduinOS-2/build.sh`) so machines with Secure Boot
+  enabled can boot reliably on first power-on before any machine-local MOK key
+  exists.
+
+Because `anduinos-grub` conflicts with Ubuntu's `grub2-common` / `grub-common`
+/ `grub-efi-*`, general desktop and system packages (such as
+`anduinos-control-panel`, `anduinos-driver-center`, and
+`anduinos-installer-beta`) must depend on `grub2-common` (not `anduinos-grub`),
+use `Breaks: anduinos-grub (<< ...)` when enforcing minimum compatible versions,
+and probe `/usr/lib/python3/dist-packages/anduinos_boot_policy.py` at runtime
+with graceful fallback for Ubuntu upstream GRUB. See
+[DEV_GUIDE.md](../DEV_GUIDE.md#dual-bootloader-compatibility-anduinos-grub-and-ubuntu-upstream-grub)
+for the full repository policy.
+
+The build also packages `/usr/lib/python3/dist-packages/anduinos_boot_policy.py`
+and patches `00_header`, `30_os-prober`, `grub-mkconfig`, and
+`/usr/share/grub/default/grub` so boot timeout and recovery semantics have one
+owner. `grub-mkconfig` finalizes the policy block from the actually generated
+menu entries before `grub-script-check`, probes the target output directory's
+backing device (derived from `-o <grub.cfg>`, falling back to
+`${ANDUINOS_GRUBDIR:-/boot/grub}`) for read-only storage (`btrfs`, `cryptodisk`,
+`diskfilter`, `lvm`) instead of assuming environment-block writes succeed,
+replays existing `30_os-prober` entries during cache-only refreshes
+(`ANDUINOS_OS_PROBER_CACHE_ONLY=1` or `no-os-prober`), honors declarative
+driver safety constraints (`ANDUINOS_BOOT_SAFETY_MIN_TIMEOUT`,
+`ANDUINOS_BOOT_SAFETY_REQUIRE_MENU`), and preserves ambiguous legacy `0s`
+Control Panel wait behavior as `legacy-pending` until confirmed. On live hosts
+(skipping virtual/chroot build roots such as ISO builders), `postinst` runs
+`anduinos_boot_policy.py migrate-system`, which wraps legacy installer timeout
+overrides (`11_anduinos_display`, `42_anduinos_windows`, `43_anduinos_linux`)
+behind a runtime guard on `anduinos_boot_policy.py` so switching back to Ubuntu
+upstream GRUB remains reversible. See [ARCHITECTURE.md](./ARCHITECTURE.md) for
+the full boot policy architecture, priority matrix, environment variable
+contract, and upstream GRUB invariants.
+
 `assemble-efi.py` reads the matching official unsigned EFI's module list,
-font and SBAT, adds Btrfs/LUKS2/Argon2 and assembles our unsigned EFI.
+font and SBAT, adds Btrfs/LUKS2/Argon2 plus OpenPGP/hashsum verification
+modules (`pgp`, `hashsum`, `sleep`), embeds the pinned `anduinos-re-env`
+ESRP Sign public key into `(memdisk)/anduinos-recovery/re-signing-key.gpg`,
+and assembles our unsigned EFI.
 All upstream SBAT revocation identities are preserved, with `grub.anduinos`
 added. Shim verification is not disabled. Missing modules, unexpected binary
 layouts or lost output metadata fail the build instead of reducing features.
 
-## Disk unlock page
+## Disk unlock page and Recovery Environment verification
 
 New encrypted installations can call the embedded `anduinos_unlock` function
 with the outer LUKS UUID, inner filesystem UUID and GRUB directory. The installer
 and Secure Boot toolkit verify these same identities. New encrypted Btrfs
 installations may additionally supply their bound recovery volume UUID. If the
-installed menu is missing, GRUB opens the independent menu on that volume; it
-uses Recovery's own boot files and embedded graphical resources. This adds no
-firmware boot entry. Existing three-argument and Ubuntu stubs
-remain supported; plain installations retain their original startup path.
+installed menu is missing, GRUB opens its MOK-signed fallback recovery menu
+from `(memdisk)/anduinos-unlock/recovery-menu.cfg` rather than executing an
+unsigned configfile from the public recovery partition. Both the installed
+recovery entry and the fallback menu call `anduinos_verify_recovery`, which
+verifies `SHA256SUMS.sig` against `(memdisk)/anduinos-recovery/re-signing-key.gpg`
+via `verify_detached` and verifies `vmlinuz` and `initrd.img` via `hashsum --hash sha256 --check`
+before loading them. This adds no firmware boot entry. Existing three-argument
+and Ubuntu stubs remain supported; plain installations retain their original
+startup path.
 
 The page uses GRUB's existing graphical theme and native password reader. It
 accepts a disk password or emergency recovery key, keeps input hidden, supports Backspace
@@ -44,11 +103,21 @@ retains a text prompt; configured serial output is preserved. The native prompt 
 
 Artwork and small ASCII fonts ship inside the EFI, available before decrypting
 `/boot`. The native `grub-fstest` from the existing tools input extracts Ubuntu's
-Unicode font unchanged. The build puts it and the UI resources in a tar memdisk;
-the tar filesystem module is embedded too. No source GRUB fork, mounted image or
-new build/runtime dependency is needed. `unlock/render.py` regenerates artwork
-only when changing the design, using existing `ffmpeg` and `grub-mkfont` tools;
-it is not run when building a package. DejaVu's license ships in the package.
+Unicode font unchanged. The build puts it, the pinned RE signing public key,
+and the UI resources in a tar memdisk; the tar filesystem module is embedded too.
+`unlock/render.py` regenerates artwork only when changing the design, using
+existing `ffmpeg` and `grub-mkfont` tools; it is not run when building a package.
+DejaVu's license ships in the package.
+
+On amd64 the EFI additionally embeds the default German, French, British
+English, and Italian keymaps built from Ubuntu's verified `console-setup` and
+`xkb-data` inputs. The installer carries over a supported layout. Driver Center
+can change the saved choice without changing the disk password. At startup,
+press Esc to confirm that GRUB can receive keys through its native PC keyboard
+driver. The firmware keyboard remains available from the menu and automatically
+resumes if the confirmation times out. ARM64 and keyboards serviced only by
+firmware use the firmware layout. The password prompt identifies which layout
+is active. EFI firmware keeps control of USB host controllers.
 
 This component does not open the release installer's encryption controls or
 implement encrypted Recovery Environment support; those have separate gates.

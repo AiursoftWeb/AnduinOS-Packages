@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-VERSION="v0.11-pre-86-g547eb90"
+VERSION="v0.11-pre-117-g75158dd"
 PKG_NAME="hid-xpadneo"
 
 case "$1" in

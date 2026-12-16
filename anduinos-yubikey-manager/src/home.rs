@@ -1,6 +1,6 @@
 use crate::git_signing;
 use crate::i18n::{i18n, i18n_fmt};
-use crate::model::{Enrollment, YubiKey};
+use crate::model::{Enrollment, GdmSignInMode, YubiKey};
 use adw::prelude::*;
 use gtk::{gdk, glib};
 use std::collections::BTreeSet;
@@ -14,6 +14,7 @@ pub struct HomeSnapshot {
     pub username: String,
     pub devices: Result<Vec<YubiKey>, String>,
     pub enrollments: Vec<Enrollment>,
+    pub gdm_mode: GdmSignInMode,
     pub passwordless_sudo: bool,
     pub git_status: git_signing::GitStatus,
 }
@@ -378,7 +379,13 @@ fn capability_grid(
                 i18n("Not configured")
             },
             if gdm_count > 0 {
-                i18n("YubiKey or account password")
+                match snapshot.gdm_mode {
+                    GdmSignInMode::LockScreenOnly => {
+                        i18n("Password at boot · YubiKey on lock screen")
+                    }
+                    GdmSignInMode::TwoFactor => i18n("Password and YubiKey (2FA)"),
+                    GdmSignInMode::Passwordless => i18n("YubiKey or account password"),
+                }
             } else {
                 i18n("Account password")
             },

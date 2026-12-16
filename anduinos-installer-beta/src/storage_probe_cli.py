@@ -8,6 +8,8 @@ import os
 import re
 import subprocess
 import sys
+
+PROBE_COMMAND_TIMEOUT_SECONDS = 30
 from collections.abc import Callable, Sequence
 
 from installer_core.ntfs_resize import inspect_ntfs_resize
@@ -66,7 +68,7 @@ def main(
             ],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=PROBE_COMMAND_TIMEOUT_SECONDS,
             check=False,
             env=environment,
         )
@@ -100,7 +102,7 @@ def main(
             ],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=PROBE_COMMAND_TIMEOUT_SECONDS,
             check=False,
             env=environment,
         )
@@ -160,7 +162,7 @@ def _inspect_resize(
             ],
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=PROBE_COMMAND_TIMEOUT_SECONDS,
             check=False,
             env=environment,
         )

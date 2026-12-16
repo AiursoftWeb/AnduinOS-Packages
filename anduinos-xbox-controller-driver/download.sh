@@ -6,8 +6,8 @@ source "$SCRIPT_DIR/../lib/build-guards.sh"
 need_cmd git
 
 REPO_URL="https://github.com/atar-axis/xpadneo.git"
-COMMIT_ID="547eb90cd9f01de64db888b558f7e1a606c71965"
-VERSION="v0.11-pre-86-g547eb90"
+COMMIT_ID="75158dd141051af1fc7c74795a2f1b6dbcc07a59"
+VERSION="v0.11-pre-117-g75158dd"
 
 rm -rf "$SCRIPT_DIR/deploy" /tmp/xpadneo
 echo "Cloning xpadneo..."

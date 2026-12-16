@@ -9,6 +9,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 
+#: src/views/swap_view.rs:201
+msgid "0 GiB means no supplementary swap file"
+msgstr "0 GiB înseamnă fără fișier swap suplimentar"
+
+#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
+msgid "<i>Recommended swappiness: {0} ({1})</i>"
+msgstr "<i>Valoarea recomandată pentru swappiness: {0} ({1})</i>"
+
+#: src/views/zram_view.rs:90
+msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
+msgstr "<i>Recomandat: {0} MiB, lz4, prioritate 100 (pentru {1} GiB RAM)</i>"
+
 #: src/window.rs:76
 msgid "About"
 msgstr "Despre"
@@ -16,6 +28,22 @@ msgstr "Despre"
 #: src/views/swap_view.rs:305
 msgid "Accept threshold percent"
 msgstr "Prag de acceptare (%)"
+
+#: src/views/swap_view.rs:777
+msgid "Active — {0} GiB used / {1} GiB total"
+msgstr "Activă — {0} GiB utilizate / {1} GiB total"
+
+#: src/views/swap_view.rs:174
+msgid "Additional swap file"
+msgstr "Fișier swap suplimentar"
+
+#: src/views/swap_view.rs:200
+msgid "Additional swap file size"
+msgstr "Dimensiunea fișierului swap suplimentar"
+
+#: src/views/memory_protection_view.rs:243
+msgid "Advanced Output"
+msgstr "Informații detaliate"
 
 #: src/views/zram_view.rs:252
 msgid "Advanced options"
@@ -29,6 +57,10 @@ msgstr "Setări avansate"
 msgid "Algorithm"
 msgstr "Algoritm"
 
+#: src/views/memory_protection_view.rs:130
+msgid "Applies to all graphical users on this computer."
+msgstr "Se aplică tuturor utilizatorilor de sesiuni grafice de pe acest calculator."
+
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
 msgstr "Aplică setările"
@@ -37,9 +69,22 @@ msgstr "Aplică setările"
 msgid "Applying settings…"
 msgstr "Se aplică setările…"
 
+#: src/views/memory_protection_view.rs:675
+#: src/views/memory_protection_view.rs:683
+msgid "Applying…"
+msgstr "Se aplică…"
+
 #: src/views/dashboard_view.rs:392
 msgid "Auth needed"
 msgstr "Autentificare necesară"
+
+#: src/swap/exec.rs:26 src/swap/exec.rs:68
+msgid "Authentication cancelled"
+msgstr "Autentificare anulată"
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
+msgid "Authentication is required to modify swap, zswap, and zram settings"
+msgstr "Este necesară autentificarea pentru a modifica setările swap, zswap și zram"
 
 #: src/views/dashboard_view.rs:435
 msgid "Buf"
@@ -68,504 +113,6 @@ msgstr "Anulare"
 #: src/views/stress_test_view.rs:606
 msgid "Cancelled by user."
 msgstr "Anulat de utilizator."
-
-#: src/views/dashboard_view.rs:209
-msgid "Channels"
-msgstr "Caneli"
-
-#: src/views/stress_test_view.rs:618
-msgid "Completed successfully — memory pressure test passed."
-msgstr "Finalizat cu succes — testul de presiune a memoriei a fost trecut."
-
-#: src/views/swap_view.rs:188
-msgid ""
-"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
-"Zswap, not both."
-msgstr ""
-"Comprimați paginile swap într-o zonă RAM — mai rapid decât swap-ul pe disc. "
-"Folosiți fie Zram, fie Zswap, nu ambele."
-
-#: src/views/zram_view.rs:73
-msgid "Compressed RAM block device — fast in-memory swap"
-msgstr "Dispozitiv bloc RAM comprimat — swap în memorie, rapid"
-
-#: src/views/swap_view.rs:271
-msgid "Compression algorithm"
-msgstr "Algoritm de comprimare"
-
-#: src/views/zram_view.rs:384
-msgid "Create"
-msgstr "Creare"
-
-#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
-msgid "Create Zram Device"
-msgstr "Creare dispozitiv Zram"
-
-#: src/window.rs:110
-msgid "Dashboard"
-msgstr "Panou de control"
-
-#: src/views/zram_view.rs:576
-msgid "Destroy Zram Device"
-msgstr "Distrugere dispozitiv Zram"
-
-#: src/views/zram_view.rs:444
-msgid "Device Created"
-msgstr "Dispozitiv creat"
-
-#: src/views/dashboard_view.rs:525
-msgid "Disabled"
-msgstr "Dezactivat"
-
-#: src/views/swap_view.rs:526
-msgid "Disabling Zswap..."
-msgstr "Se dezactivează Zswap…"
-
-#: src/views/swap_view.rs:582
-msgid "Disabling swap…"
-msgstr "Se dezactivează swap…"
-
-#: src/views/swap_view.rs:102
-msgid "Disk Swap Configuration"
-msgstr "Configurare memorie virtuală"
-
-#: src/views/dashboard_view.rs:636
-msgid ""
-"Disk swap is active with memory compression — your system is well-protected "
-"against memory pressure."
-msgstr ""
-"Swap-ul pe disc este activ cu compresia memoriei — sistemul dumneavoastră "
-"este bine protejat împotriva presiunii asupra memoriei."
-
-#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
-msgid "Duration:"
-msgstr "Durata:"
-
-#: src/views/dashboard_view.rs:631
-msgid ""
-"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
-"swap and dramatically reduces I/O under memory pressure."
-msgstr ""
-"Activați Zram pentru un swap comprimat și rapid în RAM — este de 10× mai "
-"rapid decât swap-ul pe disc și reduce drastic operațiile I/O în condiții de "
-"presiune asupra memoriei."
-
-#: src/views/swap_view.rs:524
-msgid "Enabling Zswap..."
-msgstr "Se activează Zswap…"
-
-#: src/views/swap_view.rs:584
-msgid "Enabling swap…"
-msgstr "Se activează swap…"
-
-#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
-#: src/views/zram_view.rs:187
-msgid "Error"
-msgstr "Eroare"
-
-#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
-msgid "Free"
-msgstr "Liber"
-
-#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
-#: src/views/stress_test_view.rs:406
-msgid "Growth speed"
-msgstr "Viteza de creștere"
-
-#: src/views/dashboard_view.rs:291
-msgid "Hibernation"
-msgstr "Hibernare"
-
-#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
-msgid "Hibernation Warning"
-msgstr "Avertisment privind hibernarea"
-
-#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
-msgid "Inactive"
-msgstr "Inactiv"
-
-#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
-msgid "Loading..."
-msgstr "Se încarcă..."
-
-#: src/views/stress_test_view.rs:237
-msgid "Maximum hold time"
-msgstr "Timp maxim de așteptare"
-
-#: src/views/swap_view.rs:287
-msgid "Maximum pool percent"
-msgstr "Procentul maxim al pool-ului"
-
-#: src/views/dashboard_view.rs:147
-msgid "Memory Overview"
-msgstr "Prezentare generală memorie"
-
-#: src/views/zram_view.rs:119
-msgid "No Zram Devices"
-msgstr "Niciun dispozitiv Zram"
-
-#: src/views/dashboard_view.rs:478
-msgid "No device"
-msgstr "Niciun dispozitiv"
-
-#: src/views/dashboard_view.rs:614
-msgid "No disk swap detected"
-msgstr "Nu s-a detectat activitate pe memoria virtuală"
-
-#: src/views/dashboard_view.rs:630
-msgid "No memory acceleration enabled"
-msgstr "Nicio accelerare a memoriei activată"
-
-#: src/views/dashboard_view.rs:568
-msgid "None"
-msgstr "Niciunul"
-
-#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
-msgid "Off"
-msgstr "Oprit"
-
-#: src/views/dashboard_view.rs:559
-msgid "On"
-msgstr "Pornit"
-
-#: src/views/swap_view.rs:306
-msgid ""
-"Only store pages that compress to ≤ this % of original. Higher = more pages "
-"cached. Recommended: 90%"
-msgstr ""
-"Păstrează doar paginile care se comprimă la ≤ acest % din original. Mai mare"
-" = mai multe pagini în cache. Recomandat: 90%"
-
-#: src/views/dashboard_view.rs:635
-msgid "Optimal memory configuration"
-msgstr "Configurație optimă a memoriei"
-
-#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
-msgid "Peak allocated:"
-msgstr "Vârf alocat:"
-
-#: src/views/zram_view.rs:372
-msgid "Priority"
-msgstr "Prioritate"
-
-#: src/views/stress_test_view.rs:214
-msgid "RAM"
-msgstr "RAM"
-
-#: src/views/zram_view.rs:559
-msgid "Remove"
-msgstr "Ștergere"
-
-#: src/views/stress_test_view.rs:365
-msgid "Run Again"
-msgstr "Execută din nou"
-
-#: src/views/stress_test_view.rs:284
-msgid "Run Stress Test"
-msgstr "Rulează testul de stres"
-
-#: src/views/swap_view.rs:312
-msgid "Shrinker"
-msgstr "Comprimare memorie"
-
-#: src/views/zram_view.rs:274
-msgid "Size (MiB)"
-msgstr "Dimensiune (MiB)"
-
-#: src/views/dashboard_view.rs:208
-msgid "Speed"
-msgstr "Viteză"
-
-#: src/views/stress_test_view.rs:105 src/window.rs:114
-msgid "Stress Test"
-msgstr "Test de stres"
-
-#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
-#: src/window.rs:112
-msgid "Swap"
-msgstr "Swap"
-
-#: src/progress_dialog.rs:24 src/window.rs:59
-#: data/com.anduinos.swapcontrol.desktop:24
-msgid "Swap Control"
-msgstr "Control memorie virtuală"
-
-#: src/views/swap_view.rs:152
-msgid "Swap usage"
-msgstr "Utilizare memorie virtuală"
-
-#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
-#: src/views/swap_view.rs:682
-msgid "Swappiness"
-msgstr "Swappiness"
-
-#: src/views/dashboard_view.rs:625
-msgid "Swappiness not optimized for Zram"
-msgstr "Swappiness nu este optimizat pentru Zram"
-
-#: src/views/stress_test_view.rs:211
-msgid "Target Pressure"
-msgstr "Presiunea țintă"
-
-#: src/views/stress_test_view.rs:350
-msgid "Test Complete"
-msgstr "Test finalizat"
-
-#: src/views/dashboard_view.rs:206
-msgid "Total RAM"
-msgstr "RAM total"
-
-#: src/views/dashboard_view.rs:207
-msgid "Type"
-msgstr "Tip"
-
-#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
-msgid "Used"
-msgstr "Utilizat"
-
-#: src/views/dashboard_view.rs:615
-msgid ""
-"When RAM is full the kernel may kill applications. Enable disk swap for a "
-"reliable safety net."
-msgstr ""
-"Când memoria RAM este plină, nucleul poate opri forțat aplicațiile. Activați"
-" swap-ul pe disc ca măsură de siguranță fiabilă."
-
-#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
-#: src/window.rs:111
-msgid "Zram"
-msgstr "Zram"
-
-#: src/views/zram_view.rs:66
-msgid "Zram Devices"
-msgstr "Dispozitive Zram"
-
-#: src/views/dashboard_view.rs:619
-msgid "Zram and Zswap are both active"
-msgstr "Zram și Zswap sunt ambele active"
-
-#: src/views/dashboard_view.rs:620
-msgid ""
-"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
-"pool. Running both wastes CPU and can cause severe memory thrashing. Disable"
-" one of them."
-msgstr ""
-"Zram și Zswap se exclud reciproc — fiecare își creează propria zonă de "
-"memorie RAM comprimată. Rularea simultană irosește resurse CPU și poate "
-"provoca un thrashing sever al memoriei. Dezactivați una dintre opțiuni."
-
-#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
-#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
-msgid "Zswap"
-msgstr "Zswap"
-
-#: src/views/stress_test_view.rs:217
-msgid "default"
-msgstr "implicit"
-
-#: src/views/swap_view.rs:272
-msgid ""
-"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires"
-" zswap restart."
-msgstr ""
-"lz4 = rapid (recomandat), zstd = cea mai bună rată, lzo = vechi. Schimbarea "
-"necesită restartarea zswap."
-
-#: src/views/stress_test_view.rs:216
-msgid "range"
-msgstr "interval"
-
-#: src/views/stress_test_view.rs:238
-msgid "seconds"
-msgstr "secunde"
-
-#: src/views/swap_view.rs:123
-msgid "with Zram"
-msgstr "cu Zram"
-
-#: src/views/dashboard_view.rs:167
-msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr ""
-"cu Zram activ — preferă RAM-ul rapid comprimat în detrimentul cache-ului de "
-"pe disc"
-
-#: src/views/dashboard_view.rs:574
-msgid "Ready"
-msgstr "Pregătit"
-
-#: src/views/dashboard_view.rs:576
-msgid "Unsupported"
-msgstr "Nesupus"
-
-#: src/views/dashboard_view.rs:578
-msgid "Not configured"
-msgstr "Necreat"
-
-#: src/views/dashboard_view.rs:580
-msgid "Resume target missing"
-msgstr "Țintă de reluare lipsă"
-
-#: src/views/dashboard_view.rs:582
-msgid "Resume target inactive"
-msgstr "Țintă de reluare inactivă"
-
-#: src/views/dashboard_view.rs:584
-msgid "Swap too small"
-msgstr "Swap prea mic"
-
-#: src/views/dashboard_view.rs:586
-msgid "Not ready"
-msgstr "Nepregătit"
-
-#: src/views/swap_view.rs:109
-msgid ""
-"Review installer-managed swap partitions and manage the legacy supplementary"
-" swap file"
-msgstr ""
-"Verificați partițiile swap gestionate de instalator și gestionați fișierul "
-"swap suplimentar legacy"
-
-#: src/views/swap_view.rs:160
-msgid "Swap partition"
-msgstr "Partiția swap"
-
-#: src/views/swap_view.rs:174
-msgid "Additional swap file"
-msgstr "Fișier swap suplimentar"
-
-#: src/views/swap_view.rs:200
-msgid "Additional swap file size"
-msgstr "Dimensiunea fișierului swap suplimentar"
-
-#: src/views/swap_view.rs:201
-msgid "0 GiB means no supplementary swap file"
-msgstr "0 GiB înseamnă fără fișier swap suplimentar"
-
-#: src/views/swap_view.rs:603
-msgid ""
-"This swap file is the configured resume target. Disabling it will break "
-"hibernation. Continue?"
-msgstr ""
-"Acest fișier swap este ținta configurată pentru reluare. Dezactivarea lui va"
-" afecta hibernarea. Continuați?"
-
-#: src/views/swap_view.rs:710
-msgid ""
-"This swap file is the configured resume target. Its physical offset would "
-"change, so resize is blocked until hibernation is disabled."
-msgstr ""
-"Acest fișier swap este ținta configurată de reluare. Deoarece deplasarea sa "
-"fizică s-ar schimba, redimensionarea este blocată până când hibernarea este "
-"dezactivată."
-
-#: src/views/swap_view.rs:727
-msgid "unknown"
-msgstr "necunoscut"
-
-#: src/views/swap_view.rs:743
-msgid "No swap partition — a legacy swap file can be managed below"
-msgstr ""
-"Nicio partiție swap — un fișier swap legacy poate fi gestionat mai jos"
-
-#: src/views/swap_view.rs:212
-msgid "Remove incompatible file"
-msgstr "Ștergeți fișierul incompatibil"
-
-#: src/views/swap_view.rs:382
-msgid "Removing incompatible swap file…"
-msgstr "Se șterge fișierul swap incompatibil…"
-
-#: src/views/swap_view.rs:795
-msgid "Present but inactive"
-msgstr "Prezent, dar inactiv"
-
-#: src/views/swap_view.rs:797
-msgid "Not created — choose a size below to add one"
-msgstr "Necreat — alegeți o dimensiune mai jos pentru a crea unul"
-
-#: src/views/swap_view.rs:799
-msgid "Not created — at least 20 GiB must remain free"
-msgstr "Necreat — trebuie să rămână libere cel puțin 20 GiB"
-
-#: src/views/swap_view.rs:835
-msgid ""
-"Resize is locked because this file is the configured hibernation resume "
-"target"
-msgstr ""
-"Redimensionarea este blocată deoarece acest fișier este ținta configurată de"
-" reluare a hibernării"
-
-#: src/views/swap_view.rs:837
-msgid ""
-"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
-"for the system"
-msgstr ""
-"Fișier opțional de compatibilitate; 0 GiB îl șterge, iar 20 GiB rămân "
-"rezervați pentru sistem"
-
-#: src/views/swap_view.rs:839
-msgid ""
-"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
-"Snapshots Manager recovery points"
-msgstr ""
-"Dezactivat pe Btrfs deoarece un fișier swap în subvolumul rădăcină ar "
-"împiedica punctele de recuperare ale Managerului de instantanee de disc"
-
-#: src/views/zram_view.rs:120
-msgid ""
-"Create a compressed RAM swap device for faster memory pressure handling."
-msgstr ""
-"Creați un dispozitiv swap RAM comprimat pentru o gestionare mai rapidă a "
-"presiunii asupra memoriei."
-
-#: src/views/stress_test_view.rs:176
-msgid "Ensure important work is saved before running this test."
-msgstr ""
-"Asigurați-vă că munca importantă este salvată înainte de a rula acest test."
-
-#: src/views/swap_view.rs:288
-msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr ""
-"% maxim din RAM pe care îl poate ocupa zona comprimată. Recomandat: 20%"
-
-#: src/views/dashboard_view.rs:154
-msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr "Status în timp real al subsistemelor RAM, mem. virtuală și compresie"
-
-#: src/views/swap_view.rs:313
-msgid "Reclaim pool pages under memory pressure. Recommended: ON"
-msgstr ""
-"Recuperează paginile zonei sub presiune de memorie. Recomandat: ACTIVAT"
-
-#: src/views/stress_test_view.rs:112
-msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "Simulare presiune memorie pentru a testa comportamentul swap și OOM"
-
-#: src/views/stress_test_view.rs:166
-msgid "Warning: This will consume system memory and may cause instability"
-msgstr ""
-"Avertisment: Aceasta va consuma memoria sistemului și poate cauza "
-"instabilitate"
-
-#: src/views/zram_view.rs:445
-msgid "Zram configuration saved. The device will be created shortly."
-msgstr "Configurația Zram a fost salvată. Dispozitivul va fi creat în curând."
-
-#: src/views/dashboard_view.rs:178 src/views/swap_view.rs:133
-msgid "<i>Recommended swappiness: {0} ({1})</i>"
-msgstr "<i>Valoarea recomandată pentru swappiness: {0} ({1})</i>"
-
-#: src/views/zram_view.rs:90
-msgid "<i>Recommended: {0} MiB, lz4, priority 100 (for {1} GiB RAM)</i>"
-msgstr "<i>Recomandat: {0} MiB, lz4, prioritate 100 (pentru {1} GiB RAM)</i>"
-
-#: src/views/swap_view.rs:777
-msgid "Active — {0} GiB used / {1} GiB total"
-msgstr "Activă — {0} GiB utilizate / {1} GiB total"
-
-#: src/swap/exec.rs:26 src/swap/exec.rs:68
-msgid "Authentication cancelled"
-msgstr "Autentificare anulată"
 
 #: src/swap/swapfile.rs:113
 msgid "Cannot inspect the root filesystem"
@@ -599,6 +146,124 @@ msgstr "Nu se poate citi /proc/swaps: {0}"
 msgid "Cannot read {0}: {1}"
 msgstr "Nu se poate citi {0}: {1}"
 
+#: src/views/dashboard_view.rs:209
+msgid "Channels"
+msgstr "Caneli"
+
+#: src/views/stress_test_view.rs:618
+msgid "Completed successfully — memory pressure test passed."
+msgstr "Finalizat cu succes — testul de presiune a memoriei a fost trecut."
+
+#: src/views/swap_view.rs:188
+msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
+msgstr "Comprimați paginile swap într-o zonă RAM — mai rapid decât swap-ul pe disc. Folosiți fie Zram, fie Zswap, nu ambele."
+
+#: src/views/zram_view.rs:73
+msgid "Compressed RAM block device — fast in-memory swap"
+msgstr "Dispozitiv bloc RAM comprimat — swap în memorie, rapid"
+
+#: src/views/swap_view.rs:271
+msgid "Compression algorithm"
+msgstr "Algoritm de comprimare"
+
+#: src/views/memory_protection_view.rs:708
+msgid "Could not apply settings: {0}"
+msgstr "Nu se pot aplica setările: {0}"
+
+#: src/views/memory_protection_view.rs:557
+msgid "Could not read resource settings: {0}"
+msgstr "Nu se pot citi setările resurselor: {0}"
+
+#: src/views/zram_view.rs:384
+msgid "Create"
+msgstr "Creare"
+
+#: src/views/zram_view.rs:110 src/views/zram_view.rs:195
+msgid "Create Zram Device"
+msgstr "Creare dispozitiv Zram"
+
+#: src/views/zram_view.rs:120
+msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgstr "Creați un dispozitiv swap RAM comprimat pentru o gestionare mai rapidă a presiunii asupra memoriei."
+
+#: src/views/memory_protection_view.rs:213
+#: src/views/memory_protection_view.rs:597
+msgid "Custom (unchanged)"
+msgstr "Personalizată (neschimbată)"
+
+#: src/window.rs:110
+msgid "Dashboard"
+msgstr "Panou de control"
+
+#: src/views/memory_protection_view.rs:191
+msgid "Desktop memory protection"
+msgstr "Protecția memoriei desktopului"
+
+#: src/views/memory_protection_view.rs:640
+msgid "Desktop resource priority is disabled."
+msgstr "Prioritatea resurselor pentru desktop este dezactivată."
+
+#: src/views/memory_protection_view.rs:638
+msgid "Desktop resource priority is enabled."
+msgstr "Prioritatea resurselor pentru desktop este activată."
+
+#: src/views/zram_view.rs:576
+msgid "Destroy Zram Device"
+msgstr "Distrugere dispozitiv Zram"
+
+#: src/views/zram_view.rs:444
+msgid "Device Created"
+msgstr "Dispozitiv creat"
+
+#: src/views/dashboard_view.rs:525
+msgid "Disabled"
+msgstr "Dezactivat"
+
+#: src/views/swap_view.rs:839
+msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
+msgstr "Dezactivat pe Btrfs deoarece un fișier swap în subvolumul rădăcină ar împiedica punctele de recuperare ale Managerului de instantanee de disc"
+
+#: src/views/swap_view.rs:526
+msgid "Disabling Zswap..."
+msgstr "Se dezactivează Zswap…"
+
+#: src/views/swap_view.rs:582
+msgid "Disabling swap…"
+msgstr "Se dezactivează swap…"
+
+#: src/views/swap_view.rs:102
+msgid "Disk Swap Configuration"
+msgstr "Configurare memorie virtuală"
+
+#: src/views/dashboard_view.rs:636
+msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
+msgstr "Swap-ul pe disc este activ cu compresia memoriei — sistemul dumneavoastră este bine protejat împotriva presiunii asupra memoriei."
+
+#: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
+msgid "Duration:"
+msgstr "Durata:"
+
+#: src/views/dashboard_view.rs:631
+msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
+msgstr "Activați Zram pentru un swap comprimat și rapid în RAM — este de 10× mai rapid decât swap-ul pe disc și reduce drastic operațiile I/O în condiții de presiune asupra memoriei."
+
+#: src/views/swap_view.rs:524
+msgid "Enabling Zswap..."
+msgstr "Se activează Zswap…"
+
+#: src/views/swap_view.rs:584
+msgid "Enabling swap…"
+msgstr "Se activează swap…"
+
+#: src/views/stress_test_view.rs:176
+msgid "Ensure important work is saved before running this test."
+msgstr "Asigurați-vă că munca importantă este salvată înainte de a rula acest test."
+
+#: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
+#: src/views/zram_view.rs:187
+msgid "Error"
+msgstr "Eroare"
+
 #: src/swap/exec.rs:18 src/swap/exec.rs:52
 msgid "Failed to execute pkexec: {0}"
 msgstr "Eșec la executarea pkexec: {0}"
@@ -615,26 +280,42 @@ msgstr "Eșec la configurarea swappiness: {0} / {1}"
 msgid "Failed to wait on pkexec: {0}"
 msgstr "Eșec la așteptarea pkexec: {0}"
 
+#: src/views/memory_protection_view.rs:216
+msgid "Foreground application priority"
+msgstr "Prioritatea aplicației din prim-plan"
+
+#: src/views/dashboard_view.rs:422 src/views/dashboard_view.rs:437
+msgid "Free"
+msgstr "Liber"
+
+#: src/views/stress_test_view.rs:255 src/views/stress_test_view.rs:256
+#: src/views/stress_test_view.rs:406
+msgid "Growth speed"
+msgstr "Viteza de creștere"
+
 #: src/i18n.rs:24
 msgid "Hello {0}, you have {1} messages"
 msgstr "Salut {0}, ai {1} mesaje"
 
+#: src/views/dashboard_view.rs:291
+msgid "Hibernation"
+msgstr "Hibernare"
+
+#: src/views/swap_view.rs:602 src/views/swap_view.rs:709
+msgid "Hibernation Warning"
+msgstr "Avertisment privind hibernarea"
+
+#: src/views/memory_protection_view.rs:212
+msgid "Higher"
+msgstr "Mai mare"
+
 #: src/views/swap_view.rs:239
-msgid ""
-"How aggressively the kernel swaps — lower = stay in RAM longer (recommended:"
-" {0})"
-msgstr ""
-"Cât de agresiv face swap kernel-ul — mai mic = rămâne în RAM mai mult timp "
-"(recomandat: {0})"
+msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
+msgstr "Cât de agresiv face swap kernel-ul — mai mic = rămâne în RAM mai mult timp (recomandat: {0})"
 
 #: src/views/swap_view.rs:236
-msgid ""
-"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
-"fast compressed RAM over disk cache (recommended: {0})"
-msgstr ""
-"Cât de agresiv face swap kernel-ul — cu Zram activ, setează la {0} pentru a "
-"prefera RAM-ul rapid comprimat în detrimentul cache-ului de pe disc "
-"(recomandat: {0})"
+msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
+msgstr "Cât de agresiv face swap kernel-ul — cu Zram activ, setează la {0} pentru a prefera RAM-ul rapid comprimat în detrimentul cache-ului de pe disc (recomandat: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -644,13 +325,141 @@ msgstr "Neactiv ({0} GiB disponibile)"
 msgid "Idle — {0} MiB available"
 msgstr "Neactiv — {0} MiB disponibile"
 
+#: src/views/dashboard_view.rs:539 src/views/swap_view.rs:815
+msgid "Inactive"
+msgstr "Inactiv"
+
+#: src/views/swap_view.rs:161 src/views/swap_view.rs:175
+msgid "Loading..."
+msgstr "Se încarcă..."
+
+#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
+msgid "Manage virtual memory settings"
+msgstr "Gestionați setările memoriei virtuale"
+
+#: data/com.anduinos.swapcontrol.desktop:70
+msgid "Manage virtual memory, compression, and swap settings"
+msgstr "Gestionați memoria virtuală, compresia și setările de swap"
+
+#: src/views/swap_view.rs:288
+msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
+msgstr "% maxim din RAM pe care îl poate ocupa zona comprimată. Recomandat: 20%"
+
+#: src/views/stress_test_view.rs:237
+msgid "Maximum hold time"
+msgstr "Timp maxim de așteptare"
+
+#: src/views/swap_view.rs:287
+msgid "Maximum pool percent"
+msgstr "Procentul maxim al pool-ului"
+
 #: src/swap/sysctl.rs:83
 msgid "MemTotal not found"
 msgstr "MemTotal nu a fost găsit"
 
+#: src/views/dashboard_view.rs:147
+msgid "Memory Overview"
+msgstr "Prezentare generală memorie"
+
+#: src/views/memory_protection_view.rs:102 src/window.rs:135
+msgid "Memory Protection"
+msgstr "Protecție memorie"
+
+#: src/views/memory_protection_view.rs:193
+msgid "MiB; protection is capped by the shared memory budget, not reserved."
+msgstr "MiB; protecția este limitată de bugetul comun de memorie, fără a rezerva RAM."
+
+#: src/views/zram_view.rs:119
+msgid "No Zram Devices"
+msgstr "Niciun dispozitiv Zram"
+
+#: src/views/dashboard_view.rs:478
+msgid "No device"
+msgstr "Niciun dispozitiv"
+
+#: src/views/dashboard_view.rs:614
+msgid "No disk swap detected"
+msgstr "Nu s-a detectat activitate pe memoria virtuală"
+
+#: src/views/dashboard_view.rs:630
+msgid "No memory acceleration enabled"
+msgstr "Nicio accelerare a memoriei activată"
+
+#: src/views/swap_view.rs:743
+msgid "No swap partition — a legacy swap file can be managed below"
+msgstr "Nicio partiție swap — un fișier swap legacy poate fi gestionat mai jos"
+
+#: src/views/dashboard_view.rs:568
+msgid "None"
+msgstr "Niciunul"
+
+#: src/views/memory_protection_view.rs:210
+msgid "Normal"
+msgstr "Normală"
+
+#: src/views/dashboard_view.rs:578
+msgid "Not configured"
+msgstr "Necreat"
+
+#: src/views/swap_view.rs:799
+msgid "Not created — at least 20 GiB must remain free"
+msgstr "Necreat — trebuie să rămână libere cel puțin 20 GiB"
+
+#: src/views/swap_view.rs:797
+msgid "Not created — choose a size below to add one"
+msgstr "Necreat — alegeți o dimensiune mai jos pentru a crea unul"
+
+#: src/views/dashboard_view.rs:586
+msgid "Not ready"
+msgstr "Nepregătit"
+
+#: src/views/dashboard_view.rs:552 src/views/dashboard_view.rs:560
+msgid "Off"
+msgstr "Oprit"
+
+#: src/views/dashboard_view.rs:559
+msgid "On"
+msgstr "Pornit"
+
+#: src/views/swap_view.rs:306
+msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
+msgstr "Păstrează doar paginile care se comprimă la ≤ acest % din original. Mai mare = mai multe pagini în cache. Recomandat: 90%"
+
+#: src/views/dashboard_view.rs:635
+msgid "Optimal memory configuration"
+msgstr "Configurație optimă a memoriei"
+
+#: src/views/swap_view.rs:837
+msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgstr "Fișier opțional de compatibilitate; 0 GiB îl șterge, iar 20 GiB rămân rezervați pentru sistem"
+
+#: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
+msgid "Peak allocated:"
+msgstr "Vârf alocat:"
+
+#: src/views/swap_view.rs:795
+msgid "Present but inactive"
+msgstr "Prezent, dar inactiv"
+
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
 msgstr "Prezent, dar inactiv — activarea este dezactivată pe {0}"
+
+#: src/views/memory_protection_view.rs:134
+msgid "Prioritize resources needed by the desktop (recommended)"
+msgstr "Prioritizează resursele necesare desktopului (recomandat)"
+
+#: src/views/zram_view.rs:372
+msgid "Priority"
+msgstr "Prioritate"
+
+#: src/views/memory_protection_view.rs:110
+msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
+msgstr "Păstrează răspunsul desktopului sub sarcină prin protecția reîmprospătării memoriei cgroup și prioritatea prim-plan — nu blochează static RAM"
+
+#: src/views/stress_test_view.rs:214
+msgid "RAM"
+msgstr "RAM"
 
 #: src/views/stress_test_view.rs:681
 msgid ""
@@ -660,17 +469,150 @@ msgstr ""
 "RAM: {0} GiB total · {1} GiB utilizat · {2} GiB disponibil\n"
 "Swap utilizat: {3} GiB"
 
+#: src/views/dashboard_view.rs:574
+msgid "Ready"
+msgstr "Pregătit"
+
+#: src/views/dashboard_view.rs:154
+msgid "Real-time RAM, swap, and compression subsystem status"
+msgstr "Status în timp real al subsistemelor RAM, mem. virtuală și compresie"
+
+#: src/views/swap_view.rs:313
+msgid "Reclaim pool pages under memory pressure. Recommended: ON"
+msgstr "Recuperează paginile zonei sub presiune de memorie. Recomandat: ACTIVAT"
+
+#: src/views/memory_protection_view.rs:211
+msgid "Recommended"
+msgstr "Recomandată"
+
+#: src/views/zram_view.rs:559
+msgid "Remove"
+msgstr "Ștergere"
+
+#: src/views/swap_view.rs:212
+msgid "Remove incompatible file"
+msgstr "Ștergeți fișierul incompatibil"
+
+#: src/views/swap_view.rs:382
+msgid "Removing incompatible swap file…"
+msgstr "Se șterge fișierul swap incompatibil…"
+
 #: src/views/swap_view.rs:678
 msgid "Resize"
 msgstr "Redimensionare"
+
+#: src/views/swap_view.rs:835
+msgid "Resize is locked because this file is the configured hibernation resume target"
+msgstr "Redimensionarea este blocată deoarece acest fișier este ținta configurată de reluare a hibernării"
+
+#: src/views/memory_protection_view.rs:701
+msgid "Resource settings applied."
+msgstr "Setările resurselor au fost aplicate."
+
+#: src/views/memory_protection_view.rs:223
+#: src/views/memory_protection_view.rs:226
+#: src/views/memory_protection_view.rs:432
+msgid "Restore Recommended Settings"
+msgstr "Restabilește setările recomandate"
+
+#: src/views/dashboard_view.rs:582
+msgid "Resume target inactive"
+msgstr "Țintă de reluare inactivă"
+
+#: src/views/dashboard_view.rs:580
+msgid "Resume target missing"
+msgstr "Țintă de reluare lipsă"
+
+#: src/views/memory_protection_view.rs:176
+msgid "Retry"
+msgstr "Reîncearcă"
+
+#: src/views/swap_view.rs:109
+msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgstr "Verificați partițiile swap gestionate de instalator și gestionați fișierul swap suplimentar legacy"
+
+#: src/views/stress_test_view.rs:365
+msgid "Run Again"
+msgstr "Execută din nou"
+
+#: src/views/stress_test_view.rs:284
+msgid "Run Stress Test"
+msgstr "Rulează testul de stres"
+
+#: src/views/swap_view.rs:312
+msgid "Shrinker"
+msgstr "Comprimare memorie"
+
+#: src/views/stress_test_view.rs:112
+msgid "Simulate memory pressure to test swap and OOM behavior"
+msgstr "Simulare presiune memorie pentru a testa comportamentul swap și OOM"
+
+#: src/views/zram_view.rs:274
+msgid "Size (MiB)"
+msgstr "Dimensiune (MiB)"
+
+#: src/views/memory_protection_view.rs:164
+msgid "Some choices are overridden by administrator or personal configuration."
+msgstr "Unele alegeri sunt suprascrise de configurația administratorului sau de cea personală."
+
+#: src/views/memory_protection_view.rs:151
+msgid "Some personal application settings could not be read. You can still change the system settings."
+msgstr "Unele setări personale ale aplicațiilor nu au putut fi citite. Puteți modifica în continuare setările sistemului."
+
+#: src/views/dashboard_view.rs:208
+msgid "Speed"
+msgstr "Viteză"
+
+#: src/views/stress_test_view.rs:105 src/window.rs:114
+msgid "Stress Test"
+msgstr "Test de stres"
+
+#: src/views/dashboard_view.rs:271 src/views/dashboard_view.rs:288
+#: src/window.rs:112
+msgid "Swap"
+msgstr "Swap"
+
+#: src/progress_dialog.rs:24 src/window.rs:59
+#: data/com.anduinos.swapcontrol.desktop:24
+msgid "Swap Control"
+msgstr "Control memorie virtuală"
 
 #: src/views/swap_view.rs:842
 msgid "Swap file resizing is unsupported on {0}"
 msgstr "Redimensionarea fișierului de swap nu este acceptată pe {0}"
 
+#: src/views/swap_view.rs:160
+msgid "Swap partition"
+msgstr "Partiția swap"
+
+#: src/views/dashboard_view.rs:584
+msgid "Swap too small"
+msgstr "Swap prea mic"
+
+#: src/views/swap_view.rs:152
+msgid "Swap usage"
+msgstr "Utilizare memorie virtuală"
+
+#: src/views/dashboard_view.rs:292 src/views/swap_view.rs:262
+#: src/views/swap_view.rs:682
+msgid "Swappiness"
+msgstr "Swappiness"
+
+#: src/views/dashboard_view.rs:625
+msgid "Swappiness not optimized for Zram"
+msgstr "Swappiness nu este optimizat pentru Zram"
+
+#: src/views/stress_test_view.rs:211
+msgid "Target Pressure"
+msgstr "Presiunea țintă"
+
 #: src/progress_dialog.rs:58
 msgid "Task panicked: {0}"
 msgstr "Sarcina a intrat în panică: {0}"
+
+#: src/views/stress_test_view.rs:350
+msgid "Test Complete"
+msgstr "Test finalizat"
 
 #: src/swap/persist.rs:74
 msgid ""
@@ -696,27 +638,78 @@ msgstr ""
 "Modificările Zswap nu pot fi aplicate sau persistate fără acesta.\n"
 "Instalează 'anduinos-swap-config' pentru a gestiona zswap din această interfață."
 
+#: src/views/memory_protection_view.rs:634
+msgid "The resource services do not match the saved setting."
+msgstr "Starea serviciilor de resurse nu corespunde setării salvate."
+
+#: src/views/swap_view.rs:603
+msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
+msgstr "Acest fișier swap este ținta configurată pentru reluare. Dezactivarea lui va afecta hibernarea. Continuați?"
+
+#: src/views/swap_view.rs:710
+msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
+msgstr "Acest fișier swap este ținta configurată de reluare. Deoarece deplasarea sa fizică s-ar schimba, redimensionarea este blocată până când hibernarea este dezactivată."
+
 #: src/views/zram_view.rs:578
-msgid ""
-"This will immediately remove {0} and flush its contents to disk swap. "
-"Continue?"
-msgstr ""
-"Această acțiune va elimina imediat {0} și va scrie conținutul în swap-ul pe "
-"disc. Continuați?"
+msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgstr "Această acțiune va elimina imediat {0} și va scrie conținutul în swap-ul pe disc. Continuați?"
+
+#: src/views/dashboard_view.rs:206
+msgid "Total RAM"
+msgstr "RAM total"
+
+#: src/views/dashboard_view.rs:207
+msgid "Type"
+msgstr "Tip"
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
 msgstr "Indisponibil pe {0}; partiția de swap rămâne activă"
 
+#: src/views/dashboard_view.rs:576
+msgid "Unsupported"
+msgstr "Nesupus"
+
+#: src/views/dashboard_view.rs:407 src/views/dashboard_view.rs:434
+msgid "Used"
+msgstr "Utilizat"
+
+#: data/com.anduinos.swapcontrol.desktop:47
+msgid "Virtual Memory Settings"
+msgstr "Setări memorie virtuală"
+
+#: src/views/stress_test_view.rs:166
+msgid "Warning: This will consume system memory and may cause instability"
+msgstr "Avertisment: Aceasta va consuma memoria sistemului și poate cauza instabilitate"
+
+#: src/views/dashboard_view.rs:615
+msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
+msgstr "Când memoria RAM este plină, nucleul poate opri forțat aplicațiile. Activați swap-ul pe disc ca măsură de siguranță fiabilă."
+
+#: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
+#: src/window.rs:111
+msgid "Zram"
+msgstr "Zram"
+
+#: src/views/zram_view.rs:66
+msgid "Zram Devices"
+msgstr "Dispozitive Zram"
+
+#: src/views/dashboard_view.rs:619
+msgid "Zram and Zswap are both active"
+msgstr "Zram și Zswap sunt ambele active"
+
+#: src/views/dashboard_view.rs:620
+msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
+msgstr "Zram și Zswap se exclud reciproc — fiecare își creează propria zonă de memorie RAM comprimată. Rularea simultană irosește resurse CPU și poate provoca un thrashing sever al memoriei. Dezactivați una dintre opțiuni."
+
+#: src/views/zram_view.rs:445
+msgid "Zram configuration saved. The device will be created shortly."
+msgstr "Configurația Zram a fost salvată. Dispozitivul va fi creat în curând."
+
 #: src/views/dashboard_view.rs:626
-msgid ""
-"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer"
-" fast compressed RAM swap — dropping file cache when zram is available "
-"wastes I/O performance."
-msgstr ""
-"Zram este activ, dar swappiness este {0} în loc de {1}. Setează-l la {1} "
-"pentru a prefera memoria virtuală RAM rapid comprimat — pierderea cache-ului"
-" de fișiere când zram este disponibil reduce performanța I/O."
+msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
+msgstr "Zram este activ, dar swappiness este {0} în loc de {1}. Setează-l la {1} pentru a prefera memoria virtuală RAM rapid comprimat — pierderea cache-ului de fișiere când zram este disponibil reduce performanța I/O."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -726,6 +719,11 @@ msgstr "Persistența Zram dezactivată"
 msgid "Zram persistence enabled"
 msgstr "Persistența Zram activată"
 
+#: src/views/dashboard_view.rs:267 src/views/dashboard_view.rs:289
+#: src/views/swap_view.rs:190 src/views/swap_view.rs:691
+msgid "Zswap"
+msgstr "Zswap"
+
 #: src/swap/persist.rs:148
 msgid "Zswap persistence disabled"
 msgstr "Persistența Zswap dezactivată"
@@ -734,9 +732,29 @@ msgstr "Persistența Zswap dezactivată"
 msgid "Zswap persistence enabled"
 msgstr "Persistența Zswap activată"
 
+#: src/views/stress_test_view.rs:217
+msgid "default"
+msgstr "implicit"
+
 #: src/views/dashboard_view.rs:172 src/views/swap_view.rs:127
 msgid "for {0} GiB RAM"
 msgstr "pentru {0} GiB RAM"
+
+#: src/views/swap_view.rs:272
+msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
+msgstr "lz4 = rapid (recomandat), zstd = cea mai bună rată, lzo = vechi. Schimbarea necesită restartarea zswap."
+
+#: src/views/stress_test_view.rs:216
+msgid "range"
+msgstr "interval"
+
+#: src/views/stress_test_view.rs:238
+msgid "seconds"
+msgstr "secunde"
+
+#: data/com.anduinos.swapcontrol.desktop:99
+msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
+msgstr "swap;memorie;zswap;zram;swappiness;memorie virtuală;comprimare;RAM;"
 
 #: src/swap/sysctl.rs:133
 msgid "swappiness updated"
@@ -745,6 +763,18 @@ msgstr "swappiness actualizat"
 #: src/swap/persist.rs:37
 msgid "systemctl {0} failed: {1}"
 msgstr "Eșec la executarea systemctl {0}: {1}"
+
+#: src/views/swap_view.rs:727
+msgid "unknown"
+msgstr "necunoscut"
+
+#: src/views/swap_view.rs:123
+msgid "with Zram"
+msgstr "cu Zram"
+
+#: src/views/dashboard_view.rs:167
+msgid "with Zram active — prefer fast compressed RAM over disk cache"
+msgstr "cu Zram activ — preferă RAM-ul rapid comprimat în detrimentul cache-ului de pe disc"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -763,32 +793,8 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · salvat {1}%"
 
 #: src/views/swap_view.rs:759
-msgid ""
-"{0} — installer-managed; size cannot be changed while the system is running"
-msgstr ""
-"{0} — gestionat de instalator; dimensiunea nu poate fi modificată în timp ce"
-" sistemul rulează"
-
-#: data/com.anduinos.swapcontrol.desktop:99
-msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
-msgstr "swap;memorie;zswap;zram;swappiness;memorie virtuală;comprimare;RAM;"
-
-#: data/com.anduinos.swapcontrol.desktop:70
-msgid "Manage virtual memory, compression, and swap settings"
-msgstr "Gestionați memoria virtuală, compresia și setările de swap"
-
-#: data/com.anduinos.swapcontrol.desktop:47
-msgid "Virtual Memory Settings"
-msgstr "Setări memorie virtuală"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
-msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr ""
-"Este necesară autentificarea pentru a modifica setările swap, zswap și zram"
-
-#: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:9
-msgid "Manage virtual memory settings"
-msgstr "Gestionați setările memoriei virtuale"
+msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgstr "{0} — gestionat de instalator; dimensiunea nu poate fi modificată în timp ce sistemul rulează"
 
 #~ msgid "Disabling swap will break hibernation. Continue?"
 #~ msgstr "Dezactivarea swap va afecta hibernarea. Continuați?"
@@ -809,9 +815,7 @@ msgstr "Gestionați setările memoriei virtuale"
 #~ msgstr "Se distruge dispozitivul Zram…"
 
 #~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr ""
-#~ "Fișier de memorie virtuală pe disc — ultima linie de apărare când RAM-ul "
-#~ "este plin"
+#~ msgstr "Fișier de memorie virtuală pe disc — ultima linie de apărare când RAM-ul este plin"
 
 #~ msgid "Hibernation not detected — recommended: {0} GiB"
 #~ msgstr "Hibernarea nu a fost detectată — recomandat: {0} GiB"
@@ -823,9 +827,7 @@ msgstr "Gestionați setările memoriei virtuale"
 #~ msgstr "Memorie cache comprimată de scriere la returnare pentru swap"
 
 #~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr ""
-#~ "Cache comprimat de scriere inversă — interceptează paginile înainte de "
-#~ "memoria virtuală pe disc"
+#~ msgstr "Cache comprimat de scriere inversă — interceptează paginile înainte de memoria virtuală pe disc"
 
 #~ msgid "How much RAM zswap can use for compressed pages"
 #~ msgstr "Câtă memorie RAM poate folosi zswap pentru paginile compresate"
@@ -834,9 +836,7 @@ msgstr "Gestionați setările memoriei virtuale"
 #~ msgstr "Memorie maximă rezervă (% din RAM)"
 
 #~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr ""
-#~ "Niciun dispozitiv zram. Creați unul pentru a activa memoria virtuală RAM "
-#~ "comprimată."
+#~ msgstr "Niciun dispozitiv zram. Creați unul pentru a activa memoria virtuală RAM comprimată."
 
 #~ msgid "Reclaim pool memory when system is under pressure"
 #~ msgstr "Recuperare memorie rezervă atunci când sistemul este suprasolicitat"
@@ -850,12 +850,8 @@ msgstr "Gestionați setările memoriei virtuale"
 #~ msgid "lzo-rle is fastest, zstd saves more space"
 #~ msgstr "lzo-rle este cel mai rapid, zstd ocupă mai puțin spațiu"
 
-#~ msgid ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr ""
-#~ "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
 
-#~ msgid ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr ""
-#~ "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"

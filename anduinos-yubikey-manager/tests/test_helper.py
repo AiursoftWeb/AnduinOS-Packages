@@ -241,5 +241,216 @@ class HelperTests(unittest.TestCase):
         self.helper.fail.assert_called_once_with("apt-get details")
 
 
+    def test_gdm_modes_generate_expected_pam_blocks_and_positions(self):
+        gdm_pam = Path(self.helper.PAM_CONFIG["gdm"][0])
+        gdm_pam.write_text(
+            "#%PAM-1.0\n"
+            "# Comment mentioning common-auth should be ignored\n"
+            "auth requisite pam_nologin.so\n"
+            "@include common-auth\n"
+            "auth optional pam_gnome_keyring.so\n"
+            "# Administrator-managed U2F rule\n"
+            "auth sufficient pam_u2f.so authfile=/etc/admin-keys\n",
+            encoding="utf-8",
+        )
+        metadata = {
+            "enrollments": [
+                {
+                    "username": "alice",
+                    "serial": "1234",
+                    "purpose": "gdm",
+                    "credential": "A" * 40 + ",B",
+                }
+            ]
+        }
+
+        self.helper.set_gdm_mode("lockscreen-only", metadata)
+        lines = gdm_pam.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(metadata["gdm_mode"], "lockscreen-only")
+        start = lines.index("# Managed by anduinos-yubikey-manager (gdm)")
+        end = lines.index("# End managed by anduinos-yubikey-manager (gdm)")
+        common = lines.index("@include common-auth")
+        self.assertLess(end, common)
+        block = lines[start + 1 : end]
+        self.assertEqual(len(block), 2)
+        self.assertIn("pam_exec.so quiet seteuid", block[0])
+        self.assertIn("pam-session-locked", block[0])
+        self.assertIn("auth sufficient pam_u2f.so", block[1])
+        self.assertNotIn("nouserok", block[1])
+        self.assertIn("auth sufficient pam_u2f.so authfile=/etc/admin-keys", lines)
+
+        self.helper.set_gdm_mode("two-factor", metadata)
+        lines = gdm_pam.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(metadata["gdm_mode"], "two-factor")
+        start = lines.index("# Managed by anduinos-yubikey-manager (gdm)")
+        end = lines.index("# End managed by anduinos-yubikey-manager (gdm)")
+        common = lines.index("@include common-auth")
+        keyring = lines.index("auth optional pam_gnome_keyring.so")
+        self.assertEqual(start, common + 1)
+        self.assertLess(end, keyring)
+        block = lines[start + 1 : end]
+        self.assertEqual(len(block), 1)
+        self.assertIn("auth required pam_u2f.so", block[0])
+        self.assertIn("nouserok", block[0])
+        self.assertNotIn("pam-session-locked", gdm_pam.read_text(encoding="utf-8"))
+        self.assertIn("auth sufficient pam_u2f.so authfile=/etc/admin-keys", lines)
+
+        self.helper.set_gdm_mode("passwordless", metadata)
+        lines = gdm_pam.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(metadata["gdm_mode"], "passwordless")
+        start = lines.index("# Managed by anduinos-yubikey-manager (gdm)")
+        end = lines.index("# End managed by anduinos-yubikey-manager (gdm)")
+        common = lines.index("@include common-auth")
+        self.assertLess(end, common)
+        block = lines[start + 1 : end]
+        self.assertEqual(len(block), 1)
+        self.assertIn("auth sufficient pam_u2f.so", block[0])
+        self.assertNotIn("nouserok", block[0])
+        self.assertIn("auth sufficient pam_u2f.so authfile=/etc/admin-keys", lines)
+
+    def test_set_gdm_mode_without_enrollments_only_persists_preference(self):
+        gdm_pam = Path(self.helper.PAM_CONFIG["gdm"][0])
+        metadata = {"enrollments": []}
+
+        self.helper.set_gdm_mode("two-factor", metadata)
+
+        self.assertEqual(metadata["gdm_mode"], "two-factor")
+        self.assertEqual(gdm_pam.read_text(encoding="utf-8"), "@include common-auth\n")
+
+    def test_set_gdm_mode_rejects_password_modes_for_passwordless_accounts(self):
+        self.helper.has_usable_password = lambda _username: False
+        metadata = {
+            "enrollments": [
+                {
+                    "username": "alice",
+                    "serial": "1234",
+                    "purpose": "gdm",
+                    "credential": "A" * 40 + ",B",
+                }
+            ]
+        }
+        for mode in ("lockscreen-only", "two-factor"):
+            with self.subTest(mode=mode):
+                with self.assertRaises(SystemExit):
+                    self.helper.set_gdm_mode(mode, metadata)
+
+    def test_repair_migrates_legacy_gdm_and_protects_passwordless_accounts(self):
+        gdm_pam = Path(self.helper.PAM_CONFIG["gdm"][0])
+        gdm_pam.write_text(
+            "# Managed by anduinos-yubikey-manager (gdm)\n"
+            "auth sufficient pam_u2f.so authfile=/old/path cue\n"
+            "@include common-auth\n",
+            encoding="utf-8",
+        )
+        self.helper.validate_common = lambda _username, _serial: None
+        credential = "A" * 40 + ",B"
+        metadata = {
+            "enrollments": [
+                {
+                    "username": "alice",
+                    "serial": "1234",
+                    "purpose": "gdm",
+                    "credential": credential,
+                }
+            ]
+        }
+
+        self.helper.repair_integrations(metadata)
+        self.assertEqual(metadata["gdm_mode"], "lockscreen-only")
+        gdm_text = gdm_pam.read_text(encoding="utf-8")
+        self.assertIn("pam-session-locked", gdm_text)
+        self.assertNotIn("/old/path", gdm_text)
+
+        # Account without usable password preserves passwordless on upgrade.
+        self.helper.has_usable_password = lambda _username: False
+        legacy_nopass = {
+            "enrollments": [
+                {
+                    "username": "alice",
+                    "serial": "1234",
+                    "purpose": "gdm",
+                    "credential": credential,
+                }
+            ]
+        }
+        self.helper.repair_integrations(legacy_nopass)
+        self.assertEqual(legacy_nopass["gdm_mode"], "passwordless")
+        self.assertNotIn("pam-session-locked", gdm_pam.read_text(encoding="utf-8"))
+
+
+def load_session_locked():
+    loader = importlib.machinery.SourceFileLoader(
+        "yubikey_session_locked", "data/pam-session-locked"
+    )
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+class PamSessionLockedTests(unittest.TestCase):
+    def setUp(self):
+        self.check = load_session_locked()
+
+    def test_parses_systemd_session_ids_for_target_user_only(self):
+        listing = (
+            " 10 1003 lily seat0 6911   user    tty2 yes 24h ago\n"
+            " 11 1003 lily -     7333   manager -    no  -\n"
+            "267 1000 cici -     301315 user    -    no  -\n"
+            "-bad 1003 lily -    9999   user    -    no  -\n"
+        )
+        self.assertEqual(self.check.parse_session_ids(listing, "lily"), ["10", "11"])
+        self.assertEqual(self.check.parse_session_ids(listing, "cici"), ["267"])
+        self.assertEqual(self.check.parse_session_ids(listing, "bob"), [])
+
+    def test_identifies_locked_graphical_user_sessions_only(self):
+        base = {
+            "Name": "lily",
+            "Class": "user",
+            "Type": "wayland",
+            "State": "active",
+            "LockedHint": "yes",
+        }
+        self.assertTrue(self.check.is_locked_graphical_session(base, "lily"))
+        self.assertTrue(
+            self.check.is_locked_graphical_session(
+                {**base, "Type": "x11", "State": "online"}, "lily"
+            )
+        )
+        for overrides in (
+            {"LockedHint": "no"},
+            {"Class": "manager"},
+            {"Class": "greeter"},
+            {"Type": "tty"},
+            {"Type": "unspecified"},
+            {"State": "closing"},
+            {"Name": "other"},
+        ):
+            with self.subTest(overrides=overrides):
+                self.assertFalse(
+                    self.check.is_locked_graphical_session({**base, **overrides}, "lily")
+                )
+
+    def test_fails_closed_when_username_invalid_or_loginctl_unavailable(self):
+        self.assertFalse(self.check.user_has_locked_session(""))
+        self.assertFalse(self.check.user_has_locked_session("../root"))
+        with mock.patch.object(self.check, "loginctl_binary", return_value=None):
+            self.assertFalse(self.check.user_has_locked_session("lily"))
+
+    def test_returns_true_when_loginctl_reports_locked_wayland_session(self):
+        listing = (
+            " 10 1003 lily seat0 6911   user    tty2 yes 24h ago\n"
+            " 11 1003 lily -     7333   manager -    no  -\n"
+        )
+        responses = [
+            listing,
+            "Name=lily\nType=wayland\nClass=user\nState=active\nLockedHint=yes\n",
+        ]
+        with mock.patch.object(
+            self.check, "loginctl_binary", return_value="/usr/bin/loginctl"
+        ), mock.patch.object(self.check, "run_loginctl", side_effect=responses):
+            self.assertTrue(self.check.user_has_locked_session("lily"))
+
+
 if __name__ == "__main__":
     unittest.main()

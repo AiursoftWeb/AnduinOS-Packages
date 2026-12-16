@@ -954,6 +954,7 @@ fn run_command(
         .env_clear()
         .env("PATH", COMMAND_PATH)
         .env("LC_ALL", "C")
+        .env("ANDUINOS_OS_PROBER_CACHE_ONLY", "1")
         .output()
         .map_err(|error| {
             ConfirmationError::new(
@@ -1737,6 +1738,17 @@ mod tests {
         .unwrap_err();
         assert!(excessive.message.contains("exceeded 4096 bytes"));
         assert!(excessive.message.len() < 512);
+
+        let cache_flag = run_command(
+            Path::new("/bin/sh"),
+            &[
+                OsStr::new("-c"),
+                OsStr::new(r#"printf '%s' "${ANDUINOS_OS_PROBER_CACHE_ONLY:-}""#),
+            ],
+            "checking cache-only os-prober flag",
+        )
+        .unwrap();
+        assert_eq!(cache_flag, "1");
     }
 
     #[test]

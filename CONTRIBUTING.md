@@ -181,6 +181,14 @@ share source code, while `base-files` reports the appropriate OS identity.
 A new-suite build of unchanged code does not require a mass version bump or
 an update for users of existing suites.
 
+## Scope and Maintenance Discipline
+
+Follow the [engineering controllability rules](DEV_GUIDE.md#engineering-controllability-and-scope-discipline):
+keep the repository minimal, avoid duplicating upstream Ubuntu/GNOME features,
+isolate optional add-on apps from core OS boot/update contracts, and document
+every new external upstream source in the
+[Monthly Update Manual](README.md#monthly-update-manual).
+
 ## Before Submitting
 
 - [ ] Tests follow the [test quality guidelines](DEV_GUIDE.md#test-quality-behavior-not-implementation-snapshots): verify outcomes and safety boundaries, not copied constants or file inventories
@@ -191,4 +199,7 @@ an update for users of existing suites.
 - [ ] Metapackages own their critical infrastructure deps explicitly
 - [ ] `Condition` attributes are used where a dep only applies to specific suites
 - [ ] Dconf defaults are co-located with their component
+- [ ] Any new or changed external upstream source is pinned (full commit SHA or stable release) and documented in the [Monthly Update Manual](README.md#monthly-update-manual)
+- [ ] Optional add-on packages remain decoupled from core OS boot/update paths, and third-party app integrations avoid fragile private API assumptions
+- [ ] Obsolete suite compatibility shims, one-shot migrations, or GNOME Shell extensions superseded by upstream were reviewed for retirement
 - [ ] `apkg lint` passes

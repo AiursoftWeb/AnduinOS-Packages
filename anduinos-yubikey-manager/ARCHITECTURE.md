@@ -9,11 +9,24 @@ administrator access, SSH authentication, and Git commit signing.
 - Device discovery reads Linux USB sysfs directly. `ykman` is optional and only enriches
   the model, firmware, and interface details when installed.
 - Only the restricted helper runs through `pkexec`.
-- The helper accepts `enroll USER SERIAL CREDENTIAL` and `remove USER SERIAL`; it cannot
-  execute arbitrary commands or write arbitrary paths.
+- The helper accepts fixed actions (`enroll`, `remove`, `set-gdm-mode`,
+  `passwordless-sudo`, `repair`, `install-git`); it cannot execute arbitrary commands or
+  write arbitrary paths.
 - `/etc/anduinos-yubikey-manager/u2f_mappings` is root-owned and mode 0600.
-- GDM uses `pam_u2f` as `sufficient`, before `common-auth`. Password authentication is
-  retained as a recovery path.
+- GDM supports three user-selectable sign-in modes stored in `enrollments.json` as
+  `gdm_mode` (applied to `/etc/pam.d/gdm-password` inside an explicit managed block):
+  - `lockscreen-only` (default): places a `pam_exec.so` guard
+    (`/usr/lib/anduinos-yubikey-manager/pam-session-locked`) before `auth sufficient
+    pam_u2f.so` ahead of `common-auth`. Initial sign-in after boot skips `pam_u2f` so
+    the account password unlocks GNOME Keyring automatically, while unlocking a locked
+    graphical session (`LockedHint=yes` via `loginctl`) uses a YubiKey touch with
+    password fallback.
+  - `two-factor`: places `auth required pam_u2f.so ... nouserok cue` immediately after
+    `common-auth` (before `pam_gnome_keyring.so`), requiring both password and enrolled
+    YubiKey on the same login screen while unlocking GNOME Keyring automatically and
+    preserving password-only login for accounts without enrolled keys.
+  - `passwordless`: places `auth sufficient pam_u2f.so ...` before `common-auth` for
+    both initial sign-in and screen unlock, with password fallback.
 - The fixed origin `pam://anduinos` survives hostname changes.
 
 ## Multiple users and multiple keys

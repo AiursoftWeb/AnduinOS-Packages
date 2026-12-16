@@ -1716,6 +1716,63 @@ msgstr "YubiKey 安全中心"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "使用 YubiKey 保护登录、sudo、SSH 和 Git"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "开机用密码 · 锁屏用 YubiKey"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "密码与 YubiKey（双重验证）"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "登录模式"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "选择在登录界面和锁屏界面何时使用 YubiKey。未注册密钥的账户将继续使用密码登录。"
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "仅限锁屏解锁（推荐）"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "开机后使用密码登录以自动解锁登录密钥环，锁屏后轻触 YubiKey 即可解锁。"
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "密码 + YubiKey（双重验证）"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "在登录界面同时要求输入密码并轻触已注册的 YubiKey，登录密钥环会自动解锁。"
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "无密码模式（YubiKey 或密码）"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "首次登录和锁屏解锁均可轻触 YubiKey。首次登录时登录密钥环保持锁定，需要输入密码解锁。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "选择可在锁屏界面解锁 {0} 的 YubiKey。首次登录仍使用密码。"
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "选择可作为 {0} 第二验证因素的 YubiKey。请保留一把备用密钥以防被锁在账户外。"
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "要在没有备用密钥的情况下启用双重验证登录吗？"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "当前用于登录的已注册 YubiKey 少于两把。如果唯一的 YubiKey 丢失或损坏，您将无法在图形登录界面登录。建议注册第二把 YubiKey 作为备用，以防被锁在账户外。"
+
+msgid "Enable Two-Factor"
+msgstr "启用双重验证"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr "必须先安装 Yubico Authenticator，才能使用通行密钥。"
 

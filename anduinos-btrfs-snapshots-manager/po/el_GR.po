@@ -2055,3 +2055,299 @@ msgstr "Η ανάκτηση μπορεί να επανεκκινήσει ξαν�
 #: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
 msgid "Restore this older snapshot using Live Rescue Center from an installation USB, or use Recovery Environment."
 msgstr "Επαναφέρετε αυτό το παλαιότερο στιγμιότυπο με το Live Rescue Center από ένα USB εγκατάστασης ή χρησιμοποιήστε το περιβάλλον ανάκτησης."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "A scheduled follow-up check is waiting for AC power."
+msgstr "Ένας προγραμματισμένος έλεγχος αναμονής περιμένει τροφοδοσία AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Advanced settings"
+msgstr "Προχωρημένες ρυθμίσεις"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "All verified data and metadata matched their checksums."
+msgstr "Όλα τα επαληθευμένα δεδομένα και μεταδεδομένα ταιριάζουν με τους ελέγχους ακεραιότητας."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check detected and repaired {0} damaged copy(ies). Keep backups current and check Disk Health."
+msgstr "Ένας έλεγχος ακεραιότητας εντόπισε και επισκεύασε {0} κατεστραμμένα αντίγραφα. Διατηρήστε τις αποθηκευμένες αντιγράφους ενημερωμένες και ελέγξτε την Υγεία Δίσκου."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "An integrity check found {0} uncorrectable error(s) on the system drive. Back up important files and check your storage device."
+msgstr "Ένας έλεγχος ακεραιότητας βρήκε {0} ανεπανόρθωτα σφάλματα στον δίσκο συστήματος. Κάντε αντιγραφή των σημαντικών αρχείων και ελέγξτε τη συσκευή αποθήκευσης."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically on AC power."
+msgstr "Ένας διακοπμένος έλεγχος θα επαναληφθεί αυτόματα με τροφοδοσία AC."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "An interrupted check will resume automatically."
+msgstr "Ένας διακοπμένος έλεγχος θα επαναληφθεί αυτόματα."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Apply schedule and limits"
+msgstr "Εφαρμογή προγράμματος και ορίων"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not apply the speed limit and were repeatedly deferred. Open Disk Health to review details."
+msgstr "Οι αυτόματοι έλεγχοι ακεραιότητας του συστήματος αρχείων δεν μπόρεσαν να εφαρμόσουν το όριο ταχύτητας και αναβλήθηκαν επανειλημμένα. Ανοίξτε την Υγεία Δίσκου για να δείτε λεπτομέρειες."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks could not run because the root file system is mounted read-only. Open Disk Health to review details."
+msgstr "Οι αυτόματοι έλεγχοι ακεραιότητας του συστήματος αρχείων δεν μπόρεσαν να εκτελεστούν επειδή το ριζικό σύστημα αρχείων είναι συνδεδεμένο σε λειτουργία μόνο ανάγνωσης. Ανοίξτε την Υγεία Δίσκου για να δείτε λεπτομέρειες."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic file system integrity checks have repeatedly failed to complete. Open Disk Health to review details."
+msgstr "Οι αυτόματοι έλεγχοι ακεραιότητας του συστήματος αρχείων απέτυχαν επανειλημμένα να ολοκληρωθούν. Ανοίξτε την Υγεία Δίσκου για να δείτε λεπτομέρειες."
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "Automatic Integrity Check Needs Attention"
+msgstr "Ο αυτόματος έλεγχος ακεραιότητας χρειάζεται προσοχή"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks"
+msgstr "Αυτόματοι έλεγχοι ακεραιότητας"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Automatic integrity checks need attention"
+msgstr "Οι αυτόματοι έλεγχοι ακεραιότητας χρειάζονται προσοχή"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Back up important files and check your storage drive."
+msgstr "Κάντε αντιγραφή των σημαντικών αρχείων και ελέγξτε τον δίσκο αποθήκευσης."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/scrub.rs
+msgid "Btrfs repaired {0} damaged copies using valid redundant data. Data corruption can be an early sign of storage hardware trouble; keep backups current and monitor disk health."
+msgstr "Το Btrfs επισκεύασε {0} κατεστραμμένα αντίγραφα χρησιμοποιώντας έγκυρα εφεδρικά δεδομένα. Η κατεστραμμένη διαφθορά δεδομένων μπορεί να είναι ένα πρώιμο σημάδι προβλήματος υλικού αποθήκευσης· διατηρήστε τις αποθηκευμένες αντιγράφους ενημερωμένες και παρακολουθήστε την υγεία του δίσκου."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check interval"
+msgstr "Διαστήματα ελέγχου"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Check speed, battery policy, and detailed logs"
+msgstr "Ελέγξτε την ταχύτητα, την πολιτική μπαταρίας και τα αναλυτικά αρχεία καταγραφής"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Checking file system integrity…"
+msgstr "Έλεγχος ακεραιότητας συστήματος αρχείων…"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Consecutive maintenance failures: {0}"
+msgstr "Συνοδίες αποτυχίες συντήρησης: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Damaged data was detected and repaired"
+msgstr "Ανακαλύφθηκαν και διορθώθηκαν βλαμμένα δεδομένα"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Days between automatic full checks"
+msgstr "Ημέρες μεταξύ αυτόματων πλήρων ελέγχων"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Defer on battery power"
+msgstr "Αναβολή όταν τροφοδοτείται από μπαταρία"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Deferred while on battery power. The first check will run on AC power."
+msgstr "Αναβλήθηκε όταν τροφοδοτείται από μπαταρία. Ο πρώτος έλεγχος θα εκτελεστεί όταν συνδέεται σε πρίζα."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed logs and counters"
+msgstr "Λεπτομερή αρχεία καταγραφής και μετρητές"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Detailed service logs: {0}"
+msgstr "Λεπτομερή αρχεία καταγραφής υπηρεσίας: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Does not interrupt any running manual check"
+msgstr "Δεν διακόπτει καμία εκτελούμενη χειροκίνητη έλεγχο"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Errors Repaired"
+msgstr "Σφάλματα συστήματος αρχείων που διορθώθηκαν"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity"
+msgstr "Ακεραιότητα συστήματος αρχείων"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File System Integrity Details"
+msgstr "Λεπτομέρειες ακεραιότητας συστήματος αρχείων"
+
+#: src/btrfs-snapshots-manager-notifier/src/main.rs
+msgid "File System Integrity Errors Found"
+msgstr "Ευρέθηκαν σφάλματα ακεραιότητας συστήματος αρχείων"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "File system integrity status is unavailable"
+msgstr "Η κατάσταση ακεραιότητας του συστήματος αρχείων δεν είναι διαθέσιμη"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Inspect last check details, diagnostic counters, and deferral status"
+msgstr "Εξετάστε τις λεπτομέρειες του τελευταίου ελέγχου, τους διαγνωστικούς μετρητές και την κατάσταση αναβολής"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Integrity check in progress"
+msgstr "Έλεγχος ακεραιότητας σε εξέλιξη"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last deferral reason: {0}"
+msgstr "Τελευταίος λόγος αναβολής: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check"
+msgstr "Τελευταίος πλήρης έλεγχος"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last full check: {0}"
+msgstr "Τελευταίος πλήρης έλεγχος: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last interruption: {0}"
+msgstr "Τελευταία διακοπή: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Last maintenance failure: {0}"
+msgstr "Τελευταία αποτυχία συντήρησης: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "MiB/s per storage device during automatic checks"
+msgstr "MiB/s ανά συσκευή αποθήκευσης κατά τους αυτόματους ελέγχους"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due"
+msgstr "Επόμενος έλεγχος"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Next check due: {0}"
+msgstr "Επόμενος έλεγχος: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No errors found in the last check"
+msgstr "Δεν βρέθηκαν σφάλματα στον τελευταίο έλεγχο"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet."
+msgstr "Δεν έχει ολοκληρωθεί ακόμα πλήρης έλεγχος ακεραιότητας."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "No full integrity check has finished yet. Automatic checks are disabled."
+msgstr "Δεν έχει ολοκληρωθεί ακόμα πλήρης έλεγχος ακεραιότητας. Οι αυτόματοι έλεγχοι είναι απενεργοί."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Not checked yet"
+msgstr "Δεν έχει ελεγχθεί ακόμα"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Pause automatic checks on battery and resume on AC power"
+msgstr "Παύση των αυτόματων ελέγχων σε μπαταρία και ανασύμψη σε ρεύμα δίκτυου"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Per-device speed limit: {0} MiB/s"
+msgstr "Όριο ταχύτητας ανά συσκευή: {0} MiB/s"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Periodically verify data and automatically repair corruption when possible."
+msgstr "Επαληθεύστε περιοδικά τα δεδομένα και επιδιορθώνετε αυτόματα τη βλάβη όταν είναι δυνατόν."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Read speed limit"
+msgstr "Όριο ταχύτητας ανάγνωσης"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Reading integrity schedule and latest results"
+msgstr "Ανάγνωση προγράμματος ελέγχου ακεραιότητας και τελευταίων αποτελεσμάτων"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not finish. Open Advanced settings for details."
+msgstr "Οι πρόσφατοι αυτόματοι έλεγχοι δεν μπόρεσαν να ολοκληρωθούν. Ανοίξτε τις Προηγμένες ρυθμίσεις για λεπτομέρειες."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks could not run because the root file system is read-only."
+msgstr "Οι πρόσφατοι αυτόματοι έλεγχοι δεν μπόρεσαν να εκτελεστούν επειδή το ριζικό σύστημα αρχείων είναι μόνο για ανάγνωση."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recent automatic checks were deferred because the speed limit could not be applied."
+msgstr "Οι πρόσφατοι αυτόματοι έλεγχοι καθυστέρησαν επειδή δεν μπόρεσε να εφαρμοστεί το όριο ταχύτητας."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repaired errors"
+msgstr "Επιδιορθωμένα σφάλματα"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Repairs succeeded, but data corruption can be an early hardware warning. Keep backups current and watch drive health."
+msgstr "Οι επιδιορθώσεις πέτυχαν, αλλά η βλάβη δεδομένων μπορεί να είναι πρώιμη ένδειξη προβλήματος υλικού. Διατηρήστε τα αντίγραφα ασφαλείας ενημερωμένα και παρακολουθήστε την υγεία του δίσκου."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Root file system UUID: {0}"
+msgstr "UUID ριζικού συστήματος αρχείων: {0}"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Save Settings"
+msgstr "Αποθήκευση ρυθμίσεων"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Scheduled after initial setup"
+msgstr "Προγραμματίζεται μετά την αρχική ρύθμιση"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/maintenance/mod.rs
+msgid "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists."
+msgstr "Η διαδικασία Scrub επαληθεύει τους ελέγχους ακεραιότητας στα 할οθεμένα δεδομένα και μεταδεδομένα και επισκευάζει αυτόματα τις κατεστραμμένες αντιγραφές όταν υπάρχουν έγκυρα επιπλέον δεδομένα."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "The root Btrfs file system could not be queried."
+msgstr "Δεν ήταν δυνατή η αναζήτηση του ριζικού συστήματος αρχείων Btrfs."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors"
+msgstr "Μη διορθώσιμα σφάλματα"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Uncorrectable errors found"
+msgstr "Βρέθηκαν μη διορθώσιμα σφάλματα"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Verifying allocated data and metadata in the background"
+msgstr "Επαλήθευση των 할οθεμένων δεδομένων και μεταδεδομένων στο παρασκήνιο"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "View Details"
+msgstr "Προβολή λεπτομερειών"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting for AC power"
+msgstr "Αναμονή ρεύματος AC"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Waiting to resume"
+msgstr "Αναμονή για επανέναρξη"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0} days"
+msgstr "{0} ημέρες"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}% complete · {1} of {2} checked"
+msgstr "{0}% ολοκληρώθηκε · {1} από {2} ελέγχθηκαν"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Earlier checks recorded data errors. Open Advanced settings for details."
+msgstr "Σε προηγούμενους ελέγχους καταγράφηκαν σφάλματα δεδομένων. Ανοίξτε τις Προχωρημένες ρυθμίσεις για λεπτομέρειες."
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "Recorded integrity alerts"
+msgstr "Καταγεγραμμένες ειδοποιήσεις ακεραιότητας"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: automatic checks failed {1} time(s)"
+msgstr "{0}: τα αυτόματα ελέγχωματα απέτυχαν {1} φορά(ες)"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} repaired error(s)"
+msgstr "{0}: {1} διορθωθέν σφάλμα(τα)"
+
+#: src/btrfs-snapshots-manager/src/ui/btrfs_settings/health.rs
+msgid "{0}: {1} uncorrectable error(s)"
+msgstr "{0}: {1} μη διορθώσιμα σφάλματα"

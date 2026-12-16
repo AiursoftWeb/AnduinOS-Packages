@@ -59,8 +59,6 @@ class ManualStorageExecutionPlanTests(unittest.TestCase):
     def test_classic_root_filesystems_use_exact_formatters_without_subvolumes(self):
         expected_commands = {
             Filesystem.EXT4: ("mkfs.ext4", "-F", "-L", "AnduinOS"),
-            Filesystem.XFS: ("mkfs.xfs", "-f", "-L", "AnduinOS"),
-            Filesystem.F2FS: ("mkfs.f2fs", "-f", "-l", "AnduinOS"),
         }
         for filesystem, prefix in expected_commands.items():
             with self.subTest(filesystem=filesystem.value):
@@ -72,13 +70,6 @@ class ManualStorageExecutionPlanTests(unittest.TestCase):
                     (*prefix, root),
                     execution.commands.format,
                 )
-                root_create = next(
-                    command
-                    for command in execution.commands.partition
-                    if "mkpart" in command and "root" in command
-                )
-                if filesystem in {Filesystem.XFS, Filesystem.F2FS}:
-                    self.assertNotIn(filesystem.value, root_create)
                 self.assertFalse(
                     any(
                         item.action is StorageAction.CREATE_SUBVOLUME

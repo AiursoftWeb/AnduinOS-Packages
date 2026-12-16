@@ -1899,6 +1899,63 @@ msgstr "YubiKey-Sicherheitszentrum"
 msgid "Protect sign-in, sudo, SSH, and Git with YubiKeys"
 msgstr "Schützen Sie die Anmeldung, sudo, SSH und Git mit YubiKeys"
 
+#: src/home.rs
+msgid "Password at boot · YubiKey on lock screen"
+msgstr "Passwort beim Start · YubiKey am Sperrbildschirm"
+
+#: src/home.rs
+msgid "Password and YubiKey (2FA)"
+msgstr "Passwort und YubiKey (2FA)"
+
+#: src/window.rs
+msgid "Sign-in mode"
+msgstr "Anmeldemodus"
+
+#: src/window.rs
+msgid "Choose when your YubiKey is used on the login and lock screens. Accounts without an enrolled key continue to use their password."
+msgstr "Wählen Sie aus, wann Ihr YubiKey auf dem Anmelde- und Sperrbildschirm verwendet wird. Konten ohne registrierten Schlüssel verwenden weiterhin ihr Passwort."
+
+#: src/window.rs
+msgid "Lock screen only (Recommended)"
+msgstr "Nur Sperrbildschirm (Empfohlen)"
+
+#: src/window.rs
+msgid "Sign in with your password after boot so the login keyring unlocks automatically, then touch your YubiKey to unlock the lock screen."
+msgstr "Melden Sie sich nach dem Start mit Ihrem Passwort an, damit der Anmelde-Schlüsselbund automatisch entsperrt wird, und berühren Sie Ihren YubiKey zum Entsperren des Sperrbildschirms."
+
+#: src/window.rs
+msgid "Password + YubiKey (Two-factor)"
+msgstr "Passwort + YubiKey (Zwei-Faktor)"
+
+#: src/window.rs
+msgid "Require both your password and an enrolled YubiKey on the login screen. The login keyring unlocks automatically."
+msgstr "Sowohl Ihr Passwort als auch ein registrierter YubiKey sind auf dem Anmeldebildschirm erforderlich. Der Anmelde-Schlüsselbund wird automatisch entsperrt."
+
+#: src/window.rs
+msgid "Passwordless (YubiKey or password)"
+msgstr "Passwortlos (YubiKey oder Passwort)"
+
+#: src/window.rs
+msgid "Touch your YubiKey for both initial sign-in and screen unlock. Initial sign-in leaves the login keyring locked until you enter your password."
+msgstr "Berühren Sie Ihren YubiKey sowohl für die Erstanmeldung als auch zum Entsperren des Bildschirms. Bei der Erstanmeldung bleibt der Anmelde-Schlüsselbund gesperrt, bis Sie Ihr Passwort eingeben."
+
+#: src/window.rs
+msgid "Choose which YubiKeys may unlock {0} on the lock screen. Initial sign-in uses your password."
+msgstr "Wählen Sie aus, welche YubiKeys {0} am Sperrbildschirm entsperren dürfen. Die Erstanmeldung verwendet Ihr Passwort."
+
+#: src/window.rs
+msgid "Choose which YubiKeys are accepted as the second factor for {0}. Keep a backup key enrolled to avoid lockouts."
+msgstr "Wählen Sie aus, welche YubiKeys als zweiter Faktor für {0} akzeptiert werden. Registrieren Sie einen Ersatzschlüssel, um Aussperrungen zu vermeiden."
+
+msgid "Enable two-factor sign-in without a backup key?"
+msgstr "Zwei-Faktor-Anmeldung ohne Ersatzschlüssel aktivieren?"
+
+msgid "You have fewer than two YubiKeys enrolled for sign-in. If your only enrolled YubiKey is lost or damaged, you will not be able to sign in on the graphical login screen. Enroll a second YubiKey as a backup to avoid lockouts."
+msgstr "Für die Anmeldung sind weniger als zwei YubiKeys registriert. Wenn Ihr einziger registrierter YubiKey verloren geht oder beschädigt wird, können Sie sich auf dem grafischen Anmeldebildschirm nicht mehr anmelden. Registrieren Sie einen zweiten YubiKey als Backup, um eine Aussperrung zu vermeiden."
+
+msgid "Enable Two-Factor"
+msgstr "Zwei-Faktor aktivieren"
+
 #~ msgid "Yubico Authenticator must be installed before you can use Passkeys."
 #~ msgstr ""
 #~ "Yubico Authenticator muss installiert sein, bevor Sie Passkeys verwenden "

@@ -18,6 +18,9 @@ PAM_CONFIG = {
     "gdm": ("/etc/pam.d/gdm-password", GDM_MAPPING),
     "sudo": ("/etc/pam.d/sudo", SUDO_MAPPING),
 }
+GDM_MODES = ("lockscreen-only", "two-factor", "passwordless")
+DEFAULT_GDM_MODE = "lockscreen-only"
+SESSION_LOCKED_CHECK = "/usr/lib/anduinos-yubikey-manager/pam-session-locked"
 SUDOERS_DIR = "/etc/sudoers.d"
 MANAGED_SUDOERS = SUDOERS_DIR + "/90-anduinos-passwordless-admin"
 SUDO_STATE = "/var/lib/anduinos-passwordless-sudo/users"
@@ -93,36 +96,147 @@ def write_state(metadata, mappings, mapping_path):
     atomic_write(METADATA, json.dumps(metadata, indent=2, sort_keys=True) + "\n", 0o644)
 
 
-def ensure_pam(purpose, enabled):
-    pam_file, mapping = PAM_CONFIG[purpose]
-    marker = f"# Managed by anduinos-yubikey-manager ({purpose})"
-    pam_line = (
-        f"auth sufficient pam_u2f.so authfile={mapping} "
-        "origin=pam://anduinos appid=pam://anduinos cue"
+def gdm_enrolled_users(metadata):
+    return sorted(
+        {
+            item.get("username", "")
+            for item in metadata["enrollments"]
+            if item.get("purpose", "gdm") == "gdm" and item.get("username")
+        }
     )
+
+
+def resolve_gdm_mode(metadata):
+    mode = metadata.get("gdm_mode")
+    if mode is not None:
+        if mode not in GDM_MODES:
+            fail("The enrollment metadata contains an invalid GDM sign-in mode.")
+        return mode
+    enrolled = gdm_enrolled_users(metadata)
+    if enrolled and any(not has_usable_password(user) for user in enrolled):
+        return "passwordless"
+    return DEFAULT_GDM_MODE
+
+
+def strip_managed_pam(lines, purpose):
+    start_markers = (
+        f"# Managed by anduinos-yubikey-manager ({purpose})",
+        "# Managed by anduinos-yubikey-manager",
+    )
+    end_markers = (
+        f"# End managed by anduinos-yubikey-manager ({purpose})",
+        "# End managed by anduinos-yubikey-manager",
+    )
+    filtered = []
+    index = 0
+    while index < len(lines):
+        if lines[index] in start_markers:
+            index += 1
+            # Prefer explicit end marker when present for this managed block.
+            end_index = None
+            probe = index
+            while probe < len(lines):
+                if lines[probe] in end_markers:
+                    end_index = probe
+                    break
+                if lines[probe] in start_markers:
+                    break
+                probe += 1
+            if end_index is not None:
+                index = end_index + 1
+                continue
+            # Legacy unbounded block: consume only our immediately following
+            # pam-session-locked and/or pam_u2f.so lines.
+            if (
+                index < len(lines)
+                and "pam_exec.so" in lines[index]
+                and "pam-session-locked" in lines[index]
+            ):
+                index += 1
+            if index < len(lines) and "pam_u2f.so" in lines[index]:
+                index += 1
+            continue
+        filtered.append(lines[index])
+        index += 1
+    return filtered
+
+
+def build_managed_pam_block(purpose, mapping, gdm_mode):
+    start_marker = f"# Managed by anduinos-yubikey-manager ({purpose})"
+    end_marker = f"# End managed by anduinos-yubikey-manager ({purpose})"
+    if purpose == "gdm" and gdm_mode == "lockscreen-only":
+        return [
+            start_marker,
+            f"auth [success=ok default=1] pam_exec.so quiet seteuid {SESSION_LOCKED_CHECK}",
+            (
+                f"auth sufficient pam_u2f.so authfile={mapping} "
+                "origin=pam://anduinos appid=pam://anduinos cue"
+            ),
+            end_marker,
+        ]
+    if purpose == "gdm" and gdm_mode == "two-factor":
+        return [
+            start_marker,
+            (
+                f"auth required pam_u2f.so authfile={mapping} "
+                "origin=pam://anduinos appid=pam://anduinos nouserok cue"
+            ),
+            end_marker,
+        ]
+    return [
+        start_marker,
+        (
+            f"auth sufficient pam_u2f.so authfile={mapping} "
+            "origin=pam://anduinos appid=pam://anduinos cue"
+        ),
+        end_marker,
+    ]
+
+
+def ensure_pam(purpose, enabled, gdm_mode=DEFAULT_GDM_MODE):
+    if purpose == "gdm" and gdm_mode not in GDM_MODES:
+        fail("Invalid GDM sign-in mode.")
+    pam_file, mapping = PAM_CONFIG[purpose]
     try:
         with open(pam_file, encoding="utf-8") as source:
             lines = source.read().splitlines()
     except FileNotFoundError:
         fail("GDM PAM configuration was not found.")
-    filtered = []
-    skip_next = False
-    for line in lines:
-        if line in (marker, "# Managed by anduinos-yubikey-manager"):
-            skip_next = True
-            continue
-        if skip_next and "pam_u2f.so" in line:
-            skip_next = False
-            continue
-        skip_next = False
-        filtered.append(line)
+    filtered = strip_managed_pam(lines, purpose)
     if enabled:
-        position = next(
-            (index for index, line in enumerate(filtered) if "common-auth" in line),
-            len(filtered),
+        common_auth = next(
+            (
+                index
+                for index, line in enumerate(filtered)
+                if not line.lstrip().startswith("#") and "common-auth" in line
+            ),
+            None,
         )
-        filtered[position:position] = [marker, pam_line]
+        if common_auth is None:
+            position = len(filtered)
+        elif purpose == "gdm" and gdm_mode == "two-factor":
+            position = common_auth + 1
+        else:
+            position = common_auth
+        block = build_managed_pam_block(purpose, mapping, gdm_mode)
+        filtered[position:position] = block
     atomic_write(pam_file, "\n".join(filtered) + "\n", 0o644)
+
+
+def set_gdm_mode(mode, metadata):
+    if mode not in GDM_MODES:
+        fail("Invalid GDM sign-in mode.")
+    enrolled = gdm_enrolled_users(metadata)
+    if mode in ("lockscreen-only", "two-factor") and any(
+        not has_usable_password(user) for user in enrolled
+    ):
+        fail(
+            "An account with an enrolled YubiKey has no usable password. "
+            "Set an account password before requiring password sign-in."
+        )
+    metadata["gdm_mode"] = mode
+    atomic_write(METADATA, json.dumps(metadata, indent=2, sort_keys=True) + "\n", 0o644)
+    ensure_pam("gdm", bool(enrolled), mode)
 
 
 def validate_common(username, serial):
@@ -232,6 +346,8 @@ def repair_integrations(metadata):
     read_managed_passwordless_users()
     require_safe_optional_file(SUDO_STATE)
     validate_sudoers()
+    gdm_mode = resolve_gdm_mode(metadata)
+    metadata["gdm_mode"] = gdm_mode
     entries = metadata["enrollments"]
     for purpose, (_, mapping_path) in PAM_CONFIG.items():
         mappings = {}
@@ -253,7 +369,7 @@ def repair_integrations(metadata):
             if credentials
         )
         atomic_write(mapping_path, mapping_text, 0o600)
-        ensure_pam(purpose, bool(mappings))
+        ensure_pam(purpose, bool(mappings), gdm_mode)
     passwordless_users = read_effective_passwordless_users()
     metadata["passwordless_sudo_users"] = passwordless_users
     write_passwordless_state(passwordless_users)
@@ -395,6 +511,13 @@ def main():
     if len(sys.argv) == 2 and sys.argv[1] == "install-git":
         install_git()
         return
+    if len(sys.argv) == 3 and sys.argv[1] == "set-gdm-mode":
+        mode = sys.argv[2]
+        os.makedirs(CONFIG_DIR, mode=0o755, exist_ok=True)
+        with open(CONFIG_DIR + "/.lock", "w", encoding="utf-8") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            set_gdm_mode(mode, read_metadata())
+        return
     if len(sys.argv) == 4 and sys.argv[1] == "passwordless-sudo":
         username, mode = sys.argv[2:4]
         if mode not in ("enable", "disable"):
@@ -407,6 +530,8 @@ def main():
     if len(sys.argv) not in (5, 6):
         fail(
             "Usage: helper repair | helper install-git | "
+            "helper set-gdm-mode MODE | "
+            "helper passwordless-sudo USER enable|disable | "
             "helper enroll PURPOSE USER SERIAL CREDENTIAL | "
             "helper remove PURPOSE USER SERIAL"
         )
@@ -435,6 +560,16 @@ def main():
         entries = metadata["enrollments"]
 
         if action == "enroll":
+            explicit_mode = metadata.get("gdm_mode")
+            if (
+                purpose == "gdm"
+                and explicit_mode in ("lockscreen-only", "two-factor")
+                and not has_usable_password(username)
+            ):
+                fail(
+                    "This account has no usable password. Switch sign-in mode "
+                    "to passwordless or set an account password first."
+                )
             if not any(
                 item.get("username") == username
                 and item.get("serial") == serial
@@ -472,12 +607,15 @@ def main():
                 item for item in mappings.get(username, []) if item not in removed
             ]
 
+        gdm_mode = resolve_gdm_mode(metadata)
+        if purpose == "gdm":
+            metadata["gdm_mode"] = gdm_mode
         write_state(metadata, mappings, mapping_path)
         enabled = any(
             item.get("purpose", "gdm") == purpose
             for item in metadata["enrollments"]
         )
-        ensure_pam(purpose, enabled)
+        ensure_pam(purpose, enabled, gdm_mode)
 
 
 if __name__ == "__main__":

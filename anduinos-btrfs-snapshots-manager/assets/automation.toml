@@ -25,3 +25,9 @@ keep_yearly = true
 notify_before_scheduled = false
 notify_after_success = true
 notify_after_cleanup = false
+
+[integrity]
+is_auto_scrub_enabled = true
+scrub_interval_days = 30
+scrub_speed_limit_mib_per_sec = 50
+defer_on_battery = true

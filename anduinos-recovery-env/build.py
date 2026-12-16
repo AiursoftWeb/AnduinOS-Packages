@@ -10,11 +10,16 @@ import re
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
 
 HERE = Path(__file__).resolve().parent
+ESRP_HELPER = HERE.parent / "lib/esrp-sign.py"
+# Updating the Recovery Environment signing trust anchor requires a reviewed source change.
+RE_SIGNING_KEY_ID = "a9925bf1-399c-47b9-8b68-994e87a8a46d"
+RE_SIGNING_KEY_SHA256 = "5032bc2ad2a42a553c26fff7a5455949a41073cf2391f2a9a42e62c3c98f8553"
 LVGL_VERSION = "v9.6.0"
 # Storage, input and firmware framebuffer support; no network or desktop session.
 DRIVERS = "virtio_pci virtio_mmio virtio_blk virtio_scsi nvme ahci sd_mod usb_storage uas xhci_pci xhci_plat_hcd ehci_pci ohci_pci uhci_hcd usbhid hid_generic hid_logitech_dj hid_logitech_hidpp atkbd i8042 evdev psmouse virtio_input sdhci_pci sdhci_acpi mmc_block btrfs ext4 xfs f2fs dm_crypt xts ecb aes_generic efivarfs simpledrm virtio_gpu bochs".split()
@@ -247,6 +252,25 @@ def build():
         raise RuntimeError("Recovery payload exceeds the 100 MiB budget for a 256 MiB volume")
     (payload / "manifest.json").write_text(json.dumps({"schema": 1, "architecture": arch,
         "kernel": kernel, "files": hashes}, indent=2) + "\n")
+    # Write standard GNU sha256sum manifest verified by GRUB hashsum and deploy.py.
+    sha256sums = payload / "SHA256SUMS"
+    sha256sums.write_text(
+        f"{hashes['vmlinuz']}  vmlinuz\n{hashes['initrd.img']}  initrd.img\n",
+        encoding="ascii",
+    )
+    # Fetch the pinned ESRP Sign public key and sign SHA256SUMS as DetachedBinary
+    # for GRUB verify_detached and deploy-time gpgv verification.
+    keyring = stage / "usr/share/keyrings/anduinos-re-env.gpg"
+    run(sys.executable, str(ESRP_HELPER), "fetch-pubkey",
+        "--key-id", RE_SIGNING_KEY_ID,
+        "--sha256", RE_SIGNING_KEY_SHA256,
+        "--output", str(keyring))
+    run(sys.executable, str(ESRP_HELPER), "sign",
+        "--input", str(sha256sums),
+        "--output", str(payload / "SHA256SUMS.sig"),
+        "--format", "detached-binary",
+        "--expected-key-id", RE_SIGNING_KEY_ID,
+        "--verify-pubkey", str(keyring))
     doc = stage / "usr/share/doc/anduinos-recovery-env"
     doc.mkdir(parents=True, exist_ok=True)
     (doc / "inputs.json").write_text(json.dumps([manifest, kernel_manifest], indent=2) + "\n")

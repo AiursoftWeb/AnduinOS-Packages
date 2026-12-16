@@ -44,8 +44,6 @@ class InstallMode(str, Enum):
 class Filesystem(str, Enum):
     BTRFS = "btrfs"
     EXT4 = "ext4"
-    XFS = "xfs"
-    F2FS = "f2fs"
 
 
 class EncryptionMode(str, Enum):

@@ -971,4 +971,37 @@ New profiles: skip
         assert_eq!(rule.to, "35.190.46.17");
         assert_eq!(rule.action, Action::Deny);
     }
+
+    #[test]
+    fn test_bundled_warpinator_profile_and_mdns_isolation() {
+        let profiles = parse_app_profiles(include_str!("../../data/app_profiles/warpinator"));
+        assert_eq!(profiles.len(), 1);
+        let profile = &profiles[0];
+        assert_eq!(profile.name, "Warpinator");
+        assert_eq!(profile.title, "Warpinator");
+        assert_eq!(profile.description, "Local network file transfer");
+        assert_eq!(profile.ports, "42000/tcp|42001/tcp");
+
+        let mdns_only = vec![UfwRule {
+            number: 1,
+            port: "5353/udp".into(),
+            action: Action::Allow,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+        }];
+        assert!(!is_app_allowed(&mdns_only, profile));
+
+        let warpinator_rules = vec![UfwRule {
+            number: 1,
+            port: "42000/tcp".into(),
+            action: Action::Allow,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+        }];
+        assert!(is_app_allowed(&warpinator_rules, profile));
+    }
 }

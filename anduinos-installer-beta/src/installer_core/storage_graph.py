@@ -34,8 +34,6 @@ class BlockReferenceKind(str, Enum):
 class GraphFilesystem(str, Enum):
     BTRFS = "btrfs"
     EXT4 = "ext4"
-    XFS = "xfs"
-    F2FS = "f2fs"
     VFAT = "vfat"
     SWAP = "swap"
     NTFS = "ntfs"

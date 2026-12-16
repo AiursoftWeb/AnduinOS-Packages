@@ -1,0 +1,1054 @@
+# Greek translation for anduinos-torrent-client.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-torrent-client package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-torrent-client 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-15 05:40+0000\n"
+"PO-Revision-Date: 2026-12-15 05:45+0000\n"
+"Last-Translator: AnduinOS Localization Team <anduin@aiursoft.com>\n"
+"Language-Team: Greek <el@li.org>\n"
+"Language: el_GR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/app/src/ui/inspector-view.blp:416
+msgid "0 peers"
+msgstr "0 ομότιμοι"
+
+#: crates/app/src/ui/window.blp:574
+msgid "0 transfers"
+msgstr "0 μεταφορές"
+
+#: crates/app/src/application.rs:453
+msgid "A clean, single-process BitTorrent client powered by GTK4, libadwaita, and libtorrent-rasterbar."
+msgstr "Ένας καθαρός, μονοδιεργασιακός πελάτης BitTorrent βασισμένος στα GTK4, libadwaita και libtorrent-rasterbar."
+
+#: crates/app/src/ui/window.blp:26
+msgid "About Torrent Client"
+msgstr "Περί Πελάτη Torrent"
+
+#: crates/app/src/ui/inspector-view.blp:370
+msgid "Add"
+msgstr "Προσθήκη"
+
+#: crates/app/src/widgets/add_dialog.rs:109 crates/app/src/widgets/add_dialog.rs:121
+msgid "Add Magnet Link"
+msgstr "Προσθήκη συνδέσμου magnet"
+
+#: crates/app/src/ui/window.blp:9 crates/app/src/ui/window.blp:16 crates/app/src/ui/window.blp:103
+msgid "Add Magnet Link…"
+msgstr "Προσθήκη συνδέσμου magnet…"
+
+#: crates/app/src/ui/add-dialog.blp:7 crates/app/src/ui/window.blp:144
+msgid "Add Transfer"
+msgstr "Προσθήκη μεταφοράς"
+
+#: crates/app/src/window.rs:61
+msgid "Add a torrent file or magnet link to get started."
+msgstr "Προσθέστε ένα αρχείο torrent ή έναν σύνδεσμο magnet για να ξεκινήσετε."
+
+#: crates/app/src/ui/window.blp:33
+msgid "Added Date"
+msgstr "Ημερομηνία προσθήκης"
+
+#: crates/app/src/ui/add-dialog.blp:118 crates/app/src/ui/window.blp:186
+msgid "All"
+msgstr "Όλα"
+
+#: crates/app/src/window.rs:36 crates/app/src/ui/window.blp:612
+msgid "All Transfers"
+msgstr "Όλες οι μεταφορές"
+
+#: crates/app/src/window.rs:693 crates/app/src/ui/window.blp:427
+msgid "All transfers healthy"
+msgstr "Όλες οι μεταφορές είναι υγιείς"
+
+#: crates/app/src/window.rs:66
+msgid "All your downloads have finished or are currently paused."
+msgstr "Όλες οι λήψεις σας έχουν ολοκληρωθεί ή βρίσκονται σε παύση."
+
+#: crates/app/src/window.rs:1449
+msgid "Also delete downloaded files from disk"
+msgstr "Διαγραφή και των ληφθέντων αρχείων από τον δίσκο"
+
+#: crates/app/src/ui/preferences-dialog.blp:37
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: crates/app/src/ui/preferences-dialog.blp:53
+msgid "Ask Every Time"
+msgstr "Ερώτηση κάθε φορά"
+
+#: crates/app/src/ui/preferences-dialog.blp:123
+msgid "Authentication (Optional)"
+msgstr "Πιστοποίηση (Προαιρετικό)"
+
+#: crates/app/src/ui/add-dialog.blp:93
+msgid "Automatically share with other peers once complete"
+msgstr "Αυτόματος διαμοιρασμός με άλλους ομότιμους μετά την ολοκλήρωση"
+
+#: crates/app/src/window.rs:449
+msgid "BitTorrent Files (*.torrent)"
+msgstr "Αρχεία BitTorrent (*.torrent)"
+
+#: crates/app/src/window.rs:1379 crates/app/src/window.rs:1412 crates/app/src/window.rs:1459 crates/app/src/window.rs:1522 crates/app/src/ui/add-dialog.blp:19
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: crates/app/src/widgets/torrent_row.rs:450 crates/engine/src/types.rs
+msgid "Checking"
+msgstr "Έλεγχος"
+
+#: crates/app/src/widgets/torrent_row.rs:498
+msgid "Checking files… · {progress}"
+msgstr "Έλεγχος αρχείων… · {progress}"
+
+#: crates/app/src/widgets/preferences_dialog.rs:192
+msgid "Choose Default Download Folder"
+msgstr "Επιλογή προεπιλεγμένου φακέλου λήψεων"
+
+#: crates/app/src/ui/add-dialog.blp:83 crates/app/src/ui/preferences-dialog.blp:27
+msgid "Choose Folder"
+msgstr "Επιλογή φακέλου"
+
+#: crates/app/src/widgets/add_dialog.rs:192
+msgid "Choose Save Location"
+msgstr "Επιλογή τοποθεσίας αποθήκευσης"
+
+#: crates/app/src/ui/preferences-dialog.blp:47
+msgid "Choose what happens when clicking the window close button."
+msgstr "Επιλέξτε τι συμβαίνει όταν κάνετε κλικ στο κουμπί κλεισίματος του παραθύρου."
+
+#: crates/app/src/window.rs:1517
+msgid "Close Torrent Client?"
+msgstr "Κλείσιμο του Πελάτη Torrent;"
+
+#: crates/app/src/widgets/inspector_view.rs:410 crates/app/src/widgets/torrent_row.rs:426 crates/app/src/window.rs:39 crates/app/src/ui/window.blp:360
+msgid "Completed"
+msgstr "Ολοκληρωμένα"
+
+#: crates/app/src/window.rs:71
+msgid "Completed transfers that are sharing with peers appear here."
+msgstr "Οι ολοκληρωμένες μεταφορές που διαμοιράζονται με ομότιμους εμφανίζονται εδώ."
+
+#: crates/app/src/application.rs:404
+msgid "Completed: {name}"
+msgstr "Ολοκληρώθηκε: {name}"
+
+#: crates/app/src/application.rs:429
+msgid "Continuing active BitTorrent downloads and seeding"
+msgstr "Συνέχιση ενεργών λήψεων και διαμοιρασμού BitTorrent"
+
+#: crates/app/src/widgets/torrent_row.rs:158 crates/app/src/ui/inspector-view.blp:284
+msgid "Copy Magnet Link"
+msgstr "Αντιγραφή συνδέσμου magnet"
+
+#: crates/app/src/window.rs:496
+msgid "Could not open folder: {err}"
+msgstr "Αδυναμία ανοίγματος φακέλου: {err}"
+
+#: crates/app/src/widgets/add_dialog.rs:262
+msgid "Could not open torrent file"
+msgstr "Αδυναμία ανοίγματος αρχείου torrent"
+
+#: crates/app/src/ui/preferences-dialog.blp:18
+msgid "Default Save Location"
+msgstr "Προεπιλεγμένη τοποθεσία αποθήκευσης"
+
+#: crates/app/src/window.rs:1380
+msgid "Delete Files"
+msgstr "Διαγραφή αρχείων"
+
+#: crates/app/src/window.rs:1370
+msgid "Delete “{name}” and its files?"
+msgstr "Διαγραφή του «{name}» και των αρχείων του;"
+
+#: crates/app/src/widgets/inspector_view.rs:378 crates/app/src/ui/inspector-view.blp:24
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+#: crates/app/src/window.rs:1513
+msgid "Do you want to minimize to the system tray or quit completely?"
+msgstr "Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
+
+#: crates/app/src/window.rs:1499
+msgid "Don't ask me again"
+msgstr "Να μην ερωτηθώ ξανά"
+
+#: crates/app/src/format.rs:39
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+#: crates/app/src/ui/add-dialog.blp:24 crates/app/src/ui/inspector-view.blp:126
+msgid "Download"
+msgstr "Λήψη"
+
+#: crates/app/src/application.rs:389
+msgid "Download Complete"
+msgstr "Η λήψη ολοκληρώθηκε"
+
+#: crates/app/src/ui/inspector-view.blp:298 crates/app/src/ui/preferences-dialog.blp:66
+msgid "Download Limit (KiB/s)"
+msgstr "Όριο λήψης (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:432 crates/app/src/ui/window.blp:36
+msgid "Download Speed"
+msgstr "Ταχύτητα λήψης"
+
+#: crates/app/src/ui/inspector-view.blp:433
+msgid "Downloaded"
+msgstr "Λήφθηκαν"
+
+#: crates/app/src/widgets/torrent_row.rs:432 crates/app/src/window.rs:37 crates/app/src/ui/inspector-view.blp:77 crates/app/src/ui/window.blp:244 crates/engine/src/types.rs
+msgid "Downloading"
+msgstr "Λήψη"
+
+#: crates/app/src/ui/preferences-dialog.blp:15
+msgid "Downloads"
+msgstr "Λήψεις"
+
+#: crates/app/src/ui/window.blp:84
+msgid "Drop a .torrent file anywhere in this window, open a file, or paste a magnet link to begin."
+msgstr "Αποθέστε ένα αρχείο .torrent οπουδήποτε σε αυτό το παράθυρο, ανοίξτε ένα αρχείο ή επικολλήστε έναν σύνδεσμο magnet για να ξεκινήσετε."
+
+#: crates/app/src/window.rs:1300
+msgid "Drop a .torrent file or magnet link"
+msgstr "Αποθέστε ένα αρχείο .torrent ή έναν σύνδεσμο magnet"
+
+#: crates/app/src/ui/window.blp:54
+msgid "Drop a torrent file or magnet link to add"
+msgstr "Αποθέστε ένα αρχείο torrent ή έναν σύνδεσμο magnet για προσθήκη"
+
+#: crates/app/src/ui/preferences-dialog.blp:40
+msgid "Dynamic Ambient Tinting"
+msgstr "Δυναμικός χρωματισμός περιβάλλοντος"
+
+#: crates/app/src/widgets/inspector_view.rs:420 crates/app/src/widgets/torrent_row.rs:452 crates/engine/src/types.rs
+msgid "Error"
+msgstr "Σφάλμα"
+
+#: crates/app/src/widgets/inspector_view.rs:471 crates/app/src/widgets/torrent_row.rs:492
+msgid "Error: {msg}"
+msgstr "Σφάλμα: {msg}"
+
+#: crates/app/src/window.rs:1407
+msgid "Existing downloaded files for this transfer will be deleted and downloaded again from the beginning."
+msgstr "Τα υπάρχοντα ληφθέντα αρχεία για αυτήν τη μεταφορά θα διαγραφούν και θα ληφθούν ξανά από την αρχή."
+
+#: crates/app/src/window.rs:424 crates/app/src/window.rs:441
+msgid "Failed to add: {err}"
+msgstr "Αποτυχία προσθήκης: {err}"
+
+#: crates/engine/src/types.rs
+msgid "Fetching Metadata"
+msgstr "Ανάκτηση μεταδεδομένων"
+
+#: crates/app/src/widgets/torrent_row.rs:494
+msgid "Fetching metadata… · {peers} peers"
+msgstr "Ανάκτηση μεταδεδομένων… · {peers} ομότιμοι"
+
+#: crates/app/src/widgets/inspector_view.rs:551
+msgid "File list will appear once magnet metadata is retrieved."
+msgstr "Η λίστα αρχείων θα εμφανιστεί μόλις ανακτηθούν τα μεταδεδομένα magnet."
+
+#: crates/app/src/ui/inspector-view.blp:323
+msgid "Files"
+msgstr "Αρχεία"
+
+#: crates/app/src/ui/add-dialog.blp:106
+msgid "Files to Download"
+msgstr "Αρχεία προς λήψη"
+
+#: crates/app/src/ui/window.blp:649
+msgid "Filter transfers by name…"
+msgstr "Φιλτράρισμα μεταφορών κατά όνομα…"
+
+#: crates/app/src/window.rs:76
+msgid "Finished downloads will appear here."
+msgstr "Οι ολοκληρωμένες λήψεις θα εμφανίζονται εδώ."
+
+#: crates/app/src/widgets/torrent_row.rs:150
+msgid "Force Reannounce"
+msgstr "Εξαναγκασμός επανακοινοποίησης"
+
+#: crates/app/src/ui/inspector-view.blp:379
+msgid "Force Reannounce All Trackers"
+msgstr "Εξαναγκασμός επανακοινοποίησης σε όλους τους ιχνηλάτες"
+
+#: crates/app/src/ui/inspector-view.blp:212
+msgid "Force Reannounce to Trackers & DHT"
+msgstr "Εξαναγκασμός επανακοινοποίησης σε ιχνηλάτες και DHT"
+
+#: crates/app/src/widgets/torrent_row.rs:151
+msgid "Force Recheck"
+msgstr "Εξαναγκασμός επανελέγχου"
+
+#: crates/app/src/ui/preferences-dialog.blp:11
+msgid "General"
+msgstr "Γενικά"
+
+#: crates/app/src/ui/preferences-dialog.blp:62
+msgid "Global Speed Limits"
+msgstr "Καθολικά όρια ταχύτητας"
+
+#: crates/app/src/ui/preferences-dialog.blp:101
+msgid "HTTP"
+msgstr "HTTP"
+
+#: crates/app/src/tray.rs:290 crates/app/src/tray.rs:622
+msgid "Hide Torrent Client"
+msgstr "Απόκρυψη Πελάτη Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "High"
+msgstr "Υψηλή"
+
+#: crates/app/src/ui/preferences-dialog.blp:107
+msgid "Host"
+msgstr "Κεντρικός υπολογιστής"
+
+#: crates/app/src/ui/inspector-view.blp:275
+msgid "Info Hash"
+msgstr "Κατακερματισμός πληροφοριών"
+
+#: crates/app/src/widgets/add_dialog.rs:180
+msgid "Invalid magnet link"
+msgstr "Μη έγκυρος σύνδεσμος magnet"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Low"
+msgstr "Χαμηλή"
+
+#: crates/app/src/ui/add-dialog.blp:48
+msgid "Magnet Link"
+msgstr "Σύνδεσμος magnet"
+
+#: crates/app/src/widgets/inspector_view.rs:280 crates/app/src/window.rs:1350
+msgid "Magnet link copied to clipboard"
+msgstr "Ο σύνδεσμος magnet αντιγράφηκε στο πρόχειρο"
+
+#: crates/app/src/widgets/add_dialog.rs:287
+msgid "Magnet · {hash}"
+msgstr "Magnet · {hash}"
+
+#: crates/app/src/ui/window.blp:72 crates/app/src/ui/window.blp:620
+msgid "Main Menu"
+msgstr "Κύριο μενού"
+
+#: crates/app/src/widgets/torrent_row.rs:437
+msgid "Metadata"
+msgstr "Μεταδεδομένα"
+
+#: crates/app/src/window.rs:1524 crates/app/src/ui/preferences-dialog.blp:54
+msgid "Minimize to Tray"
+msgstr "Ελαχιστοποίηση στην περιοχή ειδοποιήσεων"
+
+#: crates/app/src/ui/torrent-row.blp:118
+msgid "More Actions"
+msgstr "Περισσότερες ενέργειες"
+
+#: crates/app/src/ui/window.blp:34
+msgid "Name"
+msgstr "Όνομα"
+
+#: crates/app/src/ui/preferences-dialog.blp:88
+msgid "Network & Privacy"
+msgstr "Δίκτυο και απόρρητο"
+
+#: crates/app/src/window.rs:65
+msgid "No Active Downloads"
+msgstr "Καμία ενεργή λήψη"
+
+#: crates/app/src/window.rs:75
+msgid "No Completed Transfers"
+msgstr "Καμία ολοκληρωμένη μεταφορά"
+
+#: crates/app/src/window.rs:85
+msgid "No Paused Transfers"
+msgstr "Καμία μεταφορά σε παύση"
+
+#: crates/app/src/ui/inspector-view.blp:41
+msgid "No Transfer Selected"
+msgstr "Δεν επιλέχθηκε μεταφορά"
+
+#: crates/app/src/window.rs:60
+msgid "No Transfers"
+msgstr "Καμία μεταφορά"
+
+#: crates/app/src/window.rs:663 crates/app/src/ui/window.blp:253
+msgid "No active downloads"
+msgstr "Καμία ενεργή λήψη"
+
+#: crates/app/src/widgets/inspector_view.rs:742
+msgid "No connected peers"
+msgstr "Κανένας συνδεδεμένος ομότιμος"
+
+#: crates/app/src/widgets/inspector_view.rs:653
+msgid "No trackers"
+msgstr "Κανένας ιχνηλάτης"
+
+#: crates/app/src/ui/window.blp:687
+msgid "No transfers match this filter."
+msgstr "Καμία μεταφορά δεν ταιριάζει με αυτό το φίλτρο."
+
+#: crates/app/src/ui/add-dialog.blp:126 crates/app/src/ui/preferences-dialog.blp:99
+msgid "None"
+msgstr "Κανένα"
+
+#: crates/app/src/window.rs:704 crates/app/src/ui/window.blp:485
+msgid "None paused"
+msgstr "Καμία σε παύση"
+
+#: crates/app/src/window.rs:685 crates/app/src/ui/window.blp:369
+msgid "None yet"
+msgstr "Καμία ακόμα"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Normal"
+msgstr "Κανονική"
+
+#: crates/app/src/window.rs:672 crates/app/src/ui/window.blp:311
+msgid "Not seeding"
+msgstr "Χωρίς διαμοιρασμό"
+
+#: crates/app/src/ui/window.blp:686
+msgid "Nothing Here Yet"
+msgstr "Δεν υπάρχει τίποτα εδώ ακόμα"
+
+#: crates/app/src/window.rs:70
+msgid "Nothing Seeding"
+msgstr "Τίποτα σε διαμοιρασμό"
+
+#: crates/app/src/window.rs:80
+msgid "Nothing Stalled"
+msgstr "Τίποτα στάσιμο"
+
+#: crates/app/src/ui/preferences-dialog.blp:50
+msgid "On Window Close"
+msgstr "Κατά το κλείσιμο παραθύρου"
+
+#: crates/app/src/ui/inspector-view.blp:266
+msgid "Open Folder"
+msgstr "Άνοιγμα φακέλου"
+
+#: crates/app/src/widgets/torrent_row.rs:157 crates/app/src/ui/torrent-row.blp:108
+msgid "Open Save Folder"
+msgstr "Άνοιγμα φακέλου αποθήκευσης"
+
+#: crates/app/src/widgets/add_dialog.rs:115
+msgid "Open Torrent"
+msgstr "Άνοιγμα torrent"
+
+#: crates/app/src/window.rs:457
+msgid "Open Torrent File"
+msgstr "Άνοιγμα αρχείου torrent"
+
+#: crates/app/src/ui/window.blp:8 crates/app/src/ui/window.blp:15 crates/app/src/ui/window.blp:93
+msgid "Open Torrent File…"
+msgstr "Άνοιγμα αρχείου torrent…"
+
+#: crates/app/src/ui/inspector-view.blp:52
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+#: crates/app/src/ui/preferences-dialog.blp:130
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+#: crates/app/src/widgets/inspector_view.rs:465 crates/app/src/widgets/torrent_row.rs:140 crates/app/src/widgets/torrent_row.rs:480 crates/app/src/ui/inspector-view.blp:207
+msgid "Pause"
+msgstr "Παύση"
+
+#: crates/app/src/widgets/torrent_row.rs:143 crates/app/src/ui/torrent-row.blp:98
+msgid "Pause / Resume"
+msgstr "Παύση / Συνέχιση"
+
+#: crates/app/src/tray.rs:334 crates/app/src/ui/window.blp:21
+msgid "Pause All"
+msgstr "Παύση όλων"
+
+#: crates/app/src/ui/window.blp:717
+msgid "Pause Selected"
+msgstr "Παύση επιλεγμένων"
+
+#: crates/app/src/widgets/torrent_row.rs:444 crates/app/src/window.rs:41 crates/app/src/ui/window.blp:476 crates/engine/src/types.rs
+msgid "Paused"
+msgstr "Σε παύση"
+
+#: crates/app/src/window.rs:797
+msgid "Paused all transfers"
+msgstr "Όλες οι μεταφορές τέθηκαν σε παύση"
+
+#: crates/app/src/window.rs:86
+msgid "Paused transfers will appear here."
+msgstr "Οι μεταφορές σε παύση θα εμφανίζονται εδώ."
+
+#: crates/app/src/window.rs:1207
+msgid "Paused {count} transfer(s)"
+msgstr "Τέθηκαν σε παύση {count} μεταφορές"
+
+#: crates/app/src/ui/inspector-view.blp:400
+msgid "Peers"
+msgstr "Ομότιμοι"
+
+#: crates/app/src/widgets/inspector_view.rs:743
+msgid "Peers will appear here while actively transferring."
+msgstr "Οι ομότιμοι θα εμφανίζονται εδώ κατά την ενεργή μεταφορά."
+
+#: crates/app/src/ui/inspector-view.blp:294
+msgid "Per-Transfer Speed Limits"
+msgstr "Όρια ταχύτητας ανά μεταφορά"
+
+#: crates/app/src/ui/preferences-dialog.blp:111
+msgid "Port"
+msgstr "Θύρα"
+
+#: crates/app/src/ui/preferences-dialog.blp:7 crates/app/src/ui/window.blp:25
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+#: crates/app/src/ui/preferences-dialog.blp:144
+msgid "Prevent DNS leaks by resolving tracker hostnames via the proxy"
+msgstr "Αποτροπή διαρροών DNS με επίλυση ονομάτων ιχνηλατών μέσω του διαμεσολαβητή"
+
+#: crates/app/src/ui/window.blp:35
+msgid "Progress"
+msgstr "Πρόοδος"
+
+#: crates/app/src/ui/preferences-dialog.blp:143
+msgid "Proxy Hostname Lookups"
+msgstr "Αναζήτηση ονομάτων μέσω διαμεσολαβητή"
+
+#: crates/app/src/ui/preferences-dialog.blp:138
+msgid "Proxy Peer Connections"
+msgstr "Συνδέσεις ομότιμων μέσω διαμεσολαβητή"
+
+#: crates/app/src/ui/preferences-dialog.blp:135
+msgid "Proxy Scope"
+msgstr "Εύρος διαμεσολαβητή"
+
+#: crates/app/src/ui/preferences-dialog.blp:92
+msgid "Proxy Server"
+msgstr "Διακομιστής διαμεσολαβητή"
+
+#: crates/app/src/ui/preferences-dialog.blp:96
+msgid "Proxy Type"
+msgstr "Τύπος διαμεσολαβητή"
+
+#: crates/app/src/widgets/torrent_row.rs:446 crates/engine/src/types.rs
+msgid "Queued"
+msgstr "Σε ουρά"
+
+#: crates/app/src/tray.rs:349 crates/app/src/window.rs:1523 crates/app/src/ui/window.blp:27
+msgid "Quit"
+msgstr "Τερματισμός"
+
+#: crates/app/src/ui/preferences-dialog.blp:55
+msgid "Quit Immediately"
+msgstr "Άμεσος τερματισμός"
+
+#: crates/app/src/ui/inspector-view.blp:186
+msgid "Ratio"
+msgstr "Αναλογία"
+
+#: crates/app/src/ui/inspector-view.blp:211
+msgid "Reannounce"
+msgstr "Επανακοινοποίηση"
+
+#: crates/app/src/widgets/inspector_view.rs:216 crates/app/src/window.rs:1329
+msgid "Reannouncing to trackers & DHT…"
+msgstr "Επανακοινοποίηση σε ιχνηλάτες και DHT…"
+
+#: crates/app/src/ui/inspector-view.blp:222
+msgid "Recheck"
+msgstr "Επανέλεγχος"
+
+#: crates/app/src/window.rs:1413
+msgid "Redownload"
+msgstr "Εκ νέου λήψη"
+
+#: crates/app/src/window.rs:1406
+msgid "Redownload “{name}”?"
+msgstr "Εκ νέου λήψη του «{name}»;"
+
+#: crates/app/src/widgets/torrent_row.rs:152
+msgid "Redownload…"
+msgstr "Εκ νέου λήψη…"
+
+#: crates/app/src/window.rs:1460
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+#: crates/app/src/widgets/torrent_row.rs:164
+msgid "Remove & Delete Files…"
+msgstr "Αφαίρεση και διαγραφή αρχείων…"
+
+#: crates/app/src/ui/window.blp:723
+msgid "Remove Selected"
+msgstr "Αφαίρεση επιλεγμένων"
+
+#: crates/app/src/widgets/inspector_view.rs:703
+msgid "Remove Tracker"
+msgstr "Αφαίρεση ιχνηλάτη"
+
+#: crates/app/src/widgets/torrent_row.rs:163
+msgid "Remove from List"
+msgstr "Αφαίρεση από τη λίστα"
+
+#: crates/app/src/window.rs:1445
+msgid "Remove {count} transfers?"
+msgstr "Αφαίρεση {count} μεταφορών;"
+
+#: crates/app/src/window.rs:1442
+msgid "Remove “{name}”?"
+msgstr "Αφαίρεση του «{name}»;"
+
+#: crates/app/src/window.rs:1484
+msgid "Removed transfer"
+msgstr "Η μεταφορά αφαιρέθηκε"
+
+#: crates/app/src/window.rs:1397 crates/app/src/window.rs:1482
+msgid "Removed transfer and deleted files"
+msgstr "Η μεταφορά αφαιρέθηκε και τα αρχεία διαγράφηκαν"
+
+#: crates/app/src/window.rs:1356
+msgid "Removed “{name}” (files kept)"
+msgstr "Αφαιρέθηκε το «{name}» (τα αρχεία διατηρήθηκαν)"
+
+#: crates/app/src/ui/inspector-view.blp:226
+msgid "Remove…"
+msgstr "Αφαίρεση…"
+
+#: crates/app/src/window.rs:1430
+msgid "Restarting download from scratch…"
+msgstr "Επανεκκίνηση λήψης από την αρχή…"
+
+#: crates/app/src/widgets/inspector_view.rs:460 crates/app/src/widgets/torrent_row.rs:135 crates/app/src/widgets/torrent_row.rs:471
+msgid "Resume"
+msgstr "Συνέχιση"
+
+#: crates/app/src/tray.rs:319 crates/app/src/ui/window.blp:20
+msgid "Resume All"
+msgstr "Συνέχιση όλων"
+
+#: crates/app/src/ui/window.blp:711
+msgid "Resume Selected"
+msgstr "Συνέχιση επιλεγμένων"
+
+#: crates/app/src/window.rs:808
+msgid "Resumed all transfers"
+msgstr "Συνεχίστηκαν όλες οι μεταφορές"
+
+#: crates/app/src/window.rs:1187
+msgid "Resumed {count} transfer(s)"
+msgstr "Συνεχίστηκαν {count} μεταφορές"
+
+#: crates/app/src/ui/preferences-dialog.blp:93
+msgid "Route BitTorrent traffic through a SOCKS5 or HTTP proxy."
+msgstr "Δρομολόγηση της κίνησης BitTorrent μέσω διαμεσολαβητή SOCKS5 ή HTTP."
+
+#: crates/app/src/tray.rs:533
+msgid "Running in background"
+msgstr "Εκτέλεση στο παρασκήνιο"
+
+#: crates/app/src/ui/preferences-dialog.blp:100
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: crates/app/src/ui/inspector-view.blp:257
+msgid "Save Location"
+msgstr "Τοποθεσία αποθήκευσης"
+
+#: crates/app/src/ui/add-dialog.blp:74
+msgid "Save To"
+msgstr "Αποθήκευση σε"
+
+#: crates/app/src/ui/window.blp:639
+msgid "Search Transfers (Ctrl+F)"
+msgstr "Αναζήτηση μεταφορών (Ctrl+F)"
+
+#: crates/app/src/ui/add-dialog.blp:92
+msgid "Seed After Download"
+msgstr "Διαμοιρασμός μετά τη λήψη"
+
+#: crates/app/src/widgets/inspector_view.rs:415 crates/app/src/widgets/torrent_row.rs:439 crates/app/src/window.rs:38 crates/app/src/ui/window.blp:302 crates/engine/src/types.rs
+msgid "Seeding"
+msgstr "Διαμοιρασμός"
+
+#: crates/app/src/ui/inspector-view.blp:251
+msgid "Seeds / Peers"
+msgstr "Δότες / Ομότιμοι"
+
+#: crates/app/src/ui/window.blp:698
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+#: crates/app/src/ui/window.blp:626
+msgid "Select Multiple Transfers"
+msgstr "Επιλογή πολλαπλών μεταφορών"
+
+#: crates/app/src/ui/inspector-view.blp:42
+msgid "Select a transfer from the list to inspect pieces, files, trackers, and peers."
+msgstr "Επιλέξτε μια μεταφορά από τη λίστα για να επιθεωρήσετε τμήματα, αρχεία, ιχνηλάτες και ομότιμους."
+
+#: crates/app/src/ui/preferences-dialog.blp:139
+msgid "Send peer-to-peer traffic through the proxy"
+msgstr "Αποστολή κίνησης ομότιμων (P2P) μέσω του διαμεσολαβητή"
+
+#: crates/app/src/ui/preferences-dialog.blp:63
+msgid "Set to 0 KiB/s for unlimited speed."
+msgstr "Ορίστε σε 0 KiB/s για απεριόριστη ταχύτητα."
+
+#: crates/app/src/ui/inspector-view.blp:295
+msgid "Set to 0 KiB/s for unlimited."
+msgstr "Ορίστε σε 0 KiB/s για απεριόριστο."
+
+#: crates/app/src/ui/window.blp:38
+msgid "Share Ratio"
+msgstr "Αναλογία διαμοιρασμού"
+
+#: crates/app/src/widgets/torrent_row.rs:156
+msgid "Show Details"
+msgstr "Εμφάνιση λεπτομερειών"
+
+#: crates/app/src/tray.rs:292 crates/app/src/tray.rs:624
+msgid "Show Torrent Client"
+msgstr "Εμφάνιση Πελάτη Torrent"
+
+#: crates/app/src/ui/window.blp:37
+msgid "Size"
+msgstr "Μέγεθος"
+
+#: crates/app/src/ui/inspector-view.blp:245
+msgid "Size & Progress"
+msgstr "Μέγεθος και πρόοδος"
+
+#: crates/app/src/widgets/inspector_view.rs:575
+msgid "Skip"
+msgstr "Παράλειψη"
+
+#: crates/app/src/ui/window.blp:633
+msgid "Sort Transfers"
+msgstr "Ταξινόμηση μεταφορών"
+
+#: crates/app/src/widgets/inspector_view.rs:416 crates/app/src/widgets/torrent_row.rs:440 crates/app/src/window.rs:40 crates/app/src/ui/window.blp:418 crates/engine/src/types.rs
+msgid "Stalled"
+msgstr "Στάσιμο"
+
+#: crates/app/src/widgets/inspector_view.rs:458 crates/app/src/widgets/torrent_row.rs:133 crates/app/src/widgets/torrent_row.rs:469
+msgid "Start Seeding"
+msgstr "Έναρξη διαμοιρασμού"
+
+#: crates/app/src/widgets/inspector_view.rs:239 crates/app/src/window.rs:1335
+msgid "Started file verification"
+msgstr "Ξεκίνησε η επαλήθευση αρχείων"
+
+#: crates/app/src/ui/inspector-view.blp:239
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: crates/app/src/widgets/inspector_view.rs:463 crates/app/src/widgets/torrent_row.rs:138 crates/app/src/widgets/torrent_row.rs:478
+msgid "Stop Seeding"
+msgstr "Διακοπή διαμοιρασμού"
+
+#: crates/app/src/ui/preferences-dialog.blp:41
+msgid "Subtly tint the window background to match the active category"
+msgstr "Διακριτικός χρωματισμός του φόντου του παραθύρου ανάλογα με την ενεργή κατηγορία"
+
+#: crates/app/src/window.rs:1374
+msgid "This permanently deletes the downloaded files from disk and removes the transfer."
+msgstr "Αυτό διαγράφει οριστικά τα ληφθέντα αρχεία από τον δίσκο και αφαιρεί τη μεταφορά."
+
+#: crates/app/src/window.rs:1455
+msgid "This removes the transfer from your list."
+msgstr "Αυτό αφαιρεί τη μεταφορά από τη λίστα σας."
+
+#: crates/app/src/widgets/inspector_view.rs:680
+msgid "Tier {tier}"
+msgstr "Επίπεδο {tier}"
+
+#: crates/app/src/widgets/inspector_view.rs:664
+msgid "Tier {tier} · {msg}"
+msgstr "Επίπεδο {tier} · {msg}"
+
+#: crates/app/src/widgets/inspector_view.rs:671
+msgid "Tier {tier} · {seeds} seeds · {leechers} leechers"
+msgstr "Επίπεδο {tier} · {seeds} δότες · {leechers} λήπτες"
+
+#: crates/app/src/ui/inspector-view.blp:443
+msgid "Toggle Ascending / Descending"
+msgstr "Εναλλαγή αύξουσας / φθίνουσας"
+
+#: crates/app/src/ui/window.blp:603
+msgid "Toggle Navigation"
+msgstr "Εναλλαγή πλοήγησης"
+
+#: crates/app/src/tray.rs:151 crates/app/src/tray.rs:214 crates/app/src/ui/window.blp:43 crates/app/src/ui/window.blp:83 crates/engine/src/types.rs
+msgid "Torrent Client"
+msgstr "Πελάτης Torrent"
+
+#: crates/app/src/widgets/inspector_view.rs:326
+msgid "Tracker added"
+msgstr "Ο ιχνηλάτης προστέθηκε"
+
+#: crates/app/src/ui/inspector-view.blp:349
+msgid "Trackers"
+msgstr "Ιχνηλάτες"
+
+#: crates/app/src/ui/inspector-view.blp:236
+msgid "Transfer Info"
+msgstr "Πληροφορίες μεταφοράς"
+
+#: crates/app/src/window.rs:423 crates/app/src/window.rs:440
+msgid "Transfer added"
+msgstr "Η μεταφορά προστέθηκε"
+
+#: crates/app/src/ui/window.blp:136
+msgid "Transfers"
+msgstr "Μεταφορές"
+
+#: crates/app/src/window.rs:81
+msgid "Transfers with no download activity for 30 seconds appear here."
+msgstr "Οι μεταφορές χωρίς δραστηριότητα λήψης για 30 δευτερόλεπτα εμφανίζονται εδώ."
+
+#: crates/app/src/widgets/inspector_view.rs:777
+msgid "Unknown client"
+msgstr "Άγνωστος πελάτης"
+
+#: crates/engine/src/types.rs
+msgid "Updating"
+msgstr "Ενημέρωση"
+
+#: crates/app/src/ui/inspector-view.blp:156
+msgid "Upload"
+msgstr "Αποστολή"
+
+#: crates/app/src/ui/inspector-view.blp:308 crates/app/src/ui/preferences-dialog.blp:76
+msgid "Upload Limit (KiB/s)"
+msgstr "Όριο αποστολής (KiB/s)"
+
+#: crates/app/src/ui/inspector-view.blp:434
+msgid "Upload Speed"
+msgstr "Ταχύτητα αποστολής"
+
+#: crates/app/src/ui/inspector-view.blp:435
+msgid "Uploaded"
+msgstr "Απεστάλησαν"
+
+#: crates/app/src/ui/preferences-dialog.blp:126
+msgid "Username"
+msgstr "Όνομα χρήστη"
+
+#: crates/app/src/widgets/inspector_view.rs:654
+msgid "Using DHT / PEX / Local Service Discovery."
+msgstr "Χρήση DHT / PEX / Τοπικής ανακάλυψης υπηρεσιών."
+
+#: crates/app/src/widgets/inspector_view.rs:550
+msgid "Waiting for metadata…"
+msgstr "Αναμονή για μεταδεδομένα…"
+
+#: crates/app/src/ui/preferences-dialog.blp:46
+msgid "Window Close Behavior"
+msgstr "Συμπεριφορά κλεισίματος παραθύρου"
+
+#: crates/engine/src/types.rs
+msgid "Working"
+msgstr "Λειτουργεί"
+
+#: crates/app/src/window.rs:1505
+msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
+msgstr "Έχετε 1 ενεργή μεταφορά. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
+
+#: crates/app/src/window.rs:1508
+msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr "Έχετε {count} ενεργές μεταφορές. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
+
+#: crates/app/src/widgets/inspector_view.rs:734
+msgid "{count} peer"
+msgstr "{count} ομότιμος"
+
+#: crates/app/src/widgets/inspector_view.rs:736
+msgid "{count} peers"
+msgstr "{count} ομότιμοι"
+
+#: crates/app/src/window.rs:1266
+msgid "{count} selected"
+msgstr "{count} επιλεγμένα"
+
+#: crates/app/src/window.rs:724
+msgid "{count} transfer · {active} active"
+msgstr "{count} μεταφορά · {active} ενεργή"
+
+#: crates/app/src/window.rs:729
+msgid "{count} transfers · {active} active"
+msgstr "{count} μεταφορές · {active} ενεργές"
+
+#: crates/app/src/window.rs:691
+msgid "{count} waiting for peers"
+msgstr "{count} σε αναμονή ομότιμων"
+
+#: crates/app/src/widgets/inspector_view.rs:485
+msgid "{done} / {total} (Uploaded {uploaded})"
+msgstr "{done} / {total} (Απεστάλησαν {uploaded})"
+
+#: crates/app/src/widgets/torrent_row.rs:520
+msgid "{done} / {total} · Paused · Ratio {ratio}"
+msgstr "{done} / {total} · Σε παύση · Αναλογία {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:526
+msgid "{done} / {total} · Queued"
+msgstr "{done} / {total} · Σε ουρά"
+
+#: crates/app/src/widgets/torrent_row.rs:500
+msgid "{done} / {total} · Stalled · {peers} peers"
+msgstr "{done} / {total} · Στάσιμο · {peers} ομότιμοι"
+
+#: crates/app/src/widgets/torrent_row.rs:532
+msgid "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} peers"
+msgstr "{done} / {total} · ↓ {dl} · ↑ {ul} · {eta} · {peers} ομότιμοι"
+
+#: crates/app/src/application.rs:391
+msgid "{name} has finished downloading and is now seeding."
+msgstr "Ολοκληρώθηκε η λήψη του «{name}» και τώρα διαμοιράζεται."
+
+#: crates/app/src/application.rs:396
+msgid "{name} has finished downloading."
+msgstr "Ολοκληρώθηκε η λήψη του «{name}»."
+
+#: crates/app/src/widgets/inspector_view.rs:497
+msgid "{seeds} seeds ({total_seeds} total) · {peers} peers ({total_peers} total)"
+msgstr "{seeds} δότες ({total_seeds} σύνολο) · {peers} ομότιμοι ({total_peers} σύνολο)"
+
+#: crates/app/src/widgets/inspector_view.rs:440
+msgid "{size} each"
+msgstr "{size} έκαστο"
+
+#: crates/app/src/window.rs:680
+msgid "{size} · Ratio {ratio}"
+msgstr "{size} · Αναλογία {ratio}"
+
+#: crates/app/src/window.rs:640
+msgid "{size} · {active} active"
+msgstr "{size} · {active} ενεργές"
+
+#: crates/app/src/widgets/add_dialog.rs:299
+msgid "{size} · {count} files"
+msgstr "{size} · {count} αρχεία"
+
+#: crates/app/src/widgets/inspector_view.rs:474
+msgid "{state} · ETA {eta}"
+msgstr "{state} · Υπολειπόμενος χρόνος {eta}"
+
+#: crates/app/src/widgets/torrent_row.rs:515
+msgid "{total} · Completed · Ratio {ratio}"
+msgstr "{total} · Ολοκληρώθηκε · Αναλογία {ratio}"
+
+#: crates/app/src/widgets/torrent_row.rs:504
+msgid "{total} · Seeding · ↑ {ul} · Ratio {ratio} · {peers} peers"
+msgstr "{total} · Διαμοιρασμός · ↑ {ul} · Αναλογία {ratio} · {peers} ομότιμοι"
+
+#: crates/app/src/window.rs:670
+msgid "↑ {rate} · {up} up"
+msgstr "↑ {rate} · {up} αποστολή"
+
+#: crates/app/src/application.rs:373
+msgid "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr "↓ {dl} · ↑ {ul} · {count} μεταφορές"
+
+msgid "Idle"
+msgstr "Αδρανής"
+
+msgid "Invalid tracker URL"
+msgstr "Μη έγκυρη διεύθυνση URL tracker"
+
+msgid "Local Network"
+msgstr "Τοπικό δίκτυο"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgid "Select None"
+msgstr "Αποεπιλογή όλων"
+
+msgid "Hide Details"
+msgstr "Απόκρυψη λεπτομερειών"
+
+msgid "{count} transfer"
+msgstr "{count} μεταφορά"
+
+msgid "{count} transfers"
+msgstr "{count} μεταφορές"
+
+msgid "Existing Local Files Found"
+msgstr "Βρέθηκαν υπάρχοντα τοπικά αρχεία"
+
+msgid "Existing files in this folder will be verified before seeding or downloading any missing pieces."
+msgstr "Τα υπάρχοντα αρχεία σε αυτόν τον φάκελο θα επαληθευτούν πριν από τη διαμοιρασμό (seeding) ή τη λήψη τυχόν τμημάτων που λείπουν."
+
+msgid "Verify & Seed"
+msgstr "Επαλήθευση & Διαμοιρασμός"
+
+msgid "Verify Files"
+msgstr "Επαλήθευση αρχείων"
+
+msgid "1 transfer needs attention"
+msgstr "1 μεταφορά χρειάζεται προσοχή"
+
+msgid "Already in Transfer List"
+msgstr "Υπάρχει ήδη στη λίστα μεταφορών"
+
+msgid "Click to bring Torrent Client to the front and confirm your transfer."
+msgstr "Κάντε κλικ για να φέρετε τον Πελάτη Torrent στο προσκήνιο και να επιβεβαιώσετε τη μεταφορά σας."
+
+msgid "Errors"
+msgstr "Σφάλματα"
+
+msgid "Merge Trackers"
+msgstr "Συγχώνευση ιχνηλατών"
+
+msgid "Merged trackers into existing transfer"
+msgstr "Οι ιχνηλάτες συγχωνεύθηκαν στην υπάρχουσα μεταφορά"
+
+msgid "No Matching Transfers"
+msgstr "Δεν βρέθηκαν μεταφορές που να ταιριάζουν"
+
+msgid "No Transfer Errors"
+msgstr "Δεν υπάρχουν σφάλματα μεταφοράς"
+
+msgid "No errors"
+msgstr "Κανένα σφάλμα"
+
+msgid "Ready to Add Transfer"
+msgstr "Έτοιμο για προσθήκη μεταφοράς"
+
+msgid "Show Transfer"
+msgstr "Εμφάνιση μεταφοράς"
+
+msgid "This transfer is already in your list. Click below to view it."
+msgstr "Αυτή η μεταφορά υπάρχει ήδη στη λίστα σας. Κάντε κλικ παρακάτω για να την προβάλετε."
+
+msgid "This transfer is already in your list. Confirming will merge any new trackers and show it."
+msgstr "Αυτή η μεταφορά υπάρχει ήδη στη λίστα σας. Η επιβεβαίωση θα συγχωνεύσει τυχόν νέους ιχνηλάτες και θα την εμφανίσει."
+
+msgid "Tracker already exists"
+msgstr "Ο ιχνηλάτης υπάρχει ήδη"
+
+msgid "Transfer is already in your list"
+msgstr "Η μεταφορά υπάρχει ήδη στη λίστα σας"
+
+msgid "Transfers with storage or tracker errors appear here."
+msgstr "Οι μεταφορές με σφάλματα αποθήκευσης ή ιχνηλάτη εμφανίζονται εδώ."
+
+msgid "Try a different search term or clear the filter."
+msgstr "Δοκιμάστε διαφορετικό όρο αναζήτησης ή εκκαθαρίστε το φίλτρο."
+
+msgid "{count} transfers need attention"
+msgstr "{count} μεταφορές χρειάζονται προσοχή"
+
+msgid "↓ {dl} · ↑ {ul} · {count} transfer"
+msgstr "↓ {dl} · ↑ {ul} · {count} μεταφορά"

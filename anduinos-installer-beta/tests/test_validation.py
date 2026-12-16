@@ -34,15 +34,6 @@ class ValidationTests(unittest.TestCase):
                     with self.assertRaisesRegex(PlanValidationError, "at least 25 GiB"):
                         validate_plan(candidate)
 
-    def test_xfs_and_f2fs_are_restricted_to_manual_mode(self):
-        for filesystem in (Filesystem.XFS, Filesystem.F2FS):
-            with self.subTest(filesystem=filesystem.value):
-                with self.assertRaisesRegex(
-                    PlanValidationError,
-                    "require Advanced manual mode",
-                ):
-                    validate_plan(valid_plan(filesystem=filesystem))
-
     def test_valid_amd64_uefi_secure_boot(self):
         validate_plan(valid_plan())
 

@@ -77,7 +77,7 @@ def package_is_installed(package: str) -> bool:
         text=True,
         check=False,
     )
-    return result.returncode == 0 and result.stdout.startswith("ii ")
+    return result.returncode == 0 and result.stdout.startswith(("ii ", "hi "))
 
 
 def installed_nvidia_packages() -> list[str]:
@@ -144,12 +144,108 @@ def nvidia_repair_packages(package: str, kernel_release: str) -> list[str]:
     return sorted(set(selected))
 
 
+def package_has_candidate(package: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["apt-cache", "policy", package],
+            capture_output=True,
+            text=True,
+            check=False,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except FileNotFoundError:
+        return False
+    if result.returncode != 0:
+        return False
+    for line in result.stdout.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("Candidate:"):
+            candidate = stripped.split(":", 1)[1].strip()
+            return bool(candidate) and candidate != "(none)"
+    return False
+
+
+def kernel_has_nvidia_module(kernel_release: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["modinfo", "-k", kernel_release, "nvidia"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError:
+        return False
+    return result.returncode == 0
+
+
+def nvidia_missing_kernel_packages(
+    package: str,
+    kernel_release: str,
+    installed: list[str] | None = None,
+) -> list[str]:
+    """Return prebuilt NVIDIA packages needed when the running kernel lacks a module."""
+    match = NVIDIA_DRIVER_PATTERN.fullmatch(package)
+    if not match:
+        raise ValueError("The selected package is not an NVIDIA driver metapackage")
+    family = match.group("series") + match.group("variant")
+    installed_packages = installed_nvidia_packages() if installed is None else installed
+    installed_names = {pkg.split(":", 1)[0] for pkg in installed_packages}
+    running_module_pkg = f"linux-modules-nvidia-{family}-{kernel_release}"
+    if running_module_pkg in installed_names:
+        return []
+    prefix = f"linux-modules-nvidia-{family}-"
+    has_prebuilt = any(name.startswith(prefix) for name in installed_names)
+    if f"nvidia-dkms-{family}" in installed_names and not has_prebuilt:
+        return []
+    flavor_metapackages = [
+        name
+        for name in sorted(installed_names)
+        if name.startswith(prefix)
+        and len(name) > len(prefix)
+        and name[len(prefix)].isalpha()
+    ]
+    targets: list[str] = []
+    if package_has_candidate(running_module_pkg):
+        targets.append(running_module_pkg)
+    for meta in flavor_metapackages:
+        if package_has_candidate(meta):
+            targets.append(meta)
+    if not targets:
+        return []
+    return sorted(set([package, *targets]))
+
+
 def repair_nvidia_stack(package: str) -> None:
     kernel_release = os.uname().release
+    installed = installed_nvidia_packages()
+    missing_kernel_packages = nvidia_missing_kernel_packages(
+        package, kernel_release, installed
+    )
+    if missing_kernel_packages:
+        run(["apt-get", "install", "-y", *missing_kernel_packages])
+    else:
+        match = NVIDIA_DRIVER_PATTERN.fullmatch(package)
+        family = match.group("series") + match.group("variant") if match else ""
+        installed_names = {pkg.split(":", 1)[0] for pkg in installed}
+        has_prebuilt = any(
+            name.startswith(f"linux-modules-nvidia-{family}-")
+            for name in installed_names
+        )
+        if (
+            family
+            and f"nvidia-dkms-{family}" in installed_names
+            and not has_prebuilt
+            and not kernel_has_nvidia_module(kernel_release)
+        ):
+            headers = f"linux-headers-{kernel_release}"
+            if not package_is_installed(headers) and package_has_candidate(headers):
+                run(["apt-get", "install", "-y", headers])
+            run(["dkms", "autoinstall", "-k", kernel_release])
     packages = nvidia_repair_packages(package, kernel_release)
-    if not packages:
+    if not packages and not missing_kernel_packages:
         raise RuntimeError("no installed packages from the selected NVIDIA family were found")
-    run(["apt-get", "install", "-y", "--reinstall", *packages])
+    if packages:
+        run(["apt-get", "install", "-y", "--reinstall", *packages])
     run(["depmod", "-a", kernel_release])
     # Static inspection only: loading a graphics module in the live desktop can
     # terminate the compositor. Activation is deliberately deferred to reboot.
@@ -168,10 +264,17 @@ def install_driver(package: str) -> None:
         repair_nvidia_stack(package)
 
 
+def has_installed_nvidia_driver() -> bool:
+    return any(
+        NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+        for pkg in installed_nvidia_packages()
+    )
+
+
 def repair_nvidia_driver(package: str) -> None:
     if package not in available_driver_packages():
         raise ValueError("The selected package is not offered by ubuntu-drivers")
-    if not package_is_installed(package):
+    if not package_is_installed(package) and not has_installed_nvidia_driver():
         raise ValueError("The selected NVIDIA driver is not installed")
     apt_update()
     run(["ubuntu-drivers", "install", package])
@@ -181,6 +284,13 @@ def repair_nvidia_driver(package: str) -> None:
 def install_recommended() -> None:
     apt_update()
     run(["ubuntu-drivers", "install"])
+    installed_drivers = [
+        pkg.split(":", 1)[0]
+        for pkg in installed_nvidia_packages()
+        if NVIDIA_DRIVER_PATTERN.fullmatch(pkg.split(":", 1)[0])
+    ]
+    if len(installed_drivers) == 1 and not kernel_has_nvidia_module(os.uname().release):
+        repair_nvidia_stack(installed_drivers[0])
 
 
 def update_driver(package: str) -> None:
@@ -223,6 +333,35 @@ def install_audio(reinstall: bool = False) -> None:
     run([*command, *AUDIO_PACKAGES])
 
 
+def install_intel_acceleration(package: str) -> None:
+    from anduinos_driver_center.driver_update import install
+    from anduinos_driver_center.intel_graphics import (
+        INTEL_ACCELERATION_PACKAGES, INTEL_INSTALL_CONFIRMATION, discover,
+        supports_acceleration_packages,
+    )
+
+    if package not in INTEL_ACCELERATION_PACKAGES:
+        raise ValueError("Unknown Intel acceleration package")
+    if not supports_acceleration_packages(discover()):
+        raise RuntimeError("Intel graphics on amd64 are required")
+    payload = sys.stdin.read(262145)
+    if len(payload) > 262144:
+        raise ValueError("Intel installation request is too large")
+    approved = json.loads(payload) if payload else None
+    if payload and not isinstance(approved, dict):
+        raise ValueError("Invalid Intel installation request")
+    if approved is None:
+        apt_update()
+    native_package = f"{package}:amd64"
+    pending = install(native_package, approved)
+    if pending is not None:
+        print(INTEL_INSTALL_CONFIRMATION, flush=True)
+        print(json.dumps(pending), flush=True)
+        return
+    if not package_is_installed(native_package):
+        raise RuntimeError(f"{package} is not installed")
+
+
 def install_printing_support() -> None:
     apt_update()
     run(["apt-get", "install", "-y", *PRINTING_PACKAGES])
@@ -250,25 +389,59 @@ def resume_print_queues() -> None:
             run(["cupsenable", match.group(1)])
 
 
+
+def require_pro_license_exact() -> None:
+    """Verify the signed offline Pro license against exact hardware fingerprint."""
+    try:
+        from anduinos_license.state import read_system_license
+    except ModuleNotFoundError:
+        from pathlib import Path as _Path
+        _src = _Path(__file__).resolve().parents[2] / "anduinos-about" / "src"
+        if str(_src) not in sys.path:
+            sys.path.insert(0, str(_src))
+        from anduinos_license.state import read_system_license
+
+    status = read_system_license(require_exact_hardware=True)
+    if not status.licensed:
+        raise RuntimeError(
+            "A valid AnduinOS 2 Pro activation is required on this device. Open About AnduinOS (aosver) to activate."
+        )
+
+
 def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
         return 77
     try:
         match arguments:
-            case ["encryption-inspect"] | ["encryption-change"]:
+            case ["encryption-inspect"]:
                 from anduinos_driver_center.encryption_credentials import main as credentials
-                return credentials(arguments[0].removeprefix("encryption-"), sys.stdin)
+                return credentials("inspect", sys.stdin)
+            case ["encryption-change"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.encryption_credentials import main as credentials
+                return credentials("change", sys.stdin)
+            case ["encryption-keyboard"] | ["encryption-keyboard", _]:
+                if len(arguments) == 2:
+                    require_pro_license_exact()
+                from anduinos_secureboot.grub import unlock_keyboard_settings
+                print(json.dumps(unlock_keyboard_settings(arguments[1] if len(arguments) == 2 else None)))
+                return 0
             case ["recovery-prepare"]:
+                require_pro_license_exact()
+                from anduinos_driver_center.recovery import require_recovery_bootloader
+                require_recovery_bootloader()
                 from anduinos_driver_center.recovery_partition import prepare
                 payload = sys.stdin.read(16385)
                 if len(payload) > 16384:
                     raise ValueError("Recovery preparation request is too large")
                 prepare(json.loads(payload))
             case ["recovery-install"]:
+                require_pro_license_exact()
                 from anduinos_driver_center.recovery import install_recovery
                 install_recovery()
             case ["recovery-boot"]:
+                require_pro_license_exact()
                 from anduinos_driver_center.recovery import repair_boot
                 repair_boot()
             case ["intel-inspect"]:
@@ -284,6 +457,8 @@ def main(arguments: list[str]) -> int:
             case ["intel-reset"]:
                 from anduinos_driver_center.intel_graphics_settings import apply
                 apply(None)
+            case ["install-intel-acceleration", package]:
+                install_intel_acceleration(package)
             case ["install", package]:
                 install_driver(package)
             case ["install-recommended"]:
