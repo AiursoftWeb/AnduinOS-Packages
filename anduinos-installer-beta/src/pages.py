@@ -5041,7 +5041,7 @@ def _manual_planned_partition_bar(disk, draft, lang):
     annotations: list[tuple[int, str, str]] = []
     kind_map = {
         ManualDiskSegmentKind.NEW_ESP: "efi",
-        ManualDiskSegmentKind.NEW_ROOT: "linux",
+        ManualDiskSegmentKind.NEW_ROOT: "anduin_root",
         ManualDiskSegmentKind.NEW_SWAP: "swap",
         ManualDiskSegmentKind.NEW_RECOVERY: "other",
         ManualDiskSegmentKind.FREE: "free",

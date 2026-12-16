@@ -249,6 +249,7 @@ class WizardShellTests(unittest.TestCase):
         kinds = [seg.kind for seg in bars[0]._segments]
         self.assertIn("efi", kinds)
         self.assertIn("linux", kinds)
+        self.assertIn("anduin_root", kinds)
         self.assertGreaterEqual(len(bars[0]._annotations), 2)
         self.assertEqual(bars[0].get_content_height(), 48)
 

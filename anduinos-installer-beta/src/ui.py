@@ -561,11 +561,12 @@ class PartitionSegment:
 
 
 _PARTITION_RGB = {
-    "efi": (0.898, 0.647, 0.039),       # #e5a50a warm amber
-    "windows": (0.208, 0.518, 0.894),   # #3584e4 calm blue
-    "linux": (0.180, 0.761, 0.494),     # #2ec27e emerald
-    "swap": (0.569, 0.255, 0.675),      # #9141ac muted violet
-    "other": (0.467, 0.463, 0.482),     # #77767b cool steel
+    "efi": (0.898, 0.647, 0.039),           # #e5a50a warm amber
+    "windows": (0.208, 0.518, 0.894),       # #3584e4 calm blue
+    "linux": (0.180, 0.761, 0.494),         # #2ec27e emerald (existing Linux)
+    "anduin_root": (0.024, 0.714, 0.831),   # #06b6d4 vibrant sky-cyan (new AnduinOS root)
+    "swap": (0.569, 0.255, 0.675),          # #9141ac muted violet
+    "other": (0.467, 0.463, 0.482),         # #77767b cool steel
 }
 
 
@@ -762,5 +763,19 @@ class PartitionBar(Gtk.DrawingArea):
                 cr.set_source_rgba(r, g, b, 0.92 if is_dark else 0.88)
             cr.rectangle(sx, bar_y, seg_w, bar_h)
             cr.fill()
+            if seg.kind == "anduin_root" and seg_w >= 8.0:
+                cr.save()
+                cr.rectangle(sx, bar_y, seg_w, bar_h)
+                cr.clip()
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.22 if is_dark else 0.26)
+                cr.set_line_width(2.0)
+                step = 8.0
+                x_pos = sx - bar_h
+                while x_pos < sx + seg_w + bar_h:
+                    cr.move_to(x_pos, bar_y + bar_h)
+                    cr.line_to(x_pos + bar_h, bar_y)
+                    x_pos += step
+                cr.stroke()
+                cr.restore()
         cr.restore()
 
