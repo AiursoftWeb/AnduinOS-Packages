@@ -238,6 +238,93 @@ class WizardShellTests(unittest.TestCase):
         self.assertTrue(ok0 and ok1)
         self.assertAlmostEqual(b0.get_x(), b1.get_x(), delta=0.5)
 
+    def test_manual_partition_bar_reflects_live_draft_changes(self):
+        import pages
+        from test_manual_layout import manual_disk, selection
+
+        disk = manual_disk()
+        initial = pages._manual_planned_partition_bar(disk, selection(), "en_US")
+        bars = [w for w in _walk_widgets(initial) if isinstance(w, ui.PartitionBar)]
+        self.assertEqual(len(bars), 1)
+        kinds = [seg.kind for seg in bars[0]._segments]
+        self.assertIn("efi", kinds)
+        self.assertIn("linux", kinds)
+        self.assertIn("anduin_root", kinds)
+        self.assertGreaterEqual(len(bars[0]._annotations), 2)
+        self.assertEqual(bars[0].get_content_height(), 48)
+
+    def test_manual_storage_target_and_editor_cards_align_horizontally(self):
+        from unittest.mock import Mock, patch
+        import pages
+        from installer_core.model import Architecture, Firmware, SecureBoot
+        from installer_core.probe import PlatformProbe
+        from installer_core.storage_inventory import StorageInventory
+        from installer_core.storage_ui import build_storage_workflow
+        from test_manual_layout import manual_disk, selection
+
+        disk = manual_disk()
+        platform = PlatformProbe(Architecture.AMD64, Firmware.UEFI, SecureBoot.DISABLED)
+        workflow = build_storage_workflow(
+            StorageInventory((disk,), "f" * 64),
+            platform,
+            physical_memory_probe=lambda: 8 * 1024**3,
+        )
+        shared = {
+            "lang": "en_US",
+            "disk": disk.identity.path,
+            "disk_stable_id": disk.identity.stable_id,
+            "disk_topology_digest": disk.topology_digest,
+            "disk_size": "128.0 GiB",
+            "disk_size_bytes": disk.identity.expected_size_bytes,
+            "disk_model": "NVMe SSD 128G",
+            "filesystem": "btrfs",
+            "manual_storage_selection_model": selection(),
+        }
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        nav, _split, _sidebar = installer_main.build_installer_shell(
+            window, shared, "AnduinOS Installer"
+        )
+        nav.set_animate_transitions(False)
+        nav.push(_dummy_page("disk", "Disk"))
+        request = Mock()
+        with patch("pages.LatestBackgroundRequest", return_value=request):
+            adv = pages.build_advanced_storage_page(shared, nav)
+            nav.push(adv)
+            window.present()
+            _settle(0.3)
+            request.start.call_args.args[1](workflow, None)
+            _settle(0.35)
+
+            notices = [
+                w for w in _walk_widgets(adv)
+                if isinstance(w, Gtk.Box) and w.has_css_class("installer-callout")
+            ]
+            cards = [
+                w for w in _walk_widgets(adv)
+                if isinstance(w, Gtk.Box) and w.has_css_class("installer-card")
+            ]
+            self.assertEqual(len(notices), 1)
+            self.assertEqual(len(cards), 1)
+            ok0, b0 = notices[0].compute_bounds(window)
+            ok1, b1 = cards[0].compute_bounds(window)
+            self.assertTrue(ok0 and ok1)
+            self.assertAlmostEqual(b0.get_x(), b1.get_x(), delta=1.0)
+            self.assertAlmostEqual(b0.get_width(), b1.get_width(), delta=1.0)
+            # No redundant ViewSwitcher tabs remain.
+            switchers = [
+                w for w in _walk_widgets(adv) if isinstance(w, Adw.ViewSwitcher)
+            ]
+            self.assertEqual(switchers, [])
+
+
+def _walk_widgets(widget):
+    yield widget
+    child = widget.get_first_child()
+    while child is not None:
+        yield from _walk_widgets(child)
+        child = child.get_next_sibling()
+
 
 if __name__ == "__main__":
     unittest.main()

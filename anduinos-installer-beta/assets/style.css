@@ -488,10 +488,10 @@ listview.installer-list-view {
 }
 
 .installer-callout {
-  background-color: alpha(@accent_bg_color, 0.10);
-  border: 1px solid alpha(@accent_bg_color, 0.20);
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
+  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.10));
   border-radius: 14px;
-  padding: 11px 14px;
+  padding: 11px 16px;
 }
 
 .installer-warning-card {
@@ -874,6 +874,7 @@ button.china-source-choice:checked {
 .partition-dot-efi { background-color: #e5a50a; }
 .partition-dot-windows { background-color: #3584e4; }
 .partition-dot-linux { background-color: #2ec27e; }
+.partition-dot-anduin_root { background-color: #06b6d4; }
 .partition-dot-swap { background-color: #9141ac; }
 .partition-dot-other { background-color: #77767b; }
 .partition-dot-free {
@@ -894,5 +895,54 @@ button.china-source-choice:checked {
 .summary-tech-line {
   font-size: 12.5px;
   color: alpha(@window_fg_color, 0.76);
+}
+
+/* Live proportional PartitionBar inside Advanced Manual Partitioning header */
+.manual-live-partition-bar {
+  margin-top: 2px;
+}
+
+/* Ceremonial Installation Complete result card */
+.complete-result-card {
+  padding: 28px 38px;
+}
+
+.complete-result-card-compact {
+  padding: 16px 26px;
+}
+
+.complete-hero {
+  margin-bottom: 2px;
+}
+
+.complete-status-badge {
+  background-color: #2ec27e;
+  color: white;
+  border-radius: 999px;
+  padding: 4px;
+  border: 2px solid var(--velvet-mid, @window_bg_color);
+}
+
+.complete-status-badge-warning {
+  background-color: #e5a50a;
+  color: #101824;
+}
+
+.complete-meta-strip {
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+
+.complete-meta-pill {
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
+  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.09));
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  color: alpha(@window_fg_color, 0.84);
+}
+
+.complete-meta-pill image {
+  color: var(--accent-color, @accent_color);
 }
 
