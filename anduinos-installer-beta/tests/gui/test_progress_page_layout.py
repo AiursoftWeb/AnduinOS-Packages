@@ -383,3 +383,45 @@ class ProgressPageLayoutTests(unittest.TestCase):
             step_bounds.get_y() + step_bounds.get_height(),
             scroll_bounds.get_y() + scroll_bounds.get_height(),
         )
+
+    def test_completed_view_displays_brand_logo_and_factual_meta_pills(self):
+        from installer_core.model import Firmware
+
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        navigation = Adw.NavigationView()
+        window.set_content(navigation)
+        plan = SimpleNamespace(
+            regional=SimpleNamespace(input_methods=()),
+            platform=SimpleNamespace(
+                firmware=Firmware.UEFI,
+                secure_boot=SecureBoot.DISABLED,
+            ),
+        )
+        shared = {
+            "lang": "en_US",
+            "development_mode": False,
+            "disk": "/dev/vda",
+            "filesystem": "btrfs",
+            "disk_password": "secret",
+        }
+        fake_thread = lambda target, daemon: SimpleNamespace(start=target)
+        with (patch("pages.ordered_progress_steps", return_value=[]),
+              patch("pages.ExecutorClient") as client,
+              patch("pages.threading.Thread", side_effect=fake_thread),
+              patch("pages.GLib.timeout_add_seconds", return_value=0)):
+            client.return_value.run.return_value = (True, "")
+            page = pages.build_progress_page(plan, shared, navigation)
+        navigation.add(page)
+        window.present()
+        _settle()
+        widgets = list(_descendants(page))
+        self.assertTrue(any(w.has_css_class("complete-result-card") for w in widgets))
+        self.assertTrue(any(w.has_css_class("complete-status-badge") for w in widgets))
+        pill_texts = [
+            w.get_text() for w in widgets
+            if isinstance(w, Gtk.Label) and w.get_mapped()
+        ]
+        self.assertIn("/dev/vda · Btrfs", pill_texts)
+        self.assertIn("LUKS2", pill_texts)
+        self.assertIn("UEFI", pill_texts)

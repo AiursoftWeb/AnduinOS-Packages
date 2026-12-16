@@ -238,6 +238,27 @@ class WizardShellTests(unittest.TestCase):
         self.assertTrue(ok0 and ok1)
         self.assertAlmostEqual(b0.get_x(), b1.get_x(), delta=0.5)
 
+    def test_manual_partition_bar_reflects_live_draft_changes(self):
+        import pages
+        from test_manual_layout import manual_disk, selection
+
+        disk = manual_disk()
+        initial = pages._manual_planned_partition_bar(disk, selection(), "en_US")
+        bars = [w for w in _walk_widgets(initial) if isinstance(w, ui.PartitionBar)]
+        self.assertEqual(len(bars), 1)
+        kinds = [seg.kind for seg in bars[0]._segments]
+        self.assertIn("efi", kinds)
+        self.assertIn("linux", kinds)
+        self.assertIn("swap", kinds)
+
+
+def _walk_widgets(widget):
+    yield widget
+    child = widget.get_first_child()
+    while child is not None:
+        yield from _walk_widgets(child)
+        child = child.get_next_sibling()
+
 
 if __name__ == "__main__":
     unittest.main()

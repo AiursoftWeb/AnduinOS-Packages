@@ -5031,6 +5031,85 @@ def _manual_disk_map_track(
     return annotated_track
 
 
+def _manual_planned_partition_bar(disk, draft, lang):
+    """Build a live proportional PartitionBar + compact legend from planned manual layout."""
+
+    disk_map = build_manual_disk_map(disk, draft)
+    by_partuuid = {item.identity.partuuid: item for item in disk.partitions}
+    bar_segments: list[PartitionSegment] = []
+    legend_entries: list[tuple[str, str, int]] = []
+    kind_map = {
+        ManualDiskSegmentKind.NEW_ESP: "efi",
+        ManualDiskSegmentKind.NEW_ROOT: "linux",
+        ManualDiskSegmentKind.NEW_SWAP: "swap",
+        ManualDiskSegmentKind.NEW_RECOVERY: "other",
+        ManualDiskSegmentKind.FREE: "free",
+    }
+    for seg in disk_map.planned:
+        size_bytes = max(0, seg.size_mib) * MIB
+        if size_bytes <= 0:
+            continue
+        if seg.kind in kind_map:
+            bar_kind = kind_map[seg.kind]
+        else:
+            partuuid = seg.segment_id.split(":", 1)[1] if ":" in seg.segment_id else ""
+            existing = by_partuuid.get(partuuid)
+            bar_kind = (
+                classify_partition_kind(
+                    existing.filesystem_type,
+                    existing.flags,
+                    size_bytes,
+                )
+                if existing is not None
+                else "other"
+            )
+        label = _manual_segment_title(seg, lang, compact=True)
+        bar_segments.append(PartitionSegment(size_bytes, bar_kind, label))
+        legend_entries.append((bar_kind, label, size_bytes))
+
+    total_bytes = max(
+        disk.identity.expected_size_bytes,
+        sum(s.size_bytes for s in bar_segments),
+    )
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    box.append(PartitionBar(tuple(bar_segments), total_bytes))
+
+    if legend_entries:
+        legend = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=12,
+            halign=Gtk.Align.START,
+        )
+        legend.add_css_class("manual-live-legend")
+        shown = legend_entries[:5]
+        for bar_kind, label, size_bytes in shown:
+            item = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=5,
+                valign=Gtk.Align.CENTER,
+            )
+            dot = Gtk.Box(valign=Gtk.Align.CENTER)
+            dot.add_css_class("partition-legend-dot")
+            dot.add_css_class(f"partition-dot-{bar_kind}")
+            caption = Gtk.Label(
+                label=f"{label} · {_human_size(size_bytes)}",
+                ellipsize=Pango.EllipsizeMode.END,
+                max_width_chars=24,
+            )
+            caption.add_css_class("partition-legend-item")
+            caption.add_css_class("numeric")
+            item.append(dot)
+            item.append(caption)
+            legend.append(item)
+        extra = len(legend_entries) - len(shown)
+        if extra > 0:
+            more = Gtk.Label(label=f"+{extra}")
+            more.add_css_class("partition-legend-item")
+            legend.append(more)
+        box.append(legend)
+    return box
+
+
 def _manual_disk_map_panel(disk, draft, lang):
     disk_map = build_manual_disk_map(disk, draft)
     panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -5148,16 +5227,21 @@ def build_advanced_storage_page(shared, nav_view):
     )
 
     disk_notice = Gtk.Box(
-        orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=12,
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=8,
         margin_start=48,
         margin_end=48,
     )
     disk_notice.add_css_class("installer-callout")
+    disk_header_row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=12,
+        valign=Gtk.Align.CENTER,
+    )
     disk_icon = Gtk.Image.new_from_icon_name("drive-harddisk-symbolic")
-    disk_icon.set_pixel_size(24)
-    disk_notice.append(disk_icon)
-    disk_copy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    disk_icon.set_pixel_size(22)
+    disk_header_row.append(disk_icon)
+    disk_copy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
     target = Gtk.Label(
         label=_("Target: {disk} ({size} — {model})", lang).format(
             disk=shared.get("disk", "?"),
@@ -5182,7 +5266,11 @@ def build_advanced_storage_page(shared, nav_view):
         )
         windows_notice.add_css_class("dim-label")
         disk_copy.append(windows_notice)
-    disk_notice.append(disk_copy)
+    disk_header_row.append(disk_copy)
+    disk_notice.append(disk_header_row)
+    live_bar_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    live_bar_box.add_css_class("manual-live-partition-bar")
+    disk_notice.append(live_bar_box)
     content.append(disk_notice)
 
     workspace = Adw.ViewStack(vexpand=True)
@@ -6087,6 +6175,8 @@ def build_advanced_storage_page(shared, nav_view):
             if draft.reinitialize_gpt
             else _("Initialize New GPT", lang)
         )
+        _clear_box(live_bar_box)
+        live_bar_box.append(_manual_planned_partition_bar(disk, draft, lang))
         _clear_box(disk_map_box)
         disk_map_box.append(_manual_disk_map_panel(disk, draft, lang))
 
@@ -8559,23 +8649,101 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
 
     result_box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=16,
+        spacing=14,
         valign=Gtk.Align.CENTER,
         halign=Gtk.Align.CENTER,
         vexpand=True,
         margin_start=32,
         margin_end=32,
+        margin_top=16,
+        margin_bottom=16,
     )
     result_box.add_css_class("installer-card")
-    result_icon = Gtk.Image(pixel_size=72)
+    result_box.add_css_class("complete-result-card")
+
+    result_hero = Gtk.Overlay(halign=Gtk.Align.CENTER)
+    result_hero.add_css_class("complete-hero")
+    result_logo = fixed_icon("anduinos-logo", 60)
+    result_hero.set_child(result_logo)
+    result_badge = Gtk.Box(
+        halign=Gtk.Align.END,
+        valign=Gtk.Align.END,
+    )
+    result_badge.add_css_class("complete-status-badge")
+    result_icon = Gtk.Image.new_from_icon_name("object-select-symbolic")
+    result_icon.set_pixel_size(14)
+    result_badge.append(result_icon)
+    result_hero.add_overlay(result_badge)
+
     result_label = Gtk.Label(wrap=True, justify=Gtk.Justification.CENTER)
     result_label.add_css_class("title-1")
     result_sub = Gtk.Label(
         wrap=True,
         justify=Gtk.Justification.CENTER,
-        max_width_chars=72,
+        max_width_chars=64,
     )
     result_sub.add_css_class("dim-label")
+
+    result_meta = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=8,
+        halign=Gtk.Align.CENTER,
+        visible=False,
+    )
+    result_meta.add_css_class("complete-meta-strip")
+
+    def _add_meta_pill(icon_name: str, text: str) -> None:
+        pill = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=6,
+            valign=Gtk.Align.CENTER,
+        )
+        pill.add_css_class("complete-meta-pill")
+        ic = Gtk.Image.new_from_icon_name(icon_name)
+        ic.set_pixel_size(14)
+        lbl = Gtk.Label(label=text)
+        lbl.add_css_class("numeric")
+        pill.append(ic)
+        pill.append(lbl)
+        result_meta.append(pill)
+
+    disk_summary = str(shared.get("disk") or "").strip()
+    if not disk_summary:
+        plan_target = getattr(getattr(plan, "storage", None), "target_disk", None)
+        if plan_target:
+            disk_summary = str(plan_target)
+    fs_raw = str(shared.get("filesystem") or "").strip()
+    if not fs_raw:
+        plan_fs = getattr(getattr(plan, "storage", None), "filesystem", None)
+        if plan_fs is not None:
+            fs_raw = getattr(plan_fs, "value", str(plan_fs))
+    if disk_summary or fs_raw:
+        fs_nice = (
+            fs_raw.upper()
+            if fs_raw.lower() == "ext4"
+            else fs_raw.title()
+            if fs_raw
+            else ""
+        )
+        disk_text = " · ".join(p for p in (disk_summary, fs_nice) if p)
+        _add_meta_pill("drive-harddisk-symbolic", disk_text)
+
+    is_encrypted = bool(shared.get("disk_password")) or (
+        getattr(getattr(plan, "storage", None), "encryption", None)
+        is EncryptionMode.LUKS2
+    )
+    if is_encrypted:
+        _add_meta_pill("changes-prevent-symbolic", "LUKS2")
+
+    firmware_obj = getattr(getattr(plan, "platform", None), "firmware", None)
+    if firmware_obj is not None:
+        fw_text = getattr(firmware_obj, "value", str(firmware_obj)).upper()
+        if plan.platform.secure_boot is SecureBoot.ENABLED:
+            fw_text = f"{fw_text} · MOK"
+        _add_meta_pill("security-high-symbolic", fw_text)
+
+    result_meta.set_visible(result_meta.get_first_child() is not None)
+
     secure_boot_notice = Gtk.Label(
         label=_("After restart, MOKManager will open. Choose Enroll MOK → Continue → Yes, then enter password 123456.", lang),
         visible=False,
@@ -8598,7 +8766,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         reboot_label,
         lang,
         lambda: _do_reboot(),
-        css_classes=["suggested-action"],
+        css_classes=["suggested-action", "pill"],
     )
     reboot_btn.set_child(Gtk.Label(
         label=_(reboot_label, lang),
@@ -8607,19 +8775,22 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         justify=Gtk.Justification.CENTER,
     ))
     reboot_btn.set_halign(Gtk.Align.CENTER)
-    reboot_btn.set_margin_top(8)
+    reboot_btn.set_margin_top(6)
     reboot_btn.set_visible(False)
-    result_box.append(result_icon)
+    result_box.append(result_hero)
     result_box.append(result_label)
     result_box.append(result_sub)
+    result_box.append(result_meta)
     result_box.append(secure_boot_notice)
     result_box.append(enrollment_frame)
     result_box.append(reboot_btn)
+    result_clamp = Adw.Clamp(maximum_size=640, tightening_threshold=480)
+    result_clamp.set_child(result_box)
     result_scroll = _scrolled_window(
         vexpand=True,
         hscrollbar_policy=Gtk.PolicyType.NEVER,
     )
-    result_scroll.set_child(result_box)
+    result_scroll.set_child(result_clamp)
 
     mode_stack = Gtk.Stack(
         transition_type=Gtk.StackTransitionType.CROSSFADE,
@@ -8706,7 +8877,8 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
                 progress.set_fraction(1.0)
                 progress.set_text("100%")
                 progress_status.set_label(_("Installation complete", lang))
-                result_icon.set_from_icon_name("emblem-ok-symbolic")
+                result_icon.set_from_icon_name("object-select-symbolic")
+                result_badge.remove_css_class("complete-status-badge-warning")
                 if shared.get("development_mode"):
                     result_label.set_label(
                         _("Development simulation completed", lang)
@@ -8737,6 +8909,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
                     progress_status.set_label(heading)
                     result_label.set_label(heading)
                     result_icon.set_from_icon_name("dialog-warning-symbolic")
+                    result_badge.add_css_class("complete-status-badge-warning")
                     result_sub.set_label(
                         "\n".join("• " + step_titles[step] for step in incomplete)
                         + "\n\n" + result_sub.get_label()
@@ -8750,7 +8923,8 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
                 if secure_boot_notice.get_visible():
                     result_box.set_valign(Gtk.Align.START)
                     result_box.set_spacing(8)
-                    result_icon.set_pixel_size(32)
+                    result_box.add_css_class("complete-result-card-compact")
+                    result_logo.set_pixel_size(40)
                 reboot_btn.set_visible(True)
                 reboot_btn.set_sensitive(not shared.get("development_mode"))
                 if shared.get("development_mode"):
