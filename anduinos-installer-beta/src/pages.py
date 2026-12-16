@@ -5038,6 +5038,7 @@ def _manual_planned_partition_bar(disk, draft, lang):
     by_partuuid = {item.identity.partuuid: item for item in disk.partitions}
     bar_segments: list[PartitionSegment] = []
     legend_entries: list[tuple[str, str, int]] = []
+    annotations: list[tuple[int, str, str]] = []
     kind_map = {
         ManualDiskSegmentKind.NEW_ESP: "efi",
         ManualDiskSegmentKind.NEW_ROOT: "linux",
@@ -5064,15 +5065,25 @@ def _manual_planned_partition_bar(disk, draft, lang):
                 else "other"
             )
         label = _manual_segment_title(seg, lang, compact=True)
+        seg_index = len(bar_segments)
         bar_segments.append(PartitionSegment(size_bytes, bar_kind, label))
         legend_entries.append((bar_kind, label, size_bytes))
+        callout = _manual_segment_annotation(seg, draft.reused_esp_partuuid, lang)
+        if callout is not None:
+            annotations.append((seg_index, callout[0], bar_kind))
 
     total_bytes = max(
         disk.identity.expected_size_bytes,
         sum(s.size_bytes for s in bar_segments),
     )
     box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    box.append(PartitionBar(tuple(bar_segments), total_bytes))
+    box.append(
+        PartitionBar(
+            tuple(bar_segments),
+            total_bytes,
+            annotations=tuple(annotations),
+        )
+    )
 
     if legend_entries:
         legend = Gtk.Box(
@@ -5229,8 +5240,6 @@ def build_advanced_storage_page(shared, nav_view):
     disk_notice = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=8,
-        margin_start=48,
-        margin_end=48,
     )
     disk_notice.add_css_class("installer-callout")
     disk_header_row = Gtk.Box(
@@ -5271,52 +5280,19 @@ def build_advanced_storage_page(shared, nav_view):
     live_bar_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
     live_bar_box.add_css_class("manual-live-partition-bar")
     disk_notice.append(live_bar_box)
-    content.append(disk_notice)
-
-    workspace = Adw.ViewStack(vexpand=True)
-    switcher = Adw.ViewSwitcher(
-        stack=workspace,
-        policy=Adw.ViewSwitcherPolicy.WIDE,
-        halign=Gtk.Align.CENTER,
-    )
-    switcher.add_css_class("manual-storage-switcher")
-    content.append(switcher)
-
-    planner = Gtk.Box(
+    disk_notice_wrap = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
-        spacing=12,
         margin_start=48,
         margin_end=48,
-        margin_top=8,
     )
-    planner.add_css_class("installer-card")
-    disk_map_box = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=8,
-    )
-    disk_map_box.append(
-        Gtk.Label(label=_("Loading storage devices…", lang), xalign=0)
-    )
-    planner.append(disk_map_box)
-    planning_scroll = _scrolled_window(
-        inset=True,
-        hscrollbar_policy=Gtk.PolicyType.NEVER,
-        vexpand=True,
-    )
-    planning_scroll.set_child(clamp_content(planner, 980))
-    workspace.add_titled_with_icon(
-        planning_scroll,
-        "plan",
-        _("Planned result", lang),
-        "drive-harddisk-symbolic",
-    )
+    disk_notice_wrap.append(clamp_content(disk_notice, 980))
+    content.append(disk_notice_wrap)
 
     editor = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,
         spacing=12,
-        margin_start=48,
-        margin_end=48,
-        margin_top=8,
+        margin_top=4,
+        margin_bottom=12,
     )
     editor.add_css_class("installer-card")
 
@@ -5481,19 +5457,19 @@ def build_advanced_storage_page(shared, nav_view):
     loading.append(loading_progress)
     editor.append(loading)
 
+    editor_wrap = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        margin_start=48,
+        margin_end=48,
+    )
+    editor_wrap.append(clamp_content(editor, 980))
     editing_scroll = _scrolled_window(
-        inset=True,
         hscrollbar_policy=Gtk.PolicyType.NEVER,
         vexpand=True,
     )
-    editing_scroll.set_child(clamp_content(editor, 980))
-    workspace.add_titled_with_icon(
-        editing_scroll,
-        "edit",
-        _("Edit", lang),
-        "document-edit-symbolic",
-    )
-    content.append(workspace)
+    editing_scroll.set_overlay_scrolling(True)
+    editing_scroll.set_child(editor_wrap)
+    content.append(editing_scroll)
 
     workflow = None
     disk = None
@@ -6177,8 +6153,6 @@ def build_advanced_storage_page(shared, nav_view):
         )
         _clear_box(live_bar_box)
         live_bar_box.append(_manual_planned_partition_bar(disk, draft, lang))
-        _clear_box(disk_map_box)
-        disk_map_box.append(_manual_disk_map_panel(disk, draft, lang))
 
         _clear_box(existing_box)
         deleted = set(draft.deleted_partuuids)

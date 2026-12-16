@@ -10,8 +10,10 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("GdkPixbuf", "2.0")
+gi.require_version("Pango", "1.0")
+gi.require_version("PangoCairo", "1.0")
 
-from gi.repository import Adw, Gdk, GdkPixbuf, Gtk
+from gi.repository import Adw, Gdk, GdkPixbuf, Gtk, Pango, PangoCairo
 
 from i18n import _, N_
 from languages import DEFAULT_LANGUAGE, LANGUAGES
@@ -605,13 +607,31 @@ def _rounded_rect_path(cr, x: float, y: float, w: float, h: float, r: float) -> 
 
 
 class PartitionBar(Gtk.DrawingArea):
-    """Proportional rounded-pill partition layout bar drawn via Cairo."""
+    """Proportional rounded-pill partition layout bar drawn via Cairo.
 
-    def __init__(self, segments: tuple[PartitionSegment, ...], total_bytes: int):
+    When *annotations* is supplied (sequence of ``(segment_index, text, kind)``),
+    the bar reserves a compact callout strip above the track with non-overlapping
+    pills and pointer arrows aimed at each annotated segment's exact center.
+    """
+
+    def __init__(
+        self,
+        segments: tuple[PartitionSegment, ...],
+        total_bytes: int,
+        *,
+        annotations: tuple[tuple[int, str, str], ...] = (),
+    ):
         super().__init__(hexpand=True)
         self._segments = tuple(s for s in segments if s.size_bytes > 0)
         self._total_bytes = max(int(total_bytes), 1)
-        self.set_content_height(14)
+        self._annotations = tuple(
+            (idx, str(text), str(kind))
+            for idx, text, kind in annotations
+            if 0 <= idx < len(self._segments) and str(text).strip()
+        )
+        self._bar_height = 14
+        self._callout_height = 34 if self._annotations else 0
+        self.set_content_height(self._bar_height + self._callout_height)
         self.add_css_class("partition-bar")
         self.set_draw_func(self._on_draw)
 
@@ -623,35 +643,124 @@ class PartitionBar(Gtk.DrawingArea):
         track_rgba = (1.0, 1.0, 1.0, 0.09) if is_dark else (0.0, 0.0, 0.0, 0.08)
         free_rgba = (1.0, 1.0, 1.0, 0.14) if is_dark else (0.0, 0.0, 0.0, 0.11)
 
-        radius = min(height / 2.0, 6.0)
-        # Clip everything to one clean outer pill track
-        _rounded_rect_path(cr, 0.0, 0.0, float(width), float(height), radius)
+        bar_h = float(min(self._bar_height, height))
+        bar_y = float(height) - bar_h
+        radius = min(bar_h / 2.0, 6.0)
+
+        # Compute exact proportional segment geometry once for both bar and callouts.
+        rects: list[tuple[PartitionSegment, float, float]] = []
+        if self._segments:
+            gap = 2.0 if len(self._segments) > 1 else 0.0
+            usable = max(1.0, float(width) - gap * (len(self._segments) - 1))
+            total_seg_bytes = max(self._total_bytes, sum(s.size_bytes for s in self._segments))
+            min_px = 6.0 if usable >= 12.0 * len(self._segments) else 2.0
+            raw_widths = [max(min_px, usable * (s.size_bytes / total_seg_bytes)) for s in self._segments]
+            total_raw = sum(raw_widths)
+            scale = usable / total_raw if total_raw > usable else 1.0
+            widths = [w * scale for w in raw_widths]
+            x = 0.0
+            for seg, seg_w in zip(self._segments, widths):
+                rects.append((seg, x, seg_w))
+                x += seg_w + gap
+
+        # Draw optional callout pills + pointer arrows above the bar.
+        if self._annotations and rects and bar_y >= 26.0:
+            pill_h = 20.0
+            pill_y = 0.0
+            pad_x = 8.0
+            min_gap = 6.0
+            font = Pango.FontDescription.from_string("Sans Bold 8.5")
+
+            measured: list[dict] = []
+            for idx, text, kind in sorted(self._annotations, key=lambda item: item[0]):
+                _seg, sx, sw = rects[idx]
+                cx = sx + sw / 2.0
+                layout = PangoCairo.create_layout(cr)
+                layout.set_font_description(font)
+                layout.set_text(text, -1)
+                tw, th = layout.get_pixel_size()
+                pw = min(float(width), tw + pad_x * 2.0)
+                px = max(0.0, min(float(width) - pw, cx - pw / 2.0))
+                measured.append({
+                    "cx": cx,
+                    "px": px,
+                    "pw": pw,
+                    "tw": tw,
+                    "th": th,
+                    "layout": layout,
+                    "kind": kind,
+                })
+
+            # De-overlap left-to-right, then gently clamp right-to-left if needed.
+            for i in range(1, len(measured)):
+                prev_right = measured[i - 1]["px"] + measured[i - 1]["pw"] + min_gap
+                if measured[i]["px"] < prev_right:
+                    measured[i]["px"] = prev_right
+            if measured:
+                overflow = (measured[-1]["px"] + measured[-1]["pw"]) - float(width)
+                if overflow > 0:
+                    measured[-1]["px"] = max(0.0, measured[-1]["px"] - overflow)
+                    for i in range(len(measured) - 2, -1, -1):
+                        max_x = measured[i + 1]["px"] - min_gap - measured[i]["pw"]
+                        if measured[i]["px"] > max_x:
+                            measured[i]["px"] = max(0.0, max_x)
+
+            for item in measured:
+                r, g, b = _PARTITION_RGB.get(item["kind"], _PARTITION_RGB["other"])
+                px, pw, cx = item["px"], item["pw"], item["cx"]
+
+                # Pill background + crisp rim
+                _rounded_rect_path(cr, px, pill_y, pw, pill_h, pill_h / 2.0)
+                cr.set_source_rgba(r, g, b, 0.22 if is_dark else 0.16)
+                cr.fill_preserve()
+                cr.set_source_rgba(r, g, b, 0.58 if is_dark else 0.48)
+                cr.set_line_width(1.0)
+                cr.stroke()
+
+                # Pill label
+                if is_dark:
+                    cr.set_source_rgba(1.0, 1.0, 1.0, 0.94)
+                else:
+                    cr.set_source_rgba(r * 0.42, g * 0.42, b * 0.42, 0.96)
+                tx = px + (pw - item["tw"]) / 2.0
+                ty = pill_y + (pill_h - item["th"]) / 2.0
+                cr.move_to(tx, ty)
+                PangoCairo.show_layout(cr, item["layout"])
+
+                # Pointer stem + arrowhead down to exact segment center
+                anchor_x = max(px + 8.0, min(px + pw - 8.0, cx))
+                stem_top = pill_y + pill_h + 1.0
+                tip_y = bar_y - 2.0
+                mid_y = stem_top + (tip_y - stem_top) * 0.45
+                cr.set_source_rgba(r, g, b, 0.85 if is_dark else 0.78)
+                cr.set_line_width(1.5)
+                cr.move_to(anchor_x, stem_top)
+                if abs(anchor_x - cx) > 1.0:
+                    cr.line_to(anchor_x, mid_y)
+                    cr.line_to(cx, mid_y)
+                cr.line_to(cx, tip_y)
+                cr.stroke()
+
+                # Tiny downward chevron arrowhead
+                cr.move_to(cx - 3.5, tip_y - 3.5)
+                cr.line_to(cx, tip_y + 0.5)
+                cr.line_to(cx + 3.5, tip_y - 3.5)
+                cr.stroke()
+
+        # Clip and paint the proportional pill bar track.
+        cr.save()
+        _rounded_rect_path(cr, 0.0, bar_y, float(width), bar_h, radius)
         cr.set_source_rgba(*track_rgba)
         cr.fill_preserve()
         cr.clip()
 
-        if not self._segments:
-            return
-
-        gap = 2.0 if len(self._segments) > 1 else 0.0
-        usable = max(1.0, float(width) - gap * (len(self._segments) - 1))
-        total_seg_bytes = max(self._total_bytes, sum(s.size_bytes for s in self._segments))
-        min_px = 6.0 if usable >= 12.0 * len(self._segments) else 2.0
-
-        raw_widths = [max(min_px, usable * (s.size_bytes / total_seg_bytes)) for s in self._segments]
-        total_raw = sum(raw_widths)
-        # Only scale down if minimum widths exceed usable width; otherwise preserve true free-tail proportion.
-        scale = usable / total_raw if total_raw > usable else 1.0
-        widths = [w * scale for w in raw_widths]
-
-        x = 0.0
-        for seg, seg_w in zip(self._segments, widths):
+        for seg, sx, seg_w in rects:
             if seg.kind == "free":
                 cr.set_source_rgba(*free_rgba)
             else:
                 r, g, b = _PARTITION_RGB.get(seg.kind, _PARTITION_RGB["other"])
                 cr.set_source_rgba(r, g, b, 0.92 if is_dark else 0.88)
-            cr.rectangle(x, 0.0, seg_w, float(height))
+            cr.rectangle(sx, bar_y, seg_w, bar_h)
             cr.fill()
-            x += seg_w + gap
+        cr.restore()
 
