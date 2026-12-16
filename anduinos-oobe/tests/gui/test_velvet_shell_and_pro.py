@@ -56,6 +56,20 @@ class VelvetShellAndProTests(unittest.TestCase):
         self.assertTrue(win.split_view.get_show_sidebar())
         self.assertGreaterEqual(win.sidebar.get_width(), 220)
         self.assertEqual(len(win.sidebar._rows), 6)
+        sidebar_labels = [
+            w.get_label()
+            for w in _walk(win.sidebar)
+            if isinstance(w, oobe.Gtk.Label)
+        ]
+        self.assertIn("AnduinOS", sidebar_labels)
+        self.assertIn(oobe._("Welcome Center"), sidebar_labels)
+        self.assertNotIn(oobe._("AnduinOS Setup"), sidebar_labels)
+        appearance_page = oobe.create_appearance_page()
+        theme_cards = [
+            w for w in _walk(appearance_page)
+            if isinstance(w, oobe.Gtk.ToggleButton) and w.has_css_class("oobe-theme-card")
+        ]
+        self.assertEqual(len(theme_cards), 2)
         self.assertFalse(hasattr(win, "dots"))
         self.assertFalse(win.bottom_bar.get_visible())
 

@@ -892,7 +892,7 @@ def create_appearance_page():
     theme_group = Adw.PreferencesGroup()
     theme_group.set_title(_('Light and Shadow'))
     theme_group.set_description(_('Choose a crisp light theme, or an immersive dark experience.'))
-    theme_group.set_margin_bottom(10)
+    theme_group.set_margin_bottom(6)
     theme_group.set_margin_start(16)
     theme_group.set_margin_end(16)
 
@@ -900,34 +900,14 @@ def create_appearance_page():
     settings = Gio.Settings.new('org.gnome.desktop.interface')
     is_dark = 'dark' in settings.get_string('color-scheme').lower()
 
-    # Big Radio Cards for Theme
-    theme_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
-    theme_box.set_halign(Gtk.Align.CENTER)
-    theme_box.set_margin_top(6)
+    # Miniature desktop preview cards for Light / Dark theme
+    theme_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+    theme_box.set_homogeneous(True)
+    theme_box.set_hexpand(True)
+    theme_box.set_margin_top(4)
 
-    btn_light = Gtk.ToggleButton()
-    light_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    light_icon = _create_image('preferences-desktop-display-randr.svg')
-    light_icon.set_pixel_size(36)
-    light_content.append(light_icon)
-    light_content.append(Gtk.Label(label=_('Light')))
-    light_content.set_margin_top(10)
-    light_content.set_margin_bottom(10)
-    light_content.set_margin_start(36)
-    light_content.set_margin_end(36)
-    btn_light.set_child(light_content)
-
-    btn_dark = Gtk.ToggleButton()
-    dark_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-    dark_icon = _create_image('preferences-desktop-display-nightcolor.svg')
-    dark_icon.set_pixel_size(36)
-    dark_content.append(dark_icon)
-    dark_content.append(Gtk.Label(label=_('Dark')))
-    dark_content.set_margin_top(10)
-    dark_content.set_margin_bottom(10)
-    dark_content.set_margin_start(36)
-    dark_content.set_margin_end(36)
-    btn_dark.set_child(dark_content)
+    btn_light = _oobe_shell.build_theme_preview_card(_('Light'), is_dark=False)
+    btn_dark = _oobe_shell.build_theme_preview_card(_('Dark'), is_dark=True)
 
     btn_light.set_active(not is_dark)
     btn_dark.set_active(is_dark)
@@ -970,11 +950,11 @@ def create_appearance_page():
 
     preview_card = Gtk.Frame()
     preview_card.add_css_class('card')
-    preview_card.set_margin_bottom(10)
+    preview_card.set_margin_bottom(8)
     preview_card.set_margin_start(16)
     preview_card.set_margin_end(16)
     preview = Gtk.DrawingArea()
-    preview.set_size_request(340, 72)
+    preview.set_size_request(340, 62)
 
     def _do_draw(area, cr, w, h):
         draw_preview(

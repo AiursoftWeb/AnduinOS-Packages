@@ -12,6 +12,7 @@ import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, Gdk, GdkPixbuf, Gtk
+import math
 
 
 @dataclass(frozen=True)
@@ -137,6 +138,181 @@ def centered_icon_badge(
     return box
 
 
+def _rounded_rect(cr, x: float, y: float, w: float, h: float, r: float) -> None:
+    r = min(r, w / 2.0, h / 2.0)
+    cr.new_sub_path()
+    cr.arc(x + w - r, y + r, r, -math.pi / 2.0, 0.0)
+    cr.arc(x + w - r, y + h - r, r, 0.0, math.pi / 2.0)
+    cr.arc(x + r, y + h - r, r, math.pi / 2.0, math.pi)
+    cr.arc(x + r, y + r, r, math.pi, 3.0 * math.pi / 2.0)
+    cr.close_path()
+
+
+def _draw_theme_mini_desktop(_area, cr, w: int, h: int, is_dark: bool) -> None:
+    """Render a crisp miniature AnduinOS desktop preview for Light/Dark selection."""
+    if w <= 2 or h <= 2:
+        return
+    # Rounded desktop wallpaper canvas
+    cr.save()
+    _rounded_rect(cr, 0.5, 0.5, w - 1.0, h - 1.0, 8.0)
+    cr.clip()
+
+    # Wallpaper gradient
+    if is_dark:
+        cr.set_source_rgb(0.08, 0.13, 0.22)
+    else:
+        cr.set_source_rgb(0.87, 0.91, 0.97)
+    cr.paint()
+
+    # Soft top-right highlight
+    if is_dark:
+        cr.set_source_rgba(0.24, 0.44, 0.72, 0.26)
+    else:
+        cr.set_source_rgba(0.56, 0.75, 0.96, 0.30)
+    cr.arc(w * 0.85, h * 0.12, max(w, h) * 0.48, 0.0, 2.0 * math.pi)
+    cr.fill()
+
+    # Miniature application window
+    wx = round(w * 0.11)
+    wy = round(h * 0.13)
+    ww = round(w * 0.78)
+    wh = round(h * 0.62)
+    _rounded_rect(cr, wx, wy, ww, wh, 5.5)
+    if is_dark:
+        cr.set_source_rgb(0.115, 0.155, 0.23)
+    else:
+        cr.set_source_rgb(0.99, 0.995, 1.0)
+    cr.fill_preserve()
+    if is_dark:
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.12)
+    else:
+        cr.set_source_rgba(0.08, 0.14, 0.26, 0.11)
+    cr.set_line_width(1.0)
+    cr.stroke()
+
+    # Window title accent pill + two skeleton content bars
+    bar_x = wx + 10
+    accent_w = max(24.0, ww * 0.28)
+    _rounded_rect(cr, bar_x, wy + 8, accent_w, 4.5, 2.2)
+    if is_dark:
+        cr.set_source_rgb(0.38, 0.63, 0.92)
+    else:
+        cr.set_source_rgb(0.21, 0.52, 0.89)
+    cr.fill()
+
+    # Three tiny right-aligned window controls
+    for idx in range(3):
+        cx = wx + ww - 10 - idx * 6.5
+        cy = wy + 10.2
+        cr.arc(cx, cy, 1.7, 0.0, 2.0 * math.pi)
+        if is_dark:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.24)
+        else:
+            cr.set_source_rgba(0.12, 0.18, 0.30, 0.20)
+        cr.fill()
+
+    # Content skeleton lines
+    _rounded_rect(cr, bar_x, wy + 18, ww * 0.54, 4.0, 2.0)
+    if is_dark:
+        cr.set_source_rgba(0.76, 0.84, 0.95, 0.24)
+    else:
+        cr.set_source_rgba(0.20, 0.28, 0.42, 0.20)
+    cr.fill()
+
+    _rounded_rect(cr, bar_x, wy + 26, ww * 0.36, 3.8, 1.9)
+    if is_dark:
+        cr.set_source_rgba(0.76, 0.84, 0.95, 0.14)
+    else:
+        cr.set_source_rgba(0.20, 0.28, 0.42, 0.12)
+    cr.fill()
+
+    # Bottom miniature taskbar strip
+    tb_h = 11.0
+    tb_y = h - tb_h
+    cr.rectangle(0.0, tb_y, w, tb_h)
+    if is_dark:
+        cr.set_source_rgba(0.05, 0.07, 0.12, 0.90)
+    else:
+        cr.set_source_rgba(0.97, 0.98, 1.0, 0.90)
+    cr.fill()
+
+    # Centered miniature taskbar icons
+    dot_colors = (
+        (0.21, 0.52, 0.89),
+        (0.90, 0.42, 0.24),
+        (0.20, 0.72, 0.48),
+        (0.90, 0.68, 0.16),
+    )
+    dot_size = 5.0
+    dot_gap = 4.0
+    total_w = len(dot_colors) * dot_size + (len(dot_colors) - 1) * dot_gap
+    start_x = (w - total_w) / 2.0
+    dot_y = tb_y + (tb_h - dot_size) / 2.0
+    for idx, rgb in enumerate(dot_colors):
+        _rounded_rect(cr, start_x + idx * (dot_size + dot_gap), dot_y, dot_size, dot_size, 1.3)
+        cr.set_source_rgb(*rgb)
+        cr.fill()
+
+    cr.restore()
+
+    # Subtle outer hairline border on the preview canvas
+    _rounded_rect(cr, 0.5, 0.5, w - 1.0, h - 1.0, 8.0)
+    if is_dark:
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.11)
+    else:
+        cr.set_source_rgba(0.08, 0.14, 0.26, 0.12)
+    cr.set_line_width(1.0)
+    cr.stroke()
+
+
+def build_theme_preview_card(label: str, *, is_dark: bool) -> Gtk.ToggleButton:
+    """Create a sleek Light/Dark selector card with a miniature desktop preview."""
+    btn = Gtk.ToggleButton(hexpand=True)
+    btn.add_css_class('flat')
+    btn.add_css_class('oobe-theme-card')
+
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+
+    preview = Gtk.DrawingArea()
+    preview.set_content_height(56)
+    preview.set_hexpand(True)
+    preview.set_draw_func(_draw_theme_mini_desktop, is_dark)
+    box.append(preview)
+
+    footer = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=8,
+        valign=Gtk.Align.CENTER,
+    )
+    title_lbl = Gtk.Label(label=label, xalign=0, hexpand=True)
+    title_lbl.add_css_class('oobe-theme-card-title')
+    footer.append(title_lbl)
+
+    check_badge = centered_icon_badge(
+        'object-select-symbolic', 12, 20, 'oobe-theme-check'
+    )
+    check_icon = check_badge.get_center_widget()
+    footer.append(check_badge)
+    box.append(footer)
+
+    btn.set_child(box)
+
+    def _sync_selected(*_args):
+        active = btn.get_active()
+        if active:
+            btn.add_css_class('is-selected')
+            check_badge.add_css_class('is-selected')
+            check_icon.set_opacity(1.0)
+        else:
+            btn.remove_css_class('is-selected')
+            check_badge.remove_css_class('is-selected')
+            check_icon.set_opacity(0.0)
+
+    btn.connect('notify::active', _sync_selected)
+    _sync_selected()
+    return btn
+
+
 OOBE_CSS = """
 .oobe-window {
   --oobe-accent: #3584e4;
@@ -244,6 +420,10 @@ OOBE_CSS = """
 .oobe-sidebar-title {
   font-size: 15.5px;
   font-weight: 800;
+}
+.oobe-sidebar-subtitle {
+  font-size: 11.5px;
+  opacity: 0.62;
 }
 .oobe-pro-tag {
   font-size: 10px;
@@ -410,6 +590,47 @@ button.oobe-nav-secondary:hover {
   border-radius: 16px;
   padding: 14px 22px;
 }
+
+/* Custom Light/Dark miniature desktop selector cards */
+button.oobe-theme-card {
+  background-color: var(--oobe-surface);
+  border: 1.5px solid var(--oobe-surface-border);
+  border-radius: 14px;
+  padding: 10px 12px 9px 12px;
+  box-shadow: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+button.oobe-theme-card:hover {
+  background-color: var(--oobe-surface-hover);
+}
+button.oobe-theme-card.is-selected {
+  background-color: var(--oobe-active-bg);
+  border-color: var(--oobe-accent);
+}
+.oobe-pro button.oobe-theme-card.is-selected {
+  border-color: #c8a252;
+}
+.oobe-theme-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.oobe-theme-check {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid alpha(@window_fg_color, 0.24);
+  background-color: transparent;
+  color: #ffffff;
+}
+.oobe-theme-check.is-selected {
+  border-color: transparent;
+  background-color: var(--oobe-accent);
+  color: #ffffff;
+}
+.oobe-pro .oobe-theme-check.is-selected {
+  background-color: #c8a252;
+  color: #11151d;
+}
 """
 
 _STYLE_INSTALLED = False
@@ -488,18 +709,37 @@ class OobeStepSidebar(Gtk.Box):
         header.add_css_class('oobe-sidebar-header')
         if os.path.isfile(logo_path):
             header.append(fixed_svg_image(logo_path, 30))
-        brand = Gtk.Label(
-            label=self._t('AnduinOS Setup') if is_oobe else self._t('AnduinOS Welcome'),
-            xalign=0,
+        brand_col = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=1,
+            valign=Gtk.Align.CENTER,
             hexpand=True,
+        )
+        brand_top = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=7,
+            valign=Gtk.Align.CENTER,
+        )
+        brand = Gtk.Label(
+            label='AnduinOS',
+            xalign=0,
             ellipsize=3,
         )
         brand.add_css_class('oobe-sidebar-title')
-        header.append(brand)
+        brand_top.append(brand)
         if is_pro:
             pro_tag = Gtk.Label(label='PRO', valign=Gtk.Align.CENTER)
             pro_tag.add_css_class('oobe-pro-tag')
-            header.append(pro_tag)
+            brand_top.append(pro_tag)
+        brand_col.append(brand_top)
+        sub_brand = Gtk.Label(
+            label=self._t('Welcome Center'),
+            xalign=0,
+            ellipsize=3,
+        )
+        sub_brand.add_css_class('oobe-sidebar-subtitle')
+        brand_col.append(sub_brand)
+        header.append(brand_col)
         self.append(header)
 
         steps_box = Gtk.Box(
