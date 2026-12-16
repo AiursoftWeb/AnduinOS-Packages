@@ -267,7 +267,7 @@ class NetworkTests(unittest.TestCase):
         carousel.set_interactive.assert_called_once_with(False)
         back_btn.set_visible.assert_called_once_with(True)
         next_btn.set_visible.assert_called_once_with(False)
-        next_btn.set_label.assert_called_once_with(oobe._("Next →"))
+        next_btn.set_label.assert_called_once_with(oobe._("Next"))
         next_btn.remove_css_class.assert_called_once_with("suggested-action")
 
     def test_continue_offline_physically_removes_online_pages(self):

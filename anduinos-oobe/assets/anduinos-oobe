@@ -7,7 +7,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 gi.require_version('Gio', '2.0')
 gi.require_version('GdkPixbuf', '2.0')
-from gi.repository import Gtk, Adw, Gio, GLib, Gdk, GdkPixbuf
+from gi.repository import Gtk, Adw, Gio, GLib, Gdk, GdkPixbuf, GObject
 import subprocess
 import os
 import sys
@@ -48,6 +48,7 @@ sys.path.insert(0, _scaling_lib)
 import display_scaling as _display_scaling
 import agents as _agents
 import software_sources as _software_sources
+import oobe_shell as _oobe_shell
 
 OOBE_LAYOUT_STYLES = {
     'modern': 'eleven',
@@ -112,7 +113,10 @@ def _create_image(name):
     icon_path = _icon(name)
     img = Gtk.Image()
     if os.path.isfile(icon_path):
-        img.set_from_file(icon_path)
+        if icon_path.endswith('-symbolic.svg'):
+            img.set_from_gicon(Gio.FileIcon.new(Gio.File.new_for_path(icon_path)))
+        else:
+            img.set_from_file(icon_path)
     else:
         img.set_from_icon_name(icon_path)
     return img
@@ -320,24 +324,20 @@ def _apply_theme(dark):
 # ═══════════════════════════════════════════════════════════════════
 
 class BreathingLogo(Gtk.Box):
-    """The official AnduinOS logo with a breathing pulse animation."""
+    """The official AnduinOS logo with a subtle breathing pulse animation."""
 
-    def __init__(self, size=128):
+    def __init__(self, size=128, icon_name='anduinos-oobe.svg'):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.set_halign(Gtk.Align.CENTER)
         self.set_valign(Gtk.Align.CENTER)
-        # Try to load the official logo from the installed path first,
-        # then fall back to the resources directory
+        bundled = _icon(icon_name)
         logo_paths = [
+            bundled,
             '/usr/share/icons/hicolor/scalable/apps/anduinos-oobe.svg',
             os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         '..', 'resources', 'anduinos-oobe.svg'),
+                         '..', 'resources', 'icons', icon_name),
         ]
-        logo_path = None
-        for p in logo_paths:
-            if os.path.isfile(p):
-                logo_path = p
-                break
+        logo_path = next((p for p in logo_paths if p and os.path.isfile(p)), None)
 
         self._picture = Gtk.Picture()
         self._picture.set_size_request(size, size)
@@ -346,10 +346,8 @@ class BreathingLogo(Gtk.Box):
         if logo_path:
             self._picture.set_filename(logo_path)
         else:
-            # Fallback: show the app icon
             self._picture.set_icon_name('anduinos-oobe')
 
-        # CSS for opacity animation
         self._css_provider = Gtk.CssProvider()
         css = b"""
         .breathing-logo {
@@ -357,22 +355,28 @@ class BreathingLogo(Gtk.Box):
             opacity: 1.0;
         }
         .breathing-logo.dimmed {
-            opacity: 0.55;
+            opacity: 0.72;
         }
         """
         self._css_provider.load_from_data(css)
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(),
-            self._css_provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        display = Gdk.Display.get_default()
+        if display is not None:
+            Gtk.StyleContext.add_provider_for_display(
+                display,
+                self._css_provider,
+                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+            )
         self._picture.add_css_class('breathing-logo')
-
         self.append(self._picture)
-        
+
         self._dimmed = False
-        self._pulse()
-        GLib.timeout_add(2000, self._pulse)
+        self._timer_id = GLib.timeout_add(2400, self._pulse)
+        self.connect('destroy', self._on_destroy)
+
+    def _on_destroy(self, *_args):
+        if getattr(self, '_timer_id', None):
+            GLib.source_remove(self._timer_id)
+            self._timer_id = None
 
     def _pulse(self):
         self._dimmed = not self._dimmed
@@ -387,8 +391,9 @@ class BreathingLogo(Gtk.Box):
 # PAGE 1: WELCOME — 启航
 # ═══════════════════════════════════════════════════════════════════
 
-def create_welcome_page(navigate_next):
+def create_welcome_page(navigate_next, is_pro=False):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'welcome'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
 
@@ -401,14 +406,26 @@ def create_welcome_page(navigate_next):
     center.set_margin_end(48)
     center.set_margin_bottom(24)
 
-    # Breathing logo
-    logo = BreathingLogo(96)
+    # Breathing edition box logo (dark glass box for Pro, standard box otherwise)
+    logo = BreathingLogo(
+        136,
+        icon_name='welcome-pro.svg' if is_pro else 'anduinos-oobe.svg',
+    )
     logo.set_halign(Gtk.Align.CENTER)
-    logo.set_margin_bottom(32)
+    logo.set_margin_bottom(22)
     center.append(logo)
 
+    if is_pro:
+        edition_badge = Gtk.Label(label='AnduinOS 2 Pro')
+        edition_badge.add_css_class('oobe-pro-edition-line')
+        edition_badge.set_halign(Gtk.Align.CENTER)
+        edition_badge.set_margin_bottom(8)
+        center.append(edition_badge)
+
     # Main title
-    title = Gtk.Label(label=_('Welcome Home.'))
+    title = Gtk.Label(
+        label=_('Welcome to AnduinOS 2 Pro.') if is_pro else _('Welcome Home.')
+    )
     title.add_css_class('title-1')
     title.set_halign(Gtk.Align.CENTER)
     title.set_justify(Gtk.Justification.CENTER)
@@ -417,35 +434,40 @@ def create_welcome_page(navigate_next):
     center.append(title)
 
     # Subtitle
-    subtitle = Gtk.Label(
-        label=_('AnduinOS is ready. Just a few steps to shape it') + '\n' + _('into the perfect system tailored to your habits.')
+    subtitle_text = (
+        _('Your AnduinOS 2 Pro edition is ready. Just a few steps to personalize your desktop and security settings.')
+        if is_pro
+        else _('AnduinOS is ready. Just a few steps to shape it') + '\n' + _('into the perfect system tailored to your habits.')
     )
-    subtitle.add_css_class('title-4')
+    subtitle = Gtk.Label(label=subtitle_text)
+    subtitle.add_css_class('dim-label')
     subtitle.set_halign(Gtk.Align.CENTER)
     subtitle.set_justify(Gtk.Justification.CENTER)
     subtitle.set_wrap(True)
-    subtitle.set_margin_bottom(36)
+    subtitle.set_margin_bottom(32)
     center.append(subtitle)
 
     # Start button (only useful in OOBE mode)
     start_btn = Gtk.Button(label=_('  Start Setup  '))
-    start_btn.add_css_class('suggested-action')
-    start_btn.add_css_class('pill')
+    start_btn.add_css_class('oobe-nav-pill')
+    start_btn.add_css_class('oobe-pro-cta' if is_pro else 'suggested-action')
     start_btn.set_halign(Gtk.Align.CENTER)
-    start_btn.set_size_request(200, 48)
+    start_btn.set_size_request(200, 44)
     if navigate_next:
         start_btn.connect('clicked', lambda b: navigate_next())
     else:
         start_btn.set_visible(False)
-    
+
     center.append(start_btn)
 
     # Version info
-    version = Gtk.Label(label=_read_os_pretty_name())
+    os_name = _read_os_pretty_name()
+    version_text = f'{os_name} Pro' if (is_pro and 'Pro' not in os_name) else os_name
+    version = Gtk.Label(label=version_text)
     version.add_css_class('dim-label')
     version.add_css_class('caption')
     version.set_halign(Gtk.Align.CENTER)
-    version.set_margin_top(24)
+    version.set_margin_top(22)
     center.append(version)
 
     page.append(center)
@@ -458,10 +480,11 @@ def create_welcome_page(navigate_next):
 
 def create_network_page(continue_offline, update_nav=None):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page._oobe_page_name = 'network'
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page._hide_next = True
     page._suggest_next = False
 
@@ -845,10 +868,10 @@ def create_appearance_page():
     page._oobe_page_name = 'appearance'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(36)
+    page.set_margin_end(36)
+    page.set_margin_top(12)
+    page.set_margin_bottom(10)
     page.set_spacing(0)
 
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -862,48 +885,48 @@ def create_appearance_page():
     title.set_halign(Gtk.Align.CENTER)
     title.set_wrap(True)
     title.set_justify(Gtk.Justification.CENTER)
-    title.set_margin_bottom(48)
+    title.set_margin_bottom(10)
     center.append(title)
 
     # ── Theme Section ──
     theme_group = Adw.PreferencesGroup()
     theme_group.set_title(_('Light and Shadow'))
     theme_group.set_description(_('Choose a crisp light theme, or an immersive dark experience.'))
-    theme_group.set_margin_bottom(36)
-    theme_group.set_margin_start(24)
-    theme_group.set_margin_end(24)
+    theme_group.set_margin_bottom(10)
+    theme_group.set_margin_start(16)
+    theme_group.set_margin_end(16)
 
     # Detect current
     settings = Gio.Settings.new('org.gnome.desktop.interface')
     is_dark = 'dark' in settings.get_string('color-scheme').lower()
 
     # Big Radio Cards for Theme
-    theme_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24)
+    theme_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
     theme_box.set_halign(Gtk.Align.CENTER)
-    theme_box.set_margin_top(12)
+    theme_box.set_margin_top(6)
 
     btn_light = Gtk.ToggleButton()
-    light_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    light_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
     light_icon = _create_image('preferences-desktop-display-randr.svg')
-    light_icon.set_pixel_size(48)
+    light_icon.set_pixel_size(36)
     light_content.append(light_icon)
     light_content.append(Gtk.Label(label=_('Light')))
-    light_content.set_margin_top(24)
-    light_content.set_margin_bottom(24)
-    light_content.set_margin_start(48)
-    light_content.set_margin_end(48)
+    light_content.set_margin_top(10)
+    light_content.set_margin_bottom(10)
+    light_content.set_margin_start(36)
+    light_content.set_margin_end(36)
     btn_light.set_child(light_content)
 
     btn_dark = Gtk.ToggleButton()
-    dark_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    dark_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
     dark_icon = _create_image('preferences-desktop-display-nightcolor.svg')
-    dark_icon.set_pixel_size(48)
+    dark_icon.set_pixel_size(36)
     dark_content.append(dark_icon)
     dark_content.append(Gtk.Label(label=_('Dark')))
-    dark_content.set_margin_top(24)
-    dark_content.set_margin_bottom(24)
-    dark_content.set_margin_start(48)
-    dark_content.set_margin_end(48)
+    dark_content.set_margin_top(10)
+    dark_content.set_margin_bottom(10)
+    dark_content.set_margin_start(36)
+    dark_content.set_margin_end(36)
     btn_dark.set_child(dark_content)
 
     btn_light.set_active(not is_dark)
@@ -934,9 +957,9 @@ def create_appearance_page():
     layout_title_group = Adw.PreferencesGroup()
     layout_title_group.set_title(_('Workflow Layout'))
     layout_title_group.set_description(_('Prefer modern centered alignment, or classic left-docked?'))
-    layout_title_group.set_margin_start(24)
-    layout_title_group.set_margin_end(24)
-    layout_title_group.set_margin_bottom(12)
+    layout_title_group.set_margin_start(16)
+    layout_title_group.set_margin_end(16)
+    layout_title_group.set_margin_bottom(6)
     center.append(layout_title_group)
 
     # OOBE presents Eleven as Modern and keeps Classic as Classic.
@@ -947,11 +970,11 @@ def create_appearance_page():
 
     preview_card = Gtk.Frame()
     preview_card.add_css_class('card')
-    preview_card.set_margin_bottom(24)
-    preview_card.set_margin_start(24)
-    preview_card.set_margin_end(24)
+    preview_card.set_margin_bottom(10)
+    preview_card.set_margin_start(16)
+    preview_card.set_margin_end(16)
     preview = Gtk.DrawingArea()
-    preview.set_size_request(340, 110)
+    preview.set_size_request(340, 72)
 
     def _do_draw(area, cr, w, h):
         draw_preview(
@@ -963,8 +986,8 @@ def create_appearance_page():
     center.append(preview_card)
 
     layout_group = Adw.PreferencesGroup()
-    layout_group.set_margin_start(24)
-    layout_group.set_margin_end(24)
+    layout_group.set_margin_start(16)
+    layout_group.set_margin_end(16)
 
     layout_row = Adw.ActionRow()
     layout_row.set_title(_('Taskbar Layout'))
@@ -1047,12 +1070,13 @@ def create_appearance_page():
 
 def create_security_page():
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'security'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
 
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -1215,13 +1239,14 @@ def _skip_hardware_drivers(navigate_next):
 
 def create_hardware_drivers_page(navigate_next, update_nav=None):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'drivers'
     page._suggest_next = False
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
 
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -1271,11 +1296,14 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
     btn_box.set_margin_top(24)
 
     skip_btn = Gtk.Button(label=_('Skip'))
+    skip_btn.add_css_class('oobe-nav-pill')
+    skip_btn.add_css_class('oobe-nav-secondary')
     skip_btn.connect(
         'clicked', lambda _button: _skip_hardware_drivers(navigate_next)
     )
 
     open_btn = Gtk.Button(label=_('Open Driver Center'))
+    open_btn.add_css_class('oobe-nav-pill')
     open_btn.add_css_class('suggested-action')
 
     def _on_open(_button):
@@ -1292,13 +1320,14 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
 
 def create_exe_sandbox_page(navigate_next):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'sandbox'
     page._requires_internet = True
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     center.set_valign(Gtk.Align.CENTER)
@@ -1345,18 +1374,20 @@ def create_exe_sandbox_page(navigate_next):
     progress_bar.set_margin_end(48)
     center.append(progress_bar)
 
-    # Buttons — REVERSE PSYCHOLOGY:
-    # Blue "Skip" = suggested-action (users who mindlessly click Next will skip)
-    # Gray "Enable" = plain button (only users who actually want it will click)
+    # Keep bottom Next as the single calm primary forward CTA so two primary
+    # buttons never compete on screen; Enable stays an explicit opt-in action.
     btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
     btn_box.set_halign(Gtk.Align.CENTER)
     btn_box.set_margin_top(24)
 
     skip_btn = Gtk.Button(label=_('  Skip  '))
-    skip_btn.add_css_class('suggested-action')
+    skip_btn.add_css_class('oobe-nav-pill')
+    skip_btn.add_css_class('oobe-nav-secondary')
     skip_btn.connect('clicked', lambda b: navigate_next())
 
     install_btn = Gtk.Button(label=_('  Enable Windows Compatibility Sandbox  '))
+    install_btn.add_css_class('oobe-nav-pill')
+    install_btn.add_css_class('oobe-nav-secondary')
 
     # Config button (Configure Bottles)
     config_btn = Gtk.Button()
@@ -1485,12 +1516,13 @@ def create_exe_sandbox_page(navigate_next):
 
 def create_shortcuts_page():
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'shortcuts'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
 
     title = Gtk.Label(label=_('The Magic at Your Fingertips'))
@@ -1630,13 +1662,14 @@ def create_software_sources_page(update_nav=lambda: None):
     """Keep source selection separate from applying changes and navigating."""
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0,
                    margin_start=48, margin_end=48, margin_top=16, margin_bottom=16)
+    page._oobe_page_name = 'sources'
     page._requires_internet = True
     page._install_running = False
     page.add_css_class('oobe-software-sources')
     page._source_css = Gtk.CssProvider()
     page._source_css.load_from_data(b'''
         button.oobe-source-choice { padding: 0; }
-        button.oobe-source-choice:checked { box-shadow: inset 0 0 0 2px @accent_bg_color; }
+        button.oobe-source-choice:checked { box-shadow: inset 0 0 0 2px var(--accent-color, @accent_bg_color); }
     ''')
     Gtk.StyleContext.add_provider_for_display(
         page.get_display(), page._source_css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -1781,13 +1814,14 @@ def create_software_sources_page(update_nav=lambda: None):
 
 def create_apps_page():
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'apps'
     page._requires_internet = True
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
 
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -1810,7 +1844,7 @@ def create_apps_page():
     sub.set_halign(Gtk.Align.CENTER)
     sub.set_wrap(True)
     sub.set_justify(Gtk.Justification.CENTER)
-    sub.set_margin_bottom(24)
+    sub.set_margin_bottom(14)
     center.append(sub)
 
     # Extra (name, app_id, description, icon) to prepend for specific locales.
@@ -1869,25 +1903,26 @@ def create_apps_page():
     except Exception:
         pass
 
-    # App grid
+    # App grid — wide 3-column layout preserving original brand icons
     flow = Gtk.FlowBox()
     flow.set_selection_mode(Gtk.SelectionMode.NONE)
+    flow.set_min_children_per_line(3)
     flow.set_max_children_per_line(3)
     flow.set_row_spacing(12)
     flow.set_column_spacing(12)
-    flow.set_margin_top(12)
-    flow.set_margin_bottom(12)
-    flow.set_margin_start(12)
-    flow.set_margin_end(12)
+    flow.set_margin_top(8)
+    flow.set_margin_bottom(8)
+    flow.set_margin_start(4)
+    flow.set_margin_end(4)
     flow.set_homogeneous(True)
 
     for name, app_id, desc_text, icon_name, *rest in apps:
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        card.set_margin_start(10)
-        card.set_margin_end(10)
-        card.set_margin_top(14)
-        card.set_margin_bottom(14)
-        card.set_size_request(180, 130)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
+        card.set_margin_start(8)
+        card.set_margin_end(8)
+        card.set_margin_top(12)
+        card.set_margin_bottom(12)
+        card.set_size_request(156, 126)
 
         # App icon from Fluent theme
         app_icon = _create_image(icon_name)
@@ -1932,10 +1967,10 @@ def create_apps_page():
         flow.append(child)
 
     scroll = Gtk.ScrolledWindow()
-    scroll.set_overlay_scrolling(False)
+    scroll.set_overlay_scrolling(True)
     scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-    scroll.set_min_content_height(440)
-    scroll.set_max_content_height(440)
+    scroll.set_min_content_height(350)
+    scroll.set_max_content_height(390)
     scroll.set_propagate_natural_height(True)
     scroll.set_child(flow)
     center.append(scroll)
@@ -1948,13 +1983,15 @@ def create_apps_page():
     queue_hint.add_css_class('caption')
     queue_hint.set_halign(Gtk.Align.CENTER)
     queue_hint.set_wrap(True)
-    queue_hint.set_margin_top(12)
+    queue_hint.set_margin_top(10)
     center.append(queue_hint)
 
     # Browse Store button
     store_btn = Gtk.Button(label=_('  Browse Store  '))
+    store_btn.add_css_class('oobe-nav-pill')
+    store_btn.add_css_class('oobe-nav-secondary')
     store_btn.set_halign(Gtk.Align.CENTER)
-    store_btn.set_margin_top(18)
+    store_btn.set_margin_top(12)
     store_btn.connect('clicked',
         lambda b: subprocess.Popen(['gnome-software']))
     center.append(store_btn)
@@ -1970,13 +2007,14 @@ def _open_software_center(app_id):
 
 
 def create_agents_page(update_navigation=lambda: None):
-    page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+    page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    page._oobe_page_name = 'agents'
     page._requires_internet = True
     page._install_running = False
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(10)
+    page.set_margin_bottom(10)
     page.set_valign(Gtk.Align.CENTER)
 
     title = Gtk.Label(label=_('Control Your Computer with Natural Language'))
@@ -1993,19 +2031,20 @@ def create_agents_page(update_navigation=lambda: None):
 
     cards = Gtk.FlowBox()
     cards.set_selection_mode(Gtk.SelectionMode.NONE)
+    cards.set_min_children_per_line(3)
     cards.set_max_children_per_line(3)
-    cards.set_row_spacing(12)
-    cards.set_column_spacing(12)
+    cards.set_row_spacing(10)
+    cards.set_column_spacing(10)
     cards.set_homogeneous(True)
-    cards.set_margin_top(12)
-    cards.set_margin_bottom(12)
-    cards.set_margin_start(12)
-    cards.set_margin_end(12)
+    cards.set_margin_top(4)
+    cards.set_margin_bottom(4)
+    cards.set_margin_start(4)
+    cards.set_margin_end(4)
     card_scroll = Gtk.ScrolledWindow()
-    card_scroll.set_overlay_scrolling(False)
+    card_scroll.set_overlay_scrolling(True)
     card_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-    card_scroll.set_min_content_height(560)
-    card_scroll.set_max_content_height(560)
+    card_scroll.set_min_content_height(360)
+    card_scroll.set_max_content_height(410)
     card_scroll.set_propagate_natural_height(True)
     card_scroll.set_child(cards)
     page.append(card_scroll)
@@ -2018,12 +2057,12 @@ def create_agents_page(update_navigation=lambda: None):
     # Keep the original brand colors readable in both desktop themes.
     page._logo_css = Gtk.CssProvider()
     page._logo_css.load_from_data(b'''
-        .agent-logo { background-color: white; border-radius: 12px; padding: 8px; }
+        .agent-logo { background-color: white; border-radius: 10px; padding: 6px; }
         .agent-recommended {
-            background-color: @accent_bg_color;
-            color: @accent_fg_color;
+            background-color: var(--accent-bg-color, @accent_bg_color);
+            color: #ffffff;
             border-radius: 999px;
-            padding: 2px 6px;
+            padding: 2px 7px;
         }
     ''')
     Gtk.StyleContext.add_provider_for_display(
@@ -2170,14 +2209,14 @@ def create_agents_page(update_navigation=lambda: None):
         button = Gtk.Button()
         button.add_css_class('card')
         button.add_css_class('flat')
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        content.set_margin_start(10)
-        content.set_margin_end(10)
-        content.set_margin_top(14)
-        content.set_margin_bottom(14)
-        content.set_size_request(150, 180)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        content.set_margin_start(8)
+        content.set_margin_end(8)
+        content.set_margin_top(10)
+        content.set_margin_bottom(10)
+        content.set_size_request(140, 130)
         logo = _create_image('agents/' + agent['id'] + '.svg')
-        logo.set_pixel_size(48)
+        logo.set_pixel_size(40)
         logo.set_halign(Gtk.Align.CENTER)
         logo.add_css_class('agent-logo')
         content.append(logo)
@@ -2225,20 +2264,26 @@ def create_agents_page(update_navigation=lambda: None):
 
 def create_privacy_page():
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'privacy'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(60)
-    page.set_margin_end(60)
-    page.set_margin_top(36)
-    page.set_margin_bottom(36)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
+
+    center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    center.set_valign(Gtk.Align.CENTER)
+    center.set_vexpand(True)
+    page.append(center)
 
     # Shield icon
     icon = _create_image('privacy.svg')
-    icon.set_pixel_size(72)
+    icon.set_pixel_size(64)
     icon.set_halign(Gtk.Align.CENTER)
-    icon.set_margin_bottom(24)
-    page.append(icon)
+    icon.set_margin_bottom(14)
+    center.append(icon)
 
     # Bold manifesto — typography-driven
     headline = Gtk.Label(label=_('Your Data. Your Rules. Period.'))
@@ -2246,19 +2291,19 @@ def create_privacy_page():
     headline.set_halign(Gtk.Align.CENTER)
     headline.set_wrap(True)
     headline.set_justify(Gtk.Justification.CENTER)
-    headline.set_margin_bottom(24)
-    page.append(headline)
+    headline.set_margin_bottom(12)
+    center.append(headline)
 
     body = Gtk.Label(
         label=_('AnduinOS does not send usage statistics or diagnostic reports to any organization by default.') + '\n' + _('We do not collect your usage habits.') + '\n' + \
                 _('We do not upload your search history.') + '\n' + _('There are no pervasive advertisements.')
     )
-    body.add_css_class('title-4')
+    body.add_css_class('dim-label')
     body.set_halign(Gtk.Align.CENTER)
     body.set_wrap(True)
     body.set_justify(Gtk.Justification.CENTER)
-    body.set_margin_bottom(36)
-    page.append(body)
+    body.set_margin_bottom(14)
+    center.append(body)
 
     # Signature
     sig = Gtk.Label(
@@ -2268,17 +2313,10 @@ def create_privacy_page():
     sig.set_halign(Gtk.Align.CENTER)
     sig.set_wrap(True)
     sig.set_justify(Gtk.Justification.CENTER)
-    sig.set_margin_bottom(24)
-    page.append(sig)
+    sig.set_margin_bottom(18)
+    center.append(sig)
 
-    # Divider
-    divider = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-    divider.set_margin_start(48)
-    divider.set_margin_end(48)
-    divider.set_margin_bottom(24)
-    page.append(divider)
-
-    # Pledge items
+    # Pledge items inside a clean translucent surface with crisp symbolic checks
     pledges = [
         _('✓ Zero telemetry — the operating system itself never reports your activity'),
         _('✓ No mandatory internet connection — the operating system does not contact AIURSOFT servers except for updates'),
@@ -2288,14 +2326,20 @@ def create_privacy_page():
         _('✓ Open source — the code is yours to inspect and modify'),
     ]
 
+    pledge_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    pledge_card.add_css_class('oobe-privacy-card')
     for pledge in pledges:
-        row = Gtk.Label(label=pledge)
-        row.set_wrap(True)
-        row.set_halign(Gtk.Align.START)
-        row.set_margin_start(24)
-        row.set_margin_top(4)
-        row.set_margin_bottom(4)
-        page.append(row)
+        clean_text = pledge.lstrip('✓').strip()
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
+        check = Gtk.Image.new_from_icon_name('object-select-symbolic')
+        check.set_pixel_size(16)
+        check.add_css_class('oobe-privacy-check')
+        check.set_valign(Gtk.Align.CENTER)
+        lbl = Gtk.Label(label=clean_text, xalign=0, wrap=True, hexpand=True)
+        row.append(check)
+        row.append(lbl)
+        pledge_card.append(row)
+    center.append(pledge_card)
 
     return page
 
@@ -2306,14 +2350,15 @@ def create_privacy_page():
 # PAGE 10: SUPPORT — 你不是孤岛
 # ═══════════════════════════════════════════════════════════════════
 
-def create_support_page():
+def create_support_page(is_pro=False):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'support'
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(24)
-    page.set_margin_bottom(24)
+    page.set_margin_start(36)
+    page.set_margin_end(36)
+    page.set_margin_top(8)
+    page.set_margin_bottom(8)
     page.set_spacing(0)
 
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -2321,10 +2366,10 @@ def create_support_page():
     center.set_vexpand(True)
     page.append(center)
 
-    icon = _create_image('anduinos-oobe.svg')
-    icon.set_pixel_size(72)
+    icon = _oobe_shell.fixed_svg_image(_icon('anduinos-logo.svg'), 36) if os.path.isfile(_icon('anduinos-logo.svg')) else _create_image('anduinos-oobe.svg')
+    icon.set_pixel_size(36)
     icon.set_halign(Gtk.Align.CENTER)
-    icon.set_margin_bottom(12)
+    icon.set_margin_bottom(4)
     center.append(icon)
 
     title = Gtk.Label(label=_('Welcome to the AnduinOS Community'))
@@ -2332,20 +2377,21 @@ def create_support_page():
     title.set_halign(Gtk.Align.CENTER)
     title.set_wrap(True)
     title.set_justify(Gtk.Justification.CENTER)
-    title.set_margin_bottom(12)
+    title.set_margin_bottom(4)
     center.append(title)
 
     body = Gtk.Label(
         label=_("Whether you're a Windows refugee seeking shelter, or a hardcore geek developer — you'll find your tribe here.") + '\n' + \
                 _('Found a bug? Want a feature? Tell us anytime.')
     )
+    body.add_css_class('dim-label')
     body.set_halign(Gtk.Align.CENTER)
     body.set_wrap(True)
     body.set_justify(Gtk.Justification.CENTER)
-    body.set_margin_bottom(36)
+    body.set_margin_bottom(6)
     center.append(body)
 
-    # Link cards
+    # Link cards — entire row activatable with clean go-next arrow instead of 7 repeated Open buttons
     links_group = Adw.PreferencesGroup()
 
     links = [
@@ -2361,43 +2407,50 @@ def create_support_page():
         (_('Report an Issue'), 'https://github.com/AiursoftWeb/AnduinOS-Packages/issues',
          _('Found a bug or have a feature request? Let us know!'),
          'bug-symbolic.svg'),
-        (_('Buy AnduinOS Enterprise Edition'), 'https://www.aiursoft.com/anduinos',
-         _('Get enterprise-grade support and advanced features for your organization'),
-         'anduinos-oobe.svg'),
+    ]
+    if not is_pro:
+        links.append(
+            (_('Buy AnduinOS 2 Pro'), 'https://www.anduinos.com/pro',
+             _('Unlock full-disk encryption, independent recovery environment, and Pro features'),
+             'welcome-pro.svg')
+        )
+    links.extend([
         (_('Ask Ubuntu'), 'https://askubuntu.com/',
          _('Almost all Ubuntu solutions apply directly to AnduinOS'),
          'help-about-symbolic.svg'),
         (_('Source Code'), 'https://github.com/aiursoftweb/anduinos-2',
          _('AnduinOS is open-source. Explore the code and contribute!'),
          'github.svg'),
-    ]
+    ])
 
     for name, url, desc_text, link_icon in links:
         row = Adw.ActionRow()
         row.set_title(name)
         row.set_subtitle(desc_text)
-        icon = _create_image(link_icon)
-        icon.set_pixel_size(24)
-        row.add_prefix(icon)
-
-        open_btn = Gtk.Button(label=_('Open'))
-        open_btn.set_valign(Gtk.Align.CENTER)
-        open_btn.connect('clicked', lambda b, u=url: subprocess.Popen(['xdg-open', u]))
-        row.add_suffix(open_btn)
+        row.set_activatable(True)
+        row.connect('activated', lambda _r, u=url: subprocess.Popen(['xdg-open', u]))
+        icon_w = _create_image(link_icon)
+        icon_w.set_pixel_size(24)
+        row.add_prefix(icon_w)
+        arrow = Gtk.Image.new_from_icon_name('go-next-symbolic')
+        arrow.set_valign(Gtk.Align.CENTER)
+        arrow.add_css_class('dim-label')
+        row.add_suffix(arrow)
         links_group.add(row)
 
     center.append(links_group)
 
-    # Footer note
+    # Footer note (strip decorative bulb emoji at display time)
+    note_line_1 = _("💡 AnduinOS is compatible with Ubuntu's entire ecosystem.").lstrip('💡').strip()
     note = Gtk.Label(
-        label=_("💡 AnduinOS is compatible with Ubuntu's entire ecosystem.") + '\n' + \
-                _("You can rely on Ubuntu's vast documentation and expertise.")
+        label=note_line_1 + '\n' + _("You can rely on Ubuntu's vast documentation and expertise.")
     )
     note.add_css_class('dim-label')
+    note.add_css_class('caption')
     note.set_halign(Gtk.Align.CENTER)
     note.set_wrap(True)
     note.set_justify(Gtk.Justification.CENTER)
-    note.set_margin_top(18)
+    note.set_margin_top(6)
     center.append(note)
 
     return page
@@ -2407,35 +2460,62 @@ def create_support_page():
 # PAGE 11: FINISH — 旅程开始
 # ═══════════════════════════════════════════════════════════════════
 
-def create_finish_page(on_finish):
+def create_finish_page(on_finish, is_pro=False):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    page._oobe_page_name = 'finish'
+    page._hide_next = True
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
-    page.set_margin_start(48)
-    page.set_margin_end(48)
-    page.set_margin_top(36)
-    page.set_margin_bottom(36)
+    page.set_margin_start(28)
+    page.set_margin_end(28)
+    page.set_margin_top(14)
+    page.set_margin_bottom(14)
     page.set_spacing(0)
 
-    # Big green checkmark
-    check = Gtk.Label()
-    check.set_markup('<span foreground="#33d17a" font="96"><b>✓</b></span>')
-    check.set_halign(Gtk.Align.CENTER)
-    check.set_margin_bottom(12)
-    page.append(check)
+    center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    center.set_valign(Gtk.Align.CENTER)
+    center.set_vexpand(True)
+    page.append(center)
+
+    # Official AnduinOS Logo + emerald completion corner badge (matching installer completion view)
+    logo_overlay = Gtk.Overlay()
+    logo_overlay.set_halign(Gtk.Align.CENTER)
+    logo_overlay.set_margin_bottom(16)
+    logo_file = _icon('welcome-pro.svg' if is_pro else 'anduinos-logo.svg')
+    if os.path.isfile(logo_file):
+        emblem = _oobe_shell.fixed_svg_image(logo_file, 88)
+    else:
+        emblem = _create_image('anduinos-oobe.svg')
+        emblem.set_pixel_size(88)
+    logo_overlay.set_child(emblem)
+    badge = _oobe_shell.centered_icon_badge(
+        'object-select-symbolic', 15, 30, 'oobe-complete-badge'
+    )
+    badge.set_halign(Gtk.Align.END)
+    badge.set_valign(Gtk.Align.END)
+    logo_overlay.add_overlay(badge)
+    center.append(logo_overlay)
+
+    if is_pro:
+        pro_line = Gtk.Label(label='AnduinOS 2 Pro')
+        pro_line.add_css_class('oobe-pro-edition-line')
+        pro_line.set_halign(Gtk.Align.CENTER)
+        pro_line.set_margin_bottom(6)
+        center.append(pro_line)
 
     title = Gtk.Label(label=_('All Set.'))
     title.add_css_class('title-1')
     title.set_halign(Gtk.Align.CENTER)
     title.set_wrap(True)
     title.set_justify(Gtk.Justification.CENTER)
-    title.set_margin_bottom(24)
-    page.append(title)
+    title.set_margin_bottom(20)
+    center.append(title)
 
     # ── Rating Box ──
     rating_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    rating_box.add_css_class('oobe-rating-card')
     rating_box.set_halign(Gtk.Align.CENTER)
-    rating_box.set_margin_bottom(36)
+    rating_box.set_margin_bottom(28)
 
     rate_title = Gtk.Label(label=_('Rate AnduinOS'))
     rate_title.add_css_class('title-3')
@@ -2603,7 +2683,7 @@ def create_finish_page(on_finish):
 
     submit_btn.connect('clicked', _submit_rating)
     improve_entry.connect('activate', lambda e: submit_btn.emit('clicked'))
-    page.append(rating_box)
+    center.append(rating_box)
 
     # Expose widgets on page for testing / verification
     page._rating_box = rating_box
@@ -2615,15 +2695,14 @@ def create_finish_page(on_finish):
     page._status_label = status_label
     page._get_rating = lambda: current_rating[0]
 
-    # Start button
+    # Single primary Finish CTA (bottom-right Finish button is hidden on this page)
     start_btn = Gtk.Button(label=_('  Start Your AnduinOS Journey  '))
-    start_btn.add_css_class('suggested-action')
-    start_btn.add_css_class('pill')
+    start_btn.add_css_class('oobe-nav-pill')
+    start_btn.add_css_class('oobe-pro-cta' if is_pro else 'suggested-action')
     start_btn.set_halign(Gtk.Align.CENTER)
-    start_btn.set_size_request(280, 48)
+    start_btn.set_size_request(260, 44)
 
     def _on_start(btn):
-        # Fade out animation
         window = btn.get_root()
         if window and hasattr(window, 'oobe_finish'):
             window.oobe_finish()
@@ -2631,7 +2710,7 @@ def create_finish_page(on_finish):
             on_finish()
 
     start_btn.connect('clicked', lambda b: _on_start(b))
-    page.append(start_btn)
+    center.append(start_btn)
 
     return page
 
@@ -2640,44 +2719,95 @@ def create_finish_page(on_finish):
 # MAIN WINDOW
 # ═══════════════════════════════════════════════════════════════════
 
+# Keep sidebar stage strings extractable by xgettext from assets/anduinos-oobe.
+_OOBE_SIDEBAR_I18N_MARKERS = (
+    _('Welcome & Network'),
+    _('Appearance & System'),
+    _('Drivers & Compatibility'),
+    _('Productivity & Tools'),
+    _('Privacy & Community'),
+    _('All Set'),
+    _('Current step'),
+    _('Completed'),
+    _('Up next'),
+)
+
+
 class OobeWindow(Adw.ApplicationWindow):
     def __init__(self, app, is_oobe):
         super().__init__(application=app)
         self.app = app
         self.is_oobe = is_oobe
+        self.is_pro = _oobe_shell.detect_pro_edition()
         self.offline_mode = False
-        # Pages may request a navigation refresh while their widgets are being
-        # constructed.  The navigation controls do not exist until the bottom
-        # bar is complete, so defer those refreshes until then.
         self._nav_ready = False
 
         if is_oobe:
-            self.set_title(_('AnduinOS Setup'))
-            self.set_default_size(745, 992)
+            self.set_title(
+                _('AnduinOS 2 Pro Setup') if self.is_pro else _('AnduinOS Setup')
+            )
         else:
-            self.set_title(_('AnduinOS Welcome Center'))
-            self.set_default_size(745, 992)
-
+            self.set_title(
+                _('AnduinOS 2 Pro Welcome Center')
+                if self.is_pro
+                else _('AnduinOS Welcome Center')
+            )
+        self.set_default_size(1060, 700)
         self.set_icon_name('anduinos-oobe')
+        _oobe_shell.bind_oobe_window_theme(self, is_pro=self.is_pro)
 
-        # ── ToolbarView ──
+        # ── Responsive split shell (6-stage sidebar + velvet main stage) ──
+        self.split_view = Adw.OverlaySplitView()
+        self.split_view.set_pin_sidebar(True)
+        self.split_view.set_show_sidebar(True)
+        self.split_view.set_min_sidebar_width(248)
+        self.split_view.set_max_sidebar_width(272)
+        self.set_content(self.split_view)
+
+        self.sidebar = _oobe_shell.OobeStepSidebar(
+            is_oobe=is_oobe,
+            is_pro=self.is_pro,
+            logo_path=_icon('anduinos-logo.svg'),
+            os_version=_read_os_pretty_name(),
+            translator=_,
+            on_select_stage=self._on_sidebar_stage_selected,
+        )
+        self.split_view.set_sidebar(self.sidebar)
+
         toolbar = Adw.ToolbarView()
-        self.set_content(toolbar)
+        self.split_view.set_content(toolbar)
 
-        # Header
         header = Adw.HeaderBar()
-        if not is_oobe:
-            header.set_show_title(True)
+        header.set_show_title(False)
+        self._sidebar_toggle = Gtk.ToggleButton(
+            icon_name='sidebar-show-symbolic',
+            tooltip_text=_('Toggle navigation sidebar'),
+            visible=False,
+        )
+        self.split_view.bind_property(
+            'show-sidebar',
+            self._sidebar_toggle,
+            'active',
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
+        )
+        header.pack_start(self._sidebar_toggle)
         toolbar.add_top_bar(header)
 
-        # OOBE wizard: carousel with dots and nav
+        breakpoint_narrow = Adw.Breakpoint.new(
+            Adw.BreakpointCondition.parse('max-width: 820sp')
+        )
+        breakpoint_narrow.add_setter(self.split_view, 'collapsed', True)
+        breakpoint_narrow.add_setter(self._sidebar_toggle, 'visible', True)
+        self.add_breakpoint(breakpoint_narrow)
+
+        # Carousel underneath (preserving existing page navigation & offline removal)
         self.carousel = Adw.Carousel()
         self.carousel.set_interactive(True)
         self.carousel.set_allow_long_swipes(True)
         self.carousel.set_allow_mouse_drag(True)
         self.carousel.set_allow_scroll_wheel(False)
 
-        nav = self  # navigation context
+        nav = self
         nav._pages = []
 
         for factory in self._get_page_factories(
@@ -2685,48 +2815,40 @@ class OobeWindow(Adw.ApplicationWindow):
         ):
             p = factory()
             scroll = Gtk.ScrolledWindow()
-            scroll.set_overlay_scrolling(False)
+            scroll.set_overlay_scrolling(True)
             scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
             scroll.set_child(p)
             clamp = Adw.Clamp()
-            # Each carousel page must fill the viewport, even when its
-            # content is narrow. Otherwise neighboring pages remain visible.
             clamp.set_hexpand(True)
-            clamp.set_maximum_size(650)
+            clamp.set_maximum_size(840)
             clamp.set_child(scroll)
             nav._pages.append(clamp)
             self.carousel.append(clamp)
 
-        # Limit reading width on ultrawide screens; page wrappers still fill
-        # the entire carousel viewport.
         carousel_clamp = Adw.Clamp()
-        carousel_clamp.set_maximum_size(680)
+        carousel_clamp.set_maximum_size(860)
         carousel_clamp.set_child(self.carousel)
         toolbar.set_content(carousel_clamp)
 
-        # ── Bottom bar ──
-        bottom = Gtk.CenterBox()
-        bottom.set_margin_start(36)
-        bottom.set_margin_end(36)
-        bottom.set_margin_top(12)
-        bottom.set_margin_bottom(24)
+        # ── Clean pill bottom bar (no 13 lonely dots) ──
+        self.bottom_bar = Gtk.CenterBox()
+        self.bottom_bar.add_css_class('oobe-bottom-bar')
 
-        self.back_btn = Gtk.Button(label=_('← Back'))
+        self.back_btn = Gtk.Button(label=_('Back'))
+        self.back_btn.add_css_class('oobe-nav-pill')
+        self.back_btn.add_css_class('oobe-nav-secondary')
         self.back_btn.set_visible(False)
         self.back_btn.connect('clicked', lambda b: self._nav_back())
-        bottom.set_start_widget(self.back_btn)
+        self.bottom_bar.set_start_widget(self.back_btn)
 
-        self.dots = Adw.CarouselIndicatorDots()
-        self.dots.set_carousel(self.carousel)
-        bottom.set_center_widget(self.dots)
-
-        self.next_btn = Gtk.Button(label=_('Next →'))
+        self.next_btn = Gtk.Button(label=_('Next'))
+        self.next_btn.add_css_class('oobe-nav-pill')
         self.next_btn.add_css_class('suggested-action')
         self.next_btn.connect('clicked', lambda b: self._nav_next())
-        bottom.set_end_widget(self.next_btn)
+        self.bottom_bar.set_end_widget(self.next_btn)
 
         self.carousel.connect('page-changed', self._on_page_changed)
-        toolbar.add_bottom_bar(bottom)
+        toolbar.add_bottom_bar(self.bottom_bar)
 
         self._nav_ready = True
         self._update_nav_buttons()
@@ -2742,12 +2864,13 @@ class OobeWindow(Adw.ApplicationWindow):
         def _update_nav():
             self._update_nav_buttons()
 
+        is_pro = getattr(self, 'is_pro', False)
         factories = [
-            lambda: create_welcome_page(_nav if self.is_oobe else None),
+            lambda: create_welcome_page(
+                _nav if self.is_oobe else None, is_pro=is_pro
+            ),
         ]
 
-        # Decide once while the welcome screen is being created. If startup is
-        # offline, Start leads to networking before any system setup page.
         if not internet_connection_ready():
             factories.append(
                 lambda: create_network_page(
@@ -2763,11 +2886,8 @@ class OobeWindow(Adw.ApplicationWindow):
         factories.append(
             lambda: create_hardware_drivers_page(_nav, _update_nav)
         )
-        # Offer the regional software sources before Flatpak applications.
         if is_chinese_locale():
             factories.append(lambda: create_software_sources_page(_update_nav))
-        # Bottles (Wine) is x86-only — no Flatpak on aarch64 and emulation
-        # of x86 Windows apps on ARM is not "with ease".
         if not is_arm64():
             factories.append(lambda: create_exe_sandbox_page(_nav))
 
@@ -2776,12 +2896,50 @@ class OobeWindow(Adw.ApplicationWindow):
             lambda: create_apps_page(),
             lambda: create_agents_page(_update_nav),
             lambda: create_privacy_page(),
-
-            lambda: create_support_page(),
-            lambda: create_finish_page(lambda: self._finish_oobe()),
+            lambda: create_support_page(is_pro=is_pro),
+            lambda: create_finish_page(
+                lambda: self._finish_oobe(), is_pro=is_pro
+            ),
         ])
 
         return factories
+
+    def _on_sidebar_stage_selected(self, stage_index):
+        """Jump to the first page belonging to stage_index."""
+        idx = int(self.carousel.get_position())
+        current_clamp = self.carousel.get_nth_page(idx)
+        current_page = self._content_page(current_clamp)
+        if current_page and getattr(current_page, '_install_running', False):
+            return
+        target_names = _oobe_shell.OOBE_STAGES[stage_index].page_names
+        for clamp in self._pages:
+            page = self._content_page(clamp)
+            if getattr(page, '_oobe_page_name', None) in target_names:
+                self.carousel.scroll_to(clamp, True)
+                if self.split_view.get_collapsed():
+                    self.split_view.set_show_sidebar(False)
+                return
+
+    def _sync_sidebar(self, page, *, locked=False):
+        sidebar = getattr(self, 'sidebar', None)
+        if sidebar is None:
+            return
+        page_name = getattr(page, '_oobe_page_name', None) if page else None
+        stage_idx = _oobe_shell.stage_index_for_page_name(page_name)
+        available = set()
+        for clamp in getattr(self, '_pages', ()):
+            p = self._content_page(clamp)
+            s_idx = _oobe_shell.stage_index_for_page_name(
+                getattr(p, '_oobe_page_name', None)
+            )
+            if s_idx is not None:
+                available.add(s_idx)
+        sidebar.sync(
+            stage_idx,
+            available_stage_indices=available,
+            locked=locked,
+        )
+        _oobe_shell.set_window_stage_class(self, stage_idx)
 
     def _on_page_changed(self, carousel, index):
         self._update_nav_buttons()
@@ -2813,35 +2971,44 @@ class OobeWindow(Adw.ApplicationWindow):
         )
         self.carousel.set_interactive(not block_carousel)
 
-        self.back_btn.set_visible(idx > 0)
+        show_back = idx > 0
+        self.back_btn.set_visible(show_back)
         installing = getattr(page, '_install_running', False) if page else False
         self.back_btn.set_sensitive(not installing)
         self.next_btn.set_sensitive(not installing)
         if idx == 0 and self.is_oobe:
-            self.next_btn.set_visible(False)
+            show_next = False
         else:
-            self.next_btn.set_visible(not hide_next)
-        
+            show_next = not hide_next
+        self.next_btn.set_visible(show_next)
+
+        bottom_bar = getattr(self, 'bottom_bar', None)
+        if bottom_bar is not None:
+            bottom_bar.set_visible(show_back or show_next)
+
         current_is_appearance = (
             page is not None and
             getattr(page, '_oobe_page_name', None) == 'appearance'
         )
         if current_is_appearance and self.is_oobe:
-            # Mark OOBE as seen once user reaches the Appearance page.
-            # No need to nag them again even if they close the window here.
             os.makedirs(os.path.dirname(MARKER_FILE), exist_ok=True)
             open(MARKER_FILE, 'a').close()
 
         if idx >= n_pages - 1:
             self.next_btn.set_label(_('Finish'))
         else:
-            self.next_btn.set_label(_('Next →'))
+            self.next_btn.set_label(_('Next'))
 
         if page:
             if getattr(page, '_suggest_next', True):
                 self.next_btn.add_css_class('suggested-action')
+                self.next_btn.remove_css_class('oobe-nav-secondary')
             else:
                 self.next_btn.remove_css_class('suggested-action')
+                self.next_btn.add_css_class('oobe-nav-secondary')
+
+        if hasattr(self, '_sync_sidebar'):
+            self._sync_sidebar(page, locked=installing)
 
     def _nav_back(self):
         if not self.back_btn.get_sensitive():
