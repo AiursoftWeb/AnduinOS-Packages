@@ -735,7 +735,7 @@ impl SwapView {
             icon.set_icon_name(Some(if partitions.is_empty() {
                 "drive-harddisk-symbolic"
             } else {
-                "emblem-ok-symbolic"
+                "object-select-symbolic"
             }));
         }
         if let Some(row) = imp.partition_row.borrow().as_ref() {
@@ -764,7 +764,7 @@ impl SwapView {
 
         if let Some(icon) = imp.status_icon.borrow().as_ref() {
             icon.set_icon_name(Some(if managed.active {
-                "emblem-ok-symbolic"
+                "object-select-symbolic"
             } else {
                 "drive-harddisk-symbolic"
             }));

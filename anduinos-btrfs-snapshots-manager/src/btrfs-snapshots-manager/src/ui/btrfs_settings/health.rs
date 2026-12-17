@@ -50,7 +50,7 @@ struct IntegrityWidgets {
 pub fn health_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
     let page = adw::PreferencesPage::new();
     page.set_title(&tr("Disk Health"));
-    page.set_icon_name(Some("emblem-ok-symbolic"));
+    page.set_icon_name(Some("object-select-symbolic"));
 
     let (integrity_group, integrity_widgets) = build_integrity_group();
     page.add(&integrity_group);
@@ -623,7 +623,7 @@ fn integrity_summary_presentation(status: &BtrfsFilesystemStatus) -> IntegrityPr
             icon_name: if has_historical_corruption {
                 "dialog-warning-symbolic"
             } else {
-                "emblem-ok-symbolic"
+                "object-select-symbolic"
             },
             css_class: if has_historical_corruption {
                 "warning"
@@ -831,7 +831,7 @@ fn apply_summary(row: &adw::ActionRow, icon: &gtk::Image, status: &SmartHealthSt
             tr("All system drives look healthy")
         });
         row.set_subtitle(&tr("No important S.M.A.R.T. warning signs were detected"));
-        set_summary_icon(icon, "emblem-ok-symbolic", "success");
+        set_summary_icon(icon, "object-select-symbolic", "success");
     } else {
         row.set_title(&if status.devices.len() == 1 {
             tr("The system drive needs attention")
@@ -925,7 +925,7 @@ fn disk_group(disk: &SmartDiskHealth) -> adw::PreferencesGroup {
             &tr("NVMe critical warning"),
             &critical_warning_detail(warning),
             if warning == 0 {
-                "emblem-ok-symbolic"
+                "object-select-symbolic"
             } else {
                 "dialog-error-symbolic"
             },
@@ -1100,7 +1100,7 @@ fn reliability_metrics(disk: &SmartDiskHealth) -> Vec<(String, u64, &'static str
         metrics.push((
             tr("Pending sectors"),
             value,
-            "hourglass-symbolic",
+            "document-open-recent-symbolic",
             value > 0,
         ));
     }
@@ -1278,7 +1278,7 @@ mod tests {
         let summary = integrity_summary_presentation(&status);
         assert_eq!(summary.title, tr("Not checked yet"));
         assert_ne!(summary.css_class, "success");
-        assert_ne!(summary.icon_name, "emblem-ok-symbolic");
+        assert_ne!(summary.icon_name, "object-select-symbolic");
         assert_eq!(
             error_count_display(false, 0, "warning"),
             (UNCHECKED_VALUE.to_string(), "dim-label")

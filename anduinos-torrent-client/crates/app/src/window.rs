@@ -187,12 +187,12 @@ impl FilterMode {
                 i18n("Completed transfers that are sharing with peers appear here."),
             ),
             Self::Completed => (
-                "emblem-ok-symbolic",
+                "object-select-symbolic",
                 i18n("No Completed Transfers"),
                 i18n("Finished downloads will appear here."),
             ),
             Self::Stalled => (
-                "emblem-ok-symbolic",
+                "object-select-symbolic",
                 i18n("Nothing Stalled"),
                 i18n("Transfers with no download activity for 30 seconds appear here."),
             ),
@@ -202,7 +202,7 @@ impl FilterMode {
                 i18n("Paused transfers will appear here."),
             ),
             Self::Error => (
-                "emblem-ok-symbolic",
+                "object-select-symbolic",
                 i18n("No Transfer Errors"),
                 i18n("Transfers with storage or tracker errors appear here."),
             ),

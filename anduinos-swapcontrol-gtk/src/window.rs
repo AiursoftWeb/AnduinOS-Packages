@@ -114,7 +114,7 @@ impl SwapcontrolWindow {
 
         let dashboard_row = create_sidebar_row(
             "dashboard",
-            "utilities-system-monitor-symbolic",
+            "computer-symbolic",
             &i18n("Dashboard"),
         );
         let zram_row = create_sidebar_row("zram", "media-flash-symbolic", &i18n("Zram"));

@@ -21,6 +21,7 @@ verify-ci-package-needs:
   script:
     - python3 lib/verify-ci-package-needs.py
     - python3 lib/verify-localizations.py
+    - python3 lib/verify-symbolic-icons.py
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH

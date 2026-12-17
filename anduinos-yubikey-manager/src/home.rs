@@ -149,7 +149,7 @@ impl HomePage {
             .build();
         prompt_content.append(
             &gtk::Image::builder()
-                .icon_name("drive-removable-media-usb-symbolic")
+                .icon_name("drive-removable-media-symbolic")
                 .pixel_size(20)
                 .build(),
         );
@@ -173,7 +173,7 @@ impl HomePage {
         if !configured {
             let buy = gtk::Button::builder()
                 .label(i18n("Buy a YubiKey"))
-                .icon_name("external-link-symbolic")
+                .icon_name("adw-external-link-symbolic")
                 .tooltip_text(i18n("Open the official Yubico Store"))
                 .css_classes(["flat", "pill"])
                 .valign(gtk::Align::Center)

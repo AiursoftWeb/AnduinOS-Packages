@@ -254,7 +254,7 @@ impl DashboardView {
             .build();
 
         let (c1, s1) = info_card("drive-harddisk-symbolic", &i18n("Swap"), "");
-        let (c2, s2) = info_card("emblem-synchronizing-symbolic", &i18n("Zswap"), "");
+        let (c2, s2) = info_card("view-refresh-symbolic", &i18n("Zswap"), "");
         let (c3, s3) = info_card("media-flash-symbolic", &i18n("Zram"), "");
         let (c4, s4) = info_card("weather-clear-night-symbolic", &i18n("Hibernation"), "");
         let (c5, s5) = info_card("preferences-system-symbolic", &i18n("Swappiness"), "");

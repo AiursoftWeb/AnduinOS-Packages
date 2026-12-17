@@ -478,7 +478,7 @@ impl NetworkAuditView {
                     row.add_suffix(&speed_box);
 
                     let block_btn = gtk::Button::builder()
-                        .icon_name("network-wireless-disconnected-symbolic")
+                        .icon_name("network-wireless-offline-symbolic")
                         .css_classes(["destructive-action"])
                         .valign(gtk::Align::Center)
                         .build();

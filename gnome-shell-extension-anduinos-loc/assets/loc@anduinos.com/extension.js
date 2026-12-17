@@ -14,10 +14,10 @@ class LocationMenuToggle extends QuickSettings.QuickMenuToggle {
     _init(extensionObject) {
         super._init({
             title: _("Location Services"),
-            iconName: "location-active-symbolic",
+            iconName: "location-services-active-symbolic",
         });
 
-        this.menu.setHeader("system-location-symbolic", _("Location Services"));
+        this.menu.setHeader("find-location-symbolic", _("Location Services"));
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         this.menu.addAction(_("Privacy Settings"), () => {

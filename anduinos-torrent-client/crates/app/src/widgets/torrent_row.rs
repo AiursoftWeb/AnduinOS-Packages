@@ -432,7 +432,7 @@ impl TorrentRow {
 
         let is_completed_paused = s.state == TorrentState::Paused && is_torrent_completed(&s);
         let (icon_name, badge_cls, pill_text) = if is_completed_paused {
-            ("emblem-ok-symbolic", Some("completed"), i18n("Completed"))
+            ("object-select-symbolic", Some("completed"), i18n("Completed"))
         } else {
             match s.state {
                 TorrentState::Downloading => (
