@@ -453,10 +453,17 @@ APPEARANCE_CSS = """
 .appearance-sidebar {
   background-color: var(--app-sidebar-bg);
   border-right: 1px solid var(--app-sidebar-border);
-  padding: 16px 12px 14px 12px;
+  padding: 0 12px 14px 12px;
+}
+.appearance-sidebar-controls {
+  padding: 8px 0 2px 0;
+  min-height: 36px;
 }
 .appearance-sidebar-header {
-  padding: 4px 8px 14px 8px;
+  padding: 20px 8px 14px 8px;
+}
+.appearance-sidebar.has-start-controls .appearance-sidebar-header {
+  padding-top: 8px;
 }
 .appearance-sidebar-title {
   font-size: 15.5px;
@@ -699,6 +706,36 @@ def _load_brand_logo(svg_path: str | None) -> Gtk.Image:
     return img
 
 
+def build_sidebar_start_controls(sidebar: Gtk.Widget, css_class: str) -> tuple[Gtk.WindowHandle, Gtk.WindowControls]:
+    """Host start-side window buttons at the top of an OverlaySplitView sidebar.
+
+    Adw.OverlaySplitView automatically hides start-side title buttons on the
+    content pane's Adw.HeaderBar while the sidebar is visible. Keeping a
+    Gtk.WindowControls(side=START) here ensures switching GNOME window buttons
+    to the left (e.g. ``close,minimize,maximize:``) shows real controls at the
+    top-left corner while adding zero vertical space when buttons stay on the
+    right.
+    """
+    handle = Gtk.WindowHandle(hexpand=True)
+    handle.add_css_class(css_class)
+    controls = Gtk.WindowControls(side=Gtk.PackType.START)
+    controls.set_halign(Gtk.Align.START)
+    controls.set_valign(Gtk.Align.CENTER)
+    handle.set_child(controls)
+
+    def _sync_visible(*_args) -> None:
+        has_controls = not controls.get_empty()
+        handle.set_visible(has_controls)
+        if has_controls:
+            sidebar.add_css_class('has-start-controls')
+        else:
+            sidebar.remove_css_class('has-start-controls')
+
+    controls.connect('notify::empty', _sync_visible)
+    _sync_visible()
+    return handle, controls
+
+
 class AppearanceSidebar(Gtk.Box):
     """Left 5-section navigation sidebar for AnduinOS Appearance."""
 
@@ -708,6 +745,11 @@ class AppearanceSidebar(Gtk.Box):
         self._t = translator
         self._on_select = on_select_section
         self._rows: dict[str, tuple[Gtk.Button, Gtk.CenterBox]] = {}
+
+        self._start_controls_handle, self._start_controls = build_sidebar_start_controls(
+            self, 'appearance-sidebar-controls'
+        )
+        self.append(self._start_controls_handle)
 
         header = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,

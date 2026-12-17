@@ -217,8 +217,17 @@ window.installer-window headerbar menubutton > togglebutton:focus:not(:focus-vis
   border-right: 1px solid var(--sidebar-border-color, alpha(@window_fg_color, 0.08));
 }
 
+.installer-sidebar-controls {
+  padding: 8px 12px 2px 12px;
+  min-height: 36px;
+}
+
 .installer-sidebar-header {
   padding: 18px 16px 14px 20px;
+}
+
+.installer-step-sidebar.has-start-controls .installer-sidebar-header {
+  padding-top: 8px;
 }
 
 .installer-sidebar-brand-icon {

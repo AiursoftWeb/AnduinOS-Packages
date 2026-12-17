@@ -176,6 +176,23 @@ class ProfileUiTests(unittest.TestCase):
                         assert task_event[2] != main_thread
                         assert events[0][0] == 'early'
                         assert not dialog.get_visible()
+                    # Switching GNOME window buttons to the left must expose
+                    # real start-side controls in the OverlaySplitView sidebar,
+                    # and switching back to the right must hide them cleanly.
+                    gtk_settings = Gtk.Settings.get_default()
+                    orig_layout = gtk_settings.get_property('gtk-decoration-layout')
+                    try:
+                        gtk_settings.set_property('gtk-decoration-layout', 'close,minimize,maximize:')
+                        drain_until(lambda: win.sidebar._start_controls_handle.get_visible())
+                        assert not win.sidebar._start_controls.get_empty()
+                        assert win.sidebar.has_css_class('has-start-controls')
+
+                        gtk_settings.set_property('gtk-decoration-layout', ':minimize,maximize,close')
+                        drain_until(lambda: not win.sidebar._start_controls_handle.get_visible())
+                        assert win.sidebar._start_controls.get_empty()
+                        assert not win.sidebar.has_css_class('has-start-controls')
+                    finally:
+                        gtk_settings.set_property('gtk-decoration-layout', orig_layout)
                     win.destroy()
              ''')],
             env=environment, cwd=ROOT, capture_output=True, text=True, timeout=30,

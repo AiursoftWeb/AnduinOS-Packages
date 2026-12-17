@@ -149,6 +149,25 @@ class VelvetShellAndProTests(unittest.TestCase):
         self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
         self.assertTrue(Path(oobe._icon("welcome-pro.svg")).is_file())
 
+    def test_sidebar_shows_start_window_controls_when_buttons_on_left(self):
+        win = self._build_window(is_oobe=False, is_pro=False)
+        gtk_settings = oobe.Gtk.Settings.get_default()
+        orig_layout = gtk_settings.get_property("gtk-decoration-layout")
+        try:
+            gtk_settings.set_property("gtk-decoration-layout", "close,minimize,maximize:")
+            self.settle()
+            self.assertFalse(win.sidebar._start_controls.get_empty())
+            self.assertTrue(win.sidebar._start_controls_handle.get_visible())
+            self.assertTrue(win.sidebar.has_css_class("has-start-controls"))
+
+            gtk_settings.set_property("gtk-decoration-layout", ":minimize,maximize,close")
+            self.settle()
+            self.assertTrue(win.sidebar._start_controls.get_empty())
+            self.assertFalse(win.sidebar._start_controls_handle.get_visible())
+            self.assertFalse(win.sidebar.has_css_class("has-start-controls"))
+        finally:
+            gtk_settings.set_property("gtk-decoration-layout", orig_layout)
+
 
 if __name__ == "__main__":
     unittest.main()
