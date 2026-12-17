@@ -148,35 +148,37 @@ def write_use_launchers(enabled: bool) -> None:
     )
 
 
+def _parse_dconf_json_dict(raw: str | None) -> dict | None:
+    """Parse a dconf GVariant-quoted JSON string (e.g. `'{\"0\": 38}'`) into a dict."""
+    if not raw:
+        return None
+    try:
+        mapping = json.loads(raw.strip().strip("'").replace("'", '"'))
+        if isinstance(mapping, dict):
+            return mapping
+    except Exception:
+        pass
+    return None
+
+
 def _known_monitors() -> list[str]:
     monitors = ["0", "1", "2"]
     for key in ("panel-anchors", "panel-sizes", "panel-positions"):
-        raw = dconf_read(f"{DTP}/{key}")
-        if not raw:
-            continue
-        try:
-            mapping = json.loads(raw.strip().strip("'").replace("'", '"'))
-            if isinstance(mapping, dict):
-                for monitor in mapping:
-                    if monitor not in monitors:
-                        monitors.append(monitor)
-        except Exception:
-            pass
+        mapping = _parse_dconf_json_dict(dconf_read(f"{DTP}/{key}"))
+        if mapping:
+            for monitor in mapping:
+                if monitor not in monitors:
+                    monitors.append(monitor)
     return monitors
 
 
 def read_panel_size() -> int:
     """Return the active Dash-to-Panel bar thickness in pixels."""
-    raw = dconf_read(f"{DTP}/panel-sizes")
-    if raw:
-        try:
-            mapping = json.loads(raw.strip().strip("'").replace("'", '"'))
-            if isinstance(mapping, dict):
-                for value in mapping.values():
-                    if isinstance(value, (int, float)) and value > 0:
-                        return int(value)
-        except Exception:
-            pass
+    mapping = _parse_dconf_json_dict(dconf_read(f"{DTP}/panel-sizes"))
+    if mapping:
+        for value in mapping.values():
+            if isinstance(value, (int, float)) and value > 0:
+                return int(value)
     fallback = dconf_read(f"{DTP}/panel-size")
     if fallback:
         try:
@@ -216,16 +218,10 @@ def write_panel_size(size_px: int) -> bool:
 
 
 def _panel_sizes(monitors: list[str]) -> str:
-    try:
-        result = subprocess.run(
-            ["dconf", "read", f"{DTP}/panel-sizes"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        existing = json.loads(result.stdout.strip().replace("'", '"'))
+    existing = _parse_dconf_json_dict(dconf_read(f"{DTP}/panel-sizes"))
+    if existing:
         sizes = {monitor: existing.get(monitor, 48) for monitor in monitors}
-    except Exception:
+    else:
         sizes = {monitor: 48 for monitor in monitors}
     return json.dumps(sizes)
 

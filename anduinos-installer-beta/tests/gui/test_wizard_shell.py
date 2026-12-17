@@ -317,6 +317,35 @@ class WizardShellTests(unittest.TestCase):
             ]
             self.assertEqual(switchers, [])
 
+    def test_sidebar_shows_start_window_controls_when_buttons_on_left(self):
+        shared = {"lang": "en_US"}
+        window = Adw.Window(default_width=1060, default_height=700)
+        self.addCleanup(window.destroy)
+        nav, _split, sidebar = installer_main.build_installer_shell(
+            window, shared, "AnduinOS Installer"
+        )
+        nav.set_animate_transitions(False)
+        nav.push(_dummy_page("welcome", "Welcome"))
+        window.present()
+        _settle(0.2)
+
+        gtk_settings = Gtk.Settings.get_default()
+        orig_layout = gtk_settings.get_property("gtk-decoration-layout")
+        try:
+            gtk_settings.set_property("gtk-decoration-layout", "close,minimize,maximize:")
+            _settle(0.15)
+            self.assertFalse(sidebar._start_controls.get_empty())
+            self.assertTrue(sidebar._start_controls_handle.get_visible())
+            self.assertTrue(sidebar.has_css_class("has-start-controls"))
+
+            gtk_settings.set_property("gtk-decoration-layout", ":minimize,maximize,close")
+            _settle(0.15)
+            self.assertTrue(sidebar._start_controls.get_empty())
+            self.assertFalse(sidebar._start_controls_handle.get_visible())
+            self.assertFalse(sidebar.has_css_class("has-start-controls"))
+        finally:
+            gtk_settings.set_property("gtk-decoration-layout", orig_layout)
+
 
 def _walk_widgets(widget):
     yield widget

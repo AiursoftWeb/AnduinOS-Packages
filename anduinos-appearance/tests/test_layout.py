@@ -20,9 +20,9 @@ class LayoutTests(unittest.TestCase):
         def fake_run(command, **kwargs):
             if command[:2] == ["dconf", "read"]:
                 if command[2] == f"{layout.DTP}/panel-anchors":
-                    return self.completed("{'DP-1': {}}")
+                    return self.completed('\'{"DP-1": {}}\'\n')
                 if command[2] == f"{layout.DTP}/panel-sizes":
-                    return self.completed("{'0': 52, 'DP-1': 60}")
+                    return self.completed('\'{"0": 52, "DP-1": 60}\'\n')
             return self.completed()
 
         with (
@@ -158,6 +158,30 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(sizes_map["0"], 56)
         self.assertEqual(sizes_map["DEL-6JNSY13"], 56)
         self.assertIn(["dconf", "write", f"{layout.DTP}/panel-size", "56"], writes)
+
+    def test_layout_switch_preserves_gvariant_quoted_compact_and_large_heights(self):
+        for preset_px in (38, 56):
+            raw_sizes = f'\'{{"0": {preset_px}, "1": {preset_px}, "2": {preset_px}}}\'\n'
+
+            def fake_run(command, **kwargs):
+                if command[:2] == ["dconf", "read"]:
+                    if command[2] == f"{layout.DTP}/panel-sizes":
+                        return self.completed(raw_sizes)
+                    return self.completed("")
+                return self.completed()
+
+            with (
+                mock.patch.object(layout.subprocess, "run", side_effect=fake_run) as run,
+                mock.patch.object(layout, "_smallest_monitor_height", return_value=1080),
+            ):
+                self.assertTrue(layout.apply_style_and_position("eleven", "left"))
+
+            commands = [call.args[0] for call in run.call_args_list]
+            panel_size_write = next(
+                cmd for cmd in commands if cmd[:3] == ["dconf", "write", f"{layout.DTP}/panel-sizes"]
+            )
+            written = json.loads(panel_size_write[3].strip("'"))
+            self.assertEqual(written, {"0": preset_px, "1": preset_px, "2": preset_px})
 
 if __name__ == "__main__":
     unittest.main()

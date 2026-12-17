@@ -412,10 +412,17 @@ OOBE_CSS = """
 .oobe-sidebar {
   background-color: var(--oobe-sidebar-bg);
   border-right: 1px solid var(--oobe-sidebar-border);
-  padding: 18px 14px 16px 14px;
+  padding: 0 14px 16px 14px;
+}
+.oobe-sidebar-controls {
+  padding: 8px 0 2px 0;
+  min-height: 36px;
 }
 .oobe-sidebar-header {
-  padding: 4px 8px 14px 8px;
+  padding: 22px 8px 14px 8px;
+}
+.oobe-sidebar.has-start-controls .oobe-sidebar-header {
+  padding-top: 8px;
 }
 .oobe-sidebar-title {
   font-size: 15.5px;
@@ -688,6 +695,28 @@ def set_window_stage_class(window: Gtk.Window, stage_index: int | None) -> None:
         window.add_css_class(_STAGE_CLASS_NAMES[stage_index])
 
 
+def build_sidebar_start_controls(sidebar: Gtk.Widget, css_class: str) -> tuple[Gtk.WindowHandle, Gtk.WindowControls]:
+    """Host start-side window buttons at the top of an OverlaySplitView sidebar."""
+    handle = Gtk.WindowHandle(hexpand=True)
+    handle.add_css_class(css_class)
+    controls = Gtk.WindowControls(side=Gtk.PackType.START)
+    controls.set_halign(Gtk.Align.START)
+    controls.set_valign(Gtk.Align.CENTER)
+    handle.set_child(controls)
+
+    def _sync_visible(*_args) -> None:
+        has_controls = not controls.get_empty()
+        handle.set_visible(has_controls)
+        if has_controls:
+            sidebar.add_css_class('has-start-controls')
+        else:
+            sidebar.remove_css_class('has-start-controls')
+
+    controls.connect('notify::empty', _sync_visible)
+    _sync_visible()
+    return handle, controls
+
+
 class OobeStepSidebar(Gtk.Box):
     """Left 6-stage milestone sidebar shared by First-Run OOBE and Welcome Center."""
 
@@ -708,6 +737,11 @@ class OobeStepSidebar(Gtk.Box):
         self._t = translator
         self._on_select_stage = on_select_stage
         self._rows: list[tuple[OobeStage, Gtk.Button, Gtk.CenterBox, Gtk.Image, Gtk.Label, Gtk.Label]] = []
+
+        self._start_controls_handle, self._start_controls = build_sidebar_start_controls(
+            self, 'oobe-sidebar-controls'
+        )
+        self.append(self._start_controls_handle)
 
         header = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,

@@ -366,6 +366,28 @@ def _platform_footer_text(shared: dict, lang: str) -> str:
     return " · ".join(parts)
 
 
+def build_sidebar_start_controls(sidebar: Gtk.Widget, css_class: str) -> tuple[Gtk.WindowHandle, Gtk.WindowControls]:
+    """Host start-side window buttons at the top of an OverlaySplitView sidebar."""
+    handle = Gtk.WindowHandle(hexpand=True)
+    handle.add_css_class(css_class)
+    controls = Gtk.WindowControls(side=Gtk.PackType.START)
+    controls.set_halign(Gtk.Align.START)
+    controls.set_valign(Gtk.Align.CENTER)
+    handle.set_child(controls)
+
+    def _sync_visible(*_args) -> None:
+        has_controls = not controls.get_empty()
+        handle.set_visible(has_controls)
+        if has_controls:
+            sidebar.add_css_class("has-start-controls")
+        else:
+            sidebar.remove_css_class("has-start-controls")
+
+    controls.connect("notify::empty", _sync_visible)
+    _sync_visible()
+    return handle, controls
+
+
 class WizardStepSidebar(Gtk.Box):
     """Left 6-stage milestone sidebar with click-to-jump-back support."""
 
@@ -376,6 +398,11 @@ class WizardStepSidebar(Gtk.Box):
         self._nav_view = nav_view
         self._on_navigate = on_navigate
         self._rows: list[tuple[WizardStage, Gtk.Button, Gtk.Image, Gtk.Label, Gtk.Label]] = []
+
+        self._start_controls_handle, self._start_controls = build_sidebar_start_controls(
+            self, "installer-sidebar-controls"
+        )
+        self.append(self._start_controls_handle)
 
         header = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,
