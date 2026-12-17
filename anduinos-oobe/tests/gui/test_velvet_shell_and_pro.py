@@ -125,6 +125,28 @@ class VelvetShellAndProTests(unittest.TestCase):
         current = win._content_page(win._pages[idx])
         self.assertEqual(getattr(current, "_oobe_page_name", None), "privacy")
 
+    def test_bypass_payment_forces_pro_mode_without_license(self):
+        with (
+            patch.object(oobe._oobe_shell, "detect_pro_edition", return_value=False),
+            patch.object(oobe, "internet_connection_ready", return_value=True),
+            patch.object(oobe, "is_chinese_locale", return_value=False),
+            patch.object(oobe, "is_arm64", return_value=False),
+        ):
+            win = oobe.OobeWindow(None, True, bypass_payment=True)
+        self.addCleanup(win.destroy)
+        win.present()
+        self.settle()
+        self.assertTrue(win.is_pro)
+        self.assertTrue(win.has_css_class("oobe-pro"))
+        welcome_page = win._content_page(win._pages[0])
+        labels = [
+            w.get_label()
+            for w in _walk(welcome_page)
+            if isinstance(w, oobe.Gtk.Label)
+        ]
+        self.assertIn("AnduinOS 2 Pro", labels)
+        self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
+
 
 if __name__ == "__main__":
     unittest.main()

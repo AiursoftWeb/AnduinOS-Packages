@@ -2718,11 +2718,12 @@ _OOBE_SIDEBAR_I18N_MARKERS = (
 
 
 class OobeWindow(Adw.ApplicationWindow):
-    def __init__(self, app, is_oobe):
+    def __init__(self, app, is_oobe, bypass_payment=False):
         super().__init__(application=app)
         self.app = app
         self.is_oobe = is_oobe
-        self.is_pro = _oobe_shell.detect_pro_edition()
+        self.bypass_payment = bool(bypass_payment)
+        self.is_pro = self.bypass_payment or _oobe_shell.detect_pro_edition()
         self.offline_mode = False
         self._nav_ready = False
 
@@ -3041,10 +3042,41 @@ class OobeWindow(Adw.ApplicationWindow):
 # APPLICATION
 # ═══════════════════════════════════════════════════════════════════
 
+def _bypass_payment_notice():
+    return _(
+        "Friend, using this option lets you skip payment and use AnduinOS's "
+        "paid features directly, and doing so is completely legal. AnduinOS "
+        "itself respects the GPL license. If you are going through hard times "
+        "or urgently need these features, you are welcome to do this. "
+        "However, it leaves our team without return for our development work. "
+        "So if things go better for you in the future, please come back and "
+        "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+        "thank you for choosing our system."
+    )
+
+
+def _emit_bypass_payment_notice(stream=None):
+    target = sys.stderr if stream is None else stream
+    notice = _bypass_payment_notice()
+    use_color = (
+        hasattr(target, 'isatty')
+        and target.isatty()
+        and os.environ.get('NO_COLOR') is None
+        and os.environ.get('TERM') != 'dumb'
+    )
+    if use_color:
+        target.write(f'\033[1;31m{notice}\033[0m\n')
+    else:
+        target.write(f'{notice}\n')
+    target.flush()
+
+
 class OobeApp(Adw.Application):
-    def __init__(self):
-        super().__init__(application_id='com.anduinos.Oobe')
+    def __init__(self, bypass_payment=False):
+        application_id = 'com.anduinos.Oobe.ProTest' if bypass_payment else 'com.anduinos.Oobe'
+        super().__init__(application_id=application_id)
         self.is_oobe = False
+        self.bypass_payment = bool(bypass_payment)
 
     def do_startup(self):
         Adw.Application.do_startup(self)
@@ -3068,13 +3100,14 @@ class OobeApp(Adw.Application):
         if hasattr(self, '_win'):
             self._win.present()
             return
-        self._win = OobeWindow(self, self.is_oobe)
+        self._win = OobeWindow(self, self.is_oobe, bypass_payment=self.bypass_payment)
         self._win.connect('destroy', lambda w: self.quit())
         self._win.present()
 
 
 def main():
     is_oobe = '--oobe' in sys.argv
+    bypass_payment = '--bypass-payment' in sys.argv
 
     if is_oobe:
         # Do not run on Live CD / Installation Media.
@@ -3087,11 +3120,14 @@ def main():
         if os.path.exists(MARKER_FILE):
             sys.exit(0)
 
-    # Remove --oobe from argv before passing to GTK
-    clean_argv = [a for a in sys.argv if a != '--oobe']
+    if bypass_payment:
+        _emit_bypass_payment_notice()
+
+    # Remove custom CLI flags from argv before passing to GTK
+    clean_argv = [a for a in sys.argv if a not in ('--oobe', '--bypass-payment')]
     sys.argv = clean_argv
 
-    app = OobeApp()
+    app = OobeApp(bypass_payment=bypass_payment)
     app.is_oobe = is_oobe
     return app.run(None)
 
