@@ -144,13 +144,12 @@ class AosverGuiTests(unittest.TestCase):
                     self.assertEqual(win.current_status.state, SystemLicenseState.PRO_ACTIVATED)
                     labels_after = _all_labels(win)
                     self.assertIn("AnduinOS 2", labels_after)
-                    self.assertIn("Pro", labels_after)
+                    self.assertIn("PRO", labels_after)
                     self.assertIn("Activated", labels_after)
-                    self.assertIn(
-                        "This copy of AnduinOS 2 Pro is permanently activated on this device.",
-                        labels_after,
-                    )
                     self.assertIn("AB12CD34", labels_after)
+                    self.assertIsNotNone(win.license_revealer)
+                    self.assertFalse(win.license_revealer.get_reveal_child())
+                    self.assertIsNotNone(win.oss_button)
                 finally:
                     dialog.destroy()
             finally:
@@ -262,20 +261,29 @@ class AosverGuiTests(unittest.TestCase):
             try:
                 labels = _all_labels(win)
                 self.assertIn("AnduinOS 2", labels)
-                self.assertIn("Pro", labels)
+                self.assertIn("PRO", labels)
                 self.assertIn("Activated", labels)
-                self.assertIn(
-                    "This copy of AnduinOS 2 Pro is permanently activated on this device.",
-                    labels,
-                )
                 self.assertIn("•••••-•••••-•••••-7XYZ", labels)
                 self.assertIn("AB12CD34", labels)
                 self.assertIn("Valid Until", labels)
                 self.assertIn("Permanently activated", labels)
+                self.assertIsNotNone(win.license_revealer)
+                self.assertFalse(win.license_revealer.get_reveal_child())
+                win.license_toggle_button.emit("clicked")
+                self.assertTrue(win.license_revealer.get_reveal_child())
+                self.assertIsNotNone(win.oss_button)
+                with patch.object(Gtk, "show_uri") as show_uri:
+                    win.oss_button.emit("clicked")
+                    show_uri.assert_called_once_with(
+                        win,
+                        aosver_app.OSS_URL,
+                        aosver_app.Gdk.CURRENT_TIME if hasattr(aosver_app, "Gdk") else unittest.mock.ANY,
+                    )
                 self.assertIsNotNone(win.manage_button)
                 self.assertIsNotNone(win.support_button)
                 self.assertIsNotNone(win.ok_button)
                 all_text = " ".join(labels).lower()
+                self.assertNotIn("all rights reserved", all_text)
                 for forbidden in ("ed25519", "rsa", "signature", "certificate", "public key", "sha-256"):
                     self.assertNotIn(forbidden, all_text)
             finally:
@@ -473,7 +481,7 @@ class AosverGuiTests(unittest.TestCase):
                 # Clicking Install… installs anduinos-wallpapers-pro and refreshes UI
                 win.entitlement_buttons["wallpapers"].emit("clicked")
                 self.assertEqual(installed_pkgs, ["anduinos-wallpapers-pro"])
-                self.assertEqual(win.entitlement_buttons["wallpapers"].get_label(), "Open Settings")
+                self.assertEqual(win.entitlement_buttons["wallpapers"].get_tooltip_text(), "Open Settings")
             finally:
                 win.destroy()
 
