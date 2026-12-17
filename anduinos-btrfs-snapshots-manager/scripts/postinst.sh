@@ -33,7 +33,9 @@ done
 # Disk Snapshots Manager's one-shot selector on the EFI System Partition, where GRUB can
 # clear it before entering the selected recovery entry.
 if mountpoint -q /boot/efi; then
-    install -d -m700 /boot/efi/EFI/anduinos
+    if [ ! -d /boot/efi/EFI/anduinos ]; then
+        mkdir -p /boot/efi/EFI/anduinos
+    fi
     if [ ! -e /boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv ]; then
         /usr/bin/grub-editenv /boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv create
     fi
