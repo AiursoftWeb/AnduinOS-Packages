@@ -1346,7 +1346,7 @@ def build_low_battery_page(shared, nav_view, result: PowerProbeResult):
             else _("Battery power is too low for a safe installation.", lang)
         )
         warning_icon.set_from_icon_name(
-            "emblem-ok-symbolic" if safe else "battery-caution-symbolic"
+            "object-select-symbolic" if safe else "battery-caution-symbolic"
         )
         if safe:
             warning_icon.remove_css_class("warning")
@@ -1633,7 +1633,7 @@ def build_network_page(shared, nav_view):
         online_features.append(_("Install input method", lang))
     for text in online_features:
         feature = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        feature.append(Gtk.Image.new_from_icon_name("emblem-ok-symbolic"))
+        feature.append(Gtk.Image.new_from_icon_name("object-select-symbolic"))
         feature.append(
             Gtk.Label(label=text, halign=Gtk.Align.START, xalign=0, wrap=True)
         )
@@ -2083,7 +2083,7 @@ def build_network_page(shared, nav_view):
                 )
             )
             if network.active:
-                row.add_suffix(Gtk.Image.new_from_icon_name("emblem-ok-symbolic"))
+                row.add_suffix(Gtk.Image.new_from_icon_name("object-select-symbolic"))
             elif network.security_kind not in (WifiSecurity.OPEN, WifiSecurity.OWE):
                 row.add_suffix(Gtk.Image.new_from_icon_name("system-lock-screen-symbolic"))
             row.connect(

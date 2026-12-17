@@ -675,7 +675,7 @@ def create_network_page(continue_offline, update_nav=None):
                 row.add_prefix(signal_icon)
                 if network['active']:
                     row.add_suffix(
-                        Gtk.Image.new_from_icon_name('emblem-ok-symbolic'))
+                        Gtk.Image.new_from_icon_name('object-select-symbolic'))
                 row.connect('activated', _open_wifi_settings)
                 networks_group.add(row)
                 wifi_rows.append(row)

@@ -274,7 +274,7 @@ def create_secure_boot_page(*, translate=None, icon_factory=None, reboot=None,
             row, icon = rows[result.id]
             row.set_subtitle(text(result.reason))
             row.set_visible(True)
-            icon.set_from_icon_name({"success": "emblem-ok-symbolic", "warning": "dialog-warning-symbolic",
+            icon.set_from_icon_name({"success": "object-select-symbolic", "warning": "dialog-warning-symbolic",
                                      "error": "dialog-error-symbolic", "neutral": "dialog-information-symbolic"}[result.tone])
             for css in ("success", "warning", "error", "dim-label"):
                 icon.remove_css_class(css)

@@ -42,7 +42,7 @@ pub fn show(parent: &adw::ApplicationWindow) {
     let failures = adw::ActionRow::new();
     failures.set_title(&tr("Failure notifications"));
     failures.set_subtitle(&tr("Always on"));
-    failures.add_suffix(&gtk::Image::from_icon_name("emblem-ok-symbolic"));
+    failures.add_suffix(&gtk::Image::from_icon_name("object-select-symbolic"));
     notifications.add(&failures);
     page.add(&notifications);
 

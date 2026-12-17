@@ -171,6 +171,8 @@ class TrustPageTests(unittest.TestCase):
         for name in ['Secure Boot', 'Local MOK Certificate', 'Certificate Signing Purpose',
                      'Certificate Enrollment', 'Third-party Drivers', 'AnduinOS Bootloader']:
             self.button(name).set_can_target.assert_called_with(False)
+            self.button(name).set_child.call_args.args[0].set_from_icon_name.assert_called_with(
+                'object-select-symbolic')
         self.assertIn('No repairs', self.labels[-1].set_label.call_args.args[0])
 
     def test_unsigned_own_grub_does_not_offer_enable_secure_boot(self):

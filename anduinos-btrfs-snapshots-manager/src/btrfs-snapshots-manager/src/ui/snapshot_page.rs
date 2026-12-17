@@ -1321,7 +1321,7 @@ fn snapshot_icon(item: &SnapshotItem) -> &'static str {
         "view-pin-symbolic"
     } else {
         match item.state.as_str() {
-            "ready" => "emblem-ok-symbolic",
+            "ready" => "object-select-symbolic",
             "creating" | "deleting" => "content-loading-symbolic",
             "broken" => "dialog-error-symbolic",
             "incomplete" => "dialog-warning-symbolic",

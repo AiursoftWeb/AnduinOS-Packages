@@ -60,7 +60,7 @@ impl DashboardView {
     pub fn new() -> Self {
         glib::Object::builder()
             .property("title", i18n("Dashboard"))
-            .property("icon-name", "network-firewall-symbolic")
+            .property("icon-name", "security-high-symbolic")
             .build()
     }
 

@@ -1489,7 +1489,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         )
         service_row.add_suffix(
             _status_icon(
-                "emblem-ok-symbolic" if state.connected else "dialog-warning-symbolic",
+                "object-select-symbolic" if state.connected else "dialog-warning-symbolic",
                 "success" if state.connected else "warning",
             )
         )
@@ -2478,10 +2478,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         ):
             row = Adw.ActionRow(title=title, subtitle=subtitle)
             row.set_use_markup(False)
-            icon_name = "emblem-ok-symbolic" if good is True else (
+            icon_name = "object-select-symbolic" if good is True else (
                 "dialog-warning-symbolic" if good is False else "dialog-information-symbolic")
-            if good is True and not Gtk.IconTheme.get_for_display(row.get_display()).has_icon(icon_name):
-                icon_name = "object-select-symbolic"
             icon = Gtk.Image.new_from_icon_name(icon_name)
             icon.set_pixel_size(16)
             icon.add_css_class("success" if good is True else "warning" if good is False else "dim-label")

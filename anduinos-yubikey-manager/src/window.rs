@@ -629,7 +629,7 @@ impl YubiKeyManagerWindow {
             clear_box(&page);
             if installed.unwrap_or(false) {
                 let status = passkeys_management_status(
-                    "emblem-ok-symbolic",
+                    "object-select-symbolic",
                     &i18n("Yubico Authenticator is installed"),
                     &i18n("Available"),
                     "success",
@@ -696,7 +696,7 @@ impl YubiKeyManagerWindow {
                 );
                 let store = gtk::Button::builder()
                     .label(i18n("View in App Store"))
-                    .icon_name("external-link-symbolic")
+                    .icon_name("adw-external-link-symbolic")
                     .css_classes(["suggested-action", "pill"])
                     .halign(gtk::Align::Start)
                     .build();
@@ -1325,7 +1325,7 @@ fn rebuild_git(
                 .build();
             ready.add_prefix(
                 &gtk::Image::builder()
-                    .icon_name("emblem-ok-symbolic")
+                    .icon_name("object-select-symbolic")
                     .css_classes(["success"])
                     .build(),
             );
@@ -1903,7 +1903,7 @@ fn rebuild_ssh(
         Ok(devices) if devices.is_empty() => devices_group.add(&action_row_with_icon(
             &i18n("No YubiKey connected"),
             &i18n("Insert a YubiKey. This page will detect it when you refresh."),
-            "drive-removable-media-usb-symbolic",
+            "drive-removable-media-symbolic",
         )),
         Ok(devices) => {
             let single_device = devices.len() == 1;
@@ -2144,7 +2144,7 @@ fn rebuild_ssh(
                     &[&agent.identity_count.to_string()],
                 )
             },
-            "emblem-ok-symbolic",
+            "object-select-symbolic",
             i18n("Ready"),
             "success",
         )
@@ -2383,7 +2383,7 @@ fn ssh_overview_group(
             i18n(
                 "Your resident SSH keys stay on the security key. Insert it to view and use them.",
             ),
-            "drive-removable-media-usb-symbolic",
+            "drive-removable-media-symbolic",
             i18n("Waiting"),
             "dim-label",
             Vec::new(),

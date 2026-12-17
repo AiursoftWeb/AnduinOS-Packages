@@ -113,7 +113,7 @@ impl UfwallWindow {
             gtk::ListBoxRow::builder().child(&box_).name(name).build()
         };
 
-        let dashboard_row = create_sidebar_row("utilities-system-monitor-symbolic", &i18n("Dashboard"), "dashboard");
+        let dashboard_row = create_sidebar_row("computer-symbolic", &i18n("Dashboard"), "dashboard");
         let audit_row = create_sidebar_row("network-transmit-receive-symbolic", &i18n("Audit"), "audit");
         let status_row = create_sidebar_row("security-high-symbolic", &i18n("Status"), "status");
         let rules_row = create_sidebar_row("view-list-symbolic", &i18n("Rules"), "rules");
