@@ -113,7 +113,7 @@ class FinishPageTests(unittest.TestCase):
         sent_req = recorded_requests[0]
         self.assertEqual(sent_req.get_full_url(), 'https://www.anduinos.com/api/rating')
         payload = json.loads(sent_req.data.decode('utf-8'))
-        self.assertEqual(payload, {'stars': 5, 'comment': None})
+        self.assertEqual(payload, {'stars': 5, 'comment': None, 'isPro': False})
         self.assertIn('Thank you for your feedback!', page._status_label.get_text())
 
     def test_submit_with_comment_four_stars(self):
@@ -143,8 +143,36 @@ class FinishPageTests(unittest.TestCase):
 
         self.assertEqual(len(recorded_requests), 1)
         payload = json.loads(recorded_requests[0].data.decode('utf-8'))
-        self.assertEqual(payload, {'stars': 4, 'comment': 'Add more themes'})
+        self.assertEqual(payload, {'stars': 4, 'comment': 'Add more themes', 'isPro': False})
         self.assertIn('Thank you for your feedback!', page._status_label.get_text())
+
+    def test_submit_success_pro_edition_sends_is_pro_true(self):
+        page = oobe.create_finish_page(lambda: None, is_pro=True)
+        page._star_buttons[4].emit('clicked')
+
+        recorded_requests = []
+
+        class DummyResponse:
+            def getcode(self):
+                return 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                pass
+
+        def mock_urlopen(req, timeout=None):
+            recorded_requests.append(req)
+            return DummyResponse()
+
+        with patch('urllib.request.urlopen', side_effect=mock_urlopen):
+            page._submit_btn.emit('clicked')
+            self.wait_for(lambda: page._status_label.get_visible() and not page._submit_btn.get_visible())
+
+        self.assertEqual(len(recorded_requests), 1)
+        payload = json.loads(recorded_requests[0].data.decode('utf-8'))
+        self.assertEqual(payload, {'stars': 5, 'comment': None, 'isPro': True})
 
     def test_submit_rate_limit_error(self):
         page = oobe.create_finish_page(lambda: None)

@@ -2641,7 +2641,11 @@ def create_finish_page(on_finish, is_pro=False):
 
         def _network_worker():
             url = 'https://www.anduinos.com/api/rating'
-            payload = json.dumps({'stars': rating_val, 'comment': comment}).encode('utf-8')
+            payload = json.dumps({
+                'stars': rating_val,
+                'comment': comment,
+                'isPro': bool(is_pro),
+            }).encode('utf-8')
             req = urllib.request.Request(
                 url,
                 data=payload,
