@@ -146,6 +146,7 @@ class CarouselLayoutTests(unittest.TestCase):
                     self.settle()
                     self.assertTrue(window.next_btn.get_visible())
                     self.assertTrue(window.next_btn.get_sensitive())
+                    self.assertTrue(window.next_btn.has_css_class("suggested-action"))
                     window.next_btn.emit("clicked")
                     self.settle()
                     self.assertAlmostEqual(window.carousel.get_position(), 2)
@@ -155,22 +156,18 @@ class CarouselLayoutTests(unittest.TestCase):
                     page = window._content_page(window._pages[1])
                     buttons = {item.get_label(): item for item in descendants(page)
                                if isinstance(item, oobe.Gtk.Button)}
+                    self.assertNotIn("Skip", buttons)
                     with patch.object(oobe.subprocess, "Popen") as launch:
                         buttons["Open Driver Center"].emit("clicked")
                         self.settle()
                         launch.assert_called_once_with([oobe.DRIVER_CENTER_EXECUTABLE])
                         self.assertAlmostEqual(window.carousel.get_position(), 1)
                         self.assertTrue(window.next_btn.get_visible())
+                        self.assertTrue(window.next_btn.has_css_class("suggested-action"))
                         window.next_btn.emit("clicked")
                         self.settle()
                         self.assertAlmostEqual(window.carousel.get_position(), 2)
                         launch.assert_called_once()
-
-                    window.back_btn.emit("clicked")
-                    self.settle()
-                    buttons["Skip"].emit("clicked")
-                    self.settle()
-                    self.assertAlmostEqual(window.carousel.get_position(), 2)
                 finally:
                     window.destroy()
 

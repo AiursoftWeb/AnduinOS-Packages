@@ -412,8 +412,16 @@ def create_welcome_page(navigate_next, is_pro=False):
         icon_name='welcome-pro.svg' if is_pro else 'anduinos-oobe.svg',
     )
     logo.set_halign(Gtk.Align.CENTER)
-    logo.set_margin_bottom(22)
-    center.append(logo)
+    if is_pro:
+        logo_stage = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        logo_stage.add_css_class('oobe-pro-hero-stage')
+        logo_stage.set_halign(Gtk.Align.CENTER)
+        logo_stage.set_margin_bottom(8)
+        logo_stage.append(logo)
+        center.append(logo_stage)
+    else:
+        logo.set_margin_bottom(22)
+        center.append(logo)
 
     if is_pro:
         edition_badge = Gtk.Label(label='AnduinOS 2 Pro')
@@ -1213,14 +1221,9 @@ def _open_driver_center():
     return None
 
 
-def _skip_hardware_drivers(navigate_next):
-    navigate_next()
-
-
-def create_hardware_drivers_page(navigate_next, update_nav=None):
+def create_hardware_drivers_page(navigate_next=None, update_nav=None):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     page._oobe_page_name = 'drivers'
-    page._suggest_next = False
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
     page.set_margin_start(28)
@@ -1275,13 +1278,6 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
     btn_box.set_halign(Gtk.Align.CENTER)
     btn_box.set_margin_top(24)
 
-    skip_btn = Gtk.Button(label=_('Skip'))
-    skip_btn.add_css_class('oobe-nav-pill')
-    skip_btn.add_css_class('oobe-nav-secondary')
-    skip_btn.connect(
-        'clicked', lambda _button: _skip_hardware_drivers(navigate_next)
-    )
-
     open_btn = Gtk.Button(label=_('Open Driver Center'))
     open_btn.add_css_class('oobe-nav-pill')
     open_btn.add_css_class('suggested-action')
@@ -1291,7 +1287,6 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
         status_label.set_label(error or '')
 
     open_btn.connect('clicked', _on_open)
-    btn_box.append(skip_btn)
     btn_box.append(open_btn)
     center.append(btn_box)
 
@@ -2460,7 +2455,6 @@ def create_finish_page(on_finish, is_pro=False):
     # Official AnduinOS Logo + emerald completion corner badge (matching installer completion view)
     logo_overlay = Gtk.Overlay()
     logo_overlay.set_halign(Gtk.Align.CENTER)
-    logo_overlay.set_margin_bottom(16)
     logo_file = _icon('welcome-pro.svg' if is_pro else 'anduinos-logo.svg')
     if os.path.isfile(logo_file):
         emblem = _oobe_shell.fixed_svg_image(logo_file, 88)
@@ -2474,7 +2468,16 @@ def create_finish_page(on_finish, is_pro=False):
     badge.set_halign(Gtk.Align.END)
     badge.set_valign(Gtk.Align.END)
     logo_overlay.add_overlay(badge)
-    center.append(logo_overlay)
+    if is_pro:
+        logo_stage = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        logo_stage.add_css_class('oobe-pro-hero-stage')
+        logo_stage.set_halign(Gtk.Align.CENTER)
+        logo_stage.set_margin_bottom(4)
+        logo_stage.append(logo_overlay)
+        center.append(logo_stage)
+    else:
+        logo_overlay.set_margin_bottom(16)
+        center.append(logo_overlay)
 
     if is_pro:
         pro_line = Gtk.Label(label='AnduinOS 2 Pro')
