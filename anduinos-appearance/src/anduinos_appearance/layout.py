@@ -42,6 +42,12 @@ POSITIONS = {
     "right": "RIGHT",
 }
 
+PANEL_SIZE_PRESETS = {
+    "compact": 38,
+    "standard": 48,
+    "large": 56,
+}
+
 
 def _make_panel_element_positions(style: str, monitors: list[str]) -> str:
     """Build Dash-to-Panel's panel-element-positions JSON."""
@@ -144,20 +150,69 @@ def write_use_launchers(enabled: bool) -> None:
 
 def _known_monitors() -> list[str]:
     monitors = ["0", "1", "2"]
+    for key in ("panel-anchors", "panel-sizes", "panel-positions"):
+        raw = dconf_read(f"{DTP}/{key}")
+        if not raw:
+            continue
+        try:
+            mapping = json.loads(raw.strip().strip("'").replace("'", '"'))
+            if isinstance(mapping, dict):
+                for monitor in mapping:
+                    if monitor not in monitors:
+                        monitors.append(monitor)
+        except Exception:
+            pass
+    return monitors
+
+
+def read_panel_size() -> int:
+    """Return the active Dash-to-Panel bar thickness in pixels."""
+    raw = dconf_read(f"{DTP}/panel-sizes")
+    if raw:
+        try:
+            mapping = json.loads(raw.strip().strip("'").replace("'", '"'))
+            if isinstance(mapping, dict):
+                for value in mapping.values():
+                    if isinstance(value, (int, float)) and value > 0:
+                        return int(value)
+        except Exception:
+            pass
+    fallback = dconf_read(f"{DTP}/panel-size")
+    if fallback:
+        try:
+            size = int(fallback)
+            if size > 0:
+                return size
+        except ValueError:
+            pass
+    return PANEL_SIZE_PRESETS["standard"]
+
+
+def panel_size_preset(size_px: int) -> str:
+    """Map a taskbar pixel height to compact / standard / large."""
+    if size_px <= 42:
+        return "compact"
+    if size_px >= 53:
+        return "large"
+    return "standard"
+
+
+def write_panel_size(size_px: int) -> bool:
+    """Write a uniform taskbar thickness across all known monitors."""
+    monitors = _known_monitors()
+    sizes_json = json.dumps({monitor: int(size_px) for monitor in monitors})
     try:
-        result = subprocess.run(
-            ["dconf", "read", f"{DTP}/panel-anchors"],
-            capture_output=True,
-            text=True,
+        subprocess.run(
+            ["dconf", "write", f"{DTP}/panel-sizes", f"'{sizes_json}'"],
             check=True,
         )
-        anchors = json.loads(result.stdout.strip().replace("'", '"'))
-        for monitor in anchors:
-            if monitor not in monitors:
-                monitors.append(monitor)
-    except Exception:
-        pass
-    return monitors
+        subprocess.run(
+            ["dconf", "write", f"{DTP}/panel-size", str(int(size_px))],
+            check=True,
+        )
+        return True
+    except (OSError, subprocess.CalledProcessError):
+        return False
 
 
 def _panel_sizes(monitors: list[str]) -> str:

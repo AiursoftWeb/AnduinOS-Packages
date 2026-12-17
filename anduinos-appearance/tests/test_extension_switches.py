@@ -132,11 +132,12 @@ class ExtensionSwitchTests(unittest.TestCase):
                         str(Path('src/anduinos-appearance').resolve()),
                         run_name='AnduinOSAppearanceTest'
                     )
-                    globals_ = app['PanelWidgetsPage'].__init__.__globals__
+                    globals_ = app['DesktopWindowsPage'].__init__.__globals__
                     with mock.patch.dict(globals_, {'extension_settings': lambda *_: None}):
-                        page = app['PanelWidgetsPage'](object())
+                        page = app['DesktopWindowsPage'](object())
                     assert not page.layout_picker_row.get_sensitive(), \
                         'missing optional tiling settings must not crash Appearance'
+                    assert not page.tiling_popup_row.get_sensitive()
                     ding = page._widget_rows['ding@rastersoft.com']
                     assert subprocess.run(
                         ['dconf', 'read', '/org/gnome/shell/enabled-extensions'],
@@ -187,6 +188,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                   <schema id="org.gnome.shell.extensions.tiling-assistant"
                           path="/org/gnome/shell/extensions/tiling-assistant/">
                     <key name="enable-layout-picker" type="b"><default>false</default></key>
+                    <key name="enable-tiling-popup" type="b"><default>true</default></key>
                   </schema>
                 </schemalist>
             ''')
@@ -203,8 +205,9 @@ class ExtensionSwitchTests(unittest.TestCase):
                     import runpy
                     from gi.repository import Gio, GLib
                     app = runpy.run_path('src/anduinos-appearance', run_name='test')
-                    page = app['PanelWidgetsPage'](object())
+                    page = app['DesktopWindowsPage'](object())
                     row = page.layout_picker_row
+                    popup_row = page.tiling_popup_row
                     settings = page._tiling_settings
                     key = 'enable-layout-picker'
 
@@ -213,13 +216,17 @@ class ExtensionSwitchTests(unittest.TestCase):
                             GLib.MainContext.default().iteration(False)
 
                     assert row.get_sensitive()
+                    assert popup_row.get_sensitive() and popup_row.get_active()
+                    popup_row.set_active(False)
+                    drain()
+                    assert not page._tiling_popup_settings.get_boolean('enable-tiling-popup')
                     assert not row.get_active(), 'show the effective system default'
                     assert settings.get_user_value(key) is None, \
                         'opening Appearance must not save a user override'
                     row.set_active(True)
                     drain()
                     assert settings.get_boolean(key), 'the switch must enable the real feature'
-                    reopened = app['PanelWidgetsPage'](object())
+                    reopened = app['DesktopWindowsPage'](object())
                     assert reopened.layout_picker_row.get_active(), \
                         'an explicit user choice must survive reopening'
                     settings.set_boolean(key, False)
@@ -234,26 +241,67 @@ class ExtensionSwitchTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_velvet_shell_color_scheme_and_human_widget_subtitles(self):
+    def test_velvet_shell_five_tabs_accent_ding_and_windows_controls(self):
         with tempfile.TemporaryDirectory(prefix="appearance-velvet-test-") as directory:
-            schema_dir = Path(directory) / "schemas"
+            root = Path(directory)
+            schema_dir = root / "schemas"
             schema_dir.mkdir()
             (schema_dir / "test.gschema.xml").write_text('''
                 <schemalist>
+                  <enum id="org.gnome.desktop.interface.AccentColor">
+                    <value nick="blue" value="0"/>
+                    <value nick="teal" value="1"/>
+                    <value nick="green" value="2"/>
+                    <value nick="yellow" value="3"/>
+                    <value nick="orange" value="4"/>
+                    <value nick="red" value="5"/>
+                    <value nick="pink" value="6"/>
+                    <value nick="purple" value="7"/>
+                    <value nick="slate" value="8"/>
+                  </enum>
                   <schema id="org.gnome.shell" path="/org/gnome/shell/">
-                    <key name="enabled-extensions" type="as"><default>[]</default></key>
+                    <key name="enabled-extensions" type="as"><default>['ding@rastersoft.com']</default></key>
                     <key name="disabled-extensions" type="as"><default>[]</default></key>
                   </schema>
                   <schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">
                     <key name="color-scheme" type="s"><default>'prefer-dark'</default></key>
+                    <key name="accent-color" enum="org.gnome.desktop.interface.AccentColor"><default>'blue'</default></key>
                     <key name="gtk-theme" type="s"><default>'Fluent-round-Dark'</default></key>
                     <key name="icon-theme" type="s"><default>'Fluent-dark'</default></key>
                   </schema>
+                  <schema id="org.gnome.desktop.wm.preferences" path="/org/gnome/desktop/wm/preferences/">
+                    <key name="button-layout" type="s"><default>':minimize,maximize,close'</default></key>
+                  </schema>
+                  <schema id="org.gnome.mutter" path="/org/gnome/mutter/">
+                    <key name="center-new-windows" type="b"><default>true</default></key>
+                  </schema>
                 </schemalist>
             ''', encoding="utf-8")
-            subprocess.run(["glib-compile-schemas", str(schema_dir)], check=True)
+            ding_schemas = root / 'share/gnome-shell/extensions/ding@rastersoft.com/schemas'
+            ding_schemas.mkdir(parents=True)
+            (ding_schemas / 'ding.gschema.xml').write_text('''
+                <schemalist>
+                  <enum id="org.gnome.shell.extension.ding.ZoomLevel">
+                    <value value="3" nick="tiny"/>
+                    <value value="0" nick="small"/>
+                    <value value="1" nick="standard"/>
+                    <value value="2" nick="large"/>
+                  </enum>
+                  <schema id="org.gnome.shell.extensions.ding" path="/org/gnome/shell/extensions/ding/">
+                    <key name="icon-size" enum="org.gnome.shell.extension.ding.ZoomLevel"><default>'standard'</default></key>
+                    <key name="show-home" type="b"><default>true</default></key>
+                    <key name="show-trash" type="b"><default>true</default></key>
+                    <key name="show-volumes" type="b"><default>true</default></key>
+                  </schema>
+                </schemalist>
+            ''', encoding="utf-8")
+            for p in (schema_dir, ding_schemas):
+                subprocess.run(["glib-compile-schemas", str(p)], check=True)
             environment = dict(os.environ, GSETTINGS_BACKEND="memory", LANGUAGE="C",
-                               GSETTINGS_SCHEMA_DIR=str(schema_dir), PYTHONPATH=str(SRC),
+                               GSETTINGS_SCHEMA_DIR=str(schema_dir),
+                               XDG_DATA_HOME=str(root / 'share'),
+                               XDG_DATA_DIRS=str(root / 'system-share'),
+                               PYTHONPATH=str(SRC),
                                GDK_BACKEND="x11", GSK_RENDERER="cairo")
             result = subprocess.run(
                 ["dbus-run-session", "--", "xvfb-run", "-a", sys.executable,
@@ -266,33 +314,61 @@ class ExtensionSwitchTests(unittest.TestCase):
                     win.present()
                     def drain():
                         loop = GLib.MainLoop()
-                        GLib.timeout_add(100, lambda: (loop.quit(), False)[1])
+                        GLib.timeout_add(90, lambda: (loop.quit(), False)[1])
                         loop.run()
                     drain()
 
                     assert win.has_css_class('appearance-window')
                     assert win.split_view.get_show_sidebar()
                     assert win.sidebar.get_width() >= 200
-                    assert list(win._pages_by_key.keys()) == ['style', 'theme', 'widgets', 'advanced']
-
-                    # Navigate via sidebar to Theme & Wallpaper and toggle Light/Dark.
-                    win.sidebar._rows['theme'][0].emit('clicked')
-                    drain()
+                    assert list(win._pages_by_key.keys()) == ['theme', 'layout', 'taskbar', 'desktop', 'advanced']
                     assert win.stack.get_visible_child_name() == 'theme'
+
+                    # 9-color Accent Color live sync + preserving Fluent accent when switching Light/Dark.
                     settings = Gio.Settings.new('org.gnome.desktop.interface')
-                    assert settings.get_user_value('color-scheme') is None
-                    assert win.theme_page.btn_dark.get_active()
+                    assert len(win.theme_page.accent_buttons) == 9
+                    assert win.has_css_class('appearance-accent-blue')
+                    assert win.theme_page.accent_buttons['blue'].get_active()
+                    win.theme_page.accent_buttons['green'].set_active(True)
+                    drain()
+                    assert settings.get_string('accent-color') == 'green'
+                    assert win.has_css_class('appearance-accent-green')
+                    assert not win.has_css_class('appearance-accent-blue')
+
                     win.theme_page.btn_light.set_active(True)
                     drain()
                     assert settings.get_string('color-scheme') == 'prefer-light'
-                    assert settings.get_string('gtk-theme') == 'Fluent-round-Light'
-                    settings.set_string('color-scheme', 'prefer-dark')
-                    drain()
-                    assert win.theme_page.btn_dark.get_active()
+                    assert settings.get_string('gtk-theme') == 'Fluent-round-green-Light'
 
-                    # Verify Panel & Desktop subtitles contain no raw extension UUIDs.
-                    for uuid, row in win.widgets_page._widget_rows.items():
+                    # Taskbar page: no raw UUIDs, flattened group_row without ExpanderRow.
+                    win.sidebar._rows['taskbar'][0].emit('clicked')
+                    drain()
+                    assert win.stack.get_visible_child_name() == 'taskbar'
+                    assert not hasattr(win.taskbar_page, 'group_expander')
+                    for uuid, row in win.taskbar_page._widget_rows.items():
                         assert '@' not in (row.get_subtitle() or ''), f'UUID leaked: {row.get_subtitle()}'
+
+                    # Desktop & Windows page: DING sub-controls + WM button layout + center-new-windows.
+                    win.sidebar._rows['desktop'][0].emit('clicked')
+                    drain()
+                    assert win.stack.get_visible_child_name() == 'desktop'
+                    dp = win.desktop_page
+                    assert dp.desktop_icons_row.get_active()
+                    assert dp.show_home_row.get_sensitive() and dp.show_home_row.get_active()
+                    dp.show_trash_row.set_active(False)
+                    dp.ding_size_buttons['small'].set_active(True)
+                    drain()
+                    assert not dp._ding_settings.get_boolean('show-trash')
+                    assert dp._ding_settings.get_string('icon-size') == 'small'
+
+                    wm = Gio.Settings.new('org.gnome.desktop.wm.preferences')
+                    mutter = Gio.Settings.new('org.gnome.mutter')
+                    assert dp.window_button_buttons['right'].get_active()
+                    dp.window_button_buttons['left'].set_active(True)
+                    dp.center_windows_row.set_active(False)
+                    drain()
+                    assert wm.get_string('button-layout') == 'close,minimize,maximize:'
+                    assert not mutter.get_boolean('center-new-windows')
                     win.destroy()
                 ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AnduinOS Appearance — taskbar layout, theme, wallpaper, widgets, and backup."""
+"""AnduinOS Appearance — theme, layout, taskbar, desktop & windows, and backup."""
 
 import gi
 gi.require_version('Gtk', '4.0')
@@ -36,10 +36,14 @@ from anduinos_appearance import (
     draw_preview,
 )
 from anduinos_appearance.layout import (
+    PANEL_SIZE_PRESETS,
     dconf_read as _dconf_read,
+    panel_size_preset as _panel_size_preset,
     read_group_apps as _read_group_apps,
+    read_panel_size as _read_panel_size,
     read_use_launchers as _read_use_launchers,
     write_group_apps as _write_group_apps,
+    write_panel_size as _write_panel_size,
     write_use_launchers as _write_use_launchers,
     _smallest_monitor_height,
     MAX_SCREEN_HEIGHT,
@@ -70,6 +74,8 @@ from anduinos_appearance import shell as _shell
 
 ARC_UUID = 'arcmenu@arcmenu.com'
 DTP_UUID = 'dash-to-panel@jderose9.github.com'
+DING_UUID = 'ding@rastersoft.com'
+TILING_UUID = 'tiling-assistant@leleat-on-github'
 GDM_OUTPUT = '/var/lib/anduinos-gdm3-wallpaper/anduinos-theme.gresource'
 
 POS_LABELS = {
@@ -79,13 +85,28 @@ POS_LABELS = {
     'right': _('Right'),
 }
 
-# Keep sidebar section titles extractable by xgettext from src/anduinos-appearance.
+WINDOW_BUTTON_LAYOUTS = {
+    'right': ':minimize,maximize,close',
+    'left': 'close,minimize,maximize:',
+}
+
+# Keep sidebar section titles and accent names extractable by xgettext.
 _APPEARANCE_I18N_MARKERS = (
     _('Appearance Settings'),
-    _('Taskbar & Layout'),
     _('Theme & Wallpaper'),
-    _('Panel & Desktop'),
+    _('Desktop Layout'),
+    _('Taskbar'),
+    _('Desktop & Windows'),
     _('Backup & Advanced'),
+    _('Blue'),
+    _('Teal'),
+    _('Green'),
+    _('Yellow'),
+    _('Orange'),
+    _('Red'),
+    _('Pink'),
+    _('Purple'),
+    _('Slate'),
 )
 
 
@@ -139,22 +160,38 @@ def taskbar_settings():
     )
 
 
-def taskbar_behavior_group(settings):
-    """Bind the real Dash to Panel autohide settings rather than mirroring them."""
-    group = Adw.PreferencesGroup(title=_('Behavior'))
-    autohide = Adw.SwitchRow(title=_('Automatically hide the taskbar'))
-    pressure = Adw.SwitchRow(
-        title=_('Show taskbar when pointer reaches screen edge')
+def _make_inline_segmented(choices, on_toggled):
+    """Create a compact inline linked toggle-button group for ActionRow suffixes."""
+    box = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        valign=Gtk.Align.CENTER,
+        homogeneous=False,
     )
-    group.add(autohide)
-    group.add(pressure)
-    if settings is None:
-        group.set_sensitive(False)
-        return group
-    settings.bind('intellihide', autohide, 'active', Gio.SettingsBindFlags.DEFAULT)
-    settings.bind('intellihide-use-pressure', pressure, 'active', Gio.SettingsBindFlags.DEFAULT)
-    autohide.bind_property('active', pressure, 'sensitive', GObject.BindingFlags.SYNC_CREATE)
-    return group
+    box.add_css_class('linked')
+    box.add_css_class('appearance-inline-segmented')
+    buttons = {}
+    first = None
+    for key, label in choices:
+        button = Gtk.ToggleButton(label=label)
+        if first is None:
+            first = button
+        else:
+            button.set_group(first)
+        button.connect('toggled', on_toggled, key)
+        box.append(button)
+        buttons[key] = button
+    return box, buttons
+
+
+def _sync_segmented_buttons(buttons, active_key, writable=True):
+    for key, button in buttons.items():
+        active = key == active_key
+        button.set_active(active)
+        if active:
+            button.add_css_class('suggested-action')
+        else:
+            button.remove_css_class('suggested-action')
+        button.set_sensitive(writable)
 
 
 def _make_nav_row(title, subtitle, on_activate):
@@ -171,226 +208,27 @@ def _make_nav_row(title, subtitle, on_activate):
     return row
 
 
-# ── Section 1: Taskbar & Layout ──────────────────────────────────
-
-class StylePage(Adw.PreferencesPage):
-    def __init__(self, win):
-        super().__init__()
-        self.win = win
-        self.set_title(_('Taskbar & Layout'))
-        self.set_icon_name('preferences-desktop-display-symbolic')
-
-        # ── Live Preview ──
-        preview_group = Adw.PreferencesGroup()
-        preview_group.set_title(_('Preview'))
-        preview_group.set_description(_('Choose the visual style of your taskbar.'))
-
-        card = Gtk.Frame()
-        card.add_css_class('card')
-        self.preview = Gtk.DrawingArea()
-        self.preview.set_size_request(340, 112)
-        self.preview.set_draw_func(self._draw, win.current_style, win.current_position)
-        card.set_child(self.preview)
-        preview_group.add(card)
-        self.add(preview_group)
-
-        # ── 2x2 Visual Layout Cards ──
-        layout_group = Adw.PreferencesGroup()
-        layout_group.set_title(_('Layout'))
-
-        grid = Gtk.Grid(
-            column_spacing=12,
-            row_spacing=12,
-            column_homogeneous=True,
-            row_homogeneous=True,
-            hexpand=True,
-        )
-        self._mini_previews = []
-        self._card_setters = {}
-
-        layout_defs = [
-            ('classic', _('Classic'), 'btn10', 0, 0),
-            ('separated', _('Separated'), 'btn_sep', 1, 0),
-            ('eleven', _('Centered'), 'btn_centered', 0, 1),
-            ('gnome', _('GNOME'), 'btn_gnome', 1, 1),
-        ]
-        for style_key, label, attr_name, col, row in layout_defs:
-            btn, mini_preview, setter = _shell.build_layout_preview_card(
-                label,
-                style_key,
-                lambda: self.win.current_position,
-                draw_preview,
-            )
-            btn.connect('clicked', self._on_click, style_key)
-            setattr(self, attr_name, btn)
-            self._mini_previews.append(mini_preview)
-            self._card_setters[style_key] = setter
-            grid.attach(btn, col, row, 1, 1)
-
-        layout_group.add(grid)
-
-        # ── Compact linked 4-edge Position Bar ──
-        self.pos_btns = {}
-        pos_box = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL,
-            spacing=0,
-            homogeneous=True,
-            hexpand=True,
-        )
-        pos_box.add_css_class('linked')
-        pos_box.add_css_class('appearance-segmented')
-        pos_box.set_margin_top(12)
-        self.pos_box = pos_box
-        for pos_label in ['bottom', 'top', 'left', 'right']:
-            btn = Gtk.ToggleButton(label=POS_LABELS[pos_label])
-            btn.connect('toggled', self._on_pos_toggled, pos_label)
-            pos_box.append(btn)
-            self.pos_btns[pos_label] = btn
-        layout_group.add(pos_box)
-        self.add(layout_group)
-
-        self._highlight_pos()
-
-        self.taskbar_settings = taskbar_settings()
-        self.behavior_group = taskbar_behavior_group(self.taskbar_settings)
-        self.add(self.behavior_group)
-
-        # ── Group apps (Classic / Separated) ──
-        self.group_expander = Adw.ExpanderRow()
-        self.group_expander.set_title(_('Group apps'))
-        self.group_expander.set_subtitle(_('Combine multiple windows of one app into a single icon'))
-        self.group_row = Adw.SwitchRow()
-        self.group_row.set_title(_('Enable grouping'))
-        self.group_row.set_active(_read_group_apps())
-        self.group_row.connect('notify::active', self._on_group_toggled)
-        self.group_expander.add_row(self.group_row)
-
-        self.vista_row = Adw.SwitchRow()
-        self.vista_row.set_title(_('Use Vista taskbar behavior'))
-        self.vista_row.set_subtitle(_('Keep launchers separate from running apps'))
-        self.vista_row.set_active(_read_use_launchers())
-        self.vista_row.connect('notify::active', self._on_vista_toggled)
-        self.group_expander.add_row(self.vista_row)
-
-        self.group_group = Adw.PreferencesGroup()
-        self.group_group.add(self.group_expander)
-        self.add(self.group_group)
-
-        self._highlight_btn()
-        self._sync_group_visibility()
-
-    def _draw(self, area, cr, w, h, style, position):
-        draw_preview(area, cr, w, h, style, position)
-
-    def _queue_mini_previews(self):
-        for mini in self._mini_previews:
-            mini.queue_draw()
-
-    def _on_click(self, btn, style):
-        if self.win._profile_busy:
-            return
-        enabled = enabled_panel_extensions(self.win._shell_settings)
-        if self.win._profile_failed or requires_extension_changes(style, enabled):
-            self.win._switch_profile(style)
-            return
-        if style == 'gnome':
-            return
-        if apply_style_and_position(style, self.win.current_position):
-            self.win.current_style = style
-            self.win._sync_all_highlights()
-            self._sync_group_visibility()
-            self.win._refresh_previews()
-            self.win._toast(
-                _('✓ Applied — {style} | {pos}').format(
-                    style=self._label(style), pos=POS_LABELS[self.win.current_position]
-                )
-            )
-        else:
-            self.win._toast(_('✗ Failed to apply style'))
-
-    def _on_group_toggled(self, switch_row, pspec):
-        if self.win.current_style in ('classic', 'separated'):
-            _write_group_apps(switch_row.get_active())
-            self._sync_vista_visibility()
-
-    def _on_vista_toggled(self, switch_row, pspec):
-        if self.win.current_style in ('classic', 'separated'):
-            _write_use_launchers(switch_row.get_active())
-
-    def _highlight_btn(self):
-        s = None if self.win._profile_failed else self.win.current_style
-        for style_key, setter in self._card_setters.items():
-            setter(s == style_key)
-        taskbar_active = s in ('classic', 'separated', 'eleven')
-        self.pos_box.set_sensitive(taskbar_active)
-        self.behavior_group.set_sensitive(taskbar_active and self.taskbar_settings is not None)
-
-    def _on_pos_toggled(self, btn, pos):
-        if self.win.current_style == 'gnome' or self.win._profile_busy or self.win._profile_failed:
-            return
-        if not btn.get_active():
-            if pos == self.win.current_position:
-                btn.handler_block_by_func(self._on_pos_toggled)
-                btn.set_active(True)
-                btn.handler_unblock_by_func(self._on_pos_toggled)
-            return
-        for p, other in self.pos_btns.items():
-            if p != pos:
-                other.handler_block_by_func(self._on_pos_toggled)
-                other.set_active(False)
-                other.handler_unblock_by_func(self._on_pos_toggled)
-        if apply_style_and_position(self.win.current_style, pos):
-            self.win.current_position = pos
-            self._highlight_pos()
-            self.win._refresh_previews()
-            self.win._toast(
-                _('✓ Applied — {style} | {pos}').format(
-                    style=self._label(self.win.current_style), pos=POS_LABELS[pos]
-                )
-            )
-        else:
-            self.win._toast(_('✗ Failed to apply position'))
-
-    def _highlight_pos(self):
-        for p, btn in self.pos_btns.items():
-            btn.handler_block_by_func(self._on_pos_toggled)
-            if self.win.current_style != 'gnome' and p == self.win.current_position:
-                btn.set_active(True)
-                btn.add_css_class('suggested-action')
-            else:
-                btn.set_active(False)
-                btn.remove_css_class('suggested-action')
-            btn.handler_unblock_by_func(self._on_pos_toggled)
-
-    def _sync_group_visibility(self):
-        self.group_group.set_sensitive(not self.win._profile_failed)
-        if self.win.current_style in ('classic', 'separated'):
-            self.group_group.set_visible(True)
-            self.group_expander.set_enable_expansion(True)
-            self.group_row.set_active(_read_group_apps())
-            self._sync_vista_visibility()
-        else:
-            self.group_group.set_visible(False)
-
-    def _sync_vista_visibility(self):
-        if _read_group_apps():
-            self.vista_row.set_visible(False)
-        else:
-            self.vista_row.set_visible(True)
-            self.vista_row.set_active(_read_use_launchers())
-
-    @staticmethod
-    def _label(s):
-        if s == 'gnome':
-            return _('GNOME')
-        if s == 'eleven':
-            return _('Centered')
-        if s == 'separated':
-            return _('Separated')
-        return _('Classic')
+def _button_layout_side(value: str) -> str | None:
+    """Return 'left' or 'right' for a GNOME WM button-layout string."""
+    if not value or ':' not in value:
+        return None
+    left_part, right_part = value.split(':', 1)
+    has_left = any(btn in left_part for btn in ('close', 'minimize', 'maximize'))
+    has_right = any(btn in right_part for btn in ('close', 'minimize', 'maximize'))
+    if has_left and not has_right:
+        return 'left'
+    if has_right and not has_left:
+        return 'right'
+    return None
 
 
-# ── Section 2: Theme & Wallpaper ─────────────────────────────────
+def _fluent_gtk_theme_for(accent: str, dark: bool) -> str:
+    suffix = _shell.FLUENT_ACCENT_SUFFIX.get(accent, '')
+    variant = 'Dark' if dark else 'Light'
+    return f'Fluent-round{suffix}-{variant}'
+
+
+# ── Section 1: Theme & Wallpaper ─────────────────────────────────
 
 class ThemeWallpaperPage(Adw.PreferencesPage):
     def __init__(self, win):
@@ -398,12 +236,14 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
         self.win = win
         self._wallpaper_path = ''
         self._syncing_color_scheme = False
+        self._syncing_accent = False
         self._syncing_icon_theme = False
         self.set_title(_('Theme & Wallpaper'))
         self.set_icon_name('preferences-desktop-wallpaper-symbolic')
 
         self._interface_settings = _schema_settings('org.gnome.desktop.interface', ('icon-theme',))
         self._color_scheme_settings = _schema_settings('org.gnome.desktop.interface', ('color-scheme',))
+        self._accent_settings = _schema_settings('org.gnome.desktop.interface', ('accent-color',))
         self._gtk_theme_settings = _schema_settings('org.gnome.desktop.interface', ('gtk-theme',))
 
         # ── Color Scheme (Light / Dark miniature desktop cards) ──
@@ -431,43 +271,48 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
             self._color_scheme_settings.connect('writable-changed::color-scheme', self._sync_color_scheme)
         self._sync_color_scheme()
 
-        # ── Application Icons ──
-        icon_group = Adw.PreferencesGroup(title=_('Icons & Desktop'))
+        # ── Accent, Icons & Wallpaper ──
+        style_group = Adw.PreferencesGroup(title=_('Accent & Icons'))
+
+        accent_row = Adw.ActionRow(
+            title=_('Accent Color'),
+            subtitle=_('Highlight color for buttons and system theme'),
+        )
+        dots_box, self.accent_buttons = _shell.build_accent_color_dots(
+            translator=_,
+            on_select=self._on_accent_toggled,
+        )
+        accent_row.add_suffix(dots_box)
+        style_group.add(accent_row)
+
+        if self._accent_settings is not None:
+            self._accent_settings.connect('changed::accent-color', self._sync_accent_color)
+            self._accent_settings.connect('writable-changed::accent-color', self._sync_accent_color)
+        self._sync_accent_color()
+
         icon_row = Adw.ActionRow(
             title=_('Application Icons'),
             subtitle=_('Choose between AnduinOS Fluent icons and application defaults'),
         )
-        icon_choices = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL,
-            valign=Gtk.Align.CENTER,
-            homogeneous=False,
+        icon_choices, self.icon_buttons = _make_inline_segmented(
+            (('Fluent-dark', 'AnduinOS'), ('Adwaita', _('App Defaults'))),
+            self._on_icon_theme_toggled,
         )
-        icon_choices.add_css_class('linked')
-        icon_choices.add_css_class('appearance-inline-segmented')
-        self.icon_buttons = {}
-        for theme, label in (('Fluent-dark', 'AnduinOS'), ('Adwaita', _('App Defaults'))):
-            button = Gtk.ToggleButton(label=label)
-            if self.icon_buttons:
-                button.set_group(next(iter(self.icon_buttons.values())))
-            button.connect('toggled', self._on_icon_theme_toggled, theme)
-            icon_choices.append(button)
-            self.icon_buttons[theme] = button
         icon_row.add_suffix(icon_choices)
-        icon_group.add(icon_row)
+        style_group.add(icon_row)
 
         if self._interface_settings is not None:
             self._interface_settings.connect('changed::icon-theme', self._sync_icon_theme)
             self._interface_settings.connect('writable-changed::icon-theme', self._sync_icon_theme)
         self._sync_icon_theme()
 
-        # ── Desktop Wallpaper entry (moved from Advanced) ──
         row_wallpaper = _make_nav_row(
             _('Desktop Wallpaper'),
             _('Open system background and wallpaper settings'),
             lambda: subprocess.Popen(['gnome-control-center', 'background']),
         )
-        icon_group.add(row_wallpaper)
-        self.add(icon_group)
+        style_group.add(row_wallpaper)
+        self.add(style_group)
 
         # ── Login Screen (GDM) Wallpaper ──
         gdm_group = Adw.PreferencesGroup(
@@ -515,6 +360,14 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
         gdm_group.add(btn_row)
         self.add(gdm_group)
 
+    def _current_accent(self) -> str:
+        if self._accent_settings is None:
+            return 'blue'
+        try:
+            return self._accent_settings.get_string('accent-color') or 'blue'
+        except Exception:
+            return 'blue'
+
     def _sync_color_scheme(self, *_args):
         self._syncing_color_scheme = True
         try:
@@ -553,9 +406,34 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
             if current_gtk.startswith('Fluent'):
                 self._gtk_theme_settings.set_string(
                     'gtk-theme',
-                    'Fluent-round-Dark' if dark else 'Fluent-round-Light',
+                    _fluent_gtk_theme_for(self._current_accent(), dark),
                 )
         self._sync_color_scheme()
+
+    def _sync_accent_color(self, *_args):
+        self._syncing_accent = True
+        try:
+            if self._accent_settings is None:
+                for button in self.accent_buttons.values():
+                    button.set_active(False)
+                    button.set_sensitive(False)
+                return
+            current = self._accent_settings.get_string('accent-color')
+            writable = self._accent_settings.is_writable('accent-color')
+            for key, button in self.accent_buttons.items():
+                button.set_active(key == current)
+                button.set_sensitive(writable)
+        finally:
+            self._syncing_accent = False
+
+    def _on_accent_toggled(self, button, accent_key):
+        if self._syncing_accent or not button.get_active():
+            return
+        if self._accent_settings is None:
+            return
+        if not self._accent_settings.set_string('accent-color', accent_key):
+            self.win._toast(_('Failed to change accent color.'))
+        self._sync_accent_color()
 
     def _sync_icon_theme(self, *_args):
         self._syncing_icon_theme = True
@@ -640,9 +518,174 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
             self.win._toast(_('✗ Failed to set GDM wallpaper'))
 
 
-# ── Section 3: Panel & Desktop Widgets ───────────────────────────
+# ── Section 2: Desktop Layout ────────────────────────────────────
 
-WIDGETS = {
+class StylePage(Adw.PreferencesPage):
+    def __init__(self, win):
+        super().__init__()
+        self.win = win
+        self.set_title(_('Desktop Layout'))
+        self.set_icon_name('preferences-desktop-display-symbolic')
+
+        # ── Live Preview ──
+        preview_group = Adw.PreferencesGroup()
+        preview_group.set_title(_('Preview'))
+        preview_group.set_description(_('Choose the visual style of your taskbar.'))
+
+        card = Gtk.Frame()
+        card.add_css_class('card')
+        card.set_overflow(Gtk.Overflow.HIDDEN)
+        self.preview = Gtk.DrawingArea()
+        self.preview.set_size_request(340, 112)
+        self.preview.set_draw_func(self._draw, win.current_style, win.current_position)
+        card.set_child(self.preview)
+        preview_group.add(card)
+        self.add(preview_group)
+
+        # ── 2x2 Visual Layout Cards ──
+        layout_group = Adw.PreferencesGroup()
+        layout_group.set_title(_('Layout'))
+
+        grid = Gtk.Grid(
+            column_spacing=12,
+            row_spacing=12,
+            column_homogeneous=True,
+            row_homogeneous=True,
+            hexpand=True,
+        )
+        self._mini_previews = []
+        self._card_setters = {}
+
+        layout_defs = [
+            ('classic', _('Classic'), 'btn10', 0, 0),
+            ('separated', _('Separated'), 'btn_sep', 1, 0),
+            ('eleven', _('Centered'), 'btn_centered', 0, 1),
+            ('gnome', _('GNOME'), 'btn_gnome', 1, 1),
+        ]
+        for style_key, label, attr_name, col, row in layout_defs:
+            btn, mini_preview, setter = _shell.build_layout_preview_card(
+                label,
+                style_key,
+                lambda: self.win.current_position,
+                draw_preview,
+            )
+            btn.connect('clicked', self._on_click, style_key)
+            setattr(self, attr_name, btn)
+            self._mini_previews.append(mini_preview)
+            self._card_setters[style_key] = setter
+            grid.attach(btn, col, row, 1, 1)
+
+        layout_group.add(grid)
+
+        # ── Compact linked 4-edge Position Bar ──
+        self.pos_btns = {}
+        pos_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=0,
+            homogeneous=True,
+            hexpand=True,
+        )
+        pos_box.add_css_class('linked')
+        pos_box.add_css_class('appearance-segmented')
+        pos_box.set_margin_top(12)
+        self.pos_box = pos_box
+        for pos_label in ['bottom', 'top', 'left', 'right']:
+            btn = Gtk.ToggleButton(label=POS_LABELS[pos_label])
+            btn.connect('toggled', self._on_pos_toggled, pos_label)
+            pos_box.append(btn)
+            self.pos_btns[pos_label] = btn
+        layout_group.add(pos_box)
+        self.add(layout_group)
+
+        self._highlight_pos()
+        self._highlight_btn()
+
+    def _draw(self, area, cr, w, h, style, position):
+        draw_preview(area, cr, w, h, style, position)
+
+    def _queue_mini_previews(self):
+        for mini in self._mini_previews:
+            mini.queue_draw()
+
+    def _on_click(self, btn, style):
+        if self.win._profile_busy:
+            return
+        enabled = enabled_panel_extensions(self.win._shell_settings)
+        if self.win._profile_failed or requires_extension_changes(style, enabled):
+            self.win._switch_profile(style)
+            return
+        if style == 'gnome':
+            return
+        if apply_style_and_position(style, self.win.current_position):
+            self.win.current_style = style
+            self.win._sync_all_highlights()
+            self.win._refresh_previews()
+            self.win._toast(
+                _('✓ Applied — {style} | {pos}').format(
+                    style=self._label(style), pos=POS_LABELS[self.win.current_position]
+                )
+            )
+        else:
+            self.win._toast(_('✗ Failed to apply style'))
+
+    def _highlight_btn(self):
+        s = None if self.win._profile_failed else self.win.current_style
+        for style_key, setter in self._card_setters.items():
+            setter(s == style_key)
+        taskbar_active = s in ('classic', 'separated', 'eleven')
+        self.pos_box.set_sensitive(taskbar_active)
+
+    def _on_pos_toggled(self, btn, pos):
+        if self.win.current_style == 'gnome' or self.win._profile_busy or self.win._profile_failed:
+            return
+        if not btn.get_active():
+            if pos == self.win.current_position:
+                btn.handler_block_by_func(self._on_pos_toggled)
+                btn.set_active(True)
+                btn.handler_unblock_by_func(self._on_pos_toggled)
+            return
+        for p, other in self.pos_btns.items():
+            if p != pos:
+                other.handler_block_by_func(self._on_pos_toggled)
+                other.set_active(False)
+                other.handler_unblock_by_func(self._on_pos_toggled)
+        if apply_style_and_position(self.win.current_style, pos):
+            self.win.current_position = pos
+            self._highlight_pos()
+            self.win._refresh_previews()
+            self.win._toast(
+                _('✓ Applied — {style} | {pos}').format(
+                    style=self._label(self.win.current_style), pos=POS_LABELS[pos]
+                )
+            )
+        else:
+            self.win._toast(_('✗ Failed to apply position'))
+
+    def _highlight_pos(self):
+        for p, btn in self.pos_btns.items():
+            btn.handler_block_by_func(self._on_pos_toggled)
+            if self.win.current_style != 'gnome' and p == self.win.current_position:
+                btn.set_active(True)
+                btn.add_css_class('suggested-action')
+            else:
+                btn.set_active(False)
+                btn.remove_css_class('suggested-action')
+            btn.handler_unblock_by_func(self._on_pos_toggled)
+
+    @staticmethod
+    def _label(s):
+        if s == 'gnome':
+            return _('GNOME')
+        if s == 'eleven':
+            return _('Centered')
+        if s == 'separated':
+            return _('Separated')
+        return _('Classic')
+
+
+# ── Section 3: Taskbar ───────────────────────────────────────────
+
+TASKBAR_WIDGETS = {
     'weather': (
         _('Show Weather'),
         'simple-weather@romanlefler.com',
@@ -653,37 +696,120 @@ WIDGETS = {
         'network-stats@gnome.noroadsleft.xyz',
         _('Show real-time upload and download speeds on the taskbar'),
     ),
-    'desktop_icons': (
-        _('Show Desktop Icons'),
-        'ding@rastersoft.com',
-        _('Display files and shortcuts on the desktop'),
-    ),
 }
 
 
-class PanelWidgetsPage(Adw.PreferencesPage):
+class TaskbarPage(Adw.PreferencesPage):
     def __init__(self, win):
         super().__init__()
         self.win = win
         self._busy = False
         self._weather_busy = False
-        # Read the effective GSettings value, including the system schema
-        # default. A fresh Live user has no dconf override even though DING
-        # and other extensions are enabled by AnduinOS's schema override.
+        self._syncing_size = False
+        self._syncing_group = False
         self._shell_settings = Gio.Settings.new('org.gnome.shell')
         self._widget_rows = {}
-        self.set_title(_('Panel & Desktop'))
-        self.set_icon_name('application-x-addon-symbolic')
+        self.set_title(_('Taskbar'))
+        self.set_icon_name('preferences-desktop-apps-symbolic')
 
-        group = Adw.PreferencesGroup()
-        group.set_title(_('Panel Indicators'))
-        group.set_description(_('Toggle panel indicator widgets on or off.'))
+        self.taskbar_settings = taskbar_settings()
+        self._multi_monitor_settings = extension_settings(
+            DTP_UUID,
+            'org.gnome.shell.extensions.dash-to-panel',
+            ('multi-monitors',),
+        )
+
+        # ── Size & Monitors ──
+        self.size_group = Adw.PreferencesGroup(title=_('Size & Monitors'))
+
+        size_row = Adw.ActionRow(
+            title=_('Taskbar Size'),
+            subtitle=_('Choose how compact or spacious the taskbar appears'),
+        )
+        size_choices, self.size_buttons = _make_inline_segmented(
+            (
+                ('compact', _('Compact')),
+                ('standard', _('Standard')),
+                ('large', _('Spacious')),
+            ),
+            self._on_size_toggled,
+        )
+        size_row.add_suffix(size_choices)
+        self.size_group.add(size_row)
+
+        self.multi_monitors_row = Adw.SwitchRow(
+            title=_('Show Taskbar on All Monitors'),
+            subtitle=_('Display the taskbar across every connected display'),
+        )
+        if self._multi_monitor_settings is None:
+            self.multi_monitors_row.set_sensitive(False)
+        else:
+            self._multi_monitor_settings.bind(
+                'multi-monitors',
+                self.multi_monitors_row,
+                'active',
+                Gio.SettingsBindFlags.DEFAULT,
+            )
+        self.size_group.add(self.multi_monitors_row)
+        self.add(self.size_group)
+
+        # ── Behavior (autohide + flattened Group apps) ──
+        self.behavior_group = Adw.PreferencesGroup(title=_('Behavior'))
+        self.autohide_row = Adw.SwitchRow(title=_('Automatically hide the taskbar'))
+        self.pressure_row = Adw.SwitchRow(
+            title=_('Show taskbar when pointer reaches screen edge')
+        )
+        self.behavior_group.add(self.autohide_row)
+        self.behavior_group.add(self.pressure_row)
+        if self.taskbar_settings is None:
+            self.autohide_row.set_sensitive(False)
+            self.pressure_row.set_sensitive(False)
+        else:
+            self.taskbar_settings.bind(
+                'intellihide', self.autohide_row, 'active', Gio.SettingsBindFlags.DEFAULT
+            )
+            self.taskbar_settings.bind(
+                'intellihide-use-pressure',
+                self.pressure_row,
+                'active',
+                Gio.SettingsBindFlags.DEFAULT,
+            )
+            self.autohide_row.bind_property(
+                'active', self.pressure_row, 'sensitive', GObject.BindingFlags.SYNC_CREATE
+            )
+
+        self.group_row = Adw.SwitchRow(
+            title=_('Group apps'),
+            subtitle=_('Combine multiple windows of one app into a single icon'),
+        )
+        self.group_row.connect('notify::active', self._on_group_toggled)
+        self.behavior_group.add(self.group_row)
+
+        self.vista_row = Adw.SwitchRow(
+            title=_('Use Vista taskbar behavior'),
+            subtitle=_('Keep launchers separate from running apps'),
+        )
+        self.vista_row.connect('notify::active', self._on_vista_toggled)
+        self.behavior_group.add(self.vista_row)
+        self.add(self.behavior_group)
+
+        # ── Panel Elements & Widgets ──
+        elements_group = Adw.PreferencesGroup(
+            title=_('Panel Elements & Widgets'),
+            description=_('Show or hide taskbar buttons and live indicators.'),
+        )
+
+        self.activities_row = Adw.SwitchRow(
+            title=_('Show Activities Button'),
+            subtitle=_('Display the Activities button on the taskbar'),
+        )
+        self.activities_row.set_active(_dconf_read(f'{ARC}/show-activities-button') != 'false')
+        self.activities_row.connect('notify::active', self._on_activities_toggle)
+        elements_group.add(self.activities_row)
 
         self.weather_location_button = None
-        for key, (label, uuid, description) in WIDGETS.items():
-            row = Adw.SwitchRow()
-            row.set_title(label)
-            row.set_subtitle(description)
+        for key, (label, uuid, description) in TASKBAR_WIDGETS.items():
+            row = Adw.SwitchRow(title=label, subtitle=description)
             row.set_active(uuid in self._shell_settings.get_strv('enabled-extensions'))
             row.connect('notify::active', self._on_toggle, key, uuid, label)
             self._widget_rows[uuid] = row
@@ -701,47 +827,80 @@ class PanelWidgetsPage(Adw.PreferencesPage):
                     'clicked', self._on_weather_location_clicked
                 )
                 row.add_suffix(self.weather_location_button)
-            group.add(row)
+            elements_group.add(row)
 
-        self.add(group)
+        self.add(elements_group)
         self._shell_settings.connect('changed::enabled-extensions', self._sync_extension_rows)
+        self.sync_state()
 
-        # ── Taskbar Elements ──
-        tb_group = Adw.PreferencesGroup()
-        tb_group.set_title(_('Taskbar Elements'))
-        tb_group.set_description(_('Show or hide built-in panel elements.'))
-
-        self.activities_row = Adw.SwitchRow()
-        self.activities_row.set_title(_('Show Activities Button'))
-        self.activities_row.set_subtitle(_('Display the Activities button on the taskbar'))
-        self.activities_row.set_active(_dconf_read(f'{ARC}/show-activities-button') != 'false')
-        self.activities_row.connect('notify::active', self._on_activities_toggle)
-        tb_group.add(self.activities_row)
-
-        self.add(tb_group)
-
-        # ── Window Tiling ──
-        tiling_group = Adw.PreferencesGroup(title=_('Window Tiling'))
-        self.layout_picker_row = Adw.SwitchRow(
-            title=_('Show Top Window Layout Menu'),
-            subtitle=_('Show split-screen layout choices at the top while dragging a window.'),
+    def sync_state(self):
+        taskbar_active = (
+            not self.win._profile_failed
+            and self.win.current_style in ('classic', 'separated', 'eleven')
         )
-        tiling_group.add(self.layout_picker_row)
-        self.add(tiling_group)
-        self._tiling_settings = extension_settings(
-            'tiling-assistant@leleat-on-github',
-            'org.gnome.shell.extensions.tiling-assistant',
-            ('enable-layout-picker',),
+        self.size_group.set_sensitive(taskbar_active)
+        self.behavior_group.set_sensitive(taskbar_active)
+        self.activities_row.set_sensitive(taskbar_active)
+
+        self._syncing_size = True
+        try:
+            preset = _panel_size_preset(_read_panel_size())
+            _sync_segmented_buttons(self.size_buttons, preset, writable=taskbar_active)
+        finally:
+            self._syncing_size = False
+
+        supports_grouping = (
+            not self.win._profile_failed
+            and self.win.current_style in ('classic', 'separated')
         )
-        if self._tiling_settings is None:
-            self.layout_picker_row.set_sensitive(False)
+        self._syncing_group = True
+        try:
+            self.group_row.set_visible(supports_grouping)
+            if supports_grouping:
+                grouped = _read_group_apps()
+                self.group_row.set_active(grouped)
+                self.vista_row.set_visible(not grouped)
+                if not grouped:
+                    self.vista_row.set_active(_read_use_launchers())
+            else:
+                self.vista_row.set_visible(False)
+        finally:
+            self._syncing_group = False
+
+    def _on_size_toggled(self, button, preset_key):
+        if self._syncing_size or not button.get_active():
+            return
+        px = PANEL_SIZE_PRESETS[preset_key]
+        if _write_panel_size(px):
+            self._syncing_size = True
+            try:
+                _sync_segmented_buttons(self.size_buttons, preset_key, writable=True)
+            finally:
+                self._syncing_size = False
+            self.win._toast(_('✓ Taskbar size updated'))
         else:
-            self._tiling_settings.bind(
-                'enable-layout-picker',
-                self.layout_picker_row,
-                'active',
-                Gio.SettingsBindFlags.DEFAULT,
-            )
+            self.win._toast(_('✗ Failed to update taskbar size'))
+            self.sync_state()
+
+    def _on_group_toggled(self, switch_row, _pspec):
+        if self._syncing_group:
+            return
+        if self.win.current_style in ('classic', 'separated'):
+            grouped = switch_row.get_active()
+            _write_group_apps(grouped)
+            self._syncing_group = True
+            try:
+                self.vista_row.set_visible(not grouped)
+                if not grouped:
+                    self.vista_row.set_active(_read_use_launchers())
+            finally:
+                self._syncing_group = False
+
+    def _on_vista_toggled(self, switch_row, _pspec):
+        if self._syncing_group:
+            return
+        if self.win.current_style in ('classic', 'separated'):
+            _write_use_launchers(switch_row.get_active())
 
     def _sync_extension_rows(self, settings, key):
         enabled = set(settings.get_strv(key))
@@ -952,7 +1111,247 @@ class PanelWidgetsPage(Adw.PreferencesPage):
         return GLib.SOURCE_REMOVE
 
 
-# ── Section 4: Backup & Advanced ─────────────────────────────────
+# ── Section 4: Desktop & Windows ─────────────────────────────────
+
+class DesktopWindowsPage(Adw.PreferencesPage):
+    def __init__(self, win):
+        super().__init__()
+        self.win = win
+        self._busy_ding = False
+        self._syncing_ding_size = False
+        self._syncing_wm_buttons = False
+        self._shell_settings = Gio.Settings.new('org.gnome.shell')
+        self._widget_rows = {}
+        self.set_title(_('Desktop & Windows'))
+        self.set_icon_name('user-desktop-symbolic')
+
+        # ── Desktop Icons (DING) ──
+        ding_group = Adw.PreferencesGroup(title=_('Desktop Icons'))
+        self.desktop_icons_row = Adw.SwitchRow(
+            title=_('Show Desktop Icons'),
+            subtitle=_('Display files and shortcuts on the desktop'),
+        )
+        self.desktop_icons_row.set_active(
+            DING_UUID in self._shell_settings.get_strv('enabled-extensions')
+        )
+        self.desktop_icons_row.connect('notify::active', self._on_desktop_icons_toggled)
+        self._widget_rows[DING_UUID] = self.desktop_icons_row
+        ding_group.add(self.desktop_icons_row)
+
+        self._ding_settings = extension_settings(
+            DING_UUID,
+            'org.gnome.shell.extensions.ding',
+            ('show-home', 'show-trash', 'show-volumes', 'icon-size'),
+        )
+
+        self.show_home_row = Adw.SwitchRow(title=_('Show Home Folder'))
+        self.show_trash_row = Adw.SwitchRow(title=_('Show Trash'))
+        self.show_volumes_row = Adw.SwitchRow(title=_('Show External Drives'))
+        ding_group.add(self.show_home_row)
+        ding_group.add(self.show_trash_row)
+        ding_group.add(self.show_volumes_row)
+
+        self.ding_size_row = Adw.ActionRow(title=_('Icon Size'))
+        ding_size_box, self.ding_size_buttons = _make_inline_segmented(
+            (
+                ('small', _('Small')),
+                ('standard', _('Standard')),
+                ('large', _('Large')),
+            ),
+            self._on_ding_size_toggled,
+        )
+        self.ding_size_row.add_suffix(ding_size_box)
+        ding_group.add(self.ding_size_row)
+        self.add(ding_group)
+
+        if self._ding_settings is not None:
+            self._ding_settings.bind(
+                'show-home', self.show_home_row, 'active', Gio.SettingsBindFlags.DEFAULT
+            )
+            self._ding_settings.bind(
+                'show-trash', self.show_trash_row, 'active', Gio.SettingsBindFlags.DEFAULT
+            )
+            self._ding_settings.bind(
+                'show-volumes', self.show_volumes_row, 'active', Gio.SettingsBindFlags.DEFAULT
+            )
+            self._ding_settings.connect('changed::icon-size', self._sync_ding_controls)
+            self._ding_settings.connect('writable-changed::icon-size', self._sync_ding_controls)
+
+        self._shell_settings.connect('changed::enabled-extensions', self._sync_ding_extension)
+        self._sync_ding_controls()
+
+        # ── Windows ──
+        windows_group = Adw.PreferencesGroup(title=_('Windows'))
+
+        self._wm_settings = _schema_settings(
+            'org.gnome.desktop.wm.preferences', ('button-layout',)
+        )
+        btn_layout_row = Adw.ActionRow(
+            title=_('Window Buttons'),
+            subtitle=_('Place minimize, maximize, and close buttons on the right or left'),
+        )
+        wm_box, self.window_button_buttons = _make_inline_segmented(
+            (('right', _('Right Side')), ('left', _('Left Side'))),
+            self._on_window_buttons_toggled,
+        )
+        btn_layout_row.add_suffix(wm_box)
+        windows_group.add(btn_layout_row)
+
+        if self._wm_settings is not None:
+            self._wm_settings.connect('changed::button-layout', self._sync_window_buttons)
+            self._wm_settings.connect('writable-changed::button-layout', self._sync_window_buttons)
+        self._sync_window_buttons()
+
+        self._mutter_settings = _schema_settings(
+            'org.gnome.mutter', ('center-new-windows',)
+        )
+        self.center_windows_row = Adw.SwitchRow(
+            title=_('Center New Windows'),
+            subtitle=_('Open newly launched windows in the center of the screen'),
+        )
+        if self._mutter_settings is None:
+            self.center_windows_row.set_sensitive(False)
+        else:
+            self._mutter_settings.bind(
+                'center-new-windows',
+                self.center_windows_row,
+                'active',
+                Gio.SettingsBindFlags.DEFAULT,
+            )
+        windows_group.add(self.center_windows_row)
+        self.add(windows_group)
+
+        # ── Window Tiling ──
+        tiling_group = Adw.PreferencesGroup(title=_('Window Tiling'))
+        self.layout_picker_row = Adw.SwitchRow(
+            title=_('Show Top Window Layout Menu'),
+            subtitle=_('Show split-screen layout choices at the top while dragging a window.'),
+        )
+        tiling_group.add(self.layout_picker_row)
+
+        self.tiling_popup_row = Adw.SwitchRow(
+            title=_('Prompt for Second Window When Snapping'),
+            subtitle=_('Offer a window picker for the other half after tiling a window.'),
+        )
+        tiling_group.add(self.tiling_popup_row)
+        self.add(tiling_group)
+
+        self._tiling_settings = extension_settings(
+            TILING_UUID,
+            'org.gnome.shell.extensions.tiling-assistant',
+            ('enable-layout-picker',),
+        )
+        if self._tiling_settings is None:
+            self.layout_picker_row.set_sensitive(False)
+        else:
+            self._tiling_settings.bind(
+                'enable-layout-picker',
+                self.layout_picker_row,
+                'active',
+                Gio.SettingsBindFlags.DEFAULT,
+            )
+
+        self._tiling_popup_settings = extension_settings(
+            TILING_UUID,
+            'org.gnome.shell.extensions.tiling-assistant',
+            ('enable-tiling-popup',),
+        )
+        if self._tiling_popup_settings is None:
+            self.tiling_popup_row.set_sensitive(False)
+        else:
+            self._tiling_popup_settings.bind(
+                'enable-tiling-popup',
+                self.tiling_popup_row,
+                'active',
+                Gio.SettingsBindFlags.DEFAULT,
+            )
+
+    def _sync_ding_extension(self, settings, key):
+        enabled = DING_UUID in set(settings.get_strv(key))
+        self._busy_ding = True
+        try:
+            self.desktop_icons_row.set_active(enabled)
+        finally:
+            self._busy_ding = False
+        self._sync_ding_controls()
+
+    def _sync_ding_controls(self, *_args):
+        enabled = self.desktop_icons_row.get_active()
+        has_schema = self._ding_settings is not None
+        active_controls = enabled and has_schema
+        self.show_home_row.set_sensitive(active_controls)
+        self.show_trash_row.set_sensitive(active_controls)
+        self.show_volumes_row.set_sensitive(active_controls)
+        self.ding_size_row.set_sensitive(active_controls)
+
+        self._syncing_ding_size = True
+        try:
+            if not has_schema:
+                _sync_segmented_buttons(self.ding_size_buttons, None, writable=False)
+                return
+            current = self._ding_settings.get_string('icon-size')
+            mapped = 'small' if current == 'tiny' else current
+            writable = active_controls and self._ding_settings.is_writable('icon-size')
+            _sync_segmented_buttons(self.ding_size_buttons, mapped, writable=writable)
+        finally:
+            self._syncing_ding_size = False
+
+    def _on_desktop_icons_toggled(self, switch_row, _pspec):
+        if self._busy_ding:
+            return
+        state = switch_row.get_active()
+        action = 'enable' if state else 'disable'
+        label = _('Show Desktop Icons')
+        try:
+            subprocess.run(['gnome-extensions', action, DING_UUID], check=True)
+        except subprocess.CalledProcessError:
+            self.win._toast(
+                (_('✗ Failed to enable {label}') if state else _('✗ Failed to disable {label}')).format(
+                    label=label
+                )
+            )
+            self._busy_ding = True
+            switch_row.set_active(not state)
+            self._busy_ding = False
+            self._sync_ding_controls()
+            return
+        self._sync_ding_controls()
+        self.win._toast(
+            (_('✓ {label} enabled') if state else _('✓ {label} disabled')).format(label=label)
+        )
+
+    def _on_ding_size_toggled(self, button, size_key):
+        if self._syncing_ding_size or not button.get_active():
+            return
+        if self._ding_settings is None:
+            return
+        if not self._ding_settings.set_string('icon-size', size_key):
+            self.win._toast(_('Failed to change desktop icon size.'))
+        self._sync_ding_controls()
+
+    def _sync_window_buttons(self, *_args):
+        self._syncing_wm_buttons = True
+        try:
+            if self._wm_settings is None:
+                _sync_segmented_buttons(self.window_button_buttons, None, writable=False)
+                return
+            side = _button_layout_side(self._wm_settings.get_string('button-layout'))
+            writable = self._wm_settings.is_writable('button-layout')
+            _sync_segmented_buttons(self.window_button_buttons, side, writable=writable)
+        finally:
+            self._syncing_wm_buttons = False
+
+    def _on_window_buttons_toggled(self, button, side):
+        if self._syncing_wm_buttons or not button.get_active():
+            return
+        if self._wm_settings is None:
+            return
+        if not self._wm_settings.set_string('button-layout', WINDOW_BUTTON_LAYOUTS[side]):
+            self.win._toast(_('Failed to change window button position.'))
+        self._sync_window_buttons()
+
+
+# ── Section 5: Backup & Advanced ─────────────────────────────────
 
 class AdvancedPage(Adw.PreferencesPage):
     def __init__(self, win):
@@ -1185,7 +1584,7 @@ class AdvancedPage(Adw.PreferencesPage):
         dlg.present()
 
 
-# ── Main Window (Adw.OverlaySplitView + 4-section velvet shell) ──
+# ── Main Window (Adw.OverlaySplitView + 5-section velvet shell) ──
 
 def _brand_logo_path():
     for candidate in (
@@ -1231,7 +1630,7 @@ class AppearanceWindow(Adw.ApplicationWindow):
         self.split_view.set_content(toolbar)
 
         header = Adw.HeaderBar()
-        self._header_title = Adw.WindowTitle(title=_('Taskbar & Layout'))
+        self._header_title = Adw.WindowTitle(title=_('Theme & Wallpaper'))
         header.set_title_widget(self._header_title)
 
         self._sidebar_toggle = Gtk.ToggleButton(
@@ -1264,27 +1663,28 @@ class AppearanceWindow(Adw.ApplicationWindow):
         self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.stack.set_transition_duration(150)
 
-        self.style_page = StylePage(self)
         self.theme_page = ThemeWallpaperPage(self)
         self.gdm_page = self.theme_page
-        self.widgets_page = PanelWidgetsPage(self)
+        self.style_page = StylePage(self)
+        self.layout_page = self.style_page
+        self.taskbar_page = TaskbarPage(self)
+        self.widgets_page = self.taskbar_page
+        self.desktop_page = DesktopWindowsPage(self)
         self.advanced_page = AdvancedPage(self)
 
         self._pages_by_key = {
-            'style': self.style_page,
             'theme': self.theme_page,
-            'widgets': self.widgets_page,
+            'layout': self.layout_page,
+            'taskbar': self.taskbar_page,
+            'desktop': self.desktop_page,
             'advanced': self.advanced_page,
         }
         for key, page in self._pages_by_key.items():
             self.stack.add_named(page, key)
 
         toolbar.set_content(self.stack)
-        self._select_section('style')
+        self._select_section('theme')
 
-        self.widgets_page.activities_row.set_sensitive(
-            self.current_style != 'gnome' and not self._profile_failed
-        )
         self._shell_settings.connect('changed::enabled-extensions', self._on_profile_extensions_changed)
         self._shell_settings.connect('changed::disabled-extensions', self._on_profile_extensions_changed)
         self.connect('close-request', lambda *_: self._profile_busy)
@@ -1296,7 +1696,9 @@ class AppearanceWindow(Adw.ApplicationWindow):
         self.stack.set_visible_child_name(key)
         self.sidebar.set_active(key)
         self._header_title.set_title(page.get_title() or _('AnduinOS Appearance'))
-        if key == 'advanced':
+        if key == 'taskbar':
+            self.taskbar_page.sync_state()
+        elif key == 'advanced':
             self.advanced_page._refresh_ext_rows()
         if self.split_view.get_collapsed():
             self.split_view.set_show_sidebar(False)
@@ -1314,10 +1716,7 @@ class AppearanceWindow(Adw.ApplicationWindow):
     def _sync_all_highlights(self):
         self.style_page._highlight_btn()
         self.style_page._highlight_pos()
-        self.style_page._sync_group_visibility()
-        self.widgets_page.activities_row.set_sensitive(
-            self.current_style != 'gnome' and not self._profile_failed
-        )
+        self.taskbar_page.sync_state()
 
     def _on_profile_extensions_changed(self, *_args):
         if self._profile_busy:

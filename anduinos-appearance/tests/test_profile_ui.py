@@ -106,8 +106,9 @@ class ProfileUiTests(unittest.TestCase):
                     assert win.current_style == 'gnome'
                     assert page.btn_gnome.has_css_class('suggested-action')
                     assert not page.pos_box.get_sensitive()
-                    assert not page.behavior_group.get_sensitive()
-                    assert not win.widgets_page.activities_row.get_sensitive()
+                    assert not win.taskbar_page.size_group.get_sensitive()
+                    assert not win.taskbar_page.behavior_group.get_sensitive()
+                    assert not win.taskbar_page.activities_row.get_sensitive()
                     win.advanced_page._refresh_ext_rows()
                     assert not win.advanced_page._ext_rows[0][0].get_visible()
                     assert not win.advanced_page._ext_rows[1][0].get_visible()
