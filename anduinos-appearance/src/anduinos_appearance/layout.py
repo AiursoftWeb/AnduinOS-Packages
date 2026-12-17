@@ -199,10 +199,24 @@ def panel_size_preset(size_px: int) -> str:
     return "standard"
 
 
+def start_button_icon_size(size_px: int) -> int:
+    """Compute a visually matched ArcMenu Start icon size for a taskbar height.
+
+    Dash-to-Panel uses ``appicon-padding=8`` (16px vertical padding), while
+    AnduinOS's factory default at 48px sets ``menu-button-icon-size=34``
+    (``panel_size - 14``) to optically match 32px app icons:
+      - Compact (38px) -> 24px
+      - Standard (48px) -> 34px
+      - Large (56px) -> 42px
+    """
+    return max(20, int(size_px) - 14)
+
+
 def write_panel_size(size_px: int) -> bool:
-    """Write a uniform taskbar thickness across all known monitors."""
+    """Write a uniform taskbar thickness and matching Start icon size across monitors."""
     monitors = _known_monitors()
     sizes_json = json.dumps({monitor: int(size_px) for monitor in monitors})
+    icon_px = start_button_icon_size(size_px)
     try:
         subprocess.run(
             ["dconf", "write", f"{DTP}/panel-sizes", f"'{sizes_json}'"],
@@ -210,6 +224,10 @@ def write_panel_size(size_px: int) -> bool:
         )
         subprocess.run(
             ["dconf", "write", f"{DTP}/panel-size", str(int(size_px))],
+            check=True,
+        )
+        subprocess.run(
+            ["dconf", "write", f"{ARC}/menu-button-icon-size", str(icon_px)],
             check=True,
         )
         return True
