@@ -485,6 +485,63 @@ class AosverGuiTests(unittest.TestCase):
             finally:
                 win.destroy()
 
+    def test_package_install_dialog_streams_progress_and_expands_output_on_failure(self):
+        from anduinos_license.entitlements import InstallProgressEvent
+
+        ent = ProEntitlements(
+            wallpapers_ready=False,
+            offline_updater_installed=False,
+            recovery_ready=True,
+            disk_encrypted=True,
+        )
+
+        def failing_stream_install(pkg: str, *, on_progress=None) -> PackageInstallResult:
+            if on_progress is not None:
+                on_progress(InstallProgressEvent(phase="update"))
+                on_progress(
+                    InstallProgressEvent(
+                        phase="download",
+                        fraction=0.44,
+                        status="Retrieving file 1 of 1",
+                    )
+                )
+                on_progress(
+                    InstallProgressEvent(
+                        log_line="Err:1 https://packages.anduinos.com Connection timed out"
+                    )
+                )
+            return PackageInstallResult(
+                ok=False,
+                package=pkg,
+                error="Connection timed out",
+            )
+
+        with (
+            patch.object(aosver_app, "_", side_effect=lambda s: s),
+            patch.object(aosver_app.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
+            patch.object(GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
+        ):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=self._activated_status,
+                overview_reader=lambda: self.overview,
+                entitlements_reader=lambda: ent,
+                install_package_fn=failing_stream_install,
+            )
+            try:
+                win.entitlement_buttons["wallpapers"].emit("clicked")
+                dlg = win._active_install_dialog
+                self.assertIsNotNone(dlg)
+                self.assertTrue(dlg.expander.get_expanded())
+                self.assertTrue(dlg.close_button.get_visible())
+                buf = dlg.log_view.get_buffer()
+                text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), True)
+                self.assertIn("Connection timed out", text)
+                self.assertAlmostEqual(dlg.progress_bar.get_fraction(), 0.44, places=2)
+                dlg.close()
+            finally:
+                win.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

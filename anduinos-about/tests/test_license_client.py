@@ -1131,6 +1131,102 @@ class ProEntitlementsTests(unittest.TestCase):
             self.assertTrue(any("apt-get" in c and "anduinos-wallpapers-pro" in c for c in calls))
             self.assertIn([str(sync_helper)], calls)
 
+    def test_parse_install_stream_line_handles_apt_dlstatus_pmstatus_and_logs(self):
+        from anduinos_license.entitlements import (
+            INSTALL_APT_TIMEOUT_SECONDS,
+            parse_install_stream_line,
+        )
+
+        self.assertGreaterEqual(INSTALL_APT_TIMEOUT_SECONDS, 1800)
+
+        ev_upd = parse_install_stream_line("@@PHASE:update")
+        self.assertIsNotNone(ev_upd)
+        self.assertEqual(ev_upd.phase, "update")
+        self.assertIsNone(ev_upd.fraction)
+
+        ev_dl = parse_install_stream_line(
+            "dlstatus:1:50.0000:正在下载第 1 个文件，共 1 个"
+        )
+        self.assertIsNotNone(ev_dl)
+        self.assertEqual(ev_dl.phase, "download")
+        self.assertAlmostEqual(ev_dl.fraction, 0.44, places=2)
+        self.assertEqual(ev_dl.status, "正在下载第 1 个文件，共 1 个")
+        self.assertEqual(ev_dl.log_line, "")
+
+        ev_pm = parse_install_stream_line(
+            "pmstatus:anduinos-wallpapers-pro:100.0000:Installed anduinos-wallpapers-pro"
+        )
+        self.assertIsNotNone(ev_pm)
+        self.assertEqual(ev_pm.phase, "install")
+        self.assertAlmostEqual(ev_pm.fraction, 0.95, places=2)
+        self.assertEqual(ev_pm.status, "Installed anduinos-wallpapers-pro")
+        self.assertEqual(ev_pm.log_line, "")
+
+        ev_sync = parse_install_stream_line("@@PHASE:sync")
+        self.assertIsNotNone(ev_sync)
+        self.assertEqual(ev_sync.phase, "sync")
+        self.assertAlmostEqual(ev_sync.fraction, 0.96, places=2)
+
+        ev_log = parse_install_stream_line(
+            "Get:1 https://packages.anduinos.com anduinos-wallpapers-pro [40.3 MB]"
+        )
+        self.assertIsNotNone(ev_log)
+        self.assertEqual(
+            ev_log.log_line,
+            "Get:1 https://packages.anduinos.com anduinos-wallpapers-pro [40.3 MB]",
+        )
+        self.assertIsNone(parse_install_stream_line("   "))
+
+    def test_install_pro_package_privileged_streams_live_progress_and_json_result(self):
+        from anduinos_license.entitlements import (
+            InstallProgressEvent,
+            install_pro_package_privileged,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_str:
+            helper = Path(tmp_str) / "fake-helper"
+            helper.write_text(
+                "#!/usr/bin/env python3\n"
+                "import json, sys\n"
+                "print('@@PHASE:update', file=sys.stderr, flush=True)\n"
+                "print('Hit:1 https://packages.anduinos.com noble InRelease', file=sys.stderr, flush=True)\n"
+                "print('@@PHASE:install', file=sys.stderr, flush=True)\n"
+                "print('dlstatus:1:50.0000:Retrieving file 1 of 1', file=sys.stderr, flush=True)\n"
+                "print('Get:1 https://packages.anduinos.com anduinos-wallpapers-pro [40.3 MB]', file=sys.stderr, flush=True)\n"
+                "print('pmstatus:anduinos-wallpapers-pro:100.0000:Configured', file=sys.stderr, flush=True)\n"
+                "print('@@PHASE:sync', file=sys.stderr, flush=True)\n"
+                "print('anduinos-wallpapers-pro: Installed 12 wallpapers.', file=sys.stderr, flush=True)\n"
+                "print(json.dumps({'ok': True, 'package': 'anduinos-wallpapers-pro', 'error': ''}), flush=True)\n",
+                encoding="utf-8",
+            )
+            helper.chmod(0o755)
+
+            events: list[InstallProgressEvent] = []
+            with patch("anduinos_license.entitlements.os.geteuid", return_value=1000):
+                # Bypass pkexec wrapper in test by patching subprocess.Popen argv.
+                real_popen = subprocess.Popen
+
+                def fake_popen(argv, **kwargs):
+                    self.assertEqual(argv[0], "pkexec")
+                    return real_popen(argv[1:], **kwargs)
+
+                with patch("anduinos_license.entitlements.subprocess.Popen", side_effect=fake_popen):
+                    res = install_pro_package_privileged(
+                        "anduinos-wallpapers-pro",
+                        helper_path=str(helper),
+                        on_progress=events.append,
+                    )
+
+            self.assertTrue(res.ok, res.error)
+            phases = [e.phase for e in events if e.phase]
+            self.assertIn("update", phases)
+            self.assertIn("download", phases)
+            self.assertIn("install", phases)
+            self.assertIn("sync", phases)
+            logs = [e.log_line for e in events if e.log_line]
+            self.assertTrue(any("40.3 MB" in line for line in logs))
+            self.assertTrue(any("Installed 12 wallpapers." in line for line in logs))
+
 
 if __name__ == "__main__":
     unittest.main()

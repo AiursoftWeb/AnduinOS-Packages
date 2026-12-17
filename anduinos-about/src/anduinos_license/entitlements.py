@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import threading
 from typing import Callable, Sequence
 
 from .protocol import LICENSE_INSTALL_HELPER, SYSTEM_ETC_DIR
@@ -22,9 +23,16 @@ WALLPAPERS_XML_PATH = Path("/usr/share/gnome-background-properties/anduinos-pro.
 WALLPAPERS_DIR = Path("/usr/share/backgrounds/anduinos-pro")
 OFFLINE_UPDATER_BIN = Path("/usr/bin/anduinos-offline-updater")
 
+# Generous timeouts so slow international connections downloading the ~40 MB
+# Pro wallpaper package are never killed prematurely mid-transfer.
+INSTALL_UPDATE_TIMEOUT_SECONDS = 180
+INSTALL_APT_TIMEOUT_SECONDS = 1800
+INSTALL_PRIVILEGED_TIMEOUT_SECONDS = 2100
+
 _IMAGE_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".jxl", ".avif"})
 
 CommandRunner = Callable[[Sequence[str], int], subprocess.CompletedProcess[str]]
+LineCallback = Callable[[str], None]
 
 
 def _default_run(argv: Sequence[str], timeout: int = 10) -> subprocess.CompletedProcess[str]:
@@ -58,6 +66,129 @@ class PackageInstallResult:
     package: str
     cancelled: bool = False
     error: str = ""
+
+
+@dataclass(frozen=True)
+class InstallProgressEvent:
+    """Single streaming progress or log event during Pro package install."""
+
+    phase: str = ""  # "update" | "download" | "install" | "sync" | ""
+    fraction: float | None = None
+    status: str = ""
+    log_line: str = ""
+
+
+ProgressCallback = Callable[[InstallProgressEvent], None]
+
+
+def parse_install_stream_line(raw_line: str) -> InstallProgressEvent | None:
+    """Parse one stderr stream line from ``license-helper install-pro-package``."""
+    line = raw_line.strip()
+    if not line:
+        return None
+
+    if line == "@@PHASE:update":
+        return InstallProgressEvent(phase="update", fraction=None)
+    if line == "@@PHASE:install":
+        return InstallProgressEvent(phase="install", fraction=0.06)
+    if line == "@@PHASE:sync":
+        return InstallProgressEvent(phase="sync", fraction=0.96)
+
+    if line.startswith("dlstatus:"):
+        parts = line.split(":", 3)
+        if len(parts) >= 4:
+            try:
+                pct = max(0.0, min(100.0, float(parts[2])))
+            except ValueError:
+                pct = 0.0
+            fraction = round(0.08 + 0.72 * (pct / 100.0), 4)
+            return InstallProgressEvent(
+                phase="download",
+                fraction=fraction,
+                status=parts[3].strip(),
+            )
+        return None
+
+    if line.startswith("pmstatus:"):
+        parts = line.split(":", 3)
+        if len(parts) >= 4:
+            try:
+                pct = max(0.0, min(100.0, float(parts[2])))
+            except ValueError:
+                pct = 0.0
+            fraction = round(0.80 + 0.15 * (pct / 100.0), 4)
+            return InstallProgressEvent(
+                phase="install",
+                fraction=fraction,
+                status=parts[3].strip(),
+            )
+        return None
+
+    if line.startswith(("pmerror:", "pmconffile:")):
+        parts = line.split(":", 3)
+        msg = parts[3].strip() if len(parts) >= 4 else line
+        return InstallProgressEvent(log_line=msg)
+
+    return InstallProgressEvent(log_line=line)
+
+
+def _run_streaming(
+    argv: Sequence[str],
+    timeout: int,
+    on_line: LineCallback | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Run a subprocess streaming merged stdout/stderr lines while enforcing timeout."""
+    try:
+        proc = subprocess.Popen(
+            list(argv),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            bufsize=1,
+        )
+    except OSError as exc:
+        if on_line is not None:
+            on_line(str(exc))
+        return subprocess.CompletedProcess(list(argv), 127, "", str(exc))
+
+    timed_out = False
+
+    def _kill_on_timeout() -> None:
+        nonlocal timed_out
+        timed_out = True
+        try:
+            proc.kill()
+        except OSError:
+            pass
+
+    timer = threading.Timer(timeout, _kill_on_timeout)
+    timer.daemon = True
+    timer.start()
+
+    collected: list[str] = []
+    try:
+        assert proc.stdout is not None
+        for raw in proc.stdout:
+            line = raw.rstrip("\r\n")
+            if line:
+                collected.append(line)
+                if on_line is not None:
+                    on_line(line)
+        proc.wait()
+    finally:
+        timer.cancel()
+        if proc.stdout is not None:
+            proc.stdout.close()
+
+    if timed_out:
+        msg = f"Command timed out after {timeout}s"
+        if on_line is not None:
+            on_line(msg)
+        return subprocess.CompletedProcess(list(argv), 124, "\n".join(collected), msg)
+
+    output = "\n".join(collected)
+    return subprocess.CompletedProcess(list(argv), proc.returncode, output, "")
 
 
 def _dpkg_installed(package: str, runner: CommandRunner) -> bool:
@@ -206,12 +337,15 @@ def trigger_wallpaper_sync(
     *,
     sync_helper: Path = WALLPAPER_SYNC_HELPER,
     runner: CommandRunner | None = None,
+    on_line: LineCallback | None = None,
 ) -> bool:
     """Run ``anduinos-wallpapers-pro`` sync helper if installed (non-fatal)."""
     if not sync_helper.is_file() or not os.access(sync_helper, os.X_OK):
         return False
-    run = runner or _default_run
-    proc = run([str(sync_helper)], 60)
+    if runner is not None:
+        proc = runner([str(sync_helper)], 60)
+        return proc.returncode == 0
+    proc = _run_streaming([str(sync_helper)], 60, on_line=on_line)
     return proc.returncode == 0
 
 
@@ -222,6 +356,7 @@ def install_pro_package_as_root(
     sync_helper: Path = WALLPAPER_SYNC_HELPER,
     runner: CommandRunner | None = None,
     license_checker: Callable[[Path], bool] | None = None,
+    on_line: LineCallback | None = None,
 ) -> PackageInstallResult:
     """Install an allowlisted Pro package as root after verifying local license."""
     if package not in PRO_INSTALLABLE_PACKAGES:
@@ -243,10 +378,21 @@ def install_pro_package_as_root(
             error="NOT_ACTIVATED",
         )
 
-    run = runner or _default_run
-    # Refresh package index (tolerate failure only if install succeeds from cache).
-    run(["apt-get", "update", "-q"], 120)
+    def _exec(argv: Sequence[str], timeout: int) -> subprocess.CompletedProcess[str]:
+        if runner is not None:
+            return runner(argv, timeout)
+        return _run_streaming(argv, timeout, on_line=on_line)
 
+    if on_line is not None:
+        on_line("@@PHASE:update")
+    # Refresh package index (tolerate failure only if install succeeds from cache).
+    _exec(
+        ["apt-get", "update", "-q", "-o", "Acquire::Retries=3"],
+        INSTALL_UPDATE_TIMEOUT_SECONDS,
+    )
+
+    if on_line is not None:
+        on_line("@@PHASE:install")
     install_env_cmd = [
         "env",
         "DEBIAN_FRONTEND=noninteractive",
@@ -254,19 +400,31 @@ def install_pro_package_as_root(
         "install",
         "-y",
         "--no-install-recommends",
+        "-o",
+        "Acquire::Retries=3",
+        "-o",
+        "Dpkg::Progress-Fancy=0",
+        "-o",
+        "APT::Status-Fd=2",
         package,
     ]
-    proc = run(install_env_cmd, 300)
+    proc = _exec(install_env_cmd, INSTALL_APT_TIMEOUT_SECONDS)
     if proc.returncode != 0:
         detail = (proc.stderr or proc.stdout or "APT installation failed").strip()
         return PackageInstallResult(
             ok=False,
             package=package,
-            error=detail[:400],
+            error=detail[-400:],
         )
 
     if package == "anduinos-wallpapers-pro":
-        trigger_wallpaper_sync(sync_helper=sync_helper, runner=run)
+        if on_line is not None:
+            on_line("@@PHASE:sync")
+        trigger_wallpaper_sync(
+            sync_helper=sync_helper,
+            runner=runner,
+            on_line=on_line,
+        )
 
     return PackageInstallResult(ok=True, package=package)
 
@@ -276,6 +434,7 @@ def install_pro_package_privileged(
     *,
     helper_path: str = LICENSE_INSTALL_HELPER,
     etc_dir: Path = SYSTEM_ETC_DIR,
+    on_progress: ProgressCallback | None = None,
 ) -> PackageInstallResult:
     """Install an allowlisted Pro package via Polkit ``license-helper``."""
     if package not in PRO_INSTALLABLE_PACKAGES:
@@ -285,19 +444,78 @@ def install_pro_package_privileged(
             error="PACKAGE_NOT_ALLOWED",
         )
 
+    def _emit_line(line: str) -> None:
+        if on_progress is None:
+            return
+        event = parse_install_stream_line(line)
+        if event is not None:
+            on_progress(event)
+
     if os.geteuid() == 0:
-        return install_pro_package_as_root(package, etc_dir=etc_dir)
+        return install_pro_package_as_root(
+            package,
+            etc_dir=etc_dir,
+            on_line=_emit_line if on_progress is not None else None,
+        )
 
     try:
-        proc = subprocess.run(
+        proc = subprocess.Popen(
             ["pkexec", helper_path, "install-pro-package", package],
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
-            timeout=360,
-            check=False,
+            errors="replace",
+            bufsize=1,
         )
-    except (OSError, subprocess.SubprocessError) as exc:
+    except OSError as exc:
         return PackageInstallResult(ok=False, package=package, error=str(exc))
+
+    timed_out = False
+
+    def _kill_on_timeout() -> None:
+        nonlocal timed_out
+        timed_out = True
+        try:
+            proc.kill()
+        except OSError:
+            pass
+
+    timer = threading.Timer(INSTALL_PRIVILEGED_TIMEOUT_SECONDS, _kill_on_timeout)
+    timer.daemon = True
+    timer.start()
+
+    stdout_chunks: list[str] = []
+
+    def _read_stdout() -> None:
+        assert proc.stdout is not None
+        stdout_chunks.append(proc.stdout.read())
+
+    stdout_thread = threading.Thread(target=_read_stdout, daemon=True)
+    stdout_thread.start()
+
+    stderr_lines: list[str] = []
+    try:
+        assert proc.stderr is not None
+        for raw in proc.stderr:
+            line = raw.rstrip("\r\n")
+            if line:
+                stderr_lines.append(line)
+                _emit_line(line)
+        proc.wait()
+        stdout_thread.join(timeout=5)
+    finally:
+        timer.cancel()
+        if proc.stdout is not None:
+            proc.stdout.close()
+        if proc.stderr is not None:
+            proc.stderr.close()
+
+    if timed_out:
+        return PackageInstallResult(
+            ok=False,
+            package=package,
+            error="Installation timed out.",
+        )
 
     if proc.returncode in (126, 127):
         return PackageInstallResult(
@@ -307,7 +525,7 @@ def install_pro_package_privileged(
             error="CANCELLED",
         )
 
-    stdout = (proc.stdout or "").strip()
+    stdout = "".join(stdout_chunks).strip()
     if stdout:
         try:
             data = json.loads(stdout)
@@ -322,5 +540,5 @@ def install_pro_package_privileged(
 
     if proc.returncode == 0:
         return PackageInstallResult(ok=True, package=package)
-    detail = (proc.stderr or stdout or "Installation failed").strip()
-    return PackageInstallResult(ok=False, package=package, error=detail[:400])
+    detail = ("\n".join(stderr_lines) or stdout or "Installation failed").strip()
+    return PackageInstallResult(ok=False, package=package, error=detail[-400:])
