@@ -1,7 +1,21 @@
 #!/bin/sh
 set -e
 
-environment=/boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv
+# NOTE (FAT32 / vfat ESP case-sensitivity warning):
+# The AnduinOS installer creates /boot/efi/EFI/AnduinOS (mixed case), while
+# older scripts used /boot/efi/EFI/anduinos (lowercase). On Linux vfat mounts
+# with utf8/shortname=mixed, stat("/boot/efi/EFI/anduinos") can return ENOENT
+# even though mkdir fails with EEXIST against EFI/AnduinOS (GitHub Discussion #492).
+# Always resolve the existing ESP directory case-insensitively instead of
+# hardcoding a single case.
+efi_dir=""
+if [ -d /boot/efi/EFI ]; then
+    efi_dir="$(find /boot/efi/EFI -maxdepth 1 -mindepth 1 -type d -iname anduinos 2>/dev/null | head -n 1 || true)"
+fi
+[ -n "$efi_dir" ] || exit 0
+efi_dir_name="$(basename "$efi_dir")"
+
+environment="$efi_dir/btrfs-snapshots-manager-grubenv"
 [ -f "$environment" ] || exit 0
 
 efi_uuid=$(/usr/sbin/grub-probe --target=fs_uuid /boot/efi 2>/dev/null) || exit 0
@@ -12,12 +26,12 @@ esac
 cat <<EOF
 # Disk Snapshots Manager one-shot selector stored on the writable EFI filesystem.
 search --no-floppy --fs-uuid --set=btrfs_snapshots_manager_esp $efi_uuid
-if [ -s (\$btrfs_snapshots_manager_esp)/EFI/anduinos/btrfs-snapshots-manager-grubenv ]; then
-  load_env -f (\$btrfs_snapshots_manager_esp)/EFI/anduinos/btrfs-snapshots-manager-grubenv
+if [ -s (\$btrfs_snapshots_manager_esp)/EFI/$efi_dir_name/btrfs-snapshots-manager-grubenv ]; then
+  load_env -f (\$btrfs_snapshots_manager_esp)/EFI/$efi_dir_name/btrfs-snapshots-manager-grubenv
   if [ "\${btrfs_snapshots_manager_next_entry}" ]; then
     set default="\${btrfs_snapshots_manager_next_entry}"
     set btrfs_snapshots_manager_next_entry=
-    save_env -f "(\$btrfs_snapshots_manager_esp)/EFI/anduinos/btrfs-snapshots-manager-grubenv" btrfs_snapshots_manager_next_entry
+    save_env -f "(\$btrfs_snapshots_manager_esp)/EFI/$efi_dir_name/btrfs-snapshots-manager-grubenv" btrfs_snapshots_manager_next_entry
     set boot_once=true
   fi
 fi
