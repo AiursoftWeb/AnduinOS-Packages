@@ -751,9 +751,10 @@ def create_network_page(continue_offline, update_nav=None):
 
 def create_display_scaling_group():
     group = Adw.PreferencesGroup()
-    group.set_margin_start(24)
-    group.set_margin_end(24)
-    group.set_margin_bottom(28)
+    group.set_margin_start(16)
+    group.set_margin_end(16)
+    group.set_margin_top(12)
+    group.set_margin_bottom(20)
     row = Adw.ActionRow(title=_('Display Scaling'))
     row.set_subtitle(_('Recommendation unavailable for this display.'))
     row.set_subtitle_lines(2)
@@ -894,7 +895,7 @@ def create_appearance_page():
     theme_group = Adw.PreferencesGroup()
     theme_group.set_title(_('Light and Shadow'))
     theme_group.set_description(_('Choose a crisp light theme, or an immersive dark experience.'))
-    theme_group.set_margin_bottom(6)
+    theme_group.set_margin_bottom(0)
     theme_group.set_margin_start(16)
     theme_group.set_margin_end(16)
 
@@ -933,7 +934,8 @@ def create_appearance_page():
     theme_group.add(theme_box)
     center.append(theme_group)
 
-    center.append(create_display_scaling_group())
+    scaling_group = create_display_scaling_group()
+    center.append(scaling_group)
 
     # ── Layout Section ──
     layout_title_group = Adw.PreferencesGroup()
@@ -986,7 +988,16 @@ def create_appearance_page():
     btn_classic = Gtk.ToggleButton(label=_(' Classic '))
     btn_modern.set_active(current_style == 'modern')
     btn_classic.set_active(current_style == 'classic')
-    
+
+    def _sync_layout_btn_styles():
+        for b in (btn_classic, btn_modern):
+            if b.get_active():
+                b.add_css_class('suggested-action')
+            else:
+                b.remove_css_class('suggested-action')
+
+    _sync_layout_btn_styles()
+
     layout_btns.append(btn_classic)
     layout_btns.append(btn_modern)
     layout_row.add_suffix(layout_btns)
@@ -1005,6 +1016,7 @@ def create_appearance_page():
                 btn.set_active(False)
         elif not btn_modern.get_active() and not btn_classic.get_active():
             btn.set_active(True)
+        _sync_layout_btn_styles()
 
     btn_modern.connect('toggled', _on_layout_click, 'modern')
     btn_classic.connect('toggled', _on_layout_click, 'classic')
@@ -1014,20 +1026,20 @@ def create_appearance_page():
     activities_row = Adw.SwitchRow()
     activities_row.set_title(_('Show Virtual Desktop Switch Button'))
     activities_row.set_subtitle(_('Display the Activities button on the taskbar'))
-    
+
     act_icon = _create_image('window-duplicate.svg')
     act_icon.set_pixel_size(32)
     activities_row.add_prefix(act_icon)
-    
+
     try:
         r_act = subprocess.run(['dconf', 'read', '/org/gnome/shell/extensions/arcmenu/show-activities-button'],
                                capture_output=True, text=True, timeout=5)
-        is_activities_shown = 'false' not in r_act.stdout.lower()
+        is_activities_shown = r_act.stdout.strip().lower() == 'true'
     except Exception:
-        is_activities_shown = True
-        
+        is_activities_shown = False
+
     activities_row.set_active(is_activities_shown)
-    
+
     def _on_activities_toggle(switch, pspec):
         v = 'true' if switch.get_active() else 'false'
         result = subprocess.run(
@@ -1042,6 +1054,14 @@ def create_appearance_page():
     layout_group.add(activities_row)
 
     center.append(layout_group)
+
+    page._theme_box = theme_box
+    page._display_scaling_group = scaling_group
+    page._preview_card = preview_card
+    page._layout_group = layout_group
+    page._btn_classic = btn_classic
+    page._btn_modern = btn_modern
+    page._activities_row = activities_row
 
     return page
 
