@@ -339,6 +339,15 @@ class ExtensionSwitchTests(unittest.TestCase):
                     drain()
                     assert settings.get_string('color-scheme') == 'prefer-light'
                     assert settings.get_string('gtk-theme') == 'Fluent-round-green-Light'
+                    assert settings.get_string('icon-theme') == 'Fluent-green-light'
+
+                    # Switching to default icons and back to AnduinOS preserves green + light!
+                    win.theme_page.icon_buttons['Adwaita'].emit('clicked')
+                    drain()
+                    assert settings.get_string('icon-theme') == 'Adwaita'
+                    win.theme_page.icon_buttons['Fluent-dark'].emit('clicked')
+                    drain()
+                    assert settings.get_string('icon-theme') == 'Fluent-green-light'
 
                     # Taskbar page: no raw UUIDs, flattened group_row without ExpanderRow.
                     win.sidebar._rows['taskbar'][0].emit('clicked')
@@ -369,6 +378,14 @@ class ExtensionSwitchTests(unittest.TestCase):
                     drain()
                     assert wm.get_string('button-layout') == 'close,minimize,maximize:'
                     assert not mutter.get_boolean('center-new-windows')
+
+                    # Simulating reset/import via reload_from_system syncs every page live.
+                    wm.reset('button-layout')
+                    settings.reset('accent-color')
+                    win.reload_from_system()
+                    drain()
+                    assert dp.window_button_buttons['right'].get_active()
+                    assert win.theme_page.accent_buttons['blue'].get_active()
                     win.destroy()
                 ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -18,6 +18,10 @@ DESKTOP_RESET_PATHS = (
     "/org/gnome/desktop/interface/",
     "/org/gnome/desktop/privacy/",
 )
+DESKTOP_RESET_KEYS = (
+    "/org/gnome/desktop/wm/preferences/button-layout",
+    "/org/gnome/mutter/center-new-windows",
+)
 
 
 def reset_desktop_settings() -> None:
@@ -25,6 +29,12 @@ def reset_desktop_settings() -> None:
     for path in DESKTOP_RESET_PATHS:
         subprocess.run(
             ["dconf", "reset", "-f", path],
+            check=True,
+            capture_output=True,
+        )
+    for key in DESKTOP_RESET_KEYS:
+        subprocess.run(
+            ["dconf", "reset", key],
             check=True,
             capture_output=True,
         )
