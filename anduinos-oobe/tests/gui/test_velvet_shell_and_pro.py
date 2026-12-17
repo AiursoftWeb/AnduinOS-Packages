@@ -168,6 +168,38 @@ class VelvetShellAndProTests(unittest.TestCase):
         finally:
             gtk_settings.set_property("gtk-decoration-layout", orig_layout)
 
+    def test_appearance_page_cards_align_vertically_and_highlight_active_layout(self):
+        win = self._build_window(is_oobe=False, is_pro=True)
+        # Jump to Appearance & System stage (stage index 1 -> appearance page).
+        win.sidebar._rows[1][1].emit("clicked")
+        for _ in range(25):
+            self.settle()
+        idx = int(round(win.carousel.get_position()))
+        page = win._content_page(win._pages[idx])
+        self.assertEqual(getattr(page, "_oobe_page_name", None), "appearance")
+
+        # All 4 card bands must share the exact same left edge and width.
+        ok0, b_theme = page._theme_box.compute_bounds(win)
+        ok1, b_scale = page._display_scaling_group.compute_bounds(win)
+        ok2, b_prev = page._preview_card.compute_bounds(win)
+        ok3, b_layout = page._layout_group.compute_bounds(win)
+        self.assertTrue(ok0 and ok1 and ok2 and ok3)
+        for bounds in (b_scale, b_prev, b_layout):
+            self.assertAlmostEqual(b_theme.get_x(), bounds.get_x(), delta=1.0)
+            self.assertAlmostEqual(b_theme.get_width(), bounds.get_width(), delta=1.0)
+
+        # Active layout toggle must carry suggested-action highlight; inactive must not.
+        active_btns = [
+            b for b in (page._btn_classic, page._btn_modern) if b.get_active()
+        ]
+        inactive_btns = [
+            b for b in (page._btn_classic, page._btn_modern) if not b.get_active()
+        ]
+        self.assertEqual(len(active_btns), 1)
+        self.assertEqual(len(inactive_btns), 1)
+        self.assertTrue(active_btns[0].has_css_class("suggested-action"))
+        self.assertFalse(inactive_btns[0].has_css_class("suggested-action"))
+
 
 if __name__ == "__main__":
     unittest.main()
