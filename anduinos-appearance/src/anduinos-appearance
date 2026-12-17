@@ -42,9 +42,7 @@ from anduinos_appearance.layout import (
     read_group_apps as _read_group_apps,
     read_panel_size as _read_panel_size,
     read_use_launchers as _read_use_launchers,
-    write_group_apps as _write_group_apps,
     write_panel_size as _write_panel_size,
-    write_use_launchers as _write_use_launchers,
     _smallest_monitor_height,
     MAX_SCREEN_HEIGHT,
 )
@@ -271,7 +269,7 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
         self._sync_color_scheme()
 
         # ── Accent, Icons & Wallpaper ──
-        style_group = Adw.PreferencesGroup(title=_('Accent & Icons'))
+        style_group = Adw.PreferencesGroup(title=GLib.markup_escape_text(_('Accent & Icons')))
 
         accent_row = Adw.ActionRow(
             title=_('Accent Color'),
@@ -773,9 +771,16 @@ class TaskbarPage(Adw.PreferencesPage):
             'org.gnome.shell.extensions.dash-to-panel',
             ('multi-monitors',),
         )
+        self._arcmenu_settings = extension_settings(
+            ARC_UUID,
+            'org.gnome.shell.extensions.arcmenu',
+            ('show-activities-button',),
+        )
 
         # ── Size & Monitors ──
-        self.size_group = Adw.PreferencesGroup(title=_('Size & Monitors'))
+        self.size_group = Adw.PreferencesGroup(
+            title=GLib.markup_escape_text(_('Size & Monitors'))
+        )
 
         size_row = Adw.ActionRow(
             title=_('Taskbar Size'),
@@ -850,16 +855,22 @@ class TaskbarPage(Adw.PreferencesPage):
 
         # ── Panel Elements & Widgets ──
         elements_group = Adw.PreferencesGroup(
-            title=_('Panel Elements & Widgets'),
-            description=_('Show or hide taskbar buttons and live indicators.'),
+            title=GLib.markup_escape_text(_('Panel Elements & Widgets')),
+            description=GLib.markup_escape_text(
+                _('Show or hide taskbar buttons and live indicators.')
+            ),
         )
 
         self.activities_row = Adw.SwitchRow(
             title=_('Show Activities Button'),
             subtitle=_('Display the Activities button on the taskbar'),
         )
-        self.activities_row.set_active(_dconf_read(f'{ARC}/show-activities-button') != 'false')
+        self.activities_row.set_active(self._read_show_activities())
         self.activities_row.connect('notify::active', self._on_activities_toggle)
+        if self._arcmenu_settings is not None:
+            self._arcmenu_settings.connect(
+                'changed::show-activities-button', lambda *_: self.sync_state()
+            )
         elements_group.add(self.activities_row)
 
         self.weather_location_button = None
@@ -888,6 +899,52 @@ class TaskbarPage(Adw.PreferencesPage):
         self._shell_settings.connect('changed::enabled-extensions', self._sync_extension_rows)
         self.sync_state()
 
+    def _read_show_activities(self) -> bool:
+        if self._arcmenu_settings is not None:
+            try:
+                return bool(self._arcmenu_settings.get_boolean('show-activities-button'))
+            except Exception:
+                pass
+        return _dconf_read(f'{ARC}/show-activities-button') == 'true'
+
+    def _reconcile_taskbar(
+        self,
+        *,
+        size_px: int | None = None,
+        show_activities: bool | None = None,
+        group_apps: bool | None = None,
+        use_launchers: bool | None = None,
+        explicit_size: bool = False,
+        include_activities: bool = False,
+        include_grouping: bool = False,
+    ) -> bool:
+        current = _reconcile.read_taskbar_state()
+        desired = _reconcile.TaskbarState(
+            style=self.win.current_style,
+            position=self.win.current_position,
+            size_px=current.size_px if size_px is None else int(size_px),
+            monitor_sizes=current.monitor_sizes,
+            show_activities=(
+                current.show_activities
+                if show_activities is None
+                else bool(show_activities)
+            ),
+            group_apps=current.group_apps if group_apps is None else bool(group_apps),
+            use_launchers=(
+                current.use_launchers
+                if use_launchers is None
+                else bool(use_launchers)
+            ),
+            monitors=current.monitors,
+        )
+        return _reconcile.reconcile_taskbar_state(
+            desired,
+            explicit_size=explicit_size,
+            include_activities=include_activities,
+            include_grouping=include_grouping,
+            diff_only=True,
+        )
+
     def sync_state(self):
         taskbar_active = (
             not self.win._profile_failed
@@ -896,6 +953,12 @@ class TaskbarPage(Adw.PreferencesPage):
         self.size_group.set_sensitive(taskbar_active)
         self.behavior_group.set_sensitive(taskbar_active)
         self.activities_row.set_sensitive(taskbar_active)
+
+        self._busy = True
+        try:
+            self.activities_row.set_active(self._read_show_activities())
+        finally:
+            self._busy = False
 
         self._syncing_size = True
         try:
@@ -940,22 +1003,31 @@ class TaskbarPage(Adw.PreferencesPage):
     def _on_group_toggled(self, switch_row, _pspec):
         if self._syncing_group:
             return
-        if self.win.current_style in ('classic', 'separated'):
-            grouped = switch_row.get_active()
-            _write_group_apps(grouped)
-            self._syncing_group = True
-            try:
-                self.vista_row.set_visible(not grouped)
-                if not grouped:
-                    self.vista_row.set_active(_read_use_launchers())
-            finally:
-                self._syncing_group = False
+        if self.win.current_style not in ('classic', 'separated'):
+            return
+        grouped = switch_row.get_active()
+        if not self._reconcile_taskbar(group_apps=grouped, include_grouping=True):
+            self.win._toast(_('✗ Failed to apply style'))
+            self.sync_state()
+            return
+        self._syncing_group = True
+        try:
+            self.vista_row.set_visible(not grouped)
+            if not grouped:
+                self.vista_row.set_active(_read_use_launchers())
+        finally:
+            self._syncing_group = False
 
     def _on_vista_toggled(self, switch_row, _pspec):
         if self._syncing_group:
             return
-        if self.win.current_style in ('classic', 'separated'):
-            _write_use_launchers(switch_row.get_active())
+        if self.win.current_style not in ('classic', 'separated'):
+            return
+        if not self._reconcile_taskbar(
+            use_launchers=switch_row.get_active(), include_grouping=True
+        ):
+            self.win._toast(_('✗ Failed to apply style'))
+            self.sync_state()
 
     def _sync_extension_rows(self, settings, key):
         enabled = set(settings.get_strv(key))
@@ -972,24 +1044,7 @@ class TaskbarPage(Adw.PreferencesPage):
         if self._busy or self.win.current_style == 'gnome':
             return
         visible = switch_row.get_active()
-        current = _reconcile.read_taskbar_state()
-        desired = _reconcile.TaskbarState(
-            style=self.win.current_style,
-            position=self.win.current_position,
-            size_px=current.size_px,
-            monitor_sizes=current.monitor_sizes,
-            show_activities=visible,
-            group_apps=current.group_apps,
-            use_launchers=current.use_launchers,
-            monitors=current.monitors,
-        )
-        if _reconcile.reconcile_taskbar_state(
-            desired,
-            explicit_size=False,
-            include_activities=True,
-            include_grouping=False,
-            diff_only=True,
-        ):
+        if self._reconcile_taskbar(show_activities=visible, include_activities=True):
             self.win._toast(
                 _('✓ Activities button shown')
                 if visible

@@ -94,6 +94,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                         assert not any(button.get_sensitive() for button in buttons.values())
                 ''')], env=environment, cwd=ROOT, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("Failed to set text", result.stderr)
 
     def test_live_default_and_external_changes_are_reflected(self):
         with tempfile.TemporaryDirectory(prefix="appearance-extensions-test-") as directory:
@@ -163,6 +164,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                 timeout=30,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("Failed to set text", result.stderr)
 
     def test_layout_picker_default_user_choice_and_external_changes(self):
         with tempfile.TemporaryDirectory(prefix="appearance-tiling-test-") as directory:
@@ -240,6 +242,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                 ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("Failed to set text", result.stderr)
 
     def test_velvet_shell_five_tabs_accent_ding_and_windows_controls(self):
         with tempfile.TemporaryDirectory(prefix="appearance-velvet-test-") as directory:
@@ -349,13 +352,46 @@ class ExtensionSwitchTests(unittest.TestCase):
                     drain()
                     assert settings.get_string('icon-theme') == 'Fluent-green-light'
 
-                    # Taskbar page: no raw UUIDs, flattened group_row without ExpanderRow.
+                    # Taskbar page: no raw UUIDs, flattened group_row without ExpanderRow,
+                    # accurate default for activities_row (False when un-overridden),
+                    # sync_state refreshes activities_row, and grouping routes via reconcile.
                     win.sidebar._rows['taskbar'][0].emit('clicked')
                     drain()
                     assert win.stack.get_visible_child_name() == 'taskbar'
                     assert not hasattr(win.taskbar_page, 'group_expander')
+                    assert not win.taskbar_page.activities_row.get_active(), \
+                        'un-overridden show-activities-button must default to False, not True'
                     for uuid, row in win.taskbar_page._widget_rows.items():
                         assert '@' not in (row.get_subtitle() or ''), f'UUID leaked: {row.get_subtitle()}'
+
+                    from unittest import mock
+                    tp = win.taskbar_page
+                    win.current_style = 'classic'
+                    tp.sync_state()
+                    drain()
+                    assert tp.group_row.get_visible()
+                    reconcile_calls = []
+                    def fake_reconcile(state, **kwargs):
+                        reconcile_calls.append((state, kwargs))
+                        return True
+                    with mock.patch.object(loaded['_reconcile'], 'reconcile_taskbar_state', side_effect=fake_reconcile):
+                        tp.group_row.set_active(False)
+                        drain()
+                        assert tp.vista_row.get_visible()
+                        tp.vista_row.set_active(True)
+                        drain()
+                    assert len(reconcile_calls) == 2
+                    assert reconcile_calls[0][0].group_apps is False
+                    assert reconcile_calls[0][1].get('include_grouping') is True
+                    assert reconcile_calls[1][0].use_launchers is True
+                    assert reconcile_calls[1][1].get('include_grouping') is True
+
+                    # Failed grouping write rolls back cleanly instead of raising.
+                    with mock.patch.object(loaded['_reconcile'], 'reconcile_taskbar_state', return_value=False):
+                        tp.group_row.set_active(True)
+                        drain()
+                    win.current_style = 'eleven'
+                    tp.sync_state()
 
                     # Desktop & Windows page: DING sub-controls + WM button layout + center-new-windows.
                     win.sidebar._rows['desktop'][0].emit('clicked')
@@ -389,6 +425,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                     win.destroy()
                 ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("Failed to set text", result.stderr)
 
 
 if __name__ == "__main__":
