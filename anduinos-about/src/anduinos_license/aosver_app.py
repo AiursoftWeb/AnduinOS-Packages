@@ -6,7 +6,7 @@ application launcher. Launched from Control Panel's top-right menu
 
 Designed with a compact horizontal ``winver``-style layout:
 - Main window stays uncluttered and landscape-proportioned across all 4 states.
-- Action buttons at the bottom ("Upgrade to Pro…", "Activate Online…",
+- Action buttons at the bottom ("Switch to Pro…", "Activate Online…",
   "Manage Devices", "OK") open a focused modal activation dialog only when the
   user explicitly chooses to activate or upgrade.
 
@@ -1427,7 +1427,7 @@ def _build_gtk_app():
             )
 
             if status.state is SystemLicenseState.COMMUNITY:
-                self.upgrade_button = Gtk.Button(label=_("Upgrade to Pro…"))
+                self.upgrade_button = Gtk.Button(label=_("Switch to Pro…"))
                 self.upgrade_button.connect(
                     "clicked", lambda _b: self.open_activation_dialog()
                 )
