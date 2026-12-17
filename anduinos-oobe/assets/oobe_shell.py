@@ -387,12 +387,12 @@ OOBE_CSS = """
 /* AnduinOS 2 Pro edition: Obsidian velvet + restrained champagne-gold accent */
 .oobe-window.oobe-pro.oobe-dark {
   background-image:
-    radial-gradient(ellipse 66% 52% at 58% 30%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
-    linear-gradient(220deg, color-mix(in srgb, #4b6da0 32%, transparent) 0%, transparent 58%),
-    linear-gradient(155deg, #1b2232 0%, #141a27 56%, #0f141f 100%);
-  --oobe-sidebar-bg: rgba(9, 12, 19, 0.72);
-  --oobe-sidebar-border: rgba(212, 178, 106, 0.18);
-  --oobe-active-bg: color-mix(in srgb, #c8a252 15%, rgba(255, 255, 255, 0.04));
+    radial-gradient(ellipse 68% 52% at 62% 28%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
+    linear-gradient(220deg, color-mix(in srgb, #446292 28%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+  --oobe-sidebar-bg: rgba(8, 10, 16, 0.72);
+  --oobe-sidebar-border: rgba(212, 178, 106, 0.16);
+  --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.04));
 }
 .oobe-window.oobe-pro.oobe-light {
   background-image:
@@ -501,18 +501,6 @@ button.oobe-step-row:disabled {
 }
 
 /* Pro welcome & CTA accents */
-.oobe-pro-hero-stage {
-  border-radius: 999px;
-  padding: 16px;
-}
-.oobe-pro.oobe-dark .oobe-pro-hero-stage {
-  background-image: radial-gradient(
-    circle closest-side,
-    rgba(224, 206, 162, 0.20) 0%,
-    rgba(164, 190, 228, 0.12) 48%,
-    transparent 100%
-  );
-}
 .oobe-pro-edition-line {
   font-size: 14px;
   font-weight: 700;

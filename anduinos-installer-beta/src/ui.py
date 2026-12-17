@@ -22,6 +22,7 @@ from languages import DEFAULT_LANGUAGE, LANGUAGES
 _SOURCE_ROOT = Path(__file__).resolve().parent.parent
 _ICON_DIRS = (
     _SOURCE_ROOT / "assets" / "icons",
+    _SOURCE_ROOT.parent / "lib" / "icons",
     Path("/usr/share/anduinos-installer-beta/icons"),
 )
 _STYLE_FILES = (

@@ -49,6 +49,7 @@
     <IncludeScript Include="assets/anduinos-oobe" Target="/usr/bin/anduinos-oobe" />
     <IncludeFile Include="assets/anduinos-oobe-autostart.desktop" Target="/etc/xdg/autostart/anduinos-oobe.desktop" />
     <IncludeFolder Include="resources/icons" Target="/usr/share/anduinos-oobe/icons" />
+    <IncludeFile Include="../lib/icons/welcome-pro.svg" Target="/usr/share/anduinos-oobe/icons/welcome-pro.svg" Mode="644" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <IncludeFolder Include="obj/source-payload/noble-addon" Target="/usr/share/anduinos-oobe/source-config" Condition="'$(Suite)' == 'noble-addon'" />
     <IncludeFolder Include="obj/source-payload/resolute-addon" Target="/usr/share/anduinos-oobe/source-config" Condition="'$(Suite)' == 'resolute-addon'" />

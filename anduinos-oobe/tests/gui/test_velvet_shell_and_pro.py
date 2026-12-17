@@ -102,14 +102,7 @@ class VelvetShellAndProTests(unittest.TestCase):
         ]
         self.assertIn("AnduinOS 2 Pro", labels)
         self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
-        self.assertTrue(
-            any(w.has_css_class("oobe-pro-hero-stage") for w in _walk(welcome_page))
-        )
-
-        finish_page = oobe.create_finish_page(lambda: None, is_pro=True)
-        self.assertTrue(
-            any(w.has_css_class("oobe-pro-hero-stage") for w in _walk(finish_page))
-        )
+        self.assertTrue(Path(oobe._icon("welcome-pro.svg")).is_file())
 
         support_page = oobe.create_support_page(is_pro=True)
         titles = [
@@ -154,14 +147,7 @@ class VelvetShellAndProTests(unittest.TestCase):
         ]
         self.assertIn("AnduinOS 2 Pro", labels)
         self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
-        self.assertTrue(
-            any(w.has_css_class("oobe-pro-hero-stage") for w in _walk(welcome_page))
-        )
-
-        finish_page = oobe.create_finish_page(lambda: None, is_pro=True)
-        self.assertTrue(
-            any(w.has_css_class("oobe-pro-hero-stage") for w in _walk(finish_page))
-        )
+        self.assertTrue(Path(oobe._icon("welcome-pro.svg")).is_file())
 
 
 if __name__ == "__main__":

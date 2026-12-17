@@ -73,6 +73,8 @@ DRIVER_CENTER_EXECUTABLE = '/usr/bin/anduinos-driver-center'
 _ICON_BASES = [
     os.path.join(os.path.dirname(os.path.abspath(__file__)),
                  '..', 'resources', 'icons'),      # dev path
+    os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                 '..', '..', 'lib', 'icons'),      # repo shared icons
     '/usr/share/anduinos-oobe/icons',               # installed path
 ]
 
@@ -412,16 +414,8 @@ def create_welcome_page(navigate_next, is_pro=False):
         icon_name='welcome-pro.svg' if is_pro else 'anduinos-oobe.svg',
     )
     logo.set_halign(Gtk.Align.CENTER)
-    if is_pro:
-        logo_stage = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        logo_stage.add_css_class('oobe-pro-hero-stage')
-        logo_stage.set_halign(Gtk.Align.CENTER)
-        logo_stage.set_margin_bottom(8)
-        logo_stage.append(logo)
-        center.append(logo_stage)
-    else:
-        logo.set_margin_bottom(22)
-        center.append(logo)
+    logo.set_margin_bottom(22)
+    center.append(logo)
 
     if is_pro:
         edition_badge = Gtk.Label(label='AnduinOS 2 Pro')
@@ -2455,6 +2449,7 @@ def create_finish_page(on_finish, is_pro=False):
     # Official AnduinOS Logo + emerald completion corner badge (matching installer completion view)
     logo_overlay = Gtk.Overlay()
     logo_overlay.set_halign(Gtk.Align.CENTER)
+    logo_overlay.set_margin_bottom(16)
     logo_file = _icon('welcome-pro.svg' if is_pro else 'anduinos-logo.svg')
     if os.path.isfile(logo_file):
         emblem = _oobe_shell.fixed_svg_image(logo_file, 88)
@@ -2468,16 +2463,7 @@ def create_finish_page(on_finish, is_pro=False):
     badge.set_halign(Gtk.Align.END)
     badge.set_valign(Gtk.Align.END)
     logo_overlay.add_overlay(badge)
-    if is_pro:
-        logo_stage = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        logo_stage.add_css_class('oobe-pro-hero-stage')
-        logo_stage.set_halign(Gtk.Align.CENTER)
-        logo_stage.set_margin_bottom(4)
-        logo_stage.append(logo_overlay)
-        center.append(logo_stage)
-    else:
-        logo_overlay.set_margin_bottom(16)
-        center.append(logo_overlay)
+    center.append(logo_overlay)
 
     if is_pro:
         pro_line = Gtk.Label(label='AnduinOS 2 Pro')
