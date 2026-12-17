@@ -46,9 +46,45 @@ const INITRAMFS_REQUIRED_TOOLS: [&str; 7] = [
     "usr/bin/sync",
     "usr/sbin/reboot",
 ];
+/// Default path for the external GRUB environment block on the ESP.
+///
+/// WARNING (FAT32 / vfat ESP case-sensitivity):
+/// The AnduinOS installer creates `/boot/efi/EFI/AnduinOS` (mixed case), while
+/// some older installations have `/boot/efi/EFI/anduinos` (lowercase). On Linux
+/// `vfat` mounts with `utf8`/`shortname=mixed`, `stat("/boot/efi/EFI/anduinos")`
+/// can return `ENOENT` while `mkdir` still fails with `EEXIST` against
+/// `EFI/AnduinOS` (GitHub Discussion #492). Runtime code MUST use
+/// [`resolve_grub_external_environment`] / [`resolve_esp_anduinos_dir`] rather
+/// than assuming lowercase `EFI/anduinos`.
 pub const GRUB_EXTERNAL_ENVIRONMENT: &str =
     "/boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv";
+pub const GRUB_EXTERNAL_ENVIRONMENT_FILENAME: &str = "btrfs-snapshots-manager-grubenv";
 pub const GRUB_NEXT_ENTRY_VARIABLE: &str = "btrfs_snapshots_manager_next_entry";
+
+/// Resolve the existing `AnduinOS` / `anduinos` directory under `efi_directory`
+/// (`/boot/efi/EFI`) case-insensitively, falling back to `efi_directory/anduinos`
+/// when no matching directory exists yet.
+pub fn resolve_esp_anduinos_dir(efi_directory: &Path) -> PathBuf {
+    if let Ok(entries) = fs::read_dir(efi_directory) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            if name
+                .to_str()
+                .is_some_and(|s| s.eq_ignore_ascii_case("anduinos"))
+                && entry.file_type().is_ok_and(|t| t.is_dir())
+            {
+                return entry.path();
+            }
+        }
+    }
+    efi_directory.join("anduinos")
+}
+
+/// Resolve the live external GRUB environment block path on `/boot/efi/EFI`,
+/// reusing an existing `EFI/AnduinOS` or `EFI/anduinos` directory.
+pub fn resolve_grub_external_environment() -> PathBuf {
+    resolve_esp_anduinos_dir(Path::new("/boot/efi/EFI")).join(GRUB_EXTERNAL_ENVIRONMENT_FILENAME)
+}
 const MAX_TOOL_OUTPUT: usize = 4096;
 const MAX_INITRAMFS_LISTING: usize = 16 * 1024 * 1024;
 
@@ -166,10 +202,11 @@ impl BootIntegration<SystemBootToolRunner> {
 
         let efi_directory = efi_root.join("EFI");
         ensure_real_directory(&efi_directory, true)?;
-        let anduinos_directory = efi_directory.join("anduinos");
+        let anduinos_directory = resolve_esp_anduinos_dir(&efi_directory);
         ensure_real_directory(&anduinos_directory, true)?;
 
-        let environment = Path::new(GRUB_EXTERNAL_ENVIRONMENT);
+        let environment = anduinos_directory.join(GRUB_EXTERNAL_ENVIRONMENT_FILENAME);
+        let environment = environment.as_path();
         match fs::symlink_metadata(environment) {
             Ok(_) => validate_environment_file(environment)?,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
@@ -349,9 +386,10 @@ impl<R: BootToolRunner> BootIntegration<R> {
     }
 
     pub fn verify_external_environment_block(&self) -> Result<String, BootError> {
+        let env_path = resolve_grub_external_environment();
         let output = self.runner.output(
             Path::new(GRUB_EDITENV),
-            &[OsStr::new(GRUB_EXTERNAL_ENVIRONMENT), OsStr::new("list")],
+            &[env_path.as_os_str(), OsStr::new("list")],
         )?;
         if output.lines().any(|line| {
             line.len() > 1024
@@ -363,7 +401,7 @@ impl<R: BootToolRunner> BootIntegration<R> {
                 "GRUB returned unsafe external environment data",
             ));
         }
-        Ok(GRUB_EXTERNAL_ENVIRONMENT.to_string())
+        Ok(env_path.to_string_lossy().into_owned())
     }
 
     pub fn recovery_menu_entry(&self) -> Result<Option<String>, BootError> {
@@ -529,11 +567,12 @@ impl<R: BootToolRunner> BootIntegration<R> {
                 "A legacy recovery transaction cannot be selected for boot",
             ));
         }
+        let env_path = resolve_grub_external_environment();
         let selection = format!("{GRUB_NEXT_ENTRY_VARIABLE}={}", transaction.grub_entry_id);
         self.runner.output(
             Path::new(GRUB_EDITENV),
             &[
-                OsStr::new(GRUB_EXTERNAL_ENVIRONMENT),
+                env_path.as_os_str(),
                 OsStr::new("set"),
                 OsStr::new(&selection),
             ],
@@ -545,9 +584,10 @@ impl<R: BootToolRunner> BootIntegration<R> {
     /// environment as an error. Cleanup runs before and after the selector is
     /// armed, and grub-editenv returns a failure for an absent variable.
     pub fn clear_pending_once(&self) -> Result<(), BootError> {
+        let env_path = resolve_grub_external_environment();
         let output = self.runner.output(
             Path::new(GRUB_EDITENV),
-            &[OsStr::new(GRUB_EXTERNAL_ENVIRONMENT), OsStr::new("list")],
+            &[env_path.as_os_str(), OsStr::new("list")],
         )?;
         let selection = format!("{GRUB_NEXT_ENTRY_VARIABLE}=");
         if !output.lines().any(|line| line.starts_with(&selection)) {
@@ -556,7 +596,7 @@ impl<R: BootToolRunner> BootIntegration<R> {
         self.runner.output(
             Path::new(GRUB_EDITENV),
             &[
-                OsStr::new(GRUB_EXTERNAL_ENVIRONMENT),
+                env_path.as_os_str(),
                 OsStr::new("unset"),
                 OsStr::new(GRUB_NEXT_ENTRY_VARIABLE),
             ],
