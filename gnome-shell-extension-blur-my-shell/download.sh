@@ -26,7 +26,7 @@ path = Path(sys.argv[1])
 source = path.read_text()
 old = "gsettings.get_default_value('pipelines')"
 new = "gsettings.settings_schema.get_key('pipelines').get_default_value()"
-if source.count(old) == 1:
+if source.count(old) >= 1:
     path.write_text(source.replace(old, new))
 elif old in source or new not in source:
     raise SystemExit("Unsupported Blur My Shell preset migration; inspect upstream changes")
