@@ -553,7 +553,7 @@ class AppearanceSidebar(Gtk.Box):
         )
         brand = Gtk.Label(label='AnduinOS', xalign=0, ellipsize=3)
         brand.add_css_class('appearance-sidebar-title')
-        sub = Gtk.Label(label=self._t('Appearance'), xalign=0, ellipsize=3)
+        sub = Gtk.Label(label=self._t('Appearance Settings'), xalign=0, ellipsize=3)
         sub.add_css_class('appearance-sidebar-subtitle')
         brand_col.append(brand)
         brand_col.append(sub)
