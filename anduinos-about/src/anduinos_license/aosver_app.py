@@ -565,6 +565,12 @@ def _build_gtk_app():
         font-size: 15px;
         letter-spacing: 0.06em;
     }
+    .aosver-meta-bar {
+        background: alpha(@window_fg_color, 0.045);
+        border: 1px solid alpha(@window_fg_color, 0.09);
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
     .aosver-privacy-box {
         background: alpha(@window_fg_color, 0.045);
         border: 1px solid alpha(@window_fg_color, 0.08);
