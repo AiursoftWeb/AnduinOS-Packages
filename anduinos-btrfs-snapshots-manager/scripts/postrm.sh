@@ -23,9 +23,12 @@ if [ "${1:-}" = "purge" ]; then
     rmdir -- /etc/anduinos-btrfs-snapshots-manager 2>/dev/null || true
     rmdir -- /var/lib/anduinos-btrfs-snapshots-manager 2>/dev/null || true
 
-    if mountpoint -q /boot/efi; then
-        rm -f -- /boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv
-        rmdir -- /boot/efi/EFI/anduinos 2>/dev/null || true
+    if mountpoint -q /boot/efi && [ -d /boot/efi/EFI ]; then
+        efi_dir="$(find /boot/efi/EFI -maxdepth 1 -mindepth 1 -type d -iname anduinos 2>/dev/null | head -n 1 || true)"
+        if [ -n "$efi_dir" ]; then
+            rm -f -- "$efi_dir/btrfs-snapshots-manager-grubenv"
+            rmdir -- "$efi_dir" 2>/dev/null || true
+        fi
     fi
 fi
 
