@@ -388,9 +388,9 @@ OOBE_CSS = """
 .oobe-window.oobe-pro.oobe-dark {
   background-image:
     radial-gradient(ellipse 68% 52% at 62% 28%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
-    linear-gradient(220deg, color-mix(in srgb, #3d5a8a 28%, transparent) 0%, transparent 56%),
-    linear-gradient(155deg, #121722 0%, #0d111a 56%, #090c12 100%);
-  --oobe-sidebar-bg: rgba(7, 9, 14, 0.72);
+    linear-gradient(220deg, color-mix(in srgb, #446292 28%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+  --oobe-sidebar-bg: rgba(8, 10, 16, 0.72);
   --oobe-sidebar-border: rgba(212, 178, 106, 0.16);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.04));
 }
@@ -542,6 +542,14 @@ button.oobe-nav-secondary {
 }
 button.oobe-nav-secondary:hover {
   background-color: var(--oobe-surface-hover);
+}
+.oobe-dark button.oobe-nav-secondary {
+  background-color: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.17);
+}
+.oobe-dark button.oobe-nav-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 /* Translucent velvet cards & surfaces inside pages */

@@ -36,14 +36,6 @@ class SecureBootToolkitTests(unittest.TestCase):
             ),
         )
 
-    def test_skip_navigates_without_starting_driver_center(self):
-        navigate_next = mock.Mock()
-        with mock.patch.object(OOBE.subprocess, "Popen") as popen:
-            OOBE._skip_hardware_drivers(navigate_next)
-
-        popen.assert_not_called()
-        navigate_next.assert_called_once_with()
-
     def test_oobe_catalog_matches_oobe_without_secure_boot_ui(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             extracted = Path(temporary_directory) / "messages.pot"

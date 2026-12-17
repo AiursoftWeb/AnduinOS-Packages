@@ -14,12 +14,12 @@
       <stop offset="100%" stop-color="#282f3a"/>
     </linearGradient>
     <linearGradient id="os-wall-r" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#282f3b"/>
-      <stop offset="100%" stop-color="#141820"/>
+      <stop offset="0%" stop-color="#2f3746"/>
+      <stop offset="100%" stop-color="#191f2a"/>
     </linearGradient>
     <linearGradient id="os-wall-l" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#191e27"/>
-      <stop offset="100%" stop-color="#0c0f14"/>
+      <stop offset="0%" stop-color="#212733"/>
+      <stop offset="100%" stop-color="#12161f"/>
     </linearGradient>
     <linearGradient id="os-aurora" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.0"/>
@@ -47,12 +47,12 @@
     </g>
 
     <!-- LAYER 3: Front — outer walls + front flaps -->
-    <path d="M47.302 26.985v18.608l-15.332 9.62-.076-18.672z" fill="url(#os-wall-r)"/>
-    <path d="M16.488 26.985v18.608l15.476 9.632-.07-18.685z" fill="url(#os-wall-l)"/>
+    <path d="M47.302 26.985v18.608l-15.332 9.62-.076-18.672z" fill="url(#os-wall-r)" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="0.42" stroke-linejoin="round"/>
+    <path d="M16.488 26.985v18.608l15.476 9.632-.07-18.685z" fill="url(#os-wall-l)" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="0.42" stroke-linejoin="round"/>
     <path d="m32 36.553 15.437-9.555L58 35.59l-15.513 9.619z" fill="url(#os-flap-front-r)" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
     <path d="m6 35.64 15.437 9.556L32 36.604l-15.513-9.619z" fill="url(#os-flap-front-l)" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
     
-    <path d="M31.96 36.60v18.55" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="0.65"/>
+    <path d="M31.96 36.60v18.55" stroke="#cbd5e1" stroke-opacity="0.60" stroke-width="0.60"/>
     <!-- Subtle Vista Ultimate style aurora streak across right black wall -->
     <path d="M47.302 30.8L31.95 45.2v4.6L47.302 35.4z" fill="url(#os-aurora)"/>
     

@@ -73,6 +73,8 @@ DRIVER_CENTER_EXECUTABLE = '/usr/bin/anduinos-driver-center'
 _ICON_BASES = [
     os.path.join(os.path.dirname(os.path.abspath(__file__)),
                  '..', 'resources', 'icons'),      # dev path
+    os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                 '..', '..', 'lib', 'icons'),      # repo shared icons
     '/usr/share/anduinos-oobe/icons',               # installed path
 ]
 
@@ -1213,14 +1215,9 @@ def _open_driver_center():
     return None
 
 
-def _skip_hardware_drivers(navigate_next):
-    navigate_next()
-
-
-def create_hardware_drivers_page(navigate_next, update_nav=None):
+def create_hardware_drivers_page(navigate_next=None, update_nav=None):
     page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     page._oobe_page_name = 'drivers'
-    page._suggest_next = False
     page.set_valign(Gtk.Align.FILL)
     page.set_halign(Gtk.Align.FILL)
     page.set_margin_start(28)
@@ -1275,13 +1272,6 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
     btn_box.set_halign(Gtk.Align.CENTER)
     btn_box.set_margin_top(24)
 
-    skip_btn = Gtk.Button(label=_('Skip'))
-    skip_btn.add_css_class('oobe-nav-pill')
-    skip_btn.add_css_class('oobe-nav-secondary')
-    skip_btn.connect(
-        'clicked', lambda _button: _skip_hardware_drivers(navigate_next)
-    )
-
     open_btn = Gtk.Button(label=_('Open Driver Center'))
     open_btn.add_css_class('oobe-nav-pill')
     open_btn.add_css_class('suggested-action')
@@ -1291,7 +1281,6 @@ def create_hardware_drivers_page(navigate_next, update_nav=None):
         status_label.set_label(error or '')
 
     open_btn.connect('clicked', _on_open)
-    btn_box.append(skip_btn)
     btn_box.append(open_btn)
     center.append(btn_box)
 

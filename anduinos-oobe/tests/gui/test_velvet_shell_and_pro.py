@@ -102,6 +102,7 @@ class VelvetShellAndProTests(unittest.TestCase):
         ]
         self.assertIn("AnduinOS 2 Pro", labels)
         self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
+        self.assertTrue(Path(oobe._icon("welcome-pro.svg")).is_file())
 
         support_page = oobe.create_support_page(is_pro=True)
         titles = [
@@ -146,6 +147,7 @@ class VelvetShellAndProTests(unittest.TestCase):
         ]
         self.assertIn("AnduinOS 2 Pro", labels)
         self.assertIn(oobe._("Welcome to AnduinOS 2 Pro."), labels)
+        self.assertTrue(Path(oobe._icon("welcome-pro.svg")).is_file())
 
 
 if __name__ == "__main__":
