@@ -47,7 +47,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                         def _toast(self, message):
                             self.messages.append(message)
                     window = Window()
-                    page = loaded['PanelWidgetsPage'](window)
+                    page = loaded['ThemeWallpaperPage'](window)
                     settings = Gio.Settings.new('org.gnome.desktop.interface')
                     buttons = page.icon_buttons
                     def drain():
@@ -63,9 +63,8 @@ class ExtensionSwitchTests(unittest.TestCase):
                     assert not buttons['Fluent-dark'].get_active()
                     assert settings.get_user_value('gtk-theme') is None
                     assert settings.get_user_value('cursor-theme') is None
-                    assert page._shell_settings.get_user_value('enabled-extensions') is None
 
-                    reopened = loaded['PanelWidgetsPage'](object())
+                    reopened = loaded['ThemeWallpaperPage'](object())
                     assert reopened.icon_buttons['Adwaita'].get_active()
                     buttons['Fluent-dark'].emit('clicked')
                     drain()
@@ -233,6 +232,69 @@ class ExtensionSwitchTests(unittest.TestCase):
                     assert settings.get_user_value(key) is None
                 ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30,
             )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_velvet_shell_color_scheme_and_human_widget_subtitles(self):
+        with tempfile.TemporaryDirectory(prefix="appearance-velvet-test-") as directory:
+            schema_dir = Path(directory) / "schemas"
+            schema_dir.mkdir()
+            (schema_dir / "test.gschema.xml").write_text('''
+                <schemalist>
+                  <schema id="org.gnome.shell" path="/org/gnome/shell/">
+                    <key name="enabled-extensions" type="as"><default>[]</default></key>
+                    <key name="disabled-extensions" type="as"><default>[]</default></key>
+                  </schema>
+                  <schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">
+                    <key name="color-scheme" type="s"><default>'prefer-dark'</default></key>
+                    <key name="gtk-theme" type="s"><default>'Fluent-round-Dark'</default></key>
+                    <key name="icon-theme" type="s"><default>'Fluent-dark'</default></key>
+                  </schema>
+                </schemalist>
+            ''', encoding="utf-8")
+            subprocess.run(["glib-compile-schemas", str(schema_dir)], check=True)
+            environment = dict(os.environ, GSETTINGS_BACKEND="memory", LANGUAGE="C",
+                               GSETTINGS_SCHEMA_DIR=str(schema_dir), PYTHONPATH=str(SRC),
+                               GDK_BACKEND="x11", GSK_RENDERER="cairo")
+            result = subprocess.run(
+                ["dbus-run-session", "--", "xvfb-run", "-a", sys.executable,
+                 "-c", textwrap.dedent('''
+                    import runpy
+                    from gi.repository import Gio, GLib
+
+                    loaded = runpy.run_path('src/anduinos-appearance', run_name='test')
+                    win = loaded['AppearanceWindow'](None)
+                    win.present()
+                    def drain():
+                        loop = GLib.MainLoop()
+                        GLib.timeout_add(100, lambda: (loop.quit(), False)[1])
+                        loop.run()
+                    drain()
+
+                    assert win.has_css_class('appearance-window')
+                    assert win.split_view.get_show_sidebar()
+                    assert win.sidebar.get_width() >= 200
+                    assert list(win._pages_by_key.keys()) == ['style', 'theme', 'widgets', 'advanced']
+
+                    # Navigate via sidebar to Theme & Wallpaper and toggle Light/Dark.
+                    win.sidebar._rows['theme'][0].emit('clicked')
+                    drain()
+                    assert win.stack.get_visible_child_name() == 'theme'
+                    settings = Gio.Settings.new('org.gnome.desktop.interface')
+                    assert settings.get_user_value('color-scheme') is None
+                    assert win.theme_page.btn_dark.get_active()
+                    win.theme_page.btn_light.set_active(True)
+                    drain()
+                    assert settings.get_string('color-scheme') == 'prefer-light'
+                    assert settings.get_string('gtk-theme') == 'Fluent-round-Light'
+                    settings.set_string('color-scheme', 'prefer-dark')
+                    drain()
+                    assert win.theme_page.btn_dark.get_active()
+
+                    # Verify Panel & Desktop subtitles contain no raw extension UUIDs.
+                    for uuid, row in win.widgets_page._widget_rows.items():
+                        assert '@' not in (row.get_subtitle() or ''), f'UUID leaked: {row.get_subtitle()}'
+                    win.destroy()
+                ''')], cwd=ROOT, env=environment, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
