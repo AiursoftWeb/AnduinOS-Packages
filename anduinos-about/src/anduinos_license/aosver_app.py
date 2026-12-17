@@ -45,6 +45,7 @@ from .entitlements import (
 from .hardware import BoardModelIdentity, collect_board_model_identity
 from .i18n import N_, _
 from .protocol import (
+    OSS_URL,
     PORTAL_MY_LICENSES_URL,
     PORTAL_MY_SUPPORT_URL,
     PURCHASE_URL,
@@ -59,6 +60,8 @@ from .state import (
 APP_ID = "com.anduinos.AboutAnduinOS"
 _SYSTEM_ICON_PATH = Path("/usr/share/anduinos-license/icons/anduinos-logo.svg")
 _REPO_ICON_PATH = Path(__file__).resolve().parents[2] / "resources" / "anduinos-logo.svg"
+_SYSTEM_PRO_ICON_PATH = Path("/usr/share/anduinos-license/icons/welcome-pro.svg")
+_REPO_PRO_ICON_PATH = Path(__file__).resolve().parents[3] / "lib" / "icons" / "welcome-pro.svg"
 
 
 _ERROR_MESSAGES: dict[str, str] = {
@@ -244,6 +247,14 @@ def _icon_path() -> Path | None:
     return None
 
 
+def _pro_icon_path() -> Path | None:
+    if _SYSTEM_PRO_ICON_PATH.is_file():
+        return _SYSTEM_PRO_ICON_PATH
+    if _REPO_PRO_ICON_PATH.is_file():
+        return _REPO_PRO_ICON_PATH
+    return _icon_path()
+
+
 def _default_etc_dir() -> Path:
     override = os.environ.get("AOSVER_ETC_DIR", "").strip()
     return Path(override) if override else SYSTEM_ETC_DIR
@@ -307,19 +318,79 @@ def _build_gtk_app():
 
     gi.require_version("Gtk", "4.0")
     gi.require_version("Adw", "1")
-    from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+    from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk
 
     _CSS = """
-    .aosver-brand {
-        font-size: 32px;
-        font-weight: 700;
-        letter-spacing: -0.6px;
+    .aosver-window {
+        --aosver-accent: #3584e4;
+        --accent-bg-color: #3584e4;
+        --accent-color: #62a0ea;
     }
-    .aosver-pro-word {
-        font-size: 30px;
-        font-weight: 300;
-        color: @accent_color;
-        letter-spacing: -0.3px;
+    .aosver-window.aosver-light {
+        --accent-color: #1c71d8;
+    }
+
+    /* Standard edition: restrained sapphire-slate velvet */
+    .aosver-window.aosver-dark {
+        background-image:
+            linear-gradient(225deg, color-mix(in srgb, #3d69a1 24%, transparent) 0%, transparent 56%),
+            linear-gradient(45deg, color-mix(in srgb, #0b1019 48%, transparent) 0%, transparent 60%),
+            linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
+        --aosver-surface: rgba(255, 255, 255, 0.05);
+        --aosver-surface-hover: rgba(255, 255, 255, 0.095);
+        --aosver-border: rgba(255, 255, 255, 0.095);
+        --aosver-border-hover: rgba(98, 160, 234, 0.38);
+    }
+    .aosver-window.aosver-light {
+        background-image:
+            linear-gradient(225deg, color-mix(in srgb, #bfd6f6 22%, transparent) 0%, transparent 56%),
+            linear-gradient(155deg, #eef2f8 0%, #f5f7fb 100%);
+        --aosver-surface: rgba(255, 255, 255, 0.80);
+        --aosver-surface-hover: rgba(255, 255, 255, 0.96);
+        --aosver-border: rgba(15, 23, 42, 0.09);
+        --aosver-border-hover: rgba(28, 113, 216, 0.34);
+    }
+
+    /* Pro edition: obsidian velvet + restrained champagne-gold accents */
+    .aosver-window.aosver-pro.aosver-dark {
+        background-image:
+            radial-gradient(ellipse 68% 52% at 62% 24%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
+            linear-gradient(220deg, color-mix(in srgb, #446292 26%, transparent) 0%, transparent 56%),
+            linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+        --aosver-border-hover: rgba(212, 178, 106, 0.36);
+    }
+    .aosver-window.aosver-pro.aosver-light {
+        background-image:
+            radial-gradient(ellipse 68% 52% at 62% 22%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
+            linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
+            linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
+        --aosver-border-hover: rgba(158, 117, 35, 0.38);
+    }
+
+    .aosver-window headerbar {
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .aosver-brand {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.45px;
+    }
+    .aosver-pro-tag {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background-color: rgba(212, 178, 106, 0.18);
+        border: 1px solid rgba(212, 178, 106, 0.44);
+        color: #e9cf93;
+    }
+    .aosver-light .aosver-pro-tag {
+        background-color: rgba(176, 132, 42, 0.14);
+        border-color: rgba(154, 117, 42, 0.42);
+        color: #7c5b16;
     }
     .aosver-pill {
         border-radius: 999px;
@@ -328,8 +399,12 @@ def _build_gtk_app():
         font-weight: 700;
     }
     .aosver-pill-success {
-        background: alpha(@success_color, 0.16);
-        color: @success_color;
+        background: rgba(46, 194, 126, 0.16);
+        color: #57e389;
+    }
+    .aosver-light .aosver-pill-success {
+        background: rgba(38, 162, 105, 0.14);
+        color: #1b8a57;
     }
     .aosver-pill-accent {
         background: alpha(@accent_color, 0.16);
@@ -339,49 +414,152 @@ def _build_gtk_app():
         background: alpha(@warning_color, 0.18);
         color: @warning_color;
     }
-    .aosver-meta-bar {
-        background: alpha(@window_fg_color, 0.045);
-        border: 1px solid alpha(@window_fg_color, 0.08);
+
+    .aosver-section-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        opacity: 0.64;
+        letter-spacing: 0.04em;
+    }
+
+    /* Pro 2x2 interactive feature cards */
+    button.aosver-entitlement-card,
+    .aosver-entitlement-tile {
+        background-color: var(--aosver-surface);
+        border: 1px solid var(--aosver-border);
+        border-radius: 14px;
+        padding: 11px 13px;
+        box-shadow: none;
+        font-weight: 400;
+        transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    button.aosver-entitlement-card:hover {
+        background-color: var(--aosver-surface-hover);
+        border-color: var(--aosver-border-hover);
+    }
+    .aosver-feature-badge {
+        min-width: 36px;
+        min-height: 36px;
         border-radius: 10px;
-        padding: 7px 12px;
+        background-color: alpha(@window_fg_color, 0.07);
+        color: alpha(@window_fg_color, 0.72);
+    }
+    .aosver-feature-badge.is-ready {
+        background-color: rgba(46, 194, 126, 0.15);
+        color: #57e389;
+    }
+    .aosver-light .aosver-feature-badge.is-ready {
+        background-color: rgba(38, 162, 105, 0.13);
+        color: #1b8a57;
+    }
+    .aosver-feature-badge.is-warning {
+        background-color: alpha(@warning_color, 0.16);
+        color: @warning_color;
+    }
+    .aosver-feature-badge.is-pro-gold {
+        background-color: rgba(212, 178, 106, 0.15);
+        color: #e9cf93;
+    }
+    .aosver-light .aosver-feature-badge.is-pro-gold {
+        background-color: rgba(176, 132, 42, 0.13);
+        color: #8a6418;
+    }
+    .aosver-entitlement-title {
+        font-size: 13.5px;
+        font-weight: 700;
+    }
+    .aosver-entitlement-sub {
+        font-size: 11.5px;
+        opacity: 0.70;
+    }
+    .aosver-entitlement-ready {
+        font-size: 11.5px;
+        color: #57e389;
+        opacity: 0.92;
+    }
+    .aosver-light .aosver-entitlement-ready {
+        color: #1b8a57;
+    }
+    .aosver-entitlement-warn {
+        font-size: 11.5px;
+        color: @warning_color;
+    }
+    .aosver-entitlement-btn {
+        min-height: 28px;
+        padding: 2px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 999px;
+    }
+
+    /* Collapsible 1-line license summary + details card */
+    .aosver-license-card {
+        background-color: var(--aosver-surface);
+        border: 1px solid var(--aosver-border);
+        border-radius: 13px;
+        padding: 6px 12px;
+    }
+    .aosver-license-summary {
+        font-size: 12px;
+        opacity: 0.78;
     }
     .aosver-meta-key {
         font-size: 11px;
-        opacity: 0.65;
+        opacity: 0.62;
     }
     .aosver-meta-val {
         font-size: 12.5px;
         font-weight: 600;
     }
-    .aosver-section-title {
-        font-size: 11px;
-        font-weight: 700;
-        opacity: 0.68;
-        letter-spacing: 0.03em;
+
+    /* Notice / community Pro highlight strip */
+    .aosver-notice-card {
+        background-color: var(--aosver-surface);
+        border: 1px solid var(--aosver-border);
+        border-radius: 13px;
+        padding: 12px 14px;
     }
-    .aosver-entitlement-tile {
-        background: alpha(@window_fg_color, 0.045);
-        border: 1px solid alpha(@window_fg_color, 0.08);
-        border-radius: 10px;
-        padding: 6px 10px;
+    .aosver-notice-card.is-warning {
+        border-color: alpha(@warning_color, 0.34);
     }
-    .aosver-entitlement-title {
+
+    /* Bottom bar buttons */
+    .aosver-footer {
+        padding: 10px 26px 18px 26px;
+        border-top: 1px solid alpha(@window_fg_color, 0.06);
+    }
+    button.aosver-footer-link {
         font-size: 12.5px;
         font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        opacity: 0.84;
     }
-    .aosver-entitlement-sub {
-        font-size: 11px;
-        opacity: 0.72;
+    button.aosver-footer-link:hover {
+        opacity: 1.0;
+        background-color: var(--aosver-surface-hover);
     }
-    .aosver-entitlement-warn {
-        font-size: 11px;
-        color: @warning_color;
+    button.aosver-pill-btn {
+        border-radius: 999px;
+        min-height: 36px;
+        padding: 0 20px;
+        font-weight: 700;
     }
-    .aosver-entitlement-btn {
-        min-height: 24px;
-        padding: 1px 9px;
-        font-size: 11.5px;
+    button.aosver-pro-cta {
+        background-color: #d4b26a;
+        color: #11151d;
     }
+    button.aosver-pro-cta:hover {
+        background-color: #dfc17f;
+    }
+    .aosver-light button.aosver-pro-cta {
+        background-color: #9e7523;
+        color: #ffffff;
+    }
+    .aosver-light button.aosver-pro-cta:hover {
+        background-color: #896319;
+    }
+
     .aosver-code-entry {
         font-family: monospace;
         font-size: 15px;
@@ -444,13 +622,42 @@ def _build_gtk_app():
         label.set_valign(Gtk.Align.CENTER)
         return label
 
-    def _make_logo(pixel_size: int = 48) -> Gtk.Widget:
-        logo_path = _icon_path()
+    def _centered_badge(
+        icon_name: str, pixel_size: int, box_size: int, *css_classes: str
+    ) -> Gtk.CenterBox:
+        box = Gtk.CenterBox(
+            width_request=box_size,
+            height_request=box_size,
+            halign=Gtk.Align.CENTER,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
+        )
+        for cls in css_classes:
+            box.add_css_class(cls)
+        icon = Gtk.Image.new_from_icon_name(icon_name)
+        icon.set_pixel_size(pixel_size)
+        icon.set_halign(Gtk.Align.CENTER)
+        icon.set_valign(Gtk.Align.CENTER)
+        box.set_center_widget(icon)
+        return box
+
+    def _make_logo(pixel_size: int = 56, *, is_pro: bool = False) -> Gtk.Widget:
+        logo_path = _pro_icon_path() if is_pro else _icon_path()
         if logo_path is not None:
-            img = Gtk.Image.new_from_file(str(logo_path))
-            img.set_pixel_size(pixel_size)
-            img.set_valign(Gtk.Align.CENTER)
-            return img
+            try:
+                pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+                    str(logo_path), pixel_size, pixel_size, True
+                )
+                img = Gtk.Image.new_from_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
+                img.set_pixel_size(pixel_size)
+                img.set_valign(Gtk.Align.CENTER)
+                return img
+            except Exception:
+                img = Gtk.Image.new_from_file(str(logo_path))
+                img.set_pixel_size(pixel_size)
+                img.set_valign(Gtk.Align.CENTER)
+                return img
         img = Gtk.Image.new_from_icon_name("computer-symbolic")
         img.set_pixel_size(pixel_size)
         return img
@@ -794,10 +1001,25 @@ def _build_gtk_app():
                 application=app,
                 title=_("About AnduinOS"),
                 default_width=640,
-                default_height=340,
+                default_height=-1,
                 resizable=False,
             )
             _install_css()
+            self.add_css_class("aosver-window")
+            style_manager = Adw.StyleManager.get_default()
+
+            def _sync_color_scheme(*_args) -> None:
+                if style_manager.get_dark():
+                    self.add_css_class("aosver-dark")
+                    self.remove_css_class("aosver-light")
+                else:
+                    self.add_css_class("aosver-light")
+                    self.remove_css_class("aosver-dark")
+
+            _sync_color_scheme()
+            dark_handler_id = style_manager.connect("notify::dark", _sync_color_scheme)
+            self.connect("destroy", lambda _w: style_manager.disconnect(dark_handler_id))
+
             self._etc_dir = etc_dir or _default_etc_dir()
             self._status_reader = status_reader or (
                 lambda: read_system_license(self._etc_dir)
@@ -819,6 +1041,9 @@ def _build_gtk_app():
             self.manage_button: Gtk.Button | None = None
             self.support_button: Gtk.Button | None = None
             self.learn_button: Gtk.Button | None = None
+            self.oss_button: Gtk.Button | None = None
+            self.license_revealer: Gtk.Revealer | None = None
+            self.license_toggle_button: Gtk.Button | None = None
             self.ok_button: Gtk.Button | None = None
             self.entitlement_buttons: dict[str, Gtk.Button] = {}
             self._install_buttons: dict[str, tuple[Gtk.Button, Gtk.Spinner, str]] = {}
@@ -857,6 +1082,9 @@ def _build_gtk_app():
             self.manage_button = None
             self.support_button = None
             self.learn_button = None
+            self.oss_button = None
+            self.license_revealer = None
+            self.license_toggle_button = None
             self.ok_button = None
             self.entitlement_buttons = {}
             self._install_buttons = {}
@@ -967,124 +1195,158 @@ def _build_gtk_app():
         ) -> Gtk.Box:
             section = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
-                spacing=5,
-                margin_top=2,
+                spacing=8,
             )
             title = Gtk.Label(label=_("Pro Features"), xalign=0)
             title.add_css_class("aosver-section-title")
             section.append(title)
 
             grid = Gtk.Grid(
-                column_spacing=8,
-                row_spacing=8,
+                column_spacing=10,
+                row_spacing=10,
                 column_homogeneous=True,
             )
 
-            def _add_tile(
+            def _add_card(
                 col: int,
                 row_idx: int,
                 key: str,
                 *,
-                icon_name: str,
-                icon_class: str,
+                feature_icon: str,
+                badge_class: str,
                 label: str,
                 subtitle: str,
-                subtitle_warning: bool = False,
-                action_label: str | None = None,
+                status_kind: str = "muted",
                 on_click: Callable[[], None] | None = None,
+                action_label: str | None = None,
                 install_package: str | None = None,
-                flat_action: bool = True,
+                tooltip: str | None = None,
             ) -> None:
-                tile = Gtk.Box(
+                row_box = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=11,
+                    valign=Gtk.Align.CENTER,
+                    hexpand=True,
+                )
+                badge = _centered_badge(
+                    feature_icon,
+                    17,
+                    36,
+                    "aosver-feature-badge",
+                    badge_class,
+                )
+                row_box.append(badge)
+
+                text_col = Gtk.Box(
                     orientation=Gtk.Orientation.VERTICAL,
                     spacing=2,
                     hexpand=True,
-                )
-                tile.add_css_class("aosver-entitlement-tile")
-
-                top_row = Gtk.Box(
-                    orientation=Gtk.Orientation.HORIZONTAL,
-                    spacing=8,
                     valign=Gtk.Align.CENTER,
                 )
-                icon = Gtk.Image.new_from_icon_name(icon_name)
-                icon.set_pixel_size(15)
-                icon.add_css_class(icon_class)
-                icon.set_valign(Gtk.Align.CENTER)
-                top_row.append(icon)
-
                 t_lbl = Gtk.Label(
                     label=label,
                     xalign=0,
                     hexpand=True,
-                    wrap=True,
-                    max_width_chars=24,
+                    ellipsize=3,
                 )
                 t_lbl.add_css_class("aosver-entitlement-title")
-                top_row.append(t_lbl)
-                tile.append(top_row)
+                text_col.append(t_lbl)
 
-                bottom_row = Gtk.Box(
+                sub_row = Gtk.Box(
                     orientation=Gtk.Orientation.HORIZONTAL,
-                    spacing=6,
+                    spacing=5,
                     valign=Gtk.Align.CENTER,
-                    margin_start=23,
                 )
+                if status_kind == "warning":
+                    warn_icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
+                    warn_icon.set_pixel_size(12)
+                    warn_icon.add_css_class("warning")
+                    sub_row.append(warn_icon)
                 s_lbl = Gtk.Label(
                     label=subtitle,
                     xalign=0,
                     hexpand=True,
                     wrap=True,
-                    max_width_chars=26,
-                    valign=Gtk.Align.CENTER,
+                    max_width_chars=24,
                 )
-                s_lbl.add_css_class(
-                    "aosver-entitlement-warn" if subtitle_warning else "aosver-entitlement-sub"
+                if status_kind == "ready":
+                    s_lbl.add_css_class("aosver-entitlement-ready")
+                elif status_kind == "warning":
+                    s_lbl.add_css_class("aosver-entitlement-warn")
+                else:
+                    s_lbl.add_css_class("aosver-entitlement-sub")
+                sub_row.append(s_lbl)
+                text_col.append(sub_row)
+                row_box.append(text_col)
+
+                # Ready items become clean full-card clickable buttons with trailing chevron.
+                if on_click is not None and action_label is None:
+                    chevron = Gtk.Image.new_from_icon_name("go-next-symbolic")
+                    chevron.set_pixel_size(14)
+                    chevron.add_css_class("dim-label")
+                    chevron.set_valign(Gtk.Align.CENTER)
+                    row_box.append(chevron)
+
+                    card_btn = Gtk.Button(hexpand=True)
+                    card_btn.add_css_class("flat")
+                    card_btn.add_css_class("aosver-entitlement-card")
+                    card_btn.set_child(row_box)
+                    if tooltip:
+                        card_btn.set_tooltip_text(tooltip)
+                    card_btn.connect("clicked", lambda _b, cb=on_click: cb())
+                    self.entitlement_buttons[key] = card_btn
+                    grid.attach(card_btn, col, row_idx, 1, 1)
+                    return
+
+                tile = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=8,
+                    hexpand=True,
+                    valign=Gtk.Align.FILL,
                 )
-                bottom_row.append(s_lbl)
+                tile.add_css_class("aosver-entitlement-tile")
+                tile.append(row_box)
 
                 if action_label and on_click is not None:
                     spinner: Gtk.Spinner | None = None
                     if install_package is not None:
                         spinner = Gtk.Spinner()
                         spinner.set_visible(False)
-                        bottom_row.append(spinner)
+                        tile.append(spinner)
 
                     btn = Gtk.Button(label=action_label, valign=Gtk.Align.CENTER)
                     btn.add_css_class("aosver-entitlement-btn")
-                    if flat_action:
-                        btn.add_css_class("flat")
                     btn.connect("clicked", lambda _b, cb=on_click: cb())
-                    bottom_row.append(btn)
+                    tile.append(btn)
                     self.entitlement_buttons[key] = btn
                     if install_package is not None and spinner is not None:
                         self._install_buttons[install_package] = (btn, spinner, label)
 
-                tile.append(bottom_row)
                 grid.attach(tile, col, row_idx, 1, 1)
 
             wp_name = _("Exclusive Wallpapers")
             if entitlements.wallpapers_ready:
-                _add_tile(
+                _add_card(
                     0,
                     0,
                     "wallpapers",
-                    icon_name="object-select-symbolic",
-                    icon_class="success",
+                    feature_icon="preferences-desktop-wallpaper-symbolic",
+                    badge_class="is-ready",
                     label=wp_name,
                     subtitle=_("Installed"),
-                    action_label=_("Open Settings"),
+                    status_kind="ready",
+                    tooltip=_("Open Settings"),
                     on_click=lambda: self._launch_feature_app(
                         ["gnome-control-center", "background"], wp_name
                     ),
                 )
             else:
-                _add_tile(
+                _add_card(
                     0,
                     0,
                     "wallpapers",
-                    icon_name="window-close-symbolic",
-                    icon_class="dim-label",
+                    feature_icon="preferences-desktop-wallpaper-symbolic",
+                    badge_class="is-pro-gold",
                     label=wp_name,
                     subtitle=_("Not installed"),
                     action_label=_("Install…"),
@@ -1092,31 +1354,31 @@ def _build_gtk_app():
                         "anduinos-wallpapers-pro", wp_name
                     ),
                     install_package="anduinos-wallpapers-pro",
-                    flat_action=False,
                 )
 
             upd_name = _("Offline Updater")
             if entitlements.offline_updater_installed:
-                _add_tile(
+                _add_card(
                     1,
                     0,
                     "offline-updater",
-                    icon_name="object-select-symbolic",
-                    icon_class="success",
+                    feature_icon="software-update-available-symbolic",
+                    badge_class="is-ready",
                     label=upd_name,
                     subtitle=_("Installed"),
-                    action_label=_("Open"),
+                    status_kind="ready",
+                    tooltip=_("Open"),
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-offline-updater"], upd_name
                     ),
                 )
             else:
-                _add_tile(
+                _add_card(
                     1,
                     0,
                     "offline-updater",
-                    icon_name="window-close-symbolic",
-                    icon_class="dim-label",
+                    feature_icon="software-update-available-symbolic",
+                    badge_class="is-pro-gold",
                     label=upd_name,
                     subtitle=_("Not installed"),
                     action_label=_("Install…"),
@@ -1124,69 +1386,203 @@ def _build_gtk_app():
                         "anduinos-offline-updater", upd_name
                     ),
                     install_package="anduinos-offline-updater",
-                    flat_action=False,
                 )
 
             rec_name = _("Recovery Environment")
             if entitlements.recovery_ready:
-                _add_tile(
+                _add_card(
                     0,
                     1,
                     "recovery",
-                    icon_name="object-select-symbolic",
-                    icon_class="success",
+                    feature_icon="drive-harddisk-symbolic",
+                    badge_class="is-ready",
                     label=rec_name,
                     subtitle=_("Ready"),
-                    action_label=_("Manage…"),
+                    status_kind="ready",
+                    tooltip=_("Manage…"),
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-driver-center", "--page", "recovery"], rec_name
                     ),
                 )
             else:
-                _add_tile(
+                _add_card(
                     0,
                     1,
                     "recovery",
-                    icon_name="window-close-symbolic",
-                    icon_class="dim-label",
+                    feature_icon="drive-harddisk-symbolic",
+                    badge_class="is-pro-gold",
                     label=rec_name,
                     subtitle=_("Not set up"),
                     action_label=_("Set Up…"),
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-driver-center", "--page", "recovery"], rec_name
                     ),
-                    flat_action=False,
                 )
 
             enc_name = _("Full-Disk Encryption")
             if entitlements.disk_encrypted:
-                _add_tile(
+                _add_card(
                     1,
                     1,
                     "encryption",
-                    icon_name="object-select-symbolic",
-                    icon_class="success",
+                    feature_icon="changes-prevent-symbolic",
+                    badge_class="is-ready",
                     label=enc_name,
                     subtitle=_("Enabled"),
-                    action_label=_("Manage…"),
+                    status_kind="ready",
+                    tooltip=_("Manage…"),
                     on_click=lambda: self._launch_feature_app(
                         ["anduinos-driver-center", "--page", "encryption"], enc_name
                     ),
                 )
             else:
-                _add_tile(
+                _add_card(
                     1,
                     1,
                     "encryption",
-                    icon_name="dialog-warning-symbolic",
-                    icon_class="warning",
+                    feature_icon="changes-prevent-symbolic",
+                    badge_class="is-warning",
                     label=enc_name,
                     subtitle=_("Requires a fresh installation to configure"),
-                    subtitle_warning=True,
+                    status_kind="warning",
                 )
 
             section.append(grid)
             return section
+
+        def _build_collapsible_license_card(self, env: LicenseEnvelope) -> Gtk.Box:
+            """Single-line collapsed license summary with one-click copy and expand."""
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+            card.add_css_class("aosver-license-card")
+
+            summary_row = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=8,
+                valign=Gtk.Align.CENTER,
+            )
+            key_icon = Gtk.Image.new_from_icon_name("dialog-password-symbolic")
+            key_icon.set_pixel_size(14)
+            key_icon.add_css_class("dim-label")
+            summary_row.append(key_icon)
+
+            validity = format_expiration_display(env)
+            summary_text = (
+                f"{_('License')}  ·  {format_masked_code(env.license_code_suffix)}"
+                f"  ·  {env.short_device_id}"
+            )
+            summary_lbl = Gtk.Label(
+                label=summary_text,
+                xalign=0,
+                hexpand=True,
+                ellipsize=3,
+            )
+            summary_lbl.add_css_class("aosver-license-summary")
+            summary_lbl.add_css_class("monospace")
+            summary_row.append(summary_lbl)
+
+            copy_btn = Gtk.Button(
+                icon_name="edit-copy-symbolic",
+                tooltip_text=_("Copy Device ID"),
+                valign=Gtk.Align.CENTER,
+            )
+            copy_btn.add_css_class("flat")
+            copy_btn.connect(
+                "clicked",
+                lambda _b, sid=env.short_device_id: self._copy_device_id(sid),
+            )
+            summary_row.append(copy_btn)
+
+            revealer = Gtk.Revealer(
+                transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
+                transition_duration=160,
+                reveal_child=False,
+            )
+            self.license_revealer = revealer
+
+            toggle_btn = Gtk.Button(
+                icon_name="pan-down-symbolic",
+                tooltip_text=_("License Details"),
+                valign=Gtk.Align.CENTER,
+            )
+            toggle_btn.add_css_class("flat")
+
+            def _toggle_details(_btn: Gtk.Button) -> None:
+                expanded = not revealer.get_reveal_child()
+                revealer.set_reveal_child(expanded)
+                toggle_btn.set_icon_name(
+                    "pan-up-symbolic" if expanded else "pan-down-symbolic"
+                )
+
+            toggle_btn.connect("clicked", _toggle_details)
+            self.license_toggle_button = toggle_btn
+            summary_row.append(toggle_btn)
+            card.append(summary_row)
+
+            details_box = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=8,
+                margin_top=8,
+                margin_bottom=4,
+            )
+            details_box.append(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
+
+            meta_grid = Gtk.Grid(
+                column_spacing=24,
+                row_spacing=8,
+                column_homogeneous=True,
+            )
+
+            def _meta_col(key: str, value: str, *, monospace: bool = False) -> Gtk.Box:
+                col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+                k_lbl = Gtk.Label(label=key, xalign=0)
+                k_lbl.add_css_class("aosver-meta-key")
+                v_lbl = Gtk.Label(label=value, xalign=0, selectable=True)
+                v_lbl.add_css_class("aosver-meta-val")
+                if monospace:
+                    v_lbl.add_css_class("monospace")
+                col.append(k_lbl)
+                col.append(v_lbl)
+                return col
+
+            meta_grid.attach(
+                _meta_col(
+                    _("Activation Code"),
+                    format_masked_code(env.license_code_suffix),
+                    monospace=True,
+                ),
+                0,
+                0,
+                1,
+                1,
+            )
+            meta_grid.attach(
+                _meta_col(_("Device ID"), env.short_device_id, monospace=True),
+                1,
+                0,
+                1,
+                1,
+            )
+            meta_grid.attach(
+                _meta_col(
+                    _("Activated On"),
+                    format_activated_timestamp(env.activated_at),
+                ),
+                0,
+                1,
+                1,
+                1,
+            )
+            meta_grid.attach(
+                _meta_col(_("Valid Until"), validity),
+                1,
+                1,
+                1,
+                1,
+            )
+            details_box.append(meta_grid)
+            revealer.set_child(details_box)
+            card.append(revealer)
+            return card
 
         def refresh(self) -> None:
             """Re-read local license files (zero network calls) and rebuild UI."""
@@ -1195,239 +1591,161 @@ def _build_gtk_app():
             overview = self._overview_reader()
             self.current_status = status
 
-            # 1. Top Horizontal Brand Banner (winver style: Logo + Wordmark)
-            banner = Gtk.Box(
+            is_pro = bool(status.is_pro_edition or status.licensed)
+            if is_pro:
+                self.add_css_class("aosver-pro")
+            else:
+                self.remove_css_class("aosver-pro")
+
+            # 1. Clean Hero Nameplate (Pro obsidian box + gold badge vs Standard logo)
+            hero = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
-                spacing=14,
-                margin_start=28,
-                margin_end=28,
-                margin_top=8,
-                margin_bottom=8,
+                spacing=16,
+                margin_start=26,
+                margin_end=26,
+                margin_top=6,
+                margin_bottom=14,
                 valign=Gtk.Align.CENTER,
             )
-            banner.append(_make_logo(48))
+            hero.append(_make_logo(62 if is_pro else 52, is_pro=is_pro))
 
-            wordmark_row = Gtk.Box(
-                orientation=Gtk.Orientation.HORIZONTAL,
-                spacing=10,
+            hero_text = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=4,
                 hexpand=True,
+                valign=Gtk.Align.CENTER,
+            )
+            title_row = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=8,
                 valign=Gtk.Align.CENTER,
             )
             brand = Gtk.Label(label=format_banner_brand(overview), xalign=0)
             brand.add_css_class("aosver-brand")
-            wordmark_row.append(brand)
+            title_row.append(brand)
 
-            if status.is_pro_edition or status.licensed:
-                pro_word = Gtk.Label(label="Pro", xalign=0)
-                pro_word.add_css_class("aosver-pro-word")
-                wordmark_row.append(pro_word)
+            if is_pro:
+                pro_tag = Gtk.Label(label="PRO", valign=Gtk.Align.CENTER)
+                pro_tag.add_css_class("aosver-pro-tag")
+                title_row.append(pro_tag)
 
-            banner.append(wordmark_row)
+            title_row.append(Gtk.Box(hexpand=True))
 
             if status.state is SystemLicenseState.PRO_ACTIVATED:
                 if status.envelope and status.envelope.is_preview:
-                    banner.append(_make_pill(_("Preview"), "aosver-pill-accent"))
+                    title_row.append(_make_pill(_("Preview"), "aosver-pill-accent"))
                 else:
-                    banner.append(_make_pill(_("Activated"), "aosver-pill-success"))
+                    title_row.append(_make_pill(_("Activated"), "aosver-pill-success"))
             elif status.state in (
                 SystemLicenseState.PRO_OFFLINE_UNSIGNED,
                 SystemLicenseState.PRO_UNACTIVATED,
             ):
-                banner.append(_make_pill(_("Not Activated"), "aosver-pill-warning"))
+                title_row.append(_make_pill(_("Not Activated"), "aosver-pill-warning"))
 
-            self.content_box.append(banner)
+            hero_text.append(title_row)
 
-            # 2. Classic Horizontal Divider
-            sep = Gtk.Separator(
-                orientation=Gtk.Orientation.HORIZONTAL,
-                margin_start=28,
-                margin_end=28,
+            # Single concise hardware & version line (zero repeated edition strings)
+            meta_parts = [overview.os_version]
+            if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
+                meta_parts.append(format_expiration_display(status.envelope))
+            meta_parts.extend([overview.hardware_model, overview.kernel])
+            hw_label = Gtk.Label(
+                label="  ·  ".join(part for part in meta_parts if part),
+                xalign=0,
+                wrap=True,
             )
-            self.content_box.append(sep)
+            hw_label.add_css_class("caption")
+            hw_label.add_css_class("dim-label")
+            hero_text.append(hw_label)
+            hero.append(hero_text)
+            self.content_box.append(hero)
 
-            # 3. Indented Middle Info Block (winver typography)
-            info = Gtk.Box(
+            # 2. Focused Body (no redundant paragraphs)
+            body = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
-                spacing=7,
-                margin_start=30,
-                margin_end=30,
-                margin_top=10,
-                margin_bottom=8,
+                spacing=12,
+                margin_start=26,
+                margin_end=26,
+                margin_bottom=14,
                 vexpand=True,
             )
 
-            # OS version + kernel + hardware + copyright
-            sys_block = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-            version_text = overview.os_version
-            if (status.is_pro_edition or status.licensed) and "pro" not in version_text.lower():
-                version_text = f"{version_text} · Pro"
-            ver_label = Gtk.Label(label=version_text, xalign=0, wrap=True)
-            ver_label.add_css_class("heading")
-            sys_block.append(ver_label)
+            if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
+                env = status.envelope
+                if env.is_preview:
+                    preview_notice = Gtk.Box(
+                        orientation=Gtk.Orientation.HORIZONTAL,
+                        spacing=10,
+                        valign=Gtk.Align.CENTER,
+                    )
+                    preview_notice.add_css_class("aosver-notice-card")
+                    p_lbl = Gtk.Label(
+                        label=_(
+                            "This device is running the AnduinOS 2 Pro Public Preview. Official support tickets are not included during preview. When the preview ends, this device returns to AnduinOS 2 while keeping everything you installed."
+                        ),
+                        xalign=0,
+                        wrap=True,
+                        hexpand=True,
+                    )
+                    p_lbl.add_css_class("caption")
+                    p_lbl.add_css_class("dim-label")
+                    preview_notice.append(p_lbl)
+                    body.append(preview_notice)
 
-            hw_line = f"{overview.kernel}  ·  {overview.hardware_model}"
-            hw_label = Gtk.Label(label=hw_line, xalign=0, wrap=True)
-            hw_label.add_css_class("caption")
-            hw_label.add_css_class("dim-label")
-            sys_block.append(hw_label)
-
-            copy_label = Gtk.Label(
-                label=_("Copyright © AnduinOS Contributors. All rights reserved."),
-                xalign=0,
-                wrap=True,
-                margin_top=2,
-            )
-            copy_label.add_css_class("caption")
-            copy_label.add_css_class("dim-label")
-            sys_block.append(copy_label)
-            info.append(sys_block)
-
-            # License state statement
-            if status.state is SystemLicenseState.COMMUNITY:
-                body_text = _(
-                    "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+                entitlements = self._entitlements_reader()
+                self.current_entitlements = entitlements
+                body.append(self._build_entitlements_section(entitlements))
+                body.append(self._build_collapsible_license_card(env))
+            else:
+                self.current_entitlements = None
+                notice = Gtk.Box(
+                    orientation=Gtk.Orientation.VERTICAL,
+                    spacing=6,
                 )
-            elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
-                body_text = _(
-                    "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-                )
-            elif status.state is SystemLicenseState.PRO_UNACTIVATED:
-                if status.hardware_mismatch:
+                notice.add_css_class("aosver-notice-card")
+                if status.state is SystemLicenseState.COMMUNITY:
+                    body_text = _(
+                        "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+                    )
+                elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
+                    notice.add_css_class("is-warning")
+                    body_text = _(
+                        "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+                    )
+                elif status.hardware_mismatch:
+                    notice.add_css_class("is-warning")
                     body_text = _(
                         "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
                     )
                 else:
+                    notice.add_css_class("is-warning")
                     body_text = _(
                         "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
                     )
-            else:
-                env = status.envelope
-                if env is not None and env.is_preview:
-                    body_text = _(
-                        "This device is running the AnduinOS 2 Pro Public Preview. Official support tickets are not included during preview. When the preview ends, this device returns to AnduinOS 2 while keeping everything you installed."
-                    )
-                elif env is not None and not env.is_permanent_display():
-                    body_text = _(
-                        "This copy of AnduinOS 2 Pro is activated on this device until {date}."
-                    ).format(date=format_expiration_display(env))
-                else:
-                    body_text = _(
-                        "This copy of AnduinOS 2 Pro is permanently activated on this device."
-                    )
 
-            license_label = Gtk.Label(
-                label=body_text,
-                xalign=0,
-                wrap=True,
-                width_chars=1,
-                max_width_chars=62,
-                margin_top=2,
-            )
-            info.append(license_label)
-
-            # State 4 compact 2x2 license metadata grid (fits cleanly in 580px across all 28 locales)
-            if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
-                env = status.envelope
-                meta_bar = Gtk.Grid(
-                    column_spacing=24,
-                    row_spacing=6,
-                    margin_top=2,
+                license_label = Gtk.Label(
+                    label=body_text,
+                    xalign=0,
+                    wrap=True,
+                    width_chars=1,
+                    max_width_chars=64,
                 )
-                meta_bar.add_css_class("aosver-meta-bar")
+                notice.append(license_label)
+                body.append(notice)
 
-                def _meta_col(
-                    key: str,
-                    value: str,
-                    *,
-                    monospace: bool = False,
-                    selectable: bool = False,
-                ) -> Gtk.Box:
-                    col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-                    k_lbl = Gtk.Label(label=key, xalign=0)
-                    k_lbl.add_css_class("aosver-meta-key")
-                    v_lbl = Gtk.Label(label=value, xalign=0, selectable=selectable)
-                    v_lbl.add_css_class("aosver-meta-val")
-                    if monospace:
-                        v_lbl.add_css_class("monospace")
-                    col.append(k_lbl)
-                    col.append(v_lbl)
-                    return col
+            self.content_box.append(body)
 
-                meta_bar.attach(
-                    _meta_col(
-                        _("Activation Code"),
-                        format_masked_code(env.license_code_suffix),
-                        monospace=True,
-                    ),
-                    0,
-                    0,
-                    1,
-                    1,
-                )
-
-                dev_box = Gtk.Box(
-                    orientation=Gtk.Orientation.HORIZONTAL,
-                    spacing=4,
-                    valign=Gtk.Align.CENTER,
-                )
-                dev_box.append(
-                    _meta_col(_("Device ID"), env.short_device_id, monospace=True)
-                )
-                copy_btn = Gtk.Button(
-                    icon_name="edit-copy-symbolic",
-                    tooltip_text=_("Copy Device ID"),
-                    valign=Gtk.Align.END,
-                )
-                copy_btn.add_css_class("flat")
-                copy_btn.connect(
-                    "clicked",
-                    lambda _b, sid=env.short_device_id: self._copy_device_id(sid),
-                )
-                dev_box.append(copy_btn)
-                meta_bar.attach(dev_box, 1, 0, 1, 1)
-
-                meta_bar.attach(
-                    _meta_col(
-                        _("Activated On"),
-                        format_activated_timestamp(env.activated_at),
-                    ),
-                    0,
-                    1,
-                    1,
-                    1,
-                )
-                meta_bar.attach(
-                    _meta_col(
-                        _("Valid Until"),
-                        format_expiration_display(env),
-                    ),
-                    1,
-                    1,
-                    1,
-                    1,
-                )
-                info.append(meta_bar)
-
-                entitlements = self._entitlements_reader()
-                self.current_entitlements = entitlements
-                info.append(self._build_entitlements_section(entitlements))
-            else:
-                self.current_entitlements = None
-
-            self.content_box.append(info)
-
-            # 4. Bottom Horizontal Button Bar (winver-style OK on right, actions on left)
+            # 3. Clean Footer Bar (GPL Open Source link + contextual actions + OK)
             footer = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
-                spacing=10,
-                margin_start=28,
-                margin_end=28,
-                margin_top=2,
-                margin_bottom=14,
+                spacing=6,
+                valign=Gtk.Align.CENTER,
             )
+            footer.add_css_class("aosver-footer")
 
             if status.state is SystemLicenseState.COMMUNITY:
                 self.upgrade_button = Gtk.Button(label=_("Switch to Pro…"))
+                self.upgrade_button.add_css_class("aosver-pill-btn")
                 self.upgrade_button.connect(
                     "clicked", lambda _b: self.open_activation_dialog()
                 )
@@ -1435,20 +1753,23 @@ def _build_gtk_app():
 
                 self.learn_button = Gtk.Button(label=_("Learn More"))
                 self.learn_button.add_css_class("flat")
+                self.learn_button.add_css_class("aosver-footer-link")
                 self.learn_button.connect(
                     "clicked", lambda _b: _open_url(self, PURCHASE_URL)
                 )
                 footer.append(self.learn_button)
             elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
                 self.activate_button = Gtk.Button(label=_("Activate Online…"))
-                self.activate_button.add_css_class("suggested-action")
+                self.activate_button.add_css_class("aosver-pill-btn")
+                self.activate_button.add_css_class("aosver-pro-cta")
                 self.activate_button.connect(
                     "clicked", lambda _b: self.open_activation_dialog()
                 )
                 footer.append(self.activate_button)
             elif status.state is SystemLicenseState.PRO_UNACTIVATED:
                 self.activate_button = Gtk.Button(label=_("Activate Pro…"))
-                self.activate_button.add_css_class("suggested-action")
+                self.activate_button.add_css_class("aosver-pill-btn")
+                self.activate_button.add_css_class("aosver-pro-cta")
                 self.activate_button.connect(
                     "clicked", lambda _b: self.open_activation_dialog()
                 )
@@ -1456,6 +1777,7 @@ def _build_gtk_app():
 
                 self.manage_button = Gtk.Button(label=_("Manage Devices"))
                 self.manage_button.add_css_class("flat")
+                self.manage_button.add_css_class("aosver-footer-link")
                 self.manage_button.connect(
                     "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
                 )
@@ -1463,6 +1785,8 @@ def _build_gtk_app():
             else:
                 if status.envelope and status.envelope.is_preview:
                     self.activate_button = Gtk.Button(label=_("Activate Full Pro…"))
+                    self.activate_button.add_css_class("aosver-pill-btn")
+                    self.activate_button.add_css_class("aosver-pro-cta")
                     self.activate_button.connect(
                         "clicked", lambda _b: self.open_activation_dialog()
                     )
@@ -1470,12 +1794,15 @@ def _build_gtk_app():
 
                     self.learn_button = Gtk.Button(label=_("Learn More"))
                     self.learn_button.add_css_class("flat")
+                    self.learn_button.add_css_class("aosver-footer-link")
                     self.learn_button.connect(
                         "clicked", lambda _b: _open_url(self, PURCHASE_URL)
                     )
                     footer.append(self.learn_button)
                 else:
                     self.manage_button = Gtk.Button(label=_("Manage Devices"))
+                    self.manage_button.add_css_class("flat")
+                    self.manage_button.add_css_class("aosver-footer-link")
                     self.manage_button.connect(
                         "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
                     )
@@ -1483,19 +1810,27 @@ def _build_gtk_app():
 
                     self.support_button = Gtk.Button(label=_("Official Support"))
                     self.support_button.add_css_class("flat")
+                    self.support_button.add_css_class("aosver-footer-link")
                     self.support_button.connect(
                         "clicked", lambda _b: _open_url(self, PORTAL_MY_SUPPORT_URL)
                     )
                     footer.append(self.support_button)
 
+            self.oss_button = Gtk.Button(label=_("Open Source (GPL)"))
+            self.oss_button.add_css_class("flat")
+            self.oss_button.add_css_class("aosver-footer-link")
+            self.oss_button.connect("clicked", lambda _b: _open_url(self, OSS_URL))
+            footer.append(self.oss_button)
+
             footer.append(Gtk.Box(hexpand=True))
 
             self.ok_button = Gtk.Button(label=_("OK"))
+            self.ok_button.add_css_class("aosver-pill-btn")
             self.ok_button.set_size_request(88, -1)
-            if status.state in (
-                SystemLicenseState.COMMUNITY,
-                SystemLicenseState.PRO_ACTIVATED,
-            ):
+            if status.state is SystemLicenseState.PRO_ACTIVATED:
+                if not (status.envelope and status.envelope.is_preview):
+                    self.ok_button.add_css_class("aosver-pro-cta")
+            elif status.state is SystemLicenseState.COMMUNITY:
                 self.ok_button.add_css_class("suggested-action")
             self.ok_button.connect("clicked", lambda _b: self.close())
             footer.append(self.ok_button)
@@ -1505,7 +1840,7 @@ def _build_gtk_app():
             if status.state is SystemLicenseState.PRO_ACTIVATED:
                 self.set_default_size(640, -1)
             else:
-                self.set_default_size(640, 340)
+                self.set_default_size(640, 310)
             self.ok_button.grab_focus()
 
     class AboutAnduinOSApplication(Adw.Application):
