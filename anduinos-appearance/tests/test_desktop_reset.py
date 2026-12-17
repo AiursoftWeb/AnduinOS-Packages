@@ -43,6 +43,8 @@ class DesktopResetTests(unittest.TestCase):
                         '/org/gnome/desktop/background/picture-uri': "'file:///test.png'",
                         '/org/gnome/desktop/interface/color-scheme': "'prefer-dark'",
                         '/org/gnome/desktop/privacy/remember-recent-files': 'false',
+                        '/org/gnome/desktop/wm/preferences/button-layout': "'close,minimize,maximize:'",
+                        '/org/gnome/mutter/center-new-windows': 'true',
                     }
                     preserved = {
                         '/org/gnome/desktop/input-sources/sources': "[('xkb', 'us')]",

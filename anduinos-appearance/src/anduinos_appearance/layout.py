@@ -199,22 +199,42 @@ def panel_size_preset(size_px: int) -> str:
     return "standard"
 
 
+def start_button_icon_size(size_px: int) -> int:
+    """Compute a visually matched ArcMenu Start icon size for a taskbar height.
+
+    Dash-to-Panel uses ``appicon-padding=8`` (16px vertical padding), while
+    AnduinOS's factory default at 48px sets ``menu-button-icon-size=34``
+    (``panel_size - 14``) to optically match 32px app icons:
+      - Compact (38px) -> 24px
+      - Standard (48px) -> 34px
+      - Large (56px) -> 42px
+    """
+    return max(20, int(size_px) - 14)
+
+
 def write_panel_size(size_px: int) -> bool:
-    """Write a uniform taskbar thickness across all known monitors."""
-    monitors = _known_monitors()
-    sizes_json = json.dumps({monitor: int(size_px) for monitor in monitors})
-    try:
-        subprocess.run(
-            ["dconf", "write", f"{DTP}/panel-sizes", f"'{sizes_json}'"],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{DTP}/panel-size", str(int(size_px))],
-            check=True,
-        )
-        return True
-    except (OSError, subprocess.CalledProcessError):
-        return False
+    """Write a uniform taskbar thickness and matching Start icon size across monitors."""
+    from . import reconcile
+
+    state = reconcile.read_taskbar_state()
+    desired = reconcile.TaskbarState(
+        style=state.style,
+        position=state.position,
+        size_px=int(size_px),
+        monitor_sizes=state.monitor_sizes,
+        show_activities=state.show_activities,
+        group_apps=state.group_apps,
+        use_launchers=state.use_launchers,
+        monitors=state.monitors,
+        screen_height=state.screen_height,
+    )
+    # Apply only the size + Start icon ops cleanly via the declarative compiler.
+    plan = tuple(
+        op
+        for op in reconcile.compile_taskbar_plan(desired, explicit_size=True)
+        if op.key in (f"{DTP}/panel-sizes", f"{DTP}/panel-size", f"{ARC}/menu-button-icon-size")
+    )
+    return reconcile.apply_dconf_ops(plan)
 
 
 def _panel_sizes(monitors: list[str]) -> str:
@@ -273,68 +293,25 @@ def calculate_menu_height(style: str, screen_height: int | None = None) -> int:
 
 
 def apply_style_and_position(style: str, position: str, *, screen_height=None) -> bool:
-    """Apply one complete taskbar style and position through dconf."""
-    menu_layout, force_menu = MENU_CONFIG[(style, position)]
-    panel_position = POSITIONS[position]
-    monitors = _known_monitors()
-    element_positions = _make_panel_element_positions(style, monitors)
-    panel_positions = json.dumps(
-        {monitor: panel_position for monitor in monitors}
-    )
-    panel_sizes = _panel_sizes(monitors)
-    menu_height = calculate_menu_height(style, screen_height)
+    """Apply one complete taskbar style and position via the declarative compiler."""
+    from . import reconcile
 
-    try:
-        subprocess.run(
-            ["dconf", "write", f"{DTP}/dot-position", f"'{panel_position}'"],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{DTP}/panel-positions", f"'{panel_positions}'"],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{DTP}/panel-sizes", f"'{panel_sizes}'"],
-            check=True,
-        )
-        subprocess.run(
-            [
-                "dconf",
-                "write",
-                f"{DTP}/panel-element-positions",
-                f"'{element_positions}'",
-            ],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{ARC}/menu-height", str(menu_height)],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{ARC}/force-menu-location", f"'{force_menu}'"],
-            check=True,
-        )
-        subprocess.run(
-            ["dconf", "write", f"{ARC}/menu-layout", f"'{menu_layout}'"],
-            check=True,
-        )
-        if style == "eleven":
-            subprocess.run(
-                ["dconf", "reset", f"{ARC}/menu-arrow-rise"],
-                check=True,
-            )
-            write_group_apps(True)
-            write_use_launchers(True)
-        else:
-            subprocess.run(
-                [
-                    "dconf",
-                    "write",
-                    f"{ARC}/menu-arrow-rise",
-                    "(true, -8)",
-                ],
-                check=True,
-            )
-        return True
-    except (OSError, subprocess.CalledProcessError):
-        return False
+    current = reconcile.read_taskbar_state(screen_height=screen_height)
+    desired = reconcile.TaskbarState(
+        style=style,
+        position=position,
+        size_px=current.size_px,
+        monitor_sizes=current.monitor_sizes,
+        show_activities=current.show_activities,
+        group_apps=current.group_apps,
+        use_launchers=current.use_launchers,
+        monitors=current.monitors,
+        screen_height=screen_height,
+    )
+    return reconcile.reconcile_taskbar_state(
+        desired,
+        explicit_size=False,
+        include_activities=False,
+        include_grouping=False,
+        diff_only=False,
+    )

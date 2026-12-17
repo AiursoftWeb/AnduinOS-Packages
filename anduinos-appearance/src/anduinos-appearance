@@ -70,6 +70,7 @@ from anduinos_appearance.settings_transfer import (
     import_gnome_settings,
     reset_desktop_settings,
 )
+from anduinos_appearance import reconcile as _reconcile
 from anduinos_appearance import shell as _shell
 
 ARC_UUID = 'arcmenu@arcmenu.com'
@@ -223,9 +224,7 @@ def _button_layout_side(value: str) -> str | None:
 
 
 def _fluent_gtk_theme_for(accent: str, dark: bool) -> str:
-    suffix = _shell.FLUENT_ACCENT_SUFFIX.get(accent, '')
-    variant = 'Dark' if dark else 'Light'
-    return f'Fluent-round{suffix}-{variant}'
+    return _reconcile.fluent_gtk_theme_for(accent, dark)
 
 
 # ── Section 1: Theme & Wallpaper ─────────────────────────────────
@@ -368,6 +367,69 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
         except Exception:
             return 'blue'
 
+    def _current_theme_state(self) -> _reconcile.ThemeState:
+        if self._color_scheme_settings is not None:
+            scheme = self._color_scheme_settings.get_string('color-scheme').lower()
+            dark = 'dark' in scheme
+        else:
+            current_gtk = (
+                self._gtk_theme_settings.get_string('gtk-theme')
+                if self._gtk_theme_settings is not None
+                else ''
+            )
+            dark = (
+                not current_gtk.endswith('-Light')
+                if current_gtk.startswith('Fluent')
+                else True
+            )
+        accent = self._current_accent()
+        current_icon = (
+            self._interface_settings.get_string('icon-theme')
+            if self._interface_settings is not None
+            else 'Fluent-dark'
+        )
+        icon_pack = 'anduinos' if current_icon.startswith('Fluent') else 'default'
+        return _reconcile.ThemeState(dark=dark, accent=accent, icon_pack=icon_pack)
+
+    def _apply_theme_state(self, desired: _reconcile.ThemeState, *, changed_key: str) -> bool:
+        current_gtk = (
+            self._gtk_theme_settings.get_string('gtk-theme')
+            if self._gtk_theme_settings is not None
+            else None
+        )
+        plan = _reconcile.compile_theme_plan(desired, current_gtk_theme=current_gtk)
+        settings_map = {
+            'color-scheme': self._color_scheme_settings,
+            'accent-color': self._accent_settings,
+            'gtk-theme': self._gtk_theme_settings,
+            'icon-theme': self._interface_settings,
+        }
+        primary = settings_map.get(changed_key)
+        if primary is None:
+            return False
+
+        # Apply the primary changed key first, then diff-sync coupled keys
+        # without clobbering untouched user overrides.
+        ordered_keys = [changed_key] + [k for k in plan if k != changed_key]
+        for key in ordered_keys:
+            if key not in plan:
+                continue
+            target = plan[key]
+            settings = settings_map.get(key)
+            if settings is None:
+                continue
+            if key != changed_key and settings.get_string(key) == target:
+                continue
+            # Never silently rewrite icon-theme when user has a third-party pack
+            # (e.g. Papirus) unless they explicitly clicked the icon pack toggle.
+            if key == 'icon-theme' and changed_key != 'icon-theme':
+                if not settings.get_string('icon-theme').startswith('Fluent'):
+                    continue
+            if not settings.set_string(key, target):
+                if key == changed_key:
+                    return False
+        return True
+
     def _sync_color_scheme(self, *_args):
         self._syncing_color_scheme = True
         try:
@@ -394,21 +456,12 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
                 btn.set_active(True)
                 self._syncing_color_scheme = False
             return
-        if self._color_scheme_settings is None:
-            return
-        scheme = 'prefer-dark' if dark else 'prefer-light'
-        if not self._color_scheme_settings.set_string('color-scheme', scheme):
+        cur = self._current_theme_state()
+        desired = _reconcile.ThemeState(dark=dark, accent=cur.accent, icon_pack=cur.icon_pack)
+        if not self._apply_theme_state(desired, changed_key='color-scheme'):
             self.win._toast(_('Failed to change color scheme.'))
-            self._sync_color_scheme()
-            return
-        if self._gtk_theme_settings is not None:
-            current_gtk = self._gtk_theme_settings.get_string('gtk-theme')
-            if current_gtk.startswith('Fluent'):
-                self._gtk_theme_settings.set_string(
-                    'gtk-theme',
-                    _fluent_gtk_theme_for(self._current_accent(), dark),
-                )
         self._sync_color_scheme()
+        self._sync_icon_theme()
 
     def _sync_accent_color(self, *_args):
         self._syncing_accent = True
@@ -429,11 +482,12 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
     def _on_accent_toggled(self, button, accent_key):
         if self._syncing_accent or not button.get_active():
             return
-        if self._accent_settings is None:
-            return
-        if not self._accent_settings.set_string('accent-color', accent_key):
+        cur = self._current_theme_state()
+        desired = _reconcile.ThemeState(dark=cur.dark, accent=accent_key, icon_pack=cur.icon_pack)
+        if not self._apply_theme_state(desired, changed_key='accent-color'):
             self.win._toast(_('Failed to change accent color.'))
         self._sync_accent_color()
+        self._sync_icon_theme()
 
     def _sync_icon_theme(self, *_args):
         self._syncing_icon_theme = True
@@ -461,9 +515,10 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
     def _on_icon_theme_toggled(self, button, theme):
         if self._syncing_icon_theme or not button.get_active():
             return
-        if self._interface_settings is None:
-            return
-        if not self._interface_settings.set_string('icon-theme', theme):
+        cur = self._current_theme_state()
+        icon_pack = 'anduinos' if theme.startswith('Fluent') else 'default'
+        desired = _reconcile.ThemeState(dark=cur.dark, accent=cur.accent, icon_pack=icon_pack)
+        if not self._apply_theme_state(desired, changed_key='icon-theme'):
             self.win._toast(_('Failed to change icon theme.'))
         self._sync_icon_theme()
 
@@ -917,16 +972,30 @@ class TaskbarPage(Adw.PreferencesPage):
         if self._busy or self.win.current_style == 'gnome':
             return
         visible = switch_row.get_active()
-        v = 'true' if visible else 'false'
-        try:
-            subprocess.run(['dconf', 'write', f'{ARC}/show-activities-button', v], check=True)
-            apply_style_and_position(self.win.current_style, self.win.current_position)
+        current = _reconcile.read_taskbar_state()
+        desired = _reconcile.TaskbarState(
+            style=self.win.current_style,
+            position=self.win.current_position,
+            size_px=current.size_px,
+            monitor_sizes=current.monitor_sizes,
+            show_activities=visible,
+            group_apps=current.group_apps,
+            use_launchers=current.use_launchers,
+            monitors=current.monitors,
+        )
+        if _reconcile.reconcile_taskbar_state(
+            desired,
+            explicit_size=False,
+            include_activities=True,
+            include_grouping=False,
+            diff_only=True,
+        ):
             self.win._toast(
                 _('✓ Activities button shown')
                 if visible
                 else _('✓ Activities button hidden')
             )
-        except subprocess.CalledProcessError:
+        else:
             self.win._toast(_('✗ Failed to toggle activities button'))
             self._busy = True
             switch_row.set_active(not visible)
@@ -1549,16 +1618,14 @@ class AdvancedPage(Adw.PreferencesPage):
             self.win._toast(_('✗ Failed to import GNOME settings'))
             return
 
-        self.win.current_style, self.win.current_position = detect_profile(self.win._shell_settings)
-        self.win._sync_all_highlights()
-        self.win._refresh_previews()
-        self._refresh_ext_rows()
+        self.win.reload_from_system()
         self.win._toast(_('✓ Settings imported. Log out and back in to apply all changes.'))
 
     def _on_reset(self, btn):
         def do_reset():
             try:
                 reset_desktop_settings()
+                self.win.reload_from_system()
                 self.win._toast(
                     _('✓ Desktop settings reset. Log out and back in to apply all changes.')
                 )
@@ -1717,6 +1784,18 @@ class AppearanceWindow(Adw.ApplicationWindow):
         self.style_page._highlight_btn()
         self.style_page._highlight_pos()
         self.taskbar_page.sync_state()
+
+    def reload_from_system(self):
+        """Re-read all desktop state from dconf/GSettings and refresh every page."""
+        self.current_style, self.current_position = detect_profile(self._shell_settings)
+        self.theme_page._sync_color_scheme()
+        self.theme_page._sync_accent_color()
+        self.theme_page._sync_icon_theme()
+        self._sync_all_highlights()
+        self._refresh_previews()
+        self.desktop_page._sync_ding_controls()
+        self.desktop_page._sync_window_buttons()
+        self.advanced_page._refresh_ext_rows()
 
     def _on_profile_extensions_changed(self, *_args):
         if self._profile_busy:

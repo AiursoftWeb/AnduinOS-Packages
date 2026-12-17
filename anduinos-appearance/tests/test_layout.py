@@ -133,6 +133,9 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(layout.panel_size_preset(38), "compact")
         self.assertEqual(layout.panel_size_preset(48), "standard")
         self.assertEqual(layout.panel_size_preset(56), "large")
+        self.assertEqual(layout.start_button_icon_size(38), 24)
+        self.assertEqual(layout.start_button_icon_size(48), 34)
+        self.assertEqual(layout.start_button_icon_size(56), 42)
 
         values = {
             f"{layout.DTP}/panel-sizes": "'{\"1\": 38, \"DEL-6JNSY13\": 38}'",
@@ -158,6 +161,9 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(sizes_map["0"], 56)
         self.assertEqual(sizes_map["DEL-6JNSY13"], 56)
         self.assertIn(["dconf", "write", f"{layout.DTP}/panel-size", "56"], writes)
+        self.assertIn(
+            ["dconf", "write", f"{layout.ARC}/menu-button-icon-size", "42"], writes
+        )
 
     def test_layout_switch_preserves_gvariant_quoted_compact_and_large_heights(self):
         for preset_px in (38, 56):
