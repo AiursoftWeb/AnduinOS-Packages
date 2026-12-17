@@ -440,10 +440,10 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
         icon_choices = Gtk.Box(
             orientation=Gtk.Orientation.HORIZONTAL,
             valign=Gtk.Align.CENTER,
-            homogeneous=True,
+            homogeneous=False,
         )
         icon_choices.add_css_class('linked')
-        icon_choices.add_css_class('appearance-segmented')
+        icon_choices.add_css_class('appearance-inline-segmented')
         self.icon_buttons = {}
         for theme, label in (('Fluent-dark', 'AnduinOS'), ('Adwaita', _('App Defaults'))):
             button = Gtk.ToggleButton(label=label)
@@ -572,6 +572,10 @@ class ThemeWallpaperPage(Adw.PreferencesPage):
                     name == 'Fluent-dark' and theme.startswith('Fluent')
                 )
                 button.set_active(active)
+                if active:
+                    button.add_css_class('suggested-action')
+                else:
+                    button.remove_css_class('suggested-action')
                 button.set_sensitive(writable)
         finally:
             self._syncing_icon_theme = False

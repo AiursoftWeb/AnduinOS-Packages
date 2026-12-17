@@ -454,9 +454,15 @@ button.appearance-choice-card.suggested-action.is-selected {
   border: 1px solid alpha(@window_fg_color, 0.10);
 }
 
-/* Linked segmented controls (Position + Icon Theme) */
+/* Linked segmented controls (Position + inline Icon Theme) */
 .appearance-segmented button {
   min-height: 34px;
+  font-weight: 600;
+}
+.appearance-inline-segmented button {
+  min-height: 0;
+  padding: 5px 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 .appearance-gdm-placeholder {
