@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -63,6 +63,7 @@
     <IncludeScript Include="src/anduinos-control-panel" Target="/usr/bin/anduinos-control-panel" />
     <IncludeFile Include="src/anduinos_control_panel/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/__init__.py" />
     <IncludeFile Include="src/anduinos_control_panel/app.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/app.py" />
+    <IncludeFile Include="src/anduinos_control_panel/glass.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/glass.py" />
     <IncludeFile Include="src/anduinos_control_panel/model.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/model.py" />
     <IncludeFile Include="src/anduinos_control_panel/prediction_settings.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/prediction_settings.py" />
     <IncludeFile Include="src/anduinos_control_panel/software_sources.py" Target="/usr/lib/python3/dist-packages/anduinos_control_panel/software_sources.py" />

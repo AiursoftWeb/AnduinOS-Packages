@@ -27,6 +27,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, GObject, Gtk
+from .glass import apply_glass_window
 
 
 LOCALE_DIR = "/usr/share/locale"
@@ -550,6 +551,7 @@ class SoftwareSourceWindow(Adw.Window):
         self._flathub_loaded = False
         self._measurements: dict[str, MirrorMeasurement] = {}
         self._flathub_measurements: dict[str, MirrorMeasurement] = {}
+        apply_glass_window(self)
 
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()

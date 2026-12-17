@@ -421,12 +421,23 @@ APPEARANCE_CSS = """
 .appearance-window.appearance-light.appearance-accent-slate  { --accent-color: #4f6375; }
 
 /* Direction A: Ultra-restrained Sapphire-Slate family velvet for daily settings */
+.appearance-window {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+}
 .appearance-window.appearance-dark {
   background-image:
     linear-gradient(225deg, color-mix(in srgb, #3d69a1 22%, transparent) 0%, transparent 54%),
     linear-gradient(45deg, color-mix(in srgb, #0b1019 46%, transparent) 0%, transparent 60%),
     linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
-  --app-sidebar-bg: rgba(8, 12, 20, 0.56);
+  /* Glass Card Tier 1 (24% airy): visual & welcome apps */
+  --sidebar-bg-color: rgb(0 0 0 / 24%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 20%);
+  --sidebar-shade-color: rgb(0 0 0 / 18%);
+  --sidebar-border-color: rgb(255 255 255 / 7%);
   --app-sidebar-border: rgba(255, 255, 255, 0.08);
   --app-surface: rgba(255, 255, 255, 0.05);
   --app-surface-hover: rgba(255, 255, 255, 0.09);
@@ -437,7 +448,10 @@ APPEARANCE_CSS = """
   background-image:
     linear-gradient(225deg, color-mix(in srgb, #bfd6f6 20%, transparent) 0%, transparent 54%),
     linear-gradient(155deg, #eef2f8 0%, #f5f7fb 100%);
-  --app-sidebar-bg: rgba(255, 255, 255, 0.76);
+  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
+  --sidebar-shade-color: rgb(0 0 0 / 6%);
+  --sidebar-border-color: rgb(0 0 0 / 7%);
   --app-sidebar-border: rgba(15, 23, 42, 0.08);
   --app-surface: rgba(255, 255, 255, 0.80);
   --app-surface-hover: rgba(255, 255, 255, 0.96);
@@ -451,7 +465,7 @@ APPEARANCE_CSS = """
 }
 
 .appearance-sidebar {
-  background-color: var(--app-sidebar-bg);
+  background-color: transparent;
   border-right: 1px solid var(--app-sidebar-border);
   padding: 0 12px 14px 12px;
 }
