@@ -23,19 +23,24 @@ class NavSection:
 
 NAV_SECTIONS: tuple[NavSection, ...] = (
     NavSection(
-        key='style',
-        title='Taskbar & Layout',
-        icon_name='preferences-desktop-display-symbolic',
-    ),
-    NavSection(
         key='theme',
         title='Theme & Wallpaper',
         icon_name='preferences-desktop-wallpaper-symbolic',
     ),
     NavSection(
-        key='widgets',
-        title='Panel & Desktop',
-        icon_name='application-x-addon-symbolic',
+        key='layout',
+        title='Desktop Layout',
+        icon_name='preferences-desktop-display-symbolic',
+    ),
+    NavSection(
+        key='taskbar',
+        title='Taskbar',
+        icon_name='preferences-desktop-apps-symbolic',
+    ),
+    NavSection(
+        key='desktop',
+        title='Desktop & Windows',
+        icon_name='user-desktop-symbolic',
     ),
     NavSection(
         key='advanced',
@@ -43,6 +48,31 @@ NAV_SECTIONS: tuple[NavSection, ...] = (
         icon_name='preferences-other-symbolic',
     ),
 )
+
+# Exact 9 official GNOME / AnduinOS Fluent accent colors (matching brgvos extensions).
+ACCENT_COLORS: tuple[tuple[str, str, str], ...] = (
+    ('blue', 'Blue', '#3584e4'),
+    ('teal', 'Teal', '#2190a4'),
+    ('green', 'Green', '#3a944a'),
+    ('yellow', 'Yellow', '#c88800'),
+    ('orange', 'Orange', '#ed5b00'),
+    ('red', 'Red', '#e62d42'),
+    ('pink', 'Pink', '#d56199'),
+    ('purple', 'Purple', '#9141ac'),
+    ('slate', 'Slate', '#6f8396'),
+)
+
+FLUENT_ACCENT_SUFFIX: dict[str, str] = {
+    'blue': '',
+    'teal': '-teal',
+    'green': '-green',
+    'yellow': '-yellow',
+    'orange': '-orange',
+    'red': '-red',
+    'pink': '-pink',
+    'purple': '-purple',
+    'slate': '-grey',
+}
 
 
 def read_os_pretty_name() -> str:
@@ -308,6 +338,55 @@ def build_layout_preview_card(
     return btn, preview, set_selected
 
 
+def build_accent_color_dots(
+    *, translator, on_select
+) -> tuple[Gtk.Box, dict[str, Gtk.ToggleButton]]:
+    """Create the 9-color circular GNOME/AnduinOS accent swatch row."""
+    row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=8,
+        valign=Gtk.Align.CENTER,
+        halign=Gtk.Align.END,
+    )
+    buttons: dict[str, Gtk.ToggleButton] = {}
+    first: Gtk.ToggleButton | None = None
+    for key, label, _hex_color in ACCENT_COLORS:
+        btn = Gtk.ToggleButton()
+        btn.add_css_class('flat')
+        btn.add_css_class('appearance-accent-dot')
+        btn.add_css_class(f'accent-{key}')
+        btn.set_size_request(28, 28)
+        btn.set_valign(Gtk.Align.CENTER)
+        btn.set_halign(Gtk.Align.CENTER)
+        btn.set_tooltip_text(translator(label))
+
+        check = Gtk.Image.new_from_icon_name('object-select-symbolic')
+        check.set_pixel_size(13)
+        check.set_halign(Gtk.Align.CENTER)
+        check.set_valign(Gtk.Align.CENTER)
+        check.set_opacity(0.0)
+        btn.set_child(check)
+
+        if first is None:
+            first = btn
+        else:
+            btn.set_group(first)
+
+        def _sync_dot(button, _pspec=None, icon=check):
+            active = button.get_active()
+            icon.set_opacity(1.0 if active else 0.0)
+            if active:
+                button.add_css_class('is-selected')
+            else:
+                button.remove_css_class('is-selected')
+
+        btn.connect('notify::active', _sync_dot)
+        btn.connect('toggled', lambda b, k=key: on_select(b, k))
+        row.append(btn)
+        buttons[key] = btn
+    return row, buttons
+
+
 APPEARANCE_CSS = """
 .appearance-window {
   --app-accent: #3584e4;
@@ -317,6 +396,29 @@ APPEARANCE_CSS = """
 .appearance-window.appearance-light {
   --accent-color: #1c71d8;
 }
+
+/* Explicit per-accent overrides synced from org.gnome.desktop.interface accent-color
+   so Ubuntu's orange Libadwaita fallback never bleeds in, while clicking any dot
+   immediately recolors the entire window live. */
+.appearance-window.appearance-accent-blue   { --app-accent: #3584e4; --accent-bg-color: #3584e4; --accent-color: #62a0ea; }
+.appearance-window.appearance-accent-teal   { --app-accent: #2190a4; --accent-bg-color: #2190a4; --accent-color: #4db8cc; }
+.appearance-window.appearance-accent-green  { --app-accent: #3a944a; --accent-bg-color: #3a944a; --accent-color: #5bc26e; }
+.appearance-window.appearance-accent-yellow { --app-accent: #c88800; --accent-bg-color: #c88800; --accent-color: #e6ac2e; }
+.appearance-window.appearance-accent-orange { --app-accent: #ed5b00; --accent-bg-color: #ed5b00; --accent-color: #ff8533; }
+.appearance-window.appearance-accent-red    { --app-accent: #e62d42; --accent-bg-color: #e62d42; --accent-color: #f66151; }
+.appearance-window.appearance-accent-pink   { --app-accent: #d56199; --accent-bg-color: #d56199; --accent-color: #ec8ab8; }
+.appearance-window.appearance-accent-purple { --app-accent: #9141ac; --accent-bg-color: #9141ac; --accent-color: #c061cb; }
+.appearance-window.appearance-accent-slate  { --app-accent: #6f8396; --accent-bg-color: #6f8396; --accent-color: #96aabf; }
+
+.appearance-window.appearance-light.appearance-accent-blue   { --accent-color: #1c71d8; }
+.appearance-window.appearance-light.appearance-accent-teal   { --accent-color: #167283; }
+.appearance-window.appearance-light.appearance-accent-green  { --accent-color: #2b7a3a; }
+.appearance-window.appearance-light.appearance-accent-yellow { --accent-color: #9e6b00; }
+.appearance-window.appearance-light.appearance-accent-orange { --accent-color: #c64600; }
+.appearance-window.appearance-light.appearance-accent-red    { --accent-color: #c01c28; }
+.appearance-window.appearance-light.appearance-accent-pink   { --accent-color: #b43f78; }
+.appearance-window.appearance-light.appearance-accent-purple { --accent-color: #772e90; }
+.appearance-window.appearance-light.appearance-accent-slate  { --accent-color: #4f6375; }
 
 /* Direction A: Ultra-restrained Sapphire-Slate family velvet for daily settings */
 .appearance-window.appearance-dark {
@@ -329,7 +431,7 @@ APPEARANCE_CSS = """
   --app-surface: rgba(255, 255, 255, 0.05);
   --app-surface-hover: rgba(255, 255, 255, 0.09);
   --app-surface-border: rgba(255, 255, 255, 0.095);
-  --app-active-bg: color-mix(in srgb, #3584e4 20%, rgba(255, 255, 255, 0.03));
+  --app-active-bg: color-mix(in srgb, var(--app-accent) 22%, rgba(255, 255, 255, 0.03));
 }
 .appearance-window.appearance-light {
   background-image:
@@ -340,7 +442,7 @@ APPEARANCE_CSS = """
   --app-surface: rgba(255, 255, 255, 0.80);
   --app-surface-hover: rgba(255, 255, 255, 0.96);
   --app-surface-border: rgba(15, 23, 42, 0.09);
-  --app-active-bg: color-mix(in srgb, #3584e4 12%, rgba(255, 255, 255, 0.76));
+  --app-active-bg: color-mix(in srgb, var(--app-accent) 13%, rgba(255, 255, 255, 0.76));
 }
 
 .appearance-window headerbar {
@@ -471,6 +573,38 @@ button.appearance-choice-card.suggested-action.is-selected {
   border: 1px dashed var(--app-surface-border);
   padding: 22px 16px;
 }
+
+/* 9-color circular accent swatches */
+button.appearance-accent-dot {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+button.appearance-accent-dot:hover {
+  transform: scale(1.08);
+}
+button.appearance-accent-dot.is-selected {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 2px alpha(@window_fg_color, 0.28);
+}
+.appearance-light button.appearance-accent-dot.is-selected {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.34);
+}
+button.appearance-accent-dot.accent-blue   { background-color: #3584e4; }
+button.appearance-accent-dot.accent-teal   { background-color: #2190a4; }
+button.appearance-accent-dot.accent-green  { background-color: #3a944a; }
+button.appearance-accent-dot.accent-yellow { background-color: #c88800; }
+button.appearance-accent-dot.accent-orange { background-color: #ed5b00; }
+button.appearance-accent-dot.accent-red    { background-color: #e62d42; }
+button.appearance-accent-dot.accent-pink   { background-color: #d56199; }
+button.appearance-accent-dot.accent-purple { background-color: #9141ac; }
+button.appearance-accent-dot.accent-slate  { background-color: #6f8396; }
 """
 
 _STYLE_INSTALLED = False
@@ -492,13 +626,18 @@ def install_appearance_style(display: Gdk.Display | None = None) -> None:
     _STYLE_INSTALLED = True
 
 
+_ACCENT_CSS_CLASSES = tuple(f'appearance-accent-{k}' for k, _, _ in ACCENT_COLORS)
+
+
 def bind_appearance_window_theme(window: Gtk.Window) -> None:
-    """Keep appearance-dark / appearance-light classes in sync with Adw.StyleManager."""
+    """Keep dark/light and accent classes in sync with Adw.StyleManager and GSettings."""
+    from gi.repository import Gio
+
     install_appearance_style(window.get_display())
     window.add_css_class('appearance-window')
     manager = Adw.StyleManager.get_default()
 
-    def _sync(*_args):
+    def _sync_dark(*_args):
         if manager.get_dark():
             window.add_css_class('appearance-dark')
             window.remove_css_class('appearance-light')
@@ -506,9 +645,42 @@ def bind_appearance_window_theme(window: Gtk.Window) -> None:
             window.add_css_class('appearance-light')
             window.remove_css_class('appearance-dark')
 
-    _sync()
-    handler_id = manager.connect('notify::dark', _sync)
-    window.connect('destroy', lambda _w: manager.disconnect(handler_id))
+    _sync_dark()
+    dark_handler = manager.connect('notify::dark', _sync_dark)
+
+    accent_settings = None
+    accent_handler = None
+    source = Gio.SettingsSchemaSource.get_default()
+    schema = source.lookup('org.gnome.desktop.interface', True) if source else None
+    if schema is not None and schema.has_key('accent-color'):
+        accent_settings = Gio.Settings.new('org.gnome.desktop.interface')
+
+    def _sync_accent(*_args):
+        accent = 'blue'
+        if accent_settings is not None:
+            try:
+                val = accent_settings.get_string('accent-color')
+                if val in FLUENT_ACCENT_SUFFIX:
+                    accent = val
+            except Exception:
+                pass
+        target = f'appearance-accent-{accent}'
+        for cls in _ACCENT_CSS_CLASSES:
+            if cls == target:
+                window.add_css_class(cls)
+            else:
+                window.remove_css_class(cls)
+
+    _sync_accent()
+    if accent_settings is not None:
+        accent_handler = accent_settings.connect('changed::accent-color', _sync_accent)
+
+    def _on_destroy(_w):
+        manager.disconnect(dark_handler)
+        if accent_settings is not None and accent_handler is not None:
+            accent_settings.disconnect(accent_handler)
+
+    window.connect('destroy', _on_destroy)
 
 
 def _load_brand_logo(svg_path: str | None) -> Gtk.Image:
@@ -528,7 +700,7 @@ def _load_brand_logo(svg_path: str | None) -> Gtk.Image:
 
 
 class AppearanceSidebar(Gtk.Box):
-    """Left 4-section navigation sidebar for AnduinOS Appearance."""
+    """Left 5-section navigation sidebar for AnduinOS Appearance."""
 
     def __init__(self, *, translator, on_select_section, logo_path: str | None = None):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, width_request=236)

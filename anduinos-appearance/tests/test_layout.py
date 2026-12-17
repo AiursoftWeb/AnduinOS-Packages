@@ -129,5 +129,35 @@ class LayoutTests(unittest.TestCase):
         ):
             self.assertFalse(layout.apply_style_and_position("eleven", "bottom"))
 
+    def test_panel_size_presets_read_and_write_all_known_monitors(self):
+        self.assertEqual(layout.panel_size_preset(38), "compact")
+        self.assertEqual(layout.panel_size_preset(48), "standard")
+        self.assertEqual(layout.panel_size_preset(56), "large")
+
+        values = {
+            f"{layout.DTP}/panel-sizes": "'{\"1\": 38, \"DEL-6JNSY13\": 38}'",
+            f"{layout.DTP}/panel-anchors": "'{\"DEL-6JNSY13\": {}}'",
+        }
+        with mock.patch.object(layout, "dconf_read", side_effect=values.get):
+            self.assertEqual(layout.read_panel_size(), 38)
+
+        writes = []
+        def fake_run(command, **kwargs):
+            if command[:2] == ["dconf", "write"]:
+                writes.append(command)
+            return self.completed()
+
+        with (
+            mock.patch.object(layout, "dconf_read", side_effect=values.get),
+            mock.patch.object(layout.subprocess, "run", side_effect=fake_run),
+        ):
+            self.assertTrue(layout.write_panel_size(56))
+
+        sizes_cmd = next(c for c in writes if c[2] == f"{layout.DTP}/panel-sizes")
+        sizes_map = json.loads(sizes_cmd[3].strip("'"))
+        self.assertEqual(sizes_map["0"], 56)
+        self.assertEqual(sizes_map["DEL-6JNSY13"], 56)
+        self.assertIn(["dconf", "write", f"{layout.DTP}/panel-size", "56"], writes)
+
 if __name__ == "__main__":
     unittest.main()
