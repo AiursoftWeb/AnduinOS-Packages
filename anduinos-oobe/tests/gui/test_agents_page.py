@@ -152,7 +152,7 @@ class AgentsPageTests(unittest.TestCase):
         button.emit('clicked')
         self.assertEqual(opened, [True])
 
-    def test_default_window_shows_two_full_rows_and_half_the_last_row(self):
+    def test_default_window_shows_all_six_agent_cards_without_clipping(self):
         for locale in ('zh_CN.UTF-8', 'en_US.UTF-8'):
             for is_oobe in (False, True):
                 with self.subTest(locale=locale, is_oobe=is_oobe):
@@ -176,14 +176,10 @@ class AgentsPageTests(unittest.TestCase):
                         self.wait_for(lambda: buttons[-1].get_height() > 0)
                         self.assertEqual(len(buttons), 6)
                         bounds = [button.compute_bounds(scroller)[1] for button in buttons]
-                        for card in bounds[:4]:
+                        for card in bounds:
                             self.assertGreaterEqual(card.get_y(), 0)
                             self.assertLessEqual(card.get_y() + card.get_height(),
-                                                 scroller.get_height())
-                        for card in bounds[4:]:
-                            visible = (scroller.get_height() - card.get_y()) / card.get_height()
-                            self.assertGreater(visible, .35)
-                            self.assertLess(visible, .75)
+                                                 scroller.get_height() + 1)
                         self.assertTrue(window.next_btn.get_visible())
                         disclaimer = next(item for item in descendants(page)
                                           if isinstance(item, oobe.Gtk.Label)
