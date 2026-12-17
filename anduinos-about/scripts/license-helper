@@ -134,12 +134,15 @@ def main(argv: list[str] | None = None) -> int:
         if len(rest) != 1 or rest[0] not in PRO_INSTALLABLE_PACKAGES:
             print("Usage: license-helper install-pro-package <package>", file=sys.stderr)
             return 2
-        pkg_result = install_pro_package_as_root(rest[0])
+        pkg_result = install_pro_package_as_root(
+            rest[0],
+            on_line=lambda line: print(line, file=sys.stderr, flush=True),
+        )
         print(json.dumps({
             "ok": pkg_result.ok,
             "package": pkg_result.package,
             "error": pkg_result.error,
-        }))
+        }), flush=True)
         return 0 if pkg_result.ok else 1
 
     print(

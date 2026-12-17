@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from datetime import datetime
+import inspect
 import json
 import os
 from pathlib import Path
@@ -37,6 +38,7 @@ from .client import (
 from .code import format_code, format_code_partial, try_normalize_code
 from .crypto import LicenseEnvelope, LicenseVerificationError, parse_utc_timestamp
 from .entitlements import (
+    InstallProgressEvent,
     PackageInstallResult,
     ProEntitlements,
     detect_pro_entitlements,
@@ -591,6 +593,36 @@ def _build_gtk_app():
         padding: 10px 12px;
         color: @success_color;
     }
+    .aosver-install-dialog {
+        --accent-bg-color: #3584e4;
+        --accent-color: #62a0ea;
+    }
+    .aosver-install-dialog.aosver-dark {
+        background-color: #161b24;
+    }
+    .aosver-install-progress trough,
+    .aosver-install-progress progress {
+        min-height: 6px;
+        border-radius: 999px;
+    }
+    .aosver-install-progress progress {
+        background-color: #3584e4;
+    }
+    .aosver-install-pct {
+        font-size: 12px;
+        font-weight: 700;
+        opacity: 0.78;
+    }
+    .aosver-log-frame {
+        background: alpha(@window_fg_color, 0.045);
+        border: 1px solid alpha(@window_fg_color, 0.09);
+        border-radius: 10px;
+    }
+    .aosver-log-view {
+        background: transparent;
+        font-family: monospace;
+        font-size: 11.5px;
+    }
     """
 
     def _install_css() -> None:
@@ -987,6 +1019,184 @@ def _build_gtk_app():
             self._on_activated_cb(result)
             self.close()
 
+    class PackageInstallDialog(Adw.Window):
+        """Minimal, restrained progress sheet with collapsible live APT output."""
+
+        def __init__(self, parent: Gtk.Window, *, feature_name: str) -> None:
+            title = _("Installing {feature}").format(feature=feature_name)
+            super().__init__(
+                transient_for=parent,
+                modal=True,
+                title=title,
+                default_width=440,
+                default_height=-1,
+                resizable=False,
+            )
+            self.add_css_class("aosver-install-dialog")
+            if Adw.StyleManager.get_default().get_dark():
+                self.add_css_class("aosver-dark")
+            else:
+                self.add_css_class("aosver-light")
+            self._running = True
+            self._pulse_source_id: int | None = None
+            self.connect("close-request", lambda _w: self._running)
+
+            toolbar = Adw.ToolbarView()
+            self.set_content(toolbar)
+            self._header = Adw.HeaderBar()
+            self._header.set_show_end_title_buttons(False)
+            self._header.set_show_start_title_buttons(False)
+            self._header.set_title_widget(Adw.WindowTitle.new(title, ""))
+            toolbar.add_top_bar(self._header)
+
+            body = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=12,
+                margin_start=22,
+                margin_end=22,
+                margin_top=10,
+                margin_bottom=20,
+            )
+
+            status_row = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=10,
+                valign=Gtk.Align.CENTER,
+            )
+            self.status_label = Gtk.Label(
+                label=_("Updating package lists…"),
+                xalign=0,
+                hexpand=True,
+                ellipsize=3,
+            )
+            self.status_label.add_css_class("dim-label")
+            self.percent_label = Gtk.Label(label="", xalign=1)
+            self.percent_label.add_css_class("aosver-install-pct")
+            self.percent_label.add_css_class("numeric")
+            status_row.append(self.status_label)
+            status_row.append(self.percent_label)
+            body.append(status_row)
+
+            self.progress_bar = Gtk.ProgressBar()
+            self.progress_bar.add_css_class("aosver-install-progress")
+            self.progress_bar.set_pulse_step(0.12)
+            body.append(self.progress_bar)
+
+            self.error_label = Gtk.Label(
+                xalign=0,
+                wrap=True,
+                visible=False,
+            )
+            self.error_label.add_css_class("aosver-status-error")
+            body.append(self.error_label)
+
+            self.expander = Gtk.Expander(
+                label=_("Advanced Output"),
+                expanded=False,
+            )
+            self.log_view = Gtk.TextView(
+                editable=False,
+                cursor_visible=False,
+                monospace=True,
+                wrap_mode=Gtk.WrapMode.WORD_CHAR,
+                left_margin=10,
+                right_margin=10,
+                top_margin=8,
+                bottom_margin=8,
+            )
+            self.log_view.add_css_class("aosver-log-view")
+            scrolled = Gtk.ScrolledWindow(
+                hscrollbar_policy=Gtk.PolicyType.NEVER,
+                vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+                min_content_height=168,
+                max_content_height=220,
+                margin_top=8,
+            )
+            scrolled.add_css_class("aosver-log-frame")
+            scrolled.set_child(self.log_view)
+            self.expander.set_child(scrolled)
+            body.append(self.expander)
+
+            self.close_button = Gtk.Button(
+                label=_("Close"),
+                halign=Gtk.Align.END,
+                visible=False,
+            )
+            self.close_button.add_css_class("aosver-pill-btn")
+            self.close_button.connect("clicked", lambda _b: self.close())
+            body.append(self.close_button)
+
+            toolbar.set_content(body)
+            self._start_pulse()
+            self.connect("destroy", lambda _w: self._stop_pulse())
+
+        def _start_pulse(self) -> None:
+            if self._pulse_source_id is not None:
+                return
+
+            def _tick() -> bool:
+                if not self._running:
+                    self._pulse_source_id = None
+                    return False
+                self.progress_bar.pulse()
+                return True
+
+            self._pulse_source_id = GLib.timeout_add(140, _tick)
+
+        def _stop_pulse(self) -> None:
+            if self._pulse_source_id is not None:
+                GLib.source_remove(self._pulse_source_id)
+                self._pulse_source_id = None
+
+        def apply_event(self, event: InstallProgressEvent) -> bool:
+            if event.phase == "update":
+                self.status_label.set_label(_("Updating package lists…"))
+                self.percent_label.set_label("")
+                self._start_pulse()
+            elif event.phase == "install" and not event.status:
+                self.status_label.set_label(_("Downloading and installing…"))
+            elif event.phase == "sync":
+                self.status_label.set_label(_("Applying exclusive wallpapers…"))
+
+            if event.status:
+                self.status_label.set_label(event.status)
+
+            if event.fraction is not None:
+                self._stop_pulse()
+                clamped = max(0.0, min(1.0, float(event.fraction)))
+                self.progress_bar.set_fraction(clamped)
+                self.percent_label.set_label(f"{int(round(clamped * 100))}%")
+
+            if event.log_line:
+                buf = self.log_view.get_buffer()
+                end_iter = buf.get_end_iter()
+                prefix = "\n" if buf.get_char_count() > 0 else ""
+                buf.insert(end_iter, prefix + event.log_line)
+                mark = buf.get_insert()
+                buf.place_cursor(buf.get_end_iter())
+                self.log_view.scroll_mark_onscreen(mark)
+            return False
+
+        def mark_failed(self, summary: str, detail: str = "") -> None:
+            self._running = False
+            self._stop_pulse()
+            self._header.set_show_end_title_buttons(True)
+            self._header.set_show_start_title_buttons(True)
+            self.error_label.set_label(summary)
+            self.error_label.set_visible(True)
+            if detail:
+                buf = self.log_view.get_buffer()
+                existing = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), True)
+                if detail not in existing:
+                    self.apply_event(InstallProgressEvent(log_line=detail))
+            self.expander.set_expanded(True)
+            self.close_button.set_visible(True)
+
+        def finish_and_close(self) -> None:
+            self._running = False
+            self._stop_pulse()
+            self.close()
+
     class AboutAnduinOSWindow(Adw.ApplicationWindow):
         """Compact horizontal ``winver``-style About AnduinOS window (`aosver`)."""
 
@@ -1037,6 +1247,7 @@ def _build_gtk_app():
             self._install_package_fn = install_package_fn
             self._launch_app_fn = launch_app_fn or _default_launch_app
             self._active_dialog: ActivationDialog | None = None
+            self._active_install_dialog: PackageInstallDialog | None = None
             self._installing_pkg: str | None = None
             self.current_status: LicenseStatus | None = None
             self.current_entitlements: ProEntitlements | None = None
@@ -1159,20 +1370,50 @@ def _build_gtk_app():
                     spinner.set_visible(True)
                     spinner.start()
 
+            dialog = PackageInstallDialog(self, feature_name=feature_name)
+            self._active_install_dialog = dialog
+            dialog.present()
+
+            def _on_progress(event: InstallProgressEvent) -> None:
+                GLib.idle_add(dialog.apply_event, event)
+
+            def _invoke_install() -> PackageInstallResult:
+                try:
+                    sig = inspect.signature(self._install_package_fn)
+                    accepts_progress = (
+                        "on_progress" in sig.parameters
+                        or any(
+                            p.kind == inspect.Parameter.VAR_KEYWORD
+                            for p in sig.parameters.values()
+                        )
+                    )
+                except (TypeError, ValueError):
+                    accepts_progress = False
+                if accepts_progress:
+                    return self._install_package_fn(package, on_progress=_on_progress)
+                return self._install_package_fn(package)
+
             def _worker() -> None:
                 try:
-                    result = self._install_package_fn(package)
+                    result = _invoke_install()
                 except Exception as exc:
                     result = PackageInstallResult(ok=False, package=package, error=str(exc))
-                GLib.idle_add(self._finish_package_install, result, feature_name)
+                GLib.idle_add(self._finish_package_install, result, feature_name, dialog)
 
             threading.Thread(target=_worker, daemon=True).start()
 
         def _finish_package_install(
-            self, result: PackageInstallResult, feature_name: str
+            self,
+            result: PackageInstallResult,
+            feature_name: str,
+            dialog: PackageInstallDialog | None = None,
         ) -> bool:
             self._installing_pkg = None
             if result.ok:
+                if dialog is not None:
+                    dialog.finish_and_close()
+                if self._active_install_dialog is dialog:
+                    self._active_install_dialog = None
                 self.refresh()
                 self.toast_overlay.add_toast(
                     Adw.Toast(
@@ -1188,12 +1429,21 @@ def _build_gtk_app():
                 spinner.set_visible(False)
 
             if result.cancelled:
+                if dialog is not None:
+                    dialog.finish_and_close()
+                if self._active_install_dialog is dialog:
+                    self._active_install_dialog = None
                 msg = _("Administrator authorization was cancelled.")
+                self.toast_overlay.add_toast(Adw.Toast(title=msg))
+                return False
+
+            msg = _(
+                "Could not install {feature}. Please check your internet connection."
+            ).format(feature=feature_name)
+            if dialog is not None:
+                dialog.mark_failed(msg, result.error)
             else:
-                msg = _(
-                    "Could not install {feature}. Please check your internet connection."
-                ).format(feature=feature_name)
-            self.toast_overlay.add_toast(Adw.Toast(title=msg))
+                self.toast_overlay.add_toast(Adw.Toast(title=msg))
             return False
 
         def _build_entitlements_section(
