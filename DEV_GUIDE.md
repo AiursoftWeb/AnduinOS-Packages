@@ -358,6 +358,71 @@ Keep desktop IDs, icons, and AppStream declarations consistent. Menu
 visibility and AppStream metadata serve different purposes; one does not
 prove the other is correct.
 
+## AnduinOS Glass Card UI baseline (v1.1)
+
+Native GTK4 / Libadwaita applications in the AnduinOS desktop family share the
+**Glass Card v1.1** baseline so new tools look cohesive out of the box without
+inventing per-app opacity constants.
+
+### Design rules
+
+- **Lock surface tokens, keep canvas color expressive**: Share one exact set of
+  card surface, border, glint, active-row, secondary-button, and transparent
+  chrome tokens across all apps. Window background gradients, ambient tinting
+  intensity, and per-stage/category hue shifts remain free per app.
+- **Transparent Libadwaita chrome**: Set `--headerbar-bg-color`,
+  `--headerbar-backdrop-color`, `--headerbar-shade-color`,
+  `--headerbar-border-color`, `--view-bg-color`, and `--card-shade-color` to
+  `transparent` on the window, and clear `headerbar` background and shadow.
+- **Single-layer `Adw.OverlaySplitView` sidebar and divider**: Set
+  `--sidebar-bg-color` and `--sidebar-border-color` on the window only, paint
+  the inner sidebar container `background-color: transparent;` with **no**
+  `border-right` (avoiding double-composited dimming and 2 px seams), and bind
+  Libadwaita's native split seam directly:
+
+  ```css
+  overlay-split-view > border {
+    background: var(--sidebar-border-color);
+  }
+  ```
+
+- **GTK4 CSS node names & window controls**: Remember `GtkListBox` matches
+  `list` (not `listbox`) and `GtkListView` matches `listview`. Every
+  `Adw.OverlaySplitView` sidebar header must host a
+  `Gtk.WindowHandle` + `Gtk.WindowControls(side=START)` bound to `notify::empty`
+  so left-aligned window buttons never disappear or leave dead spacing.
+- **Theme & accent neutrality**: Support both Dark and Light color schemes and
+  GNOME's 9-color `accent-color` palette (defaulting to AnduinOS blue `#3584e4`
+  so upstream Ubuntu orange never bleeds in).
+
+### Shared surface tokens
+
+| Token | Dark | Light |
+|---|---|---|
+| Card surface (`surface`) | `rgb(255 255 255 / 5%)` | `rgb(255 255 255 / 78%)` |
+| Card hover (`surface-hover`) | `rgb(255 255 255 / 9%)` | `rgb(255 255 255 / 94%)` |
+| Card border (`surface-border`) | `rgb(255 255 255 / 9%)` | `rgb(15 23 42 / 8%)` |
+| Card glint / elevation (`glint`) | `inset 0 1px 0 rgb(255 255 255 / 6%)` | `0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| Active nav pill bg (`active-bg`) | `color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%))` | `color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%))` |
+| Active nav pill border (`active-border`) | `color-mix(in srgb, var(--accent-color) 32%, transparent)` | `color-mix(in srgb, var(--accent-bg-color) 28%, transparent)` |
+| Secondary surface button | bg `rgb(255 255 255 / 8%)`, border `rgb(255 255 255 / 16%)` | bg `rgb(255 255 255 / 86%)`, border `rgb(15 23 42 / 12%)` |
+| Corner radii | Main cards `14px` · nav rows `12px` · icon trays `9–10px` · pill buttons `999px` | Same |
+
+### Three-tier sidebar opacity
+
+Pick exactly one tier per split-view app (Dark progresses linearly
+`24% → 44% → 64%`; Light Airy and Focus recess consistently `4% → 8%` below
+white `78%` glass cards so inputs and cards pop cleanly):
+
+| Tier | Intended apps | Dark `--sidebar-*` | Light `--sidebar-*` |
+|---|---|---|---|
+| **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)` |
+| **Focus** | Serious system configuration, hardware & rescue tools (`anduinos-control-panel`, future `driver-center` / `rescue-center`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)` |
+| **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)` |
+
+Single-page windows without a sidebar (such as `anduinos-about`) use the shared
+surface tokens and transparent chrome directly.
+
 ## Boot stack policy
 
 ### Initramfs (Dracut only)

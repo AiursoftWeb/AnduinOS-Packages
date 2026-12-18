@@ -32,6 +32,7 @@ GLASS_CSS = """
   --headerbar-shade-color: transparent;
   --headerbar-border-color: transparent;
   --view-bg-color: transparent;
+  --card-shade-color: transparent;
 }
 .cp-window.cp-light {
   --cp-accent-text: #1c71d8;
@@ -67,22 +68,22 @@ GLASS_CSS = """
     linear-gradient(225deg, color-mix(in srgb, #3d69a1 22%, transparent) 0%, transparent 54%),
     linear-gradient(45deg, color-mix(in srgb, #0b1019 46%, transparent) 0%, transparent 60%),
     linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
-  /* Glass Card Tier 2 (56% neutral): serious system configuration apps */
-  --sidebar-bg-color: rgb(0 0 0 / 56%);
-  --sidebar-backdrop-color: rgb(0 0 0 / 48%);
-  --sidebar-shade-color: rgb(0 0 0 / 32%);
+  /* Glass Card Tier 2 (Focus): serious system configuration apps */
+  --sidebar-bg-color: rgb(0 0 0 / 44%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 38%);
+  --sidebar-shade-color: rgb(0 0 0 / 26%);
   --sidebar-border-color: rgb(255 255 255 / 8%);
-  --cp-sidebar-border: rgba(255, 255, 255, 0.08);
-  --cp-surface: rgba(255, 255, 255, 0.048);
-  --cp-surface-hover: rgba(255, 255, 255, 0.082);
-  --cp-surface-border: rgba(255, 255, 255, 0.095);
+  /* Shared Glass Card Surface Tokens (Dark) */
+  --cp-surface: rgb(255 255 255 / 5%);
+  --cp-surface-hover: rgb(255 255 255 / 9%);
+  --cp-surface-border: rgb(255 255 255 / 9%);
   --cp-surface-border-hover: rgba(255, 255, 255, 0.16);
-  --cp-surface-glint: inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  --cp-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
   --cp-hairline: rgba(255, 255, 255, 0.07);
   --cp-well-bg: rgba(255, 255, 255, 0.058);
   --cp-well-border: rgba(255, 255, 255, 0.085);
-  --cp-active-bg: color-mix(in srgb, var(--cp-accent) 22%, rgba(255, 255, 255, 0.03));
-  --cp-active-border: color-mix(in srgb, var(--cp-accent) 44%, transparent);
+  --cp-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --cp-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --cp-task-fg: color-mix(in srgb, var(--cp-accent-text) 52%, @window_fg_color);
   --cp-task-hover-bg: color-mix(in srgb, var(--cp-accent) 18%, rgba(255, 255, 255, 0.03));
   --cp-task-hover-fg: #ffffff;
@@ -101,21 +102,22 @@ GLASS_CSS = """
   background-image:
     linear-gradient(225deg, color-mix(in srgb, #bfd6f6 22%, transparent) 0%, transparent 54%),
     linear-gradient(155deg, #eef2f8 0%, #f5f7fb 58%, #edf1f7 100%);
-  --sidebar-bg-color: rgba(255, 255, 255, 0.68);
-  --sidebar-backdrop-color: rgba(255, 255, 255, 0.60);
-  --sidebar-shade-color: rgb(0 0 0 / 6%);
-  --sidebar-border-color: rgba(15, 23, 42, 0.08);
-  --cp-sidebar-border: rgba(15, 23, 42, 0.08);
-  --cp-surface: rgba(255, 255, 255, 0.82);
-  --cp-surface-hover: rgba(255, 255, 255, 0.98);
-  --cp-surface-border: rgba(15, 23, 42, 0.085);
+  /* Glass Card Tier 2 (Focus): serious system configuration apps */
+  --sidebar-bg-color: rgb(15 23 42 / 8%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 6%);
+  --sidebar-shade-color: rgb(15 23 42 / 9%);
+  --sidebar-border-color: rgb(15 23 42 / 10%);
+  /* Shared Glass Card Surface Tokens (Light) */
+  --cp-surface: rgb(255 255 255 / 78%);
+  --cp-surface-hover: rgb(255 255 255 / 94%);
+  --cp-surface-border: rgb(15 23 42 / 8%);
   --cp-surface-border-hover: rgba(15, 23, 42, 0.15);
-  --cp-surface-glint: 0 1px 3px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --cp-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --cp-hairline: rgba(15, 23, 42, 0.07);
   --cp-well-bg: rgba(15, 23, 42, 0.042);
   --cp-well-border: rgba(15, 23, 42, 0.075);
-  --cp-active-bg: color-mix(in srgb, var(--cp-accent) 13%, rgba(255, 255, 255, 0.78));
-  --cp-active-border: color-mix(in srgb, var(--cp-accent) 34%, transparent);
+  --cp-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --cp-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
   --cp-task-fg: color-mix(in srgb, var(--cp-accent-text) 78%, @window_fg_color);
   --cp-task-hover-bg: color-mix(in srgb, var(--cp-accent) 11%, rgba(255, 255, 255, 0.72));
   --cp-task-hover-fg: var(--cp-accent-text);
@@ -133,6 +135,9 @@ GLASS_CSS = """
 .cp-window headerbar {
   background: transparent;
   box-shadow: none;
+}
+.cp-window overlay-split-view > border {
+  background: var(--sidebar-border-color);
 }
 
 .cp-header-title {
@@ -154,7 +159,6 @@ GLASS_CSS = """
 /* Left Glass Sidebar — sibling to Appearance Settings & Transfers */
 .cp-sidebar {
   background-color: transparent;
-  border-right: 1px solid var(--cp-sidebar-border);
   padding: 0 12px 12px 12px;
 }
 .cp-sidebar-controls {
