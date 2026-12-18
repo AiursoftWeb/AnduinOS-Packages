@@ -614,12 +614,12 @@ impl MainWindow {
             match result {
                 Ok((total, available)) if total > 0 => {
                     let used = total.saturating_sub(available);
+                    let available_tooltip = trf(
+                        "{0} available",
+                        &[&snapshots_manager_common::format_bytes(available)],
+                    );
                     if let Some(progress) = window.imp().space_progress.borrow().as_ref() {
                         progress.set_fraction((used as f64 / total as f64).clamp(0.0, 1.0));
-                        progress.set_tooltip_text(Some(&trf(
-                            "{0} available",
-                            &[&snapshots_manager_common::format_bytes(available)],
-                        )));
                     }
                     if let Some(label) = window.imp().space_label.borrow().as_ref() {
                         label.set_label(&format!(
@@ -629,6 +629,9 @@ impl MainWindow {
                         ));
                     }
                     if let Some(revealer) = window.imp().space_revealer.borrow().as_ref() {
+                        if let Some(space_card) = revealer.child() {
+                            space_card.set_tooltip_text(Some(&available_tooltip));
+                        }
                         revealer.set_reveal_child(true);
                     }
                 }
