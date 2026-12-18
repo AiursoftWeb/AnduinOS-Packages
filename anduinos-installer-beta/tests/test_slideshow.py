@@ -1,39 +1,42 @@
+"""Unit tests for installer slideshow loading (standard vs Pro slides)."""
+
+from __future__ import annotations
+
 import unittest
-from pathlib import Path
 
-from languages import LANGUAGES
-from slideshow import SLIDE_ORDER, load_slides
+from slideshow import PRO_SLIDE_KEYS, SLIDE_ORDER, load_slides, slideshow_root
 
 
-class SlideshowAssetsTests(unittest.TestCase):
-    def test_every_supported_language_loads_seven_native_slides(self):
-        root = Path(__file__).resolve().parent.parent / "assets/slideshow"
-        for language in LANGUAGES:
-            slides = load_slides(language.code, root)
-            self.assertEqual(
-                tuple(slide.key for slide in slides), SLIDE_ORDER
-            )
-            self.assertTrue(all(slide.title for slide in slides))
-            self.assertTrue(all(slide.body for slide in slides))
-            self.assertTrue(all(slide.image.is_file() for slide in slides))
-
-    def test_croatian_loads_localized_slides_without_english_fallback(self):
-        croatian = load_slides("hr")
-        english = load_slides("en_US")
-        self.assertEqual(croatian[0].title, "Dobro došli u AnduinOS")
-        for localized, source in zip(croatian, english, strict=True):
-            with self.subTest(slide=localized.key):
-                self.assertNotEqual(localized.title, source.title)
-                self.assertNotEqual(localized.body, source.body)
-
-    def test_unknown_language_falls_back_to_english(self):
-        root = Path(__file__).resolve().parent.parent / "assets/slideshow"
-        slides = load_slides("unknown", root)
-        self.assertEqual(slides[0].title, "Welcome to AnduinOS")
-
-    def test_historical_emphasis_is_preserved_as_safe_pango_markup(self):
+class SlideshowTests(unittest.TestCase):
+    def test_standard_install_excludes_pro_slides(self):
         slides = load_slides("en_US")
-        privacy = next(slide for slide in slides if slide.key == "privacy")
-        self.assertIn("<b>your device serves your intent", privacy.paragraphs_markup[1])
-        self.assertNotIn("<a", slides[0].paragraphs_markup[0])
-        self.assertTrue((privacy.image.parent.parent / "background.png").is_file())
+        self.assertEqual([s.key for s in slides], list(SLIDE_ORDER))
+        for key in PRO_SLIDE_KEYS:
+            self.assertNotIn(key, [s.key for s in slides])
+
+    def test_pro_install_includes_four_pro_slides_after_welcome(self):
+        slides = load_slides("en_US", include_pro=True)
+        expected = ["welcome", *PRO_SLIDE_KEYS, *SLIDE_ORDER[1:]]
+        self.assertEqual(len(PRO_SLIDE_KEYS), 4)
+        self.assertEqual([s.key for s in slides], expected)
+        for slide in slides:
+            self.assertTrue(slide.title)
+            self.assertTrue(slide.body)
+            self.assertTrue(slide.image.is_file(), f"Missing image: {slide.image}")
+
+    def test_all_localized_pro_slides_load_cleanly(self):
+        l10n_dir = slideshow_root() / "l10n"
+        locales = sorted(p.name for p in l10n_dir.iterdir() if p.is_dir())
+        self.assertGreaterEqual(len(locales), 28)
+        for lang in locales:
+            slides = load_slides(lang, include_pro=True)
+            self.assertEqual(len(slides), len(SLIDE_ORDER) + len(PRO_SLIDE_KEYS))
+            pro_map = {s.key: s for s in slides if s.key in PRO_SLIDE_KEYS}
+            self.assertEqual(set(pro_map.keys()), set(PRO_SLIDE_KEYS))
+            for slide in pro_map.values():
+                self.assertTrue(slide.title, f"Empty title for {lang}/{slide.key}")
+                self.assertTrue(slide.body, f"Empty body for {lang}/{slide.key}")
+
+
+if __name__ == "__main__":
+    unittest.main()

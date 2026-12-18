@@ -10,8 +10,13 @@ from pathlib import Path
 
 
 SLIDE_ORDER = ("welcome", "build", "apps", "gaming", "privacy", "root", "support")
+PRO_SLIDE_KEYS = ("pro_encryption", "pro_recovery", "pro_offline", "pro_wallpapers")
 SLIDE_IMAGES = {
     "welcome": "welcome.png",
+    "pro_encryption": "pro_encryption.png",
+    "pro_recovery": "pro_recovery.png",
+    "pro_offline": "pro_offline.png",
+    "pro_wallpapers": "pro_wallpapers.png",
     "build": "jb.png",
     "apps": "st.png",
     "gaming": "gaming.png",
@@ -78,11 +83,21 @@ def slideshow_root() -> Path:
     return installed
 
 
-def load_slides(language: str, root: Path | None = None) -> tuple[Slide, ...]:
+def load_slides(
+    language: str,
+    root: Path | None = None,
+    *,
+    include_pro: bool = False,
+) -> tuple[Slide, ...]:
     root = root or slideshow_root()
     localized = root / "l10n" / language
+    order = (
+        ("welcome", *PRO_SLIDE_KEYS, *SLIDE_ORDER[1:])
+        if include_pro
+        else SLIDE_ORDER
+    )
     slides = []
-    for key in SLIDE_ORDER:
+    for key in order:
         source = localized / f"{key}.html"
         if not source.is_file():
             source = root / f"{key}.html"
