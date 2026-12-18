@@ -454,5 +454,31 @@ class DesktopTests(unittest.TestCase):
             self.assertIn(self.gui._("Choose Update File"), self.labels())
             self.assertNotIn(self.gui._("AnduinOS 2 Pro Required"), self.labels())
 
+    def test_obsidian_glass_card_v12_css_parses_cleanly_and_tracks_color_scheme(self):
+        errors = []
+        provider = self.gui.Gtk.CssProvider()
+        provider.connect(
+            "parsing-error",
+            lambda _p, section, err: errors.append(f"{section.to_string()}: {err.message}"),
+        )
+        provider.load_from_string(self.gui.STYLE)
+        self.assertEqual(errors, [])
+        self.assertIn("rgb(255 255 255 / 25%)", self.gui.STYLE)
+        self.assertIn("rgb(15 23 42 / 14%)", self.gui.STYLE)
+
+        mgr = self.gui.Adw.StyleManager.get_default()
+        orig_scheme = mgr.get_color_scheme()
+        try:
+            mgr.set_color_scheme(self.gui.Adw.ColorScheme.FORCE_DARK)
+            self.assertTrue(self.window.has_css_class("ou-dark"))
+            self.assertFalse(self.window.has_css_class("ou-light"))
+
+            mgr.set_color_scheme(self.gui.Adw.ColorScheme.FORCE_LIGHT)
+            self.assertTrue(self.window.has_css_class("ou-light"))
+            self.assertFalse(self.window.has_css_class("ou-dark"))
+        finally:
+            mgr.set_color_scheme(orig_scheme)
+
+
 if __name__ == "__main__":
     unittest.main()

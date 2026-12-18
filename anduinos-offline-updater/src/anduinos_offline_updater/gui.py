@@ -16,11 +16,197 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 PRO_PACKAGES_URL = "https://www.anduinos.com/pro/offline-update-package"
 STYLE = """
-.offline-updater .title-1 { font-size: 29px; font-weight: 800; }
-.offline-updater button.large-button { padding: 12px 32px; font-size: 14px; }
-.offline-updater .result-icon.success { color: @success_color; }
-.offline-updater .result-icon.error { color: @error_color; }
-.offline-updater .result-icon.warning { color: @warning_color; }
+/* ── AnduinOS Glass Card v1.2 — Obsidian Tier (Single-Page Pro Utility) ── */
+window.offline-updater {
+  --accent-bg-color: #3584e4;
+  --accent-color: #62a0ea;
+  --accent-fg-color: #ffffff;
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
+}
+window.offline-updater.ou-light {
+  --accent-color: #1c71d8;
+}
+window.offline-updater headerbar {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Obsidian Dark (Glass Card v1.2: 5% surface / 9% border / 25% top glint) */
+window.offline-updater.ou-dark {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 62% 22%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
+    linear-gradient(220deg, color-mix(in srgb, #446292 26%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+  --ou-surface: rgb(255 255 255 / 5%);
+  --ou-surface-hover: rgb(255 255 255 / 9%);
+  --ou-border: rgb(255 255 255 / 9%);
+  --ou-border-gold: rgba(212, 178, 106, 0.34);
+  --ou-glint: inset 0 1px 0 rgb(255 255 255 / 25%);
+  --ou-btn-sec-bg: rgb(255 255 255 / 8%);
+  --ou-btn-sec-border: rgb(255 255 255 / 16%);
+  --ou-well-bg: rgb(0 0 0 / 26%);
+  --ou-well-border: rgb(255 255 255 / 9%);
+  --ou-gold-fg: #e9cf93;
+  --ou-gold-bg: rgba(212, 178, 106, 0.16);
+  --ou-gold-border: rgba(212, 178, 106, 0.42);
+}
+
+/* Obsidian Light (Glass Card v1.2: 78% surface / 8% border / 14% elevation + 92% glint) */
+window.offline-updater.ou-light {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 62% 20%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
+    linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
+  --ou-surface: rgb(255 255 255 / 78%);
+  --ou-surface-hover: rgb(255 255 255 / 94%);
+  --ou-border: rgb(15 23 42 / 8%);
+  --ou-border-gold: rgba(154, 117, 42, 0.36);
+  --ou-glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --ou-btn-sec-bg: rgb(255 255 255 / 86%);
+  --ou-btn-sec-border: rgb(15 23 42 / 12%);
+  --ou-well-bg: rgb(15 23 42 / 4%);
+  --ou-well-border: rgb(15 23 42 / 9%);
+  --ou-gold-fg: #7c5b16;
+  --ou-gold-bg: rgba(176, 132, 42, 0.13);
+  --ou-gold-border: rgba(154, 117, 42, 0.40);
+}
+
+/* Header Brand & PRO Badge */
+.offline-updater .ou-header-title {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.offline-updater .ou-pro-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--ou-gold-bg);
+  border: 1px solid var(--ou-gold-border);
+  color: var(--ou-gold-fg);
+}
+
+/* Typography & Hero Glass Emblem (styled directly on Gtk.Image.result-icon) */
+.offline-updater .title-1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.35px;
+}
+.offline-updater image.result-icon {
+  padding: 18px;
+  border-radius: 20px;
+  background-color: var(--ou-surface);
+  border: 1px solid var(--ou-border-gold);
+  box-shadow: var(--ou-glint);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.offline-updater.ou-drag-over image.result-icon {
+  background-color: var(--ou-gold-bg);
+  border-color: var(--ou-gold-border);
+}
+.offline-updater image.result-icon.accent {
+  color: var(--ou-gold-fg);
+}
+.offline-updater image.result-icon.success {
+  color: #57e389;
+  border-color: rgba(46, 194, 126, 0.36);
+}
+.offline-updater.ou-light image.result-icon.success {
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.34);
+}
+.offline-updater image.result-icon.warning {
+  color: @warning_color;
+  border-color: alpha(@warning_color, 0.38);
+}
+.offline-updater image.result-icon.error {
+  color: @error_color;
+  border-color: alpha(@error_color, 0.38);
+}
+
+/* Glass Cards & Adw.PreferencesGroup */
+.offline-updater .ou-version-card,
+.offline-updater .ou-benefit-card,
+.offline-updater preferencesgroup list.boxed-list {
+  background-color: var(--ou-surface);
+  border: 1px solid var(--ou-border);
+  box-shadow: var(--ou-glint);
+  border-radius: 14px;
+}
+.offline-updater .ou-version-card {
+  padding: 13px 16px;
+}
+.offline-updater .ou-version-card.is-target {
+  border-color: var(--ou-border-gold);
+}
+.offline-updater .ou-version-arrow {
+  color: var(--ou-gold-fg);
+  opacity: 0.85;
+}
+.offline-updater .ou-benefit-card {
+  padding: 14px 20px;
+  margin-top: 20px;
+}
+.offline-updater preferencesgroup list.boxed-list > row {
+  background-color: transparent;
+}
+
+/* Pills, Buttons, ProgressBar & Technical Details */
+.offline-updater .ou-pill-success {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background-color: rgba(46, 194, 126, 0.16);
+  color: #57e389;
+}
+.offline-updater.ou-light .ou-pill-success {
+  background-color: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+.offline-updater button.large-button {
+  padding: 11px 30px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.offline-updater button.ou-btn-secondary {
+  background-color: var(--ou-btn-sec-bg);
+  border: 1px solid var(--ou-btn-sec-border);
+  padding: 7px 20px;
+  font-weight: 600;
+}
+.offline-updater button.ou-btn-secondary:hover {
+  background-color: var(--ou-surface-hover);
+}
+.offline-updater progressbar trough {
+  min-height: 10px;
+  border-radius: 999px;
+  background-color: var(--ou-well-bg);
+  border: 1px solid var(--ou-well-border);
+}
+.offline-updater progressbar progress {
+  min-height: 10px;
+  border-radius: 999px;
+}
+.offline-updater expander > title {
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.offline-updater .ou-code-block {
+  background-color: var(--ou-well-bg);
+  border: 1px solid var(--ou-well-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.offline-updater .ou-footer-bar {
+  opacity: 0.68;
+}
 """
 SOURCE_LOCALES = Path(__file__).resolve().parents[2] / "locale"
 _ = gettext.translation("anduinos-offline-updater",
@@ -38,7 +224,7 @@ def text(value, *classes):
 class UpdateWindow(Adw.ApplicationWindow):
     def __init__(self, application):
         super().__init__(application=application, title=_("Offline Updater"),
-                         default_width=760, default_height=800)
+                         default_width=740, default_height=790)
         self.add_css_class("offline-updater")
         self.busy = False
         self.closed = False
@@ -48,11 +234,22 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.poll_source = None
         self.command_pending = False
         self.cache = Path(GLib.get_user_cache_dir()) / "anduinos-offline-updater"
+        self._style_manager = Adw.StyleManager.get_default()
+        self._style_handler_id = self._style_manager.connect("notify::dark", self._sync_theme_class)
+        self._sync_theme_class()
         self.connect("close-request", self.on_close)
+        self.connect("destroy", self._on_destroy)
         toolbar = Adw.ToolbarView()
         self.set_content(toolbar)
         header = Adw.HeaderBar()
-        header.set_title_widget(Adw.WindowTitle.new(_("Offline Updater"), "AnduinOS"))
+        title_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, halign=Gtk.Align.CENTER)
+        title_label = Gtk.Label(label=_("Offline Updater"))
+        title_label.add_css_class("ou-header-title")
+        pro_badge = Gtk.Label(label="PRO", valign=Gtk.Align.CENTER)
+        pro_badge.add_css_class("ou-pro-tag")
+        title_box.append(title_label)
+        title_box.append(pro_badge)
+        header.set_title_widget(title_box)
         self.back = Gtk.Button(icon_name="go-previous-symbolic", tooltip_text=_("Choose another file"))
         self.back.connect("clicked", lambda *_: self.home())
         header.pack_start(self.back)
@@ -63,7 +260,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.clamp.set_margin_start(24)
         self.clamp.set_margin_end(24)
         self.scroller.set_child(self.clamp)
-        footer = text(_("Keep an independent backup of important files."), "caption", "dim-label")
+        footer = text(_("Keep an independent backup of important files."), "caption", "dim-label", "ou-footer-bar")
         footer.set_margin_start(24)
         footer.set_margin_end(24)
         footer.set_margin_top(10)
@@ -72,8 +269,31 @@ class UpdateWindow(Adw.ApplicationWindow):
         self.footer = footer
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         drop.connect("drop", self.on_drop)
+        drop.connect("enter", self._on_drag_enter)
+        drop.connect("leave", self._on_drag_leave)
         self.add_controller(drop)
         self.open_updater()
+
+    def _sync_theme_class(self, *_args):
+        is_dark = self._style_manager.get_dark()
+        if is_dark:
+            self.add_css_class("ou-dark")
+            self.remove_css_class("ou-light")
+        else:
+            self.add_css_class("ou-light")
+            self.remove_css_class("ou-dark")
+
+    def _on_destroy(self, *_args):
+        if self._style_handler_id:
+            self._style_manager.disconnect(self._style_handler_id)
+            self._style_handler_id = 0
+
+    def _on_drag_enter(self, *_args):
+        self.add_css_class("ou-drag-over")
+        return Gdk.DragAction.COPY
+
+    def _on_drag_leave(self, *_args):
+        self.remove_css_class("ou-drag-over")
 
     def open_updater(self, *_args):
         if not is_pro_activated():
@@ -109,18 +329,19 @@ class UpdateWindow(Adw.ApplicationWindow):
     def page(self, title, description=None, icon=None, icon_class="accent"):
         self.progress_bar = None
         self.footer.set_visible(True)
-        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18,
+        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
                                valign=Gtk.Align.CENTER, vexpand=True)
-        self.content.set_margin_top(32)
-        self.content.set_margin_bottom(32)
+        self.content.set_margin_top(20)
+        self.content.set_margin_bottom(24)
         self.clamp.set_child(self.content)
         self.scroller.get_vadjustment().set_value(0)
         if icon:
             image = Gtk.Image.new_from_icon_name(icon)
-            image.set_pixel_size(96)
+            image.set_pixel_size(40)
+            image.set_halign(Gtk.Align.CENTER)
             image.add_css_class("result-icon")
             image.add_css_class(icon_class)
-            image.set_margin_bottom(12)
+            image.set_margin_bottom(6)
             self.content.append(image)
         self.content.append(text(title, "title-1"))
         if description:
@@ -165,15 +386,17 @@ class UpdateWindow(Adw.ApplicationWindow):
         choose.connect("clicked", self.choose_file)
         self.content.append(choose)
         self.content.append(text(_("or drop an .atgz file here"), "caption", "dim-label"))
+        benefit_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        benefit_card.add_css_class("ou-benefit-card")
         notice = text(_("Official .atgz update packages are a paid AnduinOS 2 Pro benefit."), "caption", "dim-label")
-        notice.set_margin_top(28)
-        self.content.append(notice)
+        benefit_card.append(notice)
         self.package_link = Gtk.LinkButton.new_with_label(PRO_PACKAGES_URL, _("Get updates from your Pro benefits center"))
         self.package_link.set_halign(Gtk.Align.CENTER)
         self.package_link.get_child().set_wrap(True)
         self.package_link.get_child().set_justify(Gtk.Justification.CENTER)
         self.package_link.connect("activate-link", self.open_packages)
-        self.content.append(self.package_link)
+        benefit_card.append(self.package_link)
+        self.content.append(benefit_card)
 
     def open_packages(self, *_):
         launcher = Gtk.UriLauncher.new(PRO_PACKAGES_URL)
@@ -210,6 +433,7 @@ class UpdateWindow(Adw.ApplicationWindow):
             self.inspect_files([file])
 
     def on_drop(self, _target, value, _x, _y):
+        self.remove_css_class("ou-drag-over")
         return self.inspect_files(value.get_files())
 
     def inspect_files(self, files):
@@ -278,15 +502,29 @@ class UpdateWindow(Adw.ApplicationWindow):
     def package_information(self, file, report):
         bundle = report.get("bundle", {})
         system = report.get("current_system", {})
-        versions = Gtk.Box(spacing=24, homogeneous=True)
-        for caption, version, information in ((_("This computer"), report.get("current_version"), system),
-                                               (_("Update package"), report["target_version"], bundle)):
-            column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            column.append(text(caption, "dim-label"))
+        versions = Gtk.Box(spacing=12)
+        size_group = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
+        cards = [
+            (_("This computer"), report.get("current_version"), system, False),
+            (_("Update package"), report["target_version"], bundle, True),
+        ]
+        for idx, (caption, version, information, is_target) in enumerate(cards):
+            if idx == 1:
+                arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
+                arrow.set_pixel_size(20)
+                arrow.set_valign(Gtk.Align.CENTER)
+                arrow.add_css_class("ou-version-arrow")
+                versions.append(arrow)
+            column = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
+            column.add_css_class("ou-version-card")
+            if is_target:
+                column.add_css_class("is-target")
+            column.append(text(caption, "caption", "dim-label"))
             column.append(text(version or _("Unknown"), "title-1"))
             if bundle:
                 column.append(text(" · ".join(information.get(key) or _("Unknown")
-                                              for key in ("suite", "architecture")), "dim-label"))
+                                              for key in ("suite", "architecture")), "caption", "dim-label"))
+            size_group.add_widget(column)
             versions.append(column)
         self.content.append(versions)
         name = text(file.name, "caption", "dim-label")
@@ -299,11 +537,15 @@ class UpdateWindow(Adw.ApplicationWindow):
             return
         group = Adw.PreferencesGroup()
         built = datetime.fromisoformat(bundle["created_utc"]).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M")
-        for title, value in ((_("Built (UTC)"), built),
-                             (_("File size"), GLib.format_size(report["archive_bytes"])),
-                             (_("Signature"), _("Verified"))):
+        for title, value, is_verified in ((_("Built (UTC)"), built, False),
+                                          (_("File size"), GLib.format_size(report["archive_bytes"]), False),
+                                          (_("Signature"), _("Verified"), True)):
             row = Adw.ActionRow(title=title)
-            suffix = text(value, "dim-label")
+            if is_verified:
+                suffix = text(value, "ou-pill-success")
+                suffix.set_valign(Gtk.Align.CENTER)
+            else:
+                suffix = text(value, "dim-label")
             suffix.set_wrap(False)
             row.add_suffix(suffix)
             group.add(row)
@@ -400,6 +642,8 @@ class UpdateWindow(Adw.ApplicationWindow):
         if primary:
             button.add_css_class("suggested-action")
             button.add_css_class("large-button")
+        else:
+            button.add_css_class("ou-btn-secondary")
         button.connect("clicked", callback)
         self.content.append(button)
         return button
@@ -620,14 +864,18 @@ class UpdateWindow(Adw.ApplicationWindow):
 
     def details(self, report, cleanup=False):
         details = Gtk.Expander(label=_("Technical details"))
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        content.set_margin_top(10)
         detail = Gtk.Label(label=json.dumps(report, indent=2, ensure_ascii=False),
                            wrap=True, selectable=True, xalign=0)
         detail.add_css_class("monospace")
         detail.add_css_class("caption")
+        detail.add_css_class("ou-code-block")
         content.append(detail)
         if cleanup:
             button = Gtk.Button(label=_("Remove Imported File"), halign=Gtk.Align.CENTER)
+            button.add_css_class("pill")
+            button.add_css_class("ou-btn-secondary")
             button.connect("clicked", self.discard)
             content.append(button)
             content.append(text(_("This removes the imported copy and job history, not your original download."), "caption", "dim-label"))
