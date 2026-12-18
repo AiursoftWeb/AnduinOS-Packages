@@ -659,7 +659,8 @@ button.gcd-accent-dot.is-selected {
   border-color: @window_fg_color;
 }
 button.gcd-accent-dot:disabled {
-  opacity: 0.72;
+  filter: none;
+  opacity: 0.65;
 }
 
 .gcd-tier-seg button {
