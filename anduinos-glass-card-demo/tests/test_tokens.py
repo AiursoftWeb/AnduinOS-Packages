@@ -80,6 +80,19 @@ class GlassCardTokensTests(unittest.TestCase):
         self.assertEqual(len(ACCENT_COLORS), 9)
         self.assertEqual(len(VALID_ACCENTS), 9)
         self.assertEqual(set(TIER_SPECS), {"airy", "focus", "obsidian"})
+        for _key, _label, bg, dark_fg, light_fg in ACCENT_COLORS:
+            self.assertTrue(bg.startswith("oklch("))
+            self.assertTrue(dark_fg.startswith("oklch("))
+            self.assertTrue(light_fg.startswith("oklch("))
+
+    def test_restrained_glass_and_oklch_safety_rules(self):
+        # GTK 4.22 color-mix(in oklch, ..., transparent) rotates hues toward 0deg; guard against regressions.
+        self.assertNotIn("color-mix(in oklch", BASE_CSS)
+        # In-window Toast uses true backdrop-filter blur; Wayland xdg_popup Popovers stay crisp & opaque.
+        self.assertIn("backdrop-filter: blur(18px)", BASE_CSS)
+        self.assertIn("--gcd-popover-bg: oklch(22% 0.024 255 / 0.96);", BASE_CSS)
+        self.assertIn("--gcd-popover-bg: oklch(99% 0.005 255 / 0.97);", BASE_CSS)
+        self.assertIn(".gcd-pill-error", BASE_CSS)
 
     def test_orphan_package_has_zero_reverse_dependencies_in_repo(self):
         repo_root = Path(__file__).resolve().parents[2]

@@ -180,6 +180,16 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
             else:
                 btn.remove_css_class("suggested-action")
         self._tier_desc_label.set_label(TIER_SPECS[tier].summary)
+        is_obsidian = tier == "obsidian"
+        if hasattr(self, "_accent_dots"):
+            for btn in self._accent_dots.values():
+                btn.set_sensitive(not is_obsidian)
+        if hasattr(self, "_accent_sub_label"):
+            self._accent_sub_label.set_label(
+                "Obsidian locks the unified Pro Champagne Gold palette across sidebar, switches, and actions."
+                if is_obsidian
+                else "Perceptually uniform OKLCH accents synced across sidebar, pills, switches, and focus rings."
+            )
         self._load_tuning_into_lab()
         self._apply_live_overrides()
 
@@ -496,12 +506,13 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         acc_t = Gtk.Label(label="GNOME 9-Color Accent Matrix", xalign=0)
         acc_t.add_css_class("heading")
         acc_s = Gtk.Label(
-            label="Verify active pills, switches, and focus borders across all 9 official system accents.",
+            label="Perceptually uniform OKLCH accents synced across sidebar, pills, switches, and focus rings.",
             xalign=0,
             wrap=True,
         )
         acc_s.add_css_class("dim-label")
         acc_s.add_css_class("caption")
+        self._accent_sub_label = acc_s
         acc_text.append(acc_t)
         acc_text.append(acc_s)
         acc_top.append(acc_text)
@@ -522,13 +533,22 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         # Buttons & Status Pills Card
         ctrl_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         ctrl_card.add_css_class("gcd-card")
-        ctrl_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        ctrl_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         ctrl_title = Gtk.Label(label="Status Pills & Action Hierarchy", xalign=0, hexpand=True)
         ctrl_title.add_css_class("heading")
+        b_toast = Gtk.Button(label="Preview Toast")
+        b_toast.add_css_class("gcd-btn-secondary")
+        b_toast.connect(
+            "clicked",
+            lambda *_: self._toast_overlay.add_toast(
+                Adw.Toast(title="Frosted Glass Toast · backdrop-filter: blur(18px)", timeout=4)
+            ),
+        )
         b_single = Gtk.Button(label="Single-Page Window…")
         b_single.add_css_class("gcd-btn-secondary")
         b_single.connect("clicked", self._open_single_page_preview)
         ctrl_header.append(ctrl_title)
+        ctrl_header.append(b_toast)
         ctrl_header.append(b_single)
         ctrl_card.append(ctrl_header)
 
@@ -537,6 +557,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
             ("Active", "gcd-pill-success"),
             ("PRO", "gcd-pill-pro"),
             ("Attention", "gcd-pill-warning"),
+            ("Error", "gcd-pill-error"),
             ("In Progress", "gcd-pill-accent"),
         ):
             p = Gtk.Label(label=text)
