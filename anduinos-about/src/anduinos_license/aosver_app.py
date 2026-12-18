@@ -103,6 +103,9 @@ _ERROR_MESSAGES: dict[str, str] = {
     "NO_SAVED_CODE": N_(
         "No saved activation code was found on this device. Enter an activation code below."
     ),
+    "NOT_IN_ARCHIVE": N_(
+        "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+    ),
 }
 
 _FALLBACK_ERROR_MESSAGE = N_(
@@ -230,11 +233,10 @@ def aosver_error_message(result: ActivationResult) -> str:
     """Return a clear consumer-facing error message for an activation failure."""
     if result.outcome is ActivationOutcome.CANCELLED:
         return _("Administrator authorization was cancelled.")
-    if result.outcome in (
-        ActivationOutcome.INVALID_FORMAT,
-        ActivationOutcome.NOT_IN_ARCHIVE,
-    ):
+    if result.outcome is ActivationOutcome.INVALID_FORMAT:
         return _(_ERROR_MESSAGES["INVALID_CODE"])
+    if result.outcome is ActivationOutcome.NOT_IN_ARCHIVE:
+        return _(_ERROR_MESSAGES["NOT_IN_ARCHIVE"])
     if result.outcome is ActivationOutcome.NETWORK_ERROR:
         return _(_ERROR_MESSAGES["NETWORK_UNREACHABLE"])
     template = _ERROR_MESSAGES.get(result.error_code, _FALLBACK_ERROR_MESSAGE)
