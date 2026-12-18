@@ -234,7 +234,7 @@ impl SnapshotPage {
         let create = gtk::Button::with_label(&tr("Create Snapshot Now"));
         create.add_css_class("suggested-action");
         create.set_tooltip_text(Some(&trf("Create a {0} now", &[&scope.noun()])));
-        let automate = gtk::Button::with_label(&tr("Automatic Snapshots"));
+        let automate = gtk::Button::with_label(&tr("Auto Snapshot Settings"));
         automate.add_css_class("bsm-btn-secondary");
         automate.set_tooltip_text(Some(&scope.automatic_title()));
         primary_actions.append(&create);

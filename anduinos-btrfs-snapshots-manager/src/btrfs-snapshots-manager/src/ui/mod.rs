@@ -56,7 +56,7 @@ const NAV_ITEMS: [NavSpec; 5] = [
     NavSpec {
         id: "automation",
         icon: "preferences-system-time-symbolic",
-        title: || tr("Automatic Snapshots"),
+        title: || tr("Auto Snapshot Settings"),
     },
     NavSpec {
         id: "disk",
@@ -257,8 +257,8 @@ impl MainWindow {
             self.build_sidebar();
 
         let split_view = adw::OverlaySplitView::new();
-        split_view.set_min_sidebar_width(236.0);
-        split_view.set_max_sidebar_width(268.0);
+        split_view.set_min_sidebar_width(248.0);
+        split_view.set_max_sidebar_width(276.0);
         split_view.set_sidebar_width_fraction(0.24);
         split_view.set_sidebar(Some(&sidebar));
 
@@ -384,7 +384,12 @@ impl MainWindow {
 
         let nav_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
         let mut nav_buttons = HashMap::new();
-        for spec in NAV_ITEMS {
+        for (index, spec) in NAV_ITEMS.iter().copied().enumerate() {
+            if index == 2 {
+                let group_divider = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+                group_divider.add_css_class("bsm-sidebar-group-divider");
+                nav_box.append(&group_divider);
+            }
             let button = gtk::Button::new();
             button.add_css_class("bsm-nav-row");
             button.set_has_frame(false);

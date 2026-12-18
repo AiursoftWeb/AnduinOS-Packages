@@ -142,6 +142,12 @@ window.bsm-window overlay-split-view > border {
   margin: 4px 6px 10px 6px;
 }
 
+.bsm-sidebar-group-divider {
+  background-color: var(--bsm-hairline);
+  min-height: 1px;
+  margin: 6px 8px;
+}
+
 button.bsm-nav-row {
   border-radius: 12px;
   padding: 8px 10px;
