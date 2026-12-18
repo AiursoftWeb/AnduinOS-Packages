@@ -140,7 +140,7 @@ window.offline-updater.ou-light {
   border-radius: 14px;
 }
 .offline-updater .ou-version-card {
-  padding: 13px 16px;
+  padding: 10px 14px;
 }
 .offline-updater .ou-version-card.is-target {
   border-color: var(--ou-border-gold);
@@ -155,6 +155,7 @@ window.offline-updater.ou-light {
 }
 .offline-updater preferencesgroup list.boxed-list > row {
   background-color: transparent;
+  min-height: 44px;
 }
 
 /* Pills, Buttons, ProgressBar & Technical Details */
@@ -329,10 +330,10 @@ class UpdateWindow(Adw.ApplicationWindow):
     def page(self, title, description=None, icon=None, icon_class="accent"):
         self.progress_bar = None
         self.footer.set_visible(True)
-        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14,
+        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
                                valign=Gtk.Align.CENTER, vexpand=True)
-        self.content.set_margin_top(20)
-        self.content.set_margin_bottom(24)
+        self.content.set_margin_top(10)
+        self.content.set_margin_bottom(16)
         self.clamp.set_child(self.content)
         self.scroller.get_vadjustment().set_value(0)
         if icon:
