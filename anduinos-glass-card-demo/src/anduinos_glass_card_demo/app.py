@@ -181,12 +181,11 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
                 btn.remove_css_class("suggested-action")
         self._tier_desc_label.set_label(TIER_SPECS[tier].summary)
         is_obsidian = tier == "obsidian"
-        if hasattr(self, "_accent_dots"):
-            for btn in self._accent_dots.values():
-                btn.set_sensitive(not is_obsidian)
+        if hasattr(self, "_accent_stack"):
+            self._accent_stack.set_visible_child_name("obsidian" if is_obsidian else "dots")
         if hasattr(self, "_accent_sub_label"):
             self._accent_sub_label.set_label(
-                "Obsidian locks the unified Pro Champagne Gold palette across sidebar, switches, and actions."
+                "Obsidian uses the dedicated Pro Champagne Gold palette across sidebar, switches, and actions."
                 if is_obsidian
                 else "Perceptually uniform OKLCH accents synced across sidebar, pills, switches, and focus rings."
             )
@@ -518,7 +517,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         acc_top.append(acc_text)
         accent_card.append(acc_top)
 
-        dots_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        dots_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
         self._accent_dots: dict[str, Gtk.Button] = {}
         for key, label, _bg, _dfg, _lfg in ACCENT_COLORS:
             dot = Gtk.Button(tooltip_text=label)
@@ -527,7 +526,33 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
             dot.connect("clicked", lambda _b, k=key: self.set_accent(k))
             dots_box.append(dot)
             self._accent_dots[key] = dot
-        accent_card.append(dots_box)
+
+        obsidian_lock_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
+        pro_dot = Gtk.CenterBox(width_request=26, height_request=26, valign=Gtk.Align.CENTER)
+        pro_dot.add_css_class("gcd-pro-dot")
+        pro_dot_check = Gtk.Image.new_from_icon_name("object-select-symbolic")
+        pro_dot_check.set_pixel_size(14)
+        pro_dot.set_center_widget(pro_dot_check)
+        obsidian_lock_row.append(pro_dot)
+
+        lock_pill = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
+        lock_pill.add_css_class("gcd-pill")
+        lock_pill.add_css_class("gcd-pill-pro")
+        lock_icon = Gtk.Image.new_from_icon_name("changes-prevent-symbolic")
+        lock_icon.set_pixel_size(13)
+        lock_pill.append(lock_icon)
+        lock_pill.append(Gtk.Label(label="Pro Champagne Gold (Fixed)"))
+        obsidian_lock_row.append(lock_pill)
+
+        self._accent_stack = Gtk.Stack(
+            transition_type=Gtk.StackTransitionType.CROSSFADE,
+            transition_duration=140,
+            vhomogeneous=True,
+        )
+        self._accent_stack.add_named(dots_box, "dots")
+        self._accent_stack.add_named(obsidian_lock_row, "obsidian")
+        self._accent_stack.set_visible_child_name("dots")
+        accent_card.append(self._accent_stack)
         box.append(accent_card)
 
         # Buttons & Status Pills Card

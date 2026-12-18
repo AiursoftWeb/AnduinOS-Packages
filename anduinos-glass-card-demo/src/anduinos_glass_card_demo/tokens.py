@@ -658,9 +658,17 @@ button.gcd-accent-dot {
 button.gcd-accent-dot.is-selected {
   border-color: @window_fg_color;
 }
-button.gcd-accent-dot:disabled {
-  filter: none;
-  opacity: 0.65;
+.gcd-pro-dot {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 999px;
+  background-color: var(--gcd-pro);
+  border: 2px solid color-mix(in srgb, var(--gcd-pro) 52%, #ffffff);
+  color: #14120c;
+}
+.gcd-light .gcd-pro-dot {
+  border-color: color-mix(in srgb, var(--gcd-pro) 70%, #14120c);
+  color: #ffffff;
 }
 
 .gcd-tier-seg button {
