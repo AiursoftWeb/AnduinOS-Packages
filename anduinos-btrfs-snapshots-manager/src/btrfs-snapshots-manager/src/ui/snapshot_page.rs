@@ -235,6 +235,7 @@ impl SnapshotPage {
         create.add_css_class("suggested-action");
         create.set_tooltip_text(Some(&trf("Create a {0} now", &[&scope.noun()])));
         let automate = gtk::Button::with_label(&tr("Automatic Snapshots"));
+        automate.add_css_class("bsm-btn-secondary");
         automate.set_tooltip_text(Some(&scope.automatic_title()));
         primary_actions.append(&create);
         primary_actions.append(&automate);
@@ -244,9 +245,11 @@ impl SnapshotPage {
         search_actions.set_hexpand(true);
         search_actions.set_halign(gtk::Align::Fill);
         let search = gtk::SearchEntry::new();
+        search.add_css_class("bsm-search");
         search.set_placeholder_text(Some(&tr("Search snapshots")));
         search.set_hexpand(true);
         let selection_toggle = gtk::ToggleButton::new();
+        selection_toggle.add_css_class("bsm-btn-secondary");
         selection_toggle.set_icon_name("object-select-symbolic");
         selection_toggle.set_tooltip_text(Some(&tr("Select Snapshots")));
         search_actions.append(&search);
@@ -254,12 +257,12 @@ impl SnapshotPage {
         controls.append(&search_actions);
 
         let controls_clamp = adw::Clamp::new();
-        controls_clamp.set_maximum_size(920);
+        controls_clamp.set_maximum_size(880);
         controls_clamp.set_child(Some(&controls));
         self.append(&controls_clamp);
 
         let selection_bar = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-        selection_bar.add_css_class("toolbar");
+        selection_bar.add_css_class("bsm-selection-bar");
         selection_bar.set_margin_start(18);
         selection_bar.set_margin_end(18);
         selection_bar.set_margin_bottom(8);
@@ -363,7 +366,15 @@ impl SnapshotPage {
             if let Some(page) = weak.upgrade()
                 && let Some(parent) = page.parent()
             {
-                super::automation_dialog::show(&parent, page.imp().scope.get());
+                let scope_name = match page.imp().scope.get() {
+                    SnapshotScope::System => "system",
+                    SnapshotScope::Home => "home",
+                };
+                let _ = gtk::prelude::WidgetExt::activate_action(
+                    parent.upcast_ref::<gtk::Widget>(),
+                    "win.open-automation",
+                    Some(&scope_name.to_variant()),
+                );
             }
         });
         let weak = self.downgrade();
@@ -714,6 +725,7 @@ impl SnapshotPage {
             .valign(gtk::Align::Center)
             .menu_model(&menu_model)
             .build();
+        menu.add_css_class("bsm-btn-secondary");
         row.add_suffix(&menu);
         row
     }

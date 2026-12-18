@@ -21,17 +21,31 @@ struct FilesystemRows {
     quota_button: gtk::Button,
 }
 
-pub fn filesystem_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
-    let page = adw::PreferencesPage::new();
-    page.set_title(&tr("File System"));
-    page.set_icon_name(Some("drive-harddisk-symbolic"));
+#[derive(Clone)]
+pub(super) struct FilesystemSection {
+    parent: glib::WeakRef<adw::ApplicationWindow>,
+    rows: FilesystemRows,
+    quota_state: Rc<RefCell<String>>,
+}
 
+impl FilesystemSection {
+    pub(super) fn refresh(&self) {
+        if let Some(parent) = self.parent.upgrade() {
+            refresh_filesystem(&parent, &self.rows, &self.quota_state);
+        }
+    }
+}
+
+pub(super) fn append_filesystem_groups(
+    parent: &adw::ApplicationWindow,
+    container: &gtk::Box,
+) -> FilesystemSection {
     let (overview, source, capacity, data, metadata) = overview_group();
-    page.add(&overview);
+    container.append(&overview);
     let (behavior, compression, discard) = behavior_group();
-    page.add(&behavior);
+    container.append(&behavior);
     let (accounting, quota, quota_button, learn) = accounting_group();
-    page.add(&accounting);
+    container.append(&accounting);
 
     let rows = FilesystemRows {
         source,
@@ -44,10 +58,13 @@ pub fn filesystem_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage 
         quota_button,
     };
     let quota_state = Rc::new(RefCell::new(String::new()));
-    refresh_filesystem(parent, &rows, &quota_state);
     connect_quota_control(parent, &rows, &quota_state);
     connect_dedup_explanation(parent, &learn);
-    page
+    FilesystemSection {
+        parent: parent.downgrade(),
+        rows,
+        quota_state,
+    }
 }
 
 fn overview_group() -> (
@@ -103,6 +120,7 @@ fn accounting_group() -> (
     quota.set_subtitle(&tr("Checking…"));
     quota.add_prefix(&gtk::Image::from_icon_name("folder-symbolic"));
     let quota_button = gtk::Button::with_label(&tr("Change…"));
+    quota_button.add_css_class("bsm-btn-secondary");
     quota_button.set_valign(gtk::Align::Center);
     quota_button.set_sensitive(false);
     quota.add_suffix(&quota_button);
@@ -115,6 +133,7 @@ fn accounting_group() -> (
     ));
     dedup.add_prefix(&gtk::Image::from_icon_name("edit-copy-symbolic"));
     let learn = gtk::Button::with_label(&tr("Why?"));
+    learn.add_css_class("bsm-btn-secondary");
     learn.set_valign(gtk::Align::Center);
     dedup.add_suffix(&learn);
     group.add(&dedup);
@@ -130,7 +149,7 @@ fn value_row(title: &str, icon: &str) -> adw::ActionRow {
 }
 
 fn connect_quota_control(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     rows: &FilesystemRows,
     quota_state: &Rc<RefCell<String>>,
 ) {
@@ -182,7 +201,7 @@ fn connect_quota_control(
     });
 }
 
-fn connect_dedup_explanation(parent: &adw::PreferencesWindow, learn: &gtk::Button) {
+fn connect_dedup_explanation(parent: &adw::ApplicationWindow, learn: &gtk::Button) {
     let parent = parent.clone();
     learn.connect_clicked(move |_| {
         let dialog = adw::MessageDialog::new(
@@ -198,7 +217,7 @@ fn connect_dedup_explanation(parent: &adw::PreferencesWindow, learn: &gtk::Butto
 }
 
 fn refresh_filesystem(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     rows: &FilesystemRows,
     quota_state: &Rc<RefCell<String>>,
 ) {

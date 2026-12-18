@@ -23,16 +23,31 @@ struct MaintenanceControls {
     defrag: MaintenanceControl,
 }
 
-pub fn maintenance_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
-    let page = adw::PreferencesPage::new();
-    page.set_title(&tr("Maintenance"));
-    page.set_icon_name(Some("emblem-system-symbolic"));
+#[derive(Clone)]
+pub(super) struct MaintenanceSection {
+    parent: glib::WeakRef<adw::ApplicationWindow>,
+    controls: MaintenanceControls,
+}
 
-    let (health, scrub) = maintenance_group(
-        &tr("Integrity"),
-        &tr(
-            "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists.",
-        ),
+impl MaintenanceSection {
+    pub(super) fn refresh(&self) {
+        if let Some(parent) = self.parent.upgrade() {
+            refresh_maintenance(&parent, &self.controls);
+        }
+    }
+}
+
+pub(super) fn append_maintenance_groups(
+    parent: &adw::ApplicationWindow,
+    container: &gtk::Box,
+) -> MaintenanceSection {
+    let group = adw::PreferencesGroup::new();
+    group.set_title(&tr("Maintenance"));
+    group.set_description(Some(&tr(
+        "Scrub verifies checksums on allocated data and metadata and automatically repairs damaged copies when valid redundant data exists.",
+    )));
+
+    let scrub = maintenance_row(
         &tr("Check file system integrity"),
         &tr("Recommended about once a month"),
         "security-high-symbolic",
@@ -40,33 +55,28 @@ pub fn maintenance_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage
     );
     scrub.button.set_widget_name("scrub-start");
     scrub.button.add_css_class("suggested-action");
-    page.add(&health);
+    group.add(&scrub.row);
 
-    let (allocation, balance) = maintenance_group(
-        &tr("Space Allocation"),
-        &tr(
-            "A limited balance only relocates data and metadata block groups that are at most 50% full.",
-        ),
+    let balance = maintenance_row(
         &tr("Reclaim underused block groups"),
         &tr("Useful after deleting large amounts of data"),
         "drive-harddisk-symbolic",
         &tr("Start Balance"),
     );
     balance.button.set_widget_name("balance-start");
-    page.add(&allocation);
+    balance.button.add_css_class("bsm-btn-secondary");
+    group.add(&balance.row);
 
-    let (files, defrag) = maintenance_group(
-        &tr("File Layout"),
-        &tr(
-            "Defragmentation rewrites file extents and can increase disk usage by breaking shared snapshot or reflink data.",
-        ),
+    let defrag = maintenance_row(
         &tr("Defragment Home files"),
         &tr("Only /home · snapshot storage is excluded"),
         "dialog-warning-symbolic",
         &tr("Defragment…"),
     );
     defrag.button.add_css_class("destructive-action");
-    page.add(&files);
+    group.add(&defrag.row);
+
+    container.append(&group);
 
     let controls = MaintenanceControls {
         scrub,
@@ -79,21 +89,18 @@ pub fn maintenance_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage
     for control in [&controls.scrub, &controls.balance, &controls.defrag] {
         control.button.set_sensitive(false);
     }
-    refresh_maintenance(parent, &controls);
-    page
+    MaintenanceSection {
+        parent: parent.downgrade(),
+        controls,
+    }
 }
 
-fn maintenance_group(
-    group_title: &str,
-    description: &str,
+fn maintenance_row(
     row_title: &str,
     row_subtitle: &str,
     icon: &str,
     button_label: &str,
-) -> (adw::PreferencesGroup, MaintenanceControl) {
-    let group = adw::PreferencesGroup::new();
-    group.set_title(group_title);
-    group.set_description(Some(description));
+) -> MaintenanceControl {
     let row = adw::ActionRow::new();
     row.set_title(row_title);
     row.set_subtitle(row_subtitle);
@@ -101,11 +108,10 @@ fn maintenance_group(
     let button = gtk::Button::with_label(button_label);
     button.set_valign(gtk::Align::Center);
     row.add_suffix(&button);
-    group.add(&row);
-    (group, MaintenanceControl { row, button })
+    MaintenanceControl { row, button }
 }
 
-fn refresh_maintenance(parent: &adw::PreferencesWindow, controls: &MaintenanceControls) {
+fn refresh_maintenance(parent: &adw::ApplicationWindow, controls: &MaintenanceControls) {
     let weak_parent = parent.downgrade();
     let controls = controls.clone();
     glib::spawn_future_local(async move {

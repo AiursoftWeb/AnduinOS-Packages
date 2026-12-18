@@ -1,8 +1,12 @@
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+
 use adw::prelude::*;
 use gtk::{gio, glib};
 use libadwaita as adw;
 use snapshots_manager_common::{
-    DEFAULT_MINIMUM_FREE_SPACE_GIB, MAXIMUM_MINIMUM_FREE_SPACE_GIB, RetentionPolicy,
+    AutomationConfig, DEFAULT_MINIMUM_FREE_SPACE_GIB, MAXIMUM_MINIMUM_FREE_SPACE_GIB,
+    RetentionPolicy,
 };
 
 use crate::dbus_client::SnapshotsManagerHelperClient;
@@ -10,191 +14,358 @@ use crate::i18n::tr;
 
 use super::SnapshotScope;
 
-pub fn show(parent: &adw::ApplicationWindow, scope: SnapshotScope) {
-    let window = adw::PreferencesWindow::new();
-    window.set_transient_for(Some(parent));
-    window.set_modal(true);
-    window.set_title(Some(&match scope {
-        SnapshotScope::System => tr("Automatic System Snapshots"),
-        SnapshotScope::Home => tr("Automatic Home Snapshots"),
-    }));
-    window.set_default_size(560, 650);
-    let page = adw::PreferencesPage::new();
+#[derive(Clone)]
+struct AutomationWidgets {
+    parent: glib::WeakRef<adw::ApplicationWindow>,
+    toasts: glib::WeakRef<adw::ToastOverlay>,
+    system_btn: gtk::ToggleButton,
+    home_btn: gtk::ToggleButton,
+    schedule_group: adw::PreferencesGroup,
+    enabled: adw::SwitchRow,
+    interval: adw::SpinRow,
+    cleanup: adw::SwitchRow,
+    all: adw::SpinRow,
+    daily: adw::SpinRow,
+    weekly: adw::SpinRow,
+    monthly: adw::SpinRow,
+    yearly: adw::SwitchRow,
+    apt_before: adw::SwitchRow,
+    apt_after: adw::SwitchRow,
+    minimum_free_space: adw::SpinRow,
+    low_space_status: adw::ActionRow,
+    save: gtk::Button,
+    active_scope: Rc<Cell<SnapshotScope>>,
+    syncing: Rc<Cell<bool>>,
+    draft: Rc<RefCell<Option<AutomationConfig>>>,
+}
 
-    let automatic = adw::PreferencesGroup::new();
-    let enabled = adw::SwitchRow::new();
-    enabled.set_title(&tr("Automatic snapshots"));
-    enabled.set_subtitle(&tr("Create snapshots on a schedule."));
-    let interval = spin_row(&tr("Take a snapshot every"), &tr("Hours"), 1, 24);
-    let cleanup = adw::SwitchRow::new();
-    cleanup.set_title(&tr("Automatic cleanup"));
-    cleanup.set_subtitle(&tr(
-        "Older snapshots are kept less frequently to save disk space.",
-    ));
-    automatic.add(&enabled);
-    automatic.add(&interval);
-    automatic.add(&cleanup);
-    enabled
-        .bind_property("active", &interval, "visible")
-        .sync_create()
-        .build();
-    let retention = adw::ExpanderRow::new();
-    retention.set_title(&tr("Advanced retention settings"));
-    retention.set_subtitle(&tr("See exactly how older snapshots are kept"));
-    let all = spin_row(&tr("Keep all snapshots for"), &tr("Hours"), 1, 168);
-    let daily = spin_row(&tr("Then keep one per day for"), &tr("Days"), 1, 90);
-    let weekly = spin_row(&tr("Then keep one per week for"), &tr("Days"), 7, 365);
-    let monthly = spin_row(&tr("Then keep one per month for"), &tr("Days"), 30, 3650);
-    retention.add_row(&all);
-    retention.add_row(&daily);
-    retention.add_row(&weekly);
-    retention.add_row(&monthly);
-    let yearly = adw::SwitchRow::new();
-    yearly.set_title(&tr("Then keep one per year"));
-    yearly.set_subtitle(&tr("Forever"));
-    retention.add_row(&yearly);
-    automatic.add(&retention);
-    page.add(&automatic);
-    cleanup
-        .bind_property("active", &retention, "visible")
-        .sync_create()
-        .build();
+#[derive(Clone)]
+pub struct AutomationPage {
+    root: gtk::ScrolledWindow,
+    widgets: AutomationWidgets,
+}
 
-    let disk_space = adw::PreferencesGroup::new();
-    disk_space.set_title(&tr("Disk Space Protection"));
-    let minimum_free_space = spin_row(
-        &tr("Minimum free space"),
-        &tr("GiB"),
-        0,
-        MAXIMUM_MINIMUM_FREE_SPACE_GIB,
-    );
-    minimum_free_space.set_value(f64::from(DEFAULT_MINIMUM_FREE_SPACE_GIB));
-    minimum_free_space.set_subtitle(&tr(
-        "Applies to both System and Home automatic snapshots. Set to 0 to disable.",
-    ));
-    minimum_free_space.add_suffix(&gtk::Label::new(Some(&tr("GiB"))));
-    disk_space.add(&minimum_free_space);
-    let low_space_status = adw::ActionRow::new();
-    low_space_status.set_title(&tr("Automatic snapshots paused"));
-    low_space_status.add_prefix(&gtk::Image::from_icon_name("dialog-warning-symbolic"));
-    low_space_status.set_visible(false);
-    disk_space.add(&low_space_status);
-    page.add(&disk_space);
+impl AutomationPage {
+    pub fn new(parent: &adw::ApplicationWindow, toasts: &adw::ToastOverlay) -> Self {
+        let scrolled = gtk::ScrolledWindow::new();
+        scrolled.set_overlay_scrolling(false);
+        scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
+        scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
+        scrolled.set_vexpand(true);
 
-    let save_group = adw::PreferencesGroup::new();
-    let save = gtk::Button::with_label(&tr("Save"));
-    save.add_css_class("suggested-action");
-    save.set_halign(gtk::Align::End);
-    save.set_sensitive(false);
-    save_group.add(&save);
-    page.add(&save_group);
-    window.add(&page);
+        let container = gtk::Box::new(gtk::Orientation::Vertical, 22);
+        container.set_margin_top(16);
+        container.set_margin_bottom(28);
+        container.set_margin_start(22);
+        container.set_margin_end(22);
 
-    set_controls_sensitive(
-        &[&enabled, &cleanup, &yearly],
-        &[&all, &daily, &weekly, &monthly],
-        false,
-    );
-    interval.set_sensitive(false);
-    minimum_free_space.set_sensitive(false);
-    let window_load = window.downgrade();
-    let enabled_load = enabled.clone();
-    let cleanup_load = cleanup.clone();
-    let interval_load = interval.clone();
-    let yearly_load = yearly.clone();
-    let all_load = all.clone();
-    let daily_load = daily.clone();
-    let weekly_load = weekly.clone();
-    let monthly_load = monthly.clone();
-    let minimum_free_space_load = minimum_free_space.clone();
-    let low_space_status_load = low_space_status.clone();
-    let save_load = save.clone();
-    glib::spawn_future_local(async move {
-        let result = gio::spawn_blocking(|| {
-            SnapshotsManagerHelperClient::new().and_then(|client| {
-                Ok((
-                    client.get_automation_config()?,
-                    client.get_automatic_space_status()?,
-                ))
-            })
-        })
-        .await
-        .map_err(|_| anyhow::anyhow!("The settings query stopped unexpectedly"))
-        .and_then(|result| result);
-        let Some(window_load) = window_load.upgrade() else {
-            return;
+        let scope_bar = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        scope_bar.add_css_class("bsm-segment");
+        scope_bar.set_halign(gtk::Align::Start);
+
+        let system_btn = gtk::ToggleButton::with_label(&tr("System Snapshots"));
+        system_btn.set_active(true);
+        let home_btn = gtk::ToggleButton::with_label(&tr("User Data"));
+        home_btn.set_group(Some(&system_btn));
+        scope_bar.append(&system_btn);
+        scope_bar.append(&home_btn);
+        container.append(&scope_bar);
+
+        let schedule_group = adw::PreferencesGroup::new();
+        schedule_group.set_title(&tr("Automatic System Snapshots"));
+        let enabled = adw::SwitchRow::new();
+        enabled.set_title(&tr("Automatic snapshots"));
+        enabled.set_subtitle(&tr("Create snapshots on a schedule."));
+        let interval = spin_row(&tr("Take a snapshot every"), &tr("Hours"), 1, 24);
+        let cleanup = adw::SwitchRow::new();
+        cleanup.set_title(&tr("Automatic cleanup"));
+        cleanup.set_subtitle(&tr(
+            "Older snapshots are kept less frequently to save disk space.",
+        ));
+        schedule_group.add(&enabled);
+        schedule_group.add(&interval);
+        schedule_group.add(&cleanup);
+        enabled
+            .bind_property("active", &interval, "visible")
+            .sync_create()
+            .build();
+
+        let retention = adw::ExpanderRow::new();
+        retention.set_title(&tr("Advanced retention settings"));
+        retention.set_subtitle(&tr("See exactly how older snapshots are kept"));
+        let all = spin_row(&tr("Keep all snapshots for"), &tr("Hours"), 1, 168);
+        let daily = spin_row(&tr("Then keep one per day for"), &tr("Days"), 1, 90);
+        let weekly = spin_row(&tr("Then keep one per week for"), &tr("Days"), 7, 365);
+        let monthly = spin_row(&tr("Then keep one per month for"), &tr("Days"), 30, 3650);
+        retention.add_row(&all);
+        retention.add_row(&daily);
+        retention.add_row(&weekly);
+        retention.add_row(&monthly);
+        let yearly = adw::SwitchRow::new();
+        yearly.set_title(&tr("Then keep one per year"));
+        yearly.set_subtitle(&tr("Forever"));
+        retention.add_row(&yearly);
+        schedule_group.add(&retention);
+        container.append(&schedule_group);
+        cleanup
+            .bind_property("active", &retention, "visible")
+            .sync_create()
+            .build();
+
+        let packages = adw::PreferencesGroup::new();
+        packages.set_title(&tr("Package Changes"));
+        let apt_before = adw::SwitchRow::new();
+        apt_before.set_title(&tr("Create a system snapshot before changes"));
+        let apt_after = adw::SwitchRow::new();
+        apt_after.set_title(&tr("Create a system snapshot after successful changes"));
+        packages.add(&apt_before);
+        packages.add(&apt_after);
+        container.append(&packages);
+
+        let disk_space = adw::PreferencesGroup::new();
+        disk_space.set_title(&tr("Disk Space Protection"));
+        let minimum_free_space = spin_row(
+            &tr("Minimum free space"),
+            &tr("GiB"),
+            0,
+            MAXIMUM_MINIMUM_FREE_SPACE_GIB,
+        );
+        minimum_free_space.set_value(f64::from(DEFAULT_MINIMUM_FREE_SPACE_GIB));
+        minimum_free_space.set_subtitle(&tr(
+            "Applies to both System and Home automatic snapshots. Set to 0 to disable.",
+        ));
+        minimum_free_space.add_suffix(&gtk::Label::new(Some(&tr("GiB"))));
+        disk_space.add(&minimum_free_space);
+        let low_space_status = adw::ActionRow::new();
+        low_space_status.set_title(&tr("Automatic snapshots paused"));
+        low_space_status.add_prefix(&gtk::Image::from_icon_name("dialog-warning-symbolic"));
+        low_space_status.set_visible(false);
+        disk_space.add(&low_space_status);
+        container.append(&disk_space);
+
+        let save = gtk::Button::with_label(&tr("Save Settings"));
+        save.add_css_class("suggested-action");
+        save.add_css_class("bsm-pill-btn");
+        save.set_halign(gtk::Align::End);
+        save.set_sensitive(false);
+        container.append(&save);
+
+        let clamp = adw::Clamp::new();
+        clamp.set_maximum_size(880);
+        clamp.set_child(Some(&container));
+        scrolled.set_child(Some(&clamp));
+
+        let widgets = AutomationWidgets {
+            parent: parent.downgrade(),
+            toasts: toasts.downgrade(),
+            system_btn,
+            home_btn,
+            schedule_group,
+            enabled,
+            interval,
+            cleanup,
+            all,
+            daily,
+            weekly,
+            monthly,
+            yearly,
+            apt_before,
+            apt_after,
+            minimum_free_space,
+            low_space_status,
+            save,
+            active_scope: Rc::new(Cell::new(SnapshotScope::System)),
+            syncing: Rc::new(Cell::new(false)),
+            draft: Rc::new(RefCell::new(None)),
         };
-        match result {
-            Ok((config, (system_paused, home_paused))) => {
-                let policy = match scope {
-                    SnapshotScope::System => config.system,
-                    SnapshotScope::Home => config.home,
-                };
-                enabled_load.set_active(policy.is_auto_snapshot_enabled);
-                interval_load.set_value(f64::from(policy.snapshot_interval_hours));
-                cleanup_load.set_active(policy.is_auto_cleanup_enabled);
-                all_load.set_value(f64::from(policy.keep_all_hours));
-                daily_load.set_value(f64::from(policy.keep_daily_days));
-                weekly_load.set_value(f64::from(policy.keep_weekly_days));
-                monthly_load.set_value(f64::from(policy.keep_monthly_days));
-                yearly_load.set_active(policy.keep_yearly);
-                minimum_free_space_load.set_value(f64::from(config.minimum_free_space_gib));
-                let paused_description = match (system_paused, home_paused) {
-                    (true, true) => Some(tr(
-                        "System and Home snapshots are waiting for more free space.",
-                    )),
-                    (true, false) => Some(tr("System snapshots are waiting for more free space.")),
-                    (false, true) => Some(tr("Home snapshots are waiting for more free space.")),
-                    (false, false) => None,
-                };
-                if let Some(description) = paused_description {
-                    low_space_status_load.set_subtitle(&description);
-                    low_space_status_load.set_visible(true);
+
+        set_controls_sensitive(&widgets, false);
+        connect_scope_switch(&widgets);
+        connect_save(&widgets);
+
+        Self {
+            root: scrolled,
+            widgets,
+        }
+    }
+
+    pub fn widget(&self) -> &gtk::Widget {
+        self.root.upcast_ref()
+    }
+
+    pub fn select_scope(&self, scope: SnapshotScope) {
+        match scope {
+            SnapshotScope::System => self.widgets.system_btn.set_active(true),
+            SnapshotScope::Home => self.widgets.home_btn.set_active(true),
+        }
+    }
+
+    pub fn refresh(&self) {
+        set_controls_sensitive(&self.widgets, false);
+        let widgets = self.widgets.clone();
+        glib::spawn_future_local(async move {
+            let result = gio::spawn_blocking(|| {
+                SnapshotsManagerHelperClient::new().and_then(|client| {
+                    Ok((
+                        client.get_automation_config()?,
+                        client.get_automatic_space_status()?,
+                        client.get_apt_snapshot_policy()?,
+                    ))
+                })
+            })
+            .await
+            .map_err(|_| anyhow::anyhow!("The settings query stopped unexpectedly"))
+            .and_then(|result| result);
+
+            if widgets.parent.upgrade().is_none() {
+                return;
+            }
+            match result {
+                Ok((config, (system_paused, home_paused), (apt_before, apt_after))) => {
+                    widgets.syncing.set(true);
+                    widgets.apt_before.set_active(apt_before);
+                    widgets.apt_after.set_active(apt_after);
+                    widgets
+                        .minimum_free_space
+                        .set_value(f64::from(config.minimum_free_space_gib));
+                    *widgets.draft.borrow_mut() = Some(config);
+                    widgets.syncing.set(false);
+                    apply_scope_to_controls(&widgets, widgets.active_scope.get());
+
+                    let paused_description = match (system_paused, home_paused) {
+                        (true, true) => Some(tr(
+                            "System and Home snapshots are waiting for more free space.",
+                        )),
+                        (true, false) => {
+                            Some(tr("System snapshots are waiting for more free space."))
+                        }
+                        (false, true) => {
+                            Some(tr("Home snapshots are waiting for more free space."))
+                        }
+                        (false, false) => None,
+                    };
+                    if let Some(description) = paused_description {
+                        widgets.low_space_status.set_subtitle(&description);
+                        widgets.low_space_status.set_visible(true);
+                    } else {
+                        widgets.low_space_status.set_visible(false);
+                    }
+                    set_controls_sensitive(&widgets, true);
                 }
-                set_controls_sensitive(
-                    &[&enabled_load, &cleanup_load, &yearly_load],
-                    &[&all_load, &daily_load, &weekly_load, &monthly_load],
-                    true,
-                );
-                save_load.set_sensitive(true);
-                interval_load.set_sensitive(true);
-                minimum_free_space_load.set_sensitive(true);
+                Err(problem) => {
+                    log::warn!("Could not load automatic snapshot settings: {problem}");
+                }
             }
-            Err(problem) => {
-                show_error(&window_load, &problem.to_string());
-            }
+        });
+    }
+}
+
+fn connect_scope_switch(widgets: &AutomationWidgets) {
+    let w = widgets.clone();
+    widgets.system_btn.connect_toggled(move |btn| {
+        if btn.is_active() && w.active_scope.get() != SnapshotScope::System {
+            capture_current_scope_into_draft(&w);
+            w.active_scope.set(SnapshotScope::System);
+            apply_scope_to_controls(&w, SnapshotScope::System);
         }
     });
+    let w = widgets.clone();
+    widgets.home_btn.connect_toggled(move |btn| {
+        if btn.is_active() && w.active_scope.get() != SnapshotScope::Home {
+            capture_current_scope_into_draft(&w);
+            w.active_scope.set(SnapshotScope::Home);
+            apply_scope_to_controls(&w, SnapshotScope::Home);
+        }
+    });
+}
 
-    let window_save = window.clone();
-    save.connect_clicked(move |button| {
-        let policy = RetentionPolicy {
-            is_auto_snapshot_enabled: enabled.is_active(),
-            snapshot_interval_hours: interval.value().round() as u32,
-            is_auto_cleanup_enabled: cleanup.is_active(),
-            keep_all_hours: all.value().round() as u32,
-            keep_daily_days: daily.value().round() as u32,
-            keep_weekly_days: weekly.value().round() as u32,
-            keep_monthly_days: monthly.value().round() as u32,
-            keep_yearly: yearly.is_active(),
+fn read_policy_from_controls(widgets: &AutomationWidgets) -> RetentionPolicy {
+    RetentionPolicy {
+        is_auto_snapshot_enabled: widgets.enabled.is_active(),
+        snapshot_interval_hours: widgets.interval.value().round() as u32,
+        is_auto_cleanup_enabled: widgets.cleanup.is_active(),
+        keep_all_hours: widgets.all.value().round() as u32,
+        keep_daily_days: widgets.daily.value().round() as u32,
+        keep_weekly_days: widgets.weekly.value().round() as u32,
+        keep_monthly_days: widgets.monthly.value().round() as u32,
+        keep_yearly: widgets.yearly.is_active(),
+    }
+}
+
+fn capture_current_scope_into_draft(widgets: &AutomationWidgets) {
+    if widgets.syncing.get() {
+        return;
+    }
+    if let Some(config) = widgets.draft.borrow_mut().as_mut() {
+        let policy = read_policy_from_controls(widgets);
+        match widgets.active_scope.get() {
+            SnapshotScope::System => config.system = policy,
+            SnapshotScope::Home => config.home = policy,
+        }
+        config.minimum_free_space_gib = widgets.minimum_free_space.value().round() as u32;
+    }
+}
+
+fn apply_scope_to_controls(widgets: &AutomationWidgets, scope: SnapshotScope) {
+    widgets.schedule_group.set_title(&match scope {
+        SnapshotScope::System => tr("Automatic System Snapshots"),
+        SnapshotScope::Home => tr("Automatic Home Snapshots"),
+    });
+    let policy = widgets.draft.borrow().as_ref().map(|config| match scope {
+        SnapshotScope::System => config.system.clone(),
+        SnapshotScope::Home => config.home.clone(),
+    });
+    let Some(policy) = policy else {
+        return;
+    };
+    widgets.syncing.set(true);
+    widgets.enabled.set_active(policy.is_auto_snapshot_enabled);
+    widgets
+        .interval
+        .set_value(f64::from(policy.snapshot_interval_hours));
+    widgets.cleanup.set_active(policy.is_auto_cleanup_enabled);
+    widgets.all.set_value(f64::from(policy.keep_all_hours));
+    widgets.daily.set_value(f64::from(policy.keep_daily_days));
+    widgets.weekly.set_value(f64::from(policy.keep_weekly_days));
+    widgets
+        .monthly
+        .set_value(f64::from(policy.keep_monthly_days));
+    widgets.yearly.set_active(policy.keep_yearly);
+    widgets.syncing.set(false);
+}
+
+fn connect_save(widgets: &AutomationWidgets) {
+    let w = widgets.clone();
+    widgets.save.connect_clicked(move |button| {
+        capture_current_scope_into_draft(&w);
+        let Some(draft) = w.draft.borrow().clone() else {
+            return;
         };
-        let minimum_free_space_gib = minimum_free_space.value().round() as u32;
-        if let Err(problem) = policy.validate() {
-            show_error(&window_save, &problem.to_string());
+        if let Err(problem) = draft.system.validate().and_then(|()| draft.home.validate()) {
+            if let Some(parent) = w.parent.upgrade() {
+                show_error(&parent, &problem.to_string());
+            }
             return;
         }
+        let apt_before = w.apt_before.is_active();
+        let apt_after = w.apt_after.is_active();
+        let system_policy = draft.system;
+        let home_policy = draft.home;
+        let minimum_free_space_gib = draft.minimum_free_space_gib;
+
         button.set_sensitive(false);
         button.set_label(&tr("Saving…"));
-        let weak_window = window_save.downgrade();
-        let weak_button = button.downgrade();
+        let w = w.clone();
         glib::spawn_future_local(async move {
             let result = gio::spawn_blocking(move || -> anyhow::Result<()> {
                 let client = SnapshotsManagerHelperClient::new()?;
-                let mut config = client.get_automation_config()?;
-                match scope {
-                    SnapshotScope::System => config.system = policy,
-                    SnapshotScope::Home => config.home = policy,
+                let apt = client.save_apt_snapshot_policy(apt_before, apt_after)?;
+                if !apt.0 {
+                    anyhow::bail!(apt.1);
                 }
+                let mut config = client.get_automation_config()?;
+                config.system = system_policy;
+                config.home = home_policy;
                 config.minimum_free_space_gib = minimum_free_space_gib;
                 let saved = client.save_automation_config(&config)?;
                 if !saved.0 {
@@ -209,24 +380,23 @@ pub fn show(parent: &adw::ApplicationWindow, scope: SnapshotScope) {
             .await
             .map_err(|_| anyhow::anyhow!("The settings update stopped unexpectedly"))
             .and_then(|result| result);
-            let Some(window) = weak_window.upgrade() else {
-                return;
-            };
+
+            w.save.set_label(&tr("Save Settings"));
+            w.save.set_sensitive(true);
             match result {
                 Ok(()) => {
-                    window.close();
+                    if let Some(toasts) = w.toasts.upgrade() {
+                        toasts.add_toast(adw::Toast::new(&tr("Settings saved")));
+                    }
                 }
                 Err(problem) => {
-                    if let Some(button) = weak_button.upgrade() {
-                        button.set_label(&tr("Save"));
-                        button.set_sensitive(true);
+                    if let Some(parent) = w.parent.upgrade() {
+                        show_error(&parent, &problem.to_string());
                     }
-                    show_error(&window, &problem.to_string());
                 }
             }
         });
     });
-    window.present();
 }
 
 fn spin_row(title: &str, suffix: &str, min: u32, max: u32) -> adw::SpinRow {
@@ -244,16 +414,30 @@ fn spin_row(title: &str, suffix: &str, min: u32, max: u32) -> adw::SpinRow {
     row
 }
 
-fn set_controls_sensitive(switches: &[&adw::SwitchRow], spins: &[&adw::SpinRow], sensitive: bool) {
-    for row in switches {
+fn set_controls_sensitive(widgets: &AutomationWidgets, sensitive: bool) {
+    for row in [
+        &widgets.enabled,
+        &widgets.cleanup,
+        &widgets.yearly,
+        &widgets.apt_before,
+        &widgets.apt_after,
+    ] {
         row.set_sensitive(sensitive);
     }
-    for row in spins {
+    for row in [
+        &widgets.interval,
+        &widgets.all,
+        &widgets.daily,
+        &widgets.weekly,
+        &widgets.monthly,
+        &widgets.minimum_free_space,
+    ] {
         row.set_sensitive(sensitive);
     }
+    widgets.save.set_sensitive(sensitive);
 }
 
-fn show_error(parent: &adw::PreferencesWindow, message: &str) {
+fn show_error(parent: &adw::ApplicationWindow, message: &str) {
     let dialog = adw::MessageDialog::new(
         Some(parent),
         Some(&tr("Could Not Save Settings")),

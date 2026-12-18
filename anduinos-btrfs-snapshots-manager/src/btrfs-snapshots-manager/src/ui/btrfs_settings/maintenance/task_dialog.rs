@@ -147,7 +147,7 @@ pub(super) fn update_control(control: &MaintenanceControl, status: &str, operati
 }
 
 pub(super) fn start(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     control: &MaintenanceControl,
     operation: TaskKind,
 ) {
@@ -194,7 +194,7 @@ pub(super) fn start(
 }
 
 pub(super) fn show(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     control: &MaintenanceControl,
     operation: TaskKind,
     baseline_generation: Option<u64>,
@@ -255,7 +255,7 @@ pub(super) fn show(
 }
 
 fn connect_cancel(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     window: &adw::Window,
     cancel: &gtk::Button,
     operation: TaskKind,
@@ -290,7 +290,7 @@ fn connect_cancel(
 }
 
 fn monitor(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     control: &MaintenanceControl,
     widgets: &ProgressWidgets,
     operation: TaskKind,
@@ -389,7 +389,7 @@ fn monitor(
 }
 
 fn close_with_error(
-    weak_parent: &glib::WeakRef<adw::PreferencesWindow>,
+    weak_parent: &glib::WeakRef<adw::ApplicationWindow>,
     weak_window: &glib::WeakRef<adw::Window>,
     control: &MaintenanceControl,
     operation: TaskKind,
@@ -424,7 +424,7 @@ pub(super) fn append_elapsed(lines: &mut Vec<String>, elapsed_seconds: Option<u6
 }
 
 fn show_result_dialog(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     status: &BtrfsFilesystemStatus,
     operation: TaskKind,
 ) {
