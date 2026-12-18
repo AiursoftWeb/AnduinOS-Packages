@@ -1,0 +1,9 @@
+# AnduinOS storage I/O scheduler tuning by physical medium
+# NVMe: direct hardware multi-queue with lowest latency
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="nvme[0-9]*n[0-9]*", ATTR{queue/rotational}=="0", TEST=="queue/scheduler", ATTR{queue/scheduler}="none"
+
+# Non-rotational SATA/SCSI SSD, eMMC, and SD media: mq-deadline
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ATTR{queue/rotational}=="0", TEST=="queue/scheduler", ATTR{queue/scheduler}="mq-deadline"
+
+# Rotational HDDs: BFQ for interactive desktop responsiveness under heavy I/O
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", TEST=="queue/scheduler", ATTR{queue/scheduler}="bfq"

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 from pathlib import Path
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -28,32 +30,45 @@ def _parse_sysctl_file(path: Path) -> dict[str, str]:
 class SystemTweaksContractTests(unittest.TestCase):
     def test_aosproj_ships_expected_dropins_and_keeps_system_conf_untouched(self):
         tree = ET.parse(PACKAGE_ROOT / "anduinos-system-tweaks.aosproj")
-        includes = {
-            elem.attrib["Include"]: elem.attrib["Target"]
+        targets = {
+            elem.attrib["Target"]: elem.attrib["Include"]
             for elem in tree.findall(".//IncludeFile")
         }
         self.assertEqual(
-            includes.get("assets/60-anduinos-tweaks.conf"),
-            "/etc/sysctl.d/60-anduinos-tweaks.conf",
+            targets.get("/etc/sysctl.d/60-anduinos-tweaks.conf"),
+            "assets/60-anduinos-tweaks.conf",
         )
-        self.assertNotIn("assets/20-anduinos-tweaks.conf", includes)
+        self.assertNotIn("assets/20-anduinos-tweaks.conf", targets.values())
         self.assertEqual(
-            includes.get("assets/20-anduinos-shutdown-timeout.conf"),
-            "/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf",
-        )
-        self.assertEqual(
-            includes.get("assets/20-anduinos-spice-vdagent-shutdown-timeout.conf"),
-            "/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf",
+            targets.get("/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules"),
+            "assets/60-anduinos-io-scheduler.rules",
         )
         self.assertEqual(
-            includes.get("assets/20-anduinos-btrfs-nocow.conf"),
-            "/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf",
+            targets.get("/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf"),
+            "assets/20-anduinos-shutdown-timeout.conf",
+        )
+        self.assertEqual(
+            targets.get("/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf"),
+            "assets/20-anduinos-spice-vdagent-shutdown-timeout.conf",
+        )
+        for unit in ("apt-daily.service", "apt-daily-upgrade.service", "dpkg-db-backup.service"):
+            self.assertEqual(
+                targets.get(f"/usr/lib/systemd/system/{unit}.d/20-anduinos-low-priority.conf"),
+                "assets/20-anduinos-low-priority.conf",
+            )
+        self.assertEqual(
+            targets.get("/usr/lib/systemd/system/man-db.service.d/20-anduinos-low-priority.conf"),
+            "assets/20-anduinos-man-db-low-priority.conf",
+        )
+        self.assertEqual(
+            targets.get("/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf"),
+            "assets/20-anduinos-btrfs-nocow.conf",
         )
         self.assertEqual(
             tree.findtext(".//Breaks"),
             "anduinos-swap-config (<< 2.0.2-2)",
         )
-        for target in includes.values():
+        for target in targets:
             self.assertNotIn(
                 "/systemd/system.conf.d/",
                 target,
@@ -109,6 +124,13 @@ class SystemTweaksContractTests(unittest.TestCase):
         self.assertEqual(desktop_values.get("net.core.default_qdisc"), "fq")
         self.assertEqual(desktop_values.get("net.ipv4.tcp_congestion_control"), "bbr")
         self.assertEqual(desktop_values.get("vm.swappiness"), "10")
+        self.assertEqual(desktop_values.get("vm.dirty_background_bytes"), "67108864")
+        self.assertEqual(desktop_values.get("vm.dirty_bytes"), "268435456")
+        self.assertNotIn("vm.dirty_background_ratio", desktop_values)
+        self.assertNotIn("vm.dirty_ratio", desktop_values)
+        self.assertEqual(desktop_values.get("vm.watermark_boost_factor"), "0")
+        self.assertEqual(desktop_values.get("vm.watermark_scale_factor"), "125")
+        self.assertEqual(desktop_values.get("vm.max_map_count"), "2147483642")
 
         server_conf = REPO_ROOT / "anduinos-system-tweaks-server/assets" / server_name
         if server_conf.is_file():
@@ -207,8 +229,108 @@ class SystemTweaksContractTests(unittest.TestCase):
         self.assertIn("[ -d /run/systemd/system ]", body)
         self.assertIn("command -v systemctl", body)
         self.assertIn("systemctl daemon-reload", body)
+        self.assertIn("[ -S /run/udev/control ]", body)
+        self.assertIn("udevadm control --reload-rules", body)
         self.assertNotIn("mkdir", body)
         self.assertNotIn("chattr", body)
+
+    def test_io_scheduler_udev_rules_cover_nvme_ssd_hdd_and_pass_udevadm_verify(self):
+        rules_path = PACKAGE_ROOT / "assets/60-anduinos-io-scheduler.rules"
+        active_lines = [
+            line.strip()
+            for line in rules_path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(len(active_lines), 3)
+        for line in active_lines:
+            self.assertIn('SUBSYSTEM=="block"', line)
+            self.assertIn('ENV{DEVTYPE}=="disk"', line)
+            self.assertIn('TEST=="queue/scheduler"', line)
+        self.assertTrue(
+            any('KERNEL=="nvme[0-9]*n[0-9]*"' in l and 'ATTR{queue/scheduler}="none"' in l for l in active_lines)
+        )
+        self.assertTrue(
+            any('ATTR{queue/rotational}=="0"' in l and 'ATTR{queue/scheduler}="mq-deadline"' in l for l in active_lines)
+        )
+        self.assertTrue(
+            any('ATTR{queue/rotational}=="1"' in l and 'ATTR{queue/scheduler}="bfq"' in l for l in active_lines)
+        )
+        if shutil.which("udevadm"):
+            result = subprocess.run(
+                ["udevadm", "verify", str(rules_path)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_background_maintenance_low_priority_dropins_and_systemd_verify(self):
+        generic = PACKAGE_ROOT / "assets/20-anduinos-low-priority.conf"
+        generic_lines = [
+            line.strip()
+            for line in generic.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(
+            generic_lines,
+            ["[Service]", "CPUWeight=20", "IOWeight=20", "Nice=10"],
+        )
+
+        mandb = PACKAGE_ROOT / "assets/20-anduinos-man-db-low-priority.conf"
+        mandb_lines = [
+            line.strip()
+            for line in mandb.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(
+            mandb_lines,
+            ["[Service]", "CPUWeight=20", "IOWeight=20"],
+        )
+
+        if shutil.which("systemd-analyze"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                unit_dir = root / "usr/lib/systemd/system"
+                unit_dir.mkdir(parents=True)
+                bin_dir = root / "bin"
+                bin_dir.mkdir()
+                stub_exec = bin_dir / "true"
+                stub_exec.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                stub_exec.chmod(0o755)
+                for unit, dropin in (
+                    ("apt-daily.service", generic),
+                    ("apt-daily-upgrade.service", generic),
+                    ("dpkg-db-backup.service", generic),
+                    ("man-db.service", mandb),
+                ):
+                    (unit_dir / unit).write_text(
+                        "[Unit]\n"
+                        "Description=Test unit\n"
+                        "DefaultDependencies=no\n"
+                        "[Service]\n"
+                        "Type=oneshot\n"
+                        "ExecStart=/bin/true\n",
+                        encoding="utf-8",
+                    )
+                    dropin_dir = unit_dir / f"{unit}.d"
+                    dropin_dir.mkdir()
+                    (dropin_dir / "20-anduinos-low-priority.conf").write_text(
+                        dropin.read_text(encoding="utf-8"),
+                        encoding="utf-8",
+                    )
+                result = subprocess.run(
+                    [
+                        "systemd-analyze",
+                        "verify",
+                        f"--root={root}",
+                        "apt-daily.service",
+                        "apt-daily-upgrade.service",
+                        "dpkg-db-backup.service",
+                        "man-db.service",
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":
