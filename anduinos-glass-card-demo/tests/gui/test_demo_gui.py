@@ -56,6 +56,15 @@ class GlassCardShowcaseGuiTests(unittest.TestCase):
         _pump()
         self.assertTrue(self.win.has_css_class("gcd-light"))
 
+    def test_obsidian_locks_unified_palette_and_restores_accents_on_focus(self):
+        self.win.set_tier("obsidian")
+        _pump()
+        self.assertTrue(all(not b.get_sensitive() for b in self.win._accent_dots.values()))
+
+        self.win.set_tier("focus")
+        _pump()
+        self.assertTrue(all(b.get_sensitive() for b in self.win._accent_dots.values()))
+
     def test_live_token_lab_sliders_override_and_reset_baseline(self):
         self.win.set_dark_mode(True)
         self.win.set_tier("focus")

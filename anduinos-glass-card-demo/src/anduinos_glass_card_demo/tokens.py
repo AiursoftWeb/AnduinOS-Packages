@@ -5,16 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 ACCENT_COLORS: tuple[tuple[str, str, str, str, str], ...] = (
-    # (key, label, bg_hex, dark_text_hex, light_text_hex)
-    ("blue", "Blue", "#3584e4", "#62a0ea", "#1c71d8"),
-    ("teal", "Teal", "#2190a4", "#4db8cc", "#167283"),
-    ("green", "Green", "#3a944a", "#5bc26e", "#2b7a3a"),
-    ("yellow", "Yellow", "#c88800", "#e6ac2e", "#9e6b00"),
-    ("orange", "Orange", "#ed5b00", "#ff8533", "#c64600"),
-    ("red", "Red", "#e62d42", "#f66151", "#c01c28"),
-    ("pink", "Pink", "#d56199", "#ec8ab8", "#b43f78"),
-    ("purple", "Purple", "#9141ac", "#c061cb", "#772e90"),
-    ("slate", "Slate", "#6f8396", "#96aabf", "#4f6375"),
+    # Perceptually balanced OKLCH accents: (key, label, bg_oklch, dark_fg_oklch, light_fg_oklch)
+    ("blue",   "Blue",   "oklch(60% 0.16 254)", "oklch(75% 0.12 252)", "oklch(50% 0.16 254)"),
+    ("teal",   "Teal",   "oklch(60% 0.11 212)", "oklch(75% 0.10 210)", "oklch(48% 0.11 212)"),
+    ("green",  "Green",  "oklch(60% 0.13 148)", "oklch(76% 0.13 148)", "oklch(48% 0.13 148)"),
+    ("yellow", "Yellow", "oklch(64% 0.13 84)",  "oklch(79% 0.13 84)",  "oklch(50% 0.12 82)"),
+    ("orange", "Orange", "oklch(62% 0.17 44)",  "oklch(76% 0.14 48)",  "oklch(51% 0.16 42)"),
+    ("red",    "Red",    "oklch(59% 0.19 20)",  "oklch(74% 0.16 22)",  "oklch(49% 0.18 20)"),
+    ("pink",   "Pink",   "oklch(62% 0.15 352)", "oklch(77% 0.12 350)", "oklch(50% 0.15 352)"),
+    ("purple", "Purple", "oklch(58% 0.16 314)", "oklch(74% 0.14 314)", "oklch(48% 0.15 314)"),
+    ("slate",  "Slate",  "oklch(58% 0.04 244)", "oklch(74% 0.04 244)", "oklch(46% 0.04 244)"),
 )
 
 VALID_ACCENTS: tuple[str, ...] = tuple(item[0] for item in ACCENT_COLORS)
@@ -275,43 +275,67 @@ window.gcd-window overlay-split-view > border {
   padding: 0 12px 12px 12px;
 }
 
-/* ── Shared Glass Card v1.2 Surface Tokens (Dark) ──────────────────────── */
+/* ── Shared Glass Card Surface & OKLCH Semantic Tokens (Dark) ─────────── */
 window.gcd-window.gcd-dark,
 window.gcd-modal.gcd-dark {
   background-image:
-    linear-gradient(225deg, color-mix(in srgb, #3d69a1 22%, transparent) 0%, transparent 54%),
-    linear-gradient(45deg, color-mix(in srgb, #0b1019 46%, transparent) 0%, transparent 60%),
-    linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
+    linear-gradient(225deg, color-mix(in srgb, oklch(52% 0.09 252) 24%, transparent) 0%, transparent 54%),
+    linear-gradient(45deg, color-mix(in srgb, oklch(16% 0.02 256) 48%, transparent) 0%, transparent 60%),
+    linear-gradient(155deg, oklch(25% 0.03 254) 0%, oklch(21% 0.026 256) 56%, oklch(18% 0.024 258) 100%);
   --gcd-surface: rgb(255 255 255 / 5%);
   --gcd-surface-hover: rgb(255 255 255 / 9%);
   --gcd-surface-border: rgb(255 255 255 / 9%);
   --gcd-surface-border-hover: rgba(255, 255, 255, 0.18);
   --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 11%);
-  --gcd-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
-  --gcd-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
+  --gcd-active-bg: color-mix(in srgb, var(--accent-bg-color) 20%, rgb(255 255 255 / 4%));
+  --gcd-active-border: color-mix(in srgb, var(--accent-color) 36%, transparent);
   --gcd-btn-sec-bg: rgb(255 255 255 / 8%);
   --gcd-btn-sec-border: rgb(255 255 255 / 16%);
   --gcd-well-bg: rgb(255 255 255 / 6%);
   --gcd-well-border: rgb(255 255 255 / 9%);
+  /* Concise OKLCH semantic status palette (Dark) */
+  --gcd-success: oklch(76% 0.15 154);
+  --gcd-warning: oklch(80% 0.14 82);
+  --gcd-error:   oklch(72% 0.17 22);
+  --gcd-pro:     oklch(81% 0.09 84);
+  /* In-window blurred Toast surface & opaque crisp Popover surface */
+  --gcd-toast-bg: oklch(21% 0.026 255 / 0.66);
+  --gcd-toast-border: rgb(255 255 255 / 15%);
+  --gcd-toast-shadow: 0 14px 36px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(255 255 255 / 20%);
+  --gcd-popover-bg: oklch(22% 0.024 255 / 0.96);
+  --gcd-popover-border: rgb(255 255 255 / 13%);
+  --gcd-popover-shadow: 0 12px 32px rgb(0 0 0 / 46%), inset 0 1px 0 rgb(255 255 255 / 12%);
 }
 
-/* ── Shared Glass Card v1.2 Surface Tokens (Light) ─────────────────────── */
+/* ── Shared Glass Card Surface & OKLCH Semantic Tokens (Light) ────────── */
 window.gcd-window.gcd-light,
 window.gcd-modal.gcd-light {
   background-image:
-    linear-gradient(225deg, color-mix(in srgb, #bfd6f6 22%, transparent) 0%, transparent 54%),
-    linear-gradient(155deg, #eef2f8 0%, #f5f7fb 58%, #edf1f7 100%);
+    linear-gradient(225deg, color-mix(in srgb, oklch(86% 0.06 250) 26%, transparent) 0%, transparent 54%),
+    linear-gradient(155deg, oklch(95.5% 0.012 252) 0%, oklch(97.2% 0.008 252) 58%, oklch(94.8% 0.013 252) 100%);
   --gcd-surface: rgb(255 255 255 / 78%);
   --gcd-surface-hover: rgb(255 255 255 / 94%);
   --gcd-surface-border: rgb(15 23 42 / 8%);
   --gcd-surface-border-hover: rgba(15, 23, 42, 0.16);
   --gcd-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --gcd-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
-  --gcd-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
+  --gcd-active-border: color-mix(in srgb, var(--accent-bg-color) 30%, transparent);
   --gcd-btn-sec-bg: rgb(255 255 255 / 86%);
   --gcd-btn-sec-border: rgb(15 23 42 / 12%);
   --gcd-well-bg: rgb(15 23 42 / 5%);
   --gcd-well-border: rgb(15 23 42 / 8%);
+  /* Concise OKLCH semantic status palette (Light) */
+  --gcd-success: oklch(50% 0.14 150);
+  --gcd-warning: oklch(54% 0.14 74);
+  --gcd-error:   oklch(51% 0.19 22);
+  --gcd-pro:     oklch(52% 0.11 78);
+  /* In-window blurred Toast surface & opaque crisp Popover surface */
+  --gcd-toast-bg: oklch(99% 0.006 255 / 0.72);
+  --gcd-toast-border: rgb(15 23 42 / 11%);
+  --gcd-toast-shadow: 0 12px 30px rgb(15 23 42 / 15%), inset 0 1px 0 rgb(255 255 255 / 95%);
+  --gcd-popover-bg: oklch(99% 0.005 255 / 0.97);
+  --gcd-popover-border: rgb(15 23 42 / 11%);
+  --gcd-popover-shadow: 0 10px 26px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 96%);
 }
 
 /* ── Three-Tier Sidebar Opacity & Glint / Elevation (Airy / Focus / Obsidian) ── */
@@ -504,38 +528,90 @@ window.gcd-window.gcd-tier-obsidian button.gcd-choice-card.is-selected .gcd-choi
   color: #11151d;
 }
 
-/* ── Pills, Buttons, Accent Dots & Code Preview ────────────────────────── */
+/* ── Pills, Buttons, Accent Dots & Restrained Micro-Glass Controls ─────── */
 .gcd-pill {
   border-radius: 999px;
   padding: 3px 10px;
   font-size: 11.5px;
   font-weight: 700;
+  border: 1px solid transparent;
 }
 .gcd-pill-success {
-  background-color: rgba(46, 194, 126, 0.16);
-  color: #57e389;
-}
-.gcd-light .gcd-pill-success {
-  background-color: rgba(22, 163, 74, 0.12);
-  color: #15803d;
+  background-color: color-mix(in srgb, var(--gcd-success) 16%, transparent);
+  border-color: color-mix(in srgb, var(--gcd-success) 30%, transparent);
+  color: var(--gcd-success);
 }
 .gcd-pill-warning {
-  background-color: alpha(@warning_color, 0.18);
-  color: @warning_color;
+  background-color: color-mix(in srgb, var(--gcd-warning) 16%, transparent);
+  border-color: color-mix(in srgb, var(--gcd-warning) 30%, transparent);
+  color: var(--gcd-warning);
+}
+.gcd-pill-error {
+  background-color: color-mix(in srgb, var(--gcd-error) 16%, transparent);
+  border-color: color-mix(in srgb, var(--gcd-error) 30%, transparent);
+  color: var(--gcd-error);
 }
 .gcd-pill-accent {
-  background-color: color-mix(in srgb, var(--accent-bg-color) 18%, transparent);
+  background-color: color-mix(in srgb, var(--accent-bg-color) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent-color) 32%, transparent);
   color: var(--accent-color);
 }
 .gcd-pill-pro {
-  background-color: rgba(212, 178, 106, 0.18);
-  border: 1px solid rgba(212, 178, 106, 0.42);
-  color: #e9cf93;
+  background-color: color-mix(in srgb, var(--gcd-pro) 16%, transparent);
+  border-color: color-mix(in srgb, var(--gcd-pro) 38%, transparent);
+  color: var(--gcd-pro);
 }
-.gcd-light .gcd-pill-pro {
-  background-color: rgba(176, 132, 42, 0.14);
-  border-color: rgba(154, 117, 42, 0.42);
-  color: #7c5b16;
+
+/* Crisp high-opacity Popovers (Wayland xdg_popup cannot blur parent window pixels) */
+window.gcd-window popover > contents,
+window.gcd-modal popover > contents {
+  background-color: var(--gcd-popover-bg);
+  background-image: none;
+  border: 1px solid var(--gcd-popover-border);
+  border-radius: 14px;
+  box-shadow: var(--gcd-popover-shadow);
+  padding: 6px;
+}
+window.gcd-window popover listview > row,
+window.gcd-window popover modelbutton {
+  border-radius: 9px;
+  transition: background-color 120ms ease;
+}
+window.gcd-window popover listview > row:hover,
+window.gcd-window popover modelbutton:hover {
+  background-color: var(--gcd-surface-hover);
+}
+window.gcd-window popover listview > row:selected {
+  background-color: var(--gcd-active-bg);
+}
+
+/* True in-window frosted glass Toast (renders inside the GtkWindow scene graph) */
+window.gcd-window toast {
+  background-color: var(--gcd-toast-bg);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--gcd-toast-border);
+  box-shadow: var(--gcd-toast-shadow);
+  border-radius: 999px;
+}
+
+/* Restrained Glass Slider */
+window.gcd-window scale trough {
+  min-height: 6px;
+  border-radius: 999px;
+  background-color: var(--gcd-well-bg);
+  border: 1px solid var(--gcd-well-border);
+}
+window.gcd-window scale highlight {
+  border-radius: 999px;
+  background-color: var(--accent-bg-color);
+}
+window.gcd-window scale slider {
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, #ffffff 90%, var(--accent-bg-color));
+  border: 1px solid rgb(255 255 255 / 55%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 90%);
 }
 
 button.gcd-btn-secondary {
@@ -605,4 +681,34 @@ button.gcd-accent-dot.is-selected {
 """
     + "\n"
     + _accent_css_rules()
+    + """
+/* Unified Pro Black-Gold Theme Override for Obsidian (placed after 9-accent rules
+   so sidebar, badges, switches, and primary buttons share ONE cohesive champagne palette) */
+window.gcd-window.gcd-dark.gcd-tier-obsidian,
+window.gcd-modal.gcd-dark.gcd-tier-obsidian {
+  --gcd-accent: oklch(76% 0.095 82);
+  --accent-bg-color: oklch(76% 0.095 82);
+  --accent-color: oklch(83% 0.09 84);
+  --accent-fg-color: #14120c;
+  --gcd-active-bg: color-mix(in srgb, oklch(76% 0.095 82) 16%, rgb(255 255 255 / 4%));
+  --gcd-active-border: color-mix(in srgb, oklch(83% 0.09 84) 36%, transparent);
+}
+window.gcd-window.gcd-light.gcd-tier-obsidian,
+window.gcd-modal.gcd-light.gcd-tier-obsidian {
+  --gcd-accent: oklch(54% 0.105 78);
+  --accent-bg-color: oklch(54% 0.105 78);
+  --accent-color: oklch(46% 0.105 78);
+  --accent-fg-color: #ffffff;
+  --gcd-active-bg: color-mix(in srgb, oklch(66% 0.10 80) 15%, rgb(255 255 255 / 76%));
+  --gcd-active-border: color-mix(in srgb, oklch(54% 0.105 78) 36%, transparent);
+}
+window.gcd-window.gcd-dark.gcd-tier-obsidian .suggested-action {
+  color: #14120c;
+}
+window.gcd-window.gcd-dark.gcd-tier-obsidian button.gcd-nav-row.is-active .gcd-nav-icon,
+window.gcd-window.gcd-dark.gcd-tier-obsidian button.gcd-choice-card.is-selected .gcd-choice-check {
+  background-color: var(--accent-bg-color);
+  color: #14120c;
+}
+"""
 )
