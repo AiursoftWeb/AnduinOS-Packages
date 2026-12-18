@@ -420,11 +420,12 @@ and Light card elevation steps linearly `+5%` across **`4% → 9% → 14%`**):
 |---|---|---|---|
 | **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`, `anduinos-about` Standard) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 18%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 | **Focus** | Serious system configuration, hardware & rescue tools (`anduinos-control-panel`, future `driver-center` / `rescue-center`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
-| **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro, `anduinos-about` Pro, future `offline-updater`) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 25%)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)`<br>`glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro, `anduinos-about` Pro, `anduinos-offline-updater`) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 25%)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)`<br>`glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 
-Single-page windows without a sidebar (such as `anduinos-about`) use the shared
-surface tokens, transparent chrome, and their matching tier's `glint` (Airy for
-Standard edition, Obsidian for Pro edition).
+Single-page windows without a sidebar (such as `anduinos-about` and
+`anduinos-offline-updater`) use the shared surface tokens, transparent chrome,
+and their matching tier's `glint` (Airy for Standard edition, Obsidian for Pro
+edition).
 
 ## Boot stack policy
 
