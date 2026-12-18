@@ -427,46 +427,54 @@ APPEARANCE_CSS = """
   --headerbar-shade-color: transparent;
   --headerbar-border-color: transparent;
   --view-bg-color: transparent;
+  --card-shade-color: transparent;
 }
 .appearance-window.appearance-dark {
   background-image:
     linear-gradient(225deg, color-mix(in srgb, #3d69a1 22%, transparent) 0%, transparent 54%),
     linear-gradient(45deg, color-mix(in srgb, #0b1019 46%, transparent) 0%, transparent 60%),
     linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
-  /* Glass Card Tier 1 (24% airy): visual & welcome apps */
+  /* Glass Card Tier 1 (Airy): visual & welcome apps */
   --sidebar-bg-color: rgb(0 0 0 / 24%);
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
-  --app-sidebar-border: rgba(255, 255, 255, 0.08);
-  --app-surface: rgba(255, 255, 255, 0.05);
-  --app-surface-hover: rgba(255, 255, 255, 0.09);
-  --app-surface-border: rgba(255, 255, 255, 0.095);
-  --app-active-bg: color-mix(in srgb, var(--app-accent) 22%, rgba(255, 255, 255, 0.03));
+  /* Shared Glass Card Surface Tokens (Dark) */
+  --app-surface: rgb(255 255 255 / 5%);
+  --app-surface-hover: rgb(255 255 255 / 9%);
+  --app-surface-border: rgb(255 255 255 / 9%);
+  --app-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --app-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --app-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
 }
 .appearance-window.appearance-light {
   background-image:
     linear-gradient(225deg, color-mix(in srgb, #bfd6f6 20%, transparent) 0%, transparent 54%),
     linear-gradient(155deg, #eef2f8 0%, #f5f7fb 100%);
-  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
-  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
-  --sidebar-shade-color: rgb(0 0 0 / 6%);
-  --sidebar-border-color: rgb(0 0 0 / 7%);
-  --app-sidebar-border: rgba(15, 23, 42, 0.08);
-  --app-surface: rgba(255, 255, 255, 0.80);
-  --app-surface-hover: rgba(255, 255, 255, 0.96);
-  --app-surface-border: rgba(15, 23, 42, 0.09);
-  --app-active-bg: color-mix(in srgb, var(--app-accent) 13%, rgba(255, 255, 255, 0.76));
+  /* Glass Card Tier 1 (Airy): visual & welcome apps */
+  --sidebar-bg-color: rgb(15 23 42 / 4%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 3%);
+  --sidebar-shade-color: rgb(15 23 42 / 6%);
+  --sidebar-border-color: rgb(15 23 42 / 8%);
+  /* Shared Glass Card Surface Tokens (Light) */
+  --app-surface: rgb(255 255 255 / 78%);
+  --app-surface-hover: rgb(255 255 255 / 94%);
+  --app-surface-border: rgb(15 23 42 / 8%);
+  --app-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --app-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --app-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
 }
 
 .appearance-window headerbar {
   background: transparent;
   box-shadow: none;
 }
+.appearance-window overlay-split-view > border {
+  background: var(--sidebar-border-color);
+}
 
 .appearance-sidebar {
   background-color: transparent;
-  border-right: 1px solid var(--app-sidebar-border);
   padding: 0 12px 14px 12px;
 }
 .appearance-sidebar-controls {
@@ -501,7 +509,7 @@ button.appearance-nav-row:hover {
 }
 button.appearance-nav-row.is-active {
   background-color: var(--app-active-bg);
-  border-color: color-mix(in srgb, var(--accent-color) 28%, transparent);
+  border-color: var(--app-active-border);
 }
 .appearance-nav-icon {
   min-width: 30px;
@@ -529,7 +537,7 @@ button.appearance-nav-row.is-active {
 .appearance-window preferencesgroup list.boxed-list {
   background-color: var(--app-surface);
   border: 1px solid var(--app-surface-border);
-  box-shadow: none;
+  box-shadow: var(--app-surface-glint);
 }
 .appearance-window preferencesgroup list.boxed-list > row {
   background-color: transparent;
@@ -543,7 +551,7 @@ button.appearance-choice-card.suggested-action {
   border: 1.5px solid var(--app-surface-border);
   border-radius: 14px;
   padding: 10px 11px 9px 11px;
-  box-shadow: none;
+  box-shadow: var(--app-surface-glint);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 button.appearance-choice-card:hover,

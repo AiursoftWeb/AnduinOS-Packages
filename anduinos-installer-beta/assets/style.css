@@ -25,15 +25,19 @@ window.installer-window.installer-dark {
   --accent-bg-color: #4a8fd6;
   --accent-color: #7ccdff;
 
+  /* Glass Card Tier 1 (Airy) */
   --sidebar-bg-color: rgb(0 0 0 / 24%);
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
 
-  --installer-surface: rgb(255 255 255 / 5.5%);
-  --installer-surface-hover: rgb(255 255 255 / 9.5%);
-  --installer-active-bg: rgb(74 143 214 / 18%);
-  --installer-active-border: rgb(124 205 255 / 44%);
+  /* Shared Glass Card Surface Tokens (Dark) */
+  --installer-surface: rgb(255 255 255 / 5%);
+  --installer-surface-hover: rgb(255 255 255 / 9%);
+  --installer-surface-border: rgb(255 255 255 / 9%);
+  --installer-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --installer-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --installer-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --installer-hairline: rgb(255 255 255 / 7%);
   --installer-muted-fg: rgb(255 255 255 / 58%);
   --installer-subtle-fg: rgb(255 255 255 / 42%);
@@ -113,16 +117,20 @@ window.installer-window.installer-light {
   --accent-bg-color: #2c74c7;
   --accent-color: #1f62b0;
 
-  --sidebar-bg-color: rgb(255 255 255 / 52%);
-  --sidebar-backdrop-color: rgb(255 255 255 / 44%);
-  --sidebar-shade-color: rgb(15 23 36 / 8%);
-  --sidebar-border-color: rgb(15 23 36 / 8%);
+  /* Glass Card Tier 1 (Airy) */
+  --sidebar-bg-color: rgb(15 23 42 / 4%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 3%);
+  --sidebar-shade-color: rgb(15 23 42 / 6%);
+  --sidebar-border-color: rgb(15 23 42 / 8%);
 
-  --installer-surface: rgb(255 255 255 / 66%);
-  --installer-surface-hover: rgb(255 255 255 / 84%);
-  --installer-active-bg: rgb(44 116 199 / 13%);
-  --installer-active-border: rgb(44 116 199 / 46%);
-  --installer-hairline: rgb(15 23 36 / 8%);
+  /* Shared Glass Card Surface Tokens (Light) */
+  --installer-surface: rgb(255 255 255 / 78%);
+  --installer-surface-hover: rgb(255 255 255 / 94%);
+  --installer-surface-border: rgb(15 23 42 / 8%);
+  --installer-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --installer-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --installer-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
+  --installer-hairline: rgb(15 23 42 / 8%);
   --installer-muted-fg: rgb(15 23 36 / 60%);
   --installer-subtle-fg: rgb(15 23 36 / 44%);
   --installer-done-bg: rgb(28 138 92 / 14%);
@@ -212,9 +220,12 @@ window.installer-window headerbar menubutton > togglebutton:focus:not(:focus-vis
 }
 
 /* ── Left 6-stage step sidebar ────────────────────────────────────────────── */
+window.installer-window overlay-split-view > border {
+  background: var(--sidebar-border-color);
+}
+
 .installer-step-sidebar {
-  background-color: var(--sidebar-bg-color, alpha(@window_fg_color, 0.04));
-  border-right: 1px solid var(--sidebar-border-color, alpha(@window_fg_color, 0.08));
+  background-color: transparent;
 }
 
 .installer-sidebar-controls {
@@ -343,15 +354,17 @@ image.installer-step-icon-upcoming {
 
 .installer-card {
   background-color: var(--installer-surface, alpha(@window_fg_color, 0.05));
-  border: none;
-  border-radius: 16px;
+  border: 1px solid var(--installer-surface-border, alpha(@window_fg_color, 0.09));
+  box-shadow: var(--installer-surface-glint, none);
+  border-radius: 14px;
   padding: 16px;
 }
 
 .installer-list-card {
-  background-color: var(--installer-surface, alpha(@window_fg_color, 0.04));
-  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
-  border-radius: 16px;
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.05));
+  border: 1px solid var(--installer-surface-border, alpha(@window_fg_color, 0.09));
+  box-shadow: var(--installer-surface-glint, none);
+  border-radius: 14px;
 }
 
 .installer-list-card > scrolledwindow,
@@ -446,11 +459,11 @@ listview.installer-list-view {
 }
 
 .strategy-card {
-  background-color: var(--installer-surface, alpha(@window_fg_color, 0.055));
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.05));
   background-image: none;
-  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.08));
-  border-radius: 16px;
-  box-shadow: none;
+  border: 1px solid var(--installer-surface-border, alpha(@window_fg_color, 0.09));
+  border-radius: 14px;
+  box-shadow: var(--installer-surface-glint, none);
   padding: 13px 18px;
 }
 
@@ -497,8 +510,9 @@ listview.installer-list-view {
 }
 
 .installer-callout {
-  background-color: var(--installer-surface, alpha(@window_fg_color, 0.06));
-  border: 1px solid var(--installer-hairline, alpha(@window_fg_color, 0.10));
+  background-color: var(--installer-surface, alpha(@window_fg_color, 0.05));
+  border: 1px solid var(--installer-surface-border, alpha(@window_fg_color, 0.09));
+  box-shadow: var(--installer-surface-glint, none);
   border-radius: 14px;
   padding: 11px 16px;
 }

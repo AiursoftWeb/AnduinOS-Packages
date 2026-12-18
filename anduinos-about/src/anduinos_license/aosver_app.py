@@ -327,6 +327,12 @@ def _build_gtk_app():
         --aosver-accent: #3584e4;
         --accent-bg-color: #3584e4;
         --accent-color: #62a0ea;
+        --headerbar-bg-color: transparent;
+        --headerbar-backdrop-color: transparent;
+        --headerbar-shade-color: transparent;
+        --headerbar-border-color: transparent;
+        --view-bg-color: transparent;
+        --card-shade-color: transparent;
     }
     .aosver-window.aosver-light {
         --accent-color: #1c71d8;
@@ -338,18 +344,22 @@ def _build_gtk_app():
             linear-gradient(225deg, color-mix(in srgb, #3d69a1 24%, transparent) 0%, transparent 56%),
             linear-gradient(45deg, color-mix(in srgb, #0b1019 48%, transparent) 0%, transparent 60%),
             linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
-        --aosver-surface: rgba(255, 255, 255, 0.05);
-        --aosver-surface-hover: rgba(255, 255, 255, 0.095);
-        --aosver-border: rgba(255, 255, 255, 0.095);
+        /* Shared Glass Card Surface Tokens (Dark) */
+        --aosver-surface: rgb(255 255 255 / 5%);
+        --aosver-surface-hover: rgb(255 255 255 / 9%);
+        --aosver-border: rgb(255 255 255 / 9%);
+        --aosver-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
         --aosver-border-hover: rgba(98, 160, 234, 0.38);
     }
     .aosver-window.aosver-light {
         background-image:
             linear-gradient(225deg, color-mix(in srgb, #bfd6f6 22%, transparent) 0%, transparent 56%),
             linear-gradient(155deg, #eef2f8 0%, #f5f7fb 100%);
-        --aosver-surface: rgba(255, 255, 255, 0.80);
-        --aosver-surface-hover: rgba(255, 255, 255, 0.96);
-        --aosver-border: rgba(15, 23, 42, 0.09);
+        /* Shared Glass Card Surface Tokens (Light) */
+        --aosver-surface: rgb(255 255 255 / 78%);
+        --aosver-surface-hover: rgb(255 255 255 / 94%);
+        --aosver-border: rgb(15 23 42 / 8%);
+        --aosver-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
         --aosver-border-hover: rgba(28, 113, 216, 0.34);
     }
 
@@ -431,7 +441,7 @@ def _build_gtk_app():
         border: 1px solid var(--aosver-border);
         border-radius: 14px;
         padding: 11px 13px;
-        box-shadow: none;
+        box-shadow: var(--aosver-glint);
         font-weight: 400;
         transition: background-color 140ms ease, border-color 140ms ease;
     }
@@ -498,7 +508,8 @@ def _build_gtk_app():
     .aosver-license-card {
         background-color: var(--aosver-surface);
         border: 1px solid var(--aosver-border);
-        border-radius: 13px;
+        box-shadow: var(--aosver-glint);
+        border-radius: 14px;
         padding: 6px 12px;
     }
     .aosver-license-summary {
@@ -518,7 +529,8 @@ def _build_gtk_app():
     .aosver-notice-card {
         background-color: var(--aosver-surface);
         border: 1px solid var(--aosver-border);
-        border-radius: 13px;
+        box-shadow: var(--aosver-glint);
+        border-radius: 14px;
         padding: 12px 14px;
     }
     .aosver-notice-card.is-warning {

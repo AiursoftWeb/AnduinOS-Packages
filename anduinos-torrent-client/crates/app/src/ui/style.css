@@ -37,7 +37,7 @@ window.atc-window.tinted headerbar,
 window.atc-window.tinted toolbarview,
 window.atc-window.tinted scrolledwindow,
 window.atc-window.tinted listview.torrent-list,
-window.atc-window.tinted listbox.nav-list {
+window.atc-window.tinted list.nav-list {
   background: transparent;
   background-color: transparent;
   box-shadow: none;
@@ -56,14 +56,20 @@ window.atc-window headerbar menubutton > togglebutton:focus:not(:focus-visible) 
  * (Rich warm/cool top-right illumination fading into deep velvety shadow)
  * ============================================================================ */
 window.atc-window.atc-dark.tinted {
+  /* Glass Card Tier 1 (Airy) */
   --sidebar-bg-color: rgb(0 0 0 / 24%);
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
-  --sidebar-border-color: rgb(255 255 255 / 6%);
+  --sidebar-border-color: rgb(255 255 255 / 7%);
 
-  --atc-surface: rgb(255 255 255 / 5.5%);
-  --atc-surface-hover: rgb(255 255 255 / 9.5%);
+  /* Shared Glass Card Surface Tokens (Dark) */
+  --atc-surface: rgb(255 255 255 / 5%);
+  --atc-surface-hover: rgb(255 255 255 / 9%);
   --atc-surface-selected: rgb(255 255 255 / 13%);
+  --atc-surface-border: rgb(255 255 255 / 9%);
+  --atc-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --atc-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --atc-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --atc-pill-bg: rgb(255 255 255 / 9%);
   --atc-divider: rgb(255 255 255 / 7%);
 
@@ -146,16 +152,22 @@ window.atc-window.atc-dark.tint-error {
  * LIGHT MODE — Soft Airy Studio Pastels
  * ============================================================================ */
 window.atc-window.atc-light.tinted {
-  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
-  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
-  --sidebar-shade-color: rgb(0 0 0 / 6%);
-  --sidebar-border-color: rgb(0 0 0 / 7%);
+  /* Glass Card Tier 1 (Airy) */
+  --sidebar-bg-color: rgb(15 23 42 / 4%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 3%);
+  --sidebar-shade-color: rgb(15 23 42 / 6%);
+  --sidebar-border-color: rgb(15 23 42 / 8%);
 
-  --atc-surface: rgb(255 255 255 / 62%);
-  --atc-surface-hover: rgb(255 255 255 / 82%);
-  --atc-surface-selected: rgb(255 255 255 / 94%);
-  --atc-pill-bg: rgb(0 0 0 / 6%);
-  --atc-divider: rgb(0 0 0 / 8%);
+  /* Shared Glass Card Surface Tokens (Light) */
+  --atc-surface: rgb(255 255 255 / 78%);
+  --atc-surface-hover: rgb(255 255 255 / 94%);
+  --atc-surface-selected: rgb(255 255 255 / 98%);
+  --atc-surface-border: rgb(15 23 42 / 8%);
+  --atc-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --atc-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --atc-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
+  --atc-pill-bg: rgb(15 23 42 / 6%);
+  --atc-divider: rgb(15 23 42 / 8%);
 
   --atc-dl-text: #156594;
   --atc-ul-text: #563d99;
@@ -166,40 +178,54 @@ window.atc-window.atc-light.tinted {
 }
 
 window.atc-window.atc-light.tint-all {
+  --accent-bg-color: #3584e4;
+  --accent-color: #1c71d8;
   background:
     linear-gradient(220deg, color-mix(in srgb, #bad4f5 52%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #eef3fa 0%, #f5f7fb 100%);
 }
 
 window.atc-window.atc-light.tint-downloading {
+  --accent-bg-color: #2190a4;
+  --accent-color: #167283;
   background:
     linear-gradient(220deg, color-mix(in srgb, #a2dcf2 52%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #ebf6fa 0%, #f3f9fc 100%);
 }
 
 window.atc-window.atc-light.tint-seeding {
+  --accent-bg-color: #7c5cc4;
+  --accent-color: #563d99;
   background:
     linear-gradient(220deg, color-mix(in srgb, #d0c2f8 52%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #f2eefc 0%, #f7f5fc 100%);
 }
 
 window.atc-window.atc-light.tint-completed {
+  --accent-bg-color: #2b8a57;
+  --accent-color: #16734d;
   background:
     linear-gradient(220deg, color-mix(in srgb, #a6e8cc 50%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #ecf8f2 0%, #f4fbf8 100%);
 }
 
 window.atc-window.atc-light.tint-stalled {
+  --accent-bg-color: #c65a30;
+  --accent-color: #a84220;
   background:
     linear-gradient(220deg, color-mix(in srgb, #f6c6b0 52%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #fbf2ed 0%, #fdf7f4 100%);
 }
 
 window.atc-window.atc-light.tint-paused {
+  --accent-bg-color: #6f8396;
+  --accent-color: #4f6375;
   background: linear-gradient(155deg, #eef0f4 0%, #f5f6f8 100%);
 }
 
 window.atc-window.atc-light.tint-error {
+  --accent-bg-color: #c94a4a;
+  --accent-color: #a82420;
   background:
     linear-gradient(220deg, color-mix(in srgb, #f4b8b8 52%, transparent) 0%, transparent 58%),
     linear-gradient(155deg, #fbf0f0 0%, #fdf6f6 100%);
@@ -238,28 +264,33 @@ window.atc-window:not(.tinted) {
   background: transparent;
 }
 
-window.atc-window listbox.nav-list {
+window.atc-window.tinted overlay-split-view > border {
+  background: var(--sidebar-border-color);
+}
+
+window.atc-window list.nav-list {
   padding: 6px 6px;
 }
 
-window.atc-window listbox.nav-list > row {
-  margin: 4px 6px;
-  padding: 9px 10px;
-  min-height: 50px;
-  border-radius: 10px;
+window.atc-window list.nav-list > row {
+  margin: 3px 6px;
+  padding: 8px 10px;
+  min-height: 48px;
+  border-radius: 12px;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   outline: none;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-window.atc-window listbox.nav-list > row:hover {
+window.atc-window list.nav-list > row:hover {
   background-color: var(--atc-surface);
 }
 
-window.atc-window listbox.nav-list > row:selected,
-window.atc-window listbox.nav-list > row:selected:hover {
-  background-color: var(--atc-surface-selected);
+window.atc-window list.nav-list > row:selected,
+window.atc-window list.nav-list > row:selected:hover {
+  background-color: var(--atc-active-bg);
+  border-color: var(--atc-active-border);
   color: inherit;
 }
 
@@ -357,7 +388,8 @@ window.atc-window listview.torrent-list > row {
   margin-bottom: 10px;
   padding: 2px 8px;
   background-color: var(--atc-surface);
-  border: none;
+  border: 1px solid var(--atc-surface-border);
+  box-shadow: var(--atc-surface-glint);
   outline: none;
   transition: background-color 160ms ease;
 }
@@ -579,7 +611,8 @@ window.atc-window.tinted .inspector-pane list.boxed-list > row {
   padding: 14px;
   border-radius: 14px;
   background-color: var(--atc-surface);
-  box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+  border: 1px solid var(--atc-surface-border);
+  box-shadow: var(--atc-surface-glint);
 }
 
 .hero-state-pill {
@@ -615,6 +648,8 @@ window.atc-window.tinted .inspector-pane list.boxed-list > row {
   padding: 10px 12px;
   border-radius: 12px;
   background-color: var(--atc-surface);
+  border: 1px solid var(--atc-surface-border);
+  box-shadow: var(--atc-surface-glint);
 }
 
 .stat-value {

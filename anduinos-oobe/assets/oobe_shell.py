@@ -330,22 +330,25 @@ OOBE_CSS = """
   --headerbar-shade-color: transparent;
   --headerbar-border-color: transparent;
   --view-bg-color: transparent;
+  --card-shade-color: transparent;
 }
 .oobe-window.oobe-dark {
   background-image:
     linear-gradient(220deg, color-mix(in srgb, #4472ad 34%, transparent) 0%, transparent 56%),
     linear-gradient(40deg, color-mix(in srgb, #0b111c 56%, transparent) 0%, transparent 62%),
     linear-gradient(155deg, #1b2a42 0%, #131e30 56%, #0e1624 100%);
-  /* Glass Card Tier 1 (24% airy): standard welcome wizard */
+  /* Glass Card Tier 1 (Airy): standard welcome wizard */
   --sidebar-bg-color: rgb(0 0 0 / 24%);
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
-  --oobe-sidebar-border: rgba(255, 255, 255, 0.08);
-  --oobe-surface: rgba(255, 255, 255, 0.055);
-  --oobe-surface-hover: rgba(255, 255, 255, 0.095);
-  --oobe-surface-border: rgba(255, 255, 255, 0.10);
-  --oobe-active-bg: color-mix(in srgb, #4472ad 26%, rgba(255, 255, 255, 0.04));
+  /* Shared Glass Card Surface Tokens (Dark) */
+  --oobe-surface: rgb(255 255 255 / 5%);
+  --oobe-surface-hover: rgb(255 255 255 / 9%);
+  --oobe-surface-border: rgb(255 255 255 / 9%);
+  --oobe-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --oobe-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --oobe-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --oobe-done-bg: rgba(46, 194, 126, 0.16);
   --oobe-done-fg: #57e389;
 }
@@ -353,15 +356,18 @@ OOBE_CSS = """
   background-image:
     linear-gradient(220deg, color-mix(in srgb, #b8d2f4 24%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #edf2f9 0%, #f4f6fa 100%);
-  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
-  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
-  --sidebar-shade-color: rgb(0 0 0 / 6%);
-  --sidebar-border-color: rgb(0 0 0 / 7%);
-  --oobe-sidebar-border: rgba(15, 23, 42, 0.08);
-  --oobe-surface: rgba(255, 255, 255, 0.78);
-  --oobe-surface-hover: rgba(255, 255, 255, 0.94);
-  --oobe-surface-border: rgba(15, 23, 42, 0.09);
-  --oobe-active-bg: color-mix(in srgb, #3584e4 13%, rgba(255, 255, 255, 0.7));
+  /* Glass Card Tier 1 (Airy): standard welcome wizard */
+  --sidebar-bg-color: rgb(15 23 42 / 4%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 3%);
+  --sidebar-shade-color: rgb(15 23 42 / 6%);
+  --sidebar-border-color: rgb(15 23 42 / 8%);
+  /* Shared Glass Card Surface Tokens (Light) */
+  --oobe-surface: rgb(255 255 255 / 78%);
+  --oobe-surface-hover: rgb(255 255 255 / 94%);
+  --oobe-surface-border: rgb(15 23 42 / 8%);
+  --oobe-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --oobe-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --oobe-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
   --oobe-done-bg: rgba(38, 162, 105, 0.14);
   --oobe-done-fg: #1b8a57;
 }
@@ -404,12 +410,11 @@ OOBE_CSS = """
     radial-gradient(ellipse 68% 52% at 62% 28%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
     linear-gradient(220deg, color-mix(in srgb, #446292 28%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
-  /* Glass Card Tier 3 (64% obsidian): black-gold Pro edition */
+  /* Glass Card Tier 3 (Obsidian): black-gold Pro edition */
   --sidebar-bg-color: rgb(0 0 0 / 64%);
   --sidebar-backdrop-color: rgb(0 0 0 / 56%);
   --sidebar-shade-color: rgb(0 0 0 / 34%);
   --sidebar-border-color: rgba(212, 178, 106, 0.16);
-  --oobe-sidebar-border: rgba(212, 178, 106, 0.16);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.04));
 }
 .oobe-window.oobe-pro.oobe-light {
@@ -417,11 +422,11 @@ OOBE_CSS = """
     radial-gradient(ellipse 68% 52% at 62% 26%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
     linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
-  --sidebar-bg-color: rgba(255, 255, 255, 0.72);
-  --sidebar-backdrop-color: rgba(255, 255, 255, 0.64);
+  /* Glass Card Tier 3 (Obsidian Light): black-gold Pro edition */
+  --sidebar-bg-color: rgb(255 255 255 / 74%);
+  --sidebar-backdrop-color: rgb(255 255 255 / 66%);
   --sidebar-shade-color: rgb(0 0 0 / 6%);
   --sidebar-border-color: rgba(154, 117, 42, 0.16);
-  --oobe-sidebar-border: rgba(154, 117, 42, 0.16);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.72));
 }
 
@@ -429,10 +434,12 @@ OOBE_CSS = """
   background: transparent;
   box-shadow: none;
 }
+.oobe-window overlay-split-view > border {
+  background: var(--sidebar-border-color);
+}
 
 .oobe-sidebar {
   background-color: transparent;
-  border-right: 1px solid var(--oobe-sidebar-border);
   padding: 0 14px 16px 14px;
 }
 .oobe-sidebar-controls {
@@ -482,7 +489,7 @@ button.oobe-step-row:hover:not(:disabled) {
 }
 button.oobe-step-row.is-active {
   background-color: var(--oobe-active-bg);
-  border-color: color-mix(in srgb, var(--accent-color) 28%, transparent);
+  border-color: var(--oobe-active-border);
 }
 .oobe-pro button.oobe-step-row.is-active {
   border-color: rgba(212, 178, 106, 0.34);
@@ -565,19 +572,19 @@ button.oobe-nav-pill {
   font-weight: 700;
 }
 button.oobe-nav-secondary {
-  background-color: var(--oobe-surface);
-  border: 1px solid var(--oobe-surface-border);
+  background-color: rgb(255 255 255 / 86%);
+  border: 1px solid rgb(15 23 42 / 12%);
 }
 button.oobe-nav-secondary:hover {
   background-color: var(--oobe-surface-hover);
 }
 .oobe-dark button.oobe-nav-secondary {
-  background-color: rgba(255, 255, 255, 0.085);
-  border-color: rgba(255, 255, 255, 0.17);
+  background-color: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 16%);
 }
 .oobe-dark button.oobe-nav-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.24);
+  background-color: rgb(255 255 255 / 14%);
+  border-color: rgb(255 255 255 / 24%);
 }
 
 /* Translucent velvet cards & surfaces inside pages */
@@ -585,13 +592,13 @@ button.oobe-nav-secondary:hover {
 .oobe-window preferencesgroup list.boxed-list {
   background-color: var(--oobe-surface);
   border: 1px solid var(--oobe-surface-border);
-  box-shadow: none;
+  box-shadow: var(--oobe-surface-glint);
 }
 .oobe-window preferencesgroup list.boxed-list > row {
   background-color: transparent;
 }
 .oobe-window flowboxchild.card {
-  border-radius: 16px;
+  border-radius: 14px;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 .oobe-window flowboxchild.card:hover {
@@ -602,7 +609,8 @@ button.oobe-nav-secondary:hover {
 .oobe-privacy-card {
   background-color: var(--oobe-surface);
   border: 1px solid var(--oobe-surface-border);
-  border-radius: 16px;
+  box-shadow: var(--oobe-surface-glint);
+  border-radius: 14px;
   padding: 16px 20px;
 }
 .oobe-privacy-check {
@@ -623,7 +631,8 @@ button.oobe-nav-secondary:hover {
 .oobe-rating-card {
   background-color: var(--oobe-surface);
   border: 1px solid var(--oobe-surface-border);
-  border-radius: 16px;
+  box-shadow: var(--oobe-surface-glint);
+  border-radius: 14px;
   padding: 14px 22px;
 }
 
@@ -633,7 +642,7 @@ button.oobe-theme-card {
   border: 1.5px solid var(--oobe-surface-border);
   border-radius: 14px;
   padding: 10px 12px 9px 12px;
-  box-shadow: none;
+  box-shadow: var(--oobe-surface-glint);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 button.oobe-theme-card:hover {
