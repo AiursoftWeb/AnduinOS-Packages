@@ -58,6 +58,23 @@ class GlassCardViewsUiTests(unittest.TestCase):
 
                 cat_cards = self._children(window.grid)
                 self.assertEqual(len(cat_cards), 8)
+                expected_titles = [
+                    "System and Security",
+                    "Network and Internet",
+                    "Hardware and Drivers",
+                    "Programs",
+                    "Appearance",
+                    "User Accounts",
+                    "AI Stack",
+                    "Backup and Recovery",
+                ]
+                actual_titles = [
+                    window._category_pages[f"cat:{i}"][0]
+                    for i in range(len(cat_cards))
+                ]
+                self.assertEqual(actual_titles, expected_titles)
+                sidebar_nav_rows = self._children(window._sidebar_categories_box)
+                self.assertEqual(len(sidebar_nav_rows), len(expected_titles))
                 for card in cat_cards:
                     self.assertTrue(card.has_css_class("cp-cat-card"))
                     self.assertGreaterEqual(len(card._task_buttons), 2)
