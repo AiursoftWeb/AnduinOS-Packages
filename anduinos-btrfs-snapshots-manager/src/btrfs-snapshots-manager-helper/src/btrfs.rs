@@ -1545,13 +1545,27 @@ fn query_native_scrub(mount_point: &Path) -> (String, ScrubDetails, NativeScrubS
     let scrub_summary = run_btrfs_allow_failure(&["scrub", "status", "--raw", mount_str.as_ref()]);
     let scrub_raw = run_btrfs_allow_failure(&["scrub", "status", "-R", mount_str.as_ref()]);
     let details = parse_scrub_details(&scrub_summary.stdout, &scrub_raw.stdout);
+    let counters_complete = scrub_counters_complete(&scrub_raw.stdout);
+    // btrfs scrub status exits with 3 when uncorrectable errors were recorded.
+    let summary_ok = scrub_summary.success || scrub_summary.exit_code == Some(3);
     let status = scrub_status(
         &scrub_summary.stdout,
         &scrub_summary.stderr,
-        scrub_summary.success,
-        scrub_counters_complete(&scrub_raw.stdout),
+        summary_ok,
+        counters_complete,
         &details,
     );
+    if status == "unavailable" {
+        log::warn!(
+            "Btrfs scrub status unavailable for {}: summary_exit={:?} raw_exit={:?} counters_complete={} summary_stderr={:?} raw_stderr={:?}",
+            mount_point.display(),
+            scrub_summary.exit_code,
+            scrub_raw.exit_code,
+            counters_complete,
+            scrub_summary.stderr.trim(),
+            scrub_raw.stderr.trim(),
+        );
+    }
     let native_state = native_scrub_state(&status, &details);
     (status, details, native_state)
 }
@@ -2364,6 +2378,43 @@ mod tests {
         assert_eq!(
             scrub_status("Status: finished\n", "", true, true, &broken_details),
             "finished-with-errors:2"
+        );
+        // Real btrfs-progs output (with exit code 3 mapped to summary_ok=true for uncorrectable errors)
+        let real_summary = concat!(
+            "UUID:             0b0d239e-2aa3-4c37-9fef-2a55d45f7487\n",
+            "Scrub started:    Sun Sep 20 13:26:54 2026\n",
+            "Status:           finished\n",
+            "Duration:         0:02:05\n",
+            "Total to scrub:   384471957504\n",
+            "Rate:             2973956210/s\n",
+            "Error summary:    no errors found\n",
+        );
+        let real_raw = concat!(
+            "UUID:             0b0d239e-2aa3-4c37-9fef-2a55d45f7487\n",
+            "Scrub started:    Sun Sep 20 13:26:54 2026\n",
+            "Status:           finished\n",
+            "Duration:         0:02:05\n",
+            "\tdata_extents_scrubbed: 7116655\n",
+            "\ttree_extents_scrubbed: 393314\n",
+            "\tdata_bytes_scrubbed: 365300469760\n",
+            "\ttree_bytes_scrubbed: 6444056576\n",
+            "\tread_errors: 0\n",
+            "\tcsum_errors: 0\n",
+            "\tverify_errors: 0\n",
+            "\tno_csum: 104889\n",
+            "\tcsum_discards: 0\n",
+            "\tsuper_errors: 0\n",
+            "\tmalloc_errors: 0\n",
+            "\tuncorrectable_errors: 0\n",
+            "\tunverified_errors: 0\n",
+            "\tcorrected_errors: 0\n",
+            "\tlast_physical: 475599732736\n",
+        );
+        let real_details = parse_scrub_details(real_summary, real_raw);
+        assert!(scrub_counters_complete(real_raw));
+        assert_eq!(
+            scrub_status(real_summary, "", true, true, &real_details),
+            "finished-clean"
         );
         assert_eq!(
             scrub_status("", "status: running", false, false, &clean_details),
