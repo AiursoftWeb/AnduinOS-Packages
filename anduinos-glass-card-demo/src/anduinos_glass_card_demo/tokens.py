@@ -6,15 +6,15 @@ from dataclasses import dataclass
 
 ACCENT_COLORS: tuple[tuple[str, str, str, str, str], ...] = (
     # Perceptually balanced OKLCH accents: (key, label, bg_oklch, dark_fg_oklch, light_fg_oklch)
-    ("blue",   "Blue",   "oklch(60% 0.16 254)", "oklch(75% 0.12 252)", "oklch(50% 0.16 254)"),
-    ("teal",   "Teal",   "oklch(60% 0.11 212)", "oklch(75% 0.10 210)", "oklch(48% 0.11 212)"),
-    ("green",  "Green",  "oklch(60% 0.13 148)", "oklch(76% 0.13 148)", "oklch(48% 0.13 148)"),
-    ("yellow", "Yellow", "oklch(64% 0.13 84)",  "oklch(79% 0.13 84)",  "oklch(50% 0.12 82)"),
-    ("orange", "Orange", "oklch(62% 0.17 44)",  "oklch(76% 0.14 48)",  "oklch(51% 0.16 42)"),
-    ("red",    "Red",    "oklch(59% 0.19 20)",  "oklch(74% 0.16 22)",  "oklch(49% 0.18 20)"),
-    ("pink",   "Pink",   "oklch(62% 0.15 352)", "oklch(77% 0.12 350)", "oklch(50% 0.15 352)"),
-    ("purple", "Purple", "oklch(58% 0.16 314)", "oklch(74% 0.14 314)", "oklch(48% 0.15 314)"),
-    ("slate",  "Slate",  "oklch(58% 0.04 244)", "oklch(74% 0.04 244)", "oklch(46% 0.04 244)"),
+    ("blue",   "Blue",   "oklch(65% 0.165 254)", "oklch(77% 0.125 252)", "oklch(50% 0.165 254)"),
+    ("teal",   "Teal",   "oklch(66% 0.115 212)", "oklch(77% 0.105 210)", "oklch(48% 0.115 212)"),
+    ("green",  "Green",  "oklch(66% 0.145 148)", "oklch(78% 0.135 148)", "oklch(48% 0.135 148)"),
+    ("yellow", "Yellow", "oklch(72% 0.140 84)",  "oklch(81% 0.135 84)",  "oklch(51% 0.125 82)"),
+    ("orange", "Orange", "oklch(68% 0.175 44)",  "oklch(78% 0.145 48)",  "oklch(52% 0.165 42)"),
+    ("red",    "Red",    "oklch(65% 0.195 20)",  "oklch(76% 0.165 22)",  "oklch(50% 0.185 20)"),
+    ("pink",   "Pink",   "oklch(67% 0.155 352)", "oklch(79% 0.125 350)", "oklch(51% 0.155 352)"),
+    ("purple", "Purple", "oklch(64% 0.165 314)", "oklch(76% 0.145 314)", "oklch(49% 0.155 314)"),
+    ("slate",  "Slate",  "oklch(64% 0.045 244)", "oklch(76% 0.045 244)", "oklch(47% 0.045 244)"),
 )
 
 VALID_ACCENTS: tuple[str, ...] = tuple(item[0] for item in ACCENT_COLORS)
@@ -298,10 +298,10 @@ window.gcd-modal.gcd-dark {
   --gcd-warning: oklch(80% 0.14 82);
   --gcd-error:   oklch(72% 0.17 22);
   --gcd-pro:     oklch(81% 0.09 84);
-  /* In-window blurred Toast surface & opaque crisp Popover surface */
-  --gcd-toast-bg: oklch(21% 0.026 255 / 0.66);
-  --gcd-toast-border: rgb(255 255 255 / 15%);
-  --gcd-toast-shadow: 0 14px 36px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(255 255 255 / 20%);
+  /* In-window blurred Toast surface (single light 1px rim) & opaque crisp Popover */
+  --gcd-toast-bg: oklch(20% 0.025 255 / 0.56);
+  --gcd-toast-border: rgb(255 255 255 / 10%);
+  --gcd-toast-shadow: 0 10px 28px rgb(0 0 0 / 40%);
   --gcd-popover-bg: oklch(22% 0.024 255 / 0.96);
   --gcd-popover-border: rgb(255 255 255 / 13%);
   --gcd-popover-shadow: 0 12px 32px rgb(0 0 0 / 46%), inset 0 1px 0 rgb(255 255 255 / 12%);
@@ -329,10 +329,10 @@ window.gcd-modal.gcd-light {
   --gcd-warning: oklch(54% 0.14 74);
   --gcd-error:   oklch(51% 0.19 22);
   --gcd-pro:     oklch(52% 0.11 78);
-  /* In-window blurred Toast surface & opaque crisp Popover surface */
-  --gcd-toast-bg: oklch(99% 0.006 255 / 0.72);
-  --gcd-toast-border: rgb(15 23 42 / 11%);
-  --gcd-toast-shadow: 0 12px 30px rgb(15 23 42 / 15%), inset 0 1px 0 rgb(255 255 255 / 95%);
+  /* In-window blurred Toast surface (single light 1px rim) & opaque crisp Popover */
+  --gcd-toast-bg: oklch(99% 0.005 255 / 0.68);
+  --gcd-toast-border: rgb(15 23 42 / 9%);
+  --gcd-toast-shadow: 0 8px 24px rgb(15 23 42 / 12%);
   --gcd-popover-bg: oklch(99% 0.005 255 / 0.97);
   --gcd-popover-border: rgb(15 23 42 / 11%);
   --gcd-popover-shadow: 0 10px 26px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 96%);
@@ -562,7 +562,7 @@ window.gcd-window.gcd-tier-obsidian button.gcd-choice-card.is-selected .gcd-choi
   color: var(--gcd-pro);
 }
 
-/* Crisp high-opacity Popovers (Wayland xdg_popup cannot blur parent window pixels) */
+/* Crisp high-opacity Popovers & seamless arrow (Wayland xdg_popup cannot blur parent pixels) */
 window.gcd-window popover > contents,
 window.gcd-modal popover > contents {
   background-color: var(--gcd-popover-bg);
@@ -571,6 +571,11 @@ window.gcd-modal popover > contents {
   border-radius: 14px;
   box-shadow: var(--gcd-popover-shadow);
   padding: 6px;
+}
+window.gcd-window popover > arrow,
+window.gcd-modal popover > arrow {
+  background-color: var(--gcd-popover-bg);
+  border: 1px solid var(--gcd-popover-border);
 }
 window.gcd-window popover listview > row,
 window.gcd-window popover modelbutton {
@@ -585,10 +590,10 @@ window.gcd-window popover listview > row:selected {
   background-color: var(--gcd-active-bg);
 }
 
-/* True in-window frosted glass Toast (renders inside the GtkWindow scene graph) */
+/* True in-window frosted glass Toast (single light 1px rim, no double top line) */
 window.gcd-window toast {
   background-color: var(--gcd-toast-bg);
-  backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.22);
   border: 1px solid var(--gcd-toast-border);
   box-shadow: var(--gcd-toast-shadow);
   border-radius: 999px;
@@ -652,6 +657,9 @@ button.gcd-accent-dot {
 }
 button.gcd-accent-dot.is-selected {
   border-color: @window_fg_color;
+}
+button.gcd-accent-dot:disabled {
+  opacity: 0.72;
 }
 
 .gcd-tier-seg button {
