@@ -1,4 +1,4 @@
-"""Unit tests for Glass Card v1.1 tokens, CSS parsing, export formatting, and orphan-package policy."""
+"""Unit tests for Glass Card v1.2 tokens, CSS parsing, export formatting, and orphan-package policy."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ class GlassCardTokensTests(unittest.TestCase):
     def test_base_css_parses_with_zero_gtk4_errors(self):
         self.assertEqual(_parse_gtk_css(BASE_CSS), [])
 
-    def test_v11_baseline_presets_match_specification(self):
+    def test_v12_baseline_presets_match_specification(self):
         self.assertEqual(
             [GlassTuning.baseline(is_dark=True, tier=t).sidebar_pct for t in ("airy", "focus", "obsidian")],
             [24, 44, 64],
@@ -47,10 +47,18 @@ class GlassCardTokensTests(unittest.TestCase):
             [GlassTuning.baseline(is_dark=False, tier=t).sidebar_pct for t in ("airy", "focus", "obsidian")],
             [4, 8, 74],
         )
+        self.assertEqual(
+            [GlassTuning.baseline(is_dark=True, tier=t).glint_pct for t in ("airy", "focus", "obsidian")],
+            [18, 11, 25],
+        )
+        self.assertEqual(
+            [GlassTuning.baseline(is_dark=False, tier=t).glint_pct for t in ("airy", "focus", "obsidian")],
+            [4, 9, 14],
+        )
         dark_focus = GlassTuning.baseline(is_dark=True, tier="focus")
-        self.assertEqual((dark_focus.surface_pct, dark_focus.border_pct, dark_focus.glint_pct, dark_focus.card_radius_px), (5, 9, 6, 14))
+        self.assertEqual((dark_focus.surface_pct, dark_focus.border_pct, dark_focus.glint_pct, dark_focus.card_radius_px), (5, 9, 11, 14))
         light_focus = GlassTuning.baseline(is_dark=False, tier="focus")
-        self.assertEqual((light_focus.surface_pct, light_focus.border_pct, light_focus.glint_pct, light_focus.card_radius_px), (78, 8, 4, 14))
+        self.assertEqual((light_focus.surface_pct, light_focus.border_pct, light_focus.glint_pct, light_focus.card_radius_px), (78, 8, 9, 14))
 
     def test_all_live_override_combinations_parse_cleanly(self):
         for is_dark in (True, False):

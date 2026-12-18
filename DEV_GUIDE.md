@@ -358,10 +358,10 @@ Keep desktop IDs, icons, and AppStream declarations consistent. Menu
 visibility and AppStream metadata serve different purposes; one does not
 prove the other is correct.
 
-## AnduinOS Glass Card UI baseline (v1.1)
+## AnduinOS Glass Card UI baseline (v1.2)
 
 Native GTK4 / Libadwaita applications in the AnduinOS desktop family share the
-**Glass Card v1.1** baseline so new tools look cohesive out of the box without
+**Glass Card v1.2** baseline so new tools look cohesive out of the box without
 inventing per-app opacity constants.
 
 ### Design rules
@@ -402,26 +402,29 @@ inventing per-app opacity constants.
 | Card surface (`surface`) | `rgb(255 255 255 / 5%)` | `rgb(255 255 255 / 78%)` |
 | Card hover (`surface-hover`) | `rgb(255 255 255 / 9%)` | `rgb(255 255 255 / 94%)` |
 | Card border (`surface-border`) | `rgb(255 255 255 / 9%)` | `rgb(15 23 42 / 8%)` |
-| Card glint / elevation (`glint`) | `inset 0 1px 0 rgb(255 255 255 / 6%)` | `0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| Card glint / elevation (`glint`) | Tiered top glint: **Focus `11%`** · **Airy `18%`** · **Obsidian `25%`** (`inset 0 1px 0 rgb(255 255 255 / X%)`) | Tiered elevation + `92%` top glint: **Airy `4%`** · **Focus `9%`** · **Obsidian `14%`** (`0 1px 3px rgb(15 23 42 / X%), inset 0 1px 0 rgb(255 255 255 / 92%)`) |
 | Active nav pill bg (`active-bg`) | `color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%))` | `color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%))` |
 | Active nav pill border (`active-border`) | `color-mix(in srgb, var(--accent-color) 32%, transparent)` | `color-mix(in srgb, var(--accent-bg-color) 28%, transparent)` |
 | Secondary surface button | bg `rgb(255 255 255 / 8%)`, border `rgb(255 255 255 / 16%)` | bg `rgb(255 255 255 / 86%)`, border `rgb(15 23 42 / 12%)` |
 | Corner radii | Main cards `14px` · nav rows `12px` · icon trays `9–10px` · pill buttons `999px` | Same |
 
-### Three-tier sidebar opacity
+### Three-tier sidebar opacity & card glint / elevation
 
-Pick exactly one tier per split-view app (Dark progresses linearly
-`24% → 44% → 64%`; Light Airy and Focus recess consistently `4% → 8%` below
-white `78%` glass cards so inputs and cards pop cleanly):
+Pick exactly one tier per app (Dark sidebar progresses linearly `24% → 44% → 64%`;
+Light Airy and Focus recess consistently `4% → 8%` below white `78%` glass cards
+so inputs and cards pop cleanly; Dark card top glint steps linearly `+7%` from
+restrained **Focus `11%`** → crystalline **Airy `18%`** → flagship **Obsidian `25%`**,
+and Light card elevation steps linearly `+5%` across **`4% → 9% → 14%`**):
 
-| Tier | Intended apps | Dark `--sidebar-*` | Light `--sidebar-*` |
+| Tier | Intended apps | Dark `--sidebar-*` & `--glass-glint` | Light `--sidebar-*` & `--glass-glint` |
 |---|---|---|---|
-| **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)` |
-| **Focus** | Serious system configuration, hardware & rescue tools (`anduinos-control-panel`, future `driver-center` / `rescue-center`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)` |
-| **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)` |
+| **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`, `anduinos-about` Standard) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 18%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| **Focus** | Serious system configuration, hardware & rescue tools (`anduinos-control-panel`, future `driver-center` / `rescue-center`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro, `anduinos-about` Pro, future `offline-updater`) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 25%)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)`<br>`glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 
 Single-page windows without a sidebar (such as `anduinos-about`) use the shared
-surface tokens and transparent chrome directly.
+surface tokens, transparent chrome, and their matching tier's `glint` (Airy for
+Standard edition, Obsidian for Pro edition).
 
 ## Boot stack policy
 

@@ -346,7 +346,7 @@ OOBE_CSS = """
   --oobe-surface: rgb(255 255 255 / 5%);
   --oobe-surface-hover: rgb(255 255 255 / 9%);
   --oobe-surface-border: rgb(255 255 255 / 9%);
-  --oobe-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --oobe-surface-glint: inset 0 1px 0 rgb(255 255 255 / 18%);
   --oobe-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
   --oobe-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --oobe-done-bg: rgba(46, 194, 126, 0.16);
@@ -415,6 +415,7 @@ OOBE_CSS = """
   --sidebar-backdrop-color: rgb(0 0 0 / 56%);
   --sidebar-shade-color: rgb(0 0 0 / 34%);
   --sidebar-border-color: rgba(212, 178, 106, 0.16);
+  --oobe-surface-glint: inset 0 1px 0 rgb(255 255 255 / 25%);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.04));
 }
 .oobe-window.oobe-pro.oobe-light {
@@ -427,6 +428,7 @@ OOBE_CSS = """
   --sidebar-backdrop-color: rgb(255 255 255 / 66%);
   --sidebar-shade-color: rgb(0 0 0 / 6%);
   --sidebar-border-color: rgba(154, 117, 42, 0.16);
+  --oobe-surface-glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.72));
 }
 

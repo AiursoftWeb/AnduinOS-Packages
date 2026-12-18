@@ -443,7 +443,7 @@ APPEARANCE_CSS = """
   --app-surface: rgb(255 255 255 / 5%);
   --app-surface-hover: rgb(255 255 255 / 9%);
   --app-surface-border: rgb(255 255 255 / 9%);
-  --app-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --app-surface-glint: inset 0 1px 0 rgb(255 255 255 / 18%);
   --app-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
   --app-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
 }
