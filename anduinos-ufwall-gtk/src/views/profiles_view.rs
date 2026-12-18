@@ -72,30 +72,31 @@ impl ProfilesView {
         let imp = self.imp();
 
         let page = adw::PreferencesPage::new();
-        let profiles_group = adw::PreferencesGroup::builder()
-            .title(i18n("Application Profiles"))
-            .description(i18n("Allow applications with predefined rules."))
-            .build();
 
-        // Quick-add row: manual port entry at top of profiles
-        let quick_add = adw::ActionRow::builder()
+        // Quick-add group: manual port entry at top of profiles
+        let quick_add_group = adw::PreferencesGroup::builder()
             .title(i18n("Quick Allow Port"))
-            .subtitle(i18n("e.g. 80,443/tcp or 8080"))
+            .description(i18n("e.g. 80,443/tcp or 8080"))
             .build();
 
         let port_entry = adw::EntryRow::builder()
             .title(i18n("Port / Protocol"))
             .build();
-        quick_add.add_prefix(&port_entry);
 
         let allow_btn = gtk::Button::builder()
             .label(i18n("Allow"))
             .css_classes(["suggested-action"])
             .valign(gtk::Align::Center)
             .build();
-        quick_add.add_suffix(&allow_btn);
+        port_entry.add_suffix(&allow_btn);
 
-        profiles_group.add(&quick_add);
+        quick_add_group.add(&port_entry);
+        page.add(&quick_add_group);
+
+        let profiles_group = adw::PreferencesGroup::builder()
+            .title(i18n("Application Profiles"))
+            .description(i18n("Allow applications with predefined rules."))
+            .build();
         page.add(&profiles_group);
 
         // Connect quick-add button
