@@ -1,150 +1,186 @@
-use crate::dbus_client::SnapshotsManagerHelperClient;
-use crate::i18n::tr;
 use adw::prelude::*;
 use gtk::{gio, glib};
 use libadwaita as adw;
 
-pub fn show(parent: &adw::ApplicationWindow) {
-    let window = adw::PreferencesWindow::new();
-    window.set_title(Some(&tr("Advanced Settings")));
-    window.set_transient_for(Some(parent));
-    window.set_modal(true);
-    window.set_default_size(
-        super::AUXILIARY_WINDOW_DEFAULT_WIDTH,
-        super::AUXILIARY_WINDOW_DEFAULT_HEIGHT,
-    );
-    let page = adw::PreferencesPage::new();
-    page.set_title(&tr("Snapshots"));
-    page.set_icon_name(Some("camera-photo-symbolic"));
+use crate::dbus_client::SnapshotsManagerHelperClient;
+use crate::i18n::tr;
 
-    let packages = adw::PreferencesGroup::new();
-    packages.set_title(&tr("Package Changes"));
-    let before = adw::SwitchRow::new();
-    before.set_title(&tr("Create a system snapshot before changes"));
-    let after = adw::SwitchRow::new();
-    after.set_title(&tr("Create a system snapshot after successful changes"));
-    packages.add(&before);
-    packages.add(&after);
-    page.add(&packages);
+#[derive(Clone)]
+struct SettingsWidgets {
+    parent: glib::WeakRef<adw::ApplicationWindow>,
+    toasts: glib::WeakRef<adw::ToastOverlay>,
+    before_scheduled: adw::SwitchRow,
+    after_success: adw::SwitchRow,
+    after_cleanup: adw::SwitchRow,
+    status: adw::ActionRow,
+    status_icon: gtk::Image,
+    save: gtk::Button,
+}
 
-    let notifications = adw::PreferencesGroup::new();
-    notifications.set_title(&tr("Notifications"));
-    let before_scheduled = adw::SwitchRow::new();
-    before_scheduled.set_title(&tr("Notify before a scheduled snapshot"));
-    let after_success = adw::SwitchRow::new();
-    after_success.set_title(&tr("Notify after any snapshot succeeds"));
-    let after_cleanup = adw::SwitchRow::new();
-    after_cleanup.set_title(&tr("Notify after automatic cleanup removes snapshots"));
-    after_cleanup.set_subtitle(&tr("Limited to one notification per minute"));
-    notifications.add(&before_scheduled);
-    notifications.add(&after_success);
-    notifications.add(&after_cleanup);
-    let failures = adw::ActionRow::new();
-    failures.set_title(&tr("Failure notifications"));
-    failures.set_subtitle(&tr("Always on"));
-    failures.add_suffix(&gtk::Image::from_icon_name("object-select-symbolic"));
-    notifications.add(&failures);
-    page.add(&notifications);
+#[derive(Clone)]
+pub struct SettingsPage {
+    root: gtk::ScrolledWindow,
+    widgets: SettingsWidgets,
+}
 
-    let service = adw::PreferencesGroup::new();
-    service.set_title(&tr("Background Service"));
-    let status = adw::ActionRow::new();
-    status.set_title(&tr("Checking…"));
-    status.set_subtitle(&tr(
-        "The automatic snapshot infrastructure cannot be disabled here.",
-    ));
-    status.add_prefix(&gtk::Image::from_icon_name("content-loading-symbolic"));
-    service.add(&status);
-    page.add(&service);
+impl SettingsPage {
+    pub fn new(parent: &adw::ApplicationWindow, toasts: &adw::ToastOverlay) -> Self {
+        let scrolled = gtk::ScrolledWindow::new();
+        scrolled.set_overlay_scrolling(false);
+        scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
+        scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
+        scrolled.set_vexpand(true);
 
-    let save_group = adw::PreferencesGroup::new();
-    let save = gtk::Button::with_label(&tr("Save Advanced Settings"));
-    save.add_css_class("suggested-action");
-    save.set_halign(gtk::Align::End);
-    save_group.add(&save);
-    page.add(&save_group);
-    window.add(&page);
-    window.add(&super::btrfs_settings::maintenance_page(&window));
+        let container = gtk::Box::new(gtk::Orientation::Vertical, 22);
+        container.set_margin_top(16);
+        container.set_margin_bottom(28);
+        container.set_margin_start(22);
+        container.set_margin_end(22);
 
-    for row in [
-        &before,
-        &after,
-        &before_scheduled,
-        &after_success,
-        &after_cleanup,
-    ] {
-        row.set_sensitive(false);
+        let notifications = adw::PreferencesGroup::new();
+        notifications.set_title(&tr("Notifications"));
+        let before_scheduled = adw::SwitchRow::new();
+        before_scheduled.set_title(&tr("Notify before a scheduled snapshot"));
+        let after_success = adw::SwitchRow::new();
+        after_success.set_title(&tr("Notify after any snapshot succeeds"));
+        let after_cleanup = adw::SwitchRow::new();
+        after_cleanup.set_title(&tr("Notify after automatic cleanup removes snapshots"));
+        after_cleanup.set_subtitle(&tr("Limited to one notification per minute"));
+        notifications.add(&before_scheduled);
+        notifications.add(&after_success);
+        notifications.add(&after_cleanup);
+        let failures = adw::ActionRow::new();
+        failures.set_title(&tr("Failure notifications"));
+        failures.set_subtitle(&tr("Always on"));
+        failures.add_suffix(&gtk::Image::from_icon_name("object-select-symbolic"));
+        notifications.add(&failures);
+        container.append(&notifications);
+
+        let service = adw::PreferencesGroup::new();
+        service.set_title(&tr("Background Service"));
+        let status = adw::ActionRow::new();
+        status.set_title(&tr("Checking…"));
+        status.set_subtitle(&tr(
+            "The automatic snapshot infrastructure cannot be disabled here.",
+        ));
+        let status_icon = gtk::Image::from_icon_name("content-loading-symbolic");
+        status.add_prefix(&status_icon);
+        service.add(&status);
+        container.append(&service);
+
+        let save = gtk::Button::with_label(&tr("Save Settings"));
+        save.add_css_class("suggested-action");
+        save.add_css_class("bsm-pill-btn");
+        save.set_halign(gtk::Align::End);
+        save.set_sensitive(false);
+        container.append(&save);
+
+        let about_group = adw::PreferencesGroup::new();
+        let about_row = adw::ActionRow::new();
+        about_row.set_title(&tr("About Disk Snapshots Manager"));
+        about_row.set_subtitle(env!("CARGO_PKG_VERSION"));
+        about_row.set_activatable(true);
+        let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
+        app_icon.set_pixel_size(24);
+        about_row.add_prefix(&app_icon);
+        let chevron = gtk::Image::from_icon_name("go-next-symbolic");
+        chevron.add_css_class("dim-label");
+        about_row.add_suffix(&chevron);
+        about_row.set_action_name(Some("app.about"));
+        about_group.add(&about_row);
+        container.append(&about_group);
+
+        let clamp = adw::Clamp::new();
+        clamp.set_maximum_size(880);
+        clamp.set_child(Some(&container));
+        scrolled.set_child(Some(&clamp));
+
+        let widgets = SettingsWidgets {
+            parent: parent.downgrade(),
+            toasts: toasts.downgrade(),
+            before_scheduled,
+            after_success,
+            after_cleanup,
+            status,
+            status_icon,
+            save,
+        };
+
+        set_sensitive(&widgets, false);
+        connect_save(&widgets);
+
+        Self {
+            root: scrolled,
+            widgets,
+        }
     }
-    save.set_sensitive(false);
-    let window_load = window.downgrade();
-    let status_load = status.clone();
-    let before_load = before.clone();
-    let after_load = after.clone();
-    let before_scheduled_load = before_scheduled.clone();
-    let after_success_load = after_success.clone();
-    let after_cleanup_load = after_cleanup.clone();
-    let save_load = save.clone();
-    glib::spawn_future_local(async move {
-        let result = gio::spawn_blocking(|| {
-            SnapshotsManagerHelperClient::new().and_then(|client| {
-                Ok((
-                    client.get_apt_snapshot_policy()?,
-                    client.get_automation_config()?,
-                    client.get_scheduler_status()?,
-                ))
-            })
-        })
-        .await
-        .map_err(|_| anyhow::anyhow!("The settings query stopped unexpectedly"))
-        .and_then(|result| result);
-        if window_load.upgrade().is_none() {
-            return;
-        }
-        match result {
-            Ok(((before_value, after_value), automation, scheduler)) => {
-                before_load.set_active(before_value);
-                after_load.set_active(after_value);
-                before_scheduled_load.set_active(automation.notifications.notify_before_scheduled);
-                after_success_load.set_active(automation.notifications.notify_after_success);
-                after_cleanup_load.set_active(automation.notifications.notify_after_cleanup);
-                for row in [
-                    &before_load,
-                    &after_load,
-                    &before_scheduled_load,
-                    &after_success_load,
-                    &after_cleanup_load,
-                ] {
-                    row.set_sensitive(true);
-                }
-                save_load.set_sensitive(true);
-                status_load.set_title(&tr("Automatic snapshot service is available"));
-                status_load.set_subtitle(&scheduler);
-            }
-            Err(problem) => {
-                status_load.set_title(&tr("Automatic snapshot service needs attention"));
-                status_load.set_subtitle(&problem.to_string());
-            }
-        }
-    });
 
-    let window_save = window.clone();
-    save.connect_clicked(move |button| {
+    pub fn widget(&self) -> &gtk::Widget {
+        self.root.upcast_ref()
+    }
+
+    pub fn refresh(&self) {
+        set_sensitive(&self.widgets, false);
+        let w = self.widgets.clone();
+        glib::spawn_future_local(async move {
+            let result = gio::spawn_blocking(|| {
+                SnapshotsManagerHelperClient::new().and_then(|client| {
+                    Ok((
+                        client.get_automation_config()?,
+                        client.get_scheduler_status()?,
+                    ))
+                })
+            })
+            .await
+            .map_err(|_| anyhow::anyhow!("The settings query stopped unexpectedly"))
+            .and_then(|result| result);
+
+            if w.parent.upgrade().is_none() {
+                return;
+            }
+            match result {
+                Ok((automation, scheduler)) => {
+                    w.before_scheduled
+                        .set_active(automation.notifications.notify_before_scheduled);
+                    w.after_success
+                        .set_active(automation.notifications.notify_after_success);
+                    w.after_cleanup
+                        .set_active(automation.notifications.notify_after_cleanup);
+                    set_sensitive(&w, true);
+                    w.status
+                        .set_title(&tr("Automatic snapshot service is available"));
+                    w.status.set_subtitle(&scheduler);
+                    w.status_icon
+                        .set_icon_name(Some("object-select-symbolic"));
+                    w.status_icon.remove_css_class("warning");
+                    w.status_icon.add_css_class("success");
+                }
+                Err(problem) => {
+                    w.status
+                        .set_title(&tr("Automatic snapshot service needs attention"));
+                    w.status.set_subtitle(&problem.to_string());
+                    w.status_icon
+                        .set_icon_name(Some("dialog-warning-symbolic"));
+                    w.status_icon.remove_css_class("success");
+                    w.status_icon.add_css_class("warning");
+                }
+            }
+        });
+    }
+}
+
+fn connect_save(widgets: &SettingsWidgets) {
+    let w = widgets.clone();
+    widgets.save.connect_clicked(move |button| {
         button.set_sensitive(false);
-        let apt_before = before.is_active();
-        let apt_after = after.is_active();
-        let notify_before = before_scheduled.is_active();
-        let notify_after = after_success.is_active();
-        let notify_cleanup = after_cleanup.is_active();
+        let notify_before = w.before_scheduled.is_active();
+        let notify_after = w.after_success.is_active();
+        let notify_cleanup = w.after_cleanup.is_active();
         button.set_label(&tr("Saving…"));
-        let weak_window = window_save.downgrade();
-        let weak_button = button.downgrade();
+        let w = w.clone();
         glib::spawn_future_local(async move {
             let result = gio::spawn_blocking(move || -> anyhow::Result<()> {
                 let client = SnapshotsManagerHelperClient::new()?;
-                let apt = client.save_apt_snapshot_policy(apt_before, apt_after)?;
-                if !apt.0 {
-                    anyhow::bail!(apt.1);
-                }
                 let mut automation = client.get_automation_config()?;
                 automation.notifications.notify_before_scheduled = notify_before;
                 automation.notifications.notify_after_success = notify_after;
@@ -162,27 +198,33 @@ pub fn show(parent: &adw::ApplicationWindow) {
             .await
             .map_err(|_| anyhow::anyhow!("The settings update stopped unexpectedly"))
             .and_then(|result| result);
-            let Some(window) = weak_window.upgrade() else {
-                return;
-            };
+
+            w.save.set_label(&tr("Save Settings"));
+            w.save.set_sensitive(true);
             match result {
                 Ok(()) => {
-                    window.close();
+                    if let Some(toasts) = w.toasts.upgrade() {
+                        toasts.add_toast(adw::Toast::new(&tr("Settings saved")));
+                    }
                 }
                 Err(problem) => {
-                    if let Some(button) = weak_button.upgrade() {
-                        button.set_label(&tr("Save Advanced Settings"));
-                        button.set_sensitive(true);
+                    if let Some(parent) = w.parent.upgrade() {
+                        show_error(&parent, &problem.to_string());
                     }
-                    show_error(&window, &problem.to_string());
                 }
             }
         });
     });
-    window.present();
 }
 
-fn show_error(parent: &adw::PreferencesWindow, message: &str) {
+fn set_sensitive(widgets: &SettingsWidgets, sensitive: bool) {
+    widgets.before_scheduled.set_sensitive(sensitive);
+    widgets.after_success.set_sensitive(sensitive);
+    widgets.after_cleanup.set_sensitive(sensitive);
+    widgets.save.set_sensitive(sensitive);
+}
+
+fn show_error(parent: &adw::ApplicationWindow, message: &str) {
     let dialog = adw::MessageDialog::new(
         Some(parent),
         Some(&tr("Could Not Save Settings")),

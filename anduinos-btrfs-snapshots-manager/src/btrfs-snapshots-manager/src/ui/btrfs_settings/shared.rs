@@ -4,7 +4,7 @@ use libadwaita as adw;
 use crate::i18n::tr;
 
 pub(super) fn confirmation(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     heading: &str,
     body: &str,
     action_label: &str,
@@ -26,7 +26,7 @@ pub(super) fn confirmation(
     dialog
 }
 
-pub(super) fn show_result(parent: &adw::PreferencesWindow, result: anyhow::Result<String>) {
+pub(super) fn show_result(parent: &adw::ApplicationWindow, result: anyhow::Result<String>) {
     let (heading, body) = match result {
         Ok(message) => (tr("Btrfs request completed"), message),
         Err(error) => (tr("Btrfs operation failed"), error.to_string()),

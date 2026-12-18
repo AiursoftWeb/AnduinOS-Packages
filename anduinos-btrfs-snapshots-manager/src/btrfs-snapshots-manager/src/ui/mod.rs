@@ -2,13 +2,14 @@ mod advanced_settings;
 mod automation_dialog;
 mod btrfs_settings;
 pub(crate) mod factory_reset;
-mod information;
+mod glass;
 mod personal_history;
 mod snapshot_model;
 mod snapshot_page;
 pub(crate) use snapshot_page::rollback_confirmation;
 
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::time::Duration;
 
 use adw::prelude::*;
@@ -23,23 +24,71 @@ use crate::signal_listener::SnapshotSignalMonitor;
 
 pub use snapshot_model::SnapshotScope;
 
-const MAIN_WINDOW_DEFAULT_WIDTH: i32 = 900;
-const MAIN_WINDOW_DEFAULT_HEIGHT: i32 = 880;
-pub(super) const AUXILIARY_WINDOW_DEFAULT_WIDTH: i32 = 680;
-pub(super) const AUXILIARY_WINDOW_DEFAULT_HEIGHT: i32 = 900;
+const MAIN_WINDOW_DEFAULT_WIDTH: i32 = 1080;
+const MAIN_WINDOW_DEFAULT_HEIGHT: i32 = 760;
+
+pub fn install_css() {
+    glass::install_css();
+}
 
 pub fn show_personal_history_target(app: &SnapshotsManagerApplication, target: HistoryTarget) {
     personal_history::show_target(app.upcast_ref(), target);
 }
+
+#[derive(Clone, Copy)]
+struct NavSpec {
+    id: &'static str,
+    icon: &'static str,
+    title: fn() -> String,
+}
+
+const NAV_ITEMS: [NavSpec; 5] = [
+    NavSpec {
+        id: "system",
+        icon: "computer-symbolic",
+        title: || tr("System Snapshots"),
+    },
+    NavSpec {
+        id: "home",
+        icon: "user-home-symbolic",
+        title: || tr("User Data"),
+    },
+    NavSpec {
+        id: "automation",
+        icon: "preferences-system-time-symbolic",
+        title: || tr("Auto Snapshot Settings"),
+    },
+    NavSpec {
+        id: "disk",
+        icon: "drive-harddisk-symbolic",
+        title: || tr("Disk Info"),
+    },
+    NavSpec {
+        id: "settings",
+        icon: "emblem-system-symbolic",
+        title: || tr("Settings"),
+    },
+];
 
 mod imp {
     use super::*;
 
     #[derive(Default)]
     pub struct MainWindow {
-        pub pages: RefCell<Option<adw::ViewStack>>,
+        pub split_view: RefCell<Option<adw::OverlaySplitView>>,
+        pub stack: RefCell<Option<gtk::Stack>>,
+        pub header_title: RefCell<Option<gtk::Label>>,
+        pub nav_buttons: RefCell<HashMap<&'static str, gtk::Button>>,
         pub system_page: RefCell<Option<snapshot_page::SnapshotPage>>,
         pub home_page: RefCell<Option<snapshot_page::SnapshotPage>>,
+        pub automation_page: RefCell<Option<automation_dialog::AutomationPage>>,
+        pub disk_page: RefCell<Option<btrfs_settings::DiskInfoPage>>,
+        pub settings_page: RefCell<Option<advanced_settings::SettingsPage>>,
+        pub system_loaded: Cell<bool>,
+        pub home_loaded: Cell<bool>,
+        pub automation_loaded: Cell<bool>,
+        pub disk_loaded: Cell<bool>,
+        pub settings_loaded: Cell<bool>,
         pub signal_monitor: RefCell<Option<SnapshotSignalMonitor>>,
         pub signal_source: RefCell<Option<glib::SourceId>>,
         pub last_system_generation: Cell<u64>,
@@ -62,9 +111,15 @@ mod imp {
             if let Some(source) = self.signal_source.borrow_mut().take() {
                 source.remove();
             }
+            self.nav_buttons.borrow_mut().clear();
             self.system_page.borrow_mut().take();
             self.home_page.borrow_mut().take();
-            self.pages.borrow_mut().take();
+            self.automation_page.borrow_mut().take();
+            self.disk_page.borrow_mut().take();
+            self.settings_page.borrow_mut().take();
+            self.header_title.borrow_mut().take();
+            self.stack.borrow_mut().take();
+            self.split_view.borrow_mut().take();
             self.signal_monitor.borrow_mut().take();
             self.space_revealer.borrow_mut().take();
             self.space_progress.borrow_mut().take();
@@ -98,122 +153,327 @@ impl MainWindow {
         window
     }
 
+    pub fn navigate(&self, page_id: &str) {
+        let Some(spec) = NAV_ITEMS.iter().find(|item| item.id == page_id) else {
+            return;
+        };
+        if let Some(stack) = self.imp().stack.borrow().as_ref() {
+            stack.set_visible_child_name(spec.id);
+        }
+        if let Some(title) = self.imp().header_title.borrow().as_ref() {
+            title.set_label(&(spec.title)());
+        }
+        for (id, button) in self.imp().nav_buttons.borrow().iter() {
+            if *id == spec.id {
+                button.add_css_class("is-active");
+            } else {
+                button.remove_css_class("is-active");
+            }
+        }
+        if let Some(split_view) = self.imp().split_view.borrow().as_ref()
+            && split_view.is_collapsed()
+        {
+            split_view.set_show_sidebar(false);
+        }
+        self.ensure_page_loaded(spec.id);
+    }
+
+    fn ensure_page_loaded(&self, page_id: &str) {
+        match page_id {
+            "system" if !self.imp().system_loaded.replace(true) => {
+                if let Some(page) = self.imp().system_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            "home" if !self.imp().home_loaded.replace(true) => {
+                if let Some(page) = self.imp().home_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            "automation" if !self.imp().automation_loaded.replace(true) => {
+                if let Some(page) = self.imp().automation_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            "disk" if !self.imp().disk_loaded.replace(true) => {
+                if let Some(page) = self.imp().disk_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            "settings" if !self.imp().settings_loaded.replace(true) => {
+                if let Some(page) = self.imp().settings_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            _ => {}
+        }
+    }
+
     pub fn show_advanced_settings(&self) {
-        advanced_settings::show(self.upcast_ref());
+        self.navigate("settings");
     }
 
     pub fn show_information(&self) {
-        information::show(self.upcast_ref());
+        self.navigate("disk");
+    }
+
+    pub fn show_automation(&self, scope: SnapshotScope) {
+        if let Some(page) = self.imp().automation_page.borrow().as_ref() {
+            page.select_scope(scope);
+        }
+        self.navigate("automation");
     }
 
     pub fn begin_factory_reset(&self) {
-        if let Some(pages) = self.imp().pages.borrow().as_ref() {
-            pages.set_visible_child_name("system");
-        }
+        self.navigate("system");
         if let Some(page) = self.imp().system_page.borrow().as_ref() {
             page.begin_factory_reset();
         }
     }
 
     fn setup_ui(&self, monitor: SnapshotSignalMonitor) {
-        let pages = adw::ViewStack::new();
-        pages.set_vexpand(true);
+        glass::apply_glass_window(self);
+
+        let toasts = adw::ToastOverlay::new();
+        let stack = gtk::Stack::new();
+        stack.set_vexpand(true);
+        stack.set_transition_type(gtk::StackTransitionType::Crossfade);
+        stack.set_transition_duration(150);
+
         let system = snapshot_page::SnapshotPage::new(self.upcast_ref(), SnapshotScope::System);
         let home = snapshot_page::SnapshotPage::new(self.upcast_ref(), SnapshotScope::Home);
-        pages.add_titled_with_icon(
-            system.widget(),
-            Some("system"),
-            &tr("System Recovery"),
-            "drive-harddisk-symbolic",
-        );
-        pages.add_titled_with_icon(
-            home.widget(),
-            Some("home"),
-            &tr("Personal Files Recovery"),
-            "folder-documents-symbolic",
-        );
+        let automation = automation_dialog::AutomationPage::new(self.upcast_ref(), &toasts);
+        let disk = btrfs_settings::DiskInfoPage::new(self.upcast_ref());
+        let settings = advanced_settings::SettingsPage::new(self.upcast_ref(), &toasts);
 
-        let switcher = adw::ViewSwitcher::new();
-        switcher.set_policy(adw::ViewSwitcherPolicy::Wide);
-        switcher.set_stack(Some(&pages));
-        let compact_title = adw::WindowTitle::new(&tr("Disk Snapshots Manager"), "");
-        let title_stack = gtk::Stack::new();
-        title_stack.add_named(&switcher, Some("pages"));
-        title_stack.add_named(&compact_title, Some("title"));
-        title_stack.set_visible_child_name("pages");
+        stack.add_named(system.widget(), Some("system"));
+        stack.add_named(home.widget(), Some("home"));
+        stack.add_named(automation.widget(), Some("automation"));
+        stack.add_named(disk.widget(), Some("disk"));
+        stack.add_named(settings.widget(), Some("settings"));
+        toasts.set_child(Some(&stack));
 
-        let switcher_bar = adw::ViewSwitcherBar::new();
-        switcher_bar.set_stack(Some(&pages));
+        let (sidebar, space_revealer, space_progress, space_label, nav_buttons) =
+            self.build_sidebar();
 
-        let space_bar = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        space_bar.set_margin_top(6);
-        space_bar.set_margin_bottom(6);
-        space_bar.set_margin_start(18);
-        space_bar.set_margin_end(18);
-        let space_icon = gtk::Image::from_icon_name("drive-harddisk-symbolic");
-        space_icon.add_css_class("dim-label");
-        let space_progress = gtk::ProgressBar::new();
-        space_progress.set_hexpand(true);
-        space_progress.set_valign(gtk::Align::Center);
-        let space_label = gtk::Label::new(None);
-        space_label.add_css_class("caption");
-        space_label.add_css_class("dim-label");
-        space_bar.append(&space_icon);
-        space_bar.append(&space_progress);
-        space_bar.append(&space_label);
-        let space_revealer = gtk::Revealer::new();
-        space_revealer.set_transition_type(gtk::RevealerTransitionType::Crossfade);
-        space_revealer.set_child(Some(&space_bar));
+        let split_view = adw::OverlaySplitView::new();
+        split_view.set_min_sidebar_width(248.0);
+        split_view.set_max_sidebar_width(276.0);
+        split_view.set_sidebar_width_fraction(0.24);
+        split_view.set_sidebar(Some(&sidebar));
+
+        let header = adw::HeaderBar::new();
+        let sidebar_toggle = gtk::ToggleButton::new();
+        sidebar_toggle.set_icon_name("sidebar-show-symbolic");
+        sidebar_toggle.set_tooltip_text(Some(&tr("Toggle Sidebar")));
+        sidebar_toggle.set_visible(false);
+        split_view
+            .bind_property("collapsed", &sidebar_toggle, "visible")
+            .sync_create()
+            .build();
+        split_view
+            .bind_property("show-sidebar", &sidebar_toggle, "active")
+            .bidirectional()
+            .sync_create()
+            .build();
+        header.pack_start(&sidebar_toggle);
+
+        let header_title = gtk::Label::new(Some(&tr("System Snapshots")));
+        header_title.add_css_class("bsm-header-title");
+        header.set_title_widget(Some(&header_title));
+
         let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
         refresh.set_tooltip_text(Some(&tr("Refresh snapshots")));
         refresh.set_action_name(Some("win.refresh"));
-        let menu_model = gio::Menu::new();
-        menu_model.append(Some(&tr("Advanced Settings")), Some("app.preferences"));
-        menu_model.append(Some(&tr("Information")), Some("app.information"));
-        menu_model.append(Some(&tr("About Disk Snapshots Manager")), Some("app.about"));
-        let menu = gtk::MenuButton::builder()
-            .icon_name("open-menu-symbolic")
-            .tooltip_text(tr("Main Menu"))
-            .menu_model(&menu_model)
-            .build();
-        let header = adw::HeaderBar::new();
-        header.set_title_widget(Some(&title_stack));
-        header.pack_end(&menu);
         header.pack_end(&refresh);
 
-        let view = adw::ToolbarView::new();
-        view.add_top_bar(&header);
-        view.add_bottom_bar(&space_revealer);
-        view.add_bottom_bar(&switcher_bar);
-        view.set_content(Some(&pages));
-        let toasts = adw::ToastOverlay::new();
-        toasts.set_child(Some(&view));
-        self.set_content(Some(&toasts));
+        let content_view = adw::ToolbarView::new();
+        content_view.add_top_bar(&header);
+        content_view.set_content(Some(&toasts));
+        split_view.set_content(Some(&content_view));
+        self.set_content(Some(&split_view));
 
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,
-            650.0,
+            720.0,
             adw::LengthUnit::Sp,
         ));
-        narrow.add_setter(
-            &title_stack,
-            "visible-child-name",
-            Some(&"title".to_value()),
-        );
-        narrow.add_setter(&switcher_bar, "reveal", Some(&true.to_value()));
+        narrow.add_setter(&split_view, "collapsed", Some(&true.to_value()));
         system.add_compact_setters(&narrow);
         home.add_compact_setters(&narrow);
         self.add_breakpoint(narrow);
 
-        *self.imp().pages.borrow_mut() = Some(pages);
+        *self.imp().split_view.borrow_mut() = Some(split_view);
+        *self.imp().stack.borrow_mut() = Some(stack);
+        *self.imp().header_title.borrow_mut() = Some(header_title);
+        *self.imp().nav_buttons.borrow_mut() = nav_buttons;
         *self.imp().system_page.borrow_mut() = Some(system);
         *self.imp().home_page.borrow_mut() = Some(home);
+        *self.imp().automation_page.borrow_mut() = Some(automation);
+        *self.imp().disk_page.borrow_mut() = Some(disk);
+        *self.imp().settings_page.borrow_mut() = Some(settings);
         *self.imp().space_revealer.borrow_mut() = Some(space_revealer);
         *self.imp().space_progress.borrow_mut() = Some(space_progress);
         *self.imp().space_label.borrow_mut() = Some(space_label);
+
+        let initial_page = std::env::var("ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_INITIAL_PAGE")
+            .ok()
+            .filter(|id| NAV_ITEMS.iter().any(|spec| spec.id == id))
+            .unwrap_or_else(|| "system".to_string());
         self.install_actions();
         self.start_signal_refresh(monitor);
-        self.refresh_all();
+        self.refresh_filesystem_space();
+        self.navigate(&initial_page);
+    }
+
+    fn build_sidebar(
+        &self,
+    ) -> (
+        gtk::Box,
+        gtk::Revealer,
+        gtk::ProgressBar,
+        gtk::Label,
+        HashMap<&'static str, gtk::Button>,
+    ) {
+        let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        sidebar.add_css_class("bsm-sidebar");
+
+        // Mandatory Glass Card v1.2 start WindowControls contract for left-aligned buttons.
+        let controls_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        controls_box.add_css_class("bsm-sidebar-controls");
+        let start_controls = gtk::WindowControls::new(gtk::PackType::Start);
+        controls_box.append(&start_controls);
+        let controls_handle = gtk::WindowHandle::new();
+        controls_handle.set_child(Some(&controls_box));
+        sync_start_controls(&sidebar, &controls_handle, start_controls.is_empty());
+        let weak_sidebar = sidebar.downgrade();
+        let weak_handle = controls_handle.downgrade();
+        start_controls.connect_empty_notify(move |controls| {
+            if let (Some(sidebar), Some(handle)) = (weak_sidebar.upgrade(), weak_handle.upgrade()) {
+                sync_start_controls(&sidebar, &handle, controls.is_empty());
+            }
+        });
+        sidebar.append(&controls_handle);
+
+        let brand_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        brand_box.add_css_class("bsm-sidebar-header");
+        brand_box.set_valign(gtk::Align::Center);
+        let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
+        app_icon.set_pixel_size(32);
+        let title_col = gtk::Box::new(gtk::Orientation::Vertical, 1);
+        title_col.set_valign(gtk::Align::Center);
+        let brand_title = gtk::Label::new(Some(&tr("Disk Snapshots Manager")));
+        brand_title.add_css_class("bsm-sidebar-title");
+        brand_title.set_halign(gtk::Align::Start);
+        brand_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        let brand_sub = gtk::Label::new(Some(&tr("System Recovery")));
+        brand_sub.add_css_class("bsm-sidebar-subtitle");
+        brand_sub.set_halign(gtk::Align::Start);
+        brand_sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        title_col.append(&brand_title);
+        title_col.append(&brand_sub);
+        brand_box.append(&app_icon);
+        brand_box.append(&title_col);
+        let brand_handle = gtk::WindowHandle::new();
+        brand_handle.set_child(Some(&brand_box));
+        sidebar.append(&brand_handle);
+
+        let divider = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        divider.add_css_class("bsm-sidebar-divider");
+        sidebar.append(&divider);
+
+        let nav_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        let mut nav_buttons = HashMap::new();
+        for (index, spec) in NAV_ITEMS.iter().copied().enumerate() {
+            if index == 2 {
+                let group_divider = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+                group_divider.add_css_class("bsm-sidebar-group-divider");
+                nav_box.append(&group_divider);
+            }
+            let button = gtk::Button::new();
+            button.add_css_class("bsm-nav-row");
+            button.set_has_frame(false);
+            button.set_hexpand(true);
+            button.set_halign(gtk::Align::Fill);
+
+            let row_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+            row_box.set_hexpand(true);
+            row_box.set_halign(gtk::Align::Fill);
+            row_box.set_valign(gtk::Align::Center);
+            let badge = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            badge.add_css_class("bsm-nav-badge");
+            badge.set_size_request(28, 28);
+            badge.set_hexpand(false);
+            badge.set_halign(gtk::Align::Start);
+            badge.set_valign(gtk::Align::Center);
+            let icon = gtk::Image::from_icon_name(spec.icon);
+            icon.set_pixel_size(15);
+            icon.set_hexpand(true);
+            icon.set_halign(gtk::Align::Center);
+            icon.set_valign(gtk::Align::Center);
+            badge.append(&icon);
+
+            let label = gtk::Label::new(Some(&(spec.title)()));
+            label.add_css_class("bsm-nav-label");
+            label.set_halign(gtk::Align::Start);
+            label.set_xalign(0.0);
+            label.set_hexpand(true);
+            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+
+            row_box.append(&badge);
+            row_box.append(&label);
+            button.set_child(Some(&row_box));
+
+            let weak = self.downgrade();
+            let target = spec.id;
+            button.connect_clicked(move |_| {
+                if let Some(window) = weak.upgrade() {
+                    window.navigate(target);
+                }
+            });
+
+            nav_box.append(&button);
+            nav_buttons.insert(spec.id, button);
+        }
+        sidebar.append(&nav_box);
+
+        let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        spacer.set_vexpand(true);
+        sidebar.append(&spacer);
+
+        let space_card = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        space_card.add_css_class("bsm-space-card");
+        let space_header = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let space_icon = gtk::Image::from_icon_name("drive-harddisk-symbolic");
+        space_icon.set_pixel_size(14);
+        space_icon.add_css_class("dim-label");
+        let space_title = gtk::Label::new(Some(&tr("System storage")));
+        space_title.add_css_class("bsm-space-title");
+        space_title.set_halign(gtk::Align::Start);
+        space_title.set_hexpand(true);
+        space_header.append(&space_icon);
+        space_header.append(&space_title);
+        let space_progress = gtk::ProgressBar::new();
+        space_progress.set_hexpand(true);
+        let space_label = gtk::Label::new(None);
+        space_label.add_css_class("bsm-space-value");
+        space_label.set_halign(gtk::Align::Start);
+        space_card.append(&space_header);
+        space_card.append(&space_progress);
+        space_card.append(&space_label);
+
+        let space_revealer = gtk::Revealer::new();
+        space_revealer.set_transition_type(gtk::RevealerTransitionType::Crossfade);
+        space_revealer.set_child(Some(&space_card));
+        sidebar.append(&space_revealer);
+
+        (
+            sidebar,
+            space_revealer,
+            space_progress,
+            space_label,
+            nav_buttons,
+        )
     }
 
     fn install_actions(&self) {
@@ -230,7 +490,7 @@ impl MainWindow {
         let weak = self.downgrade();
         search.connect_activate(move |_, _| {
             if let Some(window) = weak.upgrade()
-                && let Some(page) = window.current_page()
+                && let Some(page) = window.current_snapshot_page()
             {
                 page.focus_search();
             }
@@ -241,12 +501,28 @@ impl MainWindow {
         let weak = self.downgrade();
         create.connect_activate(move |_, _| {
             if let Some(window) = weak.upgrade()
-                && let Some(page) = window.current_page()
+                && let Some(page) = window.current_snapshot_page()
             {
                 page.create_snapshot();
             }
         });
         self.add_action(&create);
+
+        let open_automation = gio::SimpleAction::new(
+            "open-automation",
+            Some(glib::VariantTy::STRING),
+        );
+        let weak = self.downgrade();
+        open_automation.connect_activate(move |_, parameter| {
+            if let Some(window) = weak.upgrade() {
+                let scope = match parameter.and_then(|v| v.get::<String>()).as_deref() {
+                    Some("home") => SnapshotScope::Home,
+                    _ => SnapshotScope::System,
+                };
+                window.show_automation(scope);
+            }
+        });
+        self.add_action(&open_automation);
 
         let close = gio::SimpleAction::new("close", None);
         let weak = self.downgrade();
@@ -258,35 +534,56 @@ impl MainWindow {
         self.add_action(&close);
     }
 
-    fn current_page(&self) -> Option<snapshot_page::SnapshotPage> {
-        let is_home = self
-            .imp()
-            .pages
+    fn visible_page_name(&self) -> Option<String> {
+        self.imp()
+            .stack
             .borrow()
             .as_ref()
-            .and_then(|pages| pages.visible_child_name())
-            .as_deref()
-            == Some("home");
-        if is_home {
-            self.imp().home_page.borrow().clone()
-        } else {
-            self.imp().system_page.borrow().clone()
+            .and_then(|stack| stack.visible_child_name())
+            .map(|name| name.to_string())
+    }
+
+    fn current_snapshot_page(&self) -> Option<snapshot_page::SnapshotPage> {
+        match self.visible_page_name().as_deref() {
+            Some("home") => self.imp().home_page.borrow().clone(),
+            Some("system") => self.imp().system_page.borrow().clone(),
+            _ => None,
         }
     }
 
     fn refresh_current(&self) {
-        if let Some(page) = self.current_page() {
-            page.refresh();
-        }
-        self.refresh_filesystem_space();
-    }
-
-    fn refresh_all(&self) {
-        if let Some(page) = self.imp().system_page.borrow().as_ref() {
-            page.refresh();
-        }
-        if let Some(page) = self.imp().home_page.borrow().as_ref() {
-            page.refresh();
+        match self.visible_page_name().as_deref() {
+            Some("system") => {
+                self.imp().system_loaded.set(true);
+                if let Some(page) = self.imp().system_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            Some("home") => {
+                self.imp().home_loaded.set(true);
+                if let Some(page) = self.imp().home_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            Some("automation") => {
+                self.imp().automation_loaded.set(true);
+                if let Some(page) = self.imp().automation_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            Some("disk") => {
+                self.imp().disk_loaded.set(true);
+                if let Some(page) = self.imp().disk_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            Some("settings") => {
+                self.imp().settings_loaded.set(true);
+                if let Some(page) = self.imp().settings_page.borrow().as_ref() {
+                    page.refresh();
+                }
+            }
+            _ => {}
         }
         self.refresh_filesystem_space();
     }
@@ -366,6 +663,15 @@ impl MainWindow {
     }
 }
 
+fn sync_start_controls(sidebar: &gtk::Box, handle: &gtk::WindowHandle, is_empty: bool) {
+    handle.set_visible(!is_empty);
+    if is_empty {
+        sidebar.remove_css_class("has-start-controls");
+    } else {
+        sidebar.add_css_class("has-start-controls");
+    }
+}
+
 fn probe_filesystem_space() -> std::io::Result<(u64, u64)> {
     let path = std::ffi::CString::new("/").expect("the root path contains no NUL byte");
     let mut values = std::mem::MaybeUninit::<libc::statvfs>::uninit();
@@ -393,5 +699,11 @@ mod tests {
         let (total, available) = probe_filesystem_space().unwrap();
         assert!(total > 0);
         assert!(available <= total);
+    }
+
+    #[test]
+    fn sidebar_navigation_contains_five_ordered_sections() {
+        let ids: Vec<&str> = NAV_ITEMS.iter().map(|spec| spec.id).collect();
+        assert_eq!(ids, vec!["system", "home", "automation", "disk", "settings"]);
     }
 }

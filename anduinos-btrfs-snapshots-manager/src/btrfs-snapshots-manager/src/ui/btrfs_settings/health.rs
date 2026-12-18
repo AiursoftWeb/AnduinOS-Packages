@@ -47,16 +47,33 @@ struct IntegrityWidgets {
     latest_status: Rc<RefCell<Option<BtrfsFilesystemStatus>>>,
 }
 
-pub fn health_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
-    let page = adw::PreferencesPage::new();
-    page.set_title(&tr("Disk Health"));
-    page.set_icon_name(Some("object-select-symbolic"));
+#[derive(Clone)]
+pub(super) struct HealthSection {
+    parent: glib::WeakRef<adw::ApplicationWindow>,
+    disks_container: glib::WeakRef<gtk::Box>,
+    integrity_widgets: IntegrityWidgets,
+    summary_row: adw::ActionRow,
+    summary_icon: gtk::Image,
+}
 
-    let (integrity_group, integrity_widgets) = build_integrity_group();
-    page.add(&integrity_group);
-    connect_integrity_controls(parent, &integrity_widgets);
-    refresh_integrity(parent, &integrity_widgets);
+impl HealthSection {
+    pub(super) fn refresh(&self) {
+        if let Some(parent) = self.parent.upgrade() {
+            refresh_integrity(&parent, &self.integrity_widgets);
+            refresh_smart(
+                &parent,
+                &self.disks_container,
+                &self.summary_row,
+                &self.summary_icon,
+            );
+        }
+    }
+}
 
+pub(super) fn append_health_groups(
+    parent: &adw::ApplicationWindow,
+    container: &gtk::Box,
+) -> HealthSection {
     let summary = adw::PreferencesGroup::new();
     summary.set_title(&tr("System Drive Health"));
     summary.set_description(Some(&tr(
@@ -68,10 +85,35 @@ pub fn health_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
     let summary_icon = gtk::Image::from_icon_name("content-loading-symbolic");
     summary_row.add_prefix(&summary_icon);
     summary.add(&summary_row);
-    page.add(&summary);
+    container.append(&summary);
 
+    let disks_container = gtk::Box::new(gtk::Orientation::Vertical, 18);
+    disks_container.set_visible(false);
+    container.append(&disks_container);
+
+    let (integrity_group, integrity_widgets) = build_integrity_group();
+    container.append(&integrity_group);
+    connect_integrity_controls(parent, &integrity_widgets);
+
+    HealthSection {
+        parent: parent.downgrade(),
+        disks_container: disks_container.downgrade(),
+        integrity_widgets,
+        summary_row,
+        summary_icon,
+    }
+}
+
+fn refresh_smart(
+    parent: &adw::ApplicationWindow,
+    weak_container: &glib::WeakRef<gtk::Box>,
+    summary_row: &adw::ActionRow,
+    summary_icon: &gtk::Image,
+) {
     let weak_parent = parent.downgrade();
-    let weak_page = page.downgrade();
+    let weak_container = weak_container.clone();
+    let summary_row = summary_row.clone();
+    let summary_icon = summary_icon.clone();
     glib::spawn_future_local(async move {
         let result =
             gio::spawn_blocking(|| SnapshotsManagerHelperClient::new()?.get_smart_disk_health())
@@ -81,28 +123,37 @@ pub fn health_page(parent: &adw::PreferencesWindow) -> adw::PreferencesPage {
         if weak_parent.upgrade().is_none() {
             return;
         }
-        let Some(page) = weak_page.upgrade() else {
+        let Some(container) = weak_container.upgrade() else {
             return;
         };
+        while let Some(child) = container.first_child() {
+            container.remove(&child);
+        }
         match result {
             Ok(status) if status.available && !status.devices.is_empty() => {
                 apply_summary(&summary_row, &summary_icon, &status);
                 for disk in &status.devices {
-                    page.add(&disk_group(disk));
+                    container.append(&disk_group(disk));
                 }
+                container.set_visible(true);
             }
-            Ok(status) => set_unavailable(
-                &summary_row,
-                &summary_icon,
-                status
-                    .error
-                    .as_deref()
-                    .unwrap_or(&tr("No system storage device found")),
-            ),
-            Err(error) => set_unavailable(&summary_row, &summary_icon, &error.to_string()),
+            Ok(status) => {
+                container.set_visible(false);
+                set_unavailable(
+                    &summary_row,
+                    &summary_icon,
+                    status
+                        .error
+                        .as_deref()
+                        .unwrap_or(&tr("No system storage device found")),
+                );
+            }
+            Err(error) => {
+                container.set_visible(false);
+                set_unavailable(&summary_row, &summary_icon, &error.to_string());
+            }
         }
     });
-    page
 }
 
 fn build_integrity_group() -> (adw::PreferencesGroup, IntegrityWidgets) {
@@ -195,6 +246,7 @@ fn build_integrity_group() -> (adw::PreferencesGroup, IntegrityWidgets) {
         "Inspect last check details, diagnostic counters, and deferral status",
     ));
     let details_button = gtk::Button::with_label(&tr("View Details"));
+    details_button.add_css_class("bsm-btn-secondary");
     details_button.set_valign(gtk::Align::Center);
     details_button.set_sensitive(false);
     details_row.add_suffix(&details_button);
@@ -257,7 +309,7 @@ fn integrity_spin_row(
     row
 }
 
-fn connect_integrity_controls(parent: &adw::PreferencesWindow, widgets: &IntegrityWidgets) {
+fn connect_integrity_controls(parent: &adw::ApplicationWindow, widgets: &IntegrityWidgets) {
     // Toggling automatic checks saves immediately without touching any running manual check.
     let weak_parent = parent.downgrade();
     let toggle_widgets = widgets.clone();
@@ -369,7 +421,7 @@ fn connect_integrity_controls(parent: &adw::PreferencesWindow, widgets: &Integri
     });
 }
 
-fn refresh_integrity(parent: &adw::PreferencesWindow, widgets: &IntegrityWidgets) {
+fn refresh_integrity(parent: &adw::ApplicationWindow, widgets: &IntegrityWidgets) {
     let weak_parent = parent.downgrade();
     let widgets = widgets.clone();
     glib::spawn_future_local(async move {
@@ -500,7 +552,7 @@ fn apply_value_label(label: &gtk::Label, text: &str, css_class: &str) {
     }
 }
 
-fn show_integrity_error(parent: &adw::PreferencesWindow, message: &str) {
+fn show_integrity_error(parent: &adw::ApplicationWindow, message: &str) {
     let dialog = adw::MessageDialog::new(
         Some(parent),
         Some(&tr("Could Not Save Settings")),

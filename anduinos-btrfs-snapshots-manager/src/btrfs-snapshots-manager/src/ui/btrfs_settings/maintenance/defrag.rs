@@ -7,7 +7,7 @@ use super::task_dialog::{self, TaskKind};
 use crate::dbus_client::{BtrfsDefragDetails, BtrfsFilesystemStatus};
 use crate::i18n::{tr, trf};
 
-pub(super) fn connect(parent: &adw::PreferencesWindow, control: &MaintenanceControl) {
+pub(super) fn connect(parent: &adw::ApplicationWindow, control: &MaintenanceControl) {
     let parent = parent.clone();
     let control = control.clone();
     control.button.clone().connect_clicked(move |button| {

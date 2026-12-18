@@ -184,23 +184,7 @@ impl SnapshotsManagerApplication {
     }
 
     fn load_css(&self) {
-        let provider = gtk::CssProvider::new();
-        provider.load_from_data(
-            r#"
-            .file-history-target {
-                background-color: alpha(@accent_color, 0.12);
-            }
-            "#,
-        );
-        if let Some(display) = gtk::gdk::Display::default() {
-            gtk::style_context_add_provider_for_display(
-                &display,
-                &provider,
-                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
-            );
-        } else {
-            log::warn!("Disk Snapshots Manager started without a graphical display");
-        }
+        ui::install_css();
     }
 
     fn ensure_notifier_running(&self) {

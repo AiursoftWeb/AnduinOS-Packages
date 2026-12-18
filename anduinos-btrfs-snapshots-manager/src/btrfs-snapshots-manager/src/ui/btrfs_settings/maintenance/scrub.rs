@@ -31,7 +31,7 @@ impl From<&BtrfsFilesystemStatus> for ScrubRunIdentity {
     }
 }
 
-pub(super) fn connect(parent: &adw::PreferencesWindow, control: &MaintenanceControl) {
+pub(super) fn connect(parent: &adw::ApplicationWindow, control: &MaintenanceControl) {
     let parent = parent.clone();
     let control = control.clone();
     control.button.clone().connect_clicked(move |button| {
@@ -67,7 +67,7 @@ pub(super) fn update_control(control: &MaintenanceControl, status: &str) {
     control.button.set_sensitive(status != "unavailable");
 }
 
-fn start(parent: &adw::PreferencesWindow, control: &MaintenanceControl) {
+fn start(parent: &adw::ApplicationWindow, control: &MaintenanceControl) {
     control.button.set_sensitive(false);
     control.button.set_label(&tr("Starting…"));
     control
@@ -109,7 +109,7 @@ fn start(parent: &adw::PreferencesWindow, control: &MaintenanceControl) {
 }
 
 fn show_progress(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     control: &MaintenanceControl,
     baseline: Option<ScrubRunIdentity>,
     wait_for_new_run: bool,
@@ -166,7 +166,7 @@ fn show_progress(
     widgets.window
 }
 
-fn connect_cancel(parent: &adw::PreferencesWindow, window: &adw::Window, cancel: &gtk::Button) {
+fn connect_cancel(parent: &adw::ApplicationWindow, window: &adw::Window, cancel: &gtk::Button) {
     let weak_parent = parent.downgrade();
     let weak_window = window.downgrade();
     cancel.connect_clicked(move |button| {
@@ -196,7 +196,7 @@ fn connect_cancel(parent: &adw::PreferencesWindow, window: &adw::Window, cancel:
 }
 
 fn monitor(
-    parent: &adw::PreferencesWindow,
+    parent: &adw::ApplicationWindow,
     control: &MaintenanceControl,
     widgets: &ProgressWidgets,
     baseline: Option<ScrubRunIdentity>,
@@ -367,7 +367,7 @@ fn update_progress(
     errors.set_text(&error_text);
 }
 
-fn show_result_dialog(parent: &adw::PreferencesWindow, status: &BtrfsFilesystemStatus) {
+fn show_result_dialog(parent: &adw::ApplicationWindow, status: &BtrfsFilesystemStatus) {
     let (heading, body) = result_presentation(status);
     let dialog = adw::MessageDialog::new(Some(parent), Some(&heading), Some(&body));
     dialog.add_response("close", &tr("Close"));
