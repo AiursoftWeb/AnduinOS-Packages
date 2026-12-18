@@ -8593,17 +8593,29 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         slide_position["value"] = position
         slide_stack.set_visible_child_name(slides[position].key)
 
+    slide_timer = {"id": None}
+
+    def _schedule_slide_timer(seconds):
+        if slide_timer["id"]:
+            GLib.source_remove(slide_timer["id"])
+        slide_timer["id"] = GLib.timeout_add_seconds(seconds, _advance_slide)
+
+    def _manual_show_slide(position):
+        _show_slide(position)
+        # Give the reader extra breathing room after manually flipping a slide.
+        _schedule_slide_timer(20)
+
     previous = Gtk.Button.new_from_icon_name("go-previous-symbolic")
     previous.set_tooltip_text(_("Previous slide", lang))
     previous.connect(
         "clicked",
-        lambda _button: _show_slide(slide_position["value"] - 1),
+        lambda _button: _manual_show_slide(slide_position["value"] - 1),
     )
     following = Gtk.Button.new_from_icon_name("go-next-symbolic")
     following.set_tooltip_text(_("Next slide", lang))
     following.connect(
         "clicked",
-        lambda _button: _show_slide(slide_position["value"] + 1),
+        lambda _button: _manual_show_slide(slide_position["value"] + 1),
     )
     slideshow_box = Gtk.Overlay(vexpand=True)
     slideshow_box.set_child(slide_stack)
@@ -8615,11 +8627,13 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
     _show_slide(0)
 
     def _advance_slide():
+        slide_timer["id"] = None
         if not output_toggle.get_active():
             _show_slide(slide_position["value"] + 1)
-        return True
+        _schedule_slide_timer(9)
+        return False
 
-    slide_timer = {"id": GLib.timeout_add_seconds(9, _advance_slide)}
+    _schedule_slide_timer(9)
 
     result_box = Gtk.Box(
         orientation=Gtk.Orientation.VERTICAL,

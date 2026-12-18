@@ -14,9 +14,10 @@ class SlideshowTests(unittest.TestCase):
         for key in PRO_SLIDE_KEYS:
             self.assertNotIn(key, [s.key for s in slides])
 
-    def test_pro_install_includes_three_pro_slides_after_welcome(self):
+    def test_pro_install_includes_four_pro_slides_after_welcome(self):
         slides = load_slides("en_US", include_pro=True)
         expected = ["welcome", *PRO_SLIDE_KEYS, *SLIDE_ORDER[1:]]
+        self.assertEqual(len(PRO_SLIDE_KEYS), 4)
         self.assertEqual([s.key for s in slides], expected)
         for slide in slides:
             self.assertTrue(slide.title)
