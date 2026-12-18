@@ -8521,7 +8521,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
     output_box.append(output_notice)
     output_box.append(log_scroll)
 
-    slides = load_slides(lang)
+    slides = load_slides(lang, include_pro=bool(shared.get("has_pro_entitlement")))
     slide_stack = Gtk.Stack(
         transition_type=Gtk.StackTransitionType.CROSSFADE,
         transition_duration=500,
