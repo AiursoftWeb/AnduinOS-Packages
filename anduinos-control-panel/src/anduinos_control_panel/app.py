@@ -781,13 +781,13 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         categories = [
             (_("System and Security"), "preferences-system.svg", system_security_actions),
-            (_("Programs"), "gnome-software.svg", programs_actions),
+            (_("Network and Internet"), "preferences-system-network-connection.svg", network_actions),
             (_("Hardware and Drivers"), "com.anduinos.DriverCenter.svg", hardware_actions),
+            (_("Programs"), "gnome-software.svg", programs_actions),
+            (_("Appearance"), "anduinos-appearance.svg", appearance_actions),
+            (_("User Accounts"), "cs-user-accounts.svg", accounts_actions),
             (_("AI Stack"), "applications-science.svg", ai_actions),
             (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed)),
-            (_("User Accounts"), "cs-user-accounts.svg", accounts_actions),
-            (_("Network and Internet"), "preferences-system-network-connection.svg", network_actions),
-            (_("Appearance"), "anduinos-appearance.svg", appearance_actions),
         ]
 
         for title, icon, actions in categories:
