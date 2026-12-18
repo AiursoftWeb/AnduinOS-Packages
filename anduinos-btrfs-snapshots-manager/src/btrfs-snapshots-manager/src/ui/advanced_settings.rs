@@ -75,21 +75,6 @@ impl SettingsPage {
         save.set_sensitive(false);
         container.append(&save);
 
-        let about_group = adw::PreferencesGroup::new();
-        let about_row = adw::ActionRow::new();
-        about_row.set_title(&tr("About Disk Snapshots Manager"));
-        about_row.set_subtitle(env!("CARGO_PKG_VERSION"));
-        about_row.set_activatable(true);
-        let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
-        app_icon.set_pixel_size(24);
-        about_row.add_prefix(&app_icon);
-        let chevron = gtk::Image::from_icon_name("go-next-symbolic");
-        chevron.add_css_class("dim-label");
-        about_row.add_suffix(&chevron);
-        about_row.set_action_name(Some("app.about"));
-        about_group.add(&about_row);
-        container.append(&about_group);
-
         let clamp = adw::Clamp::new();
         clamp.set_maximum_size(880);
         clamp.set_child(Some(&container));

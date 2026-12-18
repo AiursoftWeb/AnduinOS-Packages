@@ -47,8 +47,6 @@ pub(super) fn update_control(control: &MaintenanceControl, status: &str) {
     let running = status == "running";
     let subtitle = if running {
         tr("Running…")
-    } else if status == "unavailable" {
-        tr("Status unavailable")
     } else {
         tr("Ready to check")
     };
@@ -64,7 +62,11 @@ pub(super) fn update_control(control: &MaintenanceControl, status: &str) {
     } else {
         "scrub-start"
     });
-    control.button.set_sensitive(status != "unavailable");
+    // update_control is only called once the helper confirms the root filesystem
+    // is a healthy Btrfs mount. Keep Start Scrub enabled even if the previous
+    // scrub status record could not be parsed ("unavailable") so the user is
+    // never deadlocked out of starting a fresh integrity check.
+    control.button.set_sensitive(true);
 }
 
 fn start(parent: &adw::ApplicationWindow, control: &MaintenanceControl) {

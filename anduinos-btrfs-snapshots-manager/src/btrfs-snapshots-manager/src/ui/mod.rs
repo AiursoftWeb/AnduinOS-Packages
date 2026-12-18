@@ -282,6 +282,15 @@ impl MainWindow {
         header_title.add_css_class("bsm-header-title");
         header.set_title_widget(Some(&header_title));
 
+        let menu_model = gio::Menu::new();
+        menu_model.append(Some(&tr("About Disk Snapshots Manager")), Some("app.about"));
+        let menu_button = gtk::MenuButton::builder()
+            .icon_name("open-menu-symbolic")
+            .tooltip_text(tr("Main Menu"))
+            .menu_model(&menu_model)
+            .build();
+        header.pack_end(&menu_button);
+
         let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
         refresh.set_tooltip_text(Some(&tr("Refresh snapshots")));
         refresh.set_action_name(Some("win.refresh"));

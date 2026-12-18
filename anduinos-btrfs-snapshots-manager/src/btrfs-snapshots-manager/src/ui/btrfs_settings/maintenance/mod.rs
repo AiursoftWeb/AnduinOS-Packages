@@ -145,6 +145,9 @@ fn set_status_unavailable(controls: &MaintenanceControls) {
     controls.scrub.row.set_subtitle(&tr("Status unavailable"));
     controls.balance.row.set_subtitle(&tr("Status unavailable"));
     controls.defrag.row.set_subtitle(&tr("Status unavailable"));
+    controls.scrub.button.set_sensitive(false);
+    controls.balance.button.set_sensitive(false);
+    controls.defrag.button.set_sensitive(false);
 }
 
 pub(super) async fn query_btrfs_status() -> anyhow::Result<BtrfsFilesystemStatus> {
