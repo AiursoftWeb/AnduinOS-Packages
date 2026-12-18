@@ -1,0 +1,51 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-glass-card-demo</PackageName>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS Glass Card Showcase — optional developer workbench and live baseline token tuner for the AnduinOS Glass Card v1.1 GTK4/Libadwaita design language</PackageDescription>
+    <Section>devel</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Strictly optional developer showcase (analogous to adwaita-1-demo / gtk4-widget-factory):
+         NO metapackage or desktop application should Depend on, Recommend, or Suggest this package. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="gir1.2-gdkpixbuf-2.0" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-glass-card-demo" Target="/usr/bin/anduinos-glass-card-demo" />
+    <IncludeFile Include="src/anduinos_glass_card_demo/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_glass_card_demo/__init__.py" />
+    <IncludeFile Include="src/anduinos_glass_card_demo/tokens.py" Target="/usr/lib/python3/dist-packages/anduinos_glass_card_demo/tokens.py" />
+    <IncludeFile Include="src/anduinos_glass_card_demo/app.py" Target="/usr/lib/python3/dist-packages/anduinos_glass_card_demo/app.py" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamApplication Include="data/anduinos-glass-card-demo.desktop" Icon="data/anduinos-glass-card-demo.svg" />
+    <AppStreamScreenshot Include="screenshots/overview-dark.png" Default="true" Caption="Explore Airy, Focus, and Obsidian Glass Card tiers with live theme and 9-color accent controls" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/lab-light.png" Caption="Tune Glass Card surface, border, sidebar, and corner-radius tokens live and export CSS" Environment="GNOME:light" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src GSETTINGS_BACKEND=memory GDK_BACKEND=x11 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>
