@@ -894,3 +894,10 @@ anduinos-parakeet-worker:
     - test-all
   variables:
     PACKAGE_DIR: anduinos-parakeet-worker
+
+anduinos-glass-card-demo:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-glass-card-demo
