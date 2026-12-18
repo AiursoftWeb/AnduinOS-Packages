@@ -92,6 +92,7 @@ class PackageTests(unittest.TestCase):
             for node in package.findall(".//*[@Include]")
         }
         self.assertIn("src/anduinos_control_panel/software_sources.py", includes)
+        self.assertIn("src/anduinos_control_panel/glass.py", includes)
         self.assertIn("scripts/software-source-helper", includes)
         self.assertTrue((ROOT / "resources/icons/yast-upgrade.svg").is_file())
         topic = app.get_topic("programs.software-source")

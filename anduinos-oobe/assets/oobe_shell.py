@@ -324,12 +324,23 @@ OOBE_CSS = """
 }
 
 /* Restrained Sapphire-Slate velvet canvas (Standard) */
+.oobe-window {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+}
 .oobe-window.oobe-dark {
   background-image:
     linear-gradient(220deg, color-mix(in srgb, #4472ad 34%, transparent) 0%, transparent 56%),
     linear-gradient(40deg, color-mix(in srgb, #0b111c 56%, transparent) 0%, transparent 62%),
     linear-gradient(155deg, #1b2a42 0%, #131e30 56%, #0e1624 100%);
-  --oobe-sidebar-bg: rgba(9, 13, 21, 0.56);
+  /* Glass Card Tier 1 (24% airy): standard welcome wizard */
+  --sidebar-bg-color: rgb(0 0 0 / 24%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 20%);
+  --sidebar-shade-color: rgb(0 0 0 / 18%);
+  --sidebar-border-color: rgb(255 255 255 / 7%);
   --oobe-sidebar-border: rgba(255, 255, 255, 0.08);
   --oobe-surface: rgba(255, 255, 255, 0.055);
   --oobe-surface-hover: rgba(255, 255, 255, 0.095);
@@ -342,7 +353,10 @@ OOBE_CSS = """
   background-image:
     linear-gradient(220deg, color-mix(in srgb, #b8d2f4 24%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #edf2f9 0%, #f4f6fa 100%);
-  --oobe-sidebar-bg: rgba(255, 255, 255, 0.72);
+  --sidebar-bg-color: rgb(0 0 0 / 4.5%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 3%);
+  --sidebar-shade-color: rgb(0 0 0 / 6%);
+  --sidebar-border-color: rgb(0 0 0 / 7%);
   --oobe-sidebar-border: rgba(15, 23, 42, 0.08);
   --oobe-surface: rgba(255, 255, 255, 0.78);
   --oobe-surface-hover: rgba(255, 255, 255, 0.94);
@@ -390,7 +404,11 @@ OOBE_CSS = """
     radial-gradient(ellipse 68% 52% at 62% 28%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
     linear-gradient(220deg, color-mix(in srgb, #446292 28%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
-  --oobe-sidebar-bg: rgba(8, 10, 16, 0.72);
+  /* Glass Card Tier 3 (64% obsidian): black-gold Pro edition */
+  --sidebar-bg-color: rgb(0 0 0 / 64%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 56%);
+  --sidebar-shade-color: rgb(0 0 0 / 34%);
+  --sidebar-border-color: rgba(212, 178, 106, 0.16);
   --oobe-sidebar-border: rgba(212, 178, 106, 0.16);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.04));
 }
@@ -399,7 +417,10 @@ OOBE_CSS = """
     radial-gradient(ellipse 68% 52% at 62% 26%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
     linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
     linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
-  --oobe-sidebar-bg: rgba(255, 255, 255, 0.78);
+  --sidebar-bg-color: rgba(255, 255, 255, 0.72);
+  --sidebar-backdrop-color: rgba(255, 255, 255, 0.64);
+  --sidebar-shade-color: rgb(0 0 0 / 6%);
+  --sidebar-border-color: rgba(154, 117, 42, 0.16);
   --oobe-sidebar-border: rgba(154, 117, 42, 0.16);
   --oobe-active-bg: color-mix(in srgb, #c8a252 14%, rgba(255, 255, 255, 0.72));
 }
@@ -410,7 +431,7 @@ OOBE_CSS = """
 }
 
 .oobe-sidebar {
-  background-color: var(--oobe-sidebar-bg);
+  background-color: transparent;
   border-right: 1px solid var(--oobe-sidebar-border);
   padding: 0 14px 16px 14px;
 }

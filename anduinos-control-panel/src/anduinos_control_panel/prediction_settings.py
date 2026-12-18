@@ -5,6 +5,7 @@ from pathlib import Path
 import threading
 
 from gi.repository import Adw, GLib, Gtk
+from .glass import apply_glass_window
 from .model import package_installed
 
 try:
@@ -28,6 +29,7 @@ class PredictionSettingsWindow(Adw.Window):
         self.settings_readable = False
         self.busy = False
         self.installed = package_installed(PACKAGE)
+        apply_glass_window(self)
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(Adw.HeaderBar())
         self.set_content(toolbar)

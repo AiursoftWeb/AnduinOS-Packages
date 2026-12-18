@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import gettext
 import json
+import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 import threading
@@ -16,9 +18,10 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Pango", "1.0")
-from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
 from . import __version__
+from .glass import apply_glass_window
 from .model import (
     BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
@@ -41,7 +44,7 @@ from .model import (
     read_grub_display_mode,
     request_special_reboot,
 )
-from .topics import ControlPanelTopic, get_topic
+from .topics import ControlPanelTopic, get_topic, topics
 from .software_sources import SoftwareSourceWindow
 
 try:
@@ -72,30 +75,125 @@ def _icon_path(name: str) -> Path:
     return Path(__file__).resolve().parents[2] / "resources" / "icons" / name
 
 
-def _category_picture(name: str) -> Gtk.Picture:
-    """Render SVGs with different intrinsic sizes into one 56 px boundary."""
+def _category_picture(name: str, size: int = 34) -> Gtk.Image:
+    """Render bundled SVGs at 2x scale into a fixed-size HiDPI Gtk.Image."""
 
     pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
-        str(_icon_path(name)), 56, 56, True
+        str(_icon_path(name)), size * 2, size * 2, True
     )
     texture = Gdk.Texture.new_for_pixbuf(pixbuf)
-    picture = Gtk.Picture.new_for_paintable(texture)
-    picture.set_content_fit(Gtk.ContentFit.CONTAIN)
-    picture.set_can_shrink(True)
-    picture.set_size_request(56, 56)
-    picture.set_halign(Gtk.Align.CENTER)
-    picture.set_valign(Gtk.Align.CENTER)
-    return picture
+    image = Gtk.Image.new_from_paintable(texture)
+    image.set_pixel_size(size)
+    image.set_halign(Gtk.Align.CENTER)
+    image.set_valign(Gtk.Align.CENTER)
+    return image
+
+
+def _applet_icon_widget(
+    icon_name: str,
+    fallback_svg: str,
+    display: Gdk.Display | None,
+    size: int = 26,
+) -> Gtk.Widget:
+    """Resolve an applet icon cleanly across bundled SVGs and system themes."""
+
+    if icon_name:
+        bundled = _icon_path(f"{icon_name}.svg")
+        if bundled.is_file():
+            return _category_picture(f"{icon_name}.svg", size=size)
+        if display is not None:
+            theme = Gtk.IconTheme.get_for_display(display)
+            if theme.has_icon(icon_name):
+                image = Gtk.Image.new_from_icon_name(icon_name)
+                image.set_pixel_size(
+                    20 if icon_name.endswith("-symbolic") else size
+                )
+                image.set_halign(Gtk.Align.CENTER)
+                image.set_valign(Gtk.Align.CENTER)
+                return image
+    return _category_picture(fallback_svg, size=size)
+
+
+_CATEGORY_SIDEBAR_ICONS: dict[str, str] = {
+    "preferences-system.svg": "security-high-symbolic",
+    "gnome-software.svg": "application-x-executable-symbolic",
+    "com.anduinos.DriverCenter.svg": "computer-symbolic",
+    "applications-science.svg": "audio-input-microphone-symbolic",
+    "preferences-system-backup.svg": "drive-harddisk-symbolic",
+    "cs-user-accounts.svg": "system-users-symbolic",
+    "preferences-system-network-connection.svg": "network-wired-symbolic",
+    "anduinos-appearance.svg": "preferences-desktop-wallpaper-symbolic",
+}
+
+
+def _read_system_summary() -> tuple[str, str]:
+    """Read OS pretty name and compact host/kernel line without subprocesses."""
+    pretty = "AnduinOS"
+    try:
+        for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
+            if line.startswith("PRETTY_NAME="):
+                value = line.split("=", 1)[1].strip().strip('"').strip("'")
+                if value:
+                    pretty = value
+                    break
+    except OSError:
+        pass
+    host = socket.gethostname() or "localhost"
+    try:
+        kernel = os.uname().release
+    except OSError:
+        kernel = ""
+    meta = f"{host} · Linux {kernel}" if kernel else host
+    return pretty, meta
+
+
+def _centered_symbolic(
+    icon_name: str, pixel_size: int, box_size: int, *css_classes: str
+) -> Gtk.CenterBox:
+    box = Gtk.CenterBox(
+        width_request=box_size,
+        height_request=box_size,
+        halign=Gtk.Align.CENTER,
+        valign=Gtk.Align.CENTER,
+        hexpand=False,
+        vexpand=False,
+    )
+    for cls in css_classes:
+        box.add_css_class(cls)
+    img = Gtk.Image.new_from_icon_name(icon_name)
+    img.set_pixel_size(pixel_size)
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_valign(Gtk.Align.CENTER)
+    box.set_center_widget(img)
+    return box
+
+
+def _status_pill(text: str, css_class: str) -> Gtk.Label:
+    pill = Gtk.Label(label=text)
+    pill.add_css_class("cp-pill")
+    pill.add_css_class(css_class)
+    pill.set_valign(Gtk.Align.CENTER)
+    return pill
 
 
 class ControlPanelWindow(Adw.ApplicationWindow):
-    """Category-based system settings launcher."""
+    """Glass Card split-view Control Panel with Windows 7 Home and category drill-down."""
 
     def __init__(self, app: Adw.Application):
         super().__init__(application=app, title=_("Control Panel"))
-        self.set_default_size(1166, 762)
-        self.set_size_request(760, 560)
+        self.set_default_size(1080, 720)
+        self.set_size_request(780, 560)
         self._category_children: list[Gtk.Widget] = []
+        self._icon_children: list[Gtk.Widget] = []
+        self._category_pages: dict[str, tuple[str, Gtk.Widget]] = {}
+        self._nav_buttons: dict[str, Gtk.Button] = {}
+        self._all_item_records: list[dict[str, object]] = []
+        self._action_badges: dict[str, tuple[str, str]] = {}
+        self._active_page: str = "home"
+        self._last_non_search_page: str = "home"
+        self._topic_icons_by_title: dict[str, str] = {
+            item.title: item.icon for item in topics()
+        }
         self._ai_window: Adw.Window | None = None
         self._prediction_window: Adw.Window | None = None
         self._flatseal_window: Adw.Window | None = None
@@ -109,20 +207,178 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         self.toast_overlay = Adw.ToastOverlay()
         self.set_content(self.toast_overlay)
+
+        self.split = Adw.OverlaySplitView()
+        self.split.set_min_sidebar_width(236)
+        self.split.set_max_sidebar_width(256)
+        self.split.set_sidebar_width_fraction(0.23)
+        self.split.set_enable_show_gesture(True)
+        self.split.set_enable_hide_gesture(True)
+        self.toast_overlay.set_child(self.split)
+
+        breakpoint = Adw.Breakpoint.new(
+            Adw.BreakpointCondition.parse("max-width: 760sp")
+        )
+        breakpoint.add_setter(self.split, "collapsed", True)
+        self.add_breakpoint(breakpoint)
+
+        self._build_sidebar()
+        self._build_content_shell()
+
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", self._on_key_pressed)
+        self.add_controller(key_controller)
+
+        self._rebuild_categories()
+        self.navigate_to("home")
+
+    def _build_sidebar(self) -> None:
+        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        sidebar.add_css_class("cp-sidebar")
+        self.sidebar = sidebar
+
+        # Host start-side window controls (macOS/left-side mode) cleanly with 0px overhead on right-side mode.
+        self.sidebar_controls_handle = Gtk.WindowHandle()
+        self.sidebar_controls_handle.add_css_class("cp-sidebar-controls")
+        self.sidebar_start_controls = Gtk.WindowControls(side=Gtk.PackType.START)
+        self.sidebar_start_controls.set_halign(Gtk.Align.START)
+        self.sidebar_controls_handle.set_child(self.sidebar_start_controls)
+
+        def _sync_start_controls(*_args) -> None:
+            has_controls = not self.sidebar_start_controls.get_empty()
+            self.sidebar_controls_handle.set_visible(has_controls)
+            if has_controls:
+                sidebar.add_css_class("has-start-controls")
+            else:
+                sidebar.remove_css_class("has-start-controls")
+
+        self.sidebar_start_controls.connect("notify::empty", _sync_start_controls)
+        _sync_start_controls()
+        sidebar.append(self.sidebar_controls_handle)
+
+        # Brand header matching Appearance Settings & Welcome Center
+        brand_handle = Gtk.WindowHandle()
+        brand_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        brand_box.add_css_class("cp-sidebar-header")
+        brand_box.append(_category_picture("com.anduinos.ControlPanel.svg", size=28))
+        brand_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        brand_title = Gtk.Label(label=_("AnduinOS"), xalign=0)
+        brand_title.add_css_class("cp-sidebar-title")
+        brand_sub = Gtk.Label(label=_("Control Panel"), xalign=0)
+        brand_sub.add_css_class("cp-sidebar-subtitle")
+        brand_text.append(brand_title)
+        brand_text.append(brand_sub)
+        brand_box.append(brand_text)
+        brand_handle.set_child(brand_box)
+        sidebar.append(brand_handle)
+
+        # Inline frosted search entry right inside the sidebar
+        self.search = Gtk.SearchEntry(
+            placeholder_text=_("Search settings"),
+            tooltip_text=_("Search Control Panel"),
+        )
+        self.search.add_css_class("cp-sidebar-search")
+        self.search.connect("search-changed", self._search_changed)
+        sidebar.append(self.search)
+
+        # Scrollable navigation list
+        nav_scroll = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+        )
+        nav_scroll.set_vexpand(True)
+        nav_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self._sidebar_home_btn = self._make_nav_button(
+            "home", _("Control Panel Home"), "go-home-symbolic", count=None
+        )
+        nav_box.append(self._sidebar_home_btn)
+
+        divider = Gtk.Box()
+        divider.add_css_class("cp-sidebar-divider")
+        nav_box.append(divider)
+
+        self._sidebar_categories_box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=2
+        )
+        nav_box.append(self._sidebar_categories_box)
+        nav_scroll.set_child(nav_box)
+        sidebar.append(nav_scroll)
+
+        # Subtle OS version footer button (opens About AnduinOS)
+        os_pretty, _os_meta = _read_system_summary()
+        footer_text = f"{os_pretty} Pro" if is_system_licensed() else os_pretty
+        footer_btn = Gtk.Button(label=footer_text)
+        footer_btn.add_css_class("flat")
+        footer_btn.add_css_class("cp-sidebar-footer-btn")
+        footer_btn.set_halign(Gtk.Align.START)
+        footer_btn.set_cursor_from_name("pointer")
+        footer_btn.set_tooltip_text(_("About AnduinOS"))
+        footer_btn.connect("clicked", lambda _b: self._activate_topic("system.about"))
+        sidebar.append(footer_btn)
+
+        self.split.set_sidebar(sidebar)
+
+    def _make_nav_button(
+        self,
+        key: str,
+        label: str,
+        icon_name: str,
+        *,
+        count: int | None,
+    ) -> Gtk.Button:
+        btn = Gtk.Button()
+        btn.add_css_class("flat")
+        btn.add_css_class("cp-nav-row")
+        btn.set_hexpand(True)
+        btn.set_cursor_from_name("pointer")
+        btn.connect("clicked", lambda _b, k=key: self._on_nav_clicked(k))
+
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=9)
+        row.append(_centered_symbolic(icon_name, 14, 26, "cp-nav-badge"))
+
+        lbl = Gtk.Label(label=label, xalign=0)
+        lbl.set_hexpand(True)
+        lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        lbl.add_css_class("cp-nav-label")
+        row.append(lbl)
+
+        if count is not None:
+            cnt = Gtk.Label(label=str(count))
+            cnt.add_css_class("cp-nav-count")
+            cnt.set_valign(Gtk.Align.CENTER)
+            row.append(cnt)
+
+        btn.set_child(row)
+        self._nav_buttons[key] = btn
+        return btn
+
+    def _build_content_shell(self) -> None:
         toolbar = Adw.ToolbarView()
-        self.toast_overlay.set_child(toolbar)
+        self.split.set_content(toolbar)
 
         header = Adw.HeaderBar()
-        header.set_title_widget(Adw.WindowTitle.new(_("Control Panel"), _("AnduinOS")))
-        toolbar.add_top_bar(header)
+        self.header_title_label = Gtk.Label(label=_("Control Panel Home"))
+        self.header_title_label.add_css_class("cp-header-title")
+        header.set_title_widget(self.header_title_label)
 
-        self.search = Gtk.SearchEntry(
-            placeholder_text=_("Search Control Panel"),
-            tooltip_text=_("Search settings"),
+        self._sidebar_toggle = Gtk.ToggleButton(
+            icon_name="sidebar-show-symbolic",
+            tooltip_text=_("Control Panel"),
         )
-        self.search.set_size_request(260, -1)
-        self.search.connect("search-changed", self._search_changed)
-        header.pack_end(self.search)
+        self._sidebar_toggle.set_visible(False)
+        self.split.bind_property(
+            "collapsed",
+            self._sidebar_toggle,
+            "visible",
+            GObject.BindingFlags.SYNC_CREATE,
+        )
+        self.split.bind_property(
+            "show-sidebar",
+            self._sidebar_toggle,
+            "active",
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
+        )
+        header.pack_start(self._sidebar_toggle)
 
         menu = Gio.Menu()
         menu.append(_("About AnduinOS"), "app.about_anduinos")
@@ -134,41 +390,111 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         menu_button.set_menu_model(menu)
         self.menu_button = menu_button
         header.pack_end(menu_button)
+        toolbar.add_top_bar(header)
 
-        scroll = Gtk.ScrolledWindow(
+        self.content_stack = Gtk.Stack()
+        self.content_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.content_stack.set_transition_duration(150)
+        toolbar.set_content(self.content_stack)
+
+        # ── Home page (System Overview Banner + Win7 Balanced Categories / Large Icons) ──
+        home_scroll = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
         )
-        scroll.set_overlay_scrolling(False)
-        toolbar.set_content(scroll)
+        home_scroll.set_overlay_scrolling(False)
+        home_clamp = Adw.Clamp(maximum_size=790, tightening_threshold=620)
+        home_scroll.set_child(home_clamp)
 
-        clamp = Adw.Clamp(maximum_size=800, tightening_threshold=720)
-        scroll.set_child(clamp)
-        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
-        page.set_margin_top(24)
-        page.set_margin_bottom(28)
-        page.set_margin_start(24)
-        page.set_margin_end(24)
-        clamp.set_child(page)
+        home_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        home_page.set_margin_top(10)
+        home_page.set_margin_bottom(22)
+        home_page.set_margin_start(22)
+        home_page.set_margin_end(22)
+        home_clamp.set_child(home_page)
 
-        intro = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        title = Gtk.Label(label=_("Adjust your computer's settings"), xalign=0)
-        title.add_css_class("title-2")
-        description = Gtk.Label(
-            label=_("Choose a category below, or search for a setting."), xalign=0
+        home_page.append(self._build_system_banner())
+
+        command_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        command_bar.set_valign(Gtk.Align.CENTER)
+        section_title = Gtk.Label(
+            label=_("Adjust your computer's settings"), xalign=0
         )
-        description.add_css_class("dim-label")
-        intro.append(title)
-        intro.append(description)
-        page.append(intro)
+        section_title.set_hexpand(True)
+        section_title.add_css_class("cp-section-heading")
+        command_bar.append(section_title)
+
+        view_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        view_bar.set_valign(Gtk.Align.CENTER)
+        view_label = Gtk.Label(label=_("View by:"))
+        view_label.add_css_class("cp-view-label")
+        view_bar.append(view_label)
+
+        switcher = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        switcher.add_css_class("cp-view-switcher")
+        self.btn_view_category = Gtk.ToggleButton(label=_("Category"))
+        self.btn_view_category.set_active(True)
+        self.btn_view_category.set_cursor_from_name("pointer")
+        self.btn_view_icons = Gtk.ToggleButton(label=_("Large Icons"))
+        self.btn_view_icons.set_group(self.btn_view_category)
+        self.btn_view_icons.set_cursor_from_name("pointer")
+        self.btn_view_category.connect(
+            "toggled", self._on_view_mode_toggled, "category"
+        )
+        self.btn_view_icons.connect(
+            "toggled", self._on_view_mode_toggled, "icons"
+        )
+        switcher.append(self.btn_view_category)
+        switcher.append(self.btn_view_icons)
+        view_bar.append(switcher)
+        command_bar.append(view_bar)
+        home_page.append(command_bar)
+
+        self.view_stack = Gtk.Stack()
+        self.view_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.view_stack.set_transition_duration(150)
+        self.view_stack.set_vhomogeneous(False)
+        home_page.append(self.view_stack)
 
         self.grid = Gtk.Grid(
             column_homogeneous=True,
-            column_spacing=42,
-            row_spacing=18,
+            column_spacing=12,
+            row_spacing=10,
         )
         self.grid.set_valign(Gtk.Align.START)
-        page.append(self.grid)
+        self.view_stack.add_named(self.grid, "category")
+
+        self.icons_grid = Gtk.Grid(
+            column_homogeneous=True,
+            column_spacing=10,
+            row_spacing=8,
+        )
+        self.icons_grid.set_valign(Gtk.Align.START)
+        self.view_stack.add_named(self.icons_grid, "icons")
+        self.view_stack.set_visible_child_name("category")
+
+        self.content_stack.add_named(home_scroll, "home")
+
+        # ── Live Search Results page ──
+        search_scroll = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+        )
+        search_scroll.set_overlay_scrolling(False)
+        search_clamp = Adw.Clamp(maximum_size=760, tightening_threshold=620)
+        search_scroll.set_child(search_clamp)
+
+        search_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        search_page.set_margin_top(14)
+        search_page.set_margin_bottom(22)
+        search_page.set_margin_start(22)
+        search_page.set_margin_end(22)
+        search_clamp.set_child(search_page)
+
+        self.search_results_box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=9
+        )
+        search_page.append(self.search_results_box)
 
         self.empty = Adw.StatusPage(
             title=_("No settings found"),
@@ -176,53 +502,152 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             icon_name="system-search-symbolic",
         )
         self.empty.set_visible(False)
-        page.append(self.empty)
+        search_page.append(self.empty)
 
-        self._rebuild_categories()
+        self.content_stack.add_named(search_scroll, "search")
+
+    def _build_system_banner(self) -> Gtk.Box:
+        banner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        banner.add_css_class("cp-system-banner")
+        banner.set_valign(Gtk.Align.CENTER)
+
+        os_pretty, os_meta = _read_system_summary()
+        logo_well = Gtk.CenterBox(
+            width_request=44,
+            height_request=44,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
+        )
+        logo_well.add_css_class("cp-cat-icon-well")
+        logo_well.set_center_widget(
+            _category_picture("com.anduinos.AboutAnduinOS.svg", size=28)
+        )
+        banner.append(logo_well)
+
+        info_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        info_box.set_hexpand(True)
+        info_box.set_valign(Gtk.Align.CENTER)
+
+        title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        name_lbl = Gtk.Label(label=os_pretty, xalign=0)
+        name_lbl.add_css_class("cp-system-name")
+        title_row.append(name_lbl)
+        if is_system_licensed():
+            title_row.append(_status_pill("PRO", "cp-pill-pro"))
+        info_box.append(title_row)
+
+        meta_lbl = Gtk.Label(label=os_meta, xalign=0)
+        meta_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        meta_lbl.add_css_class("cp-system-meta")
+        info_box.append(meta_lbl)
+        banner.append(info_box)
+
+        about_btn = Gtk.Button()
+        about_btn.add_css_class("flat")
+        about_btn.add_css_class("cp-banner-btn")
+        about_btn.set_valign(Gtk.Align.CENTER)
+        about_btn.set_cursor_from_name("pointer")
+        about_btn.connect("clicked", lambda _b: self._activate_topic("system.about"))
+        btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        btn_row.append(Gtk.Label(label=_("About AnduinOS")))
+        arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        arrow.set_pixel_size(12)
+        btn_row.append(arrow)
+        about_btn.set_child(btn_row)
+        banner.append(about_btn)
+
+        return banner
+
+    @property
+    def active_page(self) -> str:
+        return self._active_page
+
+    @property
+    def view_mode(self) -> str:
+        return self.view_stack.get_visible_child_name() or "category"
+
+    def set_view_mode(self, mode: str) -> None:
+        if mode == "icons":
+            self.btn_view_icons.set_active(True)
+        else:
+            self.btn_view_category.set_active(True)
+
+    def _on_view_mode_toggled(self, button: Gtk.ToggleButton, mode: str) -> None:
+        if button.get_active():
+            self.view_stack.set_visible_child_name(mode)
+
+    def _on_nav_clicked(self, key: str) -> None:
+        if self.search.get_text().strip():
+            self.search.set_text("")
+        self.navigate_to(key)
+        if self.split.get_collapsed():
+            self.split.set_show_sidebar(False)
+
+    def navigate_to(self, key: str) -> None:
+        if key != "home" and key not in self._category_pages:
+            key = "home"
+        self._active_page = key
+        self._last_non_search_page = key
+        self.content_stack.set_visible_child_name(key)
+        if key == "home":
+            self.header_title_label.set_label(_("Control Panel Home"))
+        else:
+            self.header_title_label.set_label(self._category_pages[key][0])
+        for nav_key, btn in self._nav_buttons.items():
+            if nav_key == key:
+                btn.add_css_class("is-active")
+            else:
+                btn.remove_css_class("is-active")
+
+    def _on_key_pressed(
+        self,
+        _controller: Gtk.EventControllerKey,
+        keyval: int,
+        _keycode: int,
+        state: Gdk.ModifierType,
+    ) -> bool:
+        if (state & Gdk.ModifierType.CONTROL_MASK) and keyval in (
+            Gdk.KEY_f,
+            Gdk.KEY_F,
+        ):
+            if self.split.get_collapsed():
+                self.split.set_show_sidebar(True)
+            self.search.grab_focus()
+            return True
+        if keyval == Gdk.KEY_Escape and self.search.get_text():
+            self.search.set_text("")
+            return True
+        return False
 
     def _install_css(self) -> None:
-        provider = Gtk.CssProvider()
-        provider.load_from_data(
-            b"""
-            .control-category {
-                padding: 3px 2px;
-            }
-            .control-category-title {
-                color: @success_color;
-                font-size: 1.12em;
-                font-weight: 700;
-            }
-            .control-action {
-                min-height: 0;
-                border: none;
-                box-shadow: none;
-                background: transparent;
-                padding: 2px 0;
-            }
-            .control-action:hover {
-                background: transparent;
-            }
-            .control-action-title {
-                color: @accent_color;
-                font-weight: 500;
-            }
-            """
-        )
-        Gtk.StyleContext.add_provider_for_display(
-            self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        apply_glass_window(self)
 
     def _clear_grid(self) -> None:
-        child = self.grid.get_first_child()
+        for grid in (self.grid, self.icons_grid):
+            child = grid.get_first_child()
+            while child is not None:
+                next_child = child.get_next_sibling()
+                grid.remove(child)
+                child = next_child
+        child = self._sidebar_categories_box.get_first_child()
         while child is not None:
             next_child = child.get_next_sibling()
-            self.grid.remove(child)
+            self._sidebar_categories_box.remove(child)
             child = next_child
+        for _title, page_widget in self._category_pages.values():
+            self.content_stack.remove(page_widget)
+        self._category_pages.clear()
+        self._nav_buttons = {"home": self._sidebar_home_btn}
         self._category_children.clear()
+        self._icon_children.clear()
+        self._all_item_records.clear()
 
     def _rebuild_categories(self) -> None:
         self._clear_grid()
         why_installed = package_installed(WHY_AI_PACKAGE)
+        bash_pred_installed = package_installed("anduinos-bash-guess-command")
         bottles_installed = flatpak_installed(BOTTLES_APP_ID)
         flatseal_installed = package_installed("flatseal")
         deja_dup_installed = command_available("deja-dup") or flatpak_installed(
@@ -230,6 +655,34 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         seahorse_installed = command_available("seahorse")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
+        pro_offline_available = is_system_licensed() and package_installed(
+            OFFLINE_UPDATER_PACKAGE
+        )
+
+        # Meaningful live status pills shown on detail/search/icons views
+        badges: dict[str, tuple[str, str]] = {}
+        for tid, is_on in (
+            ("ai.on-device", why_installed),
+            ("ai.bash-predictions", bash_pred_installed),
+            ("accessibility.voice-typing", voice_typing_installed),
+            ("programs.permissions", flatseal_installed),
+            ("compatibility.windows", bottles_installed),
+            ("recovery.backup", deja_dup_installed),
+        ):
+            t = get_topic(tid)
+            if t is not None:
+                badges[t.title] = (
+                    (_("Installed"), "cp-pill-installed")
+                    if is_on
+                    else (_("Not installed"), "cp-pill-muted")
+                )
+        snap_topic = get_topic("recovery.snapshots")
+        if snap_topic is not None:
+            badges[snap_topic.title] = ("Btrfs", "cp-pill-accent")
+        offline_topic = get_topic("programs.offline-update")
+        if offline_topic is not None:
+            badges[offline_topic.title] = ("PRO", "cp-pill-pro")
+        self._action_badges = badges
 
         def action(
             identifier: str, subtitle: str | None = None
@@ -244,27 +697,13 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 topic.keywords,
             )
 
-        system_actions = [
+        # 8 balanced Windows 7-inspired categories paired by item count across 4 rows (5/4-5, 3/3, 3/3, 2/2)
+        system_security_actions = [
             action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
+            action("security.secure-boot"),
             action("system.virtual-memory"),
-        ]
-
-        security_actions = [action("security.secure-boot")]
-        if seahorse_installed:
-            security_actions.append(action("security.passwords-keys"))
-
-        network_actions = [
-            action("network.firewall"),
-            action(
-                "network.advanced",
-                (
-                    _("Configure NetworkManager connection profiles")
-                    if command_available("nm-connection-editor")
-                    else _("Install Advanced Network Configuration")
-                ),
-            ),
         ]
 
         programs_actions = [
@@ -278,104 +717,77 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     else _("Install Flatseal to manage application permissions")
                 ),
             ),
+            action(
+                "compatibility.windows",
+                (
+                    _("Open your Windows application environments")
+                    if bottles_installed
+                    else _("Install Bottles to run Windows applications")
+                ),
+            ),
         ]
-        if is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE):
+        if pro_offline_available:
             programs_actions.append(action("programs.offline-update"))
 
+        hardware_actions = [
+            action("hardware.drivers"),
+            action("hardware.printers"),
+            action(
+                "hardware.scanners",
+                (
+                    _("Scan documents and select a scanner")
+                    if command_available("simple-scan")
+                    else _("Install Document Scanner")
+                ),
+            ),
+        ]
+
+        ai_actions = [
+            action("ai.on-device"),
+            action("ai.bash-predictions"),
+            action(
+                "accessibility.voice-typing",
+                (
+                    _("Configure microphone, language, shortcut, and training")
+                    if voice_typing_installed
+                    else _("Install private, offline speech-to-text")
+                ),
+            ),
+        ]
+
+        accounts_actions = [
+            action("accounts.users"),
+            action("accounts.yubikey"),
+        ]
+        if seahorse_installed:
+            accounts_actions.append(action("security.passwords-keys"))
+
+        network_actions = [
+            action("network.firewall"),
+            action(
+                "network.advanced",
+                (
+                    _("Configure NetworkManager connection profiles")
+                    if command_available("nm-connection-editor")
+                    else _("Install Advanced Network Configuration")
+                ),
+            ),
+        ]
+
+        appearance_actions = [
+            action("appearance.anduinos"),
+            action("appearance.wallpaper"),
+        ]
+
         categories = [
-            (
-                _("System"),
-                "preferences-system.svg",
-                system_actions,
-            ),
-            (
-                _("Security"),
-                "com.anduinos.yubikeymanager.svg",
-                security_actions,
-            ),
-            (
-                _("Network and Internet"),
-                "preferences-system-network-connection.svg",
-                network_actions,
-            ),
-            (
-                _("User Accounts"),
-                "cs-user-accounts.svg",
-                [
-                    action("accounts.users"),
-                    action("accounts.yubikey"),
-                ],
-            ),
-            (
-                _("Hardware and Drivers"),
-                "com.anduinos.DriverCenter.svg",
-                [
-                    action("hardware.drivers"),
-                    action("hardware.printers"),
-                    action(
-                        "hardware.scanners",
-                        (
-                            _("Scan documents and select a scanner")
-                            if command_available("simple-scan")
-                            else _("Install Document Scanner")
-                        ),
-                    ),
-                ],
-            ),
-            (
-                _("Appearance"),
-                "anduinos-appearance.svg",
-                [
-                    action("appearance.anduinos"),
-                    action("appearance.wallpaper"),
-                ],
-            ),
-            (
-                _("Programs"),
-                "gnome-software.svg",
-                programs_actions,
-            ),
-            (
-                _("AI Stack"),
-                "applications-science.svg",
-                [
-                    action(
-                        "ai.on-device",
-                        _("Installed") if why_installed else _("Not installed"),
-                    ),
-                    action(
-                        "ai.bash-predictions",
-                        _("Installed") if package_installed("anduinos-bash-guess-command") else _("Not installed"),
-                    ),
-                    action(
-                        "accessibility.voice-typing",
-                        (
-                            _("Configure microphone, language, shortcut, and training")
-                            if voice_typing_installed
-                            else _("Install private, offline speech-to-text")
-                        ),
-                    ),
-                ],
-            ),
-            (
-                _("Windows Compatibility"),
-                "anduinos-exe-runner.svg",
-                [
-                    action(
-                        "compatibility.windows",
-                        (
-                            _("Open your Windows application environments")
-                            if bottles_installed
-                            else _("Install Bottles to run Windows applications")
-                        ),
-                    ),
-                ],
-            ),
-            (
-                _("Backup and Recovery"),
-                "preferences-system-backup.svg",
-                self._backup_actions(deja_dup_installed),
-            ),
+            (_("System and Security"), "preferences-system.svg", system_security_actions),
+            (_("Programs"), "gnome-software.svg", programs_actions),
+            (_("Hardware and Drivers"), "com.anduinos.DriverCenter.svg", hardware_actions),
+            (_("AI Stack"), "applications-science.svg", ai_actions),
+            (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed)),
+            (_("User Accounts"), "cs-user-accounts.svg", accounts_actions),
+            (_("Network and Internet"), "preferences-system-network-connection.svg", network_actions),
+            (_("Appearance"), "anduinos-appearance.svg", appearance_actions),
         ]
 
         for title, icon, actions in categories:
@@ -482,97 +894,371 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         icon_name: str,
         actions: list[ControlAction],
     ) -> None:
-        root = Gtk.Grid(column_spacing=14)
-        root.add_css_class("control-category")
-        root.set_hexpand(True)
-        root.set_halign(Gtk.Align.FILL)
-        root.set_valign(Gtk.Align.START)
+        cat_index = len(self._category_children)
+        cat_key = f"cat:{cat_index}"
 
-        icon_frame = Gtk.Box()
-        icon_frame.set_size_request(60, 60)
-        icon_frame.set_halign(Gtk.Align.START)
-        icon_frame.set_valign(Gtk.Align.START)
-        icon_frame.append(_category_picture(icon_name))
-        root.attach(icon_frame, 0, 0, 1, 1)
+        # 1. Sidebar navigation row with count pill
+        sidebar_icon = _CATEGORY_SIDEBAR_ICONS.get(icon_name, "preferences-other-symbolic")
+        nav_btn = self._make_nav_button(
+            cat_key, title, sidebar_icon, count=len(actions)
+        )
+        self._sidebar_categories_box.append(nav_btn)
 
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
-        body.set_hexpand(True)
+        # 2. Home Category Glass Card (clickable header drills into category page!)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        card.add_css_class("cp-cat-card")
+        card.set_hexpand(True)
+        card.set_halign(Gtk.Align.FILL)
+        card.set_valign(Gtk.Align.FILL)
+
+        head_btn = Gtk.Button()
+        head_btn.add_css_class("flat")
+        head_btn.add_css_class("cp-cat-head")
+        head_btn.set_hexpand(True)
+        head_btn.set_cursor_from_name("pointer")
+        head_btn.connect("clicked", lambda _b, k=cat_key: self.navigate_to(k))
+
+        head_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        head_row.set_hexpand(True)
+        icon_well = Gtk.CenterBox(
+            width_request=36,
+            height_request=36,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
+        )
+        icon_well.add_css_class("cp-cat-icon-well")
+        icon_well.set_center_widget(_category_picture(icon_name, size=24))
+        head_row.append(icon_well)
+
         heading = Gtk.Label(label=title, xalign=0)
-        heading.add_css_class("control-category-title")
-        heading.set_margin_bottom(2)
-        body.append(heading)
+        heading.set_hexpand(True)
+        heading.set_ellipsize(Pango.EllipsizeMode.END)
+        heading.add_css_class("cp-cat-title")
+        head_row.append(heading)
 
-        search_parts = [title]
+        head_arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        head_arrow.set_pixel_size(13)
+        head_arrow.add_css_class("cp-cat-head-arrow")
+        head_row.append(head_arrow)
+        head_btn.set_child(head_row)
+        card.append(head_btn)
+
+        divider = Gtk.Box()
+        divider.add_css_class("cp-cat-divider")
+        card.append(divider)
+
+        tasks_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        task_buttons: list[Gtk.Button] = []
+
+        # 3. Dedicated Category Detail Workbench Page (Transfers-style full-width Glass Cards)
+        detail_scroll = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+        )
+        detail_scroll.set_overlay_scrolling(False)
+        detail_clamp = Adw.Clamp(maximum_size=760, tightening_threshold=620)
+        detail_scroll.set_child(detail_clamp)
+        detail_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        detail_page.set_margin_top(14)
+        detail_page.set_margin_bottom(24)
+        detail_page.set_margin_start(22)
+        detail_page.set_margin_end(22)
+        detail_clamp.set_child(detail_page)
+
+        hero = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        hero.set_valign(Gtk.Align.CENTER)
+        hero_well = Gtk.CenterBox(
+            width_request=52,
+            height_request=52,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
+        )
+        hero_well.add_css_class("cp-detail-hero-well")
+        hero_well.set_center_widget(_category_picture(icon_name, size=34))
+        hero.append(hero_well)
+
+        hero_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        hero_text.set_valign(Gtk.Align.CENTER)
+        hero_title = Gtk.Label(label=title, xalign=0)
+        hero_title.add_css_class("cp-detail-hero-title")
+        hero_text.append(hero_title)
+        hero.append(hero_text)
+        detail_page.append(hero)
+
+        detail_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=9)
+        detail_page.append(detail_list)
+
         for action_title, subtitle, callback, keywords in actions:
-            body.append(self._action_button(action_title, subtitle, callback))
-            search_parts.extend((action_title, subtitle, *keywords))
-        root.attach(body, 1, 0, 1, 1)
+            badge = self._action_badges.get(action_title)
+            topic_icon = self._topic_icons_by_title.get(action_title, "")
+            haystack = " ".join(
+                (title, action_title, subtitle, *keywords)
+            ).casefold()
 
-        root.search_text = " ".join(search_parts).casefold()
-        self._category_children.append(root)
+            # Home quick-action row
+            btn = self._action_button(action_title, subtitle, callback)
+            btn._task_search_text = haystack
+            tasks_box.append(btn)
+            task_buttons.append(btn)
+
+            # Detail page full-width Transfers-style Glass Card
+            detail_list.append(
+                self._detail_card(
+                    action_title,
+                    subtitle,
+                    callback,
+                    topic_icon,
+                    icon_name,
+                    badge=badge,
+                )
+            )
+
+            # Home Large Icons 2-column Glass Applet Card
+            applet_card = self._applet_card(
+                action_title,
+                subtitle,
+                callback,
+                topic_icon,
+                icon_name,
+                badge=badge,
+            )
+            self._icon_children.append(applet_card)
+
+            # Global search record
+            self._all_item_records.append(
+                {
+                    "category_title": title,
+                    "title": action_title,
+                    "title_cf": action_title.casefold(),
+                    "subtitle": subtitle,
+                    "callback": callback,
+                    "topic_icon": topic_icon,
+                    "fallback_svg": icon_name,
+                    "badge": badge,
+                    "search_text": haystack,
+                }
+            )
+
+        card.append(tasks_box)
+        card._cat_key = cat_key
+        card._head_btn = head_btn
+        card._task_buttons = task_buttons
+        self._category_children.append(card)
+        self.grid.attach(card, cat_index % 2, cat_index // 2, 1, 1)
+
+        self._category_pages[cat_key] = (title, detail_scroll)
+        self.content_stack.add_named(detail_scroll, cat_key)
 
     def _action_button(
         self, title: str, subtitle: str, callback: Callable[[], None]
     ) -> Gtk.Button:
         button = Gtk.Button()
         button.add_css_class("flat")
-        button.add_css_class("control-action")
-        button.set_halign(Gtk.Align.START)
+        button.add_css_class("cp-task-row")
+        button.set_hexpand(True)
+        button.set_halign(Gtk.Align.FILL)
         button.set_cursor_from_name("pointer")
         button.set_tooltip_text(subtitle)
         button.connect("clicked", lambda _button: callback())
+
+        row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        row_box.set_hexpand(True)
         name = Gtk.Label(label=title, xalign=0)
-        name.add_css_class("control-action-title")
-        button.set_child(name)
+        name.set_hexpand(True)
+        name.set_ellipsize(Pango.EllipsizeMode.END)
+        name.add_css_class("cp-task-label")
+        row_box.append(name)
 
-        plain_attributes = Pango.AttrList()
-        underlined_attributes = Pango.AttrList()
-        underlined_attributes.insert(
-            Pango.attr_underline_new(Pango.Underline.SINGLE)
+        chevron = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        chevron.set_pixel_size(11)
+        chevron.add_css_class("cp-task-chevron")
+        row_box.append(chevron)
+
+        button.set_child(row_box)
+        return button
+
+    def _detail_card(
+        self,
+        title: str,
+        subtitle: str,
+        callback: Callable[[], None],
+        topic_icon: str,
+        fallback_svg: str,
+        *,
+        badge: tuple[str, str] | None = None,
+        category_tag: str | None = None,
+    ) -> Gtk.Button:
+        button = Gtk.Button()
+        button.add_css_class("flat")
+        button.add_css_class("cp-detail-card")
+        button.set_hexpand(True)
+        button.set_halign(Gtk.Align.FILL)
+        button.set_cursor_from_name("pointer")
+        button.connect("clicked", lambda _b: callback())
+
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
+        row.set_hexpand(True)
+        row.set_valign(Gtk.Align.CENTER)
+
+        icon_well = Gtk.CenterBox(
+            width_request=44,
+            height_request=44,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
         )
-        interaction = {"hovered": False}
-
-        def update_underline() -> None:
-            attributes = (
-                underlined_attributes
-                if interaction["hovered"] or button.has_focus()
-                else plain_attributes
+        icon_well.add_css_class("cp-detail-icon-well")
+        icon_well.set_center_widget(
+            _applet_icon_widget(
+                topic_icon, fallback_svg, self.get_display(), size=26
             )
-            name.set_attributes(attributes)
+        )
+        row.append(icon_well)
 
-        def pointer_entered(
-            _controller: Gtk.EventControllerMotion, _x: float, _y: float
-        ) -> None:
-            interaction["hovered"] = True
-            update_underline()
+        text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        text_box.set_hexpand(True)
+        text_box.set_valign(Gtk.Align.CENTER)
+        title_lbl = Gtk.Label(label=title, xalign=0)
+        title_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        title_lbl.add_css_class("cp-detail-title")
+        desc_lbl = Gtk.Label(label=subtitle, xalign=0, wrap=True)
+        desc_lbl.set_lines(2)
+        desc_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        desc_lbl.add_css_class("cp-detail-desc")
+        text_box.append(title_lbl)
+        text_box.append(desc_lbl)
+        row.append(text_box)
 
-        def pointer_left(_controller: Gtk.EventControllerMotion) -> None:
-            interaction["hovered"] = False
-            update_underline()
+        if category_tag:
+            row.append(_status_pill(category_tag, "cp-pill-muted"))
+        if badge is not None:
+            row.append(_status_pill(badge[0], badge[1]))
 
-        motion = Gtk.EventControllerMotion()
-        motion.connect("enter", pointer_entered)
-        motion.connect("leave", pointer_left)
-        button.add_controller(motion)
-        button.connect("notify::has-focus", lambda *_args: update_underline())
+        arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
+        arrow.set_pixel_size(14)
+        arrow.add_css_class("cp-detail-arrow")
+        row.append(arrow)
+
+        button.set_child(row)
+        return button
+
+    def _applet_card(
+        self,
+        title: str,
+        subtitle: str,
+        callback: Callable[[], None],
+        topic_icon: str,
+        fallback_svg: str,
+        *,
+        badge: tuple[str, str] | None = None,
+    ) -> Gtk.Button:
+        button = Gtk.Button()
+        button.add_css_class("flat")
+        button.add_css_class("cp-applet-card")
+        button.set_hexpand(True)
+        button.set_halign(Gtk.Align.FILL)
+        button.set_valign(Gtk.Align.FILL)
+        button.set_cursor_from_name("pointer")
+        button.set_tooltip_text(subtitle)
+        button.connect("clicked", lambda _button: callback())
+
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        row.set_hexpand(True)
+        row.set_valign(Gtk.Align.CENTER)
+
+        icon_well = Gtk.CenterBox(
+            width_request=40,
+            height_request=40,
+            halign=Gtk.Align.START,
+            valign=Gtk.Align.CENTER,
+            hexpand=False,
+            vexpand=False,
+        )
+        icon_well.add_css_class("cp-applet-icon-well")
+        icon_well.set_center_widget(
+            _applet_icon_widget(
+                topic_icon, fallback_svg, self.get_display(), size=24
+            )
+        )
+        row.append(icon_well)
+
+        text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        text_box.set_hexpand(True)
+        text_box.set_valign(Gtk.Align.CENTER)
+        title_lbl = Gtk.Label(label=title, xalign=0)
+        title_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        title_lbl.add_css_class("cp-applet-title")
+        subtitle_lbl = Gtk.Label(label=subtitle, xalign=0)
+        subtitle_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        subtitle_lbl.add_css_class("cp-applet-subtitle")
+        text_box.append(title_lbl)
+        text_box.append(subtitle_lbl)
+        row.append(text_box)
+
+        if badge is not None:
+            row.append(_status_pill(badge[0], badge[1]))
+
+        button.set_child(row)
         return button
 
     def _search_changed(self, entry: Gtk.SearchEntry) -> None:
+        # Ensure icons_grid is populated on Home
+        if self.icons_grid.get_first_child() is None:
+            for index, applet in enumerate(self._icon_children):
+                self.icons_grid.attach(applet, index % 2, index // 2, 1, 1)
+
         query = entry.get_text().strip().casefold()
-        child = self.grid.get_first_child()
+        if not query:
+            if self._active_page == "search":
+                self.navigate_to(self._last_non_search_page)
+            return
+
+        terms = query.split()
+        child = self.search_results_box.get_first_child()
         while child is not None:
             next_child = child.get_next_sibling()
-            self.grid.remove(child)
+            self.search_results_box.remove(child)
             child = next_child
 
-        visible_children = []
-        for child in self._category_children:
-            if not query or query in child.search_text:
-                visible_children.append(child)
-        for index, child in enumerate(visible_children):
-            self.grid.attach(child, index % 2, index // 2, 1, 1)
-        self.grid.set_visible(bool(visible_children))
-        self.empty.set_visible(not visible_children)
+        ranked: list[tuple[int, int, dict[str, object]]] = []
+        for idx, rec in enumerate(self._all_item_records):
+            if all(term in str(rec["search_text"]) for term in terms):
+                title_cf = str(rec["title_cf"])
+                if title_cf.startswith(query):
+                    rank = 0
+                elif query in title_cf:
+                    rank = 1
+                else:
+                    rank = 2
+                ranked.append((rank, idx, rec))
+        ranked.sort(key=lambda item: (item[0], item[1]))
+
+        for _rank, _idx, rec in ranked:
+            self.search_results_box.append(
+                self._detail_card(
+                    str(rec["title"]),
+                    str(rec["subtitle"]),
+                    rec["callback"],
+                    str(rec["topic_icon"]),
+                    str(rec["fallback_svg"]),
+                    badge=rec["badge"],
+                    category_tag=str(rec["category_title"]),
+                )
+            )
+
+        has_results = bool(ranked)
+        self.search_results_box.set_visible(has_results)
+        self.empty.set_visible(not has_results)
+        self._active_page = "search"
+        self.content_stack.set_visible_child_name("search")
+        self.header_title_label.set_label(_("Search Results"))
+        for btn in self._nav_buttons.values():
+            btn.remove_css_class("is-active")
 
     def _launch(self, arguments: list[str]) -> None:
         try:
@@ -633,6 +1319,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             window = Adw.Window(transient_for=self, modal=True,
                                 title=_("Install %s?") % topic.title,
                                 default_width=640, default_height=360)
+            apply_glass_window(window)
             window.set_deletable(False)
             running = True
             window.connect("close-request", lambda *_: running)
@@ -803,6 +1490,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             default_width=600,
             default_height=680,
         )
+        apply_glass_window(window)
         self._boot_settings_window = window
         window.connect("close-request", self._boot_settings_window_closed)
 
@@ -1488,6 +2176,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             default_width=560,
             default_height=360,
         )
+        apply_glass_window(window)
         self._bottles_window = window
         window.connect("close-request", self._bottles_window_closed)
 
@@ -1711,6 +2400,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             default_width=560,
             default_height=360,
         )
+        apply_glass_window(window)
         self._flatseal_window = window
         window.connect("close-request", self._flatseal_window_closed)
 
@@ -1903,6 +2593,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             default_width=580,
             default_height=430,
         )
+        apply_glass_window(window)
         self._voice_install_window = window
         window.connect("close-request", self._voice_install_window_closed)
         toolbar = Adw.ToolbarView()
@@ -2120,6 +2811,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             default_width=560,
             default_height=360,
         )
+        apply_glass_window(window)
         self._ai_window = window
         window.connect("close-request", self._ai_window_closed)
 

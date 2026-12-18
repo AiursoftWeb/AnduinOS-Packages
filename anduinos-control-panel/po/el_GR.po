@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:45+0000\n"
+"POT-Creation-Date: 2026-12-17 15:28+0000\n"
 "PO-Revision-Date: 2026-09-09 11:57+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,1183 +17,1142 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_control_panel/app.py:93 src/anduinos_control_panel/app.py:113
+#: src/anduinos_control_panel/app.py:183 src/anduinos_control_panel/app.py:267
+#: src/anduinos_control_panel/app.py:366
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "Πίνακας ελέγχου"
 
-#: src/anduinos_control_panel/app.py:113
+#: src/anduinos_control_panel/app.py:265
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:117 src/anduinos_control_panel/app.py:2341
-msgid "Search Control Panel"
-msgstr "Αναζήτηση στον πίνακα ελέγχου"
-
-#: src/anduinos_control_panel/app.py:118
+#: src/anduinos_control_panel/app.py:277
 msgid "Search settings"
 msgstr "Αναζήτηση ρυθμίσεων"
 
-#: src/anduinos_control_panel/app.py:125
+#: src/anduinos_control_panel/app.py:278 src/anduinos_control_panel/app.py:3099
+msgid "Search Control Panel"
+msgstr "Αναζήτηση στον πίνακα ελέγχου"
+
+#: src/anduinos_control_panel/app.py:292 src/anduinos_control_panel/app.py:360
+#: src/anduinos_control_panel/app.py:595
+msgid "Control Panel Home"
+msgstr "Αρχική σελίδα Πίνακα Ελέγχου"
+
+#: src/anduinos_control_panel/app.py:315 src/anduinos_control_panel/app.py:384
+#: src/anduinos_control_panel/app.py:554
 #: src/anduinos_control_panel/topics.py:77
 msgid "About AnduinOS"
 msgstr "Σχετικά με το AnduinOS"
 
-#: src/anduinos_control_panel/app.py:126
+#: src/anduinos_control_panel/app.py:385
 msgid "About Control Panel"
 msgstr "Σχετικά με τον πίνακα ελέγχου"
 
-#: src/anduinos_control_panel/app.py:129
+#: src/anduinos_control_panel/app.py:388
 msgid "Main Menu"
 msgstr "Κύριο μενού"
 
-#: src/anduinos_control_panel/app.py:152
+#: src/anduinos_control_panel/app.py:421
 msgid "Adjust your computer's settings"
 msgstr "Προσαρμόστε τις ρυθμίσεις του υπολογιστή σας"
 
-#: src/anduinos_control_panel/app.py:155
-msgid "Choose a category below, or search for a setting."
-msgstr "Επιλέξτε μια κατηγορία παρακάτω ή αναζητήστε μια ρύθμιση."
+#: src/anduinos_control_panel/app.py:429
+msgid "View by:"
+msgstr "Προβολή κατά:"
 
-#: src/anduinos_control_panel/app.py:171
+#: src/anduinos_control_panel/app.py:435
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: src/anduinos_control_panel/app.py:438
+msgid "Large Icons"
+msgstr "Μεγάλα εικονίδια"
+
+#: src/anduinos_control_panel/app.py:500
 msgid "No settings found"
 msgstr "Δεν βρέθηκαν ρυθμίσεις"
 
-#: src/anduinos_control_panel/app.py:172
+#: src/anduinos_control_panel/app.py:501
 msgid "Try a different search."
 msgstr "Δοκιμάστε διαφορετική αναζήτηση."
 
-#: src/anduinos_control_panel/app.py:260
-#: src/anduinos_control_panel/topics.py:183
-msgid "Configure NetworkManager connection profiles"
-msgstr "Διαμόρφωση προφίλ συνδέσεων του NetworkManager"
+#: src/anduinos_control_panel/app.py:675
+msgid "Installed"
+msgstr "Εγκατεστημένο"
 
-#: src/anduinos_control_panel/app.py:262
-msgid "Install Advanced Network Configuration"
-msgstr "Εγκατάσταση προηγμένης διαμόρφωσης δικτύου"
+#: src/anduinos_control_panel/app.py:677
+#: src/anduinos_control_panel/prediction_settings.py:46
+msgid "Not installed"
+msgstr "Μη εγκατεστημένο"
 
-#: src/anduinos_control_panel/app.py:273
+#: src/anduinos_control_panel/app.py:715
 #: src/anduinos_control_panel/topics.py:314
 msgid "Manage application permissions with Flatseal"
 msgstr "Διαχείριση αδειών εφαρμογών με το Flatseal"
 
-#: src/anduinos_control_panel/app.py:275
+#: src/anduinos_control_panel/app.py:717
 msgid "Install Flatseal to manage application permissions"
 msgstr "Εγκατάσταση του Flatseal για τη διαχείριση των αδειών εφαρμογών"
 
-#: src/anduinos_control_panel/app.py:284
-msgid "System"
-msgstr "Σύστημα"
-
-#: src/anduinos_control_panel/app.py:289
-msgid "Security"
-msgstr "Ασφάλεια"
-
-#: src/anduinos_control_panel/app.py:294
-msgid "Network and Internet"
-msgstr "Δίκτυο και Διαδίκτυο"
-
-#: src/anduinos_control_panel/app.py:299
-msgid "User Accounts"
-msgstr "Λογαριασμοί χρηστών"
-
-#: src/anduinos_control_panel/app.py:307
-msgid "Hardware and Drivers"
-msgstr "Υλικό και οδηγοί"
-
-#: src/anduinos_control_panel/app.py:315
-msgid "Scan documents and select a scanner"
-msgstr "Σάρωση εγγράφων και επιλογή σαρωτή"
-
-#: src/anduinos_control_panel/app.py:317
-msgid "Install Document Scanner"
-msgstr "Εγκατάσταση σαρωτή εγγράφων"
-
-#: src/anduinos_control_panel/app.py:323
-msgid "Appearance"
-msgstr "Εμφάνιση"
-
-#: src/anduinos_control_panel/app.py:331
-msgid "Programs"
-msgstr "Εφαρμογές"
-
-#: src/anduinos_control_panel/app.py:336
-msgid "AI Stack"
-msgstr "Στοίβα τεχνητής νοημοσύνης"
-
-#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
-msgid "Installed"
-msgstr "Εγκατεστημένο"
-
-#: src/anduinos_control_panel/app.py:341 src/anduinos_control_panel/app.py:345
-#: src/anduinos_control_panel/prediction_settings.py:44
-msgid "Not installed"
-msgstr "Μη εγκατεστημένο"
-
-#: src/anduinos_control_panel/app.py:350
-msgid "Configure microphone, language, shortcut, and training"
-msgstr "Διαμόρφωση μικροφώνου, γλώσσας, συντόμευσης και εκπαίδευσης"
-
-#: src/anduinos_control_panel/app.py:352
-msgid "Install private, offline speech-to-text"
-msgstr "Εγκατάσταση ιδιωτικής, εκτός σύνδεσης αναγνώρισης ομιλίας"
-
-#: src/anduinos_control_panel/app.py:358 src/anduinos_control_panel/app.py:1421
-msgid "Windows Compatibility"
-msgstr "Συμβατότητα με Windows"
-
-#: src/anduinos_control_panel/app.py:364
+#: src/anduinos_control_panel/app.py:723
 msgid "Open your Windows application environments"
 msgstr "Άνοιγμα των περιβαλλόντων εφαρμογών Windows"
 
-#: src/anduinos_control_panel/app.py:366
+#: src/anduinos_control_panel/app.py:725
 msgid "Install Bottles to run Windows applications"
 msgstr "Εγκατάσταση του Bottles για την εκτέλεση εφαρμογών Windows"
 
-#: src/anduinos_control_panel/app.py:372
+#: src/anduinos_control_panel/app.py:738
+msgid "Scan documents and select a scanner"
+msgstr "Σάρωση εγγράφων και επιλογή σαρωτή"
+
+#: src/anduinos_control_panel/app.py:740
+msgid "Install Document Scanner"
+msgstr "Εγκατάσταση σαρωτή εγγράφων"
+
+#: src/anduinos_control_panel/app.py:751
+msgid "Configure microphone, language, shortcut, and training"
+msgstr "Διαμόρφωση μικροφώνου, γλώσσας, συντόμευσης και εκπαίδευσης"
+
+#: src/anduinos_control_panel/app.py:753
+msgid "Install private, offline speech-to-text"
+msgstr "Εγκατάσταση ιδιωτικής, εκτός σύνδεσης αναγνώρισης ομιλίας"
+
+#: src/anduinos_control_panel/app.py:770
+#: src/anduinos_control_panel/topics.py:183
+msgid "Configure NetworkManager connection profiles"
+msgstr "Διαμόρφωση προφίλ συνδέσεων του NetworkManager"
+
+#: src/anduinos_control_panel/app.py:772
+msgid "Install Advanced Network Configuration"
+msgstr "Εγκατάσταση προηγμένης διαμόρφωσης δικτύου"
+
+#: src/anduinos_control_panel/app.py:783
+msgid "System and Security"
+msgstr "Σύστημα και ασφάλεια"
+
+#: src/anduinos_control_panel/app.py:784
+msgid "Programs"
+msgstr "Εφαρμογές"
+
+#: src/anduinos_control_panel/app.py:785
+msgid "Hardware and Drivers"
+msgstr "Υλικό και οδηγοί"
+
+#: src/anduinos_control_panel/app.py:786
+msgid "AI Stack"
+msgstr "Στοίβα τεχνητής νοημοσύνης"
+
+#: src/anduinos_control_panel/app.py:787
 msgid "Backup and Recovery"
 msgstr "Αντίγραφα ασφαλείας και επαναφορά"
 
-#: src/anduinos_control_panel/app.py:414
+#: src/anduinos_control_panel/app.py:788
+msgid "User Accounts"
+msgstr "Λογαριασμοί χρηστών"
+
+#: src/anduinos_control_panel/app.py:789
+msgid "Network and Internet"
+msgstr "Δίκτυο και Διαδίκτυο"
+
+#: src/anduinos_control_panel/app.py:790
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: src/anduinos_control_panel/app.py:829
 msgid "Open Deja Dup backups"
 msgstr "Άνοιγμα αντιγράφων ασφαλείας Deja Dup"
 
-#: src/anduinos_control_panel/app.py:416
+#: src/anduinos_control_panel/app.py:831
 msgid "Install Deja Dup from the app store"
 msgstr "Εγκατάσταση του Deja Dup από το κατάστημα εφαρμογών"
 
-#: src/anduinos_control_panel/app.py:427 src/anduinos_control_panel/app.py:432
-#: src/anduinos_control_panel/app.py:449 src/anduinos_control_panel/app.py:463
-#: src/anduinos_control_panel/app.py:2375
+#: src/anduinos_control_panel/app.py:842 src/anduinos_control_panel/app.py:847
+#: src/anduinos_control_panel/app.py:864 src/anduinos_control_panel/app.py:878
+#: src/anduinos_control_panel/app.py:3144
 msgid "Setting not found"
 msgstr "Η ρύθμιση δεν βρέθηκε"
 
-#: src/anduinos_control_panel/app.py:582 src/anduinos_control_panel/app.py:593
-#: src/anduinos_control_panel/app.py:602
+#: src/anduinos_control_panel/app.py:1258
+msgid "Search Results"
+msgstr "Αποτελέσματα αναζήτησης"
+
+#: src/anduinos_control_panel/app.py:1270
+#: src/anduinos_control_panel/app.py:1281
+#: src/anduinos_control_panel/app.py:1290
 msgid "Could not open this setting"
 msgstr "Δεν ήταν δυνατό το άνοιγμα αυτής της ρύθμισης"
 
-#: src/anduinos_control_panel/app.py:601 src/anduinos_control_panel/app.py:772
+#: src/anduinos_control_panel/app.py:1289
+#: src/anduinos_control_panel/app.py:1461
 msgid "The application exited before it could be opened."
 msgstr "Η εφαρμογή τερματίστηκε πριν μπορέσει να ανοίξει."
 
-#: src/anduinos_control_panel/app.py:608
+#: src/anduinos_control_panel/app.py:1296
 msgid "OK"
 msgstr "Εντάξει"
 
-#: src/anduinos_control_panel/app.py:614 src/anduinos_control_panel/app.py:631
-#: src/anduinos_control_panel/app.py:1391
+#: src/anduinos_control_panel/app.py:1302
+#: src/anduinos_control_panel/app.py:1319
+#: src/anduinos_control_panel/app.py:2144
 #, python-format
 msgid "Install %s?"
 msgstr "Εγκατάσταση του %s;"
 
-#: src/anduinos_control_panel/app.py:616
+#: src/anduinos_control_panel/app.py:1304
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
-msgstr ""
-"Το προτεινόμενο στοιχείο δεν είναι εγκατεστημένο: %s. Μπορείτε να το "
-"εγκαταστήσετε ξανά τώρα."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
+msgstr "Το προτεινόμενο στοιχείο δεν είναι εγκατεστημένο: %s. Μπορείτε να το εγκαταστήσετε ξανά τώρα."
 
-#: src/anduinos_control_panel/app.py:621 src/anduinos_control_panel/app.py:752
-#: src/anduinos_control_panel/app.py:1394
-#: src/anduinos_control_panel/app.py:1495
-#: src/anduinos_control_panel/app.py:1718
-#: src/anduinos_control_panel/app.py:1919
-#: src/anduinos_control_panel/app.py:2125
-#: src/anduinos_control_panel/prediction_settings.py:142
+#: src/anduinos_control_panel/app.py:1309
+#: src/anduinos_control_panel/app.py:1441
+#: src/anduinos_control_panel/app.py:2115
+#: src/anduinos_control_panel/app.py:2147
+#: src/anduinos_control_panel/app.py:2249
+#: src/anduinos_control_panel/app.py:2473
+#: src/anduinos_control_panel/app.py:2675
+#: src/anduinos_control_panel/app.py:2882
+#: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/anduinos_control_panel/app.py:622 src/anduinos_control_panel/app.py:1921
-#: src/anduinos_control_panel/prediction_settings.py:46
+#: src/anduinos_control_panel/app.py:1310
+#: src/anduinos_control_panel/app.py:2677
+#: src/anduinos_control_panel/prediction_settings.py:48
 msgid "Install"
 msgstr "Εγκατάσταση"
 
-#: src/anduinos_control_panel/app.py:641
+#: src/anduinos_control_panel/app.py:1330
 #, python-format
 msgid "Installing %s…"
 msgstr "Εγκατάσταση του %s…"
 
-#: src/anduinos_control_panel/app.py:649 src/anduinos_control_panel/app.py:1463
-#: src/anduinos_control_panel/app.py:1686
-#: src/anduinos_control_panel/app.py:1889
-#: src/anduinos_control_panel/app.py:2093
-#: src/anduinos_control_panel/prediction_settings.py:84
+#: src/anduinos_control_panel/app.py:1338
+#: src/anduinos_control_panel/app.py:2217
+#: src/anduinos_control_panel/app.py:2441
+#: src/anduinos_control_panel/app.py:2645
+#: src/anduinos_control_panel/app.py:2850
+#: src/anduinos_control_panel/prediction_settings.py:86
 msgid "Advanced Output"
 msgstr "Αναλυτικές πληροφορίες"
 
-#: src/anduinos_control_panel/app.py:652 src/anduinos_control_panel/app.py:992
-#: src/anduinos_control_panel/app.py:1568
-#: src/anduinos_control_panel/app.py:1791
-#: src/anduinos_control_panel/app.py:2018
-#: src/anduinos_control_panel/app.py:2210
+#: src/anduinos_control_panel/app.py:1341
+#: src/anduinos_control_panel/app.py:1682
+#: src/anduinos_control_panel/app.py:2322
+#: src/anduinos_control_panel/app.py:2546
+#: src/anduinos_control_panel/app.py:2774
+#: src/anduinos_control_panel/app.py:2967
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/anduinos_control_panel/app.py:678
+#: src/anduinos_control_panel/app.py:1367
 msgid "Installation failed"
 msgstr "Η εγκατάσταση απέτυχε"
 
-#: src/anduinos_control_panel/app.py:682
+#: src/anduinos_control_panel/app.py:1371
 #, python-format
 msgid "%s installed"
 msgstr "Η εγκατάσταση ολοκληρώθηκε: %s"
 
-#: src/anduinos_control_panel/app.py:686
+#: src/anduinos_control_panel/app.py:1375
 msgid "The recommended component could not be installed."
 msgstr "Δεν ήταν δυνατή η εγκατάσταση του προτεινόμενου στοιχείου."
 
-#: src/anduinos_control_panel/app.py:716 src/anduinos_control_panel/app.py:915
-#: src/anduinos_control_panel/software_sources.py:600
-#: src/anduinos_control_panel/software_sources.py:657
+#: src/anduinos_control_panel/app.py:1405
+#: src/anduinos_control_panel/app.py:1605
+#: src/anduinos_control_panel/software_sources.py:602
+#: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "Αυτόματα"
 
-#: src/anduinos_control_panel/app.py:719 src/anduinos_control_panel/app.py:1065
+#: src/anduinos_control_panel/app.py:1408
+#: src/anduinos_control_panel/app.py:1755
 #, python-format
 msgid "%d seconds"
 msgstr "%d s"
 
-#: src/anduinos_control_panel/app.py:721 src/anduinos_control_panel/app.py:1063
+#: src/anduinos_control_panel/app.py:1410
+#: src/anduinos_control_panel/app.py:1753
 msgid "Wait indefinitely"
 msgstr "Αναμονή επ’ αόριστον"
 
-#: src/anduinos_control_panel/app.py:735
+#: src/anduinos_control_panel/app.py:1424
 msgid "Legacy setting (pending confirmation)"
 msgstr "Παλαιά ρύθμιση (σε αναμονή επιβεβαίωσης)"
 
-#: src/anduinos_control_panel/app.py:739 src/anduinos_control_panel/app.py:1211
+#: src/anduinos_control_panel/app.py:1428
+#: src/anduinos_control_panel/app.py:1907
 msgid "Custom setting (unchanged)"
 msgstr "Προσαρμοσμένη ρύθμιση (αμετάβλητη)"
 
-#: src/anduinos_control_panel/app.py:750
+#: src/anduinos_control_panel/app.py:1439
 msgid "Save or close any open work before restarting."
 msgstr "Αποθηκεύστε ή κλείστε τυχόν ανοιχτές εργασίες πριν την επανεκκίνηση."
 
-#: src/anduinos_control_panel/app.py:753
+#: src/anduinos_control_panel/app.py:1442
 msgid "Restart Now"
 msgstr "Επανεκκίνηση τώρα"
 
-#: src/anduinos_control_panel/app.py:766 src/anduinos_control_panel/app.py:774
+#: src/anduinos_control_panel/app.py:1455
+#: src/anduinos_control_panel/app.py:1463
 msgid "Could not schedule restart"
 msgstr "Αδυναμία προγραμματισμού επανεκκίνησης"
 
-#: src/anduinos_control_panel/app.py:799
+#: src/anduinos_control_panel/app.py:1488
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "Έναρξη εφαρμογών και εκκίνηση συστήματος"
 
-#: src/anduinos_control_panel/app.py:828
+#: src/anduinos_control_panel/app.py:1518
 msgid "Boot menu"
 msgstr "Μενού εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:830
+#: src/anduinos_control_panel/app.py:1520
 msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"Επιλέξτε πόσο χρόνο θα περιμένει το μενού εκκίνησης πριν εκκινήσει το "
-"προεπιλεγμένο σύστημα."
+msgstr "Επιλέξτε πόσο χρόνο θα περιμένει το μενού εκκίνησης πριν εκκινήσει το προεπιλεγμένο σύστημα."
 
-#: src/anduinos_control_panel/app.py:835
+#: src/anduinos_control_panel/app.py:1525
 msgid "Default operating system"
 msgstr "Προεπιλεγμένο λειτουργικό σύστημα"
 
-#: src/anduinos_control_panel/app.py:836
+#: src/anduinos_control_panel/app.py:1526
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "Εκκινείται αυτόματα όταν λήξει ο χρόνος αναμονής του μενού εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:838 src/anduinos_control_panel/app.py:1214
+#: src/anduinos_control_panel/app.py:1528
+#: src/anduinos_control_panel/app.py:1910
 msgid "Current setting (unchanged)"
 msgstr "Τρέχουσα ρύθμιση (αμετάβλητη)"
 
-#: src/anduinos_control_panel/app.py:843 src/anduinos_control_panel/app.py:1584
-#: src/anduinos_control_panel/app.py:1807
-#: src/anduinos_control_panel/app.py:2036
-#: src/anduinos_control_panel/app.py:2231
+#: src/anduinos_control_panel/app.py:1533
+#: src/anduinos_control_panel/app.py:2338
+#: src/anduinos_control_panel/app.py:2562
+#: src/anduinos_control_panel/app.py:2792
+#: src/anduinos_control_panel/app.py:2988
 msgid "Retry"
 msgstr "Επαναδοκιμή"
 
-#: src/anduinos_control_panel/app.py:848
+#: src/anduinos_control_panel/app.py:1538
 msgid "Authentication is required to read the boot menu."
 msgstr "Απαιτείται επαλήθευση για την ανάγνωση του μενού εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:853
+#: src/anduinos_control_panel/app.py:1543
 msgid "Boot menu wait time"
 msgstr "Χρόνος αναμονής μενού εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:854
+#: src/anduinos_control_panel/app.py:1544
 msgid "Time before starting the default operating system."
 msgstr "Χρόνος πριν από την εκκίνηση του προεπιλεγμένου λειτουργικού συστήματος."
 
-#: src/anduinos_control_panel/app.py:869
+#: src/anduinos_control_panel/app.py:1559
 msgid "System information"
 msgstr "Πληροφορίες συστήματος"
 
-#: src/anduinos_control_panel/app.py:882
+#: src/anduinos_control_panel/app.py:1572
 msgid "Operating systems"
 msgstr "Λειτουργικά συστήματα"
 
-#: src/anduinos_control_panel/app.py:883
+#: src/anduinos_control_panel/app.py:1573
 msgid "Boot failure detection"
 msgstr "Ανίχνευση αποτυχίας εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:885
+#: src/anduinos_control_panel/app.py:1575
 msgid "Effective boot menu timeout"
 msgstr "Πραγματικός χρόνος αναμονής μενού εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:887
+#: src/anduinos_control_panel/app.py:1577
 msgid "Menu visibility"
 msgstr "Ορατότητα μενού"
 
-#: src/anduinos_control_panel/app.py:896
+#: src/anduinos_control_panel/app.py:1586
 msgid "Boot display"
 msgstr "Οθόνη εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:898
+#: src/anduinos_control_panel/app.py:1588
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Επιλέξτε το μέγεθος του μενού GRUB και του λογότυπου εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:902
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"Η υψηλή ανάλυση μπορεί να κάνει το κείμενο του μενού μικρό σε οθόνες 4K· η "
-"εγγενής ανάλυση της οθόνης δεν είναι εγγυημένη κατά την εκκίνηση."
+#: src/anduinos_control_panel/app.py:1592
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "Η υψηλή ανάλυση μπορεί να κάνει το κείμενο του μενού μικρό σε οθόνες 4K· η εγγενής ανάλυση της οθόνης δεν είναι εγγυημένη κατά την εκκίνηση."
 
-#: src/anduinos_control_panel/app.py:906
+#: src/anduinos_control_panel/app.py:1596
 msgid "Display mode"
 msgstr "Λειτουργία προβολής"
 
-#: src/anduinos_control_panel/app.py:914
+#: src/anduinos_control_panel/app.py:1604
 msgid "High resolution (if available)"
 msgstr "Υψηλή ανάλυση (εφόσον είναι διαθέσιμη)"
 
-#: src/anduinos_control_panel/app.py:916
+#: src/anduinos_control_panel/app.py:1606
 msgid "Large text mode"
 msgstr "Λειτουργία μεγάλου κειμένου"
 
-#: src/anduinos_control_panel/app.py:924
+#: src/anduinos_control_panel/app.py:1614
 msgid "Next startup"
 msgstr "Επόμενη εκκίνηση"
 
-#: src/anduinos_control_panel/app.py:926 src/anduinos_control_panel/app.py:938
+#: src/anduinos_control_panel/app.py:1616
+#: src/anduinos_control_panel/app.py:1628
 msgid "Restart to Boot Loader Menu"
 msgstr "Επανεκκίνηση στο μενού του φορτωτή εκκίνησης"
 
-#: src/anduinos_control_panel/app.py:927 src/anduinos_control_panel/app.py:939
+#: src/anduinos_control_panel/app.py:1617
+#: src/anduinos_control_panel/app.py:1629
 msgid "Open the boot loader menu once on the next restart."
 msgstr "Άνοιγμα του μενού του φορτωτή εκκίνησης μία φορά στην επόμενη επανεκκίνηση."
 
-#: src/anduinos_control_panel/app.py:945 src/anduinos_control_panel/app.py:959
+#: src/anduinos_control_panel/app.py:1635
+#: src/anduinos_control_panel/app.py:1649
 msgid "Restart to UEFI Firmware Settings"
 msgstr "Επανεκκίνηση στις ρυθμίσεις υλικολογισμικού UEFI"
 
-#: src/anduinos_control_panel/app.py:947 src/anduinos_control_panel/app.py:961
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
+#: src/anduinos_control_panel/app.py:1637
+#: src/anduinos_control_panel/app.py:1651
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
 msgstr "Ανοίγει τις ρυθμίσεις UEFI της μητρικής στην επόμενη επανεκκίνηση. Δεν ανοίγει το μενού ανάκτησης GRUB."
 
-#: src/anduinos_control_panel/app.py:994 src/anduinos_control_panel/app.py:2127
-#: src/anduinos_control_panel/app.py:2131
+#: src/anduinos_control_panel/app.py:1684
+#: src/anduinos_control_panel/app.py:2884
+#: src/anduinos_control_panel/app.py:2888
 msgid "Apply"
 msgstr "Εφαρμογή"
 
-#: src/anduinos_control_panel/app.py:1009
-#: src/anduinos_control_panel/app.py:1027
-#: src/anduinos_control_panel/app.py:1046
-#: src/anduinos_control_panel/app.py:1047
-#: src/anduinos_control_panel/app.py:1052
-#: src/anduinos_control_panel/app.py:1072
+#: src/anduinos_control_panel/app.py:1699
+#: src/anduinos_control_panel/app.py:1717
+#: src/anduinos_control_panel/app.py:1736
+#: src/anduinos_control_panel/app.py:1737
+#: src/anduinos_control_panel/app.py:1742
+#: src/anduinos_control_panel/app.py:1762
 msgid "Unknown"
 msgstr "Άγνωστο"
 
-#: src/anduinos_control_panel/app.py:1011
+#: src/anduinos_control_panel/app.py:1701
 msgid "Multiple detected"
 msgstr "Εντοπίστηκαν πολλαπλά"
 
-#: src/anduinos_control_panel/app.py:1013
+#: src/anduinos_control_panel/app.py:1703
 msgid "Single system"
 msgstr "Μονό σύστημα"
 
-#: src/anduinos_control_panel/app.py:1017
+#: src/anduinos_control_panel/app.py:1707
 msgid "Available"
 msgstr "Διαθέσιμο"
 
-#: src/anduinos_control_panel/app.py:1020
+#: src/anduinos_control_panel/app.py:1710
 msgid "Unavailable"
 msgstr "Μη διαθέσιμο"
 
-#: src/anduinos_control_panel/app.py:1023
+#: src/anduinos_control_panel/app.py:1713
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr "Δεν υποστηρίζεται όταν το /boot/grub βρίσκεται σε Btrfs, κρυπτογραφημένο χώρο αποθήκευσης ή LVM."
 
-#: src/anduinos_control_panel/app.py:1043
-#: src/anduinos_control_panel/app.py:1044
+#: src/anduinos_control_panel/app.py:1733
+#: src/anduinos_control_panel/app.py:1734
 msgid "Externally managed"
 msgstr "Εξωτερική διαχείριση"
 
-#: src/anduinos_control_panel/app.py:1056
+#: src/anduinos_control_panel/app.py:1746
 msgid "Wait indefinitely (recovery)"
 msgstr "Αναμονή επ’ αόριστον (ανάκτηση)"
 
-#: src/anduinos_control_panel/app.py:1060
+#: src/anduinos_control_panel/app.py:1750
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d s (ανάκτηση)"
 
-#: src/anduinos_control_panel/app.py:1068
+#: src/anduinos_control_panel/app.py:1758
 msgid "Visible"
 msgstr "Ορατό"
 
-#: src/anduinos_control_panel/app.py:1070
+#: src/anduinos_control_panel/app.py:1760
 msgid "Hidden"
 msgstr "Κρυφό"
 
-#: src/anduinos_control_panel/app.py:1087
+#: src/anduinos_control_panel/app.py:1777
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
 msgstr "Εντοπίστηκε διακοπείσα εκκίνηση. Στην επόμενη εκκίνηση θα εμφανιστεί το μενού ανάκτησης για %d δευτερόλεπτα."
 
-#: src/anduinos_control_panel/app.py:1099
+#: src/anduinos_control_panel/app.py:1789
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
 msgstr "Μια ενεργή πολιτική ασφαλείας οδηγού επιβάλλει ορατό μενού εκκίνησης για τουλάχιστον %d δευτερόλεπτα."
 
-#: src/anduinos_control_panel/app.py:1109
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
+#: src/anduinos_control_panel/app.py:1799
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
 msgstr "Ο προηγούμενος πραγματικός χρόνος αναμονής διατηρήθηκε μετά την αναβάθμιση. Επιλέξτε Αυτόματα ή συγκεκριμένο χρόνο για επιβεβαίωση."
 
-#: src/anduinos_control_panel/app.py:1115
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
+#: src/anduinos_control_panel/app.py:1805
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Το σύστημά σας χρησιμοποιεί τον τυπικό φορτωτή εκκίνησης GRUB. Μεταβείτε στον φορτωτή εκκίνησης του AnduinOS από την «Κατάσταση Ασφαλούς Εκκίνησης» για ενοποιημένη αυτόματη πολιτική εκκίνησης."
+
+#: src/anduinos_control_panel/app.py:1811
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
 msgstr "Τα αρχεία ρυθμίσεων εκκίνησης στον δίσκο άλλαξαν και δεν έχουν εφαρμοστεί ακόμη στο μενού εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:1125
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
+#: src/anduinos_control_panel/app.py:1821
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
 msgstr "Με 0 δευτερόλεπτα, το μενού εκκίνησης παραλείπεται στην κανονική εκκίνηση και δεν μπορούν να επιλεγούν άλλα λειτουργικά συστήματα από το GRUB."
 
-#: src/anduinos_control_panel/app.py:1131
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
+#: src/anduinos_control_panel/app.py:1827
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
 msgstr "Με 0 δευτερόλεπτα, το μενού εκκίνησης παραλείπεται στην κανονική εκκίνηση. Η αυτόματη ανίχνευση αποτυχίας εκκίνησης δεν είναι διαθέσιμη σε αυτήν τη διάταξη αποθήκευσης."
 
-#: src/anduinos_control_panel/app.py:1137
+#: src/anduinos_control_panel/app.py:1833
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "Με 0 δευτερόλεπτα, το μενού εκκίνησης παραλείπεται στην κανονική εκκίνηση."
 
-#: src/anduinos_control_panel/app.py:1226
+#: src/anduinos_control_panel/app.py:1922
 msgid "Only operating systems already in the boot menu are listed."
-msgstr ""
-"Στον κατάλογο περιλαμβάνονται μόνο τα λειτουργικά συστήματα που βρίσκονται "
-"ήδη στο μενού εκκίνησης."
+msgstr "Στον κατάλογο περιλαμβάνονται μόνο τα λειτουργικά συστήματα που βρίσκονται ήδη στο μενού εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:1229
+#: src/anduinos_control_panel/app.py:1925
 msgid "No supported operating systems were found in the boot menu."
 msgstr "Δεν βρέθηκαν υποστηριζόμενα λειτουργικά συστήματα στο μενού εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:1233
-#: src/anduinos_control_panel/app.py:1238
+#: src/anduinos_control_panel/app.py:1929
+#: src/anduinos_control_panel/app.py:1934
 msgid "The boot menu could not be read."
 msgstr "Το μενού εκκίνησης δεν μπορεί να διαβαστεί."
 
-#: src/anduinos_control_panel/app.py:1236
-#: src/anduinos_control_panel/app.py:1353
-#: src/anduinos_control_panel/app.py:2304
-#: src/anduinos_control_panel/software_sources.py:963
+#: src/anduinos_control_panel/app.py:1932
+#: src/anduinos_control_panel/app.py:2049
+#: src/anduinos_control_panel/app.py:3061
+#: src/anduinos_control_panel/software_sources.py:965
 msgid "Authentication was cancelled."
 msgstr "Η πιστοποίηση ακυρώθηκε."
 
-#: src/anduinos_control_panel/app.py:1249
+#: src/anduinos_control_panel/app.py:1945
 msgid "Reading the boot menu…"
 msgstr "Ανάγνωση μενού εκκίνησης…"
 
-#: src/anduinos_control_panel/app.py:1309
+#: src/anduinos_control_panel/app.py:2005
 msgid "Updating the boot menu…"
 msgstr "Ενημέρωση του μενού εκκίνησης…"
 
-#: src/anduinos_control_panel/app.py:1345
+#: src/anduinos_control_panel/app.py:2041
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Οι ρυθμίσεις εκκίνησης ενημερώθηκαν. Η αλλαγή ισχύει την επόμενη εκκίνηση."
+msgstr "Οι ρυθμίσεις εκκίνησης ενημερώθηκαν. Η αλλαγή ισχύει την επόμενη εκκίνηση."
 
-#: src/anduinos_control_panel/app.py:1348
+#: src/anduinos_control_panel/app.py:2044
 msgid "Boot settings updated"
 msgstr "Οι ρυθμίσεις εκκίνησης ενημερώθηκαν"
 
-#: src/anduinos_control_panel/app.py:1355
+#: src/anduinos_control_panel/app.py:2051
 msgid "The boot setting could not be changed."
 msgstr "Δεν ήταν δυνατή η αλλαγή της ρύθμισης εκκίνησης."
 
-#: src/anduinos_control_panel/app.py:1392
+#: src/anduinos_control_panel/app.py:2099
+msgid "Bootloader Upgrade Recommended"
+msgstr "Συνιστάται αναβάθμιση του φορτωτή εκκίνησης"
+
+#: src/anduinos_control_panel/app.py:2101
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Αυτός ο υπολογιστής χρησιμοποιεί ακόμη τον παλαιό φορτωτή εκκίνησης του Ubuntu, ο οποίος δεν συνιστάται πλέον για το AnduinOS. Οι ενημερώσεις του αρχικού φορτωτή εκκίνησης του Ubuntu έχουν περιορισμούς, όπως η κατάργηση της υποστήριξης εκκίνησης Btrfs σε μελλοντικές εκδόσεις. Μεταβείτε στον φορτωτή εκκίνησης του AnduinOS στο Κέντρο προγραμμάτων οδήγησης για να διατηρήσετε το σύστημά σας έτοιμο για μελλοντικές ενημερώσεις."
+
+#: src/anduinos_control_panel/app.py:2111
+msgid "Learn why this upgrade is recommended"
+msgstr "Μάθετε γιατί συνιστάται αυτή η αναβάθμιση"
+
+#: src/anduinos_control_panel/app.py:2116
+msgid "Fix"
+msgstr "Επιδιόρθωση"
+
+#: src/anduinos_control_panel/app.py:2145
 msgid "This application is available from the app store."
 msgstr "Αυτή η εφαρμογή είναι διαθέσιμη από το κατάστημα εφαρμογών."
 
-#: src/anduinos_control_panel/app.py:1395
+#: src/anduinos_control_panel/app.py:2148
 msgid "Open App Store"
 msgstr "Άνοιγμα καταστήματος εφαρμογών"
 
-#: src/anduinos_control_panel/app.py:1439
+#: src/anduinos_control_panel/app.py:2174
+msgid "Windows Compatibility"
+msgstr "Συμβατότητα με Windows"
+
+#: src/anduinos_control_panel/app.py:2193
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:1441
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Εκτέλεση εφαρμογών Windows σε απομονωμένα περιβάλλοντα συμβατότητας με τη "
-"χρήση του Wine και του Bottles."
+#: src/anduinos_control_panel/app.py:2195
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Εκτέλεση εφαρμογών Windows σε απομονωμένα περιβάλλοντα συμβατότητας με τη χρήση του Wine και του Bottles."
 
-#: src/anduinos_control_panel/app.py:1446
+#: src/anduinos_control_panel/app.py:2200
 msgid "Install Bottles"
 msgstr "Εγκατάσταση του Bottles"
 
-#: src/anduinos_control_panel/app.py:1447
+#: src/anduinos_control_panel/app.py:2201
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Λήψη του Bottles και του περιβάλλοντος εκτέλεσής του από το Flathub"
 
-#: src/anduinos_control_panel/app.py:1497
-#: src/anduinos_control_panel/app.py:1720
+#: src/anduinos_control_panel/app.py:2251
+#: src/anduinos_control_panel/app.py:2475
 msgid "Start"
 msgstr "Έναρξη"
 
-#: src/anduinos_control_panel/app.py:1539
-#: src/anduinos_control_panel/app.py:1762
-#: src/anduinos_control_panel/app.py:1958
+#: src/anduinos_control_panel/app.py:2293
+#: src/anduinos_control_panel/app.py:2517
+#: src/anduinos_control_panel/app.py:2714
 msgid "Installing…"
 msgstr "Εγκατάσταση…"
 
-#: src/anduinos_control_panel/app.py:1541
+#: src/anduinos_control_panel/app.py:2295
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Λήψη και εγκατάσταση του Bottles… Αυτό μπορεί να πάρει μερικά λεπτά."
 
-#: src/anduinos_control_panel/app.py:1546
+#: src/anduinos_control_panel/app.py:2300
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Προετοιμασία εγκατάστασης του Flathub και του Bottles…"
 
-#: src/anduinos_control_panel/app.py:1560
+#: src/anduinos_control_panel/app.py:2314
 msgid "✓ Bottles is ready."
 msgstr "✓ Το Bottles είναι έτοιμο."
 
-#: src/anduinos_control_panel/app.py:1564
-#: src/anduinos_control_panel/app.py:1787
-#: src/anduinos_control_panel/app.py:1985
-#: src/anduinos_control_panel/app.py:2206
+#: src/anduinos_control_panel/app.py:2318
+#: src/anduinos_control_panel/app.py:2542
+#: src/anduinos_control_panel/app.py:2741
+#: src/anduinos_control_panel/app.py:2963
 msgid "✓ Installation completed successfully."
 msgstr "✓ Η εγκατάσταση ολοκληρώθηκε επιτυχώς."
 
-#: src/anduinos_control_panel/app.py:1566
+#: src/anduinos_control_panel/app.py:2320
 msgid "Open Bottles"
 msgstr "Άνοιγμα του Bottles"
 
-#: src/anduinos_control_panel/app.py:1571
+#: src/anduinos_control_panel/app.py:2325
 msgid "Bottles installed"
 msgstr "Εγκαταστάθηκε το Bottles"
 
-#: src/anduinos_control_panel/app.py:1577
-#: src/anduinos_control_panel/app.py:1800
-#: src/anduinos_control_panel/app.py:2029
+#: src/anduinos_control_panel/app.py:2331
+#: src/anduinos_control_panel/app.py:2555
+#: src/anduinos_control_panel/app.py:2785
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Η εγκατάσταση απέτυχε. Ελέγξτε τις αναλυτικές πληροφορίες."
 
-#: src/anduinos_control_panel/app.py:1582
-#: src/anduinos_control_panel/app.py:1805
-#: src/anduinos_control_panel/app.py:2034
-#: src/anduinos_control_panel/app.py:2229
-#: src/anduinos_control_panel/software_sources.py:742
+#: src/anduinos_control_panel/app.py:2336
+#: src/anduinos_control_panel/app.py:2560
+#: src/anduinos_control_panel/app.py:2790
+#: src/anduinos_control_panel/app.py:2986
+#: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ Η λειτουργία απέτυχε: "
 
-#: src/anduinos_control_panel/app.py:1617
+#: src/anduinos_control_panel/app.py:2371
 msgid "Deja Dup Backups"
 msgstr "Αντίγραφα ασφαλείας Deja Dup"
 
-#: src/anduinos_control_panel/app.py:1626
+#: src/anduinos_control_panel/app.py:2380
 msgid "Factory Reset Is Not Available"
 msgstr "Η επαναφορά εργοστασιακών ρυθμίσεων δεν είναι διαθέσιμη"
 
-#: src/anduinos_control_panel/app.py:1628
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Αυτό το σύστημα δεν υποστηρίζει επαναφορά εργοστασιακών ρυθμίσεων. "
-"Εγκαταστήστε ξανά το AnduinOS και επιλέξτε το σύστημα αρχείων Btrfs για να "
-"την ενεργοποιήσετε."
+#: src/anduinos_control_panel/app.py:2382
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Αυτό το σύστημα δεν υποστηρίζει επαναφορά εργοστασιακών ρυθμίσεων. Εγκαταστήστε ξανά το AnduinOS και επιλέξτε το σύστημα αρχείων Btrfs για να την ενεργοποιήσετε."
 
-#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/app.py:2398
 #: src/anduinos_control_panel/topics.py:313
 msgid "Permission Settings"
 msgstr "Ρυθμίσεις δικαιωμάτων"
 
-#: src/anduinos_control_panel/app.py:1662
+#: src/anduinos_control_panel/app.py:2417
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:1664
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Εξετάστε και ελέγξτε ποια αρχεία, συσκευές, συνδέσεις δικτύου και υπηρεσίες "
-"μπορούν να προσπελάσουν οι εφαρμογές Flatpak."
+#: src/anduinos_control_panel/app.py:2419
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Εξετάστε και ελέγξτε ποια αρχεία, συσκευές, συνδέσεις δικτύου και υπηρεσίες μπορούν να προσπελάσουν οι εφαρμογές Flatpak."
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:2424
 msgid "Install Flatseal"
 msgstr "Εγκατάσταση του Flatseal"
 
-#: src/anduinos_control_panel/app.py:1671
+#: src/anduinos_control_panel/app.py:2426
 msgid "Administrator authentication is required when installation starts"
 msgstr "Απαιτείται πιστοποίηση διαχειριστή κατά την έναρξη της εγκατάστασης"
 
-#: src/anduinos_control_panel/app.py:1763
+#: src/anduinos_control_panel/app.py:2518
 msgid "Downloading and installing Flatseal…"
 msgstr "Λήψη και εγκατάσταση του Flatseal…"
 
-#: src/anduinos_control_panel/app.py:1768
+#: src/anduinos_control_panel/app.py:2523
 msgid "Preparing Flatseal installation…"
 msgstr "Προετοιμασία εγκατάστασης του Flatseal…"
 
-#: src/anduinos_control_panel/app.py:1783
+#: src/anduinos_control_panel/app.py:2538
 msgid "✓ Flatseal is ready."
 msgstr "✓ Το Flatseal είναι έτοιμο."
 
-#: src/anduinos_control_panel/app.py:1789
+#: src/anduinos_control_panel/app.py:2544
 msgid "Open Flatseal"
 msgstr "Άνοιγμα του Flatseal"
 
-#: src/anduinos_control_panel/app.py:1794
+#: src/anduinos_control_panel/app.py:2549
 msgid "Flatseal installed"
 msgstr "Εγκαταστάθηκε το Flatseal"
 
-#: src/anduinos_control_panel/app.py:1836
+#: src/anduinos_control_panel/app.py:2591
 msgid "Install Voice Typing"
 msgstr "Εγκατάσταση φωνητικής πληκτρολόγησης"
 
-#: src/anduinos_control_panel/app.py:1854
+#: src/anduinos_control_panel/app.py:2610
 msgid "Offline Voice Typing"
 msgstr "Φωνητική πληκτρολόγηση εκτός σύνδεσης"
 
-#: src/anduinos_control_panel/app.py:1856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Πατήστε Super + H για να υπαγορεύσετε σε προγράμματα περιήγησης, προγράμματα "
-"επεξεργασίας, μηνύματα, τερματικά και άλλες εφαρμογές. Τα δεδομένα ήχου "
-"παραμένουν σε αυτόν τον υπολογιστή."
+#: src/anduinos_control_panel/app.py:2612
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Πατήστε Super + H για να υπαγορεύσετε σε προγράμματα περιήγησης, προγράμματα επεξεργασίας, μηνύματα, τερματικά και άλλες εφαρμογές. Τα δεδομένα ήχου παραμένουν σε αυτόν τον υπολογιστή."
 
-#: src/anduinos_control_panel/app.py:1861
+#: src/anduinos_control_panel/app.py:2617
 msgid "Private by default"
 msgstr "Ιδιωτικότητα από προεπιλογή"
 
-#: src/anduinos_control_panel/app.py:1862
+#: src/anduinos_control_panel/app.py:2618
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "Η αναγνώριση ομιλίας γίνεται σε αυτόν τον υπολογιστή με το whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:1867
+#: src/anduinos_control_panel/app.py:2623
 msgid "About 140 MB to download"
 msgstr "Περίπου 140 MB για λήψη"
 
-#: src/anduinos_control_panel/app.py:1869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
-msgstr ""
-"Περιλαμβάνει το πολυγλωσσικό μοντέλο Base· τα προαιρετικά μοντέλα θα είναι "
-"διαθέσιμα αργότερα"
+#: src/anduinos_control_panel/app.py:2625
+msgid "Includes the multilingual Base model; optional models are available later"
+msgstr "Περιλαμβάνει το πολυγλωσσικό μοντέλο Base· τα προαιρετικά μοντέλα θα είναι διαθέσιμα αργότερα"
 
-#: src/anduinos_control_panel/app.py:1878
-#: src/anduinos_control_panel/prediction_settings.py:177
+#: src/anduinos_control_panel/app.py:2634
+#: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "Απαιτείται πιστοποίηση διαχειριστή κατά την έναρξη της εγκατάστασης."
 
-#: src/anduinos_control_panel/app.py:1963
+#: src/anduinos_control_panel/app.py:2719
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "Λήψη του τοπικού μηχανισμού και του πολυγλωσσικού μοντέλου ομιλίας…"
 
-#: src/anduinos_control_panel/app.py:1969
+#: src/anduinos_control_panel/app.py:2725
 msgid "Preparing Voice Typing installation…"
 msgstr "Προετοιμασία εγκατάστασης φωνητικής πληκτρολόγησης…"
 
-#: src/anduinos_control_panel/app.py:2012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Εγκαταστάθηκε. Αποσυνδεθείτε και συνδεθείτε ξανά μία φορά. Στη συνέχεια, "
-"πατήστε Super + H για να ξεκινήσετε τη φωνητική πληκτρολόγηση."
+#: src/anduinos_control_panel/app.py:2768
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Εγκαταστάθηκε. Αποσυνδεθείτε και συνδεθείτε ξανά μία φορά. Στη συνέχεια, πατήστε Super + H για να ξεκινήσετε τη φωνητική πληκτρολόγηση."
 
-#: src/anduinos_control_panel/app.py:2016
+#: src/anduinos_control_panel/app.py:2772
 msgid "Open Settings"
 msgstr "Άνοιγμα ρυθμίσεων"
 
-#: src/anduinos_control_panel/app.py:2022
+#: src/anduinos_control_panel/app.py:2778
 msgid "Voice Typing installed — sign out to finish"
-msgstr ""
-"Η φωνητική πληκτρολόγηση εγκαταστάθηκε — αποσυνδεθείτε για να ολοκληρωθεί η "
-"διαδικασία"
+msgstr "Η φωνητική πληκτρολόγηση εγκαταστάθηκε — αποσυνδεθείτε για να ολοκληρωθεί η διαδικασία"
 
-#: src/anduinos_control_panel/app.py:2053
+#: src/anduinos_control_panel/app.py:2809
 #: src/anduinos_control_panel/topics.py:331
 msgid "On-device AI"
 msgstr "Τεχνητή νοημοσύνη στη συσκευή"
 
-#: src/anduinos_control_panel/app.py:2071
+#: src/anduinos_control_panel/app.py:2828
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:2073
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"Εκτέλεση του βοηθού Why AI σε αυτόν τον υπολογιστή. Το μοντέλο και το "
-"περιβάλλον εκτέλεσης εγκαθίστανται μόνο όταν αυτή η επιλογή είναι "
-"ενεργοποιημένη."
+#: src/anduinos_control_panel/app.py:2830
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "Εκτέλεση του βοηθού Why AI σε αυτόν τον υπολογιστή. Το μοντέλο και το περιβάλλον εκτέλεσης εγκαθίστανται μόνο όταν αυτή η επιλογή είναι ενεργοποιημένη."
 
-#: src/anduinos_control_panel/app.py:2078
+#: src/anduinos_control_panel/app.py:2835
 msgid "Install on-device AI"
 msgstr "Εγκατάσταση τεχνητής νοημοσύνης στη συσκευή"
 
-#: src/anduinos_control_panel/app.py:2079
+#: src/anduinos_control_panel/app.py:2836
 msgid "Enable the local Why AI stack on this computer"
 msgstr "Ενεργοποίηση της τοπικής στοίβας Why AI σε αυτόν τον υπολογιστή"
 
-#: src/anduinos_control_panel/app.py:2173
+#: src/anduinos_control_panel/app.py:2930
 msgid "Applying…"
 msgstr "Εφαρμογή…"
 
-#: src/anduinos_control_panel/app.py:2175
+#: src/anduinos_control_panel/app.py:2932
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
-msgstr ""
-"Λήψη και εγκατάσταση του Why AI… Αυτό μπορεί να πάρει περίπου 10 λεπτά."
+msgstr "Λήψη και εγκατάσταση του Why AI… Αυτό μπορεί να πάρει περίπου 10 λεπτά."
 
-#: src/anduinos_control_panel/app.py:2177
+#: src/anduinos_control_panel/app.py:2934
 msgid "Disabling the local Why AI stack…"
 msgstr "Απενεργοποίηση της τοπικής στοίβας Why AI…"
 
-#: src/anduinos_control_panel/app.py:2184
+#: src/anduinos_control_panel/app.py:2941
 msgid "Preparing package operation…"
 msgstr "Προετοιμασία λειτουργίας πακέτου…"
 
-#: src/anduinos_control_panel/app.py:2198
+#: src/anduinos_control_panel/app.py:2955
 msgid "✓ On-device AI is ready."
 msgstr "✓ Η τεχνητή νοημοσύνη στη συσκευή είναι έτοιμη."
 
-#: src/anduinos_control_panel/app.py:2200
+#: src/anduinos_control_panel/app.py:2957
 msgid "✓ On-device AI is disabled."
 msgstr "✓ Η τεχνητή νοημοσύνη στη συσκευή είναι απενεργοποιημένη."
 
-#: src/anduinos_control_panel/app.py:2206
+#: src/anduinos_control_panel/app.py:2963
 msgid "✓ Change completed successfully."
 msgstr "✓ Η αλλαγή ολοκληρώθηκε επιτυχώς."
 
-#: src/anduinos_control_panel/app.py:2215
+#: src/anduinos_control_panel/app.py:2972
 msgid "On-device AI enabled"
 msgstr "Η τεχνητή νοημοσύνη στη συσκευή ενεργοποιήθηκε"
 
-#: src/anduinos_control_panel/app.py:2217
+#: src/anduinos_control_panel/app.py:2974
 msgid "On-device AI disabled"
 msgstr "Η τεχνητή νοημοσύνη στη συσκευή απενεργοποιήθηκε"
 
-#: src/anduinos_control_panel/app.py:2225
+#: src/anduinos_control_panel/app.py:2982
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Η λειτουργία πακέτου απέτυχε. Ελέγξτε τις αναλυτικές πληροφορίες."
 
-#: src/anduinos_control_panel/app.py:2306
+#: src/anduinos_control_panel/app.py:3063
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "Η εντολή {command} τερματίστηκε με κωδικό εξόδου {status}"
 
-#: src/anduinos_control_panel/app.py:2333
+#: src/anduinos_control_panel/app.py:3091
 msgid "Open a Control Panel topic"
 msgstr "Άνοιγμα θέματος του πίνακα ελέγχου"
 
-#: src/anduinos_control_panel/app.py:2334
+#: src/anduinos_control_panel/app.py:3092
 msgid "TOPIC"
 msgstr "ΘΕΜΑ"
 
-#: src/anduinos_control_panel/app.py:2342
+#: src/anduinos_control_panel/app.py:3100
 msgid "TERMS"
 msgstr "ΟΡΟΙ"
 
-#: src/anduinos_control_panel/app.py:2392
+#: src/anduinos_control_panel/app.py:3161
 msgid "AnduinOS Control Panel"
 msgstr "Πίνακας ελέγχου AnduinOS"
 
-#: src/anduinos_control_panel/app.py:2394
+#: src/anduinos_control_panel/app.py:3163
 msgid "AnduinOS Team"
 msgstr "Ομάδα AnduinOS"
 
-#: src/anduinos_control_panel/app.py:2396
+#: src/anduinos_control_panel/app.py:3165
 msgid "Find and manage AnduinOS system settings."
 msgstr "Αναζήτηση και διαχείριση των ρυθμίσεων συστήματος του AnduinOS."
 
-#: src/anduinos_control_panel/prediction_settings.py:25
-#: src/anduinos_control_panel/prediction_settings.py:41
+#: src/anduinos_control_panel/prediction_settings.py:26
+#: src/anduinos_control_panel/prediction_settings.py:43
 #: src/anduinos_control_panel/topics.py:220
 msgid "Bash Command Predictions"
 msgstr "Προβλέψεις εντολών Bash"
 
-#: src/anduinos_control_panel/prediction_settings.py:42
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Προβλέπει εντολές τοπικά από το ιστορικό και το τρέχον πλαίσιο. Δεν απαιτεί "
-"λήψη μοντέλου ή τοπικό LLM."
+#: src/anduinos_control_panel/prediction_settings.py:44
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Προβλέπει εντολές τοπικά από το ιστορικό και το τρέχον πλαίσιο. Δεν απαιτεί λήψη μοντέλου ή τοπικό LLM."
 
-#: src/anduinos_control_panel/prediction_settings.py:45
+#: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
 msgstr "Ορίστε προτιμήσεις παρακάτω και εγκαταστήστε για χρήση προβλέψεων."
 
-#: src/anduinos_control_panel/prediction_settings.py:52
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Οι αλλαγές ισχύουν σε νέα τερματικά Bash. Οι αποθηκευμένες ρυθμίσεις "
-"υπερισχύουν των προηγούμενων μεταβλητών περιβάλλοντος."
+#: src/anduinos_control_panel/prediction_settings.py:54
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Οι αλλαγές ισχύουν σε νέα τερματικά Bash. Οι αποθηκευμένες ρυθμίσεις υπερισχύουν των προηγούμενων μεταβλητών περιβάλλοντος."
 
-#: src/anduinos_control_panel/prediction_settings.py:55
+#: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
 msgstr "Ενεργοποίηση προβλέψεων εντολών"
 
-#: src/anduinos_control_panel/prediction_settings.py:55
+#: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Show suggestions while typing in Bash."
 msgstr "Εμφάνιση προτάσεων κατά την πληκτρολόγηση στο Bash."
 
-#: src/anduinos_control_panel/prediction_settings.py:56
+#: src/anduinos_control_panel/prediction_settings.py:58
 msgid "Learn from command history"
 msgstr "Εκμάθηση από το ιστορικό εντολών"
 
-#: src/anduinos_control_panel/prediction_settings.py:56
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
-msgstr ""
-"Εξατομίκευση προτάσεων με ιστορικό Bash, συχνότητα, καταλόγους και "
-"ακολουθίες εντολών."
+#: src/anduinos_control_panel/prediction_settings.py:58
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
+msgstr "Εξατομίκευση προτάσεων με ιστορικό Bash, συχνότητα, καταλόγους και ακολουθίες εντολών."
 
-#: src/anduinos_control_panel/prediction_settings.py:57
+#: src/anduinos_control_panel/prediction_settings.py:59
 msgid "Remember my usage habits"
 msgstr "Απομνημόνευση των συνηθειών χρήσης μου"
 
-#: src/anduinos_control_panel/prediction_settings.py:57
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Αποθήκευση των συνηθειών χρήσης σε αυτόν τον υπολογιστή για προβλέψεις μετά "
-"το κλείσιμο του τερματικού. Όταν είναι ανενεργό, το ιστορικό εντολών Bash "
-"εξακολουθεί να χρησιμοποιείται."
+#: src/anduinos_control_panel/prediction_settings.py:59
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Αποθήκευση των συνηθειών χρήσης σε αυτόν τον υπολογιστή για προβλέψεις μετά το κλείσιμο του τερματικού. Όταν είναι ανενεργό, το ιστορικό εντολών Bash εξακολουθεί να χρησιμοποιείται."
 
-#: src/anduinos_control_panel/prediction_settings.py:67
+#: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Εκκαθάριση αποθηκευμένης μάθησης"
 
-#: src/anduinos_control_panel/prediction_settings.py:68
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Διατηρεί ιστορικό Bash και ρυθμίσεις. Ανοίξτε ξανά τα υπάρχοντα τερματικά "
-"για απόρριψη της μάθησης στη μνήμη τους."
+#: src/anduinos_control_panel/prediction_settings.py:70
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Διατηρεί ιστορικό Bash και ρυθμίσεις. Ανοίξτε ξανά τα υπάρχοντα τερματικά για απόρριψη της μάθησης στη μνήμη τους."
 
-#: src/anduinos_control_panel/prediction_settings.py:69
-#: src/anduinos_control_panel/prediction_settings.py:143
+#: src/anduinos_control_panel/prediction_settings.py:71
+#: src/anduinos_control_panel/prediction_settings.py:145
 msgid "Clear"
 msgstr "Εκκαθάριση"
 
-#: src/anduinos_control_panel/prediction_settings.py:73
+#: src/anduinos_control_panel/prediction_settings.py:75
 msgid "Restore default settings"
 msgstr "Επαναφορά προεπιλεγμένων ρυθμίσεων"
 
-#: src/anduinos_control_panel/prediction_settings.py:73
+#: src/anduinos_control_panel/prediction_settings.py:75
 msgid "Does not delete learned data."
 msgstr "Δεν διαγράφει δεδομένα μάθησης."
 
-#: src/anduinos_control_panel/prediction_settings.py:74
+#: src/anduinos_control_panel/prediction_settings.py:76
 msgid "Restore Defaults"
 msgstr "Επαναφορά προεπιλογών"
 
-#: src/anduinos_control_panel/prediction_settings.py:78
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"Στο τέλος της γραμμής, πατήστε Δεξί βέλος ή End για αποδοχή πρότασης. "
-"Πατήστε Enter για εκτέλεση της εντολής."
+#: src/anduinos_control_panel/prediction_settings.py:80
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "Στο τέλος της γραμμής, πατήστε Δεξί βέλος ή End για αποδοχή πρότασης. Πατήστε Enter για εκτέλεση της εντολής."
 
-#: src/anduinos_control_panel/prediction_settings.py:119
+#: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
 msgid "Could not update prediction settings: {error}"
 msgstr "Αδυναμία ενημέρωσης ρυθμίσεων πρόβλεψης: {error}"
 
-#: src/anduinos_control_panel/prediction_settings.py:134
+#: src/anduinos_control_panel/prediction_settings.py:136
 msgid "Default settings restored. Reopen Bash terminals to apply them."
-msgstr ""
-"Έγινε επαναφορά προεπιλογών. Ανοίξτε ξανά τα τερματικά Bash για εφαρμογή."
+msgstr "Έγινε επαναφορά προεπιλογών. Ανοίξτε ξανά τα τερματικά Bash για εφαρμογή."
 
-#: src/anduinos_control_panel/prediction_settings.py:140
+#: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Clear saved learning?"
 msgstr "Εκκαθάριση αποθηκευμένης μάθησης;"
 
-#: src/anduinos_control_panel/prediction_settings.py:141
+#: src/anduinos_control_panel/prediction_settings.py:143
 msgid "Only prediction learning is removed. Your Bash command history is kept."
-msgstr ""
-"Αφαιρείται μόνο η μάθηση προβλέψεων. Το ιστορικό εντολών Bash διατηρείται."
+msgstr "Αφαιρείται μόνο η μάθηση προβλέψεων. Το ιστορικό εντολών Bash διατηρείται."
 
-#: src/anduinos_control_panel/prediction_settings.py:166
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Η αποθηκευμένη μάθηση εκκαθαρίστηκε. Τα παλιά τερματικά δεν μπορούν να την "
-"αποθηκεύσουν ξανά· ανοίξτε τα ξανά για συνέχιση αποθήκευσης."
+#: src/anduinos_control_panel/prediction_settings.py:168
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Η αποθηκευμένη μάθηση εκκαθαρίστηκε. Τα παλιά τερματικά δεν μπορούν να την αποθηκεύσουν ξανά· ανοίξτε τα ξανά για συνέχιση αποθήκευσης."
 
-#: src/anduinos_control_panel/prediction_settings.py:185
+#: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
-msgstr ""
-"Η εγκατάσταση ολοκληρώθηκε. Ανοίξτε νέο τερματικό Bash για χρήση προβλέψεων."
+msgstr "Η εγκατάσταση ολοκληρώθηκε. Ανοίξτε νέο τερματικό Bash για χρήση προβλέψεων."
 
-#: src/anduinos_control_panel/prediction_settings.py:185
+#: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Package installation could not be confirmed. Please retry."
 msgstr "Δεν επιβεβαιώθηκε η εγκατάσταση του πακέτου. Δοκιμάστε ξανά."
 
-#: src/anduinos_control_panel/prediction_settings.py:190
+#: src/anduinos_control_panel/prediction_settings.py:192
 #, python-brace-format
 msgid "Installation failed: {error}"
 msgstr "Αποτυχία εγκατάστασης: {error}"
 
-#: src/anduinos_control_panel/software_sources.py:527
+#: src/anduinos_control_panel/software_sources.py:528
 msgid "Current mirror"
 msgstr "Τρέχων διακομιστής λήψης"
 
-#: src/anduinos_control_panel/software_sources.py:544
-#: src/anduinos_control_panel/software_sources.py:587
-#: src/anduinos_control_panel/software_sources.py:603
+#: src/anduinos_control_panel/software_sources.py:545
+#: src/anduinos_control_panel/software_sources.py:589
+#: src/anduinos_control_panel/software_sources.py:605
 #: src/anduinos_control_panel/topics.py:284
 msgid "Software Source"
 msgstr "Πηγή λογισμικού"
 
-#: src/anduinos_control_panel/software_sources.py:604
-#: src/anduinos_control_panel/software_sources.py:663
+#: src/anduinos_control_panel/software_sources.py:606
+#: src/anduinos_control_panel/software_sources.py:665
 msgid "  Switch to Fastest Mirror  "
 msgstr "  Μετάβαση στον ταχύτερο διακομιστή λήψης  "
 
-#: src/anduinos_control_panel/software_sources.py:614
+#: src/anduinos_control_panel/software_sources.py:616
 msgid "Keep Your System Up to Date"
 msgstr "Διατηρήστε το σύστημά σας ενημερωμένο"
 
-#: src/anduinos_control_panel/software_sources.py:615
+#: src/anduinos_control_panel/software_sources.py:617
 #: src/anduinos_control_panel/topics.py:285
 msgid "Security patches and the latest features are just a click away."
-msgstr ""
-"Oι ενημερώσεις ασφαλείας και οι τελευταίες λειτουργίες είναι μόνο ένα κλικ "
-"μακριά."
+msgstr "Oι ενημερώσεις ασφαλείας και οι τελευταίες λειτουργίες είναι μόνο ένα κλικ μακριά."
 
-#: src/anduinos_control_panel/software_sources.py:617
-#: src/anduinos_control_panel/software_sources.py:1112
-#: src/anduinos_control_panel/software_sources.py:1163
-#: src/anduinos_control_panel/software_sources.py:1177
+#: src/anduinos_control_panel/software_sources.py:619
+#: src/anduinos_control_panel/software_sources.py:1114
+#: src/anduinos_control_panel/software_sources.py:1165
+#: src/anduinos_control_panel/software_sources.py:1179
 msgid "  Check for Updates  "
 msgstr "  Έλεγχος για ενημερώσεις  "
 
-#: src/anduinos_control_panel/software_sources.py:626
-#: src/anduinos_control_panel/software_sources.py:671
+#: src/anduinos_control_panel/software_sources.py:628
+#: src/anduinos_control_panel/software_sources.py:673
 msgid "Advanced"
 msgstr "Προχωρημένα"
 
-#: src/anduinos_control_panel/software_sources.py:634
-#: src/anduinos_control_panel/software_sources.py:675
-#: src/anduinos_control_panel/software_sources.py:821
-#: src/anduinos_control_panel/software_sources.py:899
+#: src/anduinos_control_panel/software_sources.py:636
+#: src/anduinos_control_panel/software_sources.py:677
+#: src/anduinos_control_panel/software_sources.py:823
+#: src/anduinos_control_panel/software_sources.py:901
 msgid "Custom address…"
 msgstr "Προσαρμοσμένη διεύθυνση…"
 
-#: src/anduinos_control_panel/software_sources.py:647
-#: src/anduinos_control_panel/software_sources.py:683
+#: src/anduinos_control_panel/software_sources.py:649
+#: src/anduinos_control_panel/software_sources.py:685
 msgid "Test mirror speeds"
 msgstr "Δοκιμή ταχύτητας διακομιστών λήψης"
 
-#: src/anduinos_control_panel/software_sources.py:650
-#: src/anduinos_control_panel/software_sources.py:686
-#: src/anduinos_control_panel/software_sources.py:838
-#: src/anduinos_control_panel/software_sources.py:1079
+#: src/anduinos_control_panel/software_sources.py:652
+#: src/anduinos_control_panel/software_sources.py:688
+#: src/anduinos_control_panel/software_sources.py:840
+#: src/anduinos_control_panel/software_sources.py:1081
 msgid "Apply selected mirror"
 msgstr "Εφαρμογή επιλεγμένου διακομιστή λήψης"
 
-#: src/anduinos_control_panel/software_sources.py:660
+#: src/anduinos_control_panel/software_sources.py:662
 msgid "Flathub software source"
 msgstr "Πηγή λογισμικού Flathub"
 
-#: src/anduinos_control_panel/software_sources.py:692
+#: src/anduinos_control_panel/software_sources.py:694
 msgid "Terminal Output"
 msgstr "Έξοδος τερματικού"
 
-#: src/anduinos_control_panel/software_sources.py:740
+#: src/anduinos_control_panel/software_sources.py:742
 msgid "Could not read the Flathub source."
 msgstr "Αδυναμία ανάγνωσης της πηγής Flathub."
 
-#: src/anduinos_control_panel/software_sources.py:742
-#: src/anduinos_control_panel/software_sources.py:812
-#: src/anduinos_control_panel/software_sources.py:968
-#: src/anduinos_control_panel/software_sources.py:1026
-#: src/anduinos_control_panel/software_sources.py:1155
+#: src/anduinos_control_panel/software_sources.py:744
+#: src/anduinos_control_panel/software_sources.py:814
+#: src/anduinos_control_panel/software_sources.py:970
+#: src/anduinos_control_panel/software_sources.py:1028
+#: src/anduinos_control_panel/software_sources.py:1157
 msgid "Review Terminal Output for details."
 msgstr "Δείτε την έξοδο τερματικού για λεπτομέρειες."
 
-#: src/anduinos_control_panel/software_sources.py:746
+#: src/anduinos_control_panel/software_sources.py:748
 msgid "Flathub is not configured."
 msgstr "Το Flathub δεν έχει ρυθμιστεί."
 
-#: src/anduinos_control_panel/software_sources.py:755
+#: src/anduinos_control_panel/software_sources.py:757
 msgid "Official Flathub"
 msgstr "Επίσημο Flathub"
 
-#: src/anduinos_control_panel/software_sources.py:755
+#: src/anduinos_control_panel/software_sources.py:757
 msgid "USTC (China)"
 msgstr "USTC (Κίνα)"
 
-#: src/anduinos_control_panel/software_sources.py:782
-#: src/anduinos_control_panel/software_sources.py:792
-#: src/anduinos_control_panel/software_sources.py:996
-#: src/anduinos_control_panel/software_sources.py:1043
+#: src/anduinos_control_panel/software_sources.py:784
+#: src/anduinos_control_panel/software_sources.py:794
+#: src/anduinos_control_panel/software_sources.py:998
+#: src/anduinos_control_panel/software_sources.py:1045
 msgid "Enter a valid HTTP or HTTPS mirror address."
 msgstr "Εισαγάγετε μια έγκυρη διεύθυνση HTTP ή HTTPS για διακομιστή λήψης."
 
-#: src/anduinos_control_panel/software_sources.py:795
-#: src/anduinos_control_panel/software_sources.py:1004
-#: src/anduinos_control_panel/software_sources.py:1049
+#: src/anduinos_control_panel/software_sources.py:797
+#: src/anduinos_control_panel/software_sources.py:1006
+#: src/anduinos_control_panel/software_sources.py:1051
 msgid "Testing mirrors…"
 msgstr "Δοκιμή διακομιστών λήψης…"
 
-#: src/anduinos_control_panel/software_sources.py:812
-#: src/anduinos_control_panel/software_sources.py:1030
+#: src/anduinos_control_panel/software_sources.py:814
+#: src/anduinos_control_panel/software_sources.py:1032
 msgid "✗ Mirror test failed: "
 msgstr "✗ Αποτυχία δοκιμής διακομιστή λήψης: "
 
-#: src/anduinos_control_panel/software_sources.py:824
-#: src/anduinos_control_panel/software_sources.py:902
+#: src/anduinos_control_panel/software_sources.py:826
+#: src/anduinos_control_panel/software_sources.py:904
 msgid "Mirror speed test complete."
 msgstr "Η δοκιμή ταχύτητας διακομιστών λήψης ολοκληρώθηκε."
 
-#: src/anduinos_control_panel/software_sources.py:832
-#: src/anduinos_control_panel/software_sources.py:1068
+#: src/anduinos_control_panel/software_sources.py:834
+#: src/anduinos_control_panel/software_sources.py:1070
 msgid "Latency"
 msgstr "Καθυστέρηση"
 
-#: src/anduinos_control_panel/software_sources.py:832
-#: src/anduinos_control_panel/software_sources.py:1069
+#: src/anduinos_control_panel/software_sources.py:834
+#: src/anduinos_control_panel/software_sources.py:1071
 msgid "Bandwidth"
 msgstr "Εύρος Ζώνης"
 
-#: src/anduinos_control_panel/software_sources.py:841
-#: src/anduinos_control_panel/software_sources.py:1085
+#: src/anduinos_control_panel/software_sources.py:843
+#: src/anduinos_control_panel/software_sources.py:1087
 msgid "Keep Current"
 msgstr "Διατήρηση τρέχοντος"
 
-#: src/anduinos_control_panel/software_sources.py:842
-#: src/anduinos_control_panel/software_sources.py:1086
+#: src/anduinos_control_panel/software_sources.py:844
+#: src/anduinos_control_panel/software_sources.py:1088
 msgid "Switch"
 msgstr "Εναλλαγή"
 
-#: src/anduinos_control_panel/software_sources.py:852
-#: src/anduinos_control_panel/software_sources.py:1095
+#: src/anduinos_control_panel/software_sources.py:854
+#: src/anduinos_control_panel/software_sources.py:1097
 msgid "Switching mirror…"
 msgstr "Αλλαγή διακομιστή λήψης…"
 
-#: src/anduinos_control_panel/software_sources.py:862
-#: src/anduinos_control_panel/software_sources.py:1115
+#: src/anduinos_control_panel/software_sources.py:864
+#: src/anduinos_control_panel/software_sources.py:1117
 msgid "✗ Switch failed: "
 msgstr "✗ Αποτυχία εναλλαγής: "
 
-#: src/anduinos_control_panel/software_sources.py:864
+#: src/anduinos_control_panel/software_sources.py:866
 msgid "Flathub source switched."
 msgstr "Η πηγή Flathub άλλαξε."
 
-#: src/anduinos_control_panel/software_sources.py:965
+#: src/anduinos_control_panel/software_sources.py:967
 msgid "The original source was restored, but refreshing it failed."
 msgstr "Η αρχική πηγή λογισμικού αποκαταστάθηκε, αλλά η ανανέωσή της απέτυχε."
 
-#: src/anduinos_control_panel/software_sources.py:967
+#: src/anduinos_control_panel/software_sources.py:969
 msgid "The original source was restored."
 msgstr "Η αρχική πηγή λογισμικού αποκαταστάθηκε."
 
-#: src/anduinos_control_panel/software_sources.py:1006
+#: src/anduinos_control_panel/software_sources.py:1008
 msgid "=== Testing mirror speeds ==="
 msgstr "=== Δοκιμή ταχύτητας διακομιστών λήψης ==="
 
-#: src/anduinos_control_panel/software_sources.py:1024
+#: src/anduinos_control_panel/software_sources.py:1026
 msgid "No Ubuntu archive mirror is reachable."
 msgstr "Δεν είναι προσβάσιμος κανένας διακομιστής λήψης του αρχείου Ubuntu."
 
-#: src/anduinos_control_panel/software_sources.py:1057
+#: src/anduinos_control_panel/software_sources.py:1059
 msgid "Could not validate this mirror for the current system."
-msgstr ""
-"Δεν ήταν δυνατή η επαλήθευση αυτού του διακομιστή λήψης για το τρέχον "
-"σύστημα."
+msgstr "Δεν ήταν δυνατή η επαλήθευση αυτού του διακομιστή λήψης για το τρέχον σύστημα."
 
-#: src/anduinos_control_panel/software_sources.py:1074
+#: src/anduinos_control_panel/software_sources.py:1076
 msgid "This is already your current mirror."
 msgstr "Αυτός είναι ήδη ο τρέχων διακομιστής λήψης σας."
 
-#: src/anduinos_control_panel/software_sources.py:1079
+#: src/anduinos_control_panel/software_sources.py:1081
 msgid "Fastest Mirror Found"
 msgstr "Βρέθηκε ο ταχύτερος διακομιστής λήψης"
 
-#: src/anduinos_control_panel/software_sources.py:1082
+#: src/anduinos_control_panel/software_sources.py:1084
 msgid "Switch to this mirror and run apt update?"
 msgstr "Μετάβαση σε αυτόν τον διακομιστή λήψης και εκτέλεση apt update;"
 
-#: src/anduinos_control_panel/software_sources.py:1113
+#: src/anduinos_control_panel/software_sources.py:1115
 msgid "✓ Mirror switched and system updated."
 msgstr "✓ Ο διακομιστής λήψης άλλαξε και το σύστημα ενημερώθηκε."
 
-#: src/anduinos_control_panel/software_sources.py:1123
+#: src/anduinos_control_panel/software_sources.py:1125
 msgid "Installing updates…"
 msgstr "Εγκατάσταση ενημερώσεων…"
 
-#: src/anduinos_control_panel/software_sources.py:1126
+#: src/anduinos_control_panel/software_sources.py:1128
 msgid "Checking for updates…"
 msgstr "Έλεγχος για ενημερώσεις…"
 
-#: src/anduinos_control_panel/software_sources.py:1134
-#: src/anduinos_control_panel/software_sources.py:1155
+#: src/anduinos_control_panel/software_sources.py:1136
+#: src/anduinos_control_panel/software_sources.py:1157
 msgid "✗ Check failed: "
 msgstr "✗ Αποτυχία ελέγχου: "
 
-#: src/anduinos_control_panel/software_sources.py:1163
+#: src/anduinos_control_panel/software_sources.py:1165
 msgid "  Install Updates  "
 msgstr "  Εγκατάσταση ενημερώσεων  "
 
-#: src/anduinos_control_panel/software_sources.py:1166
+#: src/anduinos_control_panel/software_sources.py:1168
 msgid "Updates are available."
 msgstr "Υπάρχουν διαθέσιμες ενημερώσεις."
 
-#: src/anduinos_control_panel/software_sources.py:1168
+#: src/anduinos_control_panel/software_sources.py:1170
 msgid "✓ System is up to date."
 msgstr "✓ Το σύστημα είναι ενημερωμένο."
 
-#: src/anduinos_control_panel/software_sources.py:1179
+#: src/anduinos_control_panel/software_sources.py:1181
 msgid "✓ Updates installed successfully!"
 msgstr "✓ Οι ενημερώσεις εγκαταστάθηκαν επιτυχώς!"
 
-#: src/anduinos_control_panel/software_sources.py:1181
+#: src/anduinos_control_panel/software_sources.py:1183
 msgid "✗ Installation failed: "
 msgstr "✗ Αποτυχία εγκατάστασης: "
 
@@ -1307,9 +1266,7 @@ msgstr "Ρυθμίσεις εμφάνισης AnduinOS"
 
 #: src/anduinos_control_panel/topics.py:267
 msgid "Configure the taskbar, panel widgets, and desktop"
-msgstr ""
-"Ρυθμίστε τη γραμμή εργασιών, τα widgets της γραμμής και την επιφάνεια "
-"εργασίας"
+msgstr "Ρυθμίστε τη γραμμή εργασιών, τα widgets της γραμμής και την επιφάνεια εργασίας"
 
 #: src/anduinos_control_panel/topics.py:275
 msgid "Wallpaper and Accent Color"
@@ -1337,9 +1294,7 @@ msgstr "Ανοίξτε πακέτο εκτός σύνδεσης ενημέρωσ
 
 #: src/anduinos_control_panel/topics.py:332
 msgid "Configure private AI features that run on this device"
-msgstr ""
-"Ρυθμίστε ιδιωτικές λειτουργίες Τεχνητής Νοημοσύνης που εκτελούνται σε αυτή "
-"τη συσκευή"
+msgstr "Ρυθμίστε ιδιωτικές λειτουργίες Τεχνητής Νοημοσύνης που εκτελούνται σε αυτή τη συσκευή"
 
 #: src/anduinos_control_panel/topics.py:340
 msgid "Configure Bottles"
@@ -1379,120 +1334,4 @@ msgstr "Αναζήτηση και διαχείριση των ρυθμίσεων
 
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
-msgstr ""
-"ρυθμίσεις;έλεγχος;σύστημα;υλικό;οδηγοί;λογαριασμοί;αντίγραφα ασφαλείας;"
-
-#: src/anduinos_control_panel/app.py:1114
-msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
-msgstr "Το σύστημά σας χρησιμοποιεί τον τυπικό φορτωτή εκκίνησης GRUB. Μεταβείτε στον φορτωτή εκκίνησης του AnduinOS από την «Κατάσταση Ασφαλούς Εκκίνησης» για ενοποιημένη αυτόματη πολιτική εκκίνησης."
-
-
-msgid "Bootloader Upgrade Recommended"
-msgstr "Συνιστάται αναβάθμιση του φορτωτή εκκίνησης"
-
-msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
-msgstr "Αυτός ο υπολογιστής χρησιμοποιεί ακόμη τον παλαιό φορτωτή εκκίνησης του Ubuntu, ο οποίος δεν συνιστάται πλέον για το AnduinOS. Οι ενημερώσεις του αρχικού φορτωτή εκκίνησης του Ubuntu έχουν περιορισμούς, όπως η κατάργηση της υποστήριξης εκκίνησης Btrfs σε μελλοντικές εκδόσεις. Μεταβείτε στον φορτωτή εκκίνησης του AnduinOS στο Κέντρο προγραμμάτων οδήγησης για να διατηρήσετε το σύστημά σας έτοιμο για μελλοντικές ενημερώσεις."
-
-msgid "Learn why this upgrade is recommended"
-msgstr "Μάθετε γιατί συνιστάται αυτή η αναβάθμιση"
-
-msgid "Fix"
-msgstr "Επιδιόρθωση"
-#~ msgid "The same delay is used after an interrupted or unsuccessful startup."
-#~ msgstr ""
-#~ "Η ίδια καθυστέρηση χρησιμοποιείται και μετά από διακοπή ή αποτυχημένη "
-#~ "εκκίνηση."
-
-#~ msgid "The operation failed without an error message."
-#~ msgstr "Η λειτουργία απέτυχε χωρίς μήνυμα σφάλματος."
-
-#~ msgid "Native resolution shows more detail; large text is easier to read."
-#~ msgstr ""
-#~ "Η εγγενής ανάλυση δείχνει περισσότερες λεπτομέρειες· το μεγάλο κείμενο "
-#~ "είναι πιο εύκολο να διαβαστεί."
-
-#~ msgid "Native resolution"
-#~ msgstr "Εγγενής ανάλυση"
-
-#~ msgid "Restore Recommended Settings"
-#~ msgstr "Επαναφορά προτεινόμενων ρυθμίσεων"
-
-#~ msgid "Resource Allocation Settings"
-#~ msgstr "Ρυθμίσεις κατανομής πόρων"
-
-#~ msgid "Applies to all graphical users on this computer."
-#~ msgstr ""
-#~ "Ισχύει για όλους τους χρήστες γραφικού περιβάλλοντος σε αυτόν τον "
-#~ "υπολογιστή."
-
-#~ msgid "Prioritize resources needed by the desktop (recommended)"
-#~ msgstr ""
-#~ "Προτεραιότητα στους πόρους που χρειάζεται η επιφάνεια εργασίας "
-#~ "(προτείνεται)"
-
-#~ msgid "Advanced Options"
-#~ msgstr "Επιλογές για προχωρημένους"
-
-#~ msgid "Desktop memory protection"
-#~ msgstr "Προστασία μνήμης επιφάνειας εργασίας"
-
-#~ msgid "MiB; protection is capped by the shared memory budget, not reserved."
-#~ msgstr ""
-#~ "MiB· η προστασία περιορίζεται από τον κοινό προϋπολογισμό μνήμης, χωρίς "
-#~ "δέσμευση RAM."
-
-#~ msgid "Foreground application priority"
-#~ msgstr "Προτεραιότητα εφαρμογής προσκηνίου"
-
-#~ msgid "Install desktop resource protection to configure it."
-#~ msgstr ""
-#~ "Εγκαταστήστε την προστασία πόρων επιφάνειας εργασίας για να τη ρυθμίσετε."
-
-#~ msgid ""
-#~ "Some choices are overridden by administrator or personal configuration."
-#~ msgstr ""
-#~ "Ορισμένες επιλογές παρακάμπτονται από ρυθμίσεις διαχειριστή ή προσωπικές "
-#~ "ρυθμίσεις."
-
-#~ msgid "Resource settings applied."
-#~ msgstr "Οι ρυθμίσεις πόρων εφαρμόστηκαν."
-
-#~ msgid "Normal"
-#~ msgstr "Κανονική"
-
-#~ msgid "Recommended"
-#~ msgstr "Προτεινόμενη"
-
-#~ msgid "Higher"
-#~ msgstr "Υψηλότερη"
-
-#~ msgid "Custom (unchanged)"
-#~ msgstr "Προσαρμοσμένη (αμετάβλητη)"
-
-#~ msgid "Could not read resource settings: {error}"
-#~ msgstr "Αδυναμία ανάγνωσης ρυθμίσεων πόρων: {error}"
-
-#~ msgid "The resource services do not match the saved setting."
-#~ msgstr ""
-#~ "Η κατάσταση των υπηρεσιών πόρων δεν αντιστοιχεί στην αποθηκευμένη ρύθμιση."
-
-#~ msgid "Desktop resource priority is enabled."
-#~ msgstr ""
-#~ "Η προτεραιότητα πόρων για την επιφάνεια εργασίας είναι ενεργοποιημένη."
-
-#~ msgid "Desktop resource priority is disabled."
-#~ msgstr ""
-#~ "Η προτεραιότητα πόρων για την επιφάνεια εργασίας είναι απενεργοποιημένη."
-
-#~ msgid "Could not apply settings: {error}"
-#~ msgstr "Αδυναμία εφαρμογής ρυθμίσεων: {error}"
-
-#~ msgid "Keep the desktop responsive under load"
-#~ msgstr "Διατήρηση απόκρισης της επιφάνειας εργασίας υπό φόρτο"
-
-#~ msgid ""
-#~ "Some personal application settings could not be read. You can still "
-#~ "change the system settings."
-#~ msgstr ""
-#~ "Δεν ήταν δυνατή η ανάγνωση ορισμένων προσωπικών ρυθμίσεων εφαρμογών. "
-#~ "Μπορείτε ακόμα να αλλάξετε τις ρυθμίσεις συστήματος."
+msgstr "ρυθμίσεις;έλεγχος;σύστημα;υλικό;οδηγοί;λογαριασμοί;αντίγραφα ασφαλείας;"

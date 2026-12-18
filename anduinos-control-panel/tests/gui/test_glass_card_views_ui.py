@@ -1,0 +1,155 @@
+"""GUI tests for Control Panel Glass Card split-view shell, drill-down, and search."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+
+class GlassCardViewsUiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if os.environ.get("CONTROL_PANEL_UI_TESTS") != "1":
+            raise RuntimeError("Run the gui test profile")
+        from anduinos_control_panel import app
+
+        cls.app_module = app
+        app.Adw.init()
+        cls.application = app.Adw.Application(
+            application_id="com.anduinos.ControlPanel.GlassCardTest"
+        )
+        cls.application.register(None)
+
+    def _build_window(self):
+        app = self.app_module
+        return app.ControlPanelWindow(self.application)
+
+    def _children(self, container):
+        items = []
+        child = container.get_first_child()
+        while child is not None:
+            items.append(child)
+            child = child.get_next_sibling()
+        return items
+
+    def test_home_categories_drill_down_and_large_icons_switch(self):
+        app = self.app_module
+        with (
+            patch.object(app, "_", side_effect=lambda value: value),
+            patch.object(app, "is_system_licensed", return_value=True),
+            patch.object(app, "package_installed", return_value=True),
+            patch.object(app, "flatpak_installed", return_value=True),
+            patch.object(app, "command_available", return_value=True),
+        ):
+            window = self._build_window()
+            try:
+                self.assertTrue(window.has_css_class("cp-window"))
+                self.assertTrue(
+                    window.has_css_class("cp-dark")
+                    or window.has_css_class("cp-light")
+                )
+                self.assertEqual(window.active_page, "home")
+                self.assertEqual(window.view_mode, "category")
+
+                cat_cards = self._children(window.grid)
+                self.assertEqual(len(cat_cards), 8)
+                for card in cat_cards:
+                    self.assertTrue(card.has_css_class("cp-cat-card"))
+                    self.assertGreaterEqual(len(card._task_buttons), 2)
+
+                # Clicking a Home category card header drills straight into its workbench page
+                first_card = cat_cards[0]
+                first_card._head_btn.emit("clicked")
+                self.assertEqual(window.active_page, "cat:0")
+                self.assertTrue(window._nav_buttons["cat:0"].has_css_class("is-active"))
+                self.assertFalse(window._nav_buttons["home"].has_css_class("is-active"))
+
+                # Clicking Home in sidebar returns to Home
+                window._nav_buttons["home"].emit("clicked")
+                self.assertEqual(window.active_page, "home")
+                self.assertTrue(window._nav_buttons["home"].has_css_class("is-active"))
+
+                # Large Icons toggle switches cleanly
+                window.set_view_mode("icons")
+                self.assertEqual(window.view_mode, "icons")
+                icon_cards = self._children(window.icons_grid)
+                self.assertGreaterEqual(len(icon_cards), 20)
+                for applet in icon_cards:
+                    self.assertTrue(applet.has_css_class("cp-applet-card"))
+            finally:
+                window.destroy()
+
+    def test_sidebar_search_shows_ranked_cards_and_restores_previous_page(self):
+        app = self.app_module
+        with (
+            patch.object(app, "_", side_effect=lambda value: value),
+            patch.object(app, "is_system_licensed", return_value=False),
+            patch.object(app, "package_installed", return_value=True),
+            patch.object(app, "flatpak_installed", return_value=False),
+            patch.object(app, "command_available", return_value=True),
+        ):
+            window = self._build_window()
+            try:
+                window.navigate_to("cat:1")
+                self.assertEqual(window.active_page, "cat:1")
+
+                window.search.set_text("Virtual Memory")
+                window._search_changed(window.search)
+                self.assertEqual(window.active_page, "search")
+                results = self._children(window.search_results_box)
+                self.assertEqual(len(results), 1)
+                self.assertTrue(results[0].has_css_class("cp-detail-card"))
+                self.assertFalse(window.empty.get_visible())
+
+                # No matches shows empty status page
+                window.search.set_text("zzzz-does-not-exist-setting")
+                window._search_changed(window.search)
+                self.assertFalse(window.search_results_box.get_visible())
+                self.assertTrue(window.empty.get_visible())
+
+                # Clearing search returns to the category page we came from
+                window.search.set_text("")
+                window._search_changed(window.search)
+                self.assertEqual(window.active_page, "cat:1")
+            finally:
+                window.destroy()
+
+    def test_sidebar_hosts_start_window_controls_when_buttons_are_on_left(self):
+        app = self.app_module
+        gtk_settings = app.Gtk.Settings.get_default()
+        orig_layout = gtk_settings.get_property("gtk-decoration-layout")
+        try:
+            gtk_settings.set_property("gtk-decoration-layout", "menu:minimize,maximize,close")
+            with (
+                patch.object(app, "_", side_effect=lambda value: value),
+                patch.object(app, "is_system_licensed", return_value=False),
+                patch.object(app, "package_installed", return_value=False),
+                patch.object(app, "flatpak_installed", return_value=False),
+                patch.object(app, "command_available", return_value=False),
+            ):
+                window = self._build_window()
+                try:
+                    self.assertFalse(window.sidebar_controls_handle.get_visible())
+                    self.assertFalse(window.sidebar.has_css_class("has-start-controls"))
+
+                    gtk_settings.set_property(
+                        "gtk-decoration-layout", "close,minimize,maximize:menu"
+                    )
+                    ctx = app.GLib.MainContext.default()
+                    while ctx.pending():
+                        ctx.iteration(False)
+                    self.assertTrue(window.sidebar_controls_handle.get_visible())
+                    self.assertTrue(window.sidebar.has_css_class("has-start-controls"))
+                finally:
+                    window.destroy()
+        finally:
+            gtk_settings.set_property("gtk-decoration-layout", orig_layout)
+
+
+if __name__ == "__main__":
+    unittest.main()
