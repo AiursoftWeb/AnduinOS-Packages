@@ -2403,14 +2403,11 @@ def create_support_page(is_pro=False):
              _('Unlock full-disk encryption, independent recovery environment, and Pro features'),
              'welcome-pro.svg')
         )
-    links.extend([
-        (_('Ask Ubuntu'), 'https://askubuntu.com/',
-         _('Almost all Ubuntu solutions apply directly to AnduinOS'),
-         'help-about-symbolic.svg'),
+    links.append(
         (_('Source Code'), 'https://github.com/aiursoftweb/anduinos-2',
          _('AnduinOS is open-source. Explore the code and contribute!'),
          'github.svg'),
-    ])
+    )
 
     for name, url, desc_text, link_icon in links:
         row = Adw.ActionRow()
