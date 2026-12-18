@@ -84,6 +84,9 @@ _ERROR_MESSAGES: dict[str, str] = {
     "PREVIEW_ALREADY_USED": N_(
         "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
     ),
+    "NOT_IN_ARCHIVE": N_(
+        "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+    ),
 }
 
 _FALLBACK_ERROR_MESSAGE = N_(
@@ -101,11 +104,10 @@ PRIVACY_CONSENT_LABEL = N_(
 
 def activation_error_message(result: ActivationResult, lang: str) -> str:
     """Return a clear, jargon-free error message for a rejected precheck/activation."""
-    if result.outcome in (
-        ActivationOutcome.INVALID_FORMAT,
-        ActivationOutcome.NOT_IN_ARCHIVE,
-    ):
+    if result.outcome is ActivationOutcome.INVALID_FORMAT:
         return _(_ERROR_MESSAGES["INVALID_CODE"], lang)
+    if result.outcome is ActivationOutcome.NOT_IN_ARCHIVE:
+        return _(_ERROR_MESSAGES["NOT_IN_ARCHIVE"], lang)
     template = _ERROR_MESSAGES.get(result.error_code, _FALLBACK_ERROR_MESSAGE)
     return _(template, lang)
 
