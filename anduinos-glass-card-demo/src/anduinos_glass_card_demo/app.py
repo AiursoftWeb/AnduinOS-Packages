@@ -541,7 +541,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         b_toast.connect(
             "clicked",
             lambda *_: self._toast_overlay.add_toast(
-                Adw.Toast(title="Frosted Glass Toast · backdrop-filter: blur(18px)", timeout=4)
+                Adw.Toast(title="Frosted Glass Toast · backdrop-filter: blur(20px)", timeout=4)
             ),
         )
         b_single = Gtk.Button(label="Single-Page Window…")

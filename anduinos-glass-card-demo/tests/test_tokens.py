@@ -88,8 +88,9 @@ class GlassCardTokensTests(unittest.TestCase):
     def test_restrained_glass_and_oklch_safety_rules(self):
         # GTK 4.22 color-mix(in oklch, ..., transparent) rotates hues toward 0deg; guard against regressions.
         self.assertNotIn("color-mix(in oklch", BASE_CSS)
-        # In-window Toast uses true backdrop-filter blur; Wayland xdg_popup Popovers stay crisp & opaque.
-        self.assertIn("backdrop-filter: blur(18px)", BASE_CSS)
+        # In-window Toast uses true backdrop-filter blur with a single crisp rim; Popovers & arrow stay opaque.
+        self.assertIn("backdrop-filter: blur(20px)", BASE_CSS)
+        self.assertIn("popover > arrow", BASE_CSS)
         self.assertIn("--gcd-popover-bg: oklch(22% 0.024 255 / 0.96);", BASE_CSS)
         self.assertIn("--gcd-popover-bg: oklch(99% 0.005 255 / 0.97);", BASE_CSS)
         self.assertIn(".gcd-pill-error", BASE_CSS)
