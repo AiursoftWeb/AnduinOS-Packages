@@ -1,4 +1,4 @@
-"""Glass Card v1.1 canonical tokens, live override CSS builder, and export formatter."""
+"""Glass Card v1.2 canonical tokens, live override CSS builder, and export formatter."""
 
 from __future__ import annotations
 
@@ -30,11 +30,13 @@ class TierSpec:
     dark_backdrop_pct: int
     dark_shade_pct: int
     dark_border: str
+    dark_glint_pct: int
     light_sidebar_rgb: str  # "15 23 42" for recessed mist/slate, "255 255 255" for ivory
     light_sidebar_pct: int
     light_backdrop_pct: int
     light_shade: str
     light_border: str
+    light_glint_pct: int
 
 
 TIER_SPECS: dict[str, TierSpec] = {
@@ -46,11 +48,13 @@ TIER_SPECS: dict[str, TierSpec] = {
         dark_backdrop_pct=20,
         dark_shade_pct=18,
         dark_border="rgb(255 255 255 / 7%)",
+        dark_glint_pct=18,
         light_sidebar_rgb="15 23 42",
         light_sidebar_pct=4,
         light_backdrop_pct=3,
         light_shade="rgb(15 23 42 / 6%)",
         light_border="rgb(15 23 42 / 8%)",
+        light_glint_pct=4,
     ),
     "focus": TierSpec(
         key="focus",
@@ -60,11 +64,13 @@ TIER_SPECS: dict[str, TierSpec] = {
         dark_backdrop_pct=38,
         dark_shade_pct=26,
         dark_border="rgb(255 255 255 / 8%)",
+        dark_glint_pct=11,
         light_sidebar_rgb="15 23 42",
         light_sidebar_pct=8,
         light_backdrop_pct=6,
         light_shade="rgb(15 23 42 / 9%)",
         light_border="rgb(15 23 42 / 10%)",
+        light_glint_pct=9,
     ),
     "obsidian": TierSpec(
         key="obsidian",
@@ -74,11 +80,13 @@ TIER_SPECS: dict[str, TierSpec] = {
         dark_backdrop_pct=56,
         dark_shade_pct=34,
         dark_border="rgba(212, 178, 106, 0.16)",
+        dark_glint_pct=25,
         light_sidebar_rgb="255 255 255",
         light_sidebar_pct=74,
         light_backdrop_pct=66,
         light_shade="rgb(0 0 0 / 6%)",
         light_border="rgba(154, 117, 42, 0.16)",
+        light_glint_pct=14,
     ),
 }
 
@@ -101,14 +109,14 @@ class GlassTuning:
                 sidebar_pct=spec.dark_sidebar_pct,
                 surface_pct=5,
                 border_pct=9,
-                glint_pct=6,
+                glint_pct=spec.dark_glint_pct,
                 card_radius_px=14,
             )
         return cls(
             sidebar_pct=spec.light_sidebar_pct,
             surface_pct=78,
             border_pct=8,
-            glint_pct=4,
+            glint_pct=spec.light_glint_pct,
             card_radius_px=14,
         )
 
@@ -267,7 +275,7 @@ window.gcd-window overlay-split-view > border {
   padding: 0 12px 12px 12px;
 }
 
-/* ── Shared Glass Card v1.1 Surface Tokens (Dark) ──────────────────────── */
+/* ── Shared Glass Card v1.2 Surface Tokens (Dark) ──────────────────────── */
 window.gcd-window.gcd-dark,
 window.gcd-modal.gcd-dark {
   background-image:
@@ -278,7 +286,7 @@ window.gcd-modal.gcd-dark {
   --gcd-surface-hover: rgb(255 255 255 / 9%);
   --gcd-surface-border: rgb(255 255 255 / 9%);
   --gcd-surface-border-hover: rgba(255, 255, 255, 0.18);
-  --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 11%);
   --gcd-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
   --gcd-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
   --gcd-btn-sec-bg: rgb(255 255 255 / 8%);
@@ -287,7 +295,7 @@ window.gcd-modal.gcd-dark {
   --gcd-well-border: rgb(255 255 255 / 9%);
 }
 
-/* ── Shared Glass Card v1.1 Surface Tokens (Light) ─────────────────────── */
+/* ── Shared Glass Card v1.2 Surface Tokens (Light) ─────────────────────── */
 window.gcd-window.gcd-light,
 window.gcd-modal.gcd-light {
   background-image:
@@ -297,7 +305,7 @@ window.gcd-modal.gcd-light {
   --gcd-surface-hover: rgb(255 255 255 / 94%);
   --gcd-surface-border: rgb(15 23 42 / 8%);
   --gcd-surface-border-hover: rgba(15, 23, 42, 0.16);
-  --gcd-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --gcd-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --gcd-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
   --gcd-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
   --gcd-btn-sec-bg: rgb(255 255 255 / 86%);
@@ -306,31 +314,39 @@ window.gcd-modal.gcd-light {
   --gcd-well-border: rgb(15 23 42 / 8%);
 }
 
-/* ── Three-Tier Sidebar Opacity (Airy / Focus / Obsidian) ──────────────── */
-window.gcd-window.gcd-dark.gcd-tier-airy {
+/* ── Three-Tier Sidebar Opacity & Glint / Elevation (Airy / Focus / Obsidian) ── */
+window.gcd-window.gcd-dark.gcd-tier-airy,
+window.gcd-modal.gcd-dark.gcd-tier-airy {
   --sidebar-bg-color: rgb(0 0 0 / 24%);
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
+  --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 18%);
 }
-window.gcd-window.gcd-light.gcd-tier-airy {
+window.gcd-window.gcd-light.gcd-tier-airy,
+window.gcd-modal.gcd-light.gcd-tier-airy {
   --sidebar-bg-color: rgb(15 23 42 / 4%);
   --sidebar-backdrop-color: rgb(15 23 42 / 3%);
   --sidebar-shade-color: rgb(15 23 42 / 6%);
   --sidebar-border-color: rgb(15 23 42 / 8%);
+  --gcd-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
 }
 
-window.gcd-window.gcd-dark.gcd-tier-focus {
+window.gcd-window.gcd-dark.gcd-tier-focus,
+window.gcd-modal.gcd-dark.gcd-tier-focus {
   --sidebar-bg-color: rgb(0 0 0 / 44%);
   --sidebar-backdrop-color: rgb(0 0 0 / 38%);
   --sidebar-shade-color: rgb(0 0 0 / 26%);
   --sidebar-border-color: rgb(255 255 255 / 8%);
+  --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 11%);
 }
-window.gcd-window.gcd-light.gcd-tier-focus {
+window.gcd-window.gcd-light.gcd-tier-focus,
+window.gcd-modal.gcd-light.gcd-tier-focus {
   --sidebar-bg-color: rgb(15 23 42 / 8%);
   --sidebar-backdrop-color: rgb(15 23 42 / 6%);
   --sidebar-shade-color: rgb(15 23 42 / 9%);
   --sidebar-border-color: rgb(15 23 42 / 10%);
+  --gcd-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);
 }
 
 window.gcd-window.gcd-dark.gcd-tier-obsidian,
@@ -343,6 +359,7 @@ window.gcd-modal.gcd-dark.gcd-tier-obsidian {
   --sidebar-backdrop-color: rgb(0 0 0 / 56%);
   --sidebar-shade-color: rgb(0 0 0 / 34%);
   --sidebar-border-color: rgba(212, 178, 106, 0.16);
+  --gcd-glint: inset 0 1px 0 rgb(255 255 255 / 25%);
   --gcd-active-bg: color-mix(in srgb, #c8a252 14%, rgb(255 255 255 / 4%));
   --gcd-active-border: rgba(212, 178, 106, 0.34);
 }
@@ -356,6 +373,7 @@ window.gcd-modal.gcd-light.gcd-tier-obsidian {
   --sidebar-backdrop-color: rgb(255 255 255 / 66%);
   --sidebar-shade-color: rgb(0 0 0 / 6%);
   --sidebar-border-color: rgba(154, 117, 42, 0.16);
+  --gcd-glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --gcd-active-bg: color-mix(in srgb, #c8a252 14%, rgb(255 255 255 / 72%));
   --gcd-active-border: rgba(154, 117, 42, 0.34);
 }

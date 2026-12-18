@@ -1,4 +1,4 @@
-"""Interactive AnduinOS Glass Card v1.1 showcase and live baseline token workbench."""
+"""Interactive AnduinOS Glass Card v1.2 showcase and live baseline token workbench."""
 
 from __future__ import annotations
 
@@ -67,7 +67,7 @@ def _brand_emblem(size: int = 32) -> Gtk.Image:
 
 
 class GlassCardShowcaseWindow(Adw.ApplicationWindow):
-    """Reference Glass Card v1.1 workbench with live tier, accent, theme, and token controls."""
+    """Reference Glass Card v1.2 workbench with live tier, accent, theme, and token controls."""
 
     def __init__(self, app: Adw.Application) -> None:
         super().__init__(
@@ -85,7 +85,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         self._syncing_sliders = False
         self._tuning_by_key: dict[tuple[bool, str], GlassTuning] = {}
 
-        # Install base v1.1 stylesheet + live override provider
+        # Install base v1.2 stylesheet + live override provider
         display = self.get_display() or Gdk.Display.get_default()
         self._base_provider = Gtk.CssProvider()
         self._base_provider.load_from_string(BASE_CSS)
@@ -271,7 +271,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         )
         self._load_tuning_into_lab()
         self._apply_live_overrides()
-        self._toast_overlay.add_toast(Adw.Toast.new("Reset to Glass Card v1.1 baseline"))
+        self._toast_overlay.add_toast(Adw.Toast.new("Reset to Glass Card v1.2 baseline"))
 
     def _refresh_lab_readouts(self) -> None:
         tuning = self.current_tuning
@@ -311,7 +311,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         sidebar.add_css_class("gcd-sidebar")
 
-        # Mandatory Glass Card v1.1 contract: left-aligned window controls
+        # Mandatory Glass Card v1.2 contract: left-aligned window controls
         self._start_controls = Gtk.WindowControls(side=Gtk.PackType.START)
         self._controls_handle = Gtk.WindowHandle(child=self._start_controls)
         self._controls_handle.add_css_class("gcd-sidebar-controls")
@@ -364,7 +364,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
             self._nav_buttons[key] = btn
 
         sidebar.append(Gtk.Box(vexpand=True))
-        footer = Gtk.Label(label="Glass Card v1.1 · Dev Workbench", xalign=0)
+        footer = Gtk.Label(label="Glass Card v1.2 · Dev Workbench", xalign=0)
         footer.add_css_class("gcd-sidebar-footer")
         sidebar.append(footer)
         return sidebar
@@ -439,7 +439,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
 
         top_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, hexpand=True)
-        h1 = Gtk.Label(label="Glass Card v1.1 Design Baseline", xalign=0)
+        h1 = Gtk.Label(label="Glass Card v1.2 Design Baseline", xalign=0)
         h1.add_css_class("title-2")
         sub = Gtk.Label(
             label="Locked surface material, 3-tier sidebar depth, native 1px split seams, and expressive per-app canvas tinting.",
@@ -578,7 +578,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
             ("preferences-desktop-appearance-symbolic", "Surface Luminance", "Dark 5% → 9% hover · Light 78% → 94% hover", "Airy"),
             ("security-high-symbolic", "Single-Pixel Seam", "Native overlay-split-view > border with zero double lines", "Focus"),
             ("starred-symbolic", "Obsidian Edition", "Champagne-gold seam & warm ivory light sidebar for Pro", "Obsidian"),
-            ("applications-system-symbolic", "Zero Magic Decimals", "Every app shares identical Glass Card v1.1 tokens", "Baseline"),
+            ("applications-system-symbolic", "Zero Magic Decimals", "Every app shares identical Glass Card v1.2 tokens", "Baseline"),
         )
         for idx, (icon_name, title, desc, tag) in enumerate(cards_data):
             card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
@@ -721,10 +721,10 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
 
         specs = (
             ("sidebar", "Sidebar Opacity", "Controls --sidebar-bg-color transparency for the active tier", 0, 85, 1),
-            ("surface", "Card Surface Opacity", "Controls --glass-surface frost strength (v1.1: Dark 5% / Light 78%)", 0, 100, 1),
-            ("border", "Card Border Opacity", "Controls 1px rim opacity (v1.1: Dark 9% / Light 8%)", 0, 35, 1),
-            ("glint", "Glint / Elevation Opacity", "Controls Dark top glint (6%) or Light drop shadow (4%)", 0, 30, 1),
-            ("radius", "Card Corner Radius", "Controls main card border-radius (v1.1: 14px)", 6, 22, 1),
+            ("surface", "Card Surface Opacity", "Controls --glass-surface frost strength (v1.2: Dark 5% / Light 78%)", 0, 100, 1),
+            ("border", "Card Border Opacity", "Controls 1px rim opacity (v1.2: Dark 9% / Light 8%)", 0, 35, 1),
+            ("glint", "Glint / Elevation Opacity", "Controls Dark top glint (Airy 18% / Focus 11% / Obsidian 25%) or Light elevation (4% / 9% / 14%)", 0, 30, 1),
+            ("radius", "Card Corner Radius", "Controls main card border-radius (v1.2: 14px)", 6, 22, 1),
         )
         for key, title, desc, lo, hi, step in specs:
             row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -762,7 +762,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         et = Gtk.Label(label="Live Exported CSS Tokens", xalign=0, hexpand=True)
         et.add_css_class("heading")
 
-        reset_btn = Gtk.Button(label="Reset to v1.1")
+        reset_btn = Gtk.Button(label="Reset to v1.2")
         reset_btn.add_css_class("gcd-btn-secondary")
         reset_btn.connect("clicked", lambda *_: self.reset_current_tuning())
 
@@ -805,8 +805,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         modal.add_css_class("gcd-modal")
         modal.add_css_class("gcd-dark" if self.is_dark else "gcd-light")
         modal.add_css_class(f"gcd-accent-{self._accent}")
-        if self._tier == "obsidian":
-            modal.add_css_class("gcd-tier-obsidian")
+        modal.add_css_class(f"gcd-tier-{self._tier}")
 
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
@@ -827,7 +826,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         t = Gtk.Label(label="AnduinOS Single-Page Pattern", xalign=0)
         t.add_css_class("title-2")
         s = Gtk.Label(
-            label="Used by About AnduinOS and Offline Updater: no sidebar, shared Glass Card v1.1 surfaces & transparent chrome.",
+            label="Used by About AnduinOS and Offline Updater: no sidebar, shared Glass Card v1.2 surfaces & transparent chrome.",
             xalign=0,
             wrap=True,
         )

@@ -348,7 +348,7 @@ def _build_gtk_app():
         --aosver-surface: rgb(255 255 255 / 5%);
         --aosver-surface-hover: rgb(255 255 255 / 9%);
         --aosver-border: rgb(255 255 255 / 9%);
-        --aosver-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+        --aosver-glint: inset 0 1px 0 rgb(255 255 255 / 18%);
         --aosver-border-hover: rgba(98, 160, 234, 0.38);
     }
     .aosver-window.aosver-light {
@@ -369,6 +369,7 @@ def _build_gtk_app():
             radial-gradient(ellipse 68% 52% at 62% 24%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
             linear-gradient(220deg, color-mix(in srgb, #446292 26%, transparent) 0%, transparent 56%),
             linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+        --aosver-glint: inset 0 1px 0 rgb(255 255 255 / 25%);
         --aosver-border-hover: rgba(212, 178, 106, 0.36);
     }
     .aosver-window.aosver-pro.aosver-light {
@@ -376,6 +377,7 @@ def _build_gtk_app():
             radial-gradient(ellipse 68% 52% at 62% 22%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
             linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
             linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
+        --aosver-glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%);
         --aosver-border-hover: rgba(158, 117, 35, 0.38);
     }
 

@@ -78,7 +78,7 @@ GLASS_CSS = """
   --cp-surface-hover: rgb(255 255 255 / 9%);
   --cp-surface-border: rgb(255 255 255 / 9%);
   --cp-surface-border-hover: rgba(255, 255, 255, 0.16);
-  --cp-surface-glint: inset 0 1px 0 rgb(255 255 255 / 6%);
+  --cp-surface-glint: inset 0 1px 0 rgb(255 255 255 / 11%);
   --cp-hairline: rgba(255, 255, 255, 0.07);
   --cp-well-bg: rgba(255, 255, 255, 0.058);
   --cp-well-border: rgba(255, 255, 255, 0.085);
@@ -112,7 +112,7 @@ GLASS_CSS = """
   --cp-surface-hover: rgb(255 255 255 / 94%);
   --cp-surface-border: rgb(15 23 42 / 8%);
   --cp-surface-border-hover: rgba(15, 23, 42, 0.15);
-  --cp-surface-glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --cp-surface-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);
   --cp-hairline: rgba(15, 23, 42, 0.07);
   --cp-well-bg: rgba(15, 23, 42, 0.042);
   --cp-well-border: rgba(15, 23, 42, 0.075);
