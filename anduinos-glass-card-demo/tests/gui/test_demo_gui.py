@@ -88,15 +88,22 @@ class GlassCardShowcaseGuiTests(unittest.TestCase):
         _pump()
         self.assertEqual(self.win.current_tuning, GlassTuning.baseline(is_dark=True, tier="focus"))
 
-    def test_sidebar_search_filters_sections_and_single_page_modal_builds(self):
+    def test_sidebar_uses_standard_navigation_listbox_and_filters_sections(self):
+        self.assertIsInstance(self.win._nav_list, Gtk.ListBox)
+        self.assertTrue(self.win._nav_list.has_css_class("navigation-sidebar"))
+
+        self.win._nav_list.select_row(self.win._nav_rows["components"])
+        _pump()
+        self.assertEqual(self.win._stack.get_visible_child_name(), "components")
+
         self.win._search_entry.set_text("token")
         _pump()
-        self.assertTrue(self.win._nav_buttons["lab"].get_visible())
-        self.assertFalse(self.win._nav_buttons["overview"].get_visible())
+        self.assertTrue(self.win._nav_rows["lab"].get_visible())
+        self.assertFalse(self.win._nav_rows["overview"].get_visible())
 
         self.win._search_entry.set_text("")
         _pump()
-        self.assertTrue(self.win._nav_buttons["overview"].get_visible())
+        self.assertTrue(self.win._nav_rows["overview"].get_visible())
 
         modal = self.win.build_single_page_preview()
         self.assertIsInstance(modal, Adw.Window)

@@ -1,4 +1,4 @@
-"""Glass Card v1.2 canonical tokens, live override CSS builder, and export formatter."""
+"""Glass Card v1.3 canonical tokens, live override CSS builder, and export formatter."""
 
 from __future__ import annotations
 
@@ -195,12 +195,13 @@ def export_css_snippet(*, is_dark: bool, tier: str, tuning: GlassTuning) -> str:
         hover_pct = _clamp(surface_pct + 4, 0, 100)
         backdrop_pct = _clamp(int(round(sidebar_pct * 0.85)), 0, 90)
         return (
-            f"/* Glass Card ({mode_label} · {spec.title} tier) */\n"
+            f"/* Glass Card v1.3 ({mode_label} · {spec.title} tier — public Libadwaita vars only) */\n"
             f"window.my-glass-window.{mode_cls} {{\n"
             f"  --sidebar-bg-color: rgb(0 0 0 / {sidebar_pct}%);\n"
             f"  --sidebar-backdrop-color: rgb(0 0 0 / {backdrop_pct}%);\n"
             f"  --sidebar-shade-color: rgb(0 0 0 / {spec.dark_shade_pct}%);\n"
             f"  --sidebar-border-color: {spec.dark_border};\n"
+            f"  --popover-bg-color: oklch(22% 0.024 255);\n"
             f"  --glass-surface: rgb(255 255 255 / {surface_pct}%);\n"
             f"  --glass-surface-hover: rgb(255 255 255 / {hover_pct}%);\n"
             f"  --glass-surface-border: rgb(255 255 255 / {border_pct}%);\n"
@@ -212,12 +213,13 @@ def export_css_snippet(*, is_dark: bool, tier: str, tuning: GlassTuning) -> str:
     hover_pct = _clamp(surface_pct + 16, 0, 100)
     backdrop_pct = _clamp(int(round(sidebar_pct * 0.80)), 0, 90)
     return (
-        f"/* Glass Card ({mode_label} · {spec.title} tier) */\n"
+        f"/* Glass Card v1.3 ({mode_label} · {spec.title} tier — public Libadwaita vars only) */\n"
         f"window.my-glass-window.{mode_cls} {{\n"
         f"  --sidebar-bg-color: rgb({spec.light_sidebar_rgb} / {sidebar_pct}%);\n"
         f"  --sidebar-backdrop-color: rgb({spec.light_sidebar_rgb} / {backdrop_pct}%);\n"
         f"  --sidebar-shade-color: {spec.light_shade};\n"
         f"  --sidebar-border-color: {spec.light_border};\n"
+        f"  --popover-bg-color: oklch(99% 0.005 255);\n"
         f"  --glass-surface: rgb(255 255 255 / {surface_pct}%);\n"
         f"  --glass-surface-hover: rgb(255 255 255 / {hover_pct}%);\n"
         f"  --glass-surface-border: rgb(15 23 42 / {border_pct}%);\n"
@@ -266,10 +268,8 @@ window.gcd-modal headerbar {
   background: transparent;
   box-shadow: none;
 }
-/* Native 1px Libadwaita split-view border bound directly to --sidebar-border-color */
-window.gcd-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
+/* Libadwaita's .sidebar-pane natively paints the 1px seam from --sidebar-border-color;
+   no private internal split-view border selector is needed. */
 .gcd-sidebar {
   background-color: transparent;
   padding: 0 12px 12px 12px;
@@ -298,13 +298,12 @@ window.gcd-modal.gcd-dark {
   --gcd-warning: oklch(80% 0.14 82);
   --gcd-error:   oklch(72% 0.17 22);
   --gcd-pro:     oklch(81% 0.09 84);
-  /* In-window blurred Toast surface (single light 1px rim) & opaque crisp Popover */
+  /* Official Libadwaita public variable colors BOTH popover body and arrow natively */
+  --popover-bg-color: oklch(22% 0.024 255);
+  /* Optional progressive-enhancement frosted Toast surface (gracefully falls back to solid bg) */
   --gcd-toast-bg: oklch(20% 0.025 255 / 0.56);
   --gcd-toast-border: rgb(255 255 255 / 10%);
   --gcd-toast-shadow: 0 10px 28px rgb(0 0 0 / 40%);
-  --gcd-popover-bg: oklch(22% 0.024 255 / 0.96);
-  --gcd-popover-border: rgb(255 255 255 / 13%);
-  --gcd-popover-shadow: 0 12px 32px rgb(0 0 0 / 46%), inset 0 1px 0 rgb(255 255 255 / 12%);
 }
 
 /* ── Shared Glass Card Surface & OKLCH Semantic Tokens (Light) ────────── */
@@ -329,13 +328,12 @@ window.gcd-modal.gcd-light {
   --gcd-warning: oklch(54% 0.14 74);
   --gcd-error:   oklch(51% 0.19 22);
   --gcd-pro:     oklch(52% 0.11 78);
-  /* In-window blurred Toast surface (single light 1px rim) & opaque crisp Popover */
+  /* Official Libadwaita public variable colors BOTH popover body and arrow natively */
+  --popover-bg-color: oklch(99% 0.005 255);
+  /* Optional progressive-enhancement frosted Toast surface (gracefully falls back to solid bg) */
   --gcd-toast-bg: oklch(99% 0.005 255 / 0.68);
   --gcd-toast-border: rgb(15 23 42 / 9%);
   --gcd-toast-shadow: 0 8px 24px rgb(15 23 42 / 12%);
-  --gcd-popover-bg: oklch(99% 0.005 255 / 0.97);
-  --gcd-popover-border: rgb(15 23 42 / 11%);
-  --gcd-popover-shadow: 0 10px 26px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 96%);
 }
 
 /* ── Three-Tier Sidebar Opacity & Glint / Elevation (Airy / Focus / Obsidian) ── */
@@ -428,19 +426,24 @@ window.gcd-modal.gcd-light.gcd-tier-obsidian {
   border-radius: 10px;
   margin: 0 2px 10px 2px;
 }
-button.gcd-nav-row {
+/* Standard Gtk.ListBox (.navigation-sidebar) — native keyboard arrows & a11y */
+list.gcd-nav-list {
+  background-color: transparent;
+  padding: 2px 0;
+}
+list.gcd-nav-list > row {
   border-radius: 12px;
-  padding: 9px 10px;
+  padding: 8px 10px;
+  margin: 2px 0;
   border: 1px solid transparent;
-  background: transparent;
-  box-shadow: none;
+  background-color: transparent;
   font-weight: 600;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
-button.gcd-nav-row:hover {
+list.gcd-nav-list > row:hover:not(:selected) {
   background-color: var(--gcd-surface);
 }
-button.gcd-nav-row.is-active {
+list.gcd-nav-list > row:selected {
   background-color: var(--gcd-active-bg);
   border-color: var(--gcd-active-border);
 }
@@ -450,13 +453,9 @@ button.gcd-nav-row.is-active {
   border-radius: 9px;
   background-color: var(--gcd-well-bg);
 }
-button.gcd-nav-row.is-active .gcd-nav-icon {
+list.gcd-nav-list > row:selected .gcd-nav-icon {
   background-color: var(--accent-bg-color);
   color: #ffffff;
-}
-window.gcd-window.gcd-tier-obsidian button.gcd-nav-row.is-active .gcd-nav-icon {
-  background-color: #c8a252;
-  color: #11151d;
 }
 .gcd-sidebar-footer {
   padding: 10px 10px 2px 10px;
@@ -562,61 +561,13 @@ window.gcd-window.gcd-tier-obsidian button.gcd-choice-card.is-selected .gcd-choi
   color: var(--gcd-pro);
 }
 
-/* Crisp high-opacity Popovers & seamless arrow (Wayland xdg_popup cannot blur parent pixels) */
-window.gcd-window popover > contents,
-window.gcd-modal popover > contents {
-  background-color: var(--gcd-popover-bg);
-  background-image: none;
-  border: 1px solid var(--gcd-popover-border);
-  border-radius: 14px;
-  box-shadow: var(--gcd-popover-shadow);
-  padding: 6px;
-}
-window.gcd-window popover > arrow,
-window.gcd-modal popover > arrow {
-  background-color: var(--gcd-popover-bg);
-  border: 1px solid var(--gcd-popover-border);
-}
-window.gcd-window popover listview > row,
-window.gcd-window popover modelbutton {
-  border-radius: 9px;
-  transition: background-color 120ms ease;
-}
-window.gcd-window popover listview > row:hover,
-window.gcd-window popover modelbutton:hover {
-  background-color: var(--gcd-surface-hover);
-}
-window.gcd-window popover listview > row:selected {
-  background-color: var(--gcd-active-bg);
-}
-
-/* True in-window frosted glass Toast (single light 1px rim, no double top line) */
+/* Optional progressive-enhancement frosted glass Toast (native Libadwaita popovers & sliders untouched) */
 window.gcd-window toast {
   background-color: var(--gcd-toast-bg);
   backdrop-filter: blur(20px) saturate(1.22);
   border: 1px solid var(--gcd-toast-border);
   box-shadow: var(--gcd-toast-shadow);
   border-radius: 999px;
-}
-
-/* Restrained Glass Slider */
-window.gcd-window scale trough {
-  min-height: 6px;
-  border-radius: 999px;
-  background-color: var(--gcd-well-bg);
-  border: 1px solid var(--gcd-well-border);
-}
-window.gcd-window scale highlight {
-  border-radius: 999px;
-  background-color: var(--accent-bg-color);
-}
-window.gcd-window scale slider {
-  min-width: 18px;
-  min-height: 18px;
-  border-radius: 999px;
-  background-color: color-mix(in srgb, #ffffff 90%, var(--accent-bg-color));
-  border: 1px solid rgb(255 255 255 / 55%);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 90%);
 }
 
 button.gcd-btn-secondary {
@@ -722,10 +673,13 @@ window.gcd-modal.gcd-light.gcd-tier-obsidian {
 window.gcd-window.gcd-dark.gcd-tier-obsidian .suggested-action {
   color: #14120c;
 }
-window.gcd-window.gcd-dark.gcd-tier-obsidian button.gcd-nav-row.is-active .gcd-nav-icon,
+window.gcd-window.gcd-tier-obsidian list.gcd-nav-list > row:selected .gcd-nav-icon,
 window.gcd-window.gcd-dark.gcd-tier-obsidian button.gcd-choice-card.is-selected .gcd-choice-check {
   background-color: var(--accent-bg-color);
   color: #14120c;
+}
+window.gcd-window.gcd-light.gcd-tier-obsidian list.gcd-nav-list > row:selected .gcd-nav-icon {
+  color: #ffffff;
 }
 """
 )
