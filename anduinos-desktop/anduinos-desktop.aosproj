@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-desktop</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS complete desktop — metapackage that pulls in all AnduinOS components</PackageDescription>
     <Section>metapackages</Section>
@@ -47,6 +47,8 @@
 
     <!-- Zram swap (compressed RAM) — 50% RAM, lz4. User can override via swapcontrol-gtk. -->
     <Recommend Include="anduinos-swap-config" />
+    <!-- Automatic Wi-Fi regulatory domain configuration — safely removable on wired/custom hosts. -->
+    <Recommend Include="anduinos-network-tweaks" />
     <Recommend Include="anduinos-uresourced" />
 
     <!-- These are the "core" brand packages that are essential to the AnduinOS experience. -->

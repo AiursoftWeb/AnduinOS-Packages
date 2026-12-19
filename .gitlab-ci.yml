@@ -427,6 +427,13 @@ anduinos-system-tweaks:
   variables:
     PACKAGE_DIR: anduinos-system-tweaks
 
+anduinos-network-tweaks:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-network-tweaks
+
 anduinos-kernel-parameters:
   extends: .publish
   needs:
@@ -865,6 +872,7 @@ anduinos-desktop:
     - anduinos-kernel-parameters
     - anduinos-input-method-policy
     - anduinos-swap-config
+    - anduinos-network-tweaks
     - anduinos-uresourced
     - anduinos-desktop-apps
   variables:
