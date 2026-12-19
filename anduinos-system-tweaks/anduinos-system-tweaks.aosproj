@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-tweaks</PackageName>
-    <PackageVersion>2.1.1-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS system performance and compatibility tweaks — optimized for interactive desktop responsiveness</PackageDescription>
     <Section>admin</Section>
@@ -23,16 +23,8 @@
 
 
   <ItemGroup>
-    <Recommend Include="iw" />
-  </ItemGroup>
-
-  <ItemGroup>
     <IncludeFile Include="assets/60-anduinos-tweaks.conf" Target="/etc/sysctl.d/60-anduinos-tweaks.conf" />
     <IncludeFile Include="assets/60-anduinos-io-scheduler.rules" Target="/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules" />
-    <IncludeFile Include="assets/85-iw-regulatory.rules" Target="/usr/lib/udev/rules.d/85-iw-regulatory.rules" />
-    <IncludeScript Include="assets/iw-set-regdomain" Target="/usr/lib/iw-set-regdomain" />
-    <SystemdUnit Include="assets/iw-set-regdomain.service" AutoEnable="false" />
-    <SystemdUnit Include="assets/iw-set-regdomain.path" AutoEnable="true" />
     <IncludeFile Include="assets/anduinos-ntsync.conf" Target="/usr/lib/modules-load.d/anduinos-ntsync.conf" Condition="'$(Suite)' == 'resolute-addon' Or '$(Suite)' == 'stonking-addon'" />
     <IncludeFile Include="assets/20-anduinos-journald.conf" Target="/usr/lib/systemd/journald.conf.d/20-anduinos.conf" />
     <IncludeFile Include="assets/20-anduinos-shutdown-timeout.conf" Target="/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf" />
@@ -46,7 +38,6 @@
 
   <ItemGroup>
     <PostInstallScript Include="scripts/postinst.sh" />
-    <PreRemoveScript Include="scripts/prerm.sh" />
   </ItemGroup>
   <ItemGroup>
     <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
