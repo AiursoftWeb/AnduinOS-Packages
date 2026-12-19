@@ -2821,8 +2821,13 @@ class OobeWindow(Adw.ApplicationWindow):
         carousel_clamp.set_child(self.carousel)
         toolbar.set_content(carousel_clamp)
 
-        # ── Clean pill bottom bar (no 13 lonely dots) ──
-        self.bottom_bar = Gtk.CenterBox()
+        # ── Clean pill bottom bar (native GTK margins for zero-CSS safety) ──
+        self.bottom_bar = Gtk.CenterBox(
+            margin_top=12,
+            margin_bottom=18,
+            margin_start=32,
+            margin_end=32,
+        )
         self.bottom_bar.add_css_class('oobe-bottom-bar')
 
         self.back_btn = Gtk.Button(label=_('Back'))

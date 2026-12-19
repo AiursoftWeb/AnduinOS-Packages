@@ -436,23 +436,13 @@ OOBE_CSS = """
   background: transparent;
   box-shadow: none;
 }
-.oobe-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
 
 .oobe-sidebar {
   background-color: transparent;
-  padding: 0 14px 16px 14px;
 }
 .oobe-sidebar-controls {
-  padding: 8px 0 2px 0;
+  padding: 6px 0 2px 0;
   min-height: 36px;
-}
-.oobe-sidebar-header {
-  padding: 22px 8px 14px 8px;
-}
-.oobe-sidebar.has-start-controls .oobe-sidebar-header {
-  padding-top: 8px;
 }
 .oobe-sidebar-title {
   font-size: 15.5px;
@@ -497,6 +487,7 @@ button.oobe-step-row.is-active {
   border-color: rgba(212, 178, 106, 0.34);
 }
 button.oobe-step-row:disabled {
+  filter: none;
   opacity: 1.0;
 }
 
@@ -532,7 +523,6 @@ button.oobe-step-row:disabled {
   opacity: 0.68;
 }
 .oobe-sidebar-footer {
-  padding: 10px 10px 2px 10px;
   font-size: 11.5px;
   opacity: 0.58;
 }
@@ -562,9 +552,8 @@ button.oobe-pro-cta:hover {
   background-color: #896319;
 }
 
-/* Bottom bar & navigation pills */
+/* Bottom bar & navigation pills (outer margins live on Gtk.CenterBox for zero-CSS safety) */
 .oobe-bottom-bar {
-  padding: 12px 36px 20px 36px;
   border-top: 1px solid alpha(@window_fg_color, 0.06);
 }
 button.oobe-nav-pill {
@@ -762,7 +751,13 @@ class OobeStepSidebar(Gtk.Box):
         translator,
         on_select_stage,
     ):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, width_request=252)
+        super().__init__(
+            orientation=Gtk.Orientation.VERTICAL,
+            width_request=252,
+            margin_start=14,
+            margin_end=14,
+            margin_bottom=16,
+        )
         self.add_css_class('oobe-sidebar')
         self._is_oobe = is_oobe
         self._is_pro = is_pro
@@ -779,6 +774,10 @@ class OobeStepSidebar(Gtk.Box):
             orientation=Gtk.Orientation.HORIZONTAL,
             spacing=10,
             valign=Gtk.Align.CENTER,
+            margin_top=16,
+            margin_bottom=12,
+            margin_start=6,
+            margin_end=6,
         )
         header.add_css_class('oobe-sidebar-header')
         if os.path.isfile(logo_path):
@@ -860,7 +859,16 @@ class OobeStepSidebar(Gtk.Box):
         self.append(steps_box)
 
         footer_text = f'{os_version} Pro' if (is_pro and 'Pro' not in os_version) else os_version
-        self._footer_label = Gtk.Label(label=footer_text, xalign=0, ellipsize=3)
+        self._footer_label = Gtk.Label(
+            label=footer_text,
+            xalign=0,
+            ellipsize=3,
+            margin_top=10,
+            margin_start=8,
+            margin_end=8,
+        )
+        self._footer_label.add_css_class('dim-label')
+        self._footer_label.add_css_class('caption')
         self._footer_label.add_css_class('oobe-sidebar-footer')
         self.append(self._footer_label)
 

@@ -541,9 +541,8 @@ def _build_gtk_app():
         border-color: alpha(@warning_color, 0.34);
     }
 
-    /* Bottom bar buttons */
+    /* Bottom bar buttons (outer margins live on the Gtk.Box for zero-CSS safety) */
     .aosver-footer {
-        padding: 10px 26px 18px 26px;
         border-top: 1px solid alpha(@window_fg_color, 0.06);
     }
     button.aosver-footer-link {
@@ -2012,6 +2011,10 @@ def _build_gtk_app():
                 orientation=Gtk.Orientation.HORIZONTAL,
                 spacing=6,
                 valign=Gtk.Align.CENTER,
+                margin_top=10,
+                margin_bottom=16,
+                margin_start=24,
+                margin_end=24,
             )
             footer.add_css_class("aosver-footer")
 
