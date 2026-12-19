@@ -327,9 +327,13 @@ class ExtensionSwitchTests(unittest.TestCase):
                     assert list(win._pages_by_key.keys()) == ['theme', 'layout', 'taskbar', 'desktop', 'advanced']
                     assert win.stack.get_visible_child_name() == 'theme'
 
-                    # 9-color Accent Color live sync + preserving Fluent accent when switching Light/Dark.
+                    # 9-color Accent Color live sync (painted natively via DrawingArea) + preserving Fluent accent.
                     settings = Gio.Settings.new('org.gnome.desktop.interface')
                     assert len(win.theme_page.accent_buttons) == 9
+                    Gtk = loaded['Gtk']
+                    assert isinstance(win.theme_page.accent_buttons['blue'].get_child(), Gtk.DrawingArea)
+                    assert isinstance(win.sidebar._nav_list, Gtk.ListBox)
+                    assert win.sidebar._nav_list.has_css_class('navigation-sidebar')
                     assert win.has_css_class('appearance-accent-blue')
                     assert win.theme_page.accent_buttons['blue'].get_active()
                     win.theme_page.accent_buttons['green'].set_active(True)
@@ -355,7 +359,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                     # Taskbar page: no raw UUIDs, flattened group_row without ExpanderRow,
                     # accurate default for activities_row (False when un-overridden),
                     # sync_state refreshes activities_row, and grouping routes via reconcile.
-                    win.sidebar._rows['taskbar'][0].emit('clicked')
+                    win.sidebar._nav_list.select_row(win.sidebar._rows['taskbar'])
                     drain()
                     assert win.stack.get_visible_child_name() == 'taskbar'
                     assert not hasattr(win.taskbar_page, 'group_expander')
@@ -394,7 +398,7 @@ class ExtensionSwitchTests(unittest.TestCase):
                     tp.sync_state()
 
                     # Desktop & Windows page: DING sub-controls + WM button layout + center-new-windows.
-                    win.sidebar._rows['desktop'][0].emit('clicked')
+                    win.sidebar._nav_list.select_row(win.sidebar._rows['desktop'])
                     drain()
                     assert win.stack.get_visible_child_name() == 'desktop'
                     dp = win.desktop_page
