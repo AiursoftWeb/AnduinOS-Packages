@@ -26,6 +26,10 @@ EFI_BOOT_ENTRY_RE = re.compile(
 EFI_BOOT_ORDER_RE = re.compile(
     r"^BootOrder:\s*(?P<order>[0-9A-Fa-f]{4}(?:,[0-9A-Fa-f]{4})*)\s*$"
 )
+LEGACY_UEFI_MAX_VERSION = (2, 31)
+LEGACY_BIOS_YEAR_CUTOFF = 2015
+EFI_SPEC_VERSION_RE = re.compile(r"\bEFI\s+v(?P<major>\d+)\.(?P<minor>\d+)\b")
+BIOS_DATE_RE = re.compile(r"^\d{2}/\d{2}/(?P<year>\d{4})$")
 
 
 @dataclass(frozen=True)
@@ -353,3 +357,83 @@ def nvram_boot_order(output: str) -> tuple[str, ...]:
     raise RuntimeError(
         "UEFI BootOrder was not reported by efibootmgr"
     )
+
+
+def stale_vendor_nvram_entries(
+    output: str,
+    existing_partuuids: set[str] | frozenset[str],
+    *,
+    label: str = "AnduinOS",
+) -> tuple[str, ...]:
+    """Return Boot#### numbers for vendor entries pointing at missing GPT PARTUUIDs.
+
+    Safety rule: require a non-empty set of live PARTUUIDs from the host before
+    marking anything stale, and never touch entries with another label.
+    """
+    live = {item.strip("{}").lower() for item in existing_partuuids if item.strip()}
+    if not live:
+        return ()
+    stale: list[str] = []
+    for line in output.splitlines():
+        match = EFI_BOOT_ENTRY_RE.match(line.strip())
+        if match is None or match.group("label") != label:
+            continue
+        actual_uuid = match.group("partuuid").strip("{}").lower()
+        if actual_uuid and actual_uuid not in live:
+            stale.append(match.group("number").upper())
+    return tuple(stale)
+
+
+def parse_efi_spec_version(kernel_log: str) -> tuple[int, int] | None:
+    """Parse the UEFI specification revision (e.g., EFI v2.31 -> (2, 31))."""
+    match = EFI_SPEC_VERSION_RE.search(kernel_log)
+    if match is None:
+        return None
+    major = int(match.group("major"))
+    minor_text = match.group("minor")
+    minor = int(minor_text) * 10 if len(minor_text) == 1 else int(minor_text)
+    return (major, minor)
+
+
+def parse_bios_year(bios_date: str) -> int | None:
+    """Parse standard SMBIOS MM/DD/YYYY BIOS date strings."""
+    match = BIOS_DATE_RE.fullmatch(bios_date.strip())
+    return int(match.group("year")) if match else None
+
+
+def should_default_text_unlock(
+    efi_version: tuple[int, int] | None,
+    bios_year: int | None,
+) -> bool:
+    """Return whether firmware predates modern EDK II GOP-only UEFI (<= 2.31 or < 2015)."""
+    if efi_version is not None and efi_version <= LEGACY_UEFI_MAX_VERSION:
+        return True
+    if bios_year is not None and bios_year < LEGACY_BIOS_YEAR_CUTOFF:
+        return True
+    return False
+
+
+def detect_legacy_uefi_graphics(
+    runner: CommandRunner | None = None,
+    *,
+    dmi_bios_date: Path = Path("/sys/class/dmi/id/bios_date"),
+) -> tuple[bool, str]:
+    """Best-effort probe for legacy UEFI firmware prone to blank GRUB 2.14 gfxterm."""
+    efi_version: tuple[int, int] | None = None
+    if runner is not None:
+        try:
+            dmesg = runner.run(("dmesg",), check=False, timeout=10, log_output=False)
+            if dmesg.returncode == 0 and dmesg.stdout:
+                efi_version = parse_efi_spec_version(dmesg.stdout)
+        except (OSError, RuntimeError):
+            efi_version = None
+    bios_year: int | None = None
+    try:
+        bios_year = parse_bios_year(dmi_bios_date.read_text(encoding="utf-8", errors="ignore"))
+    except OSError:
+        bios_year = None
+    if efi_version is not None and efi_version <= LEGACY_UEFI_MAX_VERSION:
+        return True, f"EFI v{efi_version[0]}.{efi_version[1]:02d}"
+    if bios_year is not None and bios_year < LEGACY_BIOS_YEAR_CUTOFF:
+        return True, f"BIOS date {bios_year}"
+    return False, ""

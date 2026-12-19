@@ -119,6 +119,11 @@ def create_encryption_page(window, state: EncryptionState, recovery):
             button.connect("clicked", lambda *_: BootKeyboardDialog(window).present())
             row.add_suffix(button)
             management.add(row)
+        display_row = Adw.ActionRow(title=_("Boot unlock interface"))
+        display_button = Gtk.Button(label=_("Open"), valign=Gtk.Align.CENTER)
+        display_button.connect("clicked", lambda *_: BootDisplayDialog(window).present())
+        display_row.add_suffix(display_button)
+        management.add(display_row)
         for role, authentication, label in (
             ("password", "password", _("Change disk password")),
             ("recovery", "password", _("Replace emergency recovery key")),
@@ -213,6 +218,102 @@ class BootKeyboardDialog(Adw.Window):
         self.combo.set_sensitive(True)
         self.update_apply()
         self.message.set_label(_("Boot unlock will offer the selected keyboard layout and the firmware keyboard."))
+        return GLib.SOURCE_REMOVE
+
+
+class BootDisplayDialog(Adw.Window):
+    def __init__(self, window):
+        super().__init__(transient_for=window, modal=True, default_width=480,
+                         title=_("Boot unlock interface"))
+        self.window = window
+        self.busy = False
+        self.selected = "graphical"
+        self.supported = False
+        self.modes = ["graphical", "text"]
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        for edge in ("top", "bottom", "start", "end"):
+            getattr(box, "set_margin_" + edge)(24)
+        self.set_content(box)
+        heading = Gtk.Label(label=self.get_title(), xalign=0)
+        heading.add_css_class("title-2")
+        box.append(heading)
+        self.message = Gtk.Label(wrap=True, xalign=0)
+        box.append(self.message)
+        group = Adw.PreferencesGroup()
+        self.combo = Adw.ComboRow(title=_("Display mode"))
+        self.combo.set_model(Gtk.StringList.new([
+            _("Graphical"),
+            _("Text mode (compatibility)"),
+        ]))
+        group.add(self.combo)
+        box.append(group)
+        footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, halign=Gtk.Align.END)
+        box.append(footer)
+        cancel = Gtk.Button(label=_("Close"))
+        cancel.connect("clicked", lambda *_: self.close())
+        footer.append(cancel)
+        self.apply = Gtk.Button(label=_("Apply"), sensitive=False)
+        self.apply.add_css_class("suggested-action")
+        self.apply.connect("clicked", lambda *_: self.request(self.modes[self.combo.get_selected()]))
+        footer.append(self.apply)
+        self.combo.connect("notify::selected", lambda *_: self.update_apply())
+        self.connect("close-request", lambda *_: self.busy)
+        self.request()
+
+    def update_apply(self):
+        index = self.combo.get_selected()
+        self.apply.set_sensitive(
+            not self.busy
+            and self.supported
+            and index < len(self.modes)
+            and self.modes[index] != self.selected
+        )
+
+    def request(self, mode=None):
+        if self.busy or getattr(self.window, "_operation_running", False):
+            return
+        self.busy = True
+        self.window._operation_running = True
+        self.combo.set_sensitive(False)
+        self.update_apply()
+        self.message.set_label(_("Waiting for authentication…") if mode is None
+                               else _("Please wait. Do not restart while this operation is running."))
+        args = ["pkexec", HELPER, "encryption-display"]
+        if mode is not None:
+            args.append(mode)
+
+        def worker():
+            try:
+                result = subprocess.run(args, capture_output=True, text=True, check=False)
+                data = json.loads(result.stdout) if result.returncode == 0 else None
+            except (OSError, ValueError):
+                data = None
+            GLib.idle_add(self.done, data)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def done(self, data):
+        self.busy = False
+        self.window._operation_running = False
+        if not data:
+            self.message.set_label(_("Operation Failed"))
+            self.combo.set_sensitive(self.supported)
+            self.update_apply()
+            return GLib.SOURCE_REMOVE
+        self.selected = data.get("mode", "graphical")
+        self.supported = bool(data.get("supported", False))
+        self.combo.set_selected(self.modes.index(self.selected) if self.selected in self.modes else 0)
+        self.combo.set_sensitive(self.supported)
+        self.update_apply()
+        if data.get("legacy_stub"):
+            self.message.set_label(_("This installation uses a legacy text-only boot configuration."))
+        elif not self.supported:
+            self.message.set_label(_("Update AnduinOS GRUB before changing the boot unlock interface."))
+        else:
+            self.message.set_label(_(
+                "Use Text mode if the disk unlock screen appears blank on older UEFI firmware. "
+                "Keyboard layout selection still works in Text mode."
+            ))
         return GLib.SOURCE_REMOVE
 
 

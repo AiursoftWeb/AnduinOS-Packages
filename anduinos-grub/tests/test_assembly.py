@@ -183,6 +183,44 @@ done
         bootstrap = (ROOT / "bootstrap.cfg").read_text()
         self.assertIn("export fw_path", bootstrap)
 
+    def test_unlock_scripts_pass_grub_syntax_and_guard_esp_env(self):
+        functions = (ROOT / "unlock/functions.cfg").read_text()
+        menu = (ROOT / "unlock/menu.cfg").read_text()
+        self.assertIn("load_env -f \"$anduinos_unlock_env\" anduinos_unlock_mode anduinos_unlock_gfx_pending", functions)
+        self.assertIn("keystatus --shift", functions)
+        self.assertIn("anduinos_unlock_try_graphics", functions)
+        self.assertIn("anduinos_unlock_try_graphics", menu)
+        self.assertIn("anduinos_keyboard_us_tip", functions)
+        # Never run bare load_env without an explicit variable allowlist.
+        for line in functions.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("load_env "):
+                self.assertIn("anduinos_unlock_mode anduinos_unlock_gfx_pending", stripped)
+        if shutil.which("grub-script-check"):
+            for script in (ROOT / "bootstrap.cfg", ROOT / "unlock/functions.cfg",
+                           ROOT / "unlock/menu.cfg", ROOT / "unlock/recovery-menu.cfg"):
+                if script.name == "functions.cfg":
+                    # functions.cfg defines functions only; append a no-op command
+                    # so grub-script-check still validates every function body.
+                    result = subprocess.run(
+                        ["grub-script-check"],
+                        input=script.read_text() + "\ntrue\n",
+                        capture_output=True, text=True,
+                    )
+                else:
+                    result = subprocess.run(["grub-script-check", str(script)],
+                                            capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, f"{script.name}: {result.stderr}")
+
+    def test_us_fallback_tips_cover_all_unlock_keyboards_with_plain_ascii(self):
+        rows = (ROOT / "unlock/keyboards.tsv").read_text().splitlines()
+        layouts = [line.split("\t")[0] for line in rows if line.strip()]
+        for layout in layouts:
+            tip = assembly.US_FALLBACK_TIPS.get(layout, "")
+            self.assertTrue(tip, f"Missing US fallback tip for {layout}")
+            self.assertTrue(tip.isascii(), f"Non-ASCII fallback tip for {layout}: {tip}")
+            self.assertFalse(any(ch in tip for ch in ('"', "$", "`", "\\", "\n")))
+
     def test_bootnext_compiles_for_both_architectures(self):
         if not (shutil.which("clang") and shutil.which("lld-link")):
             self.skipTest("clang/lld-link not available in test environment")

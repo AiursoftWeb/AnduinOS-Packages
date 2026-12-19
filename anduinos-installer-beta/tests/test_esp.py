@@ -9,8 +9,13 @@ from test_coexistence import windows_disk
 from installer_core.esp import (
     capture_esp_vendor_tree,
     capture_preserved_esp_tree,
+    detect_legacy_uefi_graphics,
     inspect_esp_for_reuse,
     inspect_nvram,
+    parse_bios_year,
+    parse_efi_spec_version,
+    should_default_text_unlock,
+    stale_vendor_nvram_entries,
     verify_nvram_entry,
     verify_preserved_esp_tree,
 )
@@ -239,6 +244,42 @@ class EspInspectionTests(unittest.TestCase):
             with patch("installer_core.esp.os.walk", side_effect=unreadable_walk):
                 with self.assertRaises(PermissionError):
                     capture_esp_vendor_tree(root)
+
+    def test_stale_vendor_nvram_entries_deletes_only_missing_anduinos_partuuids(self):
+        output = (
+            "BootOrder: 0016,0015,0014,0013,0012\n"
+            "Boot0012* Ubuntu HD(1,GPT,cb994286-1465-4a10-8271-3fa6f8680bb5,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi\n"
+            "Boot0013* AnduinOS HD(2,GPT,8dfd3742-849f-45c4-a1b1-69e82f6fdeea,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+            "Boot0014* AnduinOS HD(2,GPT,14c21339-28ff-4b81-abb0-a194d41f71aa,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+            "Boot0016* AnduinOS HD(2,GPT,a2104861-0478-4582-9766-863a4a351841,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+        )
+        live = {"a2104861-0478-4582-9766-863a4a351841"}
+        self.assertEqual(stale_vendor_nvram_entries(output, live), ("0013", "0014"))
+        self.assertEqual(stale_vendor_nvram_entries(output, set()), ())
+
+    def test_legacy_uefi_detection_catches_haswell_efi_231_even_with_2018_bios_date(self):
+        self.assertEqual(parse_efi_spec_version("[    0.000000] efi: EFI v2.31 by Lenovo\n"), (2, 31))
+        self.assertEqual(parse_efi_spec_version("efi: EFI v1.10 by Apple"), (1, 10))
+        self.assertEqual(parse_efi_spec_version("efi: EFI v2.70 by American Megatrends"), (2, 70))
+        self.assertEqual(parse_bios_year("05/30/2018\n"), 2018)
+        self.assertIsNone(parse_bios_year("unknown"))
+        self.assertTrue(should_default_text_unlock((2, 31), 2018))
+        self.assertTrue(should_default_text_unlock((1, 10), 2016))
+        self.assertTrue(should_default_text_unlock(None, 2014))
+        self.assertFalse(should_default_text_unlock((2, 70), 2025))
+        self.assertFalse(should_default_text_unlock(None, 2025))
+        with tempfile.TemporaryDirectory() as directory:
+            bios_date = Path(directory) / "bios_date"
+            bios_date.write_text("05/30/2018\n")
+            runner = FakeRunner()
+            runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.31 by Lenovo\n", "", 0)
+            detected, reason = detect_legacy_uefi_graphics(runner, dmi_bios_date=bios_date)
+            self.assertTrue(detected)
+            self.assertEqual(reason, "EFI v2.31")
+            runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.70 by AMI\n", "", 0)
+            detected, reason = detect_legacy_uefi_graphics(runner, dmi_bios_date=bios_date)
+            self.assertFalse(detected)
+            self.assertEqual(reason, "")
 
 
 if __name__ == "__main__":

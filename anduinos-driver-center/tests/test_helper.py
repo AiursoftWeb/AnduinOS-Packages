@@ -155,6 +155,19 @@ class HelperTests(unittest.TestCase):
                 self.assertNotEqual(driver_helper.main(argv), 0)
                 run.assert_not_called()
 
+    def test_encryption_display_is_exempt_from_pro_gate_and_syncs_menu(self):
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "require_pro_license_exact", side_effect=AssertionError("must not gate rescue switch")),
+            patch("anduinos_secureboot.grub.unlock_display_settings", return_value={"mode": "text", "supported": True, "legacy_stub": False, "modes": ["graphical", "text"]}) as update,
+            patch.object(driver_helper, "_sync_grub_menu_display") as sync_menu,
+            contextlib.redirect_stdout(io.StringIO()) as out,
+        ):
+            self.assertEqual(driver_helper.main(["encryption-display", "text"]), 0)
+            update.assert_called_once_with("text")
+            sync_menu.assert_called_once_with("text")
+            self.assertIn('"mode": "text"', out.getvalue())
+
     def test_command_boundary_preserves_arguments_and_reports_failure(self):
         arguments = ["test-program", "literal; $(not-a-command)"]
         with (

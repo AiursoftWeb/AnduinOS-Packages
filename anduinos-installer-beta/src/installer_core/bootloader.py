@@ -10,7 +10,13 @@ import shutil
 import tempfile
 from uuid import UUID
 
-from anduinos_secureboot.boot_chain import graphical_grub_configuration, unlock_keyboards, verify_grub_configuration
+from anduinos_secureboot.boot_chain import (
+    UNLOCK_ENV_NAME,
+    format_grubenv,
+    graphical_grub_configuration,
+    unlock_keyboards,
+    verify_grub_configuration,
+)
 from anduinos_secureboot.defaults import atomic_write
 
 from . import display_compatibility
@@ -18,7 +24,9 @@ from .boot_commands import build_boot_commands
 from .command import CommandRunner
 from .esp import (
     EspReuseInspection,
+    detect_legacy_uefi_graphics,
     nvram_boot_order,
+    stale_vendor_nvram_entries,
     verify_nvram_entry,
     verify_preserved_esp_tree,
 )
@@ -179,11 +187,12 @@ class InstallBootloaderStep:
             if vendor_only:
                 emit_boundary(context, f"{prefix}-boot-files", "after")
         if context.plan.storage.encryption is EncryptionMode.LUKS2:
-            _configure_graphical_unlock(context, target)
+            _configure_graphical_unlock(context, target, runner=self.runner)
         self.runner.run(commands.configure, timeout=300)
         if explicit_nvram:
             if vendor_only:
                 emit_boundary(context, f"{prefix}-nvram", "before")
+            _prune_stale_vendor_nvram(self.runner, context, commands)
             self.runner.run(commands.nvram_create, timeout=30)
             _ensure_vendor_nvram_first(self.runner, context, commands)
             if vendor_only:
@@ -373,7 +382,13 @@ def _encrypted_root_prefix(context: InstallContext) -> str:
     return "/@root" if context.plan.storage.filesystem is Filesystem.BTRFS else ""
 
 
-def _configure_graphical_unlock(context: InstallContext, target: Path) -> None:
+def _configure_graphical_unlock(
+    context: InstallContext,
+    target: Path,
+    *,
+    runner: CommandRunner | None = None,
+    legacy_text_mode: bool | None = None,
+) -> None:
     # grub-install has just created this installation's vendor stub. Verify
     # both volume identities before replacing its direct cryptomount command;
     # the existing later fallback step copies the exact configured chain.
@@ -390,6 +405,37 @@ def _configure_graphical_unlock(context: InstallContext, target: Path) -> None:
         keyboard=layout,
     )
     atomic_write(stub, configured.encode(), 0o644)
+
+    use_text_mode = False
+    reason = ""
+    if legacy_text_mode is not None:
+        use_text_mode = bool(legacy_text_mode)
+        reason = "override"
+    elif context.plan.platform.firmware is Firmware.UEFI:
+        use_text_mode, reason = detect_legacy_uefi_graphics(runner)
+
+    unlock_env = stub.parent / UNLOCK_ENV_NAME
+    if unlock_env.is_symlink():
+        raise RuntimeError("Encrypted EFI unlock environment is redirected")
+    env_payload = (
+        format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
+        if use_text_mode
+        else format_grubenv({})
+    )
+    atomic_write(unlock_env, env_payload, 0o644)
+
+    if use_text_mode:
+        context.log(
+            f"Legacy UEFI firmware detected ({reason}); defaulting boot unlock and GRUB menu to text mode"
+        )
+        control_panel_cfg = target / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+        if not control_panel_cfg.exists() and not control_panel_cfg.is_symlink():
+            control_panel_cfg.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write(
+                control_panel_cfg,
+                b'# Managed by AnduinOS Control Panel.\nGRUB_TERMINAL_OUTPUT="console"\n',
+                0o644,
+            )
 
 
 def _verify_encrypted_boot_output(
@@ -422,6 +468,48 @@ def _verify_encrypted_boot_output(
     }
     if not kernels or any(not required.issubset(arguments) for arguments in kernels):
         raise RuntimeError("An encrypted Linux entry identifies the wrong root volume")
+
+
+def _prune_stale_vendor_nvram(
+    runner: CommandRunner,
+    context: InstallContext,
+    commands,
+) -> None:
+    """Remove stale AnduinOS Boot#### entries whose GPT PARTUUID no longer exists."""
+    try:
+        listing = runner.run(commands.nvram_verify, check=False, timeout=30, log_output=False)
+    except (OSError, RuntimeError):
+        return
+    if listing.returncode != 0 or not listing.stdout:
+        return
+    # Avoid invoking lsblk if there are no existing AnduinOS entries to inspect.
+    if "AnduinOS" not in listing.stdout:
+        return
+    try:
+        partuuids_result = runner.run(
+            ("lsblk", "-n", "-o", "PARTUUID"),
+            check=False,
+            timeout=15,
+            log_output=False,
+        )
+    except (OSError, RuntimeError):
+        return
+    if partuuids_result.returncode != 0:
+        return
+    existing_partuuids = {
+        line.strip() for line in partuuids_result.stdout.splitlines() if line.strip()
+    }
+    stale = stale_vendor_nvram_entries(listing.stdout, existing_partuuids, label="AnduinOS")
+    for number in stale:
+        context.log(f"Removing stale AnduinOS UEFI boot entry Boot{number}")
+        try:
+            runner.run(
+                ("efibootmgr", "--bootnum", number, "--delete-bootnum"),
+                check=False,
+                timeout=30,
+            )
+        except (OSError, RuntimeError):
+            continue
 
 
 def _verify_vendor_nvram(
@@ -526,6 +614,9 @@ def _portable_fallback_paths(
     bootnext = vendor / f"bootnext{suffix}.efi"
     if bootnext.is_file() and not bootnext.is_symlink():
         pairs.append((bootnext, fallback / f"bootnext{suffix}.efi"))
+    unlock_env = vendor / UNLOCK_ENV_NAME
+    if unlock_env.is_file() and not unlock_env.is_symlink():
+        pairs.append((unlock_env, fallback / UNLOCK_ENV_NAME))
     pairs.append((vendor / f"shim{suffix}.efi", fallback / boot_name))
     return tuple(pairs)
 

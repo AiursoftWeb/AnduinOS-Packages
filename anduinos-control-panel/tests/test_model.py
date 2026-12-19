@@ -13,6 +13,7 @@ from anduinos_control_panel.model import (  # noqa: E402
     GRUB_DISPLAY_AUTOMATIC,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_LARGE_TEXT,
+    GRUB_DISPLAY_TEXT_CONSOLE,
     apply_saved_choice_to_inspection,
     flatpak_installed,
     is_live_session,
@@ -189,6 +190,21 @@ class ProbeTests(unittest.TestCase):
             mode = read_grub_display_mode(defaults, root / "missing")
 
         self.assertEqual(mode, GRUB_DISPLAY_LARGE_TEXT)
+
+    def test_grub_display_probe_recognizes_text_console_mode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            defaults = root / "grub"
+            drop_ins = root / "grub.d"
+            drop_ins.mkdir()
+            defaults.write_text('GRUB_GFXMODE="2560x1600,auto"\n')
+            (drop_ins / "99-anduinos-control-panel.cfg").write_text(
+                'GRUB_TERMINAL_OUTPUT="console"\n'
+            )
+
+            mode = read_grub_display_mode(defaults, drop_ins)
+
+        self.assertEqual(mode, GRUB_DISPLAY_TEXT_CONSOLE)
 
     def test_preview_boot_policy_resolves_automatic_explicit_and_safety_constraints(self):
         single_ext4 = make_inspection(bfd="available", dual_boot=False)

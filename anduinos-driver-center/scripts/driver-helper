@@ -3,11 +3,12 @@
 
 from __future__ import annotations
 
+import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
-import json
 
 
 XBOX_PACKAGE = "anduinos-xbox-controller-driver"
@@ -408,6 +409,31 @@ def require_pro_license_exact() -> None:
         )
 
 
+CONTROL_PANEL_BOOT_HELPER = Path("/usr/libexec/anduinos-control-panel/boot-settings-helper")
+CONTROL_PANEL_GRUB_CFG = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
+
+
+def _sync_grub_menu_display(mode: str) -> None:
+    """Keep the post-unlock GRUB menu in sync with text/graphical unlock choice."""
+    if not CONTROL_PANEL_BOOT_HELPER.is_file():
+        return
+    if mode == "text":
+        subprocess.run(
+            [str(CONTROL_PANEL_BOOT_HELPER), "set-settings", "unchanged", "text-console"],
+            check=False,
+        )
+    elif mode == "graphical":
+        try:
+            current = CONTROL_PANEL_GRUB_CFG.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            current = ""
+        if 'GRUB_TERMINAL_OUTPUT="console"' in current or "GRUB_TERMINAL_OUTPUT=console" in current:
+            subprocess.run(
+                [str(CONTROL_PANEL_BOOT_HELPER), "set-settings", "unchanged", "large-text"],
+                check=False,
+            )
+
+
 def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
@@ -426,6 +452,14 @@ def main(arguments: list[str]) -> int:
                     require_pro_license_exact()
                 from anduinos_secureboot.grub import unlock_keyboard_settings
                 print(json.dumps(unlock_keyboard_settings(arguments[1] if len(arguments) == 2 else None)))
+                return 0
+            case ["encryption-display"] | ["encryption-display", _]:
+                # Hardware blank-screen rescue switch: intentionally exempt from Pro license gating.
+                from anduinos_secureboot.grub import unlock_display_settings
+                result = unlock_display_settings(arguments[1] if len(arguments) == 2 else None)
+                if len(arguments) == 2:
+                    _sync_grub_menu_display(result["mode"])
+                print(json.dumps(result))
                 return 0
             case ["recovery-prepare"]:
                 require_pro_license_exact()

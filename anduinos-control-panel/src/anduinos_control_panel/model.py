@@ -39,6 +39,7 @@ DEFAULT_GRUB_RECORDFAIL_TIMEOUT = 30
 GRUB_DISPLAY_HIGH_RESOLUTION = "high-resolution"
 GRUB_DISPLAY_AUTOMATIC = "automatic"
 GRUB_DISPLAY_LARGE_TEXT = "large-text"
+GRUB_DISPLAY_TEXT_CONSOLE = "text-console"
 DEFAULT_GRUB_DISPLAY_MODE = GRUB_DISPLAY_LARGE_TEXT
 GRUB_DEFAULTS = Path("/etc/default/grub")
 GRUB_DEFAULTS_DIRECTORY = Path("/etc/default/grub.d")
@@ -52,6 +53,10 @@ GRUB_TIMEOUT_PATTERN = re.compile(
 GRUB_GFXMODE_PATTERN = re.compile(
     r"^\s*(?:export\s+)?GRUB_GFXMODE\s*=\s*"
     r"(?P<quote>['\"]?)(?P<value>[^'\"\s#]+)(?P=quote)\s*(?:#.*)?$"
+)
+GRUB_TERMINAL_OUTPUT_PATTERN = re.compile(
+    r"^\s*(?:export\s+)?GRUB_TERMINAL(?:_OUTPUT)?\s*=\s*"
+    r"(?P<quote>['\"]?)(?P<value>[^'\"#]+?)(?P=quote)\s*(?:#.*)?$"
 )
 SPECIAL_REBOOT_TARGETS = {
     "firmware-setup": ["/usr/bin/systemctl", "reboot", "--firmware-setup"],
@@ -160,6 +165,7 @@ def read_grub_display_mode(
     """Map the effective literal GRUB graphics mode to a UI choice."""
 
     gfxmode = ""
+    terminal_output = ""
     paths = [defaults]
     try:
         paths.extend(sorted(defaults_directory.glob("*.cfg")))
@@ -175,7 +181,13 @@ def read_grub_display_mode(
             match = GRUB_GFXMODE_PATTERN.fullmatch(line)
             if match:
                 gfxmode = match.group("value")
+                continue
+            terminal_match = GRUB_TERMINAL_OUTPUT_PATTERN.fullmatch(line)
+            if terminal_match:
+                terminal_output = terminal_match.group("value").strip()
 
+    if terminal_output.casefold() == "console":
+        return GRUB_DISPLAY_TEXT_CONSOLE
     if gfxmode.casefold() == "auto":
         return GRUB_DISPLAY_AUTOMATIC
     if re.fullmatch(r"[0-9]+x[0-9]+,auto", gfxmode):
