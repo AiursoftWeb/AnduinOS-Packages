@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: ISC
+# Adapted for AnduinOS from Red Hat / Filotimo / Pop!_OS iw-set-regdomain.
+#
+# Set the wireless regulatory domain whenever an ieee80211 PHY is added
+# (at boot or on USB Wi-Fi hotplug) by delegating to iw-set-regdomain.service.
+
+SUBSYSTEM=="ieee80211", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}+="iw-set-regdomain.service"

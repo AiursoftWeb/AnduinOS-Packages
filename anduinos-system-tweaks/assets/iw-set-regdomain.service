@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Unit]
+Description=Set Wireless Regulatory Domain from Timezone or Override
+Documentation=man:iw(8)
+After=local-fs.target
+Before=NetworkManager.service
+ConditionPathExistsGlob=/sys/class/ieee80211/*
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/iw-set-regdomain
+SyslogIdentifier=iw-set-regdomain
