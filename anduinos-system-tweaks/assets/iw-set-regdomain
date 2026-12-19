@@ -1,0 +1,221 @@
+#!/bin/sh
+# SPDX-License-Identifier: ISC
+#
+# Set the Linux kernel wireless regulatory domain (cfg80211) from an explicit
+# admin override (/etc/iw-regdomain) or from the system timezone (/etc/localtime
+# mapped via /usr/share/zoneinfo/zone.tab).
+#
+# Adapted for AnduinOS from Red Hat / Filotimo / Pop!_OS iw-set-regdomain.
+
+set -eu
+
+LC_ALL=C
+export LC_ALL
+
+REGDOMAIN="${IW_SET_REGDOMAIN_OVERRIDE:-/etc/iw-regdomain}"
+LOCALTIME="${IW_SET_REGDOMAIN_LOCALTIME:-/etc/localtime}"
+ZONEINFO_DIR="${IW_SET_REGDOMAIN_ZONEINFO_DIR:-/usr/share/zoneinfo}"
+ZONE_TAB="${IW_SET_REGDOMAIN_ZONE_TAB:-$ZONEINFO_DIR/zone.tab}"
+IEEE80211_DIR="${IW_SET_REGDOMAIN_IEEE80211_DIR:-/sys/class/ieee80211}"
+IW_BIN="${IW_SET_REGDOMAIN_IW_BIN:-}"
+
+log_info() {
+    if [ -n "${INVOCATION_ID:-}" ] || ! command -v logger >/dev/null 2>&1; then
+        printf 'iw-set-regdomain: %s\n' "$*"
+    else
+        logger -t iw-set-regdomain -p daemon.info -- "$*"
+    fi
+}
+
+log_warn() {
+    if [ -n "${INVOCATION_ID:-}" ] || ! command -v logger >/dev/null 2>&1; then
+        printf 'iw-set-regdomain: %s\n' "$*" >&2
+    else
+        logger -t iw-set-regdomain -p daemon.warning -- "$*"
+    fi
+}
+
+has_ieee80211_device() {
+    [ -d "$IEEE80211_DIR" ] || return 1
+    for phy in "$IEEE80211_DIR"/*; do
+        [ -e "$phy" ] && return 0
+    done
+    return 1
+}
+
+resolve_iw_bin() {
+    if [ -n "$IW_BIN" ]; then
+        [ -x "$IW_BIN" ] && printf '%s\n' "$IW_BIN" && return 0
+        return 1
+    fi
+    for candidate in /usr/sbin/iw /usr/bin/iw /sbin/iw /bin/iw; do
+        if [ -x "$candidate" ]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+trim_ws() {
+    val="$1"
+    val="${val#"${val%%[![:space:]]*}"}"
+    val="${val%"${val##*[![:space:]]}"}"
+    printf '%s' "$val"
+}
+
+is_valid_country() {
+    case "$1" in
+        00|[A-Z][A-Z]) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+parse_override_country() {
+    cr=$(printf '\r')
+    found=""
+    while IFS= read -r line || [ -n "$line" ]; do
+        line="${line%"$cr"}"
+        line="${line%%#*}"
+        line=$(trim_ws "$line")
+        [ -n "$line" ] || continue
+        case "$line" in
+            COUNTRY=*)
+                raw=$(trim_ws "${line#COUNTRY=}")
+                case "$raw" in
+                    \"*\")
+                        raw="${raw#\"}"
+                        raw="${raw%\"}"
+                        ;;
+                    \'*\')
+                        raw="${raw#\'}"
+                        raw="${raw%\'}"
+                        ;;
+                esac
+                found=$(trim_ws "$raw")
+                ;;
+        esac
+    done < "$REGDOMAIN"
+    [ -n "$found" ] || return 1
+    printf '%s\n' "$found" | tr 'a-z' 'A-Z'
+}
+
+extract_zone_name() {
+    target="$1"
+    [ -n "$target" ] || return 0
+    zone=""
+    case "$target" in
+        "$ZONEINFO_DIR"/*)
+            zone="${target#"$ZONEINFO_DIR"/}"
+            ;;
+        */zoneinfo/*)
+            zone="${target#*/zoneinfo/}"
+            ;;
+        zoneinfo/*)
+            zone="${target#zoneinfo/}"
+            ;;
+    esac
+    zone="${zone#posix/}"
+    zone="${zone#right/}"
+    printf '%s\n' "$zone"
+}
+
+lookup_zone_tab() {
+    target_zone="$1"
+    [ -n "$target_zone" ] || return 1
+    [ -r "$ZONE_TAB" ] || return 1
+    tab=$(printf '\t')
+    cr=$(printf '\r')
+    while IFS="$tab" read -r cc _coords tz _comments || [ -n "$cc" ]; do
+        case "$cc" in
+            ""|"#"*) continue ;;
+        esac
+        tz="${tz%"$cr"}"
+        if [ "$tz" = "$target_zone" ]; then
+            printf '%s\n' "$cc"
+            return 0
+        fi
+    done < "$ZONE_TAB"
+    return 1
+}
+
+if ! has_ieee80211_device; then
+    log_info "No ieee80211 wireless hardware detected; skipping regulatory domain update."
+    exit 0
+fi
+
+IW_EXEC=$(resolve_iw_bin || true)
+if [ -z "$IW_EXEC" ]; then
+    log_info "iw binary not found; skipping wireless regulatory domain update."
+    exit 0
+fi
+
+if [ -r "$REGDOMAIN" ]; then
+    OVERRIDE_COUNTRY=$(parse_override_country || true)
+    if [ -n "$OVERRIDE_COUNTRY" ]; then
+        if ! is_valid_country "$OVERRIDE_COUNTRY"; then
+            log_warn "Invalid COUNTRY override '$OVERRIDE_COUNTRY' in $REGDOMAIN; not setting wireless regulatory domain."
+            exit 0
+        fi
+        log_info "Setting regulatory domain to $OVERRIDE_COUNTRY from override ($REGDOMAIN)."
+        exec "$IW_EXEC" reg set "$OVERRIDE_COUNTRY"
+    fi
+fi
+
+if [ ! -e "$LOCALTIME" ]; then
+    log_warn "Timezone file $LOCALTIME not found; not setting wireless regulatory domain."
+    exit 0
+fi
+
+DIRECT_ZONE=""
+if [ -L "$LOCALTIME" ]; then
+    DIRECT_TARGET=$(readlink "$LOCALTIME" 2>/dev/null || true)
+    DIRECT_ZONE=$(extract_zone_name "$DIRECT_TARGET")
+fi
+
+CANON_TARGET=$(readlink -f "$LOCALTIME" 2>/dev/null || true)
+CANON_ZONE=$(extract_zone_name "$CANON_TARGET")
+
+COUNTRY=""
+ZONE=""
+if [ -n "$DIRECT_ZONE" ]; then
+    COUNTRY=$(lookup_zone_tab "$DIRECT_ZONE" || true)
+    if [ -n "$COUNTRY" ]; then
+        ZONE="$DIRECT_ZONE"
+    fi
+fi
+
+if [ -z "$COUNTRY" ] && [ -n "$CANON_ZONE" ] && [ "$CANON_ZONE" != "$DIRECT_ZONE" ]; then
+    COUNTRY=$(lookup_zone_tab "$CANON_ZONE" || true)
+    if [ -n "$COUNTRY" ]; then
+        ZONE="$CANON_ZONE"
+    fi
+fi
+
+if [ -z "$ZONE" ]; then
+    ZONE="${DIRECT_ZONE:-$CANON_ZONE}"
+fi
+
+if [ -z "$ZONE" ]; then
+    log_info "Could not determine timezone from $LOCALTIME; not setting wireless regulatory domain."
+    exit 0
+fi
+
+if [ -z "$COUNTRY" ]; then
+    case "$ZONE" in
+        UTC|UCT|Universal|Zulu|GMT|GMT+0|GMT-0|GMT0|Greenwich|Factory|CET|CST6CDT|EET|EST|EST5EDT|HST|MET|MST|MST7MDT|PST8PDT|WET|Etc/*)
+            log_info "Timezone is $ZONE (no associated country); not setting wireless regulatory domain."
+            exit 0
+            ;;
+    esac
+    log_warn "Could not determine country for timezone $ZONE; not setting wireless regulatory domain."
+    exit 0
+fi
+
+if ! is_valid_country "$COUNTRY"; then
+    log_warn "Resolved invalid country code '$COUNTRY' for timezone $ZONE; not setting wireless regulatory domain."
+    exit 0
+fi
+
+log_info "Setting regulatory domain to $COUNTRY based on timezone ($ZONE)."
+exec "$IW_EXEC" reg set "$COUNTRY"

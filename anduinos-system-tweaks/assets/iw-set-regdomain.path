@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Unit]
+Description=Monitor Timezone and Override Changes to Set Wireless Regulatory Domain
+
+[Path]
+PathChanged=/etc/localtime
+PathChanged=/etc/iw-regdomain
+Unit=iw-set-regdomain.service
+
+[Install]
+WantedBy=multi-user.target
