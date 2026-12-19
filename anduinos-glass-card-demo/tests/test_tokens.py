@@ -1,4 +1,4 @@
-"""Unit tests for Glass Card v1.2 tokens, CSS parsing, export formatting, and orphan-package policy."""
+"""Unit tests for Glass Card v1.3 tokens, CSS parsing, thin-skin guardrails, and orphan-package policy."""
 
 from __future__ import annotations
 
@@ -85,14 +85,18 @@ class GlassCardTokensTests(unittest.TestCase):
             self.assertTrue(dark_fg.startswith("oklch("))
             self.assertTrue(light_fg.startswith("oklch("))
 
-    def test_restrained_glass_and_oklch_safety_rules(self):
+    def test_v13_thin_skin_and_oklch_safety_guardrails(self):
         # GTK 4.22 color-mix(in oklch, ..., transparent) rotates hues toward 0deg; guard against regressions.
         self.assertNotIn("color-mix(in oklch", BASE_CSS)
-        # In-window Toast uses true backdrop-filter blur with a single crisp rim; Popovers & arrow stay opaque.
-        self.assertIn("backdrop-filter: blur(20px)", BASE_CSS)
-        self.assertIn("popover > arrow", BASE_CSS)
-        self.assertIn("--gcd-popover-bg: oklch(22% 0.024 255 / 0.96);", BASE_CSS)
-        self.assertIn("--gcd-popover-bg: oklch(99% 0.005 255 / 0.97);", BASE_CSS)
+        # v1.3 Iron Guardrails: ZERO private/internal Libadwaita selectors — rely on official public CSS vars.
+        self.assertNotIn("overlay-split-view > border", BASE_CSS)
+        self.assertNotIn("popover > arrow", BASE_CSS)
+        self.assertNotIn("popover > contents", BASE_CSS)
+        self.assertNotIn("scale slider", BASE_CSS)
+        self.assertNotIn("scale trough", BASE_CSS)
+        self.assertIn("--popover-bg-color: oklch(22% 0.024 255);", BASE_CSS)
+        self.assertIn("--popover-bg-color: oklch(99% 0.005 255);", BASE_CSS)
+        self.assertIn("list.gcd-nav-list > row:selected", BASE_CSS)
         self.assertIn(".gcd-pill-error", BASE_CSS)
 
     def test_orphan_package_has_zero_reverse_dependencies_in_repo(self):

@@ -358,42 +358,63 @@ Keep desktop IDs, icons, and AppStream declarations consistent. Menu
 visibility and AppStream metadata serve different purposes; one does not
 prove the other is correct.
 
-## AnduinOS Glass Card UI baseline (v1.2)
+## AnduinOS Glass Card UI baseline (v1.3)
 
-Native GTK4 / Libadwaita applications in the AnduinOS desktop family share the
-**Glass Card v1.2** baseline so new tools look cohesive out of the box without
-inventing per-app opacity constants.
+Native GTK4 / Libadwaita flagship applications in the AnduinOS desktop family
+share the **Glass Card v1.3** ("Thin-Skin, Standard-First") baseline so flagship
+tools feel cohesive out of the box while keeping maintenance debt near zero
+across future GNOME / Libadwaita upgrades.
 
-### Design rules
+### Scope freeze & five iron guardrails
 
-- **Lock surface tokens, keep canvas color expressive**: Share one exact set of
-  card surface, border, glint, active-row, secondary-button, and transparent
-  chrome tokens across all apps. Window background gradients, ambient tinting
-  intensity, and per-stage/category hue shifts remain free per app.
-- **Transparent Libadwaita chrome**: Set `--headerbar-bg-color`,
-  `--headerbar-backdrop-color`, `--headerbar-shade-color`,
-  `--headerbar-border-color`, `--view-bg-color`, and `--card-shade-color` to
-  `transparent` on the window, and clear `headerbar` background and shadow.
-- **Single-layer `Adw.OverlaySplitView` sidebar and divider**: Set
-  `--sidebar-bg-color` and `--sidebar-border-color` on the window only, paint
-  the inner sidebar container `background-color: transparent;` with **no**
-  `border-right` (avoiding double-composited dimming and 2 px seams), and bind
-  Libadwaita's native split seam directly:
-
-  ```css
-  overlay-split-view > border {
-    background: var(--sidebar-border-color);
-  }
-  ```
-
-- **GTK4 CSS node names & window controls**: Remember `GtkListBox` matches
-  `list` (not `listbox`) and `GtkListView` matches `listview`. Every
-  `Adw.OverlaySplitView` sidebar header must host a
-  `Gtk.WindowHandle` + `Gtk.WindowControls(side=START)` bound to `notify::empty`
-  so left-aligned window buttons never disappear or leave dead spacing.
-- **Theme & accent neutrality**: Support both Dark and Light color schemes and
-  GNOME's 9-color `accent-color` palette (defaulting to AnduinOS blue `#3584e4`
-  so upstream Ubuntu orange never bleeds in).
+1. **Scope freeze (8 flagship apps only)**: Glass Card is restricted to the 8
+   existing flagship desktop apps (`anduinos-torrent-client`,
+   `anduinos-installer-beta`, `anduinos-oobe`, `anduinos-appearance`,
+   `anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`,
+   `anduinos-about`, `anduinos-offline-updater`) plus the optional developer
+   workbench `anduinos-glass-card-demo`. All other utilities and dialogs MUST
+   stay **100% vanilla Libadwaita**.
+2. **Official public Libadwaita CSS variables only — ZERO private internal selectors**:
+   - **Chrome & sidebar**: Set `--headerbar-bg-color`,
+     `--headerbar-backdrop-color`, `--headerbar-shade-color`,
+     `--headerbar-border-color`, `--view-bg-color`, `--card-shade-color` to
+     `transparent`, and set `--sidebar-bg-color`, `--sidebar-backdrop-color`,
+     `--sidebar-shade-color`, `--sidebar-border-color` on the window only. Keep
+     the inner sidebar container `background-color: transparent;` with **no**
+     `border-right`. Libadwaita's `.sidebar-pane` natively renders the 1 px seam
+     from `--sidebar-border-color`.
+   - **Popovers**: Style popovers exclusively via the official public variable
+     `--popover-bg-color` (Libadwaita automatically applies it to both popover
+     body and arrow). Keep popovers opaque on Wayland (`xdg_popup` cannot blur
+     parent pixels).
+   - **Banned internal selectors**: Never target private/internal widget
+     sub-nodes such as `overlay-split-view > border`, `popover > contents`,
+     `popover > arrow`, `scale trough`, `scale highlight`, or `scale slider`.
+     Never use `color-mix(in oklch, ..., transparent)` (GTK 4.22 hue-rotation
+     bug) and never stack `opacity` onto `:disabled` widgets (Libadwaita already
+     applies `filter: opacity(0.5)`).
+3. **Standard GTK4 / Libadwaita widgets only**:
+   - Sidebar navigation MUST use standard `Gtk.ListBox` with the
+     `.navigation-sidebar` style class (`list.xxx > row:selected`; remember
+     GTK4's CSS node for `GtkListBox` is `list`, not `listbox`). Do not hand-roll
+     `Gtk.Button` navigation lists with manual `.is-active` state machines.
+   - Every `Adw.OverlaySplitView` sidebar header must host a `Gtk.WindowHandle`
+     + `Gtk.WindowControls(side=START)` bound to `notify::empty` so left-aligned
+     window buttons never disappear or leave dead spacing.
+   - Regular apps should consume Libadwaita's native `var(--accent-bg-color)`
+     and `var(--accent-color)` directly instead of hardcoding `--accent-bg-color`
+     or duplicating an 18-line 9-color CSS + `Gio.Settings` listener (only
+     accent pickers/showcases like `anduinos-appearance` / `anduinos-glass-card-demo`
+     or intentionally brand-locked surfaces such as Obsidian Pro / Torrent state
+     tints should override `--accent-bg-color`).
+4. **Thin-skin budget & graceful degradation**: Keep the Glass Card skin layer
+   thin (~60 lines of tokens + card/row styling) and purely additive. Every rule
+   must degrade gracefully to readable vanilla Libadwaita if ignored by a future
+   toolkit release, and pass `Gtk.CssProvider` `parsing-error` with 0 errors.
+5. **No fleet-wide copy-paste churn**: Existing shipped apps remain frozen
+   unless modified for a real feature or bugfix. Before any future fleet-wide
+   baseline change (e.g., v2.0), extract a single read-only shared stylesheet
+   rather than hand-editing copies across 8 repositories.
 
 ### Shared surface tokens
 
@@ -403,6 +424,7 @@ inventing per-app opacity constants.
 | Card hover (`surface-hover`) | `rgb(255 255 255 / 9%)` | `rgb(255 255 255 / 94%)` |
 | Card border (`surface-border`) | `rgb(255 255 255 / 9%)` | `rgb(15 23 42 / 8%)` |
 | Card glint / elevation (`glint`) | Tiered top glint: **Focus `11%`** · **Airy `18%`** · **Obsidian `25%`** (`inset 0 1px 0 rgb(255 255 255 / X%)`) | Tiered elevation + `92%` top glint: **Airy `4%`** · **Focus `9%`** · **Obsidian `14%`** (`0 1px 3px rgb(15 23 42 / X%), inset 0 1px 0 rgb(255 255 255 / 92%)`) |
+| Popover surface (`--popover-bg-color`) | `oklch(22% 0.024 255)` | `oklch(99% 0.005 255)` |
 | Active nav pill bg (`active-bg`) | `color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%))` | `color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%))` |
 | Active nav pill border (`active-border`) | `color-mix(in srgb, var(--accent-color) 32%, transparent)` | `color-mix(in srgb, var(--accent-bg-color) 28%, transparent)` |
 | Secondary surface button | bg `rgb(255 255 255 / 8%)`, border `rgb(255 255 255 / 16%)` | bg `rgb(255 255 255 / 86%)`, border `rgb(15 23 42 / 12%)` |
@@ -410,19 +432,20 @@ inventing per-app opacity constants.
 
 ### Three-tier sidebar opacity & card glint / elevation
 
-Pick exactly one tier per app (Dark sidebar progresses linearly `24% → 44% → 64%`;
-Light Airy and Focus recess consistently `4% → 8%` below white `78%` glass cards
-so inputs and cards pop cleanly; Dark card top glint steps linearly `+7%` from
-restrained **Focus `11%`** → crystalline **Airy `18%`** → flagship **Obsidian `25%`**,
-and Light card elevation steps linearly `+5%` across **`4% → 9% → 14%`**):
+Pick exactly one tier per flagship app (Dark sidebar progresses linearly
+`24% → 44% → 64%`; Light Airy and Focus recess consistently `4% → 8%` below
+white `78%` glass cards so inputs and cards pop cleanly; Dark card top glint
+steps linearly `+7%` from restrained **Focus `11%`** → crystalline **Airy `18%`**
+→ flagship **Obsidian `25%`**, and Light card elevation steps linearly `+5%`
+across **`4% → 9% → 14%`**):
 
-| Tier | Intended apps | Dark `--sidebar-*` & `--glass-glint` | Light `--sidebar-*` & `--glass-glint` |
+| Tier | Shipped flagship apps | Dark `--sidebar-*` & `--glass-glint` | Light `--sidebar-*` & `--glass-glint` |
 |---|---|---|---|
 | **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`, `anduinos-about` Standard) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 18%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
-| **Focus** | Serious system configuration, hardware & rescue tools (`anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`, future `driver-center` / `rescue-center`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| **Focus** | Serious system configuration & storage tools (`anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 | **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro, `anduinos-about` Pro, `anduinos-offline-updater`) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 25%)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)`<br>`glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 
-Single-page windows without a sidebar (such as `anduinos-about` and
+Single-page windows without a sidebar (`anduinos-about`,
 `anduinos-offline-updater`) use the shared surface tokens, transparent chrome,
 and their matching tier's `glint` (Airy for Standard edition, Obsidian for Pro
 edition).
