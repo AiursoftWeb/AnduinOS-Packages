@@ -1,18 +1,12 @@
 use adw::prelude::*;
-use gtk::{gdk, gio};
+use gtk::gdk;
 use libadwaita as adw;
 
-pub const VALID_ACCENTS: [&str; 9] = [
-    "blue", "teal", "green", "yellow", "orange", "red", "pink", "purple", "slate",
-];
-
 pub const GLASS_CSS: &str = r#"
-/* AnduinOS Glass Card v1.2 — Tier 2 (Focus: serious system & recovery tools) */
+/* AnduinOS Glass Card v1.3 — Tier 2 (Focus: thin-skin, native Libadwaita accents & ListBox) */
 window.bsm-window {
-  --bsm-accent: #3584e4;
-  --bsm-accent-text: #78b4f4;
-  --accent-bg-color: #3584e4;
-  --accent-color: #62a0ea;
+  --bsm-accent: var(--accent-bg-color);
+  --bsm-accent-text: var(--accent-color);
   --headerbar-bg-color: transparent;
   --headerbar-backdrop-color: transparent;
   --headerbar-shade-color: transparent;
@@ -20,31 +14,6 @@ window.bsm-window {
   --view-bg-color: transparent;
   --card-shade-color: transparent;
 }
-window.bsm-window.bsm-light {
-  --bsm-accent-text: #1c71d8;
-  --accent-color: #1c71d8;
-}
-
-/* Explicit 9-color GNOME accent palette synced from org.gnome.desktop.interface */
-window.bsm-window.bsm-accent-blue   { --bsm-accent: #3584e4; --bsm-accent-text: #78b4f4; --accent-bg-color: #3584e4; --accent-color: #62a0ea; }
-window.bsm-window.bsm-accent-teal   { --bsm-accent: #2190a4; --bsm-accent-text: #5ac7db; --accent-bg-color: #2190a4; --accent-color: #4db8cc; }
-window.bsm-window.bsm-accent-green  { --bsm-accent: #3a944a; --bsm-accent-text: #6cd07f; --accent-bg-color: #3a944a; --accent-color: #5bc26e; }
-window.bsm-window.bsm-accent-yellow { --bsm-accent: #c88800; --bsm-accent-text: #f0be4a; --accent-bg-color: #c88800; --accent-color: #e6ac2e; }
-window.bsm-window.bsm-accent-orange { --bsm-accent: #ed5b00; --bsm-accent-text: #ff9852; --accent-bg-color: #ed5b00; --accent-color: #ff8533; }
-window.bsm-window.bsm-accent-red    { --bsm-accent: #e62d42; --bsm-accent-text: #ff7c8a; --accent-bg-color: #e62d42; --accent-color: #f66151; }
-window.bsm-window.bsm-accent-pink   { --bsm-accent: #d56199; --bsm-accent-text: #f49ac5; --accent-bg-color: #d56199; --accent-color: #ec8ab8; }
-window.bsm-window.bsm-accent-purple { --bsm-accent: #9141ac; --bsm-accent-text: #cf7ee0; --accent-bg-color: #9141ac; --accent-color: #c061cb; }
-window.bsm-window.bsm-accent-slate  { --bsm-accent: #6f8396; --bsm-accent-text: #a6b9cc; --accent-bg-color: #6f8396; --accent-color: #96aabf; }
-
-window.bsm-window.bsm-light.bsm-accent-blue   { --bsm-accent-text: #1c71d8; --accent-color: #1c71d8; }
-window.bsm-window.bsm-light.bsm-accent-teal   { --bsm-accent-text: #167283; --accent-color: #167283; }
-window.bsm-window.bsm-light.bsm-accent-green  { --bsm-accent-text: #2b7a3a; --accent-color: #2b7a3a; }
-window.bsm-window.bsm-light.bsm-accent-yellow { --bsm-accent-text: #9e6b00; --accent-color: #9e6b00; }
-window.bsm-window.bsm-light.bsm-accent-orange { --bsm-accent-text: #c64600; --accent-color: #c64600; }
-window.bsm-window.bsm-light.bsm-accent-red    { --bsm-accent-text: #c01c28; --accent-color: #c01c28; }
-window.bsm-window.bsm-light.bsm-accent-pink   { --bsm-accent-text: #b43f78; --accent-color: #b43f78; }
-window.bsm-window.bsm-light.bsm-accent-purple { --bsm-accent-text: #772e90; --accent-color: #772e90; }
-window.bsm-window.bsm-light.bsm-accent-slate  { --bsm-accent-text: #4f6375; --accent-color: #4f6375; }
 
 /* Sapphire-Slate Velvet Canvas — Dark Focus (44% sidebar · 11% glint) */
 window.bsm-window.bsm-dark {
@@ -56,6 +25,7 @@ window.bsm-window.bsm-dark {
   --sidebar-backdrop-color: rgb(0 0 0 / 38%);
   --sidebar-shade-color: rgb(0 0 0 / 26%);
   --sidebar-border-color: rgb(255 255 255 / 8%);
+  --popover-bg-color: oklch(22% 0.024 255);
   --bsm-surface: rgb(255 255 255 / 5%);
   --bsm-surface-hover: rgb(255 255 255 / 9%);
   --bsm-surface-border: rgb(255 255 255 / 9%);
@@ -79,6 +49,7 @@ window.bsm-window.bsm-light {
   --sidebar-backdrop-color: rgb(15 23 42 / 6%);
   --sidebar-shade-color: rgb(15 23 42 / 9%);
   --sidebar-border-color: rgb(15 23 42 / 10%);
+  --popover-bg-color: oklch(99% 0.005 255);
   --bsm-surface: rgb(255 255 255 / 78%);
   --bsm-surface-hover: rgb(255 255 255 / 94%);
   --bsm-surface-border: rgb(15 23 42 / 8%);
@@ -98,32 +69,19 @@ window.bsm-window headerbar {
   box-shadow: none;
 }
 
-window.bsm-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
-
 .bsm-header-title {
   font-size: 14px;
   font-weight: 700;
 }
 
-/* Single-layer glass sidebar — never set background or border-right here */
+/* Single-layer glass sidebar — .sidebar-pane paints the 1px seam from --sidebar-border-color */
 .bsm-sidebar {
   background-color: transparent;
-  padding: 0 12px 12px 12px;
 }
 
 .bsm-sidebar-controls {
-  padding: 8px 0 2px 0;
+  padding: 6px 0 2px 0;
   min-height: 36px;
-}
-
-.bsm-sidebar-header {
-  padding: 18px 8px 14px 8px;
-}
-
-.bsm-sidebar.has-start-controls .bsm-sidebar-header {
-  padding-top: 6px;
 }
 
 .bsm-sidebar-title {
@@ -148,21 +106,26 @@ window.bsm-window overlay-split-view > border {
   margin: 6px 8px;
 }
 
-button.bsm-nav-row {
+list.bsm-nav-list {
+  background-color: transparent;
+  padding: 2px 0;
+}
+
+list.bsm-nav-list > row {
   border-radius: 12px;
   padding: 8px 10px;
+  margin: 2px 0;
   border: 1px solid transparent;
-  background: transparent;
-  box-shadow: none;
+  background-color: transparent;
   font-weight: 400;
   transition: background-color 130ms ease, border-color 130ms ease;
 }
 
-button.bsm-nav-row:hover {
+list.bsm-nav-list > row:hover:not(:selected) {
   background-color: var(--bsm-surface);
 }
 
-button.bsm-nav-row.is-active {
+list.bsm-nav-list > row:selected {
   background-color: var(--bsm-active-bg);
   border-color: var(--bsm-active-border);
 }
@@ -174,7 +137,7 @@ button.bsm-nav-row.is-active {
   color: alpha(@window_fg_color, 0.78);
 }
 
-button.bsm-nav-row.is-active .bsm-nav-badge {
+list.bsm-nav-list > row:selected .bsm-nav-badge {
   background-color: var(--bsm-accent);
   border-color: transparent;
   color: #ffffff;
@@ -185,7 +148,7 @@ button.bsm-nav-row.is-active .bsm-nav-badge {
   font-weight: 500;
 }
 
-button.bsm-nav-row.is-active .bsm-nav-label {
+list.bsm-nav-list > row:selected .bsm-nav-label {
   font-weight: 700;
 }
 
@@ -194,7 +157,7 @@ button.bsm-nav-row.is-active .bsm-nav-label {
   background-color: var(--bsm-surface);
   border: 1px solid var(--bsm-surface-border);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 2px;
   box-shadow: var(--bsm-glint);
 }
 
@@ -356,18 +319,11 @@ pub fn apply_glass_window(window: &impl IsA<gtk::Window>) {
         }
     });
 
-    sync_accent(&window, &read_gnome_accent());
-    let accent_binding = connect_gnome_accent(&window);
-
     let style_manager_cleanup = style_manager.clone();
     let dark_handler = std::cell::RefCell::new(Some(dark_handler));
-    let accent_binding = std::cell::RefCell::new(accent_binding);
     window.connect_destroy(move |_| {
         if let Some(handler) = dark_handler.borrow_mut().take() {
             style_manager_cleanup.disconnect(handler);
-        }
-        if let Some((settings, handler)) = accent_binding.borrow_mut().take() {
-            settings.disconnect(handler);
         }
     });
 }
@@ -382,90 +338,49 @@ fn sync_dark(window: &gtk::Window, is_dark: bool) {
     }
 }
 
-fn sync_accent(window: &gtk::Window, accent: &str) {
-    let chosen = if VALID_ACCENTS.contains(&accent) {
-        accent
-    } else {
-        "blue"
-    };
-    for name in VALID_ACCENTS {
-        let class = format!("bsm-accent-{name}");
-        if name == chosen {
-            window.add_css_class(&class);
-        } else {
-            window.remove_css_class(&class);
-        }
-    }
-}
-
-fn read_gnome_accent() -> String {
-    let Some(source) = gio::SettingsSchemaSource::default() else {
-        return "blue".to_string();
-    };
-    let Some(schema) = source.lookup("org.gnome.desktop.interface", true) else {
-        return "blue".to_string();
-    };
-    if !schema.has_key("accent-color") {
-        return "blue".to_string();
-    }
-    let settings = gio::Settings::new("org.gnome.desktop.interface");
-    let value = settings.string("accent-color").trim().to_ascii_lowercase();
-    if VALID_ACCENTS.contains(&value.as_str()) {
-        value
-    } else {
-        "blue".to_string()
-    }
-}
-
-fn connect_gnome_accent(window: &gtk::Window) -> Option<(gio::Settings, glib::SignalHandlerId)> {
-    let source = gio::SettingsSchemaSource::default()?;
-    let schema = source.lookup("org.gnome.desktop.interface", true)?;
-    if !schema.has_key("accent-color") {
-        return None;
-    }
-    let settings = gio::Settings::new("org.gnome.desktop.interface");
-    let weak = window.downgrade();
-    let handler = settings.connect_changed(Some("accent-color"), move |settings, _| {
-        if let Some(win) = weak.upgrade() {
-            let value = settings.string("accent-color").trim().to_ascii_lowercase();
-            sync_accent(&win, &value);
-        }
-    });
-    Some((settings, handler))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn glass_css_matches_v12_focus_tokens() {
+    fn glass_css_matches_v13_thin_skin_focus_tokens() {
         for required in [
             "--headerbar-bg-color: transparent;",
             "--view-bg-color: transparent;",
             "--card-shade-color: transparent;",
-            "overlay-split-view > border",
+            "--popover-bg-color: oklch(22% 0.024 255);",
+            "--popover-bg-color: oklch(99% 0.005 255);",
             "--sidebar-bg-color: rgb(0 0 0 / 44%);",
             "--sidebar-bg-color: rgb(15 23 42 / 8%);",
             "--bsm-surface: rgb(255 255 255 / 5%);",
             "--bsm-surface: rgb(255 255 255 / 78%);",
             "--bsm-glint: inset 0 1px 0 rgb(255 255 255 / 11%);",
             "--bsm-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);",
+            "list.bsm-nav-list > row:selected",
             "list.boxed-list",
             ".file-history-target",
         ] {
             assert!(
                 GLASS_CSS.contains(required),
-                "GLASS_CSS missing required v1.2 Focus token: {required}"
+                "GLASS_CSS missing required v1.3 Focus token: {required}"
             );
         }
-        assert!(
-            !GLASS_CSS.contains("listbox"),
-            "GTK4 CSS node for GtkListBox must be `list`, not `listbox`"
-        );
-        assert!(
-            !GLASS_CSS.contains("border-right:"),
-            "Sidebar must not paint border-right; overlay-split-view > border owns the 1px seam"
-        );
+        for banned in [
+            "listbox",
+            "border-right:",
+            "overlay-split-view > border",
+            "popover > arrow",
+            "popover > contents",
+            "scale slider",
+            "scale trough",
+            "color-mix(in oklch",
+            "--accent-bg-color:",
+            "bsm-accent-blue",
+        ] {
+            assert!(
+                !GLASS_CSS.contains(banned),
+                "GLASS_CSS must not contain banned v1.3 pattern: {banned}"
+            );
+        }
     }
 }

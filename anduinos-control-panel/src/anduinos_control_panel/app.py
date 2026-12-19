@@ -186,7 +186,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._category_children: list[Gtk.Widget] = []
         self._icon_children: list[Gtk.Widget] = []
         self._category_pages: dict[str, tuple[str, Gtk.Widget]] = {}
-        self._nav_buttons: dict[str, Gtk.Button] = {}
+        self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
+        self._syncing_nav_selection: bool = False
         self._all_item_records: list[dict[str, object]] = []
         self._action_badges: dict[str, tuple[str, str]] = {}
         self._active_page: str = "home"
@@ -234,7 +235,13 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self.navigate_to("home")
 
     def _build_sidebar(self) -> None:
-        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        sidebar = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=0,
+            margin_start=12,
+            margin_end=12,
+            margin_bottom=12,
+        )
         sidebar.add_css_class("cp-sidebar")
         self.sidebar = sidebar
 
@@ -259,13 +266,23 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         # Brand header matching Appearance Settings & Welcome Center
         brand_handle = Gtk.WindowHandle()
-        brand_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        brand_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=10,
+            margin_top=14,
+            margin_bottom=10,
+            margin_start=6,
+            margin_end=6,
+        )
         brand_box.add_css_class("cp-sidebar-header")
         brand_box.append(_category_picture("com.anduinos.ControlPanel.svg", size=28))
         brand_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
         brand_title = Gtk.Label(label=_("AnduinOS"), xalign=0)
+        brand_title.add_css_class("heading")
         brand_title.add_css_class("cp-sidebar-title")
         brand_sub = Gtk.Label(label=_("Control Panel"), xalign=0)
+        brand_sub.add_css_class("dim-label")
+        brand_sub.add_css_class("caption")
         brand_sub.add_css_class("cp-sidebar-subtitle")
         brand_text.append(brand_title)
         brand_text.append(brand_sub)
@@ -277,39 +294,38 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self.search = Gtk.SearchEntry(
             placeholder_text=_("Search settings"),
             tooltip_text=_("Search Control Panel"),
+            margin_bottom=10,
         )
         self.search.add_css_class("cp-sidebar-search")
         self.search.connect("search-changed", self._search_changed)
         sidebar.append(self.search)
 
-        # Scrollable navigation list
+        # Scrollable standard Gtk.ListBox (.navigation-sidebar)
         nav_scroll = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
         )
         nav_scroll.set_vexpand(True)
-        nav_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        self._sidebar_home_btn = self._make_nav_button(
+        self._nav_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        self._nav_list.add_css_class("navigation-sidebar")
+        self._nav_list.add_css_class("cp-nav-list")
+        self._nav_list.set_header_func(self._nav_header_func)
+        self._nav_list.connect("row-selected", self._on_nav_row_selected)
+
+        self._sidebar_home_row = self._make_nav_row(
             "home", _("Control Panel Home"), "go-home-symbolic", count=None
         )
-        nav_box.append(self._sidebar_home_btn)
-
-        divider = Gtk.Box()
-        divider.add_css_class("cp-sidebar-divider")
-        nav_box.append(divider)
-
-        self._sidebar_categories_box = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=2
-        )
-        nav_box.append(self._sidebar_categories_box)
-        nav_scroll.set_child(nav_box)
+        self._nav_list.append(self._sidebar_home_row)
+        nav_scroll.set_child(self._nav_list)
         sidebar.append(nav_scroll)
 
         # Subtle OS version footer button (opens About AnduinOS)
         os_pretty, _os_meta = _read_system_summary()
         footer_text = f"{os_pretty} Pro" if is_system_licensed() else os_pretty
-        footer_btn = Gtk.Button(label=footer_text)
+        footer_btn = Gtk.Button(label=footer_text, margin_top=6)
         footer_btn.add_css_class("flat")
+        footer_btn.add_css_class("dim-label")
+        footer_btn.add_css_class("caption")
         footer_btn.add_css_class("cp-sidebar-footer-btn")
         footer_btn.set_halign(Gtk.Align.START)
         footer_btn.set_cursor_from_name("pointer")
@@ -319,20 +335,37 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         self.split.set_sidebar(sidebar)
 
-    def _make_nav_button(
+    @staticmethod
+    def _nav_header_func(
+        row: Gtk.ListBoxRow, before: Gtk.ListBoxRow | None
+    ) -> None:
+        if before is not None and getattr(before, "_nav_key", None) == "home":
+            sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+            sep.add_css_class("cp-sidebar-divider")
+            row.set_header(sep)
+        else:
+            row.set_header(None)
+
+    def _on_nav_row_selected(
+        self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None
+    ) -> None:
+        if self._syncing_nav_selection or row is None:
+            return
+        key = getattr(row, "_nav_key", None)
+        if key:
+            self._on_nav_clicked(key)
+
+    def _make_nav_row(
         self,
         key: str,
         label: str,
         icon_name: str,
         *,
         count: int | None,
-    ) -> Gtk.Button:
-        btn = Gtk.Button()
-        btn.add_css_class("flat")
-        btn.add_css_class("cp-nav-row")
-        btn.set_hexpand(True)
-        btn.set_cursor_from_name("pointer")
-        btn.connect("clicked", lambda _b, k=key: self._on_nav_clicked(k))
+    ) -> Gtk.ListBoxRow:
+        lb_row = Gtk.ListBoxRow()
+        lb_row._nav_key = key  # type: ignore[attr-defined]
+        lb_row.set_cursor_from_name("pointer")
 
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=9)
         row.append(_centered_symbolic(icon_name, 14, 26, "cp-nav-badge"))
@@ -349,9 +382,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             cnt.set_valign(Gtk.Align.CENTER)
             row.append(cnt)
 
-        btn.set_child(row)
-        self._nav_buttons[key] = btn
-        return btn
+        lb_row.set_child(row)
+        self._nav_rows[key] = lb_row
+        return lb_row
 
     def _build_content_shell(self) -> None:
         toolbar = Adw.ToolbarView()
@@ -596,11 +629,13 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self.header_title_label.set_label(_("Control Panel Home"))
         else:
             self.header_title_label.set_label(self._category_pages[key][0])
-        for nav_key, btn in self._nav_buttons.items():
-            if nav_key == key:
-                btn.add_css_class("is-active")
-            else:
-                btn.remove_css_class("is-active")
+        target_row = self._nav_rows.get(key)
+        if target_row is not None and self._nav_list.get_selected_row() is not target_row:
+            self._syncing_nav_selection = True
+            try:
+                self._nav_list.select_row(target_row)
+            finally:
+                self._syncing_nav_selection = False
 
     def _on_key_pressed(
         self,
@@ -632,15 +667,20 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 next_child = child.get_next_sibling()
                 grid.remove(child)
                 child = next_child
-        child = self._sidebar_categories_box.get_first_child()
-        while child is not None:
-            next_child = child.get_next_sibling()
-            self._sidebar_categories_box.remove(child)
-            child = next_child
+        self._syncing_nav_selection = True
+        try:
+            child = self._nav_list.get_first_child()
+            while child is not None:
+                next_child = child.get_next_sibling()
+                if child is not self._sidebar_home_row:
+                    self._nav_list.remove(child)
+                child = next_child
+        finally:
+            self._syncing_nav_selection = False
         for _title, page_widget in self._category_pages.values():
             self.content_stack.remove(page_widget)
         self._category_pages.clear()
-        self._nav_buttons = {"home": self._sidebar_home_btn}
+        self._nav_rows = {"home": self._sidebar_home_row}
         self._category_children.clear()
         self._icon_children.clear()
         self._all_item_records.clear()
@@ -904,10 +944,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         # 1. Sidebar navigation row with count pill
         sidebar_icon = _CATEGORY_SIDEBAR_ICONS.get(icon_name, "preferences-other-symbolic")
-        nav_btn = self._make_nav_button(
+        nav_row = self._make_nav_row(
             cat_key, title, sidebar_icon, count=len(actions)
         )
-        self._sidebar_categories_box.append(nav_btn)
+        self._nav_list.append(nav_row)
 
         # 2. Home Category Glass Card (clickable header drills into category page!)
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -1262,8 +1302,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._active_page = "search"
         self.content_stack.set_visible_child_name("search")
         self.header_title_label.set_label(_("Search Results"))
-        for btn in self._nav_buttons.values():
-            btn.remove_css_class("is-active")
+        self._syncing_nav_selection = True
+        try:
+            self._nav_list.unselect_all()
+        finally:
+            self._syncing_nav_selection = False
 
     def _launch(self, arguments: list[str]) -> None:
         try:

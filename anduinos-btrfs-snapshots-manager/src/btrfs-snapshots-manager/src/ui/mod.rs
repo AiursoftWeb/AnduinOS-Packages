@@ -78,7 +78,9 @@ mod imp {
         pub split_view: RefCell<Option<adw::OverlaySplitView>>,
         pub stack: RefCell<Option<gtk::Stack>>,
         pub header_title: RefCell<Option<gtk::Label>>,
-        pub nav_buttons: RefCell<HashMap<&'static str, gtk::Button>>,
+        pub nav_list: RefCell<Option<gtk::ListBox>>,
+        pub nav_rows: RefCell<HashMap<&'static str, gtk::ListBoxRow>>,
+        pub syncing_nav_selection: Cell<bool>,
         pub system_page: RefCell<Option<snapshot_page::SnapshotPage>>,
         pub home_page: RefCell<Option<snapshot_page::SnapshotPage>>,
         pub automation_page: RefCell<Option<automation_dialog::AutomationPage>>,
@@ -111,7 +113,8 @@ mod imp {
             if let Some(source) = self.signal_source.borrow_mut().take() {
                 source.remove();
             }
-            self.nav_buttons.borrow_mut().clear();
+            self.nav_rows.borrow_mut().clear();
+            self.nav_list.borrow_mut().take();
             self.system_page.borrow_mut().take();
             self.home_page.borrow_mut().take();
             self.automation_page.borrow_mut().take();
@@ -163,12 +166,14 @@ impl MainWindow {
         if let Some(title) = self.imp().header_title.borrow().as_ref() {
             title.set_label(&(spec.title)());
         }
-        for (id, button) in self.imp().nav_buttons.borrow().iter() {
-            if *id == spec.id {
-                button.add_css_class("is-active");
-            } else {
-                button.remove_css_class("is-active");
-            }
+        if let (Some(nav_list), Some(target_row)) = (
+            self.imp().nav_list.borrow().as_ref(),
+            self.imp().nav_rows.borrow().get(spec.id),
+        ) && nav_list.selected_row().as_ref() != Some(target_row)
+        {
+            self.imp().syncing_nav_selection.set(true);
+            nav_list.select_row(Some(target_row));
+            self.imp().syncing_nav_selection.set(false);
         }
         if let Some(split_view) = self.imp().split_view.borrow().as_ref()
             && split_view.is_collapsed()
@@ -253,7 +258,7 @@ impl MainWindow {
         stack.add_named(settings.widget(), Some("settings"));
         toasts.set_child(Some(&stack));
 
-        let (sidebar, space_revealer, space_progress, space_label, nav_buttons) =
+        let (sidebar, space_revealer, space_progress, space_label, nav_list, nav_rows) =
             self.build_sidebar();
 
         let split_view = adw::OverlaySplitView::new();
@@ -315,7 +320,8 @@ impl MainWindow {
         *self.imp().split_view.borrow_mut() = Some(split_view);
         *self.imp().stack.borrow_mut() = Some(stack);
         *self.imp().header_title.borrow_mut() = Some(header_title);
-        *self.imp().nav_buttons.borrow_mut() = nav_buttons;
+        *self.imp().nav_list.borrow_mut() = Some(nav_list);
+        *self.imp().nav_rows.borrow_mut() = nav_rows;
         *self.imp().system_page.borrow_mut() = Some(system);
         *self.imp().home_page.borrow_mut() = Some(home);
         *self.imp().automation_page.borrow_mut() = Some(automation);
@@ -342,12 +348,16 @@ impl MainWindow {
         gtk::Revealer,
         gtk::ProgressBar,
         gtk::Label,
-        HashMap<&'static str, gtk::Button>,
+        gtk::ListBox,
+        HashMap<&'static str, gtk::ListBoxRow>,
     ) {
         let sidebar = gtk::Box::new(gtk::Orientation::Vertical, 0);
         sidebar.add_css_class("bsm-sidebar");
+        sidebar.set_margin_start(12);
+        sidebar.set_margin_end(12);
+        sidebar.set_margin_bottom(12);
 
-        // Mandatory Glass Card v1.2 start WindowControls contract for left-aligned buttons.
+        // Mandatory Glass Card start WindowControls contract for left-aligned buttons.
         let controls_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         controls_box.add_css_class("bsm-sidebar-controls");
         let start_controls = gtk::WindowControls::new(gtk::PackType::Start);
@@ -367,15 +377,22 @@ impl MainWindow {
         let brand_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         brand_box.add_css_class("bsm-sidebar-header");
         brand_box.set_valign(gtk::Align::Center);
+        brand_box.set_margin_top(14);
+        brand_box.set_margin_bottom(10);
+        brand_box.set_margin_start(6);
+        brand_box.set_margin_end(6);
         let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
         app_icon.set_pixel_size(32);
         let title_col = gtk::Box::new(gtk::Orientation::Vertical, 1);
         title_col.set_valign(gtk::Align::Center);
         let brand_title = gtk::Label::new(Some(&tr("Disk Snapshots Manager")));
+        brand_title.add_css_class("heading");
         brand_title.add_css_class("bsm-sidebar-title");
         brand_title.set_halign(gtk::Align::Start);
         brand_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
         let brand_sub = gtk::Label::new(Some(&tr("System Recovery")));
+        brand_sub.add_css_class("dim-label");
+        brand_sub.add_css_class("caption");
         brand_sub.add_css_class("bsm-sidebar-subtitle");
         brand_sub.set_halign(gtk::Align::Start);
         brand_sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
@@ -387,23 +404,29 @@ impl MainWindow {
         brand_handle.set_child(Some(&brand_box));
         sidebar.append(&brand_handle);
 
-        let divider = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        let divider = gtk::Separator::new(gtk::Orientation::Horizontal);
         divider.add_css_class("bsm-sidebar-divider");
+        divider.set_margin_bottom(6);
         sidebar.append(&divider);
 
-        let nav_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
-        let mut nav_buttons = HashMap::new();
-        for (index, spec) in NAV_ITEMS.iter().copied().enumerate() {
-            if index == 2 {
-                let group_divider = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-                group_divider.add_css_class("bsm-sidebar-group-divider");
-                nav_box.append(&group_divider);
+        let nav_list = gtk::ListBox::new();
+        nav_list.set_selection_mode(gtk::SelectionMode::Single);
+        nav_list.add_css_class("navigation-sidebar");
+        nav_list.add_css_class("bsm-nav-list");
+        nav_list.set_header_func(|row, before| {
+            if before.is_some() && row.index() == 2 {
+                let sep = gtk::Separator::new(gtk::Orientation::Horizontal);
+                sep.add_css_class("bsm-sidebar-group-divider");
+                row.set_header(Some(&sep));
+            } else {
+                row.set_header(None::<&gtk::Widget>);
             }
-            let button = gtk::Button::new();
-            button.add_css_class("bsm-nav-row");
-            button.set_has_frame(false);
-            button.set_hexpand(true);
-            button.set_halign(gtk::Align::Fill);
+        });
+
+        let mut nav_rows = HashMap::new();
+        for spec in NAV_ITEMS.iter().copied() {
+            let lb_row = gtk::ListBoxRow::new();
+            lb_row.set_widget_name(spec.id);
 
             let row_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
             row_box.set_hexpand(true);
@@ -431,32 +454,48 @@ impl MainWindow {
 
             row_box.append(&badge);
             row_box.append(&label);
-            button.set_child(Some(&row_box));
+            lb_row.set_child(Some(&row_box));
 
-            let weak = self.downgrade();
-            let target = spec.id;
-            button.connect_clicked(move |_| {
-                if let Some(window) = weak.upgrade() {
-                    window.navigate(target);
-                }
-            });
-
-            nav_box.append(&button);
-            nav_buttons.insert(spec.id, button);
+            nav_list.append(&lb_row);
+            nav_rows.insert(spec.id, lb_row);
         }
-        sidebar.append(&nav_box);
+
+        let weak = self.downgrade();
+        nav_list.connect_row_selected(move |_, row| {
+            let Some(window) = weak.upgrade() else {
+                return;
+            };
+            if window.imp().syncing_nav_selection.get() {
+                return;
+            }
+            if let Some(row) = row {
+                let target = row.widget_name();
+                if !target.is_empty() {
+                    window.navigate(target.as_str());
+                }
+            }
+        });
+        sidebar.append(&nav_list);
 
         let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
         spacer.set_vexpand(true);
         sidebar.append(&spacer);
 
         let space_card = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        space_card.add_css_class("card");
         space_card.add_css_class("bsm-space-card");
+        space_card.set_margin_top(10);
+        let space_inner = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        space_inner.set_margin_top(8);
+        space_inner.set_margin_bottom(8);
+        space_inner.set_margin_start(10);
+        space_inner.set_margin_end(10);
         let space_header = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let space_icon = gtk::Image::from_icon_name("drive-harddisk-symbolic");
         space_icon.set_pixel_size(14);
         space_icon.add_css_class("dim-label");
         let space_title = gtk::Label::new(Some(&tr("System storage")));
+        space_title.add_css_class("caption-heading");
         space_title.add_css_class("bsm-space-title");
         space_title.set_halign(gtk::Align::Start);
         space_title.set_hexpand(true);
@@ -465,11 +504,14 @@ impl MainWindow {
         let space_progress = gtk::ProgressBar::new();
         space_progress.set_hexpand(true);
         let space_label = gtk::Label::new(None);
+        space_label.add_css_class("dim-label");
+        space_label.add_css_class("caption");
         space_label.add_css_class("bsm-space-value");
         space_label.set_halign(gtk::Align::Start);
-        space_card.append(&space_header);
-        space_card.append(&space_progress);
-        space_card.append(&space_label);
+        space_inner.append(&space_header);
+        space_inner.append(&space_progress);
+        space_inner.append(&space_label);
+        space_card.append(&space_inner);
 
         let space_revealer = gtk::Revealer::new();
         space_revealer.set_transition_type(gtk::RevealerTransitionType::Crossfade);
@@ -481,7 +523,8 @@ impl MainWindow {
             space_revealer,
             space_progress,
             space_label,
-            nav_buttons,
+            nav_list,
+            nav_rows,
         )
     }
 
