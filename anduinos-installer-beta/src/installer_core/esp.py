@@ -26,10 +26,8 @@ EFI_BOOT_ENTRY_RE = re.compile(
 EFI_BOOT_ORDER_RE = re.compile(
     r"^BootOrder:\s*(?P<order>[0-9A-Fa-f]{4}(?:,[0-9A-Fa-f]{4})*)\s*$"
 )
-LEGACY_UEFI_MAX_VERSION = (2, 31)
-LEGACY_BIOS_YEAR_CUTOFF = 2015
+PRE_GOP_EFI_SPEC_UPPER_BOUND = (2, 0)
 EFI_SPEC_VERSION_RE = re.compile(r"\bEFI\s+v(?P<major>\d+)\.(?P<minor>\d+)\b")
-BIOS_DATE_RE = re.compile(r"^\d{2}/\d{2}/(?P<year>\d{4})$")
 
 
 @dataclass(frozen=True)
@@ -395,30 +393,23 @@ def parse_efi_spec_version(kernel_log: str) -> tuple[int, int] | None:
     return (major, minor)
 
 
-def parse_bios_year(bios_date: str) -> int | None:
-    """Parse standard SMBIOS MM/DD/YYYY BIOS date strings."""
-    match = BIOS_DATE_RE.fullmatch(bios_date.strip())
-    return int(match.group("year")) if match else None
-
-
 def should_default_text_unlock(
     efi_version: tuple[int, int] | None,
-    bios_year: int | None,
 ) -> bool:
-    """Return whether firmware predates modern EDK II GOP-only UEFI (<= 2.31 or < 2015)."""
-    if efi_version is not None and efi_version <= LEGACY_UEFI_MAX_VERSION:
-        return True
-    if bios_year is not None and bios_year < LEGACY_BIOS_YEAR_CUTOFF:
-        return True
-    return False
+    """Return True only when firmware strictly predates UEFI 2.0 (no GOP spec).
+
+    UEFI 2.x firmware (including 2.31) varies widely across vendors and VMs;
+    do not guess heuristically at install time. Those systems start in
+    graphical mode and rely on the runtime unlock-grubenv watchdog to fall back
+    automatically with zero false positives if graphics ever render blank.
+    """
+    return efi_version is not None and efi_version < PRE_GOP_EFI_SPEC_UPPER_BOUND
 
 
 def detect_legacy_uefi_graphics(
     runner: CommandRunner | None = None,
-    *,
-    dmi_bios_date: Path = Path("/sys/class/dmi/id/bios_date"),
 ) -> tuple[bool, str]:
-    """Best-effort probe for legacy UEFI firmware prone to blank GRUB 2.14 gfxterm."""
+    """Detect pre-UEFI 2.0 firmware (EFI 1.x) that cannot provide GOP."""
     efi_version: tuple[int, int] | None = None
     if runner is not None:
         try:
@@ -427,13 +418,7 @@ def detect_legacy_uefi_graphics(
                 efi_version = parse_efi_spec_version(dmesg.stdout)
         except (OSError, RuntimeError):
             efi_version = None
-    bios_year: int | None = None
-    try:
-        bios_year = parse_bios_year(dmi_bios_date.read_text(encoding="utf-8", errors="ignore"))
-    except OSError:
-        bios_year = None
-    if efi_version is not None and efi_version <= LEGACY_UEFI_MAX_VERSION:
+    if should_default_text_unlock(efi_version):
+        assert efi_version is not None
         return True, f"EFI v{efi_version[0]}.{efi_version[1]:02d}"
-    if bios_year is not None and bios_year < LEGACY_BIOS_YEAR_CUTOFF:
-        return True, f"BIOS date {bios_year}"
     return False, ""

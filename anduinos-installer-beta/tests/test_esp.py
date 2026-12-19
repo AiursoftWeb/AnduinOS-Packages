@@ -12,7 +12,6 @@ from installer_core.esp import (
     detect_legacy_uefi_graphics,
     inspect_esp_for_reuse,
     inspect_nvram,
-    parse_bios_year,
     parse_efi_spec_version,
     should_default_text_unlock,
     stale_vendor_nvram_entries,
@@ -257,29 +256,28 @@ class EspInspectionTests(unittest.TestCase):
         self.assertEqual(stale_vendor_nvram_entries(output, live), ("0013", "0014"))
         self.assertEqual(stale_vendor_nvram_entries(output, set()), ())
 
-    def test_legacy_uefi_detection_catches_haswell_efi_231_even_with_2018_bios_date(self):
+    def test_legacy_uefi_detection_triggers_only_on_pre_gop_efi_1x(self):
         self.assertEqual(parse_efi_spec_version("[    0.000000] efi: EFI v2.31 by Lenovo\n"), (2, 31))
         self.assertEqual(parse_efi_spec_version("efi: EFI v1.10 by Apple"), (1, 10))
         self.assertEqual(parse_efi_spec_version("efi: EFI v2.70 by American Megatrends"), (2, 70))
-        self.assertEqual(parse_bios_year("05/30/2018\n"), 2018)
-        self.assertIsNone(parse_bios_year("unknown"))
-        self.assertTrue(should_default_text_unlock((2, 31), 2018))
-        self.assertTrue(should_default_text_unlock((1, 10), 2016))
-        self.assertTrue(should_default_text_unlock(None, 2014))
-        self.assertFalse(should_default_text_unlock((2, 70), 2025))
-        self.assertFalse(should_default_text_unlock(None, 2025))
-        with tempfile.TemporaryDirectory() as directory:
-            bios_date = Path(directory) / "bios_date"
-            bios_date.write_text("05/30/2018\n")
-            runner = FakeRunner()
-            runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.31 by Lenovo\n", "", 0)
-            detected, reason = detect_legacy_uefi_graphics(runner, dmi_bios_date=bios_date)
-            self.assertTrue(detected)
-            self.assertEqual(reason, "EFI v2.31")
-            runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.70 by AMI\n", "", 0)
-            detected, reason = detect_legacy_uefi_graphics(runner, dmi_bios_date=bios_date)
-            self.assertFalse(detected)
-            self.assertEqual(reason, "")
+        # Only pre-UEFI 2.0 (EFI 1.x, no GOP by spec) defaults to text statically.
+        self.assertTrue(should_default_text_unlock((1, 10)))
+        self.assertTrue(should_default_text_unlock((1, 2)))
+        # UEFI 2.x (including 2.31 on Dell XPS 9360 / VMs) must not false-positive;
+        # runtime watchdog handles firmware whose GOP renders blank.
+        self.assertFalse(should_default_text_unlock((2, 0)))
+        self.assertFalse(should_default_text_unlock((2, 31)))
+        self.assertFalse(should_default_text_unlock((2, 70)))
+        self.assertFalse(should_default_text_unlock(None))
+        runner = FakeRunner()
+        runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v1.10 by Apple\n", "", 0)
+        detected, reason = detect_legacy_uefi_graphics(runner)
+        self.assertTrue(detected)
+        self.assertEqual(reason, "EFI v1.10")
+        runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.31 by American Megatrends\n", "", 0)
+        detected, reason = detect_legacy_uefi_graphics(runner)
+        self.assertFalse(detected)
+        self.assertEqual(reason, "")
 
 
 if __name__ == "__main__":
