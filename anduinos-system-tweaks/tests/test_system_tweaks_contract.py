@@ -44,6 +44,23 @@ class SystemTweaksContractTests(unittest.TestCase):
             "assets/60-anduinos-io-scheduler.rules",
         )
         self.assertEqual(
+            targets.get("/usr/lib/modules-load.d/anduinos-ntsync.conf"),
+            "assets/anduinos-ntsync.conf",
+        )
+        ntsync_elem = next(
+            elem
+            for elem in tree.findall(".//IncludeFile")
+            if elem.attrib["Target"] == "/usr/lib/modules-load.d/anduinos-ntsync.conf"
+        )
+        ntsync_cond = ntsync_elem.attrib.get("Condition", "")
+        self.assertIn("resolute-addon", ntsync_cond)
+        self.assertIn("stonking-addon", ntsync_cond)
+        self.assertNotIn("noble-addon", ntsync_cond)
+        self.assertEqual(
+            targets.get("/usr/lib/systemd/journald.conf.d/20-anduinos.conf"),
+            "assets/20-anduinos-journald.conf",
+        )
+        self.assertEqual(
             targets.get("/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf"),
             "assets/20-anduinos-shutdown-timeout.conf",
         )
@@ -229,10 +246,31 @@ class SystemTweaksContractTests(unittest.TestCase):
         self.assertIn("[ -d /run/systemd/system ]", body)
         self.assertIn("command -v systemctl", body)
         self.assertIn("systemctl daemon-reload", body)
+        self.assertIn("systemctl try-restart systemd-journald.service", body)
+        self.assertIn("/usr/lib/modules-load.d/anduinos-ntsync.conf", body)
+        self.assertIn("modprobe ntsync", body)
         self.assertIn("[ -S /run/udev/control ]", body)
         self.assertIn("udevadm control --reload-rules", body)
         self.assertNotIn("mkdir", body)
         self.assertNotIn("chattr", body)
+
+    def test_ntsync_modules_load_conf_loads_only_ntsync(self):
+        conf = PACKAGE_ROOT / "assets/anduinos-ntsync.conf"
+        active_lines = [
+            line.strip()
+            for line in conf.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(active_lines, ["ntsync"])
+
+    def test_journald_dropin_caps_persistent_disk_usage(self):
+        conf = PACKAGE_ROOT / "assets/20-anduinos-journald.conf"
+        active_lines = [
+            line.strip()
+            for line in conf.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(active_lines, ["[Journal]", "SystemMaxUse=1000M"])
 
     def test_io_scheduler_udev_rules_cover_nvme_ssd_hdd_and_pass_udevadm_verify(self):
         rules_path = PACKAGE_ROOT / "assets/60-anduinos-io-scheduler.rules"

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-tweaks</PackageName>
-    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS system performance and compatibility tweaks — optimized for interactive desktop responsiveness</PackageDescription>
     <Section>admin</Section>
@@ -25,6 +25,8 @@
   <ItemGroup>
     <IncludeFile Include="assets/60-anduinos-tweaks.conf" Target="/etc/sysctl.d/60-anduinos-tweaks.conf" />
     <IncludeFile Include="assets/60-anduinos-io-scheduler.rules" Target="/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules" />
+    <IncludeFile Include="assets/anduinos-ntsync.conf" Target="/usr/lib/modules-load.d/anduinos-ntsync.conf" Condition="'$(Suite)' == 'resolute-addon' Or '$(Suite)' == 'stonking-addon'" />
+    <IncludeFile Include="assets/20-anduinos-journald.conf" Target="/usr/lib/systemd/journald.conf.d/20-anduinos.conf" />
     <IncludeFile Include="assets/20-anduinos-shutdown-timeout.conf" Target="/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf" />
     <IncludeFile Include="assets/20-anduinos-spice-vdagent-shutdown-timeout.conf" Target="/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf" />
     <IncludeFile Include="assets/20-anduinos-low-priority.conf" Target="/usr/lib/systemd/system/apt-daily.service.d/20-anduinos-low-priority.conf" />
