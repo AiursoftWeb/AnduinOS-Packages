@@ -216,38 +216,30 @@ class EncryptedStorageTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "RAM credential"):
                     _verify_encrypted_boot_output(context, target, broken)
 
-    def test_encrypted_unlock_configures_unlock_grubenv_for_modern_and_legacy_uefi(self):
+    def test_encrypted_unlock_initializes_blank_unlock_grubenv(self):
         from anduinos_secureboot.boot_chain import UNLOCK_ENV_NAME, read_unlock_env
         from installer_core.bootloader import _configure_graphical_unlock
 
         inner_uuid = "abcdef01-1234-1234-1234-123456789abc"
-        for legacy in (False, True):
-            with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as directory:
-                target = Path(directory)
-                stub = target / "boot/efi/EFI/AnduinOS/grub.cfg"
-                stub.parent.mkdir(parents=True)
-                stub.write_text(
-                    f"cryptomount -u {LUKS_UUID}\n"
-                    f"search.fs_uuid {inner_uuid} root cryptouuid/{LUKS_UUID.replace('-', '')}\n"
-                    "set prefix=($root)'/@root/boot/grub'\n"
-                    "configfile $prefix/grub.cfg\n"
-                )
-                context = InstallContext(encrypted_plan(), lambda _: None, values={
-                    "root_luks_uuid": LUKS_UUID, "root_filesystem_uuid": inner_uuid,
-                })
-                _configure_graphical_unlock(context, target, legacy_text_mode=legacy)
-                env_file = stub.parent / UNLOCK_ENV_NAME
-                self.assertEqual(len(env_file.read_bytes()), 1024)
-                cp_cfg = target / "etc/default/grub.d/99-anduinos-control-panel.cfg"
-                if legacy:
-                    self.assertEqual(
-                        read_unlock_env(env_file),
-                        {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"},
-                    )
-                    self.assertIn('GRUB_TERMINAL_OUTPUT="console"', cp_cfg.read_text())
-                else:
-                    self.assertEqual(read_unlock_env(env_file), {})
-                    self.assertFalse(cp_cfg.exists())
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            stub = target / "boot/efi/EFI/AnduinOS/grub.cfg"
+            stub.parent.mkdir(parents=True)
+            stub.write_text(
+                f"cryptomount -u {LUKS_UUID}\n"
+                f"search.fs_uuid {inner_uuid} root cryptouuid/{LUKS_UUID.replace('-', '')}\n"
+                "set prefix=($root)'/@root/boot/grub'\n"
+                "configfile $prefix/grub.cfg\n"
+            )
+            context = InstallContext(encrypted_plan(), lambda _: None, values={
+                "root_luks_uuid": LUKS_UUID, "root_filesystem_uuid": inner_uuid,
+            })
+            _configure_graphical_unlock(context, target)
+            env_file = stub.parent / UNLOCK_ENV_NAME
+            self.assertEqual(len(env_file.read_bytes()), 1024)
+            self.assertEqual(read_unlock_env(env_file), {})
+            cp_cfg = target / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            self.assertFalse(cp_cfg.exists())
 
     def test_release_refuses_encryption_before_any_commands(self):
         runner = FakeRunner()

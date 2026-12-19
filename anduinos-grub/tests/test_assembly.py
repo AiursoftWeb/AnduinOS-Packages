@@ -190,7 +190,12 @@ done
         self.assertIn("keystatus --shift", functions)
         self.assertIn("anduinos_unlock_try_graphics", functions)
         self.assertIn("anduinos_unlock_try_graphics", menu)
+        self.assertIn("anduinos_unlock_commit_gfx", functions)
+        self.assertIn("text mode fallback", menu)
         self.assertIn("anduinos_keyboard_us_tip", functions)
+        # Commit-on-success: trying graphics must not persist graphical before cryptomount.
+        try_gfx_body = functions.split("function anduinos_unlock_try_graphics {", 1)[1].split("\n}\n", 1)[0]
+        self.assertNotIn("anduinos_unlock_mode=graphical", try_gfx_body)
         # Never run bare load_env without an explicit variable allowlist.
         for line in functions.splitlines():
             stripped = line.strip()
@@ -220,6 +225,7 @@ done
             self.assertTrue(tip, f"Missing US fallback tip for {layout}")
             self.assertTrue(tip.isascii(), f"Non-ASCII fallback tip for {layout}: {tip}")
             self.assertFalse(any(ch in tip for ch in ('"', "$", "`", "\\", "\n")))
+        self.assertIn("M is on ',' (right of N)", assembly.US_FALLBACK_TIPS["fr"])
 
     def test_bootnext_compiles_for_both_architectures(self):
         if not (shutil.which("clang") and shutil.which("lld-link")):

@@ -135,7 +135,7 @@ def sbat_with_identity(data, module_version):
 
 US_FALLBACK_TIPS = {
     "de": "Y/Z swapped; - is right of 0; / is left of Right Shift",
-    "fr": "Q/A and W/Z swapped; M is right of L; top-row digits need no Shift",
+    "fr": "Q/A and W/Z swapped; M is on ',' (right of N); top-row digits need no Shift",
     "gb": "Shift+2 is @; Shift+3 is #; Shift+apostrophe is double-quote",
     "it": "- is right of 0; / is left of Right Shift; Shift+2 is @",
 }

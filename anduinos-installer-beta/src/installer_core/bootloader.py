@@ -24,7 +24,6 @@ from .boot_commands import build_boot_commands
 from .command import CommandRunner
 from .esp import (
     EspReuseInspection,
-    detect_legacy_uefi_graphics,
     nvram_boot_order,
     stale_vendor_nvram_entries,
     verify_nvram_entry,
@@ -187,7 +186,7 @@ class InstallBootloaderStep:
             if vendor_only:
                 emit_boundary(context, f"{prefix}-boot-files", "after")
         if context.plan.storage.encryption is EncryptionMode.LUKS2:
-            _configure_graphical_unlock(context, target, runner=self.runner)
+            _configure_graphical_unlock(context, target)
         self.runner.run(commands.configure, timeout=300)
         if explicit_nvram:
             if vendor_only:
@@ -382,13 +381,7 @@ def _encrypted_root_prefix(context: InstallContext) -> str:
     return "/@root" if context.plan.storage.filesystem is Filesystem.BTRFS else ""
 
 
-def _configure_graphical_unlock(
-    context: InstallContext,
-    target: Path,
-    *,
-    runner: CommandRunner | None = None,
-    legacy_text_mode: bool | None = None,
-) -> None:
+def _configure_graphical_unlock(context: InstallContext, target: Path) -> None:
     # grub-install has just created this installation's vendor stub. Verify
     # both volume identities before replacing its direct cryptomount command;
     # the existing later fallback step copies the exact configured chain.
@@ -406,36 +399,13 @@ def _configure_graphical_unlock(
     )
     atomic_write(stub, configured.encode(), 0o644)
 
-    use_text_mode = False
-    reason = ""
-    if legacy_text_mode is not None:
-        use_text_mode = bool(legacy_text_mode)
-        reason = "override"
-    elif context.plan.platform.firmware is Firmware.UEFI:
-        use_text_mode, reason = detect_legacy_uefi_graphics(runner)
-
+    # Pre-allocate a blank 1024-byte grubenv on the FAT32 ESP so the runtime
+    # GRUB blank-screen watchdog can persist text mode automatically if GOP
+    # graphics ever render blank, without install-time firmware heuristics.
     unlock_env = stub.parent / UNLOCK_ENV_NAME
     if unlock_env.is_symlink():
         raise RuntimeError("Encrypted EFI unlock environment is redirected")
-    env_payload = (
-        format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
-        if use_text_mode
-        else format_grubenv({})
-    )
-    atomic_write(unlock_env, env_payload, 0o644)
-
-    if use_text_mode:
-        context.log(
-            f"Legacy UEFI firmware detected ({reason}); defaulting boot unlock and GRUB menu to text mode"
-        )
-        control_panel_cfg = target / "etc/default/grub.d/99-anduinos-control-panel.cfg"
-        if not control_panel_cfg.exists() and not control_panel_cfg.is_symlink():
-            control_panel_cfg.parent.mkdir(parents=True, exist_ok=True)
-            atomic_write(
-                control_panel_cfg,
-                b'# Managed by AnduinOS Control Panel.\nGRUB_TERMINAL_OUTPUT="console"\n',
-                0o644,
-            )
+    atomic_write(unlock_env, format_grubenv({}), 0o644)
 
 
 def _verify_encrypted_boot_output(

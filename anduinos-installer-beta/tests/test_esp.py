@@ -9,11 +9,8 @@ from test_coexistence import windows_disk
 from installer_core.esp import (
     capture_esp_vendor_tree,
     capture_preserved_esp_tree,
-    detect_legacy_uefi_graphics,
     inspect_esp_for_reuse,
     inspect_nvram,
-    parse_efi_spec_version,
-    should_default_text_unlock,
     stale_vendor_nvram_entries,
     verify_nvram_entry,
     verify_preserved_esp_tree,
@@ -255,29 +252,6 @@ class EspInspectionTests(unittest.TestCase):
         live = {"a2104861-0478-4582-9766-863a4a351841"}
         self.assertEqual(stale_vendor_nvram_entries(output, live), ("0013", "0014"))
         self.assertEqual(stale_vendor_nvram_entries(output, set()), ())
-
-    def test_legacy_uefi_detection_triggers_only_on_pre_gop_efi_1x(self):
-        self.assertEqual(parse_efi_spec_version("[    0.000000] efi: EFI v2.31 by Lenovo\n"), (2, 31))
-        self.assertEqual(parse_efi_spec_version("efi: EFI v1.10 by Apple"), (1, 10))
-        self.assertEqual(parse_efi_spec_version("efi: EFI v2.70 by American Megatrends"), (2, 70))
-        # Only pre-UEFI 2.0 (EFI 1.x, no GOP by spec) defaults to text statically.
-        self.assertTrue(should_default_text_unlock((1, 10)))
-        self.assertTrue(should_default_text_unlock((1, 2)))
-        # UEFI 2.x (including 2.31 on Dell XPS 9360 / VMs) must not false-positive;
-        # runtime watchdog handles firmware whose GOP renders blank.
-        self.assertFalse(should_default_text_unlock((2, 0)))
-        self.assertFalse(should_default_text_unlock((2, 31)))
-        self.assertFalse(should_default_text_unlock((2, 70)))
-        self.assertFalse(should_default_text_unlock(None))
-        runner = FakeRunner()
-        runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v1.10 by Apple\n", "", 0)
-        detected, reason = detect_legacy_uefi_graphics(runner)
-        self.assertTrue(detected)
-        self.assertEqual(reason, "EFI v1.10")
-        runner.outputs[("dmesg",)] = ("[    0.000000] efi: EFI v2.31 by American Megatrends\n", "", 0)
-        detected, reason = detect_legacy_uefi_graphics(runner)
-        self.assertFalse(detected)
-        self.assertEqual(reason, "")
 
 
 if __name__ == "__main__":

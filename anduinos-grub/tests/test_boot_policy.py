@@ -1083,6 +1083,72 @@ class ConfigMigrationAndIntegrationTests(unittest.TestCase):
                 log.read_text(encoding="utf-8"),
             )
 
+    def test_patched_header_keeps_console_after_text_unlock(self):
+        header_path = Path("/etc/grub.d/00_header")
+        if not header_path.is_file():
+            self.skipTest("host /etc/grub.d/00_header unavailable")
+        patched = patch_mod.patch_header(header_path.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bin_dir = root / "bin"
+            bin_dir.mkdir()
+            probe = bin_dir / "grub-probe"
+            probe.write_text(
+                "#!/bin/sh\n"
+                'case "$*" in\n'
+                '  *--target=fs*) echo ext4 ;;\n'
+                '  *--target=abstraction*) echo "" ;;\n'
+                '  *--target=device*) echo /dev/sda1 ;;\n'
+                '  *--target=fs_uuid*) echo 11111111-2222-3333-4444-555555555555 ;;\n'
+                '  *--target=drive*) echo "(hd0,gpt2)" ;;\n'
+                '  *) exit 0 ;;\n'
+                "esac\n",
+                encoding="utf-8",
+            )
+            probe.chmod(0o755)
+            mkrelpath = bin_dir / "grub-mkrelpath"
+            mkrelpath.write_text('#!/bin/sh\necho "$1"\n', encoding="utf-8")
+            mkrelpath.chmod(0o755)
+            header_file = root / "00_header"
+            header_file.write_text(patched, encoding="utf-8")
+            header_file.chmod(0o755)
+
+            for terminal_output, expected_text, expected_gfx in (
+                ("gfxterm", "terminal_output console", "terminal_output gfxterm"),
+                ("gfxterm serial", "terminal_output console serial", "terminal_output gfxterm serial"),
+                ("console", None, "terminal_output console"),
+            ):
+                with self.subTest(terminal_output=terminal_output):
+                    env = {
+                        **os.environ,
+                        "PATH": f"{bin_dir}:{os.environ.get('PATH', '')}",
+                        "pkgdatadir": "/usr/share/grub",
+                        "grub_probe": str(probe),
+                        "grub_mkrelpath": str(mkrelpath),
+                        "GRUB_TERMINAL_OUTPUT": terminal_output,
+                        "GRUB_GFXMODE": "auto",
+                    }
+                    res = subprocess.run(
+                        [str(header_file)], env=env, text=True, capture_output=True
+                    )
+                    self.assertEqual(res.returncode, 0, res.stderr)
+                    if expected_text is not None:
+                        self.assertIn('if [ "${anduinos_unlock_in_text}" = "1" ]; then', res.stdout)
+                        self.assertIn('elif [ "${anduinos_unlock_mode}" = "text" ]; then', res.stdout)
+                        self.assertIn(f"  {expected_text}\n", res.stdout)
+                        self.assertIn(f"  {expected_gfx}\n", res.stdout)
+                    else:
+                        self.assertNotIn("anduinos_unlock_in_text", res.stdout)
+                        self.assertIn(expected_gfx, res.stdout)
+                    if GRUB_SCRIPT_CHECK:
+                        chk = subprocess.run(
+                            [GRUB_SCRIPT_CHECK],
+                            input=res.stdout,
+                            text=True,
+                            capture_output=True,
+                        )
+                        self.assertEqual(chk.returncode, 0, chk.stderr)
+
     def test_upstream_patch_anchors_fail_closed_on_drift(self):
         for fn in (
             patch_mod.patch_header,

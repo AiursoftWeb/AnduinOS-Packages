@@ -26,8 +26,6 @@ EFI_BOOT_ENTRY_RE = re.compile(
 EFI_BOOT_ORDER_RE = re.compile(
     r"^BootOrder:\s*(?P<order>[0-9A-Fa-f]{4}(?:,[0-9A-Fa-f]{4})*)\s*$"
 )
-PRE_GOP_EFI_SPEC_UPPER_BOUND = (2, 0)
-EFI_SPEC_VERSION_RE = re.compile(r"\bEFI\s+v(?P<major>\d+)\.(?P<minor>\d+)\b")
 
 
 @dataclass(frozen=True)
@@ -380,45 +378,3 @@ def stale_vendor_nvram_entries(
         if actual_uuid and actual_uuid not in live:
             stale.append(match.group("number").upper())
     return tuple(stale)
-
-
-def parse_efi_spec_version(kernel_log: str) -> tuple[int, int] | None:
-    """Parse the UEFI specification revision (e.g., EFI v2.31 -> (2, 31))."""
-    match = EFI_SPEC_VERSION_RE.search(kernel_log)
-    if match is None:
-        return None
-    major = int(match.group("major"))
-    minor_text = match.group("minor")
-    minor = int(minor_text) * 10 if len(minor_text) == 1 else int(minor_text)
-    return (major, minor)
-
-
-def should_default_text_unlock(
-    efi_version: tuple[int, int] | None,
-) -> bool:
-    """Return True only when firmware strictly predates UEFI 2.0 (no GOP spec).
-
-    UEFI 2.x firmware (including 2.31) varies widely across vendors and VMs;
-    do not guess heuristically at install time. Those systems start in
-    graphical mode and rely on the runtime unlock-grubenv watchdog to fall back
-    automatically with zero false positives if graphics ever render blank.
-    """
-    return efi_version is not None and efi_version < PRE_GOP_EFI_SPEC_UPPER_BOUND
-
-
-def detect_legacy_uefi_graphics(
-    runner: CommandRunner | None = None,
-) -> tuple[bool, str]:
-    """Detect pre-UEFI 2.0 firmware (EFI 1.x) that cannot provide GOP."""
-    efi_version: tuple[int, int] | None = None
-    if runner is not None:
-        try:
-            dmesg = runner.run(("dmesg",), check=False, timeout=10, log_output=False)
-            if dmesg.returncode == 0 and dmesg.stdout:
-                efi_version = parse_efi_spec_version(dmesg.stdout)
-        except (OSError, RuntimeError):
-            efi_version = None
-    if should_default_text_unlock(efi_version):
-        assert efi_version is not None
-        return True, f"EFI v{efi_version[0]}.{efi_version[1]:02d}"
-    return False, ""
