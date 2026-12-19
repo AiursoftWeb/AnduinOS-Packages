@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-tweaks</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS system performance and compatibility tweaks — optimized for interactive desktop responsiveness</PackageDescription>
     <Section>admin</Section>
@@ -24,8 +24,13 @@
 
   <ItemGroup>
     <IncludeFile Include="assets/60-anduinos-tweaks.conf" Target="/etc/sysctl.d/60-anduinos-tweaks.conf" />
+    <IncludeFile Include="assets/60-anduinos-io-scheduler.rules" Target="/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules" />
     <IncludeFile Include="assets/20-anduinos-shutdown-timeout.conf" Target="/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf" />
     <IncludeFile Include="assets/20-anduinos-spice-vdagent-shutdown-timeout.conf" Target="/usr/lib/systemd/system/spice-vdagentd.service.d/20-anduinos-shutdown-timeout.conf" />
+    <IncludeFile Include="assets/20-anduinos-low-priority.conf" Target="/usr/lib/systemd/system/apt-daily.service.d/20-anduinos-low-priority.conf" />
+    <IncludeFile Include="assets/20-anduinos-low-priority.conf" Target="/usr/lib/systemd/system/apt-daily-upgrade.service.d/20-anduinos-low-priority.conf" />
+    <IncludeFile Include="assets/20-anduinos-low-priority.conf" Target="/usr/lib/systemd/system/dpkg-db-backup.service.d/20-anduinos-low-priority.conf" />
+    <IncludeFile Include="assets/20-anduinos-man-db-low-priority.conf" Target="/usr/lib/systemd/system/man-db.service.d/20-anduinos-low-priority.conf" />
     <IncludeFile Include="assets/20-anduinos-btrfs-nocow.conf" Target="/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf" />
   </ItemGroup>
 
