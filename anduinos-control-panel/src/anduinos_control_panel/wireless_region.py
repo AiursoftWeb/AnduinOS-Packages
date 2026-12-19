@@ -381,8 +381,9 @@ def create_wireless_region_window(owner):
             def make_info_row(
                 title: str, *, emphasize: bool = False
             ) -> tuple[Adw.ActionRow, Gtk.Label]:
-                row = Adw.ActionRow(title=title)
-                value = Gtk.Label(valign=Gtk.Align.CENTER, wrap=True, xalign=1)
+                row = Adw.ActionRow(title=title, activatable=False)
+                row.set_focusable(False)
+                value = Gtk.Label(valign=Gtk.Align.CENTER, xalign=1)
                 value.add_css_class("heading" if emphasize else "dim-label")
                 row.add_suffix(value)
                 status_group.add(row)
