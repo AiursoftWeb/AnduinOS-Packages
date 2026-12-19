@@ -321,7 +321,7 @@ def create_wireless_region_window(owner):
                 modal=True,
                 title=_("Wireless Region"),
                 default_width=620,
-                default_height=620,
+                default_height=680,
             )
             self.owner = parent
             self.busy = False
