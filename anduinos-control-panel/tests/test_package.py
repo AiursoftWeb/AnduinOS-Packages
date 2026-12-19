@@ -82,6 +82,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(paths, {
             app.BOOT_SETTINGS_HELPER,
             "/usr/libexec/anduinos-control-panel/software-source-helper",
+            "/usr/libexec/anduinos-control-panel/wireless-region-helper",
         })
         self.assertFalse(policy.findall(".//annotate[@key='org.freedesktop.policykit.exec.allow_gui']"))
 
@@ -97,6 +98,21 @@ class PackageTests(unittest.TestCase):
         self.assertTrue((ROOT / "resources/icons/yast-upgrade.svg").is_file())
         topic = app.get_topic("programs.software-source")
         self.assertEqual(topic.handler, "software-source")
+        self.assertFalse(topic.command)
+
+    def test_wireless_region_module_helper_and_optional_package_contract(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        self.assertIsNotNone(package.find(".//Recommend[@Include='anduinos-network-tweaks']"))
+        self.assertIsNone(package.find(".//Dependency[@Include='anduinos-network-tweaks']"))
+        includes = {
+            node.attrib.get("Include")
+            for node in package.findall(".//*[@Include]")
+        }
+        self.assertIn("src/anduinos_control_panel/wireless_region.py", includes)
+        self.assertIn("scripts/wireless-region-helper", includes)
+        topic = app.get_topic("network.wireless-region")
+        self.assertIsNotNone(topic)
+        self.assertEqual(topic.handler, "wireless-region")
         self.assertFalse(topic.command)
 
 

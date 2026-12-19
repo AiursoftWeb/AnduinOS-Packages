@@ -196,6 +196,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         }
         self._ai_window: Adw.Window | None = None
         self._prediction_window: Adw.Window | None = None
+        self._wireless_region_window: Adw.Window | None = None
         self._flatseal_window: Adw.Window | None = None
         self._bottles_window: Adw.Window | None = None
         self._voice_install_window: Adw.Window | None = None
@@ -648,6 +649,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._clear_grid()
         why_installed = package_installed(WHY_AI_PACKAGE)
         bash_pred_installed = package_installed("anduinos-bash-guess-command")
+        network_tweaks_installed = package_installed("anduinos-network-tweaks")
         bottles_installed = flatpak_installed(BOTTLES_APP_ID)
         flatseal_installed = package_installed("flatseal")
         deja_dup_installed = command_available("deja-dup") or flatpak_installed(
@@ -664,6 +666,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         for tid, is_on in (
             ("ai.on-device", why_installed),
             ("ai.bash-predictions", bash_pred_installed),
+            ("network.wireless-region", network_tweaks_installed),
             ("accessibility.voice-typing", voice_typing_installed),
             ("programs.permissions", flatseal_installed),
             ("compatibility.windows", bottles_installed),
@@ -764,6 +767,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         network_actions = [
             action("network.firewall"),
+            action("network.wireless-region"),
             action(
                 "network.advanced",
                 (
@@ -853,6 +857,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             "voice-typing": self._open_voice_typing,
             "flatseal": self._open_flatseal,
             "bash-predictions": self._open_bash_predictions,
+            "wireless-region": self._open_wireless_region,
             "on-device-ai": self._show_ai_settings,
             "bottles": self._open_bottles,
             "backup": self._open_deja_dup,
@@ -2577,6 +2582,18 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 return False
             self._prediction_window.connect("close-request", closed)
         self._prediction_window.present()
+
+    def _open_wireless_region(self) -> None:
+        from .wireless_region import create_wireless_region_window
+        if self._wireless_region_window is None:
+            self._wireless_region_window = create_wireless_region_window(self)
+            def closed(_window):
+                self._wireless_region_window = None
+                return False
+            self._wireless_region_window.connect("close-request", closed)
+        else:
+            self._wireless_region_window.refresh()
+        self._wireless_region_window.present()
 
     def _open_voice_typing(self) -> None:
         if package_installed(VOICE_TYPING_PACKAGE):

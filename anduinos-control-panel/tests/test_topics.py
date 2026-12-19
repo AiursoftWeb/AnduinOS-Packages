@@ -37,6 +37,8 @@ class TopicCatalogTests(unittest.TestCase):
             "scanner": "hardware.scanners",
             "扫描仪": "hardware.scanners",
             "高级网络": "network.advanced",
+            "regdomain": "network.wireless-region",
+            "监管域": "network.wireless-region",
             "软件源": "programs.software-source",
             "mirror": "programs.software-source",
             "about": "system.about",
