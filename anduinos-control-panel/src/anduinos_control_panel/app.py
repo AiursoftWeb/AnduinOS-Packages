@@ -1236,7 +1236,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         icon_well.add_css_class("cp-applet-icon-well")
         icon_well.set_center_widget(
             _applet_icon_widget(
-                topic_icon, fallback_svg, self.get_display(), size=24
+                topic_icon, fallback_svg, self.get_display(), size=26
             )
         )
         row.append(icon_well)

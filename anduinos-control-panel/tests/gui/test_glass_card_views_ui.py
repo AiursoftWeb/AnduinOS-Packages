@@ -98,6 +98,14 @@ class GlassCardViewsUiTests(unittest.TestCase):
                 self.assertGreaterEqual(len(icon_cards), 20)
                 for applet in icon_cards:
                     self.assertTrue(applet.has_css_class("cp-applet-card"))
+                    # Large Icons must request 26px (>24px) so Fluent resolves
+                    # scalable full-color icons instead of 24px monochrome panel glyphs.
+                    row = applet.get_child()
+                    icon_well = row.get_first_child()
+                    icon_img = icon_well.get_center_widget()
+                    icon_name = icon_img.get_icon_name()
+                    if icon_name is None or not icon_name.endswith("-symbolic"):
+                        self.assertEqual(icon_img.get_pixel_size(), 26)
             finally:
                 window.destroy()
 
