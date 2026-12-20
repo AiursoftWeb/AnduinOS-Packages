@@ -25,21 +25,11 @@ class ComputerPage(Gtk.Box):
         self.memory_message = ''
         self.memory_pending = False
         self._scan_generation = 0
-        css = Gtk.CssProvider()
-        css.load_from_data(b'''
-            .computer-sheet { padding: 26px; border-radius: 20px; }
-            .computer-hero { padding: 4px 0 20px; }
-            .computer-brand { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
-            .computer-value { font-size: 15px; font-weight: 600; }
-            .computer-spec { padding: 11px 0; border-top: 1px solid alpha(@window_fg_color, .08); }
-            .computer-symbol { color: @accent_color; }
-        ''')
-        Gtk.StyleContext.add_provider_for_display(self.get_display(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True)
         scroll.set_overlay_scrolling(False)
-        clamp = Adw.Clamp(maximum_size=880, tightening_threshold=650)
+        clamp = Adw.Clamp(maximum_size=900, tightening_threshold=680)
         self.body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16,
-                            margin_top=22, margin_bottom=22, margin_start=22, margin_end=22)
+                            margin_top=20, margin_bottom=28, margin_start=24, margin_end=24)
         clamp.set_child(self.body)
         scroll.set_child(clamp)
         self.append(scroll)
@@ -65,15 +55,28 @@ class ComputerPage(Gtk.Box):
             self.render()
         return GLib.SOURCE_REMOVE
 
-    def _label(self, text, style=None):
-        label = Gtk.Label(label=text, xalign=0, wrap=True, selectable=True, hexpand=True)
+    def _label(self, text, style=None, *, selectable=True):
+        label = Gtk.Label(label=text, xalign=0, wrap=True, selectable=selectable, hexpand=True)
+        if selectable:
+            label.set_can_focus(False)
         if style:
             label.add_css_class(style)
         return label
 
+    def _sheet_box(self):
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class('card')
+        inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0,
+                        margin_top=22, margin_bottom=18, margin_start=24, margin_end=24)
+        card.append(inner)
+        return card, inner
+
     def _row(self, box, icon, title, value, detail=''):
-        row = Gtk.Box(spacing=16)
-        row.add_css_class('computer-spec')
+        sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+        sep.set_margin_top(2)
+        sep.set_margin_bottom(2)
+        box.append(sep)
+        row = Gtk.Box(spacing=16, margin_top=9, margin_bottom=9)
         if icon in {'processor-symbolic', 'memory-symbolic', 'graphics-card-symbolic', 'motherboard-symbolic'}:
             path = Path('/usr/share/anduinos-driver-center/illustrations') / (icon + '.svg')
             if not path.is_file():
@@ -81,16 +84,16 @@ class ComputerPage(Gtk.Box):
             image = Gtk.Image.new_from_gicon(Gio.FileIcon.new(Gio.File.new_for_path(str(path))))
         else:
             image = Gtk.Image.new_from_icon_name(icon)
-        image.set_pixel_size(22)
-        image.add_css_class('computer-symbol')
+        image.set_pixel_size(20)
+        image.add_css_class('accent')
         image.set_valign(Gtk.Align.CENTER)
         row.append(image)
-        label = self._label(title, 'dim-label')
+        label = self._label(title, 'dim-label', selectable=False)
         label.set_hexpand(False)
-        label.set_size_request(105, -1)
+        label.set_size_request(112, -1)
         row.append(label)
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3, hexpand=True)
-        content.append(self._label(value or _('Not available'), 'computer-value'))
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+        content.append(self._label(value or _('Not available'), 'heading'))
         if detail:
             content.append(self._label(detail, 'dim-label'))
         row.append(content)
@@ -129,24 +132,21 @@ class ComputerPage(Gtk.Box):
             self.body.remove(child)
             child = following
         info = self.info
-        sheet = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        sheet.add_css_class('card')
-        sheet.add_css_class('computer-sheet')
-        hero = Gtk.Box(spacing=20)
-        hero.add_css_class('computer-hero')
+        sheet_card, sheet = self._sheet_box()
+        hero = Gtk.Box(spacing=20, margin_bottom=16)
         if info.anduinos:
             path = Path('/usr/share/anduinos-driver-center/illustrations/anduinos-logo.svg')
             if not path.is_file():
                 path = Path(__file__).resolve().parents[2] / 'resources/anduinos-logo.svg'
             picture = Gtk.Picture.new_for_filename(str(path))
-            picture.set_size_request(80, 80)
+            picture.set_size_request(76, 76)
             picture.set_content_fit(Gtk.ContentFit.CONTAIN)
             hero.append(picture)
         heading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
-        heading.append(self._label(info.system or _('About This Computer'), 'computer-brand'))
+        heading.append(self._label(info.system or _('About This Computer'), 'title-1', selectable=False))
         if info.model:
-            heading.append(self._label(info.model, 'title-3'))
-        heading.append(self._label(_('Hardware overview'), 'dim-label'))
+            heading.append(self._label(info.model, 'title-3', selectable=False))
+        heading.append(self._label(_('Hardware overview'), 'dim-label', selectable=False))
         hero.append(heading)
         sheet.append(hero)
         cpu = info.cpu
@@ -173,13 +173,13 @@ class ComputerPage(Gtk.Box):
         self._row(sheet, 'motherboard-symbolic', _('Motherboard'), info.board)
         self._row(sheet, 'x-office-calendar-symbolic', _('System installation date'),
                   info.install_date.strftime('%x') if info.install_date else _('Unknown'))
-        self.body.append(sheet)
+        self.body.append(sheet_card)
 
         if self.expanded:
-            details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            details.add_css_class('card')
-            details.add_css_class('computer-sheet')
-            details.append(self._label(_('Detailed specifications'), 'title-2'))
+            details_card, details = self._sheet_box()
+            details_title = self._label(_('Detailed specifications'), 'title-2', selectable=False)
+            details_title.set_margin_bottom(10)
+            details.append(details_title)
             self._row(details, 'application-x-firmware-symbolic', _('BIOS / UEFI'), info.bios)
             cpu_details = ['%s: %s' % (key, cpu[key]) for key in
                            ('Architecture', 'L1d cache', 'L1i cache', 'L2 cache', 'L3 cache', 'Virtualization') if cpu.get(key)]
@@ -204,7 +204,7 @@ class ComputerPage(Gtk.Box):
                 self._row(details, 'memory-symbolic', _('Memory module'),
                           ' · '.join(filter(None, [module.get('Size'), module.get('Type'), module.get('Manufacturer')])),
                           '\n'.join('%s: %s' % (key, value) for key, value in module.items() if key not in {'Size', 'Type', 'Manufacturer'}))
-            self.body.append(details)
+            self.body.append(details_card)
             memory_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             if not self.memory_attempted:
                 memory_box.append(self._label(_('Memory type and speed require optional administrator authentication.'), 'dim-label'))
@@ -223,11 +223,11 @@ class ComputerPage(Gtk.Box):
         self.body.append(toggle)
 
     def _section(self, title):
-        section = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        section.add_css_class('card')
-        section.add_css_class('computer-sheet')
-        section.append(self._label(title, 'title-2'))
-        self.body.append(section)
+        card, section = self._sheet_box()
+        heading = self._label(title, 'title-2', selectable=False)
+        heading.set_margin_bottom(10)
+        section.append(heading)
+        self.body.append(card)
         return section
 
     def _usage_row(self, section, icon, title, used, total, detail=''):

@@ -683,17 +683,17 @@ class WindowScanTests(unittest.TestCase):
                             self.assertEqual(window.stack.get_visible_child_name(), target)
                         window._select_page(selected)
                         self.assertEqual(window.stack.get_visible_child_name(), selected)
-                        expected = ("home", "graphics-0", "audio", "printing", "xbox", "secure-boot",
-                                    "encryption", "recovery", "firmware", "computer")
+                        expected = ("home", "computer", "graphics-0", "audio", "printing", "xbox",
+                                    "firmware", "secure-boot", "encryption", "recovery")
                         self.assertEqual(window.stack.get_pages().get_n_items(), len(expected))
                         for index, page_name in enumerate(expected):
                             self.assertIsNotNone(window.stack.get_child_by_name(page_name))
                             self.assertEqual(window.device_list.get_row_at_index(index).page_name,
                                              page_name)
                         self.assertIsNone(window.device_list.get_row_at_index(len(expected)))
-                        secure_row = window.device_list.get_row_at_index(5)
+                        secure_row = window.device_list.get_row_at_index(7)
                         self.assertEqual(secure_row.subtitle_label.get_label(), "Disabled")
-                        graphics_row = window.device_list.get_row_at_index(1)
+                        graphics_row = window.device_list.get_row_at_index(2)
                         self.assertEqual(graphics_row.subtitle_label.get_label(), "Driver status: Unknown")
                         self.assertTrue(window.refresh_button.get_sensitive())
                         self.assertFalse(window._rebuilding_navigation)
@@ -1112,5 +1112,88 @@ class WindowScanTests(unittest.TestCase):
                 fresh_hero_labels = [w.get_label() for w in descendants(fresh_hero) if isinstance(w, Gtk.Label)]
                 self.assertIn("Secure Boot", fresh_hero_labels)
                 self.assertNotIn("Support needs attention", fresh_hero_labels)
+            finally:
+                window.destroy()
+
+    def test_home_health_spotlight_prioritizes_issues_and_goes_all_green_for_community(self):
+        from anduinos_driver_center.encryption import EncryptionState
+        from anduinos_driver_center.intel_graphics import IntelDevice, IntelSnapshot
+
+        ready_sb = self._ready_secure_boot()
+        xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+        dkms = DkmsState()
+        audio_ok = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        audio_bad = AudioState(
+            PackageState("firmware-sof-anduinos", False, None),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            False, True, (), (),
+        )
+        printing_ok = PrintingState(True, True, (), (), None, (), (), (), ())
+        uninstalled_recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
+            try:
+                # 1. All-healthy Community system (even with BIOS SB disabled + paused printer queue):
+                #    NEVER nags about Pro Recovery/Encryption, disabled SB, or paused print queue -> All Green!
+                paused_queue_printing = PrintingState(True, True, ("Office",), ("Office",), None, (), (), (), ())
+                ok_home = window._home_page(
+                    GraphicsScan(), ready_sb, xbox, audio_ok, paused_queue_printing,
+                    dkms, uninstalled_recovery, EncryptionState(),
+                )
+                ok_hero = next(w for w in descendants(ok_home) if w.has_css_class("hero-card"))
+                self.assertTrue(ok_hero.has_css_class("hero-healthy"))
+                ok_labels = [w.get_label() for w in descendants(ok_hero) if isinstance(w, Gtk.Label)]
+                self.assertIn("All Systems Ready", ok_labels)
+                self.assertNotIn("Recovery Environment", ok_labels)
+                apply_btn = next(
+                    w for w in descendants(ok_home)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Apply Changes"
+                )
+                self.assertFalse(apply_btn.has_css_class("suggested-action"))
+
+                # 2. Broken Audio + missing Intel acceleration packages -> Audio surfaces first, Intel chip second!
+                intel_scan = GraphicsScan(
+                    intel=IntelSnapshot(devices=(IntelDevice("0000:00:02.0", "Intel Iris Xe", "i915", "8086:9a49", True, ()),)),
+                    intel_acceleration_packages=(PackageState("intel-media-va-driver-non-free:amd64", False, None),),
+                )
+                bad_home = window._home_page(
+                    intel_scan, ready_sb, xbox, audio_bad, printing_ok,
+                    dkms, uninstalled_recovery, EncryptionState(),
+                )
+                bad_hero = next(w for w in descendants(bad_home) if w.has_css_class("hero-card"))
+                self.assertTrue(bad_hero.has_css_class("hero-warning"))
+                bad_labels = [w.get_label() for w in descendants(bad_hero) if isinstance(w, Gtk.Label)]
+                self.assertIn("Audio Support", bad_labels)
+                self.assertIn("Intel Graphics", bad_labels)
+
+                # 3. Printing enabled but CUPS stopped -> triggers Hero warning.
+                stopped_printing = PrintingState(False, True, (), (), None, (), (), (), ())
+                print_home = window._home_page(
+                    GraphicsScan(), ready_sb, xbox, audio_ok, stopped_printing,
+                    dkms, uninstalled_recovery, EncryptionState(),
+                )
+                print_hero = next(w for w in descendants(print_home) if w.has_css_class("hero-card"))
+                self.assertTrue(print_hero.has_css_class("hero-warning"))
+                self.assertIn(
+                    "Printing Support",
+                    [w.get_label() for w in descendants(print_hero) if isinstance(w, Gtk.Label)],
+                )
             finally:
                 window.destroy()

@@ -65,6 +65,133 @@ PRO_URL = "https://www.anduinos.com/pro"
 HELPER = "/usr/libexec/anduinos-driver-center/driver-helper"
 HELPER_SUCCESS_MESSAGE = "Driver operation completed successfully."
 
+# AnduinOS Glass Card v1.3 (Tier 2: Focus — serious hardware/system management).
+# Strictly official Libadwaita variables, zero private selectors, zero hardcoded accent.
+GLASS_CARD_CSS = """
+window.dc-glass-window {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
+}
+window.dc-glass-window headerbar { background: transparent; box-shadow: none; }
+.dc-sidebar { background-color: transparent; }
+
+window.dc-glass-window.is-dark {
+  background-image:
+    radial-gradient(circle at 86% 6%, color-mix(in srgb, #2d7a9c 18%, transparent) 0%, transparent 48%),
+    linear-gradient(225deg, color-mix(in srgb, #2e5d8c 16%, transparent) 0%, transparent 54%),
+    linear-gradient(155deg, #16202e 0%, #111824 56%, #0e141f 100%);
+  --sidebar-bg-color: rgb(0 0 0 / 44%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 38%);
+  --sidebar-shade-color: rgb(0 0 0 / 26%);
+  --sidebar-border-color: rgb(255 255 255 / 8%);
+  --popover-bg-color: oklch(22% 0.024 255);
+  --dc-surface: rgb(255 255 255 / 5%);
+  --dc-surface-hover: rgb(255 255 255 / 9%);
+  --dc-surface-border: rgb(255 255 255 / 9%);
+  --dc-glint: inset 0 1px 0 rgb(255 255 255 / 11%);
+  --dc-active-bg: color-mix(in srgb, var(--accent-bg-color) 22%, rgb(255 255 255 / 4%));
+  --dc-active-border: color-mix(in srgb, var(--accent-color) 32%, transparent);
+}
+window.dc-glass-window.is-light {
+  background-image:
+    radial-gradient(circle at 86% 6%, color-mix(in srgb, #b8daf0 22%, transparent) 0%, transparent 48%),
+    linear-gradient(155deg, #eef3f8 0%, #f5f7fb 58%, #ecf1f7 100%);
+  --sidebar-bg-color: rgb(15 23 42 / 8%);
+  --sidebar-backdrop-color: rgb(15 23 42 / 6%);
+  --sidebar-shade-color: rgb(15 23 42 / 9%);
+  --sidebar-border-color: rgb(15 23 42 / 10%);
+  --popover-bg-color: oklch(99% 0.005 255);
+  --dc-surface: rgb(255 255 255 / 78%);
+  --dc-surface-hover: rgb(255 255 255 / 94%);
+  --dc-surface-border: rgb(15 23 42 / 8%);
+  --dc-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --dc-active-bg: color-mix(in srgb, var(--accent-bg-color) 13%, rgb(255 255 255 / 78%));
+  --dc-active-border: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
+}
+
+window.dc-glass-window .card,
+window.dc-glass-window preferencesgroup list.boxed-list {
+  background-color: var(--dc-surface);
+  border: 1px solid var(--dc-surface-border);
+  border-radius: 14px;
+  box-shadow: var(--dc-glint);
+}
+window.dc-glass-window preferencesgroup list.boxed-list > row {
+  background-color: transparent;
+}
+window.dc-glass-window button.overview-card {
+  padding: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+window.dc-glass-window button.overview-card:hover {
+  background-color: var(--dc-surface-hover);
+  border-color: color-mix(in srgb, var(--accent-color) 32%, var(--dc-surface-border));
+}
+window.dc-glass-window .hero-card { padding: 0; }
+window.dc-glass-window .hero-card.hero-warning {
+  background-color: color-mix(in srgb, @warning_color 8%, var(--dc-surface));
+  border-color: alpha(@warning_color, 0.30);
+}
+window.dc-glass-window .hero-card.hero-accent {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 8%, var(--dc-surface));
+  border-color: color-mix(in srgb, var(--accent-color) 30%, var(--dc-surface-border));
+}
+window.dc-glass-window .hero-card.hero-healthy {
+  background-color: color-mix(in srgb, @success_color 9%, var(--dc-surface));
+  border-color: alpha(@success_color, 0.32);
+}
+.dc-hero-badge { border-radius: 16px; }
+.dc-issue-chip {
+  border-radius: 999px;
+  padding: 2px 10px;
+  min-height: 26px;
+  background-color: alpha(@window_fg_color, 0.08);
+  border: 1px solid var(--dc-surface-border);
+}
+.dc-issue-chip:hover {
+  background-color: var(--dc-surface-hover);
+  border-color: color-mix(in srgb, var(--accent-color) 32%, var(--dc-surface-border));
+}
+window.dc-glass-window list.navigation-sidebar { background: transparent; }
+window.dc-glass-window list.navigation-sidebar > row {
+  border-radius: 12px;
+  border: 1px solid transparent;
+  margin: 1px 0;
+}
+window.dc-glass-window list.navigation-sidebar > row:selected {
+  background-color: var(--dc-active-bg);
+  border-color: var(--dc-active-border);
+}
+.dc-nav-section { letter-spacing: 0.04em; font-weight: 700; }
+.dc-icon-tray {
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--accent-bg-color) 14%, transparent);
+  color: var(--accent-color);
+}
+.dc-icon-tray.tone-success {
+  background-color: alpha(@success_color, 0.14);
+  color: @success_color;
+}
+.dc-icon-tray.tone-warning {
+  background-color: alpha(@warning_color, 0.16);
+  color: @warning_color;
+}
+.dc-icon-tray.tone-neutral {
+  background-color: alpha(@window_fg_color, 0.09);
+  color: @window_fg_color;
+}
+.status-pill { border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.recommended-pill { color: var(--accent-color); background-color: color-mix(in srgb, var(--accent-bg-color) 16%, transparent); }
+.in-use-pill, .success-pill { color: @success_color; background-color: alpha(@success_color, 0.15); }
+.installed-pill { color: @window_fg_color; background-color: alpha(@window_fg_color, 0.10); }
+.pro-pill, .warning-pill { color: @warning_color; background-color: alpha(@warning_color, 0.16); }
+.driver-footer { border-top: 1px solid var(--dc-surface-border); background-color: var(--dc-surface); }
+"""
+
 
 def _command_output_summary(output: str, marker: str) -> str | None:
     """Return the last output line emitted by one command in the helper log."""
@@ -127,15 +254,15 @@ def _illustration(name: str) -> Gtk.Picture:
     picture = Gtk.Picture.new_for_filename(str(_resource_path(name)))
     picture.set_content_fit(Gtk.ContentFit.CONTAIN)
     picture.set_can_shrink(True)
-    picture.set_size_request(112, 112)
+    picture.set_size_request(96, 96)
     picture.set_halign(Gtk.Align.END)
     picture.set_valign(Gtk.Align.CENTER)
     return picture
 
 
-def _large_app_icon(width: int = 260, height: int = 180) -> Gtk.Image:
+def _large_app_icon(width: int = 88, height: int = 88) -> Gtk.Image:
     icon = Gtk.Image.new_from_icon_name(APP_ID)
-    icon.set_pixel_size(144)
+    icon.set_pixel_size(min(width, height))
     icon.set_size_request(width, height)
     icon.set_halign(Gtk.Align.CENTER)
     icon.set_valign(Gtk.Align.CENTER)
@@ -194,104 +321,62 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             self._firmware_request_received,
         )
 
+        self.add_css_class("dc-glass-window")
         css = Gtk.CssProvider()
-        css.load_from_data(
-            b"""
-            .status-pill {
-                border-radius: 999px;
-                padding: 3px 9px;
-                font-weight: 600;
-            }
-            .recommended-pill {
-                color: @accent_color;
-                background-color: alpha(@accent_color, 0.15);
-            }
-            .in-use-pill {
-                color: @success_color;
-                background-color: alpha(@success_color, 0.15);
-            }
-            .installed-pill {
-                color: @window_fg_color;
-                background-color: alpha(@window_fg_color, 0.10);
-            }
-            .pro-pill {
-                color: @warning_color;
-                background-color: alpha(@warning_color, 0.16);
-            }
-            .success-pill {
-                color: @success_color;
-                background-color: alpha(@success_color, 0.14);
-            }
-            .warning-pill {
-                color: @warning_color;
-                background-color: alpha(@warning_color, 0.14);
-            }
-            .overview-card {
-                padding: 0;
-            }
-            .overview-card:hover {
-                background-color: alpha(@accent_color, 0.10);
-            }
-            .hero-card {
-                padding: 0;
-            }
-            list.navigation-list {
-                background: transparent;
-            }
-            list.navigation-list row {
-                border: none;
-                border-radius: 10px;
-                margin: 2px 0;
-                outline: none;
-                box-shadow: none;
-            }
-            list.navigation-list row:hover {
-                background-color: alpha(@view_fg_color, 0.07);
-            }
-            list.navigation-list row:selected {
-                background-color: alpha(@accent_color, 0.28);
-                outline: none;
-                box-shadow: none;
-            }
-            .driver-footer {
-                border-top: 1px solid alpha(@borders, 0.7);
-                background-color: alpha(@window_bg_color, 0.96);
-            }
-            .intel-acceleration button.suggested-action:not(:disabled) {
-                background-color: @blue_4;
-                color: white;
-            }
-            .intel-acceleration button.suggested-action:hover:not(:disabled),
-            .intel-acceleration button.suggested-action:active:not(:disabled) {
-                background-color: @blue_5;
-            }
-            """
-        )
+        css.load_from_data(GLASS_CARD_CSS.encode("utf-8"))
         Gtk.StyleContext.add_provider_for_display(
             self.get_display(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
+        self._style_manager = Adw.StyleManager.get_default()
+        self._style_manager.connect("notify::dark", self._sync_theme_classes)
+        self._sync_theme_classes()
 
         self.split = Adw.OverlaySplitView()
-        self.split.set_min_sidebar_width(220)
-        self.split.set_max_sidebar_width(290)
-        self.split.set_sidebar_width_fraction(0.28)
+        self.split.set_min_sidebar_width(236)
+        self.split.set_max_sidebar_width(288)
+        self.split.set_sidebar_width_fraction(0.24)
         self.set_content(self.split)
 
-        sidebar_header = Adw.HeaderBar()
-        sidebar_header.set_show_end_title_buttons(False)
-        sidebar_header.set_title_widget(
-            Adw.WindowTitle.new(_("AnduinOS Driver Center"), "AnduinOS")
-        )
         sidebar_toolbar = Adw.ToolbarView()
-        sidebar_toolbar.add_top_bar(sidebar_header)
+        sidebar_toolbar.add_css_class("dc-sidebar")
+
+        brand_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        brand_bar.set_margin_top(14)
+        brand_bar.set_margin_bottom(8)
+        brand_bar.set_margin_start(14)
+        brand_bar.set_margin_end(14)
+        start_controls = Gtk.WindowControls(side=Gtk.PackType.START)
+        start_controls.set_visible(not start_controls.get_empty())
+        start_controls.connect(
+            "notify::empty",
+            lambda ctrl, _p: ctrl.set_visible(not ctrl.get_empty()),
+        )
+        brand_bar.append(start_controls)
+        brand_icon = Gtk.Image.new_from_icon_name(APP_ID)
+        brand_icon.set_pixel_size(28)
+        brand_bar.append(brand_icon)
+        brand_titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+        brand_titles.set_valign(Gtk.Align.CENTER)
+        brand_name = Gtk.Label(label=_("Driver Center"), xalign=0)
+        brand_name.add_css_class("heading")
+        brand_sub = Gtk.Label(label="AnduinOS", xalign=0)
+        brand_sub.add_css_class("caption")
+        brand_sub.add_css_class("dim-label")
+        brand_titles.append(brand_name)
+        brand_titles.append(brand_sub)
+        brand_bar.append(brand_titles)
+        brand_handle = Gtk.WindowHandle()
+        brand_handle.set_child(brand_bar)
+        sidebar_toolbar.add_top_bar(brand_handle)
 
         self.sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.sidebar.set_margin_top(12)
-        self.sidebar.set_margin_bottom(12)
-        self.sidebar.set_margin_start(12)
-        self.sidebar.set_margin_end(12)
+        self.sidebar.set_margin_top(4)
+        self.sidebar.set_margin_bottom(14)
+        self.sidebar.set_margin_start(10)
+        self.sidebar.set_margin_end(10)
         self.device_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
-        self.device_list.add_css_class("navigation-list")
+        self.device_list.add_css_class("navigation-sidebar")
+        self.device_list.set_header_func(self._sidebar_header_func)
         self.device_list.connect("row-selected", self._row_selected)
         self.sidebar.append(self.device_list)
         sidebar_scroll = _scrolled_window()
@@ -303,17 +388,17 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         header = Adw.HeaderBar()
         self.page_title = Adw.WindowTitle.new(_("Home"), "")
         header.set_title_widget(self.page_title)
-        self.refresh_button = Gtk.Button(
-            icon_name="view-refresh-symbolic", tooltip_text=_("Scan again")
-        )
-        self.refresh_button.connect("clicked", lambda _button: self.refresh())
-        header.pack_end(self.refresh_button)
         menu = Gio.Menu()
         menu.append(_("About Driver Center"), "app.about")
         menu_button = Gtk.MenuButton(icon_name="open-menu-symbolic")
         menu_button.set_tooltip_text(_("Main Menu"))
         menu_button.set_menu_model(menu)
         header.pack_end(menu_button)
+        self.refresh_button = Gtk.Button(
+            icon_name="view-refresh-symbolic", tooltip_text=_("Scan again")
+        )
+        self.refresh_button.connect("clicked", lambda _button: self.refresh())
+        header.pack_end(self.refresh_button)
         self.sidebar_toggle = Gtk.ToggleButton(icon_name="sidebar-show-symbolic")
         self.sidebar_toggle.connect(
             "toggled",
@@ -341,12 +426,38 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self.refresh()
         self._firmware_manager.start()
 
+    def _sync_theme_classes(self, *_args) -> None:
+        is_dark = self._style_manager.get_dark()
+        self.remove_css_class("is-dark" if not is_dark else "is-light")
+        self.add_css_class("is-dark" if is_dark else "is-light")
+
+    @staticmethod
+    def _sidebar_header_func(row: Gtk.ListBoxRow, before: Gtk.ListBoxRow | None) -> None:
+        section = getattr(row, "section_title", None)
+        prev_section = getattr(before, "section_title", None) if before is not None else None
+        if section and section != prev_section:
+            label = Gtk.Label(label=section, xalign=0)
+            label.add_css_class("caption")
+            label.add_css_class("dim-label")
+            label.add_css_class("dc-nav-section")
+            label.set_margin_top(14 if before is not None else 4)
+            label.set_margin_bottom(4)
+            label.set_margin_start(10)
+            label.set_margin_end(10)
+            row.set_header(label)
+        else:
+            row.set_header(None)
+
     def _sync_sidebar_controls(self, *_args) -> None:
         self.sidebar_toggle.set_visible(self.split.get_collapsed())
         if self.sidebar_toggle.get_active() != self.split.get_show_sidebar():
             self.sidebar_toggle.set_active(self.split.get_show_sidebar())
 
     def _clear(self, widget: Gtk.Widget) -> None:
+        if isinstance(widget, Gtk.ListBox):
+            while (row := widget.get_row_at_index(0)) is not None:
+                widget.remove(row)
+            return
         child = widget.get_first_child()
         while child:
             next_child = child.get_next_sibling()
@@ -419,7 +530,14 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self._clear(self.device_list)
         self._clear(self.stack)
 
-        home_row = self._device_row("go-home-symbolic", _("Home"), _("System status"))
+        section_overview = _("Overview")
+        section_hardware = _("Hardware & Drivers")
+        section_system = _("Firmware & Security")
+
+        home_row = self._device_row(
+            "go-home-symbolic", _("Home"), _("System status"),
+            section=section_overview,
+        )
         home_row.page_name = "home"
         home_row.page_title = _("Home")
         self.device_list.append(home_row)
@@ -429,6 +547,19 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             "home",
         )
 
+        computer_row = self._device_row(
+            "computer-symbolic", _("About This Computer"), _("Hardware overview"),
+            section=section_overview,
+        )
+        computer_row.page_name = "computer"
+        computer_row.page_title = _("About This Computer")
+        self.device_list.append(computer_row)
+        if self._computer_page is None:
+            self._computer_page = ComputerPage()
+        else:
+            self._computer_page.reload()
+        self.stack.add_named(self._computer_page, "computer")
+
         for index, device in enumerate(graphics):
             if graphics_scan.intel and any(
                 intel.address in device.identifier for intel in graphics_scan.intel.devices
@@ -436,14 +567,27 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 continue
             label = device.title
             subtitle = self._graphics_navigation_summary(device)
-            row = self._device_row("video-display-symbolic", label, subtitle)
+            recommended = self._recommended_driver(device)
+            if device.restart_required or device.active_driver_healthy is False:
+                gfx_tone = "warning"
+            elif recommended and (not recommended.installed or recommended.update_available):
+                gfx_tone = "accent"
+            else:
+                gfx_tone = None
+            row = self._device_row(
+                "video-display-symbolic", label, subtitle,
+                section=section_hardware, tone=gfx_tone,
+            )
             row.page_name = f"graphics-{index}"
             row.page_title = device.title
             self.device_list.append(row)
             self.stack.add_named(self._graphics_page(device, secure_boot), row.page_name)
 
         if graphics_scan.intel and graphics_scan.intel.devices:
-            row = self._device_row("video-display-symbolic", "Intel Graphics", _("Kernel module"))
+            row = self._device_row(
+                "video-display-symbolic", "Intel Graphics", _("Kernel module"),
+                section=section_hardware,
+            )
             row.page_name = "intel-graphics"
             row.page_title = "Intel Graphics"
             self.device_list.append(row)
@@ -457,6 +601,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         audio_row = self._device_row(
             "audio-card-symbolic", _("Audio"),
             _("Audio support ready") if audio.ready else _("Support needs attention"),
+            section=section_hardware,
+            tone=None if audio.ready else "warning",
         )
         audio_row.page_name = "audio"
         audio_row.page_title = _("Audio")
@@ -464,16 +610,21 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self.stack.add_named(self._audio_page(audio), "audio")
 
         printer_count = len(printing.printers)
+        printing_tone: str | None = None
         if not printing.service_running:
             printing_subtitle = (
                 _("Printing service stopped")
                 if printing.startup_enabled
                 else _("Printing support disabled.")
             )
+            if printing.startup_enabled:
+                printing_tone = "warning"
         elif printing.missing_required_packages:
             printing_subtitle = _("Support needs attention")
+            printing_tone = "warning"
         elif printing.disabled_printers:
             printing_subtitle = _("Some queues are paused")
+            printing_tone = "warning"
         elif not printing.printers:
             printing_subtitle = _("No printers configured")
         else:
@@ -483,13 +634,19 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 printer_count,
             ) % printer_count
         printing_row = self._device_row(
-            "printer-symbolic", _("Printing Support"), printing_subtitle
+            "printer-symbolic", _("Printing Support"), printing_subtitle,
+            section=section_hardware, tone=printing_tone,
         )
         printing_row.page_name = "printing"
         printing_row.page_title = _("Printing Support")
         self.device_list.append(printing_row)
         self.stack.add_named(self._printing_page(printing), "printing")
 
+        xbox_tone = (
+            None
+            if xbox.status in {XboxStatus.LOADED, XboxStatus.READY, XboxStatus.NOT_INSTALLED}
+            else "warning"
+        )
         xbox_row = self._device_row(
             "input-gaming-symbolic", _("Xbox Controller"),
             (
@@ -501,16 +658,33 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     else _("Support needs attention")
                 )
             ),
+            section=section_hardware, tone=xbox_tone,
         )
         xbox_row.page_name = "xbox"
         xbox_row.page_title = _("Xbox Controller")
         self.device_list.append(xbox_row)
         self.stack.add_named(self._xbox_page(xbox, secure_boot), "xbox")
 
-        secure_boot_label = _secure_boot_summary(secure_boot, dkms)[0]
+        firmware_snapshot = self._firmware_manager.snapshot
+        firmware_row = self._device_row(
+            "application-x-firmware-symbolic",
+            _("Device Firmware"),
+            self._firmware_navigation_summary(firmware_snapshot),
+            section=section_system,
+            tone=self._firmware_navigation_tone(firmware_snapshot),
+        )
+        firmware_row.page_name = "firmware"
+        firmware_row.page_title = _("Device Firmware")
+        self._firmware_row = firmware_row
+        self.device_list.append(firmware_row)
+        self.stack.add_named(self._firmware_page(firmware_snapshot), "firmware")
+
+        secure_boot_label, _sb_sub, secure_boot_class = _secure_boot_summary(secure_boot, dkms)
         secure_row = self._device_row(
             "security-high-symbolic", _("Secure Boot"),
             secure_boot_label,
+            section=section_system,
+            tone="warning" if secure_boot_class == "warning-pill" else None,
         )
         secure_row.page_name = "secure-boot"
         secure_row.page_title = _("Secure Boot")
@@ -521,43 +695,29 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             encryption = self._encryption
             encryption_row = self._device_row(
                 "changes-prevent-symbolic", _("Disk Encryption"), encryption_summary(encryption),
+                section=section_system,
             )
             encryption_row.page_name = "encryption"
             encryption_row.page_title = _("Disk Encryption")
             self.device_list.append(encryption_row)
             self.stack.add_named(create_encryption_page(self, encryption, recovery), "encryption")
 
+            recovery_reason = repair_step(recovery, secure_boot)[1]
+            recovery_tone = (
+                "warning"
+                if encryption.root.filesystem != "ext4"
+                and recovery_reason not in {"healthy", "bootloader-unsupported", "bootloader-unknown"}
+                and not (recovery.partition is False and not recovery.devices)
+                else None
+            )
             recovery_row = self._device_row(
-                "drive-harddisk-symbolic", _("Recovery Environment"), _("System status")
+                "drive-harddisk-symbolic", _("Recovery Environment"), _("System status"),
+                section=section_system, tone=recovery_tone,
             )
             recovery_row.page_name = "recovery"
             recovery_row.page_title = _("Recovery Environment")
             self.device_list.append(recovery_row)
             self.stack.add_named(self._recovery_page(recovery, secure_boot), "recovery")
-
-        firmware_snapshot = self._firmware_manager.snapshot
-        firmware_row = self._device_row(
-            "application-x-firmware-symbolic",
-            _("Device Firmware"),
-            self._firmware_navigation_summary(firmware_snapshot),
-        )
-        firmware_row.page_name = "firmware"
-        firmware_row.page_title = _("Device Firmware")
-        self._firmware_row = firmware_row
-        self.device_list.append(firmware_row)
-        self.stack.add_named(self._firmware_page(firmware_snapshot), "firmware")
-
-        computer_row = self._device_row(
-            "computer-symbolic", _("About This Computer"), _("Hardware overview")
-        )
-        computer_row.page_name = "computer"
-        computer_row.page_title = _("About This Computer")
-        self.device_list.append(computer_row)
-        if self._computer_page is None:
-            self._computer_page = ComputerPage()
-        else:
-            self._computer_page.reload()
-        self.stack.add_named(self._computer_page, "computer")
 
         selected = None
         row = self.device_list.get_row_at_index(0)
@@ -572,22 +732,62 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             self.device_list.select_row(selected)
         return GLib.SOURCE_REMOVE
 
-    def _device_row(self, icon_name: str, title: str, subtitle: str) -> Gtk.ListBoxRow:
+    @staticmethod
+    def _firmware_navigation_tone(state: FirmwareSnapshot) -> str | None:
+        if state.error or state.shutdown_required or state.restart_required:
+            return "warning"
+        if state.updates:
+            return "accent"
+        return None
+
+    @staticmethod
+    def _apply_row_tone(indicator: Gtk.Image, tone: str | None) -> None:
+        for css_name in ("warning", "accent"):
+            indicator.remove_css_class(css_name)
+        if tone == "warning":
+            indicator.set_from_icon_name("dialog-warning-symbolic")
+            indicator.add_css_class("warning")
+            indicator.set_visible(True)
+        elif tone == "accent":
+            indicator.set_from_icon_name("software-update-available-symbolic")
+            indicator.add_css_class("accent")
+            indicator.set_visible(True)
+        else:
+            indicator.set_visible(False)
+
+    def _device_row(
+        self,
+        icon_name: str,
+        title: str,
+        subtitle: str,
+        *,
+        section: str | None = None,
+        tone: str | None = None,
+    ) -> Gtk.ListBoxRow:
         row = Gtk.ListBoxRow()
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        box.set_margin_top(10); box.set_margin_bottom(10)
-        box.set_margin_start(10); box.set_margin_end(10)
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        box.set_margin_top(7)
+        box.set_margin_bottom(7)
+        box.set_margin_start(10)
+        box.set_margin_end(10)
         icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(28)
-        labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        name = Gtk.Label(label=title, xalign=0, ellipsize=3)
-        name.add_css_class("heading")
-        detail = Gtk.Label(label=subtitle, xalign=0, ellipsize=3)
-        detail.add_css_class("dim-label")
-        labels.append(name); labels.append(detail)
-        box.append(icon); box.append(labels)
+        icon.set_pixel_size(18)
+        name = Gtk.Label(label=title, xalign=0, ellipsize=Pango.EllipsizeMode.END, hexpand=True)
+        indicator = Gtk.Image()
+        indicator.set_pixel_size(14)
+        indicator.set_valign(Gtk.Align.CENTER)
+        self._apply_row_tone(indicator, tone)
+        detail = Gtk.Label(label=subtitle, xalign=0, ellipsize=Pango.EllipsizeMode.END)
+        detail.set_visible(False)
+        box.append(icon)
+        box.append(name)
+        box.append(indicator)
+        box.append(detail)
         row.set_child(box)
+        row.set_tooltip_text(subtitle)
+        row.section_title = section
         row.subtitle_label = detail
+        row._status_indicator = indicator
         return row
 
     def _row_selected(self, _list: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
@@ -678,9 +878,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
 
     def _firmware_state_changed(self, state: FirmwareSnapshot) -> None:
         if self._firmware_row is not None:
-            self._firmware_row.subtitle_label.set_label(
-                self._firmware_navigation_summary(state)
-            )
+            summary = self._firmware_navigation_summary(state)
+            self._firmware_row.subtitle_label.set_label(summary)
+            self._firmware_row.set_tooltip_text(summary)
+            indicator = getattr(self._firmware_row, "_status_indicator", None)
+            if indicator is not None:
+                self._apply_row_tone(indicator, self._firmware_navigation_tone(state))
         if self.stack.get_child_by_name("firmware") is not None:
             self._replace_stack_page("firmware", self._firmware_page(state))
         if (
@@ -832,12 +1035,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self, title: str, description: str, illustration: str | None = None
     ) -> tuple[Gtk.ScrolledWindow, Gtk.Box]:
         scroll = _scrolled_window()
-        clamp = Adw.Clamp(maximum_size=650, tightening_threshold=500)
+        clamp = Adw.Clamp(maximum_size=800, tightening_threshold=620)
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        content.set_margin_top(32); content.set_margin_bottom(32)
+        content.set_margin_top(22); content.set_margin_bottom(28)
         content.set_margin_start(24); content.set_margin_end(24)
-        hero = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24)
-        hero_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        hero = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
+        hero_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         hero_text.set_hexpand(True)
         hero_text.set_valign(Gtk.Align.CENTER)
         heading = Gtk.Label(label=title, xalign=0, wrap=True)
@@ -904,12 +1107,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         encryption: EncryptionState,
     ) -> Gtk.Widget:
         scroll = _scrolled_window()
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
-        content.set_margin_top(24)
-        content.set_margin_bottom(32)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
+        content.set_margin_top(20)
+        content.set_margin_bottom(28)
         content.set_margin_start(24)
         content.set_margin_end(24)
-        clamp = Adw.Clamp(maximum_size=980, tightening_threshold=760)
+        clamp = Adw.Clamp(maximum_size=920, tightening_threshold=700)
         clamp.set_child(content)
         scroll.set_child(clamp)
 
@@ -951,106 +1154,364 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             return f"graphics-{graphics_scan.devices.index(device)}"
 
         version_summary = self._driver_version_summary
-
-        hero = Gtk.FlowBox(
-            selection_mode=Gtk.SelectionMode.NONE,
-            max_children_per_line=2,
-            min_children_per_line=1,
-            column_spacing=24,
-            row_spacing=12,
-            homogeneous=False,
+        fw_snapshot = self._firmware_manager.snapshot
+        secure_boot_label, secure_boot_subtitle, secure_boot_class = _secure_boot_summary(secure_boot, dkms)
+        firmware_state, firmware_subtitle, firmware_class = self._firmware_card_state(fw_snapshot)
+        printing_driver_fault = (
+            printing.startup_enabled
+            and (not printing.service_running or bool(printing.missing_required_packages))
         )
+        xbox_ready = xbox.status in {XboxStatus.LOADED, XboxStatus.READY}
+        xbox_optional = xbox.status is XboxStatus.NOT_INSTALLED
+        intel_missing_packages = [
+            pkg for pkg in graphics_scan.intel_acceleration_packages if not pkg.installed
+        ]
+
+        recovery_reason = repair_step(recovery, secure_boot)[1] if self.has_pro_entitlement else "healthy"
+        recovery_broken = (
+            self.has_pro_entitlement
+            and encryption.root.filesystem != "ext4"
+            and recovery_reason not in {"healthy", "bootloader-unsupported", "bootloader-unknown"}
+            and not (recovery.partition is False and not recovery.devices)
+        )
+
+        # Build prioritized system health spotlight list (most severe first).
+        # Community (free) editions NEVER surface Pro-only Recovery/Encryption here.
+        issues: list[dict] = []
+        seen_targets: set[str] = set()
+
+        def add_issue(
+            *,
+            tone: str,
+            icon: str,
+            badge_text: str,
+            badge_class: str,
+            title: str,
+            description: str,
+            chip_label: str,
+            target: str | None = None,
+            button_label: str | None = None,
+            on_click: Callable[[Gtk.Button], None] | None = None,
+            suggested: bool = False,
+        ) -> None:
+            if target and target in seen_targets:
+                return
+            if target:
+                seen_targets.add(target)
+            issues.append({
+                "tone": tone,
+                "icon": icon,
+                "badge_text": badge_text,
+                "badge_class": badge_class,
+                "title": title,
+                "description": description,
+                "chip_label": chip_label,
+                "target": target,
+                "button_label": button_label,
+                "on_click": on_click,
+                "suggested": suggested,
+            })
+
+        if graphics_scan.error:
+            add_issue(
+                tone="warning",
+                icon="dialog-warning-symbolic",
+                badge_text=_("Action required"),
+                badge_class="warning-pill",
+                title=_("Driver status"),
+                description=_("Driver operation failed: ") + graphics_scan.error,
+                chip_label=_("Driver status"),
+                button_label=_("Scan again"),
+                on_click=lambda _b: self.refresh(),
+            )
+        if waiting_for_restart:
+            dev = waiting_for_restart[0][0]
+            add_issue(
+                tone="warning",
+                icon="system-reboot-symbolic",
+                badge_text=_("Reboot Required"),
+                badge_class="warning-pill",
+                title=dev.title,
+                description=_("Driver changes completed. Restart may be required."),
+                chip_label=dev.title,
+                target=graphics_page_name(dev),
+            )
+        if fw_snapshot.shutdown_required or fw_snapshot.restart_required:
+            add_issue(
+                tone="warning",
+                icon="application-x-firmware-symbolic",
+                badge_text=firmware_state,
+                badge_class="warning-pill",
+                title=_("Device Firmware"),
+                description=firmware_subtitle,
+                chip_label=_("Device Firmware"),
+                target="firmware",
+                button_label=_("Device Firmware"),
+                on_click=lambda _b: self._select_page("firmware"),
+            )
+        if nvidia_broken:
+            dev = nvidia_broken[0]
+            page_id = graphics_page_name(dev)
+            add_issue(
+                tone="warning",
+                icon="video-display-symbolic",
+                badge_text=_("Support needs attention"),
+                badge_class="warning-pill",
+                title=dev.title,
+                description=dev.active_driver_error or _("Support needs attention"),
+                chip_label=dev.title,
+                target=page_id,
+                button_label=_("Available drivers"),
+                on_click=lambda _b, page=page_id: self._select_page(page),
+                suggested=True,
+            )
+        if (missing or updates) and not secure_boot.ready:
+            add_issue(
+                tone="warning",
+                icon="security-high-symbolic",
+                badge_text=_("Action required"),
+                badge_class="warning-pill",
+                title=_("Secure Boot"),
+                description=_(
+                    "Secure Boot status or trust must be resolved before installing a third-party driver."
+                ),
+                chip_label=_("Secure Boot"),
+                target="secure-boot",
+                button_label=_("Secure Boot"),
+                on_click=lambda _b: self._select_page("secure-boot"),
+                suggested=True,
+            )
+        for dev in unhealthy:
+            page_id = graphics_page_name(dev)
+            add_issue(
+                tone="warning",
+                icon="video-display-symbolic",
+                badge_text=_("Support needs attention"),
+                badge_class="warning-pill",
+                title=dev.title,
+                description=dev.active_driver_error or _("Support needs attention"),
+                chip_label=dev.title,
+                target=page_id,
+                button_label=_("Available drivers"),
+                on_click=lambda _b, page=page_id: self._select_page(page),
+                suggested=True,
+            )
+        if secure_boot_class == "warning-pill":
+            add_issue(
+                tone="warning",
+                icon="security-high-symbolic",
+                badge_text=secure_boot_label,
+                badge_class="warning-pill",
+                title=_("Secure Boot"),
+                description=secure_boot_subtitle,
+                chip_label=_("Secure Boot"),
+                target="secure-boot",
+                button_label=_("Secure Boot"),
+                on_click=lambda _b: self._select_page("secure-boot"),
+                suggested=True,
+            )
+        if recovery_broken:
+            add_issue(
+                tone="warning",
+                icon="drive-harddisk-symbolic",
+                badge_text=_("Action required") if recovery_reason == "bootloader-required" else _("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Recovery Environment"),
+                description=(
+                    _("Switch to AnduinOS Bootloader in Secure Boot")
+                    if recovery_reason == "bootloader-required"
+                    else _("Check recovery configuration")
+                ),
+                chip_label=_("Recovery Environment"),
+                target="recovery",
+                button_label=_("Recovery Environment"),
+                on_click=lambda _b: self._select_page("recovery"),
+                suggested=True,
+            )
+        if not audio.ready:
+            add_issue(
+                tone="warning",
+                icon="audio-card-symbolic",
+                badge_text=_("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Audio Support"),
+                description=_("Support needs attention"),
+                chip_label=_("Audio Support"),
+                target="audio",
+                button_label=_("Audio Support"),
+                on_click=lambda _b: self._select_page("audio"),
+                suggested=True,
+            )
+        if printing_driver_fault:
+            add_issue(
+                tone="warning",
+                icon="printer-symbolic",
+                badge_text=_("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Printing Support"),
+                description=_("Support needs attention"),
+                chip_label=_("Printing Support"),
+                target="printing",
+                button_label=_("Printing Support"),
+                on_click=lambda _b: self._select_page("printing"),
+                suggested=True,
+            )
+        if not xbox_ready and not xbox_optional:
+            add_issue(
+                tone="warning",
+                icon="input-gaming-symbolic",
+                badge_text=_("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Xbox Controller Support"),
+                description=_("Support needs attention"),
+                chip_label=_("Xbox Controller"),
+                target="xbox",
+                button_label=_("Xbox Controller"),
+                on_click=lambda _b: self._select_page("xbox"),
+                suggested=True,
+            )
+        if fw_snapshot.error:
+            add_issue(
+                tone="warning",
+                icon="application-x-firmware-symbolic",
+                badge_text=_("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Device Firmware"),
+                description=fw_snapshot.error,
+                chip_label=_("Device Firmware"),
+                target="firmware",
+                button_label=_("Device Firmware"),
+                on_click=lambda _b: self._select_page("firmware"),
+            )
+        if missing:
+            dev, opt = missing[0]
+            summary = version_summary(opt)
+            add_issue(
+                tone="accent",
+                icon="video-display-symbolic",
+                badge_text=_("Recommended"),
+                badge_class="recommended-pill",
+                title=dev.title,
+                description=(
+                    f"{summary} · "
+                    + _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation.")
+                    if summary
+                    else _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation.")
+                ),
+                chip_label=dev.title,
+                target=graphics_page_name(dev),
+                button_label=_("Apply Changes"),
+                on_click=lambda button: self._confirm_recommended_install(button),
+                suggested=True,
+            )
+        if updates:
+            dev, opt = updates[0]
+            add_issue(
+                tone="accent",
+                icon="video-display-symbolic",
+                badge_text=_("Update available"),
+                badge_class="recommended-pill",
+                title=dev.title,
+                description=version_summary(opt),
+                chip_label=dev.title,
+                target=graphics_page_name(dev),
+                button_label=_("Update"),
+                on_click=lambda button, option=opt: self._confirm_driver_update(button, option),
+                suggested=True,
+            )
+        if graphics_scan.intel and graphics_scan.intel.devices and intel_missing_packages:
+            add_issue(
+                tone="accent",
+                icon="video-display-symbolic",
+                badge_text=_("Recommended"),
+                badge_class="recommended-pill",
+                title="Intel Graphics",
+                description=_("Optional Intel acceleration packages are incomplete."),
+                chip_label="Intel Graphics",
+                target="intel-graphics",
+                button_label="Intel Graphics",
+                on_click=lambda _b: self._select_page("intel-graphics"),
+                suggested=True,
+            )
+        if fw_snapshot.updates:
+            add_issue(
+                tone="accent",
+                icon="application-x-firmware-symbolic",
+                badge_text=_("Update available"),
+                badge_class="recommended-pill",
+                title=_("Device Firmware"),
+                description=firmware_subtitle,
+                chip_label=_("Device Firmware"),
+                target="firmware",
+                button_label=_("Device Firmware"),
+                on_click=lambda _b: self._select_page("firmware"),
+                suggested=True,
+            )
+
+        hero = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=20)
         hero.add_css_class("card")
         hero.add_css_class("hero-card")
-        artwork = _large_app_icon()
-        artwork.set_margin_start(20)
-        artwork.set_margin_end(20)
-        artwork.set_margin_top(12)
-        artwork.set_margin_bottom(12)
-        hero.insert(artwork, -1)
 
-        details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        details.set_margin_start(20)
-        details.set_margin_end(28)
-        details.set_margin_top(28)
-        details.set_margin_bottom(28)
+        details = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        details.set_margin_start(4)
+        details.set_margin_end(24)
+        details.set_margin_top(20)
+        details.set_margin_bottom(20)
         details.set_valign(Gtk.Align.CENTER)
         details.set_hexpand(True)
 
+        hero_badge = Gtk.Box(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        hero_badge.set_hexpand(False)
+        hero_badge.set_vexpand(False)
+        hero_badge.set_size_request(68, 68)
+        hero_badge.set_margin_start(24)
+        hero_badge.set_margin_end(4)
+        hero_badge.set_margin_top(20)
+        hero_badge.set_margin_bottom(20)
+        hero_badge.add_css_class("dc-icon-tray")
+        hero_badge.add_css_class("dc-hero-badge")
+
         action: Gtk.Button | None = None
-        if graphics_scan.error:
-            badge_text = _("Action required")
-            badge_class = "warning-pill"
-            title = _("Driver status")
-            description = _("Driver operation failed: ") + graphics_scan.error
-            action = Gtk.Button(label=_("Scan again"))
-            action.connect("clicked", lambda _button: self.refresh())
-        elif waiting_for_restart:
-            badge_text = _("Reboot Required")
-            badge_class = "warning-pill"
-            title = waiting_for_restart[0][0].title
-            description = _("Driver changes completed. Restart may be required.")
-        elif nvidia_broken:
-            badge_text = _("Support needs attention")
-            badge_class = "warning-pill"
-            title = nvidia_broken[0].title
-            description = nvidia_broken[0].active_driver_error or _("Support needs attention")
-            action = Gtk.Button(label=_("Available drivers"))
-            hero_target = graphics_page_name(nvidia_broken[0])
-            action.connect("clicked", lambda _button, page=hero_target: self._select_page(page))
-        elif (missing or updates) and not secure_boot.ready:
-            badge_text = _("Action required")
-            badge_class = "warning-pill"
-            title = _("Secure Boot")
-            description = _(
-                "Secure Boot status or trust must be resolved before installing a third-party driver."
-            )
-            action = Gtk.Button(label=_("Secure Boot"))
-            action.connect("clicked", lambda _button: self._select_page("secure-boot"))
-        elif missing:
-            badge_text = _("Recommended")
-            badge_class = "recommended-pill"
-            title = missing[0][0].title
-            description = _(
-                "Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation."
-            )
-            action = Gtk.Button(label=_("Apply Changes"))
-            action.add_css_class("suggested-action")
-            action.add_css_class("pill")
-            action.connect(
-                "clicked",
-                lambda button: self._confirm_recommended_install(button),
-            )
-        elif unhealthy:
-            badge_text = _("Support needs attention")
-            badge_class = "warning-pill"
-            title = unhealthy[0].title
-            description = unhealthy[0].active_driver_error or _("Support needs attention")
-            action = Gtk.Button(label=_("Available drivers"))
-            hero_target = graphics_page_name(unhealthy[0])
-            action.connect("clicked", lambda _button, page=hero_target: self._select_page(page))
-        elif updates:
-            badge_text = _("Update available")
-            badge_class = "recommended-pill"
-            title = updates[0][0].title
-            description = version_summary(updates[0][1])
-            action = Gtk.Button(label=_("Update"))
-            action.add_css_class("suggested-action")
-            action.add_css_class("pill")
-            action.connect(
-                "clicked",
-                lambda button: self._confirm_driver_update(button, updates[0][1]),
-            )
+        if issues:
+            primary = issues[0]
+            hero.add_css_class("hero-warning" if primary["tone"] == "warning" else "hero-accent")
+            if primary["tone"] == "warning":
+                hero_badge.add_css_class("tone-warning")
+            hero_icon = Gtk.Image.new_from_icon_name(primary["icon"])
+            hero_icon.set_pixel_size(34)
+            hero_icon.set_margin_start(17)
+            hero_icon.set_margin_end(17)
+            hero_icon.set_margin_top(17)
+            hero_icon.set_margin_bottom(17)
+            hero_badge.append(hero_icon)
+            badge_text = primary["badge_text"]
+            badge_class = primary["badge_class"]
+            title = primary["title"]
+            description = primary["description"]
+            if primary["button_label"] and primary["on_click"]:
+                action = Gtk.Button(label=primary["button_label"])
+                if primary["suggested"]:
+                    action.add_css_class("suggested-action")
+                action.add_css_class("pill")
+                action.connect("clicked", primary["on_click"])
         else:
+            hero.add_css_class("hero-healthy")
+            hero_badge.add_css_class("tone-success")
+            hero_icon = Gtk.Image.new_from_icon_name("object-select-symbolic")
+            hero_icon.set_pixel_size(34)
+            hero_icon.set_margin_start(17)
+            hero_icon.set_margin_end(17)
+            hero_icon.set_margin_top(17)
+            hero_icon.set_margin_bottom(17)
+            hero_badge.append(hero_icon)
             badge_text = _("Ready")
             badge_class = "success-pill"
-            title = (
-                graphics_scan.devices[0].title
-                if graphics_scan.devices
-                else _("Driver status")
+            title = _("All Systems Ready")
+            description = _(
+                "All hardware drivers, firmware, and system protection are in an ideal state."
             )
-            description = _("No additional drivers are needed.")
 
+        hero.append(hero_badge)
         badge = _pill(badge_text, badge_class)
         badge.set_halign(Gtk.Align.START)
         details.append(badge)
@@ -1064,7 +1525,36 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             action.set_halign(Gtk.Align.START)
             action.set_margin_top(8)
             details.append(action)
-        hero.insert(details, -1)
+
+        secondary_issues = [item for item in issues[1:5] if item["target"]]
+        if secondary_issues:
+            more_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            more_row.set_margin_top(10)
+            more_label = Gtk.Label(label=_("Also needs attention:"), xalign=0)
+            more_label.add_css_class("caption")
+            more_label.add_css_class("dim-label")
+            more_label.set_valign(Gtk.Align.CENTER)
+            more_row.append(more_label)
+            for item in secondary_issues:
+                chip_btn = Gtk.Button()
+                chip_btn.add_css_class("flat")
+                chip_btn.add_css_class("dc-issue-chip")
+                chip_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+                chip_icon = Gtk.Image.new_from_icon_name(
+                    "dialog-warning-symbolic" if item["tone"] == "warning" else "software-update-available-symbolic"
+                )
+                chip_icon.set_pixel_size(12)
+                chip_icon.add_css_class("warning" if item["tone"] == "warning" else "accent")
+                chip_text = Gtk.Label(label=item["chip_label"])
+                chip_text.add_css_class("caption")
+                chip_box.append(chip_icon)
+                chip_box.append(chip_text)
+                chip_btn.set_child(chip_box)
+                chip_btn.connect("clicked", lambda _b, page=item["target"]: self._select_page(page))
+                more_row.append(chip_btn)
+            details.append(more_row)
+
+        hero.append(details)
         content.append(hero)
 
         section_title = Gtk.Label(label=_("System status"), xalign=0)
@@ -1075,8 +1565,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             selection_mode=Gtk.SelectionMode.NONE,
             max_children_per_line=2,
             min_children_per_line=1,
-            column_spacing=16,
-            row_spacing=16,
+            column_spacing=12,
+            row_spacing=12,
             homogeneous=True,
         )
 
@@ -1295,7 +1785,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 ), -1)
         content.append(cards)
 
-        if recommendations:
+        if len(recommendations) > 1:
             group = Adw.PreferencesGroup(title=_("Available drivers"))
             for device, option in recommendations:
                 row = Adw.ActionRow(
@@ -1323,7 +1813,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 group.add(row)
             content.append(group)
 
-        actions = Adw.PreferencesGroup(title=_("Driver status"))
+        actions = Adw.PreferencesGroup(title=_("Quick actions"))
         refresh_row = Adw.ActionRow(
             title=_("Check for Driver Updates"),
             subtitle=_(
@@ -1331,7 +1821,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             ),
         )
         refresh_icon = Gtk.Image.new_from_icon_name("view-refresh-symbolic")
-        refresh_icon.set_pixel_size(24)
+        refresh_icon.set_pixel_size(20)
         refresh_row.add_prefix(refresh_icon)
         refresh_button = Gtk.Button(label=_("Scan again"), valign=Gtk.Align.CENTER)
         refresh_button.connect(
@@ -1346,20 +1836,21 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         actions.add(refresh_row)
 
         install_row = Adw.ActionRow(
-            title="ubuntu-drivers install",
+            title=_("Install Recommended Drivers"),
             subtitle=_(
                 "AnduinOS will update software sources and install the drivers "
                 "recommended for this hardware."
             ),
         )
         install_icon = Gtk.Image.new_from_icon_name("system-run-symbolic")
-        install_icon.set_pixel_size(24)
+        install_icon.set_pixel_size(20)
         install_row.add_prefix(install_icon)
         if secure_boot.ready:
             install_button = Gtk.Button(
                 label=_("Apply Changes"), valign=Gtk.Align.CENTER
             )
-            install_button.add_css_class("suggested-action")
+            if missing or updates:
+                install_button.add_css_class("suggested-action")
             install_button.connect(
                 "clicked", self._confirm_recommended_install
             )
@@ -1386,16 +1877,34 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         target: str | None,
     ) -> Gtk.Widget:
         content = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-        content.set_margin_start(18)
-        content.set_margin_end(18)
-        content.set_margin_top(16)
-        content.set_margin_bottom(16)
-        content.set_size_request(290, -1)
+        content.set_hexpand(True)
+        content.set_halign(Gtk.Align.FILL)
+        content.set_margin_start(16)
+        content.set_margin_end(16)
+        content.set_margin_top(14)
+        content.set_margin_bottom(14)
+        content.set_size_request(280, -1)
+        icon_tray = Gtk.Box(halign=Gtk.Align.START, valign=Gtk.Align.CENTER)
+        icon_tray.set_hexpand(False)
+        icon_tray.set_vexpand(False)
+        icon_tray.set_size_request(38, 38)
+        icon_tray.add_css_class("dc-icon-tray")
+        if state_class in {"success-pill", "in-use-pill"}:
+            icon_tray.add_css_class("tone-success")
+        elif state_class in {"warning-pill", "pro-pill"}:
+            icon_tray.add_css_class("tone-warning")
+        elif state_class == "installed-pill":
+            icon_tray.add_css_class("tone-neutral")
         icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(28)
-        icon.set_valign(Gtk.Align.START)
-        icon.add_css_class("accent")
-        content.append(icon)
+        icon.set_pixel_size(20)
+        icon.set_margin_start(9)
+        icon.set_margin_end(9)
+        icon.set_margin_top(9)
+        icon.set_margin_bottom(9)
+        icon.set_halign(Gtk.Align.CENTER)
+        icon.set_valign(Gtk.Align.CENTER)
+        icon_tray.append(icon)
+        content.append(icon_tray)
 
         labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         labels.set_hexpand(True)
@@ -2718,7 +3227,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         secure_boot_page.set_valign(Gtk.Align.START)
         secure_boot_page.set_vexpand(False)
         scroll = _scrolled_window()
-        clamp = Adw.Clamp(maximum_size=980, tightening_threshold=760)
+        clamp = Adw.Clamp(maximum_size=880, tightening_threshold=680)
         clamp.set_child(secure_boot_page)
         scroll.set_child(clamp)
         return scroll

@@ -47,7 +47,7 @@ class AppTests(unittest.TestCase):
         window.device_list.get_row_at_index.side_effect = lambda index: (
             rows[index] if index < len(rows) else None
         )
-        window._device_row.side_effect = lambda *args: Mock()
+        window._device_row.side_effect = lambda *args, **kwargs: Mock()
         graphics = Mock(devices=(), intel=None)
         from anduinos_secureboot.identity import IdentityStatus
         from anduinos_secureboot.model import GrubState
@@ -71,9 +71,12 @@ class AppTests(unittest.TestCase):
 
         self.assertEqual(result, app.GLib.SOURCE_REMOVE)
         self.assertEqual([row.page_name for row in rows], [
-            "home", "audio", "printing", "xbox", "secure-boot", "encryption", "recovery", "firmware", "computer",
+            "home", "computer", "audio", "printing", "xbox", "firmware", "secure-boot", "encryption", "recovery",
         ])
-        window._device_row.assert_any_call("security-high-symbolic", "Secure Boot", "Disabled")
+        window._device_row.assert_any_call(
+            "security-high-symbolic", "Secure Boot", "Disabled",
+            section="Firmware & Security", tone=None,
+        )
         self.assertEqual(window.stack.add_named.call_count, 9)
         window.device_list.select_row.assert_called_once_with(rows[0])
         window.refresh_button.set_sensitive.assert_called_once_with(True)
@@ -337,6 +340,34 @@ Driver operation completed successfully.
             "所以，如果将来你的生活顺利了，请回头再买一份 Pro 版本的授权"
             "（https://www.anduinos.com/pro）。我们非常感谢你选择我们的系统。",
         )
+
+    def test_glass_card_v13_css_compliance(self):
+        css = app.GLASS_CARD_CSS
+        for forbidden in (
+            "overlay-split-view > border",
+            "popover > contents",
+            "popover > arrow",
+            "color-mix(in oklch",
+            "--accent-bg-color:",
+            "@blue_4",
+            "@blue_5",
+            "navigation-list",
+        ):
+            self.assertNotIn(forbidden, css)
+        for required in (
+            "--sidebar-border-color:",
+            "--popover-bg-color:",
+            "list.navigation-sidebar",
+            "var(--accent-bg-color)",
+            "rgb(0 0 0 / 44%)",
+            "rgb(15 23 42 / 8%)",
+        ):
+            self.assertIn(required, css)
+        provider = app.Gtk.CssProvider()
+        errors = []
+        provider.connect("parsing-error", lambda _p, _s, err: errors.append(err.message))
+        provider.load_from_data(css.encode("utf-8"))
+        self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":
