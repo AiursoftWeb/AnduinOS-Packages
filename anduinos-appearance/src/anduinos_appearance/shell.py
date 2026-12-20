@@ -338,47 +338,92 @@ def build_layout_preview_card(
     return btn, preview, set_selected
 
 
+def _hex_to_rgb_floats(hex_color: str) -> tuple[float, float, float]:
+    h = hex_color.lstrip('#')
+    return (
+        int(h[0:2], 16) / 255.0,
+        int(h[2:4], 16) / 255.0,
+        int(h[4:6], 16) / 255.0,
+    )
+
+
 def build_accent_color_dots(
     *, translator, on_select
 ) -> tuple[Gtk.Box, dict[str, Gtk.ToggleButton]]:
-    """Create the 9-color circular GNOME/AnduinOS accent swatch row."""
+    """Create the 9-color circular GNOME/AnduinOS accent swatch row.
+
+    Colors are painted directly via Cairo inside each button's Gtk.DrawingArea
+    so all 9 swatches remain vivid, distinguishable, and usable even with zero
+    application CSS (Glass Card v1.3 graceful-degradation rule).
+    """
     row = Gtk.Box(
         orientation=Gtk.Orientation.HORIZONTAL,
-        spacing=8,
+        spacing=6,
         valign=Gtk.Align.CENTER,
         halign=Gtk.Align.END,
     )
     buttons: dict[str, Gtk.ToggleButton] = {}
     first: Gtk.ToggleButton | None = None
-    for key, label, _hex_color in ACCENT_COLORS:
+    for key, label, hex_color in ACCENT_COLORS:
+        rgb = _hex_to_rgb_floats(hex_color)
         btn = Gtk.ToggleButton()
         btn.add_css_class('flat')
+        btn.add_css_class('circular')
         btn.add_css_class('appearance-accent-dot')
-        btn.add_css_class(f'accent-{key}')
-        btn.set_size_request(28, 28)
         btn.set_valign(Gtk.Align.CENTER)
         btn.set_halign(Gtk.Align.CENTER)
         btn.set_tooltip_text(translator(label))
 
-        check = Gtk.Image.new_from_icon_name('object-select-symbolic')
-        check.set_pixel_size(13)
-        check.set_halign(Gtk.Align.CENTER)
-        check.set_valign(Gtk.Align.CENTER)
-        check.set_opacity(0.0)
-        btn.set_child(check)
+        swatch = Gtk.DrawingArea()
+        swatch.set_content_width(26)
+        swatch.set_content_height(26)
+
+        def _draw_swatch(_area, cr, w, h, color_rgb=rgb, button=btn):
+            cx = w / 2.0
+            cy = h / 2.0
+            radius = min(w, h) / 2.0 - 2.0
+            if radius <= 1.0:
+                return
+            active = button.get_active()
+            # Filled accent circle
+            cr.arc(cx, cy, radius, 0.0, 2.0 * math.pi)
+            cr.set_source_rgb(*color_rgb)
+            cr.fill()
+            # Subtle inner rim for contrast on both light and dark surfaces
+            cr.arc(cx, cy, radius - 0.5, 0.0, 2.0 * math.pi)
+            cr.set_source_rgba(0.0, 0.0, 0.0, 0.16)
+            cr.set_line_width(1.0)
+            cr.stroke()
+            if active:
+                # Crisp white selection ring + checkmark
+                cr.arc(cx, cy, radius + 0.75, 0.0, 2.0 * math.pi)
+                cr.set_source_rgba(1.0, 1.0, 1.0, 0.94)
+                cr.set_line_width(1.8)
+                cr.stroke()
+                cr.set_source_rgb(1.0, 1.0, 1.0)
+                cr.set_line_width(2.0)
+                cr.set_line_cap(1)   # CAIRO_LINE_CAP_ROUND
+                cr.set_line_join(1)  # CAIRO_LINE_JOIN_ROUND
+                cr.move_to(cx - 4.2, cy + 0.3)
+                cr.line_to(cx - 1.2, cy + 3.3)
+                cr.line_to(cx + 4.5, cy - 3.2)
+                cr.stroke()
+
+        swatch.set_draw_func(_draw_swatch)
+        btn.set_child(swatch)
 
         if first is None:
             first = btn
         else:
             btn.set_group(first)
 
-        def _sync_dot(button, _pspec=None, icon=check):
+        def _sync_dot(button, _pspec=None, area=swatch):
             active = button.get_active()
-            icon.set_opacity(1.0 if active else 0.0)
             if active:
                 button.add_css_class('is-selected')
             else:
                 button.remove_css_class('is-selected')
+            area.queue_draw()
 
         btn.connect('notify::active', _sync_dot)
         btn.connect('toggled', lambda b, k=key: on_select(b, k))
@@ -439,6 +484,7 @@ APPEARANCE_CSS = """
   --sidebar-backdrop-color: rgb(0 0 0 / 20%);
   --sidebar-shade-color: rgb(0 0 0 / 18%);
   --sidebar-border-color: rgb(255 255 255 / 7%);
+  --popover-bg-color: oklch(22% 0.024 255);
   /* Shared Glass Card Surface Tokens (Dark) */
   --app-surface: rgb(255 255 255 / 5%);
   --app-surface-hover: rgb(255 255 255 / 9%);
@@ -456,6 +502,7 @@ APPEARANCE_CSS = """
   --sidebar-backdrop-color: rgb(15 23 42 / 3%);
   --sidebar-shade-color: rgb(15 23 42 / 6%);
   --sidebar-border-color: rgb(15 23 42 / 8%);
+  --popover-bg-color: oklch(99% 0.005 255);
   /* Shared Glass Card Surface Tokens (Light) */
   --app-surface: rgb(255 255 255 / 78%);
   --app-surface-hover: rgb(255 255 255 / 94%);
@@ -469,23 +516,13 @@ APPEARANCE_CSS = """
   background: transparent;
   box-shadow: none;
 }
-.appearance-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
 
 .appearance-sidebar {
   background-color: transparent;
-  padding: 0 12px 14px 12px;
 }
 .appearance-sidebar-controls {
-  padding: 8px 0 2px 0;
+  padding: 6px 0 2px 0;
   min-height: 36px;
-}
-.appearance-sidebar-header {
-  padding: 20px 8px 14px 8px;
-}
-.appearance-sidebar.has-start-controls .appearance-sidebar-header {
-  padding-top: 8px;
 }
 .appearance-sidebar-title {
   font-size: 15.5px;
@@ -496,18 +533,23 @@ APPEARANCE_CSS = """
   opacity: 0.64;
 }
 
-button.appearance-nav-row {
+/* Standard Gtk.ListBox (.navigation-sidebar) — native keyboard nav & zero-CSS selection */
+list.appearance-nav-list {
+  background-color: transparent;
+  padding: 2px 0;
+}
+list.appearance-nav-list > row {
   border-radius: 12px;
-  padding: 9px 10px;
+  padding: 8px 10px;
+  margin: 2px 0;
   border: 1px solid transparent;
-  background: transparent;
-  box-shadow: none;
+  background-color: transparent;
   font-weight: 400;
 }
-button.appearance-nav-row:hover {
+list.appearance-nav-list > row:hover:not(:selected) {
   background-color: var(--app-surface);
 }
-button.appearance-nav-row.is-active {
+list.appearance-nav-list > row:selected {
   background-color: var(--app-active-bg);
   border-color: var(--app-active-border);
 }
@@ -518,7 +560,7 @@ button.appearance-nav-row.is-active {
   background-color: alpha(@window_fg_color, 0.06);
   color: alpha(@window_fg_color, 0.68);
 }
-.appearance-nav-icon.is-active {
+list.appearance-nav-list > row:selected .appearance-nav-icon {
   background-color: var(--app-accent);
   color: #ffffff;
 }
@@ -527,7 +569,6 @@ button.appearance-nav-row.is-active {
   font-weight: 700;
 }
 .appearance-sidebar-footer {
-  padding: 10px 10px 2px 10px;
   font-size: 11.5px;
   opacity: 0.56;
 }
@@ -603,37 +644,23 @@ button.appearance-choice-card.suggested-action.is-selected {
   padding: 22px 16px;
 }
 
-/* 9-color circular accent swatches */
+/* 9-color circular accent swatches (colors drawn natively via Cairo; CSS adds subtle hover) */
 button.appearance-accent-dot {
   min-width: 28px;
   min-height: 28px;
-  padding: 0;
+  padding: 1px;
   border-radius: 999px;
-  border: 2px solid transparent;
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
-  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 140ms ease;
 }
 button.appearance-accent-dot:hover {
   transform: scale(1.08);
+  background: transparent;
 }
-button.appearance-accent-dot.is-selected {
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 2px alpha(@window_fg_color, 0.28);
+button.appearance-accent-dot:checked {
+  background: transparent;
 }
-.appearance-light button.appearance-accent-dot.is-selected {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.34);
-}
-button.appearance-accent-dot.accent-blue   { background-color: #3584e4; }
-button.appearance-accent-dot.accent-teal   { background-color: #2190a4; }
-button.appearance-accent-dot.accent-green  { background-color: #3a944a; }
-button.appearance-accent-dot.accent-yellow { background-color: #c88800; }
-button.appearance-accent-dot.accent-orange { background-color: #ed5b00; }
-button.appearance-accent-dot.accent-red    { background-color: #e62d42; }
-button.appearance-accent-dot.accent-pink   { background-color: #d56199; }
-button.appearance-accent-dot.accent-purple { background-color: #9141ac; }
-button.appearance-accent-dot.accent-slate  { background-color: #6f8396; }
 """
 
 _STYLE_INSTALLED = False
@@ -759,14 +786,21 @@ def build_sidebar_start_controls(sidebar: Gtk.Widget, css_class: str) -> tuple[G
 
 
 class AppearanceSidebar(Gtk.Box):
-    """Left 5-section navigation sidebar for AnduinOS Appearance."""
+    """Left 5-section navigation sidebar using standard Gtk.ListBox.navigation-sidebar."""
 
     def __init__(self, *, translator, on_select_section, logo_path: str | None = None):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, width_request=236)
+        super().__init__(
+            orientation=Gtk.Orientation.VERTICAL,
+            width_request=236,
+            margin_start=12,
+            margin_end=12,
+            margin_bottom=14,
+        )
         self.add_css_class('appearance-sidebar')
         self._t = translator
         self._on_select = on_select_section
-        self._rows: dict[str, tuple[Gtk.Button, Gtk.CenterBox]] = {}
+        self._syncing_selection = False
+        self._rows: dict[str, Gtk.ListBoxRow] = {}
 
         self._start_controls_handle, self._start_controls = build_sidebar_start_controls(
             self, 'appearance-sidebar-controls'
@@ -777,6 +811,10 @@ class AppearanceSidebar(Gtk.Box):
             orientation=Gtk.Orientation.HORIZONTAL,
             spacing=10,
             valign=Gtk.Align.CENTER,
+            margin_top=14,
+            margin_bottom=12,
+            margin_start=6,
+            margin_end=6,
         )
         header.add_css_class('appearance-sidebar-header')
         header.append(_load_brand_logo(logo_path))
@@ -788,25 +826,26 @@ class AppearanceSidebar(Gtk.Box):
             hexpand=True,
         )
         brand = Gtk.Label(label='AnduinOS', xalign=0, ellipsize=3)
+        brand.add_css_class('heading')
         brand.add_css_class('appearance-sidebar-title')
         sub = Gtk.Label(label=self._t('Appearance Settings'), xalign=0, ellipsize=3)
+        sub.add_css_class('dim-label')
+        sub.add_css_class('caption')
         sub.add_css_class('appearance-sidebar-subtitle')
         brand_col.append(brand)
         brand_col.append(sub)
         header.append(brand_col)
         self.append(header)
 
-        nav_box = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=4,
+        self._nav_list = Gtk.ListBox(
+            selection_mode=Gtk.SelectionMode.SINGLE,
             vexpand=True,
         )
+        self._nav_list.add_css_class('navigation-sidebar')
+        self._nav_list.add_css_class('appearance-nav-list')
         for section in NAV_SECTIONS:
-            btn = Gtk.Button(hexpand=True)
-            btn.add_css_class('flat')
-            btn.add_css_class('appearance-nav-row')
-            btn.connect('clicked', lambda _b, key=section.key: self._on_select(key))
-
+            lb_row = Gtk.ListBoxRow()
+            lb_row._section_key = section.key  # type: ignore[attr-defined]
             row = Gtk.Box(
                 orientation=Gtk.Orientation.HORIZONTAL,
                 spacing=10,
@@ -817,20 +856,38 @@ class AppearanceSidebar(Gtk.Box):
             title.add_css_class('appearance-nav-title')
             row.append(badge)
             row.append(title)
-            btn.set_child(row)
-            nav_box.append(btn)
-            self._rows[section.key] = (btn, badge)
-        self.append(nav_box)
+            lb_row.set_child(row)
+            self._nav_list.append(lb_row)
+            self._rows[section.key] = lb_row
+        self._nav_list.connect('row-selected', self._on_row_selected)
+        self.append(self._nav_list)
 
-        footer = Gtk.Label(label=read_os_pretty_name(), xalign=0, ellipsize=3)
+        footer = Gtk.Label(
+            label=read_os_pretty_name(),
+            xalign=0,
+            ellipsize=3,
+            margin_top=10,
+            margin_start=8,
+            margin_end=8,
+        )
+        footer.add_css_class('dim-label')
+        footer.add_css_class('caption')
         footer.add_css_class('appearance-sidebar-footer')
         self.append(footer)
 
+    def _on_row_selected(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
+        if self._syncing_selection or row is None:
+            return
+        key = getattr(row, '_section_key', None)
+        if key:
+            self._on_select(key)
+
     def set_active(self, section_key: str) -> None:
-        for key, (btn, badge) in self._rows.items():
-            if key == section_key:
-                btn.add_css_class('is-active')
-                badge.add_css_class('is-active')
-            else:
-                btn.remove_css_class('is-active')
-                badge.remove_css_class('is-active')
+        target = self._rows.get(section_key)
+        if target is None or self._nav_list.get_selected_row() is target:
+            return
+        self._syncing_selection = True
+        try:
+            self._nav_list.select_row(target)
+        finally:
+            self._syncing_selection = False
