@@ -67,6 +67,12 @@ class TopicCatalogTests(unittest.TestCase):
             [topic.identifier for topic in results], ["system.virtual-memory"]
         )
 
+    def test_all_topics_use_full_color_icons(self):
+        for topic in topics():
+            with self.subTest(topic=topic.identifier, icon=topic.icon):
+                self.assertTrue(topic.icon)
+                self.assertFalse(topic.icon.endswith("-symbolic"))
+
 
 if __name__ == "__main__":
     unittest.main()

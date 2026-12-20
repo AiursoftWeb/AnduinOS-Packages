@@ -167,6 +167,52 @@ class GlassCardViewsUiTests(unittest.TestCase):
         finally:
             gtk_settings.set_property("gtk-decoration-layout", orig_layout)
 
+    def test_applet_icon_widget_prefers_color_then_symbolic_then_bundled_fallback(self):
+        app = self.app_module
+
+        class _FakeTheme:
+            def __init__(self, available: set[str]):
+                self._available = available
+
+            def has_icon(self, name: str) -> bool:
+                return name in self._available
+
+        display = app.Gdk.Display.get_default()
+
+        with patch.object(
+            app.Gtk.IconTheme,
+            "get_for_display",
+            return_value=_FakeTheme({"system-reboot", "system-reboot-symbolic"}),
+        ):
+            img = app._applet_icon_widget(
+                "system-reboot", "preferences-system.svg", display, size=26
+            )
+            self.assertEqual(img.get_icon_name(), "system-reboot")
+            self.assertEqual(img.get_pixel_size(), 26)
+
+        with patch.object(
+            app.Gtk.IconTheme,
+            "get_for_display",
+            return_value=_FakeTheme({"system-reboot-symbolic"}),
+        ):
+            img = app._applet_icon_widget(
+                "system-reboot", "preferences-system.svg", display, size=26
+            )
+            self.assertEqual(img.get_icon_name(), "system-reboot-symbolic")
+            self.assertEqual(img.get_pixel_size(), 20)
+
+        with patch.object(
+            app.Gtk.IconTheme,
+            "get_for_display",
+            return_value=_FakeTheme(set()),
+        ):
+            img = app._applet_icon_widget(
+                "system-reboot", "preferences-system.svg", display, size=26
+            )
+            self.assertIsNone(img.get_icon_name())
+            self.assertIsNotNone(img.get_paintable())
+            self.assertEqual(img.get_pixel_size(), 26)
+
 
 if __name__ == "__main__":
     unittest.main()

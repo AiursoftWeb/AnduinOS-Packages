@@ -112,6 +112,14 @@ def _applet_icon_widget(
                 image.set_halign(Gtk.Align.CENTER)
                 image.set_valign(Gtk.Align.CENTER)
                 return image
+            if not icon_name.endswith("-symbolic"):
+                symbolic_name = f"{icon_name}-symbolic"
+                if theme.has_icon(symbolic_name):
+                    image = Gtk.Image.new_from_icon_name(symbolic_name)
+                    image.set_pixel_size(20)
+                    image.set_halign(Gtk.Align.CENTER)
+                    image.set_valign(Gtk.Align.CENTER)
+                    return image
     return _category_picture(fallback_svg, size=size)
 
 
