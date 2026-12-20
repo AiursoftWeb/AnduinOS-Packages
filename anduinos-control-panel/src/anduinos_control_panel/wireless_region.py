@@ -472,6 +472,10 @@ def create_wireless_region_window(owner):
                     "Overrides the time zone mapping via /etc/iw-regdomain."
                 ),
                 enable_search=True,
+                expression=Gtk.PropertyExpression.new(
+                    Gtk.StringObject, None, "string"
+                ),
+                search_match_mode=Gtk.StringFilterMatchMode.SUBSTRING,
             )
             self.country_row.set_model(Gtk.StringList.new(self.country_labels))
             self.country_row.connect(

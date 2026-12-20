@@ -146,6 +146,15 @@ class WirelessRegionUiTests(unittest.TestCase):
         self.assertTrue(win_self.hardware_notice_group.get_visible())
         self.assertIn("phy#0: US", win_self.hardware_notice_row.get_subtitle())
 
+    def test_country_row_search_expression_and_substring_mode_configured(self):
+        win = self._open(self._make_state())
+        self.assertTrue(win.country_row.get_enable_search())
+        self.assertIsNotNone(win.country_row.get_expression())
+        self.assertEqual(
+            win.country_row.get_search_match_mode(),
+            self.app.Gtk.StringFilterMatchMode.SUBSTRING,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
