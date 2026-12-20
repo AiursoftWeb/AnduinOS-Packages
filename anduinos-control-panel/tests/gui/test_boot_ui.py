@@ -95,10 +95,20 @@ class BootUiTests(unittest.TestCase):
     def setUp(self):
         app = self.module
         self.initial_inspection = build_inspection(grub_cfg_status='unreadable')
+        self.initial_display_state = {
+            'configured_mode': 'automatic',
+            'effective_mode': 'automatic',
+            'effective_unlock_mode': 'graphical',
+            'esp_mode': None,
+            'encrypted_unlock': False,
+            'legacy_stub': False,
+            'out_of_band': None,
+        }
         self.patches = [
             patch.object(app.ControlPanelWindow, '_rebuild_categories'),
             patch.object(app, '_', side_effect=lambda value: value),
             patch.object(app, 'inspect_boot_policy', side_effect=lambda: self.initial_inspection),
+            patch.object(app, 'read_boot_display_state', side_effect=lambda: self.initial_display_state),
             patch.object(app, 'read_grub_display_mode', return_value='automatic'),
         ]
         for item in self.patches:
@@ -144,7 +154,7 @@ class BootUiTests(unittest.TestCase):
         self.assertEqual(len(labels), 1, f'Expected 1 suffix label on {title}, got {labels}')
         return labels[0]
 
-    def load(self, current='gnulinux-simple-abc', return_code=0, inspection=None):
+    def load(self, current='gnulinux-simple-abc', return_code=0, inspection=None, boot_display=None):
         resolved_inspection = (
             inspection if inspection is not None else build_inspection()
         )
@@ -161,6 +171,8 @@ class BootUiTests(unittest.TestCase):
             'current': current,
             'inspection': resolved_inspection,
         }
+        if boot_display is not None:
+            data['boot_display'] = boot_display
         with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], return_code, json.dumps(data), '')) as run:
             if self.window._boot_settings_window is None:
                 self.window._show_boot_settings()
@@ -409,6 +421,65 @@ class BootUiTests(unittest.TestCase):
         self.assertEqual(system.get_selected(), 1)
         self.assertTrue(system.get_sensitive())
         self.assertTrue(self.buttons['Apply'].get_sensitive())
+
+    def test_watchdog_text_drift_shows_notice_enables_apply_and_clears_on_save(self):
+        self.load(
+            boot_display={
+                'configured_mode': 'large-text',
+                'effective_mode': 'text-console',
+                'effective_unlock_mode': 'text',
+                'esp_mode': 'text',
+                'encrypted_unlock': True,
+                'legacy_stub': False,
+                'out_of_band': 'watchdog_text',
+            },
+        )
+        display = self.rows['Display mode']
+        self.assertEqual(display.get_selected_item().get_string(), 'Text console (compatibility)')
+        self.assertTrue(self.warning_labels[1].get_visible())
+        self.assertIn('boot-time fallback', self.warning_labels[1].get_label())
+        self.assertTrue(self.buttons['Apply'].get_sensitive())
+        # Even switching back to the previously saved mode keeps Apply enabled so
+        # the user can restore graphical unlock instead of staying stuck in text mode.
+        display.set_selected(2)  # Large text mode
+        self.assertTrue(self.buttons['Apply'].get_sensitive())
+        display.set_selected(3)  # Text console (compatibility)
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'text-console'],
+        )
+        self.assertFalse(self.warning_labels[1].get_visible())
+        self.assertFalse(self.buttons['Apply'].get_sensitive())
+
+    def test_boot_switch_graphical_drift_shows_notice_and_clears_on_apply(self):
+        self.load(
+            boot_display={
+                'configured_mode': 'text-console',
+                'effective_mode': 'automatic',
+                'effective_unlock_mode': 'graphical',
+                'esp_mode': 'graphical',
+                'encrypted_unlock': True,
+                'legacy_stub': False,
+                'out_of_band': 'boot_switch_graphical',
+            },
+        )
+        display = self.rows['Display mode']
+        self.assertEqual(display.get_selected_item().get_string(), 'Automatic')
+        self.assertTrue(self.warning_labels[1].get_visible())
+        self.assertIn('restored from the boot menu', self.warning_labels[1].get_label())
+        self.assertTrue(self.buttons['Apply'].get_sensitive())
+        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
+            self.buttons['Apply'].emit('clicked')
+            self.settle()
+        self.assertEqual(
+            run.call_args.args[0],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'automatic'],
+        )
+        self.assertFalse(self.warning_labels[1].get_visible())
+        self.assertFalse(self.buttons['Apply'].get_sensitive())
 
 
 if __name__ == '__main__':

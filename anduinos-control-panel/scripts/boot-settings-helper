@@ -353,12 +353,30 @@ def update_grub() -> None:
         raise RuntimeError(f"update-grub exited with status {result.returncode}")
 
 
+def _inspect_boot_display_state() -> dict[str, object] | None:
+    """Read unified GRUB + encrypted UEFI unlock display state as root."""
+    try:
+        from anduinos_secureboot.boot_chain import inspect_boot_display_state
+    except ImportError:
+        return None
+    sysconfdir = _sysconfdir_for_configuration(CONFIGURATION_PATH)
+    defaults = sysconfdir / "default/grub"
+    defaults_dir = sysconfdir / "default/grub.d"
+    esp = (
+        Path("/boot/efi")
+        if CONFIGURATION_PATH == DEFAULT_CONFIGURATION_PATH
+        else sysconfdir / "__no_esp__"
+    )
+    return inspect_boot_display_state(defaults, defaults_dir, esp)
+
+
 def _sync_unlock_display_mode(display_mode: str) -> None:
     """Keep encrypted UEFI pre-boot unlock display aligned with Control Panel.
 
-    Best-effort and decoupled: no-ops on unencrypted/legacy-stub systems, when
-    anduinos-secureboot-toolkit is absent, or when the mode already matches
-    (e.g. when invoked from driver-helper encryption-display).
+    Best-effort and decoupled: no-ops on unencrypted/legacy-stub systems or
+    when anduinos-secureboot-toolkit is absent. Always writes when supported
+    so applying after an out-of-band watchdog fallback or GRUB switch-back
+    also mirrors EFI/BOOT/unlock-grubenv and clears stale pending flags.
     """
     if CONFIGURATION_PATH != DEFAULT_CONFIGURATION_PATH:
         return
@@ -369,7 +387,7 @@ def _sync_unlock_display_mode(display_mode: str) -> None:
     target = "text" if display_mode == DISPLAY_TEXT_CONSOLE else "graphical"
     try:
         current = unlock_display_settings()
-        if not current.get("supported") or current.get("mode") == target:
+        if not current.get("supported"):
             return
         unlock_display_settings(target)
     except (OSError, RuntimeError, ValueError) as error:
@@ -480,6 +498,10 @@ def main(arguments: list[str]) -> int:
                 payload = dict(read_boot_systems())
                 if "inspection" not in payload:
                     payload["inspection"] = inspect_boot_policy()
+                if "boot_display" not in payload:
+                    boot_display = _inspect_boot_display_state()
+                    if boot_display is not None:
+                        payload["boot_display"] = boot_display
                 print(json.dumps(payload, ensure_ascii=True))
                 return 0
             case ["set-settings", timeout_policy, display_mode, default_id]:

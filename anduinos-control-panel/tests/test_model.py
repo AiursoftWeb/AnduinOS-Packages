@@ -20,6 +20,7 @@ from anduinos_control_panel.model import (  # noqa: E402
     legacy_bootloader_upgrade_recommended,
     package_installed,
     preview_boot_policy,
+    read_boot_display_state,
     read_grub_display_mode,
     read_grub_timeouts,
     request_special_reboot,
@@ -205,6 +206,41 @@ class ProbeTests(unittest.TestCase):
             mode = read_grub_display_mode(defaults, drop_ins)
 
         self.assertEqual(mode, GRUB_DISPLAY_TEXT_CONSOLE)
+
+    def test_boot_display_state_reconciles_esp_watchdog_and_switch_back(self):
+        from anduinos_secureboot.boot_chain import format_grubenv
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            defaults = root / "grub"
+            drop_ins = root / "grub.d"
+            esp = root / "esp"
+            vendor = esp / "EFI/AnduinOS"
+            drop_ins.mkdir()
+            vendor.mkdir(parents=True)
+            defaults.write_text('GRUB_GFXMODE="auto"\n')
+            (vendor / "grub.cfg").write_text("anduinos_unlock --uuid abc\n")
+
+            # Watchdog switched ESP to text while 99-cfg still wants graphical
+            (vendor / "unlock-grubenv").write_bytes(
+                format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_pending": "0"})
+            )
+            watchdog = read_boot_display_state(defaults, drop_ins, esp)
+            self.assertEqual(watchdog["configured_mode"], GRUB_DISPLAY_AUTOMATIC)
+            self.assertEqual(watchdog["effective_mode"], GRUB_DISPLAY_TEXT_CONSOLE)
+            self.assertEqual(watchdog["out_of_band"], "watchdog_text")
+
+            # GRUB Switch back restored graphical while 99-cfg still says console
+            (drop_ins / "99-anduinos-control-panel.cfg").write_text(
+                'GRUB_TERMINAL_OUTPUT="console"\n'
+            )
+            (vendor / "unlock-grubenv").write_bytes(
+                format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_pending": "0"})
+            )
+            switched = read_boot_display_state(defaults, drop_ins, esp)
+            self.assertEqual(switched["configured_mode"], GRUB_DISPLAY_TEXT_CONSOLE)
+            self.assertEqual(switched["effective_mode"], GRUB_DISPLAY_AUTOMATIC)
+            self.assertEqual(switched["out_of_band"], "boot_switch_graphical")
 
     def test_preview_boot_policy_resolves_automatic_explicit_and_safety_constraints(self):
         single_ext4 = make_inspection(bfd="available", dual_boot=False)

@@ -415,10 +415,12 @@ class BootSettingsHelperTests(unittest.TestCase):
                 self.assertEqual(state["mode"], "text")
                 self.assertEqual(calls, [None, "text"])
 
-                # Already-synced mode skips redundant ESP write (e.g. driver-helper callback).
+                # Re-applying the same mode still writes ESP unlock-grubenv so
+                # applying after a watchdog fallback or GRUB switch-back mirrors
+                # EFI/BOOT/unlock-grubenv and clears any stale pending flag.
                 calls.clear()
                 boot_settings_helper.set_settings("unchanged", "text-console")
-                self.assertEqual(calls, [None])
+                self.assertEqual(calls, [None, "text"])
 
                 # Legacy timeout-only call does not touch unlock env.
                 calls.clear()
@@ -570,6 +572,28 @@ class BootSettingsHelperTests(unittest.TestCase):
                 written2 = cfg.read_text(encoding="utf-8")
                 self.assertIn("GRUB_TIMEOUT=5", written2)
                 self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written2)
+
+    def test_list_systems_includes_boot_display_state(self) -> None:
+        fake_display = {
+            "configured_mode": "large-text",
+            "effective_mode": "text-console",
+            "effective_unlock_mode": "text",
+            "esp_mode": "text",
+            "encrypted_unlock": True,
+            "legacy_stub": False,
+            "out_of_band": "watchdog_text",
+        }
+        with (
+            patch.object(boot_settings_helper.os, "geteuid", return_value=0),
+            patch.object(boot_settings_helper, "read_boot_systems", return_value={"entries": [], "current": None}),
+            patch.object(boot_settings_helper, "inspect_boot_policy", return_value={"grub_cfg_status": "synced"}),
+            patch.object(boot_settings_helper, "_inspect_boot_display_state", return_value=fake_display),
+        ):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(boot_settings_helper.main(["list-systems"]), 0)
+        parsed = json.loads(out.getvalue())
+        self.assertEqual(parsed["boot_display"], fake_display)
 
 if __name__ == "__main__":
     unittest.main()

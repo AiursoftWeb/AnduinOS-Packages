@@ -124,6 +124,12 @@ class WindowScanTests(unittest.TestCase):
                         with (
                             patch.object(window, "_add_state_row", wraps=window._add_state_row) as add_row,
                             patch("anduinos_driver_center.encryption_ui.unlock_keyboards", return_value={"it": "Italian"}),
+                            patch("anduinos_driver_center.encryption_ui.inspect_boot_display_state", return_value={
+                                "effective_unlock_mode": "graphical",
+                                "legacy_stub": False,
+                                "out_of_band": None,
+                            }),
+                            patch("anduinos_driver_center.encryption_ui.shutil.which", return_value="/usr/bin/anduinos-control-panel"),
                         ):
                             page = create_encryption_page(window, state, recovery)
                         self.assertEqual([call.args[2] for call in add_row.call_args_list], expected)
@@ -141,7 +147,7 @@ class WindowScanTests(unittest.TestCase):
                         visit(page)
                         self.assertEqual([button.get_label() for button in buttons],
                                          (["Recovery Environment"] if navigation else [])
-                                         + (["Open", "Open", "Open", "Open", "Open"] if state.root.encrypted is True else []))
+                                         + (["Open", "Change in Control Panel", "Open", "Open", "Open"] if state.root.encrypted is True else []))
                         labels = []
                         def collect_labels(widget):
                             if isinstance(widget, Gtk.Label):
@@ -192,34 +198,81 @@ class WindowScanTests(unittest.TestCase):
                 dialog.destroy()
                 window.destroy()
 
-    def test_boot_display_dialog_switches_between_graphical_and_text(self):
-        import json
-        from anduinos_driver_center.encryption_ui import BootDisplayDialog, HELPER
+    def test_encryption_page_shows_readonly_boot_display_and_launches_control_panel(self):
+        from anduinos_driver_center.encryption import EncryptionState, VolumeState
+        from anduinos_driver_center.encryption_ui import (
+            boot_display_status_text,
+            create_encryption_page,
+            open_control_panel_boot_settings,
+        )
+        from anduinos_driver_center.recovery import PackageState, RecoveryState
 
-        def result(arguments, **kwargs):
-            mode = arguments[3] if len(arguments) == 4 else "graphical"
-            return Mock(returncode=0, stdout=json.dumps({
-                "mode": mode, "supported": True, "legacy_stub": False, "modes": ["graphical", "text"],
-            }))
+        self.assertEqual(
+            boot_display_status_text({"effective_unlock_mode": "graphical", "legacy_stub": False, "out_of_band": None}),
+            "Graphical",
+        )
+        self.assertEqual(
+            boot_display_status_text({"effective_unlock_mode": "text", "legacy_stub": False, "out_of_band": None}),
+            "Text mode (compatibility)",
+        )
+        self.assertIn(
+            "watchdog",
+            boot_display_status_text({"effective_unlock_mode": "text", "legacy_stub": False, "out_of_band": "watchdog_text"}).lower(),
+        )
+        self.assertIn(
+            "legacy",
+            boot_display_status_text({"effective_unlock_mode": "text", "legacy_stub": True, "out_of_band": None}).lower(),
+        )
 
-        window = Adw.ApplicationWindow(application=self.application)
         with (
-            patch("anduinos_driver_center.encryption_ui.threading.Thread") as thread,
-            patch("anduinos_driver_center.encryption_ui.GLib.idle_add", side_effect=lambda fn, *args: fn(*args)),
-            patch("anduinos_driver_center.encryption_ui.subprocess.run", side_effect=result) as run,
+            patch("anduinos_driver_center.encryption_ui.shutil.which", return_value="/usr/bin/anduinos-control-panel"),
+            patch("anduinos_driver_center.encryption_ui.subprocess.Popen") as popen,
         ):
-            thread.side_effect = lambda *, target, **kwargs: Mock(start=target)
-            dialog = BootDisplayDialog(window)
+            self.assertTrue(open_control_panel_boot_settings())
+            popen.assert_called_once_with(
+                ["/usr/bin/anduinos-control-panel", "--topic", "system.startup-boot"],
+                start_new_session=True,
+            )
+
+        encrypted_state = EncryptionState(
+            root=VolumeState("/dev/mapper/system", "btrfs", True),
+            home=VolumeState("/dev/mapper/system", "btrfs", True),
+            swaps=(),
+            swap_known=True,
+        )
+        recovery = RecoveryState(
+            True, (), PackageState("anduinos-recovery-env", True, "2.1.1"), "2.1.1", True, True,
+        )
+        with (
+            patch.object(app.DriverCenterWindow, "refresh"),
+            patch.object(app.FirmwareManager, "start"),
+            patch("anduinos_driver_center.encryption_ui.inspect_boot_display_state", return_value={
+                "effective_unlock_mode": "text",
+                "legacy_stub": False,
+                "out_of_band": "watchdog_text",
+            }),
+            patch("anduinos_driver_center.encryption_ui.shutil.which", return_value="/usr/bin/anduinos-control-panel"),
+            patch("anduinos_driver_center.encryption_ui.subprocess.Popen") as popen,
+        ):
+            window = app.DriverCenterWindow(self.application)
             try:
-                self.assertFalse(dialog.apply.get_sensitive())
-                dialog.combo.set_selected(1)
-                self.assertTrue(dialog.apply.get_sensitive())
-                dialog.apply.emit("clicked")
-                self.assertEqual(run.call_args.args[0], ["pkexec", HELPER, "encryption-display", "text"])
-                self.assertEqual(dialog.selected, "text")
-                self.assertFalse(dialog.apply.get_sensitive())
+                page = create_encryption_page(window, encrypted_state, recovery)
+                buttons = []
+                def walk(widget):
+                    if isinstance(widget, Gtk.Button) and widget.get_label() == "Change in Control Panel":
+                        buttons.append(widget)
+                    child = widget.get_first_child()
+                    while child is not None:
+                        walk(child)
+                        child = child.get_next_sibling()
+                walk(page)
+                self.assertEqual(len(buttons), 1)
+                buttons[0].emit("clicked")
+                popen.assert_called_once_with(
+                    ["/usr/bin/anduinos-control-panel", "--topic", "system.startup-boot"],
+                    start_new_session=True,
+                )
             finally:
-                dialog.destroy()
                 window.destroy()
 
     def test_password_and_recovery_forms_validate_before_sending_secrets(self):

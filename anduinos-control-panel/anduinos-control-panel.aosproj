@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-control-panel</PackageName>
-    <PackageVersion>2.1.1-10+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-11+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Control Panel — a category-based home for system, hardware, application, account, appearance, and recovery settings.</PackageDescription>
     <Section>utils</Section>
@@ -44,7 +44,8 @@
     <!-- Satisfied by BOTH Ubuntu upstream grub2-common AND anduinos-grub (via Provides).
          NEVER replace this with a hard Dependency on anduinos-grub. -->
     <Dependency Include="grub2-common" />
-    <Dependency Include="anduinos-driver-center" />
+    <Dependency Include="anduinos-driver-center (&gt;= 2.1.1-5)" />
+    <Dependency Include="anduinos-secureboot-toolkit (&gt;= 2.1.1-3)" />
     <Dependency Include="anduinos-about (&gt;= 2.1.0-2)" />
     <Dependency Include="anduinos-appearance" />
     <Dependency Include="anduinos-ufwall-gtk" />
@@ -96,7 +97,7 @@
     <PrebuildCommand Run="bash compile-locales.sh" />
   </ItemGroup>
   <ItemGroup>
-    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
-    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 GSETTINGS_BACKEND=memory GDK_BACKEND=x11 CONTROL_PANEL_UI_TESTS=1 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:../anduinos-secureboot-toolkit/src python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
+    <TestCommand Name="widgets" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:../anduinos-secureboot-toolkit/src GSETTINGS_BACKEND=memory GDK_BACKEND=x11 CONTROL_PANEL_UI_TESTS=1 dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>
