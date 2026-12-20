@@ -367,7 +367,7 @@ def create_wireless_region_window(owner):
                 modal=True,
                 title=_("Wireless Region"),
                 default_width=620,
-                default_height=680,
+                default_height=720,
             )
             self.owner = parent
             self.busy = False
@@ -449,17 +449,6 @@ def create_wireless_region_window(owner):
             )
             body.append(status_group)
 
-            self.hardware_notice_group = Adw.PreferencesGroup()
-            self.hardware_notice_row = Adw.ActionRow(
-                title=_("Firmware-managed Wi-Fi adapter"),
-                activatable=False,
-            )
-            self.hardware_notice_row.set_focusable(False)
-            self.hardware_notice_row.set_subtitle_lines(4)
-            self.hardware_notice_group.add(self.hardware_notice_row)
-            self.hardware_notice_group.set_visible(False)
-            body.append(self.hardware_notice_group)
-
             config_group = Adw.PreferencesGroup(
                 title=_("Wireless region"),
                 description=_(
@@ -490,6 +479,20 @@ def create_wireless_region_window(owner):
             )
             config_group.add(self.country_row)
             body.append(config_group)
+
+            self.hardware_notice_group = Adw.PreferencesGroup()
+            self.hardware_notice_row = Adw.ActionRow(
+                title=_("Firmware-managed Wi-Fi adapter"),
+                activatable=False,
+            )
+            self.hardware_notice_row.set_focusable(False)
+            self.hardware_notice_row.set_subtitle_lines(4)
+            self.hardware_notice_row.add_prefix(
+                Gtk.Image.new_from_icon_name("dialog-information-symbolic")
+            )
+            self.hardware_notice_group.add(self.hardware_notice_row)
+            self.hardware_notice_group.set_visible(False)
+            body.append(self.hardware_notice_group)
 
             hint = Gtk.Label(
                 label=_(
