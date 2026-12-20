@@ -4,10 +4,13 @@ AnduinOS Rescue Center is a graphical recovery tool intended for the AnduinOS
 Live environment. It discovers installed AnduinOS systems, presents both a
 simple installation picker and an advanced disk/partition view, and performs
 bounded offline repairs after re-validating the selected block device. The
-picker presents each detected installation as a card. The recovery workspace
-then provides Home, Password reset, File browser, Boot repair, Emergency
-terminal, System details, and (for a compatible Btrfs layout) Snapshots &
-restore in one sidebar-driven window.
+picker presents each detected installation as a Glass Card. The recovery
+workspace uses the AnduinOS Glass Card v1.3 (Focus) layout: a grouped sidebar
+(System recovery, Files & access, Advanced) with a pinned target-system card
+and inline system switcher, a two-column above-the-fold Home dashboard,
+Boot Status Spotlight with diagnostic pills, Snapshots & restore (for a
+compatible Btrfs layout), File browser, Password reset, Emergency terminal,
+and System details.
 
 The package may be installed on a normal system for development or to rescue a
 different offline installation. It must never modify the installation backing
@@ -94,7 +97,10 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:../anduinos-secureboot-toolkit/src LANG
 
 The shared recovery engine also has a disposable real-Btrfs loopback test that
 creates a recovery point, changes the system, restores it offline, and verifies
-that Home data remains unchanged.
+that Home data remains unchanged. `tests/test_app.py` also verifies Glass Card
+v1.3 CSS compliance (official Libadwaita variables only, zero private selectors)
+and the GTK4/AT-SPI widget role and accessible-name contract used by Live
+end-to-end tests when a Wayland/X11 display is available.
 
 ## Localization
 

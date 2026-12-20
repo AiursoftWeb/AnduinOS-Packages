@@ -4,7 +4,9 @@ set -eu
 cd "$(dirname "$0")"
 mkdir -p po
 xgettext --language=Python --from-code=UTF-8 --keyword=_ --keyword=tr \
+    --keyword=ngettext:1,2 \
     --flag=_:1:python-brace-format --flag=tr:1:python-brace-format \
+    --flag=ngettext:1:python-brace-format --flag=ngettext:2:python-brace-format \
     --package-name=anduinos-rescue-center --sort-by-file \
     --output=po/anduinos-rescue-center.pot \
     src/anduinos_rescue_center/*.py \

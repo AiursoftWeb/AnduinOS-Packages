@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-rescue-center\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-27 20:53+0000\n"
+"POT-Creation-Date: 2026-12-20 11:09+0000\n"
 "PO-Revision-Date: 2026-09-27 00:00+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: pt_PT\n"
@@ -13,34 +13,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/anduinos-rescue-center-live-shortcut.desktop:3
+#: data/anduinos-rescue-center-live-shortcut.desktop:30
 msgid "Prepare AnduinOS Rescue Center desktop shortcut"
 msgstr ""
 "Preparar atalho do Centro de Recuperação do AnduinOS no ambiente de trabalho"
 
-#: data/com.anduinos.RescueCenter.desktop:2
-#: data/com.anduinos.RescueCenter.desktop:14
-#: src/anduinos_rescue_center/app.py:100
+#: data/com.anduinos.RescueCenter.desktop:29
+#: data/com.anduinos.RescueCenter.desktop:125
+#: src/anduinos_rescue_center/app.py:369
 #, python-brace-format
 msgid "AnduinOS Rescue Center"
 msgstr "Centro de Recuperação do AnduinOS"
 
-#: data/com.anduinos.RescueCenter.desktop:3
+#: data/com.anduinos.RescueCenter.desktop:58
 msgid "Find and repair an installed AnduinOS system"
 msgstr "Localizar e reparar um sistema AnduinOS instalado"
 
-#: data/com.anduinos.RescueCenter.desktop:9
+#: data/com.anduinos.RescueCenter.desktop:92
 msgid "rescue;recovery;snapshot;password;files;"
 msgstr "resgate;recuperação;instantâneo;palavra-passe;ficheiros;"
 
-#: data/com.anduinos.RescueCenter.desktop:15
+#: data/com.anduinos.RescueCenter.desktop:154
 msgid ""
 "Recover files, accounts, and snapshots from an offline AnduinOS installation"
 msgstr ""
 "Recupere ficheiros, contas e instantâneos de uma instalação offline do "
 "AnduinOS"
 
-#: data/com.anduinos.RescueCenter.desktop:19
+#: data/com.anduinos.RescueCenter.desktop:186
 msgid ""
 "Find installed AnduinOS systems from a Live session and perform carefully "
 "scoped offline recovery operations."
@@ -54,134 +54,139 @@ msgid "The passwordless rescue helper is restricted to AnduinOS Live"
 msgstr ""
 "O assistente de recuperação sem palavra-passe está limitado ao AnduinOS Live"
 
-#: src/anduinos_rescue_center/app.py:35 src/anduinos_rescue_center/app.py:41
+#: src/anduinos_rescue_center/app.py:184 src/anduinos_rescue_center/app.py:190
 #, python-brace-format
 msgid "Unknown size"
 msgstr "Tamanho desconhecido"
 
-#: src/anduinos_rescue_center/app.py:108
+#: src/anduinos_rescue_center/app.py:390
 #, python-brace-format
 msgid "Offline recovery"
 msgstr "Recuperação offline"
 
-#: src/anduinos_rescue_center/app.py:108 src/anduinos_rescue_center/app.py:159
+#: src/anduinos_rescue_center/app.py:390 src/anduinos_rescue_center/app.py:483
 #, python-brace-format
 msgid "Rescue Center"
 msgstr "Centro de Recuperação"
 
-#: src/anduinos_rescue_center/app.py:109
+#: src/anduinos_rescue_center/app.py:391
 #, python-brace-format
 msgid "Back"
 msgstr "Voltar"
 
-#: src/anduinos_rescue_center/app.py:113
+#: src/anduinos_rescue_center/app.py:395
 #, python-brace-format
 msgid "Scan again"
 msgstr "Digitalize novamente"
 
-#: src/anduinos_rescue_center/app.py:175
-#, python-brace-format
-msgid "Choose another system"
-msgstr "Escolher outro sistema"
-
-#: src/anduinos_rescue_center/app.py:185 src/anduinos_rescue_center/app.py:463
-#: src/anduinos_rescue_center/app.py:540
+#: src/anduinos_rescue_center/app.py:515 src/anduinos_rescue_center/app.py:1021
+#: src/anduinos_rescue_center/app.py:1093
 #, python-brace-format
 msgid "Home"
 msgstr "Início"
 
-#: src/anduinos_rescue_center/app.py:185
+#: src/anduinos_rescue_center/app.py:515 src/anduinos_rescue_center/app.py:1011
 #, python-brace-format
 msgid "Offline AnduinOS"
 msgstr "AnduinOS offline"
 
-#: src/anduinos_rescue_center/app.py:188
+#: src/anduinos_rescue_center/app.py:518
 #, python-brace-format
 msgid "Show recovery tools"
 msgstr "Mostrar ferramentas de recuperação"
 
-#: src/anduinos_rescue_center/app.py:206
+#: src/anduinos_rescue_center/app.py:538
 #, python-brace-format
 msgid "This is not a Live session"
 msgstr "Esta não é uma sessão Live"
 
-#: src/anduinos_rescue_center/app.py:208
+#: src/anduinos_rescue_center/app.py:540
 #, python-brace-format
 msgid ""
-"Rescue Center is designed for the AnduinOS Live environment. Continuing here"
-" is not recommended. The currently running system will remain unavailable as"
-" a repair target."
+"Rescue Center is designed for the AnduinOS Live environment. Continuing here "
+"is not recommended. The currently running system will remain unavailable as "
+"a repair target."
 msgstr ""
 "O Centro de Recuperação foi concebido para o ambiente Live do AnduinOS. Não "
 "é recomendado continuar aqui. O sistema atualmente em execução continuará "
 "indisponível como destino de reparação."
 
-#: src/anduinos_rescue_center/app.py:212
+#: src/anduinos_rescue_center/app.py:544
 #, python-brace-format
 msgid "Continue anyway"
 msgstr "Continuar mesmo assim"
 
-#: src/anduinos_rescue_center/app.py:231
+#: src/anduinos_rescue_center/app.py:570
+#, python-brace-format
+msgid "Closing encrypted volume"
+msgstr "Encerrando volume criptografado"
+
+#: src/anduinos_rescue_center/app.py:571
+#, python-brace-format
+msgid "Waiting for the selected volume to close…"
+msgstr "Aguardando o encerramento do volume selecionado…"
+
+#: src/anduinos_rescue_center/app.py:619
 #, python-brace-format
 msgid "Looking for AnduinOS installations"
 msgstr "A procurar instalações do AnduinOS"
 
-#: src/anduinos_rescue_center/app.py:232
+#: src/anduinos_rescue_center/app.py:620
 #, python-brace-format
 msgid "Inspecting disks without changing their filesystems…"
 msgstr ""
 "A inspecionar os discos sem alterar os respetivos sistemas de ficheiros…"
 
-#: src/anduinos_rescue_center/app.py:248
+#: src/anduinos_rescue_center/app.py:636
 #, python-brace-format
 msgid "Could not scan this computer"
 msgstr "Não foi possível analisar este computador"
 
-#: src/anduinos_rescue_center/app.py:263
+#: src/anduinos_rescue_center/app.py:660
 #, python-brace-format
 msgid "START YOUR RECOVERY"
 msgstr "INICIE A RECUPERAÇÃO"
 
-#: src/anduinos_rescue_center/app.py:264
+#: src/anduinos_rescue_center/app.py:661
 #, python-brace-format
 msgid "Find the system you want to repair"
 msgstr "Encontre o sistema que pretende reparar"
 
-#: src/anduinos_rescue_center/app.py:266
+#: src/anduinos_rescue_center/app.py:664
 #, python-brace-format
 msgid ""
 "Choose a detected AnduinOS installation below. We inspect disks read-only "
 "and verify the selected device again before opening it."
 msgstr ""
 "Escolha abaixo uma instalação do AnduinOS detetada. Inspecionamos os discos "
-"em modo só de leitura e voltamos a verificar o dispositivo selecionado antes"
-" de o abrir."
+"em modo só de leitura e voltamos a verificar o dispositivo selecionado antes "
+"de o abrir."
 
-#: src/anduinos_rescue_center/app.py:292
+#: src/anduinos_rescue_center/app.py:696
 #, python-brace-format
 msgid "Back to detected systems"
 msgstr "Voltar aos sistemas detetados"
 
-#: src/anduinos_rescue_center/app.py:297
+#: src/anduinos_rescue_center/app.py:703
 #, python-brace-format
 msgid "All detected disks and partitions"
 msgstr "Todos os discos e partições detetados"
 
-#: src/anduinos_rescue_center/app.py:298
+#: src/anduinos_rescue_center/app.py:706
 #, python-brace-format
 msgid ""
-"For systems not found automatically. The selected partition is checked again"
-" before repair."
+"For systems not found automatically. The selected partition is checked again "
+"before repair."
 msgstr ""
 "Para sistemas que não foram encontrados automaticamente. A partição "
 "selecionada é verificada novamente antes da reparação."
 
-#: src/anduinos_rescue_center/app.py:307
+#: src/anduinos_rescue_center/app.py:719
 #, python-brace-format
 msgid "No AnduinOS installation found"
 msgstr "Não foi encontrada nenhuma instalação do AnduinOS"
 
-#: src/anduinos_rescue_center/app.py:308
+#: src/anduinos_rescue_center/app.py:720
 #, python-brace-format
 msgid ""
 "Use Advanced selection to inspect the disks and partitions on this computer."
@@ -189,247 +194,318 @@ msgstr ""
 "Use a seleção avançada para inspecionar os discos e as partições deste "
 "computador."
 
-#: src/anduinos_rescue_center/app.py:313
+#: src/anduinos_rescue_center/app.py:724
 #, python-brace-format
 msgid "Advanced selection"
 msgstr "Seleção avançada"
 
-#: src/anduinos_rescue_center/app.py:327
+#: src/anduinos_rescue_center/app.py:742
 #, python-brace-format
 msgid "Open {system} installation on {partition}"
 msgstr "Abrir a instalação {system} em {partition}"
 
-#: src/anduinos_rescue_center/app.py:329
+#: src/anduinos_rescue_center/app.py:743 src/anduinos_rescue_center/app.py:768
+#, python-brace-format
+msgid "Encrypted volume"
+msgstr "Volume criptografado"
+
+#: src/anduinos_rescue_center/app.py:744
 #, python-brace-format
 msgid "unknown partition"
 msgstr "partição desconhecida"
 
-#: src/anduinos_rescue_center/app.py:344 src/anduinos_rescue_center/app.py:709
-#: src/anduinos_rescue_center/app.py:735 src/anduinos_rescue_center/app.py:736
-#: src/anduinos_rescue_center/app.py:737 src/anduinos_rescue_center/app.py:738
-#: src/anduinos_rescue_center/app.py:739
-#: src/anduinos_rescue_center/app.py:1072
-#: src/anduinos_rescue_center/app.py:1080
+#: src/anduinos_rescue_center/app.py:782 src/anduinos_rescue_center/app.py:1320
+#: src/anduinos_rescue_center/app.py:1465
+#: src/anduinos_rescue_center/app.py:1494
+#: src/anduinos_rescue_center/app.py:1495
+#: src/anduinos_rescue_center/app.py:1496
+#: src/anduinos_rescue_center/app.py:1497
+#: src/anduinos_rescue_center/app.py:1498
+#: src/anduinos_rescue_center/app.py:1920
+#: src/anduinos_rescue_center/app.py:1923
 #, python-brace-format
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: src/anduinos_rescue_center/app.py:349 src/anduinos_rescue_center/app.py:393
+#: src/anduinos_rescue_center/app.py:790 src/anduinos_rescue_center/app.py:846
 #, python-brace-format
 msgid "Running system"
 msgstr "Sistema em execução"
 
-#: src/anduinos_rescue_center/app.py:350 src/anduinos_rescue_center/app.py:368
-#: src/anduinos_rescue_center/app.py:395
+#: src/anduinos_rescue_center/app.py:792 src/anduinos_rescue_center/app.py:816
+#: src/anduinos_rescue_center/app.py:848
 #, python-brace-format
 msgid "Live installation media"
 msgstr "Suporte de instalação Live"
 
-#: src/anduinos_rescue_center/app.py:351
+#: src/anduinos_rescue_center/app.py:794
 #, python-brace-format
 msgid "Unavailable for recovery"
 msgstr "Indisponível para recuperação"
 
-#: src/anduinos_rescue_center/app.py:363
+#: src/anduinos_rescue_center/app.py:810
 #, python-brace-format
 msgid "Disk"
 msgstr "Disco"
 
-#: src/anduinos_rescue_center/app.py:380
+#: src/anduinos_rescue_center/app.py:829
 #, python-brace-format
 msgid "Unknown filesystem"
 msgstr "Sistema de ficheiros desconhecido"
 
-#: src/anduinos_rescue_center/app.py:383
+#: src/anduinos_rescue_center/app.py:832
 #, python-brace-format
 msgid "Could not inspect"
 msgstr "Não foi possível inspecionar"
 
-#: src/anduinos_rescue_center/app.py:397
+#: src/anduinos_rescue_center/app.py:850
 #, python-brace-format
 msgid "Windows cannot be repaired here"
 msgstr "O Windows não pode ser reparado aqui"
 
-#: src/anduinos_rescue_center/app.py:399
+#: src/anduinos_rescue_center/app.py:852
 #, python-brace-format
 msgid "Not available for recovery"
 msgstr "Não disponível para recuperação"
 
-#: src/anduinos_rescue_center/app.py:407
+#: src/anduinos_rescue_center/app.py:858
+#, python-brace-format
+msgid "Unlock encrypted volume"
+msgstr "Desbloquear volume criptografado"
+
+#: src/anduinos_rescue_center/app.py:860
+#, python-brace-format
+msgid ""
+"Enter the disk password or emergency recovery key. The system-generated key "
+"also unlocks the disk. This does not change the password."
+msgstr ""
+"Insira a senha do disco ou a chave de recuperação de emergência. A chave "
+"gerada pelo sistema também desbloqueia o disco. Isso não altera a senha."
+
+#: src/anduinos_rescue_center/app.py:868
+#, python-brace-format
+msgid "Disk password or emergency recovery key"
+msgstr "Senha do disco ou chave de recuperação de emergência"
+
+#: src/anduinos_rescue_center/app.py:871 src/anduinos_rescue_center/app.py:1380
+#: src/anduinos_rescue_center/app.py:1535
+#: src/anduinos_rescue_center/app.py:2002
+#: src/anduinos_rescue_center/app.py:2260
+#: src/anduinos_rescue_center/app.py:2302
+#, python-brace-format
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/anduinos_rescue_center/app.py:872
+#, python-brace-format
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: src/anduinos_rescue_center/app.py:884
+#, python-brace-format
+msgid "Unlocking encrypted volume"
+msgstr "Desbloqueando volume criptografado"
+
+#: src/anduinos_rescue_center/app.py:885
+#, python-brace-format
+msgid "Checking the selected volume and reading system information…"
+msgstr "Verificando o volume selecionado e lendo informações do sistema…"
+
+#: src/anduinos_rescue_center/app.py:907
 #, python-brace-format
 msgid "Inspecting the selected system"
 msgstr "A inspecionar o sistema selecionado"
 
-#: src/anduinos_rescue_center/app.py:408
+#: src/anduinos_rescue_center/app.py:908
 #, python-brace-format
 msgid "Re-checking its disk identity and reading system information…"
 msgstr ""
 "A verificar novamente a identidade do disco e a ler as informações do "
 "sistema…"
 
-#: src/anduinos_rescue_center/app.py:427 src/anduinos_rescue_center/app.py:440
+#: src/anduinos_rescue_center/app.py:927 src/anduinos_rescue_center/app.py:940
 #, python-brace-format
 msgid "Could not open this installation"
 msgstr "Não foi possível abrir esta instalação"
 
-#: src/anduinos_rescue_center/app.py:430 src/anduinos_rescue_center/app.py:665
-#: src/anduinos_rescue_center/app.py:690 src/anduinos_rescue_center/app.py:812
-#: src/anduinos_rescue_center/app.py:981
-#: src/anduinos_rescue_center/app.py:1224
-#: src/anduinos_rescue_center/app.py:1449
+#: src/anduinos_rescue_center/app.py:930 src/anduinos_rescue_center/app.py:1359
+#: src/anduinos_rescue_center/app.py:1412
+#: src/anduinos_rescue_center/app.py:1425
+#: src/anduinos_rescue_center/app.py:1441
+#: src/anduinos_rescue_center/app.py:1587
+#: src/anduinos_rescue_center/app.py:1762
+#: src/anduinos_rescue_center/app.py:2104
+#: src/anduinos_rescue_center/app.py:2333
 #, python-brace-format
 msgid "Close"
 msgstr "Fechar"
 
-#: src/anduinos_rescue_center/app.py:451
+#: src/anduinos_rescue_center/app.py:982 src/anduinos_rescue_center/app.py:988
+#: src/anduinos_rescue_center/app.py:990
 #, python-brace-format
-msgid "SELECTED INSTALLATION"
-msgstr "INSTALAÇÃO SELECIONADA"
+msgid "Choose another system"
+msgstr "Escolher outro sistema"
 
-#: src/anduinos_rescue_center/app.py:464 src/anduinos_rescue_center/app.py:540
-#, python-brace-format
-msgid "Password reset"
-msgstr "Reposição da palavra-passe"
-
-#: src/anduinos_rescue_center/app.py:465 src/anduinos_rescue_center/app.py:540
-#, python-brace-format
-msgid "File browser"
-msgstr "Navegador de ficheiros"
-
-#: src/anduinos_rescue_center/app.py:469 src/anduinos_rescue_center/app.py:541
-#: src/anduinos_rescue_center/app.py:603
-#: src/anduinos_rescue_center/app.py:1262
+#: src/anduinos_rescue_center/app.py:1025
+#: src/anduinos_rescue_center/app.py:1096
+#: src/anduinos_rescue_center/app.py:1204
+#: src/anduinos_rescue_center/app.py:2137
 #, python-brace-format
 msgid "Snapshots & restore"
 msgstr "Instantâneos e restauro"
 
-#: src/anduinos_rescue_center/app.py:472 src/anduinos_rescue_center/app.py:541
+#: src/anduinos_rescue_center/app.py:1025
+#: src/anduinos_rescue_center/app.py:1029
+#, python-brace-format
+msgid "System recovery"
+msgstr "Recuperação do sistema"
+
+#: src/anduinos_rescue_center/app.py:1029
+#: src/anduinos_rescue_center/app.py:1097
 #, python-brace-format
 msgid "Boot repair"
 msgstr "Reparação do arranque"
 
-#: src/anduinos_rescue_center/app.py:473 src/anduinos_rescue_center/app.py:542
-#: src/anduinos_rescue_center/app.py:609 src/anduinos_rescue_center/app.py:640
+#: src/anduinos_rescue_center/app.py:1030
+#: src/anduinos_rescue_center/app.py:1095
+#, python-brace-format
+msgid "File browser"
+msgstr "Navegador de ficheiros"
+
+#: src/anduinos_rescue_center/app.py:1030
+#: src/anduinos_rescue_center/app.py:1031
+#, python-brace-format
+msgid "Files & access"
+msgstr "Ficheiros e acesso"
+
+#: src/anduinos_rescue_center/app.py:1031
+#: src/anduinos_rescue_center/app.py:1094
+#, python-brace-format
+msgid "Password reset"
+msgstr "Reposição da palavra-passe"
+
+#: src/anduinos_rescue_center/app.py:1032
+#: src/anduinos_rescue_center/app.py:1033
+#, python-brace-format
+msgid "Advanced"
+msgstr "Avançado"
+
+#: src/anduinos_rescue_center/app.py:1032
+#: src/anduinos_rescue_center/app.py:1098
+#: src/anduinos_rescue_center/app.py:1235
+#: src/anduinos_rescue_center/app.py:1300
 #, python-brace-format
 msgid "Emergency terminal"
 msgstr "Terminal de emergência"
 
-#: src/anduinos_rescue_center/app.py:475 src/anduinos_rescue_center/app.py:542
-#: src/anduinos_rescue_center/app.py:612
+#: src/anduinos_rescue_center/app.py:1033
+#: src/anduinos_rescue_center/app.py:1099
+#: src/anduinos_rescue_center/app.py:1242
 #, python-brace-format
 msgid "System details"
 msgstr "Detalhes do sistema"
 
-#: src/anduinos_rescue_center/app.py:479
+#: src/anduinos_rescue_center/app.py:1040
 #, python-brace-format
 msgid "Open {page} page"
 msgstr "Abrir a página {page}"
 
-#: src/anduinos_rescue_center/app.py:578
-#, python-brace-format
-msgid "A calmer way back"
-msgstr "Um regresso mais tranquilo"
-
-#: src/anduinos_rescue_center/app.py:578
+#: src/anduinos_rescue_center/app.py:1162
 #, python-brace-format
 msgid "RECOVERY WORKSPACE"
 msgstr "AMBIENTE DE RECUPERAÇÃO"
 
-#: src/anduinos_rescue_center/app.py:579
-#, python-brace-format
-msgid ""
-"Work on this offline installation. Choose a tool on the left; your running "
-"system remains untouched."
-msgstr ""
-"Trabalhe nesta instalação offline. Escolha uma ferramenta à esquerda; o "
-"sistema em execução permanece inalterado."
-
-#: src/anduinos_rescue_center/app.py:589
+#: src/anduinos_rescue_center/app.py:1179
 #, python-brace-format
 msgid "Offline installation · {partition}"
 msgstr "Instalação offline · {partition}"
 
-#: src/anduinos_rescue_center/app.py:590
+#: src/anduinos_rescue_center/app.py:1180
 #, python-brace-format
 msgid "Unknown partition"
 msgstr "Partição desconhecida"
 
-#: src/anduinos_rescue_center/app.py:596
+#: src/anduinos_rescue_center/app.py:1186
+#, python-brace-format
+msgid "Snapshots ready"
+msgstr "Instantâneos prontos"
+
+#: src/anduinos_rescue_center/app.py:1197
 #, python-brace-format
 msgid "Recovery tools"
 msgstr "Ferramentas de recuperação"
 
-#: src/anduinos_rescue_center/app.py:598
-#, python-brace-format
-msgid "Reset a password"
-msgstr "Repor uma palavra-passe"
-
-#: src/anduinos_rescue_center/app.py:598
-#, python-brace-format
-msgid "Restore access to a local account."
-msgstr "Restaurar o acesso a uma conta local."
-
-#: src/anduinos_rescue_center/app.py:599
-#, python-brace-format
-msgid "Browse and copy files"
-msgstr "Explorar e copiar ficheiros"
-
-#: src/anduinos_rescue_center/app.py:599
-#, python-brace-format
-msgid "Explore the offline system and copy data out."
-msgstr "Explore o sistema offline e copie os dados para outro local."
-
-#: src/anduinos_rescue_center/app.py:604
+#: src/anduinos_rescue_center/app.py:1205
 #, python-brace-format
 msgid "Create a recovery point or roll back the system."
 msgstr "Crie um ponto de restauro ou reverta o sistema."
 
-#: src/anduinos_rescue_center/app.py:608
-#, python-brace-format
-msgid "Check the installed kernel, GRUB and EFI boot path."
-msgstr "Verifique o núcleo instalado, o GRUB e o caminho de arranque EFI."
-
-#: src/anduinos_rescue_center/app.py:608
-#: src/anduinos_rescue_center/app.py:1016
+#: src/anduinos_rescue_center/app.py:1214
+#: src/anduinos_rescue_center/app.py:1791
 #, python-brace-format
 msgid "Diagnose and repair boot"
 msgstr "Diagnosticar e reparar o arranque"
 
-#: src/anduinos_rescue_center/app.py:609
+#: src/anduinos_rescue_center/app.py:1215
+#, python-brace-format
+msgid "Check the installed kernel, GRUB and EFI boot path."
+msgstr "Verifique o núcleo instalado, o GRUB e o caminho de arranque EFI."
+
+#: src/anduinos_rescue_center/app.py:1221
+#, python-brace-format
+msgid "Browse and copy files"
+msgstr "Explorar e copiar ficheiros"
+
+#: src/anduinos_rescue_center/app.py:1222
+#, python-brace-format
+msgid "Explore the offline system and copy data out."
+msgstr "Explore o sistema offline e copie os dados para outro local."
+
+#: src/anduinos_rescue_center/app.py:1228
+#, python-brace-format
+msgid "Reset a password"
+msgstr "Repor uma palavra-passe"
+
+#: src/anduinos_rescue_center/app.py:1229
+#, python-brace-format
+msgid "Restore access to a local account."
+msgstr "Restaurar o acesso a uma conta local."
+
+#: src/anduinos_rescue_center/app.py:1236
 #, python-brace-format
 msgid "Open an expert shell in this offline system."
 msgstr "Abra uma shell de especialista neste sistema offline."
 
-#: src/anduinos_rescue_center/app.py:612
+#: src/anduinos_rescue_center/app.py:1243
 #, python-brace-format
 msgid "Review the installation before making changes."
 msgstr "Analise a instalação antes de fazer alterações."
 
-#: src/anduinos_rescue_center/app.py:633
+#: src/anduinos_rescue_center/app.py:1290
 #, python-brace-format
 msgid ""
 "Snapshot restore is available only for the standard AnduinOS Btrfs layout. "
 "File recovery and password reset remain available here."
 msgstr ""
-"O restauro de instantâneos só está disponível para a disposição Btrfs padrão"
-" do AnduinOS. A recuperação de ficheiros e a reposição da palavra-passe "
+"O restauro de instantâneos só está disponível para a disposição Btrfs padrão "
+"do AnduinOS. A recuperação de ficheiros e a reposição da palavra-passe "
 "continuam disponíveis aqui."
 
-#: src/anduinos_rescue_center/app.py:640
-#, python-brace-format
-msgid "ADVANCED RECOVERY"
-msgstr "RECUPERAÇÃO AVANÇADA"
-
-#: src/anduinos_rescue_center/app.py:641
+#: src/anduinos_rescue_center/app.py:1301
 #, python-brace-format
 msgid ""
-"Open a root shell inside the selected offline system. Commands can change or"
-" delete its files."
+"Open a root shell inside the selected offline system. Commands can change or "
+"delete its files."
 msgstr ""
 "Abra uma shell root no sistema offline selecionado. Os comandos podem "
 "alterar ou eliminar os respetivos ficheiros."
 
-#: src/anduinos_rescue_center/app.py:644
+#: src/anduinos_rescue_center/app.py:1319
+#, python-brace-format
+msgid "Target partition"
+msgstr "Partição de destino"
+
+#: src/anduinos_rescue_center/app.py:1324
 #, python-brace-format
 msgid ""
 "The terminal will show the target partition before entering it. Type exit "
@@ -440,174 +516,197 @@ msgstr ""
 "exit quando terminar. A recuperação desmontará os sistemas de ficheiros "
 "temporários e comunicará qualquer falha de limpeza."
 
-#: src/anduinos_rescue_center/app.py:648
+#: src/anduinos_rescue_center/app.py:1334
 #, python-brace-format
 msgid "Open target terminal"
 msgstr "Abrir terminal de destino"
 
-#: src/anduinos_rescue_center/app.py:653
+#: src/anduinos_rescue_center/app.py:1340
 #, python-brace-format
 msgid "Open Live terminal instead"
 msgstr "Abrir terminal Live em alternativa"
 
-#: src/anduinos_rescue_center/app.py:664 src/anduinos_rescue_center/app.py:689
+#: src/anduinos_rescue_center/app.py:1356
+#: src/anduinos_rescue_center/app.py:1409
 #, python-brace-format
 msgid "Could not open terminal"
 msgstr "Não foi possível abrir o terminal"
 
-#: src/anduinos_rescue_center/app.py:674
+#: src/anduinos_rescue_center/app.py:1374
 #, python-brace-format
 msgid "Open an expert root shell?"
 msgstr "Abrir uma shell de root para especialistas?"
 
-#: src/anduinos_rescue_center/app.py:675
+#: src/anduinos_rescue_center/app.py:1376
 #, python-brace-format
 msgid ""
 "Target: {path}\n"
 "\n"
-"The shell can make unrestricted changes to this offline installation and can also access Live hardware. Use it only if you understand the commands."
+"The shell can make unrestricted changes to this offline installation and can "
+"also access Live hardware. Use it only if you understand the commands."
 msgstr ""
 "Destino: {path}\n"
 "\n"
-"A shell permite fazer alterações sem restrições nesta instalação offline e também aceder ao hardware Live. Utilize-a apenas se compreender os comandos."
+"A shell permite fazer alterações sem restrições nesta instalação offline e "
+"também aceder ao hardware Live. Utilize-a apenas se compreender os comandos."
 
-#: src/anduinos_rescue_center/app.py:678 src/anduinos_rescue_center/app.py:760
-#: src/anduinos_rescue_center/app.py:1132
-#: src/anduinos_rescue_center/app.py:1365
-#: src/anduinos_rescue_center/app.py:1411
-#, python-brace-format
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: src/anduinos_rescue_center/app.py:679
+#: src/anduinos_rescue_center/app.py:1381
 #, python-brace-format
 msgid "Open terminal"
 msgstr "Abrir terminal"
 
-#: src/anduinos_rescue_center/app.py:699
+#: src/anduinos_rescue_center/app.py:1422
 #, python-brace-format
-msgid "ACCOUNT ACCESS"
-msgstr "ACESSO À CONTA"
+msgid "Close the emergency terminal first"
+msgstr "Feche o terminal de emergência primeiro"
 
-#: src/anduinos_rescue_center/app.py:699
+#: src/anduinos_rescue_center/app.py:1423
+#, python-brace-format
+msgid ""
+"Finish copying your files and close the emergency terminal. Rescue Center "
+"will then unmount the disk."
+msgstr ""
+"Conclua a cópia dos seus arquivos e feche o terminal de emergência. O Centro "
+"de Resgate então desmontará o disco."
+
+#: src/anduinos_rescue_center/app.py:1438
+#: src/anduinos_rescue_center/client.py:366
+#, python-brace-format
+msgid "Could not release the recovery disk"
+msgstr "Não foi possível liberar o disco de recuperação"
+
+#: src/anduinos_rescue_center/app.py:1446
+#, python-brace-format
+msgid "Unmounting recovery filesystems"
+msgstr "Desmontando sistemas de arquivos de recuperação"
+
+#: src/anduinos_rescue_center/app.py:1447
+#, python-brace-format
+msgid "Please wait before closing Rescue Center or starting installation."
+msgstr "Aguarde antes de fechar o Centro de Resgate ou iniciar a instalação."
+
+#: src/anduinos_rescue_center/app.py:1455
 #, python-brace-format
 msgid "Reset a local password"
 msgstr "Repor uma palavra-passe local"
 
-#: src/anduinos_rescue_center/app.py:700
+#: src/anduinos_rescue_center/app.py:1456
 #, python-brace-format
 msgid ""
 "Choose an account on the offline installation. Existing encrypted login "
 "keyrings are not unlocked by a password reset."
 msgstr ""
-"Escolha uma conta na instalação offline. Os porta-chaves de início de sessão"
-" encriptados existentes não são desbloqueados ao repor a palavra-passe."
+"Escolha uma conta na instalação offline. Os porta-chaves de início de sessão "
+"encriptados existentes não são desbloqueados ao repor a palavra-passe."
 
-#: src/anduinos_rescue_center/app.py:702
+#: src/anduinos_rescue_center/app.py:1458
 #, python-brace-format
 msgid "Local accounts"
 msgstr "Contas locais"
 
-#: src/anduinos_rescue_center/app.py:712
+#: src/anduinos_rescue_center/app.py:1470
 #, python-brace-format
 msgid "Password locked"
 msgstr "Palavra-passe bloqueada"
 
-#: src/anduinos_rescue_center/app.py:715 src/anduinos_rescue_center/app.py:761
+#: src/anduinos_rescue_center/app.py:1471
+#: src/anduinos_rescue_center/app.py:1536
 #, python-brace-format
 msgid "Reset password"
 msgstr "Repor palavra-passe"
 
-#: src/anduinos_rescue_center/app.py:721
+#: src/anduinos_rescue_center/app.py:1480
 #, python-brace-format
 msgid "No local accounts found"
 msgstr "Não foram encontradas contas locais"
 
-#: src/anduinos_rescue_center/app.py:728
-#, python-brace-format
-msgid "INSTALLATION DETAILS"
-msgstr "DETALHES DA INSTALAÇÃO"
-
-#: src/anduinos_rescue_center/app.py:728
+#: src/anduinos_rescue_center/app.py:1487
 #, python-brace-format
 msgid "Know what you are repairing"
 msgstr "Saiba o que está a reparar"
 
-#: src/anduinos_rescue_center/app.py:729
+#: src/anduinos_rescue_center/app.py:1488
 #, python-brace-format
 msgid ""
-"Information read from the selected offline installation. Its device identity"
-" is rechecked before each operation."
+"Information read from the selected offline installation. Its device identity "
+"is rechecked before each operation."
 msgstr ""
 "Informações lidas da instalação offline selecionada. A identidade do "
 "dispositivo é novamente verificada antes de cada operação."
 
-#: src/anduinos_rescue_center/app.py:731
+#: src/anduinos_rescue_center/app.py:1490
 #, python-brace-format
 msgid "System"
 msgstr "Sistema"
 
-#: src/anduinos_rescue_center/app.py:734
+#: src/anduinos_rescue_center/app.py:1493
 #, python-brace-format
 msgid "Operating system"
 msgstr "Sistema operativo"
 
-#: src/anduinos_rescue_center/app.py:735
+#: src/anduinos_rescue_center/app.py:1494
 #, python-brace-format
 msgid "Version"
 msgstr "Versão"
 
-#: src/anduinos_rescue_center/app.py:736
+#: src/anduinos_rescue_center/app.py:1495
 #, python-brace-format
 msgid "Computer name"
 msgstr "Nome do computador"
 
-#: src/anduinos_rescue_center/app.py:737
+#: src/anduinos_rescue_center/app.py:1496
 #, python-brace-format
 msgid "Filesystem"
 msgstr "Sistema de ficheiros"
 
-#: src/anduinos_rescue_center/app.py:738
+#: src/anduinos_rescue_center/app.py:1497
 #, python-brace-format
 msgid "Partition"
 msgstr "Partição"
 
-#: src/anduinos_rescue_center/app.py:739
+#: src/anduinos_rescue_center/app.py:1498
 #, python-brace-format
 msgid "Installed kernels"
 msgstr "Kernels instalados"
 
-#: src/anduinos_rescue_center/app.py:740
-#, python-brace-format
-msgid "Available"
-msgstr "Disponível"
-
-#: src/anduinos_rescue_center/app.py:740
-#, python-brace-format
-msgid "Requires the standard AnduinOS Btrfs layout"
-msgstr "Requer a disposição Btrfs padrão do AnduinOS"
-
-#: src/anduinos_rescue_center/app.py:740
+#: src/anduinos_rescue_center/app.py:1511
 #, python-brace-format
 msgid "Snapshots"
 msgstr "Capturas de estado"
 
-#: src/anduinos_rescue_center/app.py:746
+#: src/anduinos_rescue_center/app.py:1513
+#, python-brace-format
+msgid "Available"
+msgstr "Disponível"
+
+#: src/anduinos_rescue_center/app.py:1515
+#, python-brace-format
+msgid "Requires the standard AnduinOS Btrfs layout"
+msgstr "Requer a disposição Btrfs padrão do AnduinOS"
+
+#: src/anduinos_rescue_center/app.py:1516
+#: src/anduinos_rescue_center/app.py:1919
+#: src/anduinos_rescue_center/app.py:2233
+#, python-brace-format
+msgid "Unavailable"
+msgstr "Indisponível"
+
+#: src/anduinos_rescue_center/app.py:1521
 #, python-brace-format
 msgid "New password"
 msgstr "Nova palavra-passe"
 
-#: src/anduinos_rescue_center/app.py:747
+#: src/anduinos_rescue_center/app.py:1522
 #, python-brace-format
 msgid "Confirm new password"
 msgstr "Confirmar nova palavra-passe"
 
-#: src/anduinos_rescue_center/app.py:753
+#: src/anduinos_rescue_center/app.py:1528
 #, python-brace-format
 msgid "Reset the password for {username}?"
 msgstr "Repor a palavra-passe de {username}?"
 
-#: src/anduinos_rescue_center/app.py:755
+#: src/anduinos_rescue_center/app.py:1530
 #, python-brace-format
 msgid ""
 "This changes the local login password on the selected offline system. It "
@@ -617,124 +716,113 @@ msgstr ""
 "offline selecionado. Não desbloqueia um porta-chaves de início de sessão "
 "encriptado existente."
 
-#: src/anduinos_rescue_center/app.py:782
+#: src/anduinos_rescue_center/app.py:1557
 #, python-brace-format
 msgid "Resetting the password"
 msgstr "A repor a palavra-passe"
 
-#: src/anduinos_rescue_center/app.py:783
+#: src/anduinos_rescue_center/app.py:1558
 #, python-brace-format
 msgid "Writing the new local account password safely…"
 msgstr "A escrever em segurança a nova palavra-passe da conta local…"
 
-#: src/anduinos_rescue_center/app.py:809
+#: src/anduinos_rescue_center/app.py:1584
 #, python-brace-format
 msgid "Password reset complete"
 msgstr "Reposição da palavra-passe concluída"
 
-#: src/anduinos_rescue_center/app.py:810
+#: src/anduinos_rescue_center/app.py:1585
 #, python-brace-format
 msgid "The local login password for {username} was changed."
 msgstr "A palavra-passe de início de sessão local de {username} foi alterada."
 
-#: src/anduinos_rescue_center/app.py:834
-#, python-brace-format
-msgid "Parent folder"
-msgstr "Pasta superior"
-
-#: src/anduinos_rescue_center/app.py:838
-#, python-brace-format
-msgid "Offline filesystem"
-msgstr "Sistema de ficheiros offline"
-
-#: src/anduinos_rescue_center/app.py:851
-#, python-brace-format
-msgid "FILE RECOVERY"
-msgstr "RECUPERAÇÃO DE FICHEIROS"
-
-#: src/anduinos_rescue_center/app.py:852
+#: src/anduinos_rescue_center/app.py:1612
 #, python-brace-format
 msgid "Browse and copy your files"
 msgstr "Explore e copie os seus ficheiros"
 
-#: src/anduinos_rescue_center/app.py:853
+#: src/anduinos_rescue_center/app.py:1613
 #, python-brace-format
 msgid "Explore this offline installation without modifying its files."
-msgstr ""
-"Explore esta instalação offline sem modificar os respetivos ficheiros."
+msgstr "Explore esta instalação offline sem modificar os respetivos ficheiros."
 
-#: src/anduinos_rescue_center/app.py:868
+#: src/anduinos_rescue_center/app.py:1625
+#, python-brace-format
+msgid "Parent folder"
+msgstr "Pasta superior"
+
+#: src/anduinos_rescue_center/app.py:1655
 #, python-brace-format
 msgid "Opening offline files"
 msgstr "A abrir ficheiros offline"
 
-#: src/anduinos_rescue_center/app.py:869
+#: src/anduinos_rescue_center/app.py:1656
 #, python-brace-format
 msgid "Reading this folder without changing the installed system…"
 msgstr "A ler esta pasta sem alterar o sistema instalado…"
 
-#: src/anduinos_rescue_center/app.py:898
+#: src/anduinos_rescue_center/app.py:1684
 #, python-brace-format
 msgid "File"
 msgstr "Ficheiro"
 
-#: src/anduinos_rescue_center/app.py:898
+#: src/anduinos_rescue_center/app.py:1685
 #, python-brace-format
 msgid "Folder"
 msgstr "Pasta"
 
-#: src/anduinos_rescue_center/app.py:898
+#: src/anduinos_rescue_center/app.py:1686
 #, python-brace-format
 msgid "Other"
 msgstr "Outro"
 
-#: src/anduinos_rescue_center/app.py:906
+#: src/anduinos_rescue_center/app.py:1694
 #, python-brace-format
 msgid "Copy out"
 msgstr "Copiar para fora"
 
-#: src/anduinos_rescue_center/app.py:917
+#: src/anduinos_rescue_center/app.py:1705
 #, python-brace-format
 msgid "This folder contains more items"
 msgstr "Esta pasta contém mais itens"
 
-#: src/anduinos_rescue_center/app.py:918
+#: src/anduinos_rescue_center/app.py:1706
 #, python-brace-format
 msgid "Only the first 5,000 entries are shown."
 msgstr "São apresentadas apenas as primeiras 5 000 entradas."
 
-#: src/anduinos_rescue_center/app.py:930
+#: src/anduinos_rescue_center/app.py:1718
 #, python-brace-format
 msgid "Could not read offline files"
 msgstr "Não foi possível ler os ficheiros offline"
 
-#: src/anduinos_rescue_center/app.py:932
-#: src/anduinos_rescue_center/app.py:1347
+#: src/anduinos_rescue_center/app.py:1720
+#: src/anduinos_rescue_center/app.py:2242
 #, python-brace-format
 msgid "Try again"
 msgstr "Tentar novamente"
 
-#: src/anduinos_rescue_center/app.py:941
+#: src/anduinos_rescue_center/app.py:1729
 #, python-brace-format
 msgid "Choose where to copy this item"
 msgstr "Escolha onde pretende copiar este item"
 
-#: src/anduinos_rescue_center/app.py:956
+#: src/anduinos_rescue_center/app.py:1748
 #, python-brace-format
 msgid "Copying rescued data"
 msgstr "A copiar os dados recuperados"
 
-#: src/anduinos_rescue_center/app.py:957
+#: src/anduinos_rescue_center/app.py:1749
 #, python-brace-format
 msgid "Keep the computer powered on until copying finishes."
 msgstr "Mantenha o computador ligado até a cópia terminar."
 
-#: src/anduinos_rescue_center/app.py:978
+#: src/anduinos_rescue_center/app.py:1759
 #, python-brace-format
 msgid "Copy complete"
 msgstr "Cópia concluída"
 
-#: src/anduinos_rescue_center/app.py:979
+#: src/anduinos_rescue_center/app.py:1760
 #, python-brace-format
 msgid ""
 "The rescued item was copied to:\n"
@@ -743,53 +831,42 @@ msgstr ""
 "O item recuperado foi copiado para:\n"
 "{path}"
 
-#: src/anduinos_rescue_center/app.py:1001
-#: src/anduinos_rescue_center/app.py:1016
-#, python-brace-format
-msgid "BOOT RECOVERY"
-msgstr "CENTRO DE RECUPERAÇÃO DO ARRANQUE"
-
-#: src/anduinos_rescue_center/app.py:1004
+#: src/anduinos_rescue_center/app.py:1786
 #, python-brace-format
 msgid "Check boot again"
 msgstr "Verificar novamente o arranque"
 
-#: src/anduinos_rescue_center/app.py:1017
+#: src/anduinos_rescue_center/app.py:1792
 #, python-brace-format
 msgid ""
 "Inspect this offline installation before making changes. Repair is offered "
 "only when its EFI partition can be identified on the selected disk."
 msgstr ""
-"Inspecione esta instalação offline antes de fazer alterações. A reparação só"
-" é disponibilizada quando é possível identificar a partição EFI no disco "
+"Inspecione esta instalação offline antes de fazer alterações. A reparação só "
+"é disponibilizada quando é possível identificar a partição EFI no disco "
 "selecionado."
 
-#: src/anduinos_rescue_center/app.py:1019
-#, python-brace-format
-msgid "Boot path"
-msgstr "Caminho de arranque"
-
-#: src/anduinos_rescue_center/app.py:1021
-#, python-brace-format
-msgid "Findings"
-msgstr "Problemas detetados"
-
-#: src/anduinos_rescue_center/app.py:1025
+#: src/anduinos_rescue_center/app.py:1801
 #, python-brace-format
 msgid "Rebuild AnduinOS boot"
 msgstr "Reconstruir o arranque do AnduinOS"
 
-#: src/anduinos_rescue_center/app.py:1030
+#: src/anduinos_rescue_center/app.py:1807
+#, python-brace-format
+msgid "Boot path"
+msgstr "Caminho de arranque"
+
+#: src/anduinos_rescue_center/app.py:1811
 #, python-brace-format
 msgid "View last repair output"
 msgstr "Ver o resultado da última reparação"
 
-#: src/anduinos_rescue_center/app.py:1051
+#: src/anduinos_rescue_center/app.py:1835
 #, python-brace-format
 msgid "Checking the offline boot path"
 msgstr "A verificar o caminho de arranque offline"
 
-#: src/anduinos_rescue_center/app.py:1052
+#: src/anduinos_rescue_center/app.py:1837
 #, python-brace-format
 msgid ""
 "Reading the installed kernel, GRUB configuration, EFI files and firmware "
@@ -798,75 +875,19 @@ msgstr ""
 "A ler o kernel instalado, a configuração do GRUB, os ficheiros EFI e a "
 "entrada do firmware, sem os alterar…"
 
-#: src/anduinos_rescue_center/app.py:1072
+#: src/anduinos_rescue_center/app.py:1881
 #, python-brace-format
-msgid "Selected installation"
-msgstr "Instalação selecionada"
+msgid "{count} boot issue found"
+msgid_plural "{count} boot issues found"
+msgstr[0] "Encontrado {count} problema de arranque"
+msgstr[1] "Encontrados {count} problemas de arranque"
 
-#: src/anduinos_rescue_center/app.py:1073
+#: src/anduinos_rescue_center/app.py:1895
 #, python-brace-format
-msgid "EFI partition"
-msgstr "Partição EFI"
+msgid "Static boot checks passed"
+msgstr "Verificações estáticas de arranque aprovadas"
 
-#: src/anduinos_rescue_center/app.py:1073
-#, python-brace-format
-msgid "Not identified"
-msgstr "Não identificada"
-
-#: src/anduinos_rescue_center/app.py:1074
-#, python-brace-format
-msgid "Kernel and initrd pairs"
-msgstr "Pares de kernel e initrd"
-
-#: src/anduinos_rescue_center/app.py:1074
-#, python-brace-format
-msgid "{complete} of {total}"
-msgstr "{complete} de {total}"
-
-#: src/anduinos_rescue_center/app.py:1076
-#: src/anduinos_rescue_center/app.py:1079
-#, python-brace-format
-msgid "Found"
-msgstr "Encontrado"
-
-#: src/anduinos_rescue_center/app.py:1076
-#, python-brace-format
-msgid "GRUB kernel entry"
-msgstr "Entrada de kernel do GRUB"
-
-#: src/anduinos_rescue_center/app.py:1076
-#, python-brace-format
-msgid "Missing or incomplete"
-msgstr "Em falta ou incompleto"
-
-#: src/anduinos_rescue_center/app.py:1077
-#, python-brace-format
-msgid "AnduinOS EFI loader"
-msgstr "Carregador EFI do AnduinOS"
-
-#: src/anduinos_rescue_center/app.py:1077
-#: src/anduinos_rescue_center/app.py:1079
-#, python-brace-format
-msgid "Missing"
-msgstr "Ausente"
-
-#: src/anduinos_rescue_center/app.py:1077
-#, python-brace-format
-msgid "Present"
-msgstr "Presente"
-
-#: src/anduinos_rescue_center/app.py:1078
-#, python-brace-format
-msgid "Firmware boot entry"
-msgstr "Entrada de arranque do firmware"
-
-#: src/anduinos_rescue_center/app.py:1079
-#: src/anduinos_rescue_center/app.py:1336
-#, python-brace-format
-msgid "Unavailable"
-msgstr "Indisponível"
-
-#: src/anduinos_rescue_center/app.py:1091
+#: src/anduinos_rescue_center/app.py:1898
 #, python-brace-format
 msgid ""
 "Static boot checks found no missing component. A real reboot is still "
@@ -875,40 +896,102 @@ msgstr ""
 "As verificações estáticas de arranque não detetaram componentes em falta. "
 "Continua a ser necessário efetuar um reinício real."
 
-#: src/anduinos_rescue_center/app.py:1100
+#: src/anduinos_rescue_center/app.py:1912
+#, python-brace-format
+msgid "{complete} of {total}"
+msgstr "{complete} de {total}"
+
+#: src/anduinos_rescue_center/app.py:1917
+#: src/anduinos_rescue_center/app.py:1933
+#, python-brace-format
+msgid "Found"
+msgstr "Encontrado"
+
+#: src/anduinos_rescue_center/app.py:1918
+#: src/anduinos_rescue_center/app.py:1939
+#, python-brace-format
+msgid "Missing"
+msgstr "Ausente"
+
+#: src/anduinos_rescue_center/app.py:1923
+#, python-brace-format
+msgid "Selected installation"
+msgstr "Instalação selecionada"
+
+#: src/anduinos_rescue_center/app.py:1925
+#, python-brace-format
+msgid "EFI partition"
+msgstr "Partição EFI"
+
+#: src/anduinos_rescue_center/app.py:1926
+#, python-brace-format
+msgid "Not identified"
+msgstr "Não identificada"
+
+#: src/anduinos_rescue_center/app.py:1930
+#, python-brace-format
+msgid "Kernel and initrd pairs"
+msgstr "Pares de kernel e initrd"
+
+#: src/anduinos_rescue_center/app.py:1932
+#, python-brace-format
+msgid "GRUB kernel entry"
+msgstr "Entrada de kernel do GRUB"
+
+#: src/anduinos_rescue_center/app.py:1933
+#, python-brace-format
+msgid "Missing or incomplete"
+msgstr "Em falta ou incompleto"
+
+#: src/anduinos_rescue_center/app.py:1938
+#, python-brace-format
+msgid "AnduinOS EFI loader"
+msgstr "Carregador EFI do AnduinOS"
+
+#: src/anduinos_rescue_center/app.py:1939
+#, python-brace-format
+msgid "Present"
+msgstr "Presente"
+
+#: src/anduinos_rescue_center/app.py:1943
+#, python-brace-format
+msgid "Firmware boot entry"
+msgstr "Entrada de arranque do firmware"
+
+#: src/anduinos_rescue_center/app.py:1964
 #, python-brace-format
 msgid "Repair failed: {error}"
 msgstr "A reparação falhou: {error}"
 
-#: src/anduinos_rescue_center/app.py:1105
+#: src/anduinos_rescue_center/app.py:1969
 #, python-brace-format
 msgid "Repair stopped. Review the output before trying again."
 msgstr ""
 "A reparação foi interrompida. Reveja o resultado antes de tentar novamente."
 
-#: src/anduinos_rescue_center/app.py:1107
-#: src/anduinos_rescue_center/client.py:229
-#: src/anduinos_rescue_center/client.py:232
+#: src/anduinos_rescue_center/app.py:1971
+#: src/anduinos_rescue_center/client.py:257
+#: src/anduinos_rescue_center/client.py:260
 #, python-brace-format
 msgid "Boot repair failed"
 msgstr "A reparação do arranque falhou"
 
-#: src/anduinos_rescue_center/app.py:1112
+#: src/anduinos_rescue_center/app.py:1976
 #, python-brace-format
 msgid "Boot check or repair failed"
 msgstr "A verificação ou reparação do arranque falhou"
 
-#: src/anduinos_rescue_center/app.py:1114
+#: src/anduinos_rescue_center/app.py:1978
 #, python-brace-format
 msgid "Check again"
 msgstr "Verificar novamente"
 
-#: src/anduinos_rescue_center/app.py:1127
+#: src/anduinos_rescue_center/app.py:1992
 #, python-brace-format
 msgid "Rebuild boot for this installation?"
 msgstr "Reconstruir o arranque desta instalação?"
 
-#: src/anduinos_rescue_center/app.py:1128
+#: src/anduinos_rescue_center/app.py:1994
 #, python-brace-format
 msgid ""
 "System: {system}\n"
@@ -925,19 +1008,20 @@ msgstr ""
 "Isto irá:\n"
 "• {changes}\n"
 "\n"
-"As outras entradas EFI dos fabricantes e o caminho EFI/BOOT dos dispositivos amovíveis não serão alterados."
+"As outras entradas EFI dos fabricantes e o caminho EFI/BOOT dos dispositivos "
+"amovíveis não serão alterados."
 
-#: src/anduinos_rescue_center/app.py:1133
+#: src/anduinos_rescue_center/app.py:2003
 #, python-brace-format
 msgid "Repair boot"
 msgstr "Reparar o arranque"
 
-#: src/anduinos_rescue_center/app.py:1148
+#: src/anduinos_rescue_center/app.py:2020
 #, python-brace-format
 msgid "Rebuilding the offline boot path"
 msgstr "A reconstruir o percurso de arranque offline"
 
-#: src/anduinos_rescue_center/app.py:1149
+#: src/anduinos_rescue_center/app.py:2022
 #, python-brace-format
 msgid ""
 "Keep the computer powered on. The stage and output below update as work "
@@ -946,59 +1030,55 @@ msgstr ""
 "Mantenha o computador ligado. A fase e o resultado abaixo são atualizados à "
 "medida que o processo avança."
 
-#: src/anduinos_rescue_center/app.py:1168
+#: src/anduinos_rescue_center/app.py:2043
 #, python-brace-format
 msgid "Preparing repair…"
 msgstr "A preparar a reparação…"
 
-#: src/anduinos_rescue_center/app.py:1172
+#: src/anduinos_rescue_center/app.py:2047
 #, python-brace-format
 msgid "View output"
 msgstr "Ver resultado"
 
-#: src/anduinos_rescue_center/app.py:1220
+#: src/anduinos_rescue_center/app.py:2097
 #, python-brace-format
 msgid "Boot repair finished"
 msgstr "Reparação do arranque concluída"
 
-#: src/anduinos_rescue_center/app.py:1220
+#: src/anduinos_rescue_center/app.py:2097
 #, python-brace-format
 msgid "Boot repair needs review"
 msgstr "A reparação do arranque requer revisão"
 
-#: src/anduinos_rescue_center/app.py:1221
+#: src/anduinos_rescue_center/app.py:2099
 #, python-brace-format
 msgid ""
-"Static boot checks passed. Shut down Live, remove the installation media and"
-" test booting."
+"Static boot checks passed. Shut down Live, remove the installation media and "
+"test booting."
 msgstr ""
-"As verificações estáticas do arranque foram concluídas com sucesso. Desligue"
-" o sistema Live, retire o suporte de instalação e teste o arranque."
+"As verificações estáticas do arranque foram concluídas com sucesso. Desligue "
+"o sistema Live, retire o suporte de instalação e teste o arranque."
 
-#: src/anduinos_rescue_center/app.py:1222
+#: src/anduinos_rescue_center/app.py:2101
 #, python-brace-format
 msgid ""
 "Some checks still report a problem. Review the findings before rebooting."
 msgstr ""
-"Algumas verificações continuam a assinalar um problema. Reveja os resultados"
-" antes de reiniciar."
+"Algumas verificações continuam a assinalar um problema. Reveja os resultados "
+"antes de reiniciar."
 
-#: src/anduinos_rescue_center/app.py:1241
+#: src/anduinos_rescue_center/app.py:2126
 #, python-brace-format
-msgid "SYSTEM RECOVERY POINTS"
-msgstr "PONTOS DE RESTAURO DO SISTEMA"
+msgid "Refresh snapshots"
+msgstr "Atualizar instantâneos"
 
-#: src/anduinos_rescue_center/app.py:1244
+#: src/anduinos_rescue_center/app.py:2130
+#: src/anduinos_rescue_center/app.py:2180
 #, python-brace-format
 msgid "Create snapshot"
 msgstr "Criar instantâneo"
 
-#: src/anduinos_rescue_center/app.py:1261
-#, python-brace-format
-msgid "SYSTEM RECOVERY"
-msgstr "RECUPERAÇÃO DO SISTEMA"
-
-#: src/anduinos_rescue_center/app.py:1263
+#: src/anduinos_rescue_center/app.py:2138
 #, python-brace-format
 msgid ""
 "Create a recovery point or return this offline system to an earlier state. "
@@ -1008,182 +1088,187 @@ msgstr ""
 "offline. Os ficheiros pessoais em Home não fazem parte dos instantâneos do "
 "sistema."
 
-#: src/anduinos_rescue_center/app.py:1277
+#: src/anduinos_rescue_center/app.py:2141
+#, python-brace-format
+msgid "Available snapshots"
+msgstr "Instantâneos disponíveis"
+
+#: src/anduinos_rescue_center/app.py:2157
 #, python-brace-format
 msgid "Loading system snapshots"
 msgstr "A carregar instantâneos do sistema"
 
-#: src/anduinos_rescue_center/app.py:1279
+#: src/anduinos_rescue_center/app.py:2159
 #, python-brace-format
 msgid "Checking recovery metadata and completing any interrupted restore…"
 msgstr ""
 "A verificar os metadados de recuperação e a concluir qualquer restauro "
 "interrompido…"
 
-#: src/anduinos_rescue_center/app.py:1299
+#: src/anduinos_rescue_center/app.py:2178
 #, python-brace-format
 msgid "No system snapshots"
 msgstr "Sem instantâneos do sistema"
 
-#: src/anduinos_rescue_center/app.py:1300
+#: src/anduinos_rescue_center/app.py:2179
 #, python-brace-format
 msgid "Create a snapshot before making risky system changes."
 msgstr "Crie um instantâneo antes de fazer alterações arriscadas ao sistema."
 
-#: src/anduinos_rescue_center/app.py:1306
-#, python-brace-format
-msgid "System snapshot"
-msgstr "Instantâneo do sistema"
-
-#: src/anduinos_rescue_center/app.py:1311
+#: src/anduinos_rescue_center/app.py:2190
 #, python-brace-format
 msgid "Factory"
 msgstr "De fábrica"
 
-#: src/anduinos_rescue_center/app.py:1311
+#: src/anduinos_rescue_center/app.py:2191
 #, python-brace-format
 msgid "Manual"
 msgstr "Manual"
 
-#: src/anduinos_rescue_center/app.py:1312
+#: src/anduinos_rescue_center/app.py:2192
 #, python-brace-format
 msgid "Automatic"
 msgstr "Automático"
 
-#: src/anduinos_rescue_center/app.py:1312
+#: src/anduinos_rescue_center/app.py:2193
 #, python-brace-format
 msgid "Before update"
 msgstr "Antes da atualização"
 
-#: src/anduinos_rescue_center/app.py:1313
+#: src/anduinos_rescue_center/app.py:2194
 #, python-brace-format
 msgid "After update"
 msgstr "Depois da atualização"
 
-#: src/anduinos_rescue_center/app.py:1313
+#: src/anduinos_rescue_center/app.py:2195
 #, python-brace-format
 msgid "Before restore"
 msgstr "Antes do restauro"
 
-#: src/anduinos_rescue_center/app.py:1314
+#: src/anduinos_rescue_center/app.py:2196
 #, python-brace-format
 msgid "Imported"
 msgstr "Importado"
 
-#: src/anduinos_rescue_center/app.py:1317
+#: src/anduinos_rescue_center/app.py:2199
 #, python-brace-format
 msgid "Creating"
 msgstr "A criar"
 
-#: src/anduinos_rescue_center/app.py:1317
+#: src/anduinos_rescue_center/app.py:2200
 #, python-brace-format
 msgid "Ready"
 msgstr "Pronto"
 
-#: src/anduinos_rescue_center/app.py:1318
-#, python-brace-format
-msgid "Broken"
-msgstr "Danificado"
-
-#: src/anduinos_rescue_center/app.py:1318
+#: src/anduinos_rescue_center/app.py:2201
 #, python-brace-format
 msgid "Incomplete"
 msgstr "Incompleto"
 
-#: src/anduinos_rescue_center/app.py:1319
+#: src/anduinos_rescue_center/app.py:2202
+#, python-brace-format
+msgid "Broken"
+msgstr "Danificado"
+
+#: src/anduinos_rescue_center/app.py:2203
 #, python-brace-format
 msgid "Deleting"
 msgstr "A eliminar"
 
-#: src/anduinos_rescue_center/app.py:1328
+#: src/anduinos_rescue_center/app.py:2208
+#, python-brace-format
+msgid "System snapshot"
+msgstr "Instantâneo do sistema"
+
+#: src/anduinos_rescue_center/app.py:2225
 #, python-brace-format
 msgid "Restore"
 msgstr "Restaurar"
 
-#: src/anduinos_rescue_center/app.py:1345
+#: src/anduinos_rescue_center/app.py:2240
 #: src/anduinos_rescue_center/snapshots.py:124
 #, python-brace-format
 msgid "Snapshot operation failed"
 msgstr "Falha na operação de instantâneo"
 
-#: src/anduinos_rescue_center/app.py:1356
+#: src/anduinos_rescue_center/app.py:2251
 #, python-brace-format
 msgid "Snapshot name"
 msgstr "Nome do instantâneo"
 
-#: src/anduinos_rescue_center/app.py:1361
+#: src/anduinos_rescue_center/app.py:2256
 #, python-brace-format
 msgid "Create a snapshot of the offline system?"
 msgstr "Criar um instantâneo do sistema offline?"
 
-#: src/anduinos_rescue_center/app.py:1362
+#: src/anduinos_rescue_center/app.py:2257
 #, python-brace-format
 msgid "Personal files in Home are not included in system snapshots."
 msgstr ""
 "Os ficheiros pessoais na pasta Home não são incluídos nos instantâneos do "
 "sistema."
 
-#: src/anduinos_rescue_center/app.py:1366
+#: src/anduinos_rescue_center/app.py:2261
 #, python-brace-format
 msgid "Create"
 msgstr "Criar"
 
-#: src/anduinos_rescue_center/app.py:1384
+#: src/anduinos_rescue_center/app.py:2281
 #, python-brace-format
 msgid "Creating system snapshot"
 msgstr "A criar um instantâneo do sistema"
 
-#: src/anduinos_rescue_center/app.py:1385
+#: src/anduinos_rescue_center/app.py:2282
 #, python-brace-format
 msgid "Keep the computer powered on until this finishes."
 msgstr "Mantenha o computador ligado até à conclusão."
 
-#: src/anduinos_rescue_center/app.py:1399
+#: src/anduinos_rescue_center/app.py:2289
 #, python-brace-format
 msgid "Create a safety snapshot of the current system first"
 msgstr "Criar primeiro um instantâneo de segurança do sistema atual"
 
-#: src/anduinos_rescue_center/app.py:1403
+#: src/anduinos_rescue_center/app.py:2293
 #, python-brace-format
 msgid "Restore {snapshot}?"
 msgstr "Restaurar {snapshot}?"
 
-#: src/anduinos_rescue_center/app.py:1404
+#: src/anduinos_rescue_center/app.py:2294
 #, python-brace-format
 msgid "this snapshot"
 msgstr "este instantâneo"
 
-#: src/anduinos_rescue_center/app.py:1406
+#: src/anduinos_rescue_center/app.py:2297
 #, python-brace-format
 msgid ""
-"The offline system root will be replaced immediately. Personal files in Home"
-" will not be changed. Do not power off the computer during recovery."
+"The offline system root will be replaced immediately. Personal files in Home "
+"will not be changed. Do not power off the computer during recovery."
 msgstr ""
 "A raiz do sistema offline será substituída imediatamente. Os ficheiros "
 "pessoais na pasta Home não serão alterados. Não desligue o computador "
 "durante a recuperação."
 
-#: src/anduinos_rescue_center/app.py:1412
+#: src/anduinos_rescue_center/app.py:2303
 #, python-brace-format
 msgid "Restore system"
 msgstr "Restaurar o sistema"
 
-#: src/anduinos_rescue_center/app.py:1427
+#: src/anduinos_rescue_center/app.py:2320
 #, python-brace-format
 msgid "Restoring the offline system"
 msgstr "A restaurar o sistema offline"
 
-#: src/anduinos_rescue_center/app.py:1428
+#: src/anduinos_rescue_center/app.py:2321
 #, python-brace-format
 msgid "Keep the computer powered on until recovery is complete."
 msgstr "Mantenha o computador ligado até à conclusão da recuperação."
 
-#: src/anduinos_rescue_center/app.py:1446
+#: src/anduinos_rescue_center/app.py:2330
 #, python-brace-format
 msgid "System restore complete"
 msgstr "Restauro do sistema concluído"
 
-#: src/anduinos_rescue_center/app.py:1447
+#: src/anduinos_rescue_center/app.py:2331
 #, python-brace-format
 msgid ""
 "Shut down the Live session, remove the installation media, and start "
@@ -1191,101 +1276,101 @@ msgid ""
 msgstr ""
 "Encerre a sessão Live, retire o suporte de instalação e inicie o AnduinOS."
 
-#: src/anduinos_rescue_center/boot.py:37
+#: src/anduinos_rescue_center/boot.py:39
 #, python-brace-format
 msgid "The installed system has no readable /etc/fstab"
 msgstr "O sistema instalado não tem um ficheiro /etc/fstab legível"
 
-#: src/anduinos_rescue_center/boot.py:41
+#: src/anduinos_rescue_center/boot.py:43
 #, python-brace-format
 msgid "A separate /boot partition needs manual repair"
 msgstr "Uma partição /boot separada necessita de reparação manual"
 
-#: src/anduinos_rescue_center/boot.py:44
+#: src/anduinos_rescue_center/boot.py:46
 #, python-brace-format
 msgid "Exactly one FAT EFI partition must be declared in /etc/fstab"
 msgstr "Tem de ser declarada exatamente uma partição EFI FAT em /etc/fstab"
 
-#: src/anduinos_rescue_center/boot.py:47
+#: src/anduinos_rescue_center/boot.py:49
 #, python-brace-format
 msgid "The EFI partition must use an explicit UUID or PARTUUID"
 msgstr "A partição EFI tem de usar um UUID ou PARTUUID explícito"
 
-#: src/anduinos_rescue_center/boot.py:59
+#: src/anduinos_rescue_center/boot.py:61
 #, python-brace-format
 msgid "Could not identify the EFI partition"
 msgstr "Não foi possível identificar a partição EFI"
 
-#: src/anduinos_rescue_center/boot.py:63
+#: src/anduinos_rescue_center/boot.py:65
 #, python-brace-format
 msgid "lsblk returned invalid EFI partition data"
 msgstr "O lsblk devolveu dados inválidos da partição EFI"
 
-#: src/anduinos_rescue_center/boot.py:72
+#: src/anduinos_rescue_center/boot.py:74
 #, python-brace-format
 msgid "The declared EFI partition is not FAT"
 msgstr "A partição EFI declarada não é FAT"
 
-#: src/anduinos_rescue_center/boot.py:76
+#: src/anduinos_rescue_center/boot.py:78
 #, python-brace-format
 msgid "The declared FAT partition is not marked as an EFI System Partition"
 msgstr ""
 "A partição FAT declarada não está assinalada como partição de sistema EFI"
 
-#: src/anduinos_rescue_center/boot.py:80
+#: src/anduinos_rescue_center/boot.py:82
 #, python-brace-format
 msgid "The EFI device or partition number is invalid"
 msgstr "O dispositivo EFI ou o número da partição é inválido"
 
-#: src/anduinos_rescue_center/boot.py:91
+#: src/anduinos_rescue_center/boot.py:93
 #, python-brace-format
 msgid "The EFI partition was not uniquely found on the selected disk"
 msgstr ""
 "Não foi possível encontrar de forma inequívoca a partição EFI no disco "
 "selecionado"
 
-#: src/anduinos_rescue_center/boot.py:151
+#: src/anduinos_rescue_center/boot.py:153
 #, python-brace-format
 msgid "The selected installation must be offline and unmounted"
 msgstr "A instalação selecionada tem de estar offline e desmontada"
 
-#: src/anduinos_rescue_center/boot.py:157
+#: src/anduinos_rescue_center/boot.py:165
 #, python-brace-format
 msgid "No installed kernel was found in /boot"
 msgstr "Não foi encontrado nenhum kernel instalado em /boot"
 
-#: src/anduinos_rescue_center/boot.py:159
+#: src/anduinos_rescue_center/boot.py:167
 #, python-brace-format
 msgid "At least one kernel has no matching initrd"
 msgstr "Pelo menos um kernel não tem um initrd correspondente"
 
-#: src/anduinos_rescue_center/boot.py:161
+#: src/anduinos_rescue_center/boot.py:169
 #, python-brace-format
 msgid ""
-"GRUB configuration is missing or does not reference a complete kernel/initrd"
-" pair"
+"GRUB configuration is missing or does not reference a complete kernel/initrd "
+"pair"
 msgstr ""
 "A configuração do GRUB está em falta ou não referencia um par completo de "
 "kernel/initrd"
 
-#: src/anduinos_rescue_center/boot.py:170
+#: src/anduinos_rescue_center/boot.py:178
 #, python-brace-format
 msgid "The EFI partition is already mounted; unmount it before repair"
 msgstr "A partição EFI já está montada; desmonte-a antes de reparar"
 
-#: src/anduinos_rescue_center/boot.py:178
+#: src/anduinos_rescue_center/boot.py:186
 #, python-brace-format
 msgid "The AnduinOS EFI loader is missing"
 msgstr "O carregador EFI do AnduinOS está em falta"
 
-#: src/anduinos_rescue_center/boot.py:181
+#: src/anduinos_rescue_center/boot.py:189
 #, python-brace-format
 msgid "No matching AnduinOS firmware boot entry was found"
 msgstr ""
-"Não foi encontrada nenhuma entrada de arranque de firmware correspondente ao"
-" AnduinOS"
+"Não foi encontrada nenhuma entrada de arranque de firmware correspondente ao "
+"AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:183
+#: src/anduinos_rescue_center/boot.py:191
 #, python-brace-format
 msgid ""
 "An active AnduinOS firmware boot entry could not be verified in BootOrder"
@@ -1293,378 +1378,521 @@ msgstr ""
 "Não foi possível verificar uma entrada de arranque de firmware ativa do "
 "AnduinOS em BootOrder"
 
-#: src/anduinos_rescue_center/boot.py:186
+#: src/anduinos_rescue_center/boot.py:194
 #, python-brace-format
 msgid "The Live session was not booted with accessible UEFI variables"
 msgstr "A sessão Live não foi iniciada com acesso às variáveis UEFI"
 
-#: src/anduinos_rescue_center/boot.py:195
+#: src/anduinos_rescue_center/boot.py:204
 #, python-brace-format
 msgid "Install GRUB only in EFI/AnduinOS"
 msgstr "Instale o GRUB apenas em EFI/AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:195
+#: src/anduinos_rescue_center/boot.py:204
 #, python-brace-format
 msgid "Rebuild installed initrds"
 msgstr "Recrie os initrds instalados"
 
-#: src/anduinos_rescue_center/boot.py:196
+#: src/anduinos_rescue_center/boot.py:205
 #, python-brace-format
 msgid "Regenerate GRUB configuration"
 msgstr "Regenerar a configuração do GRUB"
 
-#: src/anduinos_rescue_center/boot.py:197
+#: src/anduinos_rescue_center/boot.py:206
 #, python-brace-format
 msgid "Create an AnduinOS firmware entry first in BootOrder only if missing"
 msgstr ""
 "Crie primeiro uma entrada de firmware do AnduinOS em BootOrder, apenas se "
 "estiver em falta"
 
-#: src/anduinos_rescue_center/boot.py:205
-#: src/anduinos_rescue_center/boot.py:271
+#: src/anduinos_rescue_center/boot.py:214
+#: src/anduinos_rescue_center/boot.py:280
 #, python-brace-format
 msgid "Boot repair command failed: {command}"
 msgstr "Falha no comando de reparação do arranque: {command}"
 
-#: src/anduinos_rescue_center/boot.py:222
+#: src/anduinos_rescue_center/boot.py:231
 #: src/anduinos_rescue_center/client.py:33
 #, python-brace-format
 msgid "Completed: {command}"
 msgstr "Concluído: {command}"
 
-#: src/anduinos_rescue_center/boot.py:253
+#: src/anduinos_rescue_center/boot.py:262
 #, python-brace-format
 msgid "Boot repair output is too large: {command}"
 msgstr "O resultado da reparação do arranque é demasiado grande: {command}"
 
-#: src/anduinos_rescue_center/boot.py:279
+#: src/anduinos_rescue_center/boot.py:291
+#: src/anduinos_rescue_center/boot.py:293
+#: src/anduinos_rescue_center/boot.py:306
+#, python-brace-format
+msgid "The encrypted root configuration is missing or inconsistent"
+msgstr "A configuração de raiz criptografada está ausente ou inconsistente"
+
+#: src/anduinos_rescue_center/boot.py:309
+#: src/anduinos_rescue_center/boot.py:320
+#: src/anduinos_rescue_center/boot.py:322
+#, python-brace-format
+msgid "The installed disk unlock key is missing or unsafe"
+msgstr "A chave de desbloqueio do disco instalada está ausente ou insegura"
+
+#: src/anduinos_rescue_center/boot.py:324
+#: src/anduinos_rescue_center/boot.py:332
+#, python-brace-format
+msgid "Encrypted boot repair requires the AnduinOS bootloader"
+msgstr ""
+"A reparação da inicialização criptografada requer o bootloader do AnduinOS"
+
+#: src/anduinos_rescue_center/boot.py:346
+#, python-brace-format
+msgid "The repaired bootloader identifies a different encrypted volume"
+msgstr "O bootloader reparado identifica um volume criptografado diferente"
+
+#: src/anduinos_rescue_center/boot.py:353
+#, python-brace-format
+msgid "The recovery volume does not match the encrypted system"
+msgstr "O volume de recuperação não corresponde ao sistema criptografado"
+
+#: src/anduinos_rescue_center/boot.py:357
+#, python-brace-format
+msgid "The repaired EFI configuration is missing or unsafe"
+msgstr "A configuração EFI reparada está ausente ou insegura"
+
+#: src/anduinos_rescue_center/boot.py:374
+#: src/anduinos_rescue_center/boot.py:384
+#, python-brace-format
+msgid "The repaired menu is missing the encrypted root handoff"
+msgstr "O menu reparado não contém a passagem de raiz criptografada"
+
+#: src/anduinos_rescue_center/boot.py:391
 #, python-brace-format
 msgid "Checking the selected system and EFI partition again"
 msgstr "A verificar novamente o sistema selecionado e a partição EFI"
 
-#: src/anduinos_rescue_center/boot.py:282
+#: src/anduinos_rescue_center/boot.py:394
 #, python-brace-format
 msgid "The selected EFI partition changed or cannot be repaired safely"
 msgstr ""
-"A partição EFI selecionada foi alterada ou não pode ser reparada em "
-"segurança"
+"A partição EFI selecionada foi alterada ou não pode ser reparada em segurança"
 
-#: src/anduinos_rescue_center/boot.py:288
+#: src/anduinos_rescue_center/boot.py:401
 #, python-brace-format
 msgid "The selected EFI partition changed before repair"
 msgstr "A partição EFI selecionada foi alterada antes da reparação"
 
-#: src/anduinos_rescue_center/boot.py:292
+#: src/anduinos_rescue_center/boot.py:405
 #: src/anduinos_rescue_center/client.py:36
 #, python-brace-format
 msgid "Opening {system} and its EFI partition {esp}"
 msgstr "A abrir {system} e a respetiva partição EFI {esp}"
 
-#: src/anduinos_rescue_center/boot.py:297
+#: src/anduinos_rescue_center/boot.py:416
 #, python-brace-format
 msgid "Installed boot repair tool is missing: /{tool}"
-msgstr ""
-"A ferramenta de reparação do arranque instalada está em falta: /{tool}"
+msgstr "A ferramenta de reparação do arranque instalada está em falta: /{tool}"
 
-#: src/anduinos_rescue_center/boot.py:299
+#: src/anduinos_rescue_center/boot.py:418
 #, python-brace-format
 msgid "Rebuilding installed initrds; this may take several minutes"
 msgstr ""
 "A reconstruir os initrds instalados; esta operação pode demorar vários "
 "minutos"
 
-#: src/anduinos_rescue_center/boot.py:306
+#: src/anduinos_rescue_center/boot.py:429
 #, python-brace-format
 msgid "Dracut produced no matching kernel/initrd pair"
 msgstr "O Dracut não produziu nenhum par kernel/initrd correspondente"
 
-#: src/anduinos_rescue_center/boot.py:310
+#: src/anduinos_rescue_center/boot.py:433
 #: src/anduinos_rescue_center/client.py:39
 #, python-brace-format
 msgid "Checking installed initrd for kernel {kernel}"
 msgstr "A verificar o initrd instalado para o kernel {kernel}"
 
-#: src/anduinos_rescue_center/boot.py:316
+#: src/anduinos_rescue_center/boot.py:439
 #, python-brace-format
 msgid "An installed-system initrd still contains Live boot modules"
 msgstr "Um initrd do sistema instalado ainda contém módulos de arranque Live"
 
-#: src/anduinos_rescue_center/boot.py:318
+#: src/anduinos_rescue_center/boot.py:442
+#, python-brace-format
+msgid "The rebuilt initrd is missing encrypted root support"
+msgstr "O initrd reconstruído não possui suporte para raiz criptografada"
+
+#: src/anduinos_rescue_center/boot.py:451
+#, python-brace-format
+msgid "The rebuilt initrd contains a persistent disk unlock key"
+msgstr ""
+"O initrd reconstruído contém uma chave de desbloqueio de disco persistente"
+
+#: src/anduinos_rescue_center/boot.py:453
 #, python-brace-format
 msgid "The Btrfs initrd lacks the AnduinOS recovery module"
 msgstr "O initrd Btrfs não contém o módulo de recuperação do AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:320
+#: src/anduinos_rescue_center/boot.py:455
 #, python-brace-format
 msgid "Installing AnduinOS GRUB on the selected EFI partition"
 msgstr "A instalar o GRUB do AnduinOS na partição EFI selecionada"
 
-#: src/anduinos_rescue_center/boot.py:325
+#: src/anduinos_rescue_center/boot.py:464
 #, python-brace-format
 msgid "Generating the installed system's GRUB menu"
 msgstr "A gerar o menu GRUB do sistema instalado"
 
-#: src/anduinos_rescue_center/boot.py:332
+#: src/anduinos_rescue_center/boot.py:471
 #, python-brace-format
 msgid "Boot repair did not produce a complete kernel, GRUB and EFI chain"
 msgstr ""
 "A reparação do arranque não criou uma cadeia completa de kernel, GRUB e EFI"
 
-#: src/anduinos_rescue_center/boot.py:335
+#: src/anduinos_rescue_center/boot.py:479
 #, python-brace-format
 msgid "EFI files were repaired, but firmware variables are unavailable"
 msgstr ""
 "Os ficheiros EFI foram reparados, mas as variáveis do firmware não estão "
 "disponíveis"
 
-#: src/anduinos_rescue_center/boot.py:337
+#: src/anduinos_rescue_center/boot.py:481
 #, python-brace-format
 msgid "Creating the missing AnduinOS firmware boot entry"
 msgstr "A criar a entrada de arranque do AnduinOS em falta no firmware"
 
-#: src/anduinos_rescue_center/boot.py:342
+#: src/anduinos_rescue_center/boot.py:486
 #, python-brace-format
 msgid "Re-checking the complete boot path without writing"
 msgstr ""
 "A verificar novamente todo o percurso de arranque sem efetuar alterações"
 
-#: src/anduinos_rescue_center/client.py:75
+#: src/anduinos_rescue_center/client.py:77
 #, python-brace-format
 msgid "Storage scan failed"
 msgstr "A análise do armazenamento falhou"
 
-#: src/anduinos_rescue_center/client.py:79
-#: src/anduinos_rescue_center/client.py:105
-#: src/anduinos_rescue_center/client.py:308
-#: src/anduinos_rescue_center/client.py:364
+#: src/anduinos_rescue_center/client.py:81
+#: src/anduinos_rescue_center/client.py:107
+#: src/anduinos_rescue_center/client.py:336
+#: src/anduinos_rescue_center/client.py:399
 #, python-brace-format
 msgid "The rescue helper returned invalid data"
 msgstr "O assistente de recuperação devolveu dados inválidos"
 
-#: src/anduinos_rescue_center/client.py:81
-#: src/anduinos_rescue_center/client.py:107
-#: src/anduinos_rescue_center/client.py:310
-#: src/anduinos_rescue_center/client.py:366
+#: src/anduinos_rescue_center/client.py:83
+#: src/anduinos_rescue_center/client.py:109
+#: src/anduinos_rescue_center/client.py:124
+#: src/anduinos_rescue_center/client.py:338
+#: src/anduinos_rescue_center/client.py:401
 #, python-brace-format
 msgid "The rescue helper protocol is incompatible"
 msgstr "O protocolo do assistente de recuperação é incompatível"
 
-#: src/anduinos_rescue_center/client.py:92
-#: src/anduinos_rescue_center/client.py:120
-#: src/anduinos_rescue_center/client.py:242
-#: src/anduinos_rescue_center/client.py:323
-#: src/anduinos_rescue_center/client.py:354
+#: src/anduinos_rescue_center/client.py:94
+#: src/anduinos_rescue_center/client.py:115
+#: src/anduinos_rescue_center/client.py:148
+#: src/anduinos_rescue_center/client.py:270
+#: src/anduinos_rescue_center/client.py:351
+#: src/anduinos_rescue_center/client.py:389
 #, python-brace-format
 msgid "Invalid rescue target identity"
 msgstr "Identidade do destino de recuperação inválida"
 
-#: src/anduinos_rescue_center/client.py:101
+#: src/anduinos_rescue_center/client.py:103
 #, python-brace-format
 msgid "Target inspection failed"
 msgstr "A inspeção do destino falhou"
 
-#: src/anduinos_rescue_center/client.py:122
+#: src/anduinos_rescue_center/client.py:117
+#: src/anduinos_rescue_center/encryption.py:50
+#, python-brace-format
+msgid "The disk password is empty or unsupported"
+msgstr "A senha do disco está vazia ou não é suportada"
+
+#: src/anduinos_rescue_center/client.py:121
+#, python-brace-format
+msgid "Could not unlock the volume"
+msgstr "Não foi possível desbloquear o volume"
+
+#: src/anduinos_rescue_center/client.py:132
+#: src/anduinos_rescue_center/encryption.py:108
+#: src/anduinos_rescue_center/encryption.py:112
+#: src/anduinos_rescue_center/encryption.py:115
+#, python-brace-format
+msgid "Invalid unlock session"
+msgstr "Sessão de desbloqueio inválida"
+
+#: src/anduinos_rescue_center/client.py:136
+#, python-brace-format
+msgid "Could not close the unlocked volume"
+msgstr "Não foi possível encerrar o volume desbloqueado"
+
+#: src/anduinos_rescue_center/client.py:150
 #: src/anduinos_rescue_center/operations.py:57
 #, python-brace-format
 msgid "The new password is empty or unsupported"
 msgstr "A nova palavra-passe está vazia ou não é suportada"
 
-#: src/anduinos_rescue_center/client.py:132
+#: src/anduinos_rescue_center/client.py:160
 #: src/anduinos_rescue_center/operations.py:71
 #, python-brace-format
 msgid "Password reset failed"
 msgstr "Falha ao repor a palavra-passe"
 
-#: src/anduinos_rescue_center/client.py:143
+#: src/anduinos_rescue_center/client.py:171
 #, python-brace-format
 msgid "File listing failed"
 msgstr "Falha ao listar ficheiros"
 
-#: src/anduinos_rescue_center/client.py:156
+#: src/anduinos_rescue_center/client.py:184
 #, python-brace-format
 msgid "Export failed"
 msgstr "Falha ao exportar"
 
-#: src/anduinos_rescue_center/client.py:161
+#: src/anduinos_rescue_center/client.py:189
 #, python-brace-format
 msgid "The rescue helper did not report the exported file"
 msgstr "O assistente de recuperação não indicou o ficheiro exportado"
 
-#: src/anduinos_rescue_center/client.py:171
+#: src/anduinos_rescue_center/client.py:199
 #, python-brace-format
 msgid "Snapshot listing failed"
 msgstr "Falha ao listar instantâneos"
 
-#: src/anduinos_rescue_center/client.py:182
+#: src/anduinos_rescue_center/client.py:210
 #, python-brace-format
 msgid "Invalid snapshot name"
 msgstr "Nome de instantâneo inválido"
 
-#: src/anduinos_rescue_center/client.py:184
+#: src/anduinos_rescue_center/client.py:212
 #, python-brace-format
 msgid "Snapshot creation failed"
 msgstr "Falha ao criar o instantâneo"
 
-#: src/anduinos_rescue_center/client.py:198
+#: src/anduinos_rescue_center/client.py:226
 #, python-brace-format
 msgid "Invalid recovery point ID"
 msgstr "ID do ponto de recuperação inválido"
 
-#: src/anduinos_rescue_center/client.py:201
+#: src/anduinos_rescue_center/client.py:229
 #, python-brace-format
 msgid "System restore failed"
 msgstr "Falha ao restaurar o sistema"
 
-#: src/anduinos_rescue_center/client.py:213
+#: src/anduinos_rescue_center/client.py:241
 #, python-brace-format
 msgid "Boot diagnosis failed"
 msgstr "Falha ao diagnosticar o arranque"
 
-#: src/anduinos_rescue_center/client.py:225
+#: src/anduinos_rescue_center/client.py:253
 #, python-brace-format
 msgid "Invalid EFI partition identity"
 msgstr "Identidade da partição EFI inválida"
 
-#: src/anduinos_rescue_center/client.py:286
+#: src/anduinos_rescue_center/client.py:314
 #, python-brace-format
 msgid "The rescue helper returned too much data"
 msgstr "O assistente de recuperação devolveu demasiados dados"
 
-#: src/anduinos_rescue_center/client.py:290
+#: src/anduinos_rescue_center/client.py:318
 #, python-brace-format
 msgid "The rescue helper returned an oversized progress line"
 msgstr ""
 "O auxiliar de recuperação devolveu uma linha de progresso demasiado longa"
 
-#: src/anduinos_rescue_center/client.py:321
+#: src/anduinos_rescue_center/client.py:349
 #, python-brace-format
 msgid "The emergency terminal is available only in AnduinOS Live"
 msgstr "O terminal de emergência só está disponível no AnduinOS Live"
 
-#: src/anduinos_rescue_center/client.py:326
-#: src/anduinos_rescue_center/client.py:341
+#: src/anduinos_rescue_center/client.py:354
+#: src/anduinos_rescue_center/client.py:376
 #, python-brace-format
 msgid "Ptyxis is not installed in this Live session"
 msgstr "O Ptyxis não está instalado nesta sessão Live"
 
-#: src/anduinos_rescue_center/client.py:328
+#: src/anduinos_rescue_center/client.py:358
 #, python-brace-format
 msgid "Offline AnduinOS recovery"
 msgstr "Recuperação offline do AnduinOS"
 
-#: src/anduinos_rescue_center/client.py:338
+#: src/anduinos_rescue_center/client.py:373
 #, python-brace-format
 msgid "A verified AnduinOS Live session is required"
 msgstr "É necessária uma sessão AnduinOS Live verificada"
 
-#: src/anduinos_rescue_center/client.py:342
+#: src/anduinos_rescue_center/client.py:377
 #, python-brace-format
 msgid "AnduinOS Live terminal"
 msgstr "Terminal do AnduinOS Live"
 
-#: src/anduinos_rescue_center/files.py:34
-#: src/anduinos_rescue_center/files.py:87
-#: src/anduinos_rescue_center/offline_env.py:27
-#: src/anduinos_rescue_center/operations.py:43
-#: src/anduinos_rescue_center/storage.py:317
-#, python-brace-format
-msgid "The selected partition is not an AnduinOS installation"
-msgstr "A partição selecionada não é uma instalação do AnduinOS"
-
-#: src/anduinos_rescue_center/files.py:37
-#, python-brace-format
-msgid "The selected location is not a directory"
-msgstr "A localização selecionada não é uma pasta"
-
-#: src/anduinos_rescue_center/files.py:80
-#: src/anduinos_rescue_center/privileged.py:41
+#: src/anduinos_rescue_center/encryption.py:27
+#: src/anduinos_rescue_center/files.py:84
+#: src/anduinos_rescue_center/privileged.py:49
 #, python-brace-format
 msgid "Could not identify the desktop user"
 msgstr "Não foi possível identificar o utilizador do ambiente de trabalho"
 
-#: src/anduinos_rescue_center/files.py:90
+#: src/anduinos_rescue_center/encryption.py:36
+#: src/anduinos_rescue_center/storage.py:381
+#, python-brace-format
+msgid "The selected partition is no longer available"
+msgstr "A partição selecionada já não está disponível"
+
+#: src/anduinos_rescue_center/encryption.py:40
+#: src/anduinos_rescue_center/storage.py:379
+#, python-brace-format
+msgid "The selected partition changed after it was scanned"
+msgstr "A partição selecionada foi alterada após a análise"
+
+#: src/anduinos_rescue_center/encryption.py:53
+#, python-brace-format
+msgid "Select an offline encrypted volume"
+msgstr "Selecione um volume criptografado offline"
+
+#: src/anduinos_rescue_center/encryption.py:57
+#, python-brace-format
+msgid "Only LUKS2 volumes are supported"
+msgstr "Apenas volumes LUKS2 são suportados"
+
+#: src/anduinos_rescue_center/encryption.py:68
+#, python-brace-format
+msgid "The recovery runtime directory is unsafe"
+msgstr "O diretório de runtime de recuperação é inseguro"
+
+#: src/anduinos_rescue_center/encryption.py:78
+#, python-brace-format
+msgid ""
+"Could not unlock the volume. Check the password or emergency recovery key."
+msgstr ""
+"Não foi possível desbloquear o volume. Verifique a senha ou a chave de "
+"recuperação de emergência."
+
+#: src/anduinos_rescue_center/encryption.py:83
+#, python-brace-format
+msgid "The unlocked device is not ready"
+msgstr "O dispositivo desbloqueado não está pronto"
+
+#: src/anduinos_rescue_center/encryption.py:86
+#, python-brace-format
+msgid "The unlocked device does not match the selected volume"
+msgstr "O dispositivo desbloqueado não corresponde ao volume selecionado"
+
+#: src/anduinos_rescue_center/encryption.py:100
+#: src/anduinos_rescue_center/encryption.py:122
+#, python-brace-format
+msgid "Could not close the unlocked volume; it may still be in use"
+msgstr ""
+"Não foi possível encerrar o volume desbloqueado; ele pode ainda estar em uso"
+
+#: src/anduinos_rescue_center/encryption.py:118
+#, python-brace-format
+msgid "Unmount the unlocked volume before closing it"
+msgstr "Desmonte o volume desbloqueado antes de encerrá-lo"
+
+#: src/anduinos_rescue_center/files.py:38
+#: src/anduinos_rescue_center/files.py:91
+#: src/anduinos_rescue_center/offline_env.py:29
+#: src/anduinos_rescue_center/operations.py:43
+#: src/anduinos_rescue_center/storage.py:330
+#, python-brace-format
+msgid "The selected partition is not an AnduinOS installation"
+msgstr "A partição selecionada não é uma instalação do AnduinOS"
+
+#: src/anduinos_rescue_center/files.py:41
+#, python-brace-format
+msgid "The selected location is not a directory"
+msgstr "A localização selecionada não é uma pasta"
+
+#: src/anduinos_rescue_center/files.py:94
 #, python-brace-format
 msgid "Export a file or folder instead of the whole system"
 msgstr "Exporte um ficheiro ou uma pasta em vez do sistema inteiro"
 
-#: src/anduinos_rescue_center/files.py:93
+#: src/anduinos_rescue_center/files.py:97
 #, python-brace-format
 msgid "Symbolic links and special files cannot be exported"
 msgstr "Não é possível exportar ligações simbólicas nem ficheiros especiais"
 
-#: src/anduinos_rescue_center/files.py:96
-#, python-brace-format
-msgid "A file with this name already exists at the destination"
-msgstr "Já existe um ficheiro com este nome no destino"
-
-#: src/anduinos_rescue_center/files.py:105
-#, python-brace-format
-msgid "Could not sync exported data"
-msgstr "Não foi possível sincronizar os dados exportados"
-
-#: src/anduinos_rescue_center/files.py:125
+#: src/anduinos_rescue_center/files.py:130
+#: src/anduinos_rescue_center/files.py:133
+#: src/anduinos_rescue_center/storage.py:254
 #, python-brace-format
 msgid "The selected path escapes the offline system"
 msgstr "O caminho selecionado sai do sistema offline"
 
-#: src/anduinos_rescue_center/files.py:139
+#: src/anduinos_rescue_center/files.py:147
 #, python-brace-format
 msgid "Choose a folder in your Home directory or on your removable media"
 msgstr "Escolha uma pasta no seu diretório pessoal ou num suporte amovível"
 
-#: src/anduinos_rescue_center/files.py:148
+#: src/anduinos_rescue_center/files.py:156
 #, python-brace-format
 msgid "Invalid offline file path"
 msgstr "Caminho de ficheiro offline inválido"
 
-#: src/anduinos_rescue_center/files.py:183
+#: src/anduinos_rescue_center/files.py:191
 #, python-brace-format
 msgid "Cannot export special file: {name}"
 msgstr "Não é possível exportar o ficheiro especial: {name}"
 
-#: src/anduinos_rescue_center/offline_env.py:25
+#: src/anduinos_rescue_center/offline_env.py:27
 #, python-brace-format
 msgid "The selected system root is unavailable or unsafe"
 msgstr "A raiz do sistema selecionado está indisponível ou não é segura"
 
-#: src/anduinos_rescue_center/offline_env.py:41
+#: src/anduinos_rescue_center/offline_env.py:43
 #, python-brace-format
 msgid "Unsafe target mount directory: /{path}"
 msgstr "Diretório de montagem de destino inseguro: /{path}"
 
-#: src/anduinos_rescue_center/offline_env.py:48
+#: src/anduinos_rescue_center/offline_env.py:50
 #, python-brace-format
 msgid "Mount failed: {command}"
 msgstr "Falha na montagem: {command}"
 
-#: src/anduinos_rescue_center/offline_env.py:87
+#: src/anduinos_rescue_center/offline_env.py:90
 #, python-brace-format
 msgid "Unmount the offline installation before opening it for repair"
 msgstr "Desmonte a instalação offline antes de a abrir para reparação"
 
-#: src/anduinos_rescue_center/offline_env.py:134
+#: src/anduinos_rescue_center/offline_env.py:146
 #, python-brace-format
 msgid "Could not unmount recovery filesystems: {details}"
 msgstr ""
-"Não foi possível desmontar os sistemas de ficheiros de recuperação: "
-"{details}"
+"Não foi possível desmontar os sistemas de ficheiros de recuperação: {details}"
 
-#: src/anduinos_rescue_center/offline_env.py:142
+#: src/anduinos_rescue_center/offline_env.py:158
+#, python-brace-format
+msgid ""
+"The emergency terminal is still running. Close it normally and try again."
+msgstr ""
+"O terminal de emergência ainda está em execução. Feche-o normalmente e tente "
+"novamente."
+
+#: src/anduinos_rescue_center/offline_env.py:162
+#, python-brace-format
+msgid ""
+"Recovery filesystems are still in use. Close programs using the disk and try "
+"again."
+msgstr ""
+"Os sistemas de arquivos de recuperação ainda estão em uso. Feche os "
+"programas que estão usando o disco e tente novamente."
+
+#: src/anduinos_rescue_center/offline_env.py:193
 #, python-brace-format
 msgid "An interactive AnduinOS Live terminal is required"
 msgstr "É necessário um terminal interativo do AnduinOS Live"
 
-#: src/anduinos_rescue_center/offline_env.py:146
+#: src/anduinos_rescue_center/offline_env.py:199
 #, python-brace-format
 msgid ""
 "This is a root shell in the selected offline system. Type exit to unmount "
 "it.\n"
 msgstr ""
-"Esta é uma shell de root no sistema offline selecionado. Escreva exit para o"
-" desmontar.\n"
+"Esta é uma shell de root no sistema offline selecionado. Escreva exit para o "
+"desmontar.\n"
 
 #: src/anduinos_rescue_center/operations.py:35
-#: src/anduinos_rescue_center/storage.py:306
+#: src/anduinos_rescue_center/storage.py:319
 #, python-brace-format
 msgid "The currently running system cannot be a rescue target"
 msgstr ""
@@ -1690,17 +1918,17 @@ msgstr "A conta local selecionada já não existe"
 msgid "Could not sync the new password"
 msgstr "Não foi possível sincronizar a nova palavra-passe"
 
-#: src/anduinos_rescue_center/privileged.py:21
+#: src/anduinos_rescue_center/privileged.py:22
 #, python-brace-format
 msgid "The rescue helper must run as root"
 msgstr "O auxiliar de recuperação tem de ser executado como root"
 
-#: src/anduinos_rescue_center/privileged.py:33
+#: src/anduinos_rescue_center/privileged.py:41
 #, python-brace-format
 msgid "The new password is too long"
 msgstr "A nova palavra-passe é demasiado longa"
 
-#: src/anduinos_rescue_center/privileged.py:53
+#: src/anduinos_rescue_center/privileged.py:61
 #, python-brace-format
 msgid "Invalid protection choice"
 msgstr "Opção de proteção inválida"
@@ -1754,254 +1982,134 @@ msgstr "O mecanismo de instantâneos devolveu dados inválidos"
 msgid "The snapshot engine protocol is incompatible"
 msgstr "O protocolo do mecanismo de instantâneos é incompatível"
 
-#: src/anduinos_rescue_center/storage.py:58
+#: src/anduinos_rescue_center/storage.py:59
 #, python-brace-format
 msgid "Could not enumerate storage"
 msgstr "Não foi possível enumerar o armazenamento"
 
-#: src/anduinos_rescue_center/storage.py:62
-#: src/anduinos_rescue_center/storage.py:64
-#: src/anduinos_rescue_center/storage.py:349
+#: src/anduinos_rescue_center/storage.py:63
+#: src/anduinos_rescue_center/storage.py:65
+#: src/anduinos_rescue_center/storage.py:362
 #, python-brace-format
 msgid "lsblk returned invalid storage data"
 msgstr "O lsblk devolveu dados de armazenamento inválidos"
 
-#: src/anduinos_rescue_center/storage.py:196
-#: src/anduinos_rescue_center/storage.py:245
+#: src/anduinos_rescue_center/storage.py:182
+#: src/anduinos_rescue_center/storage.py:231
 #, python-brace-format
 msgid "Mount failed"
 msgstr "Falha ao montar"
 
-#: src/anduinos_rescue_center/storage.py:211
-#: src/anduinos_rescue_center/storage.py:257
+#: src/anduinos_rescue_center/storage.py:197
+#: src/anduinos_rescue_center/storage.py:243
 #, python-brace-format
 msgid "Could not unmount {mountpoint}"
 msgstr "Não foi possível desmontar {mountpoint}"
 
-#: src/anduinos_rescue_center/storage.py:232
+#: src/anduinos_rescue_center/storage.py:218
 #, python-brace-format
 msgid "This filesystem is not supported for repair operations"
 msgstr "Este sistema de ficheiros não é compatível com operações de reparação"
 
-#: src/anduinos_rescue_center/storage.py:345
+#: src/anduinos_rescue_center/storage.py:358
 #, python-brace-format
 msgid "Could not re-check the selected disk"
 msgstr "Não foi possível voltar a verificar o disco selecionado"
-
-#: src/anduinos_rescue_center/storage.py:362
-#, python-brace-format
-msgid "The selected partition changed after it was scanned"
-msgstr "A partição selecionada foi alterada após a análise"
-
-#: src/anduinos_rescue_center/storage.py:379
-#, python-brace-format
-msgid "The selected partition is no longer available"
-msgstr "A partição selecionada já não está disponível"
-
-#: src/anduinos_rescue_center/storage.py:403
-#, python-brace-format
-msgid "Invalid block-device path"
-msgstr "Caminho do dispositivo de blocos inválido"
-
-#: src/anduinos_rescue_center/storage.py:407
-#, python-brace-format
-msgid "Block device is unavailable"
-msgstr "O dispositivo de blocos não está disponível"
-
-#: src/anduinos_rescue_center/storage.py:409
-#, python-brace-format
-msgid "Target is not a block device"
-msgstr "O destino não é um dispositivo de blocos"
-
-#: src/anduinos_rescue_center/app.py:306
-#, python-brace-format
-msgid "Closing encrypted volume"
-msgstr "Encerrando volume criptografado"
-
-#: src/anduinos_rescue_center/app.py:307
-#, python-brace-format
-msgid "Waiting for the selected volume to close…"
-msgstr "Aguardando o encerramento do volume selecionado…"
-
-#: src/anduinos_rescue_center/app.py:430 src/anduinos_rescue_center/app.py:441
-#, python-brace-format
-msgid "Encrypted volume"
-msgstr "Volume criptografado"
-
-#: src/anduinos_rescue_center/app.py:507
-#, python-brace-format
-msgid "Unlock encrypted volume"
-msgstr "Desbloquear volume criptografado"
-
-#: src/anduinos_rescue_center/app.py:508
-#, python-brace-format
-msgid ""
-"Enter the disk password or recovery key. This does not change the password."
-msgstr "Digite a senha do disco ou a chave de recuperação. Isso não altera a senha."
-
-#: src/anduinos_rescue_center/app.py:512
-#, python-brace-format
-msgid "Disk password or recovery key"
-msgstr "Senha do disco ou chave de recuperação"
-
-#: src/anduinos_rescue_center/app.py:515
-#, python-brace-format
-msgid "Unlock"
-msgstr "Desbloquear"
-
-#: src/anduinos_rescue_center/app.py:526
-#, python-brace-format
-msgid "Unlocking encrypted volume"
-msgstr "Desbloqueando volume criptografado"
-
-#: src/anduinos_rescue_center/app.py:527
-#, python-brace-format
-msgid "Checking the selected volume and reading system information…"
-msgstr "Verificando o volume selecionado e lendo informações do sistema…"
-
-#: src/anduinos_rescue_center/boot.py:284
-#: src/anduinos_rescue_center/boot.py:297
-#, python-brace-format
-msgid "The encrypted root configuration is missing or inconsistent"
-msgstr "A configuração de raiz criptografada está ausente ou inconsistente"
-
-#: src/anduinos_rescue_center/boot.py:300
-#, python-brace-format
-msgid "The installed disk unlock key is missing or unsafe"
-msgstr "A chave de desbloqueio do disco instalada está ausente ou insegura"
-
-#: src/anduinos_rescue_center/boot.py:302
-#, python-brace-format
-msgid "Encrypted boot repair requires the AnduinOS bootloader"
-msgstr "A reparação da inicialização criptografada requer o bootloader do AnduinOS"
-
-#: src/anduinos_rescue_center/boot.py:315
-#, python-brace-format
-msgid "The repaired bootloader identifies a different encrypted volume"
-msgstr "O bootloader reparado identifica um volume criptografado diferente"
-
-#: src/anduinos_rescue_center/boot.py:322
-#, python-brace-format
-msgid "The recovery volume does not match the encrypted system"
-msgstr "O volume de recuperação não corresponde ao sistema criptografado"
-
-#: src/anduinos_rescue_center/boot.py:326
-#, python-brace-format
-msgid "The repaired EFI configuration is missing or unsafe"
-msgstr "A configuração EFI reparada está ausente ou insegura"
-
-#: src/anduinos_rescue_center/boot.py:343
-#: src/anduinos_rescue_center/boot.py:353
-#, python-brace-format
-msgid "The repaired menu is missing the encrypted root handoff"
-msgstr "O menu reparado não contém a passagem de raiz criptografada"
-
-#: src/anduinos_rescue_center/boot.py:411
-#, python-brace-format
-msgid "The rebuilt initrd is missing encrypted root support"
-msgstr "O initrd reconstruído não possui suporte para raiz criptografada"
-
-#: src/anduinos_rescue_center/boot.py:420
-#, python-brace-format
-msgid "The rebuilt initrd contains a persistent disk unlock key"
-msgstr "O initrd reconstruído contém uma chave de desbloqueio de disco persistente"
-
-#: src/anduinos_rescue_center/client.py:117
-#: src/anduinos_rescue_center/encryption.py:50
-#, python-brace-format
-msgid "The disk password is empty or unsupported"
-msgstr "A senha do disco está vazia ou não é suportada"
-
-#: src/anduinos_rescue_center/client.py:121
-#, python-brace-format
-msgid "Could not unlock the volume"
-msgstr "Não foi possível desbloquear o volume"
-
-#: src/anduinos_rescue_center/client.py:132
-#: src/anduinos_rescue_center/encryption.py:108
-#: src/anduinos_rescue_center/encryption.py:112
-#: src/anduinos_rescue_center/encryption.py:115
-#, python-brace-format
-msgid "Invalid unlock session"
-msgstr "Sessão de desbloqueio inválida"
-
-#: src/anduinos_rescue_center/client.py:136
-#, python-brace-format
-msgid "Could not close the unlocked volume"
-msgstr "Não foi possível encerrar o volume desbloqueado"
-
-#: src/anduinos_rescue_center/encryption.py:53
-#, python-brace-format
-msgid "Select an offline encrypted volume"
-msgstr "Selecione um volume criptografado offline"
-
-#: src/anduinos_rescue_center/encryption.py:57
-#, python-brace-format
-msgid "Only LUKS2 volumes are supported"
-msgstr "Apenas volumes LUKS2 são suportados"
-
-#: src/anduinos_rescue_center/encryption.py:68
-#, python-brace-format
-msgid "The recovery runtime directory is unsafe"
-msgstr "O diretório de runtime de recuperação é inseguro"
-
-#: src/anduinos_rescue_center/encryption.py:78
-#, python-brace-format
-msgid "Could not unlock the volume. Check the password or recovery key."
-msgstr "Não foi possível desbloquear o volume. Verifique a senha ou a chave de recuperação."
-
-#: src/anduinos_rescue_center/encryption.py:83
-#, python-brace-format
-msgid "The unlocked device is not ready"
-msgstr "O dispositivo desbloqueado não está pronto"
-
-#: src/anduinos_rescue_center/encryption.py:86
-#, python-brace-format
-msgid "The unlocked device does not match the selected volume"
-msgstr "O dispositivo desbloqueado não corresponde ao volume selecionado"
-
-#: src/anduinos_rescue_center/encryption.py:100
-#: src/anduinos_rescue_center/encryption.py:122
-#, python-brace-format
-msgid "Could not close the unlocked volume; it may still be in use"
-msgstr "Não foi possível encerrar o volume desbloqueado; ele pode ainda estar em uso"
-
-#: src/anduinos_rescue_center/encryption.py:118
-#, python-brace-format
-msgid "Unmount the unlocked volume before closing it"
-msgstr "Desmonte o volume desbloqueado antes de encerrá-lo"
 
 #: src/anduinos_rescue_center/storage.py:412
 #, python-brace-format
 msgid "The encrypted volume has an unsupported or ambiguous mapping"
 msgstr "O volume criptografado possui um mapeamento não suportado ou ambíguo"
 
-msgid "The emergency terminal is still running. Close it normally and try again."
-msgstr "O terminal de emergência ainda está em execução. Feche-o normalmente e tente novamente."
+#: src/anduinos_rescue_center/storage.py:443
+#, python-brace-format
+msgid "Invalid block-device path"
+msgstr "Caminho do dispositivo de blocos inválido"
 
-msgid "Recovery filesystems are still in use. Close programs using the disk and try again."
-msgstr "Os sistemas de arquivos de recuperação ainda estão em uso. Feche os programas que estão usando o disco e tente novamente."
+#: src/anduinos_rescue_center/storage.py:447
+#, python-brace-format
+msgid "Block device is unavailable"
+msgstr "O dispositivo de blocos não está disponível"
 
-msgid "Could not release the recovery disk"
-msgstr "Não foi possível liberar o disco de recuperação"
+#: src/anduinos_rescue_center/storage.py:449
+#, python-brace-format
+msgid "Target is not a block device"
+msgstr "O destino não é um dispositivo de blocos"
 
-msgid "Close the emergency terminal first"
-msgstr "Feche o terminal de emergência primeiro"
+#, python-brace-format
+#~ msgid "SELECTED INSTALLATION"
+#~ msgstr "INSTALAÇÃO SELECIONADA"
 
-msgid "Finish copying your files and close the emergency terminal. Rescue Center will then unmount the disk."
-msgstr "Conclua a cópia dos seus arquivos e feche o terminal de emergência. O Centro de Resgate então desmontará o disco."
+#, python-brace-format
+#~ msgid "A calmer way back"
+#~ msgstr "Um regresso mais tranquilo"
 
-msgid "Unmounting recovery filesystems"
-msgstr "Desmontando sistemas de arquivos de recuperação"
+#, python-brace-format
+#~ msgid ""
+#~ "Work on this offline installation. Choose a tool on the left; your "
+#~ "running system remains untouched."
+#~ msgstr ""
+#~ "Trabalhe nesta instalação offline. Escolha uma ferramenta à esquerda; o "
+#~ "sistema em execução permanece inalterado."
 
-msgid "Please wait before closing Rescue Center or starting installation."
-msgstr "Aguarde antes de fechar o Centro de Resgate ou iniciar a instalação."
+#, python-brace-format
+#~ msgid "ADVANCED RECOVERY"
+#~ msgstr "RECUPERAÇÃO AVANÇADA"
 
-msgid "Enter the disk password or emergency recovery key. The system-generated key also unlocks the disk. This does not change the password."
-msgstr "Insira a senha do disco ou a chave de recuperação de emergência. A chave gerada pelo sistema também desbloqueia o disco. Isso não altera a senha."
+#, python-brace-format
+#~ msgid "ACCOUNT ACCESS"
+#~ msgstr "ACESSO À CONTA"
 
-msgid "Disk password or emergency recovery key"
-msgstr "Senha do disco ou chave de recuperação de emergência"
+#, python-brace-format
+#~ msgid "INSTALLATION DETAILS"
+#~ msgstr "DETALHES DA INSTALAÇÃO"
 
-msgid "Could not unlock the volume. Check the password or emergency recovery key."
-msgstr "Não foi possível desbloquear o volume. Verifique a senha ou a chave de recuperação de emergência."
+#, python-brace-format
+#~ msgid "Offline filesystem"
+#~ msgstr "Sistema de ficheiros offline"
+
+#, python-brace-format
+#~ msgid "FILE RECOVERY"
+#~ msgstr "RECUPERAÇÃO DE FICHEIROS"
+
+#, python-brace-format
+#~ msgid "BOOT RECOVERY"
+#~ msgstr "CENTRO DE RECUPERAÇÃO DO ARRANQUE"
+
+#, python-brace-format
+#~ msgid "Findings"
+#~ msgstr "Problemas detetados"
+
+#, python-brace-format
+#~ msgid "SYSTEM RECOVERY POINTS"
+#~ msgstr "PONTOS DE RESTAURO DO SISTEMA"
+
+#, python-brace-format
+#~ msgid "SYSTEM RECOVERY"
+#~ msgstr "RECUPERAÇÃO DO SISTEMA"
+
+#, python-brace-format
+#~ msgid "A file with this name already exists at the destination"
+#~ msgstr "Já existe um ficheiro com este nome no destino"
+
+#, python-brace-format
+#~ msgid "Could not sync exported data"
+#~ msgstr "Não foi possível sincronizar os dados exportados"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Enter the disk password or recovery key. This does not change the "
+#~ "password."
+#~ msgstr ""
+#~ "Digite a senha do disco ou a chave de recuperação. Isso não altera a "
+#~ "senha."
+
+#, python-brace-format
+#~ msgid "Disk password or recovery key"
+#~ msgstr "Senha do disco ou chave de recuperação"
+
+#, python-brace-format
+#~ msgid "Could not unlock the volume. Check the password or recovery key."
+#~ msgstr ""
+#~ "Não foi possível desbloquear o volume. Verifique a senha ou a chave de "
+#~ "recuperação."

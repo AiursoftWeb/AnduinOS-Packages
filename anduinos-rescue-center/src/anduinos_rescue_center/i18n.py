@@ -12,3 +12,7 @@ _translator = gettext.translation(DOMAIN, localedir="/usr/share/locale", fallbac
 
 def _(message: str) -> str:
     return _translator.gettext(message) if message else ""
+
+
+def ngettext(singular: str, plural: str, count: int) -> str:
+    return _translator.ngettext(singular, plural, count)
