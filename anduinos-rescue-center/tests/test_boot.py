@@ -485,6 +485,14 @@ class EncryptedBootRepairTests(unittest.TestCase):
 
                 _encrypted_inputs(root, part, run=run)
                 self.assertEqual(crypttab.read_text(), text)
+                ssd_text = (
+                    f"anduinos-root UUID={part.luks_uuid} none "
+                    "luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach\n"
+                )
+                crypttab.write_text(ssd_text)
+                _encrypted_inputs(root, part, run=run)
+                self.assertEqual(crypttab.read_text(), ssd_text)
+                crypttab.write_text(text)
                 crypttab.write_text(text.replace(part.luks_uuid, '22222222-2222-4222-8222-222222222222'))
                 with self.assertRaisesRegex(RuntimeError, 'inconsistent'):
                     _encrypted_inputs(root, part, run=run)
