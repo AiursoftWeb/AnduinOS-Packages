@@ -22,6 +22,7 @@
 #include <unistd.h>
 
 #include "cursor.h"
+#include "input.h"
 
 /* Default Fluent-round-Dark theme_selected_bg_color. */
 #define ACCENT_BLUE 0x3281ea
@@ -47,6 +48,7 @@ static lv_obj_t *body;
 static lv_obj_t *dialog;
 static lv_obj_t *pointer;
 static lv_obj_t *tabs;
+static lv_obj_t *active_scroll;
 static bool information_page;
 static lv_group_t *main_group;
 static lv_group_t *dialog_group;
@@ -166,12 +168,7 @@ static bool uuid_valid(const char *value)
 static void select_group(lv_group_t *group)
 {
     lv_group_set_default(group);
-    lv_indev_t *input = NULL;
-    while ((input = lv_indev_get_next(input))) {
-        if (lv_indev_get_type(input) == LV_INDEV_TYPE_KEYPAD) {
-            lv_indev_set_group(input, group);
-        }
-    }
+    recovery_input_set_group(group);
 }
 
 static lv_obj_t *label(lv_obj_t *parent, const char *text, unsigned color)
@@ -185,6 +182,7 @@ static lv_obj_t *label(lv_obj_t *parent, const char *text, unsigned color)
 
 static void page(const char *title, const char *subtitle)
 {
+    active_scroll = NULL;
     lv_group_remove_all_objs(main_group);
     lv_obj_clean(body);
     tabs = lv_obj_create(body);
@@ -192,6 +190,7 @@ static void page(const char *title, const char *subtitle)
     lv_obj_set_size(tabs, lv_pct(100), LV_SIZE_CONTENT);
     lv_obj_set_flex_flow(tabs, LV_FLEX_FLOW_ROW);
     lv_obj_set_style_pad_column(tabs, 12, 0);
+    lv_obj_set_style_pad_all(tabs, 4, 0);
     lv_obj_t *recovery_tab = button(tabs, "System Recovery", show_recovery, NULL, false);
     lv_obj_t *information_tab = button(tabs, "System Information", show_information, NULL, false);
     lv_obj_set_style_bg_color(information_page ? information_tab : recovery_tab,
@@ -212,12 +211,13 @@ static lv_obj_t *button(
     lv_obj_set_style_pad_hor(control, 20, 0);
     lv_obj_set_style_pad_ver(control, 12, 0);
 
-    /* Keep focus inside the button: tab containers clip external outlines. */
-    lv_obj_set_style_outline_width(control, 0, LV_STATE_FOCUSED);
-    lv_obj_set_style_border_width(control, 2, 0);
-    lv_obj_set_style_border_opa(control, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_border_color(control, lv_color_hex(ACCENT_BLUE), LV_STATE_FOCUSED);
-    lv_obj_set_style_border_opa(control, LV_OPA_COVER, LV_STATE_FOCUSED);
+    /* High-contrast external focus ring remains visible on both dark and blue buttons. */
+    lv_obj_set_style_border_width(control, 0, 0);
+    lv_obj_set_style_outline_width(control, 2, LV_STATE_FOCUSED);
+    lv_obj_set_style_outline_pad(control, 2, LV_STATE_FOCUSED);
+    lv_obj_set_style_outline_color(
+        control, lv_color_hex(primary ? 0xd0e4ff : ACCENT_BLUE), LV_STATE_FOCUSED);
+    lv_obj_set_style_outline_opa(control, LV_OPA_COVER, LV_STATE_FOCUSED);
 
     lv_obj_t *caption = lv_label_create(control);
     lv_label_set_text(caption, text);
@@ -439,6 +439,7 @@ static void listed(jv report)
     lv_obj_set_style_pad_row(list, 0, 0);
     lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(list, LV_DIR_VER);
+    active_scroll = list;
     for (int i = 0; i < snapshot_count; i++) {
         jv record = jv_array_get(jv_copy(records), i);
         if (jv_get_kind(record) != JV_KIND_OBJECT) {
@@ -532,6 +533,7 @@ static void information(jv report)
     lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(list, LV_DIR_VER);
     lv_group_add_obj(main_group, list);
+    active_scroll = list;
     for (int i = 0; i < jv_array_length(jv_copy(groups)); i++) {
         jv group = jv_array_get(jv_copy(groups), i);
         jv rows = field(group, "rows");
@@ -591,6 +593,7 @@ static void show_error_details(lv_event_t *event)
     lv_obj_set_width(log, lv_pct(100));
     lv_obj_set_flex_grow(log, 1);
     lv_obj_set_scroll_dir(log, LV_DIR_VER);
+    active_scroll = log;
     lv_obj_t *text = label(log, failure_details, 0xf0f0f0);
     lv_label_set_long_mode(text, LV_LABEL_LONG_WRAP);
     lv_group_add_obj(main_group, log);
@@ -861,21 +864,15 @@ static void start_action(const char *action, const char *identifier)
     fcntl(worker_fd, F_SETFL, O_NONBLOCK);
 }
 
-static void input_added(lv_indev_t *input, lv_evdev_type_t type, void *data)
+static lv_obj_t *scroll_target_at(int x, int y, void *data)
 {
+    (void)x;
+    (void)y;
     (void)data;
-    if (type == LV_EVDEV_TYPE_KEY) {
-        lv_indev_set_group(input, dialog ? dialog_group : main_group);
-    } else if (lv_indev_get_type(input) == LV_INDEV_TYPE_POINTER) {
-        if (!pointer) {
-            pointer = lv_image_create(lv_layer_top());
-            lv_image_set_src(pointer, &fluent_cursor);
-            lv_obj_set_style_translate_x(pointer, -FLUENT_CURSOR_HOT_X, 0);
-            lv_obj_set_style_translate_y(pointer, -FLUENT_CURSOR_HOT_Y, 0);
-            lv_obj_set_clickable(pointer, false);
-        }
-        lv_indev_set_cursor(input, pointer);
+    if (dialog) {
+        return lv_msgbox_get_content(dialog);
     }
+    return active_scroll;
 }
 
 int main(int argc, char **argv)
@@ -956,8 +953,14 @@ int main(int argc, char **argv)
     lv_obj_set_style_pad_row(body, 18, 0);
     lv_obj_set_scrollable(body, false);
 
+    pointer = lv_image_create(lv_layer_top());
+    lv_image_set_src(pointer, &fluent_cursor);
+    lv_obj_set_style_translate_x(pointer, -FLUENT_CURSOR_HOT_X, 0);
+    lv_obj_set_style_translate_y(pointer, -FLUENT_CURSOR_HOT_Y, 0);
+    lv_obj_set_clickable(pointer, false);
+
     /* Input discovery and helper polling share the LVGL event loop. */
-    if (lv_evdev_discovery_start(input_added, NULL) != LV_RESULT_OK) {
+    if (!recovery_input_start(display, pointer, main_group, scroll_target_at, NULL)) {
         return 1;
     }
     lv_timer_create(poll_worker, 100, NULL);
