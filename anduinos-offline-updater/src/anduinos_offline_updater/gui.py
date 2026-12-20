@@ -16,20 +16,14 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
 PRO_PACKAGES_URL = "https://www.anduinos.com/pro/offline-update-package"
 STYLE = """
-/* ── AnduinOS Glass Card v1.2 — Obsidian Tier (Single-Page Pro Utility) ── */
+/* ── AnduinOS Glass Card v1.3 — Obsidian Tier (Single-Page Pro Utility) ── */
 window.offline-updater {
-  --accent-bg-color: #3584e4;
-  --accent-color: #62a0ea;
-  --accent-fg-color: #ffffff;
   --headerbar-bg-color: transparent;
   --headerbar-backdrop-color: transparent;
   --headerbar-shade-color: transparent;
   --headerbar-border-color: transparent;
   --view-bg-color: transparent;
   --card-shade-color: transparent;
-}
-window.offline-updater.ou-light {
-  --accent-color: #1c71d8;
 }
 window.offline-updater headerbar {
   background: transparent;

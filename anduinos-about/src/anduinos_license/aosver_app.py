@@ -326,18 +326,13 @@ def _build_gtk_app():
 
     _CSS = """
     .aosver-window {
-        --aosver-accent: #3584e4;
-        --accent-bg-color: #3584e4;
-        --accent-color: #62a0ea;
+        --aosver-accent: var(--accent-bg-color);
         --headerbar-bg-color: transparent;
         --headerbar-backdrop-color: transparent;
         --headerbar-shade-color: transparent;
         --headerbar-border-color: transparent;
         --view-bg-color: transparent;
         --card-shade-color: transparent;
-    }
-    .aosver-window.aosver-light {
-        --accent-color: #1c71d8;
     }
 
     /* Standard edition: restrained sapphire-slate velvet */
@@ -607,10 +602,6 @@ def _build_gtk_app():
         border-radius: 10px;
         padding: 10px 12px;
         color: @success_color;
-    }
-    .aosver-install-dialog {
-        --accent-bg-color: #3584e4;
-        --accent-color: #62a0ea;
     }
     .aosver-install-dialog.aosver-dark {
         background-color: #161b24;

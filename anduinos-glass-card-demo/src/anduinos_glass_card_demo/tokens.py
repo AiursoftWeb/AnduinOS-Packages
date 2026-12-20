@@ -17,6 +17,18 @@ ACCENT_COLORS: tuple[tuple[str, str, str, str, str], ...] = (
     ("slate",  "Slate",  "oklch(64% 0.045 244)", "oklch(76% 0.045 244)", "oklch(47% 0.045 244)"),
 )
 
+ACCENT_SWATCH_HEX: dict[str, str] = {
+    "blue":   "#3584e4",
+    "teal":   "#2190a4",
+    "green":  "#3a944a",
+    "yellow": "#c88800",
+    "orange": "#ed5b00",
+    "red":    "#e62d42",
+    "pink":   "#d56199",
+    "purple": "#9141ac",
+    "slate":  "#6f8396",
+}
+
 VALID_ACCENTS: tuple[str, ...] = tuple(item[0] for item in ACCENT_COLORS)
 VALID_TIERS: tuple[str, ...] = ("airy", "focus", "obsidian")
 
@@ -240,7 +252,6 @@ def _accent_css_rules() -> str:
             f"window.gcd-window.gcd-light.gcd-accent-{key}, window.gcd-modal.gcd-light.gcd-accent-{key} "
             f"{{ --accent-color: {light_fg}; }}"
         )
-        lines.append(f"button.gcd-accent-dot.dot-{key} {{ background-color: {bg}; }}")
     return "\n".join(lines)
 
 
@@ -269,10 +280,9 @@ window.gcd-modal headerbar {
   box-shadow: none;
 }
 /* Libadwaita's .sidebar-pane natively paints the 1px seam from --sidebar-border-color;
-   no private internal split-view border selector is needed. */
+   no private internal split-view border selector is needed. Outer margins live on Gtk.Box. */
 .gcd-sidebar {
   background-color: transparent;
-  padding: 0 12px 12px 12px;
 }
 
 /* ── Shared Glass Card Surface & OKLCH Semantic Tokens (Dark) ─────────── */
@@ -402,14 +412,8 @@ window.gcd-modal.gcd-light.gcd-tier-obsidian {
 
 /* ── Sidebar Chrome, Controls & Nav Rows ───────────────────────────────── */
 .gcd-sidebar-controls {
-  padding: 8px 0 2px 0;
+  padding: 6px 0 2px 0;
   min-height: 36px;
-}
-.gcd-sidebar-header {
-  padding: 18px 8px 12px 8px;
-}
-.gcd-sidebar.has-start-controls .gcd-sidebar-header {
-  padding-top: 6px;
 }
 .gcd-sidebar-title {
   font-size: 15.5px;
@@ -424,7 +428,6 @@ window.gcd-modal.gcd-light.gcd-tier-obsidian {
   border: 1px solid var(--gcd-surface-border);
   box-shadow: var(--gcd-glint);
   border-radius: 10px;
-  margin: 0 2px 10px 2px;
 }
 /* Standard Gtk.ListBox (.navigation-sidebar) — native keyboard arrows & a11y */
 list.gcd-nav-list {
@@ -458,7 +461,6 @@ list.gcd-nav-list > row:selected .gcd-nav-icon {
   color: #ffffff;
 }
 .gcd-sidebar-footer {
-  padding: 10px 10px 2px 10px;
   font-size: 11.5px;
   opacity: 0.56;
 }
@@ -599,27 +601,17 @@ button.gcd-btn-pro:hover {
 }
 
 button.gcd-accent-dot {
-  min-width: 26px;
-  min-height: 26px;
-  padding: 0;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 1px;
   border-radius: 999px;
-  border: 2px solid transparent;
-  color: #ffffff;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 140ms ease;
 }
-button.gcd-accent-dot.is-selected {
-  border-color: @window_fg_color;
-}
-.gcd-pro-dot {
-  min-width: 26px;
-  min-height: 26px;
-  border-radius: 999px;
-  background-color: var(--gcd-pro);
-  border: 2px solid color-mix(in srgb, var(--gcd-pro) 52%, #ffffff);
-  color: #14120c;
-}
-.gcd-light .gcd-pro-dot {
-  border-color: color-mix(in srgb, var(--gcd-pro) 70%, #14120c);
-  color: #ffffff;
+button.gcd-accent-dot:hover {
+  transform: scale(1.08);
+  background: transparent;
 }
 
 .gcd-tier-seg button {

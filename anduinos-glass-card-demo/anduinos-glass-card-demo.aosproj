@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-glass-card-demo</PackageName>
-    <PackageVersion>2.1.1-7+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-8+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Glass Card Showcase — optional developer workbench and live baseline token tuner for the AnduinOS Glass Card v1.3 GTK4/Libadwaita design language</PackageDescription>
     <Section>devel</Section>
@@ -26,6 +26,7 @@
   <ItemGroup>
     <Dependency Include="python3" />
     <Dependency Include="python3-gi" />
+    <Dependency Include="python3-gi-cairo" />
     <Dependency Include="gir1.2-gdkpixbuf-2.0" />
     <Dependency Include="gir1.2-gtk-4.0" />
     <Dependency Include="gir1.2-adw-1" />

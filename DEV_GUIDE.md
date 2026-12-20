@@ -407,10 +407,21 @@ across future GNOME / Libadwaita upgrades.
      accent pickers/showcases like `anduinos-appearance` / `anduinos-glass-card-demo`
      or intentionally brand-locked surfaces such as Obsidian Pro / Torrent state
      tints should override `--accent-bg-color`).
-4. **Thin-skin budget & graceful degradation**: Keep the Glass Card skin layer
-   thin (~60 lines of tokens + card/row styling) and purely additive. Every rule
-   must degrade gracefully to readable vanilla Libadwaita if ignored by a future
-   toolkit release, and pass `Gtk.CssProvider` `parsing-error` with 0 errors.
+4. **Thin-skin budget & Zero-CSS graceful degradation (mandatory test gate)**:
+   - Keep the Glass Card skin layer thin (~60 lines of tokens + card/row styling)
+     and purely additive. Every rule must pass `Gtk.CssProvider` `parsing-error`
+     with 0 errors.
+   - **Zero-CSS readiness**: Every Glass Card app MUST remain 100% readable,
+     properly padded, and fully operable when all application CSS
+     (`GTK_STYLE_PROVIDER_PRIORITY_APPLICATION`..`USER`, priority `600–800`) is
+     stripped away and only stock Libadwaita remains:
+     - Put **structural margins** (sidebar outer margins, header/footer spacing,
+       bottom action-bar margins) on native GTK widget properties
+       (`margin_start`, `margin_end`, `margin_top`, `margin_bottom`) — never
+       exclusively in CSS `padding`.
+     - Paint **functional data** (such as accent color swatches or mini desktop
+       previews) natively via Cairo (`Gtk.DrawingArea`) or `Gdk.Paintable` —
+       never rely solely on CSS `background-color` for functional visibility.
 5. **No fleet-wide copy-paste churn**: Existing shipped apps remain frozen
    unless modified for a real feature or bugfix. Before any future fleet-wide
    baseline change (e.g., v2.0), extract a single read-only shared stylesheet

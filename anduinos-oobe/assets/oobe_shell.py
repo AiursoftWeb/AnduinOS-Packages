@@ -315,16 +315,7 @@ def build_theme_preview_card(label: str, *, is_dark: bool) -> Gtk.ToggleButton:
 
 OOBE_CSS = """
 .oobe-window {
-  --oobe-accent: #3584e4;
-  --accent-bg-color: #3584e4;
-  --accent-color: #62a0ea;
-}
-.oobe-window.oobe-light {
-  --accent-color: #1c71d8;
-}
-
-/* Restrained Sapphire-Slate velvet canvas (Standard) */
-.oobe-window {
+  --oobe-accent: var(--accent-bg-color);
   --headerbar-bg-color: transparent;
   --headerbar-backdrop-color: transparent;
   --headerbar-shade-color: transparent;

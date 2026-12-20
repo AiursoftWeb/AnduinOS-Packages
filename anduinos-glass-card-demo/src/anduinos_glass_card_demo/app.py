@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk
 
 from .tokens import (
     ACCENT_COLORS,
+    ACCENT_SWATCH_HEX,
     BASE_CSS,
     TIER_SPECS,
     VALID_ACCENTS,
@@ -30,6 +32,41 @@ _NAV_ITEMS: tuple[tuple[str, str, str, str], ...] = (
     ("components", "Cards & Components", "view-grid-symbolic", "cards grid choice preferences switch expander"),
     ("lab", "Live Token Lab", "preferences-system-symbolic", "sliders tuning opacity radius export css"),
 )
+
+
+def _hex_to_rgb_floats(hex_color: str) -> tuple[float, float, float]:
+    h = hex_color.lstrip("#")
+    return (int(h[0:2], 16) / 255.0, int(h[2:4], 16) / 255.0, int(h[4:6], 16) / 255.0)
+
+
+def _draw_swatch_circle(cr, w: int, h: int, rgb: tuple[float, float, float], *, selected: bool, dark_check: bool = False) -> None:
+    cx, cy = w / 2.0, h / 2.0
+    radius = min(w, h) / 2.0 - 2.0
+    if radius <= 1.0:
+        return
+    cr.arc(cx, cy, radius, 0.0, 2.0 * math.pi)
+    cr.set_source_rgb(*rgb)
+    cr.fill()
+    cr.arc(cx, cy, radius - 0.5, 0.0, 2.0 * math.pi)
+    cr.set_source_rgba(0.0, 0.0, 0.0, 0.16)
+    cr.set_line_width(1.0)
+    cr.stroke()
+    if selected:
+        cr.arc(cx, cy, radius + 0.75, 0.0, 2.0 * math.pi)
+        cr.set_source_rgba(1.0, 1.0, 1.0, 0.94)
+        cr.set_line_width(1.8)
+        cr.stroke()
+        if dark_check:
+            cr.set_source_rgb(0.08, 0.07, 0.05)
+        else:
+            cr.set_source_rgb(1.0, 1.0, 1.0)
+        cr.set_line_width(2.0)
+        cr.set_line_cap(1)
+        cr.set_line_join(1)
+        cr.move_to(cx - 4.2, cy + 0.3)
+        cr.line_to(cx - 1.2, cy + 3.3)
+        cr.line_to(cx + 4.5, cy - 3.2)
+        cr.stroke()
 
 
 def _icon_badge(icon_name: str, *, box_size: int = 30, pixel_size: int = 16, css_class: str = "gcd-nav-icon") -> Gtk.CenterBox:
@@ -205,10 +242,11 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         for key, btn in self._accent_dots.items():
             if key == accent:
                 btn.add_css_class("is-selected")
-                btn.set_icon_name("object-select-symbolic")
             else:
                 btn.remove_css_class("is-selected")
-                btn.set_icon_name("")
+            child = btn.get_child()
+            if child is not None:
+                child.queue_draw()
 
     def set_dark_mode(self, dark: bool) -> None:
         self._style_mgr.set_color_scheme(
@@ -327,7 +365,13 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
 
     # ── Sidebar construction ────────────────────────────────────────────────
     def _build_sidebar(self) -> Gtk.Box:
-        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        sidebar = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=4,
+            margin_start=12,
+            margin_end=12,
+            margin_bottom=12,
+        )
         sidebar.add_css_class("gcd-sidebar")
 
         # Mandatory Glass Card contract: left-aligned window controls
@@ -347,14 +391,24 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         _sync_start_controls()
         sidebar.append(self._controls_handle)
 
-        # Brand header
-        brand = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        # Brand header (native GTK margins & typography for zero-CSS readiness)
+        brand = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=10,
+            margin_top=14,
+            margin_bottom=10,
+            margin_start=6,
+            margin_end=6,
+        )
         brand.add_css_class("gcd-sidebar-header")
         brand.append(_brand_emblem(32))
         brand_titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
         t1 = Gtk.Label(label="AnduinOS", xalign=0)
+        t1.add_css_class("heading")
         t1.add_css_class("gcd-sidebar-title")
         t2 = Gtk.Label(label="Glass Card Showcase", xalign=0)
+        t2.add_css_class("dim-label")
+        t2.add_css_class("caption")
         t2.add_css_class("gcd-sidebar-subtitle")
         brand_titles.append(t1)
         brand_titles.append(t2)
@@ -362,7 +416,7 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         sidebar.append(brand)
 
         # Sidebar search entry (tests real input-vs-sidebar contrast across tiers & Light/Dark!)
-        self._search_entry = Gtk.SearchEntry(placeholder_text="Filter sections…")
+        self._search_entry = Gtk.SearchEntry(placeholder_text="Filter sections…", margin_bottom=10)
         self._search_entry.add_css_class("gcd-sidebar-search")
         self._search_entry.connect("changed", self._on_search_changed)
         sidebar.append(self._search_entry)
@@ -390,7 +444,15 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         sidebar.append(self._nav_list)
 
         sidebar.append(Gtk.Box(vexpand=True))
-        footer = Gtk.Label(label="Glass Card v1.3 · Dev Workbench", xalign=0)
+        footer = Gtk.Label(
+            label="Glass Card v1.3 · Dev Workbench",
+            xalign=0,
+            margin_top=10,
+            margin_start=8,
+            margin_end=8,
+        )
+        footer.add_css_class("dim-label")
+        footer.add_css_class("caption")
         footer.add_css_class("gcd-sidebar-footer")
         sidebar.append(footer)
         return sidebar
@@ -534,22 +596,31 @@ class GlassCardShowcaseWindow(Adw.ApplicationWindow):
         acc_top.append(acc_text)
         accent_card.append(acc_top)
 
-        dots_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
+        dots_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
         self._accent_dots: dict[str, Gtk.Button] = {}
         for key, label, _bg, _dfg, _lfg in ACCENT_COLORS:
+            rgb = _hex_to_rgb_floats(ACCENT_SWATCH_HEX[key])
             dot = Gtk.Button(tooltip_text=label)
+            dot.add_css_class("flat")
+            dot.add_css_class("circular")
             dot.add_css_class("gcd-accent-dot")
-            dot.add_css_class(f"dot-{key}")
+            swatch = Gtk.DrawingArea(content_width=26, content_height=26)
+            swatch.set_draw_func(
+                lambda _a, cr, w, h, c=rgb, k=key: _draw_swatch_circle(
+                    cr, w, h, c, selected=(self._accent == k)
+                )
+            )
+            dot.set_child(swatch)
             dot.connect("clicked", lambda _b, k=key: self.set_accent(k))
             dots_box.append(dot)
             self._accent_dots[key] = dot
 
         obsidian_lock_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
-        pro_dot = Gtk.CenterBox(width_request=26, height_request=26, valign=Gtk.Align.CENTER)
-        pro_dot.add_css_class("gcd-pro-dot")
-        pro_dot_check = Gtk.Image.new_from_icon_name("object-select-symbolic")
-        pro_dot_check.set_pixel_size(14)
-        pro_dot.set_center_widget(pro_dot_check)
+        pro_rgb = _hex_to_rgb_floats("#d4b26a")
+        pro_dot = Gtk.DrawingArea(content_width=26, content_height=26, valign=Gtk.Align.CENTER)
+        pro_dot.set_draw_func(
+            lambda _a, cr, w, h: _draw_swatch_circle(cr, w, h, pro_rgb, selected=True, dark_check=True)
+        )
         obsidian_lock_row.append(pro_dot)
 
         lock_pill = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
