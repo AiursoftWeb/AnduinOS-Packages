@@ -1893,7 +1893,7 @@ class BootRepairPage(Gtk.Box):
                 spot_words.append(_text("• " + _(issue), "dim-label"))
             spot_head.append(spot_words)
         else:
-            spot_head.append(_icon_tray("emblem-ok-symbolic", box_size=40, icon_size=20, tone="tone-success"))
+            spot_head.append(_icon_tray("object-select-symbolic", box_size=40, icon_size=20, tone="tone-success"))
             spot_words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
             spot_words.set_hexpand(True)
             spot_words.append(_text(_("Static boot checks passed"), "title-3"))
