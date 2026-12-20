@@ -11,6 +11,7 @@ from installer_core.esp import (
     capture_preserved_esp_tree,
     inspect_esp_for_reuse,
     inspect_nvram,
+    stale_vendor_nvram_entries,
     verify_nvram_entry,
     verify_preserved_esp_tree,
 )
@@ -239,6 +240,18 @@ class EspInspectionTests(unittest.TestCase):
             with patch("installer_core.esp.os.walk", side_effect=unreadable_walk):
                 with self.assertRaises(PermissionError):
                     capture_esp_vendor_tree(root)
+
+    def test_stale_vendor_nvram_entries_deletes_only_missing_anduinos_partuuids(self):
+        output = (
+            "BootOrder: 0016,0015,0014,0013,0012\n"
+            "Boot0012* Ubuntu HD(1,GPT,cb994286-1465-4a10-8271-3fa6f8680bb5,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi\n"
+            "Boot0013* AnduinOS HD(2,GPT,8dfd3742-849f-45c4-a1b1-69e82f6fdeea,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+            "Boot0014* AnduinOS HD(2,GPT,14c21339-28ff-4b81-abb0-a194d41f71aa,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+            "Boot0016* AnduinOS HD(2,GPT,a2104861-0478-4582-9766-863a4a351841,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+        )
+        live = {"a2104861-0478-4582-9766-863a4a351841"}
+        self.assertEqual(stale_vendor_nvram_entries(output, live), ("0013", "0014"))
+        self.assertEqual(stale_vendor_nvram_entries(output, set()), ())
 
 
 if __name__ == "__main__":

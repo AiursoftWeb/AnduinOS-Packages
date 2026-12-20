@@ -353,3 +353,28 @@ def nvram_boot_order(output: str) -> tuple[str, ...]:
     raise RuntimeError(
         "UEFI BootOrder was not reported by efibootmgr"
     )
+
+
+def stale_vendor_nvram_entries(
+    output: str,
+    existing_partuuids: set[str] | frozenset[str],
+    *,
+    label: str = "AnduinOS",
+) -> tuple[str, ...]:
+    """Return Boot#### numbers for vendor entries pointing at missing GPT PARTUUIDs.
+
+    Safety rule: require a non-empty set of live PARTUUIDs from the host before
+    marking anything stale, and never touch entries with another label.
+    """
+    live = {item.strip("{}").lower() for item in existing_partuuids if item.strip()}
+    if not live:
+        return ()
+    stale: list[str] = []
+    for line in output.splitlines():
+        match = EFI_BOOT_ENTRY_RE.match(line.strip())
+        if match is None or match.group("label") != label:
+            continue
+        actual_uuid = match.group("partuuid").strip("{}").lower()
+        if actual_uuid and actual_uuid not in live:
+            stale.append(match.group("number").upper())
+    return tuple(stale)

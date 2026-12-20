@@ -133,6 +133,14 @@ def sbat_with_identity(data, module_version):
     return output.getvalue()
 
 
+US_FALLBACK_TIPS = {
+    "de": "Y/Z swapped; - is right of 0; / is left of Right Shift",
+    "fr": "Q/A and W/Z swapped; M is on ',' (right of N); top-row digits need no Shift",
+    "gb": "Shift+2 is @; Shift+3 is #; Shift+apostrophe is double-quote",
+    "it": "- is right of 0; / is left of Right Shift; Shift+2 is @",
+}
+
+
 def keyboard_maps(mkimage, resources, work, inputs, available):
     tools = Path(mkimage).parent
     console = inputs / "console-setup/usr/bin/ckbcomp"
@@ -155,9 +163,14 @@ def keyboard_maps(mkimage, resources, work, inputs, available):
             if not path.is_file() or path.stat().st_size < 300:
                 raise ValueError(f"Incomplete GRUB keymap: {layout}")
             files.append(path)
+            tip = US_FALLBACK_TIPS.get(layout, "")
+            if any(ch in tip for ch in ('"', "$", "`", "\\", "\n")) or not tip.isascii():
+                raise ValueError(f"Unsafe US fallback keyboard tip: {layout}")
             script.write(f'    if [ "$anduinos_unlock_keyboard" = "{layout}" ]; then\n'
-                         f'        set anduinos_keyboard_name="{name}"\n'
-                         f'    fi\n')
+                         f'        set anduinos_keyboard_name="{name}"\n')
+            if tip:
+                script.write(f'        set anduinos_keyboard_us_tip="{tip}"\n')
+            script.write('    fi\n')
         script.write("    return 0\n}\n")
     return [descriptions, *files]
 
@@ -212,7 +225,7 @@ def assemble(mkimage, modules, baseline, config, output, work, inputs, re_pubkey
     if any(kind not in (0, 1, 3) for kind, _ in objects):
         raise ValueError("New upstream embedded object type: review before repacking")
     base_names = {elf_module_name(data) for kind, data in objects if kind == 0}
-    names = base_names | {"btrfs", "luks2", "argon2", "tar", "pgp", "hashsum", "sleep"}
+    names = base_names | {"btrfs", "luks2", "argon2", "tar", "pgp", "hashsum", "sleep", "keystatus", "loadenv"}
     # Native USB host controllers can take over firmware-owned storage during
     # EFI startup. Keep firmware in control of those devices.
     keyboard_modules = {"at_keyboard", "keylayouts"}

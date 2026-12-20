@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import tempfile
 import types
 import unittest
 from unittest.mock import call, patch
@@ -154,6 +155,72 @@ class HelperTests(unittest.TestCase):
                  contextlib.redirect_stderr(io.StringIO()):
                 self.assertNotEqual(driver_helper.main(argv), 0)
                 run.assert_not_called()
+
+    def test_encryption_display_is_exempt_from_pro_gate_and_syncs_menu(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args_log = root / "args.log"
+            fake_boot_helper = root / "boot-settings-helper"
+            fake_boot_helper.write_text(
+                "#!/bin/sh\n"
+                f'printf "%s\\n" "$*" >> "{args_log}"\n'
+                'echo "Boot settings updated successfully."\n'
+                'if [ "${FAKE_FAIL:-0}" = "1" ]; then\n'
+                '  echo "simulated update-grub failure" >&2\n'
+                '  exit 1\n'
+                'fi\n',
+                encoding="utf-8",
+            )
+            fake_boot_helper.chmod(0o755)
+            fake_cp_cfg = root / "99-anduinos-control-panel.cfg"
+            fake_cp_cfg.write_text('GRUB_TERMINAL_OUTPUT="console"\n', encoding="utf-8")
+
+            with (
+                patch.object(driver_helper.os, "geteuid", return_value=0),
+                patch.object(driver_helper, "require_pro_license_exact", side_effect=AssertionError("must not gate rescue switch")),
+                patch.object(driver_helper, "CONTROL_PANEL_BOOT_HELPER", fake_boot_helper),
+                patch.object(driver_helper, "CONTROL_PANEL_GRUB_CFG", fake_cp_cfg),
+            ):
+                # 1. Switch to text: stdout must stay pure JSON despite helper's stdout banner.
+                with (
+                    patch("anduinos_secureboot.grub.unlock_display_settings", return_value={"mode": "text", "supported": True, "legacy_stub": False, "modes": ["graphical", "text"]}) as update,
+                    contextlib.redirect_stdout(io.StringIO()) as out,
+                    contextlib.redirect_stderr(io.StringIO()) as err,
+                ):
+                    self.assertEqual(driver_helper.main(["encryption-display", "text"]), 0)
+                    update.assert_called_once_with("text")
+                    self.assertEqual(json.loads(out.getvalue())["mode"], "text")
+                    self.assertEqual(err.getvalue(), "")
+
+                # 2. Switch back to graphical: syncs to "automatic" (not "large-text").
+                with (
+                    patch("anduinos_secureboot.grub.unlock_display_settings", return_value={"mode": "graphical", "supported": True, "legacy_stub": False, "modes": ["graphical", "text"]}),
+                    contextlib.redirect_stdout(io.StringIO()) as out,
+                    contextlib.redirect_stderr(io.StringIO()) as err,
+                ):
+                    self.assertEqual(driver_helper.main(["encryption-display", "graphical"]), 0)
+                    self.assertEqual(json.loads(out.getvalue())["mode"], "graphical")
+                    self.assertEqual(err.getvalue(), "")
+
+                # 3. Helper failure: stderr is preserved for diagnostics and stdout stays valid JSON.
+                with (
+                    patch.dict(driver_helper.os.environ, {"FAKE_FAIL": "1"}),
+                    patch("anduinos_secureboot.grub.unlock_display_settings", return_value={"mode": "text", "supported": True, "legacy_stub": False, "modes": ["graphical", "text"]}),
+                    contextlib.redirect_stdout(io.StringIO()) as out,
+                    contextlib.redirect_stderr(io.StringIO()) as err,
+                ):
+                    self.assertEqual(driver_helper.main(["encryption-display", "text"]), 0)
+                    self.assertEqual(json.loads(out.getvalue())["mode"], "text")
+                    self.assertIn("simulated update-grub failure", err.getvalue())
+
+            self.assertEqual(
+                args_log.read_text(encoding="utf-8").splitlines(),
+                [
+                    "set-settings unchanged text-console",
+                    "set-settings unchanged automatic",
+                    "set-settings unchanged text-console",
+                ],
+            )
 
     def test_command_boundary_preserves_arguments_and_reports_failure(self):
         arguments = ["test-program", "literal; $(not-a-command)"]

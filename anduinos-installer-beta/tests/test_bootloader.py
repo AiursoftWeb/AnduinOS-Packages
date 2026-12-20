@@ -750,3 +750,28 @@ class InstallBootloaderTests(unittest.TestCase):
             fallback.write_bytes(b"tampered")
             with self.assertRaisesRegex(RuntimeError, "outside EFI/AnduinOS"):
                 step.verify(context)
+
+    def test_prunes_only_stale_anduinos_nvram_entries_before_creating_new_one(self):
+        from installer_core.bootloader import _prune_stale_vendor_nvram
+
+        runner = FakeRunner()
+        runner.outputs[("efibootmgr", "--verbose")] = (
+            "BootOrder: 0016,0015,0013,0012\n"
+            "Boot0012* Ubuntu HD(1,GPT,dead-ubuntu-uuid,0x800,0x219800)/\\EFI\\ubuntu\\shimx64.efi\n"
+            "Boot0013* AnduinOS HD(2,GPT,stale-old-esp,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n"
+            "Boot0015* AnduinOS HD(2,GPT,live-other-disk-esp,0x1800,0x200000)/\\EFI\\AnduinOS\\shimx64.efi\n",
+            "",
+            0,
+        )
+        runner.outputs[("lsblk", "-n", "-o", "PARTUUID")] = (
+            "\nlive-other-disk-esp\ncurrent-esp\n",
+            "",
+            0,
+        )
+        logs: list[str] = []
+        context = InstallContext(valid_plan(), logs.append, erase_context_values(Path("/target")))
+        _prune_stale_vendor_nvram(runner, context, build_boot_commands(context.plan, "/target"))
+        commands = [cmd for cmd, _ in runner.commands]
+        self.assertIn(("efibootmgr", "--bootnum", "0013", "--delete-bootnum"), commands)
+        self.assertNotIn(("efibootmgr", "--bootnum", "0015", "--delete-bootnum"), commands)
+        self.assertNotIn(("efibootmgr", "--bootnum", "0012", "--delete-bootnum"), commands)

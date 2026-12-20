@@ -29,6 +29,7 @@ from .model import (
     GRUB_DISPLAY_LARGE_TEXT,
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
+    GRUB_DISPLAY_TEXT_CONSOLE,
     OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
     VOICE_TYPING_PACKAGE,
@@ -1630,6 +1631,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             GRUB_DISPLAY_HIGH_RESOLUTION,
             GRUB_DISPLAY_AUTOMATIC,
             GRUB_DISPLAY_LARGE_TEXT,
+            GRUB_DISPLAY_TEXT_CONSOLE,
         ]
         display_group = Adw.PreferencesGroup(
             title=_("Boot display"),
@@ -1653,6 +1655,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     _("High resolution (if available)"),
                     _("Automatic"),
                     _("Large text mode"),
+                    _("Text console (compatibility)"),
                 ]
             )
         )

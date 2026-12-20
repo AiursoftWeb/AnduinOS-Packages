@@ -2651,3 +2651,31 @@ msgstr "安裝"
 #: src/anduinos_driver_center/intel_graphics_ui.py
 msgid "Continuing will remove the following packages."
 msgstr "繼續安裝將移除以下軟件套件。"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Boot unlock interface"
+msgstr "開機解鎖介面"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Display mode"
+msgstr "顯示模式"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Graphical"
+msgstr "圖形介面"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Text mode (compatibility)"
+msgstr "純文字模式（相容）"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "This installation uses a legacy text-only boot configuration."
+msgstr "目前安裝正使用舊版純文字啟動設定。"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Update AnduinOS GRUB before changing the boot unlock interface."
+msgstr "變更開機解鎖介面前，請先更新 AnduinOS GRUB。"
+
+#: src/anduinos_driver_center/encryption_ui.py
+msgid "Use Text mode if the disk unlock screen appears blank on older UEFI firmware. Keyboard layout selection still works in Text mode."
+msgstr "如果在舊版 UEFI 韌體上磁碟解鎖畫面全黑，請改用純文字模式。純文字模式下仍支援鍵盤配置選擇。"

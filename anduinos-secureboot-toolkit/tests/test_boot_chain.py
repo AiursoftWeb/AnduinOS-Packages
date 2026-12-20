@@ -138,6 +138,91 @@ class BootChainTests(unittest.TestCase):
                 for path in (vendor, fallback):
                     self.assertEqual((path / "grub.cfg").read_text(), original)
 
+    def test_unlock_display_setting_updates_both_esp_grubenv_files_and_validates(self):
+        with self.fixture() as (firmware, esp, vendor):
+            original = f"anduinos_unlock {firmware.crypt_uuid.replace('-', '')} {firmware.boot_uuid} /boot/grub\n"
+            fallback = esp / "EFI/BOOT"
+            binary = b"unlock-grubenv"
+            for path in (vendor, fallback):
+                (path / "grub.cfg").write_text(original)
+                (path / "grubx64.efi").write_bytes(binary)
+            shutil.copyfile(vendor / "shimx64.efi", fallback / "BOOTX64.EFI")
+            with (
+                patch.object(grub.os, "geteuid", return_value=0),
+                patch.object(operations, "LOCK_FILE", esp.parent / "operation-lock"),
+                patch.object(grub, "open", side_effect=lambda *_: (esp.parent / "dpkg-lock").open("a+"), create=True),
+                patch.object(grub, "safe_path"),
+                patch.object(grub, "signing_material", return_value=(None, esp.parent / "public-cert")),
+                patch.object(grub, "verify_signature") as verify,
+            ):
+                initial = grub.unlock_display_settings(runner=firmware, esp=esp)
+                self.assertEqual(initial["mode"], "graphical")
+                self.assertTrue(initial["supported"])
+                self.assertFalse(initial["legacy_stub"])
+
+                updated = grub.unlock_display_settings("text", firmware, esp)
+                self.assertEqual(updated["mode"], "text")
+                verify.assert_called_once()
+                for path in (vendor, fallback):
+                    env_file = path / boot.UNLOCK_ENV_NAME
+                    self.assertEqual(len(env_file.read_bytes()), 1024)
+                    self.assertEqual(
+                        boot.read_unlock_env(env_file),
+                        {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"},
+                    )
+                self.assertEqual(grub.unlock_display_settings(runner=firmware, esp=esp)["mode"], "text")
+
+                restored = grub.unlock_display_settings("graphical", firmware, esp)
+                self.assertEqual(restored["mode"], "graphical")
+                for path in (vendor, fallback):
+                    self.assertEqual(
+                        boot.read_unlock_env(path / boot.UNLOCK_ENV_NAME),
+                        {"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"},
+                    )
+
+                with self.assertRaisesRegex(ValueError, "Unsupported"):
+                    grub.unlock_display_settings("invalid", firmware, esp)
+
+    def test_unlock_display_setting_handles_legacy_text_stub_safely(self):
+        with self.fixture() as (firmware, esp, vendor):
+            legacy = (
+                f"cryptomount -u {firmware.crypt_uuid.replace('-', '')}\n"
+                f"search.fs_uuid {firmware.boot_uuid} root cryptouuid/{firmware.crypt_uuid.replace('-', '')}\n"
+                "set prefix=($root)/boot/grub\n"
+                "configfile $prefix/grub.cfg\n"
+            )
+            (vendor / "grub.cfg").write_text(legacy)
+            with (
+                patch.object(grub.os, "geteuid", return_value=0),
+                patch.object(operations, "LOCK_FILE", esp.parent / "operation-lock"),
+                patch.object(grub, "open", side_effect=lambda *_: (esp.parent / "dpkg-lock").open("a+"), create=True),
+                patch.object(grub, "safe_path"),
+            ):
+                info = grub.unlock_display_settings(runner=firmware, esp=esp)
+                self.assertEqual(info["mode"], "text")
+                self.assertFalse(info["supported"])
+                self.assertTrue(info["legacy_stub"])
+                with self.assertRaisesRegex(ValueError, "legacy"):
+                    grub.unlock_display_settings("graphical", firmware, esp)
+
+    def test_grubenv_roundtrip_and_allowlist_filtering(self):
+        with tempfile.TemporaryDirectory() as directory:
+            env_path = Path(directory) / boot.UNLOCK_ENV_NAME
+            raw = boot.format_grubenv({
+                "anduinos_unlock_mode": "text",
+                "anduinos_unlock_gfx_pending": "1",
+                "evil_prefix": "(hd0,1)/evil",
+            })
+            self.assertEqual(len(raw), 1024)
+            env_path.write_bytes(raw)
+            self.assertEqual(
+                boot.read_unlock_env(env_path),
+                {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "1"},
+            )
+            env_path.write_bytes(b"short")
+            with self.assertRaisesRegex(ValueError, "Invalid GRUB environment"):
+                boot.read_unlock_env(env_path)
+
     def test_both_architectures_deploy_update_and_preserve_other_loaders(self):
         for suffix in ("x64", "aa64"):
             with self.subTest(suffix=suffix), self.fixture(suffix) as (firmware, esp, vendor):

@@ -4,6 +4,9 @@ Applied at package build time against the extracted ``grub2-common`` payload:
 1. ``etc/grub.d/00_header``:
    - Adds ``cryptodisk`` to ``check_writable`` so GRUB does not attempt to call
      ``save_env recordfail`` on read-only LUKS devices at boot.
+   - Keeps ``terminal_output`` on ``console`` (preserving any non-gfxterm
+     outputs such as ``serial``) when the pre-boot unlock ran in text mode
+     (watchdog fallback, ``Shift`` hotkey, or persistent text unlock).
    - Removes Ubuntu's ``recordfail_broken=1`` unconditional 30-second EFI
      override and wraps ``make_timeout`` in ``ANDUINOS_BOOT_POLICY`` markers.
 2. ``etc/grub.d/30_os-prober``:
@@ -35,6 +38,53 @@ HEADER_WRITABLE_OLD = """      case "$abstraction" in
 
 HEADER_WRITABLE_NEW = """      case "$abstraction" in
         cryptodisk | diskfilter | lvm)
+"""
+
+HEADER_TERMINAL_OUTPUT_OLD = """case x${GRUB_TERMINAL_OUTPUT} in
+  x)
+    # Just use the native terminal
+  ;;
+  x*)
+    cat << EOF
+terminal_output ${GRUB_TERMINAL_OUTPUT}
+EOF
+  ;;
+esac
+"""
+
+HEADER_TERMINAL_OUTPUT_NEW = """case x${GRUB_TERMINAL_OUTPUT} in
+  x)
+    # Just use the native terminal
+  ;;
+  x*)
+    if [ "x$gfxterm" = x1 ]; then
+      anduinos_text_terminal_output=""
+      for x in ${GRUB_TERMINAL_OUTPUT}; do
+        if [ xgfxterm = "x$x" ]; then
+          case " ${anduinos_text_terminal_output} ${GRUB_TERMINAL_OUTPUT} " in
+            *" console "*) ;;
+            *) anduinos_text_terminal_output="${anduinos_text_terminal_output:+$anduinos_text_terminal_output }console" ;;
+          esac
+        else
+          anduinos_text_terminal_output="${anduinos_text_terminal_output:+$anduinos_text_terminal_output }$x"
+        fi
+      done
+      cat << EOF
+if [ "\\${anduinos_unlock_in_text}" = "1" ]; then
+  terminal_output ${anduinos_text_terminal_output}
+elif [ "\\${anduinos_unlock_mode}" = "text" ]; then
+  terminal_output ${anduinos_text_terminal_output}
+else
+  terminal_output ${GRUB_TERMINAL_OUTPUT}
+fi
+EOF
+    else
+      cat << EOF
+terminal_output ${GRUB_TERMINAL_OUTPUT}
+EOF
+    fi
+  ;;
+esac
 """
 
 HEADER_TIMEOUT_OLD = """if [ "$recordfail_broken" = 1 ]; then
@@ -325,6 +375,12 @@ def _replace_once(source: str, old: str, new: str, label: str) -> str:
 def patch_header(source: str) -> str:
     patched = _replace_once(
         source, HEADER_WRITABLE_OLD, HEADER_WRITABLE_NEW, "00_header check_writable"
+    )
+    patched = _replace_once(
+        patched,
+        HEADER_TERMINAL_OUTPUT_OLD,
+        HEADER_TERMINAL_OUTPUT_NEW,
+        "00_header terminal_output",
     )
     return _replace_once(
         patched, HEADER_TIMEOUT_OLD, HEADER_TIMEOUT_NEW, "00_header make_timeout"

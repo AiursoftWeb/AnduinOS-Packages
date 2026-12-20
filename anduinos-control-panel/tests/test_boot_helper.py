@@ -361,8 +361,30 @@ class BootSettingsHelperTests(unittest.TestCase):
         )
         self.assertEqual(boot_settings_helper.parse_display_mode("native"), "automatic")
         self.assertEqual(boot_settings_helper.parse_display_mode("high-resolution"), "high-resolution")
+        self.assertEqual(boot_settings_helper.parse_display_mode("text-console"), "text-console")
         with self.assertRaises(ValueError):
             boot_settings_helper.parse_display_mode("2560x1440; reboot")
+
+    def test_text_console_writes_terminal_output_and_reverts_cleanly_to_graphics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            configuration = Path(directory) / "grub.d" / "99-test.cfg"
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+            ):
+                boot_settings_helper.set_settings("unchanged", "text-console")
+                text_cfg = configuration.read_text()
+                self.assertIn('GRUB_TERMINAL_OUTPUT="console"\n', text_cfg)
+                self.assertNotIn("GRUB_GFXMODE=", text_cfg)
+                # Timeout-only updates preserve text-console mode.
+                boot_settings_helper.set_timeout(5)
+                self.assertIn('GRUB_TERMINAL_OUTPUT="console"\n', configuration.read_text())
+                # Switching back to a graphical mode clears GRUB_TERMINAL_OUTPUT.
+                boot_settings_helper.set_settings("unchanged", "large-text")
+                gfx_cfg = configuration.read_text()
+                self.assertNotIn("GRUB_TERMINAL_OUTPUT=", gfx_cfg)
+                self.assertIn("GRUB_GFXMODE=", gfx_cfg)
+                self.assertEqual(update_grub.call_count, 3)
 
     def test_main_requires_root_and_a_complete_fixed_action(self):
         with (

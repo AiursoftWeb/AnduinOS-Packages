@@ -399,6 +399,125 @@ def unlock_keyboard_settings(layout=None, runner=None, esp=boot_chain.ESP):
         return {"selected": layout, "layouts": layouts}
 
 
+def _ensure_unlock_env(directories, runner, esp):
+    """Create blank 1024-byte unlock-grubenv files where missing (never overwrites)."""
+    created = False
+    blank = boot_chain.format_grubenv({})
+    for directory in directories:
+        env_path = directory / boot_chain.UNLOCK_ENV_NAME
+        safe_path(env_path)
+        if env_path.exists():
+            if not env_path.is_file():
+                raise ValueError(f"Unsafe unlock environment path: {env_path}")
+            continue
+        atomic_write(env_path, blank, 0o644)
+        created = True
+    if created:
+        boot_chain.command(runner, ["sync", "-f", str(esp)])
+
+
+def unlock_display_settings(mode=None, runner=None, esp=boot_chain.ESP):
+    """Read or update the boot unlock display mode (graphical or text) on the local ESP."""
+    from .operations import LOCK_FILE
+
+    if os.geteuid() != 0:
+        raise PermissionError("Boot unlock display settings require authorization")
+    if mode is not None and mode not in boot_chain.UNLOCK_DISPLAY_MODES:
+        raise ValueError("Unsupported boot unlock display mode")
+    runner = runner or SubprocessRunner()
+    with ExitStack() as stack:
+        lock = stack.enter_context(LOCK_FILE.open("a+"))
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if mode is not None:
+            for name in ("lock-frontend", "lock"):
+                package_lock = stack.enter_context(open(f"/var/lib/dpkg/{name}", "r+"))
+                fcntl.lockf(package_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        target = boot_chain.resolve_target(runner, esp)
+        vendor = boot_chain.vendor_path(esp, target.entry)
+        path = vendor / "grub.cfg"
+        safe_path(path)
+        _, _, outer, _, _ = boot_chain.verify_local_esp_binding(
+            runner, esp, target.device, path,
+        )
+        if not outer:
+            raise ValueError("This system does not use encrypted GRUB")
+        uses_native_unlock = path.read_text().lstrip().startswith("anduinos_unlock ")
+        if not uses_native_unlock:
+            if mode is not None:
+                raise ValueError("This system uses a legacy text-only boot stub")
+            return {
+                "mode": "text",
+                "supported": False,
+                "legacy_stub": True,
+                "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
+            }
+        suffix, _, _ = boot_chain.efi_architecture(runner)
+        deployed = vendor / f"grub{suffix}.efi"
+        safe_path(deployed)
+        has_env_support = b"unlock-grubenv" in deployed.read_bytes()
+        env_path = vendor / boot_chain.UNLOCK_ENV_NAME
+        safe_path(env_path)
+        try:
+            env_values = boot_chain.read_unlock_env(env_path)
+        except ValueError:
+            env_values = {}
+        current = "text" if env_values.get("anduinos_unlock_mode") == "text" else "graphical"
+        if mode is None:
+            return {
+                "mode": current,
+                "supported": has_env_support,
+                "legacy_stub": False,
+                "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
+            }
+        if not has_env_support:
+            raise ValueError("Install the GRUB update before changing the boot unlock display mode")
+        _, certificate = signing_material(runner)
+        verify_signature(deployed, certificate, runner)
+        fallback = boot_chain.owned_fallback(
+            runner, esp, target, shim_companions(runner)[f"shim{suffix}.efi"],
+        )
+        targets = [env_path]
+        if fallback is not None:
+            alternate = fallback / deployed.name
+            safe_path(alternate)
+            if alternate.read_bytes() != deployed.read_bytes():
+                raise ValueError("The portable GRUB needs deployment before changing its unlock display mode")
+            fallback_env = fallback / boot_chain.UNLOCK_ENV_NAME
+            safe_path(fallback_env)
+            targets.append(fallback_env)
+        previous = {
+            destination: (destination.read_bytes() if destination.exists() else None)
+            for destination in targets
+        }
+        replacement = boot_chain.format_grubenv({
+            "anduinos_unlock_mode": mode,
+            "anduinos_unlock_gfx_pending": "0",
+        })
+        written = []
+        try:
+            for destination in targets:
+                current_bytes = destination.read_bytes() if destination.exists() else None
+                if current_bytes != previous[destination]:
+                    raise ValueError("EFI unlock configuration changed during display setup")
+                written.append(destination)
+                atomic_write(destination, replacement, 0o644)
+            boot_chain.command(runner, ["sync", "-f", str(esp)])
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            for destination in written:
+                if previous[destination] is None:
+                    destination.unlink(missing_ok=True)
+                else:
+                    atomic_write(destination, previous[destination], 0o644)
+            boot_chain.command(runner, ["sync", "-f", str(esp)])
+            raise
+        return {
+            "mode": mode,
+            "supported": True,
+            "legacy_stub": False,
+            "modes": list(boot_chain.UNLOCK_DISPLAY_MODES),
+        }
+
+
 def deploy(runner, *, package_transaction=False, esp=boot_chain.ESP):
     signing_material(runner)
     if not packages_installed(runner):
@@ -416,13 +535,19 @@ def deploy(runner, *, package_transaction=False, esp=boot_chain.ESP):
     fallback = boot_chain.owned_fallback(runner, esp, target, shim_companions(runner)[f"shim{suffix}.efi"])
     if fallback is not None:
         (backup / "fallback").mkdir(mode=0o700)
-        for name in (f"BOOT{suffix.upper()}.EFI", f"grub{suffix}.efi", f"bootnext{suffix}.efi", f"mm{suffix}.efi", "grub.cfg"):
+        for name in (f"BOOT{suffix.upper()}.EFI", f"grub{suffix}.efi", f"bootnext{suffix}.efi", f"mm{suffix}.efi", "grub.cfg", boot_chain.UNLOCK_ENV_NAME):
             path = fallback / name
             if path.is_file() and not path.is_symlink():
                 atomic_write(backup / "fallback" / name, path.read_bytes(), 0o600)
     atomic_write(backup / "nvram.txt", target.nvram.encode(), 0o600)
     boot_chain.prepare_boot_chain(runner, esp, payload_loader=payloads,
                                   package_transaction=package_transaction)
+    cfg = vendor / "grub.cfg"
+    if cfg.is_file() and not cfg.is_symlink() and cfg.read_text().lstrip().startswith("anduinos_unlock "):
+        env_dirs = [vendor]
+        if fallback is not None:
+            env_dirs.append(fallback)
+        _ensure_unlock_env(env_dirs, runner, esp)
     inspected = inspect_grub(runner, privileged=True, esp=esp)
     if inspected.deployment != "ready" or inspected.signature != "valid":
         raise ValueError("Bootloader deployment could not be verified: " + inspected.detail)

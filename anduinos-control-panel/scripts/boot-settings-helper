@@ -51,7 +51,13 @@ TIMEOUT_POLICY_UNCHANGED = "unchanged"
 DISPLAY_HIGH_RESOLUTION = "high-resolution"
 DISPLAY_AUTOMATIC = "automatic"
 DISPLAY_LARGE_TEXT = "large-text"
-DISPLAY_MODES = {DISPLAY_HIGH_RESOLUTION, DISPLAY_AUTOMATIC, DISPLAY_LARGE_TEXT}
+DISPLAY_TEXT_CONSOLE = "text-console"
+DISPLAY_MODES = {
+    DISPLAY_HIGH_RESOLUTION,
+    DISPLAY_AUTOMATIC,
+    DISPLAY_LARGE_TEXT,
+    DISPLAY_TEXT_CONSOLE,
+}
 LARGE_TEXT_GFXMODE = "1440x900,1280x800,1280x720,1024x768,auto"
 DRM_CONNECTORS = Path("/sys/class/drm")
 RESOLUTION_PATTERN = re.compile(r"([1-9][0-9]{2,3})x([1-9][0-9]{2,3})\Z")
@@ -63,7 +69,7 @@ MANAGED_TIMEOUT_LINE_PATTERN = re.compile(
 )
 MANAGED_LINE_PATTERN = re.compile(
     rb"^\s*(?:export\s+)?(?:"
-    rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX)"
+    rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX|TERMINAL_OUTPUT)"
     rb"|ANDUINOS_BOOT_(?:TIMEOUT_POLICY|LEGACY_EFFECTIVE_TIMEOUT|LEGACY_EFFECTIVE_STYLE)"
     rb")\s*="
 )
@@ -213,7 +219,7 @@ def parse_display_mode(value: str) -> str:
     if value == "native":
         return DISPLAY_AUTOMATIC
     if value not in DISPLAY_MODES:
-        raise ValueError("display mode must be high-resolution, automatic, or large-text")
+        raise ValueError("display mode must be high-resolution, automatic, large-text, or text-console")
     return value
 
 
@@ -258,6 +264,7 @@ def configuration_for(
     automatic_fallback: tuple[str, int] | None = None,
 ) -> bytes:
     mode, seconds = parse_timeout_policy(timeout_policy)
+    gfxmode: str | None = None
     if display_mode == DISPLAY_HIGH_RESOLUTION:
         resolution = preferred_mode or preferred_graphics_mode()
         if not RESOLUTION_PATTERN.fullmatch(resolution):
@@ -265,8 +272,12 @@ def configuration_for(
         gfxmode = f"{resolution},auto"
     elif display_mode == DISPLAY_AUTOMATIC:
         gfxmode = "auto"
-    else:
+    elif display_mode == DISPLAY_LARGE_TEXT:
         gfxmode = LARGE_TEXT_GFXMODE
+    elif display_mode == DISPLAY_TEXT_CONSOLE:
+        gfxmode = None
+    else:
+        raise ValueError("Unsupported display mode")
 
     lines = [b"# Managed by AnduinOS Control Panel.\n"]
     if mode == TIMEOUT_POLICY_AUTOMATIC:
@@ -295,8 +306,12 @@ def configuration_for(
         lines.append(b"GRUB_TIMEOUT_STYLE=menu\n")
         lines.append(f"GRUB_TIMEOUT={seconds}\n".encode("ascii"))
 
-    lines.append(f'GRUB_GFXMODE="{gfxmode}"\n'.encode("ascii"))
-    lines.append(b'GRUB_GFXPAYLOAD_LINUX="auto"\n')
+    if display_mode == DISPLAY_TEXT_CONSOLE:
+        lines.append(b'GRUB_TERMINAL_OUTPUT="console"\n')
+    else:
+        assert gfxmode is not None
+        lines.append(f'GRUB_GFXMODE="{gfxmode}"\n'.encode("ascii"))
+        lines.append(b'GRUB_GFXPAYLOAD_LINUX="auto"\n')
     return b"".join(lines)
 
 
@@ -410,7 +425,9 @@ def set_timeout(timeout: int) -> None:
         current = CONFIGURATION_PATH.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         current = ""
-    if 'GRUB_GFXMODE="auto"' in current:
+    if 'GRUB_TERMINAL_OUTPUT="console"' in current or "GRUB_TERMINAL_OUTPUT=console" in current:
+        display_mode = DISPLAY_TEXT_CONSOLE
+    elif 'GRUB_GFXMODE="auto"' in current:
         display_mode = DISPLAY_AUTOMATIC
     elif match := re.search(r'^GRUB_GFXMODE="([0-9]+x[0-9]+),auto"$', current, re.MULTILINE):
         display_mode = DISPLAY_HIGH_RESOLUTION
