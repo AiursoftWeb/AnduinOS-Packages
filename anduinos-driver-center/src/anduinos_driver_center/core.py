@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
@@ -754,7 +755,35 @@ def scan_system(
     AudioState,
     PrintingState,
 ]:
-    runner = runner or SubprocessRunner()
+    if runner is None:
+        default_runner = SubprocessRunner()
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            f_sb = pool.submit(secure_boot_state, default_runner)
+            f_gfx = pool.submit(graphics_scan, default_runner)
+            f_intel = pool.submit(inspect_intel, runner=default_runner.run)
+            f_audio = pool.submit(audio_state, default_runner)
+            f_print = pool.submit(printing_state, default_runner)
+            secure_boot = f_sb.result()
+            graphics = f_gfx.result()
+            intel = f_intel.result()
+            audio = f_audio.result()
+            printing = f_print.result()
+        intel_packages = ()
+        if supports_acceleration_packages(intel.devices):
+            intel_packages = tuple(
+                package_state(f"{package}:amd64", default_runner)
+                for package in INTEL_ACCELERATION_PACKAGES
+            )
+        graphics = replace(graphics, intel=intel, intel_acceleration_packages=intel_packages)
+        return (
+            graphics,
+            secure_boot,
+            xbox_state(secure_boot, default_runner),
+            dkms_state(secure_boot, default_runner),
+            audio,
+            printing,
+        )
+
     secure_boot = secure_boot_state(runner)
     graphics = graphics_scan(runner)
     intel = inspect_intel(runner=runner.run)
