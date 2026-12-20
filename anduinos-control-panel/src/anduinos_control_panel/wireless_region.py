@@ -31,6 +31,7 @@ IW_SET_REGDOMAIN_SCRIPT = Path("/usr/lib/iw-set-regdomain")
 WIRELESS_REGION_HELPER = "/usr/libexec/anduinos-control-panel/wireless-region-helper"
 
 _COUNTRY_RE = re.compile(r"^(?:00|[A-Z]{2})$")
+_SELF_MANAGED_PHY_RE = re.compile(r"^(phy#\d+)\s+\(self-managed\)$")
 _NON_GEOGRAPHIC_ZONES = frozenset({
     "UTC", "UCT", "Universal", "Zulu", "GMT", "GMT+0", "GMT-0", "GMT0",
     "Greenwich", "Factory", "CET", "CST6CDT", "EET", "EST", "EST5EDT",
@@ -158,6 +159,9 @@ def parse_iw_reg_get(output: str) -> str | None:
         if line == "global":
             in_global = True
             continue
+        if line.startswith("phy#"):
+            in_global = False
+            continue
         if in_global and line.startswith("country "):
             token = line.split()[1].rstrip(":")
             try:
@@ -165,6 +169,43 @@ def parse_iw_reg_get(output: str) -> str | None:
             except ValueError:
                 return None
     return None
+
+
+def parse_self_managed_phys(output: str) -> tuple[tuple[str, str | None], ...]:
+    """Extract ``(phy_name, country_code)`` pairs for firmware self-managed PHYs."""
+
+    results: list[tuple[str, str | None]] = []
+    current_phy: str | None = None
+    current_country: str | None = None
+
+    def flush() -> None:
+        nonlocal current_phy, current_country
+        if current_phy is not None:
+            results.append((current_phy, current_country))
+            current_phy = None
+            current_country = None
+
+    for raw_line in output.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        match = _SELF_MANAGED_PHY_RE.match(line)
+        if match:
+            flush()
+            current_phy = match.group(1)
+            continue
+        if line == "global" or line.startswith("phy#"):
+            flush()
+            continue
+        if current_phy is not None and current_country is None and line.startswith("country "):
+            token = line.split()[1].rstrip(":")
+            try:
+                current_country = validate_country_code(token)
+            except ValueError:
+                current_country = None
+
+    flush()
+    return tuple(results)
 
 
 def resolve_iw_binary() -> str | None:
@@ -243,6 +284,7 @@ class WirelessRegionState:
     timezone_name: str | None
     timezone_country: str | None
     path_unit_active: bool
+    self_managed_phys: tuple[tuple[str, str | None], ...] = ()
 
     @property
     def automatic(self) -> bool:
@@ -266,6 +308,7 @@ def inspect_wireless_region(
     wifi_present = has_wifi_hardware(ieee80211_dir)
     iw_bin = resolve_iw_binary()
     live_country: str | None = None
+    self_managed_phys: tuple[tuple[str, str | None], ...] = ()
     if wifi_present and iw_bin:
         try:
             proc = subprocess.run(
@@ -277,8 +320,10 @@ def inspect_wireless_region(
             )
             if proc.returncode == 0:
                 live_country = parse_iw_reg_get(proc.stdout)
+                self_managed_phys = parse_self_managed_phys(proc.stdout)
         except (OSError, subprocess.SubprocessError):
             live_country = None
+            self_managed_phys = ()
 
     override_country = read_override_country(override_path)
     tz_name, tz_country = detect_timezone_country(localtime_path, zoneinfo_dir)
@@ -305,6 +350,7 @@ def inspect_wireless_region(
         timezone_name=tz_name,
         timezone_country=tz_country,
         path_unit_active=path_active,
+        self_managed_phys=self_managed_phys,
     )
 
 
@@ -402,6 +448,17 @@ def create_wireless_region_window(owner):
                 _("Automatic service")
             )
             body.append(status_group)
+
+            self.hardware_notice_group = Adw.PreferencesGroup()
+            self.hardware_notice_row = Adw.ActionRow(
+                title=_("Firmware-managed Wi-Fi adapter"),
+                activatable=False,
+            )
+            self.hardware_notice_row.set_focusable(False)
+            self.hardware_notice_row.set_subtitle_lines(4)
+            self.hardware_notice_group.add(self.hardware_notice_row)
+            self.hardware_notice_group.set_visible(False)
+            body.append(self.hardware_notice_group)
 
             config_group = Adw.PreferencesGroup(
                 title=_("Wireless region"),
@@ -567,6 +624,25 @@ def create_wireless_region_window(owner):
                     self.service_value.set_text(_("Active"))
                 else:
                     self.service_value.set_text(_("Inactive"))
+
+                if self.state.self_managed_phys:
+                    phy_summary = ", ".join(
+                        f"{phy}: {cc}" if cc else phy
+                        for phy, cc in self.state.self_managed_phys
+                    )
+                    self.hardware_notice_row.set_subtitle(
+                        _(
+                            "Your wireless adapter (%s) manages its own "
+                            "regulatory domain in firmware (for example, "
+                            "Intel LAR). Changes here update the system "
+                            "global domain, but the adapter may continue "
+                            "enforcing its hardware-detected region."
+                        )
+                        % phy_summary
+                    )
+                    self.hardware_notice_group.set_visible(True)
+                else:
+                    self.hardware_notice_group.set_visible(False)
 
                 self.auto_switch.set_active(self.state.automatic)
                 preferred = (

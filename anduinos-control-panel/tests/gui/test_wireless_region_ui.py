@@ -136,6 +136,16 @@ class WirelessRegionUiTests(unittest.TestCase):
         self.assertFalse(win.install_group.get_visible())
         self.owner._rebuild_categories.assert_called_once()
 
+    def test_self_managed_phy_notice_visibility_and_summary(self):
+        win_normal = self._open(self._make_state())
+        self.assertFalse(win_normal.hardware_notice_group.get_visible())
+
+        win_self = self._open(
+            self._make_state(self_managed_phys=(("phy#0", "US"),))
+        )
+        self.assertTrue(win_self.hardware_notice_group.get_visible())
+        self.assertIn("phy#0: US", win_self.hardware_notice_row.get_subtitle())
+
 
 if __name__ == "__main__":
     unittest.main()
