@@ -2129,7 +2129,51 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         dialog.connect("response", self._on_bootloader_prompt_response)
         dialog.connect("close-request", self._on_bootloader_prompt_closed)
         self._bootloader_prompt_dialog = dialog
-        dialog.present()
+        self.run_when_surface_ready(
+            lambda target=dialog: target.present()
+            if self._bootloader_prompt_dialog is target
+            else None
+        )
+
+    def run_when_surface_ready(self, callback: Callable[[], None]) -> None:
+        """Invoke ``callback`` once this window has a mapped non-zero surface.
+
+        Presenting a modal ``transient_for`` child before Wayland configures
+        and paints the parent window causes GNOME Shell / Mutter to render a
+        0x0 backdrop framebuffer (``cogl_framebuffer_set_viewport: assertion
+        'width > 0 && height > 0' failed``).
+        """
+        if self.get_mapped() and self.get_width() > 0 and self.get_height() > 0:
+            callback()
+            return
+
+        ready_frames = 0
+
+        def _invoke_if_ready() -> bool:
+            if (
+                self.get_mapped()
+                and self.get_width() > 0
+                and self.get_height() > 0
+            ):
+                callback()
+            return False
+
+        def _on_tick(
+            widget: Gtk.Widget, _frame_clock: Gdk.FrameClock
+        ) -> bool:
+            nonlocal ready_frames
+            if (
+                widget.get_mapped()
+                and widget.get_width() > 0
+                and widget.get_height() > 0
+            ):
+                ready_frames += 1
+                if ready_frames >= 2:
+                    GLib.idle_add(_invoke_if_ready)
+                    return False
+            return True
+
+        self.add_tick_callback(_on_tick)
 
     def _on_bootloader_prompt_response(
         self, dialog: Adw.MessageDialog, response: str
@@ -3159,9 +3203,15 @@ class ControlPanelApplication(Adw.Application):
         if topic_value is not None:
             identifier = topic_value.unpack()
             if get_topic(identifier) is None:
-                window._show_error(_("Setting not found"), identifier)
+                window.run_when_surface_ready(
+                    lambda ident=identifier: window._show_error(
+                        _("Setting not found"), ident
+                    )
+                )
                 return 2
-            window._activate_topic(identifier)
+            window.run_when_surface_ready(
+                lambda ident=identifier: window._activate_topic(ident)
+            )
         return 0
 
     def _open_about_anduinos(self, _action: Gio.SimpleAction, _parameter) -> None:
