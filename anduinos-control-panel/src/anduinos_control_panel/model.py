@@ -158,11 +158,11 @@ def read_grub_timeouts(
     )
 
 
-def read_grub_display_mode(
+def _read_configured_grub_display_mode(
     defaults: Path = GRUB_DEFAULTS,
     defaults_directory: Path = GRUB_DEFAULTS_DIRECTORY,
 ) -> str:
-    """Map the effective literal GRUB graphics mode to a UI choice."""
+    """Map literal /etc/default/grub(.d) graphics settings to a UI choice."""
 
     gfxmode = ""
     terminal_output = ""
@@ -193,6 +193,53 @@ def read_grub_display_mode(
     if re.fullmatch(r"[0-9]+x[0-9]+,auto", gfxmode):
         return GRUB_DISPLAY_HIGH_RESOLUTION
     return DEFAULT_GRUB_DISPLAY_MODE
+
+
+def read_boot_display_state(
+    defaults: Path = GRUB_DEFAULTS,
+    defaults_directory: Path = GRUB_DEFAULTS_DIRECTORY,
+    esp: Path | None = None,
+) -> dict[str, object]:
+    """Read unified GRUB and encrypted UEFI unlock display state.
+
+    Delegates to ``anduinos_secureboot.boot_chain.inspect_boot_display_state``
+    so Control Panel and Driver Center always agree on the effective display
+    mode and any out-of-band boot drift. Falls back to ``/etc/default/grub(.d)``
+    alone when ``anduinos_secureboot`` is unavailable.
+    """
+    try:
+        from anduinos_secureboot.boot_chain import inspect_boot_display_state
+    except ImportError:
+        configured = _read_configured_grub_display_mode(defaults, defaults_directory)
+        return {
+            "configured_mode": configured,
+            "effective_mode": configured,
+            "effective_unlock_mode": (
+                "text" if configured == GRUB_DISPLAY_TEXT_CONSOLE else "graphical"
+            ),
+            "esp_mode": None,
+            "encrypted_unlock": False,
+            "legacy_stub": False,
+            "out_of_band": None,
+        }
+    if esp is None:
+        if defaults == GRUB_DEFAULTS and defaults_directory == GRUB_DEFAULTS_DIRECTORY:
+            resolved_esp = Path("/boot/efi")
+        else:
+            resolved_esp = defaults.parent / "__no_esp__"
+    else:
+        resolved_esp = esp
+    return inspect_boot_display_state(defaults, defaults_directory, resolved_esp)
+
+
+def read_grub_display_mode(
+    defaults: Path = GRUB_DEFAULTS,
+    defaults_directory: Path = GRUB_DEFAULTS_DIRECTORY,
+    esp: Path | None = None,
+) -> str:
+    """Return the effective GRUB display mode reconciled with ESP unlock state."""
+
+    return str(read_boot_display_state(defaults, defaults_directory, esp)["effective_mode"])
 
 
 def is_live_session(markers: Sequence[Path] = LIVE_SESSION_MARKERS) -> bool:

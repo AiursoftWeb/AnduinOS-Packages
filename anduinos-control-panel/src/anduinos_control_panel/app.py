@@ -42,6 +42,7 @@ from .model import (
     legacy_bootloader_upgrade_recommended,
     package_installed,
     preview_boot_policy,
+    read_boot_display_state,
     read_grub_display_mode,
     request_special_reboot,
 )
@@ -1529,13 +1530,26 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             return
 
         initial_inspection = inspect_boot_policy()
-        current_display_mode = read_grub_display_mode()
+        initial_display_state = read_boot_display_state()
+        current_display_mode = str(
+            initial_display_state.get("effective_mode") or read_grub_display_mode()
+        )
+        initial_out_of_band = initial_display_state.get("out_of_band")
+        out_of_band_reason = (
+            initial_out_of_band if isinstance(initial_out_of_band, str) else None
+        )
+        configured_display_mode = str(
+            initial_display_state.get("configured_mode") or current_display_mode
+        )
         timeout_specs, timeout_labels, initial_timeout_spec = (
             self._build_timeout_choices(initial_inspection)
         )
         state: dict[str, object] = {
             "timeout_spec": initial_timeout_spec,
-            "display_mode": current_display_mode,
+            "display_mode": (
+                configured_display_mode if out_of_band_reason else current_display_mode
+            ),
+            "boot_display_out_of_band": out_of_band_reason,
             "default_id": None,
             "inspection": initial_inspection,
         }
@@ -1667,9 +1681,18 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 ]
             )
         )
-        display_row.set_selected(display_modes.index(current_display_mode))
+        display_row.set_selected(
+            display_modes.index(current_display_mode)
+            if current_display_mode in display_modes
+            else display_modes.index(GRUB_DISPLAY_LARGE_TEXT)
+        )
         display_group.add(display_row)
         page.append(display_group)
+
+        display_notice = Gtk.Label(xalign=0, wrap=True)
+        display_notice.add_css_class("warning")
+        display_notice.set_visible(False)
+        page.append(display_notice)
 
         next_startup_group = Adw.PreferencesGroup(title=_("Next startup"))
         boot_menu_reboot_row = Adw.ActionRow(
@@ -1901,12 +1924,36 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 policy_notice.set_label("")
                 policy_notice.set_visible(False)
 
+        def refresh_display_notice() -> None:
+            reason = state.get("boot_display_out_of_band")
+            if reason == "watchdog_text":
+                display_notice.set_label(
+                    _(
+                        "Currently in text mode after a boot-time fallback. "
+                        "Click Apply to persist this setting."
+                    )
+                )
+                display_notice.set_visible(True)
+            elif reason == "boot_switch_graphical":
+                display_notice.set_label(
+                    _(
+                        "Graphical unlock was restored from the boot menu while "
+                        "saved GRUB settings still specify text mode. Click Apply "
+                        "to align both."
+                    )
+                )
+                display_notice.set_visible(True)
+            else:
+                display_notice.set_label("")
+                display_notice.set_visible(False)
+
         def selection_changed(_row: Adw.ComboRow, _parameter) -> None:
             item = system_row.get_selected_item()
             system_row.set_tooltip_text(item.get_string() if item else None)
             selected_spec = timeout_specs[timeout_row.get_selected()]
             display_mode = display_modes[display_row.get_selected()]
             refresh_policy_summary(selected_spec)
+            refresh_display_notice()
             inspection = state["inspection"]
             cfg_stale = (
                 isinstance(inspection, dict)
@@ -1917,6 +1964,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 or display_mode != state["display_mode"]
                 or system_ids[system_row.get_selected()] != state["default_id"]
                 or cfg_stale
+                or bool(state.get("boot_display_out_of_band"))
             )
 
         system_row.connect("notify::selected", selection_changed)
@@ -1961,6 +2009,25 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     current_id = data["current"]
                     if isinstance(data.get("inspection"), dict):
                         state["inspection"] = data["inspection"]
+                    boot_display = data.get("boot_display")
+                    if isinstance(boot_display, dict):
+                        loaded_effective = boot_display.get("effective_mode")
+                        loaded_configured = boot_display.get("configured_mode")
+                        loaded_out_of_band = boot_display.get("out_of_band")
+                        loaded_reason = (
+                            loaded_out_of_band
+                            if isinstance(loaded_out_of_band, str)
+                            else None
+                        )
+                        state["boot_display_out_of_band"] = loaded_reason
+                        if loaded_reason and isinstance(loaded_configured, str) and loaded_configured in display_modes:
+                            state["display_mode"] = loaded_configured
+                        elif isinstance(loaded_effective, str) and loaded_effective in display_modes:
+                            state["display_mode"] = loaded_effective
+                        if isinstance(loaded_effective, str) and loaded_effective in display_modes:
+                            display_row.handler_block_by_func(selection_changed)
+                            display_row.set_selected(display_modes.index(loaded_effective))
+                            display_row.handler_unblock_by_func(selection_changed)
                     labels = [entry["title"] for entry in entries]
                     identifiers = [entry["id"] for entry in entries]
                     if current_id is None:
@@ -2076,6 +2143,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             if return_code == 0:
                 state["timeout_spec"] = timeout_spec
                 state["display_mode"] = display_mode
+                state["boot_display_out_of_band"] = None
                 state["default_id"] = default_id
                 if isinstance(state.get("inspection"), dict):
                     state["inspection"] = apply_saved_choice_to_inspection(

@@ -1525,7 +1525,6 @@ msgstr "Anwendungen und Laufzeitumgebungen"
 msgid "%(hours)d h %(minutes)d min"
 msgstr "%(hours)d Std %(minutes)d Min"
 
-
 #: src/anduinos_driver_center/computer_ui.py
 msgid "System installation date"
 msgstr "Installationsdatum des Systems"
@@ -1774,21 +1773,17 @@ msgstr ""
 " MOK-Registrierung in den Firmware-Einstellungen die werkseitigen Schlüssel "
 "des Herstellers wieder her."
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Open UEFI Settings"
 msgstr "UEFI-Einstellungen öffnen"
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "AnduinOS is ready. Secure Boot is not enabled."
 msgstr "AnduinOS ist bereit. Secure Boot ist nicht aktiviert."
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Firmware platform keys are not configured. This is separate from MOK certificate enrollment."
 msgstr "Die Plattformschlüssel der Firmware sind nicht eingerichtet. Dies ist unabhängig von der Registrierung des MOK-Zertifikats."
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Configure the Secure Boot platform keys in UEFI settings before enabling Secure Boot. Use the manufacturer's factory keys for a standard setup; if you use custom keys, follow your administrator's policy."
@@ -1944,7 +1939,6 @@ msgstr "The certificate does not allow code signing. Recreate it."
 #. translation pending.
 msgid "The certificate has expired. Recreate and enroll a new certificate."
 msgstr "The certificate has expired. Recreate and enroll a new certificate."
-
 
 #. Unified certificate migration. Explicit English fallback for this new flow;
 #. translation pending.
@@ -2763,10 +2757,6 @@ msgid "Boot unlock interface"
 msgstr "Entsperroberfläche beim Start"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Display mode"
-msgstr "Anzeigemodus"
-
-#: src/anduinos_driver_center/encryption_ui.py
 msgid "Graphical"
 msgstr "Grafisch"
 
@@ -2775,16 +2765,16 @@ msgid "Text mode (compatibility)"
 msgstr "Textmodus (Kompatibilität)"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "This installation uses a legacy text-only boot configuration."
-msgstr "Diese Installation verwendet eine ältere reine Text-Startkonfiguration."
+msgid "Text mode (compatibility) · switched by boot watchdog"
+msgstr "Textmodus (Kompatibilität) · durch Start-Watchdog umgeschaltet"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Update AnduinOS GRUB before changing the boot unlock interface."
-msgstr "Aktualisieren Sie AnduinOS GRUB, bevor Sie die Entsperroberfläche ändern."
+msgid "Text mode (legacy boot configuration)"
+msgstr "Textmodus (ältere Startkonfiguration)"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Use Text mode if the disk unlock screen appears blank on older UEFI firmware. Keyboard layout selection still works in Text mode."
-msgstr "Verwenden Sie den Textmodus, wenn der Entsperrbildschirm auf älterer UEFI-Firmware schwarz bleibt. Die Tastaturlayout-Auswahl funktioniert im Textmodus weiterhin."
+msgid "Change in Control Panel"
+msgstr "In Systemsteuerung ändern"
 
 msgid "Driver Center"
 msgstr "Treiberzentrale"

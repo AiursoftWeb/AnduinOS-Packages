@@ -409,42 +409,6 @@ def require_pro_license_exact() -> None:
         )
 
 
-CONTROL_PANEL_BOOT_HELPER = Path("/usr/libexec/anduinos-control-panel/boot-settings-helper")
-CONTROL_PANEL_GRUB_CFG = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
-
-
-def _sync_grub_menu_display(mode: str) -> None:
-    """Keep the post-unlock GRUB menu in sync with text/graphical unlock choice."""
-    if not CONTROL_PANEL_BOOT_HELPER.is_file():
-        return
-    target_display: str | None = None
-    if mode == "text":
-        target_display = "text-console"
-    elif mode == "graphical":
-        try:
-            current = CONTROL_PANEL_GRUB_CFG.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            current = ""
-        if 'GRUB_TERMINAL_OUTPUT="console"' in current or "GRUB_TERMINAL_OUTPUT=console" in current:
-            target_display = "automatic"
-    if target_display is None:
-        return
-    try:
-        completed = subprocess.run(
-            [str(CONTROL_PANEL_BOOT_HELPER), "set-settings", "unchanged", target_display],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=False,
-        )
-    except OSError as error:
-        print(f"Warning: could not sync GRUB menu display: {error}", file=sys.stderr)
-        return
-    if completed.returncode != 0:
-        detail = (completed.stderr or "").strip() or f"exit status {completed.returncode}"
-        print(f"Warning: could not sync GRUB menu display: {detail}", file=sys.stderr)
-
-
 def main(arguments: list[str]) -> int:
     if os.geteuid() != 0:
         print("This helper must be run through polkit.", file=sys.stderr)
@@ -463,14 +427,6 @@ def main(arguments: list[str]) -> int:
                     require_pro_license_exact()
                 from anduinos_secureboot.grub import unlock_keyboard_settings
                 print(json.dumps(unlock_keyboard_settings(arguments[1] if len(arguments) == 2 else None)))
-                return 0
-            case ["encryption-display"] | ["encryption-display", _]:
-                # Hardware blank-screen rescue switch: intentionally exempt from Pro license gating.
-                from anduinos_secureboot.grub import unlock_display_settings
-                result = unlock_display_settings(arguments[1] if len(arguments) == 2 else None)
-                if len(arguments) == 2:
-                    _sync_grub_menu_display(result["mode"])
-                print(json.dumps(result))
                 return 0
             case ["recovery-prepare"]:
                 require_pro_license_exact()

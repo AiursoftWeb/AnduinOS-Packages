@@ -1450,7 +1450,6 @@ msgstr "应用程序和运行时"
 msgid "%(hours)d h %(minutes)d min"
 msgstr "%(hours)d 小时 %(minutes)d 分钟"
 
-
 #: src/anduinos_driver_center/computer_ui.py
 msgid "System installation date"
 msgstr "系统安装时间"
@@ -1662,21 +1661,17 @@ msgid ""
 "factory keys in firmware settings after MOK enrollment."
 msgstr "Setup Mode：固件缺少平台密钥。请在完成 MOK 注册后，进入固件设置恢复厂商出厂密钥。"
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Open UEFI Settings"
 msgstr "打开 UEFI 设置"
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "AnduinOS is ready. Secure Boot is not enabled."
 msgstr "AnduinOS 已准备就绪。Secure Boot 尚未启用。"
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Firmware platform keys are not configured. This is separate from MOK certificate enrollment."
 msgstr "固件平台密钥尚未配置。这与 MOK 证书注册是两回事。"
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Configure the Secure Boot platform keys in UEFI settings before enabling Secure Boot. Use the manufacturer's factory keys for a standard setup; if you use custom keys, follow your administrator's policy."
@@ -1794,7 +1789,6 @@ msgstr "该证书不允许代码签名。请重新创建。"
 #. Unified certificate migration.
 msgid "The certificate has expired. Recreate and enroll a new certificate."
 msgstr "证书已过期。请重新创建并登记新证书。"
-
 
 #. Unified certificate migration.
 msgid "This certificate is enrolled in MOK"
@@ -2602,10 +2596,6 @@ msgid "Boot unlock interface"
 msgstr "开机解锁界面"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Display mode"
-msgstr "显示模式"
-
-#: src/anduinos_driver_center/encryption_ui.py
 msgid "Graphical"
 msgstr "图形界面"
 
@@ -2614,16 +2604,16 @@ msgid "Text mode (compatibility)"
 msgstr "纯文本模式（兼容）"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "This installation uses a legacy text-only boot configuration."
-msgstr "当前安装正在使用旧版纯文本启动配置。"
+msgid "Text mode (compatibility) · switched by boot watchdog"
+msgstr "纯文本模式（兼容） · 由引导看门狗切换"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Update AnduinOS GRUB before changing the boot unlock interface."
-msgstr "更改开机解锁界面前，请先更新 AnduinOS GRUB。"
+msgid "Text mode (legacy boot configuration)"
+msgstr "纯文本模式（旧版启动配置）"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Use Text mode if the disk unlock screen appears blank on older UEFI firmware. Keyboard layout selection still works in Text mode."
-msgstr "如果在旧版 UEFI 固件上磁盘解锁界面黑屏，请改用纯文本模式。纯文本模式下仍支持键盘布局选择。"
+msgid "Change in Control Panel"
+msgstr "在控制面板中修改"
 
 msgid "Driver Center"
 msgstr "驱动中心"

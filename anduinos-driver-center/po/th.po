@@ -1485,7 +1485,6 @@ msgstr "แอปพลิเคชันและรันไทม์"
 msgid "%(hours)d h %(minutes)d min"
 msgstr "%(hours)d ชม. %(minutes)d นาที"
 
-
 #: src/anduinos_driver_center/computer_ui.py
 msgid "System installation date"
 msgstr "วันที่ติดตั้งระบบ"
@@ -1717,21 +1716,17 @@ msgstr ""
 "Setup Mode: ไม่มีคีย์แพลตฟอร์มในเฟิร์มแวร์ หลังจากลงทะเบียน MOK แล้ว "
 "ให้คืนค่าคีย์จากโรงงานของผู้ผลิตในการตั้งค่าเฟิร์มแวร์"
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Open UEFI Settings"
 msgstr "เปิดการตั้งค่า UEFI"
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "AnduinOS is ready. Secure Boot is not enabled."
 msgstr "AnduinOS พร้อมแล้ว แต่ยังไม่ได้เปิดใช้ Secure Boot"
 
-
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Firmware platform keys are not configured. This is separate from MOK certificate enrollment."
 msgstr "ยังไม่ได้กำหนดค่าคีย์แพลตฟอร์มของเฟิร์มแวร์ ซึ่งเป็นคนละส่วนกับการลงทะเบียนใบรับรอง MOK"
-
 
 #: ../anduinos-secureboot-toolkit/src/anduinos_secureboot/ui.py
 msgid "Configure the Secure Boot platform keys in UEFI settings before enabling Secure Boot. Use the manufacturer's factory keys for a standard setup; if you use custom keys, follow your administrator's policy."
@@ -1887,7 +1882,6 @@ msgstr "The certificate does not allow code signing. Recreate it."
 #. translation pending.
 msgid "The certificate has expired. Recreate and enroll a new certificate."
 msgstr "The certificate has expired. Recreate and enroll a new certificate."
-
 
 #. Unified certificate migration. Explicit English fallback for this new flow;
 #. translation pending.
@@ -2706,10 +2700,6 @@ msgid "Boot unlock interface"
 msgstr "หน้าจอปลดล็อกดิสก์ตอนเปิดเครื่อง"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Display mode"
-msgstr "โหมดการแสดงผล"
-
-#: src/anduinos_driver_center/encryption_ui.py
 msgid "Graphical"
 msgstr "กราฟิก"
 
@@ -2718,16 +2708,16 @@ msgid "Text mode (compatibility)"
 msgstr "โหมดข้อความ (โหมดเข้ากันได้)"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "This installation uses a legacy text-only boot configuration."
-msgstr "การติดตั้งนี้ใช้การตั้งค่าบูตแบบข้อความรุ่นเก่า"
+msgid "Text mode (compatibility) · switched by boot watchdog"
+msgstr "โหมดข้อความ (โหมดเข้ากันได้) · สลับโดยระบบเฝ้าระวังการบูต"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Update AnduinOS GRUB before changing the boot unlock interface."
-msgstr "อัปเดต AnduinOS GRUB ก่อนเปลี่ยนหน้าจอปลดล็อกดิสก์ตอนเปิดเครื่อง"
+msgid "Text mode (legacy boot configuration)"
+msgstr "โหมดข้อความ (การตั้งค่าการบูตรุ่นเก่า)"
 
 #: src/anduinos_driver_center/encryption_ui.py
-msgid "Use Text mode if the disk unlock screen appears blank on older UEFI firmware. Keyboard layout selection still works in Text mode."
-msgstr "ใช้โหมดข้อความหากหน้าจอปลดล็อกดิสก์มืดสนิทบนเฟิร์มแวร์ UEFI รุ่นเก่า การเลือกรูปแบบแป้นพิมพ์ยังคงใช้งานได้ในโหมดข้อความ"
+msgid "Change in Control Panel"
+msgstr "เปลี่ยนในแผงควบคุม"
 
 msgid "Driver Center"
 msgstr "ศูนย์ไดรเวอร์"
