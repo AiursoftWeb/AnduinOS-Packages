@@ -110,7 +110,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             N_("Startup and Boot"),
             N_("Change the boot menu wait time"),
             ("boot", "startup", "grub", "timeout", "default operating system", "dual boot", "uefi", "firmware", "recovery", "启动", "引导", "延时", "默认操作系统", "双系统"),
-            "system-reboot-symbolic",
+            "system-reboot",
             handler="boot-settings",
         ),
         _topic(
@@ -154,7 +154,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             N_("Secure Boot Status"),
             N_("Inspect firmware trust and signed drivers"),
             ("secure boot", "uefi", "mok", "firmware", "安全启动", "固件"),
-            "security-high-symbolic",
+            "security-high",
             command=("anduinos-driver-center", "--page", "secure-boot"),
         ),
         _topic(
@@ -199,7 +199,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
                 "信道",
                 "国家",
             ),
-            "network-wireless-symbolic",
+            "network-wireless",
             handler="wireless-region",
         ),
         _topic(
@@ -273,7 +273,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             N_("Printers"),
             N_("Add, remove, and configure printers"),
             ("printer", "printing", "cups", "打印机", "打印"),
-            "printer-symbolic",
+            "printer",
             command=("gnome-control-center", "printers"),
         ),
         _topic(
@@ -282,7 +282,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             N_("Scanners"),
             N_("Scan documents and add or select a scanner"),
             ("scanner", "scan", "sane", "simple-scan", "扫描仪", "扫描"),
-            "scanner-symbolic",
+            "scanner",
             command=("simple-scan",),
             install_package="simple-scan",
         ),
