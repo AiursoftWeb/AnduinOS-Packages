@@ -372,7 +372,9 @@ def build_accent_color_dots(
         btn.add_css_class('appearance-accent-dot')
         btn.set_valign(Gtk.Align.CENTER)
         btn.set_halign(Gtk.Align.CENTER)
-        btn.set_tooltip_text(translator(label))
+        localized_label = translator(label)
+        btn.set_tooltip_text(localized_label)
+        btn.update_property([Gtk.AccessibleProperty.LABEL], [localized_label])
 
         swatch = Gtk.DrawingArea()
         swatch.set_content_width(26)

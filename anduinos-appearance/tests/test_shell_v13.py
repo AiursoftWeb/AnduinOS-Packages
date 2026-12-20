@@ -37,6 +37,13 @@ class AppearanceGlassCardV13Tests(unittest.TestCase):
         self.assertIn('--popover-bg-color:', APPEARANCE_CSS)
         self.assertEqual(len(ACCENT_COLORS), 9)
 
+    def test_accent_dots_declare_accessible_labels_for_atspi(self):
+        import inspect
+        from anduinos_appearance.shell import build_accent_color_dots
+
+        source = inspect.getsource(build_accent_color_dots)
+        self.assertIn('Gtk.AccessibleProperty.LABEL', source)
+
 
 if __name__ == '__main__':
     unittest.main()
