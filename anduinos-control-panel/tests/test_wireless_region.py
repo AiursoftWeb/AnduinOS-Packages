@@ -93,6 +93,32 @@ class WirelessRegionModelTests(unittest.TestCase):
         self.assertEqual(wr.parse_iw_reg_get("global\ncountry 00: DFS-UNSET\n"), "00")
         self.assertIsNone(wr.parse_iw_reg_get("no global section"))
 
+    def test_parse_self_managed_phys_extracts_firmware_managed_adapters(self):
+        sample = (
+            "global\n"
+            "country CN: DFS-FCC\n"
+            "\t(2400 - 2483 @ 40), (N/A, 20), (N/A)\n\n"
+            "phy#0 (self-managed)\n"
+            "country US: DFS-UNSET\n"
+            "\t(2402 - 2472 @ 40), (6, 22), (N/A)\n\n"
+            "phy#1\n"
+            "country CN: DFS-FCC\n\n"
+            "phy#2 (self-managed)\n"
+            "country JP: DFS-JP\n"
+        )
+        self.assertEqual(
+            wr.parse_self_managed_phys(sample),
+            (("phy#0", "US"), ("phy#2", "JP")),
+        )
+        self.assertEqual(
+            wr.parse_self_managed_phys("global\ncountry CN: DFS-FCC\n"),
+            (),
+        )
+        self.assertEqual(
+            wr.parse_self_managed_phys("phy#0 (self-managed)\n"),
+            (("phy#0", None),),
+        )
+
     def test_country_catalog_contains_world_and_major_countries(self):
         catalog = dict(wr.load_country_catalog())
         self.assertIn("00", catalog)
