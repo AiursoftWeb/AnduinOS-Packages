@@ -219,10 +219,7 @@ window.installer-window headerbar menubutton > togglebutton:focus:not(:focus-vis
   box-shadow: none;
 }
 
-/* ── Left 6-stage step sidebar ────────────────────────────────────────────── */
-window.installer-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
+/* ── Left 6-stage step sidebar (.sidebar-pane paints --sidebar-border-color natively) ── */
 
 .installer-step-sidebar {
   background-color: transparent;
@@ -418,6 +415,7 @@ listview.installer-list-view {
 }
 
 .disk-card-button:disabled {
+  filter: none;
   opacity: 0.48;
 }
 
@@ -478,6 +476,7 @@ listview.installer-list-view {
 }
 
 .strategy-card:disabled {
+  filter: none;
   opacity: 0.48;
 }
 
@@ -627,7 +626,6 @@ listview.installer-list-view {
 .partition-map-annotation-arrow {
   font-size: 1.15em;
   font-weight: 900;
-  margin-bottom: -2px;
 }
 
 .partition-map-annotation-esp {
