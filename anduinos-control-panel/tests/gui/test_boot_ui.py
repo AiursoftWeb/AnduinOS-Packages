@@ -216,8 +216,9 @@ class BootUiTests(unittest.TestCase):
         self.assertEqual(self.info_value('Menu visibility'), 'Visible')
 
         display = self.rows['Display mode']
-        self.assertEqual([display.get_model().get_string(i) for i in range(3)],
-                         ['High resolution (if available)', 'Automatic', 'Large text mode'])
+        self.assertTrue(display.get_use_subtitle())
+        self.assertEqual([display.get_model().get_string(i) for i in range(4)],
+                         ['High resolution (if available)', 'Automatic', 'Large text mode', 'Text console (compatibility)'])
         self.assertEqual(display.get_selected(), 1)
         display_group = next(
             widget for widget in self.walk(self.dialog)

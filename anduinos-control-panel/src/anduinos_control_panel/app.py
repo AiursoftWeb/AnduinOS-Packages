@@ -1667,6 +1667,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         display_row = Adw.ComboRow(
             title=_("Display mode"),
+            use_subtitle=True,
         )
         display_row.add_prefix(
             Gtk.Image.new_from_icon_name("video-display-symbolic")
