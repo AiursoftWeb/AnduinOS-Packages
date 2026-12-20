@@ -91,6 +91,7 @@ class GlassCardShowcaseGuiTests(unittest.TestCase):
     def test_sidebar_uses_standard_navigation_listbox_and_filters_sections(self):
         self.assertIsInstance(self.win._nav_list, Gtk.ListBox)
         self.assertTrue(self.win._nav_list.has_css_class("navigation-sidebar"))
+        self.assertIsInstance(self.win._accent_dots["blue"].get_child(), Gtk.DrawingArea)
 
         self.win._nav_list.select_row(self.win._nav_rows["components"])
         _pump()
