@@ -13,6 +13,7 @@ from gi.repository import Adw, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from .client import create_snapshot as create_rescue_snapshot
 from .client import diagnose_boot as diagnose_rescue_boot
+from .client import enroll_boot_mok as enroll_rescue_boot_mok
 from .client import export_file as export_rescue_file
 from .client import finish_emergency_terminal, open_emergency_terminal
 from .client import inspect_target as inspect_rescue_target
@@ -1808,6 +1809,12 @@ class BootRepairPage(Gtk.Box):
         self.repair_button.set_halign(Gtk.Align.START)
         self.repair_button.connect("clicked", self._repair_dialog)
 
+        self.enroll_button = Gtk.Button(label=_("Enroll boot certificate"))
+        self.enroll_button.add_css_class("suggested-action")
+        self.enroll_button.add_css_class("pill")
+        self.enroll_button.set_halign(Gtk.Align.START)
+        self.enroll_button.connect("clicked", self._enroll_mok_dialog)
+
         self.details = Adw.PreferencesGroup(title=_("Boot path"))
         page.append(self.details)
         self._detail_rows: list[Adw.ActionRow] = []
@@ -1858,8 +1865,9 @@ class BootRepairPage(Gtk.Box):
             self.details.remove(row)
         self._detail_rows.clear()
 
-        if self.repair_button.get_parent() is not None:
-            self.repair_button.get_parent().remove(self.repair_button)
+        for action_button in (self.repair_button, self.enroll_button):
+            if action_button.get_parent() is not None:
+                action_button.get_parent().remove(action_button)
         while child := self.spotlight_card.get_first_child():
             self.spotlight_card.remove(child)
 
@@ -1905,13 +1913,19 @@ class BootRepairPage(Gtk.Box):
             )
             spot_head.append(spot_words)
 
-        if issues:
-            self.repair_button.add_css_class("suggested-action")
+        mok_enrollable = bool(report.get("mok_enrollable"))
+        if mok_enrollable:
+            self.enroll_button.set_sensitive(True)
+            self.enroll_button.set_valign(Gtk.Align.CENTER)
+            spot_head.append(self.enroll_button)
         else:
-            self.repair_button.remove_css_class("suggested-action")
-        self.repair_button.set_sensitive(bool(report.get("repairable")))
-        self.repair_button.set_valign(Gtk.Align.CENTER)
-        spot_head.append(self.repair_button)
+            if issues:
+                self.repair_button.add_css_class("suggested-action")
+            else:
+                self.repair_button.remove_css_class("suggested-action")
+            self.repair_button.set_sensitive(bool(report.get("repairable")))
+            self.repair_button.set_valign(Gtk.Align.CENTER)
+            spot_head.append(self.repair_button)
         spot_inner.append(spot_head)
         self.spotlight_card.append(spot_inner)
 
@@ -1950,6 +1964,16 @@ class BootRepairPage(Gtk.Box):
             ),
             (_("Firmware boot entry"), nvram_label, nvram_tone, False),
         )
+        mok_trust = str(report.get("mok_trust") or "not_required")
+        if mok_trust != "not_required":
+            mok_label, mok_tone = {
+                "enrolled": (_("Enrolled"), "pill-success"),
+                "pending": (_("Pending reboot"), "pill-warning"),
+                "absent": (_("Not enrolled"), "pill-error"),
+                "mismatch": (_("Signature mismatch"), "pill-error"),
+                "missing": (_("Missing"), "pill-error"),
+            }.get(mok_trust, (_("Unknown"), "pill-neutral"))
+            boot_rows = (*boot_rows, (_("Secure Boot trust"), mok_label, mok_tone, False))
         for title, value, pill_tone, mono in boot_rows:
             row = Adw.ActionRow(title=title)
             if pill_tone is not None:
@@ -1989,6 +2013,68 @@ class BootRepairPage(Gtk.Box):
         retry.connect("clicked", lambda *_: self.load())
         self.status.set_child(retry)
         self.stack.set_visible_child_name("status")
+        return GLib.SOURCE_REMOVE
+
+    def _enroll_mok_dialog(self, _button: Gtk.Button) -> None:
+        if not self.report.get("mok_enrollable"):
+            return
+        instructions = _(
+            "This queues the selected system's existing public Secure Boot certificate for UEFI "
+            "MokManager without modifying the installed disk. On the next reboot, select Enroll MOK "
+            "and enter 123456."
+        )
+        extra = None
+        try:
+            from anduinos_secureboot.enrollment import EnrollmentTutorial
+
+            tutorial = EnrollmentTutorial(instructions)
+            tutorial.set_size_request(440, 260)
+            extra = tutorial
+        except Exception:
+            extra = None
+        dialog = Adw.MessageDialog(
+            transient_for=self.parent_window,
+            heading=_("Enroll this system's boot certificate?"),
+            body=instructions,
+        )
+        if extra is not None:
+            dialog.set_extra_child(extra)
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("enroll", _("Enroll certificate"))
+        dialog.set_response_appearance("enroll", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("enroll")
+        dialog.set_close_response("cancel")
+        dialog.connect(
+            "response",
+            lambda _dialog, response: self._enroll_mok() if response == "enroll" else None,
+        )
+        dialog.present()
+
+    def _enroll_mok(self) -> None:
+        esp_identity = str(self.report.get("esp_identity") or "")
+        _run_operation(
+            self.parent_window,
+            _("Queueing Secure Boot certificate"),
+            _("Verifying the system's public boot certificate and updating UEFI enrollment…"),
+            lambda: enroll_rescue_boot_mok(*self._identity(), esp_identity),
+            self._mok_enrolled,
+            self._failed,
+        )
+
+    def _mok_enrolled(self, report: dict) -> bool:
+        self._render(report)
+        dialog = Adw.MessageDialog(
+            transient_for=self.parent_window,
+            heading=_("Boot certificate queued for enrollment"),
+            body=_(
+                "Shut down the Live session, remove the installation media, and start the computer. "
+                "On the blue MokManager screen, choose Enroll MOK and enter 123456."
+            ),
+        )
+        dialog.add_response("close", _("Close"))
+        dialog.set_default_response("close")
+        dialog.set_close_response("close")
+        dialog.present()
         return GLib.SOURCE_REMOVE
 
     def _repair_dialog(self, _button: Gtk.Button) -> None:

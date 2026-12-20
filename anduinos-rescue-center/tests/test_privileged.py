@@ -33,6 +33,16 @@ class PrivilegedDispatchTests(unittest.TestCase):
         repair.assert_called_once_with("/dev/sda2", "a" * 64, "b" * 64)
         self.assertEqual(json.loads(output.getvalue())["schema"], 1)
 
+    def test_enroll_mok_reaches_only_the_fixed_disk_identity_action(self):
+        output = StringIO()
+        with (patch("anduinos_rescue_center.privileged.os.geteuid", return_value=0),
+              patch("anduinos_rescue_center.privileged.enroll_boot_mok",
+                    return_value={"schema": 1, "mok_trust": "pending"}) as enroll,
+              redirect_stdout(output)):
+            self.assertEqual(main(["enroll-mok", "/dev/sda2", "a" * 64, "b" * 64]), 0)
+        enroll.assert_called_once_with("/dev/sda2", "a" * 64, "b" * 64)
+        self.assertEqual(json.loads(output.getvalue())["mok_trust"], "pending")
+
     def test_emergency_shell_keeps_terminal_stream_instead_of_json_protocol(self):
         output = StringIO()
         with (patch("anduinos_rescue_center.privileged.os.geteuid", return_value=0),

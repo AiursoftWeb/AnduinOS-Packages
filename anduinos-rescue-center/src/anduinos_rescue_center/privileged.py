@@ -11,7 +11,7 @@ from .storage import inspect_target, probe_inventory
 from .operations import reset_password
 from .files import export_file, list_files
 from .snapshots import create_snapshot, list_snapshots, restore_snapshot
-from .boot import diagnose_boot, repair_boot
+from .boot import diagnose_boot, enroll_boot_mok, repair_boot
 from .offline_env import emergency_shell, finish_emergency_shell
 from .encryption import unlock_volume, lock_volume
 
@@ -64,6 +64,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif len(arguments) == 3 and arguments[0] == "diagnose-boot":
             payload = diagnose_boot(arguments[1], arguments[2])
+        elif len(arguments) == 4 and arguments[0] == "enroll-mok":
+            payload = enroll_boot_mok(arguments[1], arguments[2], arguments[3])
         elif len(arguments) == 4 and arguments[0] == "repair-boot":
             payload = repair_boot(arguments[1], arguments[2], arguments[3])
         elif len(arguments) == 4 and arguments[0] == "repair-boot-stream":
@@ -80,7 +82,8 @@ def main(argv: list[str] | None = None) -> int:
                 "list-files DEVICE IDENTITY PATH|export DEVICE IDENTITY PATH DESTINATION|"
                 "list-snapshots DEVICE IDENTITY|create-snapshot DEVICE IDENTITY TITLE|"
                 "restore-snapshot DEVICE IDENTITY ID {true|false}|"
-                "diagnose-boot DEVICE IDENTITY|repair-boot DEVICE IDENTITY EFI_IDENTITY|"
+                "diagnose-boot DEVICE IDENTITY|enroll-mok DEVICE IDENTITY EFI_IDENTITY|"
+                "repair-boot DEVICE IDENTITY EFI_IDENTITY|"
                 "repair-boot-stream DEVICE IDENTITY EFI_IDENTITY|"
                 "shell DEVICE IDENTITY|finish-shell DEVICE IDENTITY}",
                 file=sys.stderr,

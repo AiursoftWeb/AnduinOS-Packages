@@ -295,6 +295,32 @@ class RescueWindowUiContractTests(unittest.TestCase):
             ]
             self.assertIn("Static boot checks passed", boot_ok_labels)
 
+            # BootRepairPage surfaces MOK enrollment when Secure Boot lacks target trust.
+            mock_boot_mok = {
+                **MOCK_BOOT_OK,
+                "mok_trust": "absent",
+                "mok_enrollable": True,
+                "repairable": False,
+                "issues": [
+                    "Secure Boot is enabled, but this computer does not trust the system's boot certificate"
+                ],
+            }
+            win.boot_page._render(mock_boot_mok)
+            self.assertTrue(win.boot_page.spotlight_card.has_css_class("tone-warning"))
+            mok_buttons = [
+                w
+                for w in _walk_widgets(win.boot_page.spotlight_card)
+                if isinstance(w, Gtk.Button) and w.get_label() == "Enroll boot certificate"
+            ]
+            self.assertEqual(len(mok_buttons), 1)
+            self.assertTrue(mok_buttons[0].get_sensitive())
+            detail_labels = [
+                w.get_label()
+                for w in _walk_widgets(win.boot_page.details)
+                if isinstance(w, Gtk.Label)
+            ]
+            self.assertIn("Not enrolled", detail_labels)
+
             # Verify sidebar WindowControls(side=START) exists for left/right decoration parity.
             sidebar_widget = win.split.get_sidebar()
             controls = [
