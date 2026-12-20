@@ -5,17 +5,28 @@ hardware drivers and updating device firmware. It replaces the only broadly usef
 `software-properties-gtk` without inheriting Ubuntu's repository, update,
 authentication, and release-upgrade user interfaces.
 
-The responsive home page summarizes automatic driver recommendations and the
-health of graphics, audio, printing, Xbox controller, Secure Boot, device firmware,
-Recovery Environment, and disk encryption. When AnduinOS Pro is activated on the system (`/etc/anduinos/license.json`
+The responsive home page uses the **AnduinOS Glass Card v1.3 (Tier 2: Focus)**
+design baseline (strictly official Libadwaita CSS variables, native
+`Gtk.ListBox.navigation-sidebar` with three semantic groups — **Overview**,
+**Hardware & Drivers**, and **Firmware & Security** — and full Zero-CSS
+degradation parity). At the top of Home, a **System Health Spotlight** surfaces
+the single most severe actionable issue across graphics, Secure Boot trust,
+audio, printing, Xbox controller support, device firmware, Intel acceleration
+packages, and (on Pro) Recovery Environment repair, with clickable jump chips
+for any secondary pending items — and turns into a calm emerald-green **All
+Systems Ready** banner when no actionable issue remains. Optional plaintext disk
+encryption, Community-edition Pro features, BIOS-disabled Secure Boot (when
+trust is healthy), paused print queues, and uninstalled Xbox drivers never block
+the all-green state.
+
+When AnduinOS Pro is activated on the system (`/etc/anduinos/license.json`
 verified locally by `anduinos-about`), the Recovery Environment and
 Disk Encryption pages are enabled automatically with no network calls required.
-When unactivated, the last two cards show **Pro feature** and **Purchase AnduinOS Pro**
-and open the in-app **Activate AnduinOS Pro** dialog where a user can enter a
-20-character Pro activation code (activating online via `licenses.anduinos.com`
-and saving `/etc/anduinos/license.json` through the restricted `anduinos-license`
-polkit helper) or open <https://www.anduinos.com/pro>; their management pages
-remain hidden until activated.
+When unactivated, the last two Home cards show **Pro feature** and **Purchase
+AnduinOS 2 Pro** (or **Activate AnduinOS 2 Pro**) and launch `aosver` (**About
+AnduinOS**) to manage Pro licensing; Driver Center itself never presents an
+in-app activation-code entry, and the Pro management pages remain hidden until
+activated.
 
 For internal qualification, launch `anduinos-driver-center --bypass-payment`.
 This enables the existing recovery and encryption pages for that application
@@ -188,7 +199,7 @@ the signed shim boot chain and enroll MOK before offering firmware activation.
 Direct-GRUB boot and Setup Mode show an explicit warning. No APT reinstall is
 performed and foreign EFI directories remain outside the repair boundary.
 
-The final sidebar item, **About This Computer**, shows a screenshot-friendly
+Under **Overview**, **About This Computer** shows a screenshot-friendly
 hardware overview. The compact view contains the CPU, system-usable memory,
 graphics, physical disk(s) backing `/`, displays, motherboard, and an estimated
 system installation date. The date uses the birth time of `/`, displayed in

@@ -1195,5 +1195,15 @@ class WindowScanTests(unittest.TestCase):
                     "Printing Support",
                     [w.get_label() for w in descendants(print_hero) if isinstance(w, Gtk.Label)],
                 )
+
+                # 4. Selecting Secure Boot exposes its status ("Trusted") visibly in the header subtitle
+                #    so AnduinOS-2's verify_secure_boot_green AT-SPI oracle remains satisfied.
+                enabled_sb = replace(ready_sb, enabled=True, status=SecureBootStatus.ENABLED)
+                window._selected_page_name = "secure-boot"
+                window._apply_scan(
+                    GraphicsScan(), enabled_sb, xbox, dkms, audio_ok, printing_ok,
+                    uninstalled_recovery, EncryptionState(),
+                )
+                self.assertEqual(window.page_title.get_subtitle(), "Trusted")
             finally:
                 window.destroy()

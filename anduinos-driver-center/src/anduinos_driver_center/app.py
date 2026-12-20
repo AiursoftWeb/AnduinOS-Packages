@@ -467,6 +467,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
     def _show_loading(self) -> None:
         self._clear(self.stack)
         self.page_title.set_title(_("AnduinOS Driver Center"))
+        self.page_title.set_subtitle("")
         status = Adw.StatusPage(
             title=_("Scanning for drivers"),
             description=_("Checking hardware and Secure Boot status…"),
@@ -797,6 +798,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             self._selected_page_name = row.page_name
             self.stack.set_visible_child_name(row.page_name)
             self.page_title.set_title(getattr(row, "page_title", row.page_name))
+            subtitle_widget = getattr(row, "subtitle_label", None)
+            subtitle = (
+                ""
+                if row.page_name == "home" or subtitle_widget is None
+                else subtitle_widget.get_label()
+            )
+            self.page_title.set_subtitle(subtitle)
             if self.split.get_collapsed():
                 self.split.set_show_sidebar(False)
 
@@ -884,6 +892,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             indicator = getattr(self._firmware_row, "_status_indicator", None)
             if indicator is not None:
                 self._apply_row_tone(indicator, self._firmware_navigation_tone(state))
+            if self._selected_page_name == "firmware":
+                self.page_title.set_subtitle(summary)
         if self.stack.get_child_by_name("firmware") is not None:
             self._replace_stack_page("firmware", self._firmware_page(state))
         if (
