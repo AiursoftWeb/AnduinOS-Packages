@@ -36,7 +36,8 @@ except ImportError:
         _policy_spec.loader.exec_module(boot_policy)
 
 
-CONFIGURATION_PATH = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
+DEFAULT_CONFIGURATION_PATH = Path("/etc/default/grub.d/99-anduinos-control-panel.cfg")
+CONFIGURATION_PATH = DEFAULT_CONFIGURATION_PATH
 UPDATE_GRUB = "/usr/sbin/update-grub"
 GRUB_MENU = Path("/boot/grub/grub.cfg")
 ANDUINOS_BOOT_POLICY_ENGINE = Path(
@@ -352,12 +353,39 @@ def update_grub() -> None:
         raise RuntimeError(f"update-grub exited with status {result.returncode}")
 
 
+def _sync_unlock_display_mode(display_mode: str) -> None:
+    """Keep encrypted UEFI pre-boot unlock display aligned with Control Panel.
+
+    Best-effort and decoupled: no-ops on unencrypted/legacy-stub systems, when
+    anduinos-secureboot-toolkit is absent, or when the mode already matches
+    (e.g. when invoked from driver-helper encryption-display).
+    """
+    if CONFIGURATION_PATH != DEFAULT_CONFIGURATION_PATH:
+        return
+    try:
+        from anduinos_secureboot.grub import unlock_display_settings
+    except ImportError:
+        return
+    target = "text" if display_mode == DISPLAY_TEXT_CONSOLE else "graphical"
+    try:
+        current = unlock_display_settings()
+        if not current.get("supported") or current.get("mode") == target:
+            return
+        unlock_display_settings(target)
+    except (OSError, RuntimeError, ValueError) as error:
+        print(
+            f"Warning: could not synchronize boot unlock display mode: {error}",
+            file=sys.stderr,
+        )
+
+
 def set_settings(
     timeout_policy: str | int,
     display_mode: str,
     default_id: str | None = None,
     *,
     preferred_mode: str | None = None,
+    sync_unlock: bool = True,
 ) -> None:
     mode, seconds = parse_timeout_policy(timeout_policy)
     normalized_policy: str | int = (
@@ -416,6 +444,8 @@ def set_settings(
             except (OSError, RuntimeError) as rollback_error:
                 print(f"Could not restore the boot menu: {rollback_error}", file=sys.stderr)
         raise
+    if sync_unlock:
+        _sync_unlock_display_mode(display_mode)
 
 
 def set_timeout(timeout: int) -> None:
@@ -433,11 +463,11 @@ def set_timeout(timeout: int) -> None:
         display_mode = DISPLAY_HIGH_RESOLUTION
         # Legacy timeout-only callers must not change the selected resolution
         # just because a monitor was unplugged between boots.
-        set_settings(timeout, display_mode, preferred_mode=match.group(1))
+        set_settings(timeout, display_mode, preferred_mode=match.group(1), sync_unlock=False)
         return
     else:
         display_mode = DISPLAY_LARGE_TEXT
-    set_settings(timeout, display_mode)
+    set_settings(timeout, display_mode, sync_unlock=False)
 
 
 def main(arguments: list[str]) -> int:
