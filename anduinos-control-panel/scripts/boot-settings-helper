@@ -68,6 +68,9 @@ MANAGED_TIMEOUT_LINE_PATTERN = re.compile(
     rb"|ANDUINOS_BOOT_(?:TIMEOUT_POLICY|LEGACY_EFFECTIVE_TIMEOUT|LEGACY_EFFECTIVE_STYLE)"
     rb")\s*="
 )
+MANAGED_GFX_LINE_PATTERN = re.compile(
+    rb"^\s*(?:export\s+)?GRUB_(?:GFXMODE|GFXPAYLOAD_LINUX)\s*="
+)
 MANAGED_LINE_PATTERN = re.compile(
     rb"^\s*(?:export\s+)?(?:"
     rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX|TERMINAL_OUTPUT)"
@@ -262,6 +265,7 @@ def configuration_for(
     *,
     preferred_mode: str | None = None,
     preserved_timeout_lines: bytes = b"",
+    preserved_gfx_lines: bytes | None = None,
     automatic_fallback: tuple[str, int] | None = None,
 ) -> bytes:
     mode, seconds = parse_timeout_policy(timeout_policy)
@@ -308,7 +312,14 @@ def configuration_for(
         lines.append(f"GRUB_TIMEOUT={seconds}\n".encode("ascii"))
 
     if display_mode == DISPLAY_TEXT_CONSOLE:
-        lines.append(b'GRUB_TERMINAL_OUTPUT="console"\n')
+        if preserved_gfx_lines is None:
+            lines.append(b'GRUB_TERMINAL_OUTPUT="console"\n')
+        elif preserved_gfx_lines:
+            lines.append(
+                preserved_gfx_lines
+                if preserved_gfx_lines.endswith(b"\n")
+                else preserved_gfx_lines + b"\n"
+            )
     else:
         assert gfxmode is not None
         lines.append(f'GRUB_GFXMODE="{gfxmode}"\n'.encode("ascii"))
@@ -370,31 +381,34 @@ def _inspect_boot_display_state() -> dict[str, object] | None:
     return inspect_boot_display_state(defaults, defaults_dir, esp)
 
 
-def _sync_unlock_display_mode(display_mode: str) -> None:
-    """Keep encrypted UEFI pre-boot unlock display aligned with Control Panel.
-
-    Best-effort and decoupled: no-ops on unencrypted/legacy-stub systems or
-    when anduinos-secureboot-toolkit is absent. Always writes when supported
-    so applying after an out-of-band watchdog fallback or GRUB switch-back
-    also mirrors EFI/BOOT/unlock-grubenv and clears stale pending flags.
-    """
+def _unlock_display_supported() -> bool:
+    """Return whether encrypted UEFI unlock-grubenv is the text/graphical authority."""
     if CONFIGURATION_PATH != DEFAULT_CONFIGURATION_PATH:
-        return
+        return False
     try:
         from anduinos_secureboot.grub import unlock_display_settings
     except ImportError:
-        return
-    target = "text" if display_mode == DISPLAY_TEXT_CONSOLE else "graphical"
+        return False
     try:
-        current = unlock_display_settings()
-        if not current.get("supported"):
-            return
-        unlock_display_settings(target)
-    except (OSError, RuntimeError, ValueError) as error:
-        print(
-            f"Warning: could not synchronize boot unlock display mode: {error}",
-            file=sys.stderr,
-        )
+        return bool(unlock_display_settings().get("supported"))
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def _write_unlock_display_mode(display_mode: str) -> None:
+    """Write text/graphical mode to both ESP unlock-grubenv copies and clear pending."""
+    from anduinos_secureboot.grub import unlock_display_settings
+
+    target = "text" if display_mode == DISPLAY_TEXT_CONSOLE else "graphical"
+    unlock_display_settings(target)
+
+
+def _grub_cfg_is_synced() -> bool:
+    """Return whether /boot/grub/grub.cfg is confirmed in sync with /etc/default/grub(.d)."""
+    try:
+        return inspect_boot_policy().get("grub_cfg_status") == "synced"
+    except (OSError, ValueError, RuntimeError):
+        return False
 
 
 def set_settings(
@@ -410,6 +424,8 @@ def set_settings(
         seconds if mode == TIMEOUT_POLICY_EXPLICIT and seconds is not None else mode
     )
     display_mode = parse_display_mode(display_mode)
+    unlock_supported = sync_unlock and _unlock_display_supported()
+
     try:
         previous = CONFIGURATION_PATH.read_bytes()
     except FileNotFoundError:
@@ -418,6 +434,15 @@ def set_settings(
     previous_lines = (previous or b"").splitlines(keepends=True)
     preserved_timeout_lines = b"".join(
         line for line in previous_lines if MANAGED_TIMEOUT_LINE_PATTERN.match(line)
+    )
+    # On encrypted UEFI systems, ESP unlock-grubenv is the sole source of truth
+    # for text vs. graphical mode. Never write GRUB_TERMINAL_OUTPUT="console" to
+    # 99-cfg (and strip any legacy occurrence so GRUB Switch back restores both
+    # stages cleanly), while preserving the user's graphical GRUB_GFXMODE.
+    preserved_gfx_lines = (
+        b"".join(line for line in previous_lines if MANAGED_GFX_LINE_PATTERN.match(line))
+        if unlock_supported and display_mode == DISPLAY_TEXT_CONSOLE
+        else None
     )
 
     # Preserve unrelated lines verbatim. Omitting default_id must preserve even
@@ -440,6 +465,7 @@ def set_settings(
         display_mode,
         preferred_mode=preferred_mode,
         preserved_timeout_lines=preserved_timeout_lines,
+        preserved_gfx_lines=preserved_gfx_lines,
         automatic_fallback=automatic_fallback,
     )
     if default_id is not None:
@@ -447,23 +473,42 @@ def set_settings(
             raise ValueError("The selected operating system is no longer available. Reopen Startup and Boot to reload the operating systems.")
         # Append the explicit choice last so it overrides previous assignments.
         configuration += f"GRUB_DEFAULT={shlex.quote(default_id)}\n".encode("utf-8")
-    replace_configuration(configuration)
-    try:
-        update_grub()
-        if default_id is not None and read_boot_systems()["current"] != default_id:
-            raise RuntimeError("The regenerated boot menu did not retain the selected default operating system.")
-    except (OSError, ValueError, RuntimeError):
-        replace_configuration(previous)
-        if default_id is not None:
-            # Regeneration may have removed an entry or exposed a later override.
-            # Restore the generated menu as well as the source configuration.
-            try:
-                update_grub()
-            except (OSError, RuntimeError) as rollback_error:
-                print(f"Could not restore the boot menu: {rollback_error}", file=sys.stderr)
-        raise
-    if sync_unlock:
-        _sync_unlock_display_mode(display_mode)
+
+    # Fast path on encrypted UEFI: when 99-cfg needs no change (including no
+    # leftover GRUB_TERMINAL_OUTPUT="console" to strip), default OS is unchanged,
+    # and /boot/grub/grub.cfg is already synced, update both ESP unlock-grubenv
+    # copies directly and skip update-grub.
+    fresh_default_display_only = (
+        previous is None
+        and mode in {TIMEOUT_POLICY_AUTOMATIC, TIMEOUT_POLICY_UNCHANGED}
+        and display_mode in {DISPLAY_TEXT_CONSOLE, DISPLAY_AUTOMATIC}
+    )
+    skip_grub_rebuild = (
+        unlock_supported
+        and default_id is None
+        and (configuration == previous or fresh_default_display_only)
+        and _grub_cfg_is_synced()
+    )
+
+    if not skip_grub_rebuild:
+        replace_configuration(configuration)
+        try:
+            update_grub()
+            if default_id is not None and read_boot_systems()["current"] != default_id:
+                raise RuntimeError("The regenerated boot menu did not retain the selected default operating system.")
+        except (OSError, ValueError, RuntimeError):
+            replace_configuration(previous)
+            if default_id is not None:
+                # Regeneration may have removed an entry or exposed a later override.
+                # Restore the generated menu as well as the source configuration.
+                try:
+                    update_grub()
+                except (OSError, RuntimeError) as rollback_error:
+                    print(f"Could not restore the boot menu: {rollback_error}", file=sys.stderr)
+            raise
+
+    if unlock_supported:
+        _write_unlock_display_mode(display_mode)
 
 
 def set_timeout(timeout: int) -> None:

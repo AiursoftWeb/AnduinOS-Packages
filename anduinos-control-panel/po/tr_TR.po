@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:42+0000\n"
+"POT-Creation-Date: 2026-12-20 16:39+0000\n"
 "PO-Revision-Date: 2026-09-09 12:07+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "AnduinOS"
 msgid "Search settings"
 msgstr "Ayarları ara"
 
-#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3283
+#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3232
 msgid "Search Control Panel"
 msgstr "Denetim Masasında ara"
 
@@ -173,7 +173,7 @@ msgstr "Deja Dup'u uygulama mağazasından kur"
 
 #: src/anduinos_control_panel/app.py:896 src/anduinos_control_panel/app.py:901
 #: src/anduinos_control_panel/app.py:919 src/anduinos_control_panel/app.py:933
-#: src/anduinos_control_panel/app.py:3330
+#: src/anduinos_control_panel/app.py:3279
 msgid "Setting not found"
 msgstr "Ayar bulunamadı"
 
@@ -198,7 +198,7 @@ msgstr "Tamam"
 
 #: src/anduinos_control_panel/app.py:1361
 #: src/anduinos_control_panel/app.py:1378
-#: src/anduinos_control_panel/app.py:2316
+#: src/anduinos_control_panel/app.py:2265
 #, python-format
 msgid "Install %s?"
 msgstr "%s kurulsun mu?"
@@ -212,18 +212,18 @@ msgstr "Önerilen bileşen kurulu değil: %s. Şimdi yeniden kurabilirsiniz."
 
 #: src/anduinos_control_panel/app.py:1368
 #: src/anduinos_control_panel/app.py:1500
-#: src/anduinos_control_panel/app.py:2243
-#: src/anduinos_control_panel/app.py:2319
-#: src/anduinos_control_panel/app.py:2421
-#: src/anduinos_control_panel/app.py:2645
-#: src/anduinos_control_panel/app.py:2859
-#: src/anduinos_control_panel/app.py:3066
+#: src/anduinos_control_panel/app.py:2192
+#: src/anduinos_control_panel/app.py:2268
+#: src/anduinos_control_panel/app.py:2370
+#: src/anduinos_control_panel/app.py:2594
+#: src/anduinos_control_panel/app.py:2808
+#: src/anduinos_control_panel/app.py:3015
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "İptal"
 
 #: src/anduinos_control_panel/app.py:1369
-#: src/anduinos_control_panel/app.py:2861
+#: src/anduinos_control_panel/app.py:2810
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -235,21 +235,21 @@ msgid "Installing %s…"
 msgstr "%s kuruluyor…"
 
 #: src/anduinos_control_panel/app.py:1397
-#: src/anduinos_control_panel/app.py:2389
-#: src/anduinos_control_panel/app.py:2613
-#: src/anduinos_control_panel/app.py:2829
-#: src/anduinos_control_panel/app.py:3034
+#: src/anduinos_control_panel/app.py:2338
+#: src/anduinos_control_panel/app.py:2562
+#: src/anduinos_control_panel/app.py:2778
+#: src/anduinos_control_panel/app.py:2983
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "Gelişmiş Çıktı"
 
 #: src/anduinos_control_panel/app.py:1400
-#: src/anduinos_control_panel/app.py:1765
-#: src/anduinos_control_panel/app.py:2494
-#: src/anduinos_control_panel/app.py:2718
-#: src/anduinos_control_panel/app.py:2958
-#: src/anduinos_control_panel/app.py:3151
+#: src/anduinos_control_panel/app.py:1751
+#: src/anduinos_control_panel/app.py:2443
+#: src/anduinos_control_panel/app.py:2667
+#: src/anduinos_control_panel/app.py:2907
+#: src/anduinos_control_panel/app.py:3100
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "Kapat"
@@ -268,20 +268,20 @@ msgid "The recommended component could not be installed."
 msgstr "Önerilen bileşen kurulamadı."
 
 #: src/anduinos_control_panel/app.py:1464
-#: src/anduinos_control_panel/app.py:1678
+#: src/anduinos_control_panel/app.py:1669
 #: src/anduinos_control_panel/software_sources.py:602
 #: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "Otomatik"
 
 #: src/anduinos_control_panel/app.py:1467
-#: src/anduinos_control_panel/app.py:1838
+#: src/anduinos_control_panel/app.py:1824
 #, python-format
 msgid "%d seconds"
 msgstr "%d saniye"
 
 #: src/anduinos_control_panel/app.py:1469
-#: src/anduinos_control_panel/app.py:1836
+#: src/anduinos_control_panel/app.py:1822
 msgid "Wait indefinitely"
 msgstr "Süresiz bekle"
 
@@ -290,7 +290,7 @@ msgid "Legacy setting (pending confirmation)"
 msgstr "Eski ayar (onay bekliyor)"
 
 #: src/anduinos_control_panel/app.py:1487
-#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:1984
 msgid "Custom setting (unchanged)"
 msgstr "Özel ayar (değiştirilmedi)"
 
@@ -307,83 +307,83 @@ msgstr "Şimdi Yeniden Başlat"
 msgid "Could not schedule restart"
 msgstr "Yeniden başlatma zamanlanamadı"
 
-#: src/anduinos_control_panel/app.py:1560
+#: src/anduinos_control_panel/app.py:1550
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "Başlangıç ve Önyükleme"
 
-#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1580
 msgid "Boot menu"
 msgstr "Önyükleme menüsü"
 
-#: src/anduinos_control_panel/app.py:1592
+#: src/anduinos_control_panel/app.py:1582
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr ""
 "Önyükleme menüsünün varsayılan sistemi başlatmadan önce ne kadar "
 "bekleyeceğini seçin."
 
-#: src/anduinos_control_panel/app.py:1597
+#: src/anduinos_control_panel/app.py:1587
 msgid "Default operating system"
 msgstr "Varsayılan işletim sistemi"
 
-#: src/anduinos_control_panel/app.py:1598
+#: src/anduinos_control_panel/app.py:1588
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "Açılış menüsü bekleme süresi bittiğinde otomatik olarak başlar."
 
-#: src/anduinos_control_panel/app.py:1600
-#: src/anduinos_control_panel/app.py:2037
+#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1987
 msgid "Current setting (unchanged)"
 msgstr "Geçerli ayar (değişmedi)"
 
-#: src/anduinos_control_panel/app.py:1605
-#: src/anduinos_control_panel/app.py:2510
-#: src/anduinos_control_panel/app.py:2734
-#: src/anduinos_control_panel/app.py:2976
-#: src/anduinos_control_panel/app.py:3172
+#: src/anduinos_control_panel/app.py:1595
+#: src/anduinos_control_panel/app.py:2459
+#: src/anduinos_control_panel/app.py:2683
+#: src/anduinos_control_panel/app.py:2925
+#: src/anduinos_control_panel/app.py:3121
 msgid "Retry"
 msgstr "Tekrar dene"
 
-#: src/anduinos_control_panel/app.py:1610
+#: src/anduinos_control_panel/app.py:1600
 msgid "Authentication is required to read the boot menu."
 msgstr "Açılış menüsünü okumak için kimlik doğrulaması gerekli."
 
-#: src/anduinos_control_panel/app.py:1615
+#: src/anduinos_control_panel/app.py:1605
 msgid "Boot menu wait time"
 msgstr "Önyükleme menüsü bekleme süresi"
 
-#: src/anduinos_control_panel/app.py:1616
+#: src/anduinos_control_panel/app.py:1606
 msgid "Time before starting the default operating system."
 msgstr "Varsayılan işletim sistemi başlatılmadan önceki süre."
 
-#: src/anduinos_control_panel/app.py:1631
+#: src/anduinos_control_panel/app.py:1621
 msgid "System information"
 msgstr "Sistem bilgileri"
 
-#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/app.py:1634
 msgid "Operating systems"
 msgstr "İşletim sistemleri"
 
-#: src/anduinos_control_panel/app.py:1645
+#: src/anduinos_control_panel/app.py:1635
 msgid "Boot failure detection"
 msgstr "Önyükleme hatası algılama"
 
-#: src/anduinos_control_panel/app.py:1647
+#: src/anduinos_control_panel/app.py:1637
 msgid "Effective boot menu timeout"
 msgstr "Etkin önyükleme menüsü bekleme süresi"
 
-#: src/anduinos_control_panel/app.py:1649
+#: src/anduinos_control_panel/app.py:1639
 msgid "Menu visibility"
 msgstr "Menü görünürlüğü"
 
-#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:1649
 msgid "Boot display"
 msgstr "Önyükleme görüntüsü"
 
-#: src/anduinos_control_panel/app.py:1661
+#: src/anduinos_control_panel/app.py:1651
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "GRUB menüsünün ve açılış logosunun boyutunu seçin."
 
-#: src/anduinos_control_panel/app.py:1665
+#: src/anduinos_control_panel/app.py:1655
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -391,43 +391,43 @@ msgstr ""
 "Yüksek çözünürlük, 4K ekranlarda menü metnini küçük gösterebilir; ekranın "
 "doğal çözünürlüğünün önyükleme sırasında kullanılabileceği garanti edilmez."
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1659
 msgid "Display mode"
 msgstr "Görüntüleme modu"
 
-#: src/anduinos_control_panel/app.py:1677
+#: src/anduinos_control_panel/app.py:1668
 msgid "High resolution (if available)"
 msgstr "Yüksek çözünürlük (varsa)"
 
-#: src/anduinos_control_panel/app.py:1679
+#: src/anduinos_control_panel/app.py:1670
 msgid "Large text mode"
 msgstr "Büyük Metin Modu"
 
-#: src/anduinos_control_panel/app.py:1680
+#: src/anduinos_control_panel/app.py:1671
 msgid "Text console (compatibility)"
 msgstr "Metin konsolu (uyumluluk)"
 
-#: src/anduinos_control_panel/app.py:1697
+#: src/anduinos_control_panel/app.py:1683
 msgid "Next startup"
 msgstr "Sonraki başlangıç"
 
-#: src/anduinos_control_panel/app.py:1699
-#: src/anduinos_control_panel/app.py:1711
+#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:1697
 msgid "Restart to Boot Loader Menu"
 msgstr "Önyükleyici Menüsüne Yeniden Başlat"
 
-#: src/anduinos_control_panel/app.py:1700
-#: src/anduinos_control_panel/app.py:1712
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1698
 msgid "Open the boot loader menu once on the next restart."
 msgstr "Sonraki yeniden başlatmada önyükleyici menüsünü bir kez açar."
 
+#: src/anduinos_control_panel/app.py:1704
 #: src/anduinos_control_panel/app.py:1718
-#: src/anduinos_control_panel/app.py:1732
 msgid "Restart to UEFI Firmware Settings"
 msgstr "UEFI Ürün Yazılımı Ayarlarına Yeniden Başlat"
 
+#: src/anduinos_control_panel/app.py:1706
 #: src/anduinos_control_panel/app.py:1720
-#: src/anduinos_control_panel/app.py:1734
 msgid ""
 "Open motherboard UEFI settings on the next restart. Does not open the GRUB "
 "recovery menu."
@@ -435,67 +435,67 @@ msgstr ""
 "Sonraki yeniden başlatmada anakart UEFI ayarlarını açar. GRUB kurtarma "
 "menüsünü açmaz."
 
-#: src/anduinos_control_panel/app.py:1767
-#: src/anduinos_control_panel/app.py:3068
-#: src/anduinos_control_panel/app.py:3072
+#: src/anduinos_control_panel/app.py:1753
+#: src/anduinos_control_panel/app.py:3017
+#: src/anduinos_control_panel/app.py:3021
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "Uygula"
 
-#: src/anduinos_control_panel/app.py:1782
-#: src/anduinos_control_panel/app.py:1800
-#: src/anduinos_control_panel/app.py:1819
-#: src/anduinos_control_panel/app.py:1820
-#: src/anduinos_control_panel/app.py:1825
-#: src/anduinos_control_panel/app.py:1845
+#: src/anduinos_control_panel/app.py:1768
+#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1806
+#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1831
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/anduinos_control_panel/app.py:1784
+#: src/anduinos_control_panel/app.py:1770
 msgid "Multiple detected"
 msgstr "Birden fazla algılandı"
 
-#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1772
 msgid "Single system"
 msgstr "Tek sistem"
 
-#: src/anduinos_control_panel/app.py:1790
+#: src/anduinos_control_panel/app.py:1776
 msgid "Available"
 msgstr "Kullanılabilir"
 
-#: src/anduinos_control_panel/app.py:1793
+#: src/anduinos_control_panel/app.py:1779
 msgid "Unavailable"
 msgstr "Kullanılamaz"
 
-#: src/anduinos_control_panel/app.py:1796
+#: src/anduinos_control_panel/app.py:1782
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr "/boot/grub Btrfs, şifreli depolama veya LVM üzerindeyken desteklenmez."
 
-#: src/anduinos_control_panel/app.py:1816
-#: src/anduinos_control_panel/app.py:1817
+#: src/anduinos_control_panel/app.py:1802
+#: src/anduinos_control_panel/app.py:1803
 msgid "Externally managed"
 msgstr "Harici olarak yönetiliyor"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:1815
 msgid "Wait indefinitely (recovery)"
 msgstr "Süresiz bekle (kurtarma)"
 
-#: src/anduinos_control_panel/app.py:1833
+#: src/anduinos_control_panel/app.py:1819
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d saniye (kurtarma)"
 
-#: src/anduinos_control_panel/app.py:1841
+#: src/anduinos_control_panel/app.py:1827
 msgid "Visible"
 msgstr "Görünür"
 
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1829
 msgid "Hidden"
 msgstr "Gizli"
 
-#: src/anduinos_control_panel/app.py:1860
+#: src/anduinos_control_panel/app.py:1846
 #, python-format
 msgid ""
 "An interrupted startup was detected. The next boot will show the recovery "
@@ -504,7 +504,7 @@ msgstr ""
 "Kesintiye uğramış bir başlangıç algılandı. Sonraki önyüklemede kurtarma "
 "menüsü %d saniye boyunca gösterilecek."
 
-#: src/anduinos_control_panel/app.py:1872
+#: src/anduinos_control_panel/app.py:1858
 #, python-format
 msgid ""
 "An active driver safety policy enforces a visible boot menu for at least %d "
@@ -513,7 +513,7 @@ msgstr ""
 "Etkin bir sürücü güvenlik ilkesi, önyükleme menüsünün en az %d saniye "
 "görünür olmasını zorunlu kılıyor."
 
-#: src/anduinos_control_panel/app.py:1882
+#: src/anduinos_control_panel/app.py:1868
 msgid ""
 "Your previous effective wait time was preserved after upgrading. Choose "
 "Automatic or a specific wait time to confirm your preference."
@@ -521,7 +521,7 @@ msgstr ""
 "Önceki etkin bekleme süreniz yükseltme sonrasında korundu. Tercihinizi "
 "onaylamak için Otomatik veya belirli bir bekleme süresi seçin."
 
-#: src/anduinos_control_panel/app.py:1888
+#: src/anduinos_control_panel/app.py:1874
 msgid ""
 "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
 "loader in Secure Boot Status for unified automatic boot policy."
@@ -530,7 +530,7 @@ msgstr ""
 "önyükleme politikası için Güvenli Önyükleme Durumu bölümünden AnduinOS "
 "önyükleyicisine geçin."
 
-#: src/anduinos_control_panel/app.py:1894
+#: src/anduinos_control_panel/app.py:1880
 msgid ""
 "Boot configuration files changed on disk and have not been applied to the "
 "boot menu yet."
@@ -538,7 +538,7 @@ msgstr ""
 "Diskteki önyükleme yapılandırma dosyaları değişti ve henüz önyükleme "
 "menüsüne uygulanmadı."
 
-#: src/anduinos_control_panel/app.py:1904
+#: src/anduinos_control_panel/app.py:1890
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup and other "
 "operating systems cannot be chosen from GRUB."
@@ -546,7 +546,7 @@ msgstr ""
 "0 saniye seçildiğinde normal başlangıçta önyükleme menüsü atlanır ve GRUB "
 "üzerinden diğer işletim sistemleri seçilemez."
 
-#: src/anduinos_control_panel/app.py:1910
+#: src/anduinos_control_panel/app.py:1896
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
 "failure detection is unavailable on this storage layout."
@@ -554,69 +554,57 @@ msgstr ""
 "0 saniye seçildiğinde normal başlangıçta önyükleme menüsü atlanır. Bu "
 "depolama düzeninde otomatik önyükleme hatası algılama kullanılamaz."
 
-#: src/anduinos_control_panel/app.py:1916
+#: src/anduinos_control_panel/app.py:1902
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "0 saniye seçildiğinde normal başlangıçta önyükleme menüsü atlanır."
 
-#: src/anduinos_control_panel/app.py:1932
-msgid ""
-"Currently in text mode after a boot-time fallback. Click Apply to persist "
-"this setting."
-msgstr "Önyükleme sırasında geri dönüş nedeniyle şu anda metin modunda. Bu ayarı kalıcı yapmak için Uygula'ya tıklayın."
-
-#: src/anduinos_control_panel/app.py:1940
-msgid ""
-"Graphical unlock was restored from the boot menu while saved GRUB settings "
-"still specify text mode. Click Apply to align both."
-msgstr "Önyükleme menüsünden grafik kilit açma geri yüklendi ancak kayıtlı GRUB ayarları hâlâ metin modunu belirtiyor. İkisini eşitlemek için Uygula'ya tıklayın."
-
-#: src/anduinos_control_panel/app.py:2049
+#: src/anduinos_control_panel/app.py:1999
 msgid "Only operating systems already in the boot menu are listed."
 msgstr "Yalnızca açılış menüsünde zaten bulunan işletim sistemleri listelenir."
 
-#: src/anduinos_control_panel/app.py:2052
+#: src/anduinos_control_panel/app.py:2002
 msgid "No supported operating systems were found in the boot menu."
 msgstr "Önyükleme menüsünde desteklenen işletim sistemi bulunamadı."
 
-#: src/anduinos_control_panel/app.py:2056
-#: src/anduinos_control_panel/app.py:2061
+#: src/anduinos_control_panel/app.py:2006
+#: src/anduinos_control_panel/app.py:2011
 msgid "The boot menu could not be read."
 msgstr "Açılış menüsü okunamadı."
 
-#: src/anduinos_control_panel/app.py:2059
-#: src/anduinos_control_panel/app.py:2177
-#: src/anduinos_control_panel/app.py:3245
+#: src/anduinos_control_panel/app.py:2009
+#: src/anduinos_control_panel/app.py:2126
+#: src/anduinos_control_panel/app.py:3194
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "Kimlik doğrulama iptal edildi."
 
-#: src/anduinos_control_panel/app.py:2072
+#: src/anduinos_control_panel/app.py:2022
 msgid "Reading the boot menu…"
 msgstr "Açılış menüsü okunuyor…"
 
-#: src/anduinos_control_panel/app.py:2132
+#: src/anduinos_control_panel/app.py:2082
 msgid "Updating the boot menu…"
 msgstr "Önyükleme menüsü güncelleniyor…"
 
-#: src/anduinos_control_panel/app.py:2169
+#: src/anduinos_control_panel/app.py:2118
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr ""
 "Önyükleme ayarları güncellendi. Değişiklik bir sonraki başlangıçta uygulanır."
 
-#: src/anduinos_control_panel/app.py:2172
+#: src/anduinos_control_panel/app.py:2121
 msgid "Boot settings updated"
 msgstr "Önyükleme ayarları güncellendi"
 
-#: src/anduinos_control_panel/app.py:2179
+#: src/anduinos_control_panel/app.py:2128
 msgid "The boot setting could not be changed."
 msgstr "Önyükleme ayarı değiştirilemedi."
 
-#: src/anduinos_control_panel/app.py:2227
+#: src/anduinos_control_panel/app.py:2176
 msgid "Bootloader Upgrade Recommended"
 msgstr "Önyükleyici Yükseltmesi Önerilir"
 
-#: src/anduinos_control_panel/app.py:2229
+#: src/anduinos_control_panel/app.py:2178
 msgid ""
 "This computer is still using the legacy Ubuntu bootloader, which is no "
 "longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
@@ -630,31 +618,31 @@ msgstr ""
 "vardır. Sisteminizi gelecekteki güncellemelere hazır tutmak için Sürücü "
 "Merkezi'nden AnduinOS önyükleyicisine geçin."
 
-#: src/anduinos_control_panel/app.py:2239
+#: src/anduinos_control_panel/app.py:2188
 msgid "Learn why this upgrade is recommended"
 msgstr "Bu yükseltmenin neden önerildiğini öğrenin"
 
-#: src/anduinos_control_panel/app.py:2244
+#: src/anduinos_control_panel/app.py:2193
 msgid "Fix"
 msgstr "Onar"
 
-#: src/anduinos_control_panel/app.py:2317
+#: src/anduinos_control_panel/app.py:2266
 msgid "This application is available from the app store."
 msgstr "Bu uygulamayı uygulama mağazasından edinebilirsiniz."
 
-#: src/anduinos_control_panel/app.py:2320
+#: src/anduinos_control_panel/app.py:2269
 msgid "Open App Store"
 msgstr "Uygulama Mağazasını Aç"
 
-#: src/anduinos_control_panel/app.py:2346
+#: src/anduinos_control_panel/app.py:2295
 msgid "Windows Compatibility"
 msgstr "Windows Uyumluluğu"
 
-#: src/anduinos_control_panel/app.py:2365
+#: src/anduinos_control_panel/app.py:2314
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2367
+#: src/anduinos_control_panel/app.py:2316
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -662,75 +650,75 @@ msgstr ""
 "Wine ve Bottles tabanlı yalıtılmış uyumluluk ortamlarında Windows "
 "uygulamalarını çalıştırın."
 
-#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2321
 msgid "Install Bottles"
 msgstr "Bottles'ı Kur"
 
-#: src/anduinos_control_panel/app.py:2373
+#: src/anduinos_control_panel/app.py:2322
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Bottles'ı ve çalışma zamanını Flathub'dan indirir"
 
-#: src/anduinos_control_panel/app.py:2423
-#: src/anduinos_control_panel/app.py:2647
+#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2596
 msgid "Start"
 msgstr "Başlat"
 
-#: src/anduinos_control_panel/app.py:2465
-#: src/anduinos_control_panel/app.py:2689
-#: src/anduinos_control_panel/app.py:2898
+#: src/anduinos_control_panel/app.py:2414
+#: src/anduinos_control_panel/app.py:2638
+#: src/anduinos_control_panel/app.py:2847
 msgid "Installing…"
 msgstr "Kuruluyor…"
 
-#: src/anduinos_control_panel/app.py:2467
+#: src/anduinos_control_panel/app.py:2416
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Bottles indiriliyor ve kuruluyor… Bu işlem birkaç dakika sürebilir."
 
-#: src/anduinos_control_panel/app.py:2472
+#: src/anduinos_control_panel/app.py:2421
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Flathub ve Bottles kurulumu hazırlanıyor…"
 
-#: src/anduinos_control_panel/app.py:2486
+#: src/anduinos_control_panel/app.py:2435
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles hazır."
 
-#: src/anduinos_control_panel/app.py:2490
-#: src/anduinos_control_panel/app.py:2714
-#: src/anduinos_control_panel/app.py:2925
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:2439
+#: src/anduinos_control_panel/app.py:2663
+#: src/anduinos_control_panel/app.py:2874
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Installation completed successfully."
 msgstr "✓ Kurulum başarıyla tamamlandı."
 
-#: src/anduinos_control_panel/app.py:2492
+#: src/anduinos_control_panel/app.py:2441
 msgid "Open Bottles"
 msgstr "Bottles'ı Aç"
 
-#: src/anduinos_control_panel/app.py:2497
+#: src/anduinos_control_panel/app.py:2446
 msgid "Bottles installed"
 msgstr "Bottles kuruldu"
 
-#: src/anduinos_control_panel/app.py:2503
-#: src/anduinos_control_panel/app.py:2727
-#: src/anduinos_control_panel/app.py:2969
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
+#: src/anduinos_control_panel/app.py:2918
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Kurulum başarısız oldu. Gelişmiş Çıktı bölümünü gözden geçirin."
 
-#: src/anduinos_control_panel/app.py:2508
-#: src/anduinos_control_panel/app.py:2732
-#: src/anduinos_control_panel/app.py:2974
-#: src/anduinos_control_panel/app.py:3170
+#: src/anduinos_control_panel/app.py:2457
+#: src/anduinos_control_panel/app.py:2681
+#: src/anduinos_control_panel/app.py:2923
+#: src/anduinos_control_panel/app.py:3119
 #: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ İşlem başarısız oldu: "
 
-#: src/anduinos_control_panel/app.py:2543
+#: src/anduinos_control_panel/app.py:2492
 msgid "Deja Dup Backups"
 msgstr "Deja Dup Yedekleri"
 
-#: src/anduinos_control_panel/app.py:2552
+#: src/anduinos_control_panel/app.py:2501
 msgid "Factory Reset Is Not Available"
 msgstr "Fabrika Ayarlarına Sıfırlama Kullanılamıyor"
 
-#: src/anduinos_control_panel/app.py:2554
+#: src/anduinos_control_panel/app.py:2503
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -738,16 +726,16 @@ msgstr ""
 "Bu sistem fabrika ayarlarına sıfırlamayı desteklemiyor. Etkinleştirmek için "
 "AnduinOS’u yeniden yükleyin ve Btrfs dosya sistemini seçin."
 
-#: src/anduinos_control_panel/app.py:2570
+#: src/anduinos_control_panel/app.py:2519
 #: src/anduinos_control_panel/topics.py:339
 msgid "Permission Settings"
 msgstr "İzin Ayarları"
 
-#: src/anduinos_control_panel/app.py:2589
+#: src/anduinos_control_panel/app.py:2538
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2591
+#: src/anduinos_control_panel/app.py:2540
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -755,43 +743,43 @@ msgstr ""
 "Flatpak uygulamalarının erişebildiği dosyaları, cihazları, ağ bağlantılarını "
 "ve hizmetleri gözden geçirin ve yönetin."
 
-#: src/anduinos_control_panel/app.py:2596
+#: src/anduinos_control_panel/app.py:2545
 msgid "Install Flatseal"
 msgstr "Flatseal'i Kur"
 
-#: src/anduinos_control_panel/app.py:2598
+#: src/anduinos_control_panel/app.py:2547
 msgid "Administrator authentication is required when installation starts"
 msgstr "Kurulum başladığında yönetici kimlik doğrulaması gerekir"
 
-#: src/anduinos_control_panel/app.py:2690
+#: src/anduinos_control_panel/app.py:2639
 msgid "Downloading and installing Flatseal…"
 msgstr "Flatseal indiriliyor ve kuruluyor…"
 
-#: src/anduinos_control_panel/app.py:2695
+#: src/anduinos_control_panel/app.py:2644
 msgid "Preparing Flatseal installation…"
 msgstr "Flatseal kurulumu hazırlanıyor…"
 
-#: src/anduinos_control_panel/app.py:2710
+#: src/anduinos_control_panel/app.py:2659
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal hazır."
 
-#: src/anduinos_control_panel/app.py:2716
+#: src/anduinos_control_panel/app.py:2665
 msgid "Open Flatseal"
 msgstr "Flatseal'i aç"
 
-#: src/anduinos_control_panel/app.py:2721
+#: src/anduinos_control_panel/app.py:2670
 msgid "Flatseal installed"
 msgstr "Flatseal kuruldu"
 
-#: src/anduinos_control_panel/app.py:2775
+#: src/anduinos_control_panel/app.py:2724
 msgid "Install Voice Typing"
 msgstr "Sesle Yazma Özelliğini Kur"
 
-#: src/anduinos_control_panel/app.py:2794
+#: src/anduinos_control_panel/app.py:2743
 msgid "Offline Voice Typing"
 msgstr "Çevrimdışı Sesle Yazma"
 
-#: src/anduinos_control_panel/app.py:2796
+#: src/anduinos_control_panel/app.py:2745
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -799,39 +787,39 @@ msgstr ""
 "Tarayıcılara, düzenleyicilere, mesajlara, terminallere ve diğer uygulamalara "
 "dikte etmek için Super + H tuşlarına basın. Ses verisi bu bilgisayarda kalır."
 
-#: src/anduinos_control_panel/app.py:2801
+#: src/anduinos_control_panel/app.py:2750
 msgid "Private by default"
 msgstr "Varsayılan Olarak Özel"
 
-#: src/anduinos_control_panel/app.py:2802
+#: src/anduinos_control_panel/app.py:2751
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "Konuşma, bu bilgisayarda whisper.cpp ile tanınır"
 
-#: src/anduinos_control_panel/app.py:2807
+#: src/anduinos_control_panel/app.py:2756
 msgid "About 140 MB to download"
 msgstr "Yaklaşık 140 MB indirilecek"
 
-#: src/anduinos_control_panel/app.py:2809
+#: src/anduinos_control_panel/app.py:2758
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr ""
 "Çok dilli Base modelini içerir; isteğe bağlı modeller daha sonra "
 "kullanılabilir"
 
-#: src/anduinos_control_panel/app.py:2818
+#: src/anduinos_control_panel/app.py:2767
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "Kurulum başladığında yönetici kimlik doğrulaması gerekir."
 
-#: src/anduinos_control_panel/app.py:2903
+#: src/anduinos_control_panel/app.py:2852
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "Yerel motor ve çok dilli konuşma tanıma modeli indiriliyor…"
 
-#: src/anduinos_control_panel/app.py:2909
+#: src/anduinos_control_panel/app.py:2858
 msgid "Preparing Voice Typing installation…"
 msgstr "Sesle Yazma kurulumu hazırlanıyor…"
 
-#: src/anduinos_control_panel/app.py:2952
+#: src/anduinos_control_panel/app.py:2901
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -839,24 +827,24 @@ msgstr ""
 "✓ Kuruldu. Oturumu bir kez kapatıp yeniden açın, ardından Sesle Yazmayı "
 "başlatmak için Super + H tuşlarına basın."
 
-#: src/anduinos_control_panel/app.py:2956
+#: src/anduinos_control_panel/app.py:2905
 msgid "Open Settings"
 msgstr "Ayarları Aç"
 
-#: src/anduinos_control_panel/app.py:2962
+#: src/anduinos_control_panel/app.py:2911
 msgid "Voice Typing installed — sign out to finish"
 msgstr "Sesle Yazma kuruldu — kurulumu tamamlamak için oturumu kapatın"
 
-#: src/anduinos_control_panel/app.py:2993
+#: src/anduinos_control_panel/app.py:2942
 #: src/anduinos_control_panel/topics.py:357
 msgid "On-device AI"
 msgstr "Cihaz üzerinde çalışan yapay zekâ"
 
-#: src/anduinos_control_panel/app.py:3012
+#: src/anduinos_control_panel/app.py:2961
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3014
+#: src/anduinos_control_panel/app.py:2963
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -864,81 +852,81 @@ msgstr ""
 "Why AI asistanını bu bilgisayarda çalıştırın. Model ve çalışma zamanı "
 "yalnızca bu seçenek etkinleştirildiğinde kurulur."
 
-#: src/anduinos_control_panel/app.py:3019
+#: src/anduinos_control_panel/app.py:2968
 msgid "Install on-device AI"
 msgstr "Cihaz üzerinde çalışan yapay zekâyı kur"
 
-#: src/anduinos_control_panel/app.py:3020
+#: src/anduinos_control_panel/app.py:2969
 msgid "Enable the local Why AI stack on this computer"
 msgstr "Bu bilgisayarda yerel Why AI yığınını etkinleştirin"
 
-#: src/anduinos_control_panel/app.py:3114
+#: src/anduinos_control_panel/app.py:3063
 msgid "Applying…"
 msgstr "Uygulanıyor…"
 
-#: src/anduinos_control_panel/app.py:3116
+#: src/anduinos_control_panel/app.py:3065
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr ""
 "Why AI indiriliyor ve kuruluyor… Bu işlem yaklaşık 10 dakika sürebilir."
 
-#: src/anduinos_control_panel/app.py:3118
+#: src/anduinos_control_panel/app.py:3067
 msgid "Disabling the local Why AI stack…"
 msgstr "Yerel Why AI yığını devre dışı bırakılıyor…"
 
-#: src/anduinos_control_panel/app.py:3125
+#: src/anduinos_control_panel/app.py:3074
 msgid "Preparing package operation…"
 msgstr "Paket işlemi hazırlanıyor…"
 
-#: src/anduinos_control_panel/app.py:3139
+#: src/anduinos_control_panel/app.py:3088
 msgid "✓ On-device AI is ready."
 msgstr "✓ Cihaz üzerinde çalışan yapay zekâ hazır."
 
-#: src/anduinos_control_panel/app.py:3141
+#: src/anduinos_control_panel/app.py:3090
 msgid "✓ On-device AI is disabled."
 msgstr "✓ Cihaz üzerinde çalışan yapay zekâ devre dışı bırakıldı."
 
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Change completed successfully."
 msgstr "✓ Değişiklik başarıyla tamamlandı."
 
-#: src/anduinos_control_panel/app.py:3156
+#: src/anduinos_control_panel/app.py:3105
 msgid "On-device AI enabled"
 msgstr "Cihaz üzerinde çalışan yapay zekâ etkinleştirildi"
 
-#: src/anduinos_control_panel/app.py:3158
+#: src/anduinos_control_panel/app.py:3107
 msgid "On-device AI disabled"
 msgstr "Cihaz üzerinde çalışan yapay zekâ devre dışı bırakıldı"
 
-#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/app.py:3115
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Paket işlemi başarısız oldu. Gelişmiş Çıktı bölümünü gözden geçirin."
 
-#: src/anduinos_control_panel/app.py:3247
+#: src/anduinos_control_panel/app.py:3196
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "{command}, {status} çıkış koduyla sonlandı"
 
-#: src/anduinos_control_panel/app.py:3275
+#: src/anduinos_control_panel/app.py:3224
 msgid "Open a Control Panel topic"
 msgstr "Denetim Masası öğesini aç"
 
-#: src/anduinos_control_panel/app.py:3276
+#: src/anduinos_control_panel/app.py:3225
 msgid "TOPIC"
 msgstr "ÖĞE"
 
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:3233
 msgid "TERMS"
 msgstr "TERMLER"
 
-#: src/anduinos_control_panel/app.py:3351
+#: src/anduinos_control_panel/app.py:3300
 msgid "AnduinOS Control Panel"
 msgstr "AnduinOS Denetim Masası"
 
-#: src/anduinos_control_panel/app.py:3353
+#: src/anduinos_control_panel/app.py:3302
 msgid "AnduinOS Team"
 msgstr "AnduinOS Ekibi"
 
-#: src/anduinos_control_panel/app.py:3355
+#: src/anduinos_control_panel/app.py:3304
 msgid "Find and manage AnduinOS system settings."
 msgstr "AnduinOS sistem ayarlarını bulup yönetin."
 

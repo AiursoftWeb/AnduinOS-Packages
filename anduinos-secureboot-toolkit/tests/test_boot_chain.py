@@ -160,6 +160,15 @@ class BootChainTests(unittest.TestCase):
                 self.assertTrue(initial["supported"])
                 self.assertFalse(initial["legacy_stub"])
 
+                # Seed a stale pending=1 flag on both ESP copies to verify
+                # unlock_display_settings clears it alongside updating mode.
+                dirty = boot.format_grubenv({
+                    "anduinos_unlock_mode": "graphical",
+                    "anduinos_unlock_gfx_pending": "1",
+                })
+                for path in (vendor, fallback):
+                    (path / boot.UNLOCK_ENV_NAME).write_bytes(dirty)
+
                 updated = grub.unlock_display_settings("text", firmware, esp)
                 self.assertEqual(updated["mode"], "text")
                 verify.assert_called_once()
@@ -223,7 +232,7 @@ class BootChainTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid GRUB environment"):
                 boot.read_unlock_env(env_path)
 
-    def test_inspect_boot_display_state_reconciles_grub_cfg_and_esp_unlock_env(self):
+    def test_inspect_boot_display_state_single_source_of_truth(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             defaults = root / "grub"
@@ -241,7 +250,7 @@ class BootChainTests(unittest.TestCase):
             self.assertEqual(unenc["configured_mode"], "automatic")
             self.assertEqual(unenc["effective_mode"], "automatic")
             self.assertFalse(unenc["encrypted_unlock"])
-            self.assertIsNone(unenc["out_of_band"])
+            self.assertNotIn("out_of_band", unenc)
 
             (defaults_dir / "99-anduinos-control-panel.cfg").write_text(
                 'GRUB_TERMINAL_OUTPUT="console"\n', encoding="utf-8"
@@ -249,52 +258,45 @@ class BootChainTests(unittest.TestCase):
             unenc_text = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
             self.assertEqual(unenc_text["effective_mode"], "text-console")
             self.assertEqual(unenc_text["effective_unlock_mode"], "text")
-            self.assertIsNone(unenc_text["out_of_band"])
 
-            # 2. Encrypted installation: aligned text mode.
+            # 2. Encrypted installation: ESP unlock-grubenv is the sole text/graphical authority,
+            #    while 99-cfg supplies the graphical resolution preference.
             (vendor / "grub.cfg").write_text(
                 "anduinos_unlock aaaa bbbb /@root/boot/grub cccc\n", encoding="utf-8"
             )
+            (defaults_dir / "99-anduinos-control-panel.cfg").write_text(
+                'GRUB_GFXMODE="1440x900,1280x800,1280x720,1024x768,auto"\n', encoding="utf-8"
+            )
             (vendor / boot.UNLOCK_ENV_NAME).write_bytes(
                 boot.format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
             )
-            aligned_text = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
-            self.assertEqual(aligned_text["effective_mode"], "text-console")
-            self.assertEqual(aligned_text["effective_unlock_mode"], "text")
-            self.assertTrue(aligned_text["encrypted_unlock"])
-            self.assertIsNone(aligned_text["out_of_band"])
+            enc_text = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
+            self.assertEqual(enc_text["configured_mode"], "large-text")
+            self.assertEqual(enc_text["effective_mode"], "text-console")
+            self.assertEqual(enc_text["effective_unlock_mode"], "text")
+            self.assertTrue(enc_text["encrypted_unlock"])
 
-            # 3. GRUB "Switch back to graphical unlock" (ESP=graphical, 99-cfg=console):
-            #    ESP wins and flags out_of_band="boot_switch_graphical".
+            # 3. Switching back to graphical on ESP immediately restores the preserved resolution.
             (vendor / boot.UNLOCK_ENV_NAME).write_bytes(
                 boot.format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"})
             )
-            switched = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
-            self.assertEqual(switched["configured_mode"], "text-console")
-            self.assertEqual(switched["effective_mode"], "automatic")
-            self.assertEqual(switched["effective_unlock_mode"], "graphical")
-            self.assertEqual(switched["out_of_band"], "boot_switch_graphical")
+            enc_gfx = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
+            self.assertEqual(enc_gfx["effective_mode"], "large-text")
+            self.assertEqual(enc_gfx["effective_unlock_mode"], "graphical")
 
-            # 4. Watchdog fallback (ESP=text, 99-cfg=automatic):
-            #    ESP wins and flags out_of_band="watchdog_text".
+            # 4. Leftover GRUB_TERMINAL_OUTPUT="console" in 99-cfg while ESP=graphical maps to automatic.
             (defaults_dir / "99-anduinos-control-panel.cfg").write_text(
-                'GRUB_GFXMODE="auto"\n', encoding="utf-8"
+                'GRUB_TERMINAL_OUTPUT="console"\n', encoding="utf-8"
             )
-            (vendor / boot.UNLOCK_ENV_NAME).write_bytes(
-                boot.format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
-            )
-            watchdog = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
-            self.assertEqual(watchdog["configured_mode"], "automatic")
-            self.assertEqual(watchdog["effective_mode"], "text-console")
-            self.assertEqual(watchdog["effective_unlock_mode"], "text")
-            self.assertEqual(watchdog["out_of_band"], "watchdog_text")
+            leftover = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
+            self.assertEqual(leftover["effective_mode"], "automatic")
+            self.assertEqual(leftover["effective_unlock_mode"], "graphical")
 
-            # 5. Legacy cryptomount stub: always reports legacy text mode without drift.
+            # 5. Legacy cryptomount stub: always reports legacy text mode.
             (vendor / "grub.cfg").write_text("cryptomount -u aaaa\n", encoding="utf-8")
             legacy = boot.inspect_boot_display_state(defaults, defaults_dir, esp)
             self.assertTrue(legacy["legacy_stub"])
             self.assertEqual(legacy["effective_mode"], "text-console")
-            self.assertIsNone(legacy["out_of_band"])
 
     def test_both_architectures_deploy_update_and_preserve_other_loaders(self):
         for suffix in ("x64", "aa64"):

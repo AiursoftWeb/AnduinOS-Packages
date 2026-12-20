@@ -207,7 +207,7 @@ class ProbeTests(unittest.TestCase):
 
         self.assertEqual(mode, GRUB_DISPLAY_TEXT_CONSOLE)
 
-    def test_boot_display_state_reconciles_esp_watchdog_and_switch_back(self):
+    def test_boot_display_state_uses_single_source_per_system(self):
         from anduinos_secureboot.boot_chain import format_grubenv
 
         with tempfile.TemporaryDirectory() as directory:
@@ -219,28 +219,27 @@ class ProbeTests(unittest.TestCase):
             drop_ins.mkdir()
             vendor.mkdir(parents=True)
             defaults.write_text('GRUB_GFXMODE="auto"\n')
+            (drop_ins / "99-anduinos-control-panel.cfg").write_text(
+                'GRUB_GFXMODE="1440x900,1280x800,1280x720,1024x768,auto"\n'
+            )
             (vendor / "grub.cfg").write_text("anduinos_unlock --uuid abc\n")
 
-            # Watchdog switched ESP to text while 99-cfg still wants graphical
+            # Encrypted UEFI: ESP=text wins; 99-cfg keeps resolution preference cleanly.
             (vendor / "unlock-grubenv").write_bytes(
-                format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_pending": "0"})
+                format_grubenv({"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"})
             )
-            watchdog = read_boot_display_state(defaults, drop_ins, esp)
-            self.assertEqual(watchdog["configured_mode"], GRUB_DISPLAY_AUTOMATIC)
-            self.assertEqual(watchdog["effective_mode"], GRUB_DISPLAY_TEXT_CONSOLE)
-            self.assertEqual(watchdog["out_of_band"], "watchdog_text")
+            text_state = read_boot_display_state(defaults, drop_ins, esp)
+            self.assertEqual(text_state["configured_mode"], GRUB_DISPLAY_LARGE_TEXT)
+            self.assertEqual(text_state["effective_mode"], GRUB_DISPLAY_TEXT_CONSOLE)
+            self.assertNotIn("out_of_band", text_state)
 
-            # GRUB Switch back restored graphical while 99-cfg still says console
-            (drop_ins / "99-anduinos-control-panel.cfg").write_text(
-                'GRUB_TERMINAL_OUTPUT="console"\n'
-            )
+            # Switching back to graphical on ESP restores the preserved Large text resolution immediately.
             (vendor / "unlock-grubenv").write_bytes(
-                format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_pending": "0"})
+                format_grubenv({"anduinos_unlock_mode": "graphical", "anduinos_unlock_gfx_pending": "0"})
             )
-            switched = read_boot_display_state(defaults, drop_ins, esp)
-            self.assertEqual(switched["configured_mode"], GRUB_DISPLAY_TEXT_CONSOLE)
-            self.assertEqual(switched["effective_mode"], GRUB_DISPLAY_AUTOMATIC)
-            self.assertEqual(switched["out_of_band"], "boot_switch_graphical")
+            gfx_state = read_boot_display_state(defaults, drop_ins, esp)
+            self.assertEqual(gfx_state["effective_mode"], GRUB_DISPLAY_LARGE_TEXT)
+            self.assertNotIn("out_of_band", gfx_state)
 
     def test_preview_boot_policy_resolves_automatic_explicit_and_safety_constraints(self):
         single_ext4 = make_inspection(bfd="available", dual_boot=False)

@@ -387,7 +387,7 @@ class BootSettingsHelperTests(unittest.TestCase):
                 self.assertIn("GRUB_GFXMODE=", gfx_cfg)
                 self.assertEqual(update_grub.call_count, 3)
 
-    def test_text_console_and_graphical_modes_sync_encrypted_unlock_env(self):
+    def test_encrypted_uefi_uses_unlock_env_as_single_source_and_cleans_legacy_console(self):
         with tempfile.TemporaryDirectory() as directory:
             configuration = Path(directory) / "grub.d" / "99-anduinos-control-panel.cfg"
             state = {"mode": "graphical", "supported": True}
@@ -407,62 +407,157 @@ class BootSettingsHelperTests(unittest.TestCase):
             with (
                 patch.object(boot_settings_helper, "DEFAULT_CONFIGURATION_PATH", configuration),
                 patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
-                patch.object(boot_settings_helper, "update_grub"),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+                patch.object(boot_settings_helper, "_grub_cfg_is_synced", return_value=True) as synced,
                 patch.dict(sys.modules, {"anduinos_secureboot": fake_pkg, "anduinos_secureboot.grub": fake_grub}),
             ):
-                # Control Panel -> Text console updates encrypted unlock env to text.
-                boot_settings_helper.set_settings("unchanged", "text-console")
+                # 1. Fresh encrypted install (no 99-cfg): toggling Text console <-> Automatic
+                #    writes ESP unlock-grubenv only, never creates 99-cfg, and skips update-grub.
+                boot_settings_helper.set_settings("automatic", "text-console")
                 self.assertEqual(state["mode"], "text")
                 self.assertEqual(calls, [None, "text"])
+                self.assertFalse(configuration.exists())
+                update_grub.assert_not_called()
 
-                # Re-applying the same mode still writes ESP unlock-grubenv so
-                # applying after a watchdog fallback or GRUB switch-back mirrors
-                # EFI/BOOT/unlock-grubenv and clears any stale pending flag.
                 calls.clear()
-                boot_settings_helper.set_settings("unchanged", "text-console")
+                boot_settings_helper.set_settings("automatic", "automatic")
+                self.assertEqual(state["mode"], "graphical")
+                self.assertEqual(calls, [None, "graphical"])
+                self.assertFalse(configuration.exists())
+                update_grub.assert_not_called()
+
+                # 2. Save Large text mode -> writes GRUB_GFXMODE to 99-cfg and runs update-grub.
+                calls.clear()
+                boot_settings_helper.set_settings("automatic", "large-text")
+                self.assertEqual(state["mode"], "graphical")
+                self.assertEqual(update_grub.call_count, 1)
+                self.assertIn(f'GRUB_GFXMODE="{boot_settings_helper.LARGE_TEXT_GFXMODE}"', configuration.read_text())
+
+                # 3. Switch to Text console while Large text is saved: preserves GRUB_GFXMODE,
+                #    never writes GRUB_TERMINAL_OUTPUT="console", skips update-grub!
+                calls.clear()
+                boot_settings_helper.set_settings("automatic", "text-console")
+                self.assertEqual(state["mode"], "text")
+                self.assertEqual(calls, [None, "text"])
+                self.assertEqual(update_grub.call_count, 1)
+                cfg_text = configuration.read_text()
+                self.assertNotIn("GRUB_TERMINAL_OUTPUT=", cfg_text)
+                self.assertIn(f'GRUB_GFXMODE="{boot_settings_helper.LARGE_TEXT_GFXMODE}"', cfg_text)
+
+                # 4. While in Text console, changing ONLY timeout updates GRUB_TIMEOUT and
+                #    preserves existing GRUB_GFXMODE verbatim without adding console!
+                calls.clear()
+                boot_settings_helper.set_settings(10, "text-console")
+                self.assertEqual(state["mode"], "text")
+                self.assertEqual(calls, [None, "text"])
+                self.assertEqual(update_grub.call_count, 2)
+                cfg_after_timeout = configuration.read_text()
+                self.assertIn("GRUB_TIMEOUT=10\n", cfg_after_timeout)
+                self.assertIn(f'GRUB_GFXMODE="{boot_settings_helper.LARGE_TEXT_GFXMODE}"', cfg_after_timeout)
+                self.assertNotIn("GRUB_TERMINAL_OUTPUT=", cfg_after_timeout)
+
+                # 5. Legacy cleanup: leftover GRUB_TERMINAL_OUTPUT="console" in 99-cfg IS
+                #    stripped and triggers update-grub once even when staying in text-console!
+                configuration.write_text(
+                    "# Managed by AnduinOS Control Panel.\n"
+                    "ANDUINOS_BOOT_TIMEOUT_POLICY=automatic\n"
+                    'GRUB_TERMINAL_OUTPUT="console"\n'
+                )
+                calls.clear()
+                boot_settings_helper.set_settings("automatic", "text-console")
+                self.assertEqual(update_grub.call_count, 3)
+                self.assertNotIn("GRUB_TERMINAL_OUTPUT=", configuration.read_text())
                 self.assertEqual(calls, [None, "text"])
 
-                # Legacy timeout-only call does not touch unlock env.
+                # 6. Stale /boot/grub/grub.cfg still forces update-grub even when 99-cfg is unchanged.
+                synced.return_value = False
+                calls.clear()
+                boot_settings_helper.set_settings("automatic", "text-console")
+                self.assertEqual(update_grub.call_count, 4)
+                self.assertEqual(calls, [None, "text"])
+                synced.return_value = True
+
+                # 7. Legacy timeout-only call does not touch unlock env.
                 calls.clear()
                 boot_settings_helper.set_timeout(5)
                 self.assertEqual(calls, [])
 
-                # Control Panel -> Automatic restores encrypted unlock env to graphical.
-                calls.clear()
-                boot_settings_helper.set_settings("unchanged", "automatic")
-                self.assertEqual(state["mode"], "graphical")
-                self.assertEqual(calls, [None, "graphical"])
-
-                # Unencrypted / unsupported installations are untouched.
+                # 8. Unencrypted / unsupported installations write GRUB_TERMINAL_OUTPUT="console"
+                #    to 99-cfg and run update-grub without touching ESP.
                 state["supported"] = False
                 calls.clear()
+                before_calls = update_grub.call_count
                 boot_settings_helper.set_settings("unchanged", "text-console")
                 self.assertEqual(calls, [None])
-                self.assertEqual(state["mode"], "graphical")
+                self.assertEqual(update_grub.call_count, before_calls + 1)
+                self.assertIn('GRUB_TERMINAL_OUTPUT="console"\n', configuration.read_text())
 
-    def test_unlock_display_sync_tolerates_missing_toolkit_or_esp_errors(self):
+    def test_encrypted_uefi_fast_path_clears_pending_on_both_esp_copies(self):
+        from anduinos_secureboot import boot_chain, grub
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            configuration = root / "grub.d" / "99-anduinos-control-panel.cfg"
+            esp = root / "efi"
+            vendor = esp / "EFI/AnduinOS"
+            fallback = esp / "EFI/BOOT"
+            vendor.mkdir(parents=True)
+            fallback.mkdir(parents=True)
+            dirty_env = boot_chain.format_grubenv({
+                "anduinos_unlock_mode": "graphical",
+                "anduinos_unlock_gfx_pending": "1",
+            })
+            for directory_path in (vendor, fallback):
+                (directory_path / boot_chain.UNLOCK_ENV_NAME).write_bytes(dirty_env)
+
+            def fake_unlock(mode=None):
+                if mode is None:
+                    current = boot_chain.read_unlock_env(vendor / boot_chain.UNLOCK_ENV_NAME)
+                    return {"supported": True, "mode": current.get("anduinos_unlock_mode", "graphical")}
+                encoded = boot_chain.format_grubenv({
+                    "anduinos_unlock_mode": mode,
+                    "anduinos_unlock_gfx_pending": "0",
+                })
+                for directory_path in (vendor, fallback):
+                    (directory_path / boot_chain.UNLOCK_ENV_NAME).write_bytes(encoded)
+                return {"supported": True, "mode": mode}
+
+            with (
+                patch.object(boot_settings_helper, "DEFAULT_CONFIGURATION_PATH", configuration),
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
+                patch.object(boot_settings_helper, "update_grub") as update_grub,
+                patch.object(boot_settings_helper, "_grub_cfg_is_synced", return_value=True),
+                patch.object(grub, "unlock_display_settings", side_effect=fake_unlock),
+            ):
+                boot_settings_helper.set_settings("automatic", "text-console")
+                update_grub.assert_not_called()
+                expected = {"anduinos_unlock_mode": "text", "anduinos_unlock_gfx_pending": "0"}
+                self.assertEqual(boot_chain.read_unlock_env(vendor / boot_chain.UNLOCK_ENV_NAME), expected)
+                self.assertEqual(boot_chain.read_unlock_env(fallback / boot_chain.UNLOCK_ENV_NAME), expected)
+
+    def test_unlock_display_sync_handles_missing_toolkit_and_surfaces_write_errors(self):
         with tempfile.TemporaryDirectory() as directory:
             configuration = Path(directory) / "grub.d" / "99-anduinos-control-panel.cfg"
             fake_pkg = types.ModuleType("anduinos_secureboot")
             fake_grub = types.ModuleType("anduinos_secureboot.grub")
 
-            def failing_unlock(_mode=None):
+            def failing_write(mode=None):
+                if mode is None:
+                    return {"supported": True, "mode": "graphical"}
                 raise OSError("ESP read-only")
 
-            fake_grub.unlock_display_settings = failing_unlock
+            fake_grub.unlock_display_settings = failing_write
             fake_pkg.grub = fake_grub
 
-            stderr_buf = io.StringIO()
             with (
                 patch.object(boot_settings_helper, "DEFAULT_CONFIGURATION_PATH", configuration),
                 patch.object(boot_settings_helper, "CONFIGURATION_PATH", configuration),
                 patch.object(boot_settings_helper, "update_grub"),
+                patch.object(boot_settings_helper, "_grub_cfg_is_synced", return_value=True),
                 patch.dict(sys.modules, {"anduinos_secureboot": fake_pkg, "anduinos_secureboot.grub": fake_grub}),
-                redirect_stderr(stderr_buf),
+                self.assertRaisesRegex(OSError, "ESP read-only"),
             ):
-                boot_settings_helper.set_settings("unchanged", "text-console")
-            self.assertIn("ESP read-only", stderr_buf.getvalue())
-            self.assertIn('GRUB_TERMINAL_OUTPUT="console"\n', configuration.read_text())
+                boot_settings_helper.set_settings("automatic", "text-console")
 
             with (
                 patch.object(boot_settings_helper, "DEFAULT_CONFIGURATION_PATH", configuration),
@@ -581,7 +676,6 @@ class BootSettingsHelperTests(unittest.TestCase):
             "esp_mode": "text",
             "encrypted_unlock": True,
             "legacy_stub": False,
-            "out_of_band": "watchdog_text",
         }
         with (
             patch.object(boot_settings_helper.os, "geteuid", return_value=0),
