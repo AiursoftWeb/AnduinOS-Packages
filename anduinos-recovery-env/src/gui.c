@@ -171,6 +171,21 @@ static void select_group(lv_group_t *group)
     recovery_input_set_group(group);
 }
 
+static void clear_active_scroll(lv_event_t *event)
+{
+    if (lv_event_get_target(event) == active_scroll) {
+        active_scroll = NULL;
+    }
+}
+
+static void set_active_scroll(lv_obj_t *obj)
+{
+    active_scroll = obj;
+    if (obj) {
+        lv_obj_add_event_cb(obj, clear_active_scroll, LV_EVENT_DELETE, NULL);
+    }
+}
+
 static lv_obj_t *label(lv_obj_t *parent, const char *text, unsigned color)
 {
     lv_obj_t *widget = lv_label_create(parent);
@@ -439,7 +454,7 @@ static void listed(jv report)
     lv_obj_set_style_pad_row(list, 0, 0);
     lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(list, LV_DIR_VER);
-    active_scroll = list;
+    set_active_scroll(list);
     for (int i = 0; i < snapshot_count; i++) {
         jv record = jv_array_get(jv_copy(records), i);
         if (jv_get_kind(record) != JV_KIND_OBJECT) {
@@ -533,7 +548,7 @@ static void information(jv report)
     lv_obj_set_flex_flow(list, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_scroll_dir(list, LV_DIR_VER);
     lv_group_add_obj(main_group, list);
-    active_scroll = list;
+    set_active_scroll(list);
     for (int i = 0; i < jv_array_length(jv_copy(groups)); i++) {
         jv group = jv_array_get(jv_copy(groups), i);
         jv rows = field(group, "rows");
@@ -593,7 +608,7 @@ static void show_error_details(lv_event_t *event)
     lv_obj_set_width(log, lv_pct(100));
     lv_obj_set_flex_grow(log, 1);
     lv_obj_set_scroll_dir(log, LV_DIR_VER);
-    active_scroll = log;
+    set_active_scroll(log);
     lv_obj_t *text = label(log, failure_details, 0xf0f0f0);
     lv_label_set_long_mode(text, LV_LABEL_LONG_WRAP);
     lv_group_add_obj(main_group, log);
