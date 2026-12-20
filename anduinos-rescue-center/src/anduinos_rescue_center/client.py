@@ -241,6 +241,23 @@ def diagnose_boot(
     return _json_action(["diagnose-boot", path, identity], tr("Boot diagnosis failed"), run=run)
 
 
+def enroll_boot_mok(
+    path: str,
+    identity: str,
+    esp_identity: str,
+    *,
+    run: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+) -> dict[str, Any]:
+    if len(esp_identity) != 64:
+        raise ValueError(tr("Invalid EFI partition identity"))
+    return _json_action(
+        ["enroll-mok", path, identity, esp_identity],
+        tr("Boot certificate enrollment failed"),
+        run=run,
+        timeout=120,
+    )
+
+
 def repair_boot(
     path: str,
     identity: str,

@@ -51,6 +51,15 @@ the currently running root filesystem.
   it does not invent a percentage for operations of unpredictable duration.
   For Btrfs installations, the selected `@root` subvolume is mounted directly
   as the chroot root, so GRUB can resolve the device containing `/boot/grub`.
+  When UEFI Secure Boot is enabled on a target using the native AnduinOS GRUB,
+  diagnosis also checks read-only whether the firmware MOK list trusts the
+  target's existing public certificate (verified against the installed
+  `grub*.efi` with `sbverify`). If firmware trust is absent (for example after
+  a motherboard swap or BIOS reset), Rescue Center offers a narrow
+  **Enroll boot certificate** action that queues the verified public `.der`
+  certificate into UEFI NVRAM via `mokutil --import` (password `123456`,
+  `--timeout -1`) without reading private keys, generating certificates, or
+  writing to the target disk or EFI System Partition.
 - The emergency terminal is an advanced Live-only root shell in the selected
   offline system. On the standard Btrfs layout, `@home` is mounted at `/home`
   for the terminal and unmounted on exit. On the standard ext4 layout, Home

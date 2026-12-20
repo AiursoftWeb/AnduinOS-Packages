@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-rescue-center\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 11:09+0000\n"
+"POT-Creation-Date: 2026-12-20 15:47+0000\n"
 "PO-Revision-Date: 2026-09-27 00:00+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: th_TH\n"
@@ -50,7 +50,7 @@ msgstr ""
 msgid "The passwordless rescue helper is restricted to AnduinOS Live"
 msgstr "เครื่องมือช่วยกู้คืนโดยไม่ต้องใช้รหัสผ่านใช้ได้เฉพาะกับ AnduinOS Live"
 
-#: src/anduinos_rescue_center/app.py:184 src/anduinos_rescue_center/app.py:190
+#: src/anduinos_rescue_center/app.py:185 src/anduinos_rescue_center/app.py:191
 #, python-brace-format
 msgid "Unknown size"
 msgstr "ไม่ทราบขนาด"
@@ -203,15 +203,16 @@ msgstr "โวลุ่มที่เข้ารหัส"
 msgid "unknown partition"
 msgstr "พาร์ติชันที่ไม่รู้จัก"
 
-#: src/anduinos_rescue_center/app.py:782 src/anduinos_rescue_center/app.py:1320
-#: src/anduinos_rescue_center/app.py:1465
-#: src/anduinos_rescue_center/app.py:1494
-#: src/anduinos_rescue_center/app.py:1495
-#: src/anduinos_rescue_center/app.py:1496
-#: src/anduinos_rescue_center/app.py:1497
+#: src/anduinos_rescue_center/app.py:782 src/anduinos_rescue_center/app.py:1324
+#: src/anduinos_rescue_center/app.py:1469
 #: src/anduinos_rescue_center/app.py:1498
-#: src/anduinos_rescue_center/app.py:1920
-#: src/anduinos_rescue_center/app.py:1923
+#: src/anduinos_rescue_center/app.py:1499
+#: src/anduinos_rescue_center/app.py:1500
+#: src/anduinos_rescue_center/app.py:1501
+#: src/anduinos_rescue_center/app.py:1502
+#: src/anduinos_rescue_center/app.py:1942
+#: src/anduinos_rescue_center/app.py:1945
+#: src/anduinos_rescue_center/app.py:1975
 #, python-brace-format
 msgid "Unknown"
 msgstr "ไม่ทราบ"
@@ -275,11 +276,12 @@ msgstr ""
 msgid "Disk password or emergency recovery key"
 msgstr "รหัสผ่านดิสก์หรือคีย์กู้ภัยฉุกเฉิน"
 
-#: src/anduinos_rescue_center/app.py:871 src/anduinos_rescue_center/app.py:1380
-#: src/anduinos_rescue_center/app.py:1535
-#: src/anduinos_rescue_center/app.py:2002
-#: src/anduinos_rescue_center/app.py:2260
-#: src/anduinos_rescue_center/app.py:2302
+#: src/anduinos_rescue_center/app.py:871 src/anduinos_rescue_center/app.py:1384
+#: src/anduinos_rescue_center/app.py:1539
+#: src/anduinos_rescue_center/app.py:2042
+#: src/anduinos_rescue_center/app.py:2096
+#: src/anduinos_rescue_center/app.py:2354
+#: src/anduinos_rescue_center/app.py:2396
 #, python-brace-format
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -314,14 +316,15 @@ msgstr "กำลังตรวจสอบข้อมูลระบุดิ
 msgid "Could not open this installation"
 msgstr "เปิดการติดตั้งนี้ไม่ได้"
 
-#: src/anduinos_rescue_center/app.py:930 src/anduinos_rescue_center/app.py:1359
-#: src/anduinos_rescue_center/app.py:1412
-#: src/anduinos_rescue_center/app.py:1425
-#: src/anduinos_rescue_center/app.py:1441
-#: src/anduinos_rescue_center/app.py:1587
-#: src/anduinos_rescue_center/app.py:1762
-#: src/anduinos_rescue_center/app.py:2104
-#: src/anduinos_rescue_center/app.py:2333
+#: src/anduinos_rescue_center/app.py:930 src/anduinos_rescue_center/app.py:1363
+#: src/anduinos_rescue_center/app.py:1416
+#: src/anduinos_rescue_center/app.py:1429
+#: src/anduinos_rescue_center/app.py:1445
+#: src/anduinos_rescue_center/app.py:1591
+#: src/anduinos_rescue_center/app.py:1767
+#: src/anduinos_rescue_center/app.py:2074
+#: src/anduinos_rescue_center/app.py:2198
+#: src/anduinos_rescue_center/app.py:2427
 #, python-brace-format
 msgid "Close"
 msgstr "ปิด"
@@ -335,7 +338,7 @@ msgstr "เลือกระบบอื่น"
 #: src/anduinos_rescue_center/app.py:1025
 #: src/anduinos_rescue_center/app.py:1096
 #: src/anduinos_rescue_center/app.py:1204
-#: src/anduinos_rescue_center/app.py:2137
+#: src/anduinos_rescue_center/app.py:2231
 #, python-brace-format
 msgid "Snapshots & restore"
 msgstr "สแนปช็อตและการกู้คืน"
@@ -379,7 +382,7 @@ msgstr "ขั้นสูง"
 #: src/anduinos_rescue_center/app.py:1032
 #: src/anduinos_rescue_center/app.py:1098
 #: src/anduinos_rescue_center/app.py:1235
-#: src/anduinos_rescue_center/app.py:1300
+#: src/anduinos_rescue_center/app.py:1304
 #, python-brace-format
 msgid "Emergency terminal"
 msgstr "เทอร์มินัลฉุกเฉิน"
@@ -427,7 +430,7 @@ msgid "Create a recovery point or roll back the system."
 msgstr "สร้างจุดกู้คืนหรือย้อนระบบกลับ"
 
 #: src/anduinos_rescue_center/app.py:1214
-#: src/anduinos_rescue_center/app.py:1791
+#: src/anduinos_rescue_center/app.py:1796
 #, python-brace-format
 msgid "Diagnose and repair boot"
 msgstr "วินิจฉัยและซ่อมแซมการบูต"
@@ -467,7 +470,7 @@ msgstr "เปิดเชลล์สำหรับผู้เชี่ยว
 msgid "Review the installation before making changes."
 msgstr "ตรวจสอบการติดตั้งก่อนทำการเปลี่ยนแปลง"
 
-#: src/anduinos_rescue_center/app.py:1290
+#: src/anduinos_rescue_center/app.py:1294
 #, python-brace-format
 msgid ""
 "Snapshot restore is available only for the standard AnduinOS Btrfs layout. "
@@ -476,19 +479,19 @@ msgstr ""
 "การกู้คืนสแนปชอตใช้ได้เฉพาะกับผัง Btrfs มาตรฐานของ AnduinOS "
 "การกู้คืนไฟล์และการรีเซ็ตรหัสผ่านยังใช้ได้ที่นี่"
 
-#: src/anduinos_rescue_center/app.py:1301
+#: src/anduinos_rescue_center/app.py:1305
 #, python-brace-format
 msgid ""
 "Open a root shell inside the selected offline system. Commands can change or "
 "delete its files."
 msgstr "เปิดเชลล์ root ภายในระบบออฟไลน์ที่เลือก คำสั่งอาจเปลี่ยนแปลงหรือลบไฟล์ในระบบได้"
 
-#: src/anduinos_rescue_center/app.py:1319
+#: src/anduinos_rescue_center/app.py:1323
 #, python-brace-format
 msgid "Target partition"
 msgstr "พาร์ติชันเป้าหมาย"
 
-#: src/anduinos_rescue_center/app.py:1324
+#: src/anduinos_rescue_center/app.py:1328
 #, python-brace-format
 msgid ""
 "The terminal will show the target partition before entering it. Type exit "
@@ -498,28 +501,28 @@ msgstr ""
 "เทอร์มินัลจะแสดงพาร์ทิชันเป้าหมายก่อนเข้าสู่พาร์ทิชันนั้น พิมพ์ exit เมื่อเสร็จแล้ว "
 "การกู้คืนจะยกเลิกการเมานต์ระบบไฟล์ชั่วคราว และแจ้งหากการเก็บกวาดล้มเหลว"
 
-#: src/anduinos_rescue_center/app.py:1334
+#: src/anduinos_rescue_center/app.py:1338
 #, python-brace-format
 msgid "Open target terminal"
 msgstr "เปิดเทอร์มินัลของระบบเป้าหมาย"
 
-#: src/anduinos_rescue_center/app.py:1340
+#: src/anduinos_rescue_center/app.py:1344
 #, python-brace-format
 msgid "Open Live terminal instead"
 msgstr "เปิดเทอร์มินัล Live แทน"
 
-#: src/anduinos_rescue_center/app.py:1356
-#: src/anduinos_rescue_center/app.py:1409
+#: src/anduinos_rescue_center/app.py:1360
+#: src/anduinos_rescue_center/app.py:1413
 #, python-brace-format
 msgid "Could not open terminal"
 msgstr "เปิดเทอร์มินัลไม่ได้"
 
-#: src/anduinos_rescue_center/app.py:1374
+#: src/anduinos_rescue_center/app.py:1378
 #, python-brace-format
 msgid "Open an expert root shell?"
 msgstr "เปิดเชลล์ root สำหรับผู้เชี่ยวชาญหรือไม่"
 
-#: src/anduinos_rescue_center/app.py:1376
+#: src/anduinos_rescue_center/app.py:1380
 #, python-brace-format
 msgid ""
 "Target: {path}\n"
@@ -532,45 +535,45 @@ msgstr ""
 "เชลล์นี้สามารถเปลี่ยนแปลงระบบที่ติดตั้งแบบออฟไลน์นี้ได้โดยไม่มีข้อจำกัด และยังเข้าถึงฮาร์ดแวร์ของ "
 "Live ได้ด้วย ใช้เชลล์นี้เฉพาะเมื่อคุณเข้าใจคำสั่งที่จะใช้เท่านั้น"
 
-#: src/anduinos_rescue_center/app.py:1381
+#: src/anduinos_rescue_center/app.py:1385
 #, python-brace-format
 msgid "Open terminal"
 msgstr "เปิดเทอร์มินัล"
 
-#: src/anduinos_rescue_center/app.py:1422
+#: src/anduinos_rescue_center/app.py:1426
 #, python-brace-format
 msgid "Close the emergency terminal first"
 msgstr "ปิดเทอร์มินัลฉุกเฉินก่อน"
 
-#: src/anduinos_rescue_center/app.py:1423
+#: src/anduinos_rescue_center/app.py:1427
 #, python-brace-format
 msgid ""
 "Finish copying your files and close the emergency terminal. Rescue Center "
 "will then unmount the disk."
 msgstr "คัดลอกไฟล์ให้เสร็จแล้วปิดเทอร์มินัลฉุกเฉิน จากนั้น Rescue Center จะปลดดิสก์"
 
-#: src/anduinos_rescue_center/app.py:1438
-#: src/anduinos_rescue_center/client.py:366
+#: src/anduinos_rescue_center/app.py:1442
+#: src/anduinos_rescue_center/client.py:383
 #, python-brace-format
 msgid "Could not release the recovery disk"
 msgstr "ไม่สามารถปล่อยดิสก์กู้ภัยได้"
 
-#: src/anduinos_rescue_center/app.py:1446
+#: src/anduinos_rescue_center/app.py:1450
 #, python-brace-format
 msgid "Unmounting recovery filesystems"
 msgstr "กำลังปลดระบบไฟล์กู้ภัย"
 
-#: src/anduinos_rescue_center/app.py:1447
+#: src/anduinos_rescue_center/app.py:1451
 #, python-brace-format
 msgid "Please wait before closing Rescue Center or starting installation."
 msgstr "กรุณารอเล็กน้อยก่อนปิด Rescue Center หรือเริ่มการติดตั้ง"
 
-#: src/anduinos_rescue_center/app.py:1455
+#: src/anduinos_rescue_center/app.py:1459
 #, python-brace-format
 msgid "Reset a local password"
 msgstr "รีเซ็ตรหัสผ่านบัญชีภายในเครื่อง"
 
-#: src/anduinos_rescue_center/app.py:1456
+#: src/anduinos_rescue_center/app.py:1460
 #, python-brace-format
 msgid ""
 "Choose an account on the offline installation. Existing encrypted login "
@@ -578,33 +581,33 @@ msgid ""
 msgstr ""
 "เลือกบัญชีในการติดตั้งแบบออฟไลน์ พวงกุญแจเข้าสู่ระบบที่เข้ารหัสไว้จะไม่ถูกปลดล็อกเมื่อรีเซ็ตรหัสผ่าน"
 
-#: src/anduinos_rescue_center/app.py:1458
+#: src/anduinos_rescue_center/app.py:1462
 #, python-brace-format
 msgid "Local accounts"
 msgstr "บัญชีภายในเครื่อง"
 
-#: src/anduinos_rescue_center/app.py:1470
+#: src/anduinos_rescue_center/app.py:1474
 #, python-brace-format
 msgid "Password locked"
 msgstr "รหัสผ่านถูกล็อก"
 
-#: src/anduinos_rescue_center/app.py:1471
-#: src/anduinos_rescue_center/app.py:1536
+#: src/anduinos_rescue_center/app.py:1475
+#: src/anduinos_rescue_center/app.py:1540
 #, python-brace-format
 msgid "Reset password"
 msgstr "รีเซ็ตรหัสผ่าน"
 
-#: src/anduinos_rescue_center/app.py:1480
+#: src/anduinos_rescue_center/app.py:1484
 #, python-brace-format
 msgid "No local accounts found"
 msgstr "ไม่พบบัญชีภายในเครื่อง"
 
-#: src/anduinos_rescue_center/app.py:1487
+#: src/anduinos_rescue_center/app.py:1491
 #, python-brace-format
 msgid "Know what you are repairing"
 msgstr "ตรวจสอบข้อมูลก่อนซ่อมแซม"
 
-#: src/anduinos_rescue_center/app.py:1488
+#: src/anduinos_rescue_center/app.py:1492
 #, python-brace-format
 msgid ""
 "Information read from the selected offline installation. Its device identity "
@@ -613,79 +616,79 @@ msgstr ""
 "ข้อมูลที่อ่านจากการติดตั้งแบบออฟไลน์ที่เลือก "
 "ระบบจะตรวจสอบอัตลักษณ์อุปกรณ์อีกครั้งก่อนดำเนินการแต่ละครั้ง"
 
-#: src/anduinos_rescue_center/app.py:1490
+#: src/anduinos_rescue_center/app.py:1494
 #, python-brace-format
 msgid "System"
 msgstr "ระบบ"
 
-#: src/anduinos_rescue_center/app.py:1493
+#: src/anduinos_rescue_center/app.py:1497
 #, python-brace-format
 msgid "Operating system"
 msgstr "ระบบปฏิบัติการ"
 
-#: src/anduinos_rescue_center/app.py:1494
+#: src/anduinos_rescue_center/app.py:1498
 #, python-brace-format
 msgid "Version"
 msgstr "เวอร์ชัน"
 
-#: src/anduinos_rescue_center/app.py:1495
+#: src/anduinos_rescue_center/app.py:1499
 #, python-brace-format
 msgid "Computer name"
 msgstr "ชื่อคอมพิวเตอร์"
 
-#: src/anduinos_rescue_center/app.py:1496
+#: src/anduinos_rescue_center/app.py:1500
 #, python-brace-format
 msgid "Filesystem"
 msgstr "ระบบไฟล์"
 
-#: src/anduinos_rescue_center/app.py:1497
+#: src/anduinos_rescue_center/app.py:1501
 #, python-brace-format
 msgid "Partition"
 msgstr "พาร์ทิชัน"
 
-#: src/anduinos_rescue_center/app.py:1498
+#: src/anduinos_rescue_center/app.py:1502
 #, python-brace-format
 msgid "Installed kernels"
 msgstr "เคอร์เนลที่ติดตั้ง"
 
-#: src/anduinos_rescue_center/app.py:1511
+#: src/anduinos_rescue_center/app.py:1515
 #, python-brace-format
 msgid "Snapshots"
 msgstr "สแนปชอต"
 
-#: src/anduinos_rescue_center/app.py:1513
+#: src/anduinos_rescue_center/app.py:1517
 #, python-brace-format
 msgid "Available"
 msgstr "พร้อมใช้งาน"
 
-#: src/anduinos_rescue_center/app.py:1515
+#: src/anduinos_rescue_center/app.py:1519
 #, python-brace-format
 msgid "Requires the standard AnduinOS Btrfs layout"
 msgstr "ต้องใช้รูปแบบ Btrfs มาตรฐานของ AnduinOS"
 
-#: src/anduinos_rescue_center/app.py:1516
-#: src/anduinos_rescue_center/app.py:1919
-#: src/anduinos_rescue_center/app.py:2233
+#: src/anduinos_rescue_center/app.py:1520
+#: src/anduinos_rescue_center/app.py:1941
+#: src/anduinos_rescue_center/app.py:2327
 #, python-brace-format
 msgid "Unavailable"
 msgstr "ไม่พร้อมใช้งาน"
 
-#: src/anduinos_rescue_center/app.py:1521
+#: src/anduinos_rescue_center/app.py:1525
 #, python-brace-format
 msgid "New password"
 msgstr "รหัสผ่านใหม่"
 
-#: src/anduinos_rescue_center/app.py:1522
+#: src/anduinos_rescue_center/app.py:1526
 #, python-brace-format
 msgid "Confirm new password"
 msgstr "ยืนยันรหัสผ่านใหม่"
 
-#: src/anduinos_rescue_center/app.py:1528
+#: src/anduinos_rescue_center/app.py:1532
 #, python-brace-format
 msgid "Reset the password for {username}?"
 msgstr "รีเซ็ตรหัสผ่านของ {username} หรือไม่?"
 
-#: src/anduinos_rescue_center/app.py:1530
+#: src/anduinos_rescue_center/app.py:1534
 #, python-brace-format
 msgid ""
 "This changes the local login password on the selected offline system. It "
@@ -694,113 +697,113 @@ msgstr ""
 "การดำเนินการนี้จะเปลี่ยนรหัสผ่านเข้าสู่ระบบภายในเครื่องของระบบออฟไลน์ที่เลือก "
 "แต่จะไม่ปลดล็อกพวงกุญแจเข้าสู่ระบบที่เข้ารหัสซึ่งมีอยู่"
 
-#: src/anduinos_rescue_center/app.py:1557
+#: src/anduinos_rescue_center/app.py:1561
 #, python-brace-format
 msgid "Resetting the password"
 msgstr "กำลังรีเซ็ตรหัสผ่าน"
 
-#: src/anduinos_rescue_center/app.py:1558
+#: src/anduinos_rescue_center/app.py:1562
 #, python-brace-format
 msgid "Writing the new local account password safely…"
 msgstr "กำลังบันทึกรหัสผ่านบัญชีภายในเครื่องใหม่อย่างปลอดภัย…"
 
-#: src/anduinos_rescue_center/app.py:1584
+#: src/anduinos_rescue_center/app.py:1588
 #, python-brace-format
 msgid "Password reset complete"
 msgstr "รีเซ็ตรหัสผ่านเสร็จแล้ว"
 
-#: src/anduinos_rescue_center/app.py:1585
+#: src/anduinos_rescue_center/app.py:1589
 #, python-brace-format
 msgid "The local login password for {username} was changed."
 msgstr "เปลี่ยนรหัสผ่านเข้าสู่ระบบภายในเครื่องของ {username} แล้ว"
 
-#: src/anduinos_rescue_center/app.py:1612
+#: src/anduinos_rescue_center/app.py:1616
 #, python-brace-format
 msgid "Browse and copy your files"
 msgstr "เรียกดูและคัดลอกไฟล์ของคุณ"
 
-#: src/anduinos_rescue_center/app.py:1613
+#: src/anduinos_rescue_center/app.py:1617
 #, python-brace-format
 msgid "Explore this offline installation without modifying its files."
 msgstr "สำรวจระบบที่ติดตั้งไว้นี้แบบออฟไลน์โดยไม่แก้ไขไฟล์"
 
-#: src/anduinos_rescue_center/app.py:1625
+#: src/anduinos_rescue_center/app.py:1629
 #, python-brace-format
 msgid "Parent folder"
 msgstr "โฟลเดอร์หลัก"
 
-#: src/anduinos_rescue_center/app.py:1655
+#: src/anduinos_rescue_center/app.py:1660
 #, python-brace-format
 msgid "Opening offline files"
 msgstr "กำลังเปิดไฟล์ออฟไลน์"
 
-#: src/anduinos_rescue_center/app.py:1656
+#: src/anduinos_rescue_center/app.py:1661
 #, python-brace-format
 msgid "Reading this folder without changing the installed system…"
 msgstr "กำลังอ่านโฟลเดอร์นี้โดยไม่เปลี่ยนแปลงระบบที่ติดตั้ง…"
 
-#: src/anduinos_rescue_center/app.py:1684
+#: src/anduinos_rescue_center/app.py:1689
 #, python-brace-format
 msgid "File"
 msgstr "ไฟล์"
 
-#: src/anduinos_rescue_center/app.py:1685
+#: src/anduinos_rescue_center/app.py:1690
 #, python-brace-format
 msgid "Folder"
 msgstr "โฟลเดอร์"
 
-#: src/anduinos_rescue_center/app.py:1686
+#: src/anduinos_rescue_center/app.py:1691
 #, python-brace-format
 msgid "Other"
 msgstr "อื่นๆ"
 
-#: src/anduinos_rescue_center/app.py:1694
+#: src/anduinos_rescue_center/app.py:1699
 #, python-brace-format
 msgid "Copy out"
 msgstr "คัดลอกออก"
 
-#: src/anduinos_rescue_center/app.py:1705
+#: src/anduinos_rescue_center/app.py:1710
 #, python-brace-format
 msgid "This folder contains more items"
 msgstr "โฟลเดอร์นี้มีรายการเพิ่มเติม"
 
-#: src/anduinos_rescue_center/app.py:1706
+#: src/anduinos_rescue_center/app.py:1711
 #, python-brace-format
 msgid "Only the first 5,000 entries are shown."
 msgstr "แสดงเฉพาะ 5,000 รายการแรก"
 
-#: src/anduinos_rescue_center/app.py:1718
+#: src/anduinos_rescue_center/app.py:1723
 #, python-brace-format
 msgid "Could not read offline files"
 msgstr "อ่านไฟล์ออฟไลน์ไม่ได้"
 
-#: src/anduinos_rescue_center/app.py:1720
-#: src/anduinos_rescue_center/app.py:2242
+#: src/anduinos_rescue_center/app.py:1725
+#: src/anduinos_rescue_center/app.py:2336
 #, python-brace-format
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
 
-#: src/anduinos_rescue_center/app.py:1729
+#: src/anduinos_rescue_center/app.py:1734
 #, python-brace-format
 msgid "Choose where to copy this item"
 msgstr "เลือกตำแหน่งที่จะคัดลอกรายการนี้"
 
-#: src/anduinos_rescue_center/app.py:1748
+#: src/anduinos_rescue_center/app.py:1753
 #, python-brace-format
 msgid "Copying rescued data"
 msgstr "กำลังคัดลอกข้อมูลที่กู้คืน"
 
-#: src/anduinos_rescue_center/app.py:1749
+#: src/anduinos_rescue_center/app.py:1754
 #, python-brace-format
 msgid "Keep the computer powered on until copying finishes."
 msgstr "เปิดคอมพิวเตอร์ทิ้งไว้จนกว่าการคัดลอกจะเสร็จสิ้น"
 
-#: src/anduinos_rescue_center/app.py:1759
+#: src/anduinos_rescue_center/app.py:1764
 #, python-brace-format
 msgid "Copy complete"
 msgstr "คัดลอกเสร็จแล้ว"
 
-#: src/anduinos_rescue_center/app.py:1760
+#: src/anduinos_rescue_center/app.py:1765
 #, python-brace-format
 msgid ""
 "The rescued item was copied to:\n"
@@ -809,12 +812,12 @@ msgstr ""
 "คัดลอกรายการที่กู้คืนไปยัง:\n"
 "{path}"
 
-#: src/anduinos_rescue_center/app.py:1786
+#: src/anduinos_rescue_center/app.py:1791
 #, python-brace-format
 msgid "Check boot again"
 msgstr "ตรวจสอบการบูตอีกครั้ง"
 
-#: src/anduinos_rescue_center/app.py:1792
+#: src/anduinos_rescue_center/app.py:1797
 #, python-brace-format
 msgid ""
 "Inspect this offline installation before making changes. Repair is offered "
@@ -823,27 +826,32 @@ msgstr ""
 "ตรวจสอบระบบที่ติดตั้งไว้ออฟไลน์นี้ก่อนทำการเปลี่ยนแปลง จะมีตัวเลือกซ่อมแซมก็ต่อเมื่อระบุพาร์ติชัน "
 "EFI บนดิสก์ที่เลือกได้"
 
-#: src/anduinos_rescue_center/app.py:1801
+#: src/anduinos_rescue_center/app.py:1806
 #, python-brace-format
 msgid "Rebuild AnduinOS boot"
 msgstr "สร้างระบบบูต AnduinOS ใหม่"
 
-#: src/anduinos_rescue_center/app.py:1807
+#: src/anduinos_rescue_center/app.py:1812
+#, python-brace-format
+msgid "Enroll boot certificate"
+msgstr "ลงทะเบียนใบรับรองการบูต"
+
+#: src/anduinos_rescue_center/app.py:1818
 #, python-brace-format
 msgid "Boot path"
 msgstr "เส้นทางการบูต"
 
-#: src/anduinos_rescue_center/app.py:1811
+#: src/anduinos_rescue_center/app.py:1822
 #, python-brace-format
 msgid "View last repair output"
 msgstr "ดูผลการซ่อมล่าสุด"
 
-#: src/anduinos_rescue_center/app.py:1835
+#: src/anduinos_rescue_center/app.py:1846
 #, python-brace-format
 msgid "Checking the offline boot path"
 msgstr "กำลังตรวจสอบเส้นทางบูตแบบออฟไลน์"
 
-#: src/anduinos_rescue_center/app.py:1837
+#: src/anduinos_rescue_center/app.py:1848
 #, python-brace-format
 msgid ""
 "Reading the installed kernel, GRUB configuration, EFI files and firmware "
@@ -852,119 +860,186 @@ msgstr ""
 "กำลังอ่านเคอร์เนลที่ติดตั้ง การกำหนดค่า GRUB ไฟล์ EFI และรายการเฟิร์มแวร์ "
 "โดยไม่มีการเปลี่ยนแปลง…"
 
-#: src/anduinos_rescue_center/app.py:1881
+#: src/anduinos_rescue_center/app.py:1893
 #, python-brace-format
 msgid "{count} boot issue found"
 msgid_plural "{count} boot issues found"
 msgstr[0] "พบปัญหาการบูต {count} รายการ"
 
-#: src/anduinos_rescue_center/app.py:1895
+#: src/anduinos_rescue_center/app.py:1907
 #, python-brace-format
 msgid "Static boot checks passed"
 msgstr "การตรวจสอบการบูตแบบคงที่ผ่านแล้ว"
 
-#: src/anduinos_rescue_center/app.py:1898
+#: src/anduinos_rescue_center/app.py:1910
 #, python-brace-format
 msgid ""
 "Static boot checks found no missing component. A real reboot is still "
 "required."
 msgstr "การตรวจสอบบูตแบบคงที่ไม่พบส่วนประกอบที่ขาดหายไป ยังต้องรีบูตจริง"
 
-#: src/anduinos_rescue_center/app.py:1912
+#: src/anduinos_rescue_center/app.py:1934
 #, python-brace-format
 msgid "{complete} of {total}"
 msgstr "{complete} จาก {total}"
 
-#: src/anduinos_rescue_center/app.py:1917
-#: src/anduinos_rescue_center/app.py:1933
+#: src/anduinos_rescue_center/app.py:1939
+#: src/anduinos_rescue_center/app.py:1955
 #, python-brace-format
 msgid "Found"
 msgstr "พบแล้ว"
 
-#: src/anduinos_rescue_center/app.py:1918
-#: src/anduinos_rescue_center/app.py:1939
+#: src/anduinos_rescue_center/app.py:1940
+#: src/anduinos_rescue_center/app.py:1961
+#: src/anduinos_rescue_center/app.py:1974
 #, python-brace-format
 msgid "Missing"
 msgstr "หายไป"
 
-#: src/anduinos_rescue_center/app.py:1923
+#: src/anduinos_rescue_center/app.py:1945
 #, python-brace-format
 msgid "Selected installation"
 msgstr "การติดตั้งที่เลือก"
 
-#: src/anduinos_rescue_center/app.py:1925
+#: src/anduinos_rescue_center/app.py:1947
 #, python-brace-format
 msgid "EFI partition"
 msgstr "พาร์ติชัน EFI"
 
-#: src/anduinos_rescue_center/app.py:1926
+#: src/anduinos_rescue_center/app.py:1948
 #, python-brace-format
 msgid "Not identified"
 msgstr "ไม่สามารถระบุได้"
 
-#: src/anduinos_rescue_center/app.py:1930
+#: src/anduinos_rescue_center/app.py:1952
 #, python-brace-format
 msgid "Kernel and initrd pairs"
 msgstr "คู่เคอร์เนลและ initrd"
 
-#: src/anduinos_rescue_center/app.py:1932
+#: src/anduinos_rescue_center/app.py:1954
 #, python-brace-format
 msgid "GRUB kernel entry"
 msgstr "รายการเคอร์เนล GRUB"
 
-#: src/anduinos_rescue_center/app.py:1933
+#: src/anduinos_rescue_center/app.py:1955
 #, python-brace-format
 msgid "Missing or incomplete"
 msgstr "ขาดหายหรือไม่สมบูรณ์"
 
-#: src/anduinos_rescue_center/app.py:1938
+#: src/anduinos_rescue_center/app.py:1960
 #, python-brace-format
 msgid "AnduinOS EFI loader"
 msgstr "ตัวโหลด EFI ของ AnduinOS"
 
-#: src/anduinos_rescue_center/app.py:1939
+#: src/anduinos_rescue_center/app.py:1961
 #, python-brace-format
 msgid "Present"
 msgstr "มีอยู่"
 
-#: src/anduinos_rescue_center/app.py:1943
+#: src/anduinos_rescue_center/app.py:1965
 #, python-brace-format
 msgid "Firmware boot entry"
 msgstr "รายการบูตของเฟิร์มแวร์"
 
-#: src/anduinos_rescue_center/app.py:1964
+#: src/anduinos_rescue_center/app.py:1970
+#, python-brace-format
+msgid "Enrolled"
+msgstr "ลงทะเบียนแล้ว"
+
+#: src/anduinos_rescue_center/app.py:1971
+#, python-brace-format
+msgid "Pending reboot"
+msgstr "รอการรีสตาร์ต"
+
+#: src/anduinos_rescue_center/app.py:1972
+#, python-brace-format
+msgid "Not enrolled"
+msgstr "ยังไม่ลงทะเบียน"
+
+#: src/anduinos_rescue_center/app.py:1973
+#, python-brace-format
+msgid "Signature mismatch"
+msgstr "ลายเซ็นไม่ตรงกัน"
+
+#: src/anduinos_rescue_center/app.py:1976
+#, python-brace-format
+msgid "Secure Boot trust"
+msgstr "ความเชื่อถือ Secure Boot"
+
+#: src/anduinos_rescue_center/app.py:1996
 #, python-brace-format
 msgid "Repair failed: {error}"
 msgstr "ซ่อมแซมไม่สำเร็จ: {error}"
 
-#: src/anduinos_rescue_center/app.py:1969
+#: src/anduinos_rescue_center/app.py:2001
 #, python-brace-format
 msgid "Repair stopped. Review the output before trying again."
 msgstr "หยุดการซ่อมแซมแล้ว โปรดตรวจสอบผลลัพธ์ก่อนลองอีกครั้ง"
 
-#: src/anduinos_rescue_center/app.py:1971
-#: src/anduinos_rescue_center/client.py:257
-#: src/anduinos_rescue_center/client.py:260
+#: src/anduinos_rescue_center/app.py:2003
+#: src/anduinos_rescue_center/client.py:274
+#: src/anduinos_rescue_center/client.py:277
 #, python-brace-format
 msgid "Boot repair failed"
 msgstr "ซ่อมแซมการบูตไม่สำเร็จ"
 
-#: src/anduinos_rescue_center/app.py:1976
+#: src/anduinos_rescue_center/app.py:2008
 #, python-brace-format
 msgid "Boot check or repair failed"
 msgstr "ตรวจสอบหรือซ่อมแซมการบูตไม่สำเร็จ"
 
-#: src/anduinos_rescue_center/app.py:1978
+#: src/anduinos_rescue_center/app.py:2010
 #, python-brace-format
 msgid "Check again"
 msgstr "ตรวจสอบอีกครั้ง"
 
-#: src/anduinos_rescue_center/app.py:1992
+#: src/anduinos_rescue_center/app.py:2022
+#, python-brace-format
+msgid ""
+"This queues the selected system's existing public Secure Boot certificate "
+"for UEFI MokManager without modifying the installed disk. On the next "
+"reboot, select Enroll MOK and enter 123456."
+msgstr "การดำเนินการนี้จะจัดคิวใบรับรอง Secure Boot สาธารณะที่มีอยู่ของระบบที่เลือกสำหรับ UEFI MokManager โดยไม่แก้ไขดิสก์ที่ติดตั้งไว้ เมื่อรีสตาร์ตครั้งถัดไป ให้เลือก Enroll MOK แล้วกรอก 123456"
+
+#: src/anduinos_rescue_center/app.py:2037
+#, python-brace-format
+msgid "Enroll this system's boot certificate?"
+msgstr "ลงทะเบียนใบรับรองการบูตของระบบนี้หรือไม่?"
+
+#: src/anduinos_rescue_center/app.py:2043
+#, python-brace-format
+msgid "Enroll certificate"
+msgstr "ลงทะเบียนใบรับรอง"
+
+#: src/anduinos_rescue_center/app.py:2057
+#, python-brace-format
+msgid "Queueing Secure Boot certificate"
+msgstr "กำลังจัดคิวใบรับรอง Secure Boot"
+
+#: src/anduinos_rescue_center/app.py:2058
+#, python-brace-format
+msgid ""
+"Verifying the system's public boot certificate and updating UEFI enrollment…"
+msgstr "กำลังตรวจสอบใบรับรองการบูตสาธารณะของระบบและอัปเดตการลงทะเบียน UEFI…"
+
+#: src/anduinos_rescue_center/app.py:2068
+#, python-brace-format
+msgid "Boot certificate queued for enrollment"
+msgstr "จัดคิวใบรับรองการบูตเพื่อการลงทะเบียนแล้ว"
+
+#: src/anduinos_rescue_center/app.py:2070
+#, python-brace-format
+msgid ""
+"Shut down the Live session, remove the installation media, and start the "
+"computer. On the blue MokManager screen, choose Enroll MOK and enter 123456."
+msgstr "ปิดเซสชัน Live ถอดสื่อติดตั้ง แล้วเปิดเครื่องคอมพิวเตอร์ บนหน้าจอสีน้ำเงินของ MokManager ให้เลือก Enroll MOK แล้วกรอก 123456"
+
+#: src/anduinos_rescue_center/app.py:2086
 #, python-brace-format
 msgid "Rebuild boot for this installation?"
 msgstr "สร้างระบบบูตใหม่สำหรับการติดตั้งนี้หรือไม่?"
 
-#: src/anduinos_rescue_center/app.py:1994
+#: src/anduinos_rescue_center/app.py:2088
 #, python-brace-format
 msgid ""
 "System: {system}\n"
@@ -983,68 +1058,68 @@ msgstr ""
 "\n"
 "จะไม่มีการเปลี่ยนแปลงผู้จำหน่าย EFI รายอื่นและเส้นทาง EFI/BOOT สำหรับสื่อถอดได้"
 
-#: src/anduinos_rescue_center/app.py:2003
+#: src/anduinos_rescue_center/app.py:2097
 #, python-brace-format
 msgid "Repair boot"
 msgstr "ซ่อมแซมการบูต"
 
-#: src/anduinos_rescue_center/app.py:2020
+#: src/anduinos_rescue_center/app.py:2114
 #, python-brace-format
 msgid "Rebuilding the offline boot path"
 msgstr "กำลังสร้างเส้นทางบูตแบบออฟไลน์ใหม่"
 
-#: src/anduinos_rescue_center/app.py:2022
+#: src/anduinos_rescue_center/app.py:2116
 #, python-brace-format
 msgid ""
 "Keep the computer powered on. The stage and output below update as work "
 "proceeds."
 msgstr "เปิดคอมพิวเตอร์ทิ้งไว้ ขั้นตอนและผลลัพธ์ด้านล่างจะอัปเดตเมื่อดำเนินการ"
 
-#: src/anduinos_rescue_center/app.py:2043
+#: src/anduinos_rescue_center/app.py:2137
 #, python-brace-format
 msgid "Preparing repair…"
 msgstr "กำลังเตรียมการซ่อม…"
 
-#: src/anduinos_rescue_center/app.py:2047
+#: src/anduinos_rescue_center/app.py:2141
 #, python-brace-format
 msgid "View output"
 msgstr "ดูผลลัพธ์"
 
-#: src/anduinos_rescue_center/app.py:2097
+#: src/anduinos_rescue_center/app.py:2191
 #, python-brace-format
 msgid "Boot repair finished"
 msgstr "ซ่อมแซมการบูตเสร็จแล้ว"
 
-#: src/anduinos_rescue_center/app.py:2097
+#: src/anduinos_rescue_center/app.py:2191
 #, python-brace-format
 msgid "Boot repair needs review"
 msgstr "ต้องตรวจสอบการซ่อมแซมการบูต"
 
-#: src/anduinos_rescue_center/app.py:2099
+#: src/anduinos_rescue_center/app.py:2193
 #, python-brace-format
 msgid ""
 "Static boot checks passed. Shut down Live, remove the installation media and "
 "test booting."
 msgstr "ผ่านการตรวจสอบการบูตแบบคงที่แล้ว ปิด Live นำสื่อติดตั้งออก แล้วทดสอบการบูต"
 
-#: src/anduinos_rescue_center/app.py:2101
+#: src/anduinos_rescue_center/app.py:2195
 #, python-brace-format
 msgid ""
 "Some checks still report a problem. Review the findings before rebooting."
 msgstr "การตรวจสอบบางรายการยังพบปัญหา โปรดตรวจสอบสิ่งที่พบก่อนเริ่มระบบใหม่"
 
-#: src/anduinos_rescue_center/app.py:2126
+#: src/anduinos_rescue_center/app.py:2220
 #, python-brace-format
 msgid "Refresh snapshots"
 msgstr "รีเฟรชสแนปช็อต"
 
-#: src/anduinos_rescue_center/app.py:2130
-#: src/anduinos_rescue_center/app.py:2180
+#: src/anduinos_rescue_center/app.py:2224
+#: src/anduinos_rescue_center/app.py:2274
 #, python-brace-format
 msgid "Create snapshot"
 msgstr "สร้างสแนปชอต"
 
-#: src/anduinos_rescue_center/app.py:2138
+#: src/anduinos_rescue_center/app.py:2232
 #, python-brace-format
 msgid ""
 "Create a recovery point or return this offline system to an earlier state. "
@@ -1053,153 +1128,153 @@ msgstr ""
 "สร้างจุดกู้คืน หรือย้อนระบบออฟไลน์นี้กลับไปยังสถานะก่อนหน้า ไฟล์ส่วนตัวใน Home "
 "จะไม่รวมอยู่ในสแนปชอตระบบ"
 
-#: src/anduinos_rescue_center/app.py:2141
+#: src/anduinos_rescue_center/app.py:2235
 #, python-brace-format
 msgid "Available snapshots"
 msgstr "สแนปช็อตที่มีอยู่"
 
-#: src/anduinos_rescue_center/app.py:2157
+#: src/anduinos_rescue_center/app.py:2251
 #, python-brace-format
 msgid "Loading system snapshots"
 msgstr "กำลังโหลดสแนปช็อตระบบ"
 
-#: src/anduinos_rescue_center/app.py:2159
+#: src/anduinos_rescue_center/app.py:2253
 #, python-brace-format
 msgid "Checking recovery metadata and completing any interrupted restore…"
 msgstr "กำลังตรวจสอบข้อมูลเมตาการกู้คืนและดำเนินการคืนค่าที่ค้างอยู่ให้เสร็จสิ้น…"
 
-#: src/anduinos_rescue_center/app.py:2178
+#: src/anduinos_rescue_center/app.py:2272
 #, python-brace-format
 msgid "No system snapshots"
 msgstr "ไม่มีสแนปช็อตระบบ"
 
-#: src/anduinos_rescue_center/app.py:2179
+#: src/anduinos_rescue_center/app.py:2273
 #, python-brace-format
 msgid "Create a snapshot before making risky system changes."
 msgstr "สร้างสแนปช็อตก่อนเปลี่ยนแปลงระบบที่มีความเสี่ยง"
 
-#: src/anduinos_rescue_center/app.py:2190
+#: src/anduinos_rescue_center/app.py:2284
 #, python-brace-format
 msgid "Factory"
 msgstr "โรงงาน"
 
-#: src/anduinos_rescue_center/app.py:2191
+#: src/anduinos_rescue_center/app.py:2285
 #, python-brace-format
 msgid "Manual"
 msgstr "ด้วยตนเอง"
 
-#: src/anduinos_rescue_center/app.py:2192
+#: src/anduinos_rescue_center/app.py:2286
 #, python-brace-format
 msgid "Automatic"
 msgstr "อัตโนมัติ"
 
-#: src/anduinos_rescue_center/app.py:2193
+#: src/anduinos_rescue_center/app.py:2287
 #, python-brace-format
 msgid "Before update"
 msgstr "ก่อนอัปเดต"
 
-#: src/anduinos_rescue_center/app.py:2194
+#: src/anduinos_rescue_center/app.py:2288
 #, python-brace-format
 msgid "After update"
 msgstr "หลังอัปเดต"
 
-#: src/anduinos_rescue_center/app.py:2195
+#: src/anduinos_rescue_center/app.py:2289
 #, python-brace-format
 msgid "Before restore"
 msgstr "ก่อนคืนค่า"
 
-#: src/anduinos_rescue_center/app.py:2196
+#: src/anduinos_rescue_center/app.py:2290
 #, python-brace-format
 msgid "Imported"
 msgstr "นำเข้าแล้ว"
 
-#: src/anduinos_rescue_center/app.py:2199
+#: src/anduinos_rescue_center/app.py:2293
 #, python-brace-format
 msgid "Creating"
 msgstr "กำลังสร้าง"
 
-#: src/anduinos_rescue_center/app.py:2200
+#: src/anduinos_rescue_center/app.py:2294
 #, python-brace-format
 msgid "Ready"
 msgstr "พร้อมใช้งาน"
 
-#: src/anduinos_rescue_center/app.py:2201
+#: src/anduinos_rescue_center/app.py:2295
 #, python-brace-format
 msgid "Incomplete"
 msgstr "ไม่สมบูรณ์"
 
-#: src/anduinos_rescue_center/app.py:2202
+#: src/anduinos_rescue_center/app.py:2296
 #, python-brace-format
 msgid "Broken"
 msgstr "เสียหาย"
 
-#: src/anduinos_rescue_center/app.py:2203
+#: src/anduinos_rescue_center/app.py:2297
 #, python-brace-format
 msgid "Deleting"
 msgstr "กำลังลบ"
 
-#: src/anduinos_rescue_center/app.py:2208
+#: src/anduinos_rescue_center/app.py:2302
 #, python-brace-format
 msgid "System snapshot"
 msgstr "สแนปช็อตระบบ"
 
-#: src/anduinos_rescue_center/app.py:2225
+#: src/anduinos_rescue_center/app.py:2319
 #, python-brace-format
 msgid "Restore"
 msgstr "คืนค่า"
 
-#: src/anduinos_rescue_center/app.py:2240
+#: src/anduinos_rescue_center/app.py:2334
 #: src/anduinos_rescue_center/snapshots.py:124
 #, python-brace-format
 msgid "Snapshot operation failed"
 msgstr "การดำเนินการสแนปช็อตล้มเหลว"
 
-#: src/anduinos_rescue_center/app.py:2251
+#: src/anduinos_rescue_center/app.py:2345
 #, python-brace-format
 msgid "Snapshot name"
 msgstr "ชื่อสแนปช็อต"
 
-#: src/anduinos_rescue_center/app.py:2256
+#: src/anduinos_rescue_center/app.py:2350
 #, python-brace-format
 msgid "Create a snapshot of the offline system?"
 msgstr "สร้างสแนปช็อตของระบบออฟไลน์หรือไม่?"
 
-#: src/anduinos_rescue_center/app.py:2257
+#: src/anduinos_rescue_center/app.py:2351
 #, python-brace-format
 msgid "Personal files in Home are not included in system snapshots."
 msgstr "สแนปช็อตของระบบจะไม่รวมไฟล์ส่วนตัวใน Home"
 
-#: src/anduinos_rescue_center/app.py:2261
+#: src/anduinos_rescue_center/app.py:2355
 #, python-brace-format
 msgid "Create"
 msgstr "สร้าง"
 
-#: src/anduinos_rescue_center/app.py:2281
+#: src/anduinos_rescue_center/app.py:2375
 #, python-brace-format
 msgid "Creating system snapshot"
 msgstr "กำลังสร้างสแนปช็อตของระบบ"
 
-#: src/anduinos_rescue_center/app.py:2282
+#: src/anduinos_rescue_center/app.py:2376
 #, python-brace-format
 msgid "Keep the computer powered on until this finishes."
 msgstr "เปิดคอมพิวเตอร์ทิ้งไว้จนกว่าจะเสร็จ"
 
-#: src/anduinos_rescue_center/app.py:2289
+#: src/anduinos_rescue_center/app.py:2383
 #, python-brace-format
 msgid "Create a safety snapshot of the current system first"
 msgstr "สร้างสแนปช็อตสำรองของระบบปัจจุบันก่อน"
 
-#: src/anduinos_rescue_center/app.py:2293
+#: src/anduinos_rescue_center/app.py:2387
 #, python-brace-format
 msgid "Restore {snapshot}?"
 msgstr "กู้คืน {snapshot} หรือไม่?"
 
-#: src/anduinos_rescue_center/app.py:2294
+#: src/anduinos_rescue_center/app.py:2388
 #, python-brace-format
 msgid "this snapshot"
 msgstr "สแนปช็อตนี้"
 
-#: src/anduinos_rescue_center/app.py:2297
+#: src/anduinos_rescue_center/app.py:2391
 #, python-brace-format
 msgid ""
 "The offline system root will be replaced immediately. Personal files in Home "
@@ -1208,27 +1283,27 @@ msgstr ""
 "รูทของระบบออฟไลน์จะถูกแทนที่ทันที ไฟล์ส่วนตัวใน Home จะไม่ถูกเปลี่ยนแปลง "
 "ห้ามปิดคอมพิวเตอร์ระหว่างการกู้คืน"
 
-#: src/anduinos_rescue_center/app.py:2303
+#: src/anduinos_rescue_center/app.py:2397
 #, python-brace-format
 msgid "Restore system"
 msgstr "กู้คืนระบบ"
 
-#: src/anduinos_rescue_center/app.py:2320
+#: src/anduinos_rescue_center/app.py:2414
 #, python-brace-format
 msgid "Restoring the offline system"
 msgstr "กำลังกู้คืนระบบออฟไลน์"
 
-#: src/anduinos_rescue_center/app.py:2321
+#: src/anduinos_rescue_center/app.py:2415
 #, python-brace-format
 msgid "Keep the computer powered on until recovery is complete."
 msgstr "เปิดคอมพิวเตอร์ทิ้งไว้จนกว่าการกู้คืนจะเสร็จสมบูรณ์"
 
-#: src/anduinos_rescue_center/app.py:2330
+#: src/anduinos_rescue_center/app.py:2424
 #, python-brace-format
 msgid "System restore complete"
 msgstr "กู้คืนระบบเสร็จสมบูรณ์"
 
-#: src/anduinos_rescue_center/app.py:2331
+#: src/anduinos_rescue_center/app.py:2425
 #, python-brace-format
 msgid ""
 "Shut down the Live session, remove the installation media, and start "
@@ -1285,222 +1360,276 @@ msgstr "อุปกรณ์ EFI หรือหมายเลขพาร์�
 msgid "The EFI partition was not uniquely found on the selected disk"
 msgstr "ไม่พบพาร์ติชัน EFI ที่ตรงกันเพียงรายการเดียวบนดิสก์ที่เลือก"
 
-#: src/anduinos_rescue_center/boot.py:153
+#: src/anduinos_rescue_center/boot.py:271
+#: src/anduinos_rescue_center/boot.py:370
 #, python-brace-format
 msgid "The selected installation must be offline and unmounted"
 msgstr "ระบบที่เลือกต้องไม่ทำงานอยู่และต้องยกเลิกการเมานต์"
 
-#: src/anduinos_rescue_center/boot.py:165
+#: src/anduinos_rescue_center/boot.py:286
 #, python-brace-format
 msgid "No installed kernel was found in /boot"
 msgstr "ไม่พบเคอร์เนลที่ติดตั้งไว้ใน /boot"
 
-#: src/anduinos_rescue_center/boot.py:167
+#: src/anduinos_rescue_center/boot.py:288
 #, python-brace-format
 msgid "At least one kernel has no matching initrd"
 msgstr "พบ kernel อย่างน้อยหนึ่งรายการที่ไม่มี initrd ที่ตรงกัน"
 
-#: src/anduinos_rescue_center/boot.py:169
+#: src/anduinos_rescue_center/boot.py:290
 #, python-brace-format
 msgid ""
 "GRUB configuration is missing or does not reference a complete kernel/initrd "
 "pair"
 msgstr "การตั้งค่า GRUB หายไป หรือไม่ได้อ้างอิงคู่ kernel/initrd ที่ครบถ้วน"
 
-#: src/anduinos_rescue_center/boot.py:178
+#: src/anduinos_rescue_center/boot.py:299
 #, python-brace-format
 msgid "The EFI partition is already mounted; unmount it before repair"
 msgstr "พาร์ทิชัน EFI เมานต์อยู่แล้ว ให้ยกเลิกการเมานต์ก่อนซ่อมแซม"
 
-#: src/anduinos_rescue_center/boot.py:186
+#: src/anduinos_rescue_center/boot.py:310
 #, python-brace-format
 msgid "The AnduinOS EFI loader is missing"
 msgstr "ตัวโหลด EFI ของ AnduinOS หายไป"
 
-#: src/anduinos_rescue_center/boot.py:189
+#: src/anduinos_rescue_center/boot.py:312
+#, python-brace-format
+msgid ""
+"Secure Boot is enabled, but this computer does not trust the system's boot "
+"certificate"
+msgstr "เปิดใช้งาน Secure Boot อยู่ แต่คอมพิวเตอร์เครื่องนี้ยังไม่เชื่อถือใบรับรองการบูตของระบบ"
+
+#: src/anduinos_rescue_center/boot.py:314
+#, python-brace-format
+msgid ""
+"The AnduinOS boot certificate is waiting for confirmation on the next reboot"
+msgstr "ใบรับรองการบูต AnduinOS กำลังรอการยืนยันในการรีสตาร์ตครั้งถัดไป"
+
+#: src/anduinos_rescue_center/boot.py:316
+#: src/anduinos_rescue_center/boot.py:405
+#, python-brace-format
+msgid ""
+"The installed AnduinOS bootloader is not signed by this system's certificate"
+msgstr "ตัวโหลดการบูต AnduinOS ที่ติดตั้งไว้ไม่ได้ลงนามด้วยใบรับรองของระบบนี้"
+
+#: src/anduinos_rescue_center/boot.py:318
+#: src/anduinos_rescue_center/boot.py:407
+#, python-brace-format
+msgid "No usable AnduinOS boot certificate was found on the selected system"
+msgstr "ไม่พบใบรับรองการบูต AnduinOS ที่ใช้งานได้ในระบบที่เลือก"
+
+#: src/anduinos_rescue_center/boot.py:320
+#, python-brace-format
+msgid ""
+"Could not verify whether this computer trusts the system's boot certificate"
+msgstr "ไม่สามารถตรวจสอบได้ว่าคอมพิวเตอร์เครื่องนี้เชื่อถือใบรับรองการบูตของระบบหรือไม่"
+
+#: src/anduinos_rescue_center/boot.py:323
 #, python-brace-format
 msgid "No matching AnduinOS firmware boot entry was found"
 msgstr "ไม่พบรายการบูตเฟิร์มแวร์ AnduinOS ที่ตรงกัน"
 
-#: src/anduinos_rescue_center/boot.py:191
+#: src/anduinos_rescue_center/boot.py:325
 #, python-brace-format
 msgid ""
 "An active AnduinOS firmware boot entry could not be verified in BootOrder"
 msgstr "ไม่สามารถยืนยันรายการบูตเฟิร์มแวร์ AnduinOS ที่ใช้งานอยู่ใน BootOrder ได้"
 
-#: src/anduinos_rescue_center/boot.py:194
+#: src/anduinos_rescue_center/boot.py:327
 #, python-brace-format
 msgid "The Live session was not booted with accessible UEFI variables"
 msgstr "เซสชัน Live ไม่ได้บูตมาในสภาพที่เข้าถึงตัวแปร UEFI ได้"
 
-#: src/anduinos_rescue_center/boot.py:204
+#: src/anduinos_rescue_center/boot.py:344
 #, python-brace-format
 msgid "Install GRUB only in EFI/AnduinOS"
 msgstr "ติดตั้ง GRUB เฉพาะใน EFI/AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:204
+#: src/anduinos_rescue_center/boot.py:344
 #, python-brace-format
 msgid "Rebuild installed initrds"
 msgstr "สร้าง initrd ที่ติดตั้งไว้ใหม่"
 
-#: src/anduinos_rescue_center/boot.py:205
+#: src/anduinos_rescue_center/boot.py:345
 #, python-brace-format
 msgid "Regenerate GRUB configuration"
 msgstr "สร้างการตั้งค่า GRUB ใหม่"
 
-#: src/anduinos_rescue_center/boot.py:206
+#: src/anduinos_rescue_center/boot.py:346
 #, python-brace-format
 msgid "Create an AnduinOS firmware entry first in BootOrder only if missing"
 msgstr ""
 "สร้างรายการเฟิร์มแวร์ AnduinOS ให้เป็นรายการแรกใน BootOrder "
 "เฉพาะเมื่อยังไม่มีรายการดังกล่าว"
 
-#: src/anduinos_rescue_center/boot.py:214
-#: src/anduinos_rescue_center/boot.py:280
+#: src/anduinos_rescue_center/boot.py:367
+#, python-brace-format
+msgid "Secure Boot enrollment requires UEFI Secure Boot to be enabled"
+msgstr "การลงทะเบียน Secure Boot ต้องเปิดใช้งาน UEFI Secure Boot"
+
+#: src/anduinos_rescue_center/boot.py:374
+#, python-brace-format
+msgid "This installation does not use the AnduinOS signed bootloader"
+msgstr "การติดตั้งนี้ไม่ได้ใช้ตัวโหลดการบูต AnduinOS ที่ลงนามแล้ว"
+
+#: src/anduinos_rescue_center/boot.py:377
+#: src/anduinos_rescue_center/boot.py:595
+#, python-brace-format
+msgid "The selected EFI partition changed or cannot be repaired safely"
+msgstr "พาร์ติชัน EFI ที่เลือกมีการเปลี่ยนแปลงหรือไม่สามารถซ่อมแซมได้อย่างปลอดภัย"
+
+#: src/anduinos_rescue_center/boot.py:399
+#, python-brace-format
+msgid "Could not queue the boot certificate for enrollment"
+msgstr "ไม่สามารถจัดคิวใบรับรองการบูตเพื่อการลงทะเบียนได้"
+
+#: src/anduinos_rescue_center/boot.py:403
+#, python-brace-format
+msgid "The boot certificate enrollment request could not be verified"
+msgstr "ไม่สามารถยืนยันคำขอลงทะเบียนใบรับรองการบูตได้"
+
+#: src/anduinos_rescue_center/boot.py:415
+#: src/anduinos_rescue_center/boot.py:481
 #, python-brace-format
 msgid "Boot repair command failed: {command}"
 msgstr "คำสั่งซ่อมแซมการบูตล้มเหลว: {command}"
 
-#: src/anduinos_rescue_center/boot.py:231
+#: src/anduinos_rescue_center/boot.py:432
 #: src/anduinos_rescue_center/client.py:33
 #, python-brace-format
 msgid "Completed: {command}"
 msgstr "เสร็จสิ้น: {command}"
 
-#: src/anduinos_rescue_center/boot.py:262
+#: src/anduinos_rescue_center/boot.py:463
 #, python-brace-format
 msgid "Boot repair output is too large: {command}"
 msgstr "ผลลัพธ์การซ่อมแซมการบูตมีขนาดใหญ่เกินไป: {command}"
 
-#: src/anduinos_rescue_center/boot.py:291
-#: src/anduinos_rescue_center/boot.py:293
-#: src/anduinos_rescue_center/boot.py:306
+#: src/anduinos_rescue_center/boot.py:492
+#: src/anduinos_rescue_center/boot.py:494
+#: src/anduinos_rescue_center/boot.py:507
 #, python-brace-format
 msgid "The encrypted root configuration is missing or inconsistent"
 msgstr "การกำหนดค่ารากที่เข้ารหัสหายไปหรือไม่สอดคล้องกัน"
 
-#: src/anduinos_rescue_center/boot.py:309
-#: src/anduinos_rescue_center/boot.py:320
-#: src/anduinos_rescue_center/boot.py:322
+#: src/anduinos_rescue_center/boot.py:510
+#: src/anduinos_rescue_center/boot.py:521
+#: src/anduinos_rescue_center/boot.py:523
 #, python-brace-format
 msgid "The installed disk unlock key is missing or unsafe"
 msgstr "คีย์ปลดล็อกดิสก์ที่ติดตั้งหายไปหรือไม่ปลอดภัย"
 
-#: src/anduinos_rescue_center/boot.py:324
-#: src/anduinos_rescue_center/boot.py:332
+#: src/anduinos_rescue_center/boot.py:525
+#: src/anduinos_rescue_center/boot.py:533
 #, python-brace-format
 msgid "Encrypted boot repair requires the AnduinOS bootloader"
 msgstr "การซ่อมแซมการบูตที่เข้ารหัสต้องการโหลดเดอร์ AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:346
+#: src/anduinos_rescue_center/boot.py:547
 #, python-brace-format
 msgid "The repaired bootloader identifies a different encrypted volume"
 msgstr "โหลดเดอร์ที่ซ่อมแล้วระบุโวลุ่มที่เข้ารหัสอีกตัวหนึ่ง"
 
-#: src/anduinos_rescue_center/boot.py:353
+#: src/anduinos_rescue_center/boot.py:554
 #, python-brace-format
 msgid "The recovery volume does not match the encrypted system"
 msgstr "โวลุ่มกู้คืนไม่ตรงกับระบบที่เข้ารหัส"
 
-#: src/anduinos_rescue_center/boot.py:357
+#: src/anduinos_rescue_center/boot.py:558
 #, python-brace-format
 msgid "The repaired EFI configuration is missing or unsafe"
 msgstr "การกำหนดค่า EFI ที่ซ่อมแล้วหายไปหรือไม่ปลอดภัย"
 
-#: src/anduinos_rescue_center/boot.py:374
-#: src/anduinos_rescue_center/boot.py:384
+#: src/anduinos_rescue_center/boot.py:575
+#: src/anduinos_rescue_center/boot.py:585
 #, python-brace-format
 msgid "The repaired menu is missing the encrypted root handoff"
 msgstr "เมนูที่ซ่อมแล้วขาดการส่งต่อรากที่เข้ารหัส"
 
-#: src/anduinos_rescue_center/boot.py:391
+#: src/anduinos_rescue_center/boot.py:592
 #, python-brace-format
 msgid "Checking the selected system and EFI partition again"
 msgstr "กำลังตรวจสอบระบบและพาร์ติชัน EFI ที่เลือกอีกครั้ง"
 
-#: src/anduinos_rescue_center/boot.py:394
-#, python-brace-format
-msgid "The selected EFI partition changed or cannot be repaired safely"
-msgstr "พาร์ติชัน EFI ที่เลือกมีการเปลี่ยนแปลงหรือไม่สามารถซ่อมแซมได้อย่างปลอดภัย"
-
-#: src/anduinos_rescue_center/boot.py:401
+#: src/anduinos_rescue_center/boot.py:602
 #, python-brace-format
 msgid "The selected EFI partition changed before repair"
 msgstr "พาร์ติชัน EFI ที่เลือกมีการเปลี่ยนแปลงก่อนเริ่มซ่อมแซม"
 
-#: src/anduinos_rescue_center/boot.py:405
+#: src/anduinos_rescue_center/boot.py:606
 #: src/anduinos_rescue_center/client.py:36
 #, python-brace-format
 msgid "Opening {system} and its EFI partition {esp}"
 msgstr "กำลังเปิด {system} และพาร์ติชัน EFI {esp}"
 
-#: src/anduinos_rescue_center/boot.py:416
+#: src/anduinos_rescue_center/boot.py:617
 #, python-brace-format
 msgid "Installed boot repair tool is missing: /{tool}"
 msgstr "ไม่พบเครื่องมือซ่อมแซมการบูตที่ติดตั้งไว้: /{tool}"
 
-#: src/anduinos_rescue_center/boot.py:418
+#: src/anduinos_rescue_center/boot.py:619
 #, python-brace-format
 msgid "Rebuilding installed initrds; this may take several minutes"
 msgstr "กำลังสร้าง initrd ที่ติดตั้งไว้ใหม่ ซึ่งอาจใช้เวลาหลายนาที"
 
-#: src/anduinos_rescue_center/boot.py:429
+#: src/anduinos_rescue_center/boot.py:630
 #, python-brace-format
 msgid "Dracut produced no matching kernel/initrd pair"
 msgstr "Dracut ไม่ได้สร้างคู่ kernel/initrd ที่ตรงกัน"
 
-#: src/anduinos_rescue_center/boot.py:433
+#: src/anduinos_rescue_center/boot.py:634
 #: src/anduinos_rescue_center/client.py:39
 #, python-brace-format
 msgid "Checking installed initrd for kernel {kernel}"
 msgstr "กำลังตรวจสอบ initrd ที่ติดตั้งไว้สำหรับ kernel {kernel}"
 
-#: src/anduinos_rescue_center/boot.py:439
+#: src/anduinos_rescue_center/boot.py:640
 #, python-brace-format
 msgid "An installed-system initrd still contains Live boot modules"
 msgstr "initrd ของระบบที่ติดตั้งยังมีโมดูลการบูต Live"
 
-#: src/anduinos_rescue_center/boot.py:442
+#: src/anduinos_rescue_center/boot.py:643
 #, python-brace-format
 msgid "The rebuilt initrd is missing encrypted root support"
 msgstr "initrd ที่สร้างใหม่ขาดการสนับสนุนรากที่เข้ารหัส"
 
-#: src/anduinos_rescue_center/boot.py:451
+#: src/anduinos_rescue_center/boot.py:652
 #, python-brace-format
 msgid "The rebuilt initrd contains a persistent disk unlock key"
 msgstr "initrd ที่สร้างใหม่มีคีย์ปลดล็อกดิสก์ถาวร"
 
-#: src/anduinos_rescue_center/boot.py:453
+#: src/anduinos_rescue_center/boot.py:654
 #, python-brace-format
 msgid "The Btrfs initrd lacks the AnduinOS recovery module"
 msgstr "initrd ของ Btrfs ไม่มีโมดูลกู้คืนของ AnduinOS"
 
-#: src/anduinos_rescue_center/boot.py:455
+#: src/anduinos_rescue_center/boot.py:656
 #, python-brace-format
 msgid "Installing AnduinOS GRUB on the selected EFI partition"
 msgstr "กำลังติดตั้ง GRUB ของ AnduinOS บนพาร์ติชัน EFI ที่เลือก"
 
-#: src/anduinos_rescue_center/boot.py:464
+#: src/anduinos_rescue_center/boot.py:665
 #, python-brace-format
 msgid "Generating the installed system's GRUB menu"
 msgstr "กำลังสร้างเมนู GRUB ของระบบที่ติดตั้ง"
 
-#: src/anduinos_rescue_center/boot.py:471
+#: src/anduinos_rescue_center/boot.py:672
 #, python-brace-format
 msgid "Boot repair did not produce a complete kernel, GRUB and EFI chain"
 msgstr "การซ่อมแซมการบูตไม่สามารถทำให้สายโซ่เคอร์เนล GRUB และ EFI สมบูรณ์ได้"
 
-#: src/anduinos_rescue_center/boot.py:479
+#: src/anduinos_rescue_center/boot.py:680
 #, python-brace-format
 msgid "EFI files were repaired, but firmware variables are unavailable"
 msgstr "ซ่อมแซมไฟล์ EFI แล้ว แต่ไม่สามารถเข้าถึงตัวแปรเฟิร์มแวร์ได้"
 
-#: src/anduinos_rescue_center/boot.py:481
+#: src/anduinos_rescue_center/boot.py:682
 #, python-brace-format
 msgid "Creating the missing AnduinOS firmware boot entry"
 msgstr "กำลังสร้างรายการบูต AnduinOS ในเฟิร์มแวร์ที่ขาดหายไป"
 
-#: src/anduinos_rescue_center/boot.py:486
+#: src/anduinos_rescue_center/boot.py:687
 #, python-brace-format
 msgid "Re-checking the complete boot path without writing"
 msgstr "กำลังตรวจสอบเส้นทางการบูตทั้งหมดอีกครั้งโดยไม่มีการเขียนข้อมูล"
@@ -1512,8 +1641,8 @@ msgstr "การสแกนพื้นที่จัดเก็บข้อ
 
 #: src/anduinos_rescue_center/client.py:81
 #: src/anduinos_rescue_center/client.py:107
-#: src/anduinos_rescue_center/client.py:336
-#: src/anduinos_rescue_center/client.py:399
+#: src/anduinos_rescue_center/client.py:353
+#: src/anduinos_rescue_center/client.py:416
 #, python-brace-format
 msgid "The rescue helper returned invalid data"
 msgstr "ตัวช่วยกู้คืนส่งข้อมูลที่ไม่ถูกต้องกลับมา"
@@ -1521,8 +1650,8 @@ msgstr "ตัวช่วยกู้คืนส่งข้อมูลที
 #: src/anduinos_rescue_center/client.py:83
 #: src/anduinos_rescue_center/client.py:109
 #: src/anduinos_rescue_center/client.py:124
-#: src/anduinos_rescue_center/client.py:338
-#: src/anduinos_rescue_center/client.py:401
+#: src/anduinos_rescue_center/client.py:355
+#: src/anduinos_rescue_center/client.py:418
 #, python-brace-format
 msgid "The rescue helper protocol is incompatible"
 msgstr "โปรโตคอลของตัวช่วยกู้คืนเข้ากันไม่ได้"
@@ -1530,9 +1659,9 @@ msgstr "โปรโตคอลของตัวช่วยกู้คืน
 #: src/anduinos_rescue_center/client.py:94
 #: src/anduinos_rescue_center/client.py:115
 #: src/anduinos_rescue_center/client.py:148
-#: src/anduinos_rescue_center/client.py:270
-#: src/anduinos_rescue_center/client.py:351
-#: src/anduinos_rescue_center/client.py:389
+#: src/anduinos_rescue_center/client.py:287
+#: src/anduinos_rescue_center/client.py:368
+#: src/anduinos_rescue_center/client.py:406
 #, python-brace-format
 msgid "Invalid rescue target identity"
 msgstr "ข้อมูลระบุตัวตนของเป้าหมายการกู้คืนไม่ถูกต้อง"
@@ -1623,43 +1752,49 @@ msgstr "กู้คืนระบบไม่สำเร็จ"
 msgid "Boot diagnosis failed"
 msgstr "วินิจฉัยการบูตไม่สำเร็จ"
 
-#: src/anduinos_rescue_center/client.py:253
+#: src/anduinos_rescue_center/client.py:252
+#: src/anduinos_rescue_center/client.py:270
 #, python-brace-format
 msgid "Invalid EFI partition identity"
 msgstr "ข้อมูลระบุพาร์ทิชัน EFI ไม่ถูกต้อง"
 
-#: src/anduinos_rescue_center/client.py:314
+#: src/anduinos_rescue_center/client.py:255
+#, python-brace-format
+msgid "Boot certificate enrollment failed"
+msgstr "การลงทะเบียนใบรับรองการบูตล้มเหลว"
+
+#: src/anduinos_rescue_center/client.py:331
 #, python-brace-format
 msgid "The rescue helper returned too much data"
 msgstr "เครื่องมือช่วยกู้คืนส่งข้อมูลมามากเกินไป"
 
-#: src/anduinos_rescue_center/client.py:318
+#: src/anduinos_rescue_center/client.py:335
 #, python-brace-format
 msgid "The rescue helper returned an oversized progress line"
 msgstr "ตัวช่วยกู้คืนส่งบรรทัดความคืบหน้าที่ยาวเกินไป"
 
-#: src/anduinos_rescue_center/client.py:349
+#: src/anduinos_rescue_center/client.py:366
 #, python-brace-format
 msgid "The emergency terminal is available only in AnduinOS Live"
 msgstr "เทอร์มินัลฉุกเฉินใช้งานได้เฉพาะใน AnduinOS Live"
 
-#: src/anduinos_rescue_center/client.py:354
-#: src/anduinos_rescue_center/client.py:376
+#: src/anduinos_rescue_center/client.py:371
+#: src/anduinos_rescue_center/client.py:393
 #, python-brace-format
 msgid "Ptyxis is not installed in this Live session"
 msgstr "ไม่มี Ptyxis ติดตั้งอยู่ในเซสชัน Live นี้"
 
-#: src/anduinos_rescue_center/client.py:358
+#: src/anduinos_rescue_center/client.py:375
 #, python-brace-format
 msgid "Offline AnduinOS recovery"
 msgstr "การกู้คืน AnduinOS แบบออฟไลน์"
 
-#: src/anduinos_rescue_center/client.py:373
+#: src/anduinos_rescue_center/client.py:390
 #, python-brace-format
 msgid "A verified AnduinOS Live session is required"
 msgstr "ต้องใช้เซสชัน AnduinOS Live ที่ผ่านการตรวจสอบแล้ว"
 
-#: src/anduinos_rescue_center/client.py:377
+#: src/anduinos_rescue_center/client.py:394
 #, python-brace-format
 msgid "AnduinOS Live terminal"
 msgstr "เทอร์มินัล AnduinOS Live"
