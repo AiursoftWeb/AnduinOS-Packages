@@ -1,4 +1,4 @@
-"""AnduinOS Glass Card design system, split-view shell styling, and live accent sync."""
+"""AnduinOS Glass Card v1.3 thin-skin split-view shell styling (native Libadwaita accents)."""
 
 from __future__ import annotations
 
@@ -6,27 +6,14 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gtk  # noqa: E402
 
-
-VALID_ACCENTS: tuple[str, ...] = (
-    "blue",
-    "teal",
-    "green",
-    "yellow",
-    "orange",
-    "red",
-    "pink",
-    "purple",
-    "slate",
-)
 
 GLASS_CSS = """
 .cp-window {
-  --cp-accent: #3584e4;
-  --cp-accent-text: #78b4f4;
-  --accent-bg-color: #3584e4;
-  --accent-color: #62a0ea;
+  /* Consume Libadwaita's native --accent-bg-color / --accent-color (all 9 GNOME accents) */
+  --cp-accent: var(--accent-bg-color);
+  --cp-accent-text: var(--accent-color);
   --headerbar-bg-color: transparent;
   --headerbar-backdrop-color: transparent;
   --headerbar-shade-color: transparent;
@@ -34,33 +21,6 @@ GLASS_CSS = """
   --view-bg-color: transparent;
   --card-shade-color: transparent;
 }
-.cp-window.cp-light {
-  --cp-accent-text: #1c71d8;
-  --accent-color: #1c71d8;
-}
-
-/* Explicit 9-color GNOME accent palette synced from org.gnome.desktop.interface
-   so Ubuntu's orange Libadwaita fallback never bleeds in, while dynamically
-   tracking any user-selected GNOME accent color live. */
-.cp-window.cp-accent-blue   { --cp-accent: #3584e4; --cp-accent-text: #78b4f4; --accent-bg-color: #3584e4; --accent-color: #62a0ea; }
-.cp-window.cp-accent-teal   { --cp-accent: #2190a4; --cp-accent-text: #5ac7db; --accent-bg-color: #2190a4; --accent-color: #4db8cc; }
-.cp-window.cp-accent-green  { --cp-accent: #3a944a; --cp-accent-text: #6cd07f; --accent-bg-color: #3a944a; --accent-color: #5bc26e; }
-.cp-window.cp-accent-yellow { --cp-accent: #c88800; --cp-accent-text: #f0be4a; --accent-bg-color: #c88800; --accent-color: #e6ac2e; }
-.cp-window.cp-accent-orange { --cp-accent: #ed5b00; --cp-accent-text: #ff9852; --accent-bg-color: #ed5b00; --accent-color: #ff8533; }
-.cp-window.cp-accent-red    { --cp-accent: #e62d42; --cp-accent-text: #ff7c8a; --accent-bg-color: #e62d42; --accent-color: #f66151; }
-.cp-window.cp-accent-pink   { --cp-accent: #d56199; --cp-accent-text: #f49ac5; --accent-bg-color: #d56199; --accent-color: #ec8ab8; }
-.cp-window.cp-accent-purple { --cp-accent: #9141ac; --cp-accent-text: #cf7ee0; --accent-bg-color: #9141ac; --accent-color: #c061cb; }
-.cp-window.cp-accent-slate  { --cp-accent: #6f8396; --cp-accent-text: #a6b9cc; --accent-bg-color: #6f8396; --accent-color: #96aabf; }
-
-.cp-window.cp-light.cp-accent-blue   { --cp-accent-text: #1c71d8; --accent-color: #1c71d8; }
-.cp-window.cp-light.cp-accent-teal   { --cp-accent-text: #167283; --accent-color: #167283; }
-.cp-window.cp-light.cp-accent-green  { --cp-accent-text: #2b7a3a; --accent-color: #2b7a3a; }
-.cp-window.cp-light.cp-accent-yellow { --cp-accent-text: #9e6b00; --accent-color: #9e6b00; }
-.cp-window.cp-light.cp-accent-orange { --cp-accent-text: #c64600; --accent-color: #c64600; }
-.cp-window.cp-light.cp-accent-red    { --cp-accent-text: #c01c28; --accent-color: #c01c28; }
-.cp-window.cp-light.cp-accent-pink   { --cp-accent-text: #b43f78; --accent-color: #b43f78; }
-.cp-window.cp-light.cp-accent-purple { --cp-accent-text: #772e90; --accent-color: #772e90; }
-.cp-window.cp-light.cp-accent-slate  { --cp-accent-text: #4f6375; --accent-color: #4f6375; }
 
 /* Sapphire-Slate Velvet Canvas — unified with Appearance Settings & Transfers */
 .cp-window.cp-dark {
@@ -73,6 +33,7 @@ GLASS_CSS = """
   --sidebar-backdrop-color: rgb(0 0 0 / 38%);
   --sidebar-shade-color: rgb(0 0 0 / 26%);
   --sidebar-border-color: rgb(255 255 255 / 8%);
+  --popover-bg-color: oklch(22% 0.024 255);
   /* Shared Glass Card Surface Tokens (Dark) */
   --cp-surface: rgb(255 255 255 / 5%);
   --cp-surface-hover: rgb(255 255 255 / 9%);
@@ -107,6 +68,7 @@ GLASS_CSS = """
   --sidebar-backdrop-color: rgb(15 23 42 / 6%);
   --sidebar-shade-color: rgb(15 23 42 / 9%);
   --sidebar-border-color: rgb(15 23 42 / 10%);
+  --popover-bg-color: oklch(99% 0.005 255);
   /* Shared Glass Card Surface Tokens (Light) */
   --cp-surface: rgb(255 255 255 / 78%);
   --cp-surface-hover: rgb(255 255 255 / 94%);
@@ -136,9 +98,6 @@ GLASS_CSS = """
   background: transparent;
   box-shadow: none;
 }
-.cp-window overlay-split-view > border {
-  background: var(--sidebar-border-color);
-}
 
 .cp-header-title {
   font-size: 14px;
@@ -156,20 +115,13 @@ GLASS_CSS = """
   background-color: transparent;
 }
 
-/* Left Glass Sidebar — sibling to Appearance Settings & Transfers */
+/* Left Glass Sidebar — native .sidebar-pane border & native Gtk.ListBox.navigation-sidebar */
 .cp-sidebar {
   background-color: transparent;
-  padding: 0 12px 12px 12px;
 }
 .cp-sidebar-controls {
-  padding: 8px 0 2px 0;
+  padding: 6px 0 2px 0;
   min-height: 36px;
-}
-.cp-sidebar-header {
-  padding: 18px 8px 12px 8px;
-}
-.cp-sidebar.has-start-controls .cp-sidebar-header {
-  padding-top: 6px;
 }
 .cp-sidebar-title {
   font-size: 15.5px;
@@ -185,7 +137,6 @@ GLASS_CSS = """
   border: 1px solid var(--cp-surface-border);
   border-radius: 10px;
   min-height: 32px;
-  margin: 0 2px 10px 2px;
   box-shadow: none;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
@@ -200,19 +151,23 @@ GLASS_CSS = """
   margin: 6px 6px;
 }
 
-button.cp-nav-row {
+list.cp-nav-list {
+  background-color: transparent;
+  padding: 2px 0;
+}
+list.cp-nav-list > row {
   border-radius: 11px;
   padding: 7px 9px;
+  margin: 1px 0;
   border: 1px solid transparent;
-  background: transparent;
-  box-shadow: none;
+  background-color: transparent;
   font-weight: 400;
   transition: background-color 130ms ease, border-color 130ms ease;
 }
-button.cp-nav-row:hover {
+list.cp-nav-list > row:hover:not(:selected) {
   background-color: var(--cp-surface);
 }
-button.cp-nav-row.is-active {
+list.cp-nav-list > row:selected {
   background-color: var(--cp-active-bg);
   border-color: var(--cp-active-border);
 }
@@ -222,7 +177,7 @@ button.cp-nav-row.is-active {
   border: 1px solid var(--cp-well-border);
   color: alpha(@window_fg_color, 0.78);
 }
-button.cp-nav-row.is-active .cp-nav-badge {
+list.cp-nav-list > row:selected .cp-nav-badge {
   background-color: var(--cp-accent);
   border-color: transparent;
   color: #ffffff;
@@ -231,7 +186,7 @@ button.cp-nav-row.is-active .cp-nav-badge {
   font-size: 13px;
   font-weight: 500;
 }
-button.cp-nav-row.is-active .cp-nav-label {
+list.cp-nav-list > row:selected .cp-nav-label {
   font-weight: 700;
 }
 .cp-nav-count {
@@ -242,7 +197,7 @@ button.cp-nav-row.is-active .cp-nav-label {
   background-color: var(--cp-well-bg);
   color: alpha(@window_fg_color, 0.62);
 }
-button.cp-nav-row.is-active .cp-nav-count {
+list.cp-nav-list > row:selected .cp-nav-count {
   background-color: color-mix(in srgb, var(--cp-accent) 26%, transparent);
   color: var(--cp-accent-text);
 }
@@ -546,24 +501,8 @@ def install_glass_style(display: Gdk.Display | None = None) -> None:
     _INSTALLED_DISPLAYS.add(display_id)
 
 
-def _read_gnome_accent() -> str:
-    """Read GNOME's native accent-color preference, defaulting to AnduinOS blue."""
-    try:
-        source = Gio.SettingsSchemaSource.get_default()
-        if source is None:
-            return "blue"
-        schema = source.lookup("org.gnome.desktop.interface", True)
-        if schema is None or not schema.has_key("accent-color"):
-            return "blue"
-        settings = Gio.Settings.new("org.gnome.desktop.interface")
-        value = (settings.get_string("accent-color") or "").strip().lower()
-        return value if value in VALID_ACCENTS else "blue"
-    except Exception:
-        return "blue"
-
-
 def apply_glass_window(window: Gtk.Window) -> None:
-    """Attach Glass Card velvet styling, light/dark sync, and live accent sync."""
+    """Attach Glass Card v1.3 velvet styling and light/dark sync."""
     install_glass_style(window.get_display())
     window.add_css_class("cp-window")
 
@@ -578,53 +517,13 @@ def apply_glass_window(window: Gtk.Window) -> None:
             window.add_css_class("cp-light")
             window.remove_css_class("cp-dark")
 
-    def sync_accent(accent_name: str) -> None:
-        chosen = accent_name if accent_name in VALID_ACCENTS else "blue"
-        for name in VALID_ACCENTS:
-            cls = f"cp-accent-{name}"
-            if name == chosen:
-                window.add_css_class(cls)
-            else:
-                window.remove_css_class(cls)
-
     sync_dark()
-    sync_accent(_read_gnome_accent())
-
     dark_handler = style_manager.connect("notify::dark", sync_dark)
-    iface_settings = None
-    accent_handler = None
-    try:
-        source = Gio.SettingsSchemaSource.get_default()
-        schema = (
-            source.lookup("org.gnome.desktop.interface", True)
-            if source is not None
-            else None
-        )
-        if schema is not None and schema.has_key("accent-color"):
-            iface_settings = Gio.Settings.new("org.gnome.desktop.interface")
-
-            def _on_accent_changed(settings: Gio.Settings, _key: str) -> None:
-                sync_accent((settings.get_string("accent-color") or "").strip().lower())
-
-            accent_handler = iface_settings.connect(
-                "changed::accent-color", _on_accent_changed
-            )
-    except Exception:
-        iface_settings = None
-        accent_handler = None
-
-    window._cp_glass_iface_settings = iface_settings
 
     def _cleanup(*_args) -> None:
         try:
             style_manager.disconnect(dark_handler)
         except Exception:
             pass
-        if iface_settings is not None and accent_handler is not None:
-            try:
-                iface_settings.disconnect(accent_handler)
-            except Exception:
-                pass
-        window._cp_glass_iface_settings = None
 
     window.connect("destroy", _cleanup)

@@ -73,8 +73,9 @@ class GlassCardViewsUiTests(unittest.TestCase):
                     for i in range(len(cat_cards))
                 ]
                 self.assertEqual(actual_titles, expected_titles)
-                sidebar_nav_rows = self._children(window._sidebar_categories_box)
-                self.assertEqual(len(sidebar_nav_rows), len(expected_titles))
+                self.assertIsInstance(window._nav_list, app.Gtk.ListBox)
+                self.assertTrue(window._nav_list.has_css_class("navigation-sidebar"))
+                self.assertEqual(len(window._nav_rows), len(expected_titles) + 1)
                 for card in cat_cards:
                     self.assertTrue(card.has_css_class("cp-cat-card"))
                     self.assertGreaterEqual(len(card._task_buttons), 2)
@@ -83,13 +84,12 @@ class GlassCardViewsUiTests(unittest.TestCase):
                 first_card = cat_cards[0]
                 first_card._head_btn.emit("clicked")
                 self.assertEqual(window.active_page, "cat:0")
-                self.assertTrue(window._nav_buttons["cat:0"].has_css_class("is-active"))
-                self.assertFalse(window._nav_buttons["home"].has_css_class("is-active"))
+                self.assertIs(window._nav_list.get_selected_row(), window._nav_rows["cat:0"])
 
-                # Clicking Home in sidebar returns to Home
-                window._nav_buttons["home"].emit("clicked")
+                # Selecting Home in sidebar returns to Home
+                window._nav_list.select_row(window._nav_rows["home"])
                 self.assertEqual(window.active_page, "home")
-                self.assertTrue(window._nav_buttons["home"].has_css_class("is-active"))
+                self.assertIs(window._nav_list.get_selected_row(), window._nav_rows["home"])
 
                 # Large Icons toggle switches cleanly
                 window.set_view_mode("icons")
