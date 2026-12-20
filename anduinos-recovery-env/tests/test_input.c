@@ -357,6 +357,79 @@ static void test_keyboard_and_page_scroll(void)
     assert(!recovery_input_router_pop_key(&r, &kev));
 }
 
+static void test_mt_only_slot_isolation(void)
+{
+    struct recovery_input_router r;
+    recovery_input_router_init(&r, 1000, 1000);
+
+    /* Pure-MT touchpad (no ABS_X/Y, only ABS_MT_POSITION_X/Y): must ignore slot != 0. */
+    struct recovery_input_caps mt_tp_caps = {
+        .pointer_kind = RECOVERY_PTR_TOUCHPAD,
+        .use_mt_pos = true,
+        .min_x = 0,
+        .max_x = 4000,
+        .min_y = 0,
+        .max_y = 4000,
+    };
+    struct recovery_input_device *tp = recovery_input_router_add(&r, &mt_tp_caps);
+
+    /* Two-finger touch: slot 0 at y=2000, slot 1 at y=3500. */
+    emit(&r, tp, EV_KEY, BTN_TOUCH, 1);
+    emit(&r, tp, EV_KEY, BTN_TOOL_DOUBLETAP, 1);
+    emit(&r, tp, EV_ABS, ABS_MT_SLOT, 0);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_X, 1000);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_Y, 2000);
+    emit(&r, tp, EV_ABS, ABS_MT_SLOT, 1);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_X, 3000);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_Y, 3500);
+    emit(&r, tp, EV_SYN, SYN_REPORT, 0);
+    assert(recovery_input_router_take_scroll_px(&r) == 0);
+
+    /* Both fingers move down by +1000: slot 0 -> 3000, slot 1 -> 4500.
+     * Only slot 0's +1000 delta (+325 px) must be applied; slot 1 must not corrupt it. */
+    emit(&r, tp, EV_ABS, ABS_MT_SLOT, 0);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_Y, 3000);
+    emit(&r, tp, EV_ABS, ABS_MT_SLOT, 1);
+    emit(&r, tp, EV_ABS, ABS_MT_POSITION_Y, 4500);
+    emit(&r, tp, EV_SYN, SYN_REPORT, 0);
+    assert(recovery_input_router_take_scroll_px(&r) == 325);
+
+    /* Pure-MT touchscreen: slot 1 coordinates must not hijack cursor from slot 0. */
+    struct recovery_input_caps mt_ts_caps = {
+        .pointer_kind = RECOVERY_PTR_ABS,
+        .has_prop_direct = true,
+        .use_mt_pos = true,
+        .min_x = 0,
+        .max_x = 1000,
+        .min_y = 0,
+        .max_y = 1000,
+    };
+    struct recovery_input_device *ts = recovery_input_router_add(&r, &mt_ts_caps);
+    emit(&r, ts, EV_ABS, ABS_MT_SLOT, 0);
+    emit(&r, ts, EV_ABS, ABS_MT_TRACKING_ID, 1);
+    emit(&r, ts, EV_ABS, ABS_MT_POSITION_X, 200);
+    emit(&r, ts, EV_ABS, ABS_MT_POSITION_Y, 300);
+    emit(&r, ts, EV_ABS, ABS_MT_SLOT, 1);
+    emit(&r, ts, EV_ABS, ABS_MT_TRACKING_ID, 2);
+    emit(&r, ts, EV_ABS, ABS_MT_POSITION_X, 900);
+    emit(&r, ts, EV_ABS, ABS_MT_POSITION_Y, 900);
+    emit(&r, ts, EV_SYN, SYN_REPORT, 0);
+    assert(r.cursor_x == 199 && r.cursor_y == 299);
+    assert(r.pointer_pressed);
+
+    /* Lifting slot 1 while slot 0 stays pressed must NOT release pointer_pressed. */
+    emit(&r, ts, EV_ABS, ABS_MT_SLOT, 1);
+    emit(&r, ts, EV_ABS, ABS_MT_TRACKING_ID, -1);
+    emit(&r, ts, EV_SYN, SYN_REPORT, 0);
+    assert(r.pointer_pressed);
+
+    /* Lifting slot 0 releases pointer_pressed. */
+    emit(&r, ts, EV_ABS, ABS_MT_SLOT, 0);
+    emit(&r, ts, EV_ABS, ABS_MT_TRACKING_ID, -1);
+    emit(&r, ts, EV_SYN, SYN_REPORT, 0);
+    assert(!r.pointer_pressed);
+}
+
 int main(void)
 {
     test_classification();
@@ -365,6 +438,7 @@ int main(void)
     test_wheel_and_trackpoint_scroll();
     test_abs_tablet_and_touchscreen();
     test_keyboard_and_page_scroll();
+    test_mt_only_slot_isolation();
     printf("All recovery input unit tests passed.\n");
     return 0;
 }

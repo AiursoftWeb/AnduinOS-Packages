@@ -68,6 +68,7 @@ struct recovery_input_device {
     bool double_tap;
     bool has_prev;
     bool frame_moved;
+    int mt_slot;
     int cur_abs_x;
     int cur_abs_y;
     int prev_x;

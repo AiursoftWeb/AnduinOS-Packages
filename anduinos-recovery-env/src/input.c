@@ -271,12 +271,16 @@ static void feed_touchpad(struct recovery_input_router *router,
     uint16_t y_code = dev->caps.use_mt_pos ? ABS_MT_POSITION_Y : ABS_Y;
 
     if (ev->type == EV_ABS) {
-        if (ev->code == x_code) {
-            dev->cur_abs_x = ev->value;
-            dev->frame_moved = true;
-        } else if (ev->code == y_code) {
-            dev->cur_abs_y = ev->value;
-            dev->frame_moved = true;
+        if (ev->code == ABS_MT_SLOT) {
+            dev->mt_slot = ev->value;
+        } else if (!dev->caps.use_mt_pos || dev->mt_slot == 0) {
+            if (ev->code == x_code) {
+                dev->cur_abs_x = ev->value;
+                dev->frame_moved = true;
+            } else if (ev->code == y_code) {
+                dev->cur_abs_y = ev->value;
+                dev->frame_moved = true;
+            }
         }
     } else if (ev->type == EV_KEY) {
         if (ev->code == BTN_LEFT) {
@@ -286,6 +290,7 @@ static void feed_touchpad(struct recovery_input_router *router,
             /* Only trust BTN_TOUCH == 0 for lift, never ABS_MT_TRACKING_ID == -1. */
             dev->touching = ev->value != 0;
             if (!dev->touching) {
+                dev->mt_slot = 0;
                 reset_touchpad_tracking(dev);
             }
         } else if (ev->code == BTN_TOOL_DOUBLETAP) {
@@ -297,6 +302,7 @@ static void feed_touchpad(struct recovery_input_router *router,
         }
     } else if (ev->type == EV_SYN) {
         if (ev->code == SYN_DROPPED) {
+            dev->mt_slot = 0;
             reset_touchpad_tracking(dev);
             dev->frame_moved = false;
         } else if (ev->code == SYN_REPORT) {
@@ -354,15 +360,19 @@ static void feed_abs(struct recovery_input_router *router,
     uint16_t y_code = dev->caps.use_mt_pos ? ABS_MT_POSITION_Y : ABS_Y;
 
     if (ev->type == EV_ABS) {
-        if (ev->code == x_code) {
-            dev->cur_abs_x = ev->value;
-            dev->frame_moved = true;
-        } else if (ev->code == y_code) {
-            dev->cur_abs_y = ev->value;
-            dev->frame_moved = true;
-        } else if (dev->caps.has_prop_direct && ev->code == ABS_MT_TRACKING_ID) {
-            dev->btn_down = ev->value != -1;
-            recompute_pointer_pressed(router);
+        if (ev->code == ABS_MT_SLOT) {
+            dev->mt_slot = ev->value;
+        } else if (!dev->caps.use_mt_pos || dev->mt_slot == 0) {
+            if (ev->code == x_code) {
+                dev->cur_abs_x = ev->value;
+                dev->frame_moved = true;
+            } else if (ev->code == y_code) {
+                dev->cur_abs_y = ev->value;
+                dev->frame_moved = true;
+            } else if (dev->caps.has_prop_direct && ev->code == ABS_MT_TRACKING_ID) {
+                dev->btn_down = ev->value != -1;
+                recompute_pointer_pressed(router);
+            }
         }
     } else if (ev->type == EV_KEY) {
         /* Virtual tablets emit BTN_LEFT; real touchscreens emit BTN_TOUCH. */
@@ -631,7 +641,7 @@ static void drain_devices(void)
         while ((n = read(dev->fd, &ev, sizeof(ev))) == (ssize_t)sizeof(ev)) {
             recovery_input_router_feed(&g_router, dev, &ev);
         }
-        if (n < 0 && errno != EAGAIN && errno != EINTR) {
+        if (n == 0 || (n < 0 && errno != EAGAIN && errno != EINTR)) {
             close(dev->fd);
             recovery_input_router_remove(&g_router, dev);
         }
