@@ -102,7 +102,6 @@ class BootUiTests(unittest.TestCase):
             'esp_mode': None,
             'encrypted_unlock': False,
             'legacy_stub': False,
-            'out_of_band': None,
         }
         self.patches = [
             patch.object(app.ControlPanelWindow, '_rebuild_categories'),
@@ -423,7 +422,7 @@ class BootUiTests(unittest.TestCase):
         self.assertTrue(system.get_sensitive())
         self.assertTrue(self.buttons['Apply'].get_sensitive())
 
-    def test_watchdog_text_drift_shows_notice_enables_apply_and_clears_on_save(self):
+    def test_root_boot_display_updates_selection_without_extra_warning_notice(self):
         self.load(
             boot_display={
                 'configured_mode': 'large-text',
@@ -432,54 +431,22 @@ class BootUiTests(unittest.TestCase):
                 'esp_mode': 'text',
                 'encrypted_unlock': True,
                 'legacy_stub': False,
-                'out_of_band': 'watchdog_text',
             },
         )
         display = self.rows['Display mode']
         self.assertEqual(display.get_selected_item().get_string(), 'Text console (compatibility)')
-        self.assertTrue(self.warning_labels[1].get_visible())
-        self.assertIn('boot-time fallback', self.warning_labels[1].get_label())
-        self.assertTrue(self.buttons['Apply'].get_sensitive())
-        # Even switching back to the previously saved mode keeps Apply enabled so
-        # the user can restore graphical unlock instead of staying stuck in text mode.
+        self.assertEqual(len(self.warning_labels), 1)
+        self.assertFalse(self.warning_labels[0].get_visible())
+        self.assertFalse(self.buttons['Apply'].get_sensitive())
         display.set_selected(2)  # Large text mode
         self.assertTrue(self.buttons['Apply'].get_sensitive())
-        display.set_selected(3)  # Text console (compatibility)
         with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
             self.buttons['Apply'].emit('clicked')
             self.settle()
         self.assertEqual(
             run.call_args.args[0],
-            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'text-console'],
+            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'large-text'],
         )
-        self.assertFalse(self.warning_labels[1].get_visible())
-        self.assertFalse(self.buttons['Apply'].get_sensitive())
-
-    def test_boot_switch_graphical_drift_shows_notice_and_clears_on_apply(self):
-        self.load(
-            boot_display={
-                'configured_mode': 'text-console',
-                'effective_mode': 'automatic',
-                'effective_unlock_mode': 'graphical',
-                'esp_mode': 'graphical',
-                'encrypted_unlock': True,
-                'legacy_stub': False,
-                'out_of_band': 'boot_switch_graphical',
-            },
-        )
-        display = self.rows['Display mode']
-        self.assertEqual(display.get_selected_item().get_string(), 'Automatic')
-        self.assertTrue(self.warning_labels[1].get_visible())
-        self.assertIn('restored from the boot menu', self.warning_labels[1].get_label())
-        self.assertTrue(self.buttons['Apply'].get_sensitive())
-        with patch.object(self.module.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '', '')) as run:
-            self.buttons['Apply'].emit('clicked')
-            self.settle()
-        self.assertEqual(
-            run.call_args.args[0],
-            ['/usr/bin/pkexec', self.module.BOOT_SETTINGS_HELPER, 'set-settings', 'automatic', 'automatic'],
-        )
-        self.assertFalse(self.warning_labels[1].get_visible())
         self.assertFalse(self.buttons['Apply'].get_sensitive())
 
 

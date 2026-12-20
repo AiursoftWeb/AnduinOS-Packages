@@ -4,45 +4,17 @@ import gettext
 import json
 import re
 import secrets
-import shutil
 import subprocess
 import threading
 
 from gi.repository import Adw, GLib, Gtk
-from anduinos_secureboot.boot_chain import inspect_boot_display_state, unlock_keyboards
+from anduinos_secureboot.boot_chain import unlock_keyboards
 
 from .encryption import EncryptionState
 from .operation_ui import OperationWindow
 
 _ = gettext.gettext
 HELPER = "/usr/libexec/anduinos-driver-center/driver-helper"
-CONTROL_PANEL_COMMAND = "anduinos-control-panel"
-
-
-def boot_display_status_text(display_state: dict[str, object]) -> str:
-    """Format the shared read-only boot display state for Driver Center."""
-    if display_state.get("legacy_stub"):
-        return _("Text mode (legacy boot configuration)")
-    if display_state.get("effective_unlock_mode") == "text":
-        if display_state.get("out_of_band") == "watchdog_text":
-            return _("Text mode (compatibility) · switched by boot watchdog")
-        return _("Text mode (compatibility)")
-    return _("Graphical")
-
-
-def open_control_panel_boot_settings() -> bool:
-    """Launch Control Panel's Startup and Boot settings as the single editor."""
-    executable = shutil.which(CONTROL_PANEL_COMMAND)
-    if not executable:
-        return False
-    try:
-        subprocess.Popen(
-            [executable, "--topic", "system.startup-boot"],
-            start_new_session=True,
-        )
-        return True
-    except OSError:
-        return False
 
 
 def encryption_summary(state: EncryptionState) -> str:
@@ -147,19 +119,6 @@ def create_encryption_page(window, state: EncryptionState, recovery):
             button.connect("clicked", lambda *_: BootKeyboardDialog(window).present())
             row.add_suffix(button)
             management.add(row)
-        display_state = inspect_boot_display_state()
-        display_row = Adw.ActionRow(
-            title=_("Boot unlock interface"),
-            subtitle=boot_display_status_text(display_state),
-        )
-        if not display_state.get("legacy_stub") and shutil.which(CONTROL_PANEL_COMMAND):
-            display_button = Gtk.Button(
-                label=_("Change in Control Panel"),
-                valign=Gtk.Align.CENTER,
-            )
-            display_button.connect("clicked", lambda *_: open_control_panel_boot_settings())
-            display_row.add_suffix(display_button)
-        management.add(display_row)
         for role, authentication, label in (
             ("password", "password", _("Change disk password")),
             ("recovery", "password", _("Replace emergency recovery key")),

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:42+0000\n"
+"POT-Creation-Date: 2026-12-20 16:39+0000\n"
 "PO-Revision-Date: 2026-09-09 11:58+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "AnduinOS"
 msgid "Search settings"
 msgstr "सेटिंग्स खोजें"
 
-#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3283
+#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3232
 msgid "Search Control Panel"
 msgstr "कंट्रोल पैनल खोजें"
 
@@ -173,7 +173,7 @@ msgstr "Deja Dup को ऐप स्टोर से इंस्टॉल क�
 
 #: src/anduinos_control_panel/app.py:896 src/anduinos_control_panel/app.py:901
 #: src/anduinos_control_panel/app.py:919 src/anduinos_control_panel/app.py:933
-#: src/anduinos_control_panel/app.py:3330
+#: src/anduinos_control_panel/app.py:3279
 msgid "Setting not found"
 msgstr "सेटिंग नहीं मिली"
 
@@ -198,7 +198,7 @@ msgstr "ठीक है"
 
 #: src/anduinos_control_panel/app.py:1361
 #: src/anduinos_control_panel/app.py:1378
-#: src/anduinos_control_panel/app.py:2316
+#: src/anduinos_control_panel/app.py:2265
 #, python-format
 msgid "Install %s?"
 msgstr "%s इंस्टॉल करें?"
@@ -212,18 +212,18 @@ msgstr "अनुशंसित घटक इंस्टॉल नहीं �
 
 #: src/anduinos_control_panel/app.py:1368
 #: src/anduinos_control_panel/app.py:1500
-#: src/anduinos_control_panel/app.py:2243
-#: src/anduinos_control_panel/app.py:2319
-#: src/anduinos_control_panel/app.py:2421
-#: src/anduinos_control_panel/app.py:2645
-#: src/anduinos_control_panel/app.py:2859
-#: src/anduinos_control_panel/app.py:3066
+#: src/anduinos_control_panel/app.py:2192
+#: src/anduinos_control_panel/app.py:2268
+#: src/anduinos_control_panel/app.py:2370
+#: src/anduinos_control_panel/app.py:2594
+#: src/anduinos_control_panel/app.py:2808
+#: src/anduinos_control_panel/app.py:3015
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "रद्द करें"
 
 #: src/anduinos_control_panel/app.py:1369
-#: src/anduinos_control_panel/app.py:2861
+#: src/anduinos_control_panel/app.py:2810
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -235,21 +235,21 @@ msgid "Installing %s…"
 msgstr "%s इंस्टॉल किया जा रहा है…"
 
 #: src/anduinos_control_panel/app.py:1397
-#: src/anduinos_control_panel/app.py:2389
-#: src/anduinos_control_panel/app.py:2613
-#: src/anduinos_control_panel/app.py:2829
-#: src/anduinos_control_panel/app.py:3034
+#: src/anduinos_control_panel/app.py:2338
+#: src/anduinos_control_panel/app.py:2562
+#: src/anduinos_control_panel/app.py:2778
+#: src/anduinos_control_panel/app.py:2983
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "उन्नत आउटपुट"
 
 #: src/anduinos_control_panel/app.py:1400
-#: src/anduinos_control_panel/app.py:1765
-#: src/anduinos_control_panel/app.py:2494
-#: src/anduinos_control_panel/app.py:2718
-#: src/anduinos_control_panel/app.py:2958
-#: src/anduinos_control_panel/app.py:3151
+#: src/anduinos_control_panel/app.py:1751
+#: src/anduinos_control_panel/app.py:2443
+#: src/anduinos_control_panel/app.py:2667
+#: src/anduinos_control_panel/app.py:2907
+#: src/anduinos_control_panel/app.py:3100
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "बंद करें"
@@ -268,20 +268,20 @@ msgid "The recommended component could not be installed."
 msgstr "अनुशंसित घटक इंस्टॉल नहीं किया जा सका।"
 
 #: src/anduinos_control_panel/app.py:1464
-#: src/anduinos_control_panel/app.py:1678
+#: src/anduinos_control_panel/app.py:1669
 #: src/anduinos_control_panel/software_sources.py:602
 #: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "स्वचालित"
 
 #: src/anduinos_control_panel/app.py:1467
-#: src/anduinos_control_panel/app.py:1838
+#: src/anduinos_control_panel/app.py:1824
 #, python-format
 msgid "%d seconds"
 msgstr "%d सेकंड"
 
 #: src/anduinos_control_panel/app.py:1469
-#: src/anduinos_control_panel/app.py:1836
+#: src/anduinos_control_panel/app.py:1822
 msgid "Wait indefinitely"
 msgstr "अनिश्चित काल तक प्रतीक्षा करें"
 
@@ -290,7 +290,7 @@ msgid "Legacy setting (pending confirmation)"
 msgstr "पुरानी सेटिंग (पुष्टि शेष)"
 
 #: src/anduinos_control_panel/app.py:1487
-#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:1984
 msgid "Custom setting (unchanged)"
 msgstr "कस्टम सेटिंग (बदली नहीं)"
 
@@ -307,81 +307,81 @@ msgstr "अभी पुनरारंभ करें"
 msgid "Could not schedule restart"
 msgstr "पुनरारंभ शेड्यूल नहीं किया जा सका"
 
-#: src/anduinos_control_panel/app.py:1560
+#: src/anduinos_control_panel/app.py:1550
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "स्टार्टअप और बूट"
 
-#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1580
 msgid "Boot menu"
 msgstr "बूट मेनू"
 
-#: src/anduinos_control_panel/app.py:1592
+#: src/anduinos_control_panel/app.py:1582
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr "चुनें कि डिफ़ॉल्ट सिस्टम शुरू होने से पहले बूट मेनू कितनी देर प्रतीक्षा करेगा।"
 
-#: src/anduinos_control_panel/app.py:1597
+#: src/anduinos_control_panel/app.py:1587
 msgid "Default operating system"
 msgstr "डिफ़ॉल्ट ऑपरेटिंग सिस्टम"
 
-#: src/anduinos_control_panel/app.py:1598
+#: src/anduinos_control_panel/app.py:1588
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "बूट मेनू प्रतीक्षा समय समाप्त होने पर स्वतः प्रारंभ होता है।"
 
-#: src/anduinos_control_panel/app.py:1600
-#: src/anduinos_control_panel/app.py:2037
+#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1987
 msgid "Current setting (unchanged)"
 msgstr "वर्तमान सेटिंग (बदली नहीं)"
 
-#: src/anduinos_control_panel/app.py:1605
-#: src/anduinos_control_panel/app.py:2510
-#: src/anduinos_control_panel/app.py:2734
-#: src/anduinos_control_panel/app.py:2976
-#: src/anduinos_control_panel/app.py:3172
+#: src/anduinos_control_panel/app.py:1595
+#: src/anduinos_control_panel/app.py:2459
+#: src/anduinos_control_panel/app.py:2683
+#: src/anduinos_control_panel/app.py:2925
+#: src/anduinos_control_panel/app.py:3121
 msgid "Retry"
 msgstr "पुनः प्रयास करें"
 
-#: src/anduinos_control_panel/app.py:1610
+#: src/anduinos_control_panel/app.py:1600
 msgid "Authentication is required to read the boot menu."
 msgstr "बूट मेनू को पढ़ने के लिए प्रमाणीकरण आवश्यक है।"
 
-#: src/anduinos_control_panel/app.py:1615
+#: src/anduinos_control_panel/app.py:1605
 msgid "Boot menu wait time"
 msgstr "बूट मेनू प्रतीक्षा समय"
 
-#: src/anduinos_control_panel/app.py:1616
+#: src/anduinos_control_panel/app.py:1606
 msgid "Time before starting the default operating system."
 msgstr "डिफ़ॉल्ट ऑपरेटिंग सिस्टम शुरू होने से पहले का समय।"
 
-#: src/anduinos_control_panel/app.py:1631
+#: src/anduinos_control_panel/app.py:1621
 msgid "System information"
 msgstr "सिस्टम जानकारी"
 
-#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/app.py:1634
 msgid "Operating systems"
 msgstr "ऑपरेटिंग सिस्टम"
 
-#: src/anduinos_control_panel/app.py:1645
+#: src/anduinos_control_panel/app.py:1635
 msgid "Boot failure detection"
 msgstr "बूट विफलता पहचान"
 
-#: src/anduinos_control_panel/app.py:1647
+#: src/anduinos_control_panel/app.py:1637
 msgid "Effective boot menu timeout"
 msgstr "प्रभावी बूट मेनू प्रतीक्षा समय"
 
-#: src/anduinos_control_panel/app.py:1649
+#: src/anduinos_control_panel/app.py:1639
 msgid "Menu visibility"
 msgstr "मेनू दृश्यता"
 
-#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:1649
 msgid "Boot display"
 msgstr "बूट प्रदर्शन"
 
-#: src/anduinos_control_panel/app.py:1661
+#: src/anduinos_control_panel/app.py:1651
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "GRUB मेनू और स्टार्टअप लोगो का आकार चुनें।"
 
-#: src/anduinos_control_panel/app.py:1665
+#: src/anduinos_control_panel/app.py:1655
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -389,110 +389,110 @@ msgstr ""
 "उच्च रिज़ॉल्यूशन पर 4K स्क्रीन में मेनू का पाठ छोटा दिख सकता है; बूट के समय स्क्रीन का मूल "
 "रिज़ॉल्यूशन उपलब्ध होने की गारंटी नहीं है।"
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1659
 msgid "Display mode"
 msgstr "प्रदर्शन मोड"
 
-#: src/anduinos_control_panel/app.py:1677
+#: src/anduinos_control_panel/app.py:1668
 msgid "High resolution (if available)"
 msgstr "उच्च रिज़ॉल्यूशन (यदि उपलब्ध हो)"
 
-#: src/anduinos_control_panel/app.py:1679
+#: src/anduinos_control_panel/app.py:1670
 msgid "Large text mode"
 msgstr "बड़ा टेक्स्ट मोड"
 
-#: src/anduinos_control_panel/app.py:1680
+#: src/anduinos_control_panel/app.py:1671
 msgid "Text console (compatibility)"
 msgstr "टेक्स्ट कंसोल (संगतता)"
 
-#: src/anduinos_control_panel/app.py:1697
+#: src/anduinos_control_panel/app.py:1683
 msgid "Next startup"
 msgstr "अगला स्टार्टअप"
 
-#: src/anduinos_control_panel/app.py:1699
-#: src/anduinos_control_panel/app.py:1711
+#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:1697
 msgid "Restart to Boot Loader Menu"
 msgstr "बूट लोडर मेनू में पुनरारंभ करें"
 
-#: src/anduinos_control_panel/app.py:1700
-#: src/anduinos_control_panel/app.py:1712
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1698
 msgid "Open the boot loader menu once on the next restart."
 msgstr "अगले पुनरारंभ पर एक बार बूट लोडर मेनू खोलें।"
 
+#: src/anduinos_control_panel/app.py:1704
 #: src/anduinos_control_panel/app.py:1718
-#: src/anduinos_control_panel/app.py:1732
 msgid "Restart to UEFI Firmware Settings"
 msgstr "UEFI फ़र्मवेयर सेटिंग्स में पुनरारंभ करें"
 
+#: src/anduinos_control_panel/app.py:1706
 #: src/anduinos_control_panel/app.py:1720
-#: src/anduinos_control_panel/app.py:1734
 msgid ""
 "Open motherboard UEFI settings on the next restart. Does not open the GRUB "
 "recovery menu."
 msgstr ""
 "अगले पुनरारंभ पर मदरबोर्ड UEFI सेटिंग्स खोलता है। यह GRUB रिकवरी मेनू नहीं खोलता है।"
 
-#: src/anduinos_control_panel/app.py:1767
-#: src/anduinos_control_panel/app.py:3068
-#: src/anduinos_control_panel/app.py:3072
+#: src/anduinos_control_panel/app.py:1753
+#: src/anduinos_control_panel/app.py:3017
+#: src/anduinos_control_panel/app.py:3021
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "लागू करें"
 
-#: src/anduinos_control_panel/app.py:1782
-#: src/anduinos_control_panel/app.py:1800
-#: src/anduinos_control_panel/app.py:1819
-#: src/anduinos_control_panel/app.py:1820
-#: src/anduinos_control_panel/app.py:1825
-#: src/anduinos_control_panel/app.py:1845
+#: src/anduinos_control_panel/app.py:1768
+#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1806
+#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1831
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: src/anduinos_control_panel/app.py:1784
+#: src/anduinos_control_panel/app.py:1770
 msgid "Multiple detected"
 msgstr "एकाधिक सिस्टम मिले"
 
-#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1772
 msgid "Single system"
 msgstr "एकल सिस्टम"
 
-#: src/anduinos_control_panel/app.py:1790
+#: src/anduinos_control_panel/app.py:1776
 msgid "Available"
 msgstr "उपलब्ध"
 
-#: src/anduinos_control_panel/app.py:1793
+#: src/anduinos_control_panel/app.py:1779
 msgid "Unavailable"
 msgstr "अनुपलब्ध"
 
-#: src/anduinos_control_panel/app.py:1796
+#: src/anduinos_control_panel/app.py:1782
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr "जब /boot/grub Btrfs, एन्क्रिप्टेड स्टोरेज या LVM पर हो तो समर्थित नहीं है।"
 
-#: src/anduinos_control_panel/app.py:1816
-#: src/anduinos_control_panel/app.py:1817
+#: src/anduinos_control_panel/app.py:1802
+#: src/anduinos_control_panel/app.py:1803
 msgid "Externally managed"
 msgstr "बाहरी रूप से प्रबंधित"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:1815
 msgid "Wait indefinitely (recovery)"
 msgstr "अनिश्चित काल तक प्रतीक्षा (रिकवरी)"
 
-#: src/anduinos_control_panel/app.py:1833
+#: src/anduinos_control_panel/app.py:1819
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d सेकंड (रिकवरी)"
 
-#: src/anduinos_control_panel/app.py:1841
+#: src/anduinos_control_panel/app.py:1827
 msgid "Visible"
 msgstr "दृश्यमान"
 
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1829
 msgid "Hidden"
 msgstr "छिपा हुआ"
 
-#: src/anduinos_control_panel/app.py:1860
+#: src/anduinos_control_panel/app.py:1846
 #, python-format
 msgid ""
 "An interrupted startup was detected. The next boot will show the recovery "
@@ -500,7 +500,7 @@ msgid ""
 msgstr ""
 "बाधित स्टार्टअप का पता चला। अगले बूट पर %d सेकंड के लिए रिकवरी मेनू दिखाया जाएगा।"
 
-#: src/anduinos_control_panel/app.py:1872
+#: src/anduinos_control_panel/app.py:1858
 #, python-format
 msgid ""
 "An active driver safety policy enforces a visible boot menu for at least %d "
@@ -508,7 +508,7 @@ msgid ""
 msgstr ""
 "सक्रिय ड्राइवर सुरक्षा नीति कम से कम %d सेकंड के लिए दृश्यमान बूट मेनू अनिवार्य करती है।"
 
-#: src/anduinos_control_panel/app.py:1882
+#: src/anduinos_control_panel/app.py:1868
 msgid ""
 "Your previous effective wait time was preserved after upgrading. Choose "
 "Automatic or a specific wait time to confirm your preference."
@@ -516,7 +516,7 @@ msgstr ""
 "अपग्रेड के बाद आपका पिछला प्रभावी प्रतीक्षा समय सुरक्षित रखा गया है। अपनी पसंद की पुष्टि "
 "करने के लिए स्वचालित या कोई विशिष्ट समय चुनें।"
 
-#: src/anduinos_control_panel/app.py:1888
+#: src/anduinos_control_panel/app.py:1874
 msgid ""
 "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
 "loader in Secure Boot Status for unified automatic boot policy."
@@ -524,13 +524,13 @@ msgstr ""
 "आपका सिस्टम मानक GRUB बूट लोडर का उपयोग कर रहा है। एकीकृत स्वचालित बूट नीति के लिए "
 "«सुरक्षित बूट स्थिति» में AnduinOS बूट लोडर पर स्विच करें।"
 
-#: src/anduinos_control_panel/app.py:1894
+#: src/anduinos_control_panel/app.py:1880
 msgid ""
 "Boot configuration files changed on disk and have not been applied to the "
 "boot menu yet."
 msgstr "डिस्क पर बूट कॉन्फ़िगरेशन फ़ाइलें बदल गई हैं और अभी तक बूट मेनू पर लागू नहीं की गई हैं।"
 
-#: src/anduinos_control_panel/app.py:1904
+#: src/anduinos_control_panel/app.py:1890
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup and other "
 "operating systems cannot be chosen from GRUB."
@@ -538,7 +538,7 @@ msgstr ""
 "0 सेकंड चुनने पर सामान्य स्टार्टअप में बूट मेनू छोड़ दिया जाता है और GRUB से अन्य ऑपरेटिंग "
 "सिस्टम नहीं चुने जा सकते।"
 
-#: src/anduinos_control_panel/app.py:1910
+#: src/anduinos_control_panel/app.py:1896
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
 "failure detection is unavailable on this storage layout."
@@ -546,68 +546,56 @@ msgstr ""
 "0 सेकंड चुनने पर सामान्य स्टार्टअप में बूट मेनू छोड़ दिया जाता है। इस स्टोरेज लेआउट पर "
 "स्वचालित बूट विफलता पहचान उपलब्ध नहीं है।"
 
-#: src/anduinos_control_panel/app.py:1916
+#: src/anduinos_control_panel/app.py:1902
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "0 सेकंड चुनने पर सामान्य स्टार्टअप में बूट मेनू छोड़ दिया जाता है।"
 
-#: src/anduinos_control_panel/app.py:1932
-msgid ""
-"Currently in text mode after a boot-time fallback. Click Apply to persist "
-"this setting."
-msgstr "बूट-समय फ़ॉलबैक के बाद वर्तमान में टेक्स्ट मोड में है। इस सेटिंग को स्थायी रूप से सहेजने के लिए लागू करें पर क्लिक करें।"
-
-#: src/anduinos_control_panel/app.py:1940
-msgid ""
-"Graphical unlock was restored from the boot menu while saved GRUB settings "
-"still specify text mode. Click Apply to align both."
-msgstr "बूट मेनू से ग्राफ़िकल अनलॉक पुनर्स्थापित किया गया था जबकि सहेजी गई GRUB सेटिंग्स अभी भी टेक्स्ट मोड निर्दिष्ट करती हैं। दोनों को संरेखित करने के लिए लागू करें पर क्लिक करें।"
-
-#: src/anduinos_control_panel/app.py:2049
+#: src/anduinos_control_panel/app.py:1999
 msgid "Only operating systems already in the boot menu are listed."
 msgstr "केवल वे ऑपरेटिंग सिस्टम सूचीबद्ध हैं जो पहले से ही बूट मेनू में मौजूद हैं।"
 
-#: src/anduinos_control_panel/app.py:2052
+#: src/anduinos_control_panel/app.py:2002
 msgid "No supported operating systems were found in the boot menu."
 msgstr "बूट मेनू में कोई समर्थित ऑपरेटिंग सिस्टम नहीं मिला।"
 
-#: src/anduinos_control_panel/app.py:2056
-#: src/anduinos_control_panel/app.py:2061
+#: src/anduinos_control_panel/app.py:2006
+#: src/anduinos_control_panel/app.py:2011
 msgid "The boot menu could not be read."
 msgstr "बूट मेनू को पढ़ा नहीं जा सका।"
 
-#: src/anduinos_control_panel/app.py:2059
-#: src/anduinos_control_panel/app.py:2177
-#: src/anduinos_control_panel/app.py:3245
+#: src/anduinos_control_panel/app.py:2009
+#: src/anduinos_control_panel/app.py:2126
+#: src/anduinos_control_panel/app.py:3194
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "प्रमाणीकरण रद्द कर दिया गया।"
 
-#: src/anduinos_control_panel/app.py:2072
+#: src/anduinos_control_panel/app.py:2022
 msgid "Reading the boot menu…"
 msgstr "बूट मेनू पढ़ा जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2132
+#: src/anduinos_control_panel/app.py:2082
 msgid "Updating the boot menu…"
 msgstr "बूट मेनू अपडेट किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2169
+#: src/anduinos_control_panel/app.py:2118
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr "बूट सेटिंग्स अपडेट हो गईं। बदलाव अगली बार स्टार्टअप पर लागू होगा।"
 
-#: src/anduinos_control_panel/app.py:2172
+#: src/anduinos_control_panel/app.py:2121
 msgid "Boot settings updated"
 msgstr "बूट सेटिंग्स अपडेट हो गईं।"
 
-#: src/anduinos_control_panel/app.py:2179
+#: src/anduinos_control_panel/app.py:2128
 msgid "The boot setting could not be changed."
 msgstr "बूट सेटिंग बदली नहीं जा सकी।"
 
-#: src/anduinos_control_panel/app.py:2227
+#: src/anduinos_control_panel/app.py:2176
 msgid "Bootloader Upgrade Recommended"
 msgstr "बूटलोडर अपग्रेड अनुशंसित है"
 
-#: src/anduinos_control_panel/app.py:2229
+#: src/anduinos_control_panel/app.py:2178
 msgid ""
 "This computer is still using the legacy Ubuntu bootloader, which is no "
 "longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
@@ -620,105 +608,105 @@ msgstr ""
 "रिलीज़ में Btrfs बूट समर्थन का हटाया जाना। अपने सिस्टम को भविष्य के अपडेट के लिए तैयार "
 "रखने के लिए ड्राइवर सेंटर में AnduinOS बूटलोडर पर स्विच करें।"
 
-#: src/anduinos_control_panel/app.py:2239
+#: src/anduinos_control_panel/app.py:2188
 msgid "Learn why this upgrade is recommended"
 msgstr "जानें कि यह अपग्रेड क्यों अनुशंसित है"
 
-#: src/anduinos_control_panel/app.py:2244
+#: src/anduinos_control_panel/app.py:2193
 msgid "Fix"
 msgstr "ठीक करें"
 
-#: src/anduinos_control_panel/app.py:2317
+#: src/anduinos_control_panel/app.py:2266
 msgid "This application is available from the app store."
 msgstr "यह ऐप्लिकेशन ऐप स्टोर से उपलब्ध है।"
 
-#: src/anduinos_control_panel/app.py:2320
+#: src/anduinos_control_panel/app.py:2269
 msgid "Open App Store"
 msgstr "ऐप स्टोर खोलें"
 
-#: src/anduinos_control_panel/app.py:2346
+#: src/anduinos_control_panel/app.py:2295
 msgid "Windows Compatibility"
 msgstr "विंडोज़ संगतता"
 
-#: src/anduinos_control_panel/app.py:2365
+#: src/anduinos_control_panel/app.py:2314
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2367
+#: src/anduinos_control_panel/app.py:2316
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
 msgstr "Wine और Bottles द्वारा संचालित पृथक संगतता वातावरणों में विंडोज़ ऐप्लिकेशन चलाएँ।"
 
-#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2321
 msgid "Install Bottles"
 msgstr "Bottles इंस्टॉल करें"
 
-#: src/anduinos_control_panel/app.py:2373
+#: src/anduinos_control_panel/app.py:2322
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Flathub से Bottles और उसका रनटाइम डाउनलोड करता है"
 
-#: src/anduinos_control_panel/app.py:2423
-#: src/anduinos_control_panel/app.py:2647
+#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2596
 msgid "Start"
 msgstr "शुरू करें"
 
-#: src/anduinos_control_panel/app.py:2465
-#: src/anduinos_control_panel/app.py:2689
-#: src/anduinos_control_panel/app.py:2898
+#: src/anduinos_control_panel/app.py:2414
+#: src/anduinos_control_panel/app.py:2638
+#: src/anduinos_control_panel/app.py:2847
 msgid "Installing…"
 msgstr "इंस्टॉल किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2467
+#: src/anduinos_control_panel/app.py:2416
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Bottles डाउनलोड और इंस्टॉल किया जा रहा है… इसमें कुछ मिनट लग सकते हैं।"
 
-#: src/anduinos_control_panel/app.py:2472
+#: src/anduinos_control_panel/app.py:2421
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Flathub और Bottles इंस्टॉलेशन तैयार किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2486
+#: src/anduinos_control_panel/app.py:2435
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles तैयार है।"
 
-#: src/anduinos_control_panel/app.py:2490
-#: src/anduinos_control_panel/app.py:2714
-#: src/anduinos_control_panel/app.py:2925
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:2439
+#: src/anduinos_control_panel/app.py:2663
+#: src/anduinos_control_panel/app.py:2874
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Installation completed successfully."
 msgstr "✓ इंस्टॉलेशन सफलतापूर्वक पूर्ण हुआ।"
 
-#: src/anduinos_control_panel/app.py:2492
+#: src/anduinos_control_panel/app.py:2441
 msgid "Open Bottles"
 msgstr "Bottles खोलें"
 
-#: src/anduinos_control_panel/app.py:2497
+#: src/anduinos_control_panel/app.py:2446
 msgid "Bottles installed"
 msgstr "Bottles इंस्टॉल हो गया"
 
-#: src/anduinos_control_panel/app.py:2503
-#: src/anduinos_control_panel/app.py:2727
-#: src/anduinos_control_panel/app.py:2969
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
+#: src/anduinos_control_panel/app.py:2918
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ इंस्टॉलेशन विफल रहा। उन्नत आउटपुट की समीक्षा करें।"
 
-#: src/anduinos_control_panel/app.py:2508
-#: src/anduinos_control_panel/app.py:2732
-#: src/anduinos_control_panel/app.py:2974
-#: src/anduinos_control_panel/app.py:3170
+#: src/anduinos_control_panel/app.py:2457
+#: src/anduinos_control_panel/app.py:2681
+#: src/anduinos_control_panel/app.py:2923
+#: src/anduinos_control_panel/app.py:3119
 #: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ कार्रवाई विफल रही: "
 
-#: src/anduinos_control_panel/app.py:2543
+#: src/anduinos_control_panel/app.py:2492
 msgid "Deja Dup Backups"
 msgstr "Deja Dup बैकअप"
 
-#: src/anduinos_control_panel/app.py:2552
+#: src/anduinos_control_panel/app.py:2501
 msgid "Factory Reset Is Not Available"
 msgstr "फ़ैक्टरी रीसेट उपलब्ध नहीं है"
 
-#: src/anduinos_control_panel/app.py:2554
+#: src/anduinos_control_panel/app.py:2503
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -726,16 +714,16 @@ msgstr ""
 "यह सिस्टम फ़ैक्टरी रीसेट का समर्थन नहीं करता। इसे सक्षम करने के लिए AnduinOS को पुनः "
 "इंस्टॉल करें और Btrfs फ़ाइल सिस्टम चुनें।"
 
-#: src/anduinos_control_panel/app.py:2570
+#: src/anduinos_control_panel/app.py:2519
 #: src/anduinos_control_panel/topics.py:339
 msgid "Permission Settings"
 msgstr "अनुमति सेटिंग्स"
 
-#: src/anduinos_control_panel/app.py:2589
+#: src/anduinos_control_panel/app.py:2538
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2591
+#: src/anduinos_control_panel/app.py:2540
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -743,43 +731,43 @@ msgstr ""
 "समीक्षा करें और नियंत्रित करें कि Flatpak ऐप्लिकेशन किन फ़ाइलों, डिवाइसों, नेटवर्क कनेक्शनों "
 "और सेवाओं तक पहुँच सकते हैं।"
 
-#: src/anduinos_control_panel/app.py:2596
+#: src/anduinos_control_panel/app.py:2545
 msgid "Install Flatseal"
 msgstr "Flatseal इंस्टॉल करें"
 
-#: src/anduinos_control_panel/app.py:2598
+#: src/anduinos_control_panel/app.py:2547
 msgid "Administrator authentication is required when installation starts"
 msgstr "इंस्टॉलेशन शुरू होने पर एडमिनिस्ट्रेटर प्रमाणीकरण आवश्यक है।"
 
-#: src/anduinos_control_panel/app.py:2690
+#: src/anduinos_control_panel/app.py:2639
 msgid "Downloading and installing Flatseal…"
 msgstr "Flatseal डाउनलोड और इंस्टॉल किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2695
+#: src/anduinos_control_panel/app.py:2644
 msgid "Preparing Flatseal installation…"
 msgstr "Flatseal इंस्टॉलेशन तैयार किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2710
+#: src/anduinos_control_panel/app.py:2659
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal तैयार है।"
 
-#: src/anduinos_control_panel/app.py:2716
+#: src/anduinos_control_panel/app.py:2665
 msgid "Open Flatseal"
 msgstr "Flatseal खोलें"
 
-#: src/anduinos_control_panel/app.py:2721
+#: src/anduinos_control_panel/app.py:2670
 msgid "Flatseal installed"
 msgstr "Flatseal इंस्टॉल हो गया"
 
-#: src/anduinos_control_panel/app.py:2775
+#: src/anduinos_control_panel/app.py:2724
 msgid "Install Voice Typing"
 msgstr "वॉइस टाइपिंग इंस्टॉल करें"
 
-#: src/anduinos_control_panel/app.py:2794
+#: src/anduinos_control_panel/app.py:2743
 msgid "Offline Voice Typing"
 msgstr "ऑफ़लाइन वॉइस टाइपिंग"
 
-#: src/anduinos_control_panel/app.py:2796
+#: src/anduinos_control_panel/app.py:2745
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -787,37 +775,37 @@ msgstr ""
 "Super + H दबाकर ब्राउज़र, एडिटर, संदेश, टर्मिनल और अन्य ऐप्लिकेशन में बोलकर टाइप करें। "
 "ऑडियो डेटा इसी कंप्यूटर पर संसाधित होता है और इसके बाहर नहीं भेजा जाता।"
 
-#: src/anduinos_control_panel/app.py:2801
+#: src/anduinos_control_panel/app.py:2750
 msgid "Private by default"
 msgstr "डिफ़ॉल्ट रूप से निजी"
 
-#: src/anduinos_control_panel/app.py:2802
+#: src/anduinos_control_panel/app.py:2751
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "whisper.cpp की मदद से बोली की पहचान इस कंप्यूटर पर की जाती है"
 
-#: src/anduinos_control_panel/app.py:2807
+#: src/anduinos_control_panel/app.py:2756
 msgid "About 140 MB to download"
 msgstr "डाउनलोड के लिए लगभग 140 MB"
 
-#: src/anduinos_control_panel/app.py:2809
+#: src/anduinos_control_panel/app.py:2758
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr "बहुभाषी Base मॉडल शामिल है; वैकल्पिक मॉडल बाद में उपलब्ध होंगे"
 
-#: src/anduinos_control_panel/app.py:2818
+#: src/anduinos_control_panel/app.py:2767
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "इंस्टॉलेशन शुरू होने पर एडमिनिस्ट्रेटर प्रमाणीकरण आवश्यक है।"
 
-#: src/anduinos_control_panel/app.py:2903
+#: src/anduinos_control_panel/app.py:2852
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "स्थानीय इंजन और बहुभाषी वाक् पहचान मॉडल डाउनलोड किए जा रहे हैं…"
 
-#: src/anduinos_control_panel/app.py:2909
+#: src/anduinos_control_panel/app.py:2858
 msgid "Preparing Voice Typing installation…"
 msgstr "वॉइस टाइपिंग इंस्टॉलेशन तैयार किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:2952
+#: src/anduinos_control_panel/app.py:2901
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -825,24 +813,24 @@ msgstr ""
 "✓ इंस्टॉल हो गया। एक बार साइन आउट करके फिर से साइन इन करें, फिर वॉइस टाइपिंग शुरू करने "
 "के लिए Super + H दबाएँ।"
 
-#: src/anduinos_control_panel/app.py:2956
+#: src/anduinos_control_panel/app.py:2905
 msgid "Open Settings"
 msgstr "सेटिंग्स खोलें"
 
-#: src/anduinos_control_panel/app.py:2962
+#: src/anduinos_control_panel/app.py:2911
 msgid "Voice Typing installed — sign out to finish"
 msgstr "वॉइस टाइपिंग इंस्टॉल है — पूरा करने के लिए साइन आउट करें"
 
-#: src/anduinos_control_panel/app.py:2993
+#: src/anduinos_control_panel/app.py:2942
 #: src/anduinos_control_panel/topics.py:357
 msgid "On-device AI"
 msgstr "ऑन-डिवाइस AI"
 
-#: src/anduinos_control_panel/app.py:3012
+#: src/anduinos_control_panel/app.py:2961
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3014
+#: src/anduinos_control_panel/app.py:2963
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -850,80 +838,80 @@ msgstr ""
 "Why AI सहायक को इस कंप्यूटर पर चलाएँ। मॉडल और रनटाइम केवल तभी इंस्टॉल किए जाते हैं जब "
 "यह विकल्प सक्षम हो।"
 
-#: src/anduinos_control_panel/app.py:3019
+#: src/anduinos_control_panel/app.py:2968
 msgid "Install on-device AI"
 msgstr "ऑन-डिवाइस AI इंस्टॉल करें"
 
-#: src/anduinos_control_panel/app.py:3020
+#: src/anduinos_control_panel/app.py:2969
 msgid "Enable the local Why AI stack on this computer"
 msgstr "इस कंप्यूटर पर स्थानीय Why AI स्टैक को सक्षम करें"
 
-#: src/anduinos_control_panel/app.py:3114
+#: src/anduinos_control_panel/app.py:3063
 msgid "Applying…"
 msgstr "लागू किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:3116
+#: src/anduinos_control_panel/app.py:3065
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr "Why AI डाउनलोड और इंस्टॉल किया जा रहा है… इसमें लगभग 10 मिनट लग सकते हैं।"
 
-#: src/anduinos_control_panel/app.py:3118
+#: src/anduinos_control_panel/app.py:3067
 msgid "Disabling the local Why AI stack…"
 msgstr "स्थानीय Why AI स्टैक अक्षम किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:3125
+#: src/anduinos_control_panel/app.py:3074
 msgid "Preparing package operation…"
 msgstr "पैकेज संचालन तैयार किया जा रहा है…"
 
-#: src/anduinos_control_panel/app.py:3139
+#: src/anduinos_control_panel/app.py:3088
 msgid "✓ On-device AI is ready."
 msgstr "✓ ऑन-डिवाइस AI तैयार है।"
 
-#: src/anduinos_control_panel/app.py:3141
+#: src/anduinos_control_panel/app.py:3090
 msgid "✓ On-device AI is disabled."
 msgstr "✓ ऑन-डिवाइस AI अक्षम है।"
 
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Change completed successfully."
 msgstr "✓ बदलाव सफलतापूर्वक पूर्ण हुआ।"
 
-#: src/anduinos_control_panel/app.py:3156
+#: src/anduinos_control_panel/app.py:3105
 msgid "On-device AI enabled"
 msgstr "ऑन-डिवाइस AI सक्षम कर दिया गया"
 
-#: src/anduinos_control_panel/app.py:3158
+#: src/anduinos_control_panel/app.py:3107
 msgid "On-device AI disabled"
 msgstr "ऑन-डिवाइस AI अक्षम कर दिया गया"
 
-#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/app.py:3115
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ पैकेज संचालन विफल रहा। उन्नत आउटपुट की समीक्षा करें।"
 
-#: src/anduinos_control_panel/app.py:3247
+#: src/anduinos_control_panel/app.py:3196
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "{command} निकास स्थिति {status} के साथ समाप्त हुआ"
 
-#: src/anduinos_control_panel/app.py:3275
+#: src/anduinos_control_panel/app.py:3224
 msgid "Open a Control Panel topic"
 msgstr "कंट्रोल पैनल विषय खोलें"
 
-#: src/anduinos_control_panel/app.py:3276
+#: src/anduinos_control_panel/app.py:3225
 msgid "TOPIC"
 msgstr "विषय"
 
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:3233
 msgid "TERMS"
 msgstr "शब्द"
 
-#: src/anduinos_control_panel/app.py:3351
+#: src/anduinos_control_panel/app.py:3300
 msgid "AnduinOS Control Panel"
 msgstr "AnduinOS कंट्रोल पैनल"
 
-#: src/anduinos_control_panel/app.py:3353
+#: src/anduinos_control_panel/app.py:3302
 msgid "AnduinOS Team"
 msgstr "AnduinOS टीम"
 
-#: src/anduinos_control_panel/app.py:3355
+#: src/anduinos_control_panel/app.py:3304
 msgid "Find and manage AnduinOS system settings."
 msgstr "AnduinOS सिस्टम सेटिंग्स खोजें और प्रबंधित करें।"
 

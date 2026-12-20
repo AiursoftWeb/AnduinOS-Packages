@@ -200,12 +200,12 @@ def read_boot_display_state(
     defaults_directory: Path = GRUB_DEFAULTS_DIRECTORY,
     esp: Path | None = None,
 ) -> dict[str, object]:
-    """Read unified GRUB and encrypted UEFI unlock display state.
+    """Read boot display state using the shared single-source-of-truth probe.
 
     Delegates to ``anduinos_secureboot.boot_chain.inspect_boot_display_state``
-    so Control Panel and Driver Center always agree on the effective display
-    mode and any out-of-band boot drift. Falls back to ``/etc/default/grub(.d)``
-    alone when ``anduinos_secureboot`` is unavailable.
+    so encrypted UEFI systems read text/graphical mode from ESP ``unlock-grubenv``
+    and graphical resolution from ``/etc/default/grub(.d)``, while unencrypted
+    systems read ``/etc/default/grub(.d)`` alone.
     """
     try:
         from anduinos_secureboot.boot_chain import inspect_boot_display_state
@@ -220,7 +220,6 @@ def read_boot_display_state(
             "esp_mode": None,
             "encrypted_unlock": False,
             "legacy_stub": False,
-            "out_of_band": None,
         }
     if esp is None:
         if defaults == GRUB_DEFAULTS and defaults_directory == GRUB_DEFAULTS_DIRECTORY:

@@ -83,13 +83,14 @@ def inspect_boot_display_state(
     defaults_directory: Path = GRUB_DEFAULTS_DIRECTORY,
     esp: Path = ESP,
 ) -> dict[str, object]:
-    """Single shared read-only view of GRUB and encrypted UEFI unlock display state.
+    """Read-only boot display state using a single source of truth per system.
 
-    Reconciles ``/etc/default/grub.d`` with ``/boot/efi/EFI/AnduinOS/unlock-grubenv``
-    so Control Panel and Driver Center always agree. When an out-of-band boot
-    event (blank-screen watchdog or GRUB "Switch back to graphical unlock")
-    causes the ESP state to differ from saved GRUB settings, the actually
-    effective ESP state wins and ``out_of_band`` reports the drift reason.
+    - Encrypted UEFI (``anduinos_unlock`` stub): ``/boot/efi/EFI/AnduinOS/unlock-grubenv``
+      is the sole authority for text vs. graphical mode, while ``/etc/default/grub(.d)``
+      supplies the graphical resolution preference (``automatic``, ``large-text``,
+      or ``high-resolution``).
+    - Unencrypted systems (or legacy raw-``cryptomount`` stubs): ``/etc/default/grub(.d)``
+      is the sole authority (legacy raw stubs always unlock in text mode).
     """
     configured_mode = _read_configured_grub_display_mode(defaults, defaults_directory)
     vendor = esp / "EFI/AnduinOS"
@@ -97,7 +98,6 @@ def inspect_boot_display_state(
     encrypted_unlock = False
     legacy_stub = False
     esp_mode: str | None = None
-    out_of_band: str | None = None
 
     try:
         if not stub_path.is_symlink() and stub_path.is_file():
@@ -122,17 +122,12 @@ def inspect_boot_display_state(
         effective_mode = "text-console"
         effective_unlock_mode = "text"
     elif encrypted_unlock and esp_mode is not None:
-        if esp_mode == "text" and configured_mode != "text-console":
+        if esp_mode == "text":
             effective_mode = "text-console"
             effective_unlock_mode = "text"
-            out_of_band = "watchdog_text"
-        elif esp_mode == "graphical" and configured_mode == "text-console":
-            effective_mode = "automatic"
-            effective_unlock_mode = "graphical"
-            out_of_band = "boot_switch_graphical"
         else:
-            effective_mode = configured_mode
-            effective_unlock_mode = esp_mode
+            effective_mode = "automatic" if configured_mode == "text-console" else configured_mode
+            effective_unlock_mode = "graphical"
     else:
         effective_mode = configured_mode
         effective_unlock_mode = "text" if configured_mode == "text-console" else "graphical"
@@ -144,7 +139,6 @@ def inspect_boot_display_state(
         "esp_mode": esp_mode,
         "encrypted_unlock": encrypted_unlock,
         "legacy_stub": legacy_stub,
-        "out_of_band": out_of_band,
     }
 
 

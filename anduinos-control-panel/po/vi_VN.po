@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:42+0000\n"
+"POT-Creation-Date: 2026-12-20 16:39+0000\n"
 "PO-Revision-Date: 2026-09-09 12:09+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,7 +32,7 @@ msgstr "AnduinOS"
 msgid "Search settings"
 msgstr "Tìm kiếm cài đặt"
 
-#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3283
+#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3232
 msgid "Search Control Panel"
 msgstr "Tìm kiếm trong Bảng điều khiển"
 
@@ -176,7 +176,7 @@ msgstr "Cài đặt Deja Dup từ Cửa hàng ứng dụng"
 
 #: src/anduinos_control_panel/app.py:896 src/anduinos_control_panel/app.py:901
 #: src/anduinos_control_panel/app.py:919 src/anduinos_control_panel/app.py:933
-#: src/anduinos_control_panel/app.py:3330
+#: src/anduinos_control_panel/app.py:3279
 msgid "Setting not found"
 msgstr "Không tìm thấy cài đặt"
 
@@ -201,7 +201,7 @@ msgstr "Đồng ý"
 
 #: src/anduinos_control_panel/app.py:1361
 #: src/anduinos_control_panel/app.py:1378
-#: src/anduinos_control_panel/app.py:2316
+#: src/anduinos_control_panel/app.py:2265
 #, python-format
 msgid "Install %s?"
 msgstr "Cài đặt %s?"
@@ -217,18 +217,18 @@ msgstr ""
 
 #: src/anduinos_control_panel/app.py:1368
 #: src/anduinos_control_panel/app.py:1500
-#: src/anduinos_control_panel/app.py:2243
-#: src/anduinos_control_panel/app.py:2319
-#: src/anduinos_control_panel/app.py:2421
-#: src/anduinos_control_panel/app.py:2645
-#: src/anduinos_control_panel/app.py:2859
-#: src/anduinos_control_panel/app.py:3066
+#: src/anduinos_control_panel/app.py:2192
+#: src/anduinos_control_panel/app.py:2268
+#: src/anduinos_control_panel/app.py:2370
+#: src/anduinos_control_panel/app.py:2594
+#: src/anduinos_control_panel/app.py:2808
+#: src/anduinos_control_panel/app.py:3015
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "Hủy"
 
 #: src/anduinos_control_panel/app.py:1369
-#: src/anduinos_control_panel/app.py:2861
+#: src/anduinos_control_panel/app.py:2810
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -240,21 +240,21 @@ msgid "Installing %s…"
 msgstr "Đang cài đặt %s…"
 
 #: src/anduinos_control_panel/app.py:1397
-#: src/anduinos_control_panel/app.py:2389
-#: src/anduinos_control_panel/app.py:2613
-#: src/anduinos_control_panel/app.py:2829
-#: src/anduinos_control_panel/app.py:3034
+#: src/anduinos_control_panel/app.py:2338
+#: src/anduinos_control_panel/app.py:2562
+#: src/anduinos_control_panel/app.py:2778
+#: src/anduinos_control_panel/app.py:2983
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "Đầu ra nâng cao"
 
 #: src/anduinos_control_panel/app.py:1400
-#: src/anduinos_control_panel/app.py:1765
-#: src/anduinos_control_panel/app.py:2494
-#: src/anduinos_control_panel/app.py:2718
-#: src/anduinos_control_panel/app.py:2958
-#: src/anduinos_control_panel/app.py:3151
+#: src/anduinos_control_panel/app.py:1751
+#: src/anduinos_control_panel/app.py:2443
+#: src/anduinos_control_panel/app.py:2667
+#: src/anduinos_control_panel/app.py:2907
+#: src/anduinos_control_panel/app.py:3100
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "Đóng"
@@ -273,20 +273,20 @@ msgid "The recommended component could not be installed."
 msgstr "Không thể cài đặt thành phần được khuyến nghị."
 
 #: src/anduinos_control_panel/app.py:1464
-#: src/anduinos_control_panel/app.py:1678
+#: src/anduinos_control_panel/app.py:1669
 #: src/anduinos_control_panel/software_sources.py:602
 #: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "Tự động"
 
 #: src/anduinos_control_panel/app.py:1467
-#: src/anduinos_control_panel/app.py:1838
+#: src/anduinos_control_panel/app.py:1824
 #, python-format
 msgid "%d seconds"
 msgstr "%d giây"
 
 #: src/anduinos_control_panel/app.py:1469
-#: src/anduinos_control_panel/app.py:1836
+#: src/anduinos_control_panel/app.py:1822
 msgid "Wait indefinitely"
 msgstr "Chờ vô thời hạn"
 
@@ -295,7 +295,7 @@ msgid "Legacy setting (pending confirmation)"
 msgstr "Cài đặt cũ (chờ xác nhận)"
 
 #: src/anduinos_control_panel/app.py:1487
-#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:1984
 msgid "Custom setting (unchanged)"
 msgstr "Cài đặt tùy chỉnh (không đổi)"
 
@@ -312,82 +312,82 @@ msgstr "Khởi động lại ngay"
 msgid "Could not schedule restart"
 msgstr "Không thể lên lịch khởi động lại"
 
-#: src/anduinos_control_panel/app.py:1560
+#: src/anduinos_control_panel/app.py:1550
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "Khởi động"
 
-#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1580
 msgid "Boot menu"
 msgstr "Menu khởi động"
 
-#: src/anduinos_control_panel/app.py:1592
+#: src/anduinos_control_panel/app.py:1582
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr ""
 "Chọn thời gian chờ của menu khởi động trước khi khởi động hệ thống mặc định."
 
-#: src/anduinos_control_panel/app.py:1597
+#: src/anduinos_control_panel/app.py:1587
 msgid "Default operating system"
 msgstr "Hệ điều hành mặc định"
 
-#: src/anduinos_control_panel/app.py:1598
+#: src/anduinos_control_panel/app.py:1588
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "Khởi động tự động khi thời gian chờ menu khởi động kết thúc."
 
-#: src/anduinos_control_panel/app.py:1600
-#: src/anduinos_control_panel/app.py:2037
+#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1987
 msgid "Current setting (unchanged)"
 msgstr "Cài đặt hiện tại (không đổi)"
 
-#: src/anduinos_control_panel/app.py:1605
-#: src/anduinos_control_panel/app.py:2510
-#: src/anduinos_control_panel/app.py:2734
-#: src/anduinos_control_panel/app.py:2976
-#: src/anduinos_control_panel/app.py:3172
+#: src/anduinos_control_panel/app.py:1595
+#: src/anduinos_control_panel/app.py:2459
+#: src/anduinos_control_panel/app.py:2683
+#: src/anduinos_control_panel/app.py:2925
+#: src/anduinos_control_panel/app.py:3121
 msgid "Retry"
 msgstr "Thử lại"
 
-#: src/anduinos_control_panel/app.py:1610
+#: src/anduinos_control_panel/app.py:1600
 msgid "Authentication is required to read the boot menu."
 msgstr "Cần xác thực để đọc menu khởi động."
 
-#: src/anduinos_control_panel/app.py:1615
+#: src/anduinos_control_panel/app.py:1605
 msgid "Boot menu wait time"
 msgstr "Thời gian chờ menu khởi động"
 
-#: src/anduinos_control_panel/app.py:1616
+#: src/anduinos_control_panel/app.py:1606
 msgid "Time before starting the default operating system."
 msgstr "Thời gian trước khi khởi động hệ điều hành mặc định."
 
-#: src/anduinos_control_panel/app.py:1631
+#: src/anduinos_control_panel/app.py:1621
 msgid "System information"
 msgstr "Thông tin hệ thống"
 
-#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/app.py:1634
 msgid "Operating systems"
 msgstr "Hệ điều hành"
 
-#: src/anduinos_control_panel/app.py:1645
+#: src/anduinos_control_panel/app.py:1635
 msgid "Boot failure detection"
 msgstr "Phát hiện lỗi khởi động"
 
-#: src/anduinos_control_panel/app.py:1647
+#: src/anduinos_control_panel/app.py:1637
 msgid "Effective boot menu timeout"
 msgstr "Thời gian chờ menu khởi động thực tế"
 
-#: src/anduinos_control_panel/app.py:1649
+#: src/anduinos_control_panel/app.py:1639
 msgid "Menu visibility"
 msgstr "Hiển thị menu"
 
-#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:1649
 msgid "Boot display"
 msgstr "Hiển thị khởi động"
 
-#: src/anduinos_control_panel/app.py:1661
+#: src/anduinos_control_panel/app.py:1651
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Chọn kích thước của menu GRUB và logo khởi động."
 
-#: src/anduinos_control_panel/app.py:1665
+#: src/anduinos_control_panel/app.py:1655
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -395,43 +395,43 @@ msgstr ""
 "Độ phân giải cao có thể khiến chữ trong menu nhỏ trên màn hình 4K; không đảm "
 "bảo dùng được độ phân giải gốc của màn hình khi khởi động."
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1659
 msgid "Display mode"
 msgstr "Chế độ hiển thị"
 
-#: src/anduinos_control_panel/app.py:1677
+#: src/anduinos_control_panel/app.py:1668
 msgid "High resolution (if available)"
 msgstr "Độ phân giải cao (nếu khả dụng)"
 
-#: src/anduinos_control_panel/app.py:1679
+#: src/anduinos_control_panel/app.py:1670
 msgid "Large text mode"
 msgstr "Chế độ chữ lớn"
 
-#: src/anduinos_control_panel/app.py:1680
+#: src/anduinos_control_panel/app.py:1671
 msgid "Text console (compatibility)"
 msgstr "Bảng điều khiển văn bản (tương thích)"
 
-#: src/anduinos_control_panel/app.py:1697
+#: src/anduinos_control_panel/app.py:1683
 msgid "Next startup"
 msgstr "Lần khởi động tiếp theo"
 
-#: src/anduinos_control_panel/app.py:1699
-#: src/anduinos_control_panel/app.py:1711
+#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:1697
 msgid "Restart to Boot Loader Menu"
 msgstr "Khởi động lại vào menu bộ nạp khởi động"
 
-#: src/anduinos_control_panel/app.py:1700
-#: src/anduinos_control_panel/app.py:1712
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1698
 msgid "Open the boot loader menu once on the next restart."
 msgstr "Mở menu bộ nạp khởi động một lần ở lần khởi động lại tiếp theo."
 
+#: src/anduinos_control_panel/app.py:1704
 #: src/anduinos_control_panel/app.py:1718
-#: src/anduinos_control_panel/app.py:1732
 msgid "Restart to UEFI Firmware Settings"
 msgstr "Khởi động lại vào cài đặt vi chương trình UEFI"
 
+#: src/anduinos_control_panel/app.py:1706
 #: src/anduinos_control_panel/app.py:1720
-#: src/anduinos_control_panel/app.py:1734
 msgid ""
 "Open motherboard UEFI settings on the next restart. Does not open the GRUB "
 "recovery menu."
@@ -439,68 +439,68 @@ msgstr ""
 "Mở cài đặt UEFI của bo mạch chủ ở lần khởi động lại tiếp theo. Không mở menu "
 "khôi phục GRUB."
 
-#: src/anduinos_control_panel/app.py:1767
-#: src/anduinos_control_panel/app.py:3068
-#: src/anduinos_control_panel/app.py:3072
+#: src/anduinos_control_panel/app.py:1753
+#: src/anduinos_control_panel/app.py:3017
+#: src/anduinos_control_panel/app.py:3021
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: src/anduinos_control_panel/app.py:1782
-#: src/anduinos_control_panel/app.py:1800
-#: src/anduinos_control_panel/app.py:1819
-#: src/anduinos_control_panel/app.py:1820
-#: src/anduinos_control_panel/app.py:1825
-#: src/anduinos_control_panel/app.py:1845
+#: src/anduinos_control_panel/app.py:1768
+#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1806
+#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1831
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: src/anduinos_control_panel/app.py:1784
+#: src/anduinos_control_panel/app.py:1770
 msgid "Multiple detected"
 msgstr "Phát hiện nhiều hệ thống"
 
-#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1772
 msgid "Single system"
 msgstr "Một hệ thống"
 
-#: src/anduinos_control_panel/app.py:1790
+#: src/anduinos_control_panel/app.py:1776
 msgid "Available"
 msgstr "Khả dụng"
 
-#: src/anduinos_control_panel/app.py:1793
+#: src/anduinos_control_panel/app.py:1779
 msgid "Unavailable"
 msgstr "Không khả dụng"
 
-#: src/anduinos_control_panel/app.py:1796
+#: src/anduinos_control_panel/app.py:1782
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr ""
 "Không được hỗ trợ khi /boot/grub nằm trên Btrfs, bộ nhớ mã hóa hoặc LVM."
 
-#: src/anduinos_control_panel/app.py:1816
-#: src/anduinos_control_panel/app.py:1817
+#: src/anduinos_control_panel/app.py:1802
+#: src/anduinos_control_panel/app.py:1803
 msgid "Externally managed"
 msgstr "Được quản lý bên ngoài"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:1815
 msgid "Wait indefinitely (recovery)"
 msgstr "Chờ vô thời hạn (khôi phục)"
 
-#: src/anduinos_control_panel/app.py:1833
+#: src/anduinos_control_panel/app.py:1819
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d giây (khôi phục)"
 
-#: src/anduinos_control_panel/app.py:1841
+#: src/anduinos_control_panel/app.py:1827
 msgid "Visible"
 msgstr "Hiển thị"
 
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1829
 msgid "Hidden"
 msgstr "Ẩn"
 
-#: src/anduinos_control_panel/app.py:1860
+#: src/anduinos_control_panel/app.py:1846
 #, python-format
 msgid ""
 "An interrupted startup was detected. The next boot will show the recovery "
@@ -509,7 +509,7 @@ msgstr ""
 "Đã phát hiện lần khởi động bị gián đoạn. Lần khởi động tiếp theo sẽ hiển thị "
 "menu khôi phục trong %d giây."
 
-#: src/anduinos_control_panel/app.py:1872
+#: src/anduinos_control_panel/app.py:1858
 #, python-format
 msgid ""
 "An active driver safety policy enforces a visible boot menu for at least %d "
@@ -518,7 +518,7 @@ msgstr ""
 "Chính sách an toàn trình điều khiển đang bật yêu cầu hiển thị menu khởi động "
 "ít nhất %d giây."
 
-#: src/anduinos_control_panel/app.py:1882
+#: src/anduinos_control_panel/app.py:1868
 msgid ""
 "Your previous effective wait time was preserved after upgrading. Choose "
 "Automatic or a specific wait time to confirm your preference."
@@ -526,7 +526,7 @@ msgstr ""
 "Thời gian chờ thực tế trước đó đã được giữ nguyên sau khi nâng cấp. Hãy chọn "
 "Tự động hoặc một thời gian cụ thể để xác nhận."
 
-#: src/anduinos_control_panel/app.py:1888
+#: src/anduinos_control_panel/app.py:1874
 msgid ""
 "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
 "loader in Secure Boot Status for unified automatic boot policy."
@@ -535,7 +535,7 @@ msgstr ""
 "chuyển sang trình nạp khởi động AnduinOS trong Trạng thái Khởi động an toàn "
 "để sử dụng chính sách khởi động tự động thống nhất."
 
-#: src/anduinos_control_panel/app.py:1894
+#: src/anduinos_control_panel/app.py:1880
 msgid ""
 "Boot configuration files changed on disk and have not been applied to the "
 "boot menu yet."
@@ -543,7 +543,7 @@ msgstr ""
 "Các tệp cấu hình khởi động trên đĩa đã thay đổi nhưng chưa được áp dụng cho "
 "menu khởi động."
 
-#: src/anduinos_control_panel/app.py:1904
+#: src/anduinos_control_panel/app.py:1890
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup and other "
 "operating systems cannot be chosen from GRUB."
@@ -551,7 +551,7 @@ msgstr ""
 "Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường và không "
 "thể chọn hệ điều hành khác từ GRUB."
 
-#: src/anduinos_control_panel/app.py:1910
+#: src/anduinos_control_panel/app.py:1896
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
 "failure detection is unavailable on this storage layout."
@@ -559,70 +559,58 @@ msgstr ""
 "Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường. Bố cục "
 "lưu trữ này không hỗ trợ tự động phát hiện lỗi khởi động."
 
-#: src/anduinos_control_panel/app.py:1916
+#: src/anduinos_control_panel/app.py:1902
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường."
 
-#: src/anduinos_control_panel/app.py:1932
-msgid ""
-"Currently in text mode after a boot-time fallback. Click Apply to persist "
-"this setting."
-msgstr "Hiện đang ở chế độ văn bản sau khi tự động chuyển dự phòng lúc khởi động. Nhấp Áp dụng để lưu cố định thiết lập này."
-
-#: src/anduinos_control_panel/app.py:1940
-msgid ""
-"Graphical unlock was restored from the boot menu while saved GRUB settings "
-"still specify text mode. Click Apply to align both."
-msgstr "Mở khóa đồ họa đã được khôi phục từ menu khởi động trong khi cấu hình GRUB đã lưu vẫn chỉ định chế độ văn bản. Nhấp Áp dụng để đồng bộ cả hai."
-
-#: src/anduinos_control_panel/app.py:2049
+#: src/anduinos_control_panel/app.py:1999
 msgid "Only operating systems already in the boot menu are listed."
 msgstr "Chỉ liệt kê các hệ điều hành đã có trong menu khởi động."
 
-#: src/anduinos_control_panel/app.py:2052
+#: src/anduinos_control_panel/app.py:2002
 msgid "No supported operating systems were found in the boot menu."
 msgstr "Không tìm thấy hệ điều hành nào được hỗ trợ trong menu khởi động."
 
-#: src/anduinos_control_panel/app.py:2056
-#: src/anduinos_control_panel/app.py:2061
+#: src/anduinos_control_panel/app.py:2006
+#: src/anduinos_control_panel/app.py:2011
 msgid "The boot menu could not be read."
 msgstr "Không thể đọc menu khởi động."
 
-#: src/anduinos_control_panel/app.py:2059
-#: src/anduinos_control_panel/app.py:2177
-#: src/anduinos_control_panel/app.py:3245
+#: src/anduinos_control_panel/app.py:2009
+#: src/anduinos_control_panel/app.py:2126
+#: src/anduinos_control_panel/app.py:3194
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "Xác thực đã bị hủy."
 
-#: src/anduinos_control_panel/app.py:2072
+#: src/anduinos_control_panel/app.py:2022
 msgid "Reading the boot menu…"
 msgstr "Đang đọc menu khởi động…"
 
-#: src/anduinos_control_panel/app.py:2132
+#: src/anduinos_control_panel/app.py:2082
 msgid "Updating the boot menu…"
 msgstr "Đang cập nhật menu khởi động…"
 
-#: src/anduinos_control_panel/app.py:2169
+#: src/anduinos_control_panel/app.py:2118
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr ""
 "Đã cập nhật cài đặt khởi động. Thay đổi sẽ được áp dụng ở lần khởi động tiếp "
 "theo."
 
-#: src/anduinos_control_panel/app.py:2172
+#: src/anduinos_control_panel/app.py:2121
 msgid "Boot settings updated"
 msgstr "Đã cập nhật cài đặt khởi động"
 
-#: src/anduinos_control_panel/app.py:2179
+#: src/anduinos_control_panel/app.py:2128
 msgid "The boot setting could not be changed."
 msgstr "Không thể thay đổi cài đặt khởi động."
 
-#: src/anduinos_control_panel/app.py:2227
+#: src/anduinos_control_panel/app.py:2176
 msgid "Bootloader Upgrade Recommended"
 msgstr "Khuyến nghị nâng cấp trình khởi động"
 
-#: src/anduinos_control_panel/app.py:2229
+#: src/anduinos_control_panel/app.py:2178
 msgid ""
 "This computer is still using the legacy Ubuntu bootloader, which is no "
 "longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
@@ -637,31 +625,31 @@ msgstr ""
 "trình điều khiển để giữ cho hệ thống luôn sẵn sàng cho các bản cập nhật sắp "
 "tới."
 
-#: src/anduinos_control_panel/app.py:2239
+#: src/anduinos_control_panel/app.py:2188
 msgid "Learn why this upgrade is recommended"
 msgstr "Tìm hiểu lý do khuyến nghị nâng cấp này"
 
-#: src/anduinos_control_panel/app.py:2244
+#: src/anduinos_control_panel/app.py:2193
 msgid "Fix"
 msgstr "Sửa"
 
-#: src/anduinos_control_panel/app.py:2317
+#: src/anduinos_control_panel/app.py:2266
 msgid "This application is available from the app store."
 msgstr "Ứng dụng này có sẵn trên Cửa hàng ứng dụng."
 
-#: src/anduinos_control_panel/app.py:2320
+#: src/anduinos_control_panel/app.py:2269
 msgid "Open App Store"
 msgstr "Mở Cửa hàng ứng dụng"
 
-#: src/anduinos_control_panel/app.py:2346
+#: src/anduinos_control_panel/app.py:2295
 msgid "Windows Compatibility"
 msgstr "Tương thích Windows"
 
-#: src/anduinos_control_panel/app.py:2365
+#: src/anduinos_control_panel/app.py:2314
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2367
+#: src/anduinos_control_panel/app.py:2316
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -669,75 +657,75 @@ msgstr ""
 "Chạy các ứng dụng Windows trong các môi trường cách ly tương thích, dựa trên "
 "Wine và Bottles."
 
-#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2321
 msgid "Install Bottles"
 msgstr "Cài đặt Bottles"
 
-#: src/anduinos_control_panel/app.py:2373
+#: src/anduinos_control_panel/app.py:2322
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Tải Bottles và môi trường chạy của ứng dụng từ Flathub"
 
-#: src/anduinos_control_panel/app.py:2423
-#: src/anduinos_control_panel/app.py:2647
+#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2596
 msgid "Start"
 msgstr "Bắt đầu"
 
-#: src/anduinos_control_panel/app.py:2465
-#: src/anduinos_control_panel/app.py:2689
-#: src/anduinos_control_panel/app.py:2898
+#: src/anduinos_control_panel/app.py:2414
+#: src/anduinos_control_panel/app.py:2638
+#: src/anduinos_control_panel/app.py:2847
 msgid "Installing…"
 msgstr "Đang cài đặt…"
 
-#: src/anduinos_control_panel/app.py:2467
+#: src/anduinos_control_panel/app.py:2416
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Đang tải xuống và cài đặt Bottles… Quá trình này có thể mất vài phút."
 
-#: src/anduinos_control_panel/app.py:2472
+#: src/anduinos_control_panel/app.py:2421
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Đang chuẩn bị cài đặt Flathub và Bottles…"
 
-#: src/anduinos_control_panel/app.py:2486
+#: src/anduinos_control_panel/app.py:2435
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles đã sẵn sàng."
 
-#: src/anduinos_control_panel/app.py:2490
-#: src/anduinos_control_panel/app.py:2714
-#: src/anduinos_control_panel/app.py:2925
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:2439
+#: src/anduinos_control_panel/app.py:2663
+#: src/anduinos_control_panel/app.py:2874
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Installation completed successfully."
 msgstr "✓ Cài đặt đã hoàn tất thành công."
 
-#: src/anduinos_control_panel/app.py:2492
+#: src/anduinos_control_panel/app.py:2441
 msgid "Open Bottles"
 msgstr "Mở Bottles"
 
-#: src/anduinos_control_panel/app.py:2497
+#: src/anduinos_control_panel/app.py:2446
 msgid "Bottles installed"
 msgstr "Bottles đã được cài đặt"
 
-#: src/anduinos_control_panel/app.py:2503
-#: src/anduinos_control_panel/app.py:2727
-#: src/anduinos_control_panel/app.py:2969
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
+#: src/anduinos_control_panel/app.py:2918
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Cài đặt thất bại. Kiểm tra đầu ra nâng cao."
 
-#: src/anduinos_control_panel/app.py:2508
-#: src/anduinos_control_panel/app.py:2732
-#: src/anduinos_control_panel/app.py:2974
-#: src/anduinos_control_panel/app.py:3170
+#: src/anduinos_control_panel/app.py:2457
+#: src/anduinos_control_panel/app.py:2681
+#: src/anduinos_control_panel/app.py:2923
+#: src/anduinos_control_panel/app.py:3119
 #: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ Thao tác thất bại: "
 
-#: src/anduinos_control_panel/app.py:2543
+#: src/anduinos_control_panel/app.py:2492
 msgid "Deja Dup Backups"
 msgstr "Sao lưu Deja Dup"
 
-#: src/anduinos_control_panel/app.py:2552
+#: src/anduinos_control_panel/app.py:2501
 msgid "Factory Reset Is Not Available"
 msgstr "Không thể khôi phục cài đặt gốc"
 
-#: src/anduinos_control_panel/app.py:2554
+#: src/anduinos_control_panel/app.py:2503
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -745,16 +733,16 @@ msgstr ""
 "Hệ thống này không hỗ trợ khôi phục cài đặt gốc. Hãy cài đặt lại AnduinOS và "
 "chọn hệ thống tệp Btrfs để bật tính năng này."
 
-#: src/anduinos_control_panel/app.py:2570
+#: src/anduinos_control_panel/app.py:2519
 #: src/anduinos_control_panel/topics.py:339
 msgid "Permission Settings"
 msgstr "Cài đặt quyền truy cập"
 
-#: src/anduinos_control_panel/app.py:2589
+#: src/anduinos_control_panel/app.py:2538
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2591
+#: src/anduinos_control_panel/app.py:2540
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -762,43 +750,43 @@ msgstr ""
 "Xem xét và kiểm soát các tệp, thiết bị, kết nối mạng và dịch vụ mà các ứng "
 "dụng Flatpak có thể truy cập."
 
-#: src/anduinos_control_panel/app.py:2596
+#: src/anduinos_control_panel/app.py:2545
 msgid "Install Flatseal"
 msgstr "Cài đặt Flatseal"
 
-#: src/anduinos_control_panel/app.py:2598
+#: src/anduinos_control_panel/app.py:2547
 msgid "Administrator authentication is required when installation starts"
 msgstr "Yêu cầu xác thực quản trị viên khi bắt đầu cài đặt"
 
-#: src/anduinos_control_panel/app.py:2690
+#: src/anduinos_control_panel/app.py:2639
 msgid "Downloading and installing Flatseal…"
 msgstr "Đang tải xuống và cài đặt Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2695
+#: src/anduinos_control_panel/app.py:2644
 msgid "Preparing Flatseal installation…"
 msgstr "Đang chuẩn bị cài đặt Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2710
+#: src/anduinos_control_panel/app.py:2659
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal đã sẵn sàng."
 
-#: src/anduinos_control_panel/app.py:2716
+#: src/anduinos_control_panel/app.py:2665
 msgid "Open Flatseal"
 msgstr "Mở Flatseal"
 
-#: src/anduinos_control_panel/app.py:2721
+#: src/anduinos_control_panel/app.py:2670
 msgid "Flatseal installed"
 msgstr "Flatseal đã được cài đặt"
 
-#: src/anduinos_control_panel/app.py:2775
+#: src/anduinos_control_panel/app.py:2724
 msgid "Install Voice Typing"
 msgstr "Cài đặt nhập liệu bằng giọng nói"
 
-#: src/anduinos_control_panel/app.py:2794
+#: src/anduinos_control_panel/app.py:2743
 msgid "Offline Voice Typing"
 msgstr "Nhập liệu bằng giọng nói ngoại tuyến"
 
-#: src/anduinos_control_panel/app.py:2796
+#: src/anduinos_control_panel/app.py:2745
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -807,40 +795,40 @@ msgstr ""
 "thảo, ứng dụng nhắn tin, cửa sổ dòng lệnh và các ứng dụng khác. Âm thanh "
 "không rời khỏi máy tính này."
 
-#: src/anduinos_control_panel/app.py:2801
+#: src/anduinos_control_panel/app.py:2750
 msgid "Private by default"
 msgstr "Riêng tư theo mặc định"
 
-#: src/anduinos_control_panel/app.py:2802
+#: src/anduinos_control_panel/app.py:2751
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "Giọng nói được nhận dạng trên máy tính này bằng whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:2807
+#: src/anduinos_control_panel/app.py:2756
 msgid "About 140 MB to download"
 msgstr "Dung lượng tải xuống khoảng 140 MB"
 
-#: src/anduinos_control_panel/app.py:2809
+#: src/anduinos_control_panel/app.py:2758
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr ""
 "Bao gồm mô hình đa ngôn ngữ Base; các mô hình tùy chọn sẽ có sẵn sau này"
 
-#: src/anduinos_control_panel/app.py:2818
+#: src/anduinos_control_panel/app.py:2767
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "Yêu cầu xác thực quản trị viên khi bắt đầu cài đặt."
 
-#: src/anduinos_control_panel/app.py:2903
+#: src/anduinos_control_panel/app.py:2852
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr ""
 "Đang tải xuống công cụ xử lý cục bộ và mô hình nhận dạng giọng nói đa ngôn "
 "ngữ…"
 
-#: src/anduinos_control_panel/app.py:2909
+#: src/anduinos_control_panel/app.py:2858
 msgid "Preparing Voice Typing installation…"
 msgstr "Đang chuẩn bị cài đặt nhập liệu bằng giọng nói…"
 
-#: src/anduinos_control_panel/app.py:2952
+#: src/anduinos_control_panel/app.py:2901
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -848,24 +836,24 @@ msgstr ""
 "✓ Đã cài đặt. Đăng xuất rồi đăng nhập lại một lần, sau đó nhấn Super + H để "
 "bắt đầu nhập liệu bằng giọng nói."
 
-#: src/anduinos_control_panel/app.py:2956
+#: src/anduinos_control_panel/app.py:2905
 msgid "Open Settings"
 msgstr "Mở cài đặt"
 
-#: src/anduinos_control_panel/app.py:2962
+#: src/anduinos_control_panel/app.py:2911
 msgid "Voice Typing installed — sign out to finish"
 msgstr "Đã cài đặt nhập liệu bằng giọng nói — đăng xuất để hoàn tất"
 
-#: src/anduinos_control_panel/app.py:2993
+#: src/anduinos_control_panel/app.py:2942
 #: src/anduinos_control_panel/topics.py:357
 msgid "On-device AI"
 msgstr "AI trên thiết bị"
 
-#: src/anduinos_control_panel/app.py:3012
+#: src/anduinos_control_panel/app.py:2961
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3014
+#: src/anduinos_control_panel/app.py:2963
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -873,81 +861,81 @@ msgstr ""
 "Chạy trợ lý Why AI trên máy tính này. Mô hình và môi trường chạy chỉ được "
 "cài đặt khi tùy chọn này được bật."
 
-#: src/anduinos_control_panel/app.py:3019
+#: src/anduinos_control_panel/app.py:2968
 msgid "Install on-device AI"
 msgstr "Cài đặt AI trên thiết bị"
 
-#: src/anduinos_control_panel/app.py:3020
+#: src/anduinos_control_panel/app.py:2969
 msgid "Enable the local Why AI stack on this computer"
 msgstr "Bật ngăn xếp Why AI cục bộ trên máy tính này"
 
-#: src/anduinos_control_panel/app.py:3114
+#: src/anduinos_control_panel/app.py:3063
 msgid "Applying…"
 msgstr "Đang áp dụng…"
 
-#: src/anduinos_control_panel/app.py:3116
+#: src/anduinos_control_panel/app.py:3065
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr ""
 "Đang tải xuống và cài đặt Why AI… Quá trình này có thể mất khoảng 10 phút."
 
-#: src/anduinos_control_panel/app.py:3118
+#: src/anduinos_control_panel/app.py:3067
 msgid "Disabling the local Why AI stack…"
 msgstr "Đang tắt ngăn xếp Why AI cục bộ…"
 
-#: src/anduinos_control_panel/app.py:3125
+#: src/anduinos_control_panel/app.py:3074
 msgid "Preparing package operation…"
 msgstr "Đang chuẩn bị thao tác gói…"
 
-#: src/anduinos_control_panel/app.py:3139
+#: src/anduinos_control_panel/app.py:3088
 msgid "✓ On-device AI is ready."
 msgstr "✓ AI trên thiết bị đã sẵn sàng."
 
-#: src/anduinos_control_panel/app.py:3141
+#: src/anduinos_control_panel/app.py:3090
 msgid "✓ On-device AI is disabled."
 msgstr "✓ AI trên thiết bị đã bị tắt."
 
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Change completed successfully."
 msgstr "✓ Thay đổi đã hoàn tất thành công."
 
-#: src/anduinos_control_panel/app.py:3156
+#: src/anduinos_control_panel/app.py:3105
 msgid "On-device AI enabled"
 msgstr "AI trên thiết bị đã được bật"
 
-#: src/anduinos_control_panel/app.py:3158
+#: src/anduinos_control_panel/app.py:3107
 msgid "On-device AI disabled"
 msgstr "AI trên thiết bị đã bị tắt"
 
-#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/app.py:3115
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Thao tác gói không thành công. Hãy kiểm tra Đầu ra nâng cao."
 
-#: src/anduinos_control_panel/app.py:3247
+#: src/anduinos_control_panel/app.py:3196
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "Lệnh {command} kết thúc với trạng thái thoát {status}"
 
-#: src/anduinos_control_panel/app.py:3275
+#: src/anduinos_control_panel/app.py:3224
 msgid "Open a Control Panel topic"
 msgstr "Mở một mục trong Bảng điều khiển"
 
-#: src/anduinos_control_panel/app.py:3276
+#: src/anduinos_control_panel/app.py:3225
 msgid "TOPIC"
 msgstr "MỤC"
 
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:3233
 msgid "TERMS"
 msgstr "TỪ KHÓA"
 
-#: src/anduinos_control_panel/app.py:3351
+#: src/anduinos_control_panel/app.py:3300
 msgid "AnduinOS Control Panel"
 msgstr "Bảng điều khiển AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3353
+#: src/anduinos_control_panel/app.py:3302
 msgid "AnduinOS Team"
 msgstr "Đội ngũ AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3355
+#: src/anduinos_control_panel/app.py:3304
 msgid "Find and manage AnduinOS system settings."
 msgstr "Tìm và quản lý các cài đặt hệ thống của AnduinOS."
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:42+0000\n"
+"POT-Creation-Date: 2026-12-20 16:39+0000\n"
 "PO-Revision-Date: 2026-09-09 12:01+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,7 +31,7 @@ msgstr "AnduinOS"
 msgid "Search settings"
 msgstr "설정 검색"
 
-#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3283
+#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3232
 msgid "Search Control Panel"
 msgstr "제어 패널 검색"
 
@@ -173,7 +173,7 @@ msgstr "앱 스토어에서 Deja Dup 설치"
 
 #: src/anduinos_control_panel/app.py:896 src/anduinos_control_panel/app.py:901
 #: src/anduinos_control_panel/app.py:919 src/anduinos_control_panel/app.py:933
-#: src/anduinos_control_panel/app.py:3330
+#: src/anduinos_control_panel/app.py:3279
 msgid "Setting not found"
 msgstr "설정을 찾을 수 없음"
 
@@ -198,7 +198,7 @@ msgstr "확인"
 
 #: src/anduinos_control_panel/app.py:1361
 #: src/anduinos_control_panel/app.py:1378
-#: src/anduinos_control_panel/app.py:2316
+#: src/anduinos_control_panel/app.py:2265
 #, python-format
 msgid "Install %s?"
 msgstr "%s 설치하시겠습니까?"
@@ -214,18 +214,18 @@ msgstr ""
 
 #: src/anduinos_control_panel/app.py:1368
 #: src/anduinos_control_panel/app.py:1500
-#: src/anduinos_control_panel/app.py:2243
-#: src/anduinos_control_panel/app.py:2319
-#: src/anduinos_control_panel/app.py:2421
-#: src/anduinos_control_panel/app.py:2645
-#: src/anduinos_control_panel/app.py:2859
-#: src/anduinos_control_panel/app.py:3066
+#: src/anduinos_control_panel/app.py:2192
+#: src/anduinos_control_panel/app.py:2268
+#: src/anduinos_control_panel/app.py:2370
+#: src/anduinos_control_panel/app.py:2594
+#: src/anduinos_control_panel/app.py:2808
+#: src/anduinos_control_panel/app.py:3015
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "취소"
 
 #: src/anduinos_control_panel/app.py:1369
-#: src/anduinos_control_panel/app.py:2861
+#: src/anduinos_control_panel/app.py:2810
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -237,21 +237,21 @@ msgid "Installing %s…"
 msgstr "%s 설치 중…"
 
 #: src/anduinos_control_panel/app.py:1397
-#: src/anduinos_control_panel/app.py:2389
-#: src/anduinos_control_panel/app.py:2613
-#: src/anduinos_control_panel/app.py:2829
-#: src/anduinos_control_panel/app.py:3034
+#: src/anduinos_control_panel/app.py:2338
+#: src/anduinos_control_panel/app.py:2562
+#: src/anduinos_control_panel/app.py:2778
+#: src/anduinos_control_panel/app.py:2983
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "고급 출력"
 
 #: src/anduinos_control_panel/app.py:1400
-#: src/anduinos_control_panel/app.py:1765
-#: src/anduinos_control_panel/app.py:2494
-#: src/anduinos_control_panel/app.py:2718
-#: src/anduinos_control_panel/app.py:2958
-#: src/anduinos_control_panel/app.py:3151
+#: src/anduinos_control_panel/app.py:1751
+#: src/anduinos_control_panel/app.py:2443
+#: src/anduinos_control_panel/app.py:2667
+#: src/anduinos_control_panel/app.py:2907
+#: src/anduinos_control_panel/app.py:3100
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "닫기"
@@ -270,20 +270,20 @@ msgid "The recommended component could not be installed."
 msgstr "권장 구성 요소를 설치할 수 없습니다."
 
 #: src/anduinos_control_panel/app.py:1464
-#: src/anduinos_control_panel/app.py:1678
+#: src/anduinos_control_panel/app.py:1669
 #: src/anduinos_control_panel/software_sources.py:602
 #: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "자동"
 
 #: src/anduinos_control_panel/app.py:1467
-#: src/anduinos_control_panel/app.py:1838
+#: src/anduinos_control_panel/app.py:1824
 #, python-format
 msgid "%d seconds"
 msgstr "%d초"
 
 #: src/anduinos_control_panel/app.py:1469
-#: src/anduinos_control_panel/app.py:1836
+#: src/anduinos_control_panel/app.py:1822
 msgid "Wait indefinitely"
 msgstr "무기한 대기"
 
@@ -292,7 +292,7 @@ msgid "Legacy setting (pending confirmation)"
 msgstr "이전 설정(확인 대기 중)"
 
 #: src/anduinos_control_panel/app.py:1487
-#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:1984
 msgid "Custom setting (unchanged)"
 msgstr "사용자 지정 설정(변경 없음)"
 
@@ -309,81 +309,81 @@ msgstr "지금 다시 시작"
 msgid "Could not schedule restart"
 msgstr "다시 시작을 예약할 수 없음"
 
-#: src/anduinos_control_panel/app.py:1560
+#: src/anduinos_control_panel/app.py:1550
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "시작 및 부팅"
 
-#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1580
 msgid "Boot menu"
 msgstr "부팅 메뉴"
 
-#: src/anduinos_control_panel/app.py:1592
+#: src/anduinos_control_panel/app.py:1582
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr "기본 시스템이 시작되기 전에 부팅 메뉴가 대기하는 시간을 선택하세요."
 
-#: src/anduinos_control_panel/app.py:1597
+#: src/anduinos_control_panel/app.py:1587
 msgid "Default operating system"
 msgstr "기본 운영 체제"
 
-#: src/anduinos_control_panel/app.py:1598
+#: src/anduinos_control_panel/app.py:1588
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "부트 메뉴 대기 시간이 끝나면 자동으로 시작됩니다."
 
-#: src/anduinos_control_panel/app.py:1600
-#: src/anduinos_control_panel/app.py:2037
+#: src/anduinos_control_panel/app.py:1590
+#: src/anduinos_control_panel/app.py:1987
 msgid "Current setting (unchanged)"
 msgstr "현재 설정(변경 없음)"
 
-#: src/anduinos_control_panel/app.py:1605
-#: src/anduinos_control_panel/app.py:2510
-#: src/anduinos_control_panel/app.py:2734
-#: src/anduinos_control_panel/app.py:2976
-#: src/anduinos_control_panel/app.py:3172
+#: src/anduinos_control_panel/app.py:1595
+#: src/anduinos_control_panel/app.py:2459
+#: src/anduinos_control_panel/app.py:2683
+#: src/anduinos_control_panel/app.py:2925
+#: src/anduinos_control_panel/app.py:3121
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/anduinos_control_panel/app.py:1610
+#: src/anduinos_control_panel/app.py:1600
 msgid "Authentication is required to read the boot menu."
 msgstr "부팅 메뉴를 읽으려면 인증이 필요합니다."
 
-#: src/anduinos_control_panel/app.py:1615
+#: src/anduinos_control_panel/app.py:1605
 msgid "Boot menu wait time"
 msgstr "부팅 메뉴 대기 시간"
 
-#: src/anduinos_control_panel/app.py:1616
+#: src/anduinos_control_panel/app.py:1606
 msgid "Time before starting the default operating system."
 msgstr "기본 운영 체제를 시작하기 전까지의 대기 시간입니다."
 
-#: src/anduinos_control_panel/app.py:1631
+#: src/anduinos_control_panel/app.py:1621
 msgid "System information"
 msgstr "시스템 정보"
 
-#: src/anduinos_control_panel/app.py:1644
+#: src/anduinos_control_panel/app.py:1634
 msgid "Operating systems"
 msgstr "운영 체제"
 
-#: src/anduinos_control_panel/app.py:1645
+#: src/anduinos_control_panel/app.py:1635
 msgid "Boot failure detection"
 msgstr "부팅 실패 감지"
 
-#: src/anduinos_control_panel/app.py:1647
+#: src/anduinos_control_panel/app.py:1637
 msgid "Effective boot menu timeout"
 msgstr "적용되는 부팅 메뉴 대기 시간"
 
-#: src/anduinos_control_panel/app.py:1649
+#: src/anduinos_control_panel/app.py:1639
 msgid "Menu visibility"
 msgstr "메뉴 표시 여부"
 
-#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:1649
 msgid "Boot display"
 msgstr "부팅 화면"
 
-#: src/anduinos_control_panel/app.py:1661
+#: src/anduinos_control_panel/app.py:1651
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "GRUB 메뉴와 시작 로고의 크기를 선택하세요."
 
-#: src/anduinos_control_panel/app.py:1665
+#: src/anduinos_control_panel/app.py:1655
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -391,43 +391,43 @@ msgstr ""
 "고해상도에서는 4K 화면의 메뉴 글자가 작게 보일 수 있습니다. 부팅할 때 화면의 "
 "기본 해상도를 사용할 수 있다는 보장은 없습니다."
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1659
 msgid "Display mode"
 msgstr "표시 모드"
 
-#: src/anduinos_control_panel/app.py:1677
+#: src/anduinos_control_panel/app.py:1668
 msgid "High resolution (if available)"
 msgstr "고해상도(사용 가능한 경우)"
 
-#: src/anduinos_control_panel/app.py:1679
+#: src/anduinos_control_panel/app.py:1670
 msgid "Large text mode"
 msgstr "큰 글씨 모드"
 
-#: src/anduinos_control_panel/app.py:1680
+#: src/anduinos_control_panel/app.py:1671
 msgid "Text console (compatibility)"
 msgstr "텍스트 콘솔 (호환 모드)"
 
-#: src/anduinos_control_panel/app.py:1697
+#: src/anduinos_control_panel/app.py:1683
 msgid "Next startup"
 msgstr "다음 시작"
 
-#: src/anduinos_control_panel/app.py:1699
-#: src/anduinos_control_panel/app.py:1711
+#: src/anduinos_control_panel/app.py:1685
+#: src/anduinos_control_panel/app.py:1697
 msgid "Restart to Boot Loader Menu"
 msgstr "부트로더 메뉴로 다시 시작"
 
-#: src/anduinos_control_panel/app.py:1700
-#: src/anduinos_control_panel/app.py:1712
+#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1698
 msgid "Open the boot loader menu once on the next restart."
 msgstr "다음 다시 시작 시 부트로더 메뉴를 한 번 엽니다."
 
+#: src/anduinos_control_panel/app.py:1704
 #: src/anduinos_control_panel/app.py:1718
-#: src/anduinos_control_panel/app.py:1732
 msgid "Restart to UEFI Firmware Settings"
 msgstr "UEFI 펌웨어 설정으로 다시 시작"
 
+#: src/anduinos_control_panel/app.py:1706
 #: src/anduinos_control_panel/app.py:1720
-#: src/anduinos_control_panel/app.py:1734
 msgid ""
 "Open motherboard UEFI settings on the next restart. Does not open the GRUB "
 "recovery menu."
@@ -435,68 +435,68 @@ msgstr ""
 "다음 다시 시작 시 메인보드 UEFI 설정을 엽니다. GRUB 복구 메뉴는 열리지 않습니"
 "다."
 
-#: src/anduinos_control_panel/app.py:1767
-#: src/anduinos_control_panel/app.py:3068
-#: src/anduinos_control_panel/app.py:3072
+#: src/anduinos_control_panel/app.py:1753
+#: src/anduinos_control_panel/app.py:3017
+#: src/anduinos_control_panel/app.py:3021
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "적용"
 
-#: src/anduinos_control_panel/app.py:1782
-#: src/anduinos_control_panel/app.py:1800
-#: src/anduinos_control_panel/app.py:1819
-#: src/anduinos_control_panel/app.py:1820
-#: src/anduinos_control_panel/app.py:1825
-#: src/anduinos_control_panel/app.py:1845
+#: src/anduinos_control_panel/app.py:1768
+#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1806
+#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1831
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/anduinos_control_panel/app.py:1784
+#: src/anduinos_control_panel/app.py:1770
 msgid "Multiple detected"
 msgstr "여러 개 감지됨"
 
-#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1772
 msgid "Single system"
 msgstr "단일 시스템"
 
-#: src/anduinos_control_panel/app.py:1790
+#: src/anduinos_control_panel/app.py:1776
 msgid "Available"
 msgstr "사용 가능"
 
-#: src/anduinos_control_panel/app.py:1793
+#: src/anduinos_control_panel/app.py:1779
 msgid "Unavailable"
 msgstr "사용 불가"
 
-#: src/anduinos_control_panel/app.py:1796
+#: src/anduinos_control_panel/app.py:1782
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr ""
 "/boot/grub이 Btrfs, 암호화된 저장소 또는 LVM에 있는 경우 지원되지 않습니다."
 
-#: src/anduinos_control_panel/app.py:1816
-#: src/anduinos_control_panel/app.py:1817
+#: src/anduinos_control_panel/app.py:1802
+#: src/anduinos_control_panel/app.py:1803
 msgid "Externally managed"
 msgstr "외부에서 관리됨"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:1815
 msgid "Wait indefinitely (recovery)"
 msgstr "무기한 대기(복구)"
 
-#: src/anduinos_control_panel/app.py:1833
+#: src/anduinos_control_panel/app.py:1819
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d초(복구)"
 
-#: src/anduinos_control_panel/app.py:1841
+#: src/anduinos_control_panel/app.py:1827
 msgid "Visible"
 msgstr "표시"
 
-#: src/anduinos_control_panel/app.py:1843
+#: src/anduinos_control_panel/app.py:1829
 msgid "Hidden"
 msgstr "숨김"
 
-#: src/anduinos_control_panel/app.py:1860
+#: src/anduinos_control_panel/app.py:1846
 #, python-format
 msgid ""
 "An interrupted startup was detected. The next boot will show the recovery "
@@ -504,14 +504,14 @@ msgid ""
 msgstr ""
 "중단된 시작이 감지되었습니다. 다음 부팅 시 %d초 동안 복구 메뉴가 표시됩니다."
 
-#: src/anduinos_control_panel/app.py:1872
+#: src/anduinos_control_panel/app.py:1858
 #, python-format
 msgid ""
 "An active driver safety policy enforces a visible boot menu for at least %d "
 "seconds."
 msgstr "활성 드라이버 안전 정책에 따라 최소 %d초 동안 부팅 메뉴가 표시됩니다."
 
-#: src/anduinos_control_panel/app.py:1882
+#: src/anduinos_control_panel/app.py:1868
 msgid ""
 "Your previous effective wait time was preserved after upgrading. Choose "
 "Automatic or a specific wait time to confirm your preference."
@@ -519,7 +519,7 @@ msgstr ""
 "업그레이드 후 이전의 유효 대기 시간이 유지되었습니다. 자동 또는 특정 대기 시"
 "간을 선택하여 설정을 확인하세요."
 
-#: src/anduinos_control_panel/app.py:1888
+#: src/anduinos_control_panel/app.py:1874
 msgid ""
 "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
 "loader in Secure Boot Status for unified automatic boot policy."
@@ -527,14 +527,14 @@ msgstr ""
 "이 시스템은 표준 GRUB 부트로더를 사용하고 있습니다. 통합 자동 부팅 정책을 사"
 "용하려면 '보안 부팅 상태'에서 AnduinOS 부트로더로 전환하세요."
 
-#: src/anduinos_control_panel/app.py:1894
+#: src/anduinos_control_panel/app.py:1880
 msgid ""
 "Boot configuration files changed on disk and have not been applied to the "
 "boot menu yet."
 msgstr ""
 "디스크의 부팅 구성 파일이 변경되었으나 아직 부팅 메뉴에 적용되지 않았습니다."
 
-#: src/anduinos_control_panel/app.py:1904
+#: src/anduinos_control_panel/app.py:1890
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup and other "
 "operating systems cannot be chosen from GRUB."
@@ -542,7 +542,7 @@ msgstr ""
 "0초로 설정하면 정상 시작 시 부팅 메뉴를 건너뛰며 GRUB에서 다른 운영 체제를 선"
 "택할 수 없습니다."
 
-#: src/anduinos_control_panel/app.py:1910
+#: src/anduinos_control_panel/app.py:1896
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
 "failure detection is unavailable on this storage layout."
@@ -550,68 +550,56 @@ msgstr ""
 "0초로 설정하면 정상 시작 시 부팅 메뉴를 건너뜁니다. 이 저장소 구성에서는 자"
 "동 부팅 실패 감지를 사용할 수 없습니다."
 
-#: src/anduinos_control_panel/app.py:1916
+#: src/anduinos_control_panel/app.py:1902
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "0초로 설정하면 정상 시작 시 부팅 메뉴를 건너뜁니다."
 
-#: src/anduinos_control_panel/app.py:1932
-msgid ""
-"Currently in text mode after a boot-time fallback. Click Apply to persist "
-"this setting."
-msgstr "부팅 시 자동 전환으로 인해 현재 텍스트 모드입니다. 이 설정을 유지하려면 적용을 클릭하세요."
-
-#: src/anduinos_control_panel/app.py:1940
-msgid ""
-"Graphical unlock was restored from the boot menu while saved GRUB settings "
-"still specify text mode. Click Apply to align both."
-msgstr "부팅 메뉴에서 그래픽 잠금 해제가 복원되었지만 저장된 GRUB 설정은 여전히 텍스트 모드로 지정되어 있습니다. 둘을 일치시키려면 적용을 클릭하세요."
-
-#: src/anduinos_control_panel/app.py:2049
+#: src/anduinos_control_panel/app.py:1999
 msgid "Only operating systems already in the boot menu are listed."
 msgstr "부팅 메뉴에 이미 있는 운영체제만 나열됩니다."
 
-#: src/anduinos_control_panel/app.py:2052
+#: src/anduinos_control_panel/app.py:2002
 msgid "No supported operating systems were found in the boot menu."
 msgstr "부팅 메뉴에서 지원되는 운영 체제를 찾을 수 없습니다."
 
-#: src/anduinos_control_panel/app.py:2056
-#: src/anduinos_control_panel/app.py:2061
+#: src/anduinos_control_panel/app.py:2006
+#: src/anduinos_control_panel/app.py:2011
 msgid "The boot menu could not be read."
 msgstr "부트 메뉴를 읽을 수 없습니다."
 
-#: src/anduinos_control_panel/app.py:2059
-#: src/anduinos_control_panel/app.py:2177
-#: src/anduinos_control_panel/app.py:3245
+#: src/anduinos_control_panel/app.py:2009
+#: src/anduinos_control_panel/app.py:2126
+#: src/anduinos_control_panel/app.py:3194
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "인증이 취소되었습니다."
 
-#: src/anduinos_control_panel/app.py:2072
+#: src/anduinos_control_panel/app.py:2022
 msgid "Reading the boot menu…"
 msgstr "부팅 메뉴를 읽는 중…"
 
-#: src/anduinos_control_panel/app.py:2132
+#: src/anduinos_control_panel/app.py:2082
 msgid "Updating the boot menu…"
 msgstr "부팅 메뉴 업데이트 중…"
 
-#: src/anduinos_control_panel/app.py:2169
+#: src/anduinos_control_panel/app.py:2118
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr "부팅 설정이 업데이트되었습니다. 변경 사항은 다음 부팅 시 적용됩니다."
 
-#: src/anduinos_control_panel/app.py:2172
+#: src/anduinos_control_panel/app.py:2121
 msgid "Boot settings updated"
 msgstr "부팅 설정 업데이트 완료"
 
-#: src/anduinos_control_panel/app.py:2179
+#: src/anduinos_control_panel/app.py:2128
 msgid "The boot setting could not be changed."
 msgstr "부팅 설정을 변경할 수 없습니다."
 
-#: src/anduinos_control_panel/app.py:2227
+#: src/anduinos_control_panel/app.py:2176
 msgid "Bootloader Upgrade Recommended"
 msgstr "부트로더 업그레이드 권장"
 
-#: src/anduinos_control_panel/app.py:2229
+#: src/anduinos_control_panel/app.py:2178
 msgid ""
 "This computer is still using the legacy Ubuntu bootloader, which is no "
 "longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
@@ -624,31 +612,31 @@ msgstr ""
 "Btrfs 부팅 지원이 중단되는 등의 제한 사항이 있습니다. 향후 업데이트에 대비하"
 "려면 드라이버 센터에서 AnduinOS 부트로더로 전환하세요."
 
-#: src/anduinos_control_panel/app.py:2239
+#: src/anduinos_control_panel/app.py:2188
 msgid "Learn why this upgrade is recommended"
 msgstr "이 업그레이드가 권장되는 이유 알아보기"
 
-#: src/anduinos_control_panel/app.py:2244
+#: src/anduinos_control_panel/app.py:2193
 msgid "Fix"
 msgstr "수정"
 
-#: src/anduinos_control_panel/app.py:2317
+#: src/anduinos_control_panel/app.py:2266
 msgid "This application is available from the app store."
 msgstr "이 애플리케이션은 앱 스토어에서 사용할 수 있습니다."
 
-#: src/anduinos_control_panel/app.py:2320
+#: src/anduinos_control_panel/app.py:2269
 msgid "Open App Store"
 msgstr "앱 스토어 열기"
 
-#: src/anduinos_control_panel/app.py:2346
+#: src/anduinos_control_panel/app.py:2295
 msgid "Windows Compatibility"
 msgstr "Windows 호환성"
 
-#: src/anduinos_control_panel/app.py:2365
+#: src/anduinos_control_panel/app.py:2314
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2367
+#: src/anduinos_control_panel/app.py:2316
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -656,76 +644,76 @@ msgstr ""
 "Wine와 Bottles 기반의 격리된 호환성 환경에서 Windows 애플리케이션을 실행합니"
 "다."
 
-#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2321
 msgid "Install Bottles"
 msgstr "Bottles 설치"
 
-#: src/anduinos_control_panel/app.py:2373
+#: src/anduinos_control_panel/app.py:2322
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Flathub에서 Bottles와 해당 런타임을 다운로드합니다"
 
-#: src/anduinos_control_panel/app.py:2423
-#: src/anduinos_control_panel/app.py:2647
+#: src/anduinos_control_panel/app.py:2372
+#: src/anduinos_control_panel/app.py:2596
 msgid "Start"
 msgstr "시작"
 
-#: src/anduinos_control_panel/app.py:2465
-#: src/anduinos_control_panel/app.py:2689
-#: src/anduinos_control_panel/app.py:2898
+#: src/anduinos_control_panel/app.py:2414
+#: src/anduinos_control_panel/app.py:2638
+#: src/anduinos_control_panel/app.py:2847
 msgid "Installing…"
 msgstr "설치 중…"
 
-#: src/anduinos_control_panel/app.py:2467
+#: src/anduinos_control_panel/app.py:2416
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr ""
 "Bottles를 다운로드하고 설치하는 중입니다. 몇 분 정도 소요될 수 있습니다."
 
-#: src/anduinos_control_panel/app.py:2472
+#: src/anduinos_control_panel/app.py:2421
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Flathub 및 Bottles 설치 준비 중…"
 
-#: src/anduinos_control_panel/app.py:2486
+#: src/anduinos_control_panel/app.py:2435
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles가 준비되었습니다."
 
-#: src/anduinos_control_panel/app.py:2490
-#: src/anduinos_control_panel/app.py:2714
-#: src/anduinos_control_panel/app.py:2925
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:2439
+#: src/anduinos_control_panel/app.py:2663
+#: src/anduinos_control_panel/app.py:2874
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Installation completed successfully."
 msgstr "✓ 설치가 성공적으로 완료되었습니다."
 
-#: src/anduinos_control_panel/app.py:2492
+#: src/anduinos_control_panel/app.py:2441
 msgid "Open Bottles"
 msgstr "Bottles 열기"
 
-#: src/anduinos_control_panel/app.py:2497
+#: src/anduinos_control_panel/app.py:2446
 msgid "Bottles installed"
 msgstr "Bottles 설치 완료"
 
-#: src/anduinos_control_panel/app.py:2503
-#: src/anduinos_control_panel/app.py:2727
-#: src/anduinos_control_panel/app.py:2969
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
+#: src/anduinos_control_panel/app.py:2918
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ 설치에 실패했습니다. 고급 출력을 확인하세요."
 
-#: src/anduinos_control_panel/app.py:2508
-#: src/anduinos_control_panel/app.py:2732
-#: src/anduinos_control_panel/app.py:2974
-#: src/anduinos_control_panel/app.py:3170
+#: src/anduinos_control_panel/app.py:2457
+#: src/anduinos_control_panel/app.py:2681
+#: src/anduinos_control_panel/app.py:2923
+#: src/anduinos_control_panel/app.py:3119
 #: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ 작업 실패: "
 
-#: src/anduinos_control_panel/app.py:2543
+#: src/anduinos_control_panel/app.py:2492
 msgid "Deja Dup Backups"
 msgstr "Deja Dup 백업"
 
-#: src/anduinos_control_panel/app.py:2552
+#: src/anduinos_control_panel/app.py:2501
 msgid "Factory Reset Is Not Available"
 msgstr "공장 초기화를 사용할 수 없음"
 
-#: src/anduinos_control_panel/app.py:2554
+#: src/anduinos_control_panel/app.py:2503
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -733,16 +721,16 @@ msgstr ""
 "이 시스템은 공장 초기화를 지원하지 않습니다. 이 기능을 사용하려면 AnduinOS를 "
 "다시 설치하고 Btrfs 파일 시스템을 선택하십시오."
 
-#: src/anduinos_control_panel/app.py:2570
+#: src/anduinos_control_panel/app.py:2519
 #: src/anduinos_control_panel/topics.py:339
 msgid "Permission Settings"
 msgstr "권한 설정"
 
-#: src/anduinos_control_panel/app.py:2589
+#: src/anduinos_control_panel/app.py:2538
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2591
+#: src/anduinos_control_panel/app.py:2540
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -750,43 +738,43 @@ msgstr ""
 "Flatpak 애플리케이션이 접근할 수 있는 파일, 장치, 네트워크 연결 및 서비스를 "
 "검토하고 제어합니다."
 
-#: src/anduinos_control_panel/app.py:2596
+#: src/anduinos_control_panel/app.py:2545
 msgid "Install Flatseal"
 msgstr "Flatseal 설치"
 
-#: src/anduinos_control_panel/app.py:2598
+#: src/anduinos_control_panel/app.py:2547
 msgid "Administrator authentication is required when installation starts"
 msgstr "설치가 시작되면 관리자 인증이 필요합니다."
 
-#: src/anduinos_control_panel/app.py:2690
+#: src/anduinos_control_panel/app.py:2639
 msgid "Downloading and installing Flatseal…"
 msgstr "Flatseal을 다운로드하고 설치하는 중…"
 
-#: src/anduinos_control_panel/app.py:2695
+#: src/anduinos_control_panel/app.py:2644
 msgid "Preparing Flatseal installation…"
 msgstr "Flatseal 설치 준비 중…"
 
-#: src/anduinos_control_panel/app.py:2710
+#: src/anduinos_control_panel/app.py:2659
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal이 준비되었습니다."
 
-#: src/anduinos_control_panel/app.py:2716
+#: src/anduinos_control_panel/app.py:2665
 msgid "Open Flatseal"
 msgstr "Flatseal 열기"
 
-#: src/anduinos_control_panel/app.py:2721
+#: src/anduinos_control_panel/app.py:2670
 msgid "Flatseal installed"
 msgstr "Flatseal 설치 완료"
 
-#: src/anduinos_control_panel/app.py:2775
+#: src/anduinos_control_panel/app.py:2724
 msgid "Install Voice Typing"
 msgstr "음성 입력 설치"
 
-#: src/anduinos_control_panel/app.py:2794
+#: src/anduinos_control_panel/app.py:2743
 msgid "Offline Voice Typing"
 msgstr "오프라인 음성 입력"
 
-#: src/anduinos_control_panel/app.py:2796
+#: src/anduinos_control_panel/app.py:2745
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -794,37 +782,37 @@ msgstr ""
 "Super + H를 눌러 브라우저, 편집기, 메시지, 터미널 및 기타 애플리케이션에 음성"
 "으로 입력할 수 있습니다. 오디오 데이터는 이 컴퓨터 밖으로 전송되지 않습니다."
 
-#: src/anduinos_control_panel/app.py:2801
+#: src/anduinos_control_panel/app.py:2750
 msgid "Private by default"
 msgstr "기본적으로 개인 정보를 보호합니다"
 
-#: src/anduinos_control_panel/app.py:2802
+#: src/anduinos_control_panel/app.py:2751
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "whisper.cpp를 사용해 이 기기에서 음성을 인식합니다"
 
-#: src/anduinos_control_panel/app.py:2807
+#: src/anduinos_control_panel/app.py:2756
 msgid "About 140 MB to download"
 msgstr "다운로드 크기 약 140 MB"
 
-#: src/anduinos_control_panel/app.py:2809
+#: src/anduinos_control_panel/app.py:2758
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr "다국어 Base 모델을 포함하며, 선택적 모델은 나중에 사용할 수 있습니다"
 
-#: src/anduinos_control_panel/app.py:2818
+#: src/anduinos_control_panel/app.py:2767
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "설치가 시작되면 관리자 인증이 필요합니다."
 
-#: src/anduinos_control_panel/app.py:2903
+#: src/anduinos_control_panel/app.py:2852
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "로컬 엔진 및 다국어 음성 인식 모델 다운로드 중…"
 
-#: src/anduinos_control_panel/app.py:2909
+#: src/anduinos_control_panel/app.py:2858
 msgid "Preparing Voice Typing installation…"
 msgstr "음성 입력 설치 준비 중…"
 
-#: src/anduinos_control_panel/app.py:2952
+#: src/anduinos_control_panel/app.py:2901
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -832,24 +820,24 @@ msgstr ""
 "✓ 설치가 완료되었습니다. 한 번 로그아웃한 뒤 다시 로그인하고, Super + H를 눌"
 "러 음성 입력을 시작하세요."
 
-#: src/anduinos_control_panel/app.py:2956
+#: src/anduinos_control_panel/app.py:2905
 msgid "Open Settings"
 msgstr "설정 열기"
 
-#: src/anduinos_control_panel/app.py:2962
+#: src/anduinos_control_panel/app.py:2911
 msgid "Voice Typing installed — sign out to finish"
 msgstr "음성 입력이 설치되었습니다 — 설치를 완료하려면 로그아웃하세요"
 
-#: src/anduinos_control_panel/app.py:2993
+#: src/anduinos_control_panel/app.py:2942
 #: src/anduinos_control_panel/topics.py:357
 msgid "On-device AI"
 msgstr "온디바이스 AI"
 
-#: src/anduinos_control_panel/app.py:3012
+#: src/anduinos_control_panel/app.py:2961
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3014
+#: src/anduinos_control_panel/app.py:2963
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -857,81 +845,81 @@ msgstr ""
 "Why AI 어시스턴트를 이 컴퓨터에서 로컬로 실행합니다. 이 옵션이 활성화된 경우"
 "에만 모델과 런타임이 설치됩니다."
 
-#: src/anduinos_control_panel/app.py:3019
+#: src/anduinos_control_panel/app.py:2968
 msgid "Install on-device AI"
 msgstr "온디바이스 AI 설치"
 
-#: src/anduinos_control_panel/app.py:3020
+#: src/anduinos_control_panel/app.py:2969
 msgid "Enable the local Why AI stack on this computer"
 msgstr "이 컴퓨터에서 로컬 Why AI 스택 활성화"
 
-#: src/anduinos_control_panel/app.py:3114
+#: src/anduinos_control_panel/app.py:3063
 msgid "Applying…"
 msgstr "적용 중…"
 
-#: src/anduinos_control_panel/app.py:3116
+#: src/anduinos_control_panel/app.py:3065
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr ""
 "Why AI를 다운로드하고 설치하는 중입니다. 약 10분 정도 소요될 수 있습니다."
 
-#: src/anduinos_control_panel/app.py:3118
+#: src/anduinos_control_panel/app.py:3067
 msgid "Disabling the local Why AI stack…"
 msgstr "로컬 Why AI 스택 비활성화 중…"
 
-#: src/anduinos_control_panel/app.py:3125
+#: src/anduinos_control_panel/app.py:3074
 msgid "Preparing package operation…"
 msgstr "패키지 작업 준비 중…"
 
-#: src/anduinos_control_panel/app.py:3139
+#: src/anduinos_control_panel/app.py:3088
 msgid "✓ On-device AI is ready."
 msgstr "✓ 온디바이스 AI가 준비되었습니다."
 
-#: src/anduinos_control_panel/app.py:3141
+#: src/anduinos_control_panel/app.py:3090
 msgid "✓ On-device AI is disabled."
 msgstr "✓ 온디바이스 AI가 비활성화되었습니다."
 
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:3096
 msgid "✓ Change completed successfully."
 msgstr "✓ 변경이 성공적으로 완료되었습니다."
 
-#: src/anduinos_control_panel/app.py:3156
+#: src/anduinos_control_panel/app.py:3105
 msgid "On-device AI enabled"
 msgstr "온디바이스 AI 활성화됨"
 
-#: src/anduinos_control_panel/app.py:3158
+#: src/anduinos_control_panel/app.py:3107
 msgid "On-device AI disabled"
 msgstr "온디바이스 AI 비활성화됨"
 
-#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/app.py:3115
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ 패키지 작업에 실패했습니다. 고급 출력을 확인하세요."
 
-#: src/anduinos_control_panel/app.py:3247
+#: src/anduinos_control_panel/app.py:3196
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "{command} 명령이 종료 코드 {status}로 종료되었습니다"
 
-#: src/anduinos_control_panel/app.py:3275
+#: src/anduinos_control_panel/app.py:3224
 msgid "Open a Control Panel topic"
 msgstr "제어 패널 항목 열기"
 
-#: src/anduinos_control_panel/app.py:3276
+#: src/anduinos_control_panel/app.py:3225
 msgid "TOPIC"
 msgstr "주제"
 
-#: src/anduinos_control_panel/app.py:3284
+#: src/anduinos_control_panel/app.py:3233
 msgid "TERMS"
 msgstr "검색어"
 
-#: src/anduinos_control_panel/app.py:3351
+#: src/anduinos_control_panel/app.py:3300
 msgid "AnduinOS Control Panel"
 msgstr "AnduinOS 제어 패널"
 
-#: src/anduinos_control_panel/app.py:3353
+#: src/anduinos_control_panel/app.py:3302
 msgid "AnduinOS Team"
 msgstr "AnduinOS 팀"
 
-#: src/anduinos_control_panel/app.py:3355
+#: src/anduinos_control_panel/app.py:3304
 msgid "Find and manage AnduinOS system settings."
 msgstr "AnduinOS 시스템 설정을 찾고 관리합니다."
 
