@@ -13,8 +13,9 @@ from fakes import FakeRunner
 from helpers import valid_plan
 from installer_core.encryption import (
     EncryptionCredentials, MACHINE_KEY_PATH, close_encrypted_volumes,
-    generate_recovery_key, install_machine_key, preflight_encryption, prepare_encrypted_volume,
-    read_encryption_credentials,
+    generate_recovery_key, install_machine_key, is_non_rotational_device,
+    preflight_encryption, prepare_encrypted_volume,
+    read_encryption_credentials, root_crypttab_options,
 )
 from installer_core.esp import NvramInspection
 from installer_core.executor import InstallerExecutor
@@ -294,23 +295,73 @@ class EncryptedStorageTests(unittest.TestCase):
         self.assertEqual(runner.commands, [])
 
     def test_recovery_key_verified_before_open_without_secret_arguments(self):
-        plan = encrypted_plan()
-        volume = build_erase_disk_execution_plan(plan).commands.encrypted_volumes[0]
-        context = InstallContext(plan, lambda _: None,
-                                 encryption_credentials=EncryptionCredentials(PASSPHRASE, RECOVERY))
-        runner = RecordingCryptsetup()
-        prepare_encrypted_volume(context, runner, volume)
-        self.assertEqual(runner.new_keys, [RECOVERY.encode("ascii")])
-        self.assertEqual([c[1] for c, _ in runner.commands], ["luksFormat", "luksAddKey", "open", "open"])
-        self.assertIn("--allow-discards", runner.commands[-1][0])
-        self.assertNotIn("--persistent", runner.commands[-1][0])
-        for command, options in runner.commands:
-            self.assertNotIn(PASSPHRASE, " ".join(command))
-            self.assertNotIn(RECOVERY, " ".join(command))
-            self.assertFalse(options.get("log_output", True))
-        close_encrypted_volumes(context, runner, strict=True)
-        self.assertFalse(context.values["opened_encrypted_volumes"])
-        self.assertEqual(runner.commands[-1][0], ("cryptsetup", "close", "anduinos-install-root"))
+        for non_rotational in (False, True):
+            with self.subTest(non_rotational=non_rotational):
+                plan = encrypted_plan()
+                volume = build_erase_disk_execution_plan(plan).commands.encrypted_volumes[0]
+                context = InstallContext(plan, lambda _: None,
+                                         encryption_credentials=EncryptionCredentials(PASSPHRASE, RECOVERY))
+                runner = RecordingCryptsetup()
+                with patch("installer_core.encryption.is_non_rotational_device", return_value=non_rotational):
+                    prepare_encrypted_volume(context, runner, volume)
+                self.assertEqual(context.values["root_non_rotational"], non_rotational)
+                self.assertEqual(runner.new_keys, [RECOVERY.encode("ascii")])
+                self.assertEqual([c[1] for c, _ in runner.commands], ["luksFormat", "luksAddKey", "open", "open"])
+                open_cmd = runner.commands[-1][0]
+                self.assertIn("--allow-discards", open_cmd)
+                self.assertNotIn("--persistent", open_cmd)
+                self.assertEqual("--perf-no_read_workqueue" in open_cmd, non_rotational)
+                self.assertEqual("--perf-no_write_workqueue" in open_cmd, non_rotational)
+                for command, options in runner.commands:
+                    self.assertNotIn(PASSPHRASE, " ".join(command))
+                    self.assertNotIn(RECOVERY, " ".join(command))
+                    self.assertFalse(options.get("log_output", True))
+                close_encrypted_volumes(context, runner, strict=True)
+                self.assertFalse(context.values["opened_encrypted_volumes"])
+                self.assertEqual(runner.commands[-1][0], ("cryptsetup", "close", "anduinos-install-root"))
+
+    def test_is_non_rotational_device_detects_ssd_and_fails_safe_for_hdd_or_missing_sysfs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            sysfs = Path(directory)
+            # Direct whole-disk and partition-suffix lookup
+            for disk, value in (("nvme0n1", "0\n"), ("vda", "0\n"), ("mmcblk0", "0\n"), ("sda", "1\n")):
+                queue = sysfs / disk / "queue"
+                queue.mkdir(parents=True)
+                (queue / "rotational").write_text(value, encoding="ascii")
+
+            # Real Linux sysfs partition symlink layout:
+            # /sys/class/block/nvme1n1p3 -> ../devices/pci/nvme1n1/nvme1n1p3
+            dev_disk = sysfs / "devices" / "nvme1n1"
+            (dev_disk / "queue").mkdir(parents=True)
+            (dev_disk / "queue" / "rotational").write_text("0\n", encoding="ascii")
+            dev_part = dev_disk / "nvme1n1p3"
+            dev_part.mkdir(parents=True)
+            (sysfs / "nvme1n1p3").symlink_to(dev_part)
+
+            self.assertTrue(is_non_rotational_device("/dev/nvme0n1p3", sysfs_root=sysfs))
+            self.assertTrue(is_non_rotational_device("/dev/nvme0n1", sysfs_root=sysfs))
+            self.assertTrue(is_non_rotational_device("/dev/vda3", sysfs_root=sysfs))
+            self.assertTrue(is_non_rotational_device("/dev/mmcblk0p3", sysfs_root=sysfs))
+            self.assertTrue(is_non_rotational_device("/dev/nvme1n1p3", sysfs_root=sysfs))
+            self.assertFalse(is_non_rotational_device("/dev/sda3", sysfs_root=sysfs))
+            self.assertFalse(is_non_rotational_device("/dev/sdb3", sysfs_root=sysfs))
+            self.assertFalse(is_non_rotational_device("/dev/mapper/anduinos-root", sysfs_root=sysfs))
+            self.assertFalse(is_non_rotational_device("", sysfs_root=sysfs))
+
+            # Unexpected/garbage sysfs content must fail safe to False
+            bad = sysfs / "sdc" / "queue"
+            bad.mkdir(parents=True)
+            (bad / "rotational").write_text("unexpected\n", encoding="ascii")
+            self.assertFalse(is_non_rotational_device("/dev/sdc3", sysfs_root=sysfs))
+
+        self.assertEqual(
+            root_crypttab_options("/dev/nvme0n1p3", non_rotational=True),
+            "luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach",
+        )
+        self.assertEqual(
+            root_crypttab_options("/dev/sda3", non_rotational=False),
+            "luks,discard,x-initrd.attach",
+        )
 
     def test_machine_setup_records_verified_credential_roles_in_the_luks_header(self):
         plan = encrypted_plan()
@@ -367,8 +418,9 @@ class EncryptedStorageTests(unittest.TestCase):
                     )
                     runner.outputs[swap_probe] = (SWAP_PARTUUID, "", 0)
                     step = ConfigureStorageStep(runner)
-                    step.execute(context)
-                    step.verify(context)
+                    with patch("installer_core.encryption.is_non_rotational_device", return_value=False):
+                        step.execute(context)
+                        step.verify(context)
                     fstab = (target / "etc/fstab").read_text()
                     crypttab = (target / "etc/crypttab").read_text()
                     key = target / MACHINE_KEY_PATH
@@ -376,7 +428,7 @@ class EncryptedStorageTests(unittest.TestCase):
                     self.assertEqual((key.stat().st_size, key.stat().st_mode & 0o777), (64, 0o600))
                     self.assertIn("UUID=root-inner-uuid / ", fstab)
                     self.assertNotIn(LUKS_UUID, fstab)
-                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,discard,x-initrd.attach", crypttab)
+                    self.assertIn(f"anduinos-root UUID={LUKS_UUID} none luks,discard,x-initrd.attach\n", crypttab)
                     self.assertNotIn("machine.key", crypttab)
                     if plan.encrypted_swap:
                         self.assertIn(f"PARTUUID={SWAP_PARTUUID} /dev/urandom swap,", crypttab)
@@ -395,6 +447,40 @@ class EncryptedStorageTests(unittest.TestCase):
                     self.assertIn("rd.luks.uuid=luks-" + LUKS_UUID, defaults)
                     self.assertEqual(credentials.passphrase, "")
                     self.assertIsNone(context.encryption_credentials)
+
+    def test_configured_crypttab_enables_no_workqueue_only_for_non_rotational_targets(self):
+        for non_rotational, expected_options in (
+            (True, "luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach"),
+            (False, "luks,discard,x-initrd.attach"),
+        ):
+            with self.subTest(non_rotational=non_rotational), tempfile.TemporaryDirectory() as directory:
+                plan = encrypted_plan(filesystem=Filesystem.BTRFS)
+                commands = build_erase_disk_execution_plan(plan).commands
+                runner = RecordingCryptsetup()
+                credentials = EncryptionCredentials(PASSPHRASE, RECOVERY)
+                target = Path(directory)
+                context = InstallContext(plan, lambda _: None, values={
+                    "target": target,
+                    "partition_devices": commands.devices,
+                    "filesystem_devices": commands.filesystem_devices,
+                    "opened_encrypted_volumes": list(commands.encrypted_volumes),
+                }, encryption_credentials=credentials)
+                for name, device in commands.filesystem_devices.items():
+                    runner.outputs[("blkid", "-s", "UUID", "-o", "value", device)] = (name + "-inner-uuid", "", 0)
+                runner.outputs[("cryptsetup", "luksUUID", commands.devices["root"])] = (LUKS_UUID, "", 0)
+                runner.outputs[("blkid", "-s", "PARTUUID", "-o", "value", commands.devices["swap"])] = (
+                    SWAP_PARTUUID, "", 0,
+                )
+                step = ConfigureStorageStep(runner)
+                with patch("installer_core.encryption.is_non_rotational_device", return_value=non_rotational):
+                    step.execute(context)
+                    step.verify(context)
+                crypttab = (target / "etc/crypttab").read_text()
+                self.assertIn(f"anduinos-root UUID={LUKS_UUID} none {expected_options}\n", crypttab)
+                # Random swap keeps its standard options without root workqueue flags
+                swap_line = next(line for line in crypttab.splitlines() if line.startswith("anduinos-swap "))
+                self.assertNotIn("no-read-workqueue", swap_line)
+                self.assertNotIn("no-write-workqueue", swap_line)
 
     def test_private_line_is_bounded_without_echoing_invalid_content(self):
         credentials = read_encryption_credentials(io.StringIO(json.dumps({

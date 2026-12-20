@@ -397,6 +397,7 @@ class TrustChainTests(unittest.TestCase):
         for valid_options in (
             "luks,x-initrd.attach",
             "luks,discard,x-initrd.attach",
+            "luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach",
             "luks,discard,fido2-device=auto,x-initrd.attach",
         ):
             with self.subTest(valid_options=valid_options):

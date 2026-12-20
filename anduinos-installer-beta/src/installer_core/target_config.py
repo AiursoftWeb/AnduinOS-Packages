@@ -10,7 +10,7 @@ from .btrfs import BTRFS_SUBVOLUMES
 from .command import CommandRunner
 from .encryption import (
     MACHINE_KEY_PATH, ROOT_BOOT_MAPPING, SWAP_BOOT_MAPPING,
-    SWAP_CIPHER, SWAP_KEY_BITS, install_machine_key,
+    SWAP_CIPHER, SWAP_KEY_BITS, install_machine_key, root_crypttab_options,
 )
 from .model import EncryptionMode, Filesystem
 from .steps import FailurePolicy, InstallContext
@@ -113,7 +113,11 @@ class ConfigureStorageStep:
             ).stdout.strip()))
             if luks_uuid == uuids["root"]:
                 raise RuntimeError("LUKS and inner filesystem identities must differ")
-            crypttab = f"{ROOT_BOOT_MAPPING} UUID={luks_uuid} none luks,discard,x-initrd.attach\n"
+            options = root_crypttab_options(
+                raw["root"],
+                non_rotational=context.values.get("root_non_rotational"),
+            )
+            crypttab = f"{ROOT_BOOT_MAPPING} UUID={luks_uuid} none {options}\n"
             context.values["root_luks_uuid"] = luks_uuid
             context.values["root_filesystem_uuid"] = uuids["root"]
             if context.plan.encrypted_swap:

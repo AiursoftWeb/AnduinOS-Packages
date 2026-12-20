@@ -38,6 +38,86 @@ ROOT_BOOT_MAPPING = "anduinos-root"
 SWAP_BOOT_MAPPING = "anduinos-swap"
 SWAP_CIPHER = "aes-xts-plain64"
 SWAP_KEY_BITS = "512"
+SYSFS_BLOCK_ROOT = Path("/sys/class/block")
+ROOT_CRYPTTAB_BASE_OPTIONS = ("luks", "discard", "x-initrd.attach")
+ROOT_CRYPTTAB_SSD_OPTIONS = (
+    "luks",
+    "discard",
+    "no-read-workqueue",
+    "no-write-workqueue",
+    "x-initrd.attach",
+)
+_PARTITION_TO_DISK_PATTERNS = (
+    re.compile(r"^(nvme\d+n\d+)p\d+$"),
+    re.compile(r"^(mmcblk\d+)p\d+$"),
+    re.compile(r"^((?:sd|vd|xvd)[a-z]+)\d+$"),
+)
+
+
+def _parent_whole_disk_name(block_name: str) -> str | None:
+    for pattern in _PARTITION_TO_DISK_PATTERNS:
+        match = pattern.fullmatch(block_name)
+        if match:
+            return match.group(1)
+    return None
+
+
+def is_non_rotational_device(
+    device_path: str,
+    *,
+    sysfs_root: Path | None = None,
+) -> bool:
+    """Return True iff sysfs explicitly reports rotational == 0 for this block device.
+
+    Fail-safe: returns False when sysfs cannot be read, the device is rotational,
+    or the topology cannot be resolved cleanly.
+    """
+    if not device_path:
+        return False
+    root = SYSFS_BLOCK_ROOT if sysfs_root is None else sysfs_root
+    resolved = (
+        os.path.realpath(device_path)
+        if sysfs_root is None and device_path.startswith("/dev/")
+        else device_path
+    )
+    block_name = Path(resolved).name
+    if not block_name or block_name in {".", ".."}:
+        return False
+
+    candidates: list[Path] = [root / block_name / "queue" / "rotational"]
+    entry = root / block_name
+    try:
+        if entry.exists():
+            candidates.append(entry.resolve().parent / "queue" / "rotational")
+    except OSError:
+        pass
+    parent = _parent_whole_disk_name(block_name)
+    if parent:
+        candidates.append(root / parent / "queue" / "rotational")
+
+    for candidate in candidates:
+        try:
+            if not candidate.is_file():
+                continue
+            return candidate.read_text(encoding="ascii", errors="ignore").strip() == "0"
+        except OSError:
+            continue
+    return False
+
+
+def root_crypttab_options(
+    device_path: str,
+    *,
+    non_rotational: bool | None = None,
+) -> str:
+    """Return crypttab options for the encrypted root mapping."""
+    is_ssd = (
+        is_non_rotational_device(device_path)
+        if non_rotational is None
+        else bool(non_rotational)
+    )
+    options = ROOT_CRYPTTAB_SSD_OPTIONS if is_ssd else ROOT_CRYPTTAB_BASE_OPTIONS
+    return ",".join(options)
 
 
 @dataclass
@@ -162,9 +242,14 @@ def prepare_encrypted_volume(
         )
         _add_key(runner, volume.source, credentials.passphrase,
                  credentials.recovery_key.encode("ascii"), HUMAN_PBKDF, 1)
+        non_rotational = is_non_rotational_device(volume.source)
+        context.values["root_non_rotational"] = non_rotational
+        open_command = ["cryptsetup", "open", "--type", "luks2", "--allow-discards"]
+        if non_rotational:
+            open_command.extend(("--perf-no_read_workqueue", "--perf-no_write_workqueue"))
+        open_command.extend(("--key-file", "-", volume.source, volume.mapper_name))
         runner.run(
-            ("cryptsetup", "open", "--type", "luks2", "--allow-discards",
-             "--key-file", "-", volume.source, volume.mapper_name),
+            tuple(open_command),
             input_text=credentials.passphrase, log_output=False, timeout=180,
         )
     elif volume.volume_type is EncryptedVolumeType.RANDOM_SWAP:

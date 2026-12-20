@@ -10,6 +10,17 @@ The module is selected only for a reserved, unambiguous crypttab entry:
 anduinos-root UUID=<LUKS UUID> none luks,discard,x-initrd.attach
 ```
 
+On non-rotational SSD/NVMe targets (`rotational == 0`), new installations also
+include `no-read-workqueue,no-write-workqueue` to bypass dm-crypt's default
+workqueue threads:
+
+```text
+anduinos-root UUID=<LUKS UUID> none luks,discard,no-read-workqueue,no-write-workqueue,x-initrd.attach
+```
+
+`92anduinos-crypt` validates the required `luks` and `x-initrd.attach` options
+and copies the full entry verbatim into the initramfs `/etc/crypttab`.
+
 The UUID identifies the outer LUKS container. `/etc/fstab` and the kernel's
 `root=` identify the filesystem inside that container. Both Btrfs and ext4
 use the same handoff; Btrfs alone adds its normal root subvolume options.
