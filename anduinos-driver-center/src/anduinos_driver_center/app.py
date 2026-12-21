@@ -2732,6 +2732,24 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             module_action_label,
             module_action,
         )
+        rules_group = Adw.PreferencesGroup(
+            title=_("Universal controller permissions"),
+            description=_(
+                "udev rules (steam-devices) for PlayStation, Nintendo Switch, "
+                "Valve, VR, and Flatpak Steam controllers. No kernel module "
+                "or Secure Boot signing is required."
+            ),
+        )
+        content.append(rules_group)
+        self._add_state_row(
+            rules_group,
+            _("Controller udev rules"),
+            _("Installed") if state.controller_rules_installed else _("Not installed"),
+            state.controller_rules_installed,
+            _("Install Rules") if not state.controller_rules_installed else None,
+            (lambda button: self._run_action(button, ["install-controller-rules"]))
+            if not state.controller_rules_installed else None,
+        )
         actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, halign=Gtk.Align.END)
         bluetooth = Gtk.Button(label=_("Bluetooth Settings"))
         bluetooth.connect("clicked", lambda _b: subprocess.Popen(["gnome-control-center", "bluetooth"]))

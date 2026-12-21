@@ -1177,3 +1177,78 @@ class WindowScanTests(unittest.TestCase):
                 self.assertEqual(window.page_title.get_subtitle(), "Trusted")
             finally:
                 window.destroy()
+
+    def test_xbox_page_shows_universal_controller_rules_card_and_install_action(self):
+        from anduinos_driver_center.encryption import EncryptionState
+        from anduinos_driver_center.recovery import RecoveryState
+
+        secure = self._ready_secure_boot()
+        audio_ok = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        printing_ok = PrintingState(True, True, (), (), None, (), (), (), ())
+        dkms = DkmsState()
+        recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
+            try:
+                # Installed state: green status, no Install Rules button.
+                installed_xbox = XboxState(
+                    XboxStatus.NOT_INSTALLED, False, False, False, None, False,
+                    controller_rules_installed=True,
+                )
+                page_ok = window._xbox_page(installed_xbox, secure)
+                buttons_ok = [
+                    w.get_label() for w in descendants(page_ok)
+                    if isinstance(w, Gtk.Button)
+                ]
+                self.assertNotIn("Install Rules", buttons_ok)
+                rows_ok = [
+                    w for w in descendants(page_ok)
+                    if isinstance(w, app.Adw.ActionRow)
+                    and w.get_title() == "Controller udev rules"
+                ]
+                self.assertEqual(len(rows_ok), 1)
+                self.assertEqual(rows_ok[0].get_subtitle(), "Installed")
+
+                # Uninstalled state: offers Install Rules button without disturbing Home All Systems Ready.
+                missing_xbox = XboxState(
+                    XboxStatus.NOT_INSTALLED, False, False, False, None, False,
+                    controller_rules_installed=False,
+                )
+                page_missing = window._xbox_page(missing_xbox, secure)
+                install_btn = next(
+                    w for w in descendants(page_missing)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Install Rules"
+                )
+                with patch.object(window, "_run_action") as run_action:
+                    install_btn.emit("clicked")
+                run_action.assert_called_once_with(install_btn, ["install-controller-rules"])
+
+                home = window._home_page(
+                    GraphicsScan(), secure, missing_xbox, audio_ok, printing_ok,
+                    dkms, recovery, EncryptionState(),
+                )
+                hero = next(w for w in descendants(home) if w.has_css_class("hero-card"))
+                self.assertTrue(hero.has_css_class("hero-healthy"))
+                hero_labels = [
+                    w.get_label() for w in descendants(hero) if isinstance(w, Gtk.Label)
+                ]
+                self.assertIn("All Systems Ready", hero_labels)
+            finally:
+                window.destroy()
