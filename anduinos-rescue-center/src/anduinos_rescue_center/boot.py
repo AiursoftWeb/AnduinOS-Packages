@@ -234,6 +234,16 @@ def _certificate_is_unified(cert_der: Path, *, run=subprocess.run) -> bool:
     return sb_identity.certificate_purpose(inspected.stdout) == "unified"
 
 
+def _unified_certificate_enrolled(root: Path, *, run=subprocess.run) -> bool:
+    """Return True when the target's unified MOK certificate is enrolled in firmware."""
+    from anduinos_secureboot import identity as sb_identity
+
+    for cert in _candidate_certificates(root):
+        if _certificate_is_unified(cert, run=run):
+            return sb_identity.enrollment_state(cert, _ToolkitRunner(run)) == "enrolled"
+    return False
+
+
 def _select_target_mok(
     root: Path, grub_efi: Path | None, *, run=subprocess.run
 ) -> tuple[str, Path | None]:
@@ -272,6 +282,7 @@ def diagnose_boot(path: str, identity: str, *, run=subprocess.run,
     issues: list[str] = []
     encryption_ready = True
     mok_trust = "not_required"
+    unified_mok_enrolled = False
     firmware_available = _firmware_available()
     with mounted_readonly(partition.path, partition.filesystem, run=run, mount_base=mount_base) as top:
         root = system_root(top, partition)
@@ -306,6 +317,8 @@ def diagnose_boot(path: str, identity: str, *, run=subprocess.run,
                     if own_grub and firmware_available and _secure_boot_enabled(run=run):
                         grub_efi = vendor / f"grub{suffix}.efi" if vendor_loader else None
                         mok_trust, _ = _select_target_mok(root, grub_efi, run=run)
+                        if mok_trust == "mismatch":
+                            unified_mok_enrolled = _unified_certificate_enrolled(root, run=run)
                 if not vendor_loader:
                     issues.append(tr("The AnduinOS EFI loader is missing"))
         if mok_trust == "absent":
@@ -326,7 +339,9 @@ def diagnose_boot(path: str, identity: str, *, run=subprocess.run,
     if not firmware_available:
         issues.append(tr("The Live session was not booted with accessible UEFI variables"))
     supported_arch = platform.machine() in {"x86_64", "aarch64"}
-    mok_ok = mok_trust in {"not_required", "enrolled"}
+    mok_ok = mok_trust in {"not_required", "enrolled"} or (
+        mok_trust == "mismatch" and unified_mok_enrolled
+    )
     return {
         "schema": 1, "target": partition.path,
         "esp": esp.path if esp else "", "esp_identity": esp.identity if esp else "",
@@ -405,6 +420,15 @@ def enroll_boot_mok(
                 raise RuntimeError(tr("The installed AnduinOS bootloader is not signed by this system's certificate"))
             else:
                 raise RuntimeError(tr("No usable AnduinOS boot certificate was found on the selected system"))
+            if vendor_loader and _nvram_entry(esp, run=run) is False:
+                run(
+                    [
+                        "efibootmgr", "--create", "--disk", esp.disk,
+                        "--part", str(esp.number), "--label", "AnduinOS",
+                        "--loader", rf"\EFI\AnduinOS\shim{suffix}.efi",
+                    ],
+                    capture_output=True, text=True, timeout=30, check=False,
+                )
     return diagnose_boot(path, identity, run=run, mount_base=mount_base)
 
 
