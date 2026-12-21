@@ -140,7 +140,22 @@ def firewall_health() -> dict:
                 result = query(["/usr/sbin/ufw", "status", "numbered"])
                 if result.returncode:
                     raise ValueError(result.stderr.strip() or "UFW status query failed")
-                report["ufw_status"] = result.stdout
+                ufw_output = result.stdout
+                # `ufw status numbered` omits Logging/Default headers; merge them
+                # from read-only `ufw status verbose` when active so the UI never
+                # falls back to stale assumed policies.
+                if "Status: active" in ufw_output and "Default:" not in ufw_output:
+                    verbose = query(["/usr/sbin/ufw", "status", "verbose"])
+                    if verbose.returncode == 0:
+                        meta_lines = [
+                            ln for ln in verbose.stdout.splitlines()
+                            if ln.startswith(("Logging:", "Default:"))
+                        ]
+                        if meta_lines:
+                            lines = ufw_output.splitlines()
+                            merged = lines[:1] + meta_lines + lines[1:]
+                            ufw_output = "\n".join(merged) + ("\n" if ufw_output.endswith("\n") else "")
+                report["ufw_status"] = ufw_output
             except (OSError, subprocess.TimeoutExpired, ValueError) as error:
                 report["ufw_status_error"] = str(error)
                 report["errors"].append("ufw-status")

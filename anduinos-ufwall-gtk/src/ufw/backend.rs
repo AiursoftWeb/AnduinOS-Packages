@@ -116,14 +116,28 @@ fn parse_ufw_status_numbered(output: &str) -> Result<UfwStatus, UfwError> {
             } else {
                 logging = rest.to_string();
             }
-        } else if line.starts_with("Default:") {
-            let policy_str = line.split_whitespace().nth(1).unwrap_or("deny").to_lowercase();
-            let dir_str = line.split_whitespace().last().unwrap_or("incoming").to_lowercase();
-            if let Some(p) = Policy::from_str(&policy_str) {
-                if dir_str == "incoming" {
-                    default_incoming = p;
-                } else if dir_str == "outgoing" {
-                    default_outgoing = p;
+        } else if let Some(rest) = line.strip_prefix("Default:") {
+            // Real `ufw status verbose` emits comma-separated clauses on one line:
+            //   "Default: deny (incoming), allow (outgoing), disabled (routed)"
+            // Also accept single-clause format:
+            //   "Default: deny incoming"
+            for clause in rest.split(',') {
+                let mut parts = clause.split_whitespace();
+                let Some(policy_raw) = parts.next() else {
+                    continue;
+                };
+                let Some(dir_raw) = parts.next() else {
+                    continue;
+                };
+                let dir_clean = dir_raw
+                    .trim_matches(|c| c == '(' || c == ')')
+                    .to_lowercase();
+                if let Some(p) = Policy::from_str(policy_raw) {
+                    if dir_clean == "incoming" {
+                        default_incoming = p;
+                    } else if dir_clean == "outgoing" {
+                        default_outgoing = p;
+                    }
                 }
             }
         } else if line.contains("--") && line.contains("----") {
@@ -495,6 +509,14 @@ pub fn add_rule(params: &RuleParams) -> Result<String, UfwError> {
 /// Delete a rule by its number.
 pub fn delete_rule(number: u32) -> Result<String, UfwError> {
     run_pkexec_ufw(&["--force", "delete", &number.to_string()])
+}
+
+/// Delete a host block rule added from Live Traffic (used by Toast Undo).
+pub fn delete_block_rule(direction: Direction, ip: &str) -> Result<String, UfwError> {
+    match direction {
+        Direction::In => run_pkexec_ufw(&["--force", "delete", "deny", "in", "from", ip]),
+        Direction::Out => run_pkexec_ufw(&["--force", "delete", "deny", "out", "to", ip]),
+    }
 }
 
 /// Allow an application profile by its ports.
@@ -1003,5 +1025,24 @@ New profiles: skip
             v6: false,
         }];
         assert!(is_app_allowed(&warpinator_rules, profile));
+    }
+
+    #[test]
+    fn test_parse_ufw_default_policies_verbose_format() {
+        let output = "\
+Status: active
+Logging: on (medium)
+Default: allow (incoming), reject (outgoing), disabled (routed)
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere
+";
+        let status = parse_ufw_status_numbered(output).unwrap();
+        assert!(status.active);
+        assert_eq!(status.logging, "medium");
+        assert_eq!(status.default_incoming, Policy::Allow);
+        assert_eq!(status.default_outgoing, Policy::Reject);
+        assert_eq!(status.rules.len(), 1);
     }
 }

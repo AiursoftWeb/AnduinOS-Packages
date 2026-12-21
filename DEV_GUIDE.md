@@ -367,13 +367,13 @@ across future GNOME / Libadwaita upgrades.
 
 ### Scope freeze & five iron guardrails
 
-1. **Scope freeze (8 flagship apps only)**: Glass Card is restricted to the 8
+1. **Scope freeze (9 flagship apps only)**: Glass Card is restricted to the 9
    existing flagship desktop apps (`anduinos-torrent-client`,
    `anduinos-installer-beta`, `anduinos-oobe`, `anduinos-appearance`,
    `anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`,
-   `anduinos-about`, `anduinos-offline-updater`) plus the optional developer
-   workbench `anduinos-glass-card-demo`. All other utilities and dialogs MUST
-   stay **100% vanilla Libadwaita**.
+   `anduinos-ufwall-gtk`, `anduinos-about`, `anduinos-offline-updater`) plus the
+   optional developer workbench `anduinos-glass-card-demo`. All other utilities
+   and dialogs MUST stay **100% vanilla Libadwaita**.
 2. **Official public Libadwaita CSS variables only — ZERO private internal selectors**:
    - **Chrome & sidebar**: Set `--headerbar-bg-color`,
      `--headerbar-backdrop-color`, `--headerbar-shade-color`,
@@ -453,7 +453,7 @@ across **`4% → 9% → 14%`**):
 | Tier | Shipped flagship apps | Dark `--sidebar-*` & `--glass-glint` | Light `--sidebar-*` & `--glass-glint` |
 |---|---|---|---|
 | **Airy** | Content, welcome, visual personalization (`anduinos-torrent-client`, `anduinos-installer-beta`, `anduinos-oobe` Standard, `anduinos-appearance`, `anduinos-about` Standard) | `bg: rgb(0 0 0 / 24%)`<br>`backdrop: rgb(0 0 0 / 20%)`<br>`shade: rgb(0 0 0 / 18%)`<br>`border: rgb(255 255 255 / 7%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 18%)` | `bg: rgb(15 23 42 / 4%)`<br>`backdrop: rgb(15 23 42 / 3%)`<br>`shade: rgb(15 23 42 / 6%)`<br>`border: rgb(15 23 42 / 8%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 4%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
-| **Focus** | Serious system configuration & storage tools (`anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
+| **Focus** | Serious system configuration, storage & firewall tools (`anduinos-control-panel`, `anduinos-btrfs-snapshots-manager`, `anduinos-ufwall-gtk`) | `bg: rgb(0 0 0 / 44%)`<br>`backdrop: rgb(0 0 0 / 38%)`<br>`shade: rgb(0 0 0 / 26%)`<br>`border: rgb(255 255 255 / 8%)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 11%)` | `bg: rgb(15 23 42 / 8%)`<br>`backdrop: rgb(15 23 42 / 6%)`<br>`shade: rgb(15 23 42 / 9%)`<br>`border: rgb(15 23 42 / 10%)`<br>`glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 | **Obsidian** | Rare black-gold Pro surfaces (`anduinos-oobe` Pro, `anduinos-about` Pro, `anduinos-offline-updater`) | `bg: rgb(0 0 0 / 64%)`<br>`backdrop: rgb(0 0 0 / 56%)`<br>`shade: rgb(0 0 0 / 34%)`<br>`border: rgba(212, 178, 106, 0.16)`<br>`glint: inset 0 1px 0 rgb(255 255 255 / 25%)` | `bg: rgb(255 255 255 / 74%)`<br>`backdrop: rgb(255 255 255 / 66%)`<br>`shade: rgb(0 0 0 / 6%)`<br>`border: rgba(154, 117, 42, 0.16)`<br>`glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%)` |
 
 Single-page windows without a sidebar (`anduinos-about`,

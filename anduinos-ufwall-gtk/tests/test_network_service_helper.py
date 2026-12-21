@@ -253,6 +253,31 @@ class FirewallHealthTests(unittest.TestCase):
         self.assertEqual("firewall-health", annotations["org.freedesktop.policykit.exec.argv1"])
         self.assertEqual("/usr/libexec/ufwall-gtk/network-service-helper", annotations["org.freedesktop.policykit.exec.path"])
 
+    def test_active_numbered_status_merges_verbose_defaults_and_logging(self):
+        def query(command):
+            if command == ["/usr/sbin/ufw", "status", "numbered"]:
+                return subprocess.CompletedProcess(command, 0, "Status: active\n\n[ 1] 22/tcp ALLOW IN Anywhere\n", "")
+            if command == ["/usr/sbin/ufw", "status", "verbose"]:
+                return subprocess.CompletedProcess(
+                    command, 0,
+                    "Status: active\nLogging: on (low)\nDefault: allow (incoming), allow (outgoing), disabled (routed)\n",
+                    "",
+                )
+            if command[0] == "dpkg-query":
+                return subprocess.CompletedProcess(command, 0, "ufw\tinstalled\n", "")
+            if command[0] == "systemctl":
+                return subprocess.CompletedProcess(command, 0, "LoadState=not-found\nActiveState=inactive\nUnitFileState=\n", "")
+            return subprocess.CompletedProcess(command, 0, json.dumps({"nftables": []}), "")
+        with patch.object(helper.os, "geteuid", return_value=0), \
+             patch.object(helper, "query", side_effect=query), \
+             patch.object(helper.shutil, "which", return_value="/usr/sbin/nft"), \
+             patch.object(helper.os.path, "isfile", return_value=True), \
+             patch.object(helper.os, "access", return_value=True):
+            report = helper.firewall_health()
+        self.assertIn("Logging: on (low)", report["ufw_status"])
+        self.assertIn("Default: allow (incoming), allow (outgoing), disabled (routed)", report["ufw_status"])
+        self.assertIn("[ 1] 22/tcp ALLOW IN Anywhere", report["ufw_status"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,7 @@ mod imp {
     #[derive(Default)]
     pub struct RuleRow {
         pub rule_number: RefCell<u32>,
+        pub rule_summary: RefCell<String>,
         pub on_deleted: RefCell<Option<Box<dyn Fn() + 'static>>>,
     }
 
@@ -43,17 +44,22 @@ impl RuleRow {
         on_edit: Box<dyn Fn(u32) + 'static>,
         on_deleted: Box<dyn Fn() + 'static>,
     ) -> Self {
+        let title_str = rule.title();
+        let subtitle_str = rule.subtitle();
         let obj: Self = glib::Object::builder()
-            .property("title", &rule.title())
-            .property("subtitle", &rule.subtitle())
+            .property("title", &title_str)
+            .property("subtitle", &subtitle_str)
+            .property("activatable", false)
             .build();
 
         *obj.imp().rule_number.borrow_mut() = rule.number;
+        *obj.imp().rule_summary.borrow_mut() = format!("{} — {}", title_str, subtitle_str);
         *obj.imp().on_deleted.borrow_mut() = Some(on_deleted);
 
         // Edit button
         let edit_btn = gtk::Button::builder()
             .icon_name("document-edit-symbolic")
+            .tooltip_text(i18n("Edit"))
             .valign(gtk::Align::Center)
             .build();
         let num = rule.number;
@@ -65,6 +71,7 @@ impl RuleRow {
         // Delete button
         let delete_btn = gtk::Button::builder()
             .icon_name("user-trash-symbolic")
+            .tooltip_text(i18n("Delete"))
             .valign(gtk::Align::Center)
             .css_classes(["destructive-action"])
             .build();
@@ -82,9 +89,10 @@ impl RuleRow {
 
     fn confirm_delete(&self, btn: &gtk::Button) {
         let num = *self.imp().rule_number.borrow();
+        let summary = self.imp().rule_summary.borrow().clone();
         let dialog = adw::AlertDialog::builder()
             .heading(i18n("Delete Rule"))
-            .body(format!("{}: {}", i18n("Delete rule"), num))
+            .body(format!("{} #{}\n{}", i18n("Delete rule"), num, summary))
             .build();
         dialog.add_response("cancel", &i18n("Cancel"));
         dialog.add_response("delete", &i18n("Delete"));
