@@ -157,6 +157,7 @@ class XboxState:
     module_loaded: bool
     signature_key: str | None
     signature_matches: bool
+    controller_rules_installed: bool = False
 
 
 @dataclass(frozen=True)
@@ -687,6 +688,10 @@ def xbox_state(
 ) -> XboxState:
     runner = runner or SubprocessRunner()
     installed = package_is_installed("anduinos-xbox-controller-driver", runner)
+    controller_rules_installed = (
+        package_is_installed("steam-devices", runner)
+        or package_is_installed("steam-launcher", runner)
+    )
     module = runner.run(["modinfo", "-F", "filename", "hid-xpadneo"])
     module_available = bool(
         installed and module.returncode == 0 and module.stdout.strip()
@@ -734,6 +739,7 @@ def xbox_state(
         loaded,
         signature,
         matches,
+        controller_rules_installed=controller_rules_installed,
     )
 
 

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-xbox-controller-driver</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Xbox Controller Driver (xpadneo) - seamless Bluetooth gamepad support</PackageDescription>
     <Section>admin</Section>
@@ -23,6 +23,7 @@
     <Dependency Include="linux-headers-generic" Condition="'$(Suite)' == 'stonking-addon'" />
     <Dependency Include="bluez" />
     <Dependency Include="joystick" />
+    <Recommend Include="steam-devices" />
   </ItemGroup>
 
   <ItemGroup>
