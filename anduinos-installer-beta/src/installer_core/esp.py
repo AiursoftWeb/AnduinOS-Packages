@@ -26,6 +26,37 @@ EFI_BOOT_ENTRY_RE = re.compile(
 EFI_BOOT_ORDER_RE = re.compile(
     r"^BootOrder:\s*(?P<order>[0-9A-Fa-f]{4}(?:,[0-9A-Fa-f]{4})*)\s*$"
 )
+FSCK_FAT_SUMMARY_RE = re.compile(r"^.+:\s+\d+\s+files,\s+\d+/\d+\s+clusters$")
+BENIGN_FSCK_FAT_LABEL_PREFIXES = (
+    "There is no label in boot sector, but there is volume label ",
+    "There is a label in boot sector, but no volume label ",
+    "Auto-copying volume label ",
+)
+
+
+def _is_benign_fsck_fat_label_mismatch(
+    stdout: str,
+    stderr: str,
+    returncode: int,
+) -> bool:
+    """Return True only when fsck.fat -n reports nothing beyond a benign Windows BPB/root label mismatch."""
+
+    if returncode != 1 or stderr.strip():
+        return False
+    lines = [line.strip() for line in stdout.splitlines() if line.strip()]
+    if not lines:
+        return False
+    saw_benign_label = False
+    for line in lines:
+        if line.startswith("fsck.fat ") or line == "Leaving filesystem unchanged.":
+            continue
+        if FSCK_FAT_SUMMARY_RE.match(line):
+            continue
+        if line.startswith(BENIGN_FSCK_FAT_LABEL_PREFIXES):
+            saw_benign_label = True
+            continue
+        return False
+    return saw_benign_label
 
 
 @dataclass(frozen=True)
@@ -103,7 +134,11 @@ def inspect_esp_for_reuse(
         timeout=120,
         log_output=False,
     )
-    if check.returncode != 0:
+    if check.returncode != 0 and not _is_benign_fsck_fat_label_mismatch(
+        check.stdout,
+        check.stderr,
+        check.returncode,
+    ):
         reason = check.stderr.strip() or check.stdout.strip()
         return EspReuseInspection(
             partuuid=partition.identity.partuuid,
