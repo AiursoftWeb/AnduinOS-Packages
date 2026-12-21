@@ -12,6 +12,7 @@ import sys
 
 
 XBOX_PACKAGE = "anduinos-xbox-controller-driver"
+GAME_DEVICES_UDEV_PACKAGE = "anduinos-game-devices-udev"
 AUDIO_PACKAGES = ("firmware-sof-anduinos", "alsa-ucm-conf-anduinos")
 PRINTING_PACKAGES = (
     "cups",
@@ -326,6 +327,15 @@ def install_xbox(reinstall: bool = False) -> None:
     run(["modinfo", "-k", kernel_release, "hid-xpadneo"])
 
 
+def install_game_devices_udev(reinstall: bool = False) -> None:
+    apt_update()
+    command = ["apt-get", "install", "-y"]
+    if reinstall:
+        command.append("--reinstall")
+    command.append(GAME_DEVICES_UDEV_PACKAGE)
+    run(command)
+
+
 def install_audio(reinstall: bool = False) -> None:
     apt_update()
     command = ["apt-get", "install", "-y"]
@@ -474,6 +484,10 @@ def main(arguments: list[str]) -> int:
                 install_xbox()
             case ["repair-xbox"]:
                 install_xbox(reinstall=True)
+            case ["install-game-devices-udev"]:
+                install_game_devices_udev()
+            case ["repair-game-devices-udev"]:
+                install_game_devices_udev(reinstall=True)
             case ["install-audio"]:
                 install_audio()
             case ["repair-audio"]:

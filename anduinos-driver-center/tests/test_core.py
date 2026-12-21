@@ -736,6 +736,23 @@ driver   : xserver-xorg-video-nouveau - distro free builtin
         self.assertIs(device.nvidia_module_available, False)
         self.assertIn("missing for the running kernel", device.active_driver_error)
 
+    def test_xbox_state_reports_game_devices_udev_installation(self):
+        from anduinos_driver_center.core import SecureBootState
+
+        secure = SecureBootState(False, True, True, True, "aa12")
+        with_rules = xbox_state(
+            secure,
+            FakeRunner(installed={"anduinos-game-devices-udev"}),
+        )
+        self.assertFalse(with_rules.installed)
+        self.assertEqual(with_rules.status, XboxStatus.NOT_INSTALLED)
+        self.assertTrue(with_rules.game_devices_udev_installed)
+
+        without_rules = xbox_state(secure, FakeRunner(installed=set()))
+        self.assertFalse(without_rules.installed)
+        self.assertEqual(without_rules.status, XboxStatus.NOT_INSTALLED)
+        self.assertFalse(without_rules.game_devices_udev_installed)
+
 
 if __name__ == "__main__":
     unittest.main()

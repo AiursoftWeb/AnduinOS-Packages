@@ -636,6 +636,26 @@ class HelperTests(unittest.TestCase):
         run.assert_called_once_with(["ubuntu-drivers", "install"])
         repair.assert_called_once_with("nvidia-driver-620-open")
 
+    def test_game_devices_udev_package_name_is_fixed(self):
+        with (
+            patch.object(driver_helper.os, "geteuid", return_value=0),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+        ):
+            self.assertEqual(driver_helper.main(["install-game-devices-udev"]), 0)
+            self.assertEqual(driver_helper.main(["repair-game-devices-udev"]), 0)
+        self.assertEqual(update.call_count, 2)
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call(["apt-get", "install", "-y", "anduinos-game-devices-udev"]),
+                call([
+                    "apt-get", "install", "-y", "--reinstall",
+                    "anduinos-game-devices-udev",
+                ]),
+            ],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

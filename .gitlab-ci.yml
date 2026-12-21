@@ -434,6 +434,13 @@ anduinos-network-tweaks:
   variables:
     PACKAGE_DIR: anduinos-network-tweaks
 
+anduinos-game-devices-udev:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-game-devices-udev
+
 anduinos-kernel-parameters:
   extends: .publish
   needs:
@@ -571,6 +578,7 @@ anduinos-xbox-controller-driver:
   extends: .publish
   needs:
     - test-all
+    - anduinos-game-devices-udev
   variables:
     PACKAGE_DIR: anduinos-xbox-controller-driver
 
@@ -875,6 +883,7 @@ anduinos-desktop:
     - anduinos-input-method-policy
     - anduinos-swap-config
     - anduinos-network-tweaks
+    - anduinos-game-devices-udev
     - anduinos-uresourced
     - anduinos-desktop-apps
   variables:
