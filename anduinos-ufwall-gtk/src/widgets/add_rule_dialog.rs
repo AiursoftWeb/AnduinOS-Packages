@@ -25,6 +25,7 @@ mod imp {
         pub position_spin: RefCell<Option<adw::SpinRow>>,
         pub add_btn: RefCell<Option<gtk::Button>>,
         pub edit_rule_number: RefCell<Option<u32>>,
+        pub on_saved: RefCell<Option<Box<dyn Fn()>>>,
     }
 
     #[glib::object_subclass]
@@ -57,6 +58,10 @@ impl AddRuleDialog {
             .property("title", i18n("Add Rule"))
             .property("content-width", 400)
             .build()
+    }
+
+    pub fn set_on_saved<F: Fn() + 'static>(&self, cb: F) {
+        *self.imp().on_saved.borrow_mut() = Some(Box::new(cb));
     }
 
     fn setup_ui(&self) {
@@ -316,6 +321,7 @@ impl AddRuleDialog {
         };
 
         btn.set_sensitive(false);
+        let btn_clone = btn.clone();
         let weak_self = self.downgrade();
 
         glib::spawn_future_local(async move {
@@ -331,9 +337,15 @@ impl AddRuleDialog {
                 }
             }).await.unwrap();
 
+            btn_clone.set_sensitive(true);
             if let Some(dialog) = weak_self.upgrade() {
                 match result {
-                    Ok(_) => { dialog.close(); }
+                    Ok(_) => {
+                        if let Some(cb) = dialog.imp().on_saved.borrow().as_ref() {
+                            cb();
+                        }
+                        dialog.close();
+                    }
                     Err(e) => {
                         show_error(&dialog, &i18n("Error"), &e.to_string());
                     }
