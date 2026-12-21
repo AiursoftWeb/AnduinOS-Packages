@@ -1,15 +1,18 @@
+//! Disk Swap & Hibernation View — Partitions, Legacy Swapfile, Hibernation & Swappiness.
+//!
+//! Preserves 100% compatibility with installer swap partitions, `/swapfile`,
+//! `/etc/sysctl.d/90-anduinos-swapcontrol.conf`, and `/usr/lib/anduinos-swapcontrol/helper`.
+
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::glib;
 use std::cell::RefCell;
 
+use crate::glass;
 use crate::i18n::{i18n, i18n_fmt};
-use crate::swap::{hibernation, persist, ram_info, swapfile, sysctl, zram, zswap};
+use crate::swap::{hibernation, ram_info, swapfile, sysctl, zram};
 use crate::utils;
 use crate::widgets::usage_bar::UsageBar;
-
-// Canonical list — keep in sync with zswap::get_available_compressors()
-const COMPRESSORS: &[&str] = &["lz4", "lz4hc", "zstd", "lzo-rle", "lzo", "deflate", "842"];
 
 mod imp {
     use super::*;
@@ -22,30 +25,20 @@ mod imp {
         pub partition_row: RefCell<Option<adw::ActionRow>>,
         pub status_icon: RefCell<Option<gtk::Image>>,
         pub enable_row: RefCell<Option<adw::SwitchRow>>,
-        pub swappiness_scale: RefCell<Option<gtk::Scale>>,
         pub size_scale: RefCell<Option<gtk::Scale>>,
         pub remove_file_btn: RefCell<Option<gtk::Button>>,
-        pub settings_group: RefCell<Option<adw::PreferencesGroup>>,
         pub size_row: RefCell<Option<adw::ActionRow>>,
-        pub adv_group: RefCell<Option<adw::PreferencesGroup>>,
-        pub expander: RefCell<Option<adw::ExpanderRow>>,
+        pub hibernation_icon: RefCell<Option<gtk::Image>>,
+        pub hibernation_row: RefCell<Option<adw::ActionRow>>,
+        pub swappiness_row: RefCell<Option<adw::ActionRow>>,
+        pub swappiness_scale: RefCell<Option<gtk::Scale>>,
+        pub swappiness_rec_btn: RefCell<Option<gtk::Button>>,
         pub apply_revealer: RefCell<Option<gtk::Revealer>>,
         pub apply_btn: RefCell<Option<gtk::Button>>,
         pub spinner: RefCell<Option<gtk::Spinner>>,
         pub refreshing: RefCell<bool>,
         pub orig_swap: RefCell<u8>,
         pub orig_size: RefCell<u64>,
-        // Zswap widgets
-        pub zswap_switch: RefCell<Option<adw::SwitchRow>>,
-        pub compressor_dropdown: RefCell<Option<adw::ComboRow>>,
-        pub pool_scale: RefCell<Option<gtk::Scale>>,
-        pub threshold_scale: RefCell<Option<gtk::Scale>>,
-        pub shrinker_switch: RefCell<Option<adw::SwitchRow>>,
-        pub zswap_rows: RefCell<Vec<gtk::Widget>>,
-        pub orig_compressor: RefCell<String>,
-        pub orig_pool: RefCell<u8>,
-        pub orig_threshold: RefCell<u8>,
-        pub orig_shrinker: RefCell<bool>,
     }
 
     #[glib::object_subclass]
@@ -80,67 +73,53 @@ impl SwapView {
         self.set_orientation(gtk::Orientation::Vertical);
         self.set_spacing(0);
         self.set_vexpand(true);
+
         let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
             .vscrollbar_policy(gtk::PolicyType::Automatic)
             .overlay_scrolling(false)
             .vexpand(true)
             .build();
+
+        let clamp = adw::Clamp::builder()
+            .maximum_size(940)
+            .tightening_threshold(640)
+            .build();
+
         let inner = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
-            .spacing(18)
+            .spacing(16)
             .margin_start(24)
             .margin_end(24)
-            .margin_top(24)
+            .margin_top(20)
             .margin_bottom(24)
             .build();
-        scroll.set_child(Some(&inner));
 
         // Title + subtitle
-        inner.append(
+        let hdr = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(4)
+            .build();
+        hdr.append(
             &gtk::Label::builder()
-                .label(&i18n("Disk Swap Configuration"))
+                .label(&i18n("Disk Swap"))
                 .css_classes(["title-1"])
                 .halign(gtk::Align::Start)
                 .build(),
         );
-        inner.append(
+        hdr.append(
             &gtk::Label::builder()
                 .label(&i18n(
-                    "Review installer-managed swap partitions and manage the legacy supplementary swap file",
+                    "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness",
                 ))
-                .css_classes(["caption"])
+                .css_classes(["caption", "dim-label"])
                 .halign(gtk::Align::Start)
-                .margin_start(2)
+                .wrap(true)
+                .xalign(0.0)
                 .build(),
         );
+        inner.append(&hdr);
 
-        // Recommendation
-        {
-            let sw = sysctl::recommended_swappiness();
-            let has_zram = !zram::read_zram_devices().is_empty();
-            let sw_reason = if has_zram {
-                i18n("with Zram")
-            } else {
-                let total_ram = sysctl::read_total_ram().unwrap_or(32 * 1024 * 1024 * 1024);
-                let ram_gb = total_ram as f64 / (1024.0 * 1024.0 * 1024.0);
-                i18n_fmt(&i18n("for {0} GiB RAM"), &[&format!("{:.1}", ram_gb)])
-            };
-            inner.append(
-                &gtk::Label::builder()
-                    .use_markup(true)
-                    .label(&i18n_fmt(
-                        &i18n("<i>Recommended swappiness: {0} ({1})</i>"),
-                        &[&sw.to_string(), &sw_reason],
-                    ))
-                    .css_classes(["caption"])
-                    .halign(gtk::Align::Start)
-                    .margin_start(2)
-                    .build(),
-            );
-        }
-
-        // Spinner
         let spinner = gtk::Spinner::builder()
             .halign(gtk::Align::Center)
             .visible(false)
@@ -148,13 +127,28 @@ impl SwapView {
         inner.append(&spinner);
         *imp.spinner.borrow_mut() = Some(spinner);
 
-        // Usage bar — always visible at the top
-        let usage_bar = UsageBar::new(&i18n("Swap usage"), (0.21, 0.52, 0.89));
-        inner.append(&usage_bar);
+        // Disk swap usage bar card
+        let bar_card = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .css_classes(["card"])
+            .build();
+        let bar_inner = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .margin_start(16)
+            .margin_end(16)
+            .margin_top(12)
+            .margin_bottom(12)
+            .build();
+        let usage_bar = UsageBar::new(&i18n("Disk swap usage"), glass::COLOR_SWAP_DARK);
+        bar_inner.append(&usage_bar);
+        bar_card.append(&bar_inner);
+        inner.append(&bar_card);
         *imp.usage_bar.borrow_mut() = Some(usage_bar);
 
-        // ─── Main settings: partition status + legacy swapfile ────────
-        let settings_group = adw::PreferencesGroup::builder().build();
+        // ─── Disk Swap Storage ───────────────────────────────────────
+        let settings_group = adw::PreferencesGroup::builder()
+            .title(&i18n("Swap Storage"))
+            .build();
 
         let partition_row = adw::ActionRow::builder()
             .title(&i18n("Swap partition"))
@@ -169,7 +163,6 @@ impl SwapView {
         *imp.partition_icon.borrow_mut() = Some(partition_icon);
         *imp.partition_row.borrow_mut() = Some(partition_row);
 
-        // The switch controls /swapfile only. It never targets a partition.
         let enable_row = adw::SwitchRow::builder()
             .title(&i18n("Additional swap file"))
             .subtitle(&i18n("Loading..."))
@@ -180,22 +173,6 @@ impl SwapView {
         *imp.status_icon.borrow_mut() = Some(status_icon);
         *imp.enable_row.borrow_mut() = Some(enable_row);
 
-        // Zswap — mutually exclusive with Zram; no "Recommended" label
-        let zswap_icon = gtk::Image::builder()
-            .icon_name("document-save-symbolic")
-            .pixel_size(24)
-            .build();
-        let zswap_sub = i18n("Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both.");
-        let zswap_switch_row = adw::SwitchRow::builder()
-            .title(&i18n("Zswap"))
-            .subtitle(&zswap_sub)
-            .build();
-        zswap_switch_row.add_prefix(&zswap_icon);
-        settings_group.add(&zswap_switch_row);
-        *imp.zswap_switch.borrow_mut() = Some(zswap_switch_row);
-
-        // Optional compatibility file. Zero means absent; partition capacity is
-        // intentionally not copied into this control.
         let size_row = adw::ActionRow::builder()
             .title(&i18n("Additional swap file size"))
             .subtitle(&i18n("0 GiB means no supplementary swap file"))
@@ -207,6 +184,7 @@ impl SwapView {
             .value_pos(gtk::PositionType::Right)
             .hexpand(true)
             .width_request(200)
+            .valign(gtk::Align::Center)
             .build();
         let remove_file_btn = gtk::Button::builder()
             .label(&i18n("Remove incompatible file"))
@@ -222,26 +200,31 @@ impl SwapView {
         *imp.size_row.borrow_mut() = Some(size_row);
 
         inner.append(&settings_group);
-        *imp.settings_group.borrow_mut() = Some(settings_group);
 
-        // ─── Advanced: AdwExpanderRow inside PreferencesGroup ──────────
-        let adv_group = adw::PreferencesGroup::builder().build();
-        let expander = adw::ExpanderRow::builder()
-            .title(&i18n("Advanced settings"))
+        // ─── Hibernation Readiness ───────────────────────────────────
+        let hiber_group = adw::PreferencesGroup::builder()
+            .title(&i18n("Hibernation"))
+            .build();
+        let hiber_row = adw::ActionRow::builder()
+            .title(&i18n("Suspend-to-disk status"))
+            .subtitle(&i18n("Loading..."))
+            .build();
+        let hiber_icon = gtk::Image::builder()
+            .icon_name("weather-clear-night-symbolic")
+            .pixel_size(24)
+            .build();
+        hiber_row.add_prefix(&hiber_icon);
+        hiber_group.add(&hiber_row);
+        inner.append(&hiber_group);
+        *imp.hibernation_icon.borrow_mut() = Some(hiber_icon);
+        *imp.hibernation_row.borrow_mut() = Some(hiber_row);
+
+        // ─── Kernel Swap Tuning (Swappiness) ─────────────────────────
+        let tuning_group = adw::PreferencesGroup::builder()
+            .title(&i18n("Kernel Swap Tuning"))
             .build();
 
         let rec_sw = sysctl::recommended_swappiness();
-        let has_zram_for_sw = !zram::read_zram_devices().is_empty();
-        let sw_subtitle = if has_zram_for_sw {
-            i18n_fmt(&i18n("How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"), &[&rec_sw.to_string()])
-        } else {
-            i18n_fmt(
-                &i18n("How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"),
-                &[&rec_sw.to_string()],
-            )
-        };
-
-        // Swappiness
         let swappiness_scale = gtk::Scale::builder()
             .orientation(gtk::Orientation::Horizontal)
             .adjustment(&gtk::Adjustment::new(
@@ -255,83 +238,28 @@ impl SwapView {
             .draw_value(true)
             .value_pos(gtk::PositionType::Right)
             .hexpand(true)
-            .width_request(200)
+            .width_request(190)
+            .valign(gtk::Align::Center)
+            .build();
+        let sw_rec_btn = gtk::Button::builder()
+            .label(&i18n("Use recommended"))
+            .css_classes(["flat"])
             .valign(gtk::Align::Center)
             .build();
         let sw_row = adw::ActionRow::builder()
             .title(&i18n("Swappiness"))
-            .subtitle(&sw_subtitle)
+            .subtitle(&i18n("Loading..."))
             .build();
+        sw_row.add_suffix(&sw_rec_btn);
         sw_row.add_suffix(&swappiness_scale);
-        expander.add_row(&sw_row);
+        tuning_group.add(&sw_row);
+        inner.append(&tuning_group);
+
+        *imp.swappiness_row.borrow_mut() = Some(sw_row);
         *imp.swappiness_scale.borrow_mut() = Some(swappiness_scale);
+        *imp.swappiness_rec_btn.borrow_mut() = Some(sw_rec_btn);
 
-        // Zswap advanced rows (visibility follows zswap state)
-        let comp_row = adw::ComboRow::builder()
-            .title(&i18n("Compression algorithm"))
-            .subtitle(&i18n("lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."))
-            .model(&gtk::StringList::new(COMPRESSORS))
-            .build();
-        expander.add_row(&comp_row);
-
-        let pool_scale = gtk::Scale::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .adjustment(&gtk::Adjustment::new(20.0, 1.0, 50.0, 1.0, 5.0, 0.0))
-            .draw_value(true)
-            .value_pos(gtk::PositionType::Right)
-            .hexpand(true)
-            .width_request(200)
-            .valign(gtk::Align::Center)
-            .build();
-        let pool_row = adw::ActionRow::builder()
-            .title(&i18n("Maximum pool percent"))
-            .subtitle(&i18n(
-                "Max % of RAM the compressed pool may occupy. Recommended: 20%",
-            ))
-            .build();
-        pool_row.add_suffix(&pool_scale);
-        expander.add_row(&pool_row);
-
-        let threshold_scale = gtk::Scale::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .adjustment(&gtk::Adjustment::new(90.0, 0.0, 100.0, 1.0, 10.0, 0.0))
-            .draw_value(true)
-            .value_pos(gtk::PositionType::Right)
-            .hexpand(true)
-            .width_request(200)
-            .valign(gtk::Align::Center)
-            .build();
-        let thresh_row = adw::ActionRow::builder()
-            .title(&i18n("Accept threshold percent"))
-            .subtitle(&i18n("Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"))
-            .build();
-        thresh_row.add_suffix(&threshold_scale);
-        expander.add_row(&thresh_row);
-
-        let shrinker_row = adw::SwitchRow::builder()
-            .title(&i18n("Shrinker"))
-            .subtitle(&i18n(
-                "Reclaim pool pages under memory pressure. Recommended: ON",
-            ))
-            .build();
-        expander.add_row(&shrinker_row);
-
-        adv_group.add(&expander);
-        inner.append(&adv_group);
-        *imp.adv_group.borrow_mut() = Some(adv_group);
-        *imp.expander.borrow_mut() = Some(expander);
-        *imp.zswap_rows.borrow_mut() = vec![
-            comp_row.clone().upcast::<gtk::Widget>(),
-            pool_row.upcast::<gtk::Widget>(),
-            thresh_row.upcast::<gtk::Widget>(),
-            shrinker_row.clone().upcast::<gtk::Widget>(),
-        ];
-        *imp.compressor_dropdown.borrow_mut() = Some(comp_row);
-        *imp.pool_scale.borrow_mut() = Some(pool_scale);
-        *imp.threshold_scale.borrow_mut() = Some(threshold_scale);
-        *imp.shrinker_switch.borrow_mut() = Some(shrinker_row);
-
-        // ─── Apply button (revealed on change) ─────────────────────
+        // ─── Apply button (revealed on change) ───────────────────────
         let revealer = gtk::Revealer::builder()
             .transition_type(gtk::RevealerTransitionType::SlideDown)
             .build();
@@ -345,6 +273,8 @@ impl SwapView {
         *imp.apply_btn.borrow_mut() = Some(apply_btn);
         *imp.apply_revealer.borrow_mut() = Some(revealer);
 
+        clamp.set_child(Some(&inner));
+        scroll.set_child(Some(&clamp));
         self.append(&scroll);
         self.connect_signals();
     }
@@ -352,7 +282,6 @@ impl SwapView {
     fn connect_signals(&self) {
         let imp = self.imp();
 
-        // Enable/Disable switch — use notify::active (fires AFTER visual change)
         if let Some(sw) = imp.enable_row.borrow().as_ref() {
             let weak_self = self.downgrade();
             sw.connect_notify_local(Some("active"), move |sw, _| {
@@ -365,7 +294,6 @@ impl SwapView {
             });
         }
 
-        // Apply button
         if let Some(btn) = imp.apply_btn.borrow().as_ref() {
             let weak_self = self.downgrade();
             btn.connect_clicked(move |_| {
@@ -386,20 +314,19 @@ impl SwapView {
             });
         }
 
-        // Zswap enable/disable switch
-        if let Some(zsw) = imp.zswap_switch.borrow().as_ref() {
+        if let Some(btn) = imp.swappiness_rec_btn.borrow().as_ref() {
             let weak_self = self.downgrade();
-            zsw.connect_notify_local(Some("active"), move |zsw, _| {
-                if let Some(v) = weak_self.upgrade() {
-                    if *v.imp().refreshing.borrow() {
-                        return;
+            btn.connect_clicked(move |_| {
+                if let Some(view) = weak_self.upgrade() {
+                    let rec = sysctl::recommended_swappiness();
+                    if let Some(s) = view.imp().swappiness_scale.borrow().as_ref() {
+                        s.set_value(rec as f64);
                     }
-                    v.toggle_zswap(zsw.is_active());
+                    view.check_changes();
                 }
             });
         }
 
-        // Track changes on advanced controls
         let weak_self = self.downgrade();
         let check = move || {
             if let Some(v) = weak_self.upgrade() {
@@ -413,24 +340,8 @@ impl SwapView {
             s.connect_value_changed(move |_| c());
         }
         if let Some(s) = imp.size_scale.borrow().as_ref() {
-            let c = check.clone();
-            s.connect_value_changed(move |_| c());
-        }
-        if let Some(d) = imp.compressor_dropdown.borrow().as_ref() {
-            let c = check.clone();
-            d.connect_notify_local(Some("selected"), move |_, _| c());
-        }
-        if let Some(s) = imp.pool_scale.borrow().as_ref() {
-            let c = check.clone();
-            s.connect_value_changed(move |_| c());
-        }
-        if let Some(s) = imp.threshold_scale.borrow().as_ref() {
-            let c = check.clone();
-            s.connect_value_changed(move |_| c());
-        }
-        if let Some(s) = imp.shrinker_switch.borrow().as_ref() {
             let c = check;
-            s.connect_notify_local(Some("active"), move |_, _| c());
+            s.connect_value_changed(move |_| c());
         }
     }
 
@@ -447,47 +358,15 @@ impl SwapView {
             .borrow()
             .as_ref()
             .map(|s| s.value() as u64)
-            .unwrap_or(2);
-        let comp = imp
-            .compressor_dropdown
-            .borrow()
-            .as_ref()
-            .and_then(|d| {
-                let idx = d.selected() as usize;
-                COMPRESSORS.get(idx).map(|s| s.to_string())
-            })
-            .unwrap_or_else(|| "lz4".to_string());
-        let pool = imp
-            .pool_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(20);
-        let thresh = imp
-            .threshold_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(90);
-        let shrinker = imp
-            .shrinker_switch
-            .borrow()
-            .as_ref()
-            .map(|s| s.is_active())
-            .unwrap_or(true);
-        let changed = sw != *imp.orig_swap.borrow()
-            || sz != *imp.orig_size.borrow()
-            || comp != *imp.orig_compressor.borrow()
-            || pool != *imp.orig_pool.borrow()
-            || thresh != *imp.orig_threshold.borrow()
-            || shrinker != *imp.orig_shrinker.borrow();
+            .unwrap_or(0);
+        let changed = sw != *imp.orig_swap.borrow() || sz != *imp.orig_size.borrow();
         if let Some(r) = imp.apply_revealer.borrow().as_ref() {
             r.set_reveal_child(changed);
         }
     }
 
     fn run_op(&self, msg: String, task: impl FnOnce() -> Result<(), String> + Send + 'static) {
-        if self.imp().operation_running.borrow().clone() {
+        if *self.imp().operation_running.borrow() {
             return;
         }
         *self.imp().operation_running.borrow_mut() = true;
@@ -517,56 +396,6 @@ impl SwapView {
         });
     }
 
-    fn toggle_zswap(&self, enable: bool) {
-        let imp = self.imp();
-        let weak = self.downgrade();
-        let msg = if enable {
-            i18n("Enabling Zswap...")
-        } else {
-            i18n("Disabling Zswap...")
-        };
-
-        // Read current UI selections so we persist what the user sees
-        let comp = imp
-            .compressor_dropdown
-            .borrow()
-            .as_ref()
-            .and_then(|d| {
-                let idx = d.selected() as usize;
-                COMPRESSORS.get(idx).map(|s| s.to_string())
-            })
-            .unwrap_or_else(|| "lz4".to_string());
-        let pool = imp
-            .pool_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(20);
-        let thresh = imp
-            .threshold_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(90);
-        let shrinker = imp
-            .shrinker_switch
-            .borrow()
-            .as_ref()
-            .map(|s| s.is_active())
-            .unwrap_or(true);
-
-        let do_it = move || {
-            if let Some(v) = weak.upgrade() {
-                let comp = comp.clone();
-                v.run_op(msg, move || {
-                    persist::persist_zswap(enable, &comp, pool, thresh, shrinker)
-                        .map(|_| ())
-                        .map_err(|e| e.to_string())
-                });
-            }
-        };
-        do_it();
-    }
     fn toggle_swap(&self, enable: bool) {
         let is_active = swapfile::read_managed_swapfile()
             .map(|status| status.active)
@@ -624,43 +453,7 @@ impl SwapView {
             .map(|s| s.value() as u64)
             .unwrap_or(0);
         let size_changed = sz != *imp.orig_size.borrow();
-        let zswap_enabled = imp
-            .zswap_switch
-            .borrow()
-            .as_ref()
-            .map(|s| s.is_active())
-            .unwrap_or(false);
-        let comp = imp
-            .compressor_dropdown
-            .borrow()
-            .as_ref()
-            .and_then(|d| {
-                let idx = d.selected() as usize;
-                COMPRESSORS.get(idx).map(|s| s.to_string())
-            })
-            .unwrap_or_else(|| "lz4".to_string());
-        let pool = imp
-            .pool_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(20);
-        let thresh = imp
-            .threshold_scale
-            .borrow()
-            .as_ref()
-            .map(|s| s.value() as u8)
-            .unwrap_or(90);
-        let shrinker = imp
-            .shrinker_switch
-            .borrow()
-            .as_ref()
-            .map(|s| s.is_active())
-            .unwrap_or(true);
-        let zswap_changed = comp != *imp.orig_compressor.borrow()
-            || pool != *imp.orig_pool.borrow()
-            || thresh != *imp.orig_threshold.borrow()
-            || shrinker != *imp.orig_shrinker.borrow();
+        let sw_changed = sw != *imp.orig_swap.borrow();
         let weak_self = self.downgrade();
         let weak_self2 = weak_self.clone();
 
@@ -671,24 +464,14 @@ impl SwapView {
             if let Some(v) = weak_self2.upgrade() {
                 v.run_op(i18n("Applying settings…"), move || {
                     let mut errs = Vec::new();
-                    // Resize first: it is the riskiest operation and must not
-                    // leave unrelated settings partially applied on failure.
                     if size_changed {
                         if let Err(e) = swapfile::resize_swapfile(sz) {
                             return Err(format!("{}: {}", i18n("Resize"), e));
                         }
                     }
-                    if let Err(e) = sysctl::set_swappiness(sw) {
-                        errs.push(format!("{}: {}", i18n("Swappiness"), e));
-                    }
-                    // Only touch zswap persistence when the user actually changed
-                    // zswap-specific parameters. Plain swapfile/swappiness changes
-                    // must not opt the system into zswap management.
-                    if zswap_changed {
-                        if let Err(e) =
-                            persist::persist_zswap(zswap_enabled, &comp, pool, thresh, shrinker)
-                        {
-                            errs.push(format!("{}: {}", i18n("Zswap"), e));
+                    if sw_changed {
+                        if let Err(e) = sysctl::set_swappiness(sw) {
+                            errs.push(format!("{}: {}", i18n("Swappiness"), e));
                         }
                     }
                     if errs.is_empty() {
@@ -725,10 +508,10 @@ impl SwapView {
         let managed = swapfile::read_managed_swapfile().unwrap_or_default();
         let (filesystem_supported, filesystem) =
             swapfile::swapfile_management_support().unwrap_or((false, i18n("unknown")));
-        let hibernation = hibernation::check_hibernation();
+        let hiber = hibernation::check_hibernation();
         let maximum_file_gib = swapfile::maximum_swapfile_size_gib(managed.size_bytes);
         let resize_supported = filesystem_supported
-            && !hibernation.managed_swapfile_is_target
+            && !hiber.managed_swapfile_is_target
             && (managed.size_bytes > 0 || maximum_file_gib > 0);
 
         if let Some(icon) = imp.partition_icon.borrow().as_ref() {
@@ -837,7 +620,7 @@ impl SwapView {
         }
         if let Some(row) = imp.size_row.borrow().as_ref() {
             row.set_sensitive(resize_supported);
-            let subtitle = if hibernation.managed_swapfile_is_target {
+            let subtitle = if hiber.managed_swapfile_is_target {
                 i18n("Resize is locked because this file is the configured hibernation resume target")
             } else if resize_supported {
                 i18n("Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system")
@@ -853,65 +636,80 @@ impl SwapView {
         }
         *imp.orig_size.borrow_mut() = file_gib;
 
+        // Hibernation readiness details
+        if let Some(row) = imp.hibernation_row.borrow().as_ref() {
+            let req_gb = hiber.required_size_bytes as f64 / (1024.0 * 1024.0 * 1024.0);
+            let sub = if hiber.ready {
+                let target = hiber
+                    .resolved_target
+                    .as_deref()
+                    .or(hiber.configured_target.as_deref())
+                    .unwrap_or("swap");
+                i18n_fmt(
+                    &i18n("Ready — resume target {0} ({1} GiB)"),
+                    &[
+                        &target,
+                        &format!("{:.1}", hiber.target_size_bytes as f64 / (1024.0 * 1024.0 * 1024.0)),
+                    ],
+                )
+            } else if !hiber.system_supports || hiber.disk_modes.is_empty() {
+                i18n("Unsupported by firmware or kernel lockdown")
+            } else if hiber.configured_target.is_none() {
+                i18n_fmt(
+                    &i18n("Not configured (optional — requires ≥ {0} GiB resume swap)"),
+                    &[&format!("{:.1}", req_gb)],
+                )
+            } else if hiber.resolved_target.is_none() {
+                i18n("Resume target missing")
+            } else if !hiber.target_active {
+                i18n("Resume target inactive")
+            } else if hiber.target_size_bytes < hiber.required_size_bytes {
+                i18n_fmt(
+                    &i18n("Swap too small for hibernation (needs ≥ {0} GiB)"),
+                    &[&format!("{:.1}", req_gb)],
+                )
+            } else {
+                i18n("Not ready")
+            };
+            row.set_subtitle(&sub);
+        }
+
+        // Swappiness tuning
+        let rec_sw = sysctl::recommended_swappiness();
+        let has_zram = !zram::read_zram_devices().is_empty();
+        if let Some(row) = imp.swappiness_row.borrow().as_ref() {
+            let sw_subtitle = if has_zram {
+                i18n_fmt(
+                    &i18n("How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"),
+                    &[&rec_sw.to_string()],
+                )
+            } else {
+                i18n_fmt(
+                    &i18n("How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"),
+                    &[&rec_sw.to_string()],
+                )
+            };
+            row.set_subtitle(&sw_subtitle);
+        }
         if let Ok(val) = sysctl::read_swappiness() {
             if let Some(s) = imp.swappiness_scale.borrow().as_ref() {
                 s.set_value(val as f64);
             }
+            if let Some(btn) = imp.swappiness_rec_btn.borrow().as_ref() {
+                btn.set_visible(val != rec_sw);
+            }
             *imp.orig_swap.borrow_mut() = val;
-        }
-
-        // Zswap depends on any active disk-backed swap, not specifically /swapfile.
-        let swap_active = aggregate.active;
-        if let Some(bar) = imp.usage_bar.borrow().as_ref() {
-            bar.set_visible(true);
-        }
-        if let Some(row) = imp.size_row.borrow().as_ref() {
-            row.set_visible(true);
-        }
-        if let Some(row) = imp.zswap_switch.borrow().as_ref() {
-            row.set_visible(swap_active);
-        }
-        if let Some(g) = imp.adv_group.borrow().as_ref() {
-            g.set_visible(swap_active);
-        }
-        if swap_active {
-            if let Ok(zc) = zswap::read_zswap_config() {
-                if let Some(zsw) = imp.zswap_switch.borrow().as_ref() {
-                    zsw.set_active(zc.enabled);
-                }
-                if let Some(d) = imp.compressor_dropdown.borrow().as_ref() {
-                    let idx = COMPRESSORS
-                        .iter()
-                        .position(|c| *c == zc.compressor)
-                        .unwrap_or(0);
-                    d.set_selected(idx as u32);
-                }
-                if let Some(s) = imp.pool_scale.borrow().as_ref() {
-                    s.set_value(zc.max_pool_percent as f64);
-                }
-                if let Some(s) = imp.threshold_scale.borrow().as_ref() {
-                    s.set_value(zc.accept_threshold_percent as f64);
-                }
-                if let Some(s) = imp.shrinker_switch.borrow().as_ref() {
-                    s.set_active(zc.shrinker_enabled);
-                }
-                for row in imp.zswap_rows.borrow().iter() {
-                    row.set_visible(zc.enabled);
-                }
-                *imp.orig_compressor.borrow_mut() = zc.compressor;
-                *imp.orig_pool.borrow_mut() = zc.max_pool_percent;
-                *imp.orig_threshold.borrow_mut() = zc.accept_threshold_percent;
-                *imp.orig_shrinker.borrow_mut() = zc.shrinker_enabled;
-            }
-        } else {
-            for row in imp.zswap_rows.borrow().iter() {
-                row.set_visible(false);
-            }
         }
 
         if let Some(r) = imp.apply_revealer.borrow().as_ref() {
             r.set_reveal_child(false);
         }
         *imp.refreshing.borrow_mut() = false;
+    }
+}
+
+impl Default for SwapView {
+    fn default() -> Self {
+        Self::new()
     }
 }

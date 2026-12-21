@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "已完成，記憶體壓力測試通過。"
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "在 RAM 池中壓縮交換頁面 — 速度快於磁碟交換。請使用 Zram 或 Zswap，勿同時啟用兩者。"
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"在 RAM 池中壓縮交換頁面 — 速度快於磁碟交換。請使用 Zram 或 Zswap，勿同時啟用"
+"兩者。"
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +187,8 @@ msgid "Create Zram Device"
 msgstr "建立 Zram 裝置"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "建立壓縮式 RAM 交換裝置，以加快記憶體壓力的處理速度。"
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +225,11 @@ msgid "Disabled"
 msgstr "已停用"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Btrfs 上已停用，因為根子卷中的交換檔案會妨礙「磁碟快照管理員」的復原點建立"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Btrfs 上已停用，因為根子卷中的交換檔案會妨礙「磁碟快照管理員」的復原點建立"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,7 +244,9 @@ msgid "Disk Swap Configuration"
 msgstr "虛擬記憶體磁碟配置"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
 msgstr "磁碟交換空間已啟用並搭配記憶體壓縮——您的系統能有效抵禦記憶體壓力。"
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
@@ -244,8 +254,12 @@ msgid "Duration:"
 msgstr "持續時間："
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "啟用 Zram 以在記憶體中建立快速壓縮的交換空間——其速度是磁碟交換空間的 10 倍，並能大幅降低記憶體壓力下的 I/O 負載。"
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"啟用 Zram 以在記憶體中建立快速壓縮的交換空間——其速度是磁碟交換空間的 10 倍，"
+"並能大幅降低記憶體壓力下的 I/O 負載。"
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +324,19 @@ msgid "Higher"
 msgstr "更高"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "核心交換的積極程度 — 數值越低，資料在 RAM 中保留的時間越長（建議值：{0}）"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"核心交換的積極程度 — 數值越低，資料在 RAM 中保留的時間越長（建議值：{0}）"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "核心交換的積極程度 — 啟用 Zram 時，設為 {0} 以優先使用快速壓縮 RAM 而非磁碟緩存（建議值：{0}）"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"核心交換的積極程度 — 啟用 Zram 時，設為 {0} 以優先使用快速壓縮 RAM 而非磁碟緩"
+"存（建議值：{0}）"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -422,15 +443,21 @@ msgid "On"
 msgstr "開"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "僅儲存壓縮後大小不超過原始大小此百分比的頁面。數值越高，快取的頁面越多。建議：90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"僅儲存壓縮後大小不超過原始大小此百分比的頁面。數值越高，快取的頁面越多。建"
+"議：90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "最佳記憶體配置"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
 msgstr "選用的相容性檔案；設為 0 GiB 將移除該檔案，並保留 20 GiB 供系統使用"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
@@ -454,8 +481,12 @@ msgid "Priority"
 msgstr "優先順序"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "透過 cgroup 記憶體回收保護與前景優先權，在負載下維持桌面流暢性，而非靜態鎖定 RAM"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"透過 cgroup 記憶體回收保護與前景優先權，在負載下維持桌面流暢性，而非靜態鎖定 "
+"RAM"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,7 +533,9 @@ msgid "Resize"
 msgstr "調整大小"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
 msgstr "由於此檔案是設定的休眠恢復目標，因此無法調整大小"
 
 #: src/views/memory_protection_view.rs:701
@@ -528,7 +561,9 @@ msgid "Retry"
 msgstr "重試"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
 msgstr "檢視由安裝程式管理的交換分割區，並管理舊版額外的交換檔案"
 
 #: src/views/stress_test_view.rs:365
@@ -556,7 +591,9 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "部分選項已由管理員或個人設定覆寫。"
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
 msgstr "無法讀取部分個人應用程式設定。你仍然可以變更系統設定。"
 
 #: src/views/dashboard_view.rs:208
@@ -643,15 +680,24 @@ msgid "The resource services do not match the saved setting."
 msgstr "資源服務的執行狀態與已儲存的設定不符。"
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "此交換檔案是設定的休眠恢復目標。停用此檔案會導致休眠功能失效。是否繼續？"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"此交換檔案是設定的休眠恢復目標。停用此檔案會導致休眠功能失效。是否繼續？"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "此交換檔案是設定的休眠恢復目標。調整大小會改變其實體偏移量，因此停用休眠前無法調整大小。"
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"此交換檔案是設定的休眠恢復目標。調整大小會改變其實體偏移量，因此停用休眠前無"
+"法調整大小。"
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
 msgstr "這將立即移除 {0} 並將其內容刷寫到磁碟交換空間。要繼續嗎？"
 
 #: src/views/dashboard_view.rs:206
@@ -683,8 +729,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "警告：這將消耗系統記憶體並可能導致不穩定"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "當記憶體耗盡時，核心可能會終止應用程式。請啟用磁碟交換空間以提供可靠的保障機制。"
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"當記憶體耗盡時，核心可能會終止應用程式。請啟用磁碟交換空間以提供可靠的保障機"
+"制。"
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +750,26 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram 和 Zswap 皆已啟用"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram 與 Zswap 互斥——各自建立獨立的壓縮記憶體池。同時執行兩者會浪費 CPU 資源，並可能導致嚴重的記憶體抖動。請停用其中之一。"
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram 與 Zswap 互斥——各自建立獨立的壓縮記憶體池。同時執行兩者會浪費 CPU 資源，"
+"並可能導致嚴重的記憶體抖動。請停用其中之一。"
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Zram 設定已儲存。裝置將隨即建立。"
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram 已啟用，但交換傾向值為 {0} 而非 {1}。請設為 {1} 以優先使用快速壓縮 RAM 虛擬記憶體——在有 zram 可用時丟棄檔案緩存會浪費 I/O 效能。"
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram 已啟用，但交換傾向值為 {0} 而非 {1}。請設為 {1} 以優先使用快速壓縮 RAM "
+"虛擬記憶體——在有 zram 可用時丟棄檔案緩存會浪費 I/O 效能。"
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +801,11 @@ msgid "for {0} GiB RAM"
 msgstr "適用於 {0} GiB RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = 快速（推薦），zstd = 最佳壓縮率，lzo = 傳統。變更需要重新啟動 zswap。"
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = 快速（推薦），zstd = 最佳壓縮率，lzo = 傳統。變更需要重新啟動 zswap。"
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -793,65 +856,267 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · 節省 {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
 msgstr "{0} — 由安裝程式管理；系統運行期間無法變更大小"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "停用交換空間將導致休眠功能失效。是否繼續？"
+msgid "(Recommended)"
+msgstr "（建議）"
 
-#~ msgid "Disk Swap"
-#~ msgstr "磁碟虛擬記憶體"
+msgid "Active ({0} · pool {1}%)"
+msgstr "使用中（{0} · 集區 {1}%）"
 
-#~ msgid "Swap file size"
-#~ msgstr "虛擬記憶體檔案大小"
+msgid "Active in physical RAM"
+msgstr "實體 RAM 使用中"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>建議：{0} GiB 虛擬記憶體，交換傾向值 {1}（{2}）</i>"
+msgid "Adjust in Disk Swap"
+msgstr "於磁碟交換中調整"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "正在建立 Zram 裝置…"
+msgid "Apply Zswap Settings"
+msgstr "套用 Zswap 設定"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "正在刪除 Zram 裝置…"
+msgid "Apps"
+msgstr "應用程式"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "基於磁碟的虛擬記憶體檔案——當 RAM 耗盡時的最後防線"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "驗證一次身分即可透過 dmidecode 讀取實體 RAM 速度、製造商與料號"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "未偵測到休眠 — 建議：{0} GiB"
+msgid "Battery health: {0}%"
+msgstr "電池健康度：{0}%"
 
-#~ msgid "Active"
-#~ msgstr "已啟用"
+msgid "CONFIGURATION"
+msgstr "設定"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "交換分區的壓縮式寫回快取"
+msgid "Charge cycles: {0}"
+msgstr "充電循環：{0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "壓縮寫回式快取——在進行虛擬記憶體交換前攔截頁面"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "點擊「解鎖 DIMM 詳細資訊」以檢視速度與製造商"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "zswap 可用以壓縮頁面的 RAM 用量"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "在寫入磁碟交換前先於 RAM 中壓縮交換頁面。請擇一使用 Zram 或 Zswap，切勿同時啟用。"
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "最大記憶體池（RAM 百分比）"
+msgid "Compression ratio: {0}×"
+msgstr "壓縮比：{0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "沒有 zram 裝置。請建立一個以啟用壓縮 RAM 交換功能。"
+msgid "Configure Disk Swap"
+msgstr "設定磁碟交換"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "系統資源緊絀時回收記憶體池"
+msgid "Configure ZRAM"
+msgstr "設定 ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "正在調整虛擬記憶體大小…"
+msgid "Cooling Fan"
+msgstr "散熱風扇"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Zswap 設定"
+msgid "Disk"
+msgstr "磁碟"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle 速度最快，zstd 節省更多空間"
+msgid "Disk Swap"
+msgstr "磁碟交換"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "磁碟空間：{0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "磁碟交換與記憶體壓縮皆已啟用並調校完成，可確保流暢的桌面回應速度。"
+
+msgid "Disk swap usage"
+msgstr "磁碟交換用量"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "啟用 Zram 進行高速壓縮記憶體交換——在記憶體壓力下大幅減少磁碟 I/O。"
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "快速 · 良好壓縮比 — 桌面替代方案"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "快速 · 舊版 — 建議優先使用 lz4 或 lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "解壓縮最快 · 良好壓縮比 — 建議"
+
+msgid "Filter applications…"
+msgstr "篩選應用程式…"
+
+msgid "Idle"
+msgstr "閒置"
+
+msgid "Idle · {0}"
+msgstr "閒置 · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "未啟用 — 與 Zram 互斥"
+
+msgid "Kernel Swap Tuning"
+msgstr "核心交換調校"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "即時硬體記憶體拓撲、交換健康狀態與主要記憶體用量"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "各應用程式即時實體 RAM、ZRAM 壓縮占用與磁碟交換用量"
+
+msgid "MONITOR"
+msgstr "監控"
+
+msgid "Memory Compression"
+msgstr "記憶體壓縮"
+
+msgid "Memory Usage"
+msgstr "記憶體用量"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "速度適中 · 最佳壓縮比 — 適合小容量 RAM"
+
+msgid "Mounted: {0}"
+msgstr "已掛載：{0}"
+
+msgid "No matching applications found"
+msgstr "找不到符合的應用程式"
+
+msgid "No memory compression enabled"
+msgstr "未啟用記憶體壓縮"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "未設定（選用 — 需要 ≥ {0} GiB 恢復用交換空間）"
+
+msgid "Open ZRAM"
+msgstr "開啟 ZRAM"
+
+msgid "Overview"
+msgstr "總覽"
+
+msgid "Part: {0}"
+msgstr "料號：{0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "已使用實體 RAM：{0}（儲存 {1}）"
+
+msgid "Power draw: {0} W"
+msgstr "功耗：{0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "就緒 — 恢復目標 {0}（{1} GiB）"
+
+msgid "Requires active disk swap to take effect"
+msgstr "需要啟用磁碟交換才能生效"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "需要啟用磁碟交換 — 與 Zram 互斥"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "檢視安裝程式管理的交換分割區，管理選用交換檔案、休眠就緒狀態與核心交換傾向值"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "顯示前 {0} / 共 {1} 個應用程式 · RSS {2} · 已交換 {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "寫入較慢 · 高壓縮比 — 伺服器負載"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "最慢 · 高壓縮比 — 桌面環境請避免使用"
+
+msgid "Sort: Physical RAM"
+msgstr "排序：實體 RAM"
+
+msgid "Sort: Swapped"
+msgstr "排序：已交換"
+
+msgid "Sort: Total Footprint"
+msgstr "排序：總占用"
+
+msgid "Suspend-to-disk status"
+msgstr "休眠至磁碟狀態"
+
+msgid "Swap Storage"
+msgstr "交換儲存空間"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "交換空間過小，無法休眠（需要 ≥ {0} GiB）"
+
+msgid "Swap: None"
+msgstr "交換空間：無"
+
+msgid "Swap: {0} ({1})"
+msgstr "交換空間：{0}（{1}）"
+
+msgid "Swapped {0}"
+msgstr "已交換 {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "已交換 {0}（ZRAM 中約 {1}）"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "交換傾向值：{0}  ·  Zswap：{1}  ·  休眠：{2}"
+
+msgid "TOOLS"
+msgstr "工具"
+
+msgid "Temperature: {0} °C"
+msgstr "溫度：{0} °C"
+
+msgid "Threads: {0}"
+msgstr "執行緒：{0}"
+
+msgid "Top Memory Consumers"
+msgstr "記憶體用量排行"
+
+msgid "Unlock DIMM details"
+msgstr "解鎖 DIMM 詳細資訊"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "韌體不支援或受核心鎖定限制"
+
+msgid "Usage: {0}"
+msgstr "用量：{0}"
+
+msgid "Use recommended"
+msgstr "使用建議值"
+
+msgid "Vendor: {0}"
+msgstr "製造商：{0}"
+
+msgid "View all"
+msgstr "檢視全部"
+
+msgid "Virtual Memory"
+msgstr "虛擬記憶體"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "警告：Zram 與 Zswap 皆已啟用 — 請停用其中一項"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "當 RAM 耗盡時，核心可能會終止應用程式。請啟用磁碟交換以提供可靠的安全緩衝。"
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "RAM 中的 ZRAM：{0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "尚未設定 ZRAM"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM 集區：{0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram 與 Zswap 互斥——同時執行會產生互相競爭的壓縮集區並浪費 CPU。請停用其中一項。"
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram 已啟用，但交換傾向值為 {0} 而非 {1}。請提高至 {1}，以優先使用高速壓縮 RAM 而非捨棄檔案快取。"
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap（替代壓縮快取）"
+
+msgid "Zswap configuration"
+msgstr "Zswap 設定"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB（{1} GiB RAM 的 50% — 建議）"
+
+msgid "{0} processes"
+msgstr "{0} 個處理程序"
+
+msgid "{0} procs"
+msgstr "{0} 程序"

@@ -7,7 +7,8 @@ msgstr ""
 "Language: uk_UA\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/views/swap_view.rs:201
 msgid "0 GiB means no supplementary swap file"
@@ -59,7 +60,8 @@ msgstr "Алгоритм"
 
 #: src/views/memory_protection_view.rs:130
 msgid "Applies to all graphical users on this computer."
-msgstr "Застосовується до всіх користувачів графічних сеансів на цьому комп’ютері."
+msgstr ""
+"Застосовується до всіх користувачів графічних сеансів на цьому комп’ютері."
 
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
@@ -155,8 +157,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Успішно завершено — тест пам’яті пройдено."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Стискає сторінки підкачки в пулі оперативної пам’яті — швидше за дискову підкачку. Використовуйте Zram або Zswap, але не обидва."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Стискає сторінки підкачки в пулі оперативної пам’яті — швидше за дискову "
+"підкачку. Використовуйте Zram або Zswap, але не обидва."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +189,11 @@ msgid "Create Zram Device"
 msgstr "Створити пристрій Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Створіть пристрій стисненої підкачки в оперативній пам’яті для швидшого оброблення тиску на пам’ять."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Створіть пристрій стисненої підкачки в оперативній пам’яті для швидшого "
+"оброблення тиску на пам’ять."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -220,8 +229,12 @@ msgid "Disabled"
 msgstr "Вимкнено"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Вимкнено на Btrfs, оскільки файл підкачки у кореневому підтомі завадить точкам відновлення у Керувнику диск-знімків"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Вимкнено на Btrfs, оскільки файл підкачки у кореневому підтомі завадить "
+"точкам відновлення у Керувнику диск-знімків"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +249,25 @@ msgid "Disk Swap Configuration"
 msgstr "Налаштування віртуальної пам’яті"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Дискова підкачка активна разом із стисненням пам’яті — ваша система надійно захищена від тиску на оперативну пам’ять."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Дискова підкачка активна разом із стисненням пам’яті — ваша система надійно "
+"захищена від тиску на оперативну пам’ять."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Тривалість:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Увімкніть Zram для швидкого стиснення підкачки в оперативній пам’яті — це в 10 разів швидше за дискову підкачку і значно зменшує операції введення-виведення за тиску на пам'ять."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Увімкніть Zram для швидкого стиснення підкачки в оперативній пам’яті — це в "
+"10 разів швидше за дискову підкачку і значно зменшує операції введення-"
+"виведення за тиску на пам'ять."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +332,21 @@ msgid "Higher"
 msgstr "Підвищений"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Наскільки агресивно ядро виконує підкачку — менше значення = довше в оперативній пам'яті (рекомендовано: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Наскільки агресивно ядро виконує підкачку — менше значення = довше в "
+"оперативній пам'яті (рекомендовано: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Наскільки агресивно ядро виконує підкачку — при активному Zram встановіть значення {0}, щоб надавати пріоритет швидкій стисненій оперативній пам’яті замість кешу на диску (рекомендовано: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Наскільки агресивно ядро виконує підкачку — при активному Zram встановіть "
+"значення {0}, щоб надавати пріоритет швидкій стисненій оперативній пам’яті "
+"замість кешу на диску (рекомендовано: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -343,7 +374,9 @@ msgstr "Керування віртуальною пам'яттю, стисне�
 
 #: src/views/swap_view.rs:288
 msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr "Макс. % оперативної пам’яті, яку може займати стиснений пул. Рекомендовано: 20%"
+msgstr ""
+"Макс. % оперативної пам’яті, яку може займати стиснений пул. Рекомендовано: "
+"20%"
 
 #: src/views/stress_test_view.rs:237
 msgid "Maximum hold time"
@@ -387,7 +420,8 @@ msgstr "Прискорення пам’яті не увімкнено"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Розділ підкачки відсутній — застарілий файл підкачки можна керувати нижче"
+msgstr ""
+"Розділ підкачки відсутній — застарілий файл підкачки можна керувати нижче"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -422,16 +456,24 @@ msgid "On"
 msgstr "Увімкнено"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Зберігати лише сторінки, які стискаються до ≤ цього % від оригіналу. Вище = більше сторінок у кеші. Рекомендовано: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Зберігати лише сторінки, які стискаються до ≤ цього % від оригіналу. Вище = "
+"більше сторінок у кеші. Рекомендовано: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Оптимальна конфігурація пам’яті"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Необов'язковий файл сумісності; 0 ГіБ — його видалення, 20 ГіБ залишається зарезервованими для системи"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Необов'язковий файл сумісності; 0 ГіБ — його видалення, 20 ГіБ залишається "
+"зарезервованими для системи"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +496,13 @@ msgid "Priority"
 msgstr "Пріоритет"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Захищає відгук робочого столу під навантаженням завдяки захисту від відновлення пам'яті cgroup та пріоритету переднього плану — не блокує RAM статично"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Захищає відгук робочого столу під навантаженням завдяки захисту від "
+"відновлення пам'яті cgroup та пріоритету переднього плану — не блокує RAM "
+"статично"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -475,7 +522,9 @@ msgstr "Готово"
 
 #: src/views/dashboard_view.rs:154
 msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr "Статус підсистем оперативної пам’яті, віртуальної пам’яті та стиснення в реальному часі"
+msgstr ""
+"Статус підсистем оперативної пам’яті, віртуальної пам’яті та стиснення в "
+"реальному часі"
 
 #: src/views/swap_view.rs:313
 msgid "Reclaim pool pages under memory pressure. Recommended: ON"
@@ -502,8 +551,12 @@ msgid "Resize"
 msgstr "Змінити розмір"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Зміна розміру заблокована, оскільки цей файл є налаштованою ціллю відновлення з гібернації"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Зміна розміру заблокована, оскільки цей файл є налаштованою ціллю "
+"відновлення з гібернації"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +581,12 @@ msgid "Retry"
 msgstr "Повторити"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Перегляньте розділи підкачки, створені засобом встановлення, та керуйте застарілим додатковим файлом підкачки"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Перегляньте розділи підкачки, створені засобом встановлення, та керуйте "
+"застарілим додатковим файлом підкачки"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -545,7 +602,8 @@ msgstr "Зменшення пам’яті"
 
 #: src/views/stress_test_view.rs:112
 msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "Емуляція тиску пам’яті для тестування поведінки віртуальної пам’яті та OOM"
+msgstr ""
+"Емуляція тиску пам’яті для тестування поведінки віртуальної пам’яті та OOM"
 
 #: src/views/zram_view.rs:274
 msgid "Size (MiB)"
@@ -553,11 +611,17 @@ msgstr "Розмір (МіБ)"
 
 #: src/views/memory_protection_view.rs:164
 msgid "Some choices are overridden by administrator or personal configuration."
-msgstr "Деякі параметри перевизначено адміністративними або особистими налаштуваннями."
+msgstr ""
+"Деякі параметри перевизначено адміністративними або особистими "
+"налаштуваннями."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Не вдалося прочитати деякі особисті налаштування програм. Ви й надалі можете змінювати системні налаштування."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Не вдалося прочитати деякі особисті налаштування програм. Ви й надалі можете "
+"змінювати системні налаштування."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -643,16 +707,27 @@ msgid "The resource services do not match the saved setting."
 msgstr "Стан служб керування ресурсами не відповідає збереженому налаштуванню."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Цей файл підкачки налаштовано як ціль відновлення з гібернації. Його вимкнення порушить роботу гібернації. Продовжити?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Цей файл підкачки налаштовано як ціль відновлення з гібернації. Його "
+"вимкнення порушить роботу гібернації. Продовжити?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Цей файл підкачки є ціллю відновлення з гібернації. Фізичне зміщення зміниться, тому зміна розміру заблокована, доки гібернацію не буде вимкнено."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Цей файл підкачки є ціллю відновлення з гібернації. Фізичне зміщення "
+"зміниться, тому зміна розміру заблокована, доки гібернацію не буде вимкнено."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Це негайно видалить {0} і записатиме його вміст у диск підкачки. Продовжити?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Це негайно видалить {0} і записатиме його вміст у диск підкачки. Продовжити?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -683,8 +758,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "Увага: це споживатиме системну пам'ять і може викликати нестабільність"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Якщо оперативна пам'ять заповнена, ядро може завершити роботу додатків. Увімкніть дискову підкачку для надійного захисту."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Якщо оперативна пам'ять заповнена, ядро може завершити роботу додатків. "
+"Увімкніть дискову підкачку для надійного захисту."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +779,29 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram і Zswap увімкнено одночасно"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram і Zswap є взаємовиключними — кожен створює власний пул стисненої оперативної пам’яті. Одночасна робота обох марнує ресурси процесора та може викликати серйозне «дрібнення» пам’яті. Вимкніть один із них."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram і Zswap є взаємовиключними — кожен створює власний пул стисненої "
+"оперативної пам’яті. Одночасна робота обох марнує ресурси процесора та може "
+"викликати серйозне «дрібнення» пам’яті. Вимкніть один із них."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Конфігурацію Zram збережено. Пристрій буде створено найближчим часом."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram активний, але swappiness дорівнює {0} замість {1}. Встановіть значення {1}, щоб надавати пріоритет швидкій стисненій пам’яті підкачки — скидання файлового кешу, коли доступний zram, знижує продуктивність введення/виведення."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram активний, але swappiness дорівнює {0} замість {1}. Встановіть значення "
+"{1}, щоб надавати пріоритет швидкій стисненій пам’яті підкачки — скидання "
+"файлового кешу, коли доступний zram, знижує продуктивність введення/"
+"виведення."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +833,12 @@ msgid "for {0} GiB RAM"
 msgstr "для {0} ГіБ ОЗП"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = швидко (рекомендовано), zstd = найкращий коефіцієнт стиснення, lzo = застарілий. Зміна потребує перезапуску зсвопу."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = швидко (рекомендовано), zstd = найкращий коефіцієнт стиснення, lzo = "
+"застарілий. Зміна потребує перезапуску зсвопу."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +870,9 @@ msgstr "при активному Zram"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "при активному Zram — надавати пріоритет швидкій стисненій оперативній пам’яті замість кешу на диску"
+msgstr ""
+"при активному Zram — надавати пріоритет швидкій стисненій оперативній "
+"пам’яті замість кешу на диску"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +891,268 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · заощаджено {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — керується інсталятором; розмір не можна змінити, поки система працює"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — керується інсталятором; розмір не можна змінити, поки система працює"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Вимкнення підкачки порушить режим гібернації. Продовжити?"
+msgid "(Recommended)"
+msgstr "(Рекомендовано)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Диск віртуальної пам’яті"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Активно ({0} · пул {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Розмір файлу віртуальної пам’яті"
+msgid "Active in physical RAM"
+msgstr "Активно у фізичній RAM"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Рекомендовано: {0} ГиБ файлу підкачки, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Налаштувати в «Підкачування на диску»"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Створення пристрою Zram…"
+msgid "Apply Zswap Settings"
+msgstr "Застосувати налаштування Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Знищення пристрою Zram…"
+msgid "Apps"
+msgstr "Програми"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Файл віртуальної пам’яті на диску — останній засіб захисту, коли оперативна пам’ять переповнена"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Авторизуйтеся один раз, щоб прочитати частоту, виробника та артикули фізичної RAM через dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Режим гібернації не виявлено — рекомендовано: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Стан батареї: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "Активний"
+msgid "CONFIGURATION"
+msgstr "НАЛАШТУВАННЯ"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Стиснений кеш запису назад для обміну"
+msgid "Charge cycles: {0}"
+msgstr "Цикли заряджання: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Кеш стисненого запису — перехоплює сторінки перед записом у віртуальну пам’ять на диску"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Натисніть «Показати дані DIMM», щоб переглянути частоту й виробника"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Скільки оперативної пам’яті zswap може використовувати для стиснутих сторінок"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Стискає сторінки підкачування в RAM перед записом на диск. Використовуйте Zram або Zswap, не обидва разом."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Макс. пул (% оперативної пам’яті)"
+msgid "Compression ratio: {0}×"
+msgstr "Ступінь стиснення: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Немає пристроїв zram. Створіть один, щоб увімкнути стиснену віртуальну пам’ять."
+msgid "Configure Disk Swap"
+msgstr "Налаштувати підкачування на диску"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Повертати пам’ять пулу, коли система перевантажена"
+msgid "Configure ZRAM"
+msgstr "Налаштувати ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Зміна розміру файлу віртуальної пам’яті…"
+msgid "Cooling Fan"
+msgstr "Вентилятор"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Налаштування Zswap"
+msgid "Disk"
+msgstr "Диск"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle — найшвидший, zstd заощаджує більше місця"
+msgid "Disk Swap"
+msgstr "Підкачування на диску"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Місце на диску: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Підкачування на диску та стиснення пам'яті активні й налаштовані для плавної роботи стільниці."
+
+msgid "Disk swap usage"
+msgstr "Використання підкачування на диску"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Увімкніть Zram для швидкого стисненого підкачування в пам'яті — це значно зменшує навантаження на диск."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Швидкий · Добре стиснення — Альтернатива для ПК"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Швидкий · Застарілий — Краще lz4 або lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Найшвидше розпакування · Добре стиснення — Рекомендовано"
+
+msgid "Filter applications…"
+msgstr "Фільтрувати програми…"
+
+msgid "Idle"
+msgstr "Очікування"
+
+msgid "Idle · {0}"
+msgstr "Очікування · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Неактивно — несумісно із Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Тонке налаштування підкачування ядра"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Топологія апаратної пам'яті, стан підкачування та головні споживачі наживо"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Споживання фізичної RAM, стисненого ZRAM і дискового підкачування за програмами наживо"
+
+msgid "MONITOR"
+msgstr "МОНІТОРИНГ"
+
+msgid "Memory Compression"
+msgstr "Стиснення пам'яті"
+
+msgid "Memory Usage"
+msgstr "Використання пам'яті"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Помірна швидкість · Найкраще стиснення — Для малої RAM"
+
+msgid "Mounted: {0}"
+msgstr "Змонтовано: {0}"
+
+msgid "No matching applications found"
+msgstr "Відповідних програм не знайдено"
+
+msgid "No memory compression enabled"
+msgstr "Стиснення пам'яті вимкнено"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Не налаштовано (необов'язково — потрібно ≥ {0} GiB підкачування для відновлення)"
+
+msgid "Open ZRAM"
+msgstr "Відкрити ZRAM"
+
+msgid "Overview"
+msgstr "Огляд"
+
+msgid "Part: {0}"
+msgstr "Артикул: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "Використано фізичної RAM: {0} (зберігає {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Споживання енергії: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Готово — ціль відновлення {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Для дії потрібне активне підкачування на диску"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Потрібне активне підкачування на диску — несумісно із Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Переглядайте розділи підкачування встановлювача, керуйте додатковими файлами підкачування, готовністю до гібернації та swappiness ядра"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Показано топ {0} з {1} програм · RSS {2} · Підкачування {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Повільніший запис · Високе стиснення — Для серверів"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Найповільніший · Високе стиснення — Уникайте на ПК"
+
+msgid "Sort: Physical RAM"
+msgstr "Сортування: Фізична RAM"
+
+msgid "Sort: Swapped"
+msgstr "Сортування: Підкачування"
+
+msgid "Sort: Total Footprint"
+msgstr "Сортування: Загальний обсяг"
+
+msgid "Suspend-to-disk status"
+msgstr "Стан гібернації на диск"
+
+msgid "Swap Storage"
+msgstr "Сховище підкачування"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Підкачування замале для гібернації (потрібно ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Підкачування: Немає"
+
+msgid "Swap: {0} ({1})"
+msgstr "Підкачування: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "У підкачуванні {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "У підкачуванні {0} (~{1} у ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Гібернація: {2}"
+
+msgid "TOOLS"
+msgstr "ІНСТРУМЕНТИ"
+
+msgid "Temperature: {0} °C"
+msgstr "Температура: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Потоки: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Найбільші споживачі пам'яті"
+
+msgid "Unlock DIMM details"
+msgstr "Показати дані DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Не підтримується прошивкою або блокуванням ядра"
+
+msgid "Usage: {0}"
+msgstr "Використання: {0}"
+
+msgid "Use recommended"
+msgstr "Рекомендоване"
+
+msgid "Vendor: {0}"
+msgstr "Виробник: {0}"
+
+msgid "View all"
+msgstr "Показати всі"
+
+msgid "Virtual Memory"
+msgstr "Віртуальна пам'ять"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Попередження: активні й Zram, і Zswap — вимкніть один із них"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Коли RAM заповнена, ядро може завершувати програми. Увімкніть підкачування на диску для надійного запасу."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM у RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM не налаштовано"
+
+msgid "ZRAM pool: {0}"
+msgstr "Пул ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram і Zswap взаємовиключні — одночасна робота створює конкуруючі пули стиснення та марнує ЦП. Вимкніть один із них."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram активний, але swappiness дорівнює {0} замість {1}. Підвищте значення до {1}, щоб віддавати перевагу швидкій стисненій RAM замість очищення файлового кешу."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (альтернативний стиснений кеш)"
+
+msgid "Zswap configuration"
+msgstr "Налаштування Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% від {1} GiB RAM — рекомендовано)"
+
+msgid "{0} processes"
+msgstr "Процесів: {0}"
+
+msgid "{0} procs"
+msgstr "{0} проц."

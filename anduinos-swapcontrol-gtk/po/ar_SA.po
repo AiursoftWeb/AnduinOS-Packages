@@ -7,7 +7,8 @@ msgstr ""
 "Language: ar_SA\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
 
 #: src/views/swap_view.rs:201
 msgid "0 GiB means no supplementary swap file"
@@ -155,8 +156,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "اكتمل بنجاح — اجتاز اختبار ضغط الذاكرة."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "ضغط صفحات الذاكرة الافتراضية في مجموعة ذاكرة وصول عشوائي — أسرع من الذاكرة الافتراضية على القرص. استخدم Zram أو Zswap، وليس كليهما."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"ضغط صفحات الذاكرة الافتراضية في مجموعة ذاكرة وصول عشوائي — أسرع من الذاكرة "
+"الافتراضية على القرص. استخدم Zram أو Zswap، وليس كليهما."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +188,8 @@ msgid "Create Zram Device"
 msgstr "إنشاء جهاز Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "أنشئ جهاز تبادل ذاكرة مضغوطًا (Zram) لمعالجة ضغط الذاكرة بشكل أسرع."
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +226,12 @@ msgid "Disabled"
 msgstr "معطل"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "معطل على Btrfs لأن ملف الذاكرة الافتراضية في مجلد الجذر الفرعي سيمنع نقاط استعادة مدير لقطات القرص"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"معطل على Btrfs لأن ملف الذاكرة الافتراضية في مجلد الجذر الفرعي سيمنع نقاط "
+"استعادة مدير لقطات القرص"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +246,25 @@ msgid "Disk Swap Configuration"
 msgstr "إعدادات الذاكرة الافتراضية للقرص"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "الذاكرة الافتراضية للقرص نشطة مع ضغط الذاكرة — نظامك محمي جيدًا ضد ضغط الذاكرة."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"الذاكرة الافتراضية للقرص نشطة مع ضغط الذاكرة — نظامك محمي جيدًا ضد ضغط "
+"الذاكرة."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "المدة:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "فعّل Zram للحصول على مساحة تبادل مضغوطة سريعة في الذاكرة العشوائية — إنها أسرع 10 مرات من مساحة التبادل على القرص وتقلل بشكل كبير من عمليات الإدخال/الإخراج تحت ضغط الذاكرة."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"فعّل Zram للحصول على مساحة تبادل مضغوطة سريعة في الذاكرة العشوائية — إنها "
+"أسرع 10 مرات من مساحة التبادل على القرص وتقلل بشكل كبير من عمليات الإدخال/"
+"الإخراج تحت ضغط الذاكرة."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +329,21 @@ msgid "Higher"
 msgstr "أعلى"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "مدى عدوانية نواة النظام في عملية الاستبدال — قيمة أقل تعني البقاء في ذاكرة RAM لفترة أطول (موصى به: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"مدى عدوانية نواة النظام في عملية الاستبدال — قيمة أقل تعني البقاء في ذاكرة "
+"RAM لفترة أطول (موصى به: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "مدى عدوانية نواة النظام في عملية الاستبدال — مع تفعيل Zram، اضبط على {0} لتفضيل ذاكرة RAM المضغوطة السريعة على ذاكرة التخزين المؤقت للقرص (موصى به: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"مدى عدوانية نواة النظام في عملية الاستبدال — مع تفعيل Zram، اضبط على {0} "
+"لتفضيل ذاكرة RAM المضغوطة السريعة على ذاكرة التخزين المؤقت للقرص (موصى به: "
+"{0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -343,7 +371,9 @@ msgstr "إدارة إعدادات الذاكرة الافتراضية والضغ
 
 #: src/views/swap_view.rs:288
 msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr "الحد الأقصى لنسبة مئوية من ذاكرة الوصول العشوائي قد تشغله مجموعة الضغط. موصى به: 20٪"
+msgstr ""
+"الحد الأقصى لنسبة مئوية من ذاكرة الوصول العشوائي قد تشغله مجموعة الضغط. موصى "
+"به: 20٪"
 
 #: src/views/stress_test_view.rs:237
 msgid "Maximum hold time"
@@ -422,15 +452,21 @@ msgid "On"
 msgstr "مفعّل"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "لا تخزّن إلا الصفحات التي يمكن ضغطها إلى نسبة ≤ هذه القيمة من حجمها الأصلي. كلما ارتفعت القيمة، زاد عدد الصفحات المخزنة مؤقتًا. القيمة الموصى بها: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"لا تخزّن إلا الصفحات التي يمكن ضغطها إلى نسبة ≤ هذه القيمة من حجمها الأصلي. "
+"كلما ارتفعت القيمة، زاد عدد الصفحات المخزنة مؤقتًا. القيمة الموصى بها: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "تكوين الذاكرة الأمثل"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
 msgstr "ملف توافق اختياري؛ يُزال عند تعيين 0 GiB، وتبقى 20 GiB محجوزة للنظام"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
@@ -454,8 +490,12 @@ msgid "Priority"
 msgstr "الأولوية"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "احمِ استجابة سطح المكتب تحت الحمل عبر حماية استرداد ذاكرة cgroup وأولوية المقدمة — دون قفل ذاكرة RAM بشكل ثابت"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"احمِ استجابة سطح المكتب تحت الحمل عبر حماية استرداد ذاكرة cgroup وأولوية "
+"المقدمة — دون قفل ذاكرة RAM بشكل ثابت"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,7 +542,9 @@ msgid "Resize"
 msgstr "تغيير الحجم"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
 msgstr "تم قفل تغيير الحجم لأن هذا الملف هو هدف استئناف السبات المُعد مسبقًا"
 
 #: src/views/memory_protection_view.rs:701
@@ -528,8 +570,12 @@ msgid "Retry"
 msgstr "إعادة المحاولة"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "راجع مساحات التبادل المُدارة من قِبل المثبّت وأدر ملف الذاكرة الافتراضية الإضافي التقليدي"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"راجع مساحات التبادل المُدارة من قِبل المثبّت وأدر ملف الذاكرة الافتراضية "
+"الإضافي التقليدي"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -556,8 +602,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "تتجاوز إعدادات المسؤول أو الإعدادات الشخصية بعض الخيارات."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "تعذّرت قراءة بعض إعدادات التطبيقات الشخصية. لا يزال بإمكانك تغيير إعدادات النظام."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"تعذّرت قراءة بعض إعدادات التطبيقات الشخصية. لا يزال بإمكانك تغيير إعدادات "
+"النظام."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -643,16 +693,28 @@ msgid "The resource services do not match the saved setting."
 msgstr "حالة خدمات الموارد لا تطابق الإعداد المحفوظ."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "هذا ملف الذاكرة الافتراضية هو هدف الاستئناف المُعد مسبقًا. تعطيله سيكسر ميزة السبات. هل تريد المتابعة؟"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"هذا ملف الذاكرة الافتراضية هو هدف الاستئناف المُعد مسبقًا. تعطيله سيكسر ميزة "
+"السبات. هل تريد المتابعة؟"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "هذا ملف الذاكرة الافتراضية هو هدف الاستئناف المُعد مسبقًا. سيتغير إزاحته الفيزيائية، لذا يتم حظر تغيير الحجم حتى يتم تعطيل السبات."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"هذا ملف الذاكرة الافتراضية هو هدف الاستئناف المُعد مسبقًا. سيتغير إزاحته "
+"الفيزيائية، لذا يتم حظر تغيير الحجم حتى يتم تعطيل السبات."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "سيؤدي هذا إلى إزالة {0} فوراً وإفراغ محتوياته إلى الاستبدال على القرص. هل تريد المتابعة؟"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"سيؤدي هذا إلى إزالة {0} فوراً وإفراغ محتوياته إلى الاستبدال على القرص. هل "
+"تريد المتابعة؟"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -683,8 +745,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "تحذير: سيستهلك هذا ذاكرة النظام وقد يسبب عدم استقرار"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "عند امتلاء ذاكرة الوصول العشوائي (RAM)، قد تقوم نواة النظام بإيقاف التطبيقات. فعّل الذاكرة الافتراضية على القرص للحصول على شبكة أمان موثوقة."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"عند امتلاء ذاكرة الوصول العشوائي (RAM)، قد تقوم نواة النظام بإيقاف "
+"التطبيقات. فعّل الذاكرة الافتراضية على القرص للحصول على شبكة أمان موثوقة."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +766,28 @@ msgid "Zram and Zswap are both active"
 msgstr "كلا من Zram و Zswap نشطان"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "يتعارض Zram وZswap أحدهما مع الآخر، إذ ينشئ كل منهما مخزونًا خاصًا به من ذاكرة RAM المضغوطة. يؤدي تشغيلهما معًا إلى إهدار موارد وحدة المعالجة المركزية وقد يسبب تخبّطًا شديدًا في الذاكرة. عطّل أحدهما."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"يتعارض Zram وZswap أحدهما مع الآخر، إذ ينشئ كل منهما مخزونًا خاصًا به من ذاكرة "
+"RAM المضغوطة. يؤدي تشغيلهما معًا إلى إهدار موارد وحدة المعالجة المركزية وقد "
+"يسبب تخبّطًا شديدًا في الذاكرة. عطّل أحدهما."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "تم حفظ إعدادات Zram. سيتم إنشاء الجهاز قريبًا."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram نشط لكن درجة الاستبدال هي {0} بدلاً من {1}. اضبطها على {1} لتفضيل ذاكرة الاستبدال المضغوطة السريعة — فإن إسقاط ذاكرة التخزين المؤقت للملفات عند توفر zram يُهدر أداء I/O."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram نشط لكن درجة الاستبدال هي {0} بدلاً من {1}. اضبطها على {1} لتفضيل ذاكرة "
+"الاستبدال المضغوطة السريعة — فإن إسقاط ذاكرة التخزين المؤقت للملفات عند توفر "
+"zram يُهدر أداء I/O."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +819,12 @@ msgid "for {0} GiB RAM"
 msgstr "لذاكرة RAM بحجم {0} جيجابايت"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = سريع (موصى به)، zstd = أفضل نسبة ضغط، lzo = قديم. يتطلب التغيير إعادة تشغيل zswap."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = سريع (موصى به)، zstd = أفضل نسبة ضغط، lzo = قديم. يتطلب التغيير إعادة "
+"تشغيل zswap."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +856,9 @@ msgstr "مع Zram"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "مع تفعيل Zram — تفضيل ذاكرة RAM المضغوطة السريعة على ذاكرة التخزين المؤقت للقرص"
+msgstr ""
+"مع تفعيل Zram — تفضيل ذاكرة RAM المضغوطة السريعة على ذاكرة التخزين المؤقت "
+"للقرص"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +877,267 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · موفر {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
 msgstr "{0} — مُدار من قبل المثبت؛ لا يمكن تغيير الحجم أثناء تشغيل النظام"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "سيؤدي تعطيل مساحة التبادل إلى تعطيل وضع السكون. هل تريد المتابعة؟"
+msgid "(Recommended)"
+msgstr "(موصى به)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "تبديل القرص الصلب"
+msgid "Active ({0} · pool {1}%)"
+msgstr "نشط ({0} · التجمع {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "حجم الملف الافتراضي"
+msgid "Active in physical RAM"
+msgstr "نشط في RAM الفعلية"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>موصى به: ذاكرة افتراضية بحجم {0} غيغابايت، درجة استبدال {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "الضبط من التبديل على القرص"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "جاري إنشاء جهاز Zram…"
+msgid "Apply Zswap Settings"
+msgstr "تطبيق إعدادات Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "جاري تدمير جهاز Zram…"
+msgid "Apps"
+msgstr "التطبيقات"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "ملف الذاكرة الافتراضية القائم على القرص — خط الدفاع الأخير عندما تمتلئ ذاكرة الوصول العشوائي"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "قم بالمصادقة مرة واحدة لقراءة سرعة RAM الفعلية والشركة المصنّعة وأرقام القطع عبر dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "لم يتم اكتشاف السكون - المقترح: {0} جيجابايت"
+msgid "Battery health: {0}%"
+msgstr "صحة البطارية: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "نشط"
+msgid "CONFIGURATION"
+msgstr "الإعدادات"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "ذاكرة التخزين المؤقت للكتابة الخلفية المضغوطة لتبديل الملفات"
+msgid "Charge cycles: {0}"
+msgstr "دورات الشحن: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "مؤخر الكتابة الضاغط — اعتراض الصفحات قبل الذاكرة الافتراضية"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "انقر على «فتح تفاصيل DIMM» لعرض السرعة والشركة المصنّعة"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "كمية ذاكرة الوصول العشوائي التي يمكن أن تستخدمها zswap للصفحات المضغوطة"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "يضغط صفحات التبديل في RAM قبل كتابتها إلى التبديل على القرص. استخدم Zram أو Zswap وليس كليهما."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "الحد الأقصى للخزانة (نسبة مئوية من ذاكرة الوصول العشوائي)"
+msgid "Compression ratio: {0}×"
+msgstr "نسبة الضغط: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "لا توجد أجهزة zram. قم بإنشاء واحد لتمكين تبديل RAM المضغوط."
+msgid "Configure Disk Swap"
+msgstr "إعداد التبديل على القرص"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "استعادة ذاكرة المجموعة عندما يكون النظام تحت الضغط"
+msgid "Configure ZRAM"
+msgstr "إعداد ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "جارٍ تغيير حجم ملف الذاكرة الافتراضية…"
+msgid "Cooling Fan"
+msgstr "مروحة التبريد"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "تكوين زسواب"
+msgid "Disk"
+msgstr "القرص"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "لزو-آر إل إي هو الأسرع، بينما زستد يوفر مساحة أكبر"
+msgid "Disk Swap"
+msgstr "التبديل على القرص"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "مساحة القرص: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "التبديل على القرص وضغط الذاكرة نشطان ومضبوطان لاستجابة سلسة لسطح المكتب."
+
+msgid "Disk swap usage"
+msgstr "استخدام التبديل على القرص"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "فعّل Zram لتبديل سريع ومضغوط في الذاكرة — يقلل عمليات القرص بشكل كبير تحت الضغط."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "سريع · نسبة جيدة — بديل لسطح المكتب"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "سريع · قديم — يُفضّل lz4 أو lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "أسرع فك ضغط · نسبة جيدة — موصى به"
+
+msgid "Filter applications…"
+msgstr "تصفية التطبيقات…"
+
+msgid "Idle"
+msgstr "خامل"
+
+msgid "Idle · {0}"
+msgstr "خامل · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "غير نشط — يتعارض مع Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "ضبط تبديل النواة"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "بنية الذاكرة العتادية مباشرة، وحالة التبديل، وأكثر المستهلكين"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "استخدام RAM الفعلية وحجم ZRAM المضغوط والتبديل على القرص لكل تطبيق مباشرة"
+
+msgid "MONITOR"
+msgstr "المراقبة"
+
+msgid "Memory Compression"
+msgstr "ضغط الذاكرة"
+
+msgid "Memory Usage"
+msgstr "استخدام الذاكرة"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "سرعة متوسطة · أفضل نسبة — الأنسب لذاكرة RAM صغيرة"
+
+msgid "Mounted: {0}"
+msgstr "مضموم: {0}"
+
+msgid "No matching applications found"
+msgstr "لم يتم العثور على تطبيقات مطابقة"
+
+msgid "No memory compression enabled"
+msgstr "ضغط الذاكرة غير مفعّل"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "غير مضبوط (اختياري — يتطلب ≥ {0} GiB من مساحة تبديل الاستئناف)"
+
+msgid "Open ZRAM"
+msgstr "فتح ZRAM"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Part: {0}"
+msgstr "القطعة: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "RAM الفعلية المستخدمة: {0} (تخزّن {1})"
+
+msgid "Power draw: {0} W"
+msgstr "استهلاك الطاقة: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "جاهز — هدف الاستئناف {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "يتطلب تبديلاً نشطاً على القرص ليعمل"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "يتطلب تبديلاً نشطاً على القرص — يتعارض مع Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "راجع أقسام التبديل التي يديرها المثبّت، وأدر ملفات التبديل الاختيارية وجاهزية الإسبات ومعامل swappiness للنواة"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "عرض أعلى {0} من أصل {1} تطبيق · RSS {2} · مبدَّل {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "كتابة أبطأ · نسبة عالية — لأحمال الخوادم"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "الأبطأ · نسبة عالية — تجنّبه على سطح المكتب"
+
+msgid "Sort: Physical RAM"
+msgstr "الفرز: RAM الفعلية"
+
+msgid "Sort: Swapped"
+msgstr "الفرز: المبدَّل"
+
+msgid "Sort: Total Footprint"
+msgstr "الفرز: الإجمالي"
+
+msgid "Suspend-to-disk status"
+msgstr "حالة الإسبات إلى القرص"
+
+msgid "Swap Storage"
+msgstr "تخزين التبديل"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "مساحة التبديل صغيرة جداً للإسبات (تحتاج ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "التبديل: لا يوجد"
+
+msgid "Swap: {0} ({1})"
+msgstr "التبديل: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "مبدَّل {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "مبدَّل {0} (~{1} في ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  الإسبات: {2}"
+
+msgid "TOOLS"
+msgstr "الأدوات"
+
+msgid "Temperature: {0} °C"
+msgstr "درجة الحرارة: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "الخيوط: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "أكثر مستهلكي الذاكرة"
+
+msgid "Unlock DIMM details"
+msgstr "فتح تفاصيل DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "غير مدعوم من البرنامج الثابت أو قفل النواة"
+
+msgid "Usage: {0}"
+msgstr "الاستخدام: {0}"
+
+msgid "Use recommended"
+msgstr "استخدام الموصى به"
+
+msgid "Vendor: {0}"
+msgstr "الشركة المصنّعة: {0}"
+
+msgid "View all"
+msgstr "عرض الكل"
+
+msgid "Virtual Memory"
+msgstr "الذاكرة الافتراضية"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "تحذير: كل من Zram وZswap نشطان — عطّل أحدهما"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "عند امتلاء RAM قد تنهي النواة التطبيقات. فعّل التبديل على القرص لتوفير شبكة أمان موثوقة."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM في RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM غير مضبوط"
+
+msgid "ZRAM pool: {0}"
+msgstr "تجمع ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "يتعارض Zram وZswap معاً — تشغيل كليهما ينشئ تجمعات مضغوطة متنافسة ويهدر المعالج. عطّل أحدهما."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram نشط لكن قيمة swappiness هي {0} بدلاً من {1}. ارفعها إلى {1} لتفضيل RAM المضغوطة السريعة على إسقاط ذاكرة التخزين المؤقت للملفات."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (ذاكرة تخزين مؤقت مضغوطة بديلة)"
+
+msgid "Zswap configuration"
+msgstr "إعدادات Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% من {1} GiB RAM — موصى به)"
+
+msgid "{0} processes"
+msgstr "{0} عملية"
+
+msgid "{0} procs"
+msgstr "{0} عم."

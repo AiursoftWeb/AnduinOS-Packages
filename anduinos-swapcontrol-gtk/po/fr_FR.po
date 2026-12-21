@@ -59,7 +59,8 @@ msgstr "Algorithme"
 
 #: src/views/memory_protection_view.rs:130
 msgid "Applies to all graphical users on this computer."
-msgstr "S’applique à tous les utilisateurs de sessions graphiques de cet ordinateur."
+msgstr ""
+"S’applique à tous les utilisateurs de sessions graphiques de cet ordinateur."
 
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
@@ -84,7 +85,9 @@ msgstr "Authentification annulée"
 
 #: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
 msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr "L'authentification est requise pour modifier les paramètres de swap, zswap et zram"
+msgstr ""
+"L'authentification est requise pour modifier les paramètres de swap, zswap "
+"et zram"
 
 #: src/views/dashboard_view.rs:435
 msgid "Buf"
@@ -155,8 +158,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Terminé avec succès — le test de pression mémoire est réussi."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Compresser les pages de swap dans un pool RAM — plus rapide que le swap sur disque. Utilisez Zram ou Zswap, mais pas les deux."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Compresser les pages de swap dans un pool RAM — plus rapide que le swap sur "
+"disque. Utilisez Zram ou Zswap, mais pas les deux."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +190,11 @@ msgid "Create Zram Device"
 msgstr "Créer un périphérique Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Créez un périphérique d'échange RAM compressé pour une meilleure gestion de la pression mémoire."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Créez un périphérique d'échange RAM compressé pour une meilleure gestion de "
+"la pression mémoire."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -220,8 +230,13 @@ msgid "Disabled"
 msgstr "Désactivé"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Désactivé sur Btrfs car un fichier d'échange dans le sous-volume racine empêcherait les points de restauration du Gestionnaire d'instantanés de disque"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Désactivé sur Btrfs car un fichier d'échange dans le sous-volume racine "
+"empêcherait les points de restauration du Gestionnaire d'instantanés de "
+"disque"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +251,25 @@ msgid "Disk Swap Configuration"
 msgstr "Configuration de la mémoire virtuelle"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "L'espace d'échange sur disque est actif avec la compression mémoire : votre système est bien protégé contre les pressions mémoire."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"L'espace d'échange sur disque est actif avec la compression mémoire : votre "
+"système est bien protégé contre les pressions mémoire."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Durée :"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Activez Zram pour un espace d'échange compressé rapide en RAM : il est 10 × plus rapide que l'espace d'échange sur disque et réduit considérablement les E/S sous pression mémoire."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Activez Zram pour un espace d'échange compressé rapide en RAM : il est 10 × "
+"plus rapide que l'espace d'échange sur disque et réduit considérablement les "
+"E/S sous pression mémoire."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -257,7 +281,9 @@ msgstr "Activation de la partition d'échange…"
 
 #: src/views/stress_test_view.rs:176
 msgid "Ensure important work is saved before running this test."
-msgstr "Assurez-vous que le travail important est sauvegardé avant d'exécuter ce test."
+msgstr ""
+"Assurez-vous que le travail important est sauvegardé avant d'exécuter ce "
+"test."
 
 #: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
 #: src/views/zram_view.rs:187
@@ -310,12 +336,21 @@ msgid "Higher"
 msgstr "Supérieure"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Aggressivité d'échange du noyau — plus bas = reste en RAM plus longtemps (recommandé : {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Aggressivité d'échange du noyau — plus bas = reste en RAM plus longtemps "
+"(recommandé : {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Aggressivité d'échange du noyau — avec Zram actif, réglez sur {0} pour privilégier la RAM compressée rapide plutôt que le cache disque (recommandé : {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Aggressivité d'échange du noyau — avec Zram actif, réglez sur {0} pour "
+"privilégier la RAM compressée rapide plutôt que le cache disque "
+"(recommandé : {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -339,7 +374,9 @@ msgstr "Gérer les paramètres de mémoire virtuelle"
 
 #: data/com.anduinos.swapcontrol.desktop:70
 msgid "Manage virtual memory, compression, and swap settings"
-msgstr "Gérer les paramètres de mémoire virtuelle, de compression et d’espace d’échange"
+msgstr ""
+"Gérer les paramètres de mémoire virtuelle, de compression et d’espace "
+"d’échange"
 
 #: src/views/swap_view.rs:288
 msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
@@ -367,7 +404,9 @@ msgstr "Protection mémoire"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "Mio ; la protection est plafonnée par le budget mémoire partagé, sans réserver de RAM."
+msgstr ""
+"Mio ; la protection est plafonnée par le budget mémoire partagé, sans "
+"réserver de RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -387,7 +426,9 @@ msgstr "Aucune accélération mémoire activée"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Aucune partition d'échange — un fichier d'échange hérité peut être géré ci-dessous"
+msgstr ""
+"Aucune partition d'échange — un fichier d'échange hérité peut être géré ci-"
+"dessous"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -422,16 +463,26 @@ msgid "On"
 msgstr "Activé"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "N’enregistrer que les pages dont la taille compressée est inférieure ou égale à ce pourcentage de leur taille d’origine. Plus le pourcentage est élevé, plus le nombre de pages mises en cache est important. Recommandé : 90 %"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"N’enregistrer que les pages dont la taille compressée est inférieure ou "
+"égale à ce pourcentage de leur taille d’origine. Plus le pourcentage est "
+"élevé, plus le nombre de pages mises en cache est important. Recommandé : 90 "
+"%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Configuration mémoire optimale"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Fichier d'échange de compatibilité facultatif ; 0 Gio le supprime et 20 Gio restent réservés au système"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Fichier d'échange de compatibilité facultatif ; 0 Gio le supprime et 20 Gio "
+"restent réservés au système"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +505,13 @@ msgid "Priority"
 msgstr "Priorité"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Préserver la réactivité du bureau sous charge grâce à la protection de réclamation mémoire cgroup et à la priorité des tâches au premier plan — ne verrouille pas statiquement la RAM"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Préserver la réactivité du bureau sous charge grâce à la protection de "
+"réclamation mémoire cgroup et à la priorité des tâches au premier plan — ne "
+"verrouille pas statiquement la RAM"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -475,7 +531,9 @@ msgstr "Prêt"
 
 #: src/views/dashboard_view.rs:154
 msgid "Real-time RAM, swap, and compression subsystem status"
-msgstr "État en temps réel de la RAM, de la mémoire virtuelle et des sous-systèmes de compression"
+msgstr ""
+"État en temps réel de la RAM, de la mémoire virtuelle et des sous-systèmes "
+"de compression"
 
 #: src/views/swap_view.rs:313
 msgid "Reclaim pool pages under memory pressure. Recommended: ON"
@@ -502,8 +560,12 @@ msgid "Resize"
 msgstr "Redimensionner"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "La modification de la taille est verrouillée car ce fichier est la cible de reprise d'hibernation configurée"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"La modification de la taille est verrouillée car ce fichier est la cible de "
+"reprise d'hibernation configurée"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +590,12 @@ msgid "Retry"
 msgstr "Réessayer"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Examinez les partitions d'échange gérées par l'installateur et gérez le fichier d'échange supplémentaire hérité"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Examinez les partitions d'échange gérées par l'installateur et gérez le "
+"fichier d'échange supplémentaire hérité"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -545,7 +611,9 @@ msgstr "Réducteur de mémoire"
 
 #: src/views/stress_test_view.rs:112
 msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "Simuler une pression mémoire pour tester le comportement de la mémoire virtuelle et de l'OOM"
+msgstr ""
+"Simuler une pression mémoire pour tester le comportement de la mémoire "
+"virtuelle et de l'OOM"
 
 #: src/views/zram_view.rs:274
 msgid "Size (MiB)"
@@ -553,11 +621,16 @@ msgstr "Taille (MiB)"
 
 #: src/views/memory_protection_view.rs:164
 msgid "Some choices are overridden by administrator or personal configuration."
-msgstr "Certains choix sont remplacés par des réglages administratifs ou personnels."
+msgstr ""
+"Certains choix sont remplacés par des réglages administratifs ou personnels."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Certains réglages personnels des applications sont illisibles. Vous pouvez toujours modifier les réglages du système."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Certains réglages personnels des applications sont illisibles. Vous pouvez "
+"toujours modifier les réglages du système."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -579,7 +652,8 @@ msgstr "Contrôle de la mémoire virtuelle"
 
 #: src/views/swap_view.rs:842
 msgid "Swap file resizing is unsupported on {0}"
-msgstr "Le redimensionnement du fichier d'échange n'est pas pris en charge sur {0}"
+msgstr ""
+"Le redimensionnement du fichier d'échange n'est pas pris en charge sur {0}"
 
 #: src/views/swap_view.rs:160
 msgid "Swap partition"
@@ -623,8 +697,10 @@ msgid ""
 msgstr ""
 "Le paquet « anduinos-swap-config » n'est pas installé.\n"
 "\n"
-"Les modifications Zram ne peuvent pas être appliquées ou persistées sans lui.\n"
-"Installez « anduinos-swap-config » pour gérer zram depuis cette interface graphique."
+"Les modifications Zram ne peuvent pas être appliquées ou persistées sans "
+"lui.\n"
+"Installez « anduinos-swap-config » pour gérer zram depuis cette interface "
+"graphique."
 
 #: src/swap/persist.rs:133
 msgid ""
@@ -635,24 +711,41 @@ msgid ""
 msgstr ""
 "Le paquet 'anduinos-swap-config' n'est pas installé.\n"
 "\n"
-"Les modifications de Zswap ne peuvent pas être appliquées ni persistées sans ce paquet.\n"
-"Installez 'anduinos-swap-config' pour gérer zswap depuis cette interface graphique."
+"Les modifications de Zswap ne peuvent pas être appliquées ni persistées sans "
+"ce paquet.\n"
+"Installez 'anduinos-swap-config' pour gérer zswap depuis cette interface "
+"graphique."
 
 #: src/views/memory_protection_view.rs:634
 msgid "The resource services do not match the saved setting."
-msgstr "L’état des services de gestion des ressources ne correspond pas au réglage enregistré."
+msgstr ""
+"L’état des services de gestion des ressources ne correspond pas au réglage "
+"enregistré."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Ce fichier d'échange est la cible de reprise configurée. Sa désactivation entraînera l'incapacité d'hiberner. Continuer ?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Ce fichier d'échange est la cible de reprise configurée. Sa désactivation "
+"entraînera l'incapacité d'hiberner. Continuer ?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Ce fichier d'échange est la cible de reprise configurée. Son offset physique serait modifié, la modification de taille est donc bloquée tant que l'hibernation n'est pas désactivée."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Ce fichier d'échange est la cible de reprise configurée. Son offset physique "
+"serait modifié, la modification de taille est donc bloquée tant que "
+"l'hibernation n'est pas désactivée."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Cette action supprimera immédiatement {0} et écrira son contenu sur l'espace d'échange disque. Continuer ?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Cette action supprimera immédiatement {0} et écrira son contenu sur l'espace "
+"d'échange disque. Continuer ?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -680,11 +773,17 @@ msgstr "Paramètres de la mémoire virtuelle"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Attention : cela consommera de la mémoire système et peut provoquer une instabilité"
+msgstr ""
+"Attention : cela consommera de la mémoire système et peut provoquer une "
+"instabilité"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Lorsque la mémoire RAM est pleine, le noyau peut arrêter des applications. Activez l’espace d’échange sur disque comme filet de sécurité fiable."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Lorsque la mémoire RAM est pleine, le noyau peut arrêter des applications. "
+"Activez l’espace d’échange sur disque comme filet de sécurité fiable."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +799,30 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram et Zswap sont tous deux actifs"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram et Zswap sont mutuellement exclusifs : chacun crée son propre pool RAM compressé. Les exécuter simultanément gaspille des ressources CPU et peut provoquer une forte saturation de la mémoire. Désactivez l’un d’eux."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram et Zswap sont mutuellement exclusifs : chacun crée son propre pool RAM "
+"compressé. Les exécuter simultanément gaspille des ressources CPU et peut "
+"provoquer une forte saturation de la mémoire. Désactivez l’un d’eux."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
-msgstr "Configuration Zram enregistrée. Le périphérique sera créé dans un instant."
+msgstr ""
+"Configuration Zram enregistrée. Le périphérique sera créé dans un instant."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram est actif mais la swappiness est à {0} au lieu de {1}. Réglez-la sur {1} pour privilégier la mémoire virtuelle RAM compressée rapide — abandonner le cache de fichiers lorsque zram est disponible gaspille les performances E/S."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram est actif mais la swappiness est à {0} au lieu de {1}. Réglez-la sur "
+"{1} pour privilégier la mémoire virtuelle RAM compressée rapide — abandonner "
+"le cache de fichiers lorsque zram est disponible gaspille les performances E/"
+"S."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +854,12 @@ msgid "for {0} GiB RAM"
 msgstr "pour {0} Go de RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = rapide (recommandé), zstd = meilleur taux de compression, lzo = ancienne méthode. Un changement nécessite un redémarrage de zswap."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = rapide (recommandé), zstd = meilleur taux de compression, lzo = "
+"ancienne méthode. Un changement nécessite un redémarrage de zswap."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +891,9 @@ msgstr "avec Zram"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "avec Zram actif — privilégier la RAM compressée rapide plutôt que le cache disque"
+msgstr ""
+"avec Zram actif — privilégier la RAM compressée rapide plutôt que le cache "
+"disque"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +912,269 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · économisé {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — géré par l'installateur ; la taille ne peut pas être modifiée pendant que le système est en cours d'exécution"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — géré par l'installateur ; la taille ne peut pas être modifiée pendant "
+"que le système est en cours d'exécution"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "La désactivation de la mémoire virtuelle casse l'hibernation. Continuer ?"
+msgid "(Recommended)"
+msgstr "(Recommandé)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Mémoire virtuelle sur disque"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Actif ({0} · pool {1} %)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Taille de la mémoire virtuelle"
+msgid "Active in physical RAM"
+msgstr "Actif en RAM physique"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Recommandé : {0} Go de mémoire virtuelle, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Régler dans Swap disque"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Création du périphérique Zram…"
+msgid "Apply Zswap Settings"
+msgstr "Appliquer Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Destruction du périphérique Zram…"
+msgid "Apps"
+msgstr "Applis"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Fichier de mémoire virtuelle sur disque — dernière ligne de défense quand la RAM est pleine"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Authentifiez-vous une fois pour lire la vitesse, le fabricant et les références de la RAM physique via dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Hibernation non détectée — recommandé : {0} Go"
+msgid "Battery health: {0}%"
+msgstr "Santé de la batterie : {0} %"
 
-#~ msgid "Active"
-#~ msgstr "Actif"
+msgid "CONFIGURATION"
+msgstr "CONFIGURATION"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Cache compressé en écriture pour la swap"
+msgid "Charge cycles: {0}"
+msgstr "Cycles de charge : {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Cache écriture compressé — intercepte les pages avant la mémoire virtuelle disque"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Cliquez sur « Afficher les détails DIMM » pour vitesse et fabricant"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Quantité de RAM que zswap peut utiliser pour les pages compressées"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Compresse les pages de swap en RAM avant l'écriture sur disque. Utilisez Zram ou Zswap, pas les deux."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Taille maximale du pool (% de la RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "Taux de compression : {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Aucun périphérique zram. Créez-en un pour activer la mémoire virtuelle compressée en RAM."
+msgid "Configure Disk Swap"
+msgstr "Configurer le swap disque"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Libérer la mémoire du pool lorsque le système est sous pression"
+msgid "Configure ZRAM"
+msgstr "Configurer ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Redimensionnement de la mémoire virtuelle…"
+msgid "Cooling Fan"
+msgstr "Ventilateur"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Configuration de Zswap"
+msgid "Disk"
+msgstr "Disque"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle est le plus rapide, zstd économise plus d'espace"
+msgid "Disk Swap"
+msgstr "Swap disque"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Espace disque : {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Le swap disque et la compression mémoire sont actifs et optimisés pour un bureau fluide."
+
+msgid "Disk swap usage"
+msgstr "Utilisation du swap disque"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Activez Zram pour un swap compressé rapide en mémoire — réduit fortement les E/S disque sous charge."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Rapide · Bon taux — Alternative bureau"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Rapide · Ancien — Préférez lz4 ou lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Décompression la plus rapide · Bon taux — Recommandé"
+
+msgid "Filter applications…"
+msgstr "Filtrer les applications…"
+
+msgid "Idle"
+msgstr "Inactif"
+
+msgid "Idle · {0}"
+msgstr "Inactif · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Inactif — incompatible avec Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Réglage du swap noyau"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Topologie mémoire matérielle, état du swap et principaux consommateurs en direct"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Consommation par appli en direct : RAM physique, empreinte ZRAM compressée et swap disque"
+
+msgid "MONITOR"
+msgstr "SURVEILLANCE"
+
+msgid "Memory Compression"
+msgstr "Compression mémoire"
+
+msgid "Memory Usage"
+msgstr "Utilisation mémoire"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Vitesse modérée · Meilleur taux — Idéal pour peu de RAM"
+
+msgid "Mounted: {0}"
+msgstr "Monté : {0}"
+
+msgid "No matching applications found"
+msgstr "Aucune application correspondante"
+
+msgid "No memory compression enabled"
+msgstr "Aucune compression mémoire activée"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Non configuré (facultatif — requiert ≥ {0} GiB de swap de reprise)"
+
+msgid "Open ZRAM"
+msgstr "Ouvrir ZRAM"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "Part: {0}"
+msgstr "Réf. : {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "RAM physique utilisée : {0} (stocke {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Consommation : {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Prêt — cible de reprise {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Nécessite un swap disque actif pour prendre effet"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Nécessite un swap disque actif — incompatible avec Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Vérifiez les partitions swap gérées par l'installateur, gérez les fichiers swap, l'hibernation et le swappiness du noyau"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Top {0} sur {1} applications · RSS {2} · Swappé {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Écriture plus lente · Taux élevé — Charges serveur"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Le plus lent · Taux élevé — À éviter sur bureau"
+
+msgid "Sort: Physical RAM"
+msgstr "Tri : RAM physique"
+
+msgid "Sort: Swapped"
+msgstr "Tri : Swappé"
+
+msgid "Sort: Total Footprint"
+msgstr "Tri : Empreinte totale"
+
+msgid "Suspend-to-disk status"
+msgstr "État de l'hibernation"
+
+msgid "Swap Storage"
+msgstr "Stockage swap"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Swap trop petit pour l'hibernation (requiert ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap : Aucun"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap : {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Swappé {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Swappé {0} (~{1} en ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness : {0}  ·  Zswap : {1}  ·  Hibernation : {2}"
+
+msgid "TOOLS"
+msgstr "OUTILS"
+
+msgid "Temperature: {0} °C"
+msgstr "Température : {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Threads : {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Plus gros consommateurs"
+
+msgid "Unlock DIMM details"
+msgstr "Afficher les détails DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Non pris en charge par le firmware ou le verrouillage noyau"
+
+msgid "Usage: {0}"
+msgstr "Utilisation : {0}"
+
+msgid "Use recommended"
+msgstr "Valeur recommandée"
+
+msgid "Vendor: {0}"
+msgstr "Fabricant : {0}"
+
+msgid "View all"
+msgstr "Tout afficher"
+
+msgid "Virtual Memory"
+msgstr "Mémoire virtuelle"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Avertissement : Zram et Zswap sont tous deux actifs — désactivez-en un"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Lorsque la RAM est pleine, le noyau peut fermer des applications. Activez le swap disque comme filet de sécurité."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM en RAM : {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM n'est pas configuré"
+
+msgid "ZRAM pool: {0}"
+msgstr "Pool ZRAM : {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram et Zswap s'excluent mutuellement — activer les deux crée des pools concurrents et gaspille du CPU. Désactivez-en un."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram est actif mais le swappiness est à {0} au lieu de {1}. Montez-le à {1} pour privilégier la RAM compressée rapide plutôt que vider le cache disque."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (Cache compressé alternatif)"
+
+msgid "Zswap configuration"
+msgstr "Configuration Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50 % de {1} GiB de RAM — recommandé)"
+
+msgid "{0} processes"
+msgstr "{0} processus"
+
+msgid "{0} procs"
+msgstr "{0} proc."

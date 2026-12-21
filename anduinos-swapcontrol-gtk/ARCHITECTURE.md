@@ -89,3 +89,9 @@ systemctl restart vendor service    →    应用 Zram/Zswap 配置
 
 GUI 首次持久化 Zram/Zswap 时继续清理旧 GUI 生成的 `/etc/systemd/system` unit。Vendor
 service 固定由 `anduinos-swap-config` 安装在 `/usr/lib/systemd/system`。
+
+## Glass Card v1.3 与零提权观测层
+
+- **Glass Card v1.3 Focus 极薄皮肤**（`src/glass.rs`）：仅使用官方 Libadwaita 公开 CSS 变量，禁止任何私有内部节点选择器与硬编码 `--accent-bg-color`，并由 `glass_css_obeys_v13_thin_skin_guardrails` 单元测试强制守护；设置 `ANDUINOS_ZERO_CSS=1` 时仍保持 100% 完整可用。
+- **启动零 `pkexec`**：机箱拓扑（Laptop / Desktop / SoC / VM）、硬盘双进度条（上条 Swap + 下条 `gio::File::query_filesystem_info` 按 `st_dev` 去重防 Btrfs 子卷重复统计）、电池与风扇传感（`/sys/class/power_supply`、`/sys/class/hwmon`）以及进程内存榜（`/proc/<pid>/status` `VmRSS`/`VmSwap`）均通过零权限读取完成；仅当用户主动点击 **Unlock DIMM details** 时才通过 `pkexec` 调用一次 `dmidecode`。
+- **精确内存口径（不破坏 `#49` 且不重复统计 ZRAM）**：`MemoryBreakdown::compute` 保持 `used = MemTotal - MemAvailable`，并将 ZRAM 实际占用的物理内存（`min(mem_used_total, used)`）从 `used` 中拆分出 `apps_active` 与 `zram_in_ram`，确保 `apps_active + zram_in_ram + buffers + cached + free == total` 字节级守恒。

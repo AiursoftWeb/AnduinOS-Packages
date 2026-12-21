@@ -88,16 +88,22 @@ impl StressTestView {
             .overlay_scrolling(false)
             .vexpand(true)
             .build();
+        let clamp = adw::Clamp::builder()
+            .maximum_size(940)
+            .tightening_threshold(640)
+            .build();
+
         let inner = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
-            .spacing(18)
+            .spacing(16)
             .margin_start(24)
             .margin_end(24)
-            .margin_top(24)
+            .margin_top(20)
             .margin_bottom(24)
             .valign(gtk::Align::Start)
             .build();
-        scroll.set_child(Some(&inner));
+        clamp.set_child(Some(&inner));
+        scroll.set_child(Some(&clamp));
 
         // Title
         inner.append(

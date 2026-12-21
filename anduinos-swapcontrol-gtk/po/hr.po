@@ -16,7 +16,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #: src/views/swap_view.rs:201
 msgid "0 GiB means no supplementary swap file"
@@ -164,8 +165,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Uspješno dovršeno — test memorijskog pritiska je prošao."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Komprimiraj swap stranice u RAM poolu — brže od swapa na disku. Koristite Zram ili Zswap, ne oboje."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Komprimiraj swap stranice u RAM poolu — brže od swapa na disku. Koristite "
+"Zram ili Zswap, ne oboje."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -192,8 +197,11 @@ msgid "Create Zram Device"
 msgstr "Stvori Zram uređaj"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Stvorite komprimirani RAM swap uređaj za brže nošenje s memorijskim pritiskom."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Stvorite komprimirani RAM swap uređaj za brže nošenje s memorijskim "
+"pritiskom."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -229,8 +237,12 @@ msgid "Disabled"
 msgstr "Onemogućeno"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Onemogućeno na Btrfsu jer bi swap datoteka u korijenskoj poddatoteci spriječila točke oporavka Upravitelja snimkama diska"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Onemogućeno na Btrfsu jer bi swap datoteka u korijenskoj poddatoteci "
+"spriječila točke oporavka Upravitelja snimkama diska"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -245,16 +257,24 @@ msgid "Disk Swap Configuration"
 msgstr "Konfiguracija swapa na disku"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Swap na disku je aktivan uz kompresiju memorije — sustav je dobro zaštićen od memorijskog pritiska."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Swap na disku je aktivan uz kompresiju memorije — sustav je dobro zaštićen "
+"od memorijskog pritiska."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Trajanje:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Omogućite Zram za brz komprimirani swap u RAM-u — 10× je brži od swapa na disku i znatno smanjuje I/O pod memorijskim pritiskom."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Omogućite Zram za brz komprimirani swap u RAM-u — 10× je brži od swapa na "
+"disku i znatno smanjuje I/O pod memorijskim pritiskom."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -319,12 +339,21 @@ msgid "Higher"
 msgstr "Viši"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Koliko agresivno jezgra koristi swap — niže = dulji ostanak u RAM-u (preporučeno: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Koliko agresivno jezgra koristi swap — niže = dulji ostanak u RAM-u "
+"(preporučeno: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Koliko agresivno jezgra koristi swap — kad je Zram aktivan, postavite na {0} kako biste dali prednost brzom komprimiranom RAM-u pred predmemorijom na disku (preporučeno: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Koliko agresivno jezgra koristi swap — kad je Zram aktivan, postavite na {0} "
+"kako biste dali prednost brzom komprimiranom RAM-u pred predmemorijom na "
+"disku (preporučeno: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -352,7 +381,8 @@ msgstr "Upravljajte virtualnom memorijom, kompresijom i postavkama swapa"
 
 #: src/views/swap_view.rs:288
 msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr "Najveći % RAM-a koji smije zauzeti komprimirani pool. Preporučeno: 20 %"
+msgstr ""
+"Najveći % RAM-a koji smije zauzeti komprimirani pool. Preporučeno: 20 %"
 
 #: src/views/stress_test_view.rs:237
 msgid "Maximum hold time"
@@ -376,7 +406,9 @@ msgstr "Zaštita memorije"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB; zaštita je ograničena zajedničkim memorijskim proračunom i ne rezervira RAM."
+msgstr ""
+"MiB; zaštita je ograničena zajedničkim memorijskim proračunom i ne rezervira "
+"RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -396,7 +428,9 @@ msgstr "Nije omogućeno ubrzanje memorije"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Nema swap particije — naslijeđenom swap datotekom možete upravljati u nastavku"
+msgstr ""
+"Nema swap particije — naslijeđenom swap datotekom možete upravljati u "
+"nastavku"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -431,16 +465,24 @@ msgid "On"
 msgstr "Uključeno"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Pohranjujte samo stranice koje se komprimiraju na ≤ ovaj % izvorne veličine. Više = više predmemoriranih stranica. Preporučeno: 90 %"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Pohranjujte samo stranice koje se komprimiraju na ≤ ovaj % izvorne veličine. "
+"Više = više predmemoriranih stranica. Preporučeno: 90 %"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Optimalna konfiguracija memorije"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Neobvezna datoteka kompatibilnosti; 0 GiB je uklanja, a 20 GiB ostaje rezervirano za sustav"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Neobvezna datoteka kompatibilnosti; 0 GiB je uklanja, a 20 GiB ostaje "
+"rezervirano za sustav"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -463,8 +505,13 @@ msgid "Priority"
 msgstr "Prioritet"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Zaštita responzivnosti radne površine pod opterećenjem pomoću zaštite od povlačenja memorije cgroupa i prioriteta prvog plana — ne zaključava RAM statički"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Zaštita responzivnosti radne površine pod opterećenjem pomoću zaštite od "
+"povlačenja memorije cgroupa i prioriteta prvog plana — ne zaključava RAM "
+"statički"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -488,7 +535,8 @@ msgstr "Stanje RAM-a, swapa i podsustava kompresije u stvarnom vremenu"
 
 #: src/views/swap_view.rs:313
 msgid "Reclaim pool pages under memory pressure. Recommended: ON"
-msgstr "Vraćaj stranice poola pod memorijskim pritiskom. Preporučeno: UKLJUČENO"
+msgstr ""
+"Vraćaj stranice poola pod memorijskim pritiskom. Preporučeno: UKLJUČENO"
 
 #: src/views/memory_protection_view.rs:211
 msgid "Recommended"
@@ -511,8 +559,12 @@ msgid "Resize"
 msgstr "Promijeni veličinu"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Promjena veličine je zaključana jer je ova datoteka konfigurirani cilj nastavka hibernacije"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Promjena veličine je zaključana jer je ova datoteka konfigurirani cilj "
+"nastavka hibernacije"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -537,8 +589,12 @@ msgid "Retry"
 msgstr "Pokušaj ponovno"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Pregledajte swap particije kojima upravlja instalater i upravljajte naslijeđenom dopunskom swap datotekom"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Pregledajte swap particije kojima upravlja instalater i upravljajte "
+"naslijeđenom dopunskom swap datotekom"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -565,8 +621,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "Neke odabire nadjačavaju administratorske ili osobne postavke."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Neke osobne postavke aplikacija nije bilo moguće pročitati. I dalje možete mijenjati postavke sustava."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Neke osobne postavke aplikacija nije bilo moguće pročitati. I dalje možete "
+"mijenjati postavke sustava."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -652,16 +712,28 @@ msgid "The resource services do not match the saved setting."
 msgstr "Stanje servisa za resurse ne odgovara spremljenoj postavci."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Ova swap datoteka je konfigurirani cilj nastavka. Njezino onemogućivanje prekinut će hibernaciju. Nastaviti?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Ova swap datoteka je konfigurirani cilj nastavka. Njezino onemogućivanje "
+"prekinut će hibernaciju. Nastaviti?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Ova swap datoteka je konfigurirani cilj nastavka. Njezin fizički pomak bi se promijenio pa je promjena veličine blokirana dok se hibernacija ne onemogući."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Ova swap datoteka je konfigurirani cilj nastavka. Njezin fizički pomak bi se "
+"promijenio pa je promjena veličine blokirana dok se hibernacija ne onemogući."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Time ćete odmah ukloniti {0} i ispisati njegov sadržaj u swap na disku. Nastaviti?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Time ćete odmah ukloniti {0} i ispisati njegov sadržaj u swap na disku. "
+"Nastaviti?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -689,11 +761,16 @@ msgstr "Postavke virtualne memorije"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Upozorenje: ovo će zauzeti memoriju sustava i može uzrokovati nestabilnost"
+msgstr ""
+"Upozorenje: ovo će zauzeti memoriju sustava i može uzrokovati nestabilnost"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Kad je RAM pun, jezgra može prekinuti aplikacije. Omogućite swap na disku kao pouzdanu sigurnosnu mrežu."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Kad je RAM pun, jezgra može prekinuti aplikacije. Omogućite swap na disku "
+"kao pouzdanu sigurnosnu mrežu."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -709,16 +786,28 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram i Zswap su oba aktivna"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram i Zswap se međusobno isključuju — svaki stvara vlastiti komprimirani RAM pool. Pokretanje obaju troši CPU i može uzrokovati ozbiljno prebacivanje stranica. Onemogućite jedan od njih."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram i Zswap se međusobno isključuju — svaki stvara vlastiti komprimirani "
+"RAM pool. Pokretanje obaju troši CPU i može uzrokovati ozbiljno prebacivanje "
+"stranica. Onemogućite jedan od njih."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Konfiguracija Zrama je spremljena. Uređaj će uskoro biti stvoren."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram je aktivan, ali swappiness je {0} umjesto {1}. Postavite ga na {1} kako biste dali prednost brzom komprimiranom RAM swapu — odbacivanje predmemorije datoteka kad je zram dostupan troši I/O performanse."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram je aktivan, ali swappiness je {0} umjesto {1}. Postavite ga na {1} kako "
+"biste dali prednost brzom komprimiranom RAM swapu — odbacivanje predmemorije "
+"datoteka kad je zram dostupan troši I/O performanse."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -750,8 +839,12 @@ msgid "for {0} GiB RAM"
 msgstr "za {0} GiB RAM-a"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = brz (preporučeno), zstd = najbolji omjer, lzo = naslijeđeno. Promjena zahtijeva ponovno pokretanje zswapa."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = brz (preporučeno), zstd = najbolji omjer, lzo = naslijeđeno. Promjena "
+"zahtijeva ponovno pokretanje zswapa."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -783,7 +876,9 @@ msgstr "sa Zramom"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "uz aktivan Zram — dajte prednost brzom komprimiranom RAM-u pred predmemorijom na disku"
+msgstr ""
+"uz aktivan Zram — dajte prednost brzom komprimiranom RAM-u pred "
+"predmemorijom na disku"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -802,5 +897,269 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · ušteda {1} %"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — njime upravlja instalater; veličina se ne može mijenjati dok sustav radi"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — njime upravlja instalater; veličina se ne može mijenjati dok sustav "
+"radi"
+
+msgid "(Recommended)"
+msgstr "(Preporučeno)"
+
+msgid "Active ({0} · pool {1}%)"
+msgstr "Aktivno ({0} · spremnik {1}%)"
+
+msgid "Active in physical RAM"
+msgstr "Aktivno u fizičkom RAM-u"
+
+msgid "Adjust in Disk Swap"
+msgstr "Prilagodi u Swap na disku"
+
+msgid "Apply Zswap Settings"
+msgstr "Primijeni Zswap postavke"
+
+msgid "Apps"
+msgstr "Aplikacije"
+
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Prijavite se jednom za čitanje brzine, proizvođača i brojeva dijelova fizičkog RAM-a putem dmidecode"
+
+msgid "Battery health: {0}%"
+msgstr "Zdravlje baterije: {0}%"
+
+msgid "CONFIGURATION"
+msgstr "KONFIGURACIJA"
+
+msgid "Charge cycles: {0}"
+msgstr "Ciklusi punjenja: {0}"
+
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Kliknite „Otključaj DIMM pojedinosti” za brzinu i proizvođača"
+
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Sažima swap stranice u RAM-u prije pisanja na disk. Koristite Zram ili Zswap, ne oboje."
+
+msgid "Compression ratio: {0}×"
+msgstr "Omjer sažimanja: {0}×"
+
+msgid "Configure Disk Swap"
+msgstr "Konfiguriraj swap na disku"
+
+msgid "Configure ZRAM"
+msgstr "Konfiguriraj ZRAM"
+
+msgid "Cooling Fan"
+msgstr "Ventilator"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk Swap"
+msgstr "Swap na disku"
+
+msgid "Disk space: {0}"
+msgstr "Prostor na disku: {0}"
+
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Swap na disku i sažimanje memorije su aktivni i podešeni za gladak odziv radne površine."
+
+msgid "Disk swap usage"
+msgstr "Korištenje swapa na disku"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Omogućite Zram za brzi sažeti swap u memoriji — znatno smanjuje opterećenje diska pod pritiskom."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Brz · Dobar omjer — Alternativa za radnu površinu"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Brz · Zastario — Bolje lz4 ili lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Najbrže raspakiravanje · Dobar omjer — Preporučeno"
+
+msgid "Filter applications…"
+msgstr "Filtriraj aplikacije…"
+
+msgid "Idle"
+msgstr "Mirovanje"
+
+msgid "Idle · {0}"
+msgstr "Mirovanje · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Neaktivno — međusobno isključivo sa Zramom"
+
+msgid "Kernel Swap Tuning"
+msgstr "Podešavanje swapa jezgre"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Topologija hardverske memorije uživo, stanje swapa i najveći potrošači"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Korištenje fizičkog RAM-a, sažetog ZRAM-a i swapa na disku po aplikaciji uživo"
+
+msgid "MONITOR"
+msgstr "NADZOR"
+
+msgid "Memory Compression"
+msgstr "Sažimanje memorije"
+
+msgid "Memory Usage"
+msgstr "Korištenje memorije"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Umjerena brzina · Najbolji omjer — Najbolje za mali RAM"
+
+msgid "Mounted: {0}"
+msgstr "Montirano: {0}"
+
+msgid "No matching applications found"
+msgstr "Nema podudarajućih aplikacija"
+
+msgid "No memory compression enabled"
+msgstr "Sažimanje memorije nije omogućeno"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Nije konfigurirano (neobavezno — zahtijeva ≥ {0} GiB swapa za nastavak)"
+
+msgid "Open ZRAM"
+msgstr "Otvori ZRAM"
+
+msgid "Overview"
+msgstr "Pregled"
+
+msgid "Part: {0}"
+msgstr "Dio: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "Korišteni fizički RAM: {0} (pohranjuje {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Potrošnja energije: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Spremno — cilj nastavka {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Zahtijeva aktivan swap na disku za učinak"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Zahtijeva aktivan swap na disku — međusobno isključivo sa Zramom"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Pregledajte swap particije instalatora, upravljajte neobaveznim swap datotekama, spremnošću za hibernaciju i swappiness parametrom jezgre"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Prikazano prvih {0} od {1} aplikacija · RSS {2} · Swap {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Sporije pisanje · Visok omjer — Poslužiteljska opterećenja"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Najsporiji · Visok omjer — Izbjegavajte na radnim površinama"
+
+msgid "Sort: Physical RAM"
+msgstr "Poredaj: Fizički RAM"
+
+msgid "Sort: Swapped"
+msgstr "Poredaj: Swap"
+
+msgid "Sort: Total Footprint"
+msgstr "Poredaj: Ukupno zauzeće"
+
+msgid "Suspend-to-disk status"
+msgstr "Status hibernacije na disk"
+
+msgid "Swap Storage"
+msgstr "Swap pohrana"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Swap je premalen za hibernaciju (treba ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap: Nema"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "U swapu {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "U swapu {0} (~{1} u ZRAM-u)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernacija: {2}"
+
+msgid "TOOLS"
+msgstr "ALATI"
+
+msgid "Temperature: {0} °C"
+msgstr "Temperatura: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Niti: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Najveći potrošači memorije"
+
+msgid "Unlock DIMM details"
+msgstr "Otključaj DIMM pojedinosti"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Nije podržano u firmveru ili zaključavanju jezgre"
+
+msgid "Usage: {0}"
+msgstr "Korištenje: {0}"
+
+msgid "Use recommended"
+msgstr "Koristi preporučeno"
+
+msgid "Vendor: {0}"
+msgstr "Proizvođač: {0}"
+
+msgid "View all"
+msgstr "Prikaži sve"
+
+msgid "Virtual Memory"
+msgstr "Virtualna memorija"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Upozorenje: i Zram i Zswap su aktivni — onemogućite jedan"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Kada je RAM pun, jezgra može zatvoriti aplikacije. Omogućite swap na disku za pouzdanu sigurnosnu mrežu."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM u RAM-u: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM nije konfiguriran"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM spremnik: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram i Zswap se međusobno isključuju — pokretanje oba stvara suprotstavljene sažete spremnike i troši CPU. Onemogućite jedan od njih."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram je aktivan, ali swappiness je {0} umjesto {1}. Povisite ga na {1} kako biste dali prednost brzom sažetom RAM-u ispred pražnjenja predmemorije datoteka."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (alternativna sažeta predmemorija)"
+
+msgid "Zswap configuration"
+msgstr "Konfiguracija Zswap-a"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% od {1} GiB RAM-a — preporučeno)"
+
+msgid "{0} processes"
+msgstr "Procesi: {0}"
+
+msgid "{0} procs"
+msgstr "{0} proc."

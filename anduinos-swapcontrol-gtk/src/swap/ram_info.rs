@@ -2,9 +2,12 @@
 //! dmidecode is called via the helper (pkexec), but ONLY asynchronously
 //! to avoid blocking the GTK main loop on first auth.
 
+use crate::swap::types::ZramDevice;
+
 const KIB: f64 = 1024.0;
 const MIB: f64 = 1024.0 * 1024.0;
 const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
+const TIB: f64 = 1024.0 * 1024.0 * 1024.0 * 1024.0;
 
 #[derive(Debug, Clone, Default)]
 pub struct RamInfo {
@@ -148,6 +151,7 @@ pub fn format_ram_total(usable_gib: f64, installed_gb: Option<u32>) -> String {
 
 /// Format populated DIMM slots concisely, handling both uniform (`2×8GB`)
 /// and heterogeneous (`8GB + 16GB`) configurations.
+#[cfg_attr(not(test), allow(dead_code))]
 pub fn format_dimm_summary(dimms: &[DimmInfo]) -> Option<String> {
     let pop: Vec<&DimmInfo> = dimms.iter().filter(|d| d.size_gb > 0).collect();
     if pop.is_empty() {
@@ -195,6 +199,123 @@ pub fn format_usage_pair(used_bytes: u64, total_bytes: u64) -> String {
                 format!("{:.1} / {:.1} GiB", used_bytes as f64 / GIB, total_gib)
             }
         }
+    }
+}
+
+/// Exact non-double-counted RAM breakdown separating Active Apps from ZRAM's
+/// physical RAM footprint while preserving `#49` (`used = MemTotal - MemAvailable`).
+///
+/// Invariants:
+/// - `apps_active + zram_in_ram == used`
+/// - `apps_active + zram_in_ram + buffers + cached + free == total`
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct MemoryBreakdown {
+    pub total: u64,
+    pub used: u64,
+    pub apps_active: u64,
+    pub zram_in_ram: u64,
+    pub zram_orig_data: u64,
+    pub zram_disk_size: u64,
+    pub zram_used_bytes: u64,
+    pub buffers: u64,
+    pub cached: u64,
+    pub free: u64,
+    pub available: u64,
+    pub compression_ratio: Option<f64>,
+}
+
+impl MemoryBreakdown {
+    pub fn compute(mem: MemInfo, zram_devs: &[ZramDevice]) -> Self {
+        let zram_raw_ram: u64 = zram_devs.iter().map(|d| d.mem_used_total).sum();
+        let zram_orig_data: u64 = zram_devs.iter().map(|d| d.orig_data_size).sum();
+        let zram_disk_size: u64 = zram_devs.iter().map(|d| d.size_bytes).sum();
+        let zram_used_bytes: u64 = zram_devs.iter().map(|d| d.used_bytes).sum();
+
+        // Kernel counts ZRAM's allocated pages inside `used` (via Slab/Unreclaimable/Alloc).
+        // Subtracting them from `used` guarantees zero double-counting.
+        let zram_in_ram = zram_raw_ram.min(mem.used);
+        let apps_active = mem.used.saturating_sub(zram_in_ram);
+        let compression_ratio = if zram_in_ram > 0 && zram_orig_data > 0 {
+            Some((zram_orig_data as f64 / zram_in_ram as f64).max(1.0))
+        } else {
+            None
+        };
+
+        Self {
+            total: mem.total,
+            used: mem.used,
+            apps_active,
+            zram_in_ram,
+            zram_orig_data,
+            zram_disk_size,
+            zram_used_bytes,
+            buffers: mem.buffers,
+            cached: mem.cached,
+            free: mem.free,
+            available: mem.available,
+            compression_ratio,
+        }
+    }
+}
+
+/// Compact byte formatter for tight hardware diagram labels (`14.2G`, `512M`, `1.8T`).
+pub fn format_compact_bytes(bytes: u64) -> String {
+    if bytes >= (TIB * 0.995) as u64 {
+        format!("{:.1}T", bytes as f64 / TIB)
+    } else if bytes >= (GIB * 0.995) as u64 {
+        let g = bytes as f64 / GIB;
+        if g >= 100.0 {
+            format!("{:.0}G", g)
+        } else {
+            format!("{:.1}G", g)
+        }
+    } else if bytes >= (MIB * 0.995) as u64 {
+        format!("{:.0}M", bytes as f64 / MIB)
+    } else if bytes > 0 {
+        format!("{:.0}K", (bytes as f64 / KIB).max(1.0))
+    } else {
+        "0".to_string()
+    }
+}
+
+/// Compact `used / total` pair for hardware modules (`7.1 / 16G`, `412 / 931G`, `1.8 / 4.0T`).
+pub fn format_compact_pair(used_bytes: u64, total_bytes: u64) -> String {
+    if total_bytes >= (TIB * 0.995) as u64 {
+        let total_t = total_bytes as f64 / TIB;
+        if used_bytes >= (TIB * 0.995) as u64 {
+            format!("{:.1} / {:.1}T", used_bytes as f64 / TIB, total_t)
+        } else if used_bytes >= (GIB * 0.995) as u64 {
+            format!("{:.0}G / {:.1}T", used_bytes as f64 / GIB, total_t)
+        } else if used_bytes == 0 {
+            format!("0 / {:.1}T", total_t)
+        } else {
+            format!("{} / {:.1}T", format_compact_bytes(used_bytes), total_t)
+        }
+    } else if total_bytes >= (GIB * 0.995) as u64 {
+        let total_g = total_bytes as f64 / GIB;
+        let total_str = if total_g >= 100.0 || (total_g - total_g.round()).abs() < 0.05 {
+            format!("{:.0}G", total_g.round())
+        } else {
+            format!("{:.1}G", total_g)
+        };
+        if used_bytes == 0 {
+            format!("0 / {}", total_str)
+        } else if used_bytes < (GIB * 0.995) as u64 {
+            format!("{} / {}", format_compact_bytes(used_bytes), total_str)
+        } else {
+            let ug = used_bytes as f64 / GIB;
+            if ug >= 100.0 {
+                format!("{:.0} / {}", ug, total_str)
+            } else {
+                format!("{:.1} / {}", ug, total_str)
+            }
+        }
+    } else {
+        format!(
+            "{} / {}",
+            format_compact_bytes(used_bytes),
+            format_compact_bytes(total_bytes)
+        )
     }
 }
 
@@ -426,6 +547,64 @@ SReclaimable:     400000 kB
         assert_eq!(
             format_usage_pair(1024 * 1024 * 1024 - 1024, total_17g),
             "1.0 / 17.0 GiB"
+        );
+    }
+
+    #[test]
+    fn memory_breakdown_never_double_counts_zram_and_sums_to_total() {
+        let mem = MemInfo {
+            total: 32 * 1024 * 1024 * 1024,
+            used: 14 * 1024 * 1024 * 1024,
+            buffers: 1024 * 1024 * 1024,
+            cached: 10 * 1024 * 1024 * 1024,
+            free: 7 * 1024 * 1024 * 1024,
+            available: 18 * 1024 * 1024 * 1024,
+            swap_total: 34 * 1024 * 1024 * 1024,
+            swap_used: 2 * 1024 * 1024 * 1024,
+        };
+        let zram_devs = vec![ZramDevice {
+            name: "zram0".to_string(),
+            size_bytes: 16 * 1024 * 1024 * 1024,
+            used_bytes: 6 * 1024 * 1024 * 1024,
+            orig_data_size: 6 * 1024 * 1024 * 1024,
+            compr_data_size: 1900 * 1024 * 1024,
+            mem_used_total: 2 * 1024 * 1024 * 1024,
+            comp_algorithm: "lz4".to_string(),
+            swap_priority: 100,
+        }];
+        let bd = MemoryBreakdown::compute(mem, &zram_devs);
+        assert_eq!(bd.zram_in_ram, 2 * 1024 * 1024 * 1024);
+        assert_eq!(bd.apps_active, 12 * 1024 * 1024 * 1024);
+        assert_eq!(bd.apps_active + bd.zram_in_ram, mem.used);
+        assert_eq!(
+            bd.apps_active + bd.zram_in_ram + bd.buffers + bd.cached + bd.free,
+            mem.total
+        );
+        assert!((bd.compression_ratio.unwrap() - 3.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn memory_breakdown_clamps_zram_when_exceeding_used() {
+        let mem = MemInfo {
+            total: 8 * 1024 * 1024 * 1024,
+            used: 1024 * 1024 * 1024,
+            buffers: 0,
+            cached: 2 * 1024 * 1024 * 1024,
+            free: 5 * 1024 * 1024 * 1024,
+            available: 7 * 1024 * 1024 * 1024,
+            swap_total: 0,
+            swap_used: 0,
+        };
+        let zram_devs = vec![ZramDevice {
+            mem_used_total: 2 * 1024 * 1024 * 1024,
+            ..Default::default()
+        }];
+        let bd = MemoryBreakdown::compute(mem, &zram_devs);
+        assert_eq!(bd.zram_in_ram, mem.used);
+        assert_eq!(bd.apps_active, 0);
+        assert_eq!(
+            bd.apps_active + bd.zram_in_ram + bd.buffers + bd.cached + bd.free,
+            mem.total
         );
     }
 }

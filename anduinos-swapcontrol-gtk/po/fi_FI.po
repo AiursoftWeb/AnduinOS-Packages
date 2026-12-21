@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Suoritus onnistui — muistipaineen testi läpäisty."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Pakkaa swap-sivut RAM-pooliin — nopeampi kuin levyswap. Käytä Zramia tai Zswapia, ei molempia."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Pakkaa swap-sivut RAM-pooliin — nopeampi kuin levyswap. Käytä Zramia tai "
+"Zswapia, ei molempia."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +187,8 @@ msgid "Create Zram Device"
 msgstr "Luo Zram-laitteen"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "Luo pakattu RAM-vaihtolaite nopeampaa muistipaineen käsittelyä varten."
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +225,13 @@ msgid "Disabled"
 msgstr "Poistettu käytöstä"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Poistettu käytöstä Btrfs-tiedostojärjestelmässä, koska juurialitaltiossa oleva swap-tiedosto estäisi Tilannekuvien hallinnan palautuspisteiden luomisen"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Poistettu käytöstä Btrfs-tiedostojärjestelmässä, koska juurialitaltiossa "
+"oleva swap-tiedosto estäisi Tilannekuvien hallinnan palautuspisteiden "
+"luomisen"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +246,25 @@ msgid "Disk Swap Configuration"
 msgstr "Virtuaali muistin vaihtotiedoston asetus"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Levyswap on käytössä muistipuristuksella — järjestelmäsi on hyvin suojattu muistipaineelta."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Levyswap on käytössä muistipuristuksella — järjestelmäsi on hyvin suojattu "
+"muistipaineelta."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Kesto:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Ota Zram käyttöön nopean pakatun swapin saamiseksi RAM-muistiin — se on 10× nopeampi kuin levyswap ja vähentää merkittävästi I/O-käytöstä muistipaineessa."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Ota Zram käyttöön nopean pakatun swapin saamiseksi RAM-muistiin — se on 10× "
+"nopeampi kuin levyswap ja vähentää merkittävästi I/O-käytöstä "
+"muistipaineessa."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -257,7 +276,8 @@ msgstr "Vaihtotiedostoa otetaan käyttöön…"
 
 #: src/views/stress_test_view.rs:176
 msgid "Ensure important work is saved before running this test."
-msgstr "Varmista, että tärkeä työ on tallennettu ennen tämän testin suorittamista."
+msgstr ""
+"Varmista, että tärkeä työ on tallennettu ennen tämän testin suorittamista."
 
 #: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
 #: src/views/zram_view.rs:187
@@ -310,12 +330,21 @@ msgid "Higher"
 msgstr "Korkeampi"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Kuinka agressiivisesti ydin vaihtaa muistia — pienempi = pidempään RAM-muistissa (suositus: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Kuinka agressiivisesti ydin vaihtaa muistia — pienempi = pidempään RAM-"
+"muistissa (suositus: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Mitä aggressiivisesti ydin vaihtaa muistia — kun Zram on aktiivinen, aseta arvoon {0}, jotta nopeaa pakattua RAM-muistia käytetään mieluummin kuin levyvälimuistia (suositus: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Mitä aggressiivisesti ydin vaihtaa muistia — kun Zram on aktiivinen, aseta "
+"arvoon {0}, jotta nopeaa pakattua RAM-muistia käytetään mieluummin kuin "
+"levyvälimuistia (suositus: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -367,7 +396,8 @@ msgstr "Muistin suojaus"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB; yhteinen muistibudjetti rajoittaa suojausta, eikä RAM-muistia varata."
+msgstr ""
+"MiB; yhteinen muistibudjetti rajoittaa suojausta, eikä RAM-muistia varata."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -387,7 +417,8 @@ msgstr "Muistin kiihdytys ei ole käytössä"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Vaihtolevyä ei ole — perinteinen lisävaihtotiedosto voidaan hallita alla"
+msgstr ""
+"Vaihtolevyä ei ole — perinteinen lisävaihtotiedosto voidaan hallita alla"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -422,16 +453,24 @@ msgid "On"
 msgstr "Päällä"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Tallenna vain sivut, jotka pakautuvat ≤ tämän % alkuperäisestä. Suurempi = enemmän sivuja välimuistissa. Suositus: 90 %"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Tallenna vain sivut, jotka pakautuvat ≤ tämän % alkuperäisestä. Suurempi = "
+"enemmän sivuja välimuistissa. Suositus: 90 %"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Optimaalinen muistikonfiguraatio"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Valinnainen yhteensopimustiedosto; 0 GiB poistaa sen ja 20 GiB varataan järjestelmälle"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Valinnainen yhteensopimustiedosto; 0 GiB poistaa sen ja 20 GiB varataan "
+"järjestelmälle"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -443,7 +482,9 @@ msgstr "Olemassa, mutta ei käytössä"
 
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
-msgstr "Olemassa, mutta ei aktiivinen — aktivointi on poistettu käytöstä alustalla {0}"
+msgstr ""
+"Olemassa, mutta ei aktiivinen — aktivointi on poistettu käytöstä alustalla "
+"{0}"
 
 #: src/views/memory_protection_view.rs:134
 msgid "Prioritize resources needed by the desktop (recommended)"
@@ -454,8 +495,13 @@ msgid "Priority"
 msgstr "Ensisijainen"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Suojelee työpöydän reaktiivisuutta kuormituksen alla cgroup-muistin palautussuojauksella ja etualan prioriteetilla — ei lukitse RAM:ia staattisesti"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Suojelee työpöydän reaktiivisuutta kuormituksen alla cgroup-muistin "
+"palautussuojauksella ja etualan prioriteetilla — ei lukitse RAM:ia "
+"staattisesti"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +548,12 @@ msgid "Resize"
 msgstr "Muuta kokoa"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Koon muuttaminen on estetty, koska tämä tiedosto on määritetty horrostilasta palautumisen kohteeksi"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Koon muuttaminen on estetty, koska tämä tiedosto on määritetty horrostilasta "
+"palautumisen kohteeksi"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +578,12 @@ msgid "Retry"
 msgstr "Yritä uudelleen"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Tarkista asennusohjelman hallinnoimat vaihtolevyt ja hallitse perinteinen lisävaihtotiedosto"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Tarkista asennusohjelman hallinnoimat vaihtolevyt ja hallitse perinteinen "
+"lisävaihtotiedosto"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -556,8 +610,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "Ylläpitäjän tai henkilökohtaiset asetukset ohittavat osan valinnoista."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Joitakin henkilökohtaisia sovellusasetuksia ei voitu lukea. Voit silti muuttaa järjestelmän asetuksia."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Joitakin henkilökohtaisia sovellusasetuksia ei voitu lukea. Voit silti "
+"muuttaa järjestelmän asetuksia."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -643,16 +701,29 @@ msgid "The resource services do not match the saved setting."
 msgstr "Resurssipalvelujen tila ei vastaa tallennettua asetusta."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Tämä swap-tiedosto on määritetty horrostilasta palautumisen kohteeksi. Sen poistaminen käytöstä estää horrostilan käytön. Jatketaanko?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Tämä swap-tiedosto on määritetty horrostilasta palautumisen kohteeksi. Sen "
+"poistaminen käytöstä estää horrostilan käytön. Jatketaanko?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Tämä swap-tiedosto on määritetty horrostilasta palautumisen kohteeksi. Sen fyysinen siirtymä muuttuisi, joten tiedoston koon muuttaminen on estetty, kunnes horrostila poistetaan käytöstä."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Tämä swap-tiedosto on määritetty horrostilasta palautumisen kohteeksi. Sen "
+"fyysinen siirtymä muuttuisi, joten tiedoston koon muuttaminen on estetty, "
+"kunnes horrostila poistetaan käytöstä."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Tämä poistaa {0} välittömästi ja tyhjentää sen sisällön levymuistiin. Jatketaanko?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Tämä poistaa {0} välittömästi ja tyhjentää sen sisällön levymuistiin. "
+"Jatketaanko?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -664,7 +735,8 @@ msgstr "Tyyppi"
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
-msgstr "Ei saatavilla alustalla {0}; virtuaalimuistin osio on edelleen aktiivinen"
+msgstr ""
+"Ei saatavilla alustalla {0}; virtuaalimuistin osio on edelleen aktiivinen"
 
 #: src/views/dashboard_view.rs:576
 msgid "Unsupported"
@@ -680,11 +752,16 @@ msgstr "Virtuaalimuistin asetukset"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Varoitus: Tämä käyttää järjestelmämuistia ja voi aiheuttaa epävakaata tilaa"
+msgstr ""
+"Varoitus: Tämä käyttää järjestelmämuistia ja voi aiheuttaa epävakaata tilaa"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Kun RAM-muisti on täynnä, ydin voi lopettaa sovelluksia. Ota levyswap käyttöön luotettavaksi varotoimenpiteeksi."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Kun RAM-muisti on täynnä, ydin voi lopettaa sovelluksia. Ota levyswap "
+"käyttöön luotettavaksi varotoimenpiteeksi."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +777,29 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram ja Zswap ovat molemmat käytössä"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram ja Zswap ovat toistensa poissulkevia — kumpikin luo oman pakatun RAM-poolinsa. Molempien käyttö tuhlaa suoritinytimejä ja voi aiheuttaa vakavaa muistivaihtelua. Poista toinen niistä käytöstä."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram ja Zswap ovat toistensa poissulkevia — kumpikin luo oman pakatun RAM-"
+"poolinsa. Molempien käyttö tuhlaa suoritinytimejä ja voi aiheuttaa vakavaa "
+"muistivaihtelua. Poista toinen niistä käytöstä."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Zram-asetukset tallennettu. Laite luodaan hetken kuluttua."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram on aktiivinen, mutta suvappisuus on {0} sen sijaan että olisi {1}. Aseta se arvoon {1}, jotta nopeaa pakattua RAM-virtuaalimuistia käytetään mieluummin — tiedostovälimuistin hylkääminen zramin ollessa käytettävissä heikentää I/O-suorituskykyä."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram on aktiivinen, mutta suvappisuus on {0} sen sijaan että olisi {1}. "
+"Aseta se arvoon {1}, jotta nopeaa pakattua RAM-virtuaalimuistia käytetään "
+"mieluummin — tiedostovälimuistin hylkääminen zramin ollessa käytettävissä "
+"heikentää I/O-suorituskykyä."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +831,12 @@ msgid "for {0} GiB RAM"
 msgstr "{0} GiB RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = nopea (suositus), zstd = paras pakkaussuhde, lzo = perinteinen. Muutos vaatii zswapin uudelleenkäynnistyksen."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = nopea (suositus), zstd = paras pakkaussuhde, lzo = perinteinen. Muutos "
+"vaatii zswapin uudelleenkäynnistyksen."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +868,9 @@ msgstr "Zramin kanssa"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "kun Zram on aktiivinen — suosikaan nopeaa pakattua RAM-muistia levyvälimuistin sijaan"
+msgstr ""
+"kun Zram on aktiivinen — suosikaan nopeaa pakattua RAM-muistia "
+"levyvälimuistin sijaan"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +889,269 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · säästetty {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — asennusohjelman hallitsema; kokoa ei voi muuttaa, kun järjestelmä on käynnissä"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — asennusohjelman hallitsema; kokoa ei voi muuttaa, kun järjestelmä on "
+"käynnissä"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Vaihtotiedoston poistaminen käytöstä rikoo lepotilan. Haluatko jatkaa?"
+msgid "(Recommended)"
+msgstr "(Suositeltu)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Välimuistitalous"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Aktiivinen ({0} · varanto {1} %)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Virtuaalimuistin koko"
+msgid "Active in physical RAM"
+msgstr "Aktiivinen fyysisessä RAM-muistissa"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Suositus: {0} GiB virtuaalimuistia, suvappisuus {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Säädä Levysivutus-näkymässä"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Luodaan Zram-laitetta…"
+msgid "Apply Zswap Settings"
+msgstr "Ota Zswap-asetukset käyttöön"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Tuhoetaan Zram-laitetta…"
+msgid "Apps"
+msgstr "Sovellukset"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Levypohjainen virtuaali muistitiedosto — viimeinen turva, kun RAM-muisti on täynnä"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Tunnistaudu kerran lukeaksesi fyysisen RAM-muistin nopeuden, valmistajan ja osanumerot dmidecode-työkalulla"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Lepotila ei havaittu — suositus: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Akun kunto: {0} %"
 
-#~ msgid "Active"
-#~ msgstr "Aktiivinen"
+msgid "CONFIGURATION"
+msgstr "ASETUKSET"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Puristettu kirjoitusvälimuisti vaihtotiedostoa varten"
+msgid "Charge cycles: {0}"
+msgstr "Lataussyklit: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Tiivistetty kirjoitusvälimuisti — sieppaa sivut ennen levyn virtuaali muistin käyttöä"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Napsauta ”Avaa DIMM-tiedot” nähdäksesi nopeuden ja valmistajan"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Kuinka paljon RAM-muistia zswap voi käyttää pakattuja sivuja varten"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Pakkaa sivutussivut RAM-muistissa ennen levysivutukseen kirjoittamista. Käytä joko Zram- tai Zswap-toimintoa, ei molempia."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Enimmäismäärä (% muistista)"
+msgid "Compression ratio: {0}×"
+msgstr "Pakkaussuhde: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Zram-laitteita ei ole. Luo yksi tiivistetyn RAM-virtuaali muistin käyttöönottoa varten."
+msgid "Configure Disk Swap"
+msgstr "Määritä levysivutus"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Vapauta poolimuistia järjestelmän ollessa paineen alla"
+msgid "Configure ZRAM"
+msgstr "Määritä ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Väliaikaismuistin tiedoston kokoa muutetaan…"
+msgid "Cooling Fan"
+msgstr "Jäähdytystuuletin"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Zswap-asetukset"
+msgid "Disk"
+msgstr "Levy"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle on nopein, zstd säästää enemmän tilaa"
+msgid "Disk Swap"
+msgstr "Levysivutus"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Levytila: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Levysivutus ja muistin pakkaus ovat käytössä ja säädetty työpöydän sujuvaa toimintaa varten."
+
+msgid "Disk swap usage"
+msgstr "Levysivutuksen käyttö"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Ota Zram käyttöön nopeaa pakattua muistisivutusta varten — vähentää levy-I/O:ta merkittävästi kuormituksessa."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Nopea · Hyvä suhde — Työpöytävaihtoehto"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Nopea · Vanhentunut — Suosi lz4 tai lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Nopein purku · Hyvä suhde — Suositeltu"
+
+msgid "Filter applications…"
+msgstr "Suodata sovelluksia…"
+
+msgid "Idle"
+msgstr "Joutokäynti"
+
+msgid "Idle · {0}"
+msgstr "Joutokäynti · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Ei käytössä — toisensa poissulkeva Zramin kanssa"
+
+msgid "Kernel Swap Tuning"
+msgstr "Ytimen sivutuksen hienosäätö"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Reaaliaikainen laitteistomuistin topologia, sivutuksen tila ja suurimmat kuluttajat"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Reaaliaikainen sovelluskohtainen fyysinen RAM, pakattu ZRAM-jalanjälki ja levysivutuksen käyttö"
+
+msgid "MONITOR"
+msgstr "VALVONTA"
+
+msgid "Memory Compression"
+msgstr "Muistin pakkaus"
+
+msgid "Memory Usage"
+msgstr "Muistin käyttö"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Kohtalainen nopeus · Paras suhde — Paras pieneen RAM-muistiin"
+
+msgid "Mounted: {0}"
+msgstr "Liitetty: {0}"
+
+msgid "No matching applications found"
+msgstr "Vastaavia sovelluksia ei löytynyt"
+
+msgid "No memory compression enabled"
+msgstr "Muistin pakkaus ei ole käytössä"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Ei määritetty (valinnainen — vaatii ≥ {0} GiB palautussivutusta)"
+
+msgid "Open ZRAM"
+msgstr "Avaa ZRAM"
+
+msgid "Overview"
+msgstr "Yleiskatsaus"
+
+msgid "Part: {0}"
+msgstr "Osanumero: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "Käytetty fyysinen RAM: {0} (tallentaa {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Virrankulutus: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Valmis — palautuskohde {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Vaatii aktiivisen levysivutuksen toimiakseen"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Vaatii aktiivisen levysivutuksen — toisensa poissulkeva Zramin kanssa"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Tarkastele asennusohjelman hallitsemia sivutusosioita, hallitse valinnaisia sivutustiedostoja, lepotilavalmiutta ja ytimen swappiness-arvoa"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Näytetään {0} / {1} sovellusta · RSS {2} · Sivutettu {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Hitaampi kirjoitus · Korkea suhde — Palvelinkuormat"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Hitain · Korkea suhde — Vältä työpöytäkäytössä"
+
+msgid "Sort: Physical RAM"
+msgstr "Lajittele: Fyysinen RAM"
+
+msgid "Sort: Swapped"
+msgstr "Lajittele: Sivutettu"
+
+msgid "Sort: Total Footprint"
+msgstr "Lajittele: Kokonaiskäyttö"
+
+msgid "Suspend-to-disk status"
+msgstr "Lepotilan (levylle) tila"
+
+msgid "Swap Storage"
+msgstr "Sivutustila"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Sivutustila liian pieni lepotilaan (vaatii ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Sivutus: Ei mitään"
+
+msgid "Swap: {0} ({1})"
+msgstr "Sivutus: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Sivutettu {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Sivutettu {0} (~{1} ZRAM:ssa)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Lepotila: {2}"
+
+msgid "TOOLS"
+msgstr "TYÖKALUT"
+
+msgid "Temperature: {0} °C"
+msgstr "Lämpötila: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Säikeet: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Suurimmat muistinkuluttajat"
+
+msgid "Unlock DIMM details"
+msgstr "Avaa DIMM-tiedot"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Laiteohjelmisto tai ytimen lukitus ei tue"
+
+msgid "Usage: {0}"
+msgstr "Käyttö: {0}"
+
+msgid "Use recommended"
+msgstr "Käytä suositeltua"
+
+msgid "Vendor: {0}"
+msgstr "Valmistaja: {0}"
+
+msgid "View all"
+msgstr "Näytä kaikki"
+
+msgid "Virtual Memory"
+msgstr "Näennäismuisti"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Varoitus: sekä Zram että Zswap ovat aktiivisia — poista toinen käytöstä"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Kun RAM on täynnä, ydin voi sulkea sovelluksia. Ota levysivutus käyttöön luotettavaksi turvaverkoksi."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM RAM-muistissa: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM ei ole määritetty"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM-varanto: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram ja Zswap sulkevat toisensa pois — molempien käyttö luo kilpailevia pakattuja varantoja ja tuhlaa suoritinaikaa. Poista toinen käytöstä."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram on aktiivinen, mutta swappiness on {0} eikä {1}. Nosta arvoon {1}, jotta nopeaa pakattua RAM-muistia suositaan tiedostovälimuistin tyhjentämisen sijaan."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (vaihtoehtoinen pakattu välimuisti)"
+
+msgid "Zswap configuration"
+msgstr "Zswap-asetukset"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50 % {1} GiB:n RAM-muistista — suositeltu)"
+
+msgid "{0} processes"
+msgstr "{0} prosessia"
+
+msgid "{0} procs"
+msgstr "{0} pros."

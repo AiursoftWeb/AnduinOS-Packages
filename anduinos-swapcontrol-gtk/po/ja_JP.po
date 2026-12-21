@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "正常に完了しました—メモリープレッシャーテストに合格しました。"
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "RAM プール内のスワップページを圧縮します — ディスクスワップよりも高速です。Zram と Zswap の両方を有効にしないでください。"
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"RAM プール内のスワップページを圧縮します — ディスクスワップよりも高速です。"
+"Zram と Zswap の両方を有効にしないでください。"
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +187,10 @@ msgid "Create Zram Device"
 msgstr "Zramデバイスの作成"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "メモリ圧力の処理を高速化するための圧縮 RAM スワップデバイスを作成します。"
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"メモリ圧力の処理を高速化するための圧縮 RAM スワップデバイスを作成します。"
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -220,8 +226,12 @@ msgid "Disabled"
 msgstr "無効"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Btrfs では無効化されています。ルートサブボリュームにスワップファイルを作成すると、Disk Snapshots Manager の復旧ポイントが作成できなくなるためです。"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Btrfs では無効化されています。ルートサブボリュームにスワップファイルを作成す"
+"ると、Disk Snapshots Manager の復旧ポイントが作成できなくなるためです。"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +246,24 @@ msgid "Disk Swap Configuration"
 msgstr "仮想メモリのディスク構成"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "ディスクスワップとメモリ圧縮が有効です。システムはメモリ圧力から適切に保護されています。"
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"ディスクスワップとメモリ圧縮が有効です。システムはメモリ圧力から適切に保護さ"
+"れています。"
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "期間："
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "RAM 内の高速圧縮スワップのために Zram を有効にしてください — ディスクスワップの 10 倍の速度で、メモリ圧力下の I/O を大幅に削減します。"
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"RAM 内の高速圧縮スワップのために Zram を有効にしてください — ディスクスワップ"
+"の 10 倍の速度で、メモリ圧力下の I/O を大幅に削減します。"
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +328,21 @@ msgid "Higher"
 msgstr "高い"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "カーネルがどの程度積極的にスワップを行うか — 低い値ほど RAM に留まる時間が長くなります（推奨: {0}）"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"カーネルがどの程度積極的にスワップを行うか — 低い値ほど RAM に留まる時間が長"
+"くなります（推奨: {0}）"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "カーネルがどの程度積極的にスワップを行うか — Zram がアクティブの場合、ディスクキャッシュよりも高速な圧縮 RAM を優先するには {0} に設定してください（推奨: {0}）"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"カーネルがどの程度積極的にスワップを行うか — Zram がアクティブの場合、ディス"
+"クキャッシュよりも高速な圧縮 RAM を優先するには {0} に設定してください（推"
+"奨: {0}）"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -387,7 +414,8 @@ msgstr "メモリアクセラレーションが有効ではありません。"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "スワップパーティションなし — 従来のスワップファイルを以下で管理できます"
+msgstr ""
+"スワップパーティションなし — 従来のスワップファイルを以下で管理できます"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -422,16 +450,24 @@ msgid "On"
 msgstr "オン"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "元のサイズのこの % 以下に圧縮されるページのみを保存します。値が大きいほどキャッシュされるページ数が増加します。推奨: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"元のサイズのこの % 以下に圧縮されるページのみを保存します。値が大きいほど"
+"キャッシュされるページ数が増加します。推奨: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "最適なメモリ構成"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "オプションの互換性ファイルです。0 GiB に設定すると削除され、システム用に 20 GiB が予約されます。"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"オプションの互換性ファイルです。0 GiB に設定すると削除され、システム用に 20 "
+"GiB が予約されます。"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -443,7 +479,8 @@ msgstr "存在しますが無効です"
 
 #: src/views/swap_view.rs:791
 msgid "Present but inactive — activation is disabled on {0}"
-msgstr "存在しますが非アクティブです — {0} ではアクティベーションが無効化されています"
+msgstr ""
+"存在しますが非アクティブです — {0} ではアクティベーションが無効化されています"
 
 #: src/views/memory_protection_view.rs:134
 msgid "Prioritize resources needed by the desktop (recommended)"
@@ -454,8 +491,12 @@ msgid "Priority"
 msgstr "優先度"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "cgroup メモリ回収保護とフォアグラウンド優先度により、負荷下でもデスクトップの応答性を保ちます — RAM を静的に固定しません"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"cgroup メモリ回収保護とフォアグラウンド優先度により、負荷下でもデスクトップの"
+"応答性を保ちます — RAM を静的に固定しません"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +543,12 @@ msgid "Resize"
 msgstr "サイズ変更"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "ハイバネーション再開のターゲットとして構成されているため、サイズ変更がロックされています"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"ハイバネーション再開のターゲットとして構成されているため、サイズ変更がロック"
+"されています"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +573,12 @@ msgid "Retry"
 msgstr "再試行"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "インストーラーで管理されているスワップパーティションを確認し、従来の補助スワップファイルを管理します。"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"インストーラーで管理されているスワップパーティションを確認し、従来の補助ス"
+"ワップファイルを管理します。"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -556,8 +605,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "一部の選択は管理者または個人の設定で上書きされています。"
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "アプリの個人設定の一部を読み込めませんでした。システム設定は引き続き変更できます。"
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"アプリの個人設定の一部を読み込めませんでした。システム設定は引き続き変更でき"
+"ます。"
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -624,7 +677,8 @@ msgstr ""
 "パッケージ 'anduinos-swap-config' がインストールされていません。\n"
 "\n"
 "これがないと Zram の変更を適用・永続化できません。\n"
-"この GUI から zram を管理するには 'anduinos-swap-config' をインストールしてください。"
+"この GUI から zram を管理するには 'anduinos-swap-config' をインストールしてく"
+"ださい。"
 
 #: src/swap/persist.rs:133
 msgid ""
@@ -636,23 +690,36 @@ msgstr ""
 "パッケージ 'anduinos-swap-config' がインストールされていません。\n"
 "\n"
 "これがないと、Zswap の変更を適用または永続化できません。\n"
-"この GUI から zswap を管理するには 'anduinos-swap-config' をインストールしてください。"
+"この GUI から zswap を管理するには 'anduinos-swap-config' をインストールして"
+"ください。"
 
 #: src/views/memory_protection_view.rs:634
 msgid "The resource services do not match the saved setting."
 msgstr "リソース管理サービスの状態が保存された設定と一致していません。"
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "このスワップファイルは構成済みの再開ターゲットです。無効にするとハイバネーションが破損します。続行しますか？"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"このスワップファイルは構成済みの再開ターゲットです。無効にするとハイバネー"
+"ションが破損します。続行しますか？"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "このスワップファイルは構成済みの再開ターゲットです。物理オフセットが変更されるため、ハイバネーションが無効化されるまでサイズ変更はブロックされます。"
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"このスワップファイルは構成済みの再開ターゲットです。物理オフセットが変更され"
+"るため、ハイバネーションが無効化されるまでサイズ変更はブロックされます。"
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "{0} が即座に削除され、その内容はディスクスワップにフラッシュされます。続行しますか？"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"{0} が即座に削除され、その内容はディスクスワップにフラッシュされます。続行し"
+"ますか？"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -683,8 +750,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "警告: システムメモリを消費し、システムが不安定になる可能性があります"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "RAM が一杯になると、カーネルがアプリケーションを終了させる可能性があります。信頼性の高い安全策としてディスクスワップを有効にしてください。"
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"RAM が一杯になると、カーネルがアプリケーションを終了させる可能性があります。"
+"信頼性の高い安全策としてディスクスワップを有効にしてください。"
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +771,28 @@ msgid "Zram and Zswap are both active"
 msgstr "ZramとZswapが両方とも有効です"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram と Zswap は排他的です — 各機能は独自の圧縮 RAM プールを作成します。両方を有効にすると CPU を無駄遣いし、深刻なメモリスラッシングを引き起こす可能性があります。どちらかを無効にしてください。"
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram と Zswap は排他的です — 各機能は独自の圧縮 RAM プールを作成します。両方"
+"を有効にすると CPU を無駄遣いし、深刻なメモリスラッシングを引き起こす可能性が"
+"あります。どちらかを無効にしてください。"
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Zram の構成が保存されました。デバイスは間もなく作成されます。"
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram がアクティブですが、スワップネスが {0} ではなく {1} です。高速な圧縮 RAM スワップを優先するには {1} に設定してください。zram が利用可能な場合にファイルキャッシュを破棄すると、I/O パフォーマンスが無駄になります。"
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram がアクティブですが、スワップネスが {0} ではなく {1} です。高速な圧縮 "
+"RAM スワップを優先するには {1} に設定してください。zram が利用可能な場合に"
+"ファイルキャッシュを破棄すると、I/O パフォーマンスが無駄になります。"
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +824,12 @@ msgid "for {0} GiB RAM"
 msgstr "{0} GiB RAM 向け"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = 高速（推奨）、zstd = 最高の圧縮率、lzo = 旧規格。変更には zswap の再起動が必要です。"
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = 高速（推奨）、zstd = 最高の圧縮率、lzo = 旧規格。変更には zswap の再起"
+"動が必要です。"
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +861,8 @@ msgstr "Zram 有効時"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "Zram がアクティブの場合 — ディスクキャッシュよりも高速な圧縮 RAM を優先します"
+msgstr ""
+"Zram がアクティブの場合 — ディスクキャッシュよりも高速な圧縮 RAM を優先します"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +881,267 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · 節約 {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
 msgstr "{0} — インストーラ管理; システム実行中はサイズを変更できません"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "スワップ（仮想メモリ）を無効にすると、ハイバネーション機能が使用できなくなります。続行しますか？"
+msgid "(Recommended)"
+msgstr "（推奨）"
 
-#~ msgid "Disk Swap"
-#~ msgstr "ディスク仮想メモリ"
+msgid "Active ({0} · pool {1}%)"
+msgstr "有効（{0} · プール {1}%）"
 
-#~ msgid "Swap file size"
-#~ msgstr "仮想メモリファイルサイズ"
+msgid "Active in physical RAM"
+msgstr "物理 RAM で使用中"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>推奨: {0} GiB の仮想メモリ, スワップネス {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "ディスクスワップで調整"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Zramデバイスを作成しています..."
+msgid "Apply Zswap Settings"
+msgstr "Zswap 設定を適用"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Zramデバイスを破棄しています..."
+msgid "Apps"
+msgstr "アプリ"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "ディスクベースの仮想メモリファイル — RAMが一杯になった際の最後の砦"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "一度認証すると dmidecode で物理 RAM の速度、ベンダー、型番を読み取れます"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "ハイバネーションが検出されませんでした — 推奨: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "バッテリー健全性: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "有効"
+msgid "CONFIGURATION"
+msgstr "設定"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "スワップ用コンプレストライトバックキャッシュ"
+msgid "Charge cycles: {0}"
+msgstr "充電サイクル: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "圧縮ライトバックキャッシュ — ディスク仮想メモリのページをブロック"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "速度とベンダーを表示するには「DIMM 詳細のロックを解除」をクリック"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "zswapが圧縮ページのために使用できるRAM量"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "ディスクスワップに書き込む前に RAM 上でスワップページを圧縮します。Zram と Zswap は併用せず、どちらか一方を使用してください。"
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "最大プール（RAM 使用率）"
+msgid "Compression ratio: {0}×"
+msgstr "圧縮率: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Zramデバイスがありません。圧縮RAMを使用する仮想メモリを有効にするには、新しいZramデバイスを作成してください。"
+msgid "Configure Disk Swap"
+msgstr "ディスクスワップを設定"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "システムに負担がかかった場合にプールメモリを回収する"
+msgid "Configure ZRAM"
+msgstr "ZRAM を設定"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "スワップ ファイルのリサイズ中…"
+msgid "Cooling Fan"
+msgstr "冷却ファン"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Zswap の設定"
+msgid "Disk"
+msgstr "ディスク"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle が最も高速で、zstd の方がスペース節約効果が高い"
+msgid "Disk Swap"
+msgstr "ディスクスワップ"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "ディスク容量: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "ディスクスワップとメモリ圧縮が有効で、スムーズなデスクトップ応答に最適化されています。"
+
+msgid "Disk swap usage"
+msgstr "ディスクスワップ使用量"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Zram を有効にして高速な圧縮メモリ内スワップを使用し、高負荷時のディスク I/O を大幅に削減します。"
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "高速 · 良好な圧縮率 — デスクトップ向け代替"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "高速 · レガシー — lz4 または lzo-rle を推奨"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "最速の展開 · 良好な圧縮率 — 推奨"
+
+msgid "Filter applications…"
+msgstr "アプリケーションを絞り込み…"
+
+msgid "Idle"
+msgstr "アイドル"
+
+msgid "Idle · {0}"
+msgstr "アイドル · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "無効 — Zram と排他"
+
+msgid "Kernel Swap Tuning"
+msgstr "カーネルスワップ調整"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "リアルタイムのハードウェアメモリ構成、スワップ状態、上位消費アプリ"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "アプリごとのリアルタイム物理 RAM、ZRAM 圧縮占有量、ディスクスワップ使用量"
+
+msgid "MONITOR"
+msgstr "モニター"
+
+msgid "Memory Compression"
+msgstr "メモリ圧縮"
+
+msgid "Memory Usage"
+msgstr "メモリ使用量"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "中速 · 最高圧縮率 — 少容量 RAM に最適"
+
+msgid "Mounted: {0}"
+msgstr "マウント先: {0}"
+
+msgid "No matching applications found"
+msgstr "一致するアプリケーションがありません"
+
+msgid "No memory compression enabled"
+msgstr "メモリ圧縮が無効です"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "未設定（任意 — 復帰用に {0} GiB 以上のスワップが必要）"
+
+msgid "Open ZRAM"
+msgstr "ZRAM を開く"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Part: {0}"
+msgstr "型番: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "物理 RAM 使用量: {0}（格納 {1}）"
+
+msgid "Power draw: {0} W"
+msgstr "消費電力: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "準備完了 — 復帰先 {0}（{1} GiB）"
+
+msgid "Requires active disk swap to take effect"
+msgstr "有効にするにはディスクスワップが必要です"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "ディスクスワップが必要 — Zram と排他"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "インストーラー管理のスワップパーティションの確認、追加スワップファイル、休止状態の準備、カーネル swappiness を管理します"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "上位 {0} / {1} アプリを表示 · RSS {2} · スワップ {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "書き込み低速 · 高圧縮率 — サーバー用途向け"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "最低速 · 高圧縮率 — デスクトップ非推奨"
+
+msgid "Sort: Physical RAM"
+msgstr "並び替え: 物理 RAM"
+
+msgid "Sort: Swapped"
+msgstr "並び替え: スワップ"
+
+msgid "Sort: Total Footprint"
+msgstr "並び替え: 合計占有量"
+
+msgid "Suspend-to-disk status"
+msgstr "ハイバネーション状態"
+
+msgid "Swap Storage"
+msgstr "スワップストレージ"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "休止状態にするにはスワップが小さすぎます（{0} GiB 以上が必要）"
+
+msgid "Swap: None"
+msgstr "スワップ: なし"
+
+msgid "Swap: {0} ({1})"
+msgstr "スワップ: {0}（{1}）"
+
+msgid "Swapped {0}"
+msgstr "スワップ {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "スワップ {0}（ZRAM 内 約{1}）"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  休止状態: {2}"
+
+msgid "TOOLS"
+msgstr "ツール"
+
+msgid "Temperature: {0} °C"
+msgstr "温度: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "スレッド: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "メモリ消費上位"
+
+msgid "Unlock DIMM details"
+msgstr "DIMM 詳細のロックを解除"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "ファームウェアまたはカーネルロックダウンにより非対応"
+
+msgid "Usage: {0}"
+msgstr "使用量: {0}"
+
+msgid "Use recommended"
+msgstr "推奨値を使用"
+
+msgid "Vendor: {0}"
+msgstr "ベンダー: {0}"
+
+msgid "View all"
+msgstr "すべて表示"
+
+msgid "Virtual Memory"
+msgstr "仮想メモリ"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "警告: Zram と Zswap の両方が有効です — いずれかを無効にしてください"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "RAM が満杯になるとカーネルがアプリケーションを終了する場合があります。安全網としてディスクスワップを有効にしてください。"
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "RAM 内の ZRAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM は未設定です"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM プール: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram と Zswap は排他関係にあります。両方を有効にすると圧縮プールが競合し CPU を浪費します。どちらか一方を無効にしてください。"
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram が有効ですが、swappiness が {1} ではなく {0} になっています。ファイルキャッシュを破棄するより高速な圧縮 RAM を優先するため、{1} に引き上げてください。"
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap（代替圧縮キャッシュ）"
+
+msgid "Zswap configuration"
+msgstr "Zswap 設定"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB（{1} GiB RAM の 50% — 推奨）"
+
+msgid "{0} processes"
+msgstr "{0} プロセス"
+
+msgid "{0} procs"
+msgstr "{0} プロセス"

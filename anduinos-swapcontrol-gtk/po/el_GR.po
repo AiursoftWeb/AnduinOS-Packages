@@ -59,7 +59,8 @@ msgstr "Αλγόριθμος"
 
 #: src/views/memory_protection_view.rs:130
 msgid "Applies to all graphical users on this computer."
-msgstr "Ισχύει για όλους τους χρήστες γραφικού περιβάλλοντος σε αυτόν τον υπολογιστή."
+msgstr ""
+"Ισχύει για όλους τους χρήστες γραφικού περιβάλλοντος σε αυτόν τον υπολογιστή."
 
 #: src/views/swap_view.rs:339
 msgid "Apply Settings"
@@ -84,7 +85,9 @@ msgstr "Ο έλεγχος ταυτότητας ακυρώθηκε"
 
 #: anduinos-swapcontrol-gtk/data/com.anduinos.swapcontrol.policy:39
 msgid "Authentication is required to modify swap, zswap, and zram settings"
-msgstr "Απαιτείται έλεγχος ταυτότητας για την τροποποίηση των ρυθμίσεων swap, zswap και zram"
+msgstr ""
+"Απαιτείται έλεγχος ταυτότητας για την τροποποίηση των ρυθμίσεων swap, zswap "
+"και zram"
 
 #: src/views/dashboard_view.rs:435
 msgid "Buf"
@@ -155,8 +158,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Ολοκληρώθηκε με επιτυχία — η δοκιμή πίεσης μνήμης περάσε."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Συμπίεση σελίδων εικονικής μνήμης σε pool RAM — πιο γρήγορη από την εικονική μνήμη δίσκου. Χρησιμοποιήστε Zram ή Zswap, όχι και τα δύο."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Συμπίεση σελίδων εικονικής μνήμης σε pool RAM — πιο γρήγορη από την εικονική "
+"μνήμη δίσκου. Χρησιμοποιήστε Zram ή Zswap, όχι και τα δύο."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +190,11 @@ msgid "Create Zram Device"
 msgstr "Δημιουργία συσκευής Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Δημιουργήστε μια συμπιεσμένη συσκευή εικονικής μνήμης στη RAM για πιο γρήγορη διαχείριση της πίεσης μνήμης."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Δημιουργήστε μια συμπιεσμένη συσκευή εικονικής μνήμης στη RAM για πιο "
+"γρήγορη διαχείριση της πίεσης μνήμης."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -201,7 +211,8 @@ msgstr "Προστασία μνήμης επιφάνειας εργασίας"
 
 #: src/views/memory_protection_view.rs:640
 msgid "Desktop resource priority is disabled."
-msgstr "Η προτεραιότητα πόρων για την επιφάνεια εργασίας είναι απενεργοποιημένη."
+msgstr ""
+"Η προτεραιότητα πόρων για την επιφάνεια εργασίας είναι απενεργοποιημένη."
 
 #: src/views/memory_protection_view.rs:638
 msgid "Desktop resource priority is enabled."
@@ -220,8 +231,13 @@ msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Απενεργοποιημένο στο Btrfs επειδή ένα αρχείο εικονικής μνήμης στο κύριο υποόγκο θα εμπόδιζε τους σημείους αποκατάστασης του Διαχειριστή Στιγμιότυπων Δίσκου"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Απενεργοποιημένο στο Btrfs επειδή ένα αρχείο εικονικής μνήμης στο κύριο "
+"υποόγκο θα εμπόδιζε τους σημείους αποκατάστασης του Διαχειριστή Στιγμιότυπων "
+"Δίσκου"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +252,25 @@ msgid "Disk Swap Configuration"
 msgstr "Ρύθμιση εικονικής μνήμης δίσκου"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Η εικονική μνήμη δίσκου είναι ενεργή με συμπίεση μνήμης — το σύστημά σας προστατεύεται καλά από την πίεση μνήμης."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Η εικονική μνήμη δίσκου είναι ενεργή με συμπίεση μνήμης — το σύστημά σας "
+"προστατεύεται καλά από την πίεση μνήμης."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Διάρκεια:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Ενεργοποιήστε το Zram για γρήγορη συμπιεσμένη εικονική μνήμη στη RAM — είναι 10× πιο γρήγορη από την εικονική μνήμη δίσκου και μειώνει δραματικά την I/O υπό πίεση μνήμης."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Ενεργοποιήστε το Zram για γρήγορη συμπιεσμένη εικονική μνήμη στη RAM — είναι "
+"10× πιο γρήγορη από την εικονική μνήμη δίσκου και μειώνει δραματικά την I/O "
+"υπό πίεση μνήμης."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -257,7 +282,9 @@ msgstr "Ενεργοποίηση swap…"
 
 #: src/views/stress_test_view.rs:176
 msgid "Ensure important work is saved before running this test."
-msgstr "Βεβαιωθείτε ότι οι σημαντικές εργασίες είναι αποθηκευμένες πριν εκτελέσετε αυτόν τον έλεγχο."
+msgstr ""
+"Βεβαιωθείτε ότι οι σημαντικές εργασίες είναι αποθηκευμένες πριν εκτελέσετε "
+"αυτόν τον έλεγχο."
 
 #: src/views/stress_test_view.rs:614 src/views/swap_view.rs:510
 #: src/views/zram_view.rs:187
@@ -310,12 +337,21 @@ msgid "Higher"
 msgstr "Υψηλότερη"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Το πόσο επιθετικά το kernel χρησιμοποιεί το swap — χαμηλότερη τιμή = παραμονή στη RAM για μεγαλύτερο χρονικό διάστημα (συνιστάται: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Το πόσο επιθετικά το kernel χρησιμοποιεί το swap — χαμηλότερη τιμή = "
+"παραμονή στη RAM για μεγαλύτερο χρονικό διάστημα (συνιστάται: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Το πόσο επιθετικά η kernel εναλλάσσεται στη μνήμη — με ενεργό Zram, ορίστε το σε {0} για να προτιμάται η γρήγορη συμπιεσμένη RAM έναντι του buffer δίσκου (συνιστάται: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Το πόσο επιθετικά η kernel εναλλάσσεται στη μνήμη — με ενεργό Zram, ορίστε "
+"το σε {0} για να προτιμάται η γρήγορη συμπιεσμένη RAM έναντι του buffer "
+"δίσκου (συνιστάται: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -343,7 +379,8 @@ msgstr "Διαχείριση ρυθμίσεων εικονικής μνήμης,
 
 #: src/views/swap_view.rs:288
 msgid "Max % of RAM the compressed pool may occupy. Recommended: 20%"
-msgstr "Μέγιστο % της RAM που μπορεί να καταλάβει η συμπίεση. Προτεινόμενη τιμή: 20%"
+msgstr ""
+"Μέγιστο % της RAM που μπορεί να καταλάβει η συμπίεση. Προτεινόμενη τιμή: 20%"
 
 #: src/views/stress_test_view.rs:237
 msgid "Maximum hold time"
@@ -367,7 +404,9 @@ msgstr "Προστασία Μνήμης"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB· η προστασία περιορίζεται από τον κοινό προϋπολογισμό μνήμης, χωρίς δέσμευση RAM."
+msgstr ""
+"MiB· η προστασία περιορίζεται από τον κοινό προϋπολογισμό μνήμης, χωρίς "
+"δέσμευση RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -387,7 +426,9 @@ msgstr "Δεν ενεργοποιήθηκε επιτάχυνση μνήμης"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Δεν υπάρχει διαμέρισμα εικονικής μνήμης — το παλαιό αρχείο εικονικής μνήμης μπορεί να διαχειριστεί παρακάτω"
+msgstr ""
+"Δεν υπάρχει διαμέρισμα εικονικής μνήμης — το παλαιό αρχείο εικονικής μνήμης "
+"μπορεί να διαχειριστεί παρακάτω"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -403,11 +444,14 @@ msgstr "Δεν έχει ρυθμιστεί"
 
 #: src/views/swap_view.rs:799
 msgid "Not created — at least 20 GiB must remain free"
-msgstr "Δεν έχει δημιουργηθεί — πρέπει να παραμένουν τουλάχιστον 20 GiB ελεύθεροι χώροι"
+msgstr ""
+"Δεν έχει δημιουργηθεί — πρέπει να παραμένουν τουλάχιστον 20 GiB ελεύθεροι "
+"χώροι"
 
 #: src/views/swap_view.rs:797
 msgid "Not created — choose a size below to add one"
-msgstr "Δεν έχει δημιουργηθεί — επιλέξτε ένα μέγεθος παρακάτω για να προσθέσετε ένα"
+msgstr ""
+"Δεν έχει δημιουργηθεί — επιλέξτε ένα μέγεθος παρακάτω για να προσθέσετε ένα"
 
 #: src/views/dashboard_view.rs:586
 msgid "Not ready"
@@ -422,16 +466,25 @@ msgid "On"
 msgstr "Ενεργό"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Αποθηκεύστε μόνο σελίδες που συμπιέζονται σε ≤ από αυτό το % του αρχικού μεγέθους. Υψηλότερη τιμή = περισσότερες σελίδες σε αποθήκευση. Συνιστάται: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Αποθηκεύστε μόνο σελίδες που συμπιέζονται σε ≤ από αυτό το % του αρχικού "
+"μεγέθους. Υψηλότερη τιμή = περισσότερες σελίδες σε αποθήκευση. Συνιστάται: "
+"90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Βέλτιστη διαμόρφωση μνήμης"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Επιλογικό αρχείο συμβατότητας; 0 GiB το αφαιρεί και 20 GiB παραμένουν εφεδρεύοντα για το σύστημα"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Επιλογικό αρχείο συμβατότητας; 0 GiB το αφαιρεί και 20 GiB παραμένουν "
+"εφεδρεύοντα για το σύστημα"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -447,15 +500,21 @@ msgstr "Παρόν αλλά ανενεργό — η ενεργοποίηση ε�
 
 #: src/views/memory_protection_view.rs:134
 msgid "Prioritize resources needed by the desktop (recommended)"
-msgstr "Προτεραιότητα στους πόρους που χρειάζεται η επιφάνεια εργασίας (προτείνεται)"
+msgstr ""
+"Προτεραιότητα στους πόρους που χρειάζεται η επιφάνεια εργασίας (προτείνεται)"
 
 #: src/views/zram_view.rs:372
 msgid "Priority"
 msgstr "Προτεραιότητα"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Προστασία της ανταπόκρισης του γραφικού περιβάλλοντος υπό φορτίο με προστασία ανάκτησης μνήμης cgroup και προτεραιότητα προσκηνίου — δεν κλειδώνει στατικά τη RAM"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Προστασία της ανταπόκρισης του γραφικού περιβάλλοντος υπό φορτίο με "
+"προστασία ανάκτησης μνήμης cgroup και προτεραιότητα προσκηνίου — δεν "
+"κλειδώνει στατικά τη RAM"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +561,12 @@ msgid "Resize"
 msgstr "Μεταμερσμός"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Η αλλαγή μεγέθους είναι κλειδωμένη, καθώς αυτό το αρχείο είναι ο ρυθμισμένος στόχος επαναφοράς κρυπτοσύνης"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Η αλλαγή μεγέθους είναι κλειδωμένη, καθώς αυτό το αρχείο είναι ο ρυθμισμένος "
+"στόχος επαναφοράς κρυπτοσύνης"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +591,13 @@ msgid "Retry"
 msgstr "Επαναδοκιμή"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Επισκόπηση των διαμερισμάτων εικονικής μνήμης που διαχειρίζεται ο εγκαταστάτης και διαχείριση του παλαιού συμπληρωματικού αρχείου εικονικής μνήμης"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Επισκόπηση των διαμερισμάτων εικονικής μνήμης που διαχειρίζεται ο "
+"εγκαταστάτης και διαχείριση του παλαιού συμπληρωματικού αρχείου εικονικής "
+"μνήμης"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -553,11 +621,17 @@ msgstr "Μέγεθος (MiB)"
 
 #: src/views/memory_protection_view.rs:164
 msgid "Some choices are overridden by administrator or personal configuration."
-msgstr "Ορισμένες επιλογές παρακάμπτονται από ρυθμίσεις διαχειριστή ή προσωπικές ρυθμίσεις."
+msgstr ""
+"Ορισμένες επιλογές παρακάμπτονται από ρυθμίσεις διαχειριστή ή προσωπικές "
+"ρυθμίσεις."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Δεν ήταν δυνατή η ανάγνωση ορισμένων προσωπικών ρυθμίσεων εφαρμογών. Μπορείτε ακόμα να αλλάξετε τις ρυθμίσεις συστήματος."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση ορισμένων προσωπικών ρυθμίσεων εφαρμογών. "
+"Μπορείτε ακόμα να αλλάξετε τις ρυθμίσεις συστήματος."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -624,7 +698,8 @@ msgstr ""
 "Το πακέτο 'anduinos-swap-config' δεν είναι εγκατεστημένο.\n"
 "\n"
 "Οι αλλαγές στο Zram δεν μπορούν να εφαρμοστούν ή να διατηρηθούν χωρίς αυτό.\n"
-"Εγκαταστήστε το 'anduinos-swap-config' για να διαχειρίζεστε το zram από αυτό το GUI."
+"Εγκαταστήστε το 'anduinos-swap-config' για να διαχειρίζεστε το zram από αυτό "
+"το GUI."
 
 #: src/swap/persist.rs:133
 msgid ""
@@ -635,24 +710,40 @@ msgid ""
 msgstr ""
 "Το πακέτο 'anduinos-swap-config' δεν είναι εγκατεστημένο.\n"
 "\n"
-"Οι αλλαγές στο Zswap δεν μπορούν να εφαρμοστούν ή να διατηρηθούν χωρίς αυτό.\n"
-"Εγκαταστήστε το 'anduinos-swap-config' για να διαχειρίζεστε το zswap από αυτό το GUI."
+"Οι αλλαγές στο Zswap δεν μπορούν να εφαρμοστούν ή να διατηρηθούν χωρίς "
+"αυτό.\n"
+"Εγκαταστήστε το 'anduinos-swap-config' για να διαχειρίζεστε το zswap από "
+"αυτό το GUI."
 
 #: src/views/memory_protection_view.rs:634
 msgid "The resource services do not match the saved setting."
-msgstr "Η κατάσταση των υπηρεσιών πόρων δεν αντιστοιχεί στην αποθηκευμένη ρύθμιση."
+msgstr ""
+"Η κατάσταση των υπηρεσιών πόρων δεν αντιστοιχεί στην αποθηκευμένη ρύθμιση."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Αυτό το αρχείο εικονικής μνήμης είναι ο ρυθμισμένος στόχος επαναφοράς κρυπτοσύνης. Η απενεργοποίησή του θα καταστρέψει την κρυπτοσύνη. Συνέχεια;"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Αυτό το αρχείο εικονικής μνήμης είναι ο ρυθμισμένος στόχος επαναφοράς "
+"κρυπτοσύνης. Η απενεργοποίησή του θα καταστρέψει την κρυπτοσύνη. Συνέχεια;"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Αυτό το αρχείο εικονικής μνήμης είναι ο ρυθμισμένος στόχος επαναφοράς κρυπτοσύνης. Το φυσικό του offset θα άλλαζε, οπότε η αλλαγή μεγέθους αποκλείεται μέχρι να απενεργοποιηθεί η κρυπτοσύνη."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Αυτό το αρχείο εικονικής μνήμης είναι ο ρυθμισμένος στόχος επαναφοράς "
+"κρυπτοσύνης. Το φυσικό του offset θα άλλαζε, οπότε η αλλαγή μεγέθους "
+"αποκλείεται μέχρι να απενεργοποιηθεί η κρυπτοσύνη."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Αυτό θα αφαιρέσει αμέσως το {0} και θα εκκαθαρίσει το περιεχόμενο του στην εικονική μνήμη δίσκου. Συνέχεια;"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Αυτό θα αφαιρέσει αμέσως το {0} και θα εκκαθαρίσει το περιεχόμενο του στην "
+"εικονική μνήμη δίσκου. Συνέχεια;"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -664,7 +755,8 @@ msgstr "Τύπος"
 
 #: src/views/swap_view.rs:802
 msgid "Unavailable on {0}; the swap partition remains active"
-msgstr "Δεν είναι διαθέσιμο στο {0}· ο τομέας εικονικής μνήμης παραμένει ενεργός"
+msgstr ""
+"Δεν είναι διαθέσιμο στο {0}· ο τομέας εικονικής μνήμης παραμένει ενεργός"
 
 #: src/views/dashboard_view.rs:576
 msgid "Unsupported"
@@ -680,11 +772,17 @@ msgstr "Ρυθμίσεις εικονικής μνήμης"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Προειδοποίηση: Αυτό θα καταναλώσει μνήμη συστήματος και μπορεί να προκαλέσει αστάθεια"
+msgstr ""
+"Προειδοποίηση: Αυτό θα καταναλώσει μνήμη συστήματος και μπορεί να προκαλέσει "
+"αστάθεια"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Όταν η RAM γεμίσει, ο πυρήνας μπορεί να τερματίσει εφαρμογές. Ενεργοποιήστε την εικονική μνήμη δίσκου για αξιόπιστο δίκτυο ασφαλείας."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Όταν η RAM γεμίσει, ο πυρήνας μπορεί να τερματίσει εφαρμογές. Ενεργοποιήστε "
+"την εικονική μνήμη δίσκου για αξιόπιστο δίκτυο ασφαλείας."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +798,30 @@ msgid "Zram and Zswap are both active"
 msgstr "Το Zram και το Zswap είναι και τα δύο ενεργά"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Το Zram και το Zswap είναι αμοιβαίως αποκλειόμενα — καθένα δημιουργεί το δικό του συμπιεσμένο pool RAM. Η ταυτόχρονη χρήση τους χάνει CPU και μπορεί να προκαλέσει σοβαρή ανακάμψη μνήμης (thrashing). Απενεργοποιήστε το ένα από τα δύο."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Το Zram και το Zswap είναι αμοιβαίως αποκλειόμενα — καθένα δημιουργεί το "
+"δικό του συμπιεσμένο pool RAM. Η ταυτόχρονη χρήση τους χάνει CPU και μπορεί "
+"να προκαλέσει σοβαρή ανακάμψη μνήμης (thrashing). Απενεργοποιήστε το ένα από "
+"τα δύο."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Η διαμόρφωση Zram αποθηκεύτηκε. Η συσκευή θα δημιουργηθεί σύντομα."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Το Zram είναι ενεργό αλλά η τιμή swappiness είναι {0} αντί για {1}. Ορίστε την σε {1} για να προτιμάται η γρήγορη συμπιεσμένη RAM για εικονική μνήμη — η απώλεια του cache αρχείων όταν υπάρχει διαθέσιμο Zram υποβαθμίζει την απόδοση I/O."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Το Zram είναι ενεργό αλλά η τιμή swappiness είναι {0} αντί για {1}. Ορίστε "
+"την σε {1} για να προτιμάται η γρήγορη συμπιεσμένη RAM για εικονική μνήμη — "
+"η απώλεια του cache αρχείων όταν υπάρχει διαθέσιμο Zram υποβαθμίζει την "
+"απόδοση I/O."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +853,12 @@ msgid "for {0} GiB RAM"
 msgstr "για {0} GiB RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = γρήγορο (συνιστάται), zstd = καλύτερη αναλογία συμπίεσης, lzo = παλαιό. Η αλλαγή απαιτεί επανεκκίνηση του zswap."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = γρήγορο (συνιστάται), zstd = καλύτερη αναλογία συμπίεσης, lzo = "
+"παλαιό. Η αλλαγή απαιτεί επανεκκίνηση του zswap."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +890,8 @@ msgstr "με Zram"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "με ενεργό Zram — προτίμηση γρήγορης συμπιεσμένης RAM έναντι του buffer δίσκου"
+msgstr ""
+"με ενεργό Zram — προτίμηση γρήγορης συμπιεσμένης RAM έναντι του buffer δίσκου"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +910,269 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · αποθηκεύτηκε {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — διαχειρίζεται από τον εγκαταστάτη· το μέγεθος δεν μπορεί να αλλάξει ενώ το σύστημα είναι σε λειτουργία"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — διαχειρίζεται από τον εγκαταστάτη· το μέγεθος δεν μπορεί να αλλάξει "
+"ενώ το σύστημα είναι σε λειτουργία"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Η απενεργοποίηση του swap θα σπάσει την ηibernation. Συνέχεια;"
+msgid "(Recommended)"
+msgstr "(Προτεινόμενο)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Εναλλαγή Δίσκου"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Ενεργό ({0} · δεξαμενή {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Μέγεθος εικονικής μνήμης"
+msgid "Active in physical RAM"
+msgstr "Ενεργό στη φυσική RAM"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Συνιστάται: {0} GiB εικονικής μνήμης, τιμή swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Ρύθμιση στο Swap δίσκου"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Δημιουργία συσκευής Zram…"
+msgid "Apply Zswap Settings"
+msgstr "Εφαρμογή ρυθμίσεων Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Καταστροφή συσκευής Zram…"
+msgid "Apps"
+msgstr "Εφαρμογές"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Αρχείο εικονικής μνήμης στον δίσκο — η τελευταία γραμμή άμυνας όταν η RAM είναι γεμάτη"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Πιστοποιηθείτε μία φορά για ανάγνωση ταχύτητας, κατασκευαστή και κωδικών της φυσικής RAM μέσω dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Η αναστολή λειτουργίας δεν εντοπίστηκε — προτεινόμενη τιμή: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Υγεία μπαταρίας: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "Ενεργό"
+msgid "CONFIGURATION"
+msgstr "ΔΙΑΜΟΡΦΩΣΗ"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Συμπίεση συστήματος cache write-back για swap"
+msgid "Charge cycles: {0}"
+msgstr "Κύκλοι φόρτισης: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Μνήμη cache συσταλμένης ανάγνωσης/εγγραφής — αναλαμβάνει σελίδες πριν την εικονική μνήμη δίσκου"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Κάντε κλικ στο «Ξεκλείδωμα στοιχείων DIMM» για ταχύτητα και κατασκευαστή"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Πόση RAM μπορεί να χρησιμοποιήσει ο zswap για συμπιεσμένες σελίδες"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Συμπιέζει σελίδες swap στη RAM πριν την εγγραφή στο swap δίσκου. Χρησιμοποιήστε Zram ή Zswap, όχι και τα δύο."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Μέγιστο pool (% της RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "Λόγος συμπίεσης: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Δεν υπάρχουν συσκευές zram. Δημιουργήστε μία για να ενεργοποιήσετε τη συσταλμένη εικονική μνήμη RAM."
+msgid "Configure Disk Swap"
+msgstr "Διαμόρφωση swap δίσκου"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Ανακτήστε μνήμη δεξαμενής swap όταν το σύστημα υφίσταται φόρτο"
+msgid "Configure ZRAM"
+msgstr "Διαμόρφωση ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Αλλαγή μεγέθους αρχείου εικονικής μνήμης…"
+msgid "Cooling Fan"
+msgstr "Ανεμιστήρας ψύξης"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Διαμόρφωση Zswap"
+msgid "Disk"
+msgstr "Δίσκος"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "Το lzo-rle είναι το ταχύτερο, το zstd εξοικονομεί περισσότερο χώρο"
+msgid "Disk Swap"
+msgstr "Swap δίσκου"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Χώρος δίσκου: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Το swap δίσκου και η συμπίεση μνήμης είναι ενεργά και ρυθμισμένα για ομαλή απόκριση επιφάνειας εργασίας."
+
+msgid "Disk swap usage"
+msgstr "Χρήση swap δίσκου"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Ενεργοποιήστε το Zram για γρήγορο συμπιεσμένο swap στη μνήμη — μειώνει δραστικά το I/O δίσκου υπό φόρτο."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Γρήγορο · Καλός λόγος — Εναλλακτική για υπολογιστές"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Γρήγορο · Παλαιότερο — Προτιμήστε lz4 ή lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Ταχύτερη αποσυμπίεση · Καλός λόγος — Προτεινόμενο"
+
+msgid "Filter applications…"
+msgstr "Φιλτράρισμα εφαρμογών…"
+
+msgid "Idle"
+msgstr "Αδρανές"
+
+msgid "Idle · {0}"
+msgstr "Αδρανές · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Ανενεργό — αμοιβαία αποκλειόμενο με το Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Ρύθμιση swap πυρήνα"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Ζωντανή τοπολογία μνήμης υλικού, υγεία swap και κορυφαίοι καταναλωτές"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Ζωντανή χρήση φυσικής RAM, συμπιεσμένου ZRAM και swap δίσκου ανά εφαρμογή"
+
+msgid "MONITOR"
+msgstr "ΠΑΡΑΚΟΛΟΥΘΗΣΗ"
+
+msgid "Memory Compression"
+msgstr "Συμπίεση μνήμης"
+
+msgid "Memory Usage"
+msgstr "Χρήση μνήμης"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Μέτρια ταχύτητα · Καλύτερος λόγος — Ιδανικό για μικρή RAM"
+
+msgid "Mounted: {0}"
+msgstr "Προσαρτημένο: {0}"
+
+msgid "No matching applications found"
+msgstr "Δεν βρέθηκαν αντίστοιχες εφαρμογές"
+
+msgid "No memory compression enabled"
+msgstr "Δεν έχει ενεργοποιηθεί συμπίεση μνήμης"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Μη διαμορφωμένο (προαιρετικό — απαιτεί ≥ {0} GiB swap επαναφοράς)"
+
+msgid "Open ZRAM"
+msgstr "Άνοιγμα ZRAM"
+
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+msgid "Part: {0}"
+msgstr "Κωδικός: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "Χρήση φυσικής RAM: {0} (αποθηκεύει {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Κατανάλωση ισχύος: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Έτοιμο — στόχος επαναφοράς {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Απαιτεί ενεργό swap δίσκου για να τεθεί σε ισχύ"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Απαιτεί ενεργό swap δίσκου — αμοιβαία αποκλειόμενο με το Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Ελέγξτε τις κατατμήσεις swap του εγκαταστάτη, διαχειριστείτε προαιρετικά αρχεία swap, την ετοιμότητα αδρανοποίησης και το swappiness πυρήνα"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Εμφάνιση κορυφαίων {0} από {1} εφαρμογές · RSS {2} · Σε swap {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Πιο αργή εγγραφή · Υψηλός λόγος — Φόρτοι διακομιστών"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Πιο αργό · Υψηλός λόγος — Αποφύγετε σε επιτραπέζιους"
+
+msgid "Sort: Physical RAM"
+msgstr "Ταξινόμηση: Φυσική RAM"
+
+msgid "Sort: Swapped"
+msgstr "Ταξινόμηση: Σε swap"
+
+msgid "Sort: Total Footprint"
+msgstr "Ταξινόμηση: Συνολικό αποτύπωμα"
+
+msgid "Suspend-to-disk status"
+msgstr "Κατάσταση αδρανοποίησης στον δίσκο"
+
+msgid "Swap Storage"
+msgstr "Αποθήκευση swap"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Πολύ μικρό swap για αδρανοποίηση (απαιτεί ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap: Κανένα"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Σε swap {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Σε swap {0} (~{1} στο ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Αδρανοποίηση: {2}"
+
+msgid "TOOLS"
+msgstr "ΕΡΓΑΛΕΙΑ"
+
+msgid "Temperature: {0} °C"
+msgstr "Θερμοκρασία: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Νήματα: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Κορυφαίοι καταναλωτές μνήμης"
+
+msgid "Unlock DIMM details"
+msgstr "Ξεκλείδωμα στοιχείων DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Δεν υποστηρίζεται από το υλικολογισμικό ή το κλείδωμα πυρήνα"
+
+msgid "Usage: {0}"
+msgstr "Χρήση: {0}"
+
+msgid "Use recommended"
+msgstr "Χρήση προτεινόμενου"
+
+msgid "Vendor: {0}"
+msgstr "Κατασκευαστής: {0}"
+
+msgid "View all"
+msgstr "Προβολή όλων"
+
+msgid "Virtual Memory"
+msgstr "Εικονική μνήμη"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Προειδοποίηση: τόσο το Zram όσο και το Zswap είναι ενεργά — απενεργοποιήστε το ένα"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Όταν η RAM γεμίσει, ο πυρήνας μπορεί να τερματίσει εφαρμογές. Ενεργοποιήστε το swap δίσκου για αξιόπιστη προστασία."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM στη RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "Το ZRAM δεν έχει διαμορφωθεί"
+
+msgid "ZRAM pool: {0}"
+msgstr "Δεξαμενή ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Τα Zram και Zswap αλληλοαποκλείονται — η ταυτόχρονη λειτουργία δημιουργεί ανταγωνιστικές συμπιεσμένες δεξαμενές και σπαταλά CPU. Απενεργοποιήστε ένα από τα δύο."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Το Zram είναι ενεργό, αλλά το swappiness είναι {0} αντί για {1}. Αυξήστε το σε {1} για να προτιμάται η γρήγορη συμπιεσμένη RAM αντί της απόρριψης της κρυφής μνήμης αρχείων."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (εναλλακτική συμπιεσμένη κρυφή μνήμη)"
+
+msgid "Zswap configuration"
+msgstr "Διαμόρφωση Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% από {1} GiB RAM — προτεινόμενο)"
+
+msgid "{0} processes"
+msgstr "{0} διεργασίες"
+
+msgid "{0} procs"
+msgstr "{0} διεργ."

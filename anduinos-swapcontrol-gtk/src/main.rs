@@ -1,5 +1,6 @@
 mod application;
 mod config;
+mod glass;
 mod i18n;
 mod progress_dialog;
 mod swap;

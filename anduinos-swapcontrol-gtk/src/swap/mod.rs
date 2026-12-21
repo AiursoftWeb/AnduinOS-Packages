@@ -1,4 +1,6 @@
+pub mod consumers;
 pub mod exec;
+pub mod hardware_topology;
 pub mod hibernation;
 pub mod persist;
 pub mod ram_info;
