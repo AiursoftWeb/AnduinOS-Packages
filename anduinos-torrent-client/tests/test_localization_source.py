@@ -1,5 +1,7 @@
 import gettext
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -72,30 +74,38 @@ class LocalizationSourceTests(unittest.TestCase):
         self.assertEqual([], missing)
 
     def test_compiled_mo_plurals_and_eta_render_correctly(self):
-        def load_mo(locale_name: str) -> gettext.GNUTranslations:
-            mo = ROOT / f"locale/{locale_name}/LC_MESSAGES/anduinos-torrent-client.mo"
-            with mo.open("rb") as fh:
-                return gettext.GNUTranslations(fh)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
 
-        ru = load_mo("ru_RU")
-        self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 1), "{count} передача")
-        self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 2), "{count} передачи")
-        self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 5), "{count} передач")
-        self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 21), "{count} передача")
-        self.assertEqual(ru.gettext("{hours}h {mins}m"), "{hours} ч {mins} мин")
+            def load_mo(locale_name: str) -> gettext.GNUTranslations:
+                po = ROOT / f"po/{locale_name}.po"
+                mo = tmp / f"{locale_name}.mo"
+                subprocess.run(
+                    ["msgfmt", "--check", str(po), "-o", str(mo)],
+                    check=True,
+                )
+                with mo.open("rb") as fh:
+                    return gettext.GNUTranslations(fh)
 
-        pl = load_mo("pl_PL")
-        self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 1), "{count} peer")
-        self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 3), "{count} peery")
-        self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 5), "{count} peerów")
+            ru = load_mo("ru_RU")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 1), "{count} передача")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 2), "{count} передачи")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 5), "{count} передач")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 21), "{count} передача")
+            self.assertEqual(ru.gettext("{hours}h {mins}m"), "{hours} ч {mins} мин")
 
-        ar = load_mo("ar_SA")
-        self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 2), "قرينان ({count})")
-        self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 5), "{count} أقران")
+            pl = load_mo("pl_PL")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 1), "{count} peer")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 3), "{count} peery")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 5), "{count} peerów")
 
-        zh = load_mo("zh_CN")
-        self.assertEqual(zh.gettext("{days}d {hours}h"), "{days}天 {hours}小时")
-        self.assertEqual(zh.gettext("{mins}m {secs}s"), "{mins}分 {secs}秒")
+            ar = load_mo("ar_SA")
+            self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 2), "قرينان ({count})")
+            self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 5), "{count} أقران")
+
+            zh = load_mo("zh_CN")
+            self.assertEqual(zh.gettext("{days}d {hours}h"), "{days}天 {hours}小时")
+            self.assertEqual(zh.gettext("{mins}m {secs}s"), "{mins}分 {secs}秒")
 
 
 if __name__ == "__main__":
