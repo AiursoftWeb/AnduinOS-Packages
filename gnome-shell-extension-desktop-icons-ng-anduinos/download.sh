@@ -73,12 +73,13 @@ PYEOF
             "$script_dir/patches/01-avoid-startup-dbus-blocking-and-watchdog-livelock.patch" \
             "$script_dir/patches/02-stabilize-wayland-desktop-window-and-inhibit-suspend.patch" \
             "$script_dir/patches/03-reuse-grid-windows-and-fix-wayland-scaling.patch" \
-            "$script_dir/patches/04-require-dual-gpu-for-discrete-gpu-menu.patch"; do
+            "$script_dir/patches/04-require-dual-gpu-for-discrete-gpu-menu.patch" \
+            "$script_dir/patches/05-activate-settings-panels-without-token-loss.patch"; do
             patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 < "$patch_file"
         done
         if [[ "$suite" == stonking ]]; then
             patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
-                < "$script_dir/patches/05-add-appearance-settings-menu.patch"
+                < "$script_dir/patches/06-add-appearance-settings-menu.patch"
 
             # Inject 28 official non-source language translations for
             # "Appearance Settings" into ding.mo (Stonking GTK 4 menu only).

@@ -80,7 +80,12 @@ export default {
 `);
 writeFile('stubs/giounix.js', `
 export const state = {
-    availableApps: new Set(['anduinos-appearance.desktop']),
+    availableApps: new Set([
+        'anduinos-appearance.desktop',
+        'org.gnome.Settings.desktop',
+        'gnome-background-panel.desktop',
+        'gnome-display-panel.desktop',
+    ]),
     launched: [],
 };
 export default {
@@ -99,6 +104,24 @@ export default {
     },
 };
 `);
+writeFile('stubs/gio.js', `
+import RealGio from 'gi://Gio';
+export const dbusCalls = [];
+const fakeSession = {
+    call(busName, objectPath, ifaceName, methodName, params, replyType, flags, timeout, cancellable, cb) {
+        dbusCalls.push({busName, objectPath, ifaceName, methodName, params: params ? params.recursiveUnpack() : null, flags});
+        if (cb)
+            cb({call_finish() { return null; }}, null);
+    },
+};
+export default new Proxy(RealGio, {
+    get(target, prop) {
+        if (prop === 'DBus')
+            return {session: fakeSession};
+        return target[prop];
+    },
+});
+`);
 
 const menuHelperSrc = readExt('app/menuHelper.js')
     .replace("import * as Prefs from './preferences.js';", "import * as Prefs from './stubs/prefs.js';");
@@ -106,6 +129,7 @@ writeFile('menuHelper.js', menuHelperSrc);
 
 const desktopMenuSrc = readExt('app/desktopMenu.js')
     .replace("import * as DBusUtils from './dbusUtils.js';", "import * as DBusUtils from './stubs/dbusUtils.js';")
+    .replace("import Gio from 'gi://Gio';", "import Gio from './stubs/gio.js';")
     .replace("import GioUnix from 'gi://GioUnix';", "import GioUnix from './stubs/giounix.js';")
     .replace("import Gtk from 'gi://Gtk?version=4.0';", "import Gtk from './stubs/gtk.js';")
     .replace("import Gdk from 'gi://Gdk?version=4.0';", "import Gdk from './stubs/gdk.js';")
@@ -117,6 +141,7 @@ const desktopMenuPath = writeFile('desktopMenu.js', desktopMenuSrc);
 
 const {DesktopMenu} = await import(`file://${desktopMenuPath}`);
 const {state: gioUnixState} = await import(`file://${tmpDir}/stubs/giounix.js`);
+const {dbusCalls} = await import(`file://${tmpDir}/stubs/gio.js`);
 const {launchContexts} = await import(`file://${tmpDir}/stubs/gdk.js`);
 
 const actions = new Map();
@@ -185,4 +210,56 @@ const realAppInfo = GioUnix.DesktopAppInfo.new('anduinos-appearance.desktop');
 assert(realAppInfo !== null, 'real GioUnix.DesktopAppInfo must resolve NoDisplay=true anduinos-appearance.desktop');
 assert(realAppInfo.get_nodisplay() === true, 'shipped anduinos-appearance.desktop is expected to have NoDisplay=true');
 
-print('4 GTK4 DING desktop menu behavioral cases passed');
+// Case 5: change-background selects the background panel via D-Bus
+// launch-panel (empty platform_data) and activates org.gnome.Settings.desktop
+// so Wayland activation tokens are preserved even when Settings is minimized.
+gioUnixState.availableApps.add('org.gnome.Settings.desktop');
+gioUnixState.availableApps.add('gnome-background-panel.desktop');
+gioUnixState.availableApps.add('gnome-display-panel.desktop');
+gioUnixState.launched.length = 0;
+dbusCalls.length = 0;
+launchContexts.length = 0;
+
+const bgAction = actions.get('change-background');
+assert(bgAction !== undefined, 'change-background action must be registered');
+bgAction.activate(null);
+assert(dbusCalls.length === 1, `expected 1 D-Bus call for change-background, got ${dbusCalls.length}`);
+assert(dbusCalls[0].busName === 'org.gnome.Settings', 'must target org.gnome.Settings');
+assert(dbusCalls[0].objectPath === '/org/gnome/Settings', 'must target /org/gnome/Settings');
+assert(dbusCalls[0].ifaceName === 'org.gtk.Actions', 'must use org.gtk.Actions');
+assert(dbusCalls[0].methodName === 'Activate', 'must invoke Activate');
+assert(dbusCalls[0].params[0] === 'launch-panel', 'action name must be launch-panel');
+assert(dbusCalls[0].params[1][0][0] === 'background', 'panel id must be background');
+assert(Object.keys(dbusCalls[0].params[2]).length === 0, 'launch-panel must pass empty platform_data');
+assert(gioUnixState.launched.length === 1, 'must launch exactly 1 desktop app');
+assert(gioUnixState.launched[0].desktopId === 'org.gnome.Settings.desktop', 'must activate org.gnome.Settings.desktop');
+assert(launchContexts.length === 1 && launchContexts[0].timestamp === 0, 'launch context must set Gdk.CURRENT_TIME');
+
+// Case 6: display-settings uses the same token-preserving D-Bus +
+// org.gnome.Settings.desktop activation path for the display panel.
+const displayAction = actions.get('display-settings');
+assert(displayAction !== undefined, 'display-settings action must be registered');
+displayAction.activate(null);
+assert(dbusCalls.length === 2, `expected 2 D-Bus calls after display-settings, got ${dbusCalls.length}`);
+assert(dbusCalls[1].params[0] === 'launch-panel' && dbusCalls[1].params[1][0][0] === 'display', 'panel id must be display');
+assert(gioUnixState.launched.length === 2, 'must launch org.gnome.Settings.desktop for display-settings');
+assert(gioUnixState.launched[1].desktopId === 'org.gnome.Settings.desktop', 'display-settings must activate org.gnome.Settings.desktop');
+
+// Case 7: When org.gnome.Settings.desktop is missing, both actions fall back
+// to their respective panel desktop files without making D-Bus calls.
+gioUnixState.availableApps.delete('org.gnome.Settings.desktop');
+bgAction.activate(null);
+displayAction.activate(null);
+assert(dbusCalls.length === 2, 'fallback path must not call org.gnome.Settings over D-Bus');
+assert(gioUnixState.launched.length === 4, 'fallback path must launch panel desktop files');
+assert(gioUnixState.launched[2].desktopId === 'gnome-background-panel.desktop', 'background fallback desktopId mismatch');
+assert(gioUnixState.launched[3].desktopId === 'gnome-display-panel.desktop', 'display fallback desktopId mismatch');
+
+// Case 8: When both org.gnome.Settings.desktop and fallback panel desktop
+// files are missing, activating degrades safely without throwing.
+gioUnixState.availableApps.clear();
+bgAction.activate(null);
+displayAction.activate(null);
+assert(gioUnixState.launched.length === 4, 'missing settings apps must not launch');
+
+print('8 GTK4 DING desktop menu behavioral cases passed');

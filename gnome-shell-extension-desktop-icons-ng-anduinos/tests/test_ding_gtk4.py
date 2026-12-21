@@ -54,6 +54,7 @@ class DingGtk4PackageTests(unittest.TestCase):
             dbus_js = (ext_dir / "app/dbusUtils.js").read_text(encoding="utf-8")
             dm_js = (ext_dir / "app/desktopManager.js").read_text(encoding="utf-8")
             dg_js = (ext_dir / "app/desktopGrid.js").read_text(encoding="utf-8")
+            menu_js = (ext_dir / "app/desktopMenu.js").read_text(encoding="utf-8")
             em_js = (ext_dir / "emulateX11WindowType.js").read_text(encoding="utf-8")
 
             self.assertNotIn("force_exit()", ext_js)
@@ -67,6 +68,10 @@ class DingGtk4PackageTests(unittest.TestCase):
             self.assertIn("find_program_in_path('nautilus')", dm_js)
             self.assertIn("resizeWindow(", dm_js)
             self.assertIn("resizeWindow(desktopDescription)", dg_js)
+            self.assertIn("_launchSettingsPanel('background', 'gnome-background-panel.desktop')", menu_js)
+            self.assertIn("_launchSettingsPanel('display', 'gnome-display-panel.desktop')", menu_js)
+            self.assertIn("org.gnome.Settings.desktop", menu_js)
+            self.assertIn("launch-panel", menu_js)
             self.assertIn("Clutter.Clone", em_js)
             self.assertIn("_updateTargetCoordinates", em_js)
 
@@ -220,7 +225,7 @@ class DingGtk4PackageTests(unittest.TestCase):
                 timeout=30,
             )
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-            self.assertIn("4 GTK4 DING desktop menu behavioral cases passed", res.stdout)
+            self.assertIn("8 GTK4 DING desktop menu behavioral cases passed", res.stdout)
 
 
 if __name__ == "__main__":
