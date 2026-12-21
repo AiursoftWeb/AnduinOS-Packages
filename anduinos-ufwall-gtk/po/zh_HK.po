@@ -884,3 +884,36 @@ msgstr "條規則"
 
 msgid "Edit"
 msgstr "編輯"
+
+msgid "Deny (Silent)"
+msgstr "靜默攔截（不回應）"
+
+msgid "Reject (Notify)"
+msgstr "明確拒絕（通知對方）"
+
+msgid "Limit (Rate)"
+msgstr "限流（防暴力連線）"
+
+msgid "Silently drops unmatched traffic without replying (recommended)"
+msgstr "靜默丟棄未符合規則的流量且不回應（建議）"
+
+msgid "Allows all unmatched incoming connections"
+msgstr "允許所有未符合規則的傳入連線"
+
+msgid "Silently drops unmatched traffic without replying"
+msgstr "靜默丟棄未符合規則的流量且不回應"
+
+msgid "Allows all unmatched outgoing connections (recommended)"
+msgstr "允許所有未符合規則的傳出連線（建議）"
+
+msgid "Blocks traffic and immediately sends a refusal reply"
+msgstr "攔截流量並立即向對方回覆拒絕訊號"
+
+msgid "Silently drops matching traffic without replying"
+msgstr "靜默丟棄符合規則的流量且不回應"
+
+msgid "Permits matching traffic"
+msgstr "允許符合規則的流量通過"
+
+msgid "Rate-limits repeated connections (recommended for SSH)"
+msgstr "限制短時間內的重複連線頻率（建議用於 SSH）"

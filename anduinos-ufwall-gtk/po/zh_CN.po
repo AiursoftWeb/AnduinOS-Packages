@@ -911,3 +911,36 @@ msgstr "条规则"
 
 msgid "Edit"
 msgstr "编辑"
+
+msgid "Deny (Silent)"
+msgstr "静默拦截（不回应）"
+
+msgid "Reject (Notify)"
+msgstr "明确拒绝（告知对方）"
+
+msgid "Limit (Rate)"
+msgstr "限流（防暴力连接）"
+
+msgid "Silently drops unmatched traffic without replying (recommended)"
+msgstr "静默丢弃未匹配的流量且不回应（推荐）"
+
+msgid "Allows all unmatched incoming connections"
+msgstr "允许所有未匹配的入站连接"
+
+msgid "Silently drops unmatched traffic without replying"
+msgstr "静默丢弃未匹配的流量且不回应"
+
+msgid "Allows all unmatched outgoing connections (recommended)"
+msgstr "允许所有未匹配的出站连接（推荐）"
+
+msgid "Blocks traffic and immediately sends a refusal reply"
+msgstr "拦截流量并立即向对方返回拒绝信号"
+
+msgid "Silently drops matching traffic without replying"
+msgstr "静默丢弃匹配的流量且不回应"
+
+msgid "Permits matching traffic"
+msgstr "允许匹配的流量通过"
+
+msgid "Rate-limits repeated connections (recommended for SSH)"
+msgstr "限制短时间内的重复连接频率（推荐用于 SSH）"

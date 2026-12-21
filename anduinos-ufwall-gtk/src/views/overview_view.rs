@@ -80,6 +80,22 @@ pub fn policy_display(policy: Policy) -> String {
     }
 }
 
+pub fn incoming_policy_subtitle(policy: Policy) -> String {
+    match policy {
+        Policy::Deny => i18n("Silently drops unmatched traffic without replying (recommended)"),
+        Policy::Allow => i18n("Allows all unmatched incoming connections"),
+        Policy::Reject => i18n("Blocks traffic and immediately sends a refusal reply"),
+    }
+}
+
+pub fn outgoing_policy_subtitle(policy: Policy) -> String {
+    match policy {
+        Policy::Deny => i18n("Silently drops unmatched traffic without replying"),
+        Policy::Allow => i18n("Allows all unmatched outgoing connections (recommended)"),
+        Policy::Reject => i18n("Blocks traffic and immediately sends a refusal reply"),
+    }
+}
+
 pub fn format_rule_count(count: usize) -> String {
     if count == 1 {
         format!("1 {}", i18n("rule"))
@@ -422,19 +438,21 @@ impl OverviewView {
 
         let incoming_combo = adw::ComboRow::builder()
             .title(i18n("Incoming"))
+            .subtitle(incoming_policy_subtitle(Policy::Deny))
             .model(&gtk::StringList::new(&[
-                &i18n("Deny"),
+                &i18n("Deny (Silent)"),
                 &i18n("Allow"),
-                &i18n("Reject"),
+                &i18n("Reject (Notify)"),
             ]))
             .build();
 
         let outgoing_combo = adw::ComboRow::builder()
             .title(i18n("Outgoing"))
+            .subtitle(outgoing_policy_subtitle(Policy::Allow))
             .model(&gtk::StringList::new(&[
-                &i18n("Deny"),
+                &i18n("Deny (Silent)"),
                 &i18n("Allow"),
-                &i18n("Reject"),
+                &i18n("Reject (Notify)"),
             ]))
             .build();
 
@@ -582,6 +600,7 @@ impl OverviewView {
                 match result {
                     Ok(_) => {
                         prev.set(selected);
+                        combo_clone.set_subtitle(&incoming_policy_subtitle(policy));
                         if let Some(view) = weak_v.upgrade() {
                             view.trigger_refresh();
                         }
@@ -772,6 +791,7 @@ impl OverviewView {
             match result {
                 Ok(_) => {
                     prev.set(selected);
+                    combo.set_subtitle(&outgoing_policy_subtitle(policy));
                     if let Some(view) = weak_v.upgrade() {
                         view.trigger_refresh();
                     }
@@ -794,6 +814,7 @@ impl OverviewView {
         ) {
             c.block_signal(h);
             c.set_selected(idx);
+            c.set_subtitle(&incoming_policy_subtitle(Policy::from_index(idx)));
             c.unblock_signal(h);
         }
     }
@@ -806,6 +827,7 @@ impl OverviewView {
         ) {
             c.block_signal(h);
             c.set_selected(idx);
+            c.set_subtitle(&outgoing_policy_subtitle(Policy::from_index(idx)));
             c.unblock_signal(h);
         }
     }
@@ -1127,5 +1149,20 @@ mod tests {
             evaluate_protection_state(false, Some(&h), None),
             ProtectionKind::MissingUfw
         );
+    }
+
+    #[test]
+    fn policy_subtitles_distinguish_deny_and_reject() {
+        assert_ne!(
+            incoming_policy_subtitle(Policy::Deny),
+            incoming_policy_subtitle(Policy::Reject)
+        );
+        assert!(incoming_policy_subtitle(Policy::Deny).contains("Silently drops"));
+        assert!(incoming_policy_subtitle(Policy::Reject).contains("refusal"));
+        assert_ne!(
+            outgoing_policy_subtitle(Policy::Deny),
+            outgoing_policy_subtitle(Policy::Reject)
+        );
+        assert!(outgoing_policy_subtitle(Policy::Allow).contains("recommended"));
     }
 }

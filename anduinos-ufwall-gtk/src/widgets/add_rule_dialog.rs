@@ -96,11 +96,12 @@ impl AddRuleDialog {
             
         let action_combo = adw::ComboRow::builder()
             .title(i18n("Action"))
+            .subtitle(action_subtitle(1))
             .model(&gtk::StringList::new(&[
-                &i18n("Deny"),
+                &i18n("Deny (Silent)"),
                 &i18n("Allow"),
-                &i18n("Reject"),
-                &i18n("Limit"),
+                &i18n("Reject (Notify)"),
+                &i18n("Limit (Rate)"),
             ]))
             .build();
 
@@ -108,6 +109,9 @@ impl AddRuleDialog {
         basic_group.add(&port_entry);
         basic_group.add(&action_combo);
         action_combo.set_selected(1); // Default: Allow
+        action_combo.connect_selected_notify(|combo| {
+            combo.set_subtitle(&action_subtitle(combo.selected()));
+        });
         page.add(&basic_group);
 
         let adv_group = adw::PreferencesGroup::builder().build();
@@ -358,5 +362,27 @@ impl AddRuleDialog {
 impl Default for AddRuleDialog {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+fn action_subtitle(selected: u32) -> String {
+    match selected {
+        0 => i18n("Silently drops matching traffic without replying"),
+        1 => i18n("Permits matching traffic"),
+        2 => i18n("Blocks traffic and immediately sends a refusal reply"),
+        _ => i18n("Rate-limits repeated connections (recommended for SSH)"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::action_subtitle;
+
+    #[test]
+    fn action_subtitles_distinguish_deny_reject_and_limit() {
+        assert_ne!(action_subtitle(0), action_subtitle(2));
+        assert!(action_subtitle(0).contains("Silently drops"));
+        assert!(action_subtitle(2).contains("refusal"));
+        assert!(action_subtitle(3).contains("SSH"));
     }
 }
