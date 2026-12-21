@@ -1,0 +1,99 @@
+DING GTK 4: activate GNOME Settings panels via D-Bus without losing Wayland activation token.
+
+Upstream gnome-control-center's cc_application_command_line() calls
+g_application_activate() on the primary instance, which re-runs
+GApplication::before_emit() with empty local platform_data and overwrites
+GTK 4's Wayland startup_notification_id with NULL. Launching the
+non-DBusActivatable gnome-background-panel.desktop or
+gnome-display-panel.desktop (StartupNotify=true) while Settings is already
+running and minimized therefore drops DING's XDG activation token: Mutter
+refuses to unminimize Settings and keeps the busy/spinning startup cursor
+active until the 15-second startup-notification timeout expires.
+
+Select the requested panel via org.gtk.Actions.Activate('launch-panel') with
+empty platform_data, then activate org.gnome.Settings.desktop (which has
+DBusActivatable=true and invokes org.freedesktop.Application.Activate
+directly, preserving DING's Wayland activation token so Mutter immediately
+unminimizes Settings and completes the startup sequence). Fall back to the
+panel desktop file if org.gnome.Settings.desktop is absent.
+
+Upstream component: https://gitlab.com/rastersoft/desktop-icons-ng
+
+--- a/app/desktopMenu.js
++++ b/app/desktopMenu.js
+@@ -97,6 +97,51 @@
+         );
+     }
+ 
++    _launchSettingsPanel(panelId, fallbackDesktopId) {
++        const display = Gdk.Display.get_default();
++        const context = display ? display.get_app_launch_context() : null;
++        if (context)
++            context.set_timestamp(Gdk.CURRENT_TIME);
++
++        const settingsApp = GioUnix.DesktopAppInfo.new('org.gnome.Settings.desktop');
++        if (settingsApp) {
++            if (Gio.DBus.session) {
++                try {
++                    const panelParam = new GLib.Variant('(sav)', [panelId, []]);
++                    Gio.DBus.session.call(
++                        'org.gnome.Settings',
++                        '/org/gnome/Settings',
++                        'org.gtk.Actions',
++                        'Activate',
++                        new GLib.Variant('(sava{sv})', ['launch-panel', [panelParam], {}]),
++                        null,
++                        Gio.DBusCallFlags.NONE,
++                        -1,
++                        null,
++                        (conn, res) => {
++                            try {
++                                conn.call_finish(res);
++                            } catch (e) {
++                                console.warn(`Failed to select Settings panel '${panelId}': ${e.message}`);
++                            }
++                        }
++                    );
++                } catch (e) {
++                    console.warn(`Failed to request Settings panel '${panelId}': ${e.message}`);
++                }
++            }
++            settingsApp.launch([], context);
++            return;
++        }
++
++        const fallbackApp = GioUnix.DesktopAppInfo.new(fallbackDesktopId);
++        if (!fallbackApp) {
++            console.warn(`${fallbackDesktopId} not found; cannot launch Settings panel '${panelId}'`);
++            return;
++        }
++        fallbackApp.launch([], context);
++    }
++
+     _addActions() {
+         this._addNewAction('changeDesktopIconSettings', null, Prefs.showPreferences);
+         this._addNewAction('new-folder', ['<Control><Shift>n'], () => this._desktopManager.doNewFolder());
+@@ -119,10 +164,7 @@
+             DesktopIconsUtil.launchTerminal(this._desktopDir.get_path(), null);
+         });
+         this._addNewAction('change-background', null, () => {
+-            const desktopFile = GioUnix.DesktopAppInfo.new('gnome-background-panel.desktop');
+-            const context = Gdk.Display.get_default().get_app_launch_context();
+-            context.set_timestamp(Gdk.CURRENT_TIME);
+-            desktopFile.launch([], context);
++            this._launchSettingsPanel('background', 'gnome-background-panel.desktop');
+         });
+         this._addNewAction('show-settings', null, () => {
+             if (GLib.getenv('XDG_CURRENT_DESKTOP').split(':').includes('ubuntu')) {
+@@ -135,10 +177,7 @@
+             }
+         });
+         this._addNewAction('display-settings', null, () => {
+-            const desktopFile = GioUnix.DesktopAppInfo.new('gnome-display-panel.desktop');
+-            const context = Gdk.Display.get_default().get_app_launch_context();
+-            context.set_timestamp(Gdk.CURRENT_TIME);
+-            desktopFile.launch([], context);
++            this._launchSettingsPanel('display', 'gnome-display-panel.desktop');
+         });
+     }
+ 
