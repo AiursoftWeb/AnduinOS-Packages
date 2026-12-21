@@ -1433,10 +1433,6 @@ msgstr "Reutilize uma ESP existente e íntegra sem formatá-la, ou crie uma nova
 msgid "Add a partition"
 msgstr "Adicionar uma partição"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "Escolha um intervalo disponível, a posição inicial exata e o tamanho. Nada será gravado até a instalação começar."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Função"
@@ -1654,10 +1650,6 @@ msgstr "uma ESP com pelo menos 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Conclua o plano: {requirements}."
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "O layout é válido. Somente as operações listadas de redimensionamento, exclusão, criação e formatação serão enviadas ao processo de serviço com privilégios elevados."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2365,3 +2357,15 @@ msgstr "Detalhes técnicos e de partições"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Não foi possível conectar a licenses.anduinos.com e este código não foi encontrado no arquivo offline. Verifique sua conexão com a internet e tente novamente (códigos de prévia exigem acesso à internet)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Personalize as partições abaixo. Nada é gravado até a instalação começar."
+
+msgid "Choose a role, available space, and size."
+msgstr "Escolha uma função, o espaço disponível e o tamanho."
+
+msgid "Exact start position (advanced)"
+msgstr "Posição inicial exata (avançado)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "O layout é válido. Apenas as alterações listadas serão aplicadas quando a instalação começar."

@@ -1432,10 +1432,6 @@ msgstr "正常な既存の ESP をフォーマットせずに再利用するか�
 msgid "Add a partition"
 msgstr "パーティションを追加"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "利用可能な範囲、正確な開始位置、サイズを選択します。インストールが始まるまで書き込みは行われません。"
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "役割"
@@ -1653,10 +1649,6 @@ msgstr "512 MiB 以上の ESP"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "プランを完成してください: {requirements}。"
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "レイアウトは有効です。一覧に示されたサイズ変更、削除、作成、フォーマットだけが特権実行プログラムに送信されます。"
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2364,3 +2356,15 @@ msgstr "技術情報とパーティション詳細"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "licenses.anduinos.com に接続できず、このコードはオフラインアーカイブに見つかりませんでした。インターネット接続を確認して再試行してください（プレビューコードにはインターネット接続が必要です）。"
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "下でパーティションをカスタマイズします。インストールを開始するまでディスクには書き込まれません。"
+
+msgid "Choose a role, available space, and size."
+msgstr "役割、空き領域、サイズを選択してください。"
+
+msgid "Exact start position (advanced)"
+msgstr "正確な開始位置（詳細設定）"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "レイアウトは有効です。インストール開始時に一覧の変更のみが適用されます。"

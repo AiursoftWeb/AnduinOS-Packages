@@ -490,7 +490,12 @@ class Ext4StoragePageTests(unittest.TestCase):
             requests.start.call_args.args[1](workflow, None)
             dispatch_refresh()
 
-            # Verify manual partition creator spinbuttons also reject blank clamp.
+            # Verify manual partition creator spinbuttons (including Start MiB
+            # inside the advanced expander) reject blank clamp.
+            for exp in descendants(page):
+                if isinstance(exp, Gtk.Expander):
+                    exp.set_expanded(True)
+            dispatch_refresh()
             creator_spins = [w for w in descendants(page) if isinstance(w, Gtk.SpinButton)]
             self.assertEqual(len(creator_spins), 2)
             for spin in creator_spins:
@@ -586,3 +591,59 @@ class Ext4StoragePageTests(unittest.TestCase):
             planned = shared["manual_storage_selection_model"].resized_partitions
             self.assertEqual(len(planned), 1)
             self.assertEqual(planned[0].target_size_mib, 30000)
+
+    def test_manual_creator_slider_human_size_collapsed_start_and_clean_copy(self):
+        self.addCleanup(dispatch_refresh)
+        disk = manual_disk()
+        workflow = build_storage_workflow(
+            StorageInventory((disk,), "e" * 64),
+            PlatformProbe(Architecture.AMD64, Firmware.UEFI, SecureBoot.DISABLED),
+            physical_memory_probe=lambda: 8 * 1024**3,
+        )
+        request = Mock()
+        shared = state()
+        shared.update(
+            disk_stable_id=disk.identity.stable_id,
+            disk_size_bytes=disk.identity.expected_size_bytes,
+            disk_topology_digest=disk.topology_digest,
+            manual_storage_selection_model=selection(),
+        )
+        with patch("pages.LatestBackgroundRequest", return_value=request), \
+                patch("pages.bind_storage_target", return_value=False):
+            page = pages.build_advanced_storage_page(shared, Mock())
+            window = Gtk.Window(default_width=1200, default_height=1000)
+            self.addCleanup(window.destroy)
+            window.set_child(page)
+            window.present()
+            dispatch_refresh()
+            request.start.call_args.args[1](workflow, None)
+            dispatch_refresh()
+
+            widgets = list(descendants(page))
+            labels = [w.get_text() for w in widgets if isinstance(w, Gtk.Label)]
+            # Non-Btrfs disk should show the reassuring subtitle, not Btrfs warning.
+            self.assertTrue(any("Customize partitions below" in text for text in labels))
+            self.assertFalse(any("Btrfs shrinking is not supported" in text for text in labels))
+
+            # Start (MiB) is tucked inside a collapsed Gtk.Expander.
+            expander = next(w for w in widgets if isinstance(w, Gtk.Expander))
+            self.assertEqual(expander.get_label(), "Exact start position (advanced)")
+            self.assertFalse(expander.get_expanded())
+
+            # Size slider syncs with SpinButton and updates human-readable preview.
+            scale = next(w for w in widgets if isinstance(w, Gtk.Scale))
+            size_spin = next(w for w in widgets if isinstance(w, Gtk.SpinButton))
+            target_mib = size_spin.get_value_as_int() - 1024
+            scale.set_value(target_mib)
+            dispatch_refresh()
+            self.assertEqual(size_spin.get_value_as_int(), target_mib)
+            labels_after = [w.get_text() for w in descendants(page) if isinstance(w, Gtk.Label)]
+            self.assertTrue(any(text.startswith("≈ ") for text in labels_after))
+
+            # Valid layout shows user-facing copy (no 'privileged executor').
+            status_labels = [w.get_text() for w in descendants(page) if isinstance(w, Gtk.Label)]
+            self.assertTrue(any(
+                "Only the listed changes will be applied when installation begins." in text
+                for text in status_labels
+            ))
+            self.assertFalse(any("privileged executor" in text for text in status_labels))

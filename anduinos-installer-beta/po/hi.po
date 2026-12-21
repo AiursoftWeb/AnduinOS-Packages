@@ -1432,10 +1432,6 @@ msgstr "मौजूदा स्वस्थ ESP को फ़ॉर्मै�
 msgid "Add a partition"
 msgstr "पार्टिशन जोड़ें"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "उपलब्ध सीमा, सटीक आरंभ स्थान और आकार चुनें। इंस्टॉलेशन शुरू होने तक कुछ भी नहीं लिखा जाएगा।"
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "भूमिका"
@@ -1653,10 +1649,6 @@ msgstr "कम से कम 512 MiB का ESP"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "योजना पूरी करें: {requirements}।"
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "लेआउट मान्य है। केवल सूचीबद्ध आकार बदलने, हटाने, बनाने और फ़ॉर्मेट करने की कार्रवाइयाँ ही विशेषाधिकार प्राप्त निष्पादक को भेजी जाएंगी।"
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2364,3 +2356,15 @@ msgstr "तकनीकी और विभाजन विवरण"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "licenses.anduinos.com से संपर्क नहीं हो सका, और यह कोड ऑफ़लाइन संग्रह में नहीं मिला। अपना इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें (प्रीव्यू कोड के लिए इंटरनेट एक्सेस आवश्यक है)।"
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "नीचे विभाजन अनुकूलित करें। इंस्टॉलेशन शुरू होने तक कुछ भी लिखा नहीं जाएगा।"
+
+msgid "Choose a role, available space, and size."
+msgstr "एक भूमिका, उपलब्ध स्थान और आकार चुनें।"
+
+msgid "Exact start position (advanced)"
+msgstr "सटीक प्रारंभ स्थिति (उन्नत)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "लेआउट मान्य है। इंस्टॉलेशन शुरू होने पर केवल सूचीबद्ध परिवर्तन लागू किए जाएंगे।"

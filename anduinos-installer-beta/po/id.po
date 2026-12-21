@@ -1432,10 +1432,6 @@ msgstr "Gunakan kembali ESP yang ada dan sehat tanpa memformatnya, atau buat yan
 msgid "Add a partition"
 msgstr "Tambah partisi"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "Pilih rentang yang tersedia, posisi awal yang tepat, dan ukuran. Tidak ada yang ditulis sampai instalasi dimulai."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Peran"
@@ -1653,10 +1649,6 @@ msgstr "ESP minimal 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Lengkapi rencana: {requirements}."
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "Tata letak partisi valid. Hanya operasi pengubahan ukuran, penghapusan, pembuatan, dan pemformatan yang tercantum yang akan dikirim ke proses layanan dengan hak istimewa."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2364,3 +2356,15 @@ msgstr "Detail teknis & partisi"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Tidak dapat menghubungi licenses.anduinos.com, dan kode ini tidak ditemukan di arsip offline. Periksa koneksi internet Anda lalu coba lagi (kode pratinjau memerlukan akses internet)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Sesuaikan partisi di bawah ini. Tidak ada yang ditulis hingga pemasangan dimulai."
+
+msgid "Choose a role, available space, and size."
+msgstr "Pilih peran, ruang tersedia, dan ukuran."
+
+msgid "Exact start position (advanced)"
+msgstr "Posisi awal tepat (lanjutan)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "Tata letak valid. Hanya perubahan yang tercantum yang akan diterapkan saat pemasangan dimulai."

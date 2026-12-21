@@ -1673,14 +1673,6 @@ msgstr ""
 msgid "Add a partition"
 msgstr "Aggiungi una partizione"
 
-#: src/pages.py:4252
-msgid ""
-"Choose an available range, exact start position, and size. Nothing is "
-"written until installation begins."
-msgstr ""
-"Scegli un intervallo disponibile, la posizione iniziale esatta e la "
-"dimensione. Non verrà scritto nulla finché non inizierà l’installazione."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Ruolo"
@@ -1954,15 +1946,6 @@ msgstr "una ESP di almeno 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Completa il piano: {requirements}."
-
-#: src/pages.py:5222
-msgid ""
-"Layout is valid. Only the listed resizes, deletes, creates and formats will "
-"be sent to the privileged executor."
-msgstr ""
-"Il layout è valido. Al processo di servizio con privilegi elevati verranno "
-"inviate soltanto le operazioni elencate di ridimensionamento, eliminazione, "
-"creazione e formattazione."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2725,3 +2708,15 @@ msgstr "Dettagli tecnici e partizioni"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Impossibile raggiungere licenses.anduinos.com e questo codice non è stato trovato nell'archivio offline. Controlla la connessione Internet e riprova (i codici di anteprima richiedono l'accesso a Internet)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Personalizza le partizioni qui sotto. Non viene scritto nulla finché non inizia l'installazione."
+
+msgid "Choose a role, available space, and size."
+msgstr "Scegli un ruolo, lo spazio disponibile e la dimensione."
+
+msgid "Exact start position (advanced)"
+msgstr "Posizione iniziale esatta (avanzate)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "La disposizione è valida. Solo le modifiche elencate verranno applicate all'avvio dell'installazione."
