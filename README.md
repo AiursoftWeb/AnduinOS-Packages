@@ -100,8 +100,8 @@ User **cannot** install both.  Dpkg removes the Ubuntu package at install time.
 | 11 | `anduinos-gnome-extensions` | `gnome-shell-ubuntu-extensions` | yes | Metapackage — AnduinOS-curated extension set |
 | 13 | `anduinos-software-properties-common` | `software-properties-common` | yes | Patches `add-apt-repository` → `--distro=ubuntu` |
 | 15 | `firefox-anduinos` | `firefox` | — | Mozilla Apt `.deb`, not the snap wrapper |
-| 16 | `firmware-sof-anduinos` | `firmware-sof-signed` | yes | Newer Intel SOF from `thesofproject/sof-bin` |
-| 17 | `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | yes | `1.2.16` vs Ubuntu `1.2.15.3` |
+| 16 | `firmware-sof-anduinos` | `firmware-sof-signed` | yes | Newer Intel SOF from `thesofproject/sof-bin` (monthly stable refresh while Ubuntu 26.04 LTS stays frozen on `2025.12`) |
+| 17 | `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | yes | Pinned at `2026-11-16` (`Syntax <= 8` cap); **scheduled for 2027-04 retirement review** once Ubuntu SRUs catch up |
 | 18 | `plymouth-anduinos` | `plymouth-theme-spinner` | yes | Boot splash in `themes/anduinos/` namespace |
 | 19 | `gnome-shell-extension-appindicator-anduinos` | `gnome-shell-extension-appindicator` | yes | Same UUID: `appindicatorsupport@rgcjonas.gmail.com` |
 | 20 | `gnome-shell-extension-dash-to-panel-anduinos` | `gnome-shell-extension-dash-to-panel` | yes | Same UUID: `dash-to-panel@jderose9.github.com` |
@@ -741,6 +741,8 @@ For a new OS point release, follow the
 | ⏸️ **On-demand only (not monthly)** | `carapace-bin` (`anduinos-bash-guess-command`), GGUF/Whisper weights (`anduinos-why-ai`, `anduinos-whisper-worker`) | Keep pinned; refresh only when deliberately updating the corpus or model |
 
 **Bottom line:** Check the pinned upstreams, DING zip IDs, GNOME version map, and `prod` Firefox freshness monthly. Any changed package needs a higher `<PackageVersion>` before CI publishes it; unchanged published versions are skipped.
+
+**Upstream-override retirement & reuse policy:** Prefer reusing actively maintained Debian/Ubuntu packages directly (e.g., `steam-devices`) instead of maintaining duplicate wrappers. Among existing hardware overrides: keep `firmware-sof-anduinos` refreshed monthly from stable `thesofproject/sof-bin` releases while Ubuntu 26.04 LTS remains frozen on `2025.12`; re-evaluate retiring `alsa-ucm-conf-anduinos` in **2027-04** (currently capped at `2026-11-16` by `libasound2t64` UCM2 `Syntax <= 8` while Canonical ships ongoing SRUs); and keep `anduinos-xbox-controller-driver` (`xpadneo`) while Ubuntu 26.04 LTS lacks `xpadneo-dkms`, re-evaluating upstream `xpadneo-dkms` (introduced in 26.10) alongside the **2027-04** review.
 
 ---
 
