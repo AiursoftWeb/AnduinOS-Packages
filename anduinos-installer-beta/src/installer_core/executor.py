@@ -143,14 +143,6 @@ class InstallerExecutor:
             InstallLanguagePacksStep(self.runner),
             InstallInputMethodStep(self.runner),
         ))
-        if plan.software.install_multimedia_codecs:
-            steps.append(InstallMultimediaCodecsStep(self.runner))
-        if (
-            plan.software.install_third_party_drivers
-            and plan.platform.architecture is Architecture.AMD64
-            and intel_graphics_visible()
-        ):
-            steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
         steps.append(ConfigureGameModeStep(self.runner))
         if self.execution_policy in (
@@ -166,6 +158,14 @@ class InstallerExecutor:
                     UpgradeSystemStep(self.runner),
                 )
             )
+        if plan.software.install_multimedia_codecs:
+            steps.append(InstallMultimediaCodecsStep(self.runner))
+        if (
+            plan.software.install_third_party_drivers
+            and plan.platform.architecture is Architecture.AMD64
+            and intel_graphics_visible()
+        ):
+            steps.append(InstallIntelMediaStep(self.runner))
         if plan.storage.filesystem is Filesystem.BTRFS:
             steps.append(EnsureSnapshotsManagerStep(self.runner))
         if plan.software.install_third_party_drivers:

@@ -123,12 +123,12 @@ class ExecutorPipelineTests(unittest.TestCase):
         pipeline = CapturingStepRunner.captured
         self.assertIn("install-multimedia-codecs", pipeline)
         self.assertLess(
-            pipeline.index("install-input-method"),
+            pipeline.index("upgrade-system"),
             pipeline.index("install-multimedia-codecs"),
         )
         self.assertLess(
             pipeline.index("install-multimedia-codecs"),
-            pipeline.index("configure-system"),
+            pipeline.index("provision-remote-access"),
         )
 
         with patch("installer_core.executor.StepRunner", CapturingStepRunner):

@@ -9216,9 +9216,11 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
     output_notice = Gtk.Label(
         visible=False,
         wrap=True,
+        xalign=0,
         margin_start=12,
         margin_end=12,
         margin_top=8,
+        margin_bottom=8,
     )
     output_notice.add_css_class("error")
     copy_log_button = Gtk.Button(label=_("Copy Log", lang))
