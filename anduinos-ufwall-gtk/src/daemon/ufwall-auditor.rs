@@ -276,21 +276,115 @@ fn enrich_with_process_info(traffic_map: &mut HashMap<(u16, u16, String, String)
                 if let Some(pid) = inode_to_process.get(inode) {
                     stat.pid = Some(*pid);
                     if let Ok(proc) = procfs::process::Process::new(*pid) {
-                        if let Ok(cmd) = proc.cmdline() {
-                            if let Some(name) = cmd.first() {
-                                let basename = std::path::Path::new(name)
-                                    .file_name()
-                                    .unwrap_or_default()
-                                    .to_string_lossy()
-                                    .to_string();
-                                stat.process_name = basename;
-                            }
-                        } else if let Ok(comm) = proc.stat() {
-                            stat.process_name = comm.comm;
-                        }
+                        let exe = proc.exe().ok();
+                        let comm = proc.stat().ok().map(|s| s.comm);
+                        let cmdline = proc.cmdline().ok();
+                        stat.process_name = extract_process_name(
+                            exe.as_deref(),
+                            comm.as_deref(),
+                            cmdline.as_deref(),
+                        );
                     }
                 }
             }
         }
+    }
+}
+
+/// Extract a short, clean process name for display.
+///
+/// Chromium/Electron subprocesses often rewrite `/proc/<pid>/cmdline` into a
+/// single space-separated string containing flags with paths such as
+/// `--gpu-device=/dev/dri/renderD128`. Calling `Path::file_name` directly on
+/// `cmdline[0]` would then slice after `/dev/dri/` and return hundreds of
+/// characters of flags. Prefer `/proc/<pid>/exe` basename first, then
+/// `/proc/<pid>/stat` `comm`, and finally the first whitespace-delimited token
+/// of `cmdline[0]`.
+fn extract_process_name(
+    exe_path: Option<&std::path::Path>,
+    comm: Option<&str>,
+    cmdline: Option<&[String]>,
+) -> String {
+    if let Some(name) = exe_path
+        .and_then(|p| p.file_name())
+        .map(|n| n.to_string_lossy())
+    {
+        let cleaned = name.strip_suffix(" (deleted)").unwrap_or(&name).trim();
+        if !cleaned.is_empty() {
+            return cleaned.to_string();
+        }
+    }
+
+    if let Some(c) = comm.map(str::trim).filter(|c| !c.is_empty()) {
+        return c.to_string();
+    }
+
+    if let Some(first_tok) = cmdline
+        .and_then(|cmd| cmd.first())
+        .and_then(|arg| arg.split_whitespace().next())
+    {
+        if let Some(base) = std::path::Path::new(first_tok)
+            .file_name()
+            .map(|n| n.to_string_lossy())
+            .filter(|n| !n.is_empty())
+        {
+            return base.to_string();
+        }
+    }
+
+    "Unknown".to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::extract_process_name;
+    use std::path::Path;
+
+    #[test]
+    fn prefers_exe_basename_over_chromium_flattened_cmdline() {
+        let cmdline = vec![
+            "/opt/google/chrome/chrome --type=utility --gpu-device=/dev/dri/renderD128 --crashpad-handler-pid=12345".to_string(),
+        ];
+        let name = extract_process_name(
+            Some(Path::new("/opt/google/chrome/chrome")),
+            Some("chrome"),
+            Some(&cmdline),
+        );
+        assert_eq!(name, "chrome");
+    }
+
+    #[test]
+    fn strips_deleted_suffix_from_exe_basename() {
+        let name = extract_process_name(
+            Some(Path::new("/usr/lib/firefox/firefox (deleted)")),
+            Some("firefox"),
+            None,
+        );
+        assert_eq!(name, "firefox");
+    }
+
+    #[test]
+    fn falls_back_to_comm_when_exe_unavailable() {
+        let cmdline = vec![
+            "/usr/share/code/code --gpu-device=/dev/dri/renderD128 --pid=9".to_string(),
+        ];
+        let name = extract_process_name(None, Some("code"), Some(&cmdline));
+        assert_eq!(name, "code");
+    }
+
+    #[test]
+    fn splits_whitespace_in_cmdline_fallback() {
+        let cmdline = vec![
+            "/opt/electron/app --type=renderer --gpu-device=/dev/dri/renderD128 --lang=en-US".to_string(),
+        ];
+        let name = extract_process_name(None, None, Some(&cmdline));
+        assert_eq!(name, "app");
+    }
+
+    #[test]
+    fn returns_unknown_when_all_sources_empty() {
+        let empty: Vec<String> = vec!["".to_string()];
+        assert_eq!(extract_process_name(None, None, None), "Unknown");
+        assert_eq!(extract_process_name(None, Some("  "), Some(&empty)), "Unknown");
     }
 }

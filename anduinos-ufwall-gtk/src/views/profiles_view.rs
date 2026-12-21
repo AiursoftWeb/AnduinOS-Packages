@@ -329,6 +329,7 @@ impl ProfilesView {
                     .build();
 
                 let is_updating = imp.is_updating.clone();
+                let profile_name = profile.name.clone();
                 let profile_ports = profile.ports.clone();
                 let in_flight = imp.in_flight.clone();
                 let weak_view = self.downgrade();
@@ -338,21 +339,32 @@ impl ProfilesView {
                         return;
                     }
                     let active = sw.is_active();
+                    let name_clone = profile_name.clone();
                     let ports_clone = profile_ports.clone();
+                    let flight_key = if !name_clone.is_empty() {
+                        name_clone.clone()
+                    } else {
+                        ports_clone.clone()
+                    };
 
                     // Prevent concurrent toggles on the same profile
-                    if in_flight.borrow().contains(&ports_clone) {
+                    if in_flight.borrow().contains(&flight_key) {
                         let was = !active;
                         is_updating.set(true);
                         sw.set_active(was);
                         is_updating.set(false);
                         return;
                     }
-                    in_flight.borrow_mut().insert(ports_clone.clone());
+                    in_flight.borrow_mut().insert(flight_key.clone());
+
+                    let rules_snapshot = weak_view
+                        .upgrade()
+                        .map(|v| v.imp().current_rules.borrow().clone())
+                        .unwrap_or_default();
 
                     let sw_clone = sw.clone();
                     let in_flight_clone = in_flight.clone();
-                    let ports_for_cleanup = ports_clone.clone();
+                    let key_for_cleanup = flight_key.clone();
                     let is_updating_clone = is_updating.clone();
                     let weak_v = weak_view.clone();
 
@@ -366,13 +378,17 @@ impl ProfilesView {
                                 if active {
                                     backend::allow_app(&ports_clone)
                                 } else {
-                                    backend::delete_app(&ports_clone)
+                                    backend::delete_app_profile(
+                                        &name_clone,
+                                        &ports_clone,
+                                        &rules_snapshot,
+                                    )
                                 }
                             })
                             .await
                             .unwrap();
 
-                            in_flight_clone.borrow_mut().remove(&ports_for_cleanup);
+                            in_flight_clone.borrow_mut().remove(&key_for_cleanup);
 
                             match result {
                                 Ok(_) => {

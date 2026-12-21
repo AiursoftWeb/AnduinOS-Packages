@@ -538,37 +538,69 @@ pub fn allow_app(ports: &str) -> Result<String, UfwError> {
     last_result
 }
 
-/// Delete an application profile allow rule by its ports.
-pub fn delete_app(ports: &str) -> Result<String, UfwError> {
-    let port_list: Vec<&str> = ports.split('|').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();
-    if port_list.is_empty() {
+/// Delete an application profile allow rule(s), supporting both named UFW
+/// profile rules (e.g. `ufw allow OpenSSH`) and explicit port-based rules.
+pub fn delete_app_profile(name: &str, ports: &str, rules: &[UfwRule]) -> Result<String, UfwError> {
+    let specs = plan_profile_delete_specs(name, ports, rules);
+    if specs.is_empty() {
         return Err(UfwError {
             message: i18n("No ports defined for this profile"),
         });
     }
     let mut last_result = Ok(String::new());
-    for port_spec in &port_list {
-        last_result = run_pkexec_ufw(&["--force", "delete", "allow", port_spec]);
+    for spec in &specs {
+        last_result = run_pkexec_ufw(&["--force", "delete", "allow", spec]);
+        if last_result.is_err() {
+            return last_result;
+        }
     }
     last_result
 }
 
-/// Check if an app profile is currently allowed by checking the rules.
-/// Uses port-based matching: compares rule ports against profile port specs.
-pub fn is_app_allowed(rules: &[UfwRule], profile: &AppProfile) -> bool {
-    // Parse profile ports into individual specs
-    let profile_ports = parse_profile_ports(&profile.ports);
-    if profile_ports.is_empty() {
-        // Fallback: no ports field — use name matching
-        let name_lower = profile.name.to_lowercase();
-        return rules.iter().any(|r| {
-            r.port.to_lowercase() == name_lower && r.action == Action::Allow
-        });
+/// Determine which `ufw --force delete allow <spec>` targets to remove when
+/// disabling an application profile.
+fn plan_profile_delete_specs(name: &str, ports: &str, rules: &[UfwRule]) -> Vec<String> {
+    let mut specs = Vec::new();
+    let has_named_rule = !name.is_empty()
+        && rules
+            .iter()
+            .any(|r| r.action == Action::Allow && r.port.eq_ignore_ascii_case(name));
+    if has_named_rule {
+        specs.push(name.to_string());
     }
-    // Port-based matching
+
+    let profile_ports = parse_profile_ports(ports);
+    for port_spec in &profile_ports {
+        let has_port_rule = rules
+            .iter()
+            .any(|r| r.action == Action::Allow && ports_match(&r.port, port_spec));
+        if has_port_rule {
+            specs.push(port_spec.clone());
+        }
+    }
+
+    if specs.is_empty() {
+        specs.extend(profile_ports);
+        if specs.is_empty() && !name.is_empty() {
+            specs.push(name.to_string());
+        }
+    }
+    specs
+}
+
+/// Check if an app profile is currently allowed by checking the rules.
+/// Matches either an explicit named UFW profile rule (e.g. `ufw allow OpenSSH`)
+/// or port-based rules matching the profile's port specs.
+pub fn is_app_allowed(rules: &[UfwRule], profile: &AppProfile) -> bool {
+    let profile_ports = parse_profile_ports(&profile.ports);
     rules.iter().any(|r| {
-        r.action == Action::Allow
-            && profile_ports.iter().any(|pp| ports_match(&r.port, pp))
+        if r.action != Action::Allow {
+            return false;
+        }
+        if !profile.name.is_empty() && r.port.eq_ignore_ascii_case(&profile.name) {
+            return true;
+        }
+        profile_ports.iter().any(|pp| ports_match(&r.port, pp))
     })
 }
 
@@ -1044,5 +1076,67 @@ Default: allow (incoming), reject (outgoing), disabled (routed)
         assert_eq!(status.default_incoming, Policy::Allow);
         assert_eq!(status.default_outgoing, Policy::Reject);
         assert_eq!(status.rules.len(), 1);
+    }
+
+    #[test]
+    fn test_is_app_allowed_matches_named_profile_and_delete_plan() {
+        let output = "\
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] OpenSSH                    ALLOW IN    Anywhere
+[ 2] OpenSSH (v6)               ALLOW IN    Anywhere (v6)
+";
+        let status = parse_ufw_status_numbered(output).unwrap();
+        let openssh = AppProfile {
+            name: "OpenSSH".into(),
+            title: "Secure shell server, an rshd replacement".into(),
+            description: "OpenSSH is a free implementation of the Secure Shell protocol.".into(),
+            ports: "22/tcp".into(),
+        };
+        let http = AppProfile {
+            name: "Nginx HTTP".into(),
+            title: "Web Server (Nginx, HTTP)".into(),
+            description: "Small, but very powerful and efficient web server".into(),
+            ports: "80/tcp".into(),
+        };
+
+        assert!(is_app_allowed(&status.rules, &openssh));
+        assert!(!is_app_allowed(&status.rules, &http));
+
+        // Named rule only -> delete by profile name only (no redundant 22/tcp delete)
+        assert_eq!(
+            plan_profile_delete_specs(&openssh.name, &openssh.ports, &status.rules),
+            vec!["OpenSSH".to_string()]
+        );
+
+        // Explicit port rule -> delete by port spec
+        let port_rules = vec![UfwRule {
+            number: 1,
+            port: "22/tcp".into(),
+            action: Action::Allow,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+        }];
+        assert!(is_app_allowed(&port_rules, &openssh));
+        assert_eq!(
+            plan_profile_delete_specs(&openssh.name, &openssh.ports, &port_rules),
+            vec!["22/tcp".to_string()]
+        );
+
+        // DENY named rule must not count as allowed
+        let deny_rules = vec![UfwRule {
+            number: 1,
+            port: "OpenSSH".into(),
+            action: Action::Deny,
+            direction: Direction::In,
+            from: "Anywhere".into(),
+            to: "Anywhere".into(),
+            v6: false,
+        }];
+        assert!(!is_app_allowed(&deny_rules, &openssh));
     }
 }
