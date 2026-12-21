@@ -2063,13 +2063,20 @@ class BootRepairPage(Gtk.Box):
 
     def _mok_enrolled(self, report: dict) -> bool:
         self._render(report)
+        if report.get("efi_loader"):
+            body = _(
+                "Shut down the Live session, remove the installation media, and start the computer. "
+                "On the blue MokManager screen, choose Enroll MOK and enter 123456."
+            )
+        else:
+            body = _(
+                "Restart into the Live media to confirm Enroll MOK (password 123456) on the blue "
+                "MokManager screen, then open Rescue Center again to rebuild AnduinOS boot."
+            )
         dialog = Adw.MessageDialog(
             transient_for=self.parent_window,
             heading=_("Boot certificate queued for enrollment"),
-            body=_(
-                "Shut down the Live session, remove the installation media, and start the computer. "
-                "On the blue MokManager screen, choose Enroll MOK and enter 123456."
-            ),
+            body=body,
         )
         dialog.add_response("close", _("Close"))
         dialog.set_default_response("close")

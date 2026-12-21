@@ -360,10 +360,26 @@ class RescueWindowUiContractTests(unittest.TestCase):
                 extra.get_label(),
                 "Create a safety snapshot of the current system first",
             )
-            self.assertTrue(extra.get_active())
+            self.assertEqual(extra.get_active(), True)
             dlg.close()
         finally:
             _ = orig_present
+            win.close()
+
+    def test_mok_enrolled_dialog_guides_live_reboot_when_efi_loader_missing(self):
+        win = self._make_window()
+        captured: list[object] = []
+        try:
+            win._render_target(MOCK_TARGET)
+            with patch.object(self.Adw.MessageDialog, "present", lambda dlg: captured.append(dlg)):
+                win.boot_page._mok_enrolled({**MOCK_BOOT_OK, "efi_loader": True, "mok_trust": "pending"})
+                win.boot_page._mok_enrolled({**MOCK_BOOT_OK, "efi_loader": False, "mok_trust": "pending"})
+            self.assertEqual(len(captured), 2)
+            self.assertIn("remove the installation media", captured[0].get_body())
+            self.assertIn("Restart into the Live media", captured[1].get_body())
+            for dlg in captured:
+                dlg.close()
+        finally:
             win.close()
 
 

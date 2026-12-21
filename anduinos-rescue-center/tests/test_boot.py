@@ -676,3 +676,156 @@ class BootMokEnrollmentTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "not signed"):
                     enroll_boot_mok("/dev/sda2", IDENTITY, EFI_IDENTITY, run=run)
             self.assertFalse(any(c[:2] == ["mokutil", "--import"] for c in calls))
+
+    def test_diagnosis_allows_rebuild_on_esp_mismatch_when_unified_mok_is_enrolled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, efi, _cert, esp = self._prepare_own_grub_target(directory)
+
+            @contextmanager
+            def readonly(path, _filesystem, **_kwargs):
+                yield root if path == "/dev/sda2" else efi
+
+            def run(command, **_kwargs):
+                if command[0] == "sbverify":
+                    return subprocess.CompletedProcess(command, 1, "", "Signature verification failed")
+                if command[:2] == ["openssl", "x509"] and "-text" in command:
+                    return subprocess.CompletedProcess(
+                        command, 0, "X509v3 Extended Key Usage:\n    Code Signing\n", "",
+                    )
+                if command[:2] == ["openssl", "x509"] and "-fingerprint" in command:
+                    return subprocess.CompletedProcess(command, 0, "SHA1 Fingerprint=AA:BB:CC:DD\n", "")
+                if command == ["mokutil", "--list-enrolled"]:
+                    return subprocess.CompletedProcess(command, 0, "SHA1 Fingerprint: aa:bb:cc:dd\n", "")
+                if command == ["mokutil", "--list-new"]:
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                return subprocess.CompletedProcess(command, 0, "", "")
+
+            with (patch("anduinos_rescue_center.boot.resolve_target", return_value=partition()),
+                  patch("anduinos_rescue_center.boot.mounted_readonly", readonly),
+                  patch("anduinos_rescue_center.boot._locate_esp", return_value=esp),
+                  patch("anduinos_rescue_center.boot._nvram_entry", return_value=True),
+                  patch("anduinos_rescue_center.boot._firmware_available", return_value=True),
+                  patch("anduinos_rescue_center.boot._secure_boot_enabled", return_value=True)):
+                report = diagnose_boot("/dev/sda2", IDENTITY, run=run)
+            self.assertEqual(report["mok_trust"], "mismatch")
+            self.assertFalse(report["mok_enrollable"])
+            self.assertTrue(report["repairable"])
+
+    def test_diagnosis_blocks_rebuild_on_esp_mismatch_when_unified_mok_is_absent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, efi, _cert, esp = self._prepare_own_grub_target(directory)
+
+            @contextmanager
+            def readonly(path, _filesystem, **_kwargs):
+                yield root if path == "/dev/sda2" else efi
+
+            def run(command, **_kwargs):
+                if command[0] == "sbverify":
+                    return subprocess.CompletedProcess(command, 1, "", "Signature verification failed")
+                if command[:2] == ["openssl", "x509"] and "-text" in command:
+                    return subprocess.CompletedProcess(
+                        command, 0, "X509v3 Extended Key Usage:\n    Code Signing\n", "",
+                    )
+                if command[:2] == ["openssl", "x509"] and "-fingerprint" in command:
+                    return subprocess.CompletedProcess(command, 0, "SHA1 Fingerprint=AA:BB:CC:DD\n", "")
+                if command in (["mokutil", "--list-enrolled"], ["mokutil", "--list-new"]):
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                return subprocess.CompletedProcess(command, 0, "", "")
+
+            with (patch("anduinos_rescue_center.boot.resolve_target", return_value=partition()),
+                  patch("anduinos_rescue_center.boot.mounted_readonly", readonly),
+                  patch("anduinos_rescue_center.boot._locate_esp", return_value=esp),
+                  patch("anduinos_rescue_center.boot._nvram_entry", return_value=True),
+                  patch("anduinos_rescue_center.boot._firmware_available", return_value=True),
+                  patch("anduinos_rescue_center.boot._secure_boot_enabled", return_value=True)):
+                report = diagnose_boot("/dev/sda2", IDENTITY, run=run)
+            self.assertEqual(report["mok_trust"], "mismatch")
+            self.assertFalse(report["mok_enrollable"])
+            self.assertFalse(report["repairable"])
+
+    def test_enroll_boot_mok_restores_missing_nvram_entry_when_vendor_loader_present(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, efi, _cert, esp = self._prepare_own_grub_target(directory)
+            state = {"pending": False, "nvram": False}
+            calls = []
+
+            @contextmanager
+            def readonly(path, _filesystem, **_kwargs):
+                yield root if path == "/dev/sda2" else efi
+
+            def run(command, **_kwargs):
+                calls.append(command)
+                if command[:2] == ["openssl", "x509"] and "-fingerprint" in command:
+                    return subprocess.CompletedProcess(command, 0, "SHA1 Fingerprint=AA:BB:CC:DD\n", "")
+                if command[:2] == ["openssl", "x509"]:
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command[0] == "sbverify":
+                    return subprocess.CompletedProcess(command, 0, "Signature verification OK\n", "")
+                if command == ["mokutil", "--list-enrolled"]:
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command == ["mokutil", "--list-new"]:
+                    out = "SHA1 Fingerprint: aa:bb:cc:dd\n" if state["pending"] else ""
+                    return subprocess.CompletedProcess(command, 0, out, "")
+                if command[:2] == ["mokutil", "--import"]:
+                    state["pending"] = True
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command[:2] == ["efibootmgr", "--create"]:
+                    state["nvram"] = True
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                return subprocess.CompletedProcess(command, 0, "", "")
+
+            with (patch("anduinos_rescue_center.boot.resolve_target", return_value=partition()),
+                  patch("anduinos_rescue_center.boot.mounted_readonly", readonly),
+                  patch("anduinos_rescue_center.boot._locate_esp", return_value=esp),
+                  patch("anduinos_rescue_center.boot._nvram_entry", side_effect=lambda *_a, **_k: state["nvram"]),
+                  patch("anduinos_rescue_center.boot._firmware_available", return_value=True),
+                  patch("anduinos_rescue_center.boot._secure_boot_enabled", return_value=True),
+                  patch("anduinos_rescue_center.boot.opened_system") as opened):
+                report = enroll_boot_mok("/dev/sda2", IDENTITY, EFI_IDENTITY, run=run)
+            opened.assert_not_called()
+            self.assertEqual(report["mok_trust"], "pending")
+            self.assertTrue(report["nvram_entry"])
+            efiboot_creates = [c for c in calls if c[:2] == ["efibootmgr", "--create"]]
+            self.assertEqual(len(efiboot_creates), 1)
+            self.assertIn("--label", efiboot_creates[0])
+            self.assertIn("AnduinOS", efiboot_creates[0])
+
+    def test_enroll_boot_mok_skips_nvram_create_when_vendor_loader_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root, efi, _cert, esp = self._prepare_own_grub_target(directory)
+            for item in (efi / "EFI/AnduinOS").iterdir():
+                item.unlink()
+            state = {"pending": False}
+            calls = []
+
+            @contextmanager
+            def readonly(path, _filesystem, **_kwargs):
+                yield root if path == "/dev/sda2" else efi
+
+            def run(command, **_kwargs):
+                calls.append(command)
+                if command[:2] == ["openssl", "x509"] and "-text" in command:
+                    return subprocess.CompletedProcess(
+                        command, 0, "X509v3 Extended Key Usage:\n    Code Signing\n", "",
+                    )
+                if command[:2] == ["openssl", "x509"] and "-fingerprint" in command:
+                    return subprocess.CompletedProcess(command, 0, "SHA1 Fingerprint=AA:BB:CC:DD\n", "")
+                if command == ["mokutil", "--list-enrolled"]:
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                if command == ["mokutil", "--list-new"]:
+                    out = "SHA1 Fingerprint: aa:bb:cc:dd\n" if state["pending"] else ""
+                    return subprocess.CompletedProcess(command, 0, out, "")
+                if command[:2] == ["mokutil", "--import"]:
+                    state["pending"] = True
+                    return subprocess.CompletedProcess(command, 0, "", "")
+                return subprocess.CompletedProcess(command, 0, "", "")
+
+            with (patch("anduinos_rescue_center.boot.resolve_target", return_value=partition()),
+                  patch("anduinos_rescue_center.boot.mounted_readonly", readonly),
+                  patch("anduinos_rescue_center.boot._locate_esp", return_value=esp),
+                  patch("anduinos_rescue_center.boot._nvram_entry", return_value=False),
+                  patch("anduinos_rescue_center.boot._firmware_available", return_value=True),
+                  patch("anduinos_rescue_center.boot._secure_boot_enabled", return_value=True)):
+                report = enroll_boot_mok("/dev/sda2", IDENTITY, EFI_IDENTITY, run=run)
+            self.assertEqual(report["mok_trust"], "pending")
+            self.assertFalse(any(c[:2] == ["efibootmgr", "--create"] for c in calls))
