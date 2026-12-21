@@ -533,6 +533,7 @@ impl NetworkAuditView {
 
                     let row = adw::ActionRow::builder()
                         .title(&stat.process_name)
+                        .title_lines(1)
                         .subtitle(&subtitle_text)
                         .activatable(false)
                         .build();
