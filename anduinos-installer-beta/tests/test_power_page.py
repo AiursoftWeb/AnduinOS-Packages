@@ -373,11 +373,17 @@ class PowerPageRoutingTests(unittest.TestCase):
         self.assertIn("secure-boot-recommendation", manual_route)
         self.assertNotIn("uefi-recommendation", manual_route)
 
+        alongside_route = set(
+            _planned_page_route({**shared, "storage_strategy": "alongside-windows"})
+        )
+        self.assertIn("alongside-windows", alongside_route)
+        self.assertIn("disk-layout", alongside_route)
+
         self.assertEqual(
             registered_tags - {"guided-storage", "firmware-check"},
             # Installation retains its route position but has a task progress
             # bar instead of the configuration pages' navigation footer.
-            (manual_route | bios_route) - {"progress"},
+            (manual_route | bios_route | alongside_route) - {"progress"},
         )
 
         erase_shared = {

@@ -217,6 +217,7 @@ probe_ntfs_resize = probe_partition_resize
 class StorageStrategy(str, Enum):
     ERASE_BTRFS = "erase-btrfs"
     ERASE_EXT4 = "erase-ext4"
+    ALONGSIDE_WINDOWS = "alongside-windows"
     ADVANCED = "advanced-manual"
 
 

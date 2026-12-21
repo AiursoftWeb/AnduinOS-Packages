@@ -2368,3 +2368,39 @@ msgstr "ตำแหน่งเริ่มต้นที่แม่นยำ
 
 msgid "Layout is valid. Only the listed changes will be applied when installation begins."
 msgstr "รูปแบบถูกต้อง จะใช้เฉพาะการเปลี่ยนแปลงที่ระบุเมื่อเริ่มการติดตั้งเท่านั้น"
+
+msgid "Install alongside Windows"
+msgstr "ติดตั้งควบคู่กับ Windows"
+
+msgid "Keep Windows and your files. Use free space or safely shrink your Windows partition for AnduinOS."
+msgstr "เก็บ Windows และไฟล์ของคุณไว้ ใช้พื้นที่ว่างหรือย่อพาร์ติชัน Windows อย่างปลอดภัยสำหรับ AnduinOS"
+
+msgid "AnduinOS will check your Windows partition before planning any change. Your Windows files stay preserved, and nothing is written until installation begins."
+msgstr "AnduinOS จะตรวจสอบพาร์ติชัน Windows ของคุณก่อนวางแผนการเปลี่ยนแปลงใดๆ ไฟล์ Windows ของคุณจะยังคงอยู่ และจะไม่มีการเขียนข้อมูลใดๆ จนกว่าจะเริ่มการติดตั้ง"
+
+msgid "Install Alongside Windows"
+msgstr "ติดตั้งควบคู่กับ Windows"
+
+msgid "Keep Windows intact and choose how much space to give AnduinOS."
+msgstr "คง Windows ไว้ตามเดิมและเลือกขนาดพื้นที่ที่จะให้กับ AnduinOS"
+
+msgid "Open Advanced Partitioning"
+msgstr "เปิดการแบ่งพาร์ติชันขั้นสูง"
+
+msgid "Unallocated space is ready. Your Windows partitions will not be touched."
+msgstr "พื้นที่ที่ยังไม่ได้จัดสรรพร้อมใช้งานแล้ว พาร์ติชัน Windows ของคุณจะไม่ถูกแตะต้อง"
+
+msgid "AnduinOS requires a UEFI system with a GPT disk to install alongside Windows."
+msgstr "AnduinOS ต้องใช้ระบบ UEFI และดิสก์แบบ GPT เพื่อติดตั้งควบคู่กับ Windows"
+
+msgid "No shrinkable Windows NTFS partition was found. Shrink a partition in Windows Disk Management or use Advanced Partitioning."
+msgstr "ไม่พบพาร์ติชัน Windows NTFS ที่สามารถย่อขนาดได้ โปรดย่อพาร์ติชันใน Windows Disk Management หรือใช้การแบ่งพาร์ติชันขั้นสูง"
+
+msgid "Not enough free space is available inside {partition} to install AnduinOS safely. Free up space in Windows or use Advanced Partitioning."
+msgstr "มีพื้นที่ว่างไม่เพียงพอภายใน {partition} สำหรับติดตั้ง AnduinOS อย่างปลอดภัย โปรดเพิ่มพื้นที่ว่างใน Windows หรือใช้การแบ่งพาร์ติชันขั้นสูง"
+
+msgid "Choose how much space to allocate to AnduinOS"
+msgstr "เลือกขนาดพื้นที่ที่จะจัดสรรให้ AnduinOS"
+
+msgid "Windows: {windows} · AnduinOS: {anduin}"
+msgstr "Windows: {windows} · AnduinOS: {anduin}"
