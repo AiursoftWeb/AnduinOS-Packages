@@ -3714,7 +3714,7 @@ def build_storage_strategy_page(shared, nav_view):
                 "your Windows partition for AnduinOS.",
                 lang,
             ),
-            "computer-symbolic",
+            "coexistence",
         )
     _add_strategy(
         StorageStrategy.ADVANCED,
@@ -3775,7 +3775,7 @@ def build_storage_strategy_page(shared, nav_view):
                     "is written until installation begins.",
                     lang,
                 ),
-                "computer-symbolic",
+                "coexistence",
             )
         elif strategy is StorageStrategy.ADVANCED:
             _set_warning(
@@ -5211,6 +5211,7 @@ def _restore_integer_spin_if_invalid(spin):
 def _configure_integer_spin_button(spin):
     """Guard an integer MiB SpinButton against blank/non-digit clamp-to-min."""
     spin.set_numeric(True)
+    spin.set_width_chars(8)
     spin._last_valid_integer = spin.get_value_as_int()
 
     def remember_valid(_widget):
@@ -5321,7 +5322,7 @@ def build_alongside_windows_page(shared, nav_view):
         _page_header(
             "Install Alongside Windows",
             "Keep Windows intact and choose how much space to give AnduinOS.",
-            "computer-symbolic",
+            "coexistence",
             lang,
         )
     )
