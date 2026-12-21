@@ -2368,3 +2368,39 @@ msgstr "精確起始位置（進階）"
 
 msgid "Layout is valid. Only the listed changes will be applied when installation begins."
 msgstr "方案有效。僅上述列出的變更會在開始安裝後執行。"
+
+msgid "Install alongside Windows"
+msgstr "與 Windows 共存安裝"
+
+msgid "Keep Windows and your files. Use free space or safely shrink your Windows partition for AnduinOS."
+msgstr "保留 Windows 與你的檔案。使用空閒空間或安全縮小 Windows 分區來安裝 AnduinOS。"
+
+msgid "AnduinOS will check your Windows partition before planning any change. Your Windows files stay preserved, and nothing is written until installation begins."
+msgstr "AnduinOS 會在規劃任何變更前先檢查你的 Windows 分區。你的 Windows 檔案會被保留，開始安裝前不會向磁碟寫入任何內容。"
+
+msgid "Install Alongside Windows"
+msgstr "與 Windows 共存安裝"
+
+msgid "Keep Windows intact and choose how much space to give AnduinOS."
+msgstr "保留 Windows 完好無損，並選擇分配給 AnduinOS 的空間大小。"
+
+msgid "Open Advanced Partitioning"
+msgstr "開啟進階分區"
+
+msgid "Unallocated space is ready. Your Windows partitions will not be touched."
+msgstr "已偵測到可用的未分配空間。你的 Windows 分區不會被觸碰。"
+
+msgid "AnduinOS requires a UEFI system with a GPT disk to install alongside Windows."
+msgstr "與 Windows 共存安裝需要 UEFI 系統和 GPT 磁碟。"
+
+msgid "No shrinkable Windows NTFS partition was found. Shrink a partition in Windows Disk Management or use Advanced Partitioning."
+msgstr "未找到可縮小的 Windows NTFS 分區。請在 Windows 磁碟管理中壓縮分區，或使用進階分區。"
+
+msgid "Not enough free space is available inside {partition} to install AnduinOS safely. Free up space in Windows or use Advanced Partitioning."
+msgstr "{partition} 內部沒有足夠的可用空間來安全安裝 AnduinOS。請在 Windows 中清理空間或使用進階分區。"
+
+msgid "Choose how much space to allocate to AnduinOS"
+msgstr "選擇要分配給 AnduinOS 的空間大小"
+
+msgid "Windows: {windows} · AnduinOS: {anduin}"
+msgstr "Windows：{windows} · AnduinOS：{anduin}"

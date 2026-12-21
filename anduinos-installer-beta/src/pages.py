@@ -101,6 +101,7 @@ from installer_core.storage_ui import (
     ManualStoragePreview,
     StorageDiskChoice,
     StorageWorkflow,
+    build_alongside_windows_selection,
     build_guided_storage_preview,
     build_guided_storage_confirmation,
     build_development_storage_workflow,
@@ -108,6 +109,8 @@ from installer_core.storage_ui import (
     build_manual_storage_preview,
     build_manual_storage_confirmation,
     build_storage_workflow,
+    find_reusable_esp,
+    select_alongside_windows_shrink_candidate,
 )
 from installer_core.validation import (
     MINIMUM_DISK_BYTES,
@@ -711,7 +714,9 @@ def _planned_page_route(shared):
         route.append("edition")
     route.extend(_UNCONDITIONAL_PAGE_ROUTE[3:5])
     storage_strategy = shared.get("storage_strategy")
-    if storage_strategy == StorageStrategy.ADVANCED.value:
+    if storage_strategy == StorageStrategy.ALONGSIDE_WINDOWS.value:
+        route.extend(("alongside-windows", "disk-layout"))
+    elif storage_strategy == StorageStrategy.ADVANCED.value:
         route.extend(("advanced-storage", "disk-layout"))
     elif storage_strategy in {
         StorageStrategy.ERASE_BTRFS.value,
@@ -3700,6 +3705,17 @@ def build_storage_strategy_page(shared, nav_view):
         "ext4",
         enabled=erase_available,
     )
+    if bool(shared.get("disk_windows_detected")):
+        _add_strategy(
+            StorageStrategy.ALONGSIDE_WINDOWS,
+            _("Install alongside Windows", lang),
+            _(
+                "Keep Windows and your files. Use free space or safely shrink "
+                "your Windows partition for AnduinOS.",
+                lang,
+            ),
+            "computer-symbolic",
+        )
     _add_strategy(
         StorageStrategy.ADVANCED,
         _("Advanced", lang),
@@ -3751,7 +3767,17 @@ def build_storage_strategy_page(shared, nav_view):
     def _show_strategy(strategy):
         apply_storage_strategy(shared, strategy)
         _wizard_progress_controller(shared).refresh()
-        if strategy is StorageStrategy.ADVANCED:
+        if strategy is StorageStrategy.ALONGSIDE_WINDOWS:
+            _set_warning(
+                _(
+                    "AnduinOS will check your Windows partition before planning "
+                    "any change. Your Windows files stay preserved, and nothing "
+                    "is written until installation begins.",
+                    lang,
+                ),
+                "computer-symbolic",
+            )
+        elif strategy is StorageStrategy.ADVANCED:
             _set_warning(
                 _(
                     "Manual changes are destructive. Existing partition "
@@ -3791,7 +3817,7 @@ def build_storage_strategy_page(shared, nav_view):
         restored = None
         clear_guided_storage_selection(shared)
         shared["storage_strategy"] = ""
-    if restored is not None:
+    if restored is not None and restored in strategy_buttons:
         strategy_buttons[restored].set_active(True)
     elif (
         erase_available
@@ -3814,7 +3840,9 @@ def build_storage_strategy_page(shared, nav_view):
         strategy = _selected_strategy()
         if strategy is None:
             return
-        if strategy is StorageStrategy.ADVANCED:
+        if strategy is StorageStrategy.ALONGSIDE_WINDOWS:
+            nav_view.push(build_alongside_windows_page(shared, nav_view))
+        elif strategy is StorageStrategy.ADVANCED:
             nav_view.push(build_advanced_storage_page(shared, nav_view))
         else:
             if not erase_available:
@@ -5223,6 +5251,619 @@ def _read_integer_spin_value(spin):
     return spin.get_value_as_int()
 
 
+def _resize_block_message(inspection, language=None):
+    active_lang = language if language is not None else lang
+    if inspection.filesystem == "ext4":
+        return inspection.message
+    reason = inspection.block_reason
+    if reason is NtfsResizeBlockReason.CHECK_REQUIRED:
+        return _(
+            "This NTFS volume requires a disk check. In Windows, back up "
+            "important files and run 'chkdsk X: /f' as administrator "
+            "(replace X with this volume's drive letter). If prompted, "
+            "schedule the check, then restart into Windows. Let the check "
+            "finish and fully shut down Windows before trying again.",
+            active_lang,
+        )
+    if reason is NtfsResizeBlockReason.BITLOCKER:
+        return _(
+            "BitLocker was detected. Return to Windows, open Manage "
+            "BitLocker, choose Turn off BitLocker, and wait until "
+            "decryption reaches 100%. Suspending protection is not "
+            "enough. Back up the recovery key, fully shut Windows down, "
+            "then start the installer again.",
+            active_lang,
+        )
+    if reason is NtfsResizeBlockReason.HIBERNATED:
+        return _(
+            "Windows is hibernated or Fast Startup is active. In an "
+            "Administrator Terminal run 'powercfg /h off', disable Fast "
+            "Startup, then run 'shutdown /s /t 0'. Start the installer "
+            "again only after Windows has fully shut down.",
+            active_lang,
+        )
+    if reason in {
+        NtfsResizeBlockReason.UNCLEAN,
+        NtfsResizeBlockReason.INCONSISTENT,
+        NtfsResizeBlockReason.CHECK_FAILED,
+    }:
+        return _(
+            "Windows did not leave this NTFS volume clean. Return to "
+            "Windows, run 'chkdsk C: /f', allow every requested reboot "
+            "to finish, then fully shut Windows down before trying again.",
+            active_lang,
+        )
+    if reason is NtfsResizeBlockReason.MFT_RELOCATION_UNSAFE:
+        return _(
+            "This target would require moving critical NTFS MFT metadata "
+            "through a currently unsafe upstream code path. Choose a "
+            "larger Windows size or shrink the volume from Windows.",
+            active_lang,
+        )
+    if reason in {
+        NtfsResizeBlockReason.MOUNTED,
+        NtfsResizeBlockReason.IN_USE,
+    }:
+        return _(
+            "This NTFS volume is mounted or in use. Unmount it and rescan "
+            "storage before continuing.",
+            active_lang,
+        )
+    return inspection.message
+
+
+def build_alongside_windows_page(shared, nav_view):
+    lang = shared.get("lang", DEFAULT_LANGUAGE)
+    page = Adw.NavigationPage(title=_("Install Alongside Windows", lang))
+    page.set_tag("alongside-windows")
+    content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    content.append(
+        _page_header(
+            "Install Alongside Windows",
+            "Keep Windows intact and choose how much space to give AnduinOS.",
+            "computer-symbolic",
+            lang,
+        )
+    )
+
+    disk_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    disk_card.add_css_class("installer-callout")
+    disk_header_row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=12,
+        valign=Gtk.Align.CENTER,
+    )
+    disk_icon = Gtk.Image.new_from_icon_name("drive-harddisk-symbolic")
+    disk_icon.set_pixel_size(22)
+    disk_header_row.append(disk_icon)
+    target = Gtk.Label(
+        label=_("Target: {disk} ({size} — {model})", lang).format(
+            disk=shared.get("disk", "?"),
+            size=shared.get("disk_size", "?"),
+            model=shared.get("disk_model", "?"),
+        ),
+        xalign=0,
+        wrap=True,
+        hexpand=True,
+    )
+    target.add_css_class("partition-editor-title")
+    disk_header_row.append(target)
+    disk_card.append(disk_header_row)
+    live_bar_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+    live_bar_box.add_css_class("manual-live-partition-bar")
+    disk_card.append(live_bar_box)
+    disk_card_wrap = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        margin_start=48,
+        margin_end=48,
+    )
+    disk_card_wrap.append(clamp_content(disk_card, 980))
+    content.append(disk_card_wrap)
+
+    body = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        spacing=12,
+        margin_top=4,
+        margin_bottom=12,
+    )
+    body.add_css_class("installer-card")
+
+    loading = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    loading_label = Gtk.Label(
+        label=_("Loading storage devices…", lang), xalign=0, wrap=True
+    )
+    loading.append(loading_label)
+    loading_progress = Gtk.ProgressBar(hexpand=True)
+    loading_progress.add_css_class("installer-progress")
+    loading.append(loading_progress)
+    body.append(loading)
+
+    status = Gtk.Label(xalign=0, wrap=True, selectable=True)
+    status.add_css_class("installer-callout")
+    status.set_visible(False)
+    body.append(status)
+
+    slider_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+    slider_box.set_visible(False)
+    slider_heading = Gtk.Label(
+        label=_("Choose how much space to allocate to AnduinOS", lang),
+        xalign=0,
+        wrap=True,
+    )
+    slider_heading.add_css_class("heading")
+    slider_box.append(slider_heading)
+
+    split_scale = Gtk.Scale.new_with_range(
+        Gtk.Orientation.HORIZONTAL, 1, 2, 1
+    )
+    split_scale.set_draw_value(False)
+    split_scale.set_hexpand(True)
+    slider_box.append(split_scale)
+
+    split_readout = Gtk.Label(xalign=0, wrap=True)
+    split_readout.add_css_class("partition-editor-title")
+    split_readout.add_css_class("numeric")
+    slider_box.append(split_readout)
+
+    resize_warning = Gtk.Label(
+        label=_(
+            "This operation moves NTFS data and changes the GPT partition "
+            "boundary. A power loss, failing drive, firmware fault or "
+            "filesystem bug can cause permanent data loss. Back up all "
+            "important Windows files before continuing.",
+            lang,
+        ),
+        xalign=0,
+        wrap=True,
+    )
+    resize_warning.add_css_class("installer-warning-card")
+    slider_box.append(resize_warning)
+
+    acknowledge = Gtk.CheckButton(
+        label=_(
+            "I have backed up my data and understand that shrinking an "
+            "existing Windows partition can cause permanent data loss.",
+            lang,
+        )
+    )
+    slider_box.append(acknowledge)
+    body.append(slider_box)
+
+    advanced_row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        halign=Gtk.Align.END,
+        margin_top=4,
+    )
+    advanced_button = Gtk.Button(
+        label=_("Open Advanced Partitioning", lang)
+    )
+    advanced_row.append(advanced_button)
+    body.append(advanced_row)
+
+    body_wrap = Gtk.Box(
+        orientation=Gtk.Orientation.VERTICAL,
+        margin_start=48,
+        margin_end=48,
+    )
+    body_wrap.append(clamp_content(body, 980))
+    scroll = _scrolled_window(
+        hscrollbar_policy=Gtk.PolicyType.NEVER,
+        vexpand=True,
+    )
+    scroll.set_overlay_scrolling(True)
+    scroll.set_child(body_wrap)
+    content.append(scroll)
+
+    workflow = None
+    disk = None
+    draft = None
+    shrink_target = None
+    requires_shrink_ack = False
+    updating_scale = False
+    next_button = None
+    requests = LatestBackgroundRequest(GLib.idle_add)
+    resize_requests = LatestBackgroundRequest(GLib.idle_add)
+    pulse = ProgressPulse(
+        loading_progress, GLib.timeout_add, GLib.source_remove
+    )
+
+    def _clear_box(box):
+        child = box.get_first_child()
+        while child is not None:
+            following = child.get_next_sibling()
+            box.remove(child)
+            child = following
+
+    def _set_next(enabled):
+        if next_button is not None:
+            next_button.set_sensitive(enabled)
+
+    def _show_status(message, css_class):
+        status.set_label(message)
+        status.remove_css_class("installer-warning-card")
+        status.remove_css_class("installer-danger-card")
+        status.remove_css_class("installer-success-card")
+        status.add_css_class(css_class)
+        status.set_visible(True)
+
+    def _update_preview_from_draft(candidate_draft):
+        nonlocal draft
+        draft = candidate_draft
+        shared["manual_storage_selection_model"] = draft
+        shared["manual_storage_preview_model"] = None
+        shared["filesystem"] = draft.filesystem.value
+        _clear_box(live_bar_box)
+        live_bar_box.append(_manual_planned_partition_bar(disk, draft, lang))
+        try:
+            preview = build_manual_storage_preview(workflow, draft)
+        except ValueError as error:
+            _show_status(str(error), "installer-warning-card")
+            _set_next(False)
+            return False
+        shared["manual_storage_preview_model"] = preview
+        _set_next((not requires_shrink_ack) or acknowledge.get_active())
+        return True
+
+    def _apply_split_mib(target_windows_mib):
+        if disk is None or shrink_target is None or workflow is None:
+            return
+        current_mib = shrink_target.identity.size_bytes // MIB
+        reclaimed_mib = max(0, current_mib - target_windows_mib)
+        split_readout.set_label(
+            _("Windows: {windows} · AnduinOS: {anduin}", lang).format(
+                windows=_human_size(target_windows_mib * MIB),
+                anduin=_human_size(reclaimed_mib * MIB),
+            )
+        )
+        try:
+            planned = build_alongside_windows_selection(
+                disk,
+                filesystem=Filesystem.BTRFS,
+                shrink_partition=shrink_target,
+                target_windows_mib=target_windows_mib,
+            )
+        except ValueError as error:
+            _show_status(str(error), "installer-warning-card")
+            _set_next(False)
+            return
+        status.set_visible(False)
+        _update_preview_from_draft(planned)
+
+    def _on_scale_changed(_widget):
+        if updating_scale:
+            return
+        _apply_split_mib(int(round(split_scale.get_value())))
+
+    def _on_ack_toggled(_button):
+        has_preview = isinstance(
+            shared.get("manual_storage_preview_model"), ManualStoragePreview
+        )
+        _set_next(
+            has_preview
+            and ((not requires_shrink_ack) or acknowledge.get_active())
+        )
+
+    def _open_advanced():
+        apply_storage_strategy(shared, StorageStrategy.ADVANCED)
+        _wizard_progress_controller(shared).refresh()
+        nav_view.push(build_advanced_storage_page(shared, nav_view))
+
+    def _apply_resize_inspection(partition, inspection, error):
+        nonlocal shrink_target, requires_shrink_ack, updating_scale
+        pulse.stop()
+        loading.set_visible(False)
+        if error is not None:
+            _show_status(str(error), "installer-danger-card")
+            _set_next(False)
+            return
+        if not inspection.safe:
+            _show_status(
+                _resize_block_message(inspection, lang),
+                "installer-danger-card",
+            )
+            _set_next(False)
+            return
+        reusable_esp = find_reusable_esp(disk)
+        needed_mib = HARD_MINIMUM_ROOT_MIB + (
+            0 if reusable_esp is not None else 1024
+        )
+        current_mib = partition.identity.size_bytes // MIB
+        min_windows_mib = (inspection.minimum_size_bytes + MIB - 1) // MIB
+        max_windows_mib = min(
+            inspection.maximum_size_bytes // MIB,
+            current_mib - needed_mib,
+        )
+        if max_windows_mib < min_windows_mib:
+            _show_status(
+                _(
+                    "Not enough free space is available inside {partition} to "
+                    "install AnduinOS safely. Free up space in Windows or use "
+                    "Advanced Partitioning.",
+                    lang,
+                ).format(partition=partition.identity.path),
+                "installer-warning-card",
+            )
+            _set_next(False)
+            return
+
+        shrink_target = partition
+        requires_shrink_ack = True
+        reclaimable_max = current_mib - min_windows_mib
+        default_anduin_mib = max(needed_mib, min(reclaimable_max // 2, reclaimable_max))
+        initial_windows_mib = max(
+            min_windows_mib,
+            min(max_windows_mib, current_mib - default_anduin_mib),
+        )
+        updating_scale = True
+        try:
+            split_scale.set_range(
+                min_windows_mib, max(min_windows_mib + 1, max_windows_mib)
+            )
+            split_scale.set_sensitive(max_windows_mib > min_windows_mib)
+            split_scale.set_value(initial_windows_mib)
+            acknowledge.set_active(False)
+        finally:
+            updating_scale = False
+        slider_box.set_visible(True)
+        _apply_split_mib(initial_windows_mib)
+
+    def _apply_workflow(result, error):
+        nonlocal workflow, disk, requires_shrink_ack, shrink_target
+        if error is not None:
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _("Storage devices could not be loaded: {error}", lang).format(
+                    error=error
+                ),
+                "installer-danger-card",
+            )
+            return
+        workflow = result
+        shared["_platform_probe_result"] = workflow.platform
+        try:
+            choice = workflow.disk(str(shared.get("disk_stable_id") or ""))
+        except KeyError:
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _("The selected disk changed or disappeared.", lang),
+                "installer-danger-card",
+            )
+            return
+        if bind_storage_target(shared, choice):
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _("The selected disk topology changed. Select it again.", lang),
+                "installer-warning-card",
+            )
+            return
+        disk = choice.disk
+        if (
+            workflow.platform.firmware is not Firmware.UEFI
+            or disk.partition_table != "gpt"
+        ):
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _(
+                    "AnduinOS requires a UEFI system with a GPT disk to "
+                    "install alongside Windows.",
+                    lang,
+                ),
+                "installer-warning-card",
+            )
+            return
+
+        # Path 1: Existing unallocated space — zero-touch Windows!
+        try:
+            free_selection = build_alongside_windows_selection(
+                disk, filesystem=Filesystem.BTRFS
+            )
+        except ValueError:
+            free_selection = None
+
+        if free_selection is not None:
+            pulse.stop()
+            loading.set_visible(False)
+            shrink_target = None
+            requires_shrink_ack = False
+            slider_box.set_visible(False)
+            if _update_preview_from_draft(free_selection):
+                _show_status(
+                    _(
+                        "Unallocated space is ready. Your Windows partitions "
+                        "will not be touched.",
+                        lang,
+                    ),
+                    "installer-success-card",
+                )
+            return
+
+        # Path 2: No sufficient free space — inspect shrinkable Windows NTFS.
+        if any(item.is_bitlocker_partition for item in disk.partitions):
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _(
+                    "BitLocker was detected. Return to Windows, open Manage "
+                    "BitLocker, choose Turn off BitLocker, and wait until "
+                    "decryption reaches 100%. Suspending protection is not "
+                    "enough. Back up the recovery key, fully shut Windows "
+                    "down, then start the installer again.",
+                    lang,
+                ),
+                "installer-danger-card",
+            )
+            return
+
+        reusable_esp = find_reusable_esp(disk)
+        needed_mib = HARD_MINIMUM_ROOT_MIB + (
+            0 if reusable_esp is not None else 1024
+        )
+        candidate = select_alongside_windows_shrink_candidate(
+            disk, minimum_anduin_mib=needed_mib
+        )
+        if candidate is None:
+            pulse.stop()
+            loading.set_visible(False)
+            _show_status(
+                _(
+                    "No shrinkable Windows NTFS partition was found. Shrink a "
+                    "partition in Windows Disk Management or use Advanced "
+                    "Partitioning.",
+                    lang,
+                ),
+                "installer-warning-card",
+            )
+            return
+
+        loading_label.set_label(
+            _("Checking whether {partition} can be resized safely…", lang).format(
+                partition=candidate.identity.path
+            )
+        )
+        resize_requests.start(
+            lambda: probe_partition_resize(
+                candidate.identity.path,
+                filesystem="ntfs",
+                development_mode=bool(shared.get("development_mode")),
+                current_size_bytes=candidate.identity.size_bytes,
+            ),
+            lambda inspection, err: _apply_resize_inspection(
+                candidate, inspection, err
+            ),
+        )
+
+    def _load_workflow():
+        status.set_visible(False)
+        slider_box.set_visible(False)
+        loading_label.set_label(_("Loading storage devices…", lang))
+        loading.set_visible(True)
+        pulse.start()
+        _set_next(False)
+        requests.start(
+            lambda: _probe_storage_workflow(
+                development_mode=bool(shared.get("development_mode"))
+            ),
+            _apply_workflow,
+        )
+
+    def on_next():
+        if not isinstance(
+            shared.get("manual_storage_preview_model"),
+            ManualStoragePreview,
+        ):
+            return
+        preview = shared["manual_storage_preview_model"]
+        root = next(
+            item
+            for item in preview.selection.new_partitions
+            if item.role is ManualPartitionRole.ROOT
+        )
+
+        def proceed():
+            if shared.get("manual_storage_preview_model") is not preview:
+                return
+
+            def finish(authorization=None, error=None):
+                pulse.stop()
+                loading.set_visible(False)
+                if shared.get("manual_storage_preview_model") is not preview:
+                    return
+                _set_next(True)
+                if error is not None:
+                    _show_status(str(error), "installer-danger-card")
+                    return
+
+                def advance():
+                    if shared.get("manual_storage_preview_model") is not preview:
+                        return
+                    shared["esp_replacement"] = authorization
+                    shared["_manual_storage_workflow_model"] = workflow
+                    nav_view.push(build_disk_layout_page(shared, nav_view))
+
+                def back():
+                    if shared.get("manual_storage_preview_model") is not preview:
+                        return
+                    _open_advanced()
+
+                if (
+                    authorization is not None
+                    and shared.get("esp_replacement") != authorization
+                ):
+                    _esp_conflict_dialog(
+                        nav_view, lang, esp.identity.path, advance, back
+                    )
+                else:
+                    advance()
+
+            esp = next(
+                (
+                    item
+                    for item in disk.partitions
+                    if item.identity.partuuid
+                    == preview.selection.reused_esp_partuuid
+                ),
+                None,
+            )
+            if esp is None:
+                finish()
+            else:
+                _set_next(False)
+                loading_label.set_label(
+                    _("Checking EFI System Partition…", lang)
+                )
+                loading.set_visible(True)
+                pulse.start()
+                requests.start(
+                    lambda: probe_esp_replacement(
+                        esp,
+                        development_mode=bool(
+                            shared.get("development_mode")
+                        ),
+                    ),
+                    finish,
+                )
+
+        _confirm_storage_capacity(
+            page, nav_view, lang, root.size_mib * MIB, proceed
+        )
+
+    split_scale.connect("value-changed", _on_scale_changed)
+    acknowledge.connect("toggled", _on_ack_toggled)
+    advanced_button.connect("clicked", lambda _button: _open_advanced())
+
+    nav = _nav_box(
+        lang,
+        on_back=lambda: nav_view.pop(),
+        on_next=on_next,
+        next_sensitive=False,
+        stage=1,
+        shared=shared,
+        page_tag="alongside-windows",
+    )
+    next_button = nav.next_button
+    content.append(nav)
+    _set_page_content(page, content)
+
+    def _page_mapped(_widget):
+        requests.activate()
+        resize_requests.activate()
+        _load_workflow()
+
+    def _page_unmapped(_widget):
+        requests.invalidate()
+        resize_requests.invalidate()
+        pulse.stop()
+        loading.set_visible(False)
+
+    page.connect("map", _page_mapped)
+    page.connect("unmap", _page_unmapped)
+    return page
+
+
 def build_advanced_storage_page(shared, nav_view):
     lang = shared.get("lang", DEFAULT_LANGUAGE)
     page = Adw.NavigationPage(title=_("Advanced Storage", lang))
@@ -5951,7 +6592,7 @@ def build_advanced_storage_page(shared, nav_view):
         dialog.present()
 
     def _show_resize_inspection_blocked(inspection):
-        message = _resize_block_message(inspection)
+        message = _resize_block_message(inspection, lang)
         repair_steps = None
         if inspection.block_reason is NtfsResizeBlockReason.CHECK_REQUIRED:
             repair_steps = message
@@ -5965,65 +6606,6 @@ def build_advanced_storage_page(shared, nav_view):
             message,
             repair_steps=repair_steps,
         )
-
-    def _resize_block_message(inspection):
-        if inspection.filesystem == "ext4":
-            return inspection.message
-        reason = inspection.block_reason
-        if reason is NtfsResizeBlockReason.CHECK_REQUIRED:
-            return _(
-                "This NTFS volume requires a disk check. In Windows, back up "
-                "important files and run 'chkdsk X: /f' as administrator "
-                "(replace X with this volume's drive letter). If prompted, "
-                "schedule the check, then restart into Windows. Let the check "
-                "finish and fully shut down Windows before trying again.",
-                lang,
-            )
-        if reason is NtfsResizeBlockReason.BITLOCKER:
-            return _(
-                "BitLocker was detected. Return to Windows, open Manage "
-                "BitLocker, choose Turn off BitLocker, and wait until "
-                "decryption reaches 100%. Suspending protection is not "
-                "enough. Back up the recovery key, fully shut Windows down, "
-                "then start the installer again.",
-                lang,
-            )
-        if reason is NtfsResizeBlockReason.HIBERNATED:
-            return _(
-                "Windows is hibernated or Fast Startup is active. In an "
-                "Administrator Terminal run 'powercfg /h off', disable Fast "
-                "Startup, then run 'shutdown /s /t 0'. Start the installer "
-                "again only after Windows has fully shut down.",
-                lang,
-            )
-        if reason in {
-            NtfsResizeBlockReason.UNCLEAN,
-            NtfsResizeBlockReason.INCONSISTENT,
-            NtfsResizeBlockReason.CHECK_FAILED,
-        }:
-            return _(
-                "Windows did not leave this NTFS volume clean. Return to "
-                "Windows, run 'chkdsk C: /f', allow every requested reboot "
-                "to finish, then fully shut Windows down before trying again.",
-                lang,
-            )
-        if reason is NtfsResizeBlockReason.MFT_RELOCATION_UNSAFE:
-            return _(
-                "This target would require moving critical NTFS MFT metadata "
-                "through a currently unsafe upstream code path. Choose a "
-                "larger Windows size or shrink the volume from Windows.",
-                lang,
-            )
-        if reason in {
-            NtfsResizeBlockReason.MOUNTED,
-            NtfsResizeBlockReason.IN_USE,
-        }:
-            return _(
-                "This NTFS volume is mounted or in use. Unmount it and rescan "
-                "storage before continuing.",
-                lang,
-            )
-        return inspection.message
 
     def _show_resize_dialog(partition, inspection):
         minimum_mib = inspection.minimum_size_bytes // MIB

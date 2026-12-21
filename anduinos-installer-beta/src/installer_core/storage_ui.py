@@ -35,8 +35,11 @@ from .model import (
 )
 from .manual_graph_planning import build_manual_storage_graph
 from .manual_layout import (
+    HARD_MINIMUM_ROOT_MIB,
     MIB,
     ManualFreeExtent,
+    ManualPartitionRequest,
+    ManualPartitionResizeRequest,
     ManualPartitionRole,
     ManualStorageSelection,
     manual_available_extents,
@@ -833,3 +836,152 @@ def _manual_preview_plan(
         ),
         swap=SwapSpec(encryption=swap_encryption),
     )
+
+
+def find_reusable_esp(disk: DiskInventory) -> PartitionInventory | None:
+    """Return the preferred healthy existing ESP on a disk, if any."""
+
+    candidates = [
+        item
+        for item in disk.partitions
+        if item.is_efi_filesystem_candidate
+        and item.identity.partuuid
+        and item.filesystem_uuid
+    ]
+    if not candidates:
+        return None
+    candidates.sort(
+        key=lambda item: (
+            not item.is_efi_system_partition,
+            item.identity.start_bytes,
+        )
+    )
+    return candidates[0]
+
+
+def select_alongside_windows_shrink_candidate(
+    disk: DiskInventory,
+    *,
+    minimum_anduin_mib: int = HARD_MINIMUM_ROOT_MIB,
+) -> PartitionInventory | None:
+    """Pick the best unmounted plain NTFS Windows partition to inspect for shrinking.
+
+    Prefers partitions classified as Windows volumes and breaks ties by largest
+    size, naturally skipping tiny WinRE recovery partitions.
+    """
+
+    candidates = [
+        item
+        for item in disk.partitions
+        if item.filesystem_type.casefold() == "ntfs"
+        and not item.mountpoints
+        and not item.is_efi_system_partition
+        and item.identity.partuuid
+        and (item.identity.size_bytes // MIB) > minimum_anduin_mib
+    ]
+    if not candidates:
+        return None
+    candidates.sort(
+        key=lambda item: (
+            item.is_windows_partition,
+            item.identity.size_bytes,
+        ),
+        reverse=True,
+    )
+    return candidates[0]
+
+
+def build_alongside_windows_selection(
+    disk: DiskInventory,
+    *,
+    filesystem: Filesystem = Filesystem.BTRFS,
+    shrink_partition: PartitionInventory | None = None,
+    target_windows_mib: int | None = None,
+) -> ManualStorageSelection:
+    """Build a standard ManualStorageSelection for Install alongside Windows.
+
+    When shrink_partition is None, uses the largest existing unallocated extent
+    without touching any Windows partition. When shrink_partition is supplied,
+    plans a shrink of that partition and places AnduinOS in the reclaimed extent.
+    """
+
+    reusable_esp = find_reusable_esp(disk)
+    reused_esp_partuuid = (
+        reusable_esp.identity.partuuid if reusable_esp is not None else ""
+    )
+    esp_needed_mib = 0 if reused_esp_partuuid else 1024
+    minimum_total_mib = HARD_MINIMUM_ROOT_MIB + esp_needed_mib
+
+    resized: tuple[ManualPartitionResizeRequest, ...] = ()
+    if shrink_partition is not None:
+        if target_windows_mib is None:
+            raise ValueError("target_windows_mib is required when shrinking")
+        resized = (
+            ManualPartitionResizeRequest(
+                partuuid=shrink_partition.identity.partuuid,
+                original_size_bytes=shrink_partition.identity.size_bytes,
+                target_size_mib=int(target_windows_mib),
+            ),
+        )
+
+    base = ManualStorageSelection(
+        disk_stable_id=disk.identity.stable_id,
+        disk_size_bytes=disk.identity.expected_size_bytes,
+        disk_topology_digest=disk.topology_digest,
+        reinitialize_gpt=False,
+        deleted_partuuids=(),
+        reused_esp_partuuid=reused_esp_partuuid,
+        filesystem=filesystem,
+        new_partitions=(),
+        resized_partitions=resized,
+    )
+    extents = manual_available_extents(disk, base)
+    if shrink_partition is not None:
+        shrink_end_mib = (
+            (shrink_partition.identity.start_bytes + MIB - 1) // MIB
+            + int(target_windows_mib)
+        )
+        matching = [
+            item
+            for item in extents
+            if item.size_mib >= minimum_total_mib
+            and item.start_mib >= shrink_end_mib - 2
+            and item.start_mib <= shrink_end_mib + 2
+        ]
+        chosen = (
+            max(matching, key=lambda item: item.size_mib)
+            if matching
+            else max(
+                (item for item in extents if item.size_mib >= minimum_total_mib),
+                key=lambda item: item.size_mib,
+                default=None,
+            )
+        )
+    else:
+        chosen = max(
+            (item for item in extents if item.size_mib >= minimum_total_mib),
+            key=lambda item: item.size_mib,
+            default=None,
+        )
+    if chosen is None:
+        raise ValueError("Not enough unallocated space for AnduinOS")
+
+    new_partitions: list[ManualPartitionRequest] = []
+    cursor = chosen.start_mib
+    if not reused_esp_partuuid:
+        new_partitions.append(
+            ManualPartitionRequest(
+                ManualPartitionRole.EFI_SYSTEM,
+                cursor,
+                cursor + esp_needed_mib,
+            )
+        )
+        cursor += esp_needed_mib
+    new_partitions.append(
+        ManualPartitionRequest(
+            ManualPartitionRole.ROOT,
+            cursor,
+            chosen.end_mib,
+        )
+    )
+    return replace(base, new_partitions=tuple(new_partitions))

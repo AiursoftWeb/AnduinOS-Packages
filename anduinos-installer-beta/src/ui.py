@@ -77,6 +77,7 @@ WIZARD_STAGES: tuple[WizardStage, ...] = (
             "storage-strategy",
             "disk-layout",
             "guided-storage",
+            "alongside-windows",
             "advanced-storage",
         ),
     ),
