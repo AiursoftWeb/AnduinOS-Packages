@@ -600,10 +600,6 @@ msgstr "Tracker verwijderen"
 msgid "Remove from List"
 msgstr "Uit lijst verwijderen"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "{count} overdrachten verwijderen?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "“{name}” verwijderen?"
@@ -860,33 +856,9 @@ msgstr "Gedrag bij sluiten venster"
 msgid "Working"
 msgstr "Actief"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "U heeft 1 actieve overdracht. Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "U heeft {count} actieve overdrachten. Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} peer"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} peers"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} geselecteerd"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} overdracht · {active} actief"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} overdrachten · {active} actief"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Verhouding {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} actief"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} bestanden"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Resterend {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Seeden · ↑ {ul} · Verhouding {ratio} · {peers} peers"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} geüpload"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} overdrachten"
 
 msgid "Idle"
 msgstr "Inactief"
@@ -978,12 +942,6 @@ msgstr "Niets selecteren"
 msgid "Hide Details"
 msgstr "Details verbergen"
 
-msgid "{count} transfer"
-msgstr "{count} overdracht"
-
-msgid "{count} transfers"
-msgstr "{count} overdrachten"
-
 msgid "Existing Local Files Found"
 msgstr "Bestaande lokale bestanden gevonden"
 
@@ -995,9 +953,6 @@ msgstr "Controleren en seeden"
 
 msgid "Verify Files"
 msgstr "Bestanden controleren"
-
-msgid "1 transfer needs attention"
-msgstr "1 overdracht vereist aandacht"
 
 msgid "Already in Transfer List"
 msgstr "Al in overdrachtslijst"
@@ -1047,8 +1002,54 @@ msgstr "Overdrachten met opslag- of trackerfouten verschijnen hier."
 msgid "Try a different search term or clear the filter."
 msgstr "Probeer een andere zoekterm of wis het filter."
 
-msgid "{count} transfers need attention"
-msgstr "{count} overdrachten vereisen aandacht"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} overdracht"
+msgstr[1] "{count} overdrachten"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} peer"
+msgstr[1] "{count} peers"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} overdracht · {active} actief"
+msgstr[1] "{count} overdrachten · {active} actief"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} overdracht"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} overdracht"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} overdrachten"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} overdracht vereist aandacht"
+msgstr[1] "{count} overdrachten vereisen aandacht"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "{count} overdracht verwijderen?"
+msgstr[1] "{count} overdrachten verwijderen?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "U heeft {count} actieve overdracht. Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
+msgstr[1] "U heeft {count} actieve overdrachten. Wilt u minimaliseren naar het systeemvak of volledig afsluiten?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} bestand"
+msgstr[1] "{size} · {count} bestanden"
+
+msgid "{days}d {hours}h"
+msgstr "{days} d {hours} u"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} u {mins} m"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} m {secs} s"
+
+msgid "{secs}s"
+msgstr "{secs} s"

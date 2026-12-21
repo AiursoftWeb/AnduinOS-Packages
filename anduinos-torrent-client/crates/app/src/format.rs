@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use crate::i18n::i18n;
+use crate::i18n::{i18n, i18n_f};
 
 pub fn format_bytes(bytes: i64) -> String {
     if bytes <= 0 {
@@ -44,13 +44,23 @@ pub fn format_eta(secs: i64) -> String {
     let s = secs % 60;
 
     if days > 0 {
-        format!("{days}d {hours}h")
+        let days_s = days.to_string();
+        let hours_s = hours.to_string();
+        i18n_f("{days}d {hours}h", &[("days", &days_s), ("hours", &hours_s)])
     } else if hours > 0 {
-        format!("{hours}h {mins}m")
+        let hours_s = hours.to_string();
+        let mins_s = mins.to_string();
+        i18n_f(
+            "{hours}h {mins}m",
+            &[("hours", &hours_s), ("mins", &mins_s)],
+        )
     } else if mins > 0 {
-        format!("{mins}m {s}s")
+        let mins_s = mins.to_string();
+        let secs_s = s.to_string();
+        i18n_f("{mins}m {secs}s", &[("mins", &mins_s), ("secs", &secs_s)])
     } else {
-        format!("{s}s")
+        let secs_s = s.to_string();
+        i18n_f("{secs}s", &[("secs", &secs_s)])
     }
 }
 

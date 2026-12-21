@@ -15,7 +15,7 @@ use crate::config::{
     load_settings, read_session_config, resume_data_dir, APP_ID, APP_NAME, VERSION,
 };
 use crate::format::format_speed;
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::tray::{TrayAction, TrayHandle};
 use crate::window::{AtcWindow, PendingAddRequest};
 
@@ -435,17 +435,12 @@ impl AtcApplication {
                     let ul_s = format_speed(ul);
                     let count = torrents.len();
                     let count_s = count.to_string();
-                    let tooltip = if count == 1 {
-                        i18n_f(
-                            "↓ {dl} · ↑ {ul} · {count} transfer",
-                            &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
-                        )
-                    } else {
-                        i18n_f(
-                            "↓ {dl} · ↑ {ul} · {count} transfers",
-                            &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
-                        )
-                    };
+                    let tooltip = ni18n_f(
+                        "↓ {dl} · ↑ {ul} · {count} transfer",
+                        "↓ {dl} · ↑ {ul} · {count} transfers",
+                        count as u32,
+                        &[("dl", &dl_s), ("ul", &ul_s), ("count", &count_s)],
+                    );
                     tray.update_tooltip(tooltip);
                 }
                 if let Some(win) = self.imp().main_window.borrow().as_ref() {

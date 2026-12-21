@@ -600,10 +600,6 @@ msgstr "Hapus Pelacak"
 msgid "Remove from List"
 msgstr "Hapus dari Daftar"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Hapus {count} transfer?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Hapus “{name}”?"
@@ -860,33 +856,9 @@ msgstr "Perilaku Menutup Jendela"
 msgid "Working"
 msgstr "Berfungsi"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Anda memiliki 1 transfer aktif. Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Anda memiliki {count} transfer aktif. Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} rekan"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} rekan"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} dipilih"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} transfer · {active} aktif"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} transfer · {active} aktif"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Rasio {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} aktif"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} berkas"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Perkiraan {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Menyemai · ↑ {ul} · Rasio {ratio} · {peers} rekan"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} unggah"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} transfer"
 
 msgid "Idle"
 msgstr "Menganggur"
@@ -978,12 +942,6 @@ msgstr "Batal Pilih Semua"
 msgid "Hide Details"
 msgstr "Sembunyikan Detail"
 
-msgid "{count} transfer"
-msgstr "{count} transfer"
-
-msgid "{count} transfers"
-msgstr "{count} transfer"
-
 msgid "Existing Local Files Found"
 msgstr "Berkas Lokal yang Ada Ditemukan"
 
@@ -995,9 +953,6 @@ msgstr "Verifikasi & Seed"
 
 msgid "Verify Files"
 msgstr "Verifikasi Berkas"
-
-msgid "1 transfer needs attention"
-msgstr "1 transfer memerlukan perhatian"
 
 msgid "Already in Transfer List"
 msgstr "Sudah ada di daftar transfer"
@@ -1047,8 +1002,46 @@ msgstr "Transfer dengan galat penyimpanan atau pelacak muncul di sini."
 msgid "Try a different search term or clear the filter."
 msgstr "Coba kata pencarian lain atau hapus filter."
 
-msgid "{count} transfers need attention"
-msgstr "{count} transfer memerlukan perhatian"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} transfer"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} rekan"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} transfer · {active} aktif"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} transfer"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} transfer"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} transfer memerlukan perhatian"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Hapus {count} transfer?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Anda memiliki {count} transfer aktif. Apakah Anda ingin mengecilkan ke baki sistem atau keluar sepenuhnya?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} berkas"
+
+msgid "{days}d {hours}h"
+msgstr "{days} hr {hours} jam"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} jam {mins} mnt"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} mnt {secs} dtk"
+
+msgid "{secs}s"
+msgstr "{secs} dtk"

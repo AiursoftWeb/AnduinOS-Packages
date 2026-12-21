@@ -600,10 +600,6 @@ msgstr "ट्रैकर हटाएँ"
 msgid "Remove from List"
 msgstr "सूची से हटाएँ"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "क्या {count} स्थानांतरण हटाएँ?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "क्या “{name}” हटाएँ?"
@@ -860,33 +856,9 @@ msgstr "विंडो बंद करने का व्यवहार"
 msgid "Working"
 msgstr "कार्यरत"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "आपका 1 सक्रिय स्थानांतरण चल रहा है। क्या आप सिस्टम ट्रे में छोटा करना चाहते हैं या पूरी तरह बाहर निकलना चाहते हैं?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "आपके {count} सक्रिय स्थानांतरण चल रहे हैं। क्या आप सिस्टम ट्रे में छोटा करना चाहते हैं या पूरी तरह बाहर निकलना चाहते हैं?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} पीयर"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} पीयर"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} चयनित"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} स्थानांतरण · {active} सक्रिय"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} स्थानांतरण · {active} सक्रिय"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · अनुपात {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} सक्रिय"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} फ़ाइलें"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · शेष समय {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · सीडिंग · ↑ {ul} · अनुपात {ratio} 
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} अपलोड"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} स्थानांतरण"
 
 msgid "Idle"
 msgstr "निष्क्रिय"
@@ -978,12 +942,6 @@ msgstr "कोई नहीं चुनें"
 msgid "Hide Details"
 msgstr "विवरण छिपाएँ"
 
-msgid "{count} transfer"
-msgstr "{count} स्थानांतरण"
-
-msgid "{count} transfers"
-msgstr "{count} स्थानांतरण"
-
 msgid "Existing Local Files Found"
 msgstr "मौजूदा स्थानीय फ़ाइलें मिलीं"
 
@@ -995,9 +953,6 @@ msgstr "सत्यापित करें और सीड करें"
 
 msgid "Verify Files"
 msgstr "फ़ाइलें सत्यापित करें"
-
-msgid "1 transfer needs attention"
-msgstr "1 स्थानांतरण पर ध्यान देने की आवश्यकता है"
 
 msgid "Already in Transfer List"
 msgstr "स्थानांतरण सूची में पहले से मौजूद है"
@@ -1047,8 +1002,54 @@ msgstr "स्टोरेज या ट्रैकर त्रुटियो
 msgid "Try a different search term or clear the filter."
 msgstr "कोई अलग खोज शब्द आज़माएँ या फ़िल्टर साफ़ करें।"
 
-msgid "{count} transfers need attention"
-msgstr "{count} स्थानांतरणों पर ध्यान देने की आवश्यकता है"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} स्थानांतरण"
+msgstr[1] "{count} स्थानांतरण"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} पीयर"
+msgstr[1] "{count} पीयर"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} स्थानांतरण · {active} सक्रिय"
+msgstr[1] "{count} स्थानांतरण · {active} सक्रिय"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} स्थानांतरण"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} स्थानांतरण"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} स्थानांतरण"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} स्थानांतरण पर ध्यान देने की आवश्यकता है"
+msgstr[1] "{count} स्थानांतरणों पर ध्यान देने की आवश्यकता है"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "क्या {count} ट्रांसफर हटाएं?"
+msgstr[1] "क्या {count} स्थानांतरण हटाएँ?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "आपका {count} सक्रिय स्थानांतरण चल रहा है। क्या आप सिस्टम ट्रे में छोटा करना चाहते हैं या पूरी तरह बाहर निकलना चाहते हैं?"
+msgstr[1] "आपके {count} सक्रिय स्थानांतरण चल रहे हैं। क्या आप सिस्टम ट्रे में छोटा करना चाहते हैं या पूरी तरह बाहर निकलना चाहते हैं?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} फ़ाइल"
+msgstr[1] "{size} · {count} फ़ाइलें"
+
+msgid "{days}d {hours}h"
+msgstr "{days} दिन {hours} घं"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} घं {mins} मि"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} मि {secs} से"
+
+msgid "{secs}s"
+msgstr "{secs} से"

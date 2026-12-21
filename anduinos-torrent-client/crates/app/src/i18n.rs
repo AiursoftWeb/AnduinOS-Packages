@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use gettextrs::{gettext, TextDomain};
+use gettextrs::{gettext, ngettext, TextDomain};
 
 use crate::config;
 
@@ -28,6 +28,20 @@ pub fn i18n_f(template: &str, args: &[(&str, &str)]) -> String {
     out
 }
 
+/// Translate a pluralized string using gettext `ngettext`.
+pub fn ni18n(singular: &str, plural: &str, n: u32) -> String {
+    ngettext(singular, plural, n)
+}
+
+/// Translate a pluralized template string using `ngettext` and substitute `{key}` placeholders.
+pub fn ni18n_f(singular: &str, plural: &str, n: u32, args: &[(&str, &str)]) -> String {
+    let mut out = ngettext(singular, plural, n);
+    for (key, value) in args {
+        out = out.replace(&format!("{{{key}}}"), value);
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -42,6 +56,19 @@ mod tests {
             assert_eq!(
                 i18n_f("Removed “{name}”", &[("name", "ubuntu.iso")]),
                 "Removed “ubuntu.iso”"
+            );
+            assert_eq!(ni18n("1 peer", "{count} peers", 1), "1 peer");
+            assert_eq!(
+                ni18n_f("{count} transfer", "{count} transfers", 0, &[("count", "0")]),
+                "0 transfers"
+            );
+            assert_eq!(
+                ni18n_f("{count} transfer", "{count} transfers", 1, &[("count", "1")]),
+                "1 transfer"
+            );
+            assert_eq!(
+                ni18n_f("{count} transfer", "{count} transfers", 3, &[("count", "3")]),
+                "3 transfers"
             );
             return;
         }

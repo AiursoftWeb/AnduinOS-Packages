@@ -600,10 +600,6 @@ msgstr "Вилучити трекер"
 msgid "Remove from List"
 msgstr "Вилучити зі списку"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Вилучити вибрані передачі ({count})?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Вилучити «{name}»?"
@@ -860,33 +856,9 @@ msgstr "Поведінка під час закриття вікна"
 msgid "Working"
 msgstr "Працює"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "У вас 1 активна передача. Згорнути до системного лотка чи повністю вийти?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Активних передач: {count}. Згорнути до системного лотка чи повністю вийти?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} пір"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "Пірів: {count}"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "Вибрано: {count}"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} передача · активних: {active}"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "Передач: {count} · активних: {active}"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Рейтинг {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · активних: {active}"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · файлів: {count}"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Залишилось {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Роздається · ↑ {ul} · Рейтинг {ratio} ·
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · віддано {up}"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · передач: {count}"
 
 msgid "Idle"
 msgstr "Очікування"
@@ -978,12 +942,6 @@ msgstr "Зняти виділення"
 msgid "Hide Details"
 msgstr "Сховати подробиці"
 
-msgid "{count} transfer"
-msgstr "{count} передача"
-
-msgid "{count} transfers"
-msgstr "Передач: {count}"
-
 msgid "Existing Local Files Found"
 msgstr "Знайдено наявні локальні файли"
 
@@ -995,9 +953,6 @@ msgstr "Перевірити й роздавати"
 
 msgid "Verify Files"
 msgstr "Перевірити файли"
-
-msgid "1 transfer needs attention"
-msgstr "1 передача потребує уваги"
 
 msgid "Already in Transfer List"
 msgstr "Уже у списку передач"
@@ -1047,8 +1002,62 @@ msgstr "Тут відображаються передачі з помилкам
 msgid "Try a different search term or clear the filter."
 msgstr "Спробуйте інший пошуковий запит або очистіть фільтр."
 
-msgid "{count} transfers need attention"
-msgstr "Передач, що потребують уваги: {count}"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} передача"
+msgstr[1] "{count} передачі"
+msgstr[2] "{count} передач"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} пір"
+msgstr[1] "{count} піри"
+msgstr[2] "{count} пірів"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} передача · активних: {active}"
+msgstr[1] "{count} передачі · активних: {active}"
+msgstr[2] "{count} передач · активних: {active}"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} передача"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} передача"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} передачі"
+msgstr[2] "↓ {dl} · ↑ {ul} · {count} передач"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} передача потребує уваги"
+msgstr[1] "{count} передачі потребують уваги"
+msgstr[2] "{count} передач потребують уваги"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Вилучити {count} передачу?"
+msgstr[1] "Вилучити {count} передачі?"
+msgstr[2] "Вилучити {count} передач?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "У вас {count} активна передача. Згорнути до системного лотка чи повністю вийти?"
+msgstr[1] "У вас {count} активні передачі. Згорнути до системного лотка чи повністю вийти?"
+msgstr[2] "У вас {count} активних передач. Згорнути до системного лотка чи повністю вийти?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} файл"
+msgstr[1] "{size} · {count} файли"
+msgstr[2] "{size} · {count} файлів"
+
+msgid "{days}d {hours}h"
+msgstr "{days} д {hours} год"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} год {mins} хв"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} хв {secs} с"
+
+msgid "{secs}s"
+msgstr "{secs} с"

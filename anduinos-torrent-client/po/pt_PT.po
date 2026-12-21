@@ -600,10 +600,6 @@ msgstr "Remover rastreador"
 msgid "Remove from List"
 msgstr "Remover da lista"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Remover {count} transferências?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Remover «{name}»?"
@@ -860,33 +856,9 @@ msgstr "Comportamento ao fechar a janela"
 msgid "Working"
 msgstr "A funcionar"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Tem 1 transferência ativa. Pretende minimizar para a área de notificação ou sair completamente?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Tem {count} transferências ativas. Pretende minimizar para a área de notificação ou sair completamente?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} par"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} pares"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} selecionada(s)"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} transferência · {active} ativa"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} transferências · {active} ativas"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Rácio {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} ativas"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} ficheiros"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Tempo restante {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · A semear · ↑ {ul} · Rácio {ratio} · {peers} pares"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} enviados"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} transferências"
 
 msgid "Idle"
 msgstr "Inativo"
@@ -978,12 +942,6 @@ msgstr "Desmarcar tudo"
 msgid "Hide Details"
 msgstr "Ocultar detalhes"
 
-msgid "{count} transfer"
-msgstr "{count} transferência"
-
-msgid "{count} transfers"
-msgstr "{count} transferências"
-
 msgid "Existing Local Files Found"
 msgstr "Ficheiros locais existentes encontrados"
 
@@ -995,9 +953,6 @@ msgstr "Verificar e semear"
 
 msgid "Verify Files"
 msgstr "Verificar ficheiros"
-
-msgid "1 transfer needs attention"
-msgstr "1 transferência requer atenção"
 
 msgid "Already in Transfer List"
 msgstr "Já na lista de transferências"
@@ -1047,8 +1002,54 @@ msgstr "As transferências com erros de armazenamento ou rastreador aparecem aqu
 msgid "Try a different search term or clear the filter."
 msgstr "Experimente outro termo de pesquisa ou limpe o filtro."
 
-msgid "{count} transfers need attention"
-msgstr "{count} transferências requerem atenção"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} transferência"
+msgstr[1] "{count} transferências"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} par"
+msgstr[1] "{count} pares"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} transferência · {active} ativa"
+msgstr[1] "{count} transferências · {active} ativas"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} transferência"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} transferência"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} transferências"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} transferência requer atenção"
+msgstr[1] "{count} transferências requerem atenção"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Remover {count} transferência?"
+msgstr[1] "Remover {count} transferências?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Tem {count} transferência ativa. Pretende minimizar para a área de notificação ou sair completamente?"
+msgstr[1] "Tem {count} transferências ativas. Pretende minimizar para a área de notificação ou sair completamente?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} ficheiro"
+msgstr[1] "{size} · {count} ficheiros"
+
+msgid "{days}d {hours}h"
+msgstr "{days} d {hours} h"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} h {mins} min"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} min {secs} s"
+
+msgid "{secs}s"
+msgstr "{secs} s"

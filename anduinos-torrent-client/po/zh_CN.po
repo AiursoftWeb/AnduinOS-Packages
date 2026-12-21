@@ -600,10 +600,6 @@ msgstr "移除 Tracker"
 msgid "Remove from List"
 msgstr "从列表移除"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "移除 {count} 个传输？"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "移除“{name}”？"
@@ -860,33 +856,9 @@ msgstr "窗口关闭行为"
 msgid "Working"
 msgstr "正常"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "您有 1 个活跃传输。希望最小化到系统托盘还是完全退出？"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "您有 {count} 个活跃传输。希望最小化到系统托盘还是完全退出？"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} 个节点"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} 个节点"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "已选 {count} 项"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} 个传输 · {active} 个活跃"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} 个传输 · {active} 个活跃"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · 分享率 {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} 个活跃"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} 个文件"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · 预计剩余 {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · 做种中 · ↑ {ul} · 分享率 {ratio} · {peers} 个节�
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · 已上传 {up}"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} 个传输"
 
 msgid "Idle"
 msgstr "空闲"
@@ -978,12 +942,6 @@ msgstr "全不选"
 msgid "Hide Details"
 msgstr "隐藏详情"
 
-msgid "{count} transfer"
-msgstr "{count} 个传输"
-
-msgid "{count} transfers"
-msgstr "{count} 个传输"
-
 msgid "Existing Local Files Found"
 msgstr "检测到本地已有文件"
 
@@ -995,9 +953,6 @@ msgstr "校验并做种"
 
 msgid "Verify Files"
 msgstr "校验文件"
-
-msgid "1 transfer needs attention"
-msgstr "1 个传输需要注意"
 
 msgid "Already in Transfer List"
 msgstr "已在传输列表中"
@@ -1047,8 +1002,46 @@ msgstr "存在存储或 Tracker 错误的传输会显示在这里。"
 msgid "Try a different search term or clear the filter."
 msgstr "请尝试其他搜索词或清除筛选条件。"
 
-msgid "{count} transfers need attention"
-msgstr "{count} 个传输需要注意"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} 个传输"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} 个节点"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} 个传输 · {active} 个活跃"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} 个传输"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} 个传输"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} 个传输需要注意"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "移除 {count} 个传输？"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "您有 {count} 个活跃传输。希望最小化到系统托盘还是完全退出？"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} 个文件"
+
+msgid "{days}d {hours}h"
+msgstr "{days}天 {hours}小时"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours}小时 {mins}分"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins}分 {secs}秒"
+
+msgid "{secs}s"
+msgstr "{secs}秒"
