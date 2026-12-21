@@ -69,6 +69,58 @@ class EspInspectionTests(unittest.TestCase):
         self.assertIn("filesystem has errors", inspection.reason)
         self.assertEqual(len(runner.commands), 1)
 
+    def test_windows_esp_bpb_root_label_mismatch_is_treated_as_healthy(self):
+        esp = windows_disk(free_gib=24).partitions[0]
+        runner = FakeRunner()
+        runner.outputs[("fsck.fat", "-n", esp.identity.path)] = (
+            "fsck.fat 4.2 (2021-01-31)\n"
+            "There is no label in boot sector, but there is volume label 'SYSTEM' stored in root directory\n"
+            "  Auto-copying volume label from root directory to boot sector.\n"
+            "\n"
+            "Leaving filesystem unchanged.\n"
+            f"{esp.identity.path}: 185 files, 6848/130048 clusters\n",
+            "",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            inspection = inspect_esp_for_reuse(
+                esp,
+                runner,
+                scratch_root=Path(directory),
+                statvfs=lambda _path: SimpleNamespace(
+                    f_bavail=400,
+                    f_frsize=1024 * 1024,
+                ),
+            )
+
+        self.assertTrue(inspection.healthy)
+        self.assertEqual(inspection.free_bytes, 400 * 1024 * 1024)
+        self.assertEqual(len(runner.commands), 3)
+
+    def test_label_mismatch_combined_with_dirty_bit_still_fails_closed(self):
+        esp = windows_disk(free_gib=24).partitions[0]
+        runner = FakeRunner()
+        runner.outputs[("fsck.fat", "-n", esp.identity.path)] = (
+            "fsck.fat 4.2 (2021-01-31)\n"
+            "0x41: Dirty bit is set. Fs was not properly unmounted and some data may be corrupt.\n"
+            "There is no label in boot sector, but there is volume label 'SYSTEM' stored in root directory\n"
+            "  Auto-copying volume label from root directory to boot sector.\n"
+            "Leaving filesystem unchanged.\n"
+            f"{esp.identity.path}: 185 files, 6848/130048 clusters\n",
+            "",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            inspection = inspect_esp_for_reuse(
+                esp,
+                runner,
+                scratch_root=Path(directory),
+            )
+
+        self.assertFalse(inspection.healthy)
+        self.assertIn("Dirty bit is set", inspection.reason)
+        self.assertEqual(len(runner.commands), 1)
+
     def test_nvram_probe_is_read_only_and_fail_closed(self):
         available_runner = FakeRunner()
         self.assertTrue(inspect_nvram(available_runner).available)
