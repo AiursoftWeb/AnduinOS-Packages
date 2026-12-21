@@ -1679,14 +1679,6 @@ msgstr ""
 msgid "Add a partition"
 msgstr "Dodaj particiju"
 
-#: src/pages.py:4252
-msgid ""
-"Choose an available range, exact start position, and size. Nothing is "
-"written until installation begins."
-msgstr ""
-"Odaberite raspoloživi raspon, točan početni položaj i veličinu. Ništa se ne "
-"zapisuje dok instalacija ne počne."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Namjena"
@@ -1955,14 +1947,6 @@ msgstr "sistemska particija EFI od najmanje 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Dovršite plan: {requirements}."
-
-#: src/pages.py:5222
-msgid ""
-"Layout is valid. Only the listed resizes, deletes, creates and formats will "
-"be sent to the privileged executor."
-msgstr ""
-"Raspored je valjan. Izvršitelju s povišenim ovlastima poslat će se samo "
-"navedene promjene veličine, brisanja, stvaranja i formatiranja."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2803,3 +2787,15 @@ msgstr "Tehnički podaci i detalji particija"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Nije moguće povezati se s licenses.anduinos.com, a ovaj kod nije pronađen u izvanmrežnoj arhivi. Provjerite svoju internetsku vezu i pokušajte ponovno (kodovi za pretpregled zahtijevaju pristup internetu)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Prilagodite particije u nastavku. Ništa se ne zapisuje dok instalacija ne započne."
+
+msgid "Choose a role, available space, and size."
+msgstr "Odaberite ulogu, dostupan prostor i veličinu."
+
+msgid "Exact start position (advanced)"
+msgstr "Točan početni položaj (napredno)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "Raspored je valjan. Samo navedene promjene bit će primijenjene kada instalacija započne."

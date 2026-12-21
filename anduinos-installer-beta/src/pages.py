@@ -5231,7 +5231,7 @@ def build_advanced_storage_page(shared, nav_view):
     content.append(
         _page_header(
             "Advanced: Manual Partitioning",
-            "Btrfs shrinking is not supported.",
+            "Customize partitions below. Nothing is written until installation begins.",
             "advanced",
             lang,
         )
@@ -5385,8 +5385,7 @@ def build_advanced_storage_page(shared, nav_view):
     creator_title.add_css_class("heading")
     creator_help = Gtk.Label(
         label=_(
-            "Choose an available range, exact start position, and size. "
-            "Nothing is written until installation begins.",
+            "Choose a role, available space, and size.",
             lang,
         ),
         xalign=0,
@@ -5399,10 +5398,10 @@ def build_advanced_storage_page(shared, nav_view):
 
     create_grid = Gtk.Grid(column_spacing=8, row_spacing=6)
     create_grid.add_css_class("partition-creator")
-    create_grid.attach(Gtk.Label(label=_("Role", lang)), 0, 0, 1, 1)
-    create_grid.attach(Gtk.Label(label=_("Available space", lang)), 1, 0, 3, 1)
-    create_grid.attach(Gtk.Label(label=_("Start (MiB)", lang)), 0, 2, 1, 1)
-    create_grid.attach(Gtk.Label(label=_("Size (MiB)", lang)), 1, 2, 1, 1)
+    create_grid.attach(Gtk.Label(label=_("Role", lang), xalign=0), 0, 0, 1, 1)
+    create_grid.attach(
+        Gtk.Label(label=_("Available space", lang), xalign=0), 1, 0, 3, 1
+    )
     available_roles = MANUAL_PARTITION_ROLES
     role_dropdown = Gtk.DropDown(
         model=Gtk.StringList.new(_manual_role_choices(lang)),
@@ -5413,13 +5412,12 @@ def build_advanced_storage_page(shared, nav_view):
     )
     role_dropdown.set_selected(1)
     extent_dropdown = Gtk.DropDown(hexpand=True, sensitive=False)
-    start_input = _configure_integer_spin_button(
-        Gtk.SpinButton.new_with_range(1, 1, 1)
+    size_scale = Gtk.Scale.new_with_range(
+        Gtk.Orientation.HORIZONTAL, 1, 2, 1
     )
-    start_input.update_property(
-        [Gtk.AccessibleProperty.LABEL], [_('Start (MiB)', lang)]
-    )
-    start_input.set_sensitive(False)
+    size_scale.set_draw_value(False)
+    size_scale.set_hexpand(True)
+    size_scale.set_sensitive(False)
     size_input = _configure_integer_spin_button(
         Gtk.SpinButton.new_with_range(1, 1, 1)
     )
@@ -5427,6 +5425,17 @@ def build_advanced_storage_page(shared, nav_view):
         [Gtk.AccessibleProperty.LABEL], [_('Size (MiB)', lang)]
     )
     size_input.set_sensitive(False)
+    size_human_label = Gtk.Label(xalign=0)
+    size_human_label.add_css_class("dim-label")
+    size_human_label.add_css_class("numeric")
+    size_input_row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=8,
+        hexpand=True,
+    )
+    size_input_row.append(size_input)
+    size_input_row.append(Gtk.Label(label=_("MiB", lang)))
+    size_input_row.append(size_human_label)
     fill_button = Gtk.Button(
         label=_("Use All", lang),
         sensitive=False,
@@ -5438,10 +5447,33 @@ def build_advanced_storage_page(shared, nav_view):
     add_button.add_css_class("suggested-action")
     create_grid.attach(role_dropdown, 0, 1, 1, 1)
     create_grid.attach(extent_dropdown, 1, 1, 3, 1)
-    create_grid.attach(start_input, 0, 3, 1, 1)
-    create_grid.attach(size_input, 1, 3, 1, 1)
-    create_grid.attach(fill_button, 2, 3, 1, 1)
-    create_grid.attach(add_button, 3, 3, 1, 1)
+    create_grid.attach(
+        Gtk.Label(label=_("Size (MiB)", lang), xalign=0), 0, 2, 4, 1
+    )
+    create_grid.attach(size_scale, 0, 3, 4, 1)
+    create_grid.attach(size_input_row, 0, 4, 2, 1)
+    create_grid.attach(fill_button, 2, 4, 1, 1)
+    create_grid.attach(add_button, 3, 4, 1, 1)
+
+    start_input = _configure_integer_spin_button(
+        Gtk.SpinButton.new_with_range(1, 1, 1)
+    )
+    start_input.update_property(
+        [Gtk.AccessibleProperty.LABEL], [_('Start (MiB)', lang)]
+    )
+    start_input.set_sensitive(False)
+    start_row = Gtk.Box(
+        orientation=Gtk.Orientation.HORIZONTAL,
+        spacing=8,
+        margin_top=4,
+    )
+    start_row.append(Gtk.Label(label=_("Start (MiB)", lang), xalign=0))
+    start_row.append(start_input)
+    start_expander = Gtk.Expander(
+        label=_("Exact start position (advanced)", lang)
+    )
+    start_expander.set_child(start_row)
+    create_grid.attach(start_expander, 0, 5, 4, 1)
     editor.append(create_grid)
 
     status = Gtk.Label(xalign=0, wrap=True, selectable=True)
@@ -5603,6 +5635,13 @@ def build_advanced_storage_page(shared, nav_view):
             return min(maximum, 1024)
         return maximum
 
+    def _update_creator_size_preview(size_mib):
+        size_human_label.set_label(
+            f"≈ {_human_size(max(0, size_mib) * MIB)}"
+            if size_mib > 0
+            else ""
+        )
+
     def _refresh_geometry(*, reset_start=False, reset_size=False):
         nonlocal geometry_updating
         if geometry_updating:
@@ -5610,7 +5649,9 @@ def build_advanced_storage_page(shared, nav_view):
         position = extent_dropdown.get_selected()
         if not (0 <= position < len(extents)):
             start_input.set_sensitive(False)
+            size_scale.set_sensitive(False)
             size_input.set_sensitive(False)
+            size_human_label.set_label("")
             fill_button.set_sensitive(False)
             add_button.set_sensitive(False)
             return
@@ -5633,20 +5674,48 @@ def build_advanced_storage_page(shared, nav_view):
                 start = extent.start_mib
                 start_input.set_value(start)
             maximum = extent.end_mib - start
-            size_input.set_range(minimum, max(minimum, maximum))
+            upper = max(minimum, maximum)
+            size_input.set_range(minimum, upper)
+            size_scale.set_range(minimum, max(minimum + 1, upper))
             size = size_input.get_value_as_int()
             if reset_size or size < minimum or size > maximum:
-                size_input.set_value(
-                    _recommended_partition_size(role, maximum)
-                )
+                size = _recommended_partition_size(role, maximum)
+                size_input.set_value(size)
+            size_scale.set_value(size)
+            _update_creator_size_preview(size)
             role_available = not any(
                 item.role is role for item in draft.new_partitions
             )
             valid = maximum >= minimum and role_available
             start_input.set_sensitive(maximum >= minimum)
+            size_scale.set_sensitive(maximum > minimum)
             size_input.set_sensitive(maximum >= minimum)
             fill_button.set_sensitive(maximum >= minimum)
             add_button.set_sensitive(valid)
+        finally:
+            geometry_updating = False
+
+    def _creator_scale_changed(_widget):
+        nonlocal geometry_updating
+        if geometry_updating:
+            return
+        geometry_updating = True
+        try:
+            value = int(round(size_scale.get_value()))
+            size_input.set_value(value)
+            _update_creator_size_preview(value)
+        finally:
+            geometry_updating = False
+
+    def _creator_size_changed(_widget):
+        nonlocal geometry_updating
+        if geometry_updating:
+            return
+        geometry_updating = True
+        try:
+            value = size_input.get_value_as_int()
+            size_scale.set_value(value)
+            _update_creator_size_preview(value)
         finally:
             geometry_updating = False
 
@@ -5681,19 +5750,52 @@ def build_advanced_storage_page(shared, nav_view):
             return
 
         minimum = _minimum_partition_size(selected.role)
-        form = Gtk.Grid(
-            column_spacing=10,
-            row_spacing=8,
+        initial_max = max(minimum, container.end_mib - selected.start_mib)
+        form = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
             margin_top=8,
             margin_bottom=8,
         )
-        form.attach(
-            Gtk.Label(label=_("Start (MiB)", lang), xalign=0),
-            0,
-            0,
-            1,
+        form.append(Gtk.Label(label=_("Size (MiB)", lang), xalign=0))
+        edit_scale = Gtk.Scale.new_with_range(
+            Gtk.Orientation.HORIZONTAL,
+            minimum,
+            max(minimum + 1, initial_max),
             1,
         )
+        edit_scale.set_draw_value(False)
+        edit_scale.set_value(selected.size_mib)
+        edit_scale.set_sensitive(initial_max > minimum)
+        form.append(edit_scale)
+
+        edit_size_row = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=8,
+        )
+        edit_size = _configure_integer_spin_button(
+            Gtk.SpinButton.new_with_range(
+                minimum,
+                initial_max,
+                1,
+            )
+        )
+        edit_size.set_value(selected.size_mib)
+        edit_size_human = Gtk.Label(
+            label=f"≈ {_human_size(selected.size_mib * MIB)}",
+            xalign=0,
+            hexpand=True,
+        )
+        edit_size_human.add_css_class("dim-label")
+        edit_size_human.add_css_class("numeric")
+        edit_size_row.append(edit_size)
+        edit_size_row.append(Gtk.Label(label=_("MiB", lang)))
+        edit_size_row.append(edit_size_human)
+        form.append(edit_size_row)
+
+        use_all = Gtk.Button(label=_("Use All Available Space", lang))
+        form.append(use_all)
+
         edit_start = _configure_integer_spin_button(
             Gtk.SpinButton.new_with_range(
                 container.start_mib,
@@ -5702,25 +5804,23 @@ def build_advanced_storage_page(shared, nav_view):
             )
         )
         edit_start.set_value(selected.start_mib)
-        form.attach(edit_start, 1, 0, 1, 1)
-        form.attach(
-            Gtk.Label(label=_("Size (MiB)", lang), xalign=0),
-            0,
-            1,
-            1,
-            1,
+        edit_start_row = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=8,
+            margin_top=4,
         )
-        edit_size = _configure_integer_spin_button(
-            Gtk.SpinButton.new_with_range(
-                minimum,
-                container.end_mib - selected.start_mib,
-                1,
-            )
+        edit_start_row.append(
+            Gtk.Label(label=_("Start (MiB)", lang), xalign=0)
         )
-        edit_size.set_value(selected.size_mib)
-        form.attach(edit_size, 1, 1, 1, 1)
-        use_all = Gtk.Button(label=_("Use All Available Space", lang))
-        form.attach(use_all, 0, 2, 2, 1)
+        edit_start_row.append(edit_start)
+        edit_start_expander = Gtk.Expander(
+            label=_("Exact start position (advanced)", lang)
+        )
+        edit_start_expander.set_child(edit_start_row)
+        edit_start_expander.set_expanded(
+            selected.start_mib != container.start_mib
+        )
+        form.append(edit_start_expander)
 
         changing = {"active": False}
 
@@ -5729,16 +5829,45 @@ def build_advanced_storage_page(shared, nav_view):
                 return
             changing["active"] = True
             try:
-                maximum = (
-                    container.end_mib - edit_start.get_value_as_int()
+                maximum = max(
+                    minimum,
+                    container.end_mib - edit_start.get_value_as_int(),
                 )
                 edit_size.set_range(minimum, maximum)
-                if edit_size.get_value_as_int() > maximum:
-                    edit_size.set_value(maximum)
+                edit_scale.set_range(minimum, max(minimum + 1, maximum))
+                edit_scale.set_sensitive(maximum > minimum)
+                value = min(edit_size.get_value_as_int(), maximum)
+                edit_size.set_value(value)
+                edit_scale.set_value(value)
+                edit_size_human.set_label(f"≈ {_human_size(value * MIB)}")
+            finally:
+                changing["active"] = False
+
+        def edit_scale_changed(_widget):
+            if changing["active"]:
+                return
+            changing["active"] = True
+            try:
+                value = int(round(edit_scale.get_value()))
+                edit_size.set_value(value)
+                edit_size_human.set_label(f"≈ {_human_size(value * MIB)}")
+            finally:
+                changing["active"] = False
+
+        def edit_spin_changed(_widget):
+            if changing["active"]:
+                return
+            changing["active"] = True
+            try:
+                value = edit_size.get_value_as_int()
+                edit_scale.set_value(value)
+                edit_size_human.set_label(f"≈ {_human_size(value * MIB)}")
             finally:
                 changing["active"] = False
 
         edit_start.connect("value-changed", update_edit_limit)
+        edit_scale.connect("value-changed", edit_scale_changed)
+        edit_size.connect("value-changed", edit_spin_changed)
         use_all.connect(
             "clicked",
             lambda _button: edit_size.set_value(
@@ -6207,6 +6336,13 @@ def build_advanced_storage_page(shared, nav_view):
                             _("EFI System Partition", lang)
                             if partition.is_efi_system_partition
                             else "",
+                            _("Btrfs shrinking is not supported.", lang)
+                            if (
+                                partition.filesystem_type.casefold() == "btrfs"
+                                and not draft.reinitialize_gpt
+                                and not will_delete
+                            )
+                            else "",
                         )
                         if item
                     ),
@@ -6408,9 +6544,8 @@ def build_advanced_storage_page(shared, nav_view):
             shared["manual_storage_preview_model"] = preview
             status.set_label(
                 _(
-                    "Layout is valid. Only the listed resizes, deletes, "
-                    "creates and formats will be sent to the privileged "
-                    "executor.",
+                    "Layout is valid. Only the listed changes will be "
+                    "applied when installation begins.",
                     lang,
                 )
             )
@@ -6581,6 +6716,7 @@ def build_advanced_storage_page(shared, nav_view):
         role_dropdown.set_sensitive(False)
         extent_dropdown.set_sensitive(False)
         start_input.set_sensitive(False)
+        size_scale.set_sensitive(False)
         size_input.set_sensitive(False)
         fill_button.set_sensitive(False)
         add_button.set_sensitive(False)
@@ -6614,6 +6750,8 @@ def build_advanced_storage_page(shared, nav_view):
         "value-changed",
         lambda _widget: _refresh_geometry(),
     )
+    size_scale.connect("value-changed", _creator_scale_changed)
+    size_input.connect("value-changed", _creator_size_changed)
     fill_button.connect(
         "clicked", lambda _button: _fill_available_space()
     )

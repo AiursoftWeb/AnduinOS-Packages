@@ -1432,10 +1432,6 @@ msgstr "Επαναχρησιμοποιήστε ένα υγιές υπάρχον 
 msgid "Add a partition"
 msgstr "Προσθήκη διαμερίσματος"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "Επιλέξτε διαθέσιμο εύρος, ακριβή θέση έναρξης και μέγεθος. Δεν θα εγγραφεί τίποτα μέχρι να ξεκινήσει η εγκατάσταση."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Ρόλος"
@@ -1653,10 +1649,6 @@ msgstr "ένα ESP τουλάχιστον 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Ολοκληρώστε το σχέδιο: {requirements}."
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "Η διάταξη είναι έγκυρη. Μόνο οι αναφερόμενες αλλαγές μεγέθους, διαγραφές, δημιουργίες και μορφοποιήσεις θα σταλούν στη διεργασία υπηρεσίας με αυξημένα δικαιώματα."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2364,3 +2356,15 @@ msgstr "Τεχνικές λεπτομέρειες και κατατμήσεις"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Δεν ήταν δυνατή η σύνδεση με το licenses.anduinos.com και αυτός ο κωδικός δεν βρέθηκε στο αρχείο εκτός σύνδεσης. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά (οι κωδικοί προεπισκόπησης απαιτούν πρόσβαση στο διαδίκτυο)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Προσαρμόστε τις κατατμήσεις παρακάτω. Τίποτα δεν γράφεται μέχρι να ξεκινήσει η εγκατάσταση."
+
+msgid "Choose a role, available space, and size."
+msgstr "Επιλέξτε ρόλο, διαθέσιμο χώρο και μέγεθος."
+
+msgid "Exact start position (advanced)"
+msgstr "Ακριβής θέση έναρξης (προχωρημένα)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "Η διάταξη είναι έγκυρη. Μόνο οι αναφερόμενες αλλαγές θα εφαρμοστούν όταν ξεκινήσει η εγκατάσταση."

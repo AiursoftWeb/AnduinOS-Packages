@@ -1432,10 +1432,6 @@ msgstr "Повторно використайте справний наявни�
 msgid "Add a partition"
 msgstr "Додати розділ"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "Виберіть доступний діапазон, точну початкову позицію та розмір. До початку встановлення нічого не буде записано."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Роль"
@@ -1653,10 +1649,6 @@ msgstr "ESP розміром щонайменше 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Завершіть план: {requirements}."
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "Схема розділів правильна. Лише зазначені операції зміни розміру, видалення, створення та форматування буде передано службовому процесу з підвищеними привілеями."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2364,3 +2356,15 @@ msgstr "Технічні відомості та розділи"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Не вдалося підключитися до licenses.anduinos.com, а цей код не знайдено в офлайн-архіві. Перевірте підключення до інтернету та спробуйте ще раз (для кодів попереднього перегляду потрібен доступ до інтернету)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Налаштуйте розділи нижче. До початку встановлення на диск нічого не записується."
+
+msgid "Choose a role, available space, and size."
+msgstr "Виберіть роль, доступний простір і розмір."
+
+msgid "Exact start position (advanced)"
+msgstr "Точна початкова позиція (додатково)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "Розмітка коректна. Під час початку встановлення буде застосовано лише перелічені зміни."

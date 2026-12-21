@@ -1433,10 +1433,6 @@ msgstr "Reuse a healthy existing ESP without formatting it, or create a new one 
 msgid "Add a partition"
 msgstr "Add a partition"
 
-#: src/pages.py:4252
-msgid "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-msgstr "Choose an available range, exact start position, and size. Nothing is written until installation begins."
-
 #: src/pages.py:4266
 msgid "Role"
 msgstr "Role"
@@ -1654,10 +1650,6 @@ msgstr "an ESP of at least 512 MiB"
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
 msgstr "Complete the plan: {requirements}."
-
-#: src/pages.py:5222
-msgid "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
-msgstr "Layout is valid. Only the listed resizes, deletes, creates and formats will be sent to the privileged executor."
 
 #: src/pages.py:5262
 msgid "That partition role already exists."
@@ -2365,3 +2357,15 @@ msgstr "Technical & partition details"
 
 msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
 msgstr "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+
+msgid "Customize partitions below. Nothing is written until installation begins."
+msgstr "Customise partitions below. Nothing is written until installation begins."
+
+msgid "Choose a role, available space, and size."
+msgstr "Choose a role, available space, and size."
+
+msgid "Exact start position (advanced)"
+msgstr "Exact start position (advanced)"
+
+msgid "Layout is valid. Only the listed changes will be applied when installation begins."
+msgstr "Layout is valid. Only the listed changes will be applied when installation begins."
