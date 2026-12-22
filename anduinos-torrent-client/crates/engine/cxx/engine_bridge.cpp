@@ -24,6 +24,7 @@
 #include <libtorrent/error_code.hpp>
 #include <libtorrent/magnet_uri.hpp>
 #include <libtorrent/peer_info.hpp>
+#include <libtorrent/posix_disk_io.hpp>
 #include <libtorrent/read_resume_data.hpp>
 #include <libtorrent/session.hpp>
 #include <libtorrent/session_params.hpp>
@@ -328,6 +329,11 @@ struct LibtorrentSession::Impl {
         apply_proxy_to_pack(pack, config.proxy, enable_network_discovery);
 
         lt::session_params params(std::move(pack));
+        // Use POSIX pread/pwrite disk I/O instead of libtorrent 2.0's default mmap_disk_io
+        // so seeding/downloading multi-GB files does not map them into the process address
+        // space (which inflates VmRSS/RssFile, confuses memory monitors/oomd, and risks
+        // SIGBUS on removable storage errors).
+        params.disk_io_constructor = lt::posix_disk_io_constructor;
         session = std::make_unique<lt::session>(std::move(params));
 
         load_resume_files();
