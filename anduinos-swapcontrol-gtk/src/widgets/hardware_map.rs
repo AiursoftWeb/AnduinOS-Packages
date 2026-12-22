@@ -638,7 +638,7 @@ fn draw_laptop(
     cr.line_to(bx + bw * 2.0 / 3.0, by + bh - 14.0);
     let _ = cr.stroke();
 
-    // Dual Horizontal SO-DIMM sticks (bottom-middle, larger and crisp)
+    // Dual Horizontal SO-DIMM sticks (bottom-middle, preserving real empty/populated slots)
     let populated_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
     let per_slot_used = bd.used / populated_count as u64;
     let per_slot_total = bd.total / populated_count as u64;
@@ -646,6 +646,18 @@ fn draw_laptop(
         let sy = 214.0 + idx as f64 * 69.0;
         let id = format!("ram-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
+        if !slot.populated {
+            rounded_rect(cr, 348.0, sy, 250.0, 61.0, 7.0);
+            set_rgb(cr, p.slot_empty);
+            let _ = cr.fill_preserve();
+            set_rgba(cr, p.slot_stroke);
+            cr.set_dash(&[4.0, 3.0], 0.0);
+            cr.set_line_width(1.1);
+            let _ = cr.stroke();
+            cr.set_dash(&[], 0.0);
+            draw_text(area, cr, 473.0, sy + 35.0, &slot.locator, 10.5, false, true, p.text_dim, 0.5);
+            continue;
+        }
         let slot_total_bytes = if slot.size_gb > 0 {
             slot.size_gb as u64 * 1024 * 1024 * 1024
         } else {
@@ -731,15 +743,22 @@ fn draw_desktop(
         draw_screw(cr, sx, sy, 2.5, p);
     }
 
+    let visible_slots: Vec<&DimmSlotVisual> = topo.slots.iter().take(4).collect();
+    let slot_count = visible_slots.len().max(1);
+    let dimm_w = 44.0;
+    let pitch = 58.0;
+    let bay_total_w = (slot_count as f64 - 1.0) * pitch + dimm_w;
+    let bay_start_x = 288.0 + dx + ((3.0 * pitch + dimm_w) - bay_total_w) / 2.0;
+
     let has_zram = bd.zram_disk_size > 0;
     let mb_has_swap = mb_drive.is_some_and(|d| d.has_swap());
 
     // Traces: CPU <-> DIMMs and CPU -> NVMe
-    let t_ram = &[(184.0 + dx, 96.0), (288.0 + dx, 96.0)];
+    let t_ram = &[(184.0 + dx, 96.0), (bay_start_x, 96.0)];
     draw_polyline(cr, t_ram, (p.c_app.0, p.c_app.1, p.c_app.2, 0.34), 2.2, false);
     draw_pulse_on_path(cr, t_ram, state.phase, p.c_app, 3.4);
 
-    let t_zram = &[(184.0 + dx, 118.0), (288.0 + dx, 118.0)];
+    let t_zram = &[(184.0 + dx, 118.0), (bay_start_x, 118.0)];
     let zc = if has_zram {
         (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.38)
     } else {
@@ -812,12 +831,12 @@ fn draw_desktop(
         tooltip: build_cpu_tooltip(topo),
     });
 
-    // 4 Vertical DIMM slots (wider, taller, bold 11.5pt capacity readouts)
-    let pop_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
+    // Vertical DIMM slots in exact SMBIOS physical order (2-slot or 4-slot boards)
+    let pop_count = visible_slots.iter().filter(|s| s.populated).count().max(1);
     let per_slot_used = bd.used / pop_count as u64;
     let per_slot_total = bd.total / pop_count as u64;
-    for (idx, slot) in topo.slots.iter().take(4).enumerate() {
-        let slot_x = 288.0 + dx + idx as f64 * 58.0;
+    for (idx, slot) in visible_slots.iter().enumerate() {
+        let slot_x = bay_start_x + idx as f64 * pitch;
         let id = format!("dimm-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let slot_total_bytes = if slot.size_gb > 0 {
@@ -830,13 +849,13 @@ fn draw_desktop(
         } else {
             String::new()
         };
-        draw_dimm_v(area, cr, slot_x, 52.0, 44.0, 196.0, &cap, ram_segs, slot.populated, hovered, p);
+        draw_dimm_v(area, cr, slot_x, 52.0, dimm_w, 196.0, &cap, ram_segs, slot.populated, hovered, p);
         if slot.populated {
             zones.push(HitZone {
                 id,
                 x: slot_x,
                 y: 52.0,
-                w: 44.0,
+                w: dimm_w,
                 h: 224.0,
                 tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
             });

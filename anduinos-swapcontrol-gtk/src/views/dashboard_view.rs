@@ -122,7 +122,7 @@ impl DashboardView {
             let imp = view.imp();
             *imp.dmidecode_pending.borrow_mut() = false;
             if let Ok(full) = result {
-                if !full.dimms.is_empty() || !full.ram_type.is_empty() {
+                if full.dimms.iter().any(|d| d.size_gb > 0) || !full.ram_type.is_empty() {
                     *imp.dmi_info.borrow_mut() = Some(full);
                     if let Some(btn) = imp.unlock_dmi_btn.borrow().as_ref() {
                         btn.set_visible(false);

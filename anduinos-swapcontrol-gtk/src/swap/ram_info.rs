@@ -365,7 +365,9 @@ fn parse_dmidecode(info: &mut RamInfo, text: &str) {
 
         if line.starts_with("Memory Device") || line.starts_with("Physical Memory Array") {
             if let Some(dimm) = current_dimm.take() {
-                if dimm.size_gb > 0 {
+                // Keep both populated sticks and empty physical slots (size_gb == 0)
+                // so visual slot maps preserve real SMBIOS positions (e.g. slots 2 & 4).
+                if dimm.size_gb > 0 || !dimm.locator.is_empty() {
                     info.dimms.push(dimm);
                 }
             }
@@ -430,7 +432,7 @@ fn parse_dmidecode(info: &mut RamInfo, text: &str) {
         }
     }
     if let Some(dimm) = current_dimm.take() {
-        if dimm.size_gb > 0 {
+        if dimm.size_gb > 0 || !dimm.locator.is_empty() {
             info.dimms.push(dimm);
         }
     }
@@ -635,5 +637,47 @@ SReclaimable:     400000 kB
             bd.apps_active + bd.zram_in_ram + bd.buffers + bd.cached + bd.free,
             mem.total
         );
+    }
+
+    #[test]
+    fn parse_dmidecode_preserves_empty_slots_for_2_4_dual_channel_layout() {
+        let sample = "\
+Handle 0x0010, DMI type 17, 92 bytes
+Memory Device
+\tSize: No Module Installed
+\tLocator: DIMM_A1
+\tType: Unknown
+
+Handle 0x0011, DMI type 17, 92 bytes
+Memory Device
+\tSize: 16 GB
+\tLocator: DIMM_A2
+\tType: DDR5
+\tSpeed: 6000 MT/s
+\tManufacturer: G.Skill
+
+Handle 0x0012, DMI type 17, 92 bytes
+Memory Device
+\tSize: No Module Installed
+\tLocator: DIMM_B1
+\tType: Unknown
+
+Handle 0x0013, DMI type 17, 92 bytes
+Memory Device
+\tSize: 16 GB
+\tLocator: DIMM_B2
+\tType: DDR5
+\tSpeed: 6000 MT/s
+\tManufacturer: G.Skill
+";
+        let mut info = RamInfo::default();
+        parse_dmidecode(&mut info, sample);
+        assert_eq!(info.dimms.len(), 4);
+        assert_eq!(
+            info.dimms.iter().map(|d| d.size_gb).collect::<Vec<_>>(),
+            vec![0, 16, 0, 16]
+        );
+        assert_eq!(installed_ram_gb(&info.dimms), Some(32));
+        assert_eq!(format_dimm_summary(&info.dimms).as_deref(), Some("2×16GB"));
     }
 }
