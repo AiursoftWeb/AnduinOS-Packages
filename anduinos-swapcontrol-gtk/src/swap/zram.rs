@@ -24,9 +24,12 @@ pub fn read_zram_devices() -> Vec<ZramDevice> {
             ..Default::default()
         };
 
-        // Read disksize (in bytes)
+        // Read disksize (in bytes) — skip uninitialized kernel placeholder devices (0 B)
         if let Ok(val) = read_sysfs_u64(&base.join("disksize")) {
             dev.size_bytes = val;
+        }
+        if dev.size_bytes == 0 {
+            continue;
         }
 
         // Read mm_stat: orig_data_size compr_data_size mem_used_total ...

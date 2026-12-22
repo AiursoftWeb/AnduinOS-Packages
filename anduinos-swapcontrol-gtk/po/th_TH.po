@@ -155,8 +155,11 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "สำเร็จแล้ว — การทดสอบแรงดันหน่วยความจำผ่าน"
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "บีบอัดหน้าสวอปในพูล RAM — รวดเร็วกว่าสวอปดิสก์ ใช้ Zram หรือ Zswap อย่างใดอย่างหนึ่งเท่านั้น"
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"บีบอัดหน้าสวอปในพูล RAM — รวดเร็วกว่าสวอปดิสก์ ใช้ Zram หรือ Zswap อย่างใดอย่างหนึ่งเท่านั้น"
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +186,8 @@ msgid "Create Zram Device"
 msgstr "สร้างอุปกรณ์ Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "สร้างอุปกรณ์สวอป RAM แบบบีบอัดเพื่อจัดการแรงกดดันหน่วยความจำได้เร็วขึ้น"
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +224,12 @@ msgid "Disabled"
 msgstr "ปิดใช้งาน"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "ปิดใช้งานบน Btrfs เนื่องจากไฟล์สวอปใน subvolume หลักจะขัดขวางจุดกู้คืนของ Disk Snapshots Manager"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"ปิดใช้งานบน Btrfs เนื่องจากไฟล์สวอปใน subvolume หลักจะขัดขวางจุดกู้คืนของ Disk "
+"Snapshots Manager"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +244,24 @@ msgid "Disk Swap Configuration"
 msgstr "การตั้งค่าหน่วยความจำเสมือน"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "สวอปบนดิสก์ทำงานร่วมกับการบีบอัดหน่วยความจำ — ระบบของคุณจึงรับมือกับภาวะหน่วยความจำไม่เพียงพอได้เป็นอย่างดี"
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"สวอปบนดิสก์ทำงานร่วมกับการบีบอัดหน่วยความจำ — "
+"ระบบของคุณจึงรับมือกับภาวะหน่วยความจำไม่เพียงพอได้เป็นอย่างดี"
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "ระยะเวลา:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "เปิดใช้งาน Zram สำหรับสวอปแบบบีบอัดที่รวดเร็วใน RAM — รวดเร็วกว่าสวอปดิสก์ 10 เท่า และลดการเข้า-ออกข้อมูล (I/O) อย่างมีนัยสำคัญเมื่อหน่วยความจำเต็ม"
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"เปิดใช้งาน Zram สำหรับสวอปแบบบีบอัดที่รวดเร็วใน RAM — รวดเร็วกว่าสวอปดิสก์ 10 เท่า "
+"และลดการเข้า-ออกข้อมูล (I/O) อย่างมีนัยสำคัญเมื่อหน่วยความจำเต็ม"
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +326,18 @@ msgid "Higher"
 msgstr "สูงขึ้น"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
 msgstr "ระดับความเข้มข้นที่เคอร์เนลสลับข้อมูล — ต่ำกว่า = อยู่ใน RAM นานขึ้น (แนะนำ: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "ความก้าวร้าวที่เคอร์เนลใช้งานสลับ — เมื่อ Zram เปิดใช้งาน ให้ตั้งค่าเป็น {0} เพื่อเลือกใช้งานหน่วยความจำแบบบีบอัดที่รวดเร็วเหนือดิสก์แคช (แนะนำ: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"ความก้าวร้าวที่เคอร์เนลใช้งานสลับ — เมื่อ Zram เปิดใช้งาน ให้ตั้งค่าเป็น {0} "
+"เพื่อเลือกใช้งานหน่วยความจำแบบบีบอัดที่รวดเร็วเหนือดิสก์แคช (แนะนำ: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -422,16 +444,22 @@ msgid "On"
 msgstr "เปิด"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "จัดเก็บเฉพาะหน้าที่บีบอัดได้ ≤ % นี้ของขนาดเดิม ค่าสูงกว่า = เก็บหน้าในแคชมากขึ้น แนะนำ: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"จัดเก็บเฉพาะหน้าที่บีบอัดได้ ≤ % นี้ของขนาดเดิม ค่าสูงกว่า = เก็บหน้าในแคชมากขึ้น แนะนำ: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "การตั้งค่าหน่วยความจำที่เหมาะสม"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "ไฟล์สำหรับความเข้ากันได้ตามใจชอบ; 0 GiB จะลบไฟล์นี้ และ 20 GiB จะถูกสงวนไว้สำหรับระบบ"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"ไฟล์สำหรับความเข้ากันได้ตามใจชอบ; 0 GiB จะลบไฟล์นี้ และ 20 GiB จะถูกสงวนไว้สำหรับระบบ"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +482,12 @@ msgid "Priority"
 msgstr "ลำดับความสำคัญ"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "ปกป้องความลื่นไหลของเดสก์ท็อปภายใต้ภาระงานด้วยการปกป้องการเรียกคืนหน่วยความจำของ cgroup และลำดับความสำคัญของงานด้านหน้า — ไม่มีการล็อก RAM แบบสถิต"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"ปกป้องความลื่นไหลของเดสก์ท็อปภายใต้ภาระงานด้วยการปกป้องการเรียกคืนหน่วยความจำของ cgroup "
+"และลำดับความสำคัญของงานด้านหน้า — ไม่มีการล็อก RAM แบบสถิต"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,7 +534,9 @@ msgid "Resize"
 msgstr "ปรับขนาด"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
 msgstr "การปรับขนาดถูกล็อกเนื่องจากไฟล์นี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้"
 
 #: src/views/memory_protection_view.rs:701
@@ -528,7 +562,9 @@ msgid "Retry"
 msgstr "ลองใหม่"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
 msgstr "ตรวจสอบพาร์ทิชันสวอปที่ติดตั้งโดยโปรแกรมติดตั้ง และจัดการไฟล์สวอปเสริมแบบดั้งเดิม"
 
 #: src/views/stress_test_view.rs:365
@@ -556,7 +592,9 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "ตัวเลือกบางรายการถูกแทนที่ด้วยการตั้งค่าของผู้ดูแลระบบหรือการตั้งค่าส่วนบุคคล"
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
 msgstr "ไม่สามารถอ่านการตั้งค่าแอปส่วนตัวบางรายการได้ คุณยังคงเปลี่ยนการตั้งค่าระบบได้"
 
 #: src/views/dashboard_view.rs:208
@@ -643,15 +681,25 @@ msgid "The resource services do not match the saved setting."
 msgstr "สถานะของบริการจัดการทรัพยากรไม่ตรงกับการตั้งค่าที่บันทึกไว้"
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "ไฟล์สวอปนี้เป็นเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปิดใช้งานจะทำให้ระบบจำศีลเสียหาย ต้องการดำเนินการต่อหรือไม่?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"ไฟล์สวอปนี้เป็นเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปิดใช้งานจะทำให้ระบบจำศีลเสียหาย "
+"ต้องการดำเนินการต่อหรือไม่?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "ไฟล์สวอปนี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปรับขนาดจะทำให้ตำแหน่งทางกายภาพเปลี่ยนแปลง จึงถูกบล็อกจนกว่าจะปิดใช้งานการจำศีล"
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"ไฟล์สวอปนี้คือเป้าหมายการกู้คืนที่ตั้งค่าไว้ การปรับขนาดจะทำให้ตำแหน่งทางกายภาพเปลี่ยนแปลง "
+"จึงถูกบล็อกจนกว่าจะปิดใช้งานการจำศีล"
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
 msgstr "สิ่งนี้จะลบ {0} ทันทีและเขียนข้อมูลทั้งหมดลงบนสลับดิสก์ ต้องการดำเนินการต่อหรือไม่?"
 
 #: src/views/dashboard_view.rs:206
@@ -683,8 +731,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "คำเตือน: จะใช้หน่วยความจำของระบบและอาจทำให้เกิดความไม่เสถียร"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "เมื่อ RAM เต็ม เคอร์เนลอาจยุติการทำงานของแอปพลิเคชัน เปิดใช้งานสวอปบนดิสก์เพื่อเป็นมาตรการสำรองที่เชื่อถือได้"
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"เมื่อ RAM เต็ม เคอร์เนลอาจยุติการทำงานของแอปพลิเคชัน "
+"เปิดใช้งานสวอปบนดิสก์เพื่อเป็นมาตรการสำรองที่เชื่อถือได้"
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +752,28 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram และ Zswap ทำงานทั้งสองอย่าง"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "ไม่สามารถเปิดใช้ Zram และ Zswap พร้อมกันได้ — แต่ละระบบสร้างพูล RAM แบบบีบอัดของตนเอง การเปิดใช้ทั้งสองพร้อมกันจะสิ้นเปลือง CPU และอาจทำให้หน่วยความจำสลับไปมาอย่างรุนแรง โปรดปิดใช้งานระบบใดระบบหนึ่ง"
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"ไม่สามารถเปิดใช้ Zram และ Zswap พร้อมกันได้ — แต่ละระบบสร้างพูล RAM แบบบีบอัดของตนเอง "
+"การเปิดใช้ทั้งสองพร้อมกันจะสิ้นเปลือง CPU และอาจทำให้หน่วยความจำสลับไปมาอย่างรุนแรง "
+"โปรดปิดใช้งานระบบใดระบบหนึ่ง"
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "บันทึกการตั้งค่า Zram แล้ว อุปกรณ์จะถูกสร้างขึ้นในอีกไม่นาน"
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram กำลังใช้งาน แต่ค่า swappiness ตั้งอยู่ที่ {0} แทนที่จะเป็น {1} ตั้งค่าเป็น {1} เพื่อเลือกใช้งานสลับหน่วยความจำแบบบีบอัดที่รวดเร็ว — การลดแคชไฟล์เมื่อมี zram ว่างเปล่าเป็นการสูญเสียประสิทธิภาพ I/O"
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram กำลังใช้งาน แต่ค่า swappiness ตั้งอยู่ที่ {0} แทนที่จะเป็น {1} ตั้งค่าเป็น {1} "
+"เพื่อเลือกใช้งานสลับหน่วยความจำแบบบีบอัดที่รวดเร็ว — การลดแคชไฟล์เมื่อมี zram "
+"ว่างเปล่าเป็นการสูญเสียประสิทธิภาพ I/O"
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +805,12 @@ msgid "for {0} GiB RAM"
 msgstr "สำหรับ RAM {0} GiB"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = เร็ว (แนะนำ), zstd = อัตราส่วนดีที่สุด, lzo = แบบเดิม การเปลี่ยนจำเป็นต้องรีสตาร์ท zswap"
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = เร็ว (แนะนำ), zstd = อัตราส่วนดีที่สุด, lzo = แบบเดิม การเปลี่ยนจำเป็นต้องรีสตาร์ท "
+"zswap"
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -793,65 +861,267 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · ประหยัด {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
 msgstr "{0} — จัดการโดยโปรแกรมติดตั้ง; ไม่สามารถเปลี่ยนขนาดได้ขณะระบบกำลังทำงาน"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "การปิดใช้งานหน่วยความจำเสมือนจะส่งผลให้การทำงานสลีปหยุดชะงัก โปรดดำเนินการต่อ"
+msgid "(Recommended)"
+msgstr "(แนะนำ)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "หน่วยความจำเสมือนบนดิสก์"
+msgid "Active ({0} · pool {1}%)"
+msgstr "ทำงานอยู่ ({0} · พูล {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "ขนาดหน่วยความจำเสมือน"
+msgid "Active in physical RAM"
+msgstr "ใช้งานใน RAM จริง"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>แนะนำ: สลับ {0} GiB, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "ปรับในสวอปบนดิสก์"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "กำลังสร้างอุปกรณ์ Zram…"
+msgid "Apply Zswap Settings"
+msgstr "ใช้การตั้งค่า Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "กำลังทำลายอุปกรณ์ Zram…"
+msgid "Apps"
+msgstr "แอป"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "ไฟล์สลับบนดิสก์ — แนวป้องกันสุดท้ายเมื่อ RAM เต็ม"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "ยืนยันตัวตนครั้งเดียวเพื่ออ่านความเร็ว ผู้ผลิต และหมายเลขชิ้นส่วนของ RAM จริงผ่าน dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "ตรวจไม่พบการจำศีล — แนะนำ: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "สุขภาพแบตเตอรี่: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "ใช้งาน"
+msgid "CONFIGURATION"
+msgstr "การตั้งค่า"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "แคชแบบเขียนกลับแบบบีบอัดสำหรับสวอป"
+msgid "Charge cycles: {0}"
+msgstr "รอบการชาร์จ: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "แคชแบบคอมเพรส write-back — ตัดหน้าเพจก่อนสลับเข้าหน่วยความจำเสมือน"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "คลิก “ปลดล็อกรายละเอียด DIMM” เพื่อดูความเร็วและผู้ผลิต"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "ขนาดของ RAM ที่ zswap สามารถใช้สำหรับหน้าที่ย่อได้"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "บีบอัดหน้าสวอปใน RAM ก่อนเขียนลงสวอปบนดิสก์ ใช้เฉพาะ Zram หรือ Zswap อย่างใดอย่างหนึ่งเท่านั้น"
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "พูลสูงสุด (% ของ RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "อัตราการบีบอัด: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "ไม่มีอุปกรณ์ zram โปรดสร้างเพื่อเปิดใช้งานสวอปหน่วยความจำแบบบีบอัด"
+msgid "Configure Disk Swap"
+msgstr "ตั้งค่าสวอปบนดิสก์"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "เรียกคืนหน่วยความจำพูลเมื่อระบบอยู่ภายใต้แรงกดดัน"
+msgid "Configure ZRAM"
+msgstr "ตั้งค่า ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "กำลังปรับขนาดไฟล์หน่วยความจำเสมือน..."
+msgid "Cooling Fan"
+msgstr "พัดลมระบายความร้อน"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "การกำหนดค่า Zswap"
+msgid "Disk"
+msgstr "ดิสก์"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle มีความเร็วสูงสุด ส่วน zstd ประหยัดพื้นที่มากกว่า"
+msgid "Disk Swap"
+msgstr "สวอปบนดิสก์"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "พื้นที่ดิสก์: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "สวอปบนดิสก์และการบีบอัดหน่วยความจำเปิดใช้งานและปรับแต่งเพื่อการตอบสนองเดสก์ท็อปที่ลื่นไหลแล้ว"
+
+msgid "Disk swap usage"
+msgstr "การใช้สวอปบนดิสก์"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "เปิดใช้งาน Zram เพื่อใช้สวอปแบบบีบอัดในหน่วยความจำที่รวดเร็ว — ลด I/O ของดิสก์ลงอย่างมากเมื่อหน่วยความจำใกล้เต็ม"
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "เร็ว · อัตราส่วนดี — ทางเลือกสำหรับเดสก์ท็อป"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "เร็ว · แบบเก่า — แนะนำให้ใช้ lz4 หรือ lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "คลายการบีบอัดเร็วที่สุด · อัตราส่วนดี — แนะนำ"
+
+msgid "Filter applications…"
+msgstr "กรองแอปพลิเคชัน…"
+
+msgid "Idle"
+msgstr "ไม่ได้ใช้งาน"
+
+msgid "Idle · {0}"
+msgstr "ไม่ได้ใช้งาน · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "ไม่ได้ใช้งาน — ใช้ร่วมกับ Zram ไม่ได้"
+
+msgid "Kernel Swap Tuning"
+msgstr "การปรับแต่งสวอปเคอร์เนล"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "โครงสร้างหน่วยความจำฮาร์ดแวร์ สุขภาพสวอป และแอปที่ใช้สูงสุดแบบเรียลไทม์"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "การใช้ RAM จริง พื้นที่บีบอัด ZRAM และสวอปบนดิสก์ของแต่ละแอปแบบเรียลไทม์"
+
+msgid "MONITOR"
+msgstr "การเฝ้าดู"
+
+msgid "Memory Compression"
+msgstr "การบีบอัดหน่วยความจำ"
+
+msgid "Memory Usage"
+msgstr "การใช้หน่วยความจำ"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "ความเร็วปานกลาง · อัตราส่วนดีที่สุด — เหมาะสำหรับ RAM น้อย"
+
+msgid "Mounted: {0}"
+msgstr "เมานต์ที่: {0}"
+
+msgid "No matching applications found"
+msgstr "ไม่พบแอปพลิเคชันที่ตรงกัน"
+
+msgid "No memory compression enabled"
+msgstr "ไม่ได้เปิดใช้การบีบอัดหน่วยความจำ"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "ยังไม่ได้ตั้งค่า (ไม่บังคับ — ต้องใช้สวอปกู้คืน ≥ {0} GiB)"
+
+msgid "Open ZRAM"
+msgstr "เปิด ZRAM"
+
+msgid "Overview"
+msgstr "ภาพรวม"
+
+msgid "Part: {0}"
+msgstr "รุ่นชิ้นส่วน: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "ใช้ RAM จริง: {0} (จัดเก็บ {1})"
+
+msgid "Power draw: {0} W"
+msgstr "การใช้พลังงาน: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "พร้อมใช้งาน — เป้าหมายกู้คืน {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "ต้องเปิดใช้งานสวอปบนดิสก์จึงจะมีผล"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "ต้องใช้สวอปบนดิสก์ที่ทำงานอยู่ — ใช้ร่วมกับ Zram ไม่ได้"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "ตรวจสอบพาร์ติชันสวอปที่ตัวติดตั้งจัดการ จัดการไฟล์สวอปเสริม ความพร้อมจำศีล และค่า swappiness ของเคอร์เนล"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "แสดงสูงสุด {0} จาก {1} แอป · RSS {2} · สวอปแล้ว {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "เขียนช้ากว่า · อัตราส่วนสูง — งานเซิร์ฟเวอร์"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "ช้าที่สุด · อัตราส่วนสูง — ควรหลีกเลี่ยงบนเดสก์ท็อป"
+
+msgid "Sort: Physical RAM"
+msgstr "เรียงตาม: RAM จริง"
+
+msgid "Sort: Swapped"
+msgstr "เรียงตาม: สวอปแล้ว"
+
+msgid "Sort: Total Footprint"
+msgstr "เรียงตาม: การใช้รวม"
+
+msgid "Suspend-to-disk status"
+msgstr "สถานะจำศีลลงดิสก์"
+
+msgid "Swap Storage"
+msgstr "พื้นที่จัดเก็บสวอป"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "พื้นที่สวอปเล็กเกินไปสำหรับการจำศีล (ต้องใช้ ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "สวอป: ไม่มี"
+
+msgid "Swap: {0} ({1})"
+msgstr "สวอป: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "สวอปแล้ว {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "สวอปแล้ว {0} (~{1} ใน ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  จำศีล: {2}"
+
+msgid "TOOLS"
+msgstr "เครื่องมือ"
+
+msgid "Temperature: {0} °C"
+msgstr "อุณหภูมิ: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "เธรด: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "แอปที่ใช้หน่วยความจำสูงสุด"
+
+msgid "Unlock DIMM details"
+msgstr "ปลดล็อกรายละเอียด DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "เฟิร์มแวร์ไม่รองรับหรือถูกจำกัดโดยการล็อกเคอร์เนล"
+
+msgid "Usage: {0}"
+msgstr "การใช้งาน: {0}"
+
+msgid "Use recommended"
+msgstr "ใช้ค่าที่แนะนำ"
+
+msgid "Vendor: {0}"
+msgstr "ผู้ผลิต: {0}"
+
+msgid "View all"
+msgstr "ดูทั้งหมด"
+
+msgid "Virtual Memory"
+msgstr "หน่วยความจำเสมือน"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "คำเตือน: ทั้ง Zram และ Zswap กำลังทำงาน — ปิดอย่างใดอย่างหนึ่ง"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "เมื่อ RAM เต็ม เคอร์เนลอาจปิดแอปพลิเคชันโดยอัตโนมัติ เปิดใช้สวอปบนดิสก์เพื่อสำรองความปลอดภัย"
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM ใน RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ยังไม่ได้ตั้งค่า ZRAM"
+
+msgid "ZRAM pool: {0}"
+msgstr "พูล ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram และ Zswap ไม่สามารถใช้ร่วมกันได้ — การเปิดทั้งคู่จะทำให้พูลบีบอัดแย่งทรัพยากรและสิ้นเปลือง CPU โปรดปิดอย่างใดอย่างหนึ่ง"
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram ทำงานอยู่แต่ค่า swappiness คือ {0} แทนที่จะเป็น {1} เพิ่มเป็น {1} เพื่อให้เลือกใช้ RAM บีบอัดที่รวดเร็วก่อนล้างแคชไฟล์"
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (แคชบีบอัดทางเลือก)"
+
+msgid "Zswap configuration"
+msgstr "การตั้งค่า Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% ของ RAM {1} GiB — แนะนำ)"
+
+msgid "{0} processes"
+msgstr "{0} โปรเซส"
+
+msgid "{0} procs"
+msgstr "{0} โปรเซส"

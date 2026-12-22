@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "सफलतापूर्वक पूर्ण — मेमोरी दबाव परीक्षण उत्तर्ण हुआ।"
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "स्विप पेज को RAM पूल में संपीड़ित करें — डिस्क स्विप की तुलना में तेज़। Zram या Zswap का उपयोग करें, दोनों नहीं।"
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"स्विप पेज को RAM पूल में संपीड़ित करें — डिस्क स्विप की तुलना में तेज़। Zram या Zswap का "
+"उपयोग करें, दोनों नहीं।"
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +187,8 @@ msgid "Create Zram Device"
 msgstr "Zram डिवाइस बनाएँ"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "मेमोरी दबाव को अधिक तेज़ी से संभालने के लिए RAM में एक संपीड़ित स्वैप डिवाइस बनाएँ।"
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +225,12 @@ msgid "Disabled"
 msgstr "अक्षम"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Btrfs पर अक्षम है क्योंकि रूट सबवॉल्यूम में मौजूद स्वैप फ़ाइल डिस्क स्नैपशॉट मैनेजर के रिकवरी पॉइंट बनने से रोकेगी"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Btrfs पर अक्षम है क्योंकि रूट सबवॉल्यूम में मौजूद स्वैप फ़ाइल डिस्क स्नैपशॉट मैनेजर के रिकवरी "
+"पॉइंट बनने से रोकेगी"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +245,24 @@ msgid "Disk Swap Configuration"
 msgstr "डिस्क स्वैप कॉन्फ़िगरेशन"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "डिस्क स्वैप मेमोरी संपीड़न के साथ सक्रिय है — आपका सिस्टम मेमोरी दबाव से अच्छी तरह सुरक्षित है।"
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"डिस्क स्वैप मेमोरी संपीड़न के साथ सक्रिय है — आपका सिस्टम मेमोरी दबाव से अच्छी तरह सुरक्षित "
+"है।"
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "अवधि:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "RAM में तेज़ संपीड़ित स्वैप के लिए Zram सक्षम करें — यह डिस्क स्वैप से 10× तेज़ है और मेमोरी दबाव के दौरान I/O को बहुत कम करता है।"
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"RAM में तेज़ संपीड़ित स्वैप के लिए Zram सक्षम करें — यह डिस्क स्वैप से 10× तेज़ है और मेमोरी "
+"दबाव के दौरान I/O को बहुत कम करता है।"
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +327,21 @@ msgid "Higher"
 msgstr "अधिक"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "कर्नेल स्वैपिंग कितनी आक्रामकता से करता है — कम = RAM में अधिक समय तक बना रहता है (सिफारिश: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"कर्नेल स्वैपिंग कितनी आक्रामकता से करता है — कम = RAM में अधिक समय तक बना रहता है "
+"(सिफारिश: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "कर्नेल वर्चुअल मेमोरी का उपयोग कितनी आgressively करता है — Zram सक्रिय होने पर, इसे {0} पर सेट करें ताकि डिस्क कैश की तुलना में तेज़ संकुचित RAM को प्राथमिकता मिले (सिफारिश: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"कर्नेल वर्चुअल मेमोरी का उपयोग कितनी आgressively करता है — Zram सक्रिय होने पर, इसे "
+"{0} पर सेट करें ताकि डिस्क कैश की तुलना में तेज़ संकुचित RAM को प्राथमिकता मिले (सिफारिश: "
+"{0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -422,16 +448,23 @@ msgid "On"
 msgstr "चालू"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "केवल उन पेजों को संग्रहीत करें जो मूल के इस % तक संपीड़ित होते हैं। अधिक = अधिक पेज कैश किए जाते हैं। अनुशंसित: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"केवल उन पेजों को संग्रहीत करें जो मूल के इस % तक संपीड़ित होते हैं। अधिक = अधिक पेज कैश किए "
+"जाते हैं। अनुशंसित: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "आदर्श मेमोरी कॉन्फ़िगरेशन"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "वैकल्पिक संगतता फ़ाइल; 0 GiB इसे हटा देता है और सिस्टम के लिए 20 GiB रिज़र्व रहता है"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"वैकल्पिक संगतता फ़ाइल; 0 GiB इसे हटा देता है और सिस्टम के लिए 20 GiB रिज़र्व रहता है"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +487,12 @@ msgid "Priority"
 msgstr "प्राथमिकता"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "cgroup मेमोरी रिक्लेम सुरक्षा और फ़ॉरग्राउंड प्राथमिकता के माध्यम से लोड के तहत डेस्कटॉप प्रतिक्रियाशीलता की रक्षा करें — यह RAM को स्थिर रूप से लॉक नहीं करता"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"cgroup मेमोरी रिक्लेम सुरक्षा और फ़ॉरग्राउंड प्राथमिकता के माध्यम से लोड के तहत डेस्कटॉप "
+"प्रतिक्रियाशीलता की रक्षा करें — यह RAM को स्थिर रूप से लॉक नहीं करता"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +539,12 @@ msgid "Resize"
 msgstr "आकार बदलें"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "आकार बदलना (resize) लॉक है क्योंकि यह फ़ाइल हाइबरनेशन के लिए कन्फ़िगर किया गया रीज़्यूम टारगेट है।"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"आकार बदलना (resize) लॉक है क्योंकि यह फ़ाइल हाइबरनेशन के लिए कन्फ़िगर किया गया रीज़्यूम "
+"टारगेट है।"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +569,12 @@ msgid "Retry"
 msgstr "पुनः प्रयास करें"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "इंस्टॉलर द्वारा प्रबंधित स्वैप पार्टिशनों की समीक्षा करें और पुरानी अतिरिक्त स्वैप फ़ाइल को प्रबंधित करें"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"इंस्टॉलर द्वारा प्रबंधित स्वैप पार्टिशनों की समीक्षा करें और पुरानी अतिरिक्त स्वैप फ़ाइल को "
+"प्रबंधित करें"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -556,7 +601,9 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "कुछ विकल्प व्यवस्थापक या व्यक्तिगत कॉन्फ़िगरेशन से ओवरराइड होते हैं।"
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
 msgstr "कुछ निजी ऐप सेटिंग पढ़ी नहीं जा सकीं। आप अभी भी सिस्टम सेटिंग बदल सकते हैं।"
 
 #: src/views/dashboard_view.rs:208
@@ -643,16 +690,28 @@ msgid "The resource services do not match the saved setting."
 msgstr "संसाधन सेवाओं की स्थिति सहेजी गई सेटिंग से मेल नहीं खाती।"
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "यह स्वैप फ़ाइल हाइबरनेशन से पुनः शुरू करने के लिए निर्धारित है। इसे अक्षम करने से हाइबरनेशन काम नहीं करेगा। जारी रखें?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"यह स्वैप फ़ाइल हाइबरनेशन से पुनः शुरू करने के लिए निर्धारित है। इसे अक्षम करने से हाइबरनेशन "
+"काम नहीं करेगा। जारी रखें?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "यह स्वैप फ़ाइल हाइबरनेशन से पुनः शुरू करने के लिए निर्धारित है। इसका भौतिक ऑफ़सेट बदल जाएगा, इसलिए हाइबरनेशन अक्षम किए जाने तक इसका आकार बदलना अवरुद्ध है।"
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"यह स्वैप फ़ाइल हाइबरनेशन से पुनः शुरू करने के लिए निर्धारित है। इसका भौतिक ऑफ़सेट बदल "
+"जाएगा, इसलिए हाइबरनेशन अक्षम किए जाने तक इसका आकार बदलना अवरुद्ध है।"
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "इससे {0} तुरंत हटा दिया जाएगा और इसका सामग्री disk swap में flush कर दी जाएगी। जारी रखें?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"इससे {0} तुरंत हटा दिया जाएगा और इसका सामग्री disk swap में flush कर दी जाएगी। "
+"जारी रखें?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -683,8 +742,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "चेतावनी: इससे सिस्टम मेमोरी का उपयोग होगा और अस्थिरता पैदा हो सकती है"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "RAM भर जाने पर कर्नेल एप्लिकेशन बंद कर सकता है। एक भरोसेमंद सुरक्षा उपाय के लिए डिस्क स्वैप सक्षम करें।"
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"RAM भर जाने पर कर्नेल एप्लिकेशन बंद कर सकता है। एक भरोसेमंद सुरक्षा उपाय के लिए डिस्क स्वैप "
+"सक्षम करें।"
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +763,28 @@ msgid "Zram and Zswap are both active"
 msgstr "ज़्राम और ज़स्वैप दोनों सक्रिय हैं"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram और Zswap परस्पर विलोपी हैं — प्रत्येक अपने स्वयं के संकुचित RAM पूल का निर्माण करता है। दोनों को चलाने से CPU की बर्बादी होती है और गंभीर मेमोरी थ्रैशिंग का कारण बन सकता है। इनमें से एक को अक्षम करें।"
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram और Zswap परस्पर विलोपी हैं — प्रत्येक अपने स्वयं के संकुचित RAM पूल का निर्माण करता "
+"है। दोनों को चलाने से CPU की बर्बादी होती है और गंभीर मेमोरी थ्रैशिंग का कारण बन सकता "
+"है। इनमें से एक को अक्षम करें।"
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Zram विन्यास सहेजा गया है। डिवाइस जल्द ही बनाया जाएगा।"
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram सक्रिय है लेकिन swappiness {0} है {1} के बजाय। इसे {1} पर सेट करें ताकि तेज़ संकुचित RAM वर्चुअल मेमोरी को प्राथमिकता मिले — जब zram उपलब्ध हो तो फ़ाइल कैश छोड़ना I/O प्रदर्शन की बर्बादी करता है।"
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram सक्रिय है लेकिन swappiness {0} है {1} के बजाय। इसे {1} पर सेट करें ताकि तेज़ संकुचित "
+"RAM वर्चुअल मेमोरी को प्राथमिकता मिले — जब zram उपलब्ध हो तो फ़ाइल कैश छोड़ना I/O "
+"प्रदर्शन की बर्बादी करता है।"
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +816,12 @@ msgid "for {0} GiB RAM"
 msgstr "{0} GiB RAM के लिए"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = तेज़ (सिफारिश की गई), zstd = सर्वोत्तम अनुपात, lzo = पुराना। बदलने के लिए zswap पुनः आरंभ करना आवश्यक है।"
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = तेज़ (सिफारिश की गई), zstd = सर्वोत्तम अनुपात, lzo = पुराना। बदलने के लिए "
+"zswap पुनः आरंभ करना आवश्यक है।"
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -793,65 +872,267 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · सहेजा गया {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
 msgstr "{0} — इंस्टॉलर द्वारा प्रबंधित; सिस्टम चल रहे समय आकार नहीं बदला जा सकता"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "स्वाप को अक्षम करने से हाइबरनेशन खराब हो जाएगा। जारी रखें?"
+msgid "(Recommended)"
+msgstr "(अनुशंसित)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "डिस्क वर्चुअल मेमोरी"
+msgid "Active ({0} · pool {1}%)"
+msgstr "सक्रिय ({0} · पूल {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "वर्चुअल मेमोरी फ़ाइल का आकार"
+msgid "Active in physical RAM"
+msgstr "भौतिक RAM में सक्रिय"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>सिफारिश किया गया: {0} GiB वर्चुअल मेमोरी, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "डिस्क स्वैप में समायोजित करें"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Zram डिवाइस बनाया जा रहा है…"
+msgid "Apply Zswap Settings"
+msgstr "Zswap सेटिंग्स लागू करें"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Zram डिवाइस नष्ट किया जा रहा है…"
+msgid "Apps"
+msgstr "ऐप्स"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "डिस्क-आधारित स्विप फ़ाइल — जब RAM भरी हो तो रक्षा की अंतिम कड़ी"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "dmidecode के माध्यम से भौतिक RAM गति, निर्माता और पार्ट नंबर पढ़ने के लिए एक बार प्रमाणीकरण करें"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "हाइबरनेशन का पता नहीं चला — अनुशंसित: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "बैटरी स्वास्थ्य: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "सक्रिय"
+msgid "CONFIGURATION"
+msgstr "कॉन्फ़िगरेशन"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "स्वैप के लिए संकुचित राइट-बैक कैश"
+msgid "Charge cycles: {0}"
+msgstr "चार्ज चक्र: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "संपीड़ित राइट-बैक कैश — डिस्क वर्चुअल मेमोरी से पहले पृष्ठों को इंटरसेप्ट करता है"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "गति और निर्माता देखने के लिए “DIMM विवरण अनलॉक करें” पर क्लिक करें"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "संपीड़ित पन्नों के लिए zswap कितना RAM उपयोग कर सकता है"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "डिस्क स्वैप पर लिखने से पहले RAM में स्वैप पेजों को संपीड़ित करता है। Zram या Zswap का उपयोग करें, दोनों का नहीं।"
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "अधिकतम पूल (RAM का %)"
+msgid "Compression ratio: {0}×"
+msgstr "संपीड़न अनुपात: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "कोई zram उपकरण नहीं है। संपीड़ित RAM स्विप सक्षम करने के लिए एक बनाएं।"
+msgid "Configure Disk Swap"
+msgstr "डिस्क स्वैप कॉन्फ़िगर करें"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "सिस्टम दबाव में होने पर पूल मेमोरी रिकलेम करें"
+msgid "Configure ZRAM"
+msgstr "ZRAM कॉन्फ़िगर करें"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "वर्चुअल मेमोरी फ़ाइल का आकार बदला जा रहा है…"
+msgid "Cooling Fan"
+msgstr "कूलिंग पंखा"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Zwap कॉन्फ़िगरेशन"
+msgid "Disk"
+msgstr "डिस्क"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle सबसे तेज़ है, zstd अधिक जगह बचाता है"
+msgid "Disk Swap"
+msgstr "डिस्क स्वैप"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "डिस्क स्थान: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "डिस्क स्वैप और मेमोरी संपीड़न सक्रिय हैं तथा सुचारू डेस्कटॉप प्रतिक्रिया के लिए ट्यून किए गए हैं।"
+
+msgid "Disk swap usage"
+msgstr "डिस्क स्वैप उपयोग"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "तेज़ संपीड़ित इन-मेमोरी स्वैप के लिए Zram सक्षम करें — मेमोरी दबाव में डिस्क I/O को काफी कम करता है।"
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "तेज़ · अच्छा अनुपात — डेस्कटॉप विकल्प"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "तेज़ · पुराना — lz4 या lzo-rle को प्राथमिकता दें"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "सबसे तेज़ डीकम्प्रेशन · अच्छा अनुपात — अनुशंसित"
+
+msgid "Filter applications…"
+msgstr "एप्लिकेशन फ़िल्टर करें…"
+
+msgid "Idle"
+msgstr "निष्क्रिय"
+
+msgid "Idle · {0}"
+msgstr "निष्क्रिय · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "निष्क्रिय — Zram के साथ परस्पर अनन्य"
+
+msgid "Kernel Swap Tuning"
+msgstr "कर्नेल स्वैप ट्यूनिंग"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "लाइव हार्डवेयर मेमोरी टोपोलॉजी, स्वैप स्वास्थ्य और शीर्ष उपभोक्ता"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "प्रत्येक एप्लिकेशन के लिए लाइव भौतिक RAM, ZRAM संपीड़ित उपयोग और डिस्क स्वैप उपयोग"
+
+msgid "MONITOR"
+msgstr "मॉनिटर"
+
+msgid "Memory Compression"
+msgstr "मेमोरी संपीड़न"
+
+msgid "Memory Usage"
+msgstr "मेमोरी उपयोग"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "मध्यम गति · सर्वोत्तम अनुपात — कम RAM के लिए सर्वोत्तम"
+
+msgid "Mounted: {0}"
+msgstr "माउंट किया गया: {0}"
+
+msgid "No matching applications found"
+msgstr "कोई मिलता-जुलता एप्लिकेशन नहीं मिला"
+
+msgid "No memory compression enabled"
+msgstr "कोई मेमोरी संपीड़न सक्षम नहीं है"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "कॉन्फ़िगर नहीं किया गया (वैकल्पिक — ≥ {0} GiB रिज़्यूम स्वैप आवश्यक)"
+
+msgid "Open ZRAM"
+msgstr "ZRAM खोलें"
+
+msgid "Overview"
+msgstr "अवलोकन"
+
+msgid "Part: {0}"
+msgstr "पार्ट नंबर: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "भौतिक RAM उपयोग: {0} ({1} संग्रहीत)"
+
+msgid "Power draw: {0} W"
+msgstr "बिजली खपत: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "तैयार — रिज़्यूम लक्ष्य {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "प्रभावी होने के लिए सक्रिय डिस्क स्वैप आवश्यक है"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "सक्रिय डिस्क स्वैप आवश्यक — Zram के साथ परस्पर अनन्य"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "इंस्टॉलर-प्रबंधित स्वैप पार्टीशन की समीक्षा करें, वैकल्पिक स्वैप फ़ाइलें, हाइबरनेशन तैयारी और कर्नेल swappiness प्रबंधित करें"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "{1} में से शीर्ष {0} एप्लिकेशन दिखाए जा रहे हैं · RSS {2} · स्वैप किया गया {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "धीमा लेखन · उच्च अनुपात — सर्वर कार्यभार"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "सबसे धीमा · उच्च अनुपात — डेस्कटॉप पर बचें"
+
+msgid "Sort: Physical RAM"
+msgstr "क्रमबद्ध करें: भौतिक RAM"
+
+msgid "Sort: Swapped"
+msgstr "क्रमबद्ध करें: स्वैप किया गया"
+
+msgid "Sort: Total Footprint"
+msgstr "क्रमबद्ध करें: कुल उपयोग"
+
+msgid "Suspend-to-disk status"
+msgstr "डिस्क-पर-हाइबरनेशन स्थिति"
+
+msgid "Swap Storage"
+msgstr "स्वैप स्टोरेज"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "हाइबरनेशन के लिए स्वैप बहुत छोटा है (≥ {0} GiB आवश्यक)"
+
+msgid "Swap: None"
+msgstr "स्वैप: कोई नहीं"
+
+msgid "Swap: {0} ({1})"
+msgstr "स्वैप: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "स्वैप किया गया {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "स्वैप किया गया {0} (ZRAM में ~{1})"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  हाइबरनेशन: {2}"
+
+msgid "TOOLS"
+msgstr "उपकरण"
+
+msgid "Temperature: {0} °C"
+msgstr "तापमान: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "थ्रेड्स: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "शीर्ष मेमोरी उपभोक्ता"
+
+msgid "Unlock DIMM details"
+msgstr "DIMM विवरण अनलॉक करें"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "फ़र्मवेयर या कर्नेल लॉकडाउन द्वारा असमर्थित"
+
+msgid "Usage: {0}"
+msgstr "उपयोग: {0}"
+
+msgid "Use recommended"
+msgstr "अनुशंसित मान उपयोग करें"
+
+msgid "Vendor: {0}"
+msgstr "निर्माता: {0}"
+
+msgid "View all"
+msgstr "सभी देखें"
+
+msgid "Virtual Memory"
+msgstr "वर्चुअल मेमोरी"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "चेतावनी: Zram और Zswap दोनों सक्रिय हैं — किसी एक को अक्षम करें"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "RAM भर जाने पर कर्नेल एप्लिकेशन को बंद कर सकता है। विश्वसनीय सुरक्षा के लिए डिस्क स्वैप सक्षम करें।"
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "RAM में ZRAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM कॉन्फ़िगर नहीं किया गया है"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM पूल: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram और Zswap परस्पर अनन्य हैं — दोनों को एक साथ चलाने से संपीड़ित पूल में प्रतिस्पर्धा होती है और CPU बर्बाद होता है। इनमें से किसी एक को अक्षम करें।"
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram सक्रिय है लेकिन swappiness {1} के बजाय {0} है। फ़ाइल कैश हटाने के बजाय तेज़ संपीड़ित RAM को प्राथमिकता देने के लिए इसे {1} तक बढ़ाएँ।"
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (वैकल्पिक संपीड़ित कैश)"
+
+msgid "Zswap configuration"
+msgstr "Zswap कॉन्फ़िगरेशन"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB ({1} GiB RAM का 50% — अनुशंसित)"
+
+msgid "{0} processes"
+msgstr "{0} प्रक्रियाएँ"
+
+msgid "{0} procs"
+msgstr "{0} प्रक्रियाएँ"

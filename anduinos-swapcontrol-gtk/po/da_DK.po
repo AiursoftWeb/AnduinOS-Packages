@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Udført uden fejl — hukommelsestryk-test bestået."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Komprimer swap-sider i en RAM-pool — hurtigere end disk-swap. Brug Zram eller Zswap, ikke begge dele."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Komprimer swap-sider i en RAM-pool — hurtigere end disk-swap. Brug Zram "
+"eller Zswap, ikke begge dele."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +187,11 @@ msgid "Create Zram Device"
 msgstr "Opret Zram-enhed"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Opret en komprimeret RAM-swap-enhed til hurtigere håndtering af hukommelsespres."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Opret en komprimeret RAM-swap-enhed til hurtigere håndtering af "
+"hukommelsespres."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -220,8 +227,12 @@ msgid "Disabled"
 msgstr "Deaktiveret"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Deaktiveret på Btrfs, fordi en swap-fil i rod-subvolumen ville forbyde gendannelsespunkter i Disk Snapshots Manager"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Deaktiveret på Btrfs, fordi en swap-fil i rod-subvolumen ville forbyde "
+"gendannelsespunkter i Disk Snapshots Manager"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +247,24 @@ msgid "Disk Swap Configuration"
 msgstr "Konfiguration af virtuel hukommelse"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Disk-swap er aktiv med hukommelseskompression — dit system er godt beskyttet mod hukommelsespres."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Disk-swap er aktiv med hukommelseskompression — dit system er godt beskyttet "
+"mod hukommelsespres."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Varighed:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Aktiver Zram til lynhurtig, komprimeret swap i RAM — det er 10× hurtigere end disk-swap og reducerer I/O markant under hukommelsespres."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Aktiver Zram til lynhurtig, komprimeret swap i RAM — det er 10× hurtigere "
+"end disk-swap og reducerer I/O markant under hukommelsespres."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +329,20 @@ msgid "Higher"
 msgstr "Højere"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Hvor aggressivt kernelen udskifter — lavere = bliver længere i RAM (anbefalet: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Hvor aggressivt kernelen udskifter — lavere = bliver længere i RAM "
+"(anbefalet: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Hvor aggressivt kernelen udskifter — med Zram aktiv, indstil til {0} for at foretrække hurtig komprimeret RAM frem for diskcache (anbefalet: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Hvor aggressivt kernelen udskifter — med Zram aktiv, indstil til {0} for at "
+"foretrække hurtig komprimeret RAM frem for diskcache (anbefalet: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -367,7 +394,9 @@ msgstr "Hukommelsesbeskyttelse"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB; beskyttelsen begrænses af det fælles hukommelsesbudget og reserverer ikke RAM."
+msgstr ""
+"MiB; beskyttelsen begrænses af det fælles hukommelsesbudget og reserverer "
+"ikke RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -422,16 +451,24 @@ msgid "On"
 msgstr "Tændt"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Opbevar kun sider, der komprimeres til ≤ dette % af originalen. Højere værdi = flere sider i cache. Anbefalet: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Opbevar kun sider, der komprimeres til ≤ dette % af originalen. Højere værdi "
+"= flere sider i cache. Anbefalet: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Optimal hukommelseskonfiguration"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Valgfri kompatibilitetsfil; 0 GiB fjerner den, og 20 GiB forbliver reserveret til systemet"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Valgfri kompatibilitetsfil; 0 GiB fjerner den, og 20 GiB forbliver "
+"reserveret til systemet"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +491,12 @@ msgid "Priority"
 msgstr "Prioritet"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Beskyt skrivebordets reaktionsevne under belastning med cgroup-hukommelsesbeskyttelse og forgrundsprioritet — låser ikke RAM statisk"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Beskyt skrivebordets reaktionsevne under belastning med cgroup-"
+"hukommelsesbeskyttelse og forgrundsprioritet — låser ikke RAM statisk"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +543,12 @@ msgid "Resize"
 msgstr "Ændr størrelse"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Størrelsesændring er låst, fordi denne fil er det konfigurerede resume-mål for dvale"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Størrelsesændring er låst, fordi denne fil er det konfigurerede resume-mål "
+"for dvale"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +573,11 @@ msgid "Retry"
 msgstr "Prøv igen"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Gennemgå installererens swap-partitioner og administrér den ekstra swap-fil"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Gennemgå installererens swap-partitioner og administrér den ekstra swap-fil"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -553,11 +601,16 @@ msgstr "Størrelse (MiB)"
 
 #: src/views/memory_protection_view.rs:164
 msgid "Some choices are overridden by administrator or personal configuration."
-msgstr "Nogle valg tilsidesættes af administratorens eller personlige indstillinger."
+msgstr ""
+"Nogle valg tilsidesættes af administratorens eller personlige indstillinger."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Nogle personlige programindstillinger kunne ikke læses. Du kan stadig ændre systemindstillingerne."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Nogle personlige programindstillinger kunne ikke læses. Du kan stadig ændre "
+"systemindstillingerne."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -643,16 +696,28 @@ msgid "The resource services do not match the saved setting."
 msgstr "Ressourcetjenesternes tilstand svarer ikke til den gemte indstilling."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Denne swap-fil er det konfigurerede resume-mål. Hvis du deaktiverer den, vil dvale ikke fungere. Vil du fortsætte?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Denne swap-fil er det konfigurerede resume-mål. Hvis du deaktiverer den, vil "
+"dvale ikke fungere. Vil du fortsætte?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Denne swap-fil er det konfigurerede resume-mål. Dens fysiske offset vil ændre sig, så størrelsesændring er blokeret, indtil dvale er deaktiveret."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Denne swap-fil er det konfigurerede resume-mål. Dens fysiske offset vil "
+"ændre sig, så størrelsesændring er blokeret, indtil dvale er deaktiveret."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Dette vil øjeblikkeligt fjerne {0} og tømme dets indhold til disk-swap. Vil du fortsætte?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Dette vil øjeblikkeligt fjerne {0} og tømme dets indhold til disk-swap. Vil "
+"du fortsætte?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -683,8 +748,12 @@ msgid "Warning: This will consume system memory and may cause instability"
 msgstr "Advarsel: Dette forbruger systemhukommelse og kan medføre ustabilitet"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Når RAM er fyldt, kan kernen dræbe programmer. Aktiver disk-swap for et pålideligt sikkerhedsnet."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Når RAM er fyldt, kan kernen dræbe programmer. Aktiver disk-swap for et "
+"pålideligt sikkerhedsnet."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +769,28 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram og Zswap er begge aktive"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram og Zswap er gensidigt eksklusive — hver opretter sin egen komprimerede RAM-pool. At køre begge spilder CPU og kan forårsage alvorlig hukommelsesskiftning (memory thrashing). Deaktiver den ene af dem."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram og Zswap er gensidigt eksklusive — hver opretter sin egen komprimerede "
+"RAM-pool. At køre begge spilder CPU og kan forårsage alvorlig "
+"hukommelsesskiftning (memory thrashing). Deaktiver den ene af dem."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Zram-konfigurationen er gemt. Enheden oprettes om kort tid."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram er aktiv, men swappiness er {0} i stedet for {1}. Indstil det til {1} for at foretrække hurtig komprimeret RAM som virtuel hukommelse — at kaste filcachen, når zram er tilgængelig, spilder I/O-ydelse."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram er aktiv, men swappiness er {0} i stedet for {1}. Indstil det til {1} "
+"for at foretrække hurtig komprimeret RAM som virtuel hukommelse — at kaste "
+"filcachen, når zram er tilgængelig, spilder I/O-ydelse."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +822,12 @@ msgid "for {0} GiB RAM"
 msgstr "til {0} GiB RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = hurtig (anbefalet), zstd = bedste komprimering, lzo = legacy. Ændring kræver genstart af zswap."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = hurtig (anbefalet), zstd = bedste komprimering, lzo = legacy. Ændring "
+"kræver genstart af zswap."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -754,7 +839,8 @@ msgstr "sekunder"
 
 #: data/com.anduinos.swapcontrol.desktop:99
 msgid "swap;memory;zswap;zram;swappiness;virtual memory;compression;RAM;"
-msgstr "swap;hukommelse;zswap;zram;swappiness;virtuel hukommelse;komprimering;RAM;"
+msgstr ""
+"swap;hukommelse;zswap;zram;swappiness;virtuel hukommelse;komprimering;RAM;"
 
 #: src/swap/sysctl.rs:133
 msgid "swappiness updated"
@@ -793,65 +879,268 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · gemt {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — installer-styret; størrelsen kan ikke ændres, mens systemet kører"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — installer-styret; størrelsen kan ikke ændres, mens systemet kører"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Deaktivering af swap vil ødelægge dvaletilstanden. Vil du fortsætte?"
+msgid "(Recommended)"
+msgstr "(Anbefalet)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Disk virtuel hukommelse"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Aktiv ({0} · pool {1} %)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Størrelse på swap-fil"
+msgid "Active in physical RAM"
+msgstr "Aktiv i fysisk RAM"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Anbefalet: {0} GiB virtuel hukommelse, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Juster i Disk-swap"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Opretter Zram-enhed…"
+msgid "Apply Zswap Settings"
+msgstr "Anvend Zswap-indstillinger"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Destruerer Zram-enhed…"
+msgid "Apps"
+msgstr "Apps"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Diskbaseret virtuel hukommelsesfil — det sidste forsvar, når RAM er fyldt"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Godkend én gang for at aflæse hastighed, producent og varenumre for fysisk RAM via dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Hivernering ikke registreret — anbefalet: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Batteritilstand: {0} %"
 
-#~ msgid "Active"
-#~ msgstr "Aktiv"
+msgid "CONFIGURATION"
+msgstr "KONFIGURATION"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Komprimeret write-back-cachelagring til swap"
+msgid "Charge cycles: {0}"
+msgstr "Opladningscyklusser: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Komprimeret write-back-cache — fanger sider, før der skiftes til disk"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Klik på “Lås op for DIMM-detaljer” for hastighed og producent"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Hvor meget RAM zswap kan bruge til komprimerede sider"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Komprimerer swap-sider i RAM før skrivning til disk-swap. Brug Zram eller Zswap, ikke begge."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Maks. pool (% af RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "Komprimeringsforhold: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Ingen zram-enheder. Opret en for at aktivere komprimeret RAM-swap."
+msgid "Configure Disk Swap"
+msgstr "Konfigurer disk-swap"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Genvind pool hukommelse, når systemet er under pres"
+msgid "Configure ZRAM"
+msgstr "Konfigurer ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Ændrer størrelse på virtual memory-fil…"
+msgid "Cooling Fan"
+msgstr "Blæser"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Zswap-konfiguration"
+msgid "Disk"
+msgstr "Disk"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle er hurtigst, zstd sparer mest plads"
+msgid "Disk Swap"
+msgstr "Disk-swap"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Diskplads: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Disk-swap og hukommelseskomprimering er aktive og indstillet til et hurtigt skrivebord."
+
+msgid "Disk swap usage"
+msgstr "Forbrug af disk-swap"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Aktivér Zram for hurtig komprimeret swap i hukommelsen — reducerer disk-I/O markant under pres."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Hurtig · Godt forhold — Skrivebordsalternativ"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Hurtig · Ældre — Foretræk lz4 eller lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Hurtigste dekomprimering · Godt forhold — Anbefalet"
+
+msgid "Filter applications…"
+msgstr "Filtrer programmer…"
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Idle · {0}"
+msgstr "Inaktiv · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Inaktiv — gensidigt udelukkende med Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Kerne-swapjustering"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Live-topologi for hardwarehukommelse, swap-tilstand og største forbrugere"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Liveforbrug pr. program af fysisk RAM, komprimeret ZRAM-aftryk og disk-swap"
+
+msgid "MONITOR"
+msgstr "OVERVÅGNING"
+
+msgid "Memory Compression"
+msgstr "Hukommelseskomprimering"
+
+msgid "Memory Usage"
+msgstr "Hukommelsesforbrug"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Moderat hastighed · Bedste forhold — Bedst til lidt RAM"
+
+msgid "Mounted: {0}"
+msgstr "Monteret: {0}"
+
+msgid "No matching applications found"
+msgstr "Ingen matchende programmer fundet"
+
+msgid "No memory compression enabled"
+msgstr "Ingen hukommelseskomprimering aktiveret"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Ikke konfigureret (valgfrit — kræver ≥ {0} GiB swap til genoptagelse)"
+
+msgid "Open ZRAM"
+msgstr "Åbn ZRAM"
+
+msgid "Overview"
+msgstr "Oversigt"
+
+msgid "Part: {0}"
+msgstr "Varenr.: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "Brugt fysisk RAM: {0} (lagrer {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Strømforbrug: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Klar — genoptagelsesmål {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Kræver aktiv disk-swap for at træde i kraft"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Kræver aktiv disk-swap — gensidigt udelukkende med Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Gennemgå swap-partitioner fra installationen, administrer valgfrie swap-filer, dvaleklarhed og kernens swappiness"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Viser top {0} af {1} programmer · RSS {2} · Swappet {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Langsommere skrivning · Højt forhold — Serverbelastning"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Langsomst · Højt forhold — Undgå på skrivebord"
+
+msgid "Sort: Physical RAM"
+msgstr "Sortér: Fysisk RAM"
+
+msgid "Sort: Swapped"
+msgstr "Sortér: Swappet"
+
+msgid "Sort: Total Footprint"
+msgstr "Sortér: Samlet forbrug"
+
+msgid "Suspend-to-disk status"
+msgstr "Dvalestatus"
+
+msgid "Swap Storage"
+msgstr "Swap-lager"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Swap for lille til dvale (kræver ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap: Ingen"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Swappet {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Swappet {0} (~{1} i ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Dvale: {2}"
+
+msgid "TOOLS"
+msgstr "VÆRKTØJER"
+
+msgid "Temperature: {0} °C"
+msgstr "Temperatur: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Tråde: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Største hukommelsesforbrugere"
+
+msgid "Unlock DIMM details"
+msgstr "Lås op for DIMM-detaljer"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Ikke understøttet af firmware eller kernelåsning"
+
+msgid "Usage: {0}"
+msgstr "Forbrug: {0}"
+
+msgid "Use recommended"
+msgstr "Brug anbefalet"
+
+msgid "Vendor: {0}"
+msgstr "Producent: {0}"
+
+msgid "View all"
+msgstr "Vis alle"
+
+msgid "Virtual Memory"
+msgstr "Virtuel hukommelse"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Advarsel: både Zram og Zswap er aktive — deaktivér én"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Når RAM er fuld, kan kernen lukke programmer. Aktivér disk-swap som et pålideligt sikkerhedsnet."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM i RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM er ikke konfigureret"
+
+msgid "ZRAM pool: {0}"
+msgstr "ZRAM-pool: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram og Zswap udelukker hinanden — at køre begge skaber konkurrerende pools og spilder CPU. Deaktivér én af dem."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram er aktiv, men swappiness er {0} i stedet for {1}. Hæv den til {1} for at foretrække hurtig komprimeret RAM frem for at rydde filcache."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (Alternativ komprimeret cache)"
+
+msgid "Zswap configuration"
+msgstr "Zswap-konfiguration"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50 % af {1} GiB RAM — anbefalet)"
+
+msgid "{0} processes"
+msgstr "{0} processer"
+
+msgid "{0} procs"
+msgstr "{0} proc."

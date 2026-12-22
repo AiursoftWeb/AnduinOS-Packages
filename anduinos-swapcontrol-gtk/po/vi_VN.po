@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Hoàn tất thành công — kiểm tra áp lực bộ nhớ đã vượt qua."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Nén các trang bộ nhớ ảo trong một nhóm RAM — nhanh hơn bộ nhớ ảo trên đĩa. Sử dụng Zram hoặc Zswap, không dùng cả hai."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Nén các trang bộ nhớ ảo trong một nhóm RAM — nhanh hơn bộ nhớ ảo trên đĩa. "
+"Sử dụng Zram hoặc Zswap, không dùng cả hai."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,7 +187,8 @@ msgid "Create Zram Device"
 msgstr "Tạo thiết bị Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
 msgstr "Tạo thiết bị bộ nhớ ảo RAM nén để xử lý áp lực bộ nhớ nhanh hơn."
 
 #: src/views/memory_protection_view.rs:213
@@ -220,8 +225,12 @@ msgid "Disabled"
 msgstr "Đã tắt"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Tắt trên Btrfs vì tệp bộ nhớ ảo trong subvolume gốc sẽ ngăn cản các điểm khôi phục của Trình quản lý ảnh chụp đĩa"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Tắt trên Btrfs vì tệp bộ nhớ ảo trong subvolume gốc sẽ ngăn cản các điểm "
+"khôi phục của Trình quản lý ảnh chụp đĩa"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +245,24 @@ msgid "Disk Swap Configuration"
 msgstr "Cấu hình bộ nhớ ảo"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Bộ nhớ ảo trên đĩa đang hoạt động với tính năng nén bộ nhớ — hệ thống của bạn được bảo vệ tốt trước áp lực bộ nhớ."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Bộ nhớ ảo trên đĩa đang hoạt động với tính năng nén bộ nhớ — hệ thống của "
+"bạn được bảo vệ tốt trước áp lực bộ nhớ."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Thời gian:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Bật Zram để sử dụng bộ nhớ ảo nén nhanh trong RAM — nó nhanh gấp 10 lần so với bộ nhớ ảo trên đĩa và giảm đáng kể I/O khi có áp lực bộ nhớ."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Bật Zram để sử dụng bộ nhớ ảo nén nhanh trong RAM — nó nhanh gấp 10 lần so "
+"với bộ nhớ ảo trên đĩa và giảm đáng kể I/O khi có áp lực bộ nhớ."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +327,20 @@ msgid "Higher"
 msgstr "Cao hơn"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Mức độ tích cực mà nhân hoán đổi — thấp hơn = giữ lâu hơn trong RAM (khuyến nghị: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Mức độ tích cực mà nhân hoán đổi — thấp hơn = giữ lâu hơn trong RAM (khuyến "
+"nghị: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Mức độ tích cực mà nhân hoán đổi — khi Zram đang hoạt động, đặt thành {0} để ưu tiên RAM nén nhanh hơn bộ đệm đĩa (khuyến nghị: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Mức độ tích cực mà nhân hoán đổi — khi Zram đang hoạt động, đặt thành {0} để "
+"ưu tiên RAM nén nhanh hơn bộ đệm đĩa (khuyến nghị: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -367,7 +392,8 @@ msgstr "Bảo vệ bộ nhớ"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB; mức bảo vệ bị giới hạn bởi ngân sách bộ nhớ chung, không đặt trước RAM."
+msgstr ""
+"MiB; mức bảo vệ bị giới hạn bởi ngân sách bộ nhớ chung, không đặt trước RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -387,7 +413,9 @@ msgstr "Không kích hoạt tăng tốc bộ nhớ nào"
 
 #: src/views/swap_view.rs:743
 msgid "No swap partition — a legacy swap file can be managed below"
-msgstr "Không có phân vùng bộ nhớ ảo — tệp bộ nhớ ảo kiểu cũ có thể được quản lý bên dưới"
+msgstr ""
+"Không có phân vùng bộ nhớ ảo — tệp bộ nhớ ảo kiểu cũ có thể được quản lý bên "
+"dưới"
 
 #: src/views/dashboard_view.rs:568
 msgid "None"
@@ -422,16 +450,24 @@ msgid "On"
 msgstr "Bật"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Chỉ lưu các trang nén xuống ≤ % này so với kích thước gốc. Giá trị cao hơn = nhiều trang được đệm hơn. Khuyến nghị: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Chỉ lưu các trang nén xuống ≤ % này so với kích thước gốc. Giá trị cao hơn = "
+"nhiều trang được đệm hơn. Khuyến nghị: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Cấu hình bộ nhớ tối ưu"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "Tệp tương thích tùy chọn; đặt 0 GiB để xóa tệp và giữ lại 20 GiB dành riêng cho hệ thống"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"Tệp tương thích tùy chọn; đặt 0 GiB để xóa tệp và giữ lại 20 GiB dành riêng "
+"cho hệ thống"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +490,12 @@ msgid "Priority"
 msgstr "Ưu tiên"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Bảo vệ độ phản hồi của màn hình dưới tải bằng bảo vệ thu hồi bộ nhớ cgroup và ưu tiên tiền cảnh — không khóa RAM tĩnh"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Bảo vệ độ phản hồi của màn hình dưới tải bằng bảo vệ thu hồi bộ nhớ cgroup "
+"và ưu tiên tiền cảnh — không khóa RAM tĩnh"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +542,12 @@ msgid "Resize"
 msgstr "Đổi kích thước"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Tính năng thay đổi kích thước bị khóa vì tệp này là mục tiêu tiếp tục hoạt động sau khi ngủ đông đã được định cấu hình"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Tính năng thay đổi kích thước bị khóa vì tệp này là mục tiêu tiếp tục hoạt "
+"động sau khi ngủ đông đã được định cấu hình"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +572,12 @@ msgid "Retry"
 msgstr "Thử lại"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Xem lại các phân vùng bộ nhớ ảo do trình cài đặt quản lý và quản lý tệp bộ nhớ ảo bổ sung kiểu cũ"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Xem lại các phân vùng bộ nhớ ảo do trình cài đặt quản lý và quản lý tệp bộ "
+"nhớ ảo bổ sung kiểu cũ"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -556,8 +604,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "Một số lựa chọn bị ghi đè bởi cấu hình quản trị hoặc cá nhân."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Không thể đọc một số thiết lập ứng dụng cá nhân. Bạn vẫn có thể thay đổi thiết lập hệ thống."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Không thể đọc một số thiết lập ứng dụng cá nhân. Bạn vẫn có thể thay đổi "
+"thiết lập hệ thống."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -643,16 +695,29 @@ msgid "The resource services do not match the saved setting."
 msgstr "Trạng thái các dịch vụ tài nguyên không khớp với thiết lập đã lưu."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "Tệp bộ nhớ ảo này là mục tiêu tiếp tục hoạt động sau khi ngủ đông đã được định cấu hình. Việc tắt nó sẽ làm hỏng chế độ ngủ đông. Tiếp tục?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"Tệp bộ nhớ ảo này là mục tiêu tiếp tục hoạt động sau khi ngủ đông đã được "
+"định cấu hình. Việc tắt nó sẽ làm hỏng chế độ ngủ đông. Tiếp tục?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "Tệp bộ nhớ ảo này là mục tiêu tiếp tục hoạt động sau khi ngủ đông đã được định cấu hình. Độ lệch vật lý của nó sẽ thay đổi, do đó việc thay đổi kích thước bị chặn cho đến khi chế độ ngủ đông bị tắt."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"Tệp bộ nhớ ảo này là mục tiêu tiếp tục hoạt động sau khi ngủ đông đã được "
+"định cấu hình. Độ lệch vật lý của nó sẽ thay đổi, do đó việc thay đổi kích "
+"thước bị chặn cho đến khi chế độ ngủ đông bị tắt."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Thao tác này sẽ ngay lập tức gỡ {0} và ghi đè nội dung của nó vào vùng hoán đổi trên đĩa. Tiếp tục?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Thao tác này sẽ ngay lập tức gỡ {0} và ghi đè nội dung của nó vào vùng hoán "
+"đổi trên đĩa. Tiếp tục?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -680,11 +745,16 @@ msgstr "Cài đặt bộ nhớ ảo"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Cảnh báo: Thao tác này sẽ sử dụng bộ nhớ hệ thống và có thể gây mất ổn định"
+msgstr ""
+"Cảnh báo: Thao tác này sẽ sử dụng bộ nhớ hệ thống và có thể gây mất ổn định"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Khi RAM đầy, hạt nhân có thể tắt các ứng dụng. Hãy bật bộ nhớ ảo trên đĩa để có một lớp bảo vệ an toàn đáng tin cậy."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Khi RAM đầy, hạt nhân có thể tắt các ứng dụng. Hãy bật bộ nhớ ảo trên đĩa để "
+"có một lớp bảo vệ an toàn đáng tin cậy."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +770,28 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram và Zswap đều đang hoạt động"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram và Zswap loại trừ lẫn nhau — mỗi cái tạo ra một nhóm RAM nén riêng của nó. Chạy cả hai sẽ lãng phí CPU và có thể gây ra hiện tượng thrashing bộ nhớ nghiêm trọng. Hãy tắt một trong hai."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram và Zswap loại trừ lẫn nhau — mỗi cái tạo ra một nhóm RAM nén riêng của "
+"nó. Chạy cả hai sẽ lãng phí CPU và có thể gây ra hiện tượng thrashing bộ nhớ "
+"nghiêm trọng. Hãy tắt một trong hai."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Cấu hình Zram đã được lưu. Thiết bị sẽ được tạo sau một lúc."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram đang hoạt động nhưng hệ số hoán đổi là {0} thay vì {1}. Hãy đặt thành {1} để ưu tiên bộ nhớ ảo RAM nén tốc độ cao — việc thả bộ đệm tệp khi zram khả dụng sẽ làm giảm hiệu suất I/O."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram đang hoạt động nhưng hệ số hoán đổi là {0} thay vì {1}. Hãy đặt thành "
+"{1} để ưu tiên bộ nhớ ảo RAM nén tốc độ cao — việc thả bộ đệm tệp khi zram "
+"khả dụng sẽ làm giảm hiệu suất I/O."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +823,12 @@ msgid "for {0} GiB RAM"
 msgstr "cho {0} GiB RAM"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = nhanh (được khuyến nghị), zstd = tỷ lệ tốt nhất, lzo = cũ. Việc thay đổi yêu cầu khởi động lại zswap."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = nhanh (được khuyến nghị), zstd = tỷ lệ tốt nhất, lzo = cũ. Việc thay "
+"đổi yêu cầu khởi động lại zswap."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -793,65 +879,269 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · đã tiết kiệm {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — do trình cài đặt quản lý; kích thước không thể thay đổi khi hệ thống đang chạy"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — do trình cài đặt quản lý; kích thước không thể thay đổi khi hệ thống "
+"đang chạy"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Tắt swap sẽ làm hỏng chế độ ngủ đông. Tiếp tục?"
+msgid "(Recommended)"
+msgstr "(Khuyên dùng)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Bộ nhớ ảo ổ đĩa"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Đang hoạt động ({0} · vùng chứa {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Kích thước bộ nhớ ảo"
+msgid "Active in physical RAM"
+msgstr "Đang hoạt động trong RAM vật lý"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Đề xuất: {0} GiB bộ nhớ ảo, hệ số hoán đổi {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Điều chỉnh trong Swap đĩa"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Đang tạo thiết bị Zram…"
+msgid "Apply Zswap Settings"
+msgstr "Áp dụng cài đặt Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Đang hủy thiết bị Zram…"
+msgid "Apps"
+msgstr "Ứng dụng"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "Tệp đổi chỗ dựa trên đĩa — đường phòng thủ cuối cùng khi RAM đã đầy"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Xác thực một lần để đọc tốc độ, nhà sản xuất và mã linh kiện RAM vật lý qua dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Không phát hiện được hibernation — khuyến nghị: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Sức khỏe pin: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "Hoạt động"
+msgid "CONFIGURATION"
+msgstr "CẤU HÌNH"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Bộ đệm ghi lại đã nén cho vùng nhớ ảo"
+msgid "Charge cycles: {0}"
+msgstr "Chu kỳ sạc: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Bộ nhớ đệm ghi lại bị nén — can thiệp các trang trước khi hoán đổi sang ổ đĩa"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Nhấp “Mở khóa chi tiết DIMM” để xem tốc độ và nhà sản xuất"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Số lượng RAM mà zswap có thể sử dụng cho các trang đã nén"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Nén các trang swap trong RAM trước khi ghi ra swap đĩa. Chỉ dùng Zram hoặc Zswap, không bật cả hai."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Bể tối đa (% RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "Tỷ lệ nén: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Không tìm thấy thiết bị ZRAM. Hãy tạo một thiết bị để bật đổi chỗ RAM được nén."
+msgid "Configure Disk Swap"
+msgstr "Cấu hình Swap đĩa"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Thu hồi bộ nhớ bể khi hệ thống bị quá tải"
+msgid "Configure ZRAM"
+msgstr "Cấu hình ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Đang điều chỉnh kích thước bộ nhớ ảo…"
+msgid "Cooling Fan"
+msgstr "Quạt tản nhiệt"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Cấu hình Zswap"
+msgid "Disk"
+msgstr "Đĩa"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle là nhanh nhất, zstd tiết kiệm nhiều dung lượng hơn"
+msgid "Disk Swap"
+msgstr "Swap đĩa"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Dung lượng đĩa: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Swap đĩa và nén bộ nhớ đang hoạt động và được tinh chỉnh để máy tính bàn phản hồi mượt mà."
+
+msgid "Disk swap usage"
+msgstr "Mức dùng swap đĩa"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Bật Zram để swap nén tốc độ cao trong bộ nhớ — giảm mạnh I/O đĩa khi thiếu RAM."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Nhanh · Tỷ lệ tốt — Lựa chọn thay thế cho máy bàn"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Nhanh · Cũ — Nên ưu tiên lz4 hoặc lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Giải nén nhanh nhất · Tỷ lệ tốt — Khuyên dùng"
+
+msgid "Filter applications…"
+msgstr "Lọc ứng dụng…"
+
+msgid "Idle"
+msgstr "Nhàn rỗi"
+
+msgid "Idle · {0}"
+msgstr "Nhàn rỗi · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Không hoạt động — loại trừ lẫn nhau với Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Tinh chỉnh Swap nhân"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Cấu trúc bộ nhớ phần cứng trực tiếp, tình trạng swap và các ứng dụng dùng nhiều nhất"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Theo dõi trực tiếp RAM vật lý, dung lượng nén ZRAM và mức dùng swap đĩa theo từng ứng dụng"
+
+msgid "MONITOR"
+msgstr "GIÁM SÁT"
+
+msgid "Memory Compression"
+msgstr "Nén bộ nhớ"
+
+msgid "Memory Usage"
+msgstr "Mức dùng bộ nhớ"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Tốc độ vừa · Tỷ lệ cao nhất — Tốt nhất cho RAM ít"
+
+msgid "Mounted: {0}"
+msgstr "Đã gắn: {0}"
+
+msgid "No matching applications found"
+msgstr "Không tìm thấy ứng dụng phù hợp"
+
+msgid "No memory compression enabled"
+msgstr "Chưa bật nén bộ nhớ"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Chưa cấu hình (tùy chọn — cần ≥ {0} GiB swap để khôi phục)"
+
+msgid "Open ZRAM"
+msgstr "Mở ZRAM"
+
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgid "Part: {0}"
+msgstr "Mã linh kiện: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "RAM vật lý đã dùng: {0} (lưu {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Công suất tiêu thụ: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Sẵn sàng — đích khôi phục {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Cần có swap đĩa đang hoạt động để có hiệu lực"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Cần có swap đĩa đang hoạt động — loại trừ lẫn nhau với Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Xem phân vùng swap do trình cài đặt quản lý, quản lý tệp swap tùy chọn, trạng thái ngủ đông và swappiness của nhân"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Hiển thị {0} / {1} ứng dụng hàng đầu · RSS {2} · Đã swap {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Ghi chậm hơn · Tỷ lệ cao — Tải máy chủ"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Chậm nhất · Tỷ lệ cao — Tránh dùng trên máy bàn"
+
+msgid "Sort: Physical RAM"
+msgstr "Sắp xếp: RAM vật lý"
+
+msgid "Sort: Swapped"
+msgstr "Sắp xếp: Đã swap"
+
+msgid "Sort: Total Footprint"
+msgstr "Sắp xếp: Tổng chiếm dụng"
+
+msgid "Suspend-to-disk status"
+msgstr "Trạng thái ngủ đông ra đĩa"
+
+msgid "Swap Storage"
+msgstr "Lưu trữ Swap"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Swap quá nhỏ để ngủ đông (cần ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap: Không có"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Đã swap {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Đã swap {0} (~{1} trong ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Ngủ đông: {2}"
+
+msgid "TOOLS"
+msgstr "CÔNG CỤ"
+
+msgid "Temperature: {0} °C"
+msgstr "Nhiệt độ: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Luồng: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Dùng nhiều bộ nhớ nhất"
+
+msgid "Unlock DIMM details"
+msgstr "Mở khóa chi tiết DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Không được firmware hỗ trợ hoặc bị khóa nhân"
+
+msgid "Usage: {0}"
+msgstr "Đã dùng: {0}"
+
+msgid "Use recommended"
+msgstr "Dùng mức khuyên dùng"
+
+msgid "Vendor: {0}"
+msgstr "Nhà sản xuất: {0}"
+
+msgid "View all"
+msgstr "Xem tất cả"
+
+msgid "Virtual Memory"
+msgstr "Bộ nhớ ảo"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Cảnh báo: cả Zram và Zswap đều đang bật — hãy tắt một cái"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Khi RAM đầy, nhân hệ điều hành có thể buộc dừng ứng dụng. Hãy bật swap đĩa để tạo lớp dự phòng an toàn."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM trong RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "Chưa cấu hình ZRAM"
+
+msgid "ZRAM pool: {0}"
+msgstr "Vùng chứa ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram và Zswap loại trừ lẫn nhau — chạy cả hai sẽ tạo hai vùng nén cạnh tranh và lãng phí CPU. Hãy tắt một trong hai."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram đang bật nhưng swappiness là {0} thay vì {1}. Hãy tăng lên {1} để ưu tiên RAM nén tốc độ cao hơn là xóa bộ nhớ đệm tệp."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (Bộ đệm nén thay thế)"
+
+msgid "Zswap configuration"
+msgstr "Cấu hình Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% của {1} GiB RAM — khuyên dùng)"
+
+msgid "{0} processes"
+msgstr "{0} tiến trình"
+
+msgid "{0} procs"
+msgstr "{0} tiến trình"

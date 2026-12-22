@@ -155,8 +155,12 @@ msgid "Completed successfully — memory pressure test passed."
 msgstr "Selesai berhasil — uji tekanan memori lulus."
 
 #: src/views/swap_view.rs:188
-msgid "Compress swap pages in a RAM pool — faster than disk swap. Use Zram or Zswap, not both."
-msgstr "Kompres halaman swap dalam pool RAM — lebih cepat daripada swap disk. Gunakan Zram atau Zswap, bukan keduanya."
+msgid ""
+"Compress swap pages in a RAM pool — faster than disk swap. Use Zram or "
+"Zswap, not both."
+msgstr ""
+"Kompres halaman swap dalam pool RAM — lebih cepat daripada swap disk. "
+"Gunakan Zram atau Zswap, bukan keduanya."
 
 #: src/views/zram_view.rs:73
 msgid "Compressed RAM block device — fast in-memory swap"
@@ -183,8 +187,11 @@ msgid "Create Zram Device"
 msgstr "Buat Perangkat Zram"
 
 #: src/views/zram_view.rs:120
-msgid "Create a compressed RAM swap device for faster memory pressure handling."
-msgstr "Buat perangkat swap RAM terkompresi untuk penanganan tekanan memori yang lebih cepat."
+msgid ""
+"Create a compressed RAM swap device for faster memory pressure handling."
+msgstr ""
+"Buat perangkat swap RAM terkompresi untuk penanganan tekanan memori yang "
+"lebih cepat."
 
 #: src/views/memory_protection_view.rs:213
 #: src/views/memory_protection_view.rs:597
@@ -220,8 +227,12 @@ msgid "Disabled"
 msgstr "Nonaktif"
 
 #: src/views/swap_view.rs:839
-msgid "Disabled on Btrfs because a root-subvolume swap file would prevent Disk Snapshots Manager recovery points"
-msgstr "Nonaktif di Btrfs karena file swap subvolume root akan mencegah titik pemulihan Disk Snapshots Manager"
+msgid ""
+"Disabled on Btrfs because a root-subvolume swap file would prevent Disk "
+"Snapshots Manager recovery points"
+msgstr ""
+"Nonaktif di Btrfs karena file swap subvolume root akan mencegah titik "
+"pemulihan Disk Snapshots Manager"
 
 #: src/views/swap_view.rs:526
 msgid "Disabling Zswap..."
@@ -236,16 +247,25 @@ msgid "Disk Swap Configuration"
 msgstr "Konfigurasi Memori Virtual"
 
 #: src/views/dashboard_view.rs:636
-msgid "Disk swap is active with memory compression — your system is well-protected against memory pressure."
-msgstr "Swap disk aktif dengan kompresi memori — sistem Anda terlindungi dengan baik dari tekanan memori."
+msgid ""
+"Disk swap is active with memory compression — your system is well-protected "
+"against memory pressure."
+msgstr ""
+"Swap disk aktif dengan kompresi memori — sistem Anda terlindungi dengan baik "
+"dari tekanan memori."
 
 #: src/views/stress_test_view.rs:610 src/views/stress_test_view.rs:622
 msgid "Duration:"
 msgstr "Durasi:"
 
 #: src/views/dashboard_view.rs:631
-msgid "Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk swap and dramatically reduces I/O under memory pressure."
-msgstr "Aktifkan Zram untuk swap terkompresi yang responsif di RAM — ini 10× lebih cepat daripada swap disk dan secara drastis mengurangi I/O di bawah tekanan memori."
+msgid ""
+"Enable Zram for snappy compressed swap in RAM — it's 10× faster than disk "
+"swap and dramatically reduces I/O under memory pressure."
+msgstr ""
+"Aktifkan Zram untuk swap terkompresi yang responsif di RAM — ini 10× lebih "
+"cepat daripada swap disk dan secara drastis mengurangi I/O di bawah tekanan "
+"memori."
 
 #: src/views/swap_view.rs:524
 msgid "Enabling Zswap..."
@@ -310,12 +330,21 @@ msgid "Higher"
 msgstr "Lebih tinggi"
 
 #: src/views/swap_view.rs:239
-msgid "How aggressively the kernel swaps — lower = stay in RAM longer (recommended: {0})"
-msgstr "Seberapa agresif kernel melakukan pertukaran — lebih rendah = tetap di RAM lebih lama (direkomendasikan: {0})"
+msgid ""
+"How aggressively the kernel swaps — lower = stay in RAM longer (recommended: "
+"{0})"
+msgstr ""
+"Seberapa agresif kernel melakukan pertukaran — lebih rendah = tetap di RAM "
+"lebih lama (direkomendasikan: {0})"
 
 #: src/views/swap_view.rs:236
-msgid "How aggressively the kernel swaps — with Zram active, set to {0} to prefer fast compressed RAM over disk cache (recommended: {0})"
-msgstr "Seberapa agresif kernel melakukan pertukaran — dengan Zram aktif, atur ke {0} untuk lebih menyukai RAM terkompresi cepat daripada cache disk (direkomendasikan: {0})"
+msgid ""
+"How aggressively the kernel swaps — with Zram active, set to {0} to prefer "
+"fast compressed RAM over disk cache (recommended: {0})"
+msgstr ""
+"Seberapa agresif kernel melakukan pertukaran — dengan Zram aktif, atur ke "
+"{0} untuk lebih menyukai RAM terkompresi cepat daripada cache disk "
+"(direkomendasikan: {0})"
 
 #: src/views/dashboard_view.rs:505
 msgid "Idle ({0} GiB available)"
@@ -367,7 +396,8 @@ msgstr "Perlindungan Memori"
 
 #: src/views/memory_protection_view.rs:193
 msgid "MiB; protection is capped by the shared memory budget, not reserved."
-msgstr "MiB; perlindungan dibatasi anggaran memori bersama, tanpa mencadangkan RAM."
+msgstr ""
+"MiB; perlindungan dibatasi anggaran memori bersama, tanpa mencadangkan RAM."
 
 #: src/views/zram_view.rs:119
 msgid "No Zram Devices"
@@ -422,16 +452,24 @@ msgid "On"
 msgstr "On"
 
 #: src/views/swap_view.rs:306
-msgid "Only store pages that compress to ≤ this % of original. Higher = more pages cached. Recommended: 90%"
-msgstr "Hanya simpan halaman yang terkompresi hingga ≤ % ini dari ukuran asli. Lebih tinggi = lebih banyak halaman di-cache. Disarankan: 90%"
+msgid ""
+"Only store pages that compress to ≤ this % of original. Higher = more pages "
+"cached. Recommended: 90%"
+msgstr ""
+"Hanya simpan halaman yang terkompresi hingga ≤ % ini dari ukuran asli. Lebih "
+"tinggi = lebih banyak halaman di-cache. Disarankan: 90%"
 
 #: src/views/dashboard_view.rs:635
 msgid "Optimal memory configuration"
 msgstr "Konfigurasi memori optimal"
 
 #: src/views/swap_view.rs:837
-msgid "Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved for the system"
-msgstr "File swap opsional; 0 GiB menghapusnya dan 20 GiB tetap dialokasikan untuk sistem"
+msgid ""
+"Optional compatibility file; 0 GiB removes it and 20 GiB remains reserved "
+"for the system"
+msgstr ""
+"File swap opsional; 0 GiB menghapusnya dan 20 GiB tetap dialokasikan untuk "
+"sistem"
 
 #: src/views/stress_test_view.rs:607 src/views/stress_test_view.rs:619
 msgid "Peak allocated:"
@@ -454,8 +492,12 @@ msgid "Priority"
 msgstr "Prioritas"
 
 #: src/views/memory_protection_view.rs:110
-msgid "Protect desktop responsiveness under load with cgroup memory reclaim protection and foreground priority — does not statically lock RAM"
-msgstr "Jaga responsivitas desktop saat beban tinggi dengan perlindungan pengumpulan memori cgroup dan prioritas latar depan — tidak mengunci RAM secara statis"
+msgid ""
+"Protect desktop responsiveness under load with cgroup memory reclaim "
+"protection and foreground priority — does not statically lock RAM"
+msgstr ""
+"Jaga responsivitas desktop saat beban tinggi dengan perlindungan pengumpulan "
+"memori cgroup dan prioritas latar depan — tidak mengunci RAM secara statis"
 
 #: src/views/stress_test_view.rs:214
 msgid "RAM"
@@ -502,8 +544,11 @@ msgid "Resize"
 msgstr "Ubah Ukuran"
 
 #: src/views/swap_view.rs:835
-msgid "Resize is locked because this file is the configured hibernation resume target"
-msgstr "Ukuran terkunci karena file ini adalah target hibernasi yang dikonfigurasi"
+msgid ""
+"Resize is locked because this file is the configured hibernation resume "
+"target"
+msgstr ""
+"Ukuran terkunci karena file ini adalah target hibernasi yang dikonfigurasi"
 
 #: src/views/memory_protection_view.rs:701
 msgid "Resource settings applied."
@@ -528,8 +573,12 @@ msgid "Retry"
 msgstr "Coba lagi"
 
 #: src/views/swap_view.rs:109
-msgid "Review installer-managed swap partitions and manage the legacy supplementary swap file"
-msgstr "Tinjau partisi swap yang dikelola instalator dan kelola file swap tambahan lama"
+msgid ""
+"Review installer-managed swap partitions and manage the legacy supplementary "
+"swap file"
+msgstr ""
+"Tinjau partisi swap yang dikelola instalator dan kelola file swap tambahan "
+"lama"
 
 #: src/views/stress_test_view.rs:365
 msgid "Run Again"
@@ -545,7 +594,9 @@ msgstr "Pengurang memori"
 
 #: src/views/stress_test_view.rs:112
 msgid "Simulate memory pressure to test swap and OOM behavior"
-msgstr "Simulasikan tekanan memori untuk menguji perilaku memori virtual dan kondisi memori habis"
+msgstr ""
+"Simulasikan tekanan memori untuk menguji perilaku memori virtual dan kondisi "
+"memori habis"
 
 #: src/views/zram_view.rs:274
 msgid "Size (MiB)"
@@ -556,8 +607,12 @@ msgid "Some choices are overridden by administrator or personal configuration."
 msgstr "Beberapa pilihan ditimpa konfigurasi administrator atau pribadi."
 
 #: src/views/memory_protection_view.rs:151
-msgid "Some personal application settings could not be read. You can still change the system settings."
-msgstr "Beberapa pengaturan aplikasi pribadi tidak dapat dibaca. Anda tetap dapat mengubah pengaturan sistem."
+msgid ""
+"Some personal application settings could not be read. You can still change "
+"the system settings."
+msgstr ""
+"Beberapa pengaturan aplikasi pribadi tidak dapat dibaca. Anda tetap dapat "
+"mengubah pengaturan sistem."
 
 #: src/views/dashboard_view.rs:208
 msgid "Speed"
@@ -640,19 +695,33 @@ msgstr ""
 
 #: src/views/memory_protection_view.rs:634
 msgid "The resource services do not match the saved setting."
-msgstr "Status layanan sumber daya tidak sesuai dengan pengaturan yang disimpan."
+msgstr ""
+"Status layanan sumber daya tidak sesuai dengan pengaturan yang disimpan."
 
 #: src/views/swap_view.rs:603
-msgid "This swap file is the configured resume target. Disabling it will break hibernation. Continue?"
-msgstr "File swap ini adalah target hibernasi yang dikonfigurasi. Menonaktifkannya akan merusak hibernasi. Lanjutkan?"
+msgid ""
+"This swap file is the configured resume target. Disabling it will break "
+"hibernation. Continue?"
+msgstr ""
+"File swap ini adalah target hibernasi yang dikonfigurasi. Menonaktifkannya "
+"akan merusak hibernasi. Lanjutkan?"
 
 #: src/views/swap_view.rs:710
-msgid "This swap file is the configured resume target. Its physical offset would change, so resize is blocked until hibernation is disabled."
-msgstr "File swap ini adalah target hibernasi yang dikonfigurasi. Offset fisiknya akan berubah, sehingga pengubahan ukuran diblokir hingga hibernasi dinonaktifkan."
+msgid ""
+"This swap file is the configured resume target. Its physical offset would "
+"change, so resize is blocked until hibernation is disabled."
+msgstr ""
+"File swap ini adalah target hibernasi yang dikonfigurasi. Offset fisiknya "
+"akan berubah, sehingga pengubahan ukuran diblokir hingga hibernasi "
+"dinonaktifkan."
 
 #: src/views/zram_view.rs:578
-msgid "This will immediately remove {0} and flush its contents to disk swap. Continue?"
-msgstr "Ini akan segera menghapus {0} dan mengosongkan isinya ke disk swap. Lanjutkan?"
+msgid ""
+"This will immediately remove {0} and flush its contents to disk swap. "
+"Continue?"
+msgstr ""
+"Ini akan segera menghapus {0} dan mengosongkan isinya ke disk swap. "
+"Lanjutkan?"
 
 #: src/views/dashboard_view.rs:206
 msgid "Total RAM"
@@ -680,11 +749,17 @@ msgstr "Pengaturan Memori Virtual"
 
 #: src/views/stress_test_view.rs:166
 msgid "Warning: This will consume system memory and may cause instability"
-msgstr "Peringatan: Ini akan menggunakan memori sistem dan dapat menyebabkan ketidakstabilan"
+msgstr ""
+"Peringatan: Ini akan menggunakan memori sistem dan dapat menyebabkan "
+"ketidakstabilan"
 
 #: src/views/dashboard_view.rs:615
-msgid "When RAM is full the kernel may kill applications. Enable disk swap for a reliable safety net."
-msgstr "Ketika RAM penuh, kernel dapat menutup aplikasi. Aktifkan swap disk untuk jaring pengaman yang andal."
+msgid ""
+"When RAM is full the kernel may kill applications. Enable disk swap for a "
+"reliable safety net."
+msgstr ""
+"Ketika RAM penuh, kernel dapat menutup aplikasi. Aktifkan swap disk untuk "
+"jaring pengaman yang andal."
 
 #: src/views/dashboard_view.rs:263 src/views/dashboard_view.rs:290
 #: src/window.rs:111
@@ -700,16 +775,28 @@ msgid "Zram and Zswap are both active"
 msgstr "Zram dan Zswap keduanya aktif"
 
 #: src/views/dashboard_view.rs:620
-msgid "Zram and Zswap are mutually exclusive — each creates its own compressed RAM pool. Running both wastes CPU and can cause severe memory thrashing. Disable one of them."
-msgstr "Zram dan Zswap saling eksklusif — masing-masing membuat pool RAM terkompresi sendiri. Menjalankan keduanya membuang CPU dan dapat menyebabkan thrashing memori yang parah. Nonaktifkan salah satunya."
+msgid ""
+"Zram and Zswap are mutually exclusive — each creates its own compressed RAM "
+"pool. Running both wastes CPU and can cause severe memory thrashing. Disable "
+"one of them."
+msgstr ""
+"Zram dan Zswap saling eksklusif — masing-masing membuat pool RAM terkompresi "
+"sendiri. Menjalankan keduanya membuang CPU dan dapat menyebabkan thrashing "
+"memori yang parah. Nonaktifkan salah satunya."
 
 #: src/views/zram_view.rs:445
 msgid "Zram configuration saved. The device will be created shortly."
 msgstr "Konfigurasi Zram disimpan. Perangkat akan dibuat sebentar lagi."
 
 #: src/views/dashboard_view.rs:626
-msgid "Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer fast compressed RAM swap — dropping file cache when zram is available wastes I/O performance."
-msgstr "Zram aktif tetapi swappiness adalah {0} bukan {1}. Atur ke {1} untuk lebih menyukai pertukaran RAM terkompresi cepat — membuang cache file saat zram tersedia akan membuang kinerja I/O."
+msgid ""
+"Zram is active but swappiness is {0} instead of {1}. Set it to {1} to prefer "
+"fast compressed RAM swap — dropping file cache when zram is available wastes "
+"I/O performance."
+msgstr ""
+"Zram aktif tetapi swappiness adalah {0} bukan {1}. Atur ke {1} untuk lebih "
+"menyukai pertukaran RAM terkompresi cepat — membuang cache file saat zram "
+"tersedia akan membuang kinerja I/O."
 
 #: src/swap/persist.rs:88
 msgid "Zram persistence disabled"
@@ -741,8 +828,12 @@ msgid "for {0} GiB RAM"
 msgstr "untuk RAM {0} GiB"
 
 #: src/views/swap_view.rs:272
-msgid "lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires zswap restart."
-msgstr "lz4 = cepat (direkomendasikan), zstd = rasio terbaik, lzo = warisan. Mengubahnya memerlukan Virtual Memory restart."
+msgid ""
+"lz4 = fast (recommended), zstd = best ratio, lzo = legacy. Changing requires "
+"zswap restart."
+msgstr ""
+"lz4 = cepat (direkomendasikan), zstd = rasio terbaik, lzo = warisan. "
+"Mengubahnya memerlukan Virtual Memory restart."
 
 #: src/views/stress_test_view.rs:216
 msgid "range"
@@ -774,7 +865,8 @@ msgstr "dengan Zram"
 
 #: src/views/dashboard_view.rs:167
 msgid "with Zram active — prefer fast compressed RAM over disk cache"
-msgstr "dengan Zram aktif — utamakan RAM terkompresi yang cepat daripada cache disk"
+msgstr ""
+"dengan Zram aktif — utamakan RAM terkompresi yang cepat daripada cache disk"
 
 #: src/views/zram_view.rs:530
 msgid "{0} MiB used (stats reset)"
@@ -793,65 +885,268 @@ msgid "{0} · saved {1}%"
 msgstr "{0} · disimpan {1}%"
 
 #: src/views/swap_view.rs:759
-msgid "{0} — installer-managed; size cannot be changed while the system is running"
-msgstr "{0} — dikelola installer; ukuran tidak dapat diubah saat sistem berjalan"
+msgid ""
+"{0} — installer-managed; size cannot be changed while the system is running"
+msgstr ""
+"{0} — dikelola installer; ukuran tidak dapat diubah saat sistem berjalan"
 
-#~ msgid "Disabling swap will break hibernation. Continue?"
-#~ msgstr "Menonaktifkan swap akan mengganggu hibernasi. Lanjutkan?"
+msgid "(Recommended)"
+msgstr "(Direkomendasikan)"
 
-#~ msgid "Disk Swap"
-#~ msgstr "Swap Disk"
+msgid "Active ({0} · pool {1}%)"
+msgstr "Aktif ({0} · pool {1}%)"
 
-#~ msgid "Swap file size"
-#~ msgstr "Ukuran memori virtual"
+msgid "Active in physical RAM"
+msgstr "Aktif di RAM fisik"
 
-#~ msgid "<i>Recommended: {0} GiB swap, swappiness {1} ({2})</i>"
-#~ msgstr "<i>Direkomendasikan: Virtual Memory {0} GiB, swappiness {1} ({2})</i>"
+msgid "Adjust in Disk Swap"
+msgstr "Atur di Swap Disk"
 
-#~ msgid "Creating Zram device…"
-#~ msgstr "Membuat perangkat Zram…"
+msgid "Apply Zswap Settings"
+msgstr "Terapkan Pengaturan Zswap"
 
-#~ msgid "Destroying Zram device…"
-#~ msgstr "Menghancurkan perangkat Zram…"
+msgid "Apps"
+msgstr "Aplikasi"
 
-#~ msgid "Disk-based swap file — the last line of defense when RAM is full"
-#~ msgstr "File swap berbasis disk — garis pertahanan terakhir saat RAM penuh"
+msgid "Authenticate once to read physical RAM speed, vendor, and part numbers via dmidecode"
+msgstr "Autentikasi sekali untuk membaca kecepatan, vendor, dan nomor komponen RAM fisik melalui dmidecode"
 
-#~ msgid "Hibernation not detected — recommended: {0} GiB"
-#~ msgstr "Hibernasi tidak terdeteksi — yang direkomendasikan: {0} GiB"
+msgid "Battery health: {0}%"
+msgstr "Kesehatan baterai: {0}%"
 
-#~ msgid "Active"
-#~ msgstr "Aktif"
+msgid "CONFIGURATION"
+msgstr "KONFIGURASI"
 
-#~ msgid "Compressed write-back cache for swap"
-#~ msgstr "Cache penulisan balik terkompresi untuk swap"
+msgid "Charge cycles: {0}"
+msgstr "Siklus pengisian: {0}"
 
-#~ msgid "Compressed write-back cache — intercepts pages before disk swap"
-#~ msgstr "Cache write-back terkompresi — menyadap halaman sebelum memori virtual"
+msgid "Click “Unlock DIMM details” for speed & vendor"
+msgstr "Klik “Buka detail DIMM” untuk melihat kecepatan & vendor"
 
-#~ msgid "How much RAM zswap can use for compressed pages"
-#~ msgstr "Berapa banyak memori virtual yang dapat digunakan zswap untuk halaman kompresi"
+msgid "Compresses swap pages in RAM before writing to disk swap. Use Zram or Zswap, not both."
+msgstr "Mengompresi halaman swap di RAM sebelum ditulis ke swap disk. Gunakan Zram atau Zswap, jangan keduanya."
 
-#~ msgid "Max pool (% of RAM)"
-#~ msgstr "Kolam maksimum (% dari RAM)"
+msgid "Compression ratio: {0}×"
+msgstr "Rasio kompresi: {0}×"
 
-#~ msgid "No zram devices. Create one to enable compressed RAM swap."
-#~ msgstr "Tidak ada perangkat zram. Buat satu untuk mengaktifkan Virtual Memory RAM terkompresi."
+msgid "Configure Disk Swap"
+msgstr "Konfigurasi Swap Disk"
 
-#~ msgid "Reclaim pool memory when system is under pressure"
-#~ msgstr "Mengambil kembali memori pool ketika sistem berada di bawah tekanan"
+msgid "Configure ZRAM"
+msgstr "Konfigurasi ZRAM"
 
-#~ msgid "Resizing swap file…"
-#~ msgstr "Mengubah ukuran Berkas Memori Virtual…"
+msgid "Cooling Fan"
+msgstr "Kipas Pendingin"
 
-#~ msgid "Zswap Configuration"
-#~ msgstr "Konfigurasi Zswap"
+msgid "Disk"
+msgstr "Disk"
 
-#~ msgid "lzo-rle is fastest, zstd saves more space"
-#~ msgstr "lzo-rle adalah yang tercepat, zstd menghemat lebih banyak ruang"
+msgid "Disk Swap"
+msgstr "Swap Disk"
 
-#~ msgid "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
-#~ msgstr "<i>Recommended: {0}–{1} MiB, lzo-rle, priority 100 (for {2} GiB RAM)</i>"
+msgid "Disk space: {0}"
+msgstr "Ruang disk: {0}"
 
-#~ msgid "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
-#~ msgstr "Hibernation active — minimum {0} GiB (RAM + 1 GiB). Recommended: {1} GiB"
+msgid "Disk swap and memory compression are active and tuned for smooth desktop responsiveness."
+msgstr "Swap disk dan kompresi memori aktif serta dioptimalkan untuk responsivitas desktop yang mulus."
+
+msgid "Disk swap usage"
+msgstr "Penggunaan swap disk"
+
+msgid "Enable Zram for fast compressed in-memory swap — dramatically reducing disk I/O under pressure."
+msgstr "Aktifkan Zram untuk swap terkompresi cepat di memori — mengurangi I/O disk secara drastis saat beban tinggi."
+
+msgid "Fast · Good ratio — Desktop alternative"
+msgstr "Cepat · Rasio baik — Alternatif desktop"
+
+msgid "Fast · Legacy — Prefer lz4 or lzo-rle"
+msgstr "Cepat · Lawas — Utamakan lz4 atau lzo-rle"
+
+msgid "Fastest decompression · Good ratio — Recommended"
+msgstr "Dekompresi tercepat · Rasio baik — Direkomendasikan"
+
+msgid "Filter applications…"
+msgstr "Saring aplikasi…"
+
+msgid "Idle"
+msgstr "Siaga"
+
+msgid "Idle · {0}"
+msgstr "Siaga · {0}"
+
+msgid "Inactive — mutually exclusive with Zram"
+msgstr "Tidak aktif — saling eksklusif dengan Zram"
+
+msgid "Kernel Swap Tuning"
+msgstr "Penyetelan Swap Kernel"
+
+msgid "Live hardware memory topology, swap health, and top consumers"
+msgstr "Topologi memori perangkat keras, kesehatan swap, dan pengguna memori tertinggi secara langsung"
+
+msgid "Live per-application physical RAM, ZRAM compressed footprint, and disk swap usage"
+msgstr "Penggunaan RAM fisik, jejak kompresi ZRAM, dan swap disk per aplikasi secara langsung"
+
+msgid "MONITOR"
+msgstr "PEMANTAU"
+
+msgid "Memory Compression"
+msgstr "Kompresi Memori"
+
+msgid "Memory Usage"
+msgstr "Penggunaan Memori"
+
+msgid "Moderate speed · Best ratio — Best for small RAM"
+msgstr "Kecepatan sedang · Rasio terbaik — Terbaik untuk RAM kecil"
+
+msgid "Mounted: {0}"
+msgstr "Terpasang: {0}"
+
+msgid "No matching applications found"
+msgstr "Tidak ada aplikasi yang cocok"
+
+msgid "No memory compression enabled"
+msgstr "Kompresi memori tidak diaktifkan"
+
+msgid "Not configured (optional — requires ≥ {0} GiB resume swap)"
+msgstr "Belum dikonfigurasi (opsional — butuh ≥ {0} GiB swap pemulihan)"
+
+msgid "Open ZRAM"
+msgstr "Buka ZRAM"
+
+msgid "Overview"
+msgstr "Ringkasan"
+
+msgid "Part: {0}"
+msgstr "Nomor komponen: {0}"
+
+msgid "Physical RAM used: {0} (stores {1})"
+msgstr "RAM fisik terpakai: {0} (menyimpan {1})"
+
+msgid "Power draw: {0} W"
+msgstr "Daya terpakai: {0} W"
+
+msgid "Ready — resume target {0} ({1} GiB)"
+msgstr "Siap — target pemulihan {0} ({1} GiB)"
+
+msgid "Requires active disk swap to take effect"
+msgstr "Memerlukan swap disk aktif agar berfungsi"
+
+msgid "Requires active disk swap — mutually exclusive with Zram"
+msgstr "Memerlukan swap disk aktif — saling eksklusif dengan Zram"
+
+msgid "Review installer-managed swap partitions, manage optional swap files, hibernation readiness, and kernel swappiness"
+msgstr "Tinjau partisi swap yang dikelola pemasang, kelola berkas swap opsional, kesiapan hibernasi, dan swappiness kernel"
+
+msgid "Showing top {0} of {1} applications · RSS {2} · Swapped {3}"
+msgstr "Menampilkan {0} teratas dari {1} aplikasi · RSS {2} · Swap {3}"
+
+msgid "Slower write · High ratio — Server workloads"
+msgstr "Tulis lebih lambat · Rasio tinggi — Beban kerja server"
+
+msgid "Slowest · High ratio — Avoid on desktops"
+msgstr "Paling lambat · Rasio tinggi — Hindari di desktop"
+
+msgid "Sort: Physical RAM"
+msgstr "Urut: RAM Fisik"
+
+msgid "Sort: Swapped"
+msgstr "Urut: Swap"
+
+msgid "Sort: Total Footprint"
+msgstr "Urut: Total Jejak"
+
+msgid "Suspend-to-disk status"
+msgstr "Status hibernasi ke disk"
+
+msgid "Swap Storage"
+msgstr "Penyimpanan Swap"
+
+msgid "Swap too small for hibernation (needs ≥ {0} GiB)"
+msgstr "Swap terlalu kecil untuk hibernasi (butuh ≥ {0} GiB)"
+
+msgid "Swap: None"
+msgstr "Swap: Tidak ada"
+
+msgid "Swap: {0} ({1})"
+msgstr "Swap: {0} ({1})"
+
+msgid "Swapped {0}"
+msgstr "Swap {0}"
+
+msgid "Swapped {0} (~{1} in ZRAM)"
+msgstr "Swap {0} (~{1} di ZRAM)"
+
+msgid "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernation: {2}"
+msgstr "Swappiness: {0}  ·  Zswap: {1}  ·  Hibernasi: {2}"
+
+msgid "TOOLS"
+msgstr "ALAT"
+
+msgid "Temperature: {0} °C"
+msgstr "Suhu: {0} °C"
+
+msgid "Threads: {0}"
+msgstr "Utas: {0}"
+
+msgid "Top Memory Consumers"
+msgstr "Pengguna Memori Tertinggi"
+
+msgid "Unlock DIMM details"
+msgstr "Buka detail DIMM"
+
+msgid "Unsupported by firmware or kernel lockdown"
+msgstr "Tidak didukung oleh firmware atau kernel lockdown"
+
+msgid "Usage: {0}"
+msgstr "Penggunaan: {0}"
+
+msgid "Use recommended"
+msgstr "Gunakan rekomendasi"
+
+msgid "Vendor: {0}"
+msgstr "Vendor: {0}"
+
+msgid "View all"
+msgstr "Lihat semua"
+
+msgid "Virtual Memory"
+msgstr "Memori Virtual"
+
+msgid "Warning: both Zram and Zswap are active — disable one"
+msgstr "Peringatan: Zram dan Zswap keduanya aktif — nonaktifkan salah satu"
+
+msgid "When RAM is full the kernel may terminate applications. Enable disk swap for a reliable safety net."
+msgstr "Saat RAM penuh, kernel dapat menutup aplikasi. Aktifkan swap disk sebagai pengaman yang andal."
+
+msgid "ZRAM"
+msgstr "ZRAM"
+
+msgid "ZRAM in RAM: {0} → {1}"
+msgstr "ZRAM di RAM: {0} → {1}"
+
+msgid "ZRAM is not configured"
+msgstr "ZRAM belum dikonfigurasi"
+
+msgid "ZRAM pool: {0}"
+msgstr "Pool ZRAM: {0}"
+
+msgid "Zram and Zswap are mutually exclusive — running both creates competing compressed pools and wastes CPU. Disable one of them."
+msgstr "Zram dan Zswap saling eksklusif — menjalankan keduanya membuat pool kompresi saling bersaing dan memboroskan CPU. Nonaktifkan salah satunya."
+
+msgid "Zram is active but swappiness is {0} instead of {1}. Raise it to {1} to prefer fast compressed RAM over dropping file cache."
+msgstr "Zram aktif tetapi swappiness bernilai {0}, bukan {1}. Naikkan ke {1} agar memprioritaskan RAM terkompresi yang cepat daripada membuang tembolok berkas."
+
+msgid "Zswap (Alternative Compressed Cache)"
+msgstr "Zswap (Tembolok Terkompresi Alternatif)"
+
+msgid "Zswap configuration"
+msgstr "Konfigurasi Zswap"
+
+msgid "{0} MiB (50% of {1} GiB RAM — recommended)"
+msgstr "{0} MiB (50% dari {1} GiB RAM — direkomendasikan)"
+
+msgid "{0} processes"
+msgstr "{0} proses"
+
+msgid "{0} procs"
+msgstr "{0} proses"
