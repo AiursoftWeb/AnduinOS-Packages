@@ -1227,6 +1227,45 @@ class ProEntitlementsTests(unittest.TestCase):
             self.assertTrue(any("40.3 MB" in line for line in logs))
             self.assertTrue(any("Installed 12 wallpapers." in line for line in logs))
 
+    def test_gui_license_status_force_edition_standard_is_downgrade_only(self):
+        import os
+        from anduinos_license import aosver_app
+        from anduinos_license.state import LicenseStatus
+
+        pro_status = LicenseStatus(
+            state=SystemLicenseState.PRO_ACTIVATED,
+            licensed=True,
+            is_pro_edition=True,
+        )
+        community_status = LicenseStatus(
+            state=SystemLicenseState.COMMUNITY,
+            licensed=False,
+            is_pro_edition=False,
+        )
+
+        with patch.object(aosver_app, "read_system_license", return_value=pro_status):
+            for val in ("standard", "STANDARD", " community "):
+                with patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": val}, clear=False):
+                    got = aosver_app._read_gui_license_status(Path("/etc/anduinos"))
+                    self.assertEqual(got.state, SystemLicenseState.COMMUNITY)
+                    self.assertFalse(got.licensed)
+                    self.assertFalse(got.is_pro_edition)
+
+            with patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": ""}, clear=False):
+                got = aosver_app._read_gui_license_status(Path("/etc/anduinos"))
+                self.assertEqual(got.state, SystemLicenseState.PRO_ACTIVATED)
+                self.assertTrue(got.licensed)
+
+        # Security guard: ANDUINOS_FORCE_EDITION=pro must NEVER spoof Pro entitlement
+        with (
+            patch.object(aosver_app, "read_system_license", return_value=community_status),
+            patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": "pro"}, clear=False),
+        ):
+            got = aosver_app._read_gui_license_status(Path("/etc/anduinos"))
+            self.assertEqual(got.state, SystemLicenseState.COMMUNITY)
+            self.assertFalse(got.licensed)
+            self.assertFalse(got.is_pro_edition)
+
 
 if __name__ == "__main__":
     unittest.main()

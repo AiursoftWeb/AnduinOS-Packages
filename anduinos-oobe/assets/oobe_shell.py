@@ -74,8 +74,19 @@ def stage_index_for_page_name(page_name: str | None) -> int | None:
     return None
 
 
+_STANDARD_EDITION_OVERRIDES = frozenset({'standard', 'community'})
+
+
+def is_forced_standard_edition() -> bool:
+    """Return True when ANDUINOS_FORCE_EDITION explicitly requests Standard/Community UI."""
+    value = os.environ.get('ANDUINOS_FORCE_EDITION', '').strip().lower()
+    return value in _STANDARD_EDITION_OVERRIDES
+
+
 def detect_pro_edition() -> bool:
     """Detect whether the local system has AnduinOS 2 Pro entitlement/edition."""
+    if is_forced_standard_edition():
+        return False
     try:
         from anduinos_license.state import read_system_license
     except ModuleNotFoundError:
