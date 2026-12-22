@@ -44,6 +44,8 @@ if shell not in metadata.get("shell-version", []):
 PY
     patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
         < "$script_dir/patches/require-dual-gpu-for-discrete-gpu-menu.patch"
+    patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \
+        < "$script_dir/patches/activate-settings-panels-without-token-loss.patch"
     # Retain GTK 3 on GNOME 50/51; do not switch desktop implementations.
     if [[ "$suite" == resolute || "$suite" == stonking ]]; then
         patch --batch --forward --fuzz=0 --directory="$destination" --strip=1 \

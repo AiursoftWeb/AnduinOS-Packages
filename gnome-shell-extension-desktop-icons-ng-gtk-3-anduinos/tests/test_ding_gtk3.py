@@ -31,7 +31,7 @@ class DingGtk3PackageTests(unittest.TestCase):
     def test_v85_javascript_syntax(self):
         for suite in ("noble", "resolute", "stonking"):
             ext_dir = ROOT / "deploy" / suite / UUID
-            for rel in ("app/dbusUtils.js", "emulateX11WindowType.js"):
+            for rel in ("app/dbusUtils.js", "app/desktopManager.js", "emulateX11WindowType.js"):
                 js_file = ext_dir / rel
                 with self.subTest(suite=suite, file=rel):
                     res = subprocess.run(
@@ -41,6 +41,20 @@ class DingGtk3PackageTests(unittest.TestCase):
                         timeout=30,
                     )
                     self.assertEqual(res.returncode, 0, res.stderr)
+
+    def test_settings_activation_behavioral_harness(self):
+        for suite in ("noble", "resolute", "stonking"):
+            ext_dir = ROOT / "deploy" / suite / UUID
+            with self.subTest(suite=suite):
+                res = subprocess.run(
+                    ["gjs", str(ROOT / "tests/ding-v85-settings-activation-behavior.js"), str(ext_dir)],
+                    env={**os.environ, "GSETTINGS_BACKEND": "memory"},
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                self.assertIn("4 v85 DING settings activation behavioral cases passed", res.stdout)
 
     def test_switcheroo_dual_gpu_behavioral_harness(self):
         for suite in ("noble", "resolute", "stonking"):
