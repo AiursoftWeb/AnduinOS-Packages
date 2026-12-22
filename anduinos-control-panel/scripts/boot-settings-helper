@@ -71,6 +71,9 @@ MANAGED_TIMEOUT_LINE_PATTERN = re.compile(
 MANAGED_GFX_LINE_PATTERN = re.compile(
     rb"^\s*(?:export\s+)?GRUB_(?:GFXMODE|GFXPAYLOAD_LINUX)\s*="
 )
+MANAGED_DEFAULT_LINE_PATTERN = re.compile(
+    rb"^\s*(?:export\s+)?GRUB_DEFAULT\s*="
+)
 MANAGED_LINE_PATTERN = re.compile(
     rb"^\s*(?:export\s+)?(?:"
     rb"GRUB_(?:TIMEOUT|TIMEOUT_STYLE|RECORDFAIL_TIMEOUT|GFXMODE|GFXPAYLOAD_LINUX|TERMINAL_OUTPUT)"
@@ -446,11 +449,14 @@ def set_settings(
     )
 
     # Preserve unrelated lines verbatim. Omitting default_id must preserve even
-    # custom/default=saved expressions, including requests from older clients.
+    # custom/default=saved expressions, including requests from older clients;
+    # passing an explicit default_id replaces prior GRUB_DEFAULT assignments so
+    # repeated OS switches do not accumulate duplicate lines.
     configuration = b"".join(
         line
         for line in previous_lines
         if not MANAGED_LINE_PATTERN.match(line)
+        and not (default_id is not None and MANAGED_DEFAULT_LINE_PATTERN.match(line))
         and line != b"# Managed by AnduinOS Control Panel.\n"
     )
     if configuration and not configuration.endswith(b"\n"):
