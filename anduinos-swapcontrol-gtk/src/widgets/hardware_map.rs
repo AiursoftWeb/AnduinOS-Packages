@@ -719,14 +719,23 @@ fn draw_desktop(
     cr.set_line_width(1.0);
     let _ = cr.stroke();
 
-    // Primary M.2 NVMe on motherboard, up to 2 secondary SATA/HDD/NVMe drives on right.
-    // On single-NVMe desktops/mini-PCs, horizontally center the motherboard inside the case.
+    // Primary M.2 NVMe / RAID / SATA on motherboard, up to 2 secondary drives on right.
+    // On single-drive desktops/mini-PCs with <=4 DIMM slots, center the 512px motherboard;
+    // on >4-slot servers/workstations with no side bays, expand the motherboard across the
+    // full chassis so up to 24 physical DIMM slots render clearly with bank separation.
     let mb_drive = topo.drives.first();
     let side_drives: Vec<&DriveTopology> = topo.drives.iter().skip(1).take(2).collect();
-    let dx = if side_drives.is_empty() { 166.0 } else { 0.0 };
+    let (visible_slots, hidden_populated) = select_desktop_display_slots(&topo.slots);
+    let slot_count = visible_slots.len().max(1);
+    let wide_server_mb = side_drives.is_empty() && slot_count > 4;
+    let dx = if side_drives.is_empty() && !wide_server_mb { 166.0 } else { 0.0 };
 
-    // Full-height ATX Motherboard (zero wasted Rear I/O or PSU bar clutter)
-    let (mb_x, mb_y, mb_w, mb_h) = (28.0 + dx, 28.0, 512.0, 324.0);
+    // Full-height ATX / Server Motherboard (zero wasted Rear I/O or PSU bar clutter)
+    let (mb_x, mb_y, mb_w, mb_h) = if wide_server_mb {
+        (28.0, 28.0, 840.0, 324.0)
+    } else {
+        (28.0 + dx, 28.0, 512.0, 324.0)
+    };
     rounded_rect(cr, mb_x, mb_y, mb_w, mb_h, 12.0);
     set_rgb(cr, p.pcb_bg);
     let _ = cr.fill_preserve();
@@ -743,12 +752,29 @@ fn draw_desktop(
         draw_screw(cr, sx, sy, 2.5, p);
     }
 
-    let visible_slots: Vec<&DimmSlotVisual> = topo.slots.iter().take(4).collect();
-    let slot_count = visible_slots.len().max(1);
-    let dimm_w = 44.0;
-    let pitch = 61.0;
-    let bay_total_w = (slot_count as f64 - 1.0) * pitch + dimm_w;
-    let bay_start_x = 284.0 + dx + ((3.0 * pitch + dimm_w) - bay_total_w) / 2.0;
+    let (dimm_w, pitch, bay_start_x, bank_gap) = if slot_count <= 4 {
+        let dimm_w = 44.0;
+        let pitch = 61.0;
+        let bay_total_w = (slot_count as f64 - 1.0) * pitch + dimm_w;
+        let bay_start_x = 284.0 + dx + ((3.0 * pitch + dimm_w) - bay_total_w) / 2.0;
+        (dimm_w, pitch, bay_start_x, 0.0)
+    } else {
+        let bay_origin = if wide_server_mb { 292.0 } else { 280.0 + dx };
+        let bay_span = if wide_server_mb { 556.0 } else { 246.0 };
+        let bank_gap = if slot_count >= 8 && slot_count % 2 == 0 {
+            if wide_server_mb { 16.0 } else { 6.0 }
+        } else {
+            0.0
+        };
+        let avail = bay_span - bank_gap;
+        let max_pitch = if wide_server_mb { 56.0 } else { 46.0 };
+        let pitch = (avail / slot_count as f64).min(max_pitch);
+        let gap = (pitch * 0.28).clamp(2.5, 11.0);
+        let dimm_w = (pitch - gap).clamp(6.5, 42.0);
+        let bay_total_w = (slot_count as f64 - 1.0) * pitch + dimm_w + bank_gap;
+        let bay_start_x = bay_origin + (bay_span - bay_total_w) / 2.0;
+        (dimm_w, pitch, bay_start_x, bank_gap)
+    };
 
     let has_zram = bd.zram_disk_size > 0;
     let mb_has_swap = mb_drive.is_some_and(|d| d.has_swap());
@@ -831,12 +857,15 @@ fn draw_desktop(
         tooltip: build_cpu_tooltip(topo),
     });
 
-    // Vertical DIMM slots in exact SMBIOS physical order (2-slot or 4-slot boards)
-    let pop_count = visible_slots.iter().filter(|s| s.populated).count().max(1);
-    let per_slot_used = bd.used / pop_count as u64;
-    let per_slot_total = bd.total / pop_count as u64;
+    // Vertical DIMM slots: exact SMBIOS physical order up to 24 slots (with bank split on
+    // dual-socket 8/12/16/24-slot server boards).
+    let total_pop_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
+    let per_slot_used = bd.used / total_pop_count as u64;
+    let per_slot_total = bd.total / total_pop_count as u64;
+    let half_bank = slot_count / 2;
     for (idx, slot) in visible_slots.iter().enumerate() {
-        let slot_x = bay_start_x + idx as f64 * pitch;
+        let extra_gap = if bank_gap > 0.0 && idx >= half_bank { bank_gap } else { 0.0 };
+        let slot_x = bay_start_x + idx as f64 * pitch + extra_gap;
         let id = format!("dimm-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let slot_total_bytes = if slot.size_gb > 0 {
@@ -844,12 +873,24 @@ fn draw_desktop(
         } else {
             per_slot_total
         };
-        let cap = if slot.populated {
+        let cap = if !slot.populated {
+            String::new()
+        } else if pitch >= 54.0 {
             format_compact_pair(per_slot_used, slot_total_bytes).replace(" / ", "/")
+        } else if pitch >= 28.0 {
+            if slot.size_gb > 0 {
+                format!("{}G", slot.size_gb)
+            } else {
+                format_compact_bytes(slot_total_bytes)
+            }
         } else {
             String::new()
         };
-        let label_size = if slot_count >= 4 { 9.8 } else { 11.5 };
+        let label_size = if pitch >= 54.0 {
+            if slot_count >= 4 { 9.8 } else { 11.5 }
+        } else {
+            8.8
+        };
         draw_dimm_v(area, cr, slot_x, 52.0, dimm_w, 196.0, &cap, label_size, ram_segs, slot.populated, hovered, p);
         if slot.populated {
             zones.push(HitZone {
@@ -861,6 +902,16 @@ fn draw_desktop(
                 tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
             });
         }
+    }
+    if slot_count > 4 {
+        let bay_center_x = bay_start_x + ((slot_count as f64 - 1.0) * pitch + dimm_w + bank_gap) / 2.0;
+        let summary_y = if pitch >= 28.0 { 298.0 } else { 276.0 };
+        let summary = if hidden_populated > 0 {
+            format!("{} / {} DIMM (+{})", total_pop_count, topo.slots.len(), hidden_populated)
+        } else {
+            format!("{} / {} DIMM", total_pop_count, topo.slots.len())
+        };
+        draw_text(area, cr, bay_center_x, summary_y, &summary, 10.5, true, true, p.text_dim, 0.5);
     }
 
     // Motherboard M.2 NVMe slot (generous 224x120 dual-bar card)
@@ -1285,20 +1336,25 @@ fn draw_nvme_dual(
     }
     let _ = cr.stroke();
 
-    // M.2 gold edge pins
-    let mut py = y + 12.0;
-    while py < y + h - 12.0 {
-        rounded_rect(cr, x, py, 5.5, 2.8, 0.6);
-        cr.set_source_rgba(p.gold.0, p.gold.1, p.gold.2, 0.85);
-        let _ = cr.fill();
-        py += 6.2;
+    // M.2 gold edge pins & mounting standoff only for actual M.2 NVMe sticks
+    let is_nvme = drive.media == DriveMedia::Nvme;
+    if is_nvme {
+        let mut py = y + 12.0;
+        while py < y + h - 12.0 {
+            rounded_rect(cr, x, py, 5.5, 2.8, 0.6);
+            cr.set_source_rgba(p.gold.0, p.gold.1, p.gold.2, 0.85);
+            let _ = cr.fill();
+            py += 6.2;
+        }
+        draw_screw(cr, x + w - 10.0, y + h / 2.0, 3.2, p);
     }
-    draw_screw(cr, x + w - 10.0, y + h / 2.0, 3.2, p);
 
+    let pad_l = 16.0;
+    let pad_r = if is_nvme { 22.0 } else { 16.0 };
     draw_text(
         area,
         cr,
-        x + 16.0,
+        x + pad_l,
         y + 24.0,
         drive.media_short_label(),
         13.0,
@@ -1307,7 +1363,7 @@ fn draw_nvme_dual(
         p.text_hi,
         0.0,
     );
-    draw_dual_drive_bars(area, cr, x + 16.0, y + 50.0, w - 38.0, drive, p);
+    draw_dual_drive_bars(area, cr, x + pad_l, y + 50.0, w - pad_l - pad_r, drive, p);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1488,47 +1544,56 @@ fn draw_dimm_v(
     hovered: bool,
     p: &Palette,
 ) {
+    let radius = (w * 0.13).clamp(2.0, 5.5);
+    let clip_inset = (w * 0.10).clamp(1.0, 4.0);
+    let clip_h = (w * 0.16).clamp(4.0, 6.0);
+
     if !populated {
-        rounded_rect(cr, x, y, w, h, 5.0);
+        rounded_rect(cr, x, y, w, h, radius);
         set_rgb(cr, p.slot_empty);
         let _ = cr.fill_preserve();
         set_rgba(cr, p.slot_stroke);
         cr.set_dash(&[4.0, 3.0], 0.0);
-        cr.set_line_width(1.1);
+        cr.set_line_width(if w < 18.0 { 0.9 } else { 1.1 });
         let _ = cr.stroke();
         cr.set_dash(&[], 0.0);
-        rounded_rect(cr, x + 4.0, y - 6.0, w - 8.0, 6.0, 1.8);
+        rounded_rect(cr, x + clip_inset, y - clip_h, (w - clip_inset * 2.0).max(2.0), clip_h, 1.5);
         set_rgb(cr, p.metal_lo);
         let _ = cr.fill();
-        rounded_rect(cr, x + 4.0, y + h, w - 8.0, 6.0, 1.8);
+        rounded_rect(cr, x + clip_inset, y + h, (w - clip_inset * 2.0).max(2.0), clip_h, 1.5);
         let _ = cr.fill();
         return;
     }
 
-    rounded_rect(cr, x - 2.5, y - 2.5, w + 5.0, h + 5.0, 7.0);
+    let halo = if w < 18.0 { 1.5 } else { 2.5 };
+    rounded_rect(cr, x - halo, y - halo, w + halo * 2.0, h + halo * 2.0, radius + 1.5);
     cr.set_source_rgba(p.c_app.0, p.c_app.1, p.c_app.2, if hovered { 0.24 } else { 0.11 });
     let _ = cr.fill();
 
-    rounded_rect(cr, x, y, w, h, 5.5);
+    rounded_rect(cr, x, y, w, h, radius);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if hovered {
         set_rgb(cr, p.c_app);
-        cr.set_line_width(1.7);
+        cr.set_line_width(1.6);
     } else {
         set_rgba(cr, p.module_stroke);
-        cr.set_line_width(1.3);
+        cr.set_line_width(if w < 18.0 { 1.0 } else { 1.3 });
     }
     let _ = cr.stroke();
 
-    rounded_rect(cr, x + 4.0, y - 6.0, w - 8.0, 6.0, 1.8);
+    rounded_rect(cr, x + clip_inset, y - clip_h, (w - clip_inset * 2.0).max(2.0), clip_h, 1.5);
     set_rgb(cr, p.metal_hi);
     let _ = cr.fill();
-    rounded_rect(cr, x + 4.0, y + h, w - 8.0, 6.0, 1.8);
+    rounded_rect(cr, x + clip_inset, y + h, (w - clip_inset * 2.0).max(2.0), clip_h, 1.5);
     let _ = cr.fill();
 
-    draw_seg_bar_v(cr, x + 6.0, y + 10.0, w - 12.0, h - 20.0, segs, p);
-    draw_text(area, cr, x + w / 2.0, y + h + 24.0, cap, label_size, true, true, p.text_hi, 0.5);
+    let bar_inset = (w * 0.14).clamp(1.8, 6.0);
+    let bar_w = (w - bar_inset * 2.0).max(3.0);
+    draw_seg_bar_v(cr, x + bar_inset, y + 10.0, bar_w, h - 20.0, segs, p);
+    if !cap.is_empty() {
+        draw_text(area, cr, x + w / 2.0, y + h + 24.0, cap, label_size, true, true, p.text_hi, 0.5);
+    }
 }
 
 fn draw_seg_bar_h(
@@ -1991,4 +2056,91 @@ fn build_drive_tooltip(drive: &DriveTopology) -> String {
         ));
     }
     lines.join("\n")
+}
+
+/// Choose which DIMM slots to render on the desktop/server motherboard schematic.
+///
+/// - For boards with up to 24 SMBIOS slots (`slots.len() <= 24`, covering 2/4-slot consumer
+///   boards as well as 8/12/16/24-slot dual-socket servers like Dell PowerEdge R750xs),
+///   preserve every physical slot in exact SMBIOS order (populated + empty) and scale stick
+///   width slimly so the entire bank layout stays faithful.
+/// - For boards exceeding 24 slots (e.g. 32-slot servers), show populated modules (up to 24)
+///   and return the remainder count so total capacity is never silently truncated.
+fn select_desktop_display_slots(slots: &[DimmSlotVisual]) -> (Vec<&DimmSlotVisual>, usize) {
+    if slots.len() <= 24 {
+        return (slots.iter().collect(), 0);
+    }
+    let populated: Vec<&DimmSlotVisual> = slots.iter().filter(|s| s.populated).collect();
+    if populated.is_empty() {
+        return (slots.iter().take(24).collect(), 0);
+    }
+    let visible: Vec<&DimmSlotVisual> = populated.iter().copied().take(24).collect();
+    let hidden = populated.len().saturating_sub(visible.len());
+    (visible, hidden)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn mk_slot(locator: &str, size_gb: u32) -> DimmSlotVisual {
+        DimmSlotVisual {
+            locator: locator.to_string(),
+            populated: size_gb > 0,
+            size_gb,
+            speed_mts: if size_gb > 0 { 2933 } else { 0 },
+            manufacturer: String::new(),
+            part_number: String::new(),
+            ram_type: if size_gb > 0 { "DDR4".to_string() } else { String::new() },
+        }
+    }
+
+    #[test]
+    fn desktop_slot_selection_preserves_2_and_4_slot_physical_positions() {
+        let slots = vec![
+            mk_slot("DIMM A1", 0),
+            mk_slot("DIMM A2", 16),
+            mk_slot("DIMM B1", 0),
+            mk_slot("DIMM B2", 16),
+        ];
+        let (vis, hidden) = select_desktop_display_slots(&slots);
+        assert_eq!(hidden, 0);
+        assert_eq!(vis.len(), 4);
+        assert!(!vis[0].populated && vis[1].populated && !vis[2].populated && vis[3].populated);
+    }
+
+    #[test]
+    fn server_16_and_24_slot_selection_preserves_all_physical_slots_and_banks() {
+        // Mirrors Dell PowerEdge R750xs: 16 physical slots (A1/A2 + 6 empty + B1/B2 + 6 empty)
+        let mut slots16 = Vec::new();
+        for prefix in ["A", "B"] {
+            for idx in 1..=8 {
+                let gb = if idx <= 2 { 32 } else { 0 };
+                slots16.push(mk_slot(&format!("{prefix}{idx}"), gb));
+            }
+        }
+        let (vis16, hidden16) = select_desktop_display_slots(&slots16);
+        assert_eq!(hidden16, 0);
+        assert_eq!(vis16.len(), 16);
+        let pop_locators: Vec<&str> = vis16.iter().filter(|s| s.populated).map(|s| s.locator.as_str()).collect();
+        assert_eq!(pop_locators, vec!["A1", "A2", "B1", "B2"]);
+        let total_gb: u32 = vis16.iter().map(|s| s.size_gb).sum();
+        assert_eq!(total_gb, 128);
+
+        // 24-slot enterprise server preserves all 24 physical slots
+        let slots24: Vec<DimmSlotVisual> = (1..=24)
+            .map(|i| mk_slot(&format!("DIMM{i}"), if i % 3 == 1 { 32 } else { 0 }))
+            .collect();
+        let (vis24, hidden24) = select_desktop_display_slots(&slots24);
+        assert_eq!(vis24.len(), 24);
+        assert_eq!(hidden24, 0);
+    }
+
+    #[test]
+    fn server_over_24_populated_slots_caps_at_24_and_reports_remainder() {
+        let slots: Vec<DimmSlotVisual> = (1..=32).map(|i| mk_slot(&format!("DIMM{i}"), 32)).collect();
+        let (vis, hidden) = select_desktop_display_slots(&slots);
+        assert_eq!(vis.len(), 24);
+        assert_eq!(hidden, 8);
+    }
 }
