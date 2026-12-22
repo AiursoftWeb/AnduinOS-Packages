@@ -151,8 +151,8 @@ impl DashboardView {
             .build();
 
         let clamp = adw::Clamp::builder()
-            .maximum_size(1040)
-            .tightening_threshold(680)
+            .maximum_size(1180)
+            .tightening_threshold(720)
             .build();
 
         let inner = gtk::Box::builder()

@@ -9,9 +9,9 @@
 //! - GNOME Amber  (#c88800): Disk Swap (top bar on drives)
 //! - GNOME Slate  (#6f8396): Disk Filesystem Space (bottom bar on drives)
 //!
-//! Includes gentle low-CPU animations (bus data-flow pulses, fan spin, HDD platter
-//! sweep) that automatically pause when hidden or unfocused, plus hover highlighting
-//! and native GTK tooltips showing detailed hardware specs.
+//! Uses native GTK4 HeightForWidth sizing so the cutaway cleanly fills the full
+//! glass card width from 720p up to 4K with crisp, legible typography, gentle
+//! low-CPU animations (auto-paused when hidden/unfocused), and hover tooltips.
 
 use adw::subclass::prelude::*;
 use gtk::glib;
@@ -111,18 +111,18 @@ fn palette(dark: bool) -> Palette {
             copper_hi: (0.541, 0.365, 0.259),
             copper_lo: (0.373, 0.243, 0.165),
             gold: (0.784, 0.639, 0.353),
-            text_hi: (0.929, 0.949, 0.973),
-            text_mid: (0.584, 0.643, 0.737),
-            text_dim: (0.392, 0.455, 0.545),
+            text_hi: (0.945, 0.961, 0.984),
+            text_mid: (0.640, 0.702, 0.796),
+            text_dim: (0.455, 0.525, 0.620),
             c_app: glass::COLOR_APP_DARK,
             c_zram: glass::COLOR_ZRAM_DARK,
             c_zram_fg: (0.753, 0.518, 0.847),
             c_cache: glass::COLOR_CACHE_DARK,
-            c_free: (1.0, 1.0, 1.0, 0.07),
+            c_free: (1.0, 1.0, 1.0, 0.08),
             c_swap: glass::COLOR_SWAP_DARK,
-            c_swap_fg: (0.898, 0.647, 0.039),
+            c_swap_fg: (0.945, 0.710, 0.110),
             c_disk: glass::COLOR_DISK_DARK,
-            c_disk_fg: (0.624, 0.694, 0.769),
+            c_disk_fg: (0.706, 0.769, 0.839),
             c_bat: (0.086, 0.125, 0.180),
             trace_idle: (1.0, 1.0, 1.0, 0.09),
         }
@@ -143,17 +143,17 @@ fn palette(dark: bool) -> Palette {
             copper_lo: (0.549, 0.357, 0.235),
             gold: (0.722, 0.565, 0.220),
             text_hi: (0.086, 0.125, 0.188),
-            text_mid: (0.298, 0.357, 0.447),
-            text_dim: (0.435, 0.498, 0.588),
+            text_mid: (0.270, 0.329, 0.420),
+            text_dim: (0.400, 0.467, 0.560),
             c_app: glass::COLOR_APP_LIGHT,
             c_zram: glass::COLOR_ZRAM_LIGHT,
             c_zram_fg: (0.478, 0.192, 0.576),
             c_cache: glass::COLOR_CACHE_LIGHT,
-            c_free: (0.059, 0.090, 0.165, 0.08),
+            c_free: (0.059, 0.090, 0.165, 0.09),
             c_swap: glass::COLOR_SWAP_LIGHT,
             c_swap_fg: (0.651, 0.431, 0.0),
             c_disk: glass::COLOR_DISK_LIGHT,
-            c_disk_fg: (0.298, 0.373, 0.447),
+            c_disk_fg: (0.260, 0.335, 0.415),
             c_bat: (0.894, 0.918, 0.957),
             trace_idle: (0.059, 0.090, 0.165, 0.11),
         }
@@ -187,7 +187,29 @@ mod imp {
         }
     }
 
-    impl WidgetImpl for HardwareMap {}
+    impl WidgetImpl for HardwareMap {
+        fn request_mode(&self) -> gtk::SizeRequestMode {
+            gtk::SizeRequestMode::HeightForWidth
+        }
+
+        fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
+            match orientation {
+                gtk::Orientation::Horizontal => (540, 1020, -1, -1),
+                gtk::Orientation::Vertical => {
+                    let target = if for_size > 0 {
+                        ((for_size as f64) * (VIEW_H / VIEW_W))
+                            .round()
+                            .clamp(290.0, 480.0) as i32
+                    } else {
+                        380
+                    };
+                    (target, target, -1, -1)
+                }
+                _ => (0, 0, -1, -1),
+            }
+        }
+    }
+
     impl DrawingAreaImpl for HardwareMap {}
 }
 
@@ -203,8 +225,6 @@ impl HardwareMap {
     }
 
     fn setup(&self) {
-        self.set_content_width(720);
-        self.set_content_height(336);
         self.set_hexpand(true);
         self.set_has_tooltip(true);
 
@@ -277,7 +297,7 @@ impl HardwareMap {
             }
         });
 
-        // Gentle ~25 FPS animation, automatically paused when hidden/unfocused
+        // Gentle ~22 FPS animation, automatically paused when hidden/unfocused
         if std::env::var_os("ANDUINOS_STATIC_ANIM").is_none() {
             self.start_animation();
         }
@@ -406,7 +426,7 @@ fn draw_laptop(
     state: &MapState,
     zones: &mut Vec<HitZone>,
 ) {
-    let (cx, cy, cw, ch) = (26.0, 12.0, 848.0, 356.0);
+    let (cx, cy, cw, ch) = (4.0, 4.0, 892.0, 372.0);
 
     // Outer & inner aluminum unibody shell
     rounded_rect(cr, cx, cy, cw, ch, 26.0);
@@ -423,7 +443,7 @@ fn draw_laptop(
     cr.set_line_width(1.0);
     let _ = cr.stroke();
 
-    // Rubber feet
+    // Rubber feet & screws
     for &(fx, fy) in &[
         (cx + 38.0, cy + 4.0),
         (cx + cw - 102.0, cy + 4.0),
@@ -435,16 +455,16 @@ fn draw_laptop(
         let _ = cr.fill();
     }
     for &(sx, sy) in &[
-        (cx + 26.0, cy + 26.0),
-        (cx + cw - 26.0, cy + 26.0),
-        (cx + 26.0, cy + ch - 26.0),
-        (cx + cw - 26.0, cy + ch - 26.0),
+        (cx + 25.0, cy + 25.0),
+        (cx + cw - 25.0, cy + 25.0),
+        (cx + 25.0, cy + ch - 25.0),
+        (cx + cw - 25.0, cy + ch - 25.0),
     ] {
         draw_screw(cr, sx, sy, 3.0, p);
     }
 
     // Main motherboard PCB (top half)
-    rounded_rect(cr, cx + 28.0, cy + 28.0, cw - 56.0, 172.0, 12.0);
+    rounded_rect(cr, cx + 26.0, cy + 24.0, cw - 52.0, 166.0, 12.0);
     set_rgb(cr, p.pcb_bg);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.pcb_stroke);
@@ -456,91 +476,91 @@ fn draw_laptop(
     let primary_drive = topo.drives.first();
     let has_disk_swap = primary_drive.is_some_and(|d| d.has_swap());
 
-    let ram_trace = &[(390.0, 134.0), (390.0, 176.0), (492.0, 176.0), (492.0, 232.0)];
-    draw_polyline(cr, ram_trace, (p.c_app.0, p.c_app.1, p.c_app.2, 0.30), 2.0, false);
-    draw_pulse_on_path(cr, ram_trace, state.phase, p.c_app, 3.2);
+    let ram_trace = &[(382.0, 134.0), (382.0, 174.0), (478.0, 174.0), (478.0, 214.0)];
+    draw_polyline(cr, ram_trace, (p.c_app.0, p.c_app.1, p.c_app.2, 0.34), 2.2, false);
+    draw_pulse_on_path(cr, ram_trace, state.phase, p.c_app, 3.4);
 
-    let zram_trace = &[(404.0, 134.0), (404.0, 166.0), (520.0, 166.0), (520.0, 232.0)];
+    let zram_trace = &[(398.0, 134.0), (398.0, 162.0), (508.0, 162.0), (508.0, 214.0)];
     let zram_trace_col = if has_zram {
-        (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.34)
+        (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.38)
     } else {
         p.trace_idle
     };
-    draw_polyline(cr, zram_trace, zram_trace_col, 2.0, false);
+    draw_polyline(cr, zram_trace, zram_trace_col, 2.2, false);
     if has_zram {
-        draw_pulse_on_path(cr, zram_trace, (state.phase + 0.45) % 1.0, p.c_zram, 3.0);
+        draw_pulse_on_path(cr, zram_trace, (state.phase + 0.45) % 1.0, p.c_zram, 3.2);
     }
 
-    let swap_trace = &[(538.0, 106.0), (664.0, 106.0), (664.0, 194.0), (742.0, 194.0), (742.0, 238.0)];
+    let swap_trace = &[(546.0, 102.0), (664.0, 102.0), (664.0, 184.0), (748.0, 184.0), (748.0, 216.0)];
     let swap_trace_col = if has_disk_swap {
-        (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
+        (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.40)
     } else {
         p.trace_idle
     };
-    draw_polyline(cr, swap_trace, swap_trace_col, 1.8, true);
+    draw_polyline(cr, swap_trace, swap_trace_col, 2.0, true);
     if has_disk_swap {
-        draw_pulse_on_path(cr, swap_trace, (state.phase + 0.72) % 1.0, p.c_swap, 2.9);
+        draw_pulse_on_path(cr, swap_trace, (state.phase + 0.72) % 1.0, p.c_swap, 3.1);
     }
 
     // Dual copper heatpipes
-    draw_heatpipe(cr, 154.0, 96.0, 706.0, 11.0, 0.80, p);
-    draw_heatpipe(cr, 154.0, 111.0, 706.0, 7.0, 0.62, p);
+    draw_heatpipe(cr, 146.0, 92.0, 754.0, 11.0, 0.80, p);
+    draw_heatpipe(cr, 146.0, 107.0, 754.0, 7.0, 0.62, p);
 
     // Twin cooling fans
     let fan_angle = state.phase * 2.0 * PI;
     let fan0 = topo.fan_rpms.first().copied();
     let fan1 = topo.fan_rpms.get(1).copied().or(fan0);
-    draw_fan(cr, 142.0, 104.0, 48.0, if fan0.is_some() { fan_angle } else { 0.0 }, p);
+    draw_fan(cr, 128.0, 100.0, 48.0, if fan0.is_some() { fan_angle } else { 0.0 }, p);
     if let Some(rpm) = fan0 {
-        draw_text(area, cr, 142.0, 166.0, &format!("{rpm} RPM"), 9.5, false, true, p.text_dim, 0.5);
+        draw_text(area, cr, 128.0, 168.0, &format!("{rpm} RPM"), 11.0, true, true, p.text_mid, 0.5);
         zones.push(HitZone {
             id: "fan0".to_string(),
-            x: 92.0,
-            y: 54.0,
+            x: 78.0,
+            y: 50.0,
             w: 100.0,
-            h: 118.0,
+            h: 122.0,
             tooltip: format!("{}: {} RPM", i18n("Cooling Fan"), rpm),
         });
     }
-    draw_fan(cr, 758.0, 104.0, 48.0, if fan1.is_some() { -fan_angle } else { 0.0 }, p);
+    draw_fan(cr, 772.0, 100.0, 48.0, if fan1.is_some() { -fan_angle } else { 0.0 }, p);
     if let Some(rpm) = fan1 {
-        draw_text(area, cr, 758.0, 166.0, &format!("{rpm} RPM"), 9.5, false, true, p.text_dim, 0.5);
+        draw_text(area, cr, 772.0, 168.0, &format!("{rpm} RPM"), 11.0, true, true, p.text_mid, 0.5);
         zones.push(HitZone {
             id: "fan1".to_string(),
-            x: 708.0,
-            y: 54.0,
+            x: 722.0,
+            y: 50.0,
             w: 100.0,
-            h: 118.0,
+            h: 122.0,
             tooltip: format!("{}: {} RPM", i18n("Cooling Fan"), rpm),
         });
     }
 
     // CPU die
     let cpu_hovered = state.hovered_id.as_deref() == Some("cpu");
-    draw_cpu_block(area, cr, 336.0, 66.0, 96.0, 68.0, "CPU", cpu_hovered, p);
+    draw_cpu_block(area, cr, 326.0, 62.0, 106.0, 74.0, "CPU", cpu_hovered, p);
     zones.push(HitZone {
         id: "cpu".to_string(),
-        x: 336.0,
-        y: 66.0,
-        w: 96.0,
-        h: 68.0,
+        x: 326.0,
+        y: 62.0,
+        w: 106.0,
+        h: 74.0,
         tooltip: build_cpu_tooltip(topo),
     });
 
     // ZRAM compression chip
     let zram_hovered = state.hovered_id.as_deref() == Some("zram");
-    rounded_rect(cr, 456.0, 72.0, 84.0, 56.0, 8.0);
+    rounded_rect(cr, 452.0, 68.0, 94.0, 62.0, 9.0);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if has_zram || zram_hovered {
         set_rgb(cr, p.c_zram);
-        cr.set_line_width(if zram_hovered { 1.7 } else { 1.2 });
+        cr.set_line_width(if zram_hovered { 1.8 } else { 1.3 });
     } else {
         set_rgba(cr, p.module_stroke);
         cr.set_line_width(1.1);
     }
     let _ = cr.stroke();
-    draw_text(area, cr, 498.0, 95.0, "ZRAM", 9.5, true, true, p.text_mid, 0.5);
+    draw_text(area, cr, 499.0, 93.0, "ZRAM", 10.5, true, true, p.text_mid, 0.5);
     let zram_badge = if let Some(ratio) = bd.compression_ratio {
         format!("{:.1}×", ratio)
     } else if has_zram {
@@ -551,10 +571,10 @@ fn draw_laptop(
     draw_text(
         area,
         cr,
-        498.0,
-        112.0,
+        499.0,
+        115.0,
         &zram_badge,
-        12.0,
+        13.5,
         true,
         true,
         if has_zram { p.c_zram_fg } else { p.text_dim },
@@ -562,15 +582,15 @@ fn draw_laptop(
     );
     zones.push(HitZone {
         id: "zram".to_string(),
-        x: 456.0,
-        y: 72.0,
-        w: 84.0,
-        h: 56.0,
+        x: 452.0,
+        y: 68.0,
+        w: 94.0,
+        h: 62.0,
         tooltip: build_zram_tooltip(bd),
     });
 
     // Battery pack (bottom-left)
-    let (bx, by, bw, bh) = (cx + 28.0, cy + 214.0, 318.0, 114.0);
+    let (bx, by, bw, bh) = (30.0, 212.0, 298.0, 134.0);
     let bat_hovered = state.hovered_id.as_deref() == Some("battery");
     rounded_rect(cr, bx, by, bw, bh, 12.0);
     set_rgb(cr, p.c_bat);
@@ -587,15 +607,15 @@ fn draw_laptop(
     if let Some(bat) = topo.battery.as_ref() {
         let fill_w = (bw - 4.0) * (bat.percent as f64 / 100.0);
         rounded_rect(cr, bx + 2.0, by + 2.0, fill_w.max(8.0), bh - 4.0, 10.0);
-        cr.set_source_rgba(p.c_cache.0, p.c_cache.1, p.c_cache.2, 0.10);
+        cr.set_source_rgba(p.c_cache.0, p.c_cache.1, p.c_cache.2, 0.11);
         let _ = cr.fill();
         draw_text(
             area,
             cr,
             bx + bw / 2.0,
-            by + bh / 2.0 + 5.0,
+            by + bh / 2.0 + 7.0,
             &format!("{}%", bat.percent),
-            16.0,
+            19.0,
             true,
             true,
             p.text_mid,
@@ -610,21 +630,20 @@ fn draw_laptop(
             tooltip: build_battery_tooltip(bat),
         });
     }
-    // Cell dividers
     set_rgba(cr, p.slot_stroke);
     cr.set_line_width(1.0);
-    cr.move_to(bx + bw / 3.0, by + 12.0);
-    cr.line_to(bx + bw / 3.0, by + bh - 12.0);
-    cr.move_to(bx + bw * 2.0 / 3.0, by + 12.0);
-    cr.line_to(bx + bw * 2.0 / 3.0, by + bh - 12.0);
+    cr.move_to(bx + bw / 3.0, by + 14.0);
+    cr.line_to(bx + bw / 3.0, by + bh - 14.0);
+    cr.move_to(bx + bw * 2.0 / 3.0, by + 14.0);
+    cr.line_to(bx + bw * 2.0 / 3.0, by + bh - 14.0);
     let _ = cr.stroke();
 
-    // Dual Horizontal SO-DIMM sticks (bottom-middle)
+    // Dual Horizontal SO-DIMM sticks (bottom-middle, larger and crisp)
     let populated_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
     let per_slot_used = bd.used / populated_count as u64;
     let per_slot_total = bd.total / populated_count as u64;
     for (idx, slot) in topo.slots.iter().take(2).enumerate() {
-        let sy = 232.0 + idx as f64 * 62.0;
+        let sy = 214.0 + idx as f64 * 69.0;
         let id = format!("ram-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let slot_total_bytes = if slot.size_gb > 0 {
@@ -633,33 +652,33 @@ fn draw_laptop(
             per_slot_total
         };
         let cap_label = format_compact_pair(per_slot_used, slot_total_bytes);
-        draw_sodimm_h(area, cr, 396.0, sy, 224.0, 54.0, &cap_label, ram_segs, hovered, p);
+        draw_sodimm_h(area, cr, 348.0, sy, 250.0, 61.0, &cap_label, ram_segs, hovered, p);
         zones.push(HitZone {
             id,
-            x: 396.0,
+            x: 348.0,
             y: sy,
-            w: 224.0,
-            h: 54.0,
+            w: 250.0,
+            h: 61.0,
             tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
         });
     }
 
-    // Primary M.2 NVMe / Drive (bottom-right) with Dual Bars (Swap + Disk)
+    // Primary M.2 NVMe / Drive (bottom-right, generous 250x120 dual-bar card)
     if let Some(drive) = primary_drive {
         let hovered = state.hovered_id.as_deref() == Some("drive-0");
-        draw_nvme_dual(area, cr, 640.0, 236.0, 206.0, 84.0, drive, hovered, p);
+        draw_nvme_dual(area, cr, 620.0, 218.0, 248.0, 120.0, drive, hovered, p);
         zones.push(HitZone {
             id: "drive-0".to_string(),
-            x: 640.0,
-            y: 236.0,
-            w: 206.0,
-            h: 84.0,
+            x: 620.0,
+            y: 218.0,
+            w: 248.0,
+            h: 120.0,
             tooltip: build_drive_tooltip(drive),
         });
     }
 }
 
-// ─── Chassis 2: Desktop Mid-Tower Open Side-Panel (No PCIe GPU) ─────────────
+// ─── Chassis 2: Desktop Mid-Tower Open Side-Panel (Clean, Bold, Readable) ───
 
 #[allow(clippy::too_many_arguments)]
 fn draw_desktop(
@@ -672,7 +691,7 @@ fn draw_desktop(
     state: &MapState,
     zones: &mut Vec<HitZone>,
 ) {
-    let (cx, cy, cw, ch) = (26.0, 12.0, 848.0, 356.0);
+    let (cx, cy, cw, ch) = (4.0, 4.0, 892.0, 372.0);
 
     rounded_rect(cr, cx, cy, cw, ch, 18.0);
     set_rgb(cr, p.chassis_outer);
@@ -681,23 +700,22 @@ fn draw_desktop(
     cr.set_line_width(1.6);
     let _ = cr.stroke();
 
-    rounded_rect(cr, cx + 14.0, cy + 14.0, cw - 28.0, ch - 28.0, 12.0);
+    rounded_rect(cr, cx + 12.0, cy + 12.0, cw - 24.0, ch - 24.0, 13.0);
     set_rgb(cr, p.chassis_inner);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.slot_stroke);
     cr.set_line_width(1.0);
     let _ = cr.stroke();
 
-    // Find primary M.2 NVMe (or first drive) for motherboard slot, rest for right bays.
-    // When there are no secondary SATA/HDD bays (e.g. modern single-NVMe mini-PCs),
-    // horizontally center the ATX motherboard inside the open case so there is no
-    // awkward empty void on the right side.
+    // Primary M.2 NVMe on motherboard, up to 2 secondary SATA/HDD/NVMe drives on right.
+    // On single-NVMe desktops/mini-PCs, horizontally center the motherboard inside the case.
     let mb_drive = topo.drives.first();
     let side_drives: Vec<&DriveTopology> = topo.drives.iter().skip(1).take(2).collect();
-    let dx = if side_drives.is_empty() { 159.0 } else { 0.0 };
+    let dx = if side_drives.is_empty() { 166.0 } else { 0.0 };
 
-    // ATX Motherboard (clean, zero PCIe GPU clutter)
-    rounded_rect(cr, cx + 30.0 + dx, cy + 26.0, 470.0, 266.0, 10.0);
+    // Full-height ATX Motherboard (zero wasted Rear I/O or PSU bar clutter)
+    let (mb_x, mb_y, mb_w, mb_h) = (28.0 + dx, 28.0, 512.0, 324.0);
+    rounded_rect(cr, mb_x, mb_y, mb_w, mb_h, 12.0);
     set_rgb(cr, p.pcb_bg);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.pcb_stroke);
@@ -705,97 +723,101 @@ fn draw_desktop(
     let _ = cr.stroke();
 
     for &(sx, sy) in &[
-        (cx + 40.0 + dx, cy + 36.0),
-        (cx + 490.0 + dx, cy + 36.0),
-        (cx + 40.0 + dx, cy + 282.0),
-        (cx + 490.0 + dx, cy + 282.0),
+        (mb_x + 11.0, mb_y + 11.0),
+        (mb_x + mb_w - 11.0, mb_y + 11.0),
+        (mb_x + 11.0, mb_y + mb_h - 11.0),
+        (mb_x + mb_w - 11.0, mb_y + mb_h - 11.0),
     ] {
-        draw_screw(cr, sx, sy, 2.4, p);
+        draw_screw(cr, sx, sy, 2.5, p);
     }
-
-    // Rear I/O shroud
-    rounded_rect(cr, cx + 38.0 + dx, cy + 44.0, 24.0, 130.0, 5.0);
-    set_rgb(cr, p.chassis_outer);
-    let _ = cr.fill_preserve();
-    set_rgba(cr, p.slot_stroke);
-    cr.set_line_width(1.0);
-    let _ = cr.stroke();
 
     let has_zram = bd.zram_disk_size > 0;
     let mb_has_swap = mb_drive.is_some_and(|d| d.has_swap());
 
-    // Traces
-    let t_ram = &[(242.0 + dx, 114.0), (326.0 + dx, 114.0)];
-    draw_polyline(cr, t_ram, (p.c_app.0, p.c_app.1, p.c_app.2, 0.30), 2.0, false);
-    draw_pulse_on_path(cr, t_ram, state.phase, p.c_app, 3.2);
+    // Traces: CPU <-> DIMMs and CPU -> NVMe
+    let t_ram = &[(184.0 + dx, 96.0), (288.0 + dx, 96.0)];
+    draw_polyline(cr, t_ram, (p.c_app.0, p.c_app.1, p.c_app.2, 0.34), 2.2, false);
+    draw_pulse_on_path(cr, t_ram, state.phase, p.c_app, 3.4);
 
-    let t_zram = &[(242.0 + dx, 128.0), (326.0 + dx, 128.0)];
+    let t_zram = &[(184.0 + dx, 118.0), (288.0 + dx, 118.0)];
     let zc = if has_zram {
-        (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.34)
+        (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.38)
     } else {
         p.trace_idle
     };
-    draw_polyline(cr, t_zram, zc, 2.0, false);
+    draw_polyline(cr, t_zram, zc, 2.2, false);
     if has_zram {
-        draw_pulse_on_path(cr, t_zram, (state.phase + 0.5) % 1.0, p.c_zram, 3.0);
+        draw_pulse_on_path(cr, t_zram, (state.phase + 0.5) % 1.0, p.c_zram, 3.2);
     }
 
-    let t_swap = &[(188.0 + dx, 168.0), (188.0 + dx, 214.0)];
+    let t_swap = &[(120.0 + dx, 168.0), (120.0 + dx, 212.0)];
     let sc = if mb_has_swap {
-        (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
+        (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.40)
     } else {
         p.trace_idle
     };
-    draw_polyline(cr, t_swap, sc, 2.0, true);
+    draw_polyline(cr, t_swap, sc, 2.2, true);
     if mb_has_swap {
-        draw_pulse_on_path(cr, t_swap, (state.phase + 0.3) % 1.0, p.c_swap, 3.0);
+        draw_pulse_on_path(cr, t_swap, (state.phase + 0.3) % 1.0, p.c_swap, 3.2);
     }
 
-    // Side bay traces
+    // Side storage bay traces
     for (i, d) in side_drives.iter().enumerate() {
-        let ty = if i == 0 { 118.0 } else { 244.0 };
-        let path = &[(498.0, 186.0 + i as f64 * 10.0), (548.0, 186.0 + i as f64 * 10.0), (548.0, ty), (578.0, ty)];
+        let ty = if i == 0 { 104.0 } else { 274.0 };
+        let path = &[
+            (540.0, 180.0 + i as f64 * 12.0),
+            (552.0, 180.0 + i as f64 * 12.0),
+            (552.0, ty),
+            (566.0, ty),
+        ];
         let col = if d.has_swap() {
-            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
+            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.40)
         } else {
             p.trace_idle
         };
-        draw_polyline(cr, path, col, 1.5, d.has_swap());
+        draw_polyline(cr, path, col, 1.8, d.has_swap());
         if d.has_swap() {
-            draw_pulse_on_path(cr, path, (state.phase + 0.65) % 1.0, p.c_swap, 2.8);
+            draw_pulse_on_path(cr, path, (state.phase + 0.65) % 1.0, p.c_swap, 3.0);
         }
     }
 
     // CPU Cooler Block
     let cpu_hovered = state.hovered_id.as_deref() == Some("cpu");
-    rounded_rect(cr, 134.0 + dx, 72.0, 108.0, 96.0, 14.0);
+    rounded_rect(cr, 56.0 + dx, 48.0, 128.0, 120.0, 16.0);
     set_rgb(cr, p.metal_hi);
     let _ = cr.fill_preserve();
-    set_rgba(cr, if cpu_hovered { (p.c_app.0, p.c_app.1, p.c_app.2, 0.9) } else { p.chassis_stroke });
-    cr.set_line_width(1.4);
+    set_rgba(
+        cr,
+        if cpu_hovered {
+            (p.c_app.0, p.c_app.1, p.c_app.2, 0.92)
+        } else {
+            p.chassis_stroke
+        },
+    );
+    cr.set_line_width(1.5);
     let _ = cr.stroke();
-    cr.arc(188.0 + dx, 120.0, 30.0, 0.0, 2.0 * PI);
+    cr.arc(120.0 + dx, 108.0, 36.0, 0.0, 2.0 * PI);
     set_rgb(cr, p.chassis_inner);
     let _ = cr.fill_preserve();
     set_rgb(cr, p.c_app);
-    cr.set_line_width(1.4);
+    cr.set_line_width(1.6);
     let _ = cr.stroke();
-    draw_text(area, cr, 188.0 + dx, 124.0, "CPU", 11.5, true, true, p.text_hi, 0.5);
+    draw_text(area, cr, 120.0 + dx, 113.0, "CPU", 14.0, true, true, p.text_hi, 0.5);
     zones.push(HitZone {
         id: "cpu".to_string(),
-        x: 134.0 + dx,
-        y: 72.0,
-        w: 108.0,
-        h: 96.0,
+        x: 56.0 + dx,
+        y: 48.0,
+        w: 128.0,
+        h: 120.0,
         tooltip: build_cpu_tooltip(topo),
     });
 
-    // 4 Vertical DIMM slots
+    // 4 Vertical DIMM slots (wider, taller, bold 11.5pt capacity readouts)
     let pop_count = topo.slots.iter().filter(|s| s.populated).count().max(1);
     let per_slot_used = bd.used / pop_count as u64;
     let per_slot_total = bd.total / pop_count as u64;
     for (idx, slot) in topo.slots.iter().take(4).enumerate() {
-        let slot_x = 326.0 + dx + idx as f64 * 44.0;
+        let slot_x = 288.0 + dx + idx as f64 * 58.0;
         let id = format!("dimm-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let slot_total_bytes = if slot.size_gb > 0 {
@@ -808,49 +830,41 @@ fn draw_desktop(
         } else {
             String::new()
         };
-        draw_dimm_v(area, cr, slot_x, 72.0, 34.0, 134.0, &cap, ram_segs, slot.populated, hovered, p);
+        draw_dimm_v(area, cr, slot_x, 52.0, 44.0, 196.0, &cap, ram_segs, slot.populated, hovered, p);
         if slot.populated {
             zones.push(HitZone {
                 id,
                 x: slot_x,
-                y: 72.0,
-                w: 34.0,
-                h: 152.0,
+                y: 52.0,
+                w: 44.0,
+                h: 224.0,
                 tooltip: build_dimm_tooltip(slot, per_slot_used, slot_total_bytes, bd, topo.dmidecode_unlocked),
             });
         }
     }
 
-    // Motherboard M.2 NVMe slot (dual bars: Swap + Disk)
+    // Motherboard M.2 NVMe slot (generous 224x120 dual-bar card)
     if let Some(drive) = mb_drive {
         let hovered = state.hovered_id.as_deref() == Some("drive-0");
-        draw_nvme_dual(area, cr, 114.0 + dx, 214.0, 202.0, 82.0, drive, hovered, p);
+        draw_nvme_dual(area, cr, 48.0 + dx, 212.0, 226.0, 120.0, drive, hovered, p);
         zones.push(HitZone {
             id: "drive-0".to_string(),
-            x: 114.0 + dx,
-            y: 214.0,
-            w: 202.0,
-            h: 82.0,
+            x: 48.0 + dx,
+            y: 212.0,
+            w: 226.0,
+            h: 120.0,
             tooltip: build_drive_tooltip(drive),
         });
     }
 
-    // PSU shroud
-    rounded_rect(cr, cx + 30.0 + dx, cy + 302.0, 470.0, 30.0, 8.0);
-    set_rgb(cr, p.c_bat);
-    let _ = cr.fill_preserve();
-    set_rgba(cr, p.slot_stroke);
-    cr.set_line_width(1.0);
-    let _ = cr.stroke();
-
-    // Right-side Storage Bays (SATA SSD / 3.5" HDD / extra NVMe)
+    // Right-side Storage Bays (spacious 304x152 cards with bold text & 10px bars)
     for (idx, drive) in side_drives.iter().enumerate() {
         let id = format!("drive-{}", idx + 1);
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let (bx, by, bw, bh) = if idx == 0 {
-            (578.0, 64.0, 246.0, 108.0)
+            (566.0, 28.0, 302.0, 154.0)
         } else {
-            (578.0, 186.0, 246.0, 120.0)
+            (566.0, 198.0, 302.0, 154.0)
         };
         draw_desktop_bay_drive(area, cr, bx, by, bw, bh, drive, state.phase, hovered, p);
         zones.push(HitZone {
@@ -864,8 +878,8 @@ fn draw_desktop(
     }
 
     // Front intake louvers
-    for i in 0..16 {
-        rounded_rect(cr, cx + cw - 10.0, cy + 36.0 + i as f64 * 18.0, 5.0, 11.0, 2.0);
+    for i in 0..17 {
+        rounded_rect(cr, cx + cw - 9.0, cy + 32.0 + i as f64 * 18.0, 4.5, 11.0, 2.0);
         cr.set_source_rgba(p.metal_hi.0, p.metal_hi.1, p.metal_hi.2, 0.50);
         let _ = cr.fill();
     }
@@ -884,7 +898,7 @@ fn draw_soc(
     state: &MapState,
     zones: &mut Vec<HitZone>,
 ) {
-    let (cx, cy, cw, ch) = (130.0, 14.0, 640.0, 352.0);
+    let (cx, cy, cw, ch) = (56.0, 6.0, 788.0, 368.0);
     rounded_rect(cr, cx, cy, cw, ch, 22.0);
     set_rgb(cr, p.chassis_outer);
     let _ = cr.fill_preserve();
@@ -901,46 +915,46 @@ fn draw_soc(
 
     // Parallel unified traces
     for i in 0..10 {
-        let ty = 78.0 + i as f64 * 11.0;
+        let ty = 64.0 + i as f64 * 12.0;
         let col = if i % 2 == 0 {
-            (p.c_app.0, p.c_app.1, p.c_app.2, 0.30)
+            (p.c_app.0, p.c_app.1, p.c_app.2, 0.34)
         } else {
-            (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.30)
+            (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.34)
         };
-        draw_polyline(cr, &[(378.0, ty), (456.0, ty)], col, 1.8, false);
+        draw_polyline(cr, &[(348.0, ty), (434.0, ty)], col, 2.0, false);
     }
-    draw_pulse_on_path(cr, &[(378.0, 89.0), (456.0, 89.0)], state.phase, p.c_app, 3.0);
+    draw_pulse_on_path(cr, &[(348.0, 76.0), (434.0, 76.0)], state.phase, p.c_app, 3.2);
     if bd.zram_disk_size > 0 {
-        draw_pulse_on_path(cr, &[(378.0, 144.0), (456.0, 144.0)], (state.phase + 0.45) % 1.0, p.c_zram, 3.0);
+        draw_pulse_on_path(cr, &[(348.0, 136.0), (434.0, 136.0)], (state.phase + 0.45) % 1.0, p.c_zram, 3.2);
     }
 
     let primary_drive = topo.drives.first();
     let has_swap = primary_drive.is_some_and(|d| d.has_swap());
-    let s_trace = &[(294.0, 198.0), (294.0, 248.0)];
+    let s_trace = &[(252.0, 190.0), (252.0, 224.0)];
     draw_polyline(
         cr,
         s_trace,
         if has_swap {
-            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
+            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.40)
         } else {
             p.trace_idle
         },
-        2.0,
+        2.2,
         true,
     );
     if has_swap {
-        draw_pulse_on_path(cr, s_trace, (state.phase + 0.6) % 1.0, p.c_swap, 3.0);
+        draw_pulse_on_path(cr, s_trace, (state.phase + 0.6) % 1.0, p.c_swap, 3.2);
     }
 
     // SoC Die
     let cpu_hovered = state.hovered_id.as_deref() == Some("cpu");
-    draw_cpu_block(area, cr, 210.0, 62.0, 168.0, 136.0, "SoC", cpu_hovered, p);
+    draw_cpu_block(area, cr, 156.0, 46.0, 192.0, 144.0, "SoC", cpu_hovered, p);
     zones.push(HitZone {
         id: "cpu".to_string(),
-        x: 210.0,
-        y: 62.0,
-        w: 168.0,
-        h: 136.0,
+        x: 156.0,
+        y: 46.0,
+        w: 192.0,
+        h: 144.0,
         tooltip: build_cpu_tooltip(topo),
     });
 
@@ -949,7 +963,7 @@ fn draw_soc(
     let per_used = bd.used / pop_count as u64;
     let per_total = bd.total / pop_count as u64;
     for (idx, slot) in topo.slots.iter().take(2).enumerate() {
-        let sy = 64.0 + idx as f64 * 72.0;
+        let sy = 48.0 + idx as f64 * 76.0;
         let id = format!("lpddr-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let st_bytes = if slot.size_gb > 0 {
@@ -957,7 +971,7 @@ fn draw_soc(
         } else {
             per_total
         };
-        rounded_rect(cr, 456.0, sy, 232.0, 60.0, 8.0);
+        rounded_rect(cr, 434.0, sy, 310.0, 66.0, 9.0);
         set_rgb(cr, p.module_bg);
         let _ = cr.fill_preserve();
         set_rgba(
@@ -968,28 +982,28 @@ fn draw_soc(
                 p.module_stroke
             },
         );
-        cr.set_line_width(if hovered { 1.6 } else { 1.2 });
+        cr.set_line_width(if hovered { 1.7 } else { 1.2 });
         let _ = cr.stroke();
-        draw_text(area, cr, 470.0, sy + 20.0, "LPDDR", 10.5, true, true, p.text_hi, 0.0);
+        draw_text(area, cr, 450.0, sy + 24.0, "LPDDR", 12.0, true, true, p.text_hi, 0.0);
         draw_text(
             area,
             cr,
-            674.0,
-            sy + 20.0,
+            728.0,
+            sy + 24.0,
             &format_compact_pair(per_used, st_bytes),
-            10.5,
+            12.0,
             true,
             true,
             p.text_mid,
             1.0,
         );
-        draw_seg_bar_h(cr, 470.0, sy + 29.0, 204.0, 19.0, ram_segs, p);
+        draw_seg_bar_h(cr, 450.0, sy + 34.0, 278.0, 20.0, ram_segs, p);
         zones.push(HitZone {
             id,
-            x: 456.0,
+            x: 434.0,
             y: sy,
-            w: 232.0,
-            h: 60.0,
+            w: 310.0,
+            h: 66.0,
             tooltip: build_dimm_tooltip(slot, per_used, st_bytes, bd, topo.dmidecode_unlocked),
         });
     }
@@ -997,13 +1011,13 @@ fn draw_soc(
     // Storage drive with dual bars
     if let Some(drive) = primary_drive {
         let hovered = state.hovered_id.as_deref() == Some("drive-0");
-        draw_nvme_dual(area, cr, 210.0, 248.0, 478.0, 84.0, drive, hovered, p);
+        draw_nvme_dual(area, cr, 156.0, 224.0, 588.0, 120.0, drive, hovered, p);
         zones.push(HitZone {
             id: "drive-0".to_string(),
-            x: 210.0,
-            y: 248.0,
-            w: 478.0,
-            h: 84.0,
+            x: 156.0,
+            y: 224.0,
+            w: 588.0,
+            h: 120.0,
             tooltip: build_drive_tooltip(drive),
         });
     }
@@ -1022,7 +1036,7 @@ fn draw_vm(
     state: &MapState,
     zones: &mut Vec<HitZone>,
 ) {
-    let (cx, cy, cw, ch) = (110.0, 14.0, 680.0, 352.0);
+    let (cx, cy, cw, ch) = (56.0, 6.0, 788.0, 368.0);
     rounded_rect(cr, cx, cy, cw, ch, 20.0);
     set_rgb(cr, p.chassis_outer);
     let _ = cr.fill_preserve();
@@ -1042,10 +1056,10 @@ fn draw_vm(
     draw_text(
         area,
         cr,
-        cx + 32.0,
-        cy + 40.0,
+        cx + 34.0,
+        cy + 42.0,
         &topo.chassis_detail,
-        11.0,
+        12.5,
         true,
         false,
         p.text_mid,
@@ -1065,26 +1079,26 @@ fn draw_vm(
             p.module_stroke
         },
     );
-    cr.set_line_width(if ram_hovered { 1.6 } else { 1.2 });
+    cr.set_line_width(if ram_hovered { 1.7 } else { 1.2 });
     let _ = cr.stroke();
 
     let vram_title = format!("vRAM · {}", format_usage_pair(bd.used, bd.total));
-    draw_text(area, cr, cx + 68.0, cy + 88.0, &vram_title, 12.5, true, true, p.text_hi, 0.0);
+    draw_text(area, cr, cx + 70.0, cy + 90.0, &vram_title, 14.0, true, true, p.text_hi, 0.0);
     if let Some(ratio) = bd.compression_ratio {
         draw_text(
             area,
             cr,
-            cx + cw - 68.0,
-            cy + 88.0,
+            cx + cw - 70.0,
+            cy + 90.0,
             &format!("ZRAM {:.1}×", ratio),
-            11.0,
+            12.5,
             true,
             true,
             p.c_zram_fg,
             1.0,
         );
     }
-    draw_seg_bar_h(cr, cx + 68.0, cy + 112.0, cw - 136.0, 32.0, ram_segs, p);
+    draw_seg_bar_h(cr, cx + 70.0, cy + 114.0, cw - 140.0, 34.0, ram_segs, p);
     if let Some(slot) = topo.slots.first() {
         zones.push(HitZone {
             id: "vram".to_string(),
@@ -1099,26 +1113,26 @@ fn draw_vm(
     // Swap trace
     let primary_drive = topo.drives.first();
     let has_swap = primary_drive.is_some_and(|d| d.has_swap());
-    let trace = &[(VIEW_W / 2.0, cy + 172.0), (VIEW_W / 2.0, cy + 224.0)];
+    let trace = &[(VIEW_W / 2.0, cy + 172.0), (VIEW_W / 2.0, cy + 214.0)];
     draw_polyline(
         cr,
         trace,
         if has_swap {
-            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
+            (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.40)
         } else {
             p.trace_idle
         },
-        2.0,
+        2.2,
         true,
     );
     if has_swap {
-        draw_pulse_on_path(cr, trace, state.phase, p.c_swap, 3.0);
+        draw_pulse_on_path(cr, trace, state.phase, p.c_swap, 3.2);
     }
 
     // VirtIO Disk Card with Dual Bars (Swap + Disk)
     if let Some(drive) = primary_drive {
         let hovered = state.hovered_id.as_deref() == Some("drive-0");
-        rounded_rect(cr, cx + 48.0, cy + 224.0, cw - 96.0, 96.0, 12.0);
+        rounded_rect(cr, cx + 48.0, cy + 214.0, cw - 96.0, 122.0, 12.0);
         set_rgb(cr, p.module_bg);
         let _ = cr.fill_preserve();
         if drive.has_swap() || hovered {
@@ -1132,28 +1146,28 @@ fn draw_vm(
         draw_text(
             area,
             cr,
-            cx + 68.0,
-            cy + 247.0,
+            cx + 70.0,
+            cy + 240.0,
             drive.media_short_label(),
-            11.5,
+            13.5,
             true,
             true,
             p.text_hi,
             0.0,
         );
-        draw_dual_drive_bars(area, cr, cx + 68.0, cy + 266.0, cw - 136.0, drive, p);
+        draw_dual_drive_bars(area, cr, cx + 70.0, cy + 266.0, cw - 140.0, drive, p);
         zones.push(HitZone {
             id: "drive-0".to_string(),
             x: cx + 48.0,
-            y: cy + 224.0,
+            y: cy + 214.0,
             w: cw - 96.0,
-            h: 96.0,
+            h: 122.0,
             tooltip: build_drive_tooltip(drive),
         });
     }
 }
 
-// ─── Reusable Vector Primitives ─────────────────────────────────────────────
+// ─── Reusable Vector Primitives (Crisp, High-Legibility Typography) ─────────
 
 fn draw_dual_drive_bars(
     area: &gtk::DrawingArea,
@@ -1181,14 +1195,14 @@ fn draw_dual_drive_bars(
     } else {
         0.0
     };
-    draw_text(area, cr, x, y, &swap_lbl, 9.0, true, false, p.text_dim, 0.0);
+    draw_text(area, cr, x, y, &swap_lbl, 10.8, true, false, p.text_dim, 0.0);
     draw_text(
         area,
         cr,
         x + w,
         y,
         &swap_val,
-        9.5,
+        11.5,
         true,
         true,
         if drive.has_swap() { p.c_swap_fg } else { p.text_dim },
@@ -1199,7 +1213,7 @@ fn draw_dual_drive_bars(
     } else {
         vec![]
     };
-    draw_seg_bar_h(cr, x, y + 4.5, w, 7.5, &swap_segs, p);
+    draw_seg_bar_h(cr, x, y + 6.0, w, 10.0, &swap_segs, p);
 
     // Bottom bar: Disk filesystem space
     let disk_lbl = i18n("Disk");
@@ -1211,14 +1225,14 @@ fn draw_dual_drive_bars(
     } else {
         (format_compact_bytes(drive.raw_capacity_bytes), 0.0)
     };
-    draw_text(area, cr, x, y + 26.0, &disk_lbl, 9.0, true, false, p.text_dim, 0.0);
-    draw_text(area, cr, x + w, y + 26.0, &disk_val, 9.5, true, true, p.c_disk_fg, 1.0);
+    draw_text(area, cr, x, y + 36.0, &disk_lbl, 10.8, true, false, p.text_dim, 0.0);
+    draw_text(area, cr, x + w, y + 36.0, &disk_val, 11.5, true, true, p.c_disk_fg, 1.0);
     let disk_segs = if disk_frac > 0.0 {
         vec![(disk_frac, p.c_disk)]
     } else {
         vec![]
     };
-    draw_seg_bar_h(cr, x, y + 30.5, w, 7.5, &disk_segs, p);
+    draw_seg_bar_h(cr, x, y + 42.0, w, 10.0, &disk_segs, p);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1235,16 +1249,16 @@ fn draw_nvme_dual(
 ) {
     let active = drive.has_swap();
     if active || hovered {
-        rounded_rect(cr, x - 3.0, y - 3.0, w + 6.0, h + 6.0, 9.0);
+        rounded_rect(cr, x - 3.0, y - 3.0, w + 6.0, h + 6.0, 10.0);
         cr.set_source_rgba(p.c_swap.0, p.c_swap.1, p.c_swap.2, if hovered { 0.24 } else { 0.14 });
         let _ = cr.fill();
     }
-    rounded_rect(cr, x, y, w, h, 7.0);
+    rounded_rect(cr, x, y, w, h, 8.0);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if active || hovered {
         set_rgb(cr, p.c_swap);
-        cr.set_line_width(if hovered { 1.8 } else { 1.4 });
+        cr.set_line_width(if hovered { 1.8 } else { 1.5 });
     } else {
         set_rgba(cr, p.module_stroke);
         cr.set_line_width(1.2);
@@ -1252,28 +1266,28 @@ fn draw_nvme_dual(
     let _ = cr.stroke();
 
     // M.2 gold edge pins
-    let mut py = y + 10.0;
-    while py < y + h - 10.0 {
-        rounded_rect(cr, x, py, 5.0, 2.5, 0.6);
+    let mut py = y + 12.0;
+    while py < y + h - 12.0 {
+        rounded_rect(cr, x, py, 5.5, 2.8, 0.6);
         cr.set_source_rgba(p.gold.0, p.gold.1, p.gold.2, 0.85);
         let _ = cr.fill();
-        py += 5.6;
+        py += 6.2;
     }
-    draw_screw(cr, x + w - 9.0, y + h / 2.0, 3.0, p);
+    draw_screw(cr, x + w - 10.0, y + h / 2.0, 3.2, p);
 
     draw_text(
         area,
         cr,
-        x + 14.0,
-        y + 19.0,
+        x + 16.0,
+        y + 24.0,
         drive.media_short_label(),
-        11.0,
+        13.0,
         true,
         true,
         p.text_hi,
         0.0,
     );
-    draw_dual_drive_bars(area, cr, x + 14.0, y + 36.0, w - 34.0, drive, p);
+    draw_dual_drive_bars(area, cr, x + 16.0, y + 50.0, w - 38.0, drive, p);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1289,39 +1303,39 @@ fn draw_desktop_bay_drive(
     hovered: bool,
     p: &Palette,
 ) {
-    rounded_rect(cr, x, y, w, h, 10.0);
+    rounded_rect(cr, x, y, w, h, 12.0);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if drive.has_swap() || hovered {
         set_rgb(cr, if drive.has_swap() { p.c_swap } else { p.c_app });
-        cr.set_line_width(1.5);
+        cr.set_line_width(1.6);
     } else {
         set_rgba(cr, p.module_stroke);
-        cr.set_line_width(1.1);
+        cr.set_line_width(1.2);
     }
     let _ = cr.stroke();
 
     match drive.media {
         DriveMedia::Hdd => {
-            let (px, py) = (x + 44.0, y + h / 2.0);
-            cr.arc(px, py, 30.0, 0.0, 2.0 * PI);
+            let (px, py) = (x + 54.0, y + h / 2.0);
+            cr.arc(px, py, 36.0, 0.0, 2.0 * PI);
             set_rgb(cr, p.chassis_inner);
             let _ = cr.fill_preserve();
             set_rgb(cr, p.metal_hi);
-            cr.set_line_width(1.3);
+            cr.set_line_width(1.4);
             let _ = cr.stroke();
 
             // Rotating metallic specular arcs
             let a0 = phase * 2.0 * PI;
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.34);
-            cr.set_line_width(1.8);
-            cr.arc(px, py, 25.0, a0, a0 + 1.05);
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.36);
+            cr.set_line_width(2.0);
+            cr.arc(px, py, 30.0, a0, a0 + 1.05);
             let _ = cr.stroke();
-            cr.set_source_rgba(1.0, 1.0, 1.0, 0.20);
-            cr.arc(px, py, 25.0, a0 + PI, a0 + PI + 0.9);
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.22);
+            cr.arc(px, py, 30.0, a0 + PI, a0 + PI + 0.9);
             let _ = cr.stroke();
 
-            cr.arc(px, py, 8.5, 0.0, 2.0 * PI);
+            cr.arc(px, py, 10.0, 0.0, 2.0 * PI);
             set_rgb(cr, p.metal_lo);
             let _ = cr.fill_preserve();
             set_rgba(cr, p.slot_stroke);
@@ -1329,50 +1343,50 @@ fn draw_desktop_bay_drive(
             let _ = cr.stroke();
 
             // Actuator arm
-            cr.move_to(px + 22.0, py + 30.0);
-            cr.line_to(px + 9.0, py + 9.0);
+            cr.move_to(px + 26.0, py + 34.0);
+            cr.line_to(px + 11.0, py + 11.0);
             set_rgb(cr, p.metal_hi);
-            cr.set_line_width(2.8);
+            cr.set_line_width(3.0);
             cr.set_line_cap(gtk::cairo::LineCap::Round);
             let _ = cr.stroke();
         }
         _ => {
-            rounded_rect(cr, x + 16.0, y + (h - 50.0) / 2.0, 40.0, 50.0, 6.0);
+            let top = y + (h - 62.0) / 2.0;
+            rounded_rect(cr, x + 20.0, top, 48.0, 62.0, 7.0);
             set_rgb(cr, p.chassis_inner);
             let _ = cr.fill_preserve();
             set_rgba(cr, p.slot_stroke);
-            cr.set_line_width(1.0);
+            cr.set_line_width(1.1);
             let _ = cr.stroke();
             set_rgb(cr, p.metal_hi);
-            cr.set_line_width(2.0);
-            let top = y + (h - 50.0) / 2.0;
-            for &(dy, len) in &[(14.0, 24.0), (25.0, 18.0), (36.0, 22.0)] {
-                cr.move_to(x + 24.0, top + dy);
-                cr.line_to(x + 24.0 + len, top + dy);
+            cr.set_line_width(2.2);
+            for &(dy, len) in &[(18.0, 28.0), (31.0, 20.0), (44.0, 25.0)] {
+                cr.move_to(x + 30.0, top + dy);
+                cr.line_to(x + 30.0 + len, top + dy);
             }
             let _ = cr.stroke();
         }
     }
 
     let text_x = if drive.media == DriveMedia::Hdd {
-        x + 88.0
+        x + 104.0
     } else {
-        x + 68.0
+        x + 84.0
     };
-    let bar_w = (x + w - 14.0) - text_x;
+    let bar_w = (x + w - 18.0) - text_x;
     draw_text(
         area,
         cr,
         text_x,
-        y + 22.0,
+        y + 30.0,
         drive.media_short_label(),
-        11.0,
+        13.5,
         true,
         true,
         p.text_hi,
         0.0,
     );
-    draw_dual_drive_bars(area, cr, text_x, y + 42.0, bar_w, drive, p);
+    draw_dual_drive_bars(area, cr, text_x, y + 60.0, bar_w, drive, p);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1392,12 +1406,12 @@ fn draw_sodimm_h(
     cr.set_source_rgba(p.c_app.0, p.c_app.1, p.c_app.2, if hovered { 0.22 } else { 0.08 });
     let _ = cr.fill();
 
-    rounded_rect(cr, x, y, w, h, 6.0);
+    rounded_rect(cr, x, y, w, h, 7.0);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if hovered {
         set_rgb(cr, p.c_app);
-        cr.set_line_width(1.6);
+        cr.set_line_width(1.7);
     } else {
         set_rgba(cr, p.module_stroke);
         cr.set_line_width(1.2);
@@ -1407,30 +1421,30 @@ fn draw_sodimm_h(
     // Retention clips
     set_rgb(cr, p.metal_hi);
     cr.set_line_width(2.0);
-    cr.move_to(x - 5.0, y + 9.0);
-    cr.line_to(x, y + 9.0);
-    cr.line_to(x, y + h - 9.0);
-    cr.line_to(x - 5.0, y + h - 9.0);
-    cr.move_to(x + w + 5.0, y + 9.0);
-    cr.line_to(x + w, y + 9.0);
-    cr.line_to(x + w, y + h - 9.0);
-    cr.line_to(x + w + 5.0, y + h - 9.0);
+    cr.move_to(x - 5.0, y + 10.0);
+    cr.line_to(x, y + 10.0);
+    cr.line_to(x, y + h - 10.0);
+    cr.line_to(x - 5.0, y + h - 10.0);
+    cr.move_to(x + w + 5.0, y + 10.0);
+    cr.line_to(x + w, y + 10.0);
+    cr.line_to(x + w, y + h - 10.0);
+    cr.line_to(x + w + 5.0, y + h - 10.0);
     let _ = cr.stroke();
 
     // Gold edge pins with key notch
     let mut px = x + 16.0;
     while px < x + w - 16.0 {
         if (px - (x + w * 0.42)).abs() > 6.0 {
-            rounded_rect(cr, px, y + h - 5.0, 3.2, 5.0, 0.8);
-            cr.set_source_rgba(p.gold.0, p.gold.1, p.gold.2, 0.82);
+            rounded_rect(cr, px, y + h - 5.5, 3.4, 5.5, 0.8);
+            cr.set_source_rgba(p.gold.0, p.gold.1, p.gold.2, 0.84);
             let _ = cr.fill();
         }
-        px += 6.2;
+        px += 6.4;
     }
 
-    draw_text(area, cr, x + 12.0, y + 16.0, "RAM", 10.0, true, true, p.text_mid, 0.0);
-    draw_text(area, cr, x + w - 12.0, y + 16.0, cap, 10.5, true, true, p.text_hi, 1.0);
-    draw_seg_bar_h(cr, x + 12.0, y + 24.0, w - 24.0, h - 34.0, segs, p);
+    draw_text(area, cr, x + 14.0, y + 20.0, "RAM", 11.5, true, true, p.text_mid, 0.0);
+    draw_text(area, cr, x + w - 14.0, y + 20.0, cap, 12.0, true, true, p.text_hi, 1.0);
+    draw_seg_bar_h(cr, x + 14.0, y + 29.0, w - 28.0, h - 40.0, segs, p);
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1448,7 +1462,7 @@ fn draw_dimm_v(
     p: &Palette,
 ) {
     if !populated {
-        rounded_rect(cr, x, y, w, h, 4.0);
+        rounded_rect(cr, x, y, w, h, 5.0);
         set_rgb(cr, p.slot_empty);
         let _ = cr.fill_preserve();
         set_rgba(cr, p.slot_stroke);
@@ -1456,38 +1470,38 @@ fn draw_dimm_v(
         cr.set_line_width(1.1);
         let _ = cr.stroke();
         cr.set_dash(&[], 0.0);
-        rounded_rect(cr, x + 3.0, y - 5.0, w - 6.0, 5.0, 1.5);
+        rounded_rect(cr, x + 4.0, y - 6.0, w - 8.0, 6.0, 1.8);
         set_rgb(cr, p.metal_lo);
         let _ = cr.fill();
-        rounded_rect(cr, x + 3.0, y + h, w - 6.0, 5.0, 1.5);
+        rounded_rect(cr, x + 4.0, y + h, w - 8.0, 6.0, 1.8);
         let _ = cr.fill();
         return;
     }
 
-    rounded_rect(cr, x - 2.0, y - 2.0, w + 4.0, h + 4.0, 6.0);
+    rounded_rect(cr, x - 2.5, y - 2.5, w + 5.0, h + 5.0, 7.0);
     cr.set_source_rgba(p.c_app.0, p.c_app.1, p.c_app.2, if hovered { 0.24 } else { 0.11 });
     let _ = cr.fill();
 
-    rounded_rect(cr, x, y, w, h, 4.5);
+    rounded_rect(cr, x, y, w, h, 5.5);
     set_rgb(cr, p.module_bg);
     let _ = cr.fill_preserve();
     if hovered {
         set_rgb(cr, p.c_app);
-        cr.set_line_width(1.6);
+        cr.set_line_width(1.7);
     } else {
         set_rgba(cr, p.module_stroke);
         cr.set_line_width(1.3);
     }
     let _ = cr.stroke();
 
-    rounded_rect(cr, x + 3.0, y - 5.0, w - 6.0, 5.0, 1.5);
+    rounded_rect(cr, x + 4.0, y - 6.0, w - 8.0, 6.0, 1.8);
     set_rgb(cr, p.metal_hi);
     let _ = cr.fill();
-    rounded_rect(cr, x + 3.0, y + h, w - 6.0, 5.0, 1.5);
+    rounded_rect(cr, x + 4.0, y + h, w - 8.0, 6.0, 1.8);
     let _ = cr.fill();
 
-    draw_seg_bar_v(cr, x + 5.0, y + 8.0, w - 10.0, h - 16.0, segs, p);
-    draw_text(area, cr, x + w / 2.0, y + h + 18.0, cap, 9.2, true, true, p.text_mid, 0.5);
+    draw_seg_bar_v(cr, x + 6.0, y + 10.0, w - 12.0, h - 20.0, segs, p);
+    draw_text(area, cr, x + w / 2.0, y + h + 24.0, cap, 11.5, true, true, p.text_hi, 0.5);
 }
 
 fn draw_seg_bar_h(
@@ -1500,11 +1514,11 @@ fn draw_seg_bar_h(
     p: &Palette,
 ) {
     cr.save().ok();
-    rounded_rect(cr, x, y, w, h, 4.0);
+    rounded_rect(cr, x, y, w, h, 4.5);
     set_rgba(cr, p.c_free);
     let _ = cr.fill();
 
-    rounded_rect(cr, x, y, w, h, 4.0);
+    rounded_rect(cr, x, y, w, h, 4.5);
     cr.clip();
 
     let mut cur = x;
@@ -1516,7 +1530,7 @@ fn draw_seg_bar_h(
             let _ = cr.fill();
             if idx > 0 {
                 set_rgb(cr, p.module_bg);
-                cr.set_line_width(1.3);
+                cr.set_line_width(1.4);
                 cr.move_to(cur, y);
                 cr.line_to(cur, y + h);
                 let _ = cr.stroke();
@@ -1524,7 +1538,6 @@ fn draw_seg_bar_h(
             cur += sw;
         }
     }
-    // Top subtle glass sheen
     cr.set_source_rgba(1.0, 1.0, 1.0, 0.13);
     cr.rectangle(x, y, w, h * 0.34);
     let _ = cr.fill();
@@ -1541,11 +1554,11 @@ fn draw_seg_bar_v(
     p: &Palette,
 ) {
     cr.save().ok();
-    rounded_rect(cr, x, y, w, h, 4.0);
+    rounded_rect(cr, x, y, w, h, 4.5);
     set_rgba(cr, p.c_free);
     let _ = cr.fill();
 
-    rounded_rect(cr, x, y, w, h, 4.0);
+    rounded_rect(cr, x, y, w, h, 4.5);
     cr.clip();
 
     let mut cur_bottom = y + h;
@@ -1558,7 +1571,7 @@ fn draw_seg_bar_v(
             let _ = cr.fill();
             if idx > 0 {
                 set_rgb(cr, p.module_bg);
-                cr.set_line_width(1.3);
+                cr.set_line_width(1.4);
                 cr.move_to(x, cur_bottom);
                 cr.line_to(x + w, cur_bottom);
                 let _ = cr.stroke();
@@ -1584,12 +1597,12 @@ fn draw_cpu_block(
     hovered: bool,
     p: &Palette,
 ) {
-    rounded_rect(cr, x, y, w, h, 11.0);
+    rounded_rect(cr, x, y, w, h, 12.0);
     set_rgb(cr, p.metal_hi);
     let _ = cr.fill_preserve();
     if hovered {
         set_rgb(cr, p.c_app);
-        cr.set_line_width(1.7);
+        cr.set_line_width(1.8);
     } else {
         set_rgba(cr, p.chassis_stroke);
         cr.set_line_width(1.3);
@@ -1598,21 +1611,21 @@ fn draw_cpu_block(
 
     let pad_x = w * 0.16;
     let pad_y = h * 0.20;
-    rounded_rect(cr, x + pad_x, y + pad_y, w - pad_x * 2.0, h - pad_y * 2.0, 6.0);
+    rounded_rect(cr, x + pad_x, y + pad_y, w - pad_x * 2.0, h - pad_y * 2.0, 7.0);
     set_rgb(cr, p.chassis_inner);
     let _ = cr.fill_preserve();
     set_rgb(cr, p.c_app);
-    cr.set_line_width(1.1);
+    cr.set_line_width(1.2);
     let _ = cr.stroke();
 
-    draw_text(area, cr, x + w / 2.0, y + h / 2.0 + 4.0, label, 12.0, true, true, p.text_hi, 0.5);
+    draw_text(area, cr, x + w / 2.0, y + h / 2.0 + 5.0, label, 14.0, true, true, p.text_hi, 0.5);
     for &(sx, sy) in &[
-        (x + 9.0, y + 9.0),
-        (x + w - 9.0, y + 9.0),
-        (x + 9.0, y + h - 9.0),
-        (x + w - 9.0, y + h - 9.0),
+        (x + 10.0, y + 10.0),
+        (x + w - 10.0, y + 10.0),
+        (x + 10.0, y + h - 10.0),
+        (x + w - 10.0, y + h - 10.0),
     ] {
-        draw_screw(cr, sx, sy, 2.2, p);
+        draw_screw(cr, sx, sy, 2.3, p);
     }
 }
 
@@ -1673,7 +1686,6 @@ fn draw_heatpipe(
     cr.set_line_cap(gtk::cairo::LineCap::Round);
     let _ = cr.stroke();
 
-    // Subtle darker center shade for metallic depth
     cr.move_to(x1, y_outer + 1.5);
     cr.curve_to(x1 + 60.0, y_outer + 1.5, x1 + 95.0, y_mid + 1.5, x1 + 150.0, y_mid + 1.5);
     cr.line_to(x2 - 150.0, y_mid + 1.5);
@@ -1759,8 +1771,7 @@ fn draw_pulse_on_path(
         dist -= len;
     }
 
-    // Soft outer halo + crisp luminous dot
-    cr.set_source_rgba(color.0, color.1, color.2, 0.22);
+    cr.set_source_rgba(color.0, color.1, color.2, 0.24);
     cr.arc(pos.0, pos.1, r * 2.4, 0.0, 2.0 * PI);
     let _ = cr.fill();
     set_rgb(cr, color);
@@ -1845,7 +1856,7 @@ fn build_zram_tooltip(bd: &MemoryBreakdown) -> String {
         &i18n("ZRAM pool: {0}"),
         &[&format_usage_pair(bd.zram_used_bytes, bd.zram_disk_size)],
     )];
-    if bd.zram_in_ram > 0 {
+    if bd.zram_in_ram > 0 && bd.zram_orig_data >= 1024 * 1024 {
         lines.push(i18n_fmt(
             &i18n("Physical RAM used: {0} (stores {1})"),
             &[
@@ -1906,7 +1917,7 @@ fn build_dimm_tooltip(
     if !slot.part_number.is_empty() {
         lines.push(i18n_fmt(&i18n("Part: {0}"), &[&slot.part_number]));
     }
-    if bd.zram_in_ram > 0 {
+    if bd.zram_in_ram > 0 && bd.zram_orig_data >= 1024 * 1024 {
         lines.push(i18n_fmt(
             &i18n("ZRAM in RAM: {0} → {1}"),
             &[
