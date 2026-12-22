@@ -668,6 +668,82 @@ class BootSettingsHelperTests(unittest.TestCase):
                 self.assertIn("GRUB_TIMEOUT=5", written2)
                 self.assertIn(f"GRUB_DEFAULT='{linux_title}'", written2)
 
+    def test_changing_default_os_repeatedly_replaces_previous_grub_default_line(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            cfg = tmp_path / "etc/default/grub.d/99-anduinos-control-panel.cfg"
+            cfg.parent.mkdir(parents=True)
+            cfg.write_text(
+                "# Custom admin comment\n"
+                "GRUB_DEFAULT='stale-entry-1'\n"
+                "export GRUB_DEFAULT='stale-entry-2'\n"
+                'GRUB_CMDLINE_LINUX_DEFAULT="quiet"\n',
+                encoding="utf-8",
+            )
+            menu = tmp_path / "boot/grub/grub.cfg"
+            menu.parent.mkdir(parents=True)
+            linux_title = "Ubuntu \u2014 ESP ABCD-1234"
+
+            def write_menu(current_default: str) -> None:
+                menu.write_text(
+                    "### BEGIN /etc/grub.d/00_header ###\n"
+                    f'set default="{current_default}"\n'
+                    "### END /etc/grub.d/00_header ###\n"
+                    "### BEGIN /etc/grub.d/10_linux ###\n"
+                    "menuentry 'AnduinOS' --class anduinos --class os $menuentry_id_option 'gnulinux-simple-1' {\n"
+                    "}\n"
+                    "### END /etc/grub.d/10_linux ###\n"
+                    "### BEGIN /etc/grub.d/42_anduinos_windows ###\n"
+                    "menuentry 'Windows Boot Manager' --class windows --class os {\n"
+                    "}\n"
+                    "### END /etc/grub.d/42_anduinos_windows ###\n"
+                    "### BEGIN /etc/grub.d/43_anduinos_linux ###\n"
+                    f"menuentry '{linux_title}' --class gnu-linux --class os {{\n"
+                    "}\n"
+                    "### END /etc/grub.d/43_anduinos_linux ###\n",
+                    encoding="utf-8",
+                )
+
+            write_menu("0")
+
+            def fake_update() -> None:
+                text = cfg.read_text(encoding="utf-8")
+                defaults = [
+                    line for line in text.splitlines()
+                    if re.match(r"^\s*(?:export\s+)?GRUB_DEFAULT\s*=", line)
+                ]
+                self.assertEqual(len(defaults), 1, defaults)
+                raw = defaults[0].split("=", 1)[1].strip()
+                if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in {"'", '"'}:
+                    raw = raw[1:-1]
+                write_menu(raw)
+
+            with (
+                patch.object(boot_settings_helper, "CONFIGURATION_PATH", cfg),
+                patch.object(boot_settings_helper, "GRUB_MENU", menu),
+                patch.object(boot_settings_helper, "update_grub", side_effect=fake_update),
+            ):
+                for target in ("Windows Boot Manager", linux_title, "gnulinux-simple-1"):
+                    boot_settings_helper.set_settings("automatic", "automatic", target)
+                    text = cfg.read_text(encoding="utf-8")
+                    default_lines = [
+                        line for line in text.splitlines()
+                        if re.match(r"^\s*(?:export\s+)?GRUB_DEFAULT\s*=", line)
+                    ]
+                    self.assertEqual(len(default_lines), 1, text)
+                    self.assertIn("# Custom admin comment\n", text)
+                    self.assertIn('GRUB_CMDLINE_LINUX_DEFAULT="quiet"\n', text)
+
+                # Omitting default_id must still preserve the single GRUB_DEFAULT line.
+                boot_settings_helper.set_settings("5", "automatic")
+                final_text = cfg.read_text(encoding="utf-8")
+                default_lines = [
+                    line for line in final_text.splitlines()
+                    if re.match(r"^\s*(?:export\s+)?GRUB_DEFAULT\s*=", line)
+                ]
+                self.assertEqual(default_lines, ["GRUB_DEFAULT=gnulinux-simple-1"])
+                self.assertIn("GRUB_TIMEOUT=5\n", final_text)
+
     def test_list_systems_includes_boot_display_state(self) -> None:
         fake_display = {
             "configured_mode": "large-text",
