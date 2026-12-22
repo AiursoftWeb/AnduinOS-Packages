@@ -65,12 +65,30 @@ Some FIDO-only YubiKeys intentionally expose no hardware serial number. They are
 detected through vendor ID `1050` and shown with a temporary `usb-*` locator. The PAM
 credential, rather than that locator, is the cryptographic identity used at login.
 
-## Home and live device state
+## Overview, navigation, and live device state
 
-Home is a persistent, responsive component rather than a reconstructed preferences
-list. It presents distinct first-use, connected, multi-key, and
-configured-but-disconnected states. Capability cards summarize sign-in, sudo, SSH, and
-Git and navigate directly to the relevant page.
+The window follows the **Glass Card v1.3 (Focus)** thin-skin workbench baseline
+(`src/glass.rs`), using only official public Libadwaita CSS variables (zero private
+widget selectors and zero hardcoded `--accent-bg-color` overrides) and degrading cleanly
+to vanilla Libadwaita when `ANDUINOS_ZERO_CSS=1` or `ANDUINOS_GLASS_DISABLE_CSS=1` is
+set.
+
+Navigation uses a standard `Gtk.ListBox` (`.navigation-sidebar`) divided into two
+semantic groups:
+
+- **System protection**: **Overview**, **Sign-in**, and **Administrator (sudo)**
+- **Credentials & web**: **SSH keys**, **Git signing**, and **Passkeys**
+
+A persistent bottom hardware status pill tracks live YubiKey connection state across all
+pages via Cairo-drawn status dots, and `Adw.ToastOverlay` surfaces feedback for
+clipboard copy, SSH agent load/remove, and signing test actions.
+
+**Overview** (`src/home.rs`) is a persistent, responsive component rather than a
+reconstructed preferences list. It renders a horizontal glass Spotlight card summarizing
+global protection (including an amber warning whenever passwordless `sudo` bypasses
+YubiKey protection) across first-use, connected, multi-key, and configured-but-disconnected
+states, paired with a 2×2 capability card grid navigating directly to **Sign-in**,
+**Administrator (sudo)**, **SSH keys / Git signing**, and **Passkeys**.
 
 Automatic Home and hotplug discovery is deliberately passive. It reads USB sysfs only
 and never invokes `ykman`, `pamu2fcfg`, `fido2-token`, SSH agent commands, PAM, or sudo.
@@ -170,9 +188,11 @@ master exits according to its existing idle timeout.
 
 ## Git SSH commit signing
 
-The Git Signing page is self-contained. It lists connected authenticators and can inspect
-their resident SSH credentials without requiring a visit to the SSH page. The resulting
-credential cache is shared by both pages.
+The Git Signing page is self-contained and loads connected authenticators and their
+cached or newly inspected SSH credentials asynchronously off the GTK main thread (with
+friendly YubiKey labels instead of raw USB IDs). It lists connected authenticators and
+can inspect their resident SSH credentials without requiring a visit to the SSH page. The
+resulting credential cache is shared by both pages.
 
 Git is configured for the current user with `gpg.format=ssh`, an exact
 `user.signingKey`, and `commit.gpgSign=true`. The page presents one radio group containing

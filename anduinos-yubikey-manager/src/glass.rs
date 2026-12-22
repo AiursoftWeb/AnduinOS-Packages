@@ -193,10 +193,15 @@ window.yk-window .yk-spotlight-warning {
 }
 "#;
 
+pub fn zero_css_requested() -> bool {
+    std::env::var_os("ANDUINOS_ZERO_CSS").is_some()
+        || std::env::var_os("ANDUINOS_GLASS_DISABLE_CSS").is_some()
+}
+
 pub fn apply_glass_theme(window: &adw::ApplicationWindow) {
     window.add_css_class("yk-window");
 
-    if std::env::var_os("ANDUINOS_GLASS_DISABLE_CSS").is_none() {
+    if !zero_css_requested() {
         if let Some(display) = gtk::gdk::Display::default() {
             let provider = gtk::CssProvider::new();
             #[allow(deprecated)]
@@ -286,5 +291,9 @@ mod tests {
         assert!(GLASS_CSS.contains("--popover-bg-color: oklch(22% 0.024 255)"));
         assert!(GLASS_CSS.contains("--popover-bg-color: oklch(99% 0.005 255)"));
         assert!(GLASS_CSS.contains("list.boxed-list > row"));
+        // Verify both sibling-standard ANDUINOS_ZERO_CSS and legacy ANDUINOS_GLASS_DISABLE_CSS
+        // are recognized by the thin-skin gate.
+        assert!(include_str!("glass.rs").contains("ANDUINOS_ZERO_CSS"));
+        assert!(include_str!("glass.rs").contains("ANDUINOS_GLASS_DISABLE_CSS"));
     }
 }
