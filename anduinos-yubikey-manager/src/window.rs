@@ -2,6 +2,7 @@ use crate::application::YubiKeyManagerApplication;
 use crate::backend;
 use crate::device_monitor;
 use crate::git_signing;
+use crate::glass;
 use crate::home::{HomePage, HomeSnapshot};
 use crate::i18n::{i18n, i18n_fmt};
 use crate::model::{Enrollment, GdmSignInMode, YubiKey};
@@ -19,14 +20,22 @@ use std::time::Duration;
 use zeroize::Zeroizing;
 
 const YUBIKEY_DEVICE_SVG: &[u8] = include_bytes!("../data/yubikey-device.svg");
+const BRAND_NAME: &str = "AnduinOS";
 
 mod imp {
     use super::*;
 
     #[derive(Default)]
     pub struct YubiKeyManagerWindow {
+        pub toast_overlay: RefCell<Option<adw::ToastOverlay>>,
         pub stack: RefCell<Option<gtk::Stack>>,
         pub sidebar: RefCell<Option<gtk::ListBox>>,
+        pub login_badge: RefCell<Option<gtk::Label>>,
+        pub sudo_badge: RefCell<Option<gtk::Label>>,
+        pub ssh_badge: RefCell<Option<gtk::Label>>,
+        pub git_badge: RefCell<Option<gtk::Label>>,
+        pub sidebar_dot: RefCell<Option<gtk::DrawingArea>>,
+        pub sidebar_status_label: RefCell<Option<gtk::Label>>,
         pub home: RefCell<Option<HomePage>>,
         pub login: RefCell<Option<adw::PreferencesPage>>,
         pub sudo: RefCell<Option<adw::PreferencesPage>>,
@@ -47,6 +56,7 @@ mod imp {
         pub login_refreshing: Cell<bool>,
         pub sudo_refreshing: Cell<bool>,
         pub ssh_refreshing: Cell<bool>,
+        pub git_refreshing: Cell<bool>,
         pub passkeys_refreshing: Cell<bool>,
         pub ssh_results: RefCell<HashMap<String, Result<Vec<ssh::ResidentSshCredential>, String>>>,
     }
@@ -94,23 +104,144 @@ impl YubiKeyManagerWindow {
         glib::Object::builder()
             .property("application", app)
             .property("title", i18n("AnduinOS YubiKey Security Center"))
-            .property("default-width", 1266)
-            .property("default-height", 795)
+            .property("default-width", 1100)
+            .property("default-height", 760)
             .property("icon-name", "com.anduinos.yubikeymanager")
             .build()
     }
 
+    pub fn show_toast(&self, title: &str) {
+        if let Some(overlay) = self.imp().toast_overlay.borrow().as_ref() {
+            let toast = adw::Toast::builder()
+                .title(title)
+                .timeout(3)
+                .build();
+            overlay.add_toast(toast);
+        }
+    }
+
     fn setup_ui(&self) {
-        let sidebar = gtk::ListBox::builder()
-            .css_classes(["navigation-sidebar"])
-            .selection_mode(gtk::SelectionMode::Single)
+        glass::apply_glass_theme(self.upcast_ref());
+
+        // Sidebar container — 100% pixel-symmetric with Control Panel, Firewall, and Snapshots
+        let sidebar_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .css_classes(["yk-sidebar"])
+            .margin_start(12)
+            .margin_end(12)
+            .margin_bottom(12)
             .build();
-        let home_row = nav_row("go-home-symbolic", &i18n("Home"));
-        let login_row = nav_row("system-lock-screen-symbolic", &i18n("Unlock GDM"));
-        let sudo_row = nav_row("security-high-symbolic", &i18n("Unlock sudo"));
-        let ssh_row = nav_row("network-server-symbolic", &i18n("SSH keys"));
-        let git_row = nav_row("document-edit-symbolic", &i18n("Git signing"));
-        let passkeys_row = nav_row("dialog-password-symbolic", &i18n("Passkeys"));
+
+        // Auto-collapsing WindowControls(START) for left-side window buttons
+        let controls_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .css_classes(["yk-sidebar-controls"])
+            .build();
+        let start_controls = gtk::WindowControls::new(gtk::PackType::Start);
+        controls_box.append(&start_controls);
+        let controls_handle = gtk::WindowHandle::new();
+        controls_handle.set_child(Some(&controls_box));
+
+        // Left-aligned Glass Card Brand Lockup (28px icon + Bold "AnduinOS" / Dim "Security Center")
+        let brand_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(10)
+            .valign(gtk::Align::Center)
+            .margin_top(14)
+            .margin_bottom(10)
+            .margin_start(6)
+            .margin_end(6)
+            .build();
+        let brand_icon = gtk::Image::builder()
+            .icon_name("com.anduinos.yubikeymanager")
+            .pixel_size(28)
+            .build();
+        let brand_text = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(1)
+            .valign(gtk::Align::Center)
+            .build();
+        let brand_title = gtk::Label::builder()
+            .label(BRAND_NAME)
+            .halign(gtk::Align::Start)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .css_classes(["heading", "yk-sidebar-title"])
+            .build();
+        let brand_sub = gtk::Label::builder()
+            .label(i18n("Security Center"))
+            .halign(gtk::Align::Start)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .css_classes(["dim-label", "caption", "yk-sidebar-subtitle"])
+            .build();
+        brand_text.append(&brand_title);
+        brand_text.append(&brand_sub);
+        brand_box.append(&brand_icon);
+        brand_box.append(&brand_text);
+
+        let sync_start_controls = |handle: &gtk::WindowHandle, brand: &gtk::Box, is_empty: bool| {
+            handle.set_visible(!is_empty);
+            brand.set_margin_top(if is_empty { 14 } else { 4 });
+        };
+        sync_start_controls(&controls_handle, &brand_box, start_controls.is_empty());
+        let weak_handle = controls_handle.downgrade();
+        let weak_brand = brand_box.downgrade();
+        start_controls.connect_empty_notify(move |controls| {
+            if let (Some(h), Some(b)) = (weak_handle.upgrade(), weak_brand.upgrade()) {
+                let empty = controls.is_empty();
+                h.set_visible(!empty);
+                b.set_margin_top(if empty { 14 } else { 4 });
+            }
+        });
+
+        let brand_handle = gtk::WindowHandle::new();
+        brand_handle.set_child(Some(&brand_box));
+
+        let brand_divider = gtk::Separator::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .css_classes(["yk-sidebar-divider"])
+            .margin_start(6)
+            .margin_end(6)
+            .margin_bottom(8)
+            .build();
+
+        // 2-Group (3 + 3) Sidebar Navigation List with 28x28 rounded icon trays & live badges
+        let sidebar = gtk::ListBox::builder()
+            .css_classes(["navigation-sidebar", "yk-nav-list"])
+            .selection_mode(gtk::SelectionMode::Single)
+            .vexpand(true)
+            .build();
+        sidebar.set_header_func(|row, before| {
+            if before.is_some() && row.widget_name() == "ssh" {
+                let sep = gtk::Separator::builder()
+                    .orientation(gtk::Orientation::Horizontal)
+                    .css_classes(["yk-sidebar-divider"])
+                    .margin_top(6)
+                    .margin_bottom(6)
+                    .margin_start(8)
+                    .margin_end(8)
+                    .build();
+                row.set_header(Some(&sep));
+            } else {
+                row.set_header(None::<&gtk::Widget>);
+            }
+        });
+
+        let (home_row, _) = nav_row("go-home-symbolic", &i18n("Overview"), "home", false);
+        let (login_row, login_badge) =
+            nav_row("system-lock-screen-symbolic", &i18n("Sign-in"), "login", true);
+        let (sudo_row, sudo_badge) = nav_row(
+            "security-high-symbolic",
+            &i18n("Administrator (sudo)"),
+            "sudo",
+            true,
+        );
+        let (ssh_row, ssh_badge) =
+            nav_row("network-server-symbolic", &i18n("SSH keys"), "ssh", true);
+        let (git_row, git_badge) =
+            nav_row("document-edit-symbolic", &i18n("Git signing"), "git", true);
+        let (passkeys_row, _) =
+            nav_row("dialog-password-symbolic", &i18n("Passkeys"), "passkeys", false);
+
         sidebar.append(&home_row);
         sidebar.append(&login_row);
         sidebar.append(&sudo_row);
@@ -119,15 +250,38 @@ impl YubiKeyManagerWindow {
         sidebar.append(&passkeys_row);
         sidebar.select_row(Some(&home_row));
 
-        let sidebar_header = adw::HeaderBar::builder()
-            .show_end_title_buttons(false)
+        // Bottom single-line live hardware status pill (Zero-CSS safe Cairo dot)
+        let sidebar_pill = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .css_classes(["yk-sidebar-pill"])
+            .margin_top(8)
             .build();
-        sidebar_header.set_title_widget(Some(&adw::WindowTitle::new(
-            &i18n("Security Center"),
-            "AnduinOS",
-        )));
-        let sidebar_toolbar = adw::ToolbarView::builder().content(&sidebar).build();
-        sidebar_toolbar.add_top_bar(&sidebar_header);
+        let pill_inner = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .margin_start(12)
+            .margin_end(12)
+            .margin_top(7)
+            .margin_bottom(7)
+            .build();
+        let sidebar_dot = glass::make_status_dot(10, glass::DOT_MUTED);
+        let sidebar_status_label = gtk::Label::builder()
+            .label(i18n("Checking YubiKeys…"))
+            .css_classes(["caption"])
+            .halign(gtk::Align::Start)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
+            .hexpand(true)
+            .build();
+        pill_inner.append(&sidebar_dot);
+        pill_inner.append(&sidebar_status_label);
+        sidebar_pill.append(&pill_inner);
+
+        sidebar_box.append(&controls_handle);
+        sidebar_box.append(&brand_handle);
+        sidebar_box.append(&brand_divider);
+        sidebar_box.append(&sidebar);
+        sidebar_box.append(&sidebar_pill);
 
         let stack = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::Crossfade)
@@ -146,11 +300,11 @@ impl YubiKeyManagerWindow {
         });
         let home = HomePage::new(navigate, retry);
         let login = adw::PreferencesPage::builder()
-            .title(i18n("Unlock GDM"))
+            .title(i18n("Sign-in"))
             .icon_name("system-lock-screen-symbolic")
             .build();
         let sudo = adw::PreferencesPage::builder()
-            .title(i18n("Unlock sudo"))
+            .title(i18n("Administrator (sudo)"))
             .icon_name("security-high-symbolic")
             .build();
         let ssh = adw::PreferencesPage::builder()
@@ -169,14 +323,20 @@ impl YubiKeyManagerWindow {
         stack.add_named(&git, Some("git"));
         stack.add_named(&passkeys_page, Some("passkeys"));
 
+        let toast_overlay = adw::ToastOverlay::new();
+        toast_overlay.set_child(Some(&stack));
+
         let menu = gio::Menu::new();
         menu.append(Some(&i18n("About")), Some("app.about"));
         let menu_button = gtk::MenuButton::builder()
             .icon_name("open-menu-symbolic")
             .menu_model(&menu)
             .build();
-        let header = adw::HeaderBar::new();
-        let page_title = adw::WindowTitle::new(&i18n("Home"), "");
+        let header = adw::HeaderBar::builder()
+            .show_start_title_buttons(false)
+            .show_end_title_buttons(true)
+            .build();
+        let page_title = adw::WindowTitle::new(&i18n("Overview"), "");
         header.set_title_widget(Some(&page_title));
         header.pack_end(&menu_button);
         let refresh_button = gtk::Button::builder()
@@ -190,13 +350,13 @@ impl YubiKeyManagerWindow {
             }
         });
         header.pack_end(&refresh_button);
-        let toolbar = adw::ToolbarView::builder().content(&stack).build();
+        let toolbar = adw::ToolbarView::builder().content(&toast_overlay).build();
         toolbar.add_top_bar(&header);
 
         let split = adw::OverlaySplitView::builder()
-            .sidebar(&sidebar_toolbar)
+            .sidebar(&sidebar_box)
             .content(&toolbar)
-            .min_sidebar_width(190.0)
+            .min_sidebar_width(260.0)
             .max_sidebar_width(260.0)
             .build();
         let toggle = gtk::ToggleButton::builder()
@@ -213,13 +373,12 @@ impl YubiKeyManagerWindow {
             .sync_create()
             .build();
         split
-            .bind_property("collapsed", &sidebar_header, "show-start-title-buttons")
+            .bind_property("collapsed", &header, "show-start-title-buttons")
             .sync_create()
-            .invert_boolean()
             .build();
 
         let compact = adw::Breakpoint::new(
-            adw::BreakpointCondition::parse("max-width: 700px")
+            adw::BreakpointCondition::parse("max-width: 720px")
                 .expect("the compact window breakpoint must be valid"),
         );
         compact.add_setter(&split, "collapsed", Some(&true.to_value()));
@@ -232,9 +391,9 @@ impl YubiKeyManagerWindow {
         sidebar.connect_row_selected(move |_, row| {
             if let Some(row) = row {
                 let title = match row.index() {
-                    0 => i18n("Home"),
-                    1 => i18n("Unlock GDM"),
-                    2 => i18n("Unlock sudo"),
+                    0 => i18n("Overview"),
+                    1 => i18n("Sign-in"),
+                    2 => i18n("Administrator (sudo)"),
                     3 => i18n("SSH keys"),
                     4 => i18n("Git signing"),
                     _ => i18n("Passkeys"),
@@ -255,8 +414,15 @@ impl YubiKeyManagerWindow {
         });
 
         AdwApplicationWindowExt::set_content(self, Some(&split));
+        *self.imp().toast_overlay.borrow_mut() = Some(toast_overlay);
         *self.imp().stack.borrow_mut() = Some(stack);
         *self.imp().sidebar.borrow_mut() = Some(sidebar);
+        *self.imp().login_badge.borrow_mut() = login_badge;
+        *self.imp().sudo_badge.borrow_mut() = sudo_badge;
+        *self.imp().ssh_badge.borrow_mut() = ssh_badge;
+        *self.imp().git_badge.borrow_mut() = git_badge;
+        *self.imp().sidebar_dot.borrow_mut() = Some(sidebar_dot);
+        *self.imp().sidebar_status_label.borrow_mut() = Some(sidebar_status_label);
         *self.imp().home.borrow_mut() = Some(home);
         *self.imp().login.borrow_mut() = Some(login);
         *self.imp().sudo.borrow_mut() = Some(sudo);
@@ -285,10 +451,7 @@ impl YubiKeyManagerWindow {
         if visible.as_str() == "home" {
             self.refresh_home_full();
         } else if visible.as_str() == "git" {
-            if let Some(page) = self.imp().git.borrow().as_ref() {
-                clear_groups(page, &self.imp().git_groups);
-                *self.imp().git_groups.borrow_mut() = rebuild_git(self, page);
-            }
+            self.refresh_git();
         } else if visible.as_str() == "ssh" {
             self.refresh_ssh();
         } else if visible.as_str() == "passkeys" {
@@ -405,9 +568,141 @@ impl YubiKeyManagerWindow {
             .filter_map(|result| result.as_ref().ok())
             .map(Vec::len)
             .reduce(|left, right| left + right);
+        self.update_sidebar_indicators(&snapshot, inspected);
         if let Some(home) = self.imp().home.borrow().as_ref() {
             home.render(&snapshot, inspected);
         }
+    }
+
+    fn update_sidebar_indicators(
+        &self,
+        snapshot: &HomeSnapshot,
+        inspected_ssh_keys: Option<usize>,
+    ) {
+        let gdm_count = snapshot
+            .enrollments
+            .iter()
+            .filter(|e| e.username == snapshot.username && e.purpose == "gdm")
+            .count();
+        let sudo_count = snapshot
+            .enrollments
+            .iter()
+            .filter(|e| e.username == snapshot.username && e.purpose == "sudo")
+            .count();
+
+        if let Some(badge) = self.imp().login_badge.borrow().as_ref() {
+            badge.set_visible(gdm_count > 0);
+            if gdm_count > 0 {
+                badge.set_label(&gdm_count.to_string());
+            }
+        }
+        if let Some(badge) = self.imp().sudo_badge.borrow().as_ref() {
+            if snapshot.passwordless_sudo {
+                badge.set_visible(true);
+                badge.set_label("!");
+                badge.add_css_class("yk-nav-count-warning");
+            } else if sudo_count > 0 {
+                badge.set_visible(true);
+                badge.set_label(&sudo_count.to_string());
+                badge.remove_css_class("yk-nav-count-warning");
+            } else {
+                badge.set_visible(false);
+                badge.remove_css_class("yk-nav-count-warning");
+            }
+        }
+        if let Some(badge) = self.imp().ssh_badge.borrow().as_ref() {
+            if let Some(count) = inspected_ssh_keys.filter(|c| *c > 0) {
+                badge.set_visible(true);
+                badge.set_label(&count.to_string());
+            } else {
+                badge.set_visible(false);
+            }
+        }
+        if let Some(badge) = self.imp().git_badge.borrow().as_ref() {
+            let enabled = snapshot.git_status.enabled();
+            badge.set_visible(enabled);
+            if enabled {
+                badge.set_label("✓");
+            }
+        }
+
+        if let (Some(dot), Some(label)) = (
+            self.imp().sidebar_dot.borrow().as_ref(),
+            self.imp().sidebar_status_label.borrow().as_ref(),
+        ) {
+            match &snapshot.devices {
+                Ok(devices) if devices.is_empty() => {
+                    glass::set_status_dot_color(
+                        dot,
+                        if snapshot.passwordless_sudo {
+                            glass::DOT_AMBER
+                        } else {
+                            glass::DOT_MUTED
+                        },
+                    );
+                    label.set_label(&i18n("No YubiKey connected"));
+                }
+                Ok(devices) => {
+                    glass::set_status_dot_color(
+                        dot,
+                        if snapshot.passwordless_sudo {
+                            glass::DOT_AMBER
+                        } else {
+                            glass::DOT_GREEN
+                        },
+                    );
+                    if devices.len() == 1 {
+                        label.set_label(&i18n("YubiKey connected"));
+                    } else {
+                        label.set_label(&i18n_fmt(
+                            &i18n("{0} YubiKeys connected"),
+                            &[&devices.len().to_string()],
+                        ));
+                    }
+                }
+                Err(_) => {
+                    glass::set_status_dot_color(dot, glass::DOT_AMBER);
+                    label.set_label(&i18n("Check devices"));
+                }
+            }
+        }
+    }
+
+    fn refresh_git(&self) {
+        if self.imp().git_refreshing.replace(true) {
+            return;
+        }
+        let Some(page) = self.imp().git.borrow().as_ref().cloned() else {
+            self.imp().git_refreshing.set(false);
+            return;
+        };
+        clear_groups(&page, &self.imp().git_groups);
+        let loading = adw::PreferencesGroup::new();
+        loading.add(&action_row_with_icon(
+            &i18n("Checking Git signing…"),
+            &i18n("Reading Git configuration and connected security keys."),
+            "view-refresh-symbolic",
+        ));
+        page.add(&loading);
+        *self.imp().git_groups.borrow_mut() = vec![loading];
+
+        let weak = self.downgrade();
+        glib::spawn_future_local(async move {
+            let result = gio::spawn_blocking(|| (git_signing::status(), ssh::list_fido_devices())).await;
+            let Some(window) = weak.upgrade() else {
+                return;
+            };
+            window.imp().git_refreshing.set(false);
+            clear_groups(&page, &window.imp().git_groups);
+            if let Ok((status, fido_devices)) = result {
+                if let Some(snapshot) = window.imp().home_snapshot.borrow_mut().as_mut() {
+                    snapshot.git_status = status.clone();
+                }
+                window.render_home();
+                *window.imp().git_groups.borrow_mut() =
+                    rebuild_git(&window, &page, status, fido_devices);
+            }
+        });
     }
 
     fn schedule_home_device_refresh(&self) {
@@ -438,14 +733,7 @@ impl YubiKeyManagerWindow {
             let Some(window) = weak.upgrade() else {
                 return glib::ControlFlow::Break;
             };
-            let on_home = window
-                .imp()
-                .stack
-                .borrow()
-                .as_ref()
-                .and_then(|stack| stack.visible_child_name())
-                .is_some_and(|name| name.as_str() == "home");
-            if on_home && window.is_active() {
+            if window.is_active() {
                 window.refresh_home_devices();
             }
             glib::ControlFlow::Continue
@@ -516,6 +804,15 @@ impl YubiKeyManagerWindow {
             clear_groups(&page, groups);
             match result {
                 Ok(snapshot) => {
+                    if let Some(home_snap) = window.imp().home_snapshot.borrow_mut().as_mut() {
+                        home_snap.devices = snapshot.devices.clone();
+                        home_snap.enrollments = snapshot.enrollments.clone();
+                        home_snap.gdm_mode = snapshot.gdm_mode;
+                        if let Some(pwless) = snapshot.passwordless_sudo {
+                            home_snap.passwordless_sudo = pwless;
+                        }
+                    }
+                    window.render_home();
                     let rebuilt = match selected_page.as_str() {
                         "login" => rebuild_login(
                             &window,
@@ -591,6 +888,7 @@ impl YubiKeyManagerWindow {
             clear_groups(&page, &window.imp().ssh_groups);
             match result {
                 Ok((agent, devices, persistence)) => {
+                    window.render_home();
                     *window.imp().ssh_groups.borrow_mut() =
                         rebuild_ssh(&window, &page, agent, devices, persistence);
                 }
@@ -643,6 +941,9 @@ impl YubiKeyManagerWindow {
                 let weak = window.downgrade();
                 open.connect_clicked(move |_| match passkeys::launch() {
                     Ok(mut child) => {
+                        if let Some(window) = weak.upgrade() {
+                            window.show_toast(&i18n("Opened Yubico Authenticator"));
+                        }
                         let weak = weak.clone();
                         glib::spawn_future_local(async move {
                             let result = gio::spawn_blocking(move || child.wait()).await;
@@ -694,9 +995,12 @@ impl YubiKeyManagerWindow {
                         "Install the official Yubico Authenticator first. When installation is complete, return here and refresh this page.",
                     )),
                 );
-                let store = gtk::Button::builder()
-                    .label(i18n("View in App Store"))
+                let store_content = adw::ButtonContent::builder()
                     .icon_name("adw-external-link-symbolic")
+                    .label(i18n("View in App Store"))
+                    .build();
+                let store = gtk::Button::builder()
+                    .child(&store_content)
                     .css_classes(["suggested-action", "pill"])
                     .halign(gtk::Align::Start)
                     .build();
@@ -778,24 +1082,66 @@ struct SecurityPageSnapshot {
     passwordless_sudo: Option<bool>,
 }
 
-fn nav_row(icon: &str, title: &str) -> gtk::ListBoxRow {
+fn nav_row(
+    icon: &str,
+    title: &str,
+    name: &str,
+    with_badge: bool,
+) -> (gtk::ListBoxRow, Option<gtk::Label>) {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Horizontal)
-        .spacing(12)
-        .margin_start(12)
-        .margin_end(12)
-        .margin_top(10)
-        .margin_bottom(10)
+        .spacing(10)
+        .margin_start(2)
+        .margin_end(2)
+        .margin_top(2)
+        .margin_bottom(2)
+        .hexpand(true)
         .build();
-    content.append(&gtk::Image::builder().icon_name(icon).build());
+    let badge_box = adw::Bin::builder()
+        .width_request(28)
+        .height_request(28)
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::Center)
+        .hexpand(false)
+        .vexpand(false)
+        .css_classes(["yk-nav-badge"])
+        .child(
+            &gtk::Image::builder()
+                .icon_name(icon)
+                .pixel_size(15)
+                .halign(gtk::Align::Center)
+                .valign(gtk::Align::Center)
+                .build(),
+        )
+        .build();
+    content.append(&badge_box);
     content.append(
         &gtk::Label::builder()
             .label(title)
+            .css_classes(["yk-nav-label"])
             .halign(gtk::Align::Start)
+            .xalign(0.0)
+            .ellipsize(gtk::pango::EllipsizeMode::End)
             .hexpand(true)
             .build(),
     );
-    gtk::ListBoxRow::builder().child(&content).build()
+    let count_label = if with_badge {
+        let lbl = gtk::Label::builder()
+            .label("")
+            .visible(false)
+            .valign(gtk::Align::Center)
+            .css_classes(["yk-nav-count"])
+            .build();
+        content.append(&lbl);
+        Some(lbl)
+    } else {
+        None
+    };
+    let row = gtk::ListBoxRow::builder()
+        .child(&content)
+        .name(name)
+        .build();
+    (row, count_label)
 }
 
 fn clear_box(container: &gtk::Box) {
@@ -807,41 +1153,40 @@ fn clear_box(container: &gtk::Box) {
 fn build_passkeys_page() -> (gtk::ScrolledWindow, gtk::Box) {
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
-        .spacing(24)
+        .spacing(22)
         .margin_start(24)
         .margin_end(24)
         .margin_top(24)
         .margin_bottom(32)
         .build();
 
-    let hero = gtk::FlowBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .max_children_per_line(2)
-        .min_children_per_line(1)
-        .column_spacing(24)
-        .row_spacing(8)
-        .homogeneous(false)
-        .css_classes(["card"])
+    let hero = gtk::Box::builder()
+        .orientation(gtk::Orientation::Horizontal)
+        .spacing(16)
+        .css_classes(["card", "yk-spotlight"])
         .build();
-    let picture = ssh_device_picture(220, 150);
-    picture.set_margin_start(20);
-    picture.set_margin_end(20);
-    picture.set_margin_top(12);
-    picture.set_margin_bottom(12);
-    hero.insert(&picture, -1);
+    let picture = ssh_device_picture(148, 112);
+    picture.set_margin_start(22);
+    picture.set_margin_end(4);
+    picture.set_margin_top(16);
+    picture.set_margin_bottom(16);
+    picture.set_halign(gtk::Align::Start);
+    picture.set_valign(gtk::Align::Center);
+    picture.set_hexpand(false);
+    hero.append(&picture);
     let hero_copy = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
-        .spacing(10)
-        .margin_start(20)
-        .margin_end(28)
-        .margin_top(24)
-        .margin_bottom(24)
+        .spacing(6)
+        .margin_start(4)
+        .margin_end(24)
+        .margin_top(18)
+        .margin_bottom(18)
         .valign(gtk::Align::Center)
         .hexpand(true)
         .build();
     hero_copy.append(&passkeys_label(
         &i18n("Protect passkeys with your YubiKey"),
-        &["title-1"],
+        &["title-2"],
     ));
     hero_copy.append(&passkeys_label(
         &i18n(
@@ -849,10 +1194,10 @@ fn build_passkeys_page() -> (gtk::ScrolledWindow, gtk::Box) {
         ),
         &["dim-label"],
     ));
-    hero.insert(&hero_copy, -1);
+    hero.append(&hero_copy);
     content.append(&hero);
 
-    content.append(&passkeys_label(&i18n("How to use"), &["title-2"]));
+    content.append(&passkeys_label(&i18n("How to use"), &["title-3"]));
     let steps = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .css_classes(["card"])
@@ -886,7 +1231,7 @@ fn build_passkeys_page() -> (gtk::ScrolledWindow, gtk::Box) {
     steps.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
     let recovery = gtk::Box::builder()
         .orientation(gtk::Orientation::Horizontal)
-        .spacing(12)
+        .spacing(16)
         .margin_start(18)
         .margin_end(18)
         .margin_top(14)
@@ -895,8 +1240,10 @@ fn build_passkeys_page() -> (gtk::ScrolledWindow, gtk::Box) {
     recovery.append(
         &gtk::Image::builder()
             .icon_name("dialog-information-symbolic")
-            .pixel_size(20)
-            .valign(gtk::Align::Start)
+            .pixel_size(16)
+            .width_request(28)
+            .halign(gtk::Align::Center)
+            .valign(gtk::Align::Center)
             .css_classes(["accent"])
             .build(),
     );
@@ -1078,8 +1425,9 @@ fn capability_badge(name: &str, state: CapabilityState) -> gtk::Label {
 fn rebuild_git(
     window: &YubiKeyManagerWindow,
     page: &adw::PreferencesPage,
+    status: git_signing::GitStatus,
+    fido_devices: Result<Vec<ssh::FidoDevice>, String>,
 ) -> Vec<adw::PreferencesGroup> {
-    let status = git_signing::status();
     if !status.available {
         let group = adw::PreferencesGroup::new();
         let empty_state = adw::StatusPage::builder()
@@ -1130,7 +1478,7 @@ fn rebuild_git(
     let devices_group = adw::PreferencesGroup::builder()
         .title(i18n("YubiKeys"))
         .build();
-    match ssh::list_fido_devices() {
+    match fido_devices {
         Ok(devices) if devices.is_empty() => devices_group.add(&action_row_with_icon(
             &i18n("No FIDO security key detected"),
             &i18n("Insert a YubiKey, then press Refresh."),
@@ -1146,7 +1494,7 @@ fn rebuild_git(
                     .and_then(|result| result.as_ref().ok())
                     .map(Vec::len);
                 let row = adw::ActionRow::builder()
-                    .title(&device.description)
+                    .title(friendly_fido_name(&device))
                     .subtitle(match inspected_count {
                         Some(0) => i18n("No resident SSH keys found"),
                         Some(count) => {
@@ -1334,8 +1682,12 @@ fn rebuild_git(
                 .valign(gtk::Align::Center)
                 .build();
             let copy_key = public_key.clone();
+            let weak_copy = window.downgrade();
             copy.connect_clicked(move |button| {
                 button.clipboard().set_text(&copy_key);
+                if let Some(window) = weak_copy.upgrade() {
+                    window.show_toast(&i18n("Public key copied to clipboard"));
+                }
             });
             ready.add_suffix(&copy);
             if let Some(credential) = credentials.iter().find(|credential| {
@@ -1418,6 +1770,7 @@ impl YubiKeyManagerWindow {
         let Some(parent) = button.root().and_downcast::<gtk::Window>() else {
             return;
         };
+        let weak = self.downgrade();
         glib::spawn_future_local(async move {
             let pin = if credential.local_handle_path.is_some() {
                 request_fido_pin_for(
@@ -1448,11 +1801,11 @@ impl YubiKeyManagerWindow {
             )
             .await;
             match result {
-                Ok(()) => show_message(
-                    &parent,
-                    &i18n("Git signing test passed"),
-                    &i18n("The selected credential created a valid Git-format SSH signature. No repository or commit was changed."),
-                ),
+                Ok(()) => {
+                    if let Some(window) = weak.upgrade() {
+                        window.show_toast(&i18n("Git signing test passed"));
+                    }
+                }
                 Err(error) => show_error(&parent, &error),
             }
         });
@@ -2017,20 +2370,17 @@ fn rebuild_ssh(
                                         refresh_cached_agent_matches(&window);
                                         window.refresh();
                                         match load_result {
-                                            ssh::LoadResult::AlreadyLoaded => show_message(
-                                                &window,
-                                                &i18n("Already loaded"),
-                                                &i18n("The inspected resident SSH credentials are already available in this agent."),
-                                            ),
-                                            ssh::LoadResult::Loaded { added } => show_message(
-                                                &window,
-                                                &i18n("Resident keys loaded"),
-                                                &if added == 1 {
+                                            ssh::LoadResult::AlreadyLoaded => {
+                                                window.show_toast(&i18n("Already loaded"));
+                                            }
+                                            ssh::LoadResult::Loaded { added } => {
+                                                let msg = if added == 1 {
                                                     i18n_fmt(&i18n("{0} new SSH identity was added to the agent."), &[&added.to_string()])
                                                 } else {
                                                     i18n_fmt(&i18n("{0} new SSH identities were added to the agent."), &[&added.to_string()])
-                                                },
-                                            ),
+                                                };
+                                                window.show_toast(&msg);
+                                            }
                                         }
                                     }
                                 }
@@ -2552,14 +2902,20 @@ fn ssh_device_picture(width: i32, height: i32) -> gtk::Picture {
 }
 
 fn friendly_fido_name(device: &ssh::FidoDevice) -> String {
-    device
+    if let Some(name) = device
         .description
         .rsplit_once('(')
         .and_then(|(_, name)| name.strip_suffix(')'))
         .map(str::trim)
         .filter(|name| !name.is_empty())
-        .unwrap_or(&device.description)
-        .replace("Yubico YubiKey", "YubiKey")
+    {
+        return name.replace("Yubico YubiKey", "YubiKey");
+    }
+    let trimmed = device.description.trim();
+    if trimmed.is_empty() || trimmed.starts_with("vendor=0x1050") {
+        return "YubiKey FIDO".to_string();
+    }
+    trimmed.replace("Yubico YubiKey", "YubiKey")
 }
 
 fn credential_display_title(credential: &ssh::ResidentSshCredential) -> String {
@@ -2709,7 +3065,7 @@ async fn request_ssh_create_options(
 ) -> Option<ssh::CreateOptions> {
     let device_labels = devices
         .iter()
-        .map(|device| format!("{} · {}", device.description, device.path))
+        .map(|device| format!("{} · {}", friendly_fido_name(device), device.path))
         .collect::<Vec<_>>();
     let device_refs = device_labels.iter().map(String::as_str).collect::<Vec<_>>();
     let device_model = gtk::StringList::new(&device_refs);
@@ -2918,6 +3274,7 @@ fn credential_actions(
         .build();
 
     let public_key = credential.public_key.clone();
+    let weak_copy = window.downgrade();
     copy.connect_clicked(move |button| {
         button.clipboard().set_text(&public_key);
         if let Some(popover) = button
@@ -2925,6 +3282,9 @@ fn credential_actions(
             .and_downcast::<gtk::Popover>()
         {
             popover.popdown();
+        }
+        if let Some(window) = weak_copy.upgrade() {
+            window.show_toast(&i18n("Public key copied to clipboard"));
         }
     });
 
@@ -2965,11 +3325,13 @@ fn credential_actions(
     });
 
     let public_key = credential.public_key.clone();
+    let weak_test = window.downgrade();
     test.connect_clicked(move |button| {
         let Some(parent) = button.root().and_downcast::<gtk::Window>() else {
             return;
         };
         let public_key = public_key.clone();
+        let weak_test = weak_test.clone();
         glib::spawn_future_local(async move {
             let result = progress_dialog::run_with_progress(
                 &parent,
@@ -2978,11 +3340,11 @@ fn credential_actions(
             )
             .await;
             match result {
-                Ok(()) => show_message(
-                    &parent,
-                    &i18n("Signing test passed"),
-                    &i18n("The SSH agent successfully signed and verified data with this key."),
-                ),
+                Ok(()) => {
+                    if let Some(window) = weak_test.upgrade() {
+                        window.show_toast(&i18n("Signing test passed"));
+                    }
+                }
                 Err(error) => show_error(&parent, &error),
             }
         });
@@ -3008,6 +3370,7 @@ fn credential_actions(
                     if let Some(window) = weak.upgrade() {
                         refresh_cached_agent_matches(&window);
                         window.refresh();
+                        window.show_toast(&i18n("Removed key from SSH agent"));
                     }
                 }
                 Err(error) => show_error(&parent, &error),
@@ -3298,5 +3661,20 @@ mod tests {
             "alice",
             &two_gdm_keys,
         ));
+    }
+
+    #[test]
+    fn friendly_fido_name_strips_raw_vendor_and_normalizes_yubikey() {
+        let with_parens = ssh::FidoDevice {
+            path: "/dev/hidraw3".into(),
+            description: "vendor=0x1050, product=0x0407 (Yubico YubiKey OTP+FIDO+CCID)".into(),
+        };
+        assert_eq!(friendly_fido_name(&with_parens), "YubiKey OTP+FIDO+CCID");
+
+        let raw_vendor = ssh::FidoDevice {
+            path: "/dev/hidraw4".into(),
+            description: "vendor=0x1050, product=0x0402".into(),
+        };
+        assert_eq!(friendly_fido_name(&raw_vendor), "YubiKey FIDO");
     }
 }

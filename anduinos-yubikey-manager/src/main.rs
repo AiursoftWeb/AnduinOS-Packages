@@ -3,6 +3,7 @@ mod backend;
 mod config;
 mod device_monitor;
 mod git_signing;
+mod glass;
 mod home;
 mod i18n;
 mod model;
