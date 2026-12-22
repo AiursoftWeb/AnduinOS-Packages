@@ -204,7 +204,7 @@ impl HardwareMap {
 
     fn setup(&self) {
         self.set_content_width(720);
-        self.set_content_height(312);
+        self.set_content_height(336);
         self.set_hexpand(true);
         self.set_has_tooltip(true);
 
@@ -1211,14 +1211,14 @@ fn draw_dual_drive_bars(
     } else {
         (format_compact_bytes(drive.raw_capacity_bytes), 0.0)
     };
-    draw_text(area, cr, x, y + 25.0, &disk_lbl, 9.0, true, false, p.text_dim, 0.0);
-    draw_text(area, cr, x + w, y + 25.0, &disk_val, 9.5, true, true, p.c_disk_fg, 1.0);
+    draw_text(area, cr, x, y + 26.0, &disk_lbl, 9.0, true, false, p.text_dim, 0.0);
+    draw_text(area, cr, x + w, y + 26.0, &disk_val, 9.5, true, true, p.c_disk_fg, 1.0);
     let disk_segs = if disk_frac > 0.0 {
         vec![(disk_frac, p.c_disk)]
     } else {
         vec![]
     };
-    draw_seg_bar_h(cr, x, y + 29.5, w, 7.5, &disk_segs, p);
+    draw_seg_bar_h(cr, x, y + 30.5, w, 7.5, &disk_segs, p);
 }
 
 #[allow(clippy::too_many_arguments)]

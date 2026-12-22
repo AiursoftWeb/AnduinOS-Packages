@@ -151,7 +151,7 @@ impl DashboardView {
             .build();
 
         let clamp = adw::Clamp::builder()
-            .maximum_size(980)
+            .maximum_size(1040)
             .tightening_threshold(680)
             .build();
 
@@ -162,6 +162,7 @@ impl DashboardView {
             .margin_end(24)
             .margin_top(8)
             .margin_bottom(24)
+            .valign(gtk::Align::Start)
             .build();
 
         // ─── Header row: Title + exact RAM pill + optional Unlock DIMM button ─
@@ -249,6 +250,8 @@ impl DashboardView {
             .orientation(gtk::Orientation::Vertical)
             .spacing(6)
             .valign(gtk::Align::Start)
+            .vexpand_set(true)
+            .vexpand(false)
             .build();
         inner.append(&rec_box);
         *imp.recommendation_box.borrow_mut() = Some(rec_box);
@@ -664,10 +667,13 @@ fn build_rec_card(accent: (f64, f64, f64), title: &str, subtitle: &str) -> gtk::
     let card = gtk::Box::builder()
         .orientation(gtk::Orientation::Horizontal)
         .css_classes(["card"])
-        // Keep the full-height accent inside the theme's rounded card edges.
+        // Keep the full-height accent inside the theme's rounded card edges,
+        // and block upward vexpand propagation from the accent bar on tall screens.
         .overflow(gtk::Overflow::Hidden)
         .spacing(12)
         .valign(gtk::Align::Start)
+        .vexpand_set(true)
+        .vexpand(false)
         .build();
     let bar = gtk::DrawingArea::builder()
         .content_width(4)
@@ -799,12 +805,46 @@ mod tests {
             window.present();
             settle();
             assert_rounded_clip(recommendation.upcast_ref());
+            assert!(
+                recommendation.height() < 140,
+                "recommendation card must not expand vertically on tall displays (got {}px)",
+                recommendation.height()
+            );
             usage_bar.assert_two_row_non_overlapping();
             let mut warnings = Vec::new();
             accent_cards(stress.upcast_ref(), &mut warnings);
             assert_eq!(warnings.len(), 1, "find the actual stress warning card");
             assert_rounded_clip(&warnings[0]);
             assert!(!*stress.imp().test_running.borrow());
+            // Verify DashboardView never opens a vertical chasm when maximized on tall displays (e.g. 2560x1440).
+            let tall_view = DashboardView::new();
+            tall_view.refresh_data();
+            let tall_win = gtk::Window::builder()
+                .default_width(1920)
+                .default_height(1440)
+                .child(&tall_view)
+                .build();
+            tall_win.present();
+            settle();
+            let rec_box = tall_view.imp().recommendation_box.borrow().clone().unwrap();
+            let hw_map = tall_view.imp().hardware_map.borrow().clone().unwrap();
+            assert!(
+                rec_box.height() < 150,
+                "recommendation_box must stay compact on tall displays (got {}px)",
+                rec_box.height()
+            );
+            if let (Some(rec_bounds), Some(map_bounds)) = (
+                rec_box.compute_bounds(&tall_view),
+                hw_map.compute_bounds(&tall_view),
+            ) {
+                let gap = map_bounds.y() - (rec_bounds.y() + rec_bounds.height());
+                assert!(
+                    gap < 80.0,
+                    "unexpected vertical chasm ({gap:.1}px) between spotlight and hardware map on tall display"
+                );
+            }
+            tall_win.destroy();
+            settle();
             window.destroy();
             settle();
         }

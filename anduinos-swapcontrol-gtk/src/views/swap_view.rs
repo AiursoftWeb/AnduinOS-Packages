@@ -93,6 +93,7 @@ impl SwapView {
             .margin_end(24)
             .margin_top(20)
             .margin_bottom(24)
+            .valign(gtk::Align::Start)
             .build();
 
         // Title + subtitle
