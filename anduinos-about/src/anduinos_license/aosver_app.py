@@ -553,7 +553,8 @@ def _build_gtk_app():
 
     /* Bottom bar buttons (outer margins live on the Gtk.Box for zero-CSS safety) */
     .aosver-footer {
-        border-top: 1px solid alpha(@window_fg_color, 0.06);
+        border-top: 1px solid var(--aosver-border);
+        padding-top: 14px;
     }
     button.aosver-footer-link {
         font-size: 12.5px;
@@ -1301,8 +1302,8 @@ def _build_gtk_app():
                 spacing=0,
             )
             clamp = Adw.Clamp(
-                maximum_size=640,
-                tightening_threshold=640,
+                maximum_size=680,
+                tightening_threshold=680,
                 child=self.content_box,
             )
             toolbar.set_content(clamp)
@@ -2017,7 +2018,7 @@ def _build_gtk_app():
                 orientation=Gtk.Orientation.HORIZONTAL,
                 spacing=6,
                 valign=Gtk.Align.CENTER,
-                margin_top=10,
+                margin_top=14,
                 margin_bottom=16,
                 margin_start=24,
                 margin_end=24,
@@ -2119,9 +2120,9 @@ def _build_gtk_app():
 
             self.content_box.append(footer)
             if status.state is SystemLicenseState.PRO_ACTIVATED:
-                self.set_default_size(640, -1)
+                self.set_default_size(680, -1)
             else:
-                self.set_default_size(640, 310)
+                self.set_default_size(640, 326)
             self.ok_button.grab_focus()
 
     class AboutAnduinOSApplication(Adw.Application):
