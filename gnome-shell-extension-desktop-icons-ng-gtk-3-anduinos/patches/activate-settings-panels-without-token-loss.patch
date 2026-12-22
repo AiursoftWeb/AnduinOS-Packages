@@ -1,0 +1,99 @@
+DING GTK 3 (v85): activate GNOME Settings panels via D-Bus without losing Wayland activation token.
+
+Upstream gnome-control-center's cc_application_command_line() calls
+g_application_activate() on the primary instance, which re-runs
+GApplication::before_emit() with empty local platform_data and overwrites
+GTK 4's Wayland startup_notification_id with NULL. Launching the
+non-DBusActivatable gnome-background-panel.desktop or
+gnome-display-panel.desktop (StartupNotify=true) while Settings is already
+running and minimized therefore drops DING's Wayland activation token: Mutter
+refuses to unminimize Settings and keeps the busy/spinning startup cursor
+active until the 15-second startup-notification timeout expires.
+
+Select the requested panel via org.gtk.Actions.Activate('launch-panel') with
+empty platform_data, then activate org.gnome.Settings.desktop (which has
+DBusActivatable=true and invokes org.freedesktop.Application.Activate
+directly, preserving DING's Wayland activation token so Mutter immediately
+unminimizes Settings and completes the startup sequence). Fall back to the
+panel desktop file if org.gnome.Settings.desktop is absent.
+
+Upstream component: https://gitlab.com/rastersoft/desktop-icons-ng
+
+--- a/app/desktopManager.js
++++ b/app/desktopManager.js
+@@ -1249,10 +1249,7 @@
+ 
+         this._changeBackgroundMenuItem = new Gtk.MenuItem({label: _('Change Background…')});
+         this._changeBackgroundMenuItem.connect('activate', () => {
+-            const desktopFile = GioUnix.DesktopAppInfo.new('gnome-background-panel.desktop');
+-            const context = Gdk.Display.get_default().get_app_launch_context();
+-            context.set_timestamp(Gtk.get_current_event_time());
+-            desktopFile.launch([], context);
++            this._launchSettingsPanel('background', 'gnome-background-panel.desktop');
+         });
+         this._menu.add(this._changeBackgroundMenuItem);
+ 
+@@ -1273,16 +1270,59 @@
+ 
+         this._displaySettingsMenuItem = new Gtk.MenuItem({label: _('Display Settings')});
+         this._displaySettingsMenuItem.connect('activate', () => {
+-            const desktopFile = GioUnix.DesktopAppInfo.new('gnome-display-panel.desktop');
+-            const context = Gdk.Display.get_default().get_app_launch_context();
+-            context.set_timestamp(Gtk.get_current_event_time());
+-            desktopFile.launch([], context);
++            this._launchSettingsPanel('display', 'gnome-display-panel.desktop');
+         });
+         this._menu.add(this._displaySettingsMenuItem);
+ 
+         this._menu.show_all();
+     }
+ 
++    _launchSettingsPanel(panelId, fallbackDesktopId) {
++        const display = Gdk.Display.get_default();
++        const context = display ? display.get_app_launch_context() : null;
++        if (context) {
++            context.set_timestamp(Gtk.get_current_event_time());
++        }
++
++        const settingsApp = GioUnix.DesktopAppInfo.new('org.gnome.Settings.desktop');
++        if (settingsApp) {
++            if (Gio.DBus.session) {
++                try {
++                    const panelParam = new GLib.Variant('(sav)', [panelId, []]);
++                    Gio.DBus.session.call(
++                        'org.gnome.Settings',
++                        '/org/gnome/Settings',
++                        'org.gtk.Actions',
++                        'Activate',
++                        new GLib.Variant('(sava{sv})', ['launch-panel', [panelParam], {}]),
++                        null,
++                        Gio.DBusCallFlags.NONE,
++                        -1,
++                        null,
++                        (conn, res) => {
++                            try {
++                                conn.call_finish(res);
++                            } catch (e) {
++                                console.warn(`Failed to select Settings panel '${panelId}': ${e.message}`);
++                            }
++                        }
++                    );
++                } catch (e) {
++                    console.warn(`Failed to request Settings panel '${panelId}': ${e.message}`);
++                }
++            }
++            settingsApp.launch([], context);
++            return;
++        }
++
++        const fallbackApp = GioUnix.DesktopAppInfo.new(fallbackDesktopId);
++        if (!fallbackApp) {
++            console.warn(`${fallbackDesktopId} not found; cannot launch Settings panel '${panelId}'`);
++            return;
++        }
++        fallbackApp.launch([], context);
++    }
++
+     _selectAll() {
+         for (let fileItem of this._fileList) {
+             if (fileItem.isAllSelectable) {
