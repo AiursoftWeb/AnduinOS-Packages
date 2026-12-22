@@ -42,7 +42,7 @@ AnduinOS 默认 Btrfs 根禁止创建额外 `/swapfile`。即使正确创建 NOC
 
 ## 休眠健康状态
 
-“内核提供 suspend-to-disk”不等于“休眠已经配置”。Dashboard 只有在以下条件全部
+“内核提供 suspend-to-disk”不等于“休眠已经配置”。**Overview** 与 **Disk Swap** 只有在以下条件全部
 满足时才显示 Ready：
 
 1. `/sys/power/state` 支持 `disk`，并且存在可用的 `/sys/power/disk` 模式；
@@ -92,6 +92,12 @@ service 固定由 `anduinos-swap-config` 安装在 `/usr/lib/systemd/system`。
 
 ## Glass Card v1.3 与零提权观测层
 
+- **三分组语义侧栏**：侧栏按使用心智划分为 **Monitor**（`Overview`、`Memory Usage`）、**Configuration**（`Memory Compression`、`Disk Swap`，以及安装 `anduinos-uresourced` 时自动出现的 `Memory Protection`）与 **Tools**（`Stress Test`）。
 - **Glass Card v1.3 Focus 极薄皮肤**（`src/glass.rs`）：仅使用官方 Libadwaita 公开 CSS 变量，禁止任何私有内部节点选择器与硬编码 `--accent-bg-color`，并由 `glass_css_obeys_v13_thin_skin_guardrails` 单元测试强制守护；设置 `ANDUINOS_ZERO_CSS=1` 时仍保持 100% 完整可用。
 - **启动零 `pkexec`**：机箱拓扑（Laptop / Desktop / SoC / VM）、硬盘双进度条（上条 Swap + 下条 `gio::File::query_filesystem_info` 按 `st_dev` 去重防 Btrfs 子卷重复统计）、电池与风扇传感（`/sys/class/power_supply`、`/sys/class/hwmon`）以及进程内存榜（`/proc/<pid>/status` `VmRSS`/`VmSwap`）均通过零权限读取完成；仅当用户主动点击 **Unlock DIMM details** 时才通过 `pkexec` 调用一次 `dmidecode`。
+- **硬件拓扑图与已知边界**（`src/widgets/hardware_map.rs`、`src/swap/hardware_topology.rs`）：
+  - 画布实现 GTK4 `HeightForWidth` 自适应缩放，在不同窗口宽度下铺满卡片并保持清晰字号；
+  - 解锁 `dmidecode` 后，`parse_dmidecode` 保留 SMBIOS Type 17 中的空槽位（`No Module Installed`），严格按物理顺序渲染（例如双通道 2/4 槽或 2 槽小主机居中布局）；
+  - 桌面端插槽图最多绘制 4 个物理槽位（8 槽工作站/HEDT 顶部总容量与汇总准确，插槽示意仅展示前 4 槽）；
+  - Linux 用户态无法获取物理页落在哪一根 DIMM 上，因此每根已插内存条内的 `Apps / ZRAM / Cache` 占比按系统总已用内存均匀分配展示。
 - **精确内存口径（不破坏 `#49` 且不重复统计 ZRAM）**：`MemoryBreakdown::compute` 保持 `used = MemTotal - MemAvailable`，并将 ZRAM 实际占用的物理内存（`min(mem_used_total, used)`）从 `used` 中拆分出 `apps_active` 与 `zram_in_ram`，确保 `apps_active + zram_in_ram + buffers + cached + free == total` 字节级守恒。
