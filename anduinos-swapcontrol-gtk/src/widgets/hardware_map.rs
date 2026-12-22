@@ -688,8 +688,16 @@ fn draw_desktop(
     cr.set_line_width(1.0);
     let _ = cr.stroke();
 
+    // Find primary M.2 NVMe (or first drive) for motherboard slot, rest for right bays.
+    // When there are no secondary SATA/HDD bays (e.g. modern single-NVMe mini-PCs),
+    // horizontally center the ATX motherboard inside the open case so there is no
+    // awkward empty void on the right side.
+    let mb_drive = topo.drives.first();
+    let side_drives: Vec<&DriveTopology> = topo.drives.iter().skip(1).take(2).collect();
+    let dx = if side_drives.is_empty() { 159.0 } else { 0.0 };
+
     // ATX Motherboard (clean, zero PCIe GPU clutter)
-    rounded_rect(cr, cx + 30.0, cy + 26.0, 470.0, 266.0, 10.0);
+    rounded_rect(cr, cx + 30.0 + dx, cy + 26.0, 470.0, 266.0, 10.0);
     set_rgb(cr, p.pcb_bg);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.pcb_stroke);
@@ -697,34 +705,31 @@ fn draw_desktop(
     let _ = cr.stroke();
 
     for &(sx, sy) in &[
-        (cx + 40.0, cy + 36.0),
-        (cx + 490.0, cy + 36.0),
-        (cx + 40.0, cy + 282.0),
-        (cx + 490.0, cy + 282.0),
+        (cx + 40.0 + dx, cy + 36.0),
+        (cx + 490.0 + dx, cy + 36.0),
+        (cx + 40.0 + dx, cy + 282.0),
+        (cx + 490.0 + dx, cy + 282.0),
     ] {
         draw_screw(cr, sx, sy, 2.4, p);
     }
 
     // Rear I/O shroud
-    rounded_rect(cr, cx + 38.0, cy + 44.0, 24.0, 130.0, 5.0);
+    rounded_rect(cr, cx + 38.0 + dx, cy + 44.0, 24.0, 130.0, 5.0);
     set_rgb(cr, p.chassis_outer);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.slot_stroke);
     cr.set_line_width(1.0);
     let _ = cr.stroke();
 
-    // Find primary M.2 NVMe (or first drive) for motherboard slot, rest for right bays
-    let mb_drive = topo.drives.first();
-    let side_drives: Vec<&DriveTopology> = topo.drives.iter().skip(1).take(2).collect();
     let has_zram = bd.zram_disk_size > 0;
     let mb_has_swap = mb_drive.is_some_and(|d| d.has_swap());
 
     // Traces
-    let t_ram = &[(242.0, 114.0), (326.0, 114.0)];
+    let t_ram = &[(242.0 + dx, 114.0), (326.0 + dx, 114.0)];
     draw_polyline(cr, t_ram, (p.c_app.0, p.c_app.1, p.c_app.2, 0.30), 2.0, false);
     draw_pulse_on_path(cr, t_ram, state.phase, p.c_app, 3.2);
 
-    let t_zram = &[(242.0, 128.0), (326.0, 128.0)];
+    let t_zram = &[(242.0 + dx, 128.0), (326.0 + dx, 128.0)];
     let zc = if has_zram {
         (p.c_zram.0, p.c_zram.1, p.c_zram.2, 0.34)
     } else {
@@ -735,7 +740,7 @@ fn draw_desktop(
         draw_pulse_on_path(cr, t_zram, (state.phase + 0.5) % 1.0, p.c_zram, 3.0);
     }
 
-    let t_swap = &[(188.0, 168.0), (188.0, 214.0)];
+    let t_swap = &[(188.0 + dx, 168.0), (188.0 + dx, 214.0)];
     let sc = if mb_has_swap {
         (p.c_swap.0, p.c_swap.1, p.c_swap.2, 0.36)
     } else {
@@ -763,22 +768,22 @@ fn draw_desktop(
 
     // CPU Cooler Block
     let cpu_hovered = state.hovered_id.as_deref() == Some("cpu");
-    rounded_rect(cr, 134.0, 72.0, 108.0, 96.0, 14.0);
+    rounded_rect(cr, 134.0 + dx, 72.0, 108.0, 96.0, 14.0);
     set_rgb(cr, p.metal_hi);
     let _ = cr.fill_preserve();
     set_rgba(cr, if cpu_hovered { (p.c_app.0, p.c_app.1, p.c_app.2, 0.9) } else { p.chassis_stroke });
     cr.set_line_width(1.4);
     let _ = cr.stroke();
-    cr.arc(188.0, 120.0, 30.0, 0.0, 2.0 * PI);
+    cr.arc(188.0 + dx, 120.0, 30.0, 0.0, 2.0 * PI);
     set_rgb(cr, p.chassis_inner);
     let _ = cr.fill_preserve();
     set_rgb(cr, p.c_app);
     cr.set_line_width(1.4);
     let _ = cr.stroke();
-    draw_text(area, cr, 188.0, 124.0, "CPU", 11.5, true, true, p.text_hi, 0.5);
+    draw_text(area, cr, 188.0 + dx, 124.0, "CPU", 11.5, true, true, p.text_hi, 0.5);
     zones.push(HitZone {
         id: "cpu".to_string(),
-        x: 134.0,
+        x: 134.0 + dx,
         y: 72.0,
         w: 108.0,
         h: 96.0,
@@ -790,7 +795,7 @@ fn draw_desktop(
     let per_slot_used = bd.used / pop_count as u64;
     let per_slot_total = bd.total / pop_count as u64;
     for (idx, slot) in topo.slots.iter().take(4).enumerate() {
-        let dx = 326.0 + idx as f64 * 44.0;
+        let slot_x = 326.0 + dx + idx as f64 * 44.0;
         let id = format!("dimm-{idx}");
         let hovered = state.hovered_id.as_deref() == Some(id.as_str());
         let slot_total_bytes = if slot.size_gb > 0 {
@@ -803,11 +808,11 @@ fn draw_desktop(
         } else {
             String::new()
         };
-        draw_dimm_v(area, cr, dx, 72.0, 34.0, 134.0, &cap, ram_segs, slot.populated, hovered, p);
+        draw_dimm_v(area, cr, slot_x, 72.0, 34.0, 134.0, &cap, ram_segs, slot.populated, hovered, p);
         if slot.populated {
             zones.push(HitZone {
                 id,
-                x: dx,
+                x: slot_x,
                 y: 72.0,
                 w: 34.0,
                 h: 152.0,
@@ -819,10 +824,10 @@ fn draw_desktop(
     // Motherboard M.2 NVMe slot (dual bars: Swap + Disk)
     if let Some(drive) = mb_drive {
         let hovered = state.hovered_id.as_deref() == Some("drive-0");
-        draw_nvme_dual(area, cr, 114.0, 214.0, 202.0, 82.0, drive, hovered, p);
+        draw_nvme_dual(area, cr, 114.0 + dx, 214.0, 202.0, 82.0, drive, hovered, p);
         zones.push(HitZone {
             id: "drive-0".to_string(),
-            x: 114.0,
+            x: 114.0 + dx,
             y: 214.0,
             w: 202.0,
             h: 82.0,
@@ -831,7 +836,7 @@ fn draw_desktop(
     }
 
     // PSU shroud
-    rounded_rect(cr, cx + 30.0, cy + 302.0, 470.0, 30.0, 8.0);
+    rounded_rect(cr, cx + 30.0 + dx, cy + 302.0, 470.0, 30.0, 8.0);
     set_rgb(cr, p.c_bat);
     let _ = cr.fill_preserve();
     set_rgba(cr, p.slot_stroke);

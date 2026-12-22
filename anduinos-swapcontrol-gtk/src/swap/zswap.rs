@@ -27,6 +27,7 @@ pub fn read_zswap_config() -> Result<ZswapConfig, String> {
 /// /proc/crypto only lists async transforms, so we can't reliably probe
 /// availability.  `set_compressor()` handles modprobe + error reporting
 /// at selection time.
+#[allow(dead_code)]
 pub fn get_available_compressors() -> Vec<String> {
     vec![
         "lz4".to_string(),

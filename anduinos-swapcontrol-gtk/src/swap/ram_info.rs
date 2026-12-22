@@ -235,7 +235,9 @@ impl MemoryBreakdown {
         // Subtracting them from `used` guarantees zero double-counting.
         let zram_in_ram = zram_raw_ram.min(mem.used);
         let apps_active = mem.used.saturating_sub(zram_in_ram);
-        let compression_ratio = if zram_in_ram > 0 && zram_orig_data > 0 {
+        // Require at least 1 MiB of uncompressed data before reporting a compression ratio;
+        // on near-empty ZRAM, zsmalloc slab metadata (~100 KiB) exceeds the payload.
+        let compression_ratio = if zram_in_ram > 0 && zram_orig_data >= 1024 * 1024 {
             Some((zram_orig_data as f64 / zram_in_ram as f64).max(1.0))
         } else {
             None
@@ -602,6 +604,33 @@ SReclaimable:     400000 kB
         let bd = MemoryBreakdown::compute(mem, &zram_devs);
         assert_eq!(bd.zram_in_ram, mem.used);
         assert_eq!(bd.apps_active, 0);
+        assert_eq!(
+            bd.apps_active + bd.zram_in_ram + bd.buffers + bd.cached + bd.free,
+            mem.total
+        );
+    }
+
+    #[test]
+    fn memory_breakdown_suppresses_ratio_for_tiny_idle_zram_metadata() {
+        let mem = MemInfo {
+            total: 94 * 1024 * 1024 * 1024,
+            used: 8 * 1024 * 1024 * 1024,
+            buffers: 0,
+            cached: 30 * 1024 * 1024 * 1024,
+            free: 56 * 1024 * 1024 * 1024,
+            available: 86 * 1024 * 1024 * 1024,
+            swap_total: 0,
+            swap_used: 0,
+        };
+        let zram_devs = vec![ZramDevice {
+            size_bytes: 47 * 1024 * 1024 * 1024,
+            orig_data_size: 48 * 1024,
+            compr_data_size: 8 * 1024,
+            mem_used_total: 108 * 1024,
+            ..Default::default()
+        }];
+        let bd = MemoryBreakdown::compute(mem, &zram_devs);
+        assert!(bd.compression_ratio.is_none());
         assert_eq!(
             bd.apps_active + bd.zram_in_ram + bd.buffers + bd.cached + bd.free,
             mem.total

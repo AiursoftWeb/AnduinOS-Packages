@@ -407,7 +407,7 @@ impl DashboardView {
         if let Some(l) = imp.legend_zram_val.borrow().as_ref() {
             if bd.zram_disk_size == 0 {
                 l.set_text(&i18n("Off"));
-            } else if bd.zram_in_ram > 0 {
+            } else if bd.zram_in_ram > 0 && bd.zram_orig_data >= 1024 * 1024 {
                 let ratio_str = bd
                     .compression_ratio
                     .map(|r| format!(" ({:.1}×)", r))

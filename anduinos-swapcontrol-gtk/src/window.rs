@@ -63,8 +63,8 @@ impl SwapcontrolWindow {
         glib::Object::builder()
             .property("application", app)
             .property("title", i18n("Swap Control"))
-            .property("default-width", 1180)
-            .property("default-height", 740)
+            .property("default-width", 1280)
+            .property("default-height", 720)
             .property("icon-name", "com.anduinos.swapcontrol")
             .build()
     }
