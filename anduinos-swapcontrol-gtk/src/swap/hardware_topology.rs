@@ -106,7 +106,7 @@ pub fn probe_topology(
     let cpu_temp_c = read_cpu_temp();
     let fan_rpms = read_fan_rpms();
     let drives = probe_drives(swap_inv);
-    let dmidecode_unlocked = dmi_ram.is_some_and(|r| !r.dimms.is_empty());
+    let dmidecode_unlocked = dmi_ram.is_some_and(|r| r.dimms.iter().any(|d| d.size_gb > 0));
     let slots = build_visual_slots(chassis, total_ram_bytes, dmi_ram);
 
     HardwareTopology {
@@ -191,8 +191,9 @@ pub fn classify_chassis(
 
     // SoC / soldered unified memory detection
     let soldered_dmi = dmi_ram.is_some_and(|r| {
-        !r.dimms.is_empty()
-            && r.dimms.iter().all(|d| {
+        let populated: Vec<_> = r.dimms.iter().filter(|d| d.size_gb > 0).collect();
+        !populated.is_empty()
+            && populated.iter().all(|d| {
                 let ff = d.form_factor.to_ascii_lowercase();
                 ff.contains("row of chips") || ff.contains("die") || r.ram_type.contains("LPDDR")
             })
@@ -630,8 +631,8 @@ fn build_visual_slots(
     dmi_ram: Option<&RamInfo>,
 ) -> Vec<DimmSlotVisual> {
     if let Some(ram) = dmi_ram {
-        if !ram.dimms.is_empty() {
-            let mut out: Vec<DimmSlotVisual> = ram
+        if ram.dimms.iter().any(|d| d.size_gb > 0) {
+            return ram
                 .dimms
                 .iter()
                 .enumerate()
@@ -653,20 +654,6 @@ fn build_visual_slots(
                     ram_type: ram.ram_type.clone(),
                 })
                 .collect();
-            if chassis == ChassisKind::Desktop && out.len() < 4 {
-                while out.len() < 4 {
-                    out.push(DimmSlotVisual {
-                        locator: format!("DIMM {}", out.len() + 1),
-                        populated: false,
-                        size_gb: 0,
-                        speed_mts: 0,
-                        manufacturer: String::new(),
-                        part_number: String::new(),
-                        ram_type: String::new(),
-                    });
-                }
-            }
-            return out;
         }
     }
 
