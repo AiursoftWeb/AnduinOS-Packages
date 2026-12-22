@@ -29,6 +29,7 @@ pub fn i18n_f(template: &str, args: &[(&str, &str)]) -> String {
 }
 
 /// Translate a pluralized string using gettext `ngettext`.
+#[allow(dead_code)]
 pub fn ni18n(singular: &str, plural: &str, n: u32) -> String {
     ngettext(singular, plural, n)
 }
