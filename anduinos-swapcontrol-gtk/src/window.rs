@@ -60,11 +60,18 @@ glib::wrapper! {
 
 impl SwapcontrolWindow {
     pub fn new(app: &SwapcontrolApplication) -> Self {
+        let (w, h) = std::env::var("ANDUINOS_WINDOW_SIZE")
+            .ok()
+            .and_then(|s| {
+                let (ws, hs) = s.split_once('x')?;
+                Some((ws.parse::<i32>().ok()?, hs.parse::<i32>().ok()?))
+            })
+            .unwrap_or((1280, 720));
         glib::Object::builder()
             .property("application", app)
             .property("title", i18n("Swap Control"))
-            .property("default-width", 1180)
-            .property("default-height", 740)
+            .property("default-width", w)
+            .property("default-height", h)
             .property("icon-name", "com.anduinos.swapcontrol")
             .build()
     }

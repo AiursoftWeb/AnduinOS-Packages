@@ -98,6 +98,7 @@ impl MemoryProtectionView {
             .margin_end(24)
             .margin_top(20)
             .margin_bottom(24)
+            .valign(gtk::Align::Start)
             .build();
         clamp.set_child(Some(&inner));
         scroll.set_child(Some(&clamp));
