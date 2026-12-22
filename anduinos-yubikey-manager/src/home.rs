@@ -1,4 +1,5 @@
 use crate::git_signing;
+use crate::glass;
 use crate::i18n::{i18n, i18n_fmt};
 use crate::model::{Enrollment, GdmSignInMode, YubiKey};
 use adw::prelude::*;
@@ -117,66 +118,110 @@ impl HomePage {
         let configured = pam_configured
             || snapshot.git_status.enabled()
             || inspected_ssh_keys.is_some_and(|count| count > 0);
-        let hero = gtk::Box::builder()
-            .orientation(gtk::Orientation::Vertical)
-            .spacing(12)
-            .halign(gtk::Align::Center)
+
+        let spotlight = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(16)
+            .css_classes(if snapshot.passwordless_sudo {
+                vec!["card", "yk-spotlight", "yk-spotlight-warning"]
+            } else {
+                vec!["card", "yk-spotlight"]
+            })
             .build();
-        hero.append(&illustration(ONBOARDING_SVG, 270, 170));
+        let image = illustration(ONBOARDING_SVG, 168, 114);
+        image.set_margin_start(22);
+        image.set_margin_end(4);
+        image.set_margin_top(16);
+        image.set_margin_bottom(16);
+        image.set_halign(gtk::Align::Start);
+        image.set_valign(gtk::Align::Center);
+        image.set_hexpand(false);
+        spotlight.append(&image);
+
+        let details = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(6)
+            .margin_start(4)
+            .margin_end(24)
+            .margin_top(18)
+            .margin_bottom(18)
+            .valign(gtk::Align::Center)
+            .hexpand(true)
+            .build();
+
+        let status_row = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .halign(gtk::Align::Start)
+            .build();
+        let dot_color = if snapshot.passwordless_sudo {
+            glass::DOT_AMBER
+        } else {
+            glass::DOT_MUTED
+        };
+        status_row.append(&glass::make_status_dot(10, dot_color));
+        status_row.append(
+            &gtk::Label::builder()
+                .label(if snapshot.passwordless_sudo {
+                    i18n("Attention needed")
+                } else if configured {
+                    i18n("Waiting for a configured YubiKey")
+                } else {
+                    i18n("Connect a YubiKey to get started")
+                })
+                .css_classes(if snapshot.passwordless_sudo {
+                    vec!["caption", "warning"]
+                } else {
+                    vec!["caption", "dim-label"]
+                })
+                .halign(gtk::Align::Start)
+                .build(),
+        );
+        details.append(&status_row);
+
         let title = if configured {
             i18n("Connect your YubiKey")
         } else {
             i18n("AnduinOS works more securely with a YubiKey")
         };
-        hero.append(&centered_label(&title, &["title-1"], 700));
-        let description = if configured {
+        details.append(
+            &gtk::Label::builder()
+                .label(&title)
+                .css_classes(["title-2"])
+                .halign(gtk::Align::Start)
+                .wrap(true)
+                .xalign(0.0)
+                .build(),
+        );
+
+        let description = if snapshot.passwordless_sudo {
+            protection_summary(snapshot, inspected_ssh_keys)
+        } else if configured {
             i18n("Your security settings are ready. Connect a configured YubiKey when you need it.")
         } else {
             i18n("Sign in, authorize sudo, and protect SSH and Git identities with a physical touch.")
         };
-        hero.append(&centered_label(&description, &["dim-label"], 620));
-        let prompt = gtk::Box::builder()
-            .css_classes(["card"])
-            .halign(gtk::Align::Center)
-            .build();
-        let prompt_content = gtk::Box::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .spacing(10)
-            .margin_top(9)
-            .margin_start(14)
-            .margin_end(14)
-            .margin_bottom(9)
-            .build();
-        prompt_content.append(
-            &gtk::Image::builder()
-                .icon_name("drive-removable-media-symbolic")
-                .pixel_size(20)
-                .build(),
-        );
-        prompt_content.append(
+        details.append(
             &gtk::Label::builder()
-                .label(if configured {
-                    i18n("Waiting for a configured YubiKey")
-                } else {
-                    i18n("Connect a YubiKey to get started")
-                })
-                .css_classes(["heading"])
+                .label(&description)
+                .css_classes(["dim-label"])
+                .halign(gtk::Align::Start)
+                .wrap(true)
+                .xalign(0.0)
                 .build(),
         );
-        prompt.append(&prompt_content);
-        let prompt_actions = gtk::Box::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .spacing(8)
-            .halign(gtk::Align::Center)
-            .build();
-        prompt_actions.append(&prompt);
+
         if !configured {
-            let buy = gtk::Button::builder()
-                .label(i18n("Buy a YubiKey"))
+            let buy_content = adw::ButtonContent::builder()
                 .icon_name("adw-external-link-symbolic")
+                .label(i18n("Buy a YubiKey"))
+                .build();
+            let buy = gtk::Button::builder()
+                .child(&buy_content)
                 .tooltip_text(i18n("Open the official Yubico Store"))
-                .css_classes(["flat", "pill"])
-                .valign(gtk::Align::Center)
+                .css_classes(["pill"])
+                .halign(gtk::Align::Start)
+                .margin_top(4)
                 .build();
             buy.connect_clicked(move |button| {
                 let parent = button.root().and_downcast::<gtk::Window>();
@@ -185,16 +230,17 @@ impl HomePage {
                     let _ = launcher.launch_future(parent.as_ref()).await;
                 });
             });
-            prompt_actions.append(&buy);
+            details.append(&buy);
         }
-        hero.append(&prompt_actions);
-        self.content.append(&hero);
+
+        spotlight.append(&details);
+        self.content.append(&spotlight);
 
         if configured {
             self.content.append(
                 &gtk::Label::builder()
                     .label(i18n_fmt(&i18n("Protection for {0}"), &[&snapshot.username]))
-                    .css_classes(["title-2"])
+                    .css_classes(["title-3"])
                     .halign(gtk::Align::Start)
                     .build(),
             );
@@ -208,7 +254,7 @@ impl HomePage {
                     .append(&configured_keys_group(snapshot, &snapshot.username));
             }
         } else {
-            self.content.append(&intro_capabilities());
+            self.content.append(&intro_capabilities(self.navigate.clone()));
         }
     }
 
@@ -218,36 +264,66 @@ impl HomePage {
         devices: &[YubiKey],
         inspected_ssh_keys: Option<usize>,
     ) {
-        let hero = gtk::FlowBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .max_children_per_line(2)
-            .min_children_per_line(1)
-            .column_spacing(24)
-            .row_spacing(12)
-            .homogeneous(false)
-            .css_classes(["card"])
+        let spotlight = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(16)
+            .css_classes(if snapshot.passwordless_sudo {
+                vec!["card", "yk-spotlight", "yk-spotlight-warning"]
+            } else {
+                vec!["card", "yk-spotlight", "yk-spotlight-connected"]
+            })
             .build();
-        let image = illustration(CONNECTED_SVG, 230, 165);
-        image.set_margin_start(20);
-        image.set_margin_end(20);
-        hero.insert(&image, -1);
+        let image = illustration(CONNECTED_SVG, 152, 114);
+        image.set_margin_start(22);
+        image.set_margin_end(4);
+        image.set_margin_top(16);
+        image.set_margin_bottom(16);
+        image.set_halign(gtk::Align::Start);
+        image.set_valign(gtk::Align::Center);
+        image.set_hexpand(false);
+        spotlight.append(&image);
 
         let details = gtk::Box::builder()
             .orientation(gtk::Orientation::Vertical)
-            .spacing(8)
-            .margin_start(20)
-            .margin_end(28)
-            .margin_top(24)
-            .margin_bottom(24)
+            .spacing(6)
+            .margin_start(4)
+            .margin_end(24)
+            .margin_top(18)
+            .margin_bottom(18)
             .valign(gtk::Align::Center)
             .hexpand(true)
             .build();
-        let badge = gtk::Label::builder()
-            .label(i18n("Connected"))
-            .css_classes(["success", "pill", "caption"])
+
+        let status_row = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
             .halign(gtk::Align::Start)
             .build();
-        details.append(&badge);
+        status_row.append(&glass::make_status_dot(
+            10,
+            if snapshot.passwordless_sudo {
+                glass::DOT_AMBER
+            } else {
+                glass::DOT_GREEN
+            },
+        ));
+        status_row.append(
+            &gtk::Label::builder()
+                .label(if snapshot.passwordless_sudo {
+                    i18n("Attention needed")
+                } else {
+                    i18n("Connected")
+                })
+                .css_classes(if snapshot.passwordless_sudo {
+                    vec!["caption", "warning"]
+                } else {
+                    vec!["caption", "success"]
+                })
+                .halign(gtk::Align::Start)
+                .build(),
+        );
+        details.append(&status_row);
+
         details.append(
             &gtk::Label::builder()
                 .label(if devices.len() == 1 {
@@ -258,20 +334,23 @@ impl HomePage {
                         &[&devices.len().to_string()],
                     )
                 })
-                .css_classes(["title-1"])
+                .css_classes(["title-2"])
                 .halign(gtk::Align::Start)
                 .wrap(true)
+                .xalign(0.0)
                 .build(),
         );
         details.append(
             &gtk::Label::builder()
-                .label(i18n_fmt(
-                    &i18n("Ready to protect {0}"),
-                    &[&snapshot.username],
-                ))
-                .css_classes(["dim-label"])
+                .label(protection_summary(snapshot, inspected_ssh_keys))
+                .css_classes(if snapshot.passwordless_sudo {
+                    vec!["warning"]
+                } else {
+                    vec!["dim-label"]
+                })
                 .halign(gtk::Align::Start)
                 .wrap(true)
+                .xalign(0.0)
                 .build(),
         );
         if devices.len() == 1 {
@@ -281,15 +360,16 @@ impl HomePage {
                     .css_classes(["caption", "dim-label"])
                     .halign(gtk::Align::Start)
                     .wrap(true)
+                    .xalign(0.0)
                     .build(),
             );
         }
-        hero.insert(&details, -1);
-        self.content.append(&hero);
+        spotlight.append(&details);
+        self.content.append(&spotlight);
 
         let heading = gtk::Label::builder()
             .label(i18n_fmt(&i18n("Protection for {0}"), &[&snapshot.username]))
-            .css_classes(["title-2"])
+            .css_classes(["title-3"])
             .halign(gtk::Align::Start)
             .build();
         self.content.append(&heading);
@@ -326,26 +406,38 @@ impl HomePage {
     }
 }
 
-fn intro_capabilities() -> gtk::FlowBox {
+fn intro_capabilities(navigate: Rc<dyn Fn(&str)>) -> gtk::FlowBox {
     let flow = capability_flow();
-    for (icon, title, subtitle) in [
+    for (target, icon, title, subtitle) in [
         (
+            "login",
             "system-lock-screen-symbolic",
             i18n("Sign-in"),
             i18n("Unlock your account with a touch"),
         ),
         (
+            "sudo",
             "security-high-symbolic",
-            i18n("Administrator access"),
+            i18n("Administrator (sudo)"),
             i18n("Secure sudo authorization"),
         ),
         (
+            "ssh",
             "network-server-symbolic",
             i18n("SSH & Git"),
             i18n("Protect authentication and commit signing"),
         ),
+        (
+            "passkeys",
+            "dialog-password-symbolic",
+            i18n("Passkeys"),
+            i18n("Passwordless sign-in for websites and apps"),
+        ),
     ] {
-        flow.insert(&information_card(icon, &title, &subtitle), -1);
+        flow.insert(
+            &information_card(target, icon, &title, &subtitle, navigate.clone()),
+            -1,
+        );
     }
     flow
 }
@@ -395,7 +487,7 @@ fn capability_grid(
         (
             "sudo",
             "security-high-symbolic",
-            i18n("Administrator access"),
+            i18n("Administrator (sudo)"),
             if snapshot.passwordless_sudo {
                 i18n("Passwordless")
             } else if sudo_count > 0 {
@@ -469,45 +561,79 @@ fn capability_flow() -> gtk::FlowBox {
         .build()
 }
 
-fn information_card(icon: &str, title: &str, subtitle: &str) -> gtk::Box {
-    let card = gtk::Box::builder()
-        .width_request(220)
-        .css_classes(["card"])
-        .build();
+fn information_card(
+    target: &'static str,
+    icon: &str,
+    title: &str,
+    subtitle: &str,
+    navigate: Rc<dyn Fn(&str)>,
+) -> gtk::Button {
     let content = gtk::Box::builder()
-        .orientation(gtk::Orientation::Vertical)
-        .spacing(8)
-        .margin_start(18)
-        .margin_end(18)
-        .margin_top(18)
-        .margin_bottom(18)
+        .orientation(gtk::Orientation::Horizontal)
+        .spacing(14)
+        .margin_start(16)
+        .margin_end(16)
+        .margin_top(14)
+        .margin_bottom(14)
+        .width_request(260)
         .build();
-    content.append(
-        &gtk::Image::builder()
-            .icon_name(icon)
-            .pixel_size(28)
-            .halign(gtk::Align::Start)
-            .css_classes(["accent"])
-            .build(),
-    );
-    content.append(
+    let icon_tray = adw::Bin::builder()
+        .width_request(38)
+        .height_request(38)
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::Center)
+        .hexpand(false)
+        .vexpand(false)
+        .css_classes(["yk-icon-tray"])
+        .child(
+            &gtk::Image::builder()
+                .icon_name(icon)
+                .pixel_size(20)
+                .halign(gtk::Align::Center)
+                .valign(gtk::Align::Center)
+                .css_classes(["accent"])
+                .build(),
+        )
+        .build();
+    content.append(&icon_tray);
+    let labels = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(3)
+        .valign(gtk::Align::Center)
+        .hexpand(true)
+        .build();
+    labels.append(
         &gtk::Label::builder()
             .label(title)
             .css_classes(["heading"])
             .halign(gtk::Align::Start)
             .build(),
     );
-    content.append(
+    labels.append(
         &gtk::Label::builder()
             .label(subtitle)
-            .css_classes(["dim-label"])
+            .css_classes(["dim-label", "caption"])
             .halign(gtk::Align::Start)
             .wrap(true)
             .xalign(0.0)
             .build(),
     );
-    card.append(&content);
-    card
+    content.append(&labels);
+    content.append(
+        &gtk::Image::builder()
+            .icon_name("go-next-symbolic")
+            .valign(gtk::Align::Center)
+            .css_classes(["dim-label"])
+            .build(),
+    );
+    let button = gtk::Button::builder()
+        .child(&content)
+        .has_frame(false)
+        .css_classes(["card", "yk-cap-card"])
+        .hexpand(true)
+        .build();
+    button.connect_clicked(move |_| navigate(target));
+    button
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -524,23 +650,35 @@ fn capability_button(
     let content = gtk::Box::builder()
         .orientation(gtk::Orientation::Horizontal)
         .spacing(14)
-        .margin_start(18)
-        .margin_end(18)
-        .margin_top(16)
-        .margin_bottom(16)
-        .width_request(280)
+        .margin_start(16)
+        .margin_end(16)
+        .margin_top(14)
+        .margin_bottom(14)
+        .width_request(260)
         .build();
-    content.append(
-        &gtk::Image::builder()
-            .icon_name(icon)
-            .pixel_size(28)
-            .valign(gtk::Align::Start)
-            .css_classes(["accent"])
-            .build(),
-    );
+    let icon_tray = adw::Bin::builder()
+        .width_request(38)
+        .height_request(38)
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::Center)
+        .hexpand(false)
+        .vexpand(false)
+        .css_classes(["yk-icon-tray"])
+        .child(
+            &gtk::Image::builder()
+                .icon_name(icon)
+                .pixel_size(20)
+                .halign(gtk::Align::Center)
+                .valign(gtk::Align::Center)
+                .css_classes(["accent"])
+                .build(),
+        )
+        .build();
+    content.append(&icon_tray);
     let labels = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(4)
+        .valign(gtk::Align::Center)
         .hexpand(true)
         .build();
     let title_row = gtk::Box::builder()
@@ -593,7 +731,7 @@ fn capability_button(
     let button = gtk::Button::builder()
         .child(&content)
         .has_frame(false)
-        .css_classes(["card"])
+        .css_classes(["card", "yk-cap-card"])
         .hexpand(true)
         .build();
     button.connect_clicked(move |_| navigate(target));
@@ -674,33 +812,138 @@ fn device_identity(key: &YubiKey) -> String {
     }
 }
 
-fn centered_label(text: &str, classes: &[&str], max_width: i32) -> gtk::Label {
-    gtk::Label::builder()
-        .label(text)
-        .css_classes(classes)
-        .halign(gtk::Align::Center)
-        .justify(gtk::Justification::Center)
-        .wrap(true)
-        .max_width_chars(max_width / 10)
-        .build()
-}
-
-fn illustration(svg: &'static [u8], width: i32, height: i32) -> gtk::Picture {
+fn illustration(svg: &'static [u8], width: i32, height: i32) -> gtk::Box {
     let bytes = glib::Bytes::from_static(svg);
     let picture = gtk::Picture::builder()
-        .width_request(width)
-        .height_request(height)
         .content_fit(gtk::ContentFit::Contain)
         .can_shrink(true)
         .build();
     if let Ok(texture) = gdk::Texture::from_bytes(&bytes) {
         picture.set_paintable(Some(&texture));
     }
-    picture
+    let frame = gtk::Box::builder()
+        .width_request(width)
+        .height_request(height)
+        .halign(gtk::Align::Start)
+        .valign(gtk::Align::Center)
+        .hexpand(false)
+        .vexpand(false)
+        .build();
+    frame.append(&picture);
+    frame
 }
 
 fn clear_box(container: &gtk::Box) {
     while let Some(child) = container.last_child() {
         container.remove(&child);
+    }
+}
+
+pub fn protection_summary(snapshot: &HomeSnapshot, inspected_ssh_keys: Option<usize>) -> String {
+    let mut active = Vec::new();
+    if enrollment_count(snapshot, "gdm") > 0 {
+        active.push(i18n("Sign-in"));
+    }
+    if !snapshot.passwordless_sudo && enrollment_count(snapshot, "sudo") > 0 {
+        active.push("sudo".to_string());
+    }
+    if inspected_ssh_keys.is_some_and(|count| count > 0) {
+        active.push("SSH".to_string());
+    }
+    if snapshot.git_status.enabled() {
+        active.push("Git".to_string());
+    }
+
+    if snapshot.passwordless_sudo {
+        if active.is_empty() {
+            return i18n("sudo authentication is bypassed");
+        }
+        return i18n_fmt(
+            &i18n("sudo authentication is bypassed · Protected: {0}"),
+            &[&active.join(" · ")],
+        );
+    }
+
+    if active.is_empty() {
+        i18n_fmt(&i18n("Ready to protect {0}"), &[&snapshot.username])
+    } else {
+        i18n_fmt(&i18n("Protected: {0}"), &[&active.join(" · ")])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_snapshot(
+        enrollments: Vec<Enrollment>,
+        passwordless_sudo: bool,
+        git_enabled: bool,
+    ) -> HomeSnapshot {
+        HomeSnapshot {
+            username: "anduin".to_string(),
+            devices: Ok(Vec::new()),
+            enrollments,
+            gdm_mode: GdmSignInMode::LockScreenOnly,
+            passwordless_sudo,
+            git_status: git_signing::GitStatus {
+                available: true,
+                values: if git_enabled {
+                    git_signing::GitValues {
+                        format: Some("ssh".to_string()),
+                        signing_key: Some("key::sk-ecdsa".to_string()),
+                        sign_commits: Some("true".to_string()),
+                        sign_tags: Some("true".to_string()),
+                    }
+                } else {
+                    git_signing::GitValues::default()
+                },
+            },
+        }
+    }
+
+    #[test]
+    fn protection_summary_highlights_active_layers_and_passwordless_warning() {
+        let none = sample_snapshot(vec![], false, false);
+        assert!(protection_summary(&none, None).contains("anduin"));
+
+        let protected = sample_snapshot(
+            vec![
+                Enrollment {
+                    username: "anduin".into(),
+                    purpose: "gdm".into(),
+                    serial: "123".into(),
+                    credential: "c".into(),
+                },
+                Enrollment {
+                    username: "anduin".into(),
+                    purpose: "sudo".into(),
+                    serial: "123".into(),
+                    credential: "c".into(),
+                },
+            ],
+            false,
+            true,
+        );
+        let summary = protection_summary(&protected, Some(1));
+        assert!(summary.contains("Sign-in"));
+        assert!(summary.contains("sudo"));
+        assert!(summary.contains("SSH"));
+        assert!(summary.contains("Git"));
+
+        let bypass = sample_snapshot(
+            vec![Enrollment {
+                username: "anduin".into(),
+                purpose: "gdm".into(),
+                serial: "123".into(),
+                credential: "c".into(),
+            }],
+            true,
+            false,
+        );
+        let bypass_summary = protection_summary(&bypass, None);
+        assert!(bypass_summary.contains("bypassed"));
+        assert!(bypass_summary.contains("Sign-in"));
+        assert!(!bypass_summary.contains("· sudo"));
     }
 }
