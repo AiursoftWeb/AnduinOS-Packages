@@ -82,6 +82,29 @@ class StartupTests(unittest.TestCase):
         self.assertTrue(created["bypass_payment"])
         self.assertEqual(created["sys_argv"], ["anduinos-oobe"])
 
+    def test_force_edition_standard_downgrades_oobe_preview_only(self):
+        oobe_shell = oobe._oobe_shell
+        pro_status = mock.Mock(is_pro_edition=True, licensed=True)
+        std_status = mock.Mock(is_pro_edition=False, licensed=False)
+
+        with mock.patch("anduinos_license.state.read_system_license", return_value=pro_status):
+            for val in ("standard", "STANDARD", " community "):
+                with mock.patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": val}, clear=False):
+                    self.assertTrue(oobe_shell.is_forced_standard_edition())
+                    self.assertFalse(oobe_shell.detect_pro_edition())
+
+            with mock.patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": ""}, clear=False):
+                self.assertFalse(oobe_shell.is_forced_standard_edition())
+                self.assertTrue(oobe_shell.detect_pro_edition())
+
+        # Security guard: ANDUINOS_FORCE_EDITION=pro must NEVER spoof Pro entitlement
+        with (
+            mock.patch("anduinos_license.state.read_system_license", return_value=std_status),
+            mock.patch.dict(os.environ, {"ANDUINOS_FORCE_EDITION": "pro"}, clear=False),
+        ):
+            self.assertFalse(oobe_shell.is_forced_standard_edition())
+            self.assertFalse(oobe_shell.detect_pro_edition())
+
 
 if __name__ == "__main__":
     unittest.main()

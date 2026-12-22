@@ -259,9 +259,24 @@ def _pro_icon_path() -> Path | None:
     return _icon_path()
 
 
+_STANDARD_EDITION_OVERRIDES = frozenset({"standard", "community"})
+
+
 def _default_etc_dir() -> Path:
     override = os.environ.get("AOSVER_ETC_DIR", "").strip()
     return Path(override) if override else SYSTEM_ETC_DIR
+
+
+def _read_gui_license_status(etc_dir: Path) -> LicenseStatus:
+    """Read license status for GUI display, honoring downgrade-only standard preview."""
+    override = os.environ.get("ANDUINOS_FORCE_EDITION", "").strip().lower()
+    if override in _STANDARD_EDITION_OVERRIDES:
+        return LicenseStatus(
+            state=SystemLicenseState.COMMUNITY,
+            licensed=False,
+            is_pro_edition=False,
+        )
+    return read_system_license(etc_dir)
 
 
 def _print_cli_status(etc_dir: Path, *, as_json: bool) -> int:
@@ -1244,7 +1259,7 @@ def _build_gtk_app():
 
             self._etc_dir = etc_dir or _default_etc_dir()
             self._status_reader = status_reader or (
-                lambda: read_system_license(self._etc_dir)
+                lambda: _read_gui_license_status(self._etc_dir)
             )
             self._overview_reader = overview_reader or collect_system_overview
             self._entitlements_reader = entitlements_reader or detect_pro_entitlements
