@@ -26,6 +26,7 @@ pub enum DriveMedia {
     Nvme,
     SataSsd,
     Hdd,
+    Bcache,
     VirtIo,
     Emmc,
 }
@@ -63,6 +64,7 @@ impl DriveTopology {
             DriveMedia::Nvme => "NVMe",
             DriveMedia::SataSsd => "SATA SSD",
             DriveMedia::Hdd => "3.5\" HDD",
+            DriveMedia::Bcache => "bcache",
             DriveMedia::VirtIo => "VirtIO Disk",
             DriveMedia::Emmc => "eMMC",
         }
@@ -401,8 +403,8 @@ pub fn strip_partition_suffix(name: &str) -> Option<String> {
     {
         return None;
     }
-    // nvme0n1p3 -> nvme0n1, mmcblk0p2 -> mmcblk0
-    if name.starts_with("nvme") || name.starts_with("mmcblk") {
+    // nvme0n1p3 -> nvme0n1, mmcblk0p2 -> mmcblk0, bcache0p1 -> bcache0, bcache0 -> bcache0
+    if name.starts_with("nvme") || name.starts_with("mmcblk") || name.starts_with("bcache") {
         if let Some(idx) = name.rfind('p') {
             if idx > 0 && name[idx + 1..].chars().all(|c| c.is_ascii_digit()) && !name[idx + 1..].is_empty() {
                 return Some(name[..idx].to_string());
@@ -514,6 +516,8 @@ fn probe_drives(swap_inv: &SwapInventory) -> Vec<DriveTopology> {
                 .unwrap_or(0);
             let media = if name.starts_with("nvme") {
                 DriveMedia::Nvme
+            } else if name.starts_with("bcache") {
+                DriveMedia::Bcache
             } else if name.starts_with("vd") || name.starts_with("xvd") {
                 DriveMedia::VirtIo
             } else if name.starts_with("mmcblk") {
@@ -793,6 +797,8 @@ mod tests {
         assert_eq!(strip_partition_suffix("nvme0n1p3").as_deref(), Some("nvme0n1"));
         assert_eq!(strip_partition_suffix("nvme0n1").as_deref(), Some("nvme0n1"));
         assert_eq!(strip_partition_suffix("mmcblk0p2").as_deref(), Some("mmcblk0"));
+        assert_eq!(strip_partition_suffix("bcache0").as_deref(), Some("bcache0"));
+        assert_eq!(strip_partition_suffix("bcache0p1").as_deref(), Some("bcache0"));
         assert_eq!(strip_partition_suffix("sda2").as_deref(), Some("sda"));
         assert_eq!(strip_partition_suffix("vda3").as_deref(), Some("vda"));
         assert_eq!(strip_partition_suffix("loop0"), None);

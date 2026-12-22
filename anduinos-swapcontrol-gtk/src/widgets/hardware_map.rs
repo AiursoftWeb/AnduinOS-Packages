@@ -746,9 +746,9 @@ fn draw_desktop(
     let visible_slots: Vec<&DimmSlotVisual> = topo.slots.iter().take(4).collect();
     let slot_count = visible_slots.len().max(1);
     let dimm_w = 44.0;
-    let pitch = 58.0;
+    let pitch = 61.0;
     let bay_total_w = (slot_count as f64 - 1.0) * pitch + dimm_w;
-    let bay_start_x = 288.0 + dx + ((3.0 * pitch + dimm_w) - bay_total_w) / 2.0;
+    let bay_start_x = 284.0 + dx + ((3.0 * pitch + dimm_w) - bay_total_w) / 2.0;
 
     let has_zram = bd.zram_disk_size > 0;
     let mb_has_swap = mb_drive.is_some_and(|d| d.has_swap());
@@ -849,7 +849,8 @@ fn draw_desktop(
         } else {
             String::new()
         };
-        draw_dimm_v(area, cr, slot_x, 52.0, dimm_w, 196.0, &cap, ram_segs, slot.populated, hovered, p);
+        let label_size = if slot_count >= 4 { 9.8 } else { 11.5 };
+        draw_dimm_v(area, cr, slot_x, 52.0, dimm_w, 196.0, &cap, label_size, ram_segs, slot.populated, hovered, p);
         if slot.populated {
             zones.push(HitZone {
                 id,
@@ -1335,7 +1336,7 @@ fn draw_desktop_bay_drive(
     let _ = cr.stroke();
 
     match drive.media {
-        DriveMedia::Hdd => {
+        DriveMedia::Hdd | DriveMedia::Bcache => {
             let (px, py) = (x + 54.0, y + h / 2.0);
             cr.arc(px, py, 36.0, 0.0, 2.0 * PI);
             set_rgb(cr, p.chassis_inner);
@@ -1357,8 +1358,14 @@ fn draw_desktop_bay_drive(
             cr.arc(px, py, 10.0, 0.0, 2.0 * PI);
             set_rgb(cr, p.metal_lo);
             let _ = cr.fill_preserve();
-            set_rgba(cr, p.slot_stroke);
-            cr.set_line_width(1.0);
+            if drive.media == DriveMedia::Bcache {
+                // Subtle SSD-cache accent ring on the spindle hub for hybrid bcache arrays
+                set_rgb(cr, p.c_app);
+                cr.set_line_width(1.6);
+            } else {
+                set_rgba(cr, p.slot_stroke);
+                cr.set_line_width(1.0);
+            }
             let _ = cr.stroke();
 
             // Actuator arm
@@ -1387,7 +1394,7 @@ fn draw_desktop_bay_drive(
         }
     }
 
-    let text_x = if drive.media == DriveMedia::Hdd {
+    let text_x = if matches!(drive.media, DriveMedia::Hdd | DriveMedia::Bcache) {
         x + 104.0
     } else {
         x + 84.0
@@ -1475,6 +1482,7 @@ fn draw_dimm_v(
     w: f64,
     h: f64,
     cap: &str,
+    label_size: f64,
     segs: &[(f64, (f64, f64, f64))],
     populated: bool,
     hovered: bool,
@@ -1520,7 +1528,7 @@ fn draw_dimm_v(
     let _ = cr.fill();
 
     draw_seg_bar_v(cr, x + 6.0, y + 10.0, w - 12.0, h - 20.0, segs, p);
-    draw_text(area, cr, x + w / 2.0, y + h + 24.0, cap, 11.5, true, true, p.text_hi, 0.5);
+    draw_text(area, cr, x + w / 2.0, y + h + 24.0, cap, label_size, true, true, p.text_hi, 0.5);
 }
 
 fn draw_seg_bar_h(
