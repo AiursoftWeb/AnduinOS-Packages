@@ -600,10 +600,6 @@ msgstr "Αφαίρεση ιχνηλάτη"
 msgid "Remove from List"
 msgstr "Αφαίρεση από τη λίστα"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Αφαίρεση {count} μεταφορών;"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Αφαίρεση του «{name}»;"
@@ -860,33 +856,9 @@ msgstr "Συμπεριφορά κλεισίματος παραθύρου"
 msgid "Working"
 msgstr "Λειτουργεί"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Έχετε 1 ενεργή μεταφορά. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Έχετε {count} ενεργές μεταφορές. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} ομότιμος"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} ομότιμοι"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} επιλεγμένα"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} μεταφορά · {active} ενεργή"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} μεταφορές · {active} ενεργές"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Αναλογία {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} ενεργές"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} αρχεία"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Υπολειπόμενος χρόνος {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Διαμοιρασμός · ↑ {ul} · Αναλογία {rat
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} αποστολή"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} μεταφορές"
 
 msgid "Idle"
 msgstr "Αδρανής"
@@ -978,12 +942,6 @@ msgstr "Αποεπιλογή όλων"
 msgid "Hide Details"
 msgstr "Απόκρυψη λεπτομερειών"
 
-msgid "{count} transfer"
-msgstr "{count} μεταφορά"
-
-msgid "{count} transfers"
-msgstr "{count} μεταφορές"
-
 msgid "Existing Local Files Found"
 msgstr "Βρέθηκαν υπάρχοντα τοπικά αρχεία"
 
@@ -995,9 +953,6 @@ msgstr "Επαλήθευση & Διαμοιρασμός"
 
 msgid "Verify Files"
 msgstr "Επαλήθευση αρχείων"
-
-msgid "1 transfer needs attention"
-msgstr "1 μεταφορά χρειάζεται προσοχή"
 
 msgid "Already in Transfer List"
 msgstr "Υπάρχει ήδη στη λίστα μεταφορών"
@@ -1047,8 +1002,54 @@ msgstr "Οι μεταφορές με σφάλματα αποθήκευσης ή 
 msgid "Try a different search term or clear the filter."
 msgstr "Δοκιμάστε διαφορετικό όρο αναζήτησης ή εκκαθαρίστε το φίλτρο."
 
-msgid "{count} transfers need attention"
-msgstr "{count} μεταφορές χρειάζονται προσοχή"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} μεταφορά"
+msgstr[1] "{count} μεταφορές"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} ομότιμος"
+msgstr[1] "{count} ομότιμοι"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} μεταφορά · {active} ενεργή"
+msgstr[1] "{count} μεταφορές · {active} ενεργές"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} μεταφορά"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} μεταφορά"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} μεταφορές"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} μεταφορά χρειάζεται προσοχή"
+msgstr[1] "{count} μεταφορές χρειάζονται προσοχή"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Αφαίρεση {count} μεταφοράς;"
+msgstr[1] "Αφαίρεση {count} μεταφορών;"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Έχετε {count} ενεργή μεταφορά. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
+msgstr[1] "Έχετε {count} ενεργές μεταφορές. Θέλετε να γίνει ελαχιστοποίηση στην περιοχή ειδοποιήσεων ή πλήρης τερματισμός;"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} αρχείο"
+msgstr[1] "{size} · {count} αρχεία"
+
+msgid "{days}d {hours}h"
+msgstr "{days}η {hours}ω"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours}ω {mins}λ"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins}λ {secs}δ"
+
+msgid "{secs}s"
+msgstr "{secs}δ"

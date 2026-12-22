@@ -1,4 +1,7 @@
+import gettext
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,8 +31,19 @@ class LocalizationSourceTests(unittest.TestCase):
     def test_gettext_calls_exist_in_pot_template(self):
         pot = (ROOT / "po/anduinos-torrent-client.pot").read_text(encoding="utf-8")
         pot_ids = set(re.findall(r'^msgid "((?:[^"\\]|\\.)*)"$', pot, re.MULTILINE))
+        pot_plurals = set(
+            re.findall(
+                r'^msgid "((?:[^"\\]|\\.)*)"\nmsgid_plural "((?:[^"\\]|\\.)*)"$',
+                pot,
+                re.MULTILINE,
+            )
+        )
         missing = []
         call_re = re.compile(r'\bi18n(?:_f)?\(\s*"((?:[^"\\]|\\.)*)"')
+        plural_re = re.compile(
+            r'\bni18n(?:_f)?\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"',
+            re.DOTALL,
+        )
         for source in (ROOT / "crates/app/src").rglob("*.rs"):
             if source.name == "i18n.rs":
                 continue
@@ -40,6 +54,13 @@ class LocalizationSourceTests(unittest.TestCase):
                 if match.group(1) not in pot_ids:
                     line = prod_text.count("\n", 0, match.start()) + 1
                     missing.append(f"{source.relative_to(ROOT)}:{line}: {match.group(1)}")
+            for match in plural_re.finditer(prod_text):
+                pair = (match.group(1), match.group(2))
+                if pair not in pot_plurals:
+                    line = prod_text.count("\n", 0, match.start()) + 1
+                    missing.append(
+                        f"{source.relative_to(ROOT)}:{line}: plural {pair[0]!r} / {pair[1]!r}"
+                    )
         blp_re = re.compile(r'_\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
         for blp in (ROOT / "crates/app/src/ui").rglob("*.blp"):
             text = blp.read_text(encoding="utf-8")
@@ -51,6 +72,40 @@ class LocalizationSourceTests(unittest.TestCase):
             if dynamic_status not in pot_ids:
                 missing.append(f"tracker status missing from POT: {dynamic_status}")
         self.assertEqual([], missing)
+
+    def test_compiled_mo_plurals_and_eta_render_correctly(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+
+            def load_mo(locale_name: str) -> gettext.GNUTranslations:
+                po = ROOT / f"po/{locale_name}.po"
+                mo = tmp / f"{locale_name}.mo"
+                subprocess.run(
+                    ["msgfmt", "--check", str(po), "-o", str(mo)],
+                    check=True,
+                )
+                with mo.open("rb") as fh:
+                    return gettext.GNUTranslations(fh)
+
+            ru = load_mo("ru_RU")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 1), "{count} передача")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 2), "{count} передачи")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 5), "{count} передач")
+            self.assertEqual(ru.ngettext("{count} transfer", "{count} transfers", 21), "{count} передача")
+            self.assertEqual(ru.gettext("{hours}h {mins}m"), "{hours} ч {mins} мин")
+
+            pl = load_mo("pl_PL")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 1), "{count} peer")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 3), "{count} peery")
+            self.assertEqual(pl.ngettext("{count} peer", "{count} peers", 5), "{count} peerów")
+
+            ar = load_mo("ar_SA")
+            self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 2), "قرينان ({count})")
+            self.assertEqual(ar.ngettext("{count} peer", "{count} peers", 5), "{count} أقران")
+
+            zh = load_mo("zh_CN")
+            self.assertEqual(zh.gettext("{days}d {hours}h"), "{days}天 {hours}小时")
+            self.assertEqual(zh.gettext("{mins}m {secs}s"), "{mins}分 {secs}秒")
 
 
 if __name__ == "__main__":

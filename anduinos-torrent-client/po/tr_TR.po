@@ -600,10 +600,6 @@ msgstr "İzleyiciyi Kaldır"
 msgid "Remove from List"
 msgstr "Listeden Kaldır"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "{count} aktarım kaldırılsın mı?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "“{name}” kaldırılsın mı?"
@@ -860,33 +856,9 @@ msgstr "Pencere Kapatma Davranışı"
 msgid "Working"
 msgstr "Çalışıyor"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "1 etkin aktarımınız var. Sistem tepsisine küçültmek mi yoksa tamamen çıkmak mı istiyorsunuz?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "{count} etkin aktarımınız var. Sistem tepsisine küçültmek mi yoksa tamamen çıkmak mı istiyorsunuz?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} eş"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} eş"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} seçildi"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} aktarım · {active} etkin"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} aktarım · {active} etkin"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Oran {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} etkin"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} dosya"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Kalan süre {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Tohumlanıyor · ↑ {ul} · Oran {ratio} · {peers} eş"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} yükleme"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} aktarım"
 
 msgid "Idle"
 msgstr "Boşta"
@@ -978,12 +942,6 @@ msgstr "Hiçbirini Seçme"
 msgid "Hide Details"
 msgstr "Ayrıntıları Gizle"
 
-msgid "{count} transfer"
-msgstr "{count} aktarım"
-
-msgid "{count} transfers"
-msgstr "{count} aktarım"
-
 msgid "Existing Local Files Found"
 msgstr "Mevcut Yerel Dosyalar Bulundu"
 
@@ -995,9 +953,6 @@ msgstr "Doğrula ve Gönder"
 
 msgid "Verify Files"
 msgstr "Dosyaları Doğrula"
-
-msgid "1 transfer needs attention"
-msgstr "1 aktarım dikkat gerektiriyor"
 
 msgid "Already in Transfer List"
 msgstr "Zaten Aktarım Listesinde"
@@ -1047,8 +1002,54 @@ msgstr "Depolama veya izleyici hatası olan aktarımlar burada görünür."
 msgid "Try a different search term or clear the filter."
 msgstr "Farklı bir arama terimi deneyin veya filtreyi temizleyin."
 
-msgid "{count} transfers need attention"
-msgstr "{count} aktarım dikkat gerektiriyor"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} aktarım"
+msgstr[1] "{count} aktarım"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} eş"
+msgstr[1] "{count} eş"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} aktarım · {active} etkin"
+msgstr[1] "{count} aktarım · {active} etkin"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} aktarım"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} aktarım"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} aktarım"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} aktarım dikkat gerektiriyor"
+msgstr[1] "{count} aktarım dikkat gerektiriyor"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "{count} aktarım kaldırılsın mı?"
+msgstr[1] "{count} aktarım kaldırılsın mı?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "{count} etkin aktarımınız var. Sistem tepsisine küçültmek mi yoksa tamamen çıkmak mı istiyorsunuz?"
+msgstr[1] "{count} etkin aktarımınız var. Sistem tepsisine küçültmek mi yoksa tamamen çıkmak mı istiyorsunuz?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} dosya"
+msgstr[1] "{size} · {count} dosya"
+
+msgid "{days}d {hours}h"
+msgstr "{days} g {hours} sa"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} sa {mins} dk"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} dk {secs} sn"
+
+msgid "{secs}s"
+msgstr "{secs} sn"

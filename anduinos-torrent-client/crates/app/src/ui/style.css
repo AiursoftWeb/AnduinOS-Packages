@@ -603,6 +603,23 @@ window.atc-window.tinted .inspector-pane list.boxed-list > row {
   background-color: var(--atc-surface);
 }
 
+listview.inspector-files-list {
+  background: transparent;
+  padding: 10px 12px 14px 12px;
+}
+
+listview.inspector-files-list > row {
+  background-color: var(--atc-surface);
+  border: 1px solid var(--atc-surface-border);
+  border-radius: 10px;
+  margin: 0 0 6px 0;
+  padding: 8px 12px;
+}
+
+listview.inspector-files-list > row:hover {
+  background-color: var(--atc-surface-hover);
+}
+
 .hero-card {
   padding: 14px;
   border-radius: 14px;

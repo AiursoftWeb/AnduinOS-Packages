@@ -600,10 +600,6 @@ msgstr "Xóa tracker"
 msgid "Remove from List"
 msgstr "Gỡ bỏ khỏi danh sách"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Gỡ bỏ {count} truyền tải?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Gỡ bỏ “{name}”?"
@@ -860,33 +856,9 @@ msgstr "Hành vi khi đóng cửa sổ"
 msgid "Working"
 msgstr "Đang hoạt động"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Bạn đang có 1 truyền tải hoạt động. Bạn muốn thu nhỏ xuống khay hệ thống hay thoát hoàn toàn?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Bạn đang có {count} truyền tải hoạt động. Bạn muốn thu nhỏ xuống khay hệ thống hay thoát hoàn toàn?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} peer"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} peer"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "Đã chọn {count}"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} truyền tải · {active} đang hoạt động"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} truyền tải · {active} đang hoạt động"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Tỉ lệ {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} đang hoạt động"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} tệp"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Còn lại {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Đang seed · ↑ {ul} · Tỉ lệ {ratio} · {peers} peer"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · đã tải lên {up}"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} truyền tải"
 
 msgid "Idle"
 msgstr "Nhàn rỗi"
@@ -978,12 +942,6 @@ msgstr "Bỏ chọn tất cả"
 msgid "Hide Details"
 msgstr "Ẩn chi tiết"
 
-msgid "{count} transfer"
-msgstr "{count} truyền tải"
-
-msgid "{count} transfers"
-msgstr "{count} truyền tải"
-
 msgid "Existing Local Files Found"
 msgstr "Đã tìm thấy tệp cục bộ hiện có"
 
@@ -995,9 +953,6 @@ msgstr "Kiểm tra & Chia sẻ"
 
 msgid "Verify Files"
 msgstr "Kiểm tra tệp"
-
-msgid "1 transfer needs attention"
-msgstr "1 truyền tải cần chú ý"
 
 msgid "Already in Transfer List"
 msgstr "Đã có trong danh sách truyền tải"
@@ -1047,8 +1002,46 @@ msgstr "Các truyền tải gặp lỗi lưu trữ hoặc tracker sẽ xuất hi
 msgid "Try a different search term or clear the filter."
 msgstr "Hãy thử từ khóa tìm kiếm khác hoặc xóa bộ lọc."
 
-msgid "{count} transfers need attention"
-msgstr "{count} truyền tải cần chú ý"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} truyền tải"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} peer"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} truyền tải · {active} đang hoạt động"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} truyền tải"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} truyền tải"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} truyền tải cần chú ý"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Gỡ bỏ {count} truyền tải?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Bạn đang có {count} truyền tải hoạt động. Bạn muốn thu nhỏ xuống khay hệ thống hay thoát hoàn toàn?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} tệp"
+
+msgid "{days}d {hours}h"
+msgstr "{days} ngày {hours} giờ"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} giờ {mins} phút"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} phút {secs} giây"
+
+msgid "{secs}s"
+msgstr "{secs} giây"

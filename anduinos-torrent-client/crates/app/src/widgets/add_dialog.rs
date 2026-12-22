@@ -12,7 +12,7 @@ use gtk::{gio, glib};
 
 use crate::application::normalize_magnet_uri;
 use crate::format::{display_torrent_file_path, format_bytes};
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
 
 #[derive(Debug, Clone)]
 enum PendingSource {
@@ -448,8 +448,10 @@ impl AddDialog {
                 size_s
             } else {
                 let count_s = preview.files.len().to_string();
-                i18n_f(
+                ni18n_f(
+                    "{size} · {count} file",
                     "{size} · {count} files",
+                    preview.files.len() as u32,
                     &[("size", &size_s), ("count", &count_s)],
                 )
             };

@@ -323,24 +323,35 @@ template $AtcInspectorView: Adw.Bin {
             title: _("Files");
             icon-name: "folder-documents-symbolic";
 
-            child: ScrolledWindow {
-              hscrollbar-policy: never;
+            child: Stack files_stack {
+              StackPage {
+                name: "empty";
 
-              child: Box {
-                orientation: vertical;
-                margin-top: 10;
-                margin-bottom: 14;
-                margin-start: 12;
-                margin-end: 12;
-
-                ListBox files_list {
-                  selection-mode: none;
+                child: Adw.StatusPage {
+                  icon-name: "folder-documents-symbolic";
+                  title: _("Waiting for metadata…");
+                  description: _("File list will appear once magnet metadata is retrieved.");
 
                   styles [
-                    "boxed-list",
+                    "compact",
                   ]
-                }
-              };
+                };
+              }
+
+              StackPage {
+                name: "list";
+
+                child: ScrolledWindow {
+                  hscrollbar-policy: never;
+                  vexpand: true;
+
+                  child: ListView files_list_view {
+                    styles [
+                      "inspector-files-list",
+                    ]
+                  };
+                };
+              }
             };
           }
 

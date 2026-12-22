@@ -600,10 +600,6 @@ msgstr "Ukloni pratitelja"
 msgid "Remove from List"
 msgstr "Ukloni s popisa"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Ukloniti {count} prijenosa?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Ukloniti „{name}”?"
@@ -860,33 +856,9 @@ msgstr "Ponašanje pri zatvaranju prozora"
 msgid "Working"
 msgstr "Radi"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Imate 1 aktivan prijenos. Želite li minimizirati u sistemsku traku ili potpuno zatvoriti aplikaciju?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Imate {count} aktivnih prijenosa. Želite li minimizirati u sistemsku traku ili potpuno zatvoriti aplikaciju?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} sudionik"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} sudionika"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "Odabrano: {count}"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} prijenos · {active} aktivan"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} prijenosa · {active} aktivno"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Omjer {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} aktivno"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} datoteka"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Preostalo {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Dijeljenje · ↑ {ul} · Omjer {ratio} · {peers} sudionika"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} slanje"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} prijenosa"
 
 msgid "Idle"
 msgstr "Neaktivan"
@@ -978,12 +942,6 @@ msgstr "Poništi odabir"
 msgid "Hide Details"
 msgstr "Sakrij pojedinosti"
 
-msgid "{count} transfer"
-msgstr "{count} prijenos"
-
-msgid "{count} transfers"
-msgstr "{count} prijenosa"
-
 msgid "Existing Local Files Found"
 msgstr "Pronađene su postojeće lokalne datoteke"
 
@@ -995,9 +953,6 @@ msgstr "Provjeri i dijeli"
 
 msgid "Verify Files"
 msgstr "Provjeri datoteke"
-
-msgid "1 transfer needs attention"
-msgstr "1 prijenos zahtijeva pažnju"
 
 msgid "Already in Transfer List"
 msgstr "Već na popisu prijenosa"
@@ -1047,8 +1002,62 @@ msgstr "Prijenosi s greškama pohrane ili pratitelja prikazuju se ovdje."
 msgid "Try a different search term or clear the filter."
 msgstr "Pokušajte s drugim pojmom za pretraživanje ili očistite filtar."
 
-msgid "{count} transfers need attention"
-msgstr "{count} prijenosa zahtijeva pažnju"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} prijenos"
+msgstr[1] "{count} prijenosa"
+msgstr[2] "{count} prijenosa"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} sudionik"
+msgstr[1] "{count} sudionika"
+msgstr[2] "{count} sudionika"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} prijenos · {active} aktivan"
+msgstr[1] "{count} prijenosa · {active} aktivna"
+msgstr[2] "{count} prijenosa · {active} aktivnih"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} prijenos"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} prijenos"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} prijenosa"
+msgstr[2] "↓ {dl} · ↑ {ul} · {count} prijenosa"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} prijenos zahtijeva pažnju"
+msgstr[1] "{count} prijenosa zahtijevaju pažnju"
+msgstr[2] "{count} prijenosa zahtijeva pažnju"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Ukloniti {count} prijenos?"
+msgstr[1] "Ukloniti {count} prijenosa?"
+msgstr[2] "Ukloniti {count} prijenosa?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Imate {count} aktivan prijenos. Želite li minimizirati u sistemsku traku ili potpuno zatvoriti aplikaciju?"
+msgstr[1] "Imate {count} aktivna prijenosa. Želite li minimizirati u sistemsku traku ili potpuno zatvoriti aplikaciju?"
+msgstr[2] "Imate {count} aktivnih prijenosa. Želite li minimizirati u sistemsku traku ili potpuno zatvoriti aplikaciju?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} datoteka"
+msgstr[1] "{size} · {count} datoteke"
+msgstr[2] "{size} · {count} datoteka"
+
+msgid "{days}d {hours}h"
+msgstr "{days} d {hours} h"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} h {mins} min"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} min {secs} s"
+
+msgid "{secs}s"
+msgstr "{secs} s"

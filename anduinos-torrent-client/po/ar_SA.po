@@ -600,10 +600,6 @@ msgstr "إزالة المتعقب"
 msgid "Remove from List"
 msgstr "إزالة من القائمة"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "إزالة {count} عمليات نقل؟"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "إزالة «{name}»؟"
@@ -860,33 +856,9 @@ msgstr "سلوك إغلاق النافذة"
 msgid "Working"
 msgstr "يعمل"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "لديك عملية نقل نشطة واحدة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "لديك {count} عمليات نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} قرين"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} أقران"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "تم تحديد {count}"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} عملية نقل · {active} نشطة"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} عمليات نقل · {active} نشطة"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · النسبة {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} نشط"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} ملفات"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · الوقت المتبقي {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · جارٍ البذر · ↑ {ul} · النسبة {ratio} · {p
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} رفع"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} عمليات نقل"
 
 msgid "Idle"
 msgstr "خامل"
@@ -978,12 +942,6 @@ msgstr "إلغاء تحديد الكل"
 msgid "Hide Details"
 msgstr "إخفاء التفاصيل"
 
-msgid "{count} transfer"
-msgstr "{count} عملية نقل"
-
-msgid "{count} transfers"
-msgstr "{count} عمليات نقل"
-
 msgid "Existing Local Files Found"
 msgstr "تم العثور على ملفات محلية موجودة"
 
@@ -995,9 +953,6 @@ msgstr "تحقق وابدأ البذر"
 
 msgid "Verify Files"
 msgstr "تحقق من الملفات"
-
-msgid "1 transfer needs attention"
-msgstr "عملية نقل واحدة تتطلب الانتباه"
 
 msgid "Already in Transfer List"
 msgstr "موجود بالفعل في قائمة النقل"
@@ -1047,8 +1002,86 @@ msgstr "تظهر هنا عمليات النقل التي تحتوي على أخ�
 msgid "Try a different search term or clear the filter."
 msgstr "جرّب عبارة بحث أخرى أو امسح عامل التصفية."
 
-msgid "{count} transfers need attention"
-msgstr "{count} عمليات نقل تتطلب الانتباه"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} عملية نقل"
+msgstr[1] "{count} عملية نقل"
+msgstr[2] "عمليتا نقل ({count})"
+msgstr[3] "{count} عمليات نقل"
+msgstr[4] "{count} عملية نقل"
+msgstr[5] "{count} عملية نقل"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} قرين"
+msgstr[1] "{count} قرين"
+msgstr[2] "قرينان ({count})"
+msgstr[3] "{count} أقران"
+msgstr[4] "{count} قرينًا"
+msgstr[5] "{count} قرين"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} عملية نقل · {active} نشطة"
+msgstr[1] "{count} عملية نقل · {active} نشطة"
+msgstr[2] "عمليتا نقل ({count}) · {active} نشطة"
+msgstr[3] "{count} عمليات نقل · {active} نشطة"
+msgstr[4] "{count} عملية نقل · {active} نشطة"
+msgstr[5] "{count} عملية نقل · {active} نشطة"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} عملية نقل"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} عملية نقل"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} عملية نقل"
+msgstr[2] "↓ {dl} · ↑ {ul} · عمليتا نقل ({count})"
+msgstr[3] "↓ {dl} · ↑ {ul} · {count} عمليات نقل"
+msgstr[4] "↓ {dl} · ↑ {ul} · {count} عملية نقل"
+msgstr[5] "↓ {dl} · ↑ {ul} · {count} عملية نقل"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} عملية نقل تتطلب الانتباه"
+msgstr[1] "{count} عملية نقل تتطلب الانتباه"
+msgstr[2] "عمليتا نقل ({count}) تتطلبان الانتباه"
+msgstr[3] "{count} عمليات نقل تتطلب الانتباه"
+msgstr[4] "{count} عملية نقل تتطلب الانتباه"
+msgstr[5] "{count} عملية نقل تتطلب الانتباه"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "إزالة {count} عملية نقل؟"
+msgstr[1] "إزالة {count} عملية نقل؟"
+msgstr[2] "إزالة عمليتي نقل ({count})؟"
+msgstr[3] "إزالة {count} عمليات نقل؟"
+msgstr[4] "إزالة {count} عملية نقل؟"
+msgstr[5] "إزالة {count} عملية نقل؟"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "لديك {count} عملية نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+msgstr[1] "لديك {count} عملية نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+msgstr[2] "لديك عمليتا نقل نشطتان ({count}). هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+msgstr[3] "لديك {count} عمليات نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+msgstr[4] "لديك {count} عملية نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+msgstr[5] "لديك {count} عملية نقل نشطة. هل تريد التصغير إلى شريط النظام أم الإنهاء بالكامل؟"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} ملف"
+msgstr[1] "{size} · {count} ملف"
+msgstr[2] "{size} · ملفان ({count})"
+msgstr[3] "{size} · {count} ملفات"
+msgstr[4] "{size} · {count} ملفًا"
+msgstr[5] "{size} · {count} ملف"
+
+msgid "{days}d {hours}h"
+msgstr "{days} ي {hours} س"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} س {mins} د"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} د {secs} ث"
+
+msgid "{secs}s"
+msgstr "{secs} ث"

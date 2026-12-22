@@ -600,10 +600,6 @@ msgstr "Poista seurantapalvelin"
 msgid "Remove from List"
 msgstr "Poista luettelosta"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "Poistetaanko {count} siirtoa?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "Poistetaanko ”{name}”?"
@@ -860,33 +856,9 @@ msgstr "Ikkunan sulkemistoiminto"
 msgid "Working"
 msgstr "Toimii"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "Sinulla on 1 aktiivinen siirto. Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "Sinulla on {count} aktiivista siirtoa. Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "{count} vertainen"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "{count} vertaista"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count} valittu"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "{count} siirto · {active} aktiivinen"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "{count} siirtoa · {active} aktiivista"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · Jakosuhde {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active} aktiivista"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · {count} tiedostoa"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · Jäljellä {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · Jaetaan · ↑ {ul} · Jakosuhde {ratio} · {peers} vertaista
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} lähetetty"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · {count} siirtoa"
 
 msgid "Idle"
 msgstr "Toimeton"
@@ -978,12 +942,6 @@ msgstr "Poista valinnat"
 msgid "Hide Details"
 msgstr "Piilota tiedot"
 
-msgid "{count} transfer"
-msgstr "{count} siirto"
-
-msgid "{count} transfers"
-msgstr "{count} siirtoa"
-
 msgid "Existing Local Files Found"
 msgstr "Olemassa olevia paikallisia tiedostoja löytyi"
 
@@ -995,9 +953,6 @@ msgstr "Tarkista ja jaa"
 
 msgid "Verify Files"
 msgstr "Tarkista tiedostot"
-
-msgid "1 transfer needs attention"
-msgstr "1 siirto vaatii huomiota"
 
 msgid "Already in Transfer List"
 msgstr "Jo siirtoluettelossa"
@@ -1047,8 +1002,54 @@ msgstr "Tallennus- tai seurantapalvelinvirheitä sisältävät siirrot näkyvät
 msgid "Try a different search term or clear the filter."
 msgstr "Kokeile toista hakusanaa tai tyhjennä suodatin."
 
-msgid "{count} transfers need attention"
-msgstr "{count} siirtoa vaatii huomiota"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "{count} siirto"
+msgstr[1] "{count} siirtoa"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "{count} vertainen"
+msgstr[1] "{count} vertaista"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "{count} siirto · {active} aktiivinen"
+msgstr[1] "{count} siirtoa · {active} aktiivista"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · {count} siirto"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · {count} siirto"
+msgstr[1] "↓ {dl} · ↑ {ul} · {count} siirtoa"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "{count} siirto vaatii huomiota"
+msgstr[1] "{count} siirtoa vaatii huomiota"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "Poistetaanko {count} siirto?"
+msgstr[1] "Poistetaanko {count} siirtoa?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "Sinulla on {count} aktiivinen siirto. Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
+msgstr[1] "Sinulla on {count} aktiivista siirtoa. Haluatko pienentää ilmoitusalueelle vai lopettaa kokonaan?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · {count} tiedosto"
+msgstr[1] "{size} · {count} tiedostoa"
+
+msgid "{days}d {hours}h"
+msgstr "{days} pv {hours} t"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours} t {mins} min"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins} min {secs} s"
+
+msgid "{secs}s"
+msgstr "{secs} s"

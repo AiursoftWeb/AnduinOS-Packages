@@ -600,10 +600,6 @@ msgstr "트래커 제거"
 msgid "Remove from List"
 msgstr "목록에서 제거"
 
-#: crates/app/src/window.rs:1445
-msgid "Remove {count} transfers?"
-msgstr "전송 {count}개를 제거하시겠습니까?"
-
 #: crates/app/src/window.rs:1442
 msgid "Remove “{name}”?"
 msgstr "“{name}”을(를) 제거하시겠습니까?"
@@ -860,33 +856,9 @@ msgstr "창 닫기 동작"
 msgid "Working"
 msgstr "작동 중"
 
-#: crates/app/src/window.rs:1505
-msgid "You have 1 active transfer. Do you want to minimize to the system tray or quit completely?"
-msgstr "활성 전송이 1개 있습니다. 시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
-
-#: crates/app/src/window.rs:1508
-msgid "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
-msgstr "활성 전송이 {count}개 있습니다. 시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
-
-#: crates/app/src/widgets/inspector_view.rs:734
-msgid "{count} peer"
-msgstr "피어 {count}"
-
-#: crates/app/src/widgets/inspector_view.rs:736
-msgid "{count} peers"
-msgstr "피어 {count}"
-
 #: crates/app/src/window.rs:1266
 msgid "{count} selected"
 msgstr "{count}개 선택됨"
-
-#: crates/app/src/window.rs:724
-msgid "{count} transfer · {active} active"
-msgstr "전송 {count}개 · {active}개 활성"
-
-#: crates/app/src/window.rs:729
-msgid "{count} transfers · {active} active"
-msgstr "전송 {count}개 · {active}개 활성"
 
 #: crates/app/src/window.rs:691
 msgid "{count} waiting for peers"
@@ -936,10 +908,6 @@ msgstr "{size} · 비율 {ratio}"
 msgid "{size} · {active} active"
 msgstr "{size} · {active}개 활성"
 
-#: crates/app/src/widgets/add_dialog.rs:299
-msgid "{size} · {count} files"
-msgstr "{size} · 파일 {count}개"
-
 #: crates/app/src/widgets/inspector_view.rs:474
 msgid "{state} · ETA {eta}"
 msgstr "{state} · 예상 남은 시간 {eta}"
@@ -955,10 +923,6 @@ msgstr "{total} · 시딩 중 · ↑ {ul} · 비율 {ratio} · 피어 {peers}"
 #: crates/app/src/window.rs:670
 msgid "↑ {rate} · {up} up"
 msgstr "↑ {rate} · {up} 업로드"
-
-#: crates/app/src/application.rs:373
-msgid "↓ {dl} · ↑ {ul} · {count} transfers"
-msgstr "↓ {dl} · ↑ {ul} · 전송 {count}개"
 
 msgid "Idle"
 msgstr "유휴"
@@ -978,12 +942,6 @@ msgstr "모두 해제"
 msgid "Hide Details"
 msgstr "세부 정보 숨기기"
 
-msgid "{count} transfer"
-msgstr "전송 {count}개"
-
-msgid "{count} transfers"
-msgstr "전송 {count}개"
-
 msgid "Existing Local Files Found"
 msgstr "기존 로컬 파일 발견"
 
@@ -995,9 +953,6 @@ msgstr "검사 및 시딩"
 
 msgid "Verify Files"
 msgstr "파일 검사"
-
-msgid "1 transfer needs attention"
-msgstr "전송 1개에 주의가 필요합니다"
 
 msgid "Already in Transfer List"
 msgstr "이미 전송 목록에 있음"
@@ -1047,8 +1002,46 @@ msgstr "저장소 또는 트래커 오류가 발생한 전송이 여기에 표�
 msgid "Try a different search term or clear the filter."
 msgstr "다른 검색어를 입력하거나 필터를 지워 보세요."
 
-msgid "{count} transfers need attention"
-msgstr "전송 {count}개에 주의가 필요합니다"
+msgid "{count} transfer"
+msgid_plural "{count} transfers"
+msgstr[0] "전송 {count}개"
+
+msgid "{count} peer"
+msgid_plural "{count} peers"
+msgstr[0] "피어 {count}"
+
+msgid "{count} transfer · {active} active"
+msgid_plural "{count} transfers · {active} active"
+msgstr[0] "전송 {count}개 · {active}개 활성"
 
 msgid "↓ {dl} · ↑ {ul} · {count} transfer"
-msgstr "↓ {dl} · ↑ {ul} · 전송 {count}개"
+msgid_plural "↓ {dl} · ↑ {ul} · {count} transfers"
+msgstr[0] "↓ {dl} · ↑ {ul} · 전송 {count}개"
+
+msgid "{count} transfer needs attention"
+msgid_plural "{count} transfers need attention"
+msgstr[0] "전송 {count}개에 주의가 필요합니다"
+
+msgid "Remove {count} transfer?"
+msgid_plural "Remove {count} transfers?"
+msgstr[0] "전송 {count}개를 제거하시겠습니까?"
+
+msgid "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?"
+msgid_plural "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?"
+msgstr[0] "활성 전송이 {count}개 있습니다. 시스템 트레이로 최소화하시겠습니까, 아니면 완전히 종료하시겠습니까?"
+
+msgid "{size} · {count} file"
+msgid_plural "{size} · {count} files"
+msgstr[0] "{size} · 파일 {count}개"
+
+msgid "{days}d {hours}h"
+msgstr "{days}일 {hours}시간"
+
+msgid "{hours}h {mins}m"
+msgstr "{hours}시간 {mins}분"
+
+msgid "{mins}m {secs}s"
+msgstr "{mins}분 {secs}초"
+
+msgid "{secs}s"
+msgstr "{secs}초"

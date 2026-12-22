@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 use std::sync::Arc;
 
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use anduinos_torrent_engine::{FilePriority, TorrentDetails, TorrentEngine, TorrentState};
-use gtk::glib;
+use gtk::{gio, glib, pango};
 
 use crate::config::kib_to_bps;
 use crate::format::{
@@ -15,7 +14,8 @@ use crate::format::{
     format_speed,
 };
 use crate::geoip;
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
+use crate::model::{index_to_priority, priority_to_index, FileEntryObject};
 use crate::widgets::{PieceMap, PieceMapTone};
 use crate::window::is_torrent_completed;
 
@@ -34,29 +34,217 @@ fn is_valid_tracker_url(url: &str) -> bool {
     false
 }
 
-fn priority_to_index(prio: FilePriority) -> u32 {
-    match prio {
-        FilePriority::Skip => 0,
-        FilePriority::Low => 1,
-        FilePriority::Normal => 2,
-        FilePriority::High => 3,
+type PriorityChangedCallback = Box<dyn Fn(String, i32, FilePriority)>;
+
+mod file_row_imp {
+    use super::*;
+
+    #[derive(Default)]
+    pub struct InspectorFileRow {
+        pub check: RefCell<Option<gtk::CheckButton>>,
+        pub title_label: RefCell<Option<gtk::Label>>,
+        pub subtitle_label: RefCell<Option<gtk::Label>>,
+        pub dropdown: RefCell<Option<gtk::DropDown>>,
+        pub bound: RefCell<Option<(FileEntryObject, glib::SignalHandlerId)>>,
+        pub syncing: Cell<bool>,
+        pub on_priority_changed: RefCell<Option<PriorityChangedCallback>>,
     }
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for InspectorFileRow {
+        const NAME: &'static str = "AtcInspectorFileRow";
+        type Type = super::InspectorFileRow;
+        type ParentType = gtk::Box;
+    }
+
+    impl ObjectImpl for InspectorFileRow {
+        fn constructed(&self) {
+            self.parent_constructed();
+            let obj = self.obj();
+            obj.set_orientation(gtk::Orientation::Horizontal);
+            obj.set_spacing(10);
+
+            let check = gtk::CheckButton::builder()
+                .valign(gtk::Align::Center)
+                .build();
+
+            let text_box = gtk::Box::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .spacing(2)
+                .hexpand(true)
+                .valign(gtk::Align::Center)
+                .build();
+
+            let title_label = gtk::Label::builder()
+                .xalign(0.0)
+                .hexpand(true)
+                .wrap(true)
+                .wrap_mode(pango::WrapMode::WordChar)
+                .lines(2)
+                .ellipsize(pango::EllipsizeMode::Middle)
+                .build();
+
+            let subtitle_label = gtk::Label::builder()
+                .xalign(0.0)
+                .css_classes(["caption", "dim-label", "numeric"])
+                .build();
+
+            text_box.append(&title_label);
+            text_box.append(&subtitle_label);
+
+            let prio_labels = [i18n("Skip"), i18n("Low"), i18n("Normal"), i18n("High")];
+            let prio_refs: Vec<&str> = prio_labels.iter().map(String::as_str).collect();
+            let dropdown = gtk::DropDown::from_strings(&prio_refs);
+            dropdown.set_valign(gtk::Align::Center);
+
+            obj.append(&check);
+            obj.append(&text_box);
+            obj.append(&dropdown);
+
+            check.connect_toggled(glib::clone!(
+                #[weak]
+                obj,
+                move |btn| {
+                    let imp = obj.imp();
+                    if imp.syncing.get() {
+                        return;
+                    }
+                    let target = if btn.is_active() {
+                        FilePriority::Normal
+                    } else {
+                        FilePriority::Skip
+                    };
+                    imp.syncing.set(true);
+                    if let Some(dd) = imp.dropdown.borrow().as_ref() {
+                        dd.set_selected(priority_to_index(target));
+                    }
+                    imp.syncing.set(false);
+
+                    let info = imp.bound.borrow().as_ref().map(|(entry, _)| {
+                        entry.set_priority_local(target);
+                        (entry.info_hash(), entry.file_index())
+                    });
+                    if let (Some((hash, idx)), Some(cb)) =
+                        (info, imp.on_priority_changed.borrow().as_ref())
+                    {
+                        cb(hash, idx, target);
+                    }
+                }
+            ));
+
+            dropdown.connect_selected_notify(glib::clone!(
+                #[weak]
+                obj,
+                move |dd| {
+                    let imp = obj.imp();
+                    if imp.syncing.get() {
+                        return;
+                    }
+                    let prio = index_to_priority(dd.selected());
+                    let want_active = prio != FilePriority::Skip;
+                    imp.syncing.set(true);
+                    if let Some(chk) = imp.check.borrow().as_ref() {
+                        if chk.is_active() != want_active {
+                            chk.set_active(want_active);
+                        }
+                    }
+                    imp.syncing.set(false);
+
+                    let info = imp.bound.borrow().as_ref().map(|(entry, _)| {
+                        entry.set_priority_local(prio);
+                        (entry.info_hash(), entry.file_index())
+                    });
+                    if let (Some((hash, idx)), Some(cb)) =
+                        (info, imp.on_priority_changed.borrow().as_ref())
+                    {
+                        cb(hash, idx, prio);
+                    }
+                }
+            ));
+
+            self.check.replace(Some(check));
+            self.title_label.replace(Some(title_label));
+            self.subtitle_label.replace(Some(subtitle_label));
+            self.dropdown.replace(Some(dropdown));
+        }
+
+        fn dispose(&self) {
+            self.obj().unbind();
+        }
+    }
+
+    impl WidgetImpl for InspectorFileRow {}
+    impl BoxImpl for InspectorFileRow {}
 }
 
-fn index_to_priority(idx: u32) -> FilePriority {
-    match idx {
-        0 => FilePriority::Skip,
-        1 => FilePriority::Low,
-        2 => FilePriority::Normal,
-        _ => FilePriority::High,
-    }
+glib::wrapper! {
+    pub struct InspectorFileRow(ObjectSubclass<file_row_imp::InspectorFileRow>)
+        @extends gtk::Widget, gtk::Box,
+        @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget, gtk::Orientable;
 }
 
-pub struct FileRowWidgets {
-    pub row: adw::ActionRow,
-    pub check: gtk::CheckButton,
-    pub dropdown: gtk::DropDown,
-    pub syncing: Rc<Cell<bool>>,
+impl InspectorFileRow {
+    fn new() -> Self {
+        glib::Object::new()
+    }
+
+    fn connect_priority_changed<F: Fn(String, i32, FilePriority) + 'static>(&self, f: F) {
+        self.imp().on_priority_changed.replace(Some(Box::new(f)));
+    }
+
+    fn sync_from_object(&self, entry: &FileEntryObject) {
+        let imp = self.imp();
+        imp.syncing.set(true);
+        if let Some(title) = imp.title_label.borrow().as_ref() {
+            let path = entry.display_path();
+            if title.text().as_str() != path {
+                title.set_text(&path);
+            }
+        }
+        if let Some(sub) = imp.subtitle_label.borrow().as_ref() {
+            sub.set_text(&format!(
+                "{} · {}",
+                format_bytes(entry.size()),
+                format_percent(entry.progress())
+            ));
+        }
+        let prio = entry.priority();
+        let want_active = prio != FilePriority::Skip;
+        if let Some(chk) = imp.check.borrow().as_ref() {
+            if chk.is_active() != want_active {
+                chk.set_active(want_active);
+            }
+        }
+        let want_idx = priority_to_index(prio);
+        if let Some(dd) = imp.dropdown.borrow().as_ref() {
+            if dd.selected() != want_idx {
+                dd.set_selected(want_idx);
+            }
+        }
+        imp.syncing.set(false);
+    }
+
+    fn bind(&self, entry: &FileEntryObject) {
+        self.unbind();
+        self.sync_from_object(entry);
+        let handler = entry.connect_notify_local(
+            Some("revision"),
+            glib::clone!(
+                #[weak(rename_to = row)]
+                self,
+                move |entry, _| {
+                    row.sync_from_object(entry);
+                }
+            ),
+        );
+        self.imp().bound.replace(Some((entry.clone(), handler)));
+    }
+
+    fn unbind(&self) {
+        if let Some((entry, handler)) = self.imp().bound.borrow_mut().take() {
+            entry.disconnect(handler);
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -128,7 +316,9 @@ mod imp {
         #[template_child]
         pub ul_limit_row: TemplateChild<adw::SpinRow>,
         #[template_child]
-        pub files_list: TemplateChild<gtk::ListBox>,
+        pub files_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub files_list_view: TemplateChild<gtk::ListView>,
         #[template_child]
         pub add_tracker_entry: TemplateChild<gtk::Entry>,
         #[template_child]
@@ -156,8 +346,8 @@ mod imp {
         pub last_files_sig: RefCell<String>,
         pub last_trackers_sig: RefCell<String>,
         pub last_peers_sig: RefCell<String>,
-        pub file_rows_key: RefCell<Option<(String, usize)>>,
-        pub file_rows: RefCell<Vec<FileRowWidgets>>,
+        pub files_store: RefCell<Option<gio::ListStore>>,
+        pub files_store_key: RefCell<Option<(String, usize)>>,
         pub last_details: RefCell<Option<TorrentDetails>>,
         pub(super) peer_sort_field: Cell<PeerSortField>,
         pub peer_sort_asc: Cell<bool>,
@@ -187,6 +377,7 @@ mod imp {
     impl ObjectImpl for InspectorView {
         fn constructed(&self) {
             self.parent_constructed();
+            self.obj().setup_files_list();
             self.obj().setup_signals();
         }
     }
@@ -224,6 +415,56 @@ impl InspectorView {
 
     pub fn connect_toast<F: Fn(String) + 'static>(&self, f: F) {
         self.imp().on_toast.replace(Some(Box::new(f)));
+    }
+
+    fn setup_files_list(&self) {
+        let imp = self.imp();
+        let store = gio::ListStore::new::<FileEntryObject>();
+        let selection = gtk::NoSelection::new(Some(store.clone()));
+
+        let factory = gtk::SignalListItemFactory::new();
+        factory.connect_setup(glib::clone!(
+            #[weak(rename_to = this)]
+            self,
+            move |_, item| {
+                let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+                let row = InspectorFileRow::new();
+                row.connect_priority_changed(glib::clone!(
+                    #[weak]
+                    this,
+                    move |hash, file_idx, prio| {
+                        if let Some(engine) = this.imp().engine.borrow().as_ref() {
+                            engine.set_file_priority(&hash, file_idx, prio);
+                        }
+                    }
+                ));
+                list_item.set_child(Some(&row));
+            }
+        ));
+
+        factory.connect_bind(move |_, item| {
+            let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+            let row = list_item
+                .child()
+                .and_downcast::<InspectorFileRow>()
+                .unwrap();
+            let entry = list_item
+                .item()
+                .and_downcast::<FileEntryObject>()
+                .unwrap();
+            row.bind(&entry);
+        });
+
+        factory.connect_unbind(move |_, item| {
+            let list_item = item.downcast_ref::<gtk::ListItem>().unwrap();
+            if let Some(row) = list_item.child().and_downcast::<InspectorFileRow>() {
+                row.unbind();
+            }
+        });
+
+        imp.files_list_view.set_model(Some(&selection));
+        imp.files_list_view.set_factory(Some(&factory));
+        imp.files_store.replace(Some(store));
     }
 
     fn setup_signals(&self) {
@@ -461,8 +702,11 @@ impl InspectorView {
         imp.last_files_sig.replace(String::new());
         imp.last_trackers_sig.replace(String::new());
         imp.last_peers_sig.replace(String::new());
-        imp.file_rows_key.replace(None);
-        imp.file_rows.borrow_mut().clear();
+        imp.files_store_key.replace(None);
+        if let Some(store) = imp.files_store.borrow().as_ref() {
+            store.remove_all();
+        }
+        imp.files_stack.set_visible_child_name("empty");
         imp.header_title.set_title(&i18n("Details"));
         imp.header_title.set_subtitle("");
         imp.content_stack.set_visible_child_name("empty");
@@ -641,138 +885,54 @@ impl InspectorView {
         }
         imp.last_files_sig.replace(sig);
 
-        let key = (details.summary.info_hash.clone(), details.files.len());
-        if !details.files.is_empty() && imp.file_rows_key.borrow().as_ref() == Some(&key) {
-            // Update existing rows in place so open priority dropdowns and scroll position survive.
-            let rows = imp.file_rows.borrow();
-            if rows.len() == details.files.len() {
-                for (widgets, f) in rows.iter().zip(details.files.iter()) {
-                    widgets.row.set_subtitle(&format!(
-                        "{} · {}",
-                        format_bytes(f.size),
-                        format_percent(f.progress)
-                    ));
-                    widgets.syncing.set(true);
-                    let want_active = f.priority != FilePriority::Skip;
-                    if widgets.check.is_active() != want_active {
-                        widgets.check.set_active(want_active);
-                    }
-                    let want_idx = priority_to_index(f.priority);
-                    if widgets.dropdown.selected() != want_idx {
-                        widgets.dropdown.set_selected(want_idx);
-                    }
-                    widgets.syncing.set(false);
-                }
-                return;
-            }
-        }
-
-        while let Some(child) = imp.files_list.first_child() {
-            imp.files_list.remove(&child);
-        }
-        imp.file_rows.borrow_mut().clear();
+        let Some(store) = imp.files_store.borrow().clone() else {
+            return;
+        };
 
         if details.files.is_empty() {
-            imp.file_rows_key.replace(None);
-            let empty_row = adw::ActionRow::builder()
-                .title(i18n("Waiting for metadata…"))
-                .subtitle(i18n("File list will appear once magnet metadata is retrieved."))
-                .build();
-            imp.files_list.append(&empty_row);
+            imp.files_store_key.replace(None);
+            if store.n_items() > 0 {
+                store.remove_all();
+            }
+            imp.files_stack.set_visible_child_name("empty");
+            return;
+        }
+
+        let key = (details.summary.info_hash.clone(), details.files.len());
+        if imp.files_store_key.borrow().as_ref() == Some(&key)
+            && store.n_items() as usize == details.files.len()
+        {
+            // Update model items in place: only visible bound rows refresh via `revision`.
+            for (pos, f) in details.files.iter().enumerate() {
+                if let Some(entry) = store.item(pos as u32).and_downcast::<FileEntryObject>() {
+                    entry.update(f.size, f.progress, f.priority);
+                }
+            }
+            imp.files_stack.set_visible_child_name("list");
             return;
         }
 
         let hash = details.summary.info_hash.clone();
-        let prio_labels = [i18n("Skip"), i18n("Low"), i18n("Normal"), i18n("High")];
-        let prio_refs: Vec<&str> = prio_labels.iter().map(String::as_str).collect();
-        let mut created_rows = Vec::with_capacity(details.files.len());
-
-        for f in &details.files {
-            let display_path = display_torrent_file_path(&details.summary.name, &f.path);
-            let row = adw::ActionRow::builder()
-                .title(display_path)
-                .subtitle(&format!(
-                    "{} · {}",
-                    format_bytes(f.size),
-                    format_percent(f.progress)
-                ))
-                .title_lines(2)
-                .use_markup(false)
-                .build();
-
-            let check = gtk::CheckButton::builder()
-                .active(f.priority != FilePriority::Skip)
-                .valign(gtk::Align::Center)
-                .build();
-
-            let prio_dropdown = gtk::DropDown::from_strings(&prio_refs);
-            prio_dropdown.set_valign(gtk::Align::Center);
-            prio_dropdown.set_selected(priority_to_index(f.priority));
-
-            // Shared re-entrancy guard prevents dropdown <-> checkbox cross-overwrite.
-            let syncing = Rc::new(Cell::new(false));
-            let file_idx = f.index;
-
-            let h1 = hash.clone();
-            let dd_ref = prio_dropdown.clone();
-            let sync_chk = syncing.clone();
-            check.connect_toggled(glib::clone!(
-                #[weak(rename_to = this)]
-                self,
-                move |btn| {
-                    if sync_chk.get() {
-                        return;
-                    }
-                    let target = if btn.is_active() {
-                        FilePriority::Normal
-                    } else {
-                        FilePriority::Skip
-                    };
-                    sync_chk.set(true);
-                    dd_ref.set_selected(priority_to_index(target));
-                    sync_chk.set(false);
-                    if let Some(engine) = this.imp().engine.borrow().as_ref() {
-                        engine.set_file_priority(&h1, file_idx, target);
-                    }
-                }
-            ));
-
-            let h2 = hash.clone();
-            let chk_ref = check.clone();
-            let sync_dd = syncing.clone();
-            prio_dropdown.connect_selected_notify(glib::clone!(
-                #[weak(rename_to = this)]
-                self,
-                move |dd| {
-                    if sync_dd.get() {
-                        return;
-                    }
-                    let prio = index_to_priority(dd.selected());
-                    let want_active = prio != FilePriority::Skip;
-                    if chk_ref.is_active() != want_active {
-                        sync_dd.set(true);
-                        chk_ref.set_active(want_active);
-                        sync_dd.set(false);
-                    }
-                    if let Some(engine) = this.imp().engine.borrow().as_ref() {
-                        engine.set_file_priority(&h2, file_idx, prio);
-                    }
-                }
-            ));
-
-            row.add_prefix(&check);
-            row.add_suffix(&prio_dropdown);
-            row.set_activatable_widget(Some(&check));
-            imp.files_list.append(&row);
-            created_rows.push(FileRowWidgets {
-                row,
-                check,
-                dropdown: prio_dropdown,
-                syncing,
-            });
-        }
-        imp.file_rows.replace(created_rows);
-        imp.file_rows_key.replace(Some(key));
+        let new_items: Vec<FileEntryObject> = details
+            .files
+            .iter()
+            .map(|f| {
+                let display_path =
+                    display_torrent_file_path(&details.summary.name, &f.path).to_string();
+                FileEntryObject::new(
+                    hash.clone(),
+                    f.index,
+                    display_path,
+                    f.size,
+                    f.progress,
+                    f.priority,
+                )
+            })
+            .collect();
+        let old_len = store.n_items();
+        store.splice(0, old_len, &new_items);
+        imp.files_store_key.replace(Some(key));
+        imp.files_stack.set_visible_child_name("list");
     }
 
     fn rebuild_trackers(&self, details: &TorrentDetails, force: bool) {
@@ -928,11 +1088,12 @@ impl InspectorView {
 
         let count = sorted.len();
         let count_s = count.to_string();
-        let count_text = if count == 1 {
-            i18n_f("{count} peer", &[("count", &count_s)])
-        } else {
-            i18n_f("{count} peers", &[("count", &count_s)])
-        };
+        let count_text = ni18n_f(
+            "{count} peer",
+            "{count} peers",
+            count as u32,
+            &[("count", &count_s)],
+        );
         imp.peers_count_label.set_text(&count_text);
 
         if sorted.is_empty() {

@@ -13,7 +13,7 @@ use gtk::{gdk, gio, glib};
 use crate::application::{normalize_magnet_uri, AtcApplication};
 use crate::config::effective_download_dir;
 use crate::format::{effective_target_size, format_bytes, format_speed};
-use crate::i18n::{i18n, i18n_f};
+use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::model::TorrentObject;
 use crate::widgets::{
     AddDialog, AddOutcome, DragOverlay, InspectorView, PreferencesDialog, RowAction, TorrentRow,
@@ -860,11 +860,12 @@ impl AtcWindow {
         // Update sidebar navigation titles, subtitles, and badges
         let count = store.n_items();
         let count_s_nav = count.to_string();
-        let nav_sub = if count == 1 {
-            i18n_f("{count} transfer", &[("count", &count_s_nav)])
-        } else {
-            i18n_f("{count} transfers", &[("count", &count_s_nav)])
-        };
+        let nav_sub = ni18n_f(
+            "{count} transfer",
+            "{count} transfers",
+            count,
+            &[("count", &count_s_nav)],
+        );
         imp.sidebar_title.set_subtitle(&nav_sub);
 
         imp.count_all_label.set_text(&count.to_string());
@@ -954,11 +955,14 @@ impl AtcWindow {
         };
         imp.sub_paused_label.set_text(&paused_sub);
 
-        let error_sub = if cnt_error == 1 {
-            i18n("1 transfer needs attention")
-        } else if cnt_error > 1 {
+        let error_sub = if cnt_error > 0 {
             let err_s = cnt_error.to_string();
-            i18n_f("{count} transfers need attention", &[("count", &err_s)])
+            ni18n_f(
+                "{count} transfer needs attention",
+                "{count} transfers need attention",
+                cnt_error as u32,
+                &[("count", &err_s)],
+            )
         } else {
             i18n("No errors")
         };
@@ -987,17 +991,12 @@ impl AtcWindow {
         // Update sidebar telemetry card
         let count_s = count.to_string();
         let active_s = active.to_string();
-        let status_summary = if count == 1 {
-            i18n_f(
-                "{count} transfer · {active} active",
-                &[("count", &count_s), ("active", &active_s)],
-            )
-        } else {
-            i18n_f(
-                "{count} transfers · {active} active",
-                &[("count", &count_s), ("active", &active_s)],
-            )
-        };
+        let status_summary = ni18n_f(
+            "{count} transfer · {active} active",
+            "{count} transfers · {active} active",
+            count,
+            &[("count", &count_s), ("active", &active_s)],
+        );
         imp.status_count_label.set_text(&status_summary);
         imp.status_dl_label
             .set_text(&format!("↓ {}", format_speed(total_dl)));
@@ -1269,11 +1268,7 @@ impl AtcWindow {
         if let Some(sel) = imp.selection.borrow().as_ref() {
             let n = sel.n_items();
             let n_s = n.to_string();
-            let sub = if n == 1 {
-                i18n_f("{count} transfer", &[("count", &n_s)])
-            } else {
-                i18n_f("{count} transfers", &[("count", &n_s)])
-            };
+            let sub = ni18n_f("{count} transfer", "{count} transfers", n, &[("count", &n_s)]);
             imp.view_title.set_subtitle(&sub);
 
             if n == 0 {
@@ -1751,7 +1746,12 @@ impl AtcWindow {
             i18n_f("Remove “{name}”?", &[("name", &targets[0].1)])
         } else {
             let count_s = targets.len().to_string();
-            i18n_f("Remove {count} transfers?", &[("count", &count_s)])
+            ni18n_f(
+                "Remove {count} transfer?",
+                "Remove {count} transfers?",
+                targets.len() as u32,
+                &[("count", &count_s)],
+            )
         };
 
         let delete_files_check = gtk::CheckButton::builder()
@@ -1810,12 +1810,12 @@ impl AtcWindow {
             .build();
 
         let active = self.imp().active_count.get();
-        let body = if active == 1 {
-            i18n("You have 1 active transfer. Do you want to minimize to the system tray or quit completely?")
-        } else if active > 1 {
+        let body = if active > 0 {
             let active_s = active.to_string();
-            i18n_f(
+            ni18n_f(
+                "You have {count} active transfer. Do you want to minimize to the system tray or quit completely?",
                 "You have {count} active transfers. Do you want to minimize to the system tray or quit completely?",
+                active as u32,
                 &[("count", &active_s)],
             )
         } else {
