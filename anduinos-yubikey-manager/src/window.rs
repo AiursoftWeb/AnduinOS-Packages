@@ -168,7 +168,7 @@ impl YubiKeyManagerWindow {
             .css_classes(["heading", "yk-sidebar-title"])
             .build();
         let brand_sub = gtk::Label::builder()
-            .label(i18n("Security Center"))
+            .label(i18n("YubiKey Security Center"))
             .halign(gtk::Align::Start)
             .ellipsize(gtk::pango::EllipsizeMode::End)
             .css_classes(["dim-label", "caption", "yk-sidebar-subtitle"])
