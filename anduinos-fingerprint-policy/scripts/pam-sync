@@ -1,0 +1,218 @@
+#!/usr/bin/python3
+"""Idempotently manage pam_fprintd entries for Polkit and local sudo PAM stacks."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+import tempfile
+
+
+START_MARKER = "# Managed by anduinos-fingerprint-policy"
+END_MARKER = "# End managed by anduinos-fingerprint-policy"
+PAM_LINE = (
+    "auth [success=done new_authtok_reqd=done module_unknown=ignore "
+    "default=ignore] pam_fprintd.so max-tries=2 timeout=10"
+)
+TARGET_SERVICES = ("polkit-1", "sudo", "sudo-i")
+VENDOR_FALLBACK_SERVICES = frozenset({"polkit-1"})
+
+
+def _active_lines(lines: list[str]) -> list[str]:
+    return [
+        line.strip()
+        for line in lines
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+
+
+def _has_active_fprintd(lines: list[str]) -> bool:
+    return any("pam_fprintd.so" in line for line in _active_lines(lines))
+
+
+def strip_managed_block(lines: list[str]) -> list[str]:
+    """Remove only blocks bounded by our explicit markers.
+
+    If a start marker is missing its matching end marker (e.g. due to a manual
+    edit), only an immediately following pam_fprintd.so line is stripped so
+    unrelated PAM directives such as ``@include common-auth`` are never lost.
+    """
+    result: list[str] = []
+    index = 0
+    total = len(lines)
+    while index < total:
+        if lines[index].strip() == START_MARKER:
+            index += 1
+            end_index = None
+            probe = index
+            while probe < total:
+                probe_stripped = lines[probe].strip()
+                if probe_stripped == END_MARKER:
+                    end_index = probe
+                    break
+                if probe_stripped == START_MARKER:
+                    break
+                probe += 1
+            if end_index is not None:
+                index = end_index + 1
+                continue
+            if index < total and "pam_fprintd.so" in lines[index]:
+                index += 1
+            continue
+        result.append(lines[index])
+        index += 1
+    return result
+
+
+def build_managed_block() -> list[str]:
+    return [START_MARKER, PAM_LINE, END_MARKER]
+
+
+def _atomic_write(path: Path, content: str, mode: int = 0o644) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(tmp_name, mode)
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _common_auth_enables_fprintd(pam_dir: Path) -> bool:
+    common_auth = pam_dir / "common-auth"
+    if common_auth.is_symlink() or not common_auth.is_file():
+        return False
+    return _has_active_fprintd(common_auth.read_text(encoding="utf-8").splitlines())
+
+
+def _read_vendor_lines(vendor_pam_dir: Path | None, service: str) -> list[str] | None:
+    if vendor_pam_dir is None or service not in VENDOR_FALLBACK_SERVICES:
+        return None
+    vendor_path = vendor_pam_dir / service
+    if vendor_path.is_symlink() or not vendor_path.is_file():
+        return None
+    return vendor_path.read_text(encoding="utf-8").splitlines()
+
+
+def _find_common_auth_index(lines: list[str]) -> int | None:
+    return next(
+        (
+            idx
+            for idx, line in enumerate(lines)
+            if not line.lstrip().startswith("#")
+            and "@include" in line
+            and "common-auth" in line
+        ),
+        None,
+    )
+
+
+def sync_service(
+    pam_dir: Path,
+    service: str,
+    *,
+    enable: bool,
+    vendor_pam_dir: Path | None = None,
+) -> str:
+    """Apply or remove the managed fingerprint PAM block for one service."""
+    path = pam_dir / service
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        return "skipped-unsafe"
+
+    vendor_lines = _read_vendor_lines(vendor_pam_dir, service)
+
+    if not path.exists():
+        if not enable:
+            return "missing"
+        if _common_auth_enables_fprintd(pam_dir):
+            return "skipped-common-auth"
+        if vendor_lines is None:
+            return "missing"
+        if _has_active_fprintd(vendor_lines):
+            return "skipped-vendor"
+        common_auth_idx = _find_common_auth_index(vendor_lines)
+        if common_auth_idx is None:
+            return "skipped-no-anchor"
+        updated = list(vendor_lines)
+        updated[common_auth_idx:common_auth_idx] = build_managed_block()
+        _atomic_write(path, "\n".join(updated) + "\n", 0o644)
+        return "created"
+
+    original_text = path.read_text(encoding="utf-8")
+    original_lines = original_text.splitlines()
+    mode = path.stat().st_mode & 0o777
+    stripped = strip_managed_block(original_lines)
+
+    if not enable:
+        if stripped == original_lines:
+            return "unchanged"
+        if vendor_lines is not None and stripped == vendor_lines:
+            path.unlink()
+            return "removed-file"
+        _atomic_write(path, "\n".join(stripped) + "\n", mode)
+        return "removed"
+
+    # Never duplicate pam_fprintd if already enabled globally in common-auth
+    # or configured manually by the local administrator in this service file.
+    if _common_auth_enables_fprintd(pam_dir):
+        if stripped != original_lines:
+            if vendor_lines is not None and stripped == vendor_lines:
+                path.unlink()
+                return "removed-deferred-common-auth"
+            _atomic_write(path, "\n".join(stripped) + "\n", mode)
+            return "deferred-common-auth"
+        return "skipped-common-auth"
+
+    if _has_active_fprintd(stripped):
+        return "skipped-manual"
+
+    common_auth_idx = _find_common_auth_index(stripped)
+    if common_auth_idx is None:
+        return "skipped-no-anchor"
+
+    updated = list(stripped)
+    updated[common_auth_idx:common_auth_idx] = build_managed_block()
+    new_text = "\n".join(updated) + "\n"
+    if new_text == original_text:
+        return "unchanged"
+    _atomic_write(path, new_text, mode)
+    return "applied"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Manage AnduinOS fingerprint PAM blocks."
+    )
+    parser.add_argument("action", choices=("apply", "remove"))
+    parser.add_argument("--pam-dir", default="/etc/pam.d", help="Target PAM directory")
+    parser.add_argument(
+        "--vendor-pam-dir",
+        default="/usr/lib/pam.d",
+        help="Vendor PAM directory used as baseline for polkit-1",
+    )
+    args = parser.parse_args(argv)
+
+    pam_dir = Path(args.pam_dir)
+    vendor_pam_dir = Path(args.vendor_pam_dir)
+    enable = args.action == "apply"
+    for service in TARGET_SERVICES:
+        sync_service(
+            pam_dir,
+            service,
+            enable=enable,
+            vendor_pam_dir=vendor_pam_dir,
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

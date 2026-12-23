@@ -434,6 +434,13 @@ anduinos-network-tweaks:
   variables:
     PACKAGE_DIR: anduinos-network-tweaks
 
+anduinos-fingerprint-policy:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-fingerprint-policy
+
 anduinos-kernel-parameters:
   extends: .publish
   needs:
@@ -875,6 +882,7 @@ anduinos-desktop:
     - anduinos-input-method-policy
     - anduinos-swap-config
     - anduinos-network-tweaks
+    - anduinos-fingerprint-policy
     - anduinos-uresourced
     - anduinos-desktop-apps
   variables:
