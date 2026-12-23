@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:39+0000\n"
+"POT-Creation-Date: 2026-12-23 13:50+0000\n"
 "PO-Revision-Date: 2026-09-09 12:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,195 +17,204 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/anduinos_control_panel/app.py:193 src/anduinos_control_panel/app.py:293
-#: src/anduinos_control_panel/app.py:410
+#: src/anduinos_control_panel/app.py:193 src/anduinos_control_panel/app.py:294
+#: src/anduinos_control_panel/app.py:411
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "Painel de Controle"
 
-#: src/anduinos_control_panel/app.py:290
+#: src/anduinos_control_panel/app.py:291
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:305
+#: src/anduinos_control_panel/app.py:306
 msgid "Search settings"
 msgstr "Pesquisar configurações"
 
-#: src/anduinos_control_panel/app.py:306 src/anduinos_control_panel/app.py:3232
+#: src/anduinos_control_panel/app.py:307 src/anduinos_control_panel/app.py:3253
 msgid "Search Control Panel"
 msgstr "Pesquisar no Painel de Controle"
 
-#: src/anduinos_control_panel/app.py:326 src/anduinos_control_panel/app.py:404
-#: src/anduinos_control_panel/app.py:639
+#: src/anduinos_control_panel/app.py:327 src/anduinos_control_panel/app.py:405
+#: src/anduinos_control_panel/app.py:640
 msgid "Control Panel Home"
 msgstr "Página Inicial do Painel de Controle"
 
-#: src/anduinos_control_panel/app.py:342 src/anduinos_control_panel/app.py:428
-#: src/anduinos_control_panel/app.py:598
+#: src/anduinos_control_panel/app.py:343 src/anduinos_control_panel/app.py:429
+#: src/anduinos_control_panel/app.py:599
 #: src/anduinos_control_panel/topics.py:77
 msgid "About AnduinOS"
 msgstr "Sobre o AnduinOS"
 
-#: src/anduinos_control_panel/app.py:429
+#: src/anduinos_control_panel/app.py:430
 msgid "About Control Panel"
 msgstr "Sobre o Painel de Controle"
 
-#: src/anduinos_control_panel/app.py:432
+#: src/anduinos_control_panel/app.py:433
 msgid "Main Menu"
 msgstr "Menu principal"
 
-#: src/anduinos_control_panel/app.py:465
+#: src/anduinos_control_panel/app.py:466
 msgid "Adjust your computer's settings"
 msgstr "Ajuste as configurações do seu computador"
 
-#: src/anduinos_control_panel/app.py:473
+#: src/anduinos_control_panel/app.py:474
 msgid "View by:"
 msgstr "Exibir por:"
 
-#: src/anduinos_control_panel/app.py:479
+#: src/anduinos_control_panel/app.py:480
 msgid "Category"
 msgstr "Categoria"
 
-#: src/anduinos_control_panel/app.py:482
+#: src/anduinos_control_panel/app.py:483
 msgid "Large Icons"
 msgstr "Ícones grandes"
 
-#: src/anduinos_control_panel/app.py:544
+#: src/anduinos_control_panel/app.py:545
 msgid "No settings found"
 msgstr "Nenhuma configuração encontrada"
 
-#: src/anduinos_control_panel/app.py:545
+#: src/anduinos_control_panel/app.py:546
 msgid "Try a different search."
 msgstr "Tente uma pesquisa diferente."
 
-#: src/anduinos_control_panel/app.py:728
+#: src/anduinos_control_panel/app.py:732
+#: src/anduinos_control_panel/gaming.py:940
+#: src/anduinos_control_panel/gaming.py:1092
 msgid "Installed"
 msgstr "Instalado"
 
-#: src/anduinos_control_panel/app.py:730
+#: src/anduinos_control_panel/app.py:734
+#: src/anduinos_control_panel/gaming.py:1003
+#: src/anduinos_control_panel/gaming.py:1077
+#: src/anduinos_control_panel/gaming.py:1098
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
 msgid "Not installed"
 msgstr "Não instalado"
 
-#: src/anduinos_control_panel/app.py:768
+#: src/anduinos_control_panel/app.py:744
+msgid "GameMode"
+msgstr "GameMode"
+
+#: src/anduinos_control_panel/app.py:775
 #: src/anduinos_control_panel/topics.py:340
 msgid "Manage application permissions with Flatseal"
 msgstr "Gerenciar as permissões dos aplicativos com o Flatseal"
 
-#: src/anduinos_control_panel/app.py:770
+#: src/anduinos_control_panel/app.py:777
 msgid "Install Flatseal to manage application permissions"
 msgstr "Instalar o Flatseal para gerenciar as permissões dos aplicativos"
 
-#: src/anduinos_control_panel/app.py:776
+#: src/anduinos_control_panel/app.py:783
 msgid "Open your Windows application environments"
 msgstr "Abrir seus ambientes de aplicativos do Windows"
 
-#: src/anduinos_control_panel/app.py:778
+#: src/anduinos_control_panel/app.py:785
 msgid "Install Bottles to run Windows applications"
 msgstr "Instalar o Bottles para executar aplicativos do Windows"
 
-#: src/anduinos_control_panel/app.py:791
+#: src/anduinos_control_panel/app.py:799
 msgid "Scan documents and select a scanner"
 msgstr "Digitalizar documentos e selecionar um digitalizador"
 
-#: src/anduinos_control_panel/app.py:793
+#: src/anduinos_control_panel/app.py:801
 msgid "Install Document Scanner"
 msgstr "Instalar o Digitalizador de documentos"
 
-#: src/anduinos_control_panel/app.py:804
+#: src/anduinos_control_panel/app.py:812
 msgid "Configure microphone, language, shortcut, and training"
 msgstr "Configurar microfone, idioma, atalho e calibração"
 
-#: src/anduinos_control_panel/app.py:806
+#: src/anduinos_control_panel/app.py:814
 msgid "Install private, offline speech-to-text"
 msgstr ""
 "Instalar conversão de fala em texto com proteção de privacidade e "
 "funcionamento offline"
 
-#: src/anduinos_control_panel/app.py:824
+#: src/anduinos_control_panel/app.py:832
 #: src/anduinos_control_panel/topics.py:209
 msgid "Configure NetworkManager connection profiles"
 msgstr "Configurar perfis de conexão do NetworkManager"
 
-#: src/anduinos_control_panel/app.py:826
+#: src/anduinos_control_panel/app.py:834
 msgid "Install Advanced Network Configuration"
 msgstr "Instalar Configuração Avançada de Rede"
 
-#: src/anduinos_control_panel/app.py:837
+#: src/anduinos_control_panel/app.py:845
 msgid "System and Security"
 msgstr "Sistema e Segurança"
 
-#: src/anduinos_control_panel/app.py:838
+#: src/anduinos_control_panel/app.py:846
 msgid "Network and Internet"
 msgstr "Rede e internet"
 
-#: src/anduinos_control_panel/app.py:839
+#: src/anduinos_control_panel/app.py:847
 msgid "Hardware and Drivers"
 msgstr "Hardware e drivers"
 
-#: src/anduinos_control_panel/app.py:840
+#: src/anduinos_control_panel/app.py:848
 msgid "Programs"
 msgstr "Programas"
 
-#: src/anduinos_control_panel/app.py:841
+#: src/anduinos_control_panel/app.py:849
 msgid "Appearance"
 msgstr "Aparência"
 
-#: src/anduinos_control_panel/app.py:842
+#: src/anduinos_control_panel/app.py:850
 msgid "User Accounts"
 msgstr "Contas de usuário"
 
-#: src/anduinos_control_panel/app.py:843
+#: src/anduinos_control_panel/app.py:851
 msgid "AI Stack"
 msgstr "Pilha de IA"
 
-#: src/anduinos_control_panel/app.py:844
+#: src/anduinos_control_panel/app.py:852
 msgid "Backup and Recovery"
 msgstr "Backup e recuperação"
 
-#: src/anduinos_control_panel/app.py:883
+#: src/anduinos_control_panel/app.py:891
 msgid "Open Deja Dup backups"
 msgstr "Abrir as cópias de segurança do Deja Dup"
 
-#: src/anduinos_control_panel/app.py:885
+#: src/anduinos_control_panel/app.py:893
 msgid "Install Deja Dup from the app store"
 msgstr "Instalar o Deja Dup pela loja de aplicativos"
 
-#: src/anduinos_control_panel/app.py:896 src/anduinos_control_panel/app.py:901
-#: src/anduinos_control_panel/app.py:919 src/anduinos_control_panel/app.py:933
-#: src/anduinos_control_panel/app.py:3279
+#: src/anduinos_control_panel/app.py:904 src/anduinos_control_panel/app.py:909
+#: src/anduinos_control_panel/app.py:928 src/anduinos_control_panel/app.py:942
+#: src/anduinos_control_panel/app.py:3300
 msgid "Setting not found"
 msgstr "Configuração não encontrada"
 
-#: src/anduinos_control_panel/app.py:1314
+#: src/anduinos_control_panel/app.py:1323
 msgid "Search Results"
 msgstr "Resultados da Pesquisa"
 
-#: src/anduinos_control_panel/app.py:1329
-#: src/anduinos_control_panel/app.py:1340
+#: src/anduinos_control_panel/app.py:1338
 #: src/anduinos_control_panel/app.py:1349
+#: src/anduinos_control_panel/app.py:1358
 msgid "Could not open this setting"
 msgstr "Não foi possível abrir esta configuração"
 
-#: src/anduinos_control_panel/app.py:1348
-#: src/anduinos_control_panel/app.py:1520
+#: src/anduinos_control_panel/app.py:1357
+#: src/anduinos_control_panel/app.py:1529
 msgid "The application exited before it could be opened."
 msgstr "O aplicativo terminou antes de poder ser aberto."
 
-#: src/anduinos_control_panel/app.py:1355
+#: src/anduinos_control_panel/app.py:1364
 msgid "OK"
 msgstr "OK"
 
-#: src/anduinos_control_panel/app.py:1361
-#: src/anduinos_control_panel/app.py:1378
-#: src/anduinos_control_panel/app.py:2265
+#: src/anduinos_control_panel/app.py:1370
+#: src/anduinos_control_panel/app.py:1387
+#: src/anduinos_control_panel/app.py:2274
 #, python-format
 msgid "Install %s?"
 msgstr "Instalar %s?"
 
-#: src/anduinos_control_panel/app.py:1363
+#: src/anduinos_control_panel/app.py:1372
 #, python-format
 msgid ""
 "%s is a recommended component, but it is not installed. You can reinstall it "
@@ -214,182 +223,186 @@ msgstr ""
 "%s é um componente recomendado, mas não está instalado. Você pode reinstalá-"
 "lo agora."
 
-#: src/anduinos_control_panel/app.py:1368
-#: src/anduinos_control_panel/app.py:1500
-#: src/anduinos_control_panel/app.py:2192
-#: src/anduinos_control_panel/app.py:2268
-#: src/anduinos_control_panel/app.py:2370
-#: src/anduinos_control_panel/app.py:2594
-#: src/anduinos_control_panel/app.py:2808
-#: src/anduinos_control_panel/app.py:3015
+#: src/anduinos_control_panel/app.py:1377
+#: src/anduinos_control_panel/app.py:1509
+#: src/anduinos_control_panel/app.py:2201
+#: src/anduinos_control_panel/app.py:2277
+#: src/anduinos_control_panel/app.py:2379
+#: src/anduinos_control_panel/app.py:2603
+#: src/anduinos_control_panel/app.py:2829
+#: src/anduinos_control_panel/app.py:3036
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/anduinos_control_panel/app.py:1369
-#: src/anduinos_control_panel/app.py:2810
+#: src/anduinos_control_panel/app.py:1378
+#: src/anduinos_control_panel/app.py:2831
+#: src/anduinos_control_panel/gaming.py:1099
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
 msgstr "Instalar"
 
-#: src/anduinos_control_panel/app.py:1389
+#: src/anduinos_control_panel/app.py:1398
 #, python-format
 msgid "Installing %s…"
 msgstr "Instalando %s…"
 
-#: src/anduinos_control_panel/app.py:1397
-#: src/anduinos_control_panel/app.py:2338
-#: src/anduinos_control_panel/app.py:2562
-#: src/anduinos_control_panel/app.py:2778
-#: src/anduinos_control_panel/app.py:2983
+#: src/anduinos_control_panel/app.py:1406
+#: src/anduinos_control_panel/app.py:2347
+#: src/anduinos_control_panel/app.py:2571
+#: src/anduinos_control_panel/app.py:2799
+#: src/anduinos_control_panel/app.py:3004
+#: src/anduinos_control_panel/gaming.py:743
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "Saída avançada"
 
-#: src/anduinos_control_panel/app.py:1400
-#: src/anduinos_control_panel/app.py:1751
-#: src/anduinos_control_panel/app.py:2443
-#: src/anduinos_control_panel/app.py:2667
-#: src/anduinos_control_panel/app.py:2907
-#: src/anduinos_control_panel/app.py:3100
+#: src/anduinos_control_panel/app.py:1409
+#: src/anduinos_control_panel/app.py:1760
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
+#: src/anduinos_control_panel/app.py:2928
+#: src/anduinos_control_panel/app.py:3121
+#: src/anduinos_control_panel/gaming.py:770
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "Fechar"
 
-#: src/anduinos_control_panel/app.py:1426
+#: src/anduinos_control_panel/app.py:1435
 msgid "Installation failed"
 msgstr "Falha na instalação"
 
-#: src/anduinos_control_panel/app.py:1430
+#: src/anduinos_control_panel/app.py:1439
+#: src/anduinos_control_panel/gaming.py:1171
 #, python-format
 msgid "%s installed"
 msgstr "Instalação de %s concluída"
 
-#: src/anduinos_control_panel/app.py:1434
+#: src/anduinos_control_panel/app.py:1443
 msgid "The recommended component could not be installed."
 msgstr "Não foi possível instalar o componente recomendado."
 
-#: src/anduinos_control_panel/app.py:1464
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1473
+#: src/anduinos_control_panel/app.py:1678
 #: src/anduinos_control_panel/software_sources.py:602
 #: src/anduinos_control_panel/software_sources.py:659
 msgid "Automatic"
 msgstr "Automático"
 
-#: src/anduinos_control_panel/app.py:1467
-#: src/anduinos_control_panel/app.py:1824
+#: src/anduinos_control_panel/app.py:1476
+#: src/anduinos_control_panel/app.py:1833
 #, python-format
 msgid "%d seconds"
 msgstr "%d s"
 
-#: src/anduinos_control_panel/app.py:1469
-#: src/anduinos_control_panel/app.py:1822
+#: src/anduinos_control_panel/app.py:1478
+#: src/anduinos_control_panel/app.py:1831
 msgid "Wait indefinitely"
 msgstr "Aguardar indefinidamente"
 
-#: src/anduinos_control_panel/app.py:1483
+#: src/anduinos_control_panel/app.py:1492
 msgid "Legacy setting (pending confirmation)"
 msgstr "Configuração herdada (aguardando confirmação)"
 
-#: src/anduinos_control_panel/app.py:1487
-#: src/anduinos_control_panel/app.py:1984
+#: src/anduinos_control_panel/app.py:1496
+#: src/anduinos_control_panel/app.py:1993
 msgid "Custom setting (unchanged)"
 msgstr "Configuração personalizada (inalterada)"
 
-#: src/anduinos_control_panel/app.py:1498
+#: src/anduinos_control_panel/app.py:1507
 msgid "Save or close any open work before restarting."
 msgstr "Salve ou feche qualquer trabalho aberto antes de reiniciar."
 
-#: src/anduinos_control_panel/app.py:1501
+#: src/anduinos_control_panel/app.py:1510
 msgid "Restart Now"
 msgstr "Reiniciar agora"
 
-#: src/anduinos_control_panel/app.py:1514
-#: src/anduinos_control_panel/app.py:1522
+#: src/anduinos_control_panel/app.py:1523
+#: src/anduinos_control_panel/app.py:1531
 msgid "Could not schedule restart"
 msgstr "Não foi possível agendar a reinicialização"
 
-#: src/anduinos_control_panel/app.py:1550
+#: src/anduinos_control_panel/app.py:1559
 #: src/anduinos_control_panel/topics.py:110
 msgid "Startup and Boot"
 msgstr "Inicialização e boot"
 
-#: src/anduinos_control_panel/app.py:1580
+#: src/anduinos_control_panel/app.py:1589
 msgid "Boot menu"
 msgstr "Menu de inicialização"
 
-#: src/anduinos_control_panel/app.py:1582
+#: src/anduinos_control_panel/app.py:1591
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr ""
 "Escolha por quanto tempo o menu de inicialização deve aguardar antes de "
 "iniciar o sistema padrão."
 
-#: src/anduinos_control_panel/app.py:1587
+#: src/anduinos_control_panel/app.py:1596
 msgid "Default operating system"
 msgstr "Sistema operacional padrão"
 
-#: src/anduinos_control_panel/app.py:1588
+#: src/anduinos_control_panel/app.py:1597
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr ""
 "Inicia automaticamente quando o tempo de espera do menu de inicialização "
 "termina."
 
-#: src/anduinos_control_panel/app.py:1590
-#: src/anduinos_control_panel/app.py:1987
+#: src/anduinos_control_panel/app.py:1599
+#: src/anduinos_control_panel/app.py:1996
 msgid "Current setting (unchanged)"
 msgstr "Configuração atual (inalterada)"
 
-#: src/anduinos_control_panel/app.py:1595
-#: src/anduinos_control_panel/app.py:2459
-#: src/anduinos_control_panel/app.py:2683
-#: src/anduinos_control_panel/app.py:2925
-#: src/anduinos_control_panel/app.py:3121
+#: src/anduinos_control_panel/app.py:1604
+#: src/anduinos_control_panel/app.py:2468
+#: src/anduinos_control_panel/app.py:2692
+#: src/anduinos_control_panel/app.py:2946
+#: src/anduinos_control_panel/app.py:3142
 msgid "Retry"
 msgstr "Tentar novamente"
 
-#: src/anduinos_control_panel/app.py:1600
+#: src/anduinos_control_panel/app.py:1609
 msgid "Authentication is required to read the boot menu."
 msgstr "A autenticação é necessária para ler o menu de inicialização."
 
-#: src/anduinos_control_panel/app.py:1605
+#: src/anduinos_control_panel/app.py:1614
 msgid "Boot menu wait time"
 msgstr "Tempo de espera do menu de inicialização"
 
-#: src/anduinos_control_panel/app.py:1606
+#: src/anduinos_control_panel/app.py:1615
 msgid "Time before starting the default operating system."
 msgstr "Tempo antes de iniciar o sistema operacional padrão."
 
-#: src/anduinos_control_panel/app.py:1621
+#: src/anduinos_control_panel/app.py:1630
 msgid "System information"
 msgstr "Informações do sistema"
 
-#: src/anduinos_control_panel/app.py:1634
+#: src/anduinos_control_panel/app.py:1643
 msgid "Operating systems"
 msgstr "Sistemas operacionais"
 
-#: src/anduinos_control_panel/app.py:1635
+#: src/anduinos_control_panel/app.py:1644
 msgid "Boot failure detection"
 msgstr "Detecção de falha de inicialização"
 
-#: src/anduinos_control_panel/app.py:1637
+#: src/anduinos_control_panel/app.py:1646
 msgid "Effective boot menu timeout"
 msgstr "Tempo de espera efetivo do menu de inicialização"
 
-#: src/anduinos_control_panel/app.py:1639
+#: src/anduinos_control_panel/app.py:1648
 msgid "Menu visibility"
 msgstr "Visibilidade do menu"
 
-#: src/anduinos_control_panel/app.py:1649
+#: src/anduinos_control_panel/app.py:1658
 msgid "Boot display"
 msgstr "Exibição de inicialização"
 
-#: src/anduinos_control_panel/app.py:1651
+#: src/anduinos_control_panel/app.py:1660
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Escolha o tamanho do menu do GRUB e do logotipo de inicialização."
 
-#: src/anduinos_control_panel/app.py:1655
+#: src/anduinos_control_panel/app.py:1664
 msgid ""
 "High resolution can make menu text small on 4K displays; the screen's native "
 "resolution is not guaranteed at boot."
@@ -398,45 +411,45 @@ msgstr ""
 "garantia de que a resolução nativa da tela esteja disponível na "
 "inicialização."
 
-#: src/anduinos_control_panel/app.py:1659
+#: src/anduinos_control_panel/app.py:1668
 msgid "Display mode"
 msgstr "Modo de exibição"
 
-#: src/anduinos_control_panel/app.py:1668
+#: src/anduinos_control_panel/app.py:1677
 msgid "High resolution (if available)"
 msgstr "Alta resolução (se disponível)"
 
-#: src/anduinos_control_panel/app.py:1670
+#: src/anduinos_control_panel/app.py:1679
 msgid "Large text mode"
 msgstr "Modo de texto grande"
 
-#: src/anduinos_control_panel/app.py:1671
+#: src/anduinos_control_panel/app.py:1680
 msgid "Text console (compatibility)"
 msgstr "Console de texto (compatibilidade)"
 
-#: src/anduinos_control_panel/app.py:1683
+#: src/anduinos_control_panel/app.py:1692
 msgid "Next startup"
 msgstr "Próxima inicialização"
 
-#: src/anduinos_control_panel/app.py:1685
-#: src/anduinos_control_panel/app.py:1697
+#: src/anduinos_control_panel/app.py:1694
+#: src/anduinos_control_panel/app.py:1706
 msgid "Restart to Boot Loader Menu"
 msgstr "Reiniciar no menu do gerenciador de inicialização"
 
-#: src/anduinos_control_panel/app.py:1686
-#: src/anduinos_control_panel/app.py:1698
+#: src/anduinos_control_panel/app.py:1695
+#: src/anduinos_control_panel/app.py:1707
 msgid "Open the boot loader menu once on the next restart."
 msgstr ""
 "Abre o menu do gerenciador de inicialização uma vez na próxima "
 "reinicialização."
 
-#: src/anduinos_control_panel/app.py:1704
-#: src/anduinos_control_panel/app.py:1718
+#: src/anduinos_control_panel/app.py:1713
+#: src/anduinos_control_panel/app.py:1727
 msgid "Restart to UEFI Firmware Settings"
 msgstr "Reiniciar nas configurações de firmware UEFI"
 
-#: src/anduinos_control_panel/app.py:1706
-#: src/anduinos_control_panel/app.py:1720
+#: src/anduinos_control_panel/app.py:1715
+#: src/anduinos_control_panel/app.py:1729
 msgid ""
 "Open motherboard UEFI settings on the next restart. Does not open the GRUB "
 "recovery menu."
@@ -444,69 +457,70 @@ msgstr ""
 "Abre as configurações UEFI da placa-mãe na próxima reinicialização. Não abre "
 "o menu de recuperação do GRUB."
 
-#: src/anduinos_control_panel/app.py:1753
-#: src/anduinos_control_panel/app.py:3017
-#: src/anduinos_control_panel/app.py:3021
+#: src/anduinos_control_panel/app.py:1762
+#: src/anduinos_control_panel/app.py:3038
+#: src/anduinos_control_panel/app.py:3042
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "Aplicar"
 
-#: src/anduinos_control_panel/app.py:1768
-#: src/anduinos_control_panel/app.py:1786
-#: src/anduinos_control_panel/app.py:1805
-#: src/anduinos_control_panel/app.py:1806
-#: src/anduinos_control_panel/app.py:1811
-#: src/anduinos_control_panel/app.py:1831
+#: src/anduinos_control_panel/app.py:1777
+#: src/anduinos_control_panel/app.py:1795
+#: src/anduinos_control_panel/app.py:1814
+#: src/anduinos_control_panel/app.py:1815
+#: src/anduinos_control_panel/app.py:1820
+#: src/anduinos_control_panel/app.py:1840
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: src/anduinos_control_panel/app.py:1770
+#: src/anduinos_control_panel/app.py:1779
 msgid "Multiple detected"
 msgstr "Vários detectados"
 
-#: src/anduinos_control_panel/app.py:1772
+#: src/anduinos_control_panel/app.py:1781
 msgid "Single system"
 msgstr "Sistema único"
 
-#: src/anduinos_control_panel/app.py:1776
+#: src/anduinos_control_panel/app.py:1785
 msgid "Available"
 msgstr "Disponível"
 
-#: src/anduinos_control_panel/app.py:1779
+#: src/anduinos_control_panel/app.py:1788
+#: src/anduinos_control_panel/gaming.py:1096
 msgid "Unavailable"
 msgstr "Indisponível"
 
-#: src/anduinos_control_panel/app.py:1782
+#: src/anduinos_control_panel/app.py:1791
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
 msgstr ""
 "Não suportado quando /boot/grub está em Btrfs, armazenamento criptografado "
 "ou LVM."
 
-#: src/anduinos_control_panel/app.py:1802
-#: src/anduinos_control_panel/app.py:1803
+#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1812
 msgid "Externally managed"
 msgstr "Gerenciado externamente"
 
-#: src/anduinos_control_panel/app.py:1815
+#: src/anduinos_control_panel/app.py:1824
 msgid "Wait indefinitely (recovery)"
 msgstr "Aguardar indefinidamente (recuperação)"
 
-#: src/anduinos_control_panel/app.py:1819
+#: src/anduinos_control_panel/app.py:1828
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d s (recuperação)"
 
-#: src/anduinos_control_panel/app.py:1827
+#: src/anduinos_control_panel/app.py:1836
 msgid "Visible"
 msgstr "Visível"
 
-#: src/anduinos_control_panel/app.py:1829
+#: src/anduinos_control_panel/app.py:1838
 msgid "Hidden"
 msgstr "Oculto"
 
-#: src/anduinos_control_panel/app.py:1846
+#: src/anduinos_control_panel/app.py:1855
 #, python-format
 msgid ""
 "An interrupted startup was detected. The next boot will show the recovery "
@@ -515,7 +529,7 @@ msgstr ""
 "Uma inicialização interrompida foi detectada. A próxima inicialização "
 "mostrará o menu de recuperação por %d segundos."
 
-#: src/anduinos_control_panel/app.py:1858
+#: src/anduinos_control_panel/app.py:1867
 #, python-format
 msgid ""
 "An active driver safety policy enforces a visible boot menu for at least %d "
@@ -524,7 +538,7 @@ msgstr ""
 "Uma política ativa de segurança de driver exige um menu de inicialização "
 "visível por pelo menos %d segundos."
 
-#: src/anduinos_control_panel/app.py:1868
+#: src/anduinos_control_panel/app.py:1877
 msgid ""
 "Your previous effective wait time was preserved after upgrading. Choose "
 "Automatic or a specific wait time to confirm your preference."
@@ -532,7 +546,7 @@ msgstr ""
 "Seu tempo de espera efetivo anterior foi preservado após a atualização. "
 "Escolha Automático ou um tempo específico para confirmar sua preferência."
 
-#: src/anduinos_control_panel/app.py:1874
+#: src/anduinos_control_panel/app.py:1883
 msgid ""
 "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
 "loader in Secure Boot Status for unified automatic boot policy."
@@ -541,7 +555,7 @@ msgstr ""
 "carregador de inicialização do AnduinOS em Status da inicialização segura "
 "para usar a política de inicialização automática unificada."
 
-#: src/anduinos_control_panel/app.py:1880
+#: src/anduinos_control_panel/app.py:1889
 msgid ""
 "Boot configuration files changed on disk and have not been applied to the "
 "boot menu yet."
@@ -549,7 +563,7 @@ msgstr ""
 "Os arquivos de configuração de inicialização foram alterados no disco e "
 "ainda não foram aplicados ao menu de inicialização."
 
-#: src/anduinos_control_panel/app.py:1890
+#: src/anduinos_control_panel/app.py:1899
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup and other "
 "operating systems cannot be chosen from GRUB."
@@ -557,7 +571,7 @@ msgstr ""
 "Com 0 segundos, o menu de inicialização é ignorado na inicialização normal e "
 "outros sistemas operacionais não podem ser escolhidos pelo GRUB."
 
-#: src/anduinos_control_panel/app.py:1896
+#: src/anduinos_control_panel/app.py:1905
 msgid ""
 "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
 "failure detection is unavailable on this storage layout."
@@ -566,63 +580,64 @@ msgstr ""
 "A detecção automática de falha de inicialização não está disponível neste "
 "layout de armazenamento."
 
-#: src/anduinos_control_panel/app.py:1902
+#: src/anduinos_control_panel/app.py:1911
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr ""
 "Com 0 segundos, o menu de inicialização é ignorado na inicialização normal."
 
-#: src/anduinos_control_panel/app.py:1999
+#: src/anduinos_control_panel/app.py:2008
 msgid "Only operating systems already in the boot menu are listed."
 msgstr ""
 "Apenas os sistemas operacionais já presentes no menu de inicialização são "
 "listados."
 
-#: src/anduinos_control_panel/app.py:2002
+#: src/anduinos_control_panel/app.py:2011
 msgid "No supported operating systems were found in the boot menu."
 msgstr ""
 "Nenhum sistema operacional compatível foi encontrado no menu de "
 "inicialização."
 
-#: src/anduinos_control_panel/app.py:2006
-#: src/anduinos_control_panel/app.py:2011
+#: src/anduinos_control_panel/app.py:2015
+#: src/anduinos_control_panel/app.py:2020
 msgid "The boot menu could not be read."
 msgstr "O menu de inicialização não pôde ser lido."
 
-#: src/anduinos_control_panel/app.py:2009
-#: src/anduinos_control_panel/app.py:2126
-#: src/anduinos_control_panel/app.py:3194
+#: src/anduinos_control_panel/app.py:2018
+#: src/anduinos_control_panel/app.py:2135
+#: src/anduinos_control_panel/app.py:3215
+#: src/anduinos_control_panel/gaming.py:1277
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "A autenticação foi cancelada."
 
-#: src/anduinos_control_panel/app.py:2022
+#: src/anduinos_control_panel/app.py:2031
 msgid "Reading the boot menu…"
 msgstr "Lendo o menu de inicialização…"
 
-#: src/anduinos_control_panel/app.py:2082
+#: src/anduinos_control_panel/app.py:2091
 msgid "Updating the boot menu…"
 msgstr "Atualizando o menu de inicialização…"
 
-#: src/anduinos_control_panel/app.py:2118
+#: src/anduinos_control_panel/app.py:2127
 msgid "Boot settings updated. The change applies on the next startup."
 msgstr ""
 "Configurações de inicialização atualizadas. A alteração será aplicada na "
 "próxima inicialização."
 
-#: src/anduinos_control_panel/app.py:2121
+#: src/anduinos_control_panel/app.py:2130
 msgid "Boot settings updated"
 msgstr "Configurações de inicialização atualizadas"
 
-#: src/anduinos_control_panel/app.py:2128
+#: src/anduinos_control_panel/app.py:2137
 msgid "The boot setting could not be changed."
 msgstr "Não foi possível alterar a configuração de inicialização."
 
-#: src/anduinos_control_panel/app.py:2176
+#: src/anduinos_control_panel/app.py:2185
 msgid "Bootloader Upgrade Recommended"
 msgstr "Atualização do gerenciador de inicialização recomendada"
 
-#: src/anduinos_control_panel/app.py:2178
+#: src/anduinos_control_panel/app.py:2187
 msgid ""
 "This computer is still using the legacy Ubuntu bootloader, which is no "
 "longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
@@ -637,31 +652,33 @@ msgstr ""
 "gerenciador de inicialização do AnduinOS na Central de Drivers para manter "
 "seu sistema pronto para futuras atualizações."
 
-#: src/anduinos_control_panel/app.py:2188
+#: src/anduinos_control_panel/app.py:2197
 msgid "Learn why this upgrade is recommended"
 msgstr "Saiba por que esta atualização é recomendada"
 
-#: src/anduinos_control_panel/app.py:2193
+#: src/anduinos_control_panel/app.py:2202
 msgid "Fix"
 msgstr "Corrigir"
 
-#: src/anduinos_control_panel/app.py:2266
+#: src/anduinos_control_panel/app.py:2275
 msgid "This application is available from the app store."
 msgstr "Este aplicativo está disponível na loja de aplicativos."
 
-#: src/anduinos_control_panel/app.py:2269
+#: src/anduinos_control_panel/app.py:2278
 msgid "Open App Store"
 msgstr "Abrir a loja de aplicativos"
 
-#: src/anduinos_control_panel/app.py:2295
+#: src/anduinos_control_panel/app.py:2304
 msgid "Windows Compatibility"
 msgstr "Compatibilidade com o Windows"
 
-#: src/anduinos_control_panel/app.py:2314
+#: src/anduinos_control_panel/app.py:2323
+#: src/anduinos_control_panel/gaming.py:577
+#: src/anduinos_control_panel/gaming.py:1196
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2316
+#: src/anduinos_control_panel/app.py:2325
 msgid ""
 "Run Windows applications in isolated compatibility environments powered by "
 "Wine and Bottles."
@@ -669,75 +686,75 @@ msgstr ""
 "Execute aplicativos do Windows em ambientes de compatibilidade isolados, com "
 "base no Wine e no Bottles."
 
-#: src/anduinos_control_panel/app.py:2321
+#: src/anduinos_control_panel/app.py:2330
 msgid "Install Bottles"
 msgstr "Instalar o Bottles"
 
-#: src/anduinos_control_panel/app.py:2322
+#: src/anduinos_control_panel/app.py:2331
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Baixa o Bottles e seu runtime do Flathub"
 
-#: src/anduinos_control_panel/app.py:2372
-#: src/anduinos_control_panel/app.py:2596
+#: src/anduinos_control_panel/app.py:2381
+#: src/anduinos_control_panel/app.py:2605
 msgid "Start"
 msgstr "Iniciar"
 
-#: src/anduinos_control_panel/app.py:2414
-#: src/anduinos_control_panel/app.py:2638
-#: src/anduinos_control_panel/app.py:2847
+#: src/anduinos_control_panel/app.py:2423
+#: src/anduinos_control_panel/app.py:2647
+#: src/anduinos_control_panel/app.py:2868
 msgid "Installing…"
 msgstr "Instalando…"
 
-#: src/anduinos_control_panel/app.py:2416
+#: src/anduinos_control_panel/app.py:2425
 msgid "Downloading and installing Bottles… This may take a few minutes."
 msgstr "Baixando e instalando o Bottles… Isso pode levar alguns minutos."
 
-#: src/anduinos_control_panel/app.py:2421
+#: src/anduinos_control_panel/app.py:2430
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Preparando a instalação do Flathub e do Bottles…"
 
-#: src/anduinos_control_panel/app.py:2435
+#: src/anduinos_control_panel/app.py:2444
 msgid "✓ Bottles is ready."
 msgstr "✓ O Bottles está pronto."
 
-#: src/anduinos_control_panel/app.py:2439
-#: src/anduinos_control_panel/app.py:2663
-#: src/anduinos_control_panel/app.py:2874
-#: src/anduinos_control_panel/app.py:3096
+#: src/anduinos_control_panel/app.py:2448
+#: src/anduinos_control_panel/app.py:2672
+#: src/anduinos_control_panel/app.py:2895
+#: src/anduinos_control_panel/app.py:3117
 msgid "✓ Installation completed successfully."
 msgstr "✓ Instalação concluída com sucesso."
 
-#: src/anduinos_control_panel/app.py:2441
+#: src/anduinos_control_panel/app.py:2450
 msgid "Open Bottles"
 msgstr "Abrir Bottles"
 
-#: src/anduinos_control_panel/app.py:2446
+#: src/anduinos_control_panel/app.py:2455
 msgid "Bottles installed"
 msgstr "Bottles instalado"
 
-#: src/anduinos_control_panel/app.py:2452
-#: src/anduinos_control_panel/app.py:2676
-#: src/anduinos_control_panel/app.py:2918
+#: src/anduinos_control_panel/app.py:2461
+#: src/anduinos_control_panel/app.py:2685
+#: src/anduinos_control_panel/app.py:2939
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Falha na instalação. Verifique a saída avançada."
 
-#: src/anduinos_control_panel/app.py:2457
-#: src/anduinos_control_panel/app.py:2681
-#: src/anduinos_control_panel/app.py:2923
-#: src/anduinos_control_panel/app.py:3119
+#: src/anduinos_control_panel/app.py:2466
+#: src/anduinos_control_panel/app.py:2690
+#: src/anduinos_control_panel/app.py:2944
+#: src/anduinos_control_panel/app.py:3140
 #: src/anduinos_control_panel/software_sources.py:744
 msgid "✗ Operation failed: "
 msgstr "✗ Falha na operação: "
 
-#: src/anduinos_control_panel/app.py:2492
+#: src/anduinos_control_panel/app.py:2501
 msgid "Deja Dup Backups"
 msgstr "Cópias de segurança do Deja Dup"
 
-#: src/anduinos_control_panel/app.py:2501
+#: src/anduinos_control_panel/app.py:2510
 msgid "Factory Reset Is Not Available"
 msgstr "A restauração de fábrica não está disponível"
 
-#: src/anduinos_control_panel/app.py:2503
+#: src/anduinos_control_panel/app.py:2512
 msgid ""
 "This system does not support factory reset. Reinstall AnduinOS and choose "
 "the Btrfs filesystem to enable it."
@@ -745,16 +762,16 @@ msgstr ""
 "Este sistema não oferece suporte à restauração de fábrica. Reinstale o "
 "AnduinOS e escolha o sistema de arquivos Btrfs para ativá-la."
 
-#: src/anduinos_control_panel/app.py:2519
+#: src/anduinos_control_panel/app.py:2528
 #: src/anduinos_control_panel/topics.py:339
 msgid "Permission Settings"
 msgstr "Configurações de permissões"
 
-#: src/anduinos_control_panel/app.py:2538
+#: src/anduinos_control_panel/app.py:2547
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2540
+#: src/anduinos_control_panel/app.py:2549
 msgid ""
 "Review and control what files, devices, network connections, and services "
 "Flatpak applications can access."
@@ -762,44 +779,44 @@ msgstr ""
 "Revise e controle quais arquivos, dispositivos, conexões de rede e serviços "
 "os aplicativos Flatpak podem acessar."
 
-#: src/anduinos_control_panel/app.py:2545
+#: src/anduinos_control_panel/app.py:2554
 msgid "Install Flatseal"
 msgstr "Instalar Flatseal"
 
-#: src/anduinos_control_panel/app.py:2547
+#: src/anduinos_control_panel/app.py:2556
 msgid "Administrator authentication is required when installation starts"
 msgstr ""
 "A autenticação do administrador é necessária quando a instalação começar."
 
-#: src/anduinos_control_panel/app.py:2639
+#: src/anduinos_control_panel/app.py:2648
 msgid "Downloading and installing Flatseal…"
 msgstr "Baixando e instalando o Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2644
+#: src/anduinos_control_panel/app.py:2653
 msgid "Preparing Flatseal installation…"
 msgstr "Preparando a instalação do Flatseal…"
 
-#: src/anduinos_control_panel/app.py:2659
+#: src/anduinos_control_panel/app.py:2668
 msgid "✓ Flatseal is ready."
 msgstr "✓ O Flatseal está pronto."
 
-#: src/anduinos_control_panel/app.py:2665
+#: src/anduinos_control_panel/app.py:2674
 msgid "Open Flatseal"
 msgstr "Abrir o Flatseal"
 
-#: src/anduinos_control_panel/app.py:2670
+#: src/anduinos_control_panel/app.py:2679
 msgid "Flatseal installed"
 msgstr "Flatseal instalado"
 
-#: src/anduinos_control_panel/app.py:2724
+#: src/anduinos_control_panel/app.py:2745
 msgid "Install Voice Typing"
 msgstr "Instalar Digitação por Voz"
 
-#: src/anduinos_control_panel/app.py:2743
+#: src/anduinos_control_panel/app.py:2764
 msgid "Offline Voice Typing"
 msgstr "Digitação por Voz Offline"
 
-#: src/anduinos_control_panel/app.py:2745
+#: src/anduinos_control_panel/app.py:2766
 msgid ""
 "Press Super + H to dictate into browsers, editors, messages, terminals, and "
 "other applications. Audio stays on this computer."
@@ -807,41 +824,41 @@ msgstr ""
 "Pressione Super + H para ditar em navegadores, editores, mensagens, "
 "terminais e outros aplicativos. O áudio permanece neste computador."
 
-#: src/anduinos_control_panel/app.py:2750
+#: src/anduinos_control_panel/app.py:2771
 msgid "Private by default"
 msgstr "Privado por padrão"
 
-#: src/anduinos_control_panel/app.py:2751
+#: src/anduinos_control_panel/app.py:2772
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "O reconhecimento de fala é realizado neste computador com whisper.cpp"
 
-#: src/anduinos_control_panel/app.py:2756
+#: src/anduinos_control_panel/app.py:2777
 msgid "About 140 MB to download"
 msgstr "Aproximadamente 140 MB para baixar"
 
-#: src/anduinos_control_panel/app.py:2758
+#: src/anduinos_control_panel/app.py:2779
 msgid ""
 "Includes the multilingual Base model; optional models are available later"
 msgstr ""
 "Inclui o modelo Base multilíngue; modelos opcionais ficam disponíveis "
 "posteriormente"
 
-#: src/anduinos_control_panel/app.py:2767
+#: src/anduinos_control_panel/app.py:2788
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr ""
 "A autenticação do administrador é necessária quando a instalação começar."
 
-#: src/anduinos_control_panel/app.py:2852
+#: src/anduinos_control_panel/app.py:2873
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr ""
 "Baixando o mecanismo local e o modelo multilíngue de reconhecimento de fala…"
 
-#: src/anduinos_control_panel/app.py:2858
+#: src/anduinos_control_panel/app.py:2879
 msgid "Preparing Voice Typing installation…"
 msgstr "Preparando a instalação da Digitação por Voz…"
 
-#: src/anduinos_control_panel/app.py:2901
+#: src/anduinos_control_panel/app.py:2922
 msgid ""
 "✓ Installed. Sign out and back in once, then press Super + H to start Voice "
 "Typing."
@@ -849,24 +866,24 @@ msgstr ""
 "✓ Instalado. Encerre a sessão e entre novamente; depois, pressione Super + H "
 "para iniciar a Digitação por Voz."
 
-#: src/anduinos_control_panel/app.py:2905
+#: src/anduinos_control_panel/app.py:2926
 msgid "Open Settings"
 msgstr "Abrir Configurações"
 
-#: src/anduinos_control_panel/app.py:2911
+#: src/anduinos_control_panel/app.py:2932
 msgid "Voice Typing installed — sign out to finish"
 msgstr "Digitação por Voz instalada — encerre a sessão para concluir"
 
-#: src/anduinos_control_panel/app.py:2942
+#: src/anduinos_control_panel/app.py:2963
 #: src/anduinos_control_panel/topics.py:357
 msgid "On-device AI"
 msgstr "IA no dispositivo"
 
-#: src/anduinos_control_panel/app.py:2961
+#: src/anduinos_control_panel/app.py:2982
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:2963
+#: src/anduinos_control_panel/app.py:2984
 msgid ""
 "Run the Why AI assistant locally. The model and runtime are installed only "
 "when this option is enabled."
@@ -874,82 +891,487 @@ msgstr ""
 "Execute o assistente Why AI neste computador. O modelo e o runtime são "
 "instalados apenas quando esta opção está ativada."
 
-#: src/anduinos_control_panel/app.py:2968
+#: src/anduinos_control_panel/app.py:2989
 msgid "Install on-device AI"
 msgstr "Instalar IA no dispositivo"
 
-#: src/anduinos_control_panel/app.py:2969
+#: src/anduinos_control_panel/app.py:2990
 msgid "Enable the local Why AI stack on this computer"
 msgstr "Ative a pilha local do Why AI neste computador"
 
-#: src/anduinos_control_panel/app.py:3063
+#: src/anduinos_control_panel/app.py:3084
 msgid "Applying…"
 msgstr "Aplicando…"
 
-#: src/anduinos_control_panel/app.py:3065
+#: src/anduinos_control_panel/app.py:3086
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr "Baixando e instalando o Why AI… Isso pode levar cerca de 10 minutos."
 
-#: src/anduinos_control_panel/app.py:3067
+#: src/anduinos_control_panel/app.py:3088
 msgid "Disabling the local Why AI stack…"
 msgstr "Desativando a pilha local do Why AI…"
 
-#: src/anduinos_control_panel/app.py:3074
+#: src/anduinos_control_panel/app.py:3095
 msgid "Preparing package operation…"
 msgstr "Preparando a operação do pacote…"
 
-#: src/anduinos_control_panel/app.py:3088
+#: src/anduinos_control_panel/app.py:3109
 msgid "✓ On-device AI is ready."
 msgstr "✓ A IA no dispositivo está pronta."
 
-#: src/anduinos_control_panel/app.py:3090
+#: src/anduinos_control_panel/app.py:3111
 msgid "✓ On-device AI is disabled."
 msgstr "✓ A IA no dispositivo está desativada."
 
-#: src/anduinos_control_panel/app.py:3096
+#: src/anduinos_control_panel/app.py:3117
 msgid "✓ Change completed successfully."
 msgstr "✓ Alteração concluída com sucesso."
 
-#: src/anduinos_control_panel/app.py:3105
+#: src/anduinos_control_panel/app.py:3126
 msgid "On-device AI enabled"
 msgstr "IA no dispositivo ativada"
 
-#: src/anduinos_control_panel/app.py:3107
+#: src/anduinos_control_panel/app.py:3128
 msgid "On-device AI disabled"
 msgstr "IA no dispositivo desativada"
 
-#: src/anduinos_control_panel/app.py:3115
+#: src/anduinos_control_panel/app.py:3136
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Falha na operação do pacote. Verifique a saída avançada."
 
-#: src/anduinos_control_panel/app.py:3196
+#: src/anduinos_control_panel/app.py:3217
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "O comando {command} terminou com o código de saída {status}"
 
-#: src/anduinos_control_panel/app.py:3224
+#: src/anduinos_control_panel/app.py:3245
 msgid "Open a Control Panel topic"
 msgstr "Abrir um item do Painel de Controle"
 
-#: src/anduinos_control_panel/app.py:3225
+#: src/anduinos_control_panel/app.py:3246
 msgid "TOPIC"
 msgstr "ITEM"
 
-#: src/anduinos_control_panel/app.py:3233
+#: src/anduinos_control_panel/app.py:3254
 msgid "TERMS"
 msgstr "TERMOS"
 
-#: src/anduinos_control_panel/app.py:3300
+#: src/anduinos_control_panel/app.py:3321
 msgid "AnduinOS Control Panel"
 msgstr "Painel de Controle do AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3302
+#: src/anduinos_control_panel/app.py:3323
 msgid "AnduinOS Team"
 msgstr "Equipe AnduinOS"
 
-#: src/anduinos_control_panel/app.py:3304
+#: src/anduinos_control_panel/app.py:3325
 msgid "Find and manage AnduinOS system settings."
 msgstr "Encontre e gerencie as configurações de sistema do AnduinOS."
+
+#: src/anduinos_control_panel/gaming.py:390
+#: src/anduinos_control_panel/topics.py:375
+msgid "Gaming"
+msgstr "Jogos"
+
+#: src/anduinos_control_panel/gaming.py:466
+msgid "System Readiness"
+msgstr "Prontidão do sistema"
+
+#: src/anduinos_control_panel/gaming.py:468
+msgid "Core graphics, controller permissions, and kernel features for gaming."
+msgstr "Gráficos principais, permissões de controle e recursos do kernel para jogos."
+
+#: src/anduinos_control_panel/gaming.py:473
+msgid "Graphics & GPU"
+msgstr "Gráficos e GPU"
+
+#: src/anduinos_control_panel/gaming.py:483
+#: src/anduinos_control_panel/gaming.py:525
+#: src/anduinos_control_panel/topics.py:264
+msgid "Driver Center"
+msgstr "Central de Drivers"
+
+#: src/anduinos_control_panel/gaming.py:495
+msgid "Universal Controller Permissions"
+msgstr "Permissões universais de controle"
+
+#: src/anduinos_control_panel/gaming.py:505
+#: src/anduinos_control_panel/gaming.py:867
+msgid "Install Rules"
+msgstr "Instalar regras"
+
+#: src/anduinos_control_panel/gaming.py:515
+msgid "Xbox Wireless Controller Driver"
+msgstr "Driver para controle sem fio Xbox"
+
+#: src/anduinos_control_panel/gaming.py:537
+msgid "Kernel Sync & Memory Limits"
+msgstr "Sincronização do kernel e limites de memória"
+
+#: src/anduinos_control_panel/gaming.py:552
+msgid "Platforms & Tools"
+msgstr "Plataformas e ferramentas"
+
+#: src/anduinos_control_panel/gaming.py:554
+msgid ""
+"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
+"modifying system packages."
+msgstr "Aplicativos Flatpak em sandbox incluem suas próprias bibliotecas gráficas de 32 bits sem modificar os pacotes do sistema."
+
+#: src/anduinos_control_panel/gaming.py:559
+#: src/anduinos_control_panel/gaming.py:1184
+#: src/anduinos_control_panel/gaming.py:1190
+msgid "Steam"
+msgstr "Steam"
+
+#: src/anduinos_control_panel/gaming.py:561
+msgid ""
+"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
+"drivers."
+msgstr "Cliente oficial Steam via Flathub com Vulkan de 32 bits e drivers de GPU integrados."
+
+#: src/anduinos_control_panel/gaming.py:579
+msgid ""
+"Run standalone Windows games and launchers in isolated compatibility "
+"environments."
+msgstr "Execute jogos e inicializadores independentes do Windows em ambientes de compatibilidade isolados."
+
+#: src/anduinos_control_panel/gaming.py:595
+#: src/anduinos_control_panel/gaming.py:1202
+msgid "ProtonUp-Qt"
+msgstr "ProtonUp-Qt"
+
+#: src/anduinos_control_panel/gaming.py:597
+msgid "Install and manage community GE-Proton and Wine compatibility builds."
+msgstr "Instale e gerencie compilações de compatibilidade GE-Proton e Wine da comunidade."
+
+#: src/anduinos_control_panel/gaming.py:617
+msgid "Readiness & Tools"
+msgstr "Prontidão e ferramentas"
+
+#: src/anduinos_control_panel/gaming.py:639
+#: src/anduinos_control_panel/gaming.py:722
+msgid "Game Mode"
+msgstr "Modo Jogo"
+
+#: src/anduinos_control_panel/gaming.py:641
+msgid ""
+"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
+"screensaver inhibition while a game runs, with zero background overhead when "
+"idle."
+msgstr "O Feral GameMode aplica agendamento de CPU de alto desempenho, prioridade de E/S e inibição do protetor de tela enquanto um jogo está em execução, sem consumo em segundo plano quando ocioso."
+
+#: src/anduinos_control_panel/gaming.py:646
+msgid "Feral GameMode"
+msgstr "Feral GameMode"
+
+#: src/anduinos_control_panel/gaming.py:661
+msgid "Remove"
+msgstr "Remover"
+
+#: src/anduinos_control_panel/gaming.py:668
+msgid "How games activate GameMode"
+msgstr "Como os jogos ativam o GameMode"
+
+#: src/anduinos_control_panel/gaming.py:670
+msgid ""
+"Flatpak Steam connects through the desktop GameMode portal automatically. "
+"For other launchers, set launch options to gamemoderun %command%."
+msgstr "O Steam em Flatpak conecta-se automaticamente pelo portal GameMode da área de trabalho. Para outros inicializadores, defina as opções de inicialização como gamemoderun %command%."
+
+#: src/anduinos_control_panel/gaming.py:682
+msgid "Performance Tuning"
+msgstr "Ajuste de desempenho"
+
+#: src/anduinos_control_panel/gaming.py:684
+msgid ""
+"Optional system-level optimizations managed via reversible configuration "
+"files."
+msgstr "Otimizações opcionais em nível de sistema gerenciadas por arquivos de configuração reversíveis."
+
+#: src/anduinos_control_panel/gaming.py:689
+msgid "Disable Intel split-lock throttling"
+msgstr "Desativar limitação de split-lock da Intel"
+
+#: src/anduinos_control_panel/gaming.py:691
+#: src/anduinos_control_panel/gaming.py:1050
+msgid ""
+"Prevents severe frame-rate stutter in older Windows and Proton games on "
+"modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on "
+"shared computers."
+msgstr "Evita engasgos graves na taxa de quadros em jogos antigos de Windows e Proton em processadores Intel modernos (define kernel.split_lock_mitigate=0). Deixe desativado em computadores compartilhados."
+
+#: src/anduinos_control_panel/gaming.py:700
+msgid "Foreground Resource Protection"
+msgstr "Proteção de recursos em primeiro plano"
+
+#: src/anduinos_control_panel/gaming.py:710
+msgid "Virtual Memory"
+msgstr "Memória virtual"
+
+#: src/anduinos_control_panel/gaming.py:764
+#: src/anduinos_control_panel/wireless_region.py:541
+msgid "Refresh"
+msgstr "Atualizar"
+
+#: src/anduinos_control_panel/gaming.py:846
+msgid "Install NVIDIA Graphics Driver"
+msgstr "Instalar driver gráfico NVIDIA"
+
+#: src/anduinos_control_panel/gaming.py:849
+msgid ""
+"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
+"Install the recommended driver in Driver Center for full gaming performance."
+msgstr "Sua GPU NVIDIA está usando atualmente o driver básico de código aberto nouveau. Instale o driver recomendado na Central de Drivers para obter desempenho máximo em jogos."
+
+#: src/anduinos_control_panel/gaming.py:852
+msgid "Open Driver Center"
+msgstr "Abrir Central de Drivers"
+
+#: src/anduinos_control_panel/gaming.py:860
+msgid "Controller Permissions Missing"
+msgstr "Permissões de controle ausentes"
+
+#: src/anduinos_control_panel/gaming.py:864
+msgid ""
+"The steam-devices udev rules package was removed. Reinstall it to restore "
+"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "O pacote de regras udev steam-devices foi removido. Reinstale-o para restaurar o acesso plug-and-play para controles PlayStation, Nintendo e de terceiros."
+
+#: src/anduinos_control_panel/gaming.py:874
+msgid "Ready for Gaming"
+msgstr "Pronto para jogos"
+
+#: src/anduinos_control_panel/gaming.py:877
+msgid ""
+"Graphics, controller support, and kernel performance optimizations are "
+"active."
+msgstr "Gráficos, suporte a controles e otimizações de desempenho do kernel estão ativos."
+
+#: src/anduinos_control_panel/gaming.py:881
+msgid "Open Steam"
+msgstr "Abrir Steam"
+
+#: src/anduinos_control_panel/gaming.py:885
+msgid "Install Steam"
+msgstr "Instalar Steam"
+
+#: src/anduinos_control_panel/gaming.py:897
+msgid ""
+"NVIDIA GPU detected on open-source nouveau driver — install recommended "
+"driver for full Vulkan performance."
+msgstr "GPU NVIDIA detectada com o driver de código aberto nouveau — instale o driver recomendado para obter desempenho completo do Vulkan."
+
+#: src/anduinos_control_panel/gaming.py:900
+msgid "Driver needed"
+msgstr "Driver necessário"
+
+#: src/anduinos_control_panel/gaming.py:905
+#, python-format
+msgid "%s (hybrid GPU switching ready)"
+msgstr "%s (alternância híbrida de GPU pronta)"
+
+#: src/anduinos_control_panel/gaming.py:909
+#: src/anduinos_control_panel/gaming.py:914
+#: src/anduinos_control_panel/gaming.py:923
+#: src/anduinos_control_panel/gaming.py:971
+#: src/anduinos_control_panel/gaming.py:1042
+msgid "Ready"
+msgstr "Pronto"
+
+#: src/anduinos_control_panel/gaming.py:912
+msgid "Standard display graphics detected."
+msgstr "Gráficos de exibição padrão detectados."
+
+#: src/anduinos_control_panel/gaming.py:919
+#, python-format
+msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
+msgstr "Controles PlayStation, Nintendo Switch, 8BitDo, Valve e de RV (%s)."
+
+#: src/anduinos_control_panel/gaming.py:928
+msgid ""
+"steam-devices is not installed. Non-root access to raw HID controllers and /"
+"dev/uinput may be unavailable."
+msgstr "steam-devices não está instalado. O acesso sem root a controles HID brutos e a /dev/uinput pode não estar disponível."
+
+#: src/anduinos_control_panel/gaming.py:931
+msgid "Missing"
+msgstr "Ausente"
+
+#: src/anduinos_control_panel/gaming.py:937
+msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
+msgstr "O driver aprimorado de Bluetooth e vibração (xpadneo) está instalado."
+
+#: src/anduinos_control_panel/gaming.py:944
+msgid ""
+"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgstr "Suporte opcional aprimorado de Bluetooth e vibração para controles sem fio Xbox."
+
+#: src/anduinos_control_panel/gaming.py:947
+msgid "Optional"
+msgstr "Opcional"
+
+#: src/anduinos_control_panel/gaming.py:951
+msgid "ntsync active (/dev/ntsync)"
+msgstr "ntsync ativo (/dev/ntsync)"
+
+#: src/anduinos_control_panel/gaming.py:953
+msgid "ntsync present (restricted permissions)"
+msgstr "ntsync presente (permissões restritas)"
+
+#: src/anduinos_control_panel/gaming.py:955
+msgid "ntsync unavailable on this kernel"
+msgstr "ntsync indisponível neste kernel"
+
+#: src/anduinos_control_panel/gaming.py:958
+#, python-format
+msgid "vm.max_map_count = %s"
+msgstr "vm.max_map_count = %s"
+
+#: src/anduinos_control_panel/gaming.py:971
+msgid "Partial"
+msgstr "Parcial"
+
+#: src/anduinos_control_panel/gaming.py:1000
+msgid ""
+"Install Feral GameMode to automatically boost CPU and I/O priority while "
+"games are running."
+msgstr "Instale o Feral GameMode para aumentar automaticamente a prioridade de CPU e E/S enquanto os jogos estiverem em execução."
+
+#: src/anduinos_control_panel/gaming.py:1004
+msgid "Install GameMode"
+msgstr "Instalar GameMode"
+
+#: src/anduinos_control_panel/gaming.py:1011
+msgid ""
+"Installed, but your user account is not in the gamemode group yet for "
+"automatic CPU governor and nice permissions."
+msgstr "Instalado, mas sua conta de usuário ainda não faz parte do grupo gamemode para permissões automáticas de governador de CPU e nice."
+
+#: src/anduinos_control_panel/gaming.py:1015
+msgid "Permissions needed"
+msgstr "Permissões necessárias"
+
+#: src/anduinos_control_panel/gaming.py:1017
+msgid "Grant Permissions"
+msgstr "Conceder permissões"
+
+#: src/anduinos_control_panel/gaming.py:1024
+msgid ""
+"Installed and added to the gamemode group. Sign out and back in once to "
+"activate full permissions."
+msgstr "Instalado e adicionado ao grupo gamemode. Saia e entre novamente na sessão para ativar todas as permissões."
+
+#: src/anduinos_control_panel/gaming.py:1028
+msgid "Sign out to finish"
+msgstr "Saia da sessão para concluir"
+
+#: src/anduinos_control_panel/gaming.py:1035
+msgid "Currently boosting an active game session."
+msgstr "Otimizando atualmente uma sessão de jogo ativa."
+
+#: src/anduinos_control_panel/gaming.py:1037
+#: src/anduinos_control_panel/gaming.py:1070
+#: src/anduinos_control_panel/wireless_region.py:631
+msgid "Active"
+msgstr "Ativo"
+
+#: src/anduinos_control_panel/gaming.py:1040
+msgid "Ready on demand — zero idle background usage."
+msgstr "Pronto sob demanda — zero uso em segundo plano quando ocioso."
+
+#: src/anduinos_control_panel/gaming.py:1059
+msgid ""
+"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
+"unavailable)."
+msgstr "Não aplicável neste processador ou kernel (kernel.split_lock_mitigate está indisponível)."
+
+#: src/anduinos_control_panel/gaming.py:1067
+msgid "Prioritizes your active desktop and games over background services."
+msgstr "Prioriza sua área de trabalho ativa e jogos em relação aos serviços em segundo plano."
+
+#: src/anduinos_control_panel/gaming.py:1074
+msgid "anduinos-uresourced is not installed."
+msgstr "anduinos-uresourced não está instalado."
+
+#: src/anduinos_control_panel/gaming.py:1093
+msgid "Open"
+msgstr "Abrir"
+
+#: src/anduinos_control_panel/gaming.py:1095
+msgid "x86_64 only"
+msgstr "Somente x86_64"
+
+#: src/anduinos_control_panel/gaming.py:1169
+#, python-format
+msgid "Downloading and installing %s from Flathub…"
+msgstr "Baixando e instalando %s do Flathub…"
+
+#: src/anduinos_control_panel/gaming.py:1170
+#, python-format
+msgid "%s is ready."
+msgstr "%s está pronto."
+
+#: src/anduinos_control_panel/gaming.py:1207
+msgid "Installing controller permission rules (steam-devices)…"
+msgstr "Instalando regras de permissão para controles (steam-devices)…"
+
+#: src/anduinos_control_panel/gaming.py:1208
+msgid "Controller permission rules installed."
+msgstr "Regras de permissão para controles instaladas."
+
+#: src/anduinos_control_panel/gaming.py:1209
+msgid "Controller permissions restored"
+msgstr "Permissões de controle restauradas"
+
+#: src/anduinos_control_panel/gaming.py:1216
+msgid "Installing Feral GameMode…"
+msgstr "Instalando Feral GameMode…"
+
+#: src/anduinos_control_panel/gaming.py:1218
+msgid ""
+"GameMode installed. Sign out and back in once to activate full permissions."
+msgstr "GameMode instalado. Saia e entre novamente na sessão para ativar todas as permissões."
+
+#: src/anduinos_control_panel/gaming.py:1220
+msgid "GameMode installed"
+msgstr "GameMode instalado"
+
+#: src/anduinos_control_panel/gaming.py:1225
+msgid "Updating GameMode group membership…"
+msgstr "Atualizando associação ao grupo GameMode…"
+
+#: src/anduinos_control_panel/gaming.py:1227
+msgid "Added to the gamemode group. Sign out and back in once to take effect."
+msgstr "Adicionado ao grupo gamemode. Saia e entre novamente na sessão para que entre em vigor."
+
+#: src/anduinos_control_panel/gaming.py:1234
+msgid "Removing Feral GameMode…"
+msgstr "Removendo Feral GameMode…"
+
+#: src/anduinos_control_panel/gaming.py:1235
+msgid "GameMode removed."
+msgstr "GameMode removido."
+
+#: src/anduinos_control_panel/gaming.py:1236
+msgid "GameMode removed"
+msgstr "GameMode removido"
+
+#: src/anduinos_control_panel/gaming.py:1246
+msgid "Updating split-lock kernel setting…"
+msgstr "Atualizando configuração split-lock do kernel…"
+
+#: src/anduinos_control_panel/gaming.py:1248
+msgid "Split-lock throttling disabled for gaming."
+msgstr "Limitação de split-lock desativada para jogos."
+
+#: src/anduinos_control_panel/gaming.py:1250
+msgid "Default kernel split-lock mitigation restored."
+msgstr "Mitigação padrão de split-lock do kernel restaurada."
+
+#: src/anduinos_control_panel/gaming.py:1280
+msgid "Could not apply gaming setting."
+msgstr "Não foi possível aplicar a configuração de jogos."
 
 #: src/anduinos_control_panel/prediction_settings.py:26
 #: src/anduinos_control_panel/prediction_settings.py:43
@@ -1396,10 +1818,6 @@ msgstr "Digitação por Voz"
 msgid "Configure private, offline speech-to-text"
 msgstr "Configure conversão de fala em texto privada e offline"
 
-#: src/anduinos_control_panel/topics.py:264
-msgid "Driver Center"
-msgstr "Central de Drivers"
-
 #: src/anduinos_control_panel/topics.py:265
 msgid "Graphics, audio, printers, controllers, and firmware"
 msgstr "Gráficos, áudio, impressoras, controladores e firmware"
@@ -1465,27 +1883,31 @@ msgstr "Configurar Bottles"
 msgid "Run Windows applications in compatibility environments"
 msgstr "Executar aplicativos Windows em ambientes de compatibilidade"
 
-#: src/anduinos_control_panel/topics.py:375
+#: src/anduinos_control_panel/topics.py:376
+msgid "Check gaming readiness, optional tools, and Game Mode"
+msgstr "Verifique a prontidão para jogos, ferramentas opcionais e o Modo Jogo"
+
+#: src/anduinos_control_panel/topics.py:403
 msgid "System Snapshots"
 msgstr "Snapshots do sistema"
 
-#: src/anduinos_control_panel/topics.py:376
+#: src/anduinos_control_panel/topics.py:404
 msgid "Create, browse, and roll back system snapshots"
 msgstr "Crie, visualize e reverta snapshots do sistema"
 
-#: src/anduinos_control_panel/topics.py:384
+#: src/anduinos_control_panel/topics.py:412
 msgid "Factory Reset"
 msgstr "Restauração de fábrica"
 
-#: src/anduinos_control_panel/topics.py:385
+#: src/anduinos_control_panel/topics.py:413
 msgid "Return system files and applications to their initial state"
 msgstr "Retorne os arquivos do sistema e os aplicativos ao estado inicial"
 
-#: src/anduinos_control_panel/topics.py:401
+#: src/anduinos_control_panel/topics.py:429
 msgid "Back Up Home Folder"
 msgstr "Fazer backup da pasta pessoal"
 
-#: src/anduinos_control_panel/topics.py:402
+#: src/anduinos_control_panel/topics.py:430
 msgid "Protect personal files with Deja Dup backups"
 msgstr "Proteja arquivos pessoais com backups do Deja Dup"
 
@@ -1566,10 +1988,6 @@ msgstr ""
 "network-tweaks via APT se preferir gerenciar as configurações regulatórias "
 "manualmente."
 
-#: src/anduinos_control_panel/wireless_region.py:541
-msgid "Refresh"
-msgstr "Atualizar"
-
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
 msgstr "Nenhum adaptador Wi-Fi detectado"
@@ -1589,10 +2007,6 @@ msgstr "Automático (pelo fuso horário)"
 #: src/anduinos_control_panel/wireless_region.py:623
 msgid "no country"
 msgstr "sem país"
-
-#: src/anduinos_control_panel/wireless_region.py:631
-msgid "Active"
-msgstr "Ativo"
 
 #: src/anduinos_control_panel/wireless_region.py:633
 msgid "Inactive"

@@ -1,0 +1,293 @@
+#!/usr/bin/python3
+"""Restricted privileged gaming helper for AnduinOS Control Panel."""
+
+from __future__ import annotations
+
+import grp
+import os
+from pathlib import Path
+import pwd
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+
+from anduinos_control_panel.gaming import (
+    GAMEMODE_DAEMON_PACKAGE,
+    GAMEMODE_PACKAGE,
+    SPLIT_LOCK_PROC_PATH,
+    SPLIT_LOCK_SYSCTL_PATH,
+)
+
+
+def _refuse_symlink(path: Path) -> None:
+    try:
+        metadata = path.lstat()
+    except FileNotFoundError:
+        return
+    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
+        raise RuntimeError(f"Refusing non-regular file at {path}")
+
+
+def _atomic_write(path: Path, content: bytes, mode: int = 0o644) -> None:
+    _refuse_symlink(path)
+    path.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        dir=path.parent, prefix=f".{path.name}.", text=False
+    )
+    temporary = Path(temporary_name)
+    try:
+        os.fchmod(descriptor, mode)
+        with os.fdopen(descriptor, "wb") as stream:
+            descriptor = -1
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+        temporary.unlink(missing_ok=True)
+
+
+def _resolve_sysctl_binary() -> str | None:
+    for candidate in ("/usr/sbin/sysctl", "/sbin/sysctl", "/usr/bin/sysctl"):
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return shutil.which("sysctl")
+
+
+def _resolve_caller_username(env: dict[str, str] | None = None) -> str | None:
+    source = env if env is not None else os.environ
+    raw_uid = source.get("PKEXEC_UID", "").strip()
+    if not raw_uid or not raw_uid.isdigit():
+        return None
+    uid = int(raw_uid)
+    if uid < 1000:
+        return None
+    try:
+        return pwd.getpwuid(uid).pw_name
+    except KeyError:
+        return None
+
+
+def _run_checked(argv: list[str], *, env: dict[str, str] | None = None, timeout: int = 300) -> None:
+    proc = subprocess.run(
+        argv,
+        env=env,
+        timeout=timeout,
+        check=False,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"{Path(argv[0]).name} exited with status {proc.returncode}")
+
+
+def _apt_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["DEBIAN_FRONTEND"] = "noninteractive"
+    env["APT_LISTCHANGES_FRONTEND"] = "none"
+    return env
+
+
+GAMEMODE_SYSUSERS_CONF = Path("/usr/lib/sysusers.d/gamemode.conf")
+
+
+def _ensure_gamemode_group(
+    *, sysusers_conf: Path | None = None
+):
+    """Return the `gamemode` group entry, materializing it via systemd-sysusers if needed.
+
+    Ubuntu's `gamemode-daemon` package ships `/usr/lib/sysusers.d/gamemode.conf`
+    without invoking `systemd-sysusers` in its postinst, so the group would
+    otherwise only appear after a reboot.
+    """
+    try:
+        return grp.getgrnam("gamemode")
+    except KeyError:
+        pass
+    conf = sysusers_conf if sysusers_conf is not None else GAMEMODE_SYSUSERS_CONF
+    sysusers_bin = shutil.which("systemd-sysusers") or "/usr/bin/systemd-sysusers"
+    if (
+        conf.is_file()
+        and os.path.isfile(sysusers_bin)
+        and os.access(sysusers_bin, os.X_OK)
+    ):
+        subprocess.run(
+            [sysusers_bin, str(conf)],
+            check=False,
+            timeout=15,
+        )
+        try:
+            return grp.getgrnam("gamemode")
+        except KeyError:
+            return None
+    return None
+
+
+def grant_gamemode_group(username: str | None = None) -> bool:
+    """Add invoking regular user to the `gamemode` group, creating it from sysusers.d if needed."""
+    target_user = username if username is not None else _resolve_caller_username()
+    if not target_user:
+        return False
+    group_entry = _ensure_gamemode_group()
+    if group_entry is None:
+        return False
+    if target_user in group_entry.gr_mem:
+        return True
+    _run_checked(["/usr/sbin/usermod", "-aG", "gamemode", target_user], timeout=30)
+    return True
+
+
+def revoke_gamemode_group(username: str | None = None) -> bool:
+    """Remove invoking regular user from the `gamemode` group if present."""
+    target_user = username if username is not None else _resolve_caller_username()
+    if not target_user:
+        return False
+    try:
+        group_entry = grp.getgrnam("gamemode")
+    except KeyError:
+        return False
+    if target_user not in group_entry.gr_mem:
+        return False
+    _run_checked(["/usr/bin/gpasswd", "-d", target_user, "gamemode"], timeout=30)
+    return True
+
+
+def install_gamemode() -> None:
+    # --no-install-recommends guarantees pure native packages with zero :i386 pulls.
+    _run_checked(
+        [
+            "/usr/bin/apt-get",
+            "install",
+            "--yes",
+            "--no-install-recommends",
+            GAMEMODE_PACKAGE,
+        ],
+        env=_apt_env(),
+    )
+    grant_gamemode_group()
+
+
+def remove_gamemode() -> None:
+    try:
+        revoke_gamemode_group()
+    except RuntimeError:
+        pass
+    _run_checked(
+        [
+            "/usr/bin/apt-get",
+            "remove",
+            "--yes",
+            GAMEMODE_PACKAGE,
+            GAMEMODE_DAEMON_PACKAGE,
+        ],
+        env=_apt_env(),
+    )
+
+
+def install_controller_rules() -> None:
+    _run_checked(
+        [
+            "/usr/bin/apt-get",
+            "install",
+            "--yes",
+            "steam-devices",
+        ],
+        env=_apt_env(),
+    )
+    udevadm = shutil.which("udevadm")
+    if udevadm:
+        subprocess.run([udevadm, "control", "--reload-rules"], check=False, timeout=15)
+        subprocess.run(
+            [
+                udevadm,
+                "trigger",
+                "--subsystem-match=hidraw",
+                "--subsystem-match=usb",
+                "--subsystem-match=misc",
+            ],
+            check=False,
+            timeout=15,
+        )
+
+
+def set_split_lock(
+    mode: str,
+    *,
+    dropin_path: Path = SPLIT_LOCK_SYSCTL_PATH,
+    proc_path: Path = SPLIT_LOCK_PROC_PATH,
+) -> int:
+    """Enable ('on' -> 1, remove override) or disable ('off' -> 0, write drop-in) split-lock mitigation."""
+    if mode not in ("on", "off"):
+        raise ValueError(f"Invalid split-lock mode: {mode!r}")
+
+    if not proc_path.is_file():
+        raise RuntimeError("kernel.split_lock_mitigate is not supported by this kernel.")
+
+    target_value = 0 if mode == "off" else 1
+    if mode == "off":
+        payload = (
+            "# Managed by AnduinOS Control Panel (Gaming)\n"
+            "kernel.split_lock_mitigate = 0\n"
+        ).encode("utf-8")
+        _atomic_write(dropin_path, payload, mode=0o644)
+    else:
+        _refuse_symlink(dropin_path)
+        dropin_path.unlink(missing_ok=True)
+
+    sysctl_bin = _resolve_sysctl_binary()
+    if sysctl_bin:
+        result = subprocess.run(
+            [sysctl_bin, "-w", f"kernel.split_lock_mitigate={target_value}"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip()
+            raise RuntimeError(
+                detail or f"sysctl exited with status {result.returncode}"
+            )
+    return target_value
+
+
+def main(arguments: list[str]) -> int:
+    if os.geteuid() != 0:
+        print("This helper must be run through polkit.", file=sys.stderr)
+        return 77
+    try:
+        match arguments:
+            case ["install-gamemode"]:
+                install_gamemode()
+                print("Feral GameMode installed.")
+            case ["remove-gamemode"]:
+                remove_gamemode()
+                print("Feral GameMode removed.")
+            case ["grant-gamemode-group"]:
+                if not grant_gamemode_group():
+                    raise RuntimeError("Could not resolve target user or gamemode group.")
+                print("User added to gamemode group.")
+            case ["install-controller-rules"]:
+                install_controller_rules()
+                print("Controller permission rules installed.")
+            case ["set-split-lock", mode] if mode in ("on", "off"):
+                val = set_split_lock(mode)
+                print(f"kernel.split_lock_mitigate={val}")
+            case _:
+                print("Unknown or incomplete action.", file=sys.stderr)
+                return 64
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        print(f"Gaming configuration failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

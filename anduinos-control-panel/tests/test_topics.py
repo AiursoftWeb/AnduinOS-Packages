@@ -45,6 +45,10 @@ class TopicCatalogTests(unittest.TestCase):
             "关于": "system.about",
             "aosver": "system.about",
             "激活": "system.about",
+            "gaming": "compatibility.gaming",
+            "gamemode": "compatibility.gaming",
+            "split-lock": "compatibility.gaming",
+            "游戏模式": "compatibility.gaming",
         }
         for query, identifier in expected.items():
             with self.subTest(query=query):
