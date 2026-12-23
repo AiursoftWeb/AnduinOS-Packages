@@ -704,9 +704,12 @@ def create_gaming_window(owner):
                 title=_esc(_("Disable Intel split-lock throttling")),
                 subtitle=_esc(
                     _(
-                        "Prevents severe frame-rate stutter in older Windows and Proton games on modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on shared computers."
+                        "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
                     )
                 ),
+            )
+            self.split_lock_switch.add_prefix(
+                Gtk.Image.new_from_icon_name("preferences-system-symbolic")
             )
             self.split_lock_switch.connect(
                 "notify::active", self._on_split_lock_toggled
@@ -1081,7 +1084,7 @@ def create_gaming_window(owner):
                     self.split_lock_switch.set_subtitle(
                         _esc(
                             _(
-                                "Prevents severe frame-rate stutter in older Windows and Proton games on modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on shared computers."
+                                "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
                             )
                         )
                     )
