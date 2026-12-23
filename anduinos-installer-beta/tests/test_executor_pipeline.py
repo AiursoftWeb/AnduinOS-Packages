@@ -59,6 +59,7 @@ class ExecutorPipelineTests(unittest.TestCase):
             "install-language-packs",
             "install-input-method",
             "configure-system",
+            "configure-gamemode",
             "refresh-package-indexes",
             "upgrade-system",
             "ensure-snapshots-manager",

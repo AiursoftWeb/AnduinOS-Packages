@@ -8,8 +8,9 @@ from helpers import valid_plan
 from installer_core.model import (
     AuthenticationMode,
 )
-from installer_core.steps import InstallContext
+from installer_core.steps import InstallContext, StepSkipped
 from installer_core.system_config import (
+    ConfigureGameModeStep,
     ConfigureSystemStep,
     _set_passwordless_sudo,
 )
@@ -381,3 +382,86 @@ class ConfigureSystemTests(unittest.TestCase):
         )
         with self.assertRaises(PlanValidationError):
             validate_plan(plan)
+
+    def test_configure_gamemode_skips_cleanly_when_not_preinstalled(self):
+        plan = valid_plan()
+        runner = FakeRunner()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            context = InstallContext(
+                plan, lambda _message: None, {"target": target}
+            )
+            step = ConfigureGameModeStep(runner)
+            with self.assertRaises(StepSkipped):
+                step.execute(context)
+        self.assertEqual(runner.commands, [])
+
+    def test_configure_gamemode_materializes_group_and_adds_user_when_present(self):
+        plan = valid_plan()
+        runner = FakeRunner()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "usr/bin").mkdir(parents=True)
+            (target / "usr/bin/gamemoded").write_text("", encoding="utf-8")
+            (target / "usr/lib/sysusers.d").mkdir(parents=True)
+            (target / "usr/lib/sysusers.d/gamemode.conf").write_text(
+                "g gamemode - -\n", encoding="utf-8"
+            )
+            getent_cmd = ("chroot", str(target), "getent", "group", "gamemode")
+            sysusers_cmd = (
+                "chroot",
+                str(target),
+                "systemd-sysusers",
+                "/usr/lib/sysusers.d/gamemode.conf",
+            )
+            usermod_cmd = (
+                "chroot",
+                str(target),
+                "usermod",
+                "-aG",
+                "gamemode",
+                plan.identity.username,
+            )
+            id_cmd = ("chroot", str(target), "id", "-nG", plan.identity.username)
+
+            calls = {"getent": 0}
+            orig_run = runner.run
+
+            def fake_run(command, **kwargs):
+                if tuple(command) == getent_cmd:
+                    calls["getent"] += 1
+                    runner.commands.append((tuple(command), kwargs))
+                    import subprocess
+
+                    if calls["getent"] == 1:
+                        return subprocess.CompletedProcess(tuple(command), 2, "", "")
+                    return subprocess.CompletedProcess(
+                        tuple(command), 0, "gamemode:x:971:\n", ""
+                    )
+                return orig_run(command, **kwargs)
+
+            runner.run = fake_run
+            runner.outputs[id_cmd] = (f"{plan.identity.username} sudo gamemode\n", "", 0)
+
+            logs = []
+            context = InstallContext(plan, logs.append, {"target": target})
+            step = ConfigureGameModeStep(runner)
+            step.execute(context)
+            step.verify(context)
+
+        commands = [command for command, _kwargs in runner.commands]
+        self.assertIn(sysusers_cmd, commands)
+        self.assertIn(usermod_cmd, commands)
+        self.assertIn(id_cmd, commands)
+        self.assertTrue(any("gamemode" in line for line in logs))
+
+    def test_configure_gamemode_verify_rejects_missing_membership(self):
+        plan = valid_plan()
+        runner = FakeRunner()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            id_cmd = ("chroot", str(target), "id", "-nG", plan.identity.username)
+            runner.outputs[id_cmd] = (f"{plan.identity.username} sudo\n", "", 0)
+            context = InstallContext(plan, lambda _message: None, {"target": target})
+            with self.assertRaises(RuntimeError):
+                ConfigureGameModeStep(runner).verify(context)

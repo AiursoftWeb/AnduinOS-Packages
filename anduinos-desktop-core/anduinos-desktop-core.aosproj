@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-desktop-core</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS desktop core metapackage — pure upstream GNOME desktop environment with multimedia, printing, and input method support. No AnduinOS branding.</PackageDescription>
     <Section>metapackages</Section>
@@ -171,6 +171,14 @@
          ArcMenu, Dash-to-Panel, and desktop icons when two GPUs exist.
          ============================================================ -->
     <Recommend Include="switcheroo-control" />
+
+    <!-- ============================================================
+         Recommends: Feral GameMode (2.1 Stonking and later)
+         On-demand CPU governor and I/O priority booster (zero idle
+         daemon, native 64-bit without i386). Excluded from 1.x Noble
+         and 2.0 Resolute LTS so those stable baselines remain unchanged.
+         ============================================================ -->
+    <Recommend Include="gamemode" Condition="'$(Suite)' != 'noble-addon' And '$(Suite)' != 'resolute-addon'" />
 
     <!-- ============================================================
          Recommends: IBus input method addons
