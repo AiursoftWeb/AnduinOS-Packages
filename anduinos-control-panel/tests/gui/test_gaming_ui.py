@@ -1,0 +1,167 @@
+"""GTK4/Libadwaita widget tests for the Control Panel Gaming 2-tab window."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import sys
+import time
+import unittest
+from unittest.mock import Mock, patch
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+
+class GamingUiTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if os.environ.get("CONTROL_PANEL_UI_TESTS") != "1":
+            raise RuntimeError("Run the gui test profile")
+        from anduinos_control_panel import app, gaming
+        cls.app = app
+        cls.gaming = gaming
+        app.Adw.init()
+
+    def setUp(self):
+        self.owner = self.app.Adw.Window()
+        self.owner._run_streaming_commands = Mock()
+        self.owner._rebuild_categories = Mock()
+        self.owner._launch = Mock()
+        self.owner.toast_overlay = Mock()
+        self.windows = []
+
+    def tearDown(self):
+        for window in self.windows:
+            window.destroy()
+        self.owner.destroy()
+
+    def _make_state(self, **overrides):
+        defaults = dict(
+            arch="amd64",
+            gpus=(self.gaming.GpuInfo("NVIDIA GeForce RTX 3050", True, True),),
+            nvidia_using_nouveau=False,
+            ntsync_available=True,
+            ntsync_world_rw=True,
+            max_map_count=2147483642,
+            controller_rules_installed=True,
+            controller_package="steam-devices",
+            xbox_driver_installed=False,
+            steam_flatpak_installed=False,
+            bottles_flatpak_installed=False,
+            protonup_flatpak_installed=False,
+            gamemode_installed=False,
+            gamemode_in_group=False,
+            gamemode_group_active=False,
+            gamemode_daemon_state="unavailable",
+            split_lock_supported=True,
+            split_lock_live_mitigate=1,
+            split_lock_override_disabled=False,
+            uresourced_installed=True,
+        )
+        defaults.update(overrides)
+        return self.gaming.GamingState(**defaults)
+
+    def _open(self, state):
+        with patch.object(self.gaming, "inspect_gaming", return_value=state):
+            win = self.gaming.create_gaming_window(self.owner)
+        self.windows.append(win)
+        return win
+
+    def _drain_busy(self, win):
+        deadline = time.monotonic() + 5
+        ctx = self.app.GLib.MainContext.default()
+        while win.busy and time.monotonic() < deadline:
+            while ctx.pending():
+                ctx.iteration(False)
+            time.sleep(0.01)
+
+    def test_ready_state_and_two_tab_navigation(self):
+        win = self._open(self._make_state())
+        self.assertTrue(win.spotlight_box.has_css_class("cp-gaming-spotlight-ready"))
+        self.assertEqual(win.view_stack.get_visible_child_name(), "readiness")
+        self.assertFalse(win.controller_fix_button.get_visible())
+        self.assertTrue(win.steam_button.get_sensitive())
+        self.assertTrue(win.split_lock_switch.get_sensitive())
+        self.assertFalse(win.split_lock_switch.get_active())
+
+        win.select_page("game-mode")
+        self.assertEqual(win.view_stack.get_visible_child_name(), "game-mode")
+        self.assertTrue(win.gamemode_primary_button.get_visible())
+        self.assertFalse(win.gamemode_remove_button.get_visible())
+
+    def test_attention_states_for_nouveau_and_missing_controller_rules(self):
+        win_gpu = self._open(self._make_state(nvidia_using_nouveau=True))
+        self.assertTrue(win_gpu.spotlight_box.has_css_class("cp-gaming-spotlight-attention"))
+        win_gpu._on_spotlight_clicked(None)
+        self.owner._launch.assert_called_once_with(
+            ["anduinos-driver-center", "--page", "graphics-0"]
+        )
+
+        win_ctrl = self._open(
+            self._make_state(controller_rules_installed=False, controller_package=None)
+        )
+        self.assertTrue(win_ctrl.spotlight_box.has_css_class("cp-gaming-spotlight-attention"))
+        self.assertTrue(win_ctrl.controller_fix_button.get_visible())
+        win_ctrl._on_spotlight_clicked(None)
+        cmds = self.owner._run_streaming_commands.call_args.args[0]
+        self.assertEqual(
+            cmds,
+            [["/usr/bin/pkexec", self.gaming.GAMING_HELPER, "install-controller-rules"]],
+        )
+
+    def test_arm64_gracefully_disables_x86_only_items(self):
+        win = self._open(
+            self._make_state(
+                arch="arm64",
+                split_lock_supported=False,
+                split_lock_live_mitigate=None,
+            )
+        )
+        self.assertFalse(win.steam_button.get_sensitive())
+        self.assertFalse(win.protonup_button.get_sensitive())
+        self.assertTrue(win.bottles_button.get_sensitive())
+        self.assertFalse(win.split_lock_switch.get_sensitive())
+
+    def test_split_lock_toggle_applies_and_reverts_on_polkit_cancel(self):
+        win = self._open(self._make_state())
+        cancelled = Mock(returncode=126, stdout="", stderr="")
+        with (
+            patch.object(self.gaming.subprocess, "run", return_value=cancelled) as run_mock,
+            patch.object(self.gaming, "inspect_gaming", return_value=self._make_state()),
+        ):
+            win.split_lock_switch.set_active(True)
+            self._drain_busy(win)
+        self.assertEqual(
+            run_mock.call_args.args[0],
+            ["/usr/bin/pkexec", self.gaming.GAMING_HELPER, "set-split-lock", "off"],
+        )
+        # Reverted back to False after Polkit cancel
+        self.assertFalse(win.split_lock_switch.get_active())
+        self.assertTrue(win.status_label.get_visible())
+
+    def test_gamemode_permission_and_active_states(self):
+        win_perm = self._open(
+            self._make_state(
+                gamemode_installed=True,
+                gamemode_in_group=False,
+                gamemode_group_active=False,
+            )
+        )
+        self.assertTrue(win_perm.gamemode_primary_button.get_visible())
+        self.assertTrue(win_perm.gamemode_remove_button.get_visible())
+
+        win_ready = self._open(
+            self._make_state(
+                gamemode_installed=True,
+                gamemode_in_group=True,
+                gamemode_group_active=True,
+                gamemode_daemon_state="inactive",
+            )
+        )
+        self.assertFalse(win_ready.gamemode_primary_button.get_visible())
+        self.assertTrue(win_ready.gamemode_remove_button.get_visible())
+
+
+if __name__ == "__main__":
+    unittest.main()

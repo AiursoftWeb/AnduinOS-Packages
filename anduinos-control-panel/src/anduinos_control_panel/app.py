@@ -208,6 +208,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._ai_window: Adw.Window | None = None
         self._prediction_window: Adw.Window | None = None
         self._wireless_region_window: Adw.Window | None = None
+        self._gaming_window: Adw.Window | None = None
         self._flatseal_window: Adw.Window | None = None
         self._bottles_window: Adw.Window | None = None
         self._voice_install_window: Adw.Window | None = None
@@ -710,6 +711,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         pro_offline_available = is_system_licensed() and package_installed(
             OFFLINE_UPDATER_PACKAGE
         )
+        gamemode_installed = package_installed("gamemode") and package_installed(
+            "gamemode-daemon"
+        )
 
         # Meaningful live status pills shown on detail/search/icons views
         badges: dict[str, tuple[str, str]] = {}
@@ -735,6 +739,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         offline_topic = get_topic("programs.offline-update")
         if offline_topic is not None:
             badges[offline_topic.title] = ("PRO", "cp-pill-pro")
+        gaming_topic = get_topic("compatibility.gaming")
+        if gaming_topic is not None and gamemode_installed:
+            badges[gaming_topic.title] = (_("GameMode"), "cp-pill-installed")
         self._action_badges = badges
 
         def action(
@@ -784,6 +791,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         hardware_actions = [
             action("hardware.drivers"),
+            action("compatibility.gaming"),
             action("hardware.printers"),
             action(
                 "hardware.scanners",
@@ -908,6 +916,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             "flatseal": self._open_flatseal,
             "bash-predictions": self._open_bash_predictions,
             "wireless-region": self._open_wireless_region,
+            "gaming": self._open_gaming,
             "on-device-ai": self._show_ai_settings,
             "bottles": self._open_bottles,
             "backup": self._open_deja_dup,
@@ -2709,6 +2718,18 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         else:
             self._wireless_region_window.refresh()
         self._wireless_region_window.present()
+
+    def _open_gaming(self) -> None:
+        from .gaming import create_gaming_window
+        if self._gaming_window is None:
+            self._gaming_window = create_gaming_window(self)
+            def closed(_window):
+                self._gaming_window = None
+                return False
+            self._gaming_window.connect("close-request", closed)
+        else:
+            self._gaming_window.refresh()
+        self._gaming_window.present()
 
     def _open_voice_typing(self) -> None:
         if package_installed(VOICE_TYPING_PACKAGE):

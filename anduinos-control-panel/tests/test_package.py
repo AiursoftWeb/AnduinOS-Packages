@@ -83,6 +83,7 @@ class PackageTests(unittest.TestCase):
             app.BOOT_SETTINGS_HELPER,
             "/usr/libexec/anduinos-control-panel/software-source-helper",
             "/usr/libexec/anduinos-control-panel/wireless-region-helper",
+            "/usr/libexec/anduinos-control-panel/gaming-helper",
         })
         self.assertFalse(policy.findall(".//annotate[@key='org.freedesktop.policykit.exec.allow_gui']"))
 
@@ -110,10 +111,16 @@ class PackageTests(unittest.TestCase):
         }
         self.assertIn("src/anduinos_control_panel/wireless_region.py", includes)
         self.assertIn("scripts/wireless-region-helper", includes)
+        self.assertIn("src/anduinos_control_panel/gaming.py", includes)
+        self.assertIn("scripts/gaming-helper", includes)
         topic = app.get_topic("network.wireless-region")
         self.assertIsNotNone(topic)
         self.assertEqual(topic.handler, "wireless-region")
         self.assertFalse(topic.command)
+        gaming_topic = app.get_topic("compatibility.gaming")
+        self.assertIsNotNone(gaming_topic)
+        self.assertEqual(gaming_topic.handler, "gaming")
+        self.assertFalse(gaming_topic.command)
 
 
 

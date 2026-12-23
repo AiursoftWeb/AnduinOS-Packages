@@ -57,6 +57,12 @@ GLASS_CSS = """
   --cp-pill-pro-border: rgba(212, 175, 106, 0.34);
   --cp-pill-accent-bg: color-mix(in srgb, var(--cp-accent) 20%, transparent);
   --cp-pill-accent-fg: var(--cp-accent-text);
+  --cp-pill-warning-bg: rgba(245, 158, 11, 0.16);
+  --cp-pill-warning-fg: #fcd34d;
+  --cp-spotlight-ready-bg: rgba(16, 185, 129, 0.12);
+  --cp-spotlight-ready-border: rgba(52, 211, 153, 0.28);
+  --cp-spotlight-attention-bg: rgba(245, 158, 11, 0.12);
+  --cp-spotlight-attention-border: rgba(251, 191, 36, 0.30);
 }
 
 .cp-window.cp-light {
@@ -92,6 +98,12 @@ GLASS_CSS = """
   --cp-pill-pro-border: rgba(180, 134, 48, 0.30);
   --cp-pill-accent-bg: color-mix(in srgb, var(--cp-accent) 13%, transparent);
   --cp-pill-accent-fg: var(--cp-accent-text);
+  --cp-pill-warning-bg: rgba(217, 119, 6, 0.13);
+  --cp-pill-warning-fg: #b45309;
+  --cp-spotlight-ready-bg: rgba(22, 163, 74, 0.09);
+  --cp-spotlight-ready-border: rgba(22, 163, 74, 0.24);
+  --cp-spotlight-attention-bg: rgba(217, 119, 6, 0.10);
+  --cp-spotlight-attention-border: rgba(217, 119, 6, 0.28);
 }
 
 .cp-window headerbar {
@@ -479,6 +491,22 @@ button.cp-applet-card:focus-visible {
   background-color: var(--cp-pill-pro-bg);
   color: var(--cp-pill-pro-fg);
   border: 1px solid var(--cp-pill-pro-border);
+}
+.cp-pill-warning {
+  background-color: var(--cp-pill-warning-bg);
+  color: var(--cp-pill-warning-fg);
+}
+.cp-gaming-spotlight {
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+.cp-gaming-spotlight-ready {
+  background-color: var(--cp-spotlight-ready-bg);
+  border-color: var(--cp-spotlight-ready-border);
+}
+.cp-gaming-spotlight-attention {
+  background-color: var(--cp-spotlight-attention-bg);
+  border-color: var(--cp-spotlight-attention-border);
 }
 """
 
