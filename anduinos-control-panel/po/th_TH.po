@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:06+0000\n"
+"POT-Creation-Date: 2026-12-23 15:28+0000\n"
 "PO-Revision-Date: 2026-09-09 12:06+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -80,14 +80,14 @@ msgstr "ลองค้นหาด้วยคำอื่น"
 
 #: src/anduinos_control_panel/app.py:732
 #: src/anduinos_control_panel/gaming.py:968
-#: src/anduinos_control_panel/gaming.py:1132
+#: src/anduinos_control_panel/gaming.py:1136
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
 #: src/anduinos_control_panel/app.py:734
 #: src/anduinos_control_panel/gaming.py:1035
-#: src/anduinos_control_panel/gaming.py:1117
-#: src/anduinos_control_panel/gaming.py:1138
+#: src/anduinos_control_panel/gaming.py:1121
+#: src/anduinos_control_panel/gaming.py:1142
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
@@ -233,7 +233,7 @@ msgstr "ยกเลิก"
 
 #: src/anduinos_control_panel/app.py:1378
 #: src/anduinos_control_panel/app.py:2831
-#: src/anduinos_control_panel/gaming.py:1139
+#: src/anduinos_control_panel/gaming.py:1143
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -271,7 +271,7 @@ msgid "Installation failed"
 msgstr "การติดตั้งล้มเหลว"
 
 #: src/anduinos_control_panel/app.py:1439
-#: src/anduinos_control_panel/gaming.py:1211
+#: src/anduinos_control_panel/gaming.py:1215
 #, python-format
 msgid "%s installed"
 msgstr "ติดตั้ง %s แล้ว"
@@ -475,7 +475,7 @@ msgid "Available"
 msgstr "พร้อมใช้งาน"
 
 #: src/anduinos_control_panel/app.py:1788
-#: src/anduinos_control_panel/gaming.py:1136
+#: src/anduinos_control_panel/gaming.py:1140
 msgid "Unavailable"
 msgstr "ไม่พร้อมใช้งาน"
 
@@ -577,7 +577,7 @@ msgstr "ไม่สามารถอ่านเมนูบูตได้"
 #: src/anduinos_control_panel/app.py:2018
 #: src/anduinos_control_panel/app.py:2135
 #: src/anduinos_control_panel/app.py:3215
-#: src/anduinos_control_panel/gaming.py:1315
+#: src/anduinos_control_panel/gaming.py:1321
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
@@ -642,7 +642,7 @@ msgstr "ความเข้ากันได้กับ Windows"
 
 #: src/anduinos_control_panel/app.py:2323
 #: src/anduinos_control_panel/gaming.py:582
-#: src/anduinos_control_panel/gaming.py:1234
+#: src/anduinos_control_panel/gaming.py:1238
 msgid "Bottles"
 msgstr "Bottles"
 
@@ -982,8 +982,8 @@ msgid ""
 msgstr "แอป Flatpak แบบแซนด์บ็อกซ์มีไลบรารีกราฟิก 32 บิตของตัวเองโดยไม่แก้ไขแพ็กเกจระบบ"
 
 #: src/anduinos_control_panel/gaming.py:562
-#: src/anduinos_control_panel/gaming.py:1222
-#: src/anduinos_control_panel/gaming.py:1228
+#: src/anduinos_control_panel/gaming.py:1226
+#: src/anduinos_control_panel/gaming.py:1232
 msgid "Steam"
 msgstr "Steam"
 
@@ -1002,7 +1002,7 @@ msgstr ""
 "เรียกใช้เกม Windows แบบสแตนด์อโลนและตัวเปิดเกมในสภาพแวดล้อมความเข้ากันได้ที่แยกส่วน"
 
 #: src/anduinos_control_panel/gaming.py:602
-#: src/anduinos_control_panel/gaming.py:1240
+#: src/anduinos_control_panel/gaming.py:1244
 msgid "ProtonUp-Qt"
 msgstr "ProtonUp-Qt"
 
@@ -1063,13 +1063,16 @@ msgid "Disable Intel split-lock throttling"
 msgstr "ปิดการลดความเร็ว split-lock ของ Intel"
 
 #: src/anduinos_control_panel/gaming.py:707
-#: src/anduinos_control_panel/gaming.py:1087
+#: src/anduinos_control_panel/gaming.py:1091
 msgid ""
 "Benefit: fixes severe stutter in some older Windows and Proton games on "
 "Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
 "untrusted app could briefly stall the whole system "
 "(kernel.split_lock_mitigate=0)."
-msgstr "ประโยชน์: แก้อาการกระตุกรุนแรงในเกม Windows และ Proton รุ่นเก่าบางเกมบนซีพียู Intel ข้อแลกเปลี่ยน: ยกเลิกการจำกัด bus-lock ของเคอร์เนล ทำให้แอปที่มีบั๊กหรือไม่น่าเชื่อถืออาจหน่วงทั้งระบบชั่วขณะได้ (kernel.split_lock_mitigate=0)"
+msgstr ""
+"ประโยชน์: แก้อาการกระตุกรุนแรงในเกม Windows และ Proton รุ่นเก่าบางเกมบนซีพียู Intel "
+"ข้อแลกเปลี่ยน: ยกเลิกการจำกัด bus-lock ของเคอร์เนล "
+"ทำให้แอปที่มีบั๊กหรือไม่น่าเชื่อถืออาจหน่วงทั้งระบบชั่วขณะได้ (kernel.split_lock_mitigate=0)"
 
 #: src/anduinos_control_panel/gaming.py:720
 msgid "Foreground Resource Protection"
@@ -1152,7 +1155,7 @@ msgstr "%s (พร้อมสลับ GPU แบบไฮบริด)"
 #: src/anduinos_control_panel/gaming.py:936
 #: src/anduinos_control_panel/gaming.py:947
 #: src/anduinos_control_panel/gaming.py:1001
-#: src/anduinos_control_panel/gaming.py:1078
+#: src/anduinos_control_panel/gaming.py:1082
 msgid "Ready"
 msgstr "พร้อม"
 
@@ -1213,10 +1216,10 @@ msgstr "บางส่วน"
 
 #: src/anduinos_control_panel/gaming.py:1031
 msgid ""
-"Install Feral GameMode to automatically boost CPU and I/O priority while "
-"games are running."
-msgstr ""
-"ติดตั้ง Feral GameMode เพื่อเพิ่มลำดับความสำคัญของ CPU และ I/O โดยอัตโนมัติขณะเกมทำงาน"
+"Installs native 64-bit gamemode (no i386) and adds your account to the "
+"gamemode group. Sign out once after installing to activate CPU governor "
+"permissions."
+msgstr "ติดตั้ง gamemode แบบ 64 บิตแท้ (ไม่เพิ่ม i386) และเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode กรุณาออกจากระบบหนึ่งครั้งหลังติดตั้งเพื่อเปิดใช้สิทธิ์ปรับโหมดซีพียู"
 
 #: src/anduinos_control_panel/gaming.py:1036
 msgid "Install GameMode"
@@ -1240,120 +1243,126 @@ msgstr "ให้สิทธิ์"
 
 #: src/anduinos_control_panel/gaming.py:1059
 msgid ""
-"Installed and added to the gamemode group. Sign out and back in once to "
-"activate full permissions."
-msgstr ""
-"ติดตั้งและเพิ่มลงในกลุ่ม gamemode แล้ว "
-"ออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
+"Installed and added your account to the gamemode group. No reboot needed — "
+"sign out and back in once so your session picks up CPU governor and nice "
+"permissions."
+msgstr "ติดตั้งและเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — เพียงออกจากระบบแล้วเข้าสู่ระบบใหม่หนึ่งครั้งเพื่อให้เซสชันได้รับสิทธิ์ปรับโหมดซีพียูและลำดับความสำคัญ"
 
 #: src/anduinos_control_panel/gaming.py:1064
 msgid "Sign out to finish"
 msgstr "ออกจากระบบเพื่อเสร็จสิ้น"
 
-#: src/anduinos_control_panel/gaming.py:1071
+#: src/anduinos_control_panel/gaming.py:1067
+msgid "Sign Out…"
+msgstr "ออกจากระบบ…"
+
+#: src/anduinos_control_panel/gaming.py:1075
 msgid "Currently boosting an active game session."
 msgstr "กำลังเร่งประสิทธิภาพเซสชันเกมที่กำลังทำงานอยู่"
 
-#: src/anduinos_control_panel/gaming.py:1073
-#: src/anduinos_control_panel/gaming.py:1112
+#: src/anduinos_control_panel/gaming.py:1077
+#: src/anduinos_control_panel/gaming.py:1116
 #: src/anduinos_control_panel/wireless_region.py:631
 msgid "Active"
 msgstr "ทำงานอยู่"
 
-#: src/anduinos_control_panel/gaming.py:1076
+#: src/anduinos_control_panel/gaming.py:1080
 msgid "Ready on demand — zero idle background usage."
 msgstr "พร้อมเมื่อเรียกใช้ — ไม่มีการใช้งานเบื้องหลังเมื่อพักการทำงาน"
 
-#: src/anduinos_control_panel/gaming.py:1098
+#: src/anduinos_control_panel/gaming.py:1102
 msgid ""
 "Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
 "unavailable)."
 msgstr "ไม่สามารถใช้ได้กับโปรเซสเซอร์หรือเคอร์เนลนี้ (ไม่มี kernel.split_lock_mitigate)"
 
-#: src/anduinos_control_panel/gaming.py:1108
+#: src/anduinos_control_panel/gaming.py:1112
 msgid "Prioritizes your active desktop and games over background services."
 msgstr "จัดลำดับความสำคัญให้เดสก์ท็อปและเกมที่ใช้งานอยู่เหนือกว่าบริการเบื้องหลัง"
 
-#: src/anduinos_control_panel/gaming.py:1115
+#: src/anduinos_control_panel/gaming.py:1119
 msgid "anduinos-uresourced is not installed."
 msgstr "ไม่ได้ติดตั้ง anduinos-uresourced"
 
-#: src/anduinos_control_panel/gaming.py:1133
+#: src/anduinos_control_panel/gaming.py:1137
 msgid "Open"
 msgstr "เปิด"
 
-#: src/anduinos_control_panel/gaming.py:1135
+#: src/anduinos_control_panel/gaming.py:1139
 msgid "x86_64 only"
 msgstr "เฉพาะ x86_64"
 
-#: src/anduinos_control_panel/gaming.py:1209
+#: src/anduinos_control_panel/gaming.py:1213
 #, python-format
 msgid "Downloading and installing %s from Flathub…"
 msgstr "กำลังดาวน์โหลดและติดตั้ง %s จาก Flathub…"
 
-#: src/anduinos_control_panel/gaming.py:1210
+#: src/anduinos_control_panel/gaming.py:1214
 #, python-format
 msgid "%s is ready."
 msgstr "%s พร้อมใช้งานแล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1245
+#: src/anduinos_control_panel/gaming.py:1249
 msgid "Installing controller permission rules (steam-devices)…"
 msgstr "กำลังติดตั้งกฎสิทธิ์คอนโทรลเลอร์ (steam-devices)…"
 
-#: src/anduinos_control_panel/gaming.py:1246
+#: src/anduinos_control_panel/gaming.py:1250
 msgid "Controller permission rules installed."
 msgstr "ติดตั้งกฎสิทธิ์ของคอนโทรลเลอร์แล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1247
+#: src/anduinos_control_panel/gaming.py:1251
 msgid "Controller permissions restored"
 msgstr "กู้คืนสิทธิ์คอนโทรลเลอร์แล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1254
+#: src/anduinos_control_panel/gaming.py:1258
 msgid "Installing Feral GameMode…"
 msgstr "กำลังติดตั้ง Feral GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1256
+#: src/anduinos_control_panel/gaming.py:1260
 msgid ""
-"GameMode installed. Sign out and back in once to activate full permissions."
-msgstr "ติดตั้ง GameMode แล้ว ออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
+"GameMode installed and your account was added to the gamemode group. No "
+"reboot needed — sign out and back in once to activate full permissions."
+msgstr "ติดตั้ง GameMode และเพิ่มบัญชีเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
 
-#: src/anduinos_control_panel/gaming.py:1258
-msgid "GameMode installed"
-msgstr "ติดตั้ง GameMode แล้ว"
+#: src/anduinos_control_panel/gaming.py:1262
+msgid "GameMode installed — sign out to finish"
+msgstr "ติดตั้ง GameMode แล้ว — ออกจากระบบเพื่อเสร็จสิ้น"
 
-#: src/anduinos_control_panel/gaming.py:1263
+#: src/anduinos_control_panel/gaming.py:1267
 msgid "Updating GameMode group membership…"
 msgstr "กำลังอัปเดตสมาชิกกลุ่ม GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1265
-msgid "Added to the gamemode group. Sign out and back in once to take effect."
-msgstr "เพิ่มลงในกลุ่ม gamemode แล้ว กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้งเพื่อให้มีผล"
+#: src/anduinos_control_panel/gaming.py:1269
+msgid ""
+"Added your account to the gamemode group. No reboot needed — sign out and "
+"back in once to activate full permissions."
+msgstr "เพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
 
-#: src/anduinos_control_panel/gaming.py:1272
+#: src/anduinos_control_panel/gaming.py:1278
 msgid "Removing Feral GameMode…"
 msgstr "กำลังนำ Feral GameMode ออก…"
 
-#: src/anduinos_control_panel/gaming.py:1273
+#: src/anduinos_control_panel/gaming.py:1279
 msgid "GameMode removed."
 msgstr "นำ GameMode ออกแล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1274
+#: src/anduinos_control_panel/gaming.py:1280
 msgid "GameMode removed"
 msgstr "นำ GameMode ออกแล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1284
+#: src/anduinos_control_panel/gaming.py:1290
 msgid "Updating split-lock kernel setting…"
 msgstr "กำลังอัปเดตการตั้งค่าเคอร์เนล split-lock…"
 
-#: src/anduinos_control_panel/gaming.py:1286
+#: src/anduinos_control_panel/gaming.py:1292
 msgid "Split-lock throttling disabled for gaming."
 msgstr "ปิดการลดความเร็ว split-lock สำหรับการเล่นเกมแล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1288
+#: src/anduinos_control_panel/gaming.py:1294
 msgid "Default kernel split-lock mitigation restored."
 msgstr "กู้คืนการลดผลกระทบ split-lock เริ่มต้นของเคอร์เนลแล้ว"
 
-#: src/anduinos_control_panel/gaming.py:1318
+#: src/anduinos_control_panel/gaming.py:1324
 msgid "Could not apply gaming setting."
 msgstr "ไม่สามารถใช้การตั้งค่าการเล่นเกมได้"
 
@@ -2016,6 +2025,24 @@ msgstr "ค้นหาและจัดการการตั้งค่า
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "การตั้งค่า;ควบคุม;ระบบ;ฮาร์ดแวร์;ไดรเวอร์;บัญชี;การสำรองข้อมูล;"
+
+#~ msgid ""
+#~ "Install Feral GameMode to automatically boost CPU and I/O priority while "
+#~ "games are running."
+#~ msgstr ""
+#~ "ติดตั้ง Feral GameMode เพื่อเพิ่มลำดับความสำคัญของ CPU และ I/O โดยอัตโนมัติขณะเกมทำงาน"
+
+#~ msgid ""
+#~ "GameMode installed. Sign out and back in once to activate full "
+#~ "permissions."
+#~ msgstr "ติดตั้ง GameMode แล้ว ออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
+
+#~ msgid "GameMode installed"
+#~ msgstr "ติดตั้ง GameMode แล้ว"
+
+#~ msgid ""
+#~ "Added to the gamemode group. Sign out and back in once to take effect."
+#~ msgstr "เพิ่มลงในกลุ่ม gamemode แล้ว กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่อีกครั้งเพื่อให้มีผล"
 
 #~ msgid ""
 #~ "Prevents severe frame-rate stutter in older Windows and Proton games on "

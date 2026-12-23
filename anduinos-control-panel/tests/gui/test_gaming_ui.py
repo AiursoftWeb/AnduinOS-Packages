@@ -172,6 +172,23 @@ class GamingUiTests(unittest.TestCase):
         self.assertFalse(win_ready.gamemode_primary_button.get_visible())
         self.assertTrue(win_ready.gamemode_remove_button.get_visible())
 
+        with patch.object(
+            self.gaming.shutil, "which", return_value="/usr/bin/gnome-session-quit"
+        ):
+            win_signout = self._open(
+                self._make_state(
+                    gamemode_installed=True,
+                    gamemode_in_group=True,
+                    gamemode_group_active=False,
+                    gamemode_daemon_state="inactive",
+                )
+            )
+        self.assertTrue(win_signout.gamemode_primary_button.get_visible())
+        self.assertTrue(win_signout.gamemode_remove_button.get_visible())
+        self.owner._launch.reset_mock()
+        win_signout.gamemode_primary_button.emit("clicked")
+        self.owner._launch.assert_called_once_with(["gnome-session-quit", "--logout"])
+
 
 if __name__ == "__main__":
     unittest.main()

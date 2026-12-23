@@ -1028,7 +1028,7 @@ def create_gaming_window(owner):
                     self.gamemode_row.set_subtitle(
                         _esc(
                             _(
-                                "Install Feral GameMode to automatically boost CPU and I/O priority while games are running."
+                                "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
                             )
                         )
                     )
@@ -1056,14 +1056,18 @@ def create_gaming_window(owner):
                     self.gamemode_row.set_subtitle(
                         _esc(
                             _(
-                                "Installed and added to the gamemode group. Sign out and back in once to activate full permissions."
+                                "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
                             )
                         )
                     )
                     self._set_pill(
                         self.gamemode_pill, _("Sign out to finish"), "accent"
                     )
-                    self.gamemode_primary_button.set_visible(False)
+                    can_sign_out = bool(shutil.which("gnome-session-quit"))
+                    self.gamemode_primary_button.set_label(_("Sign Out…"))
+                    if can_sign_out:
+                        self.gamemode_primary_button.add_css_class("suggested-action")
+                    self.gamemode_primary_button.set_visible(can_sign_out)
                     self.gamemode_remove_button.set_visible(True)
                 else:
                     if state.gamemode_daemon_state == "active":
@@ -1253,18 +1257,20 @@ def create_gaming_window(owner):
                     [["/usr/bin/pkexec", GAMING_HELPER, "install-gamemode"]],
                     _("Installing Feral GameMode…"),
                     _(
-                        "GameMode installed. Sign out and back in once to activate full permissions."
+                        "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
                     ),
-                    _("GameMode installed"),
+                    _("GameMode installed — sign out to finish"),
                 )
             elif self.state and not self.state.gamemode_in_group:
                 self._run_quick_helper(
                     ["/usr/bin/pkexec", GAMING_HELPER, "grant-gamemode-group"],
                     _("Updating GameMode group membership…"),
                     _(
-                        "Added to the gamemode group. Sign out and back in once to take effect."
+                        "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
                     ),
                 )
+            elif self.state and not self.state.gamemode_group_active:
+                self.owner._launch(["gnome-session-quit", "--logout"])
 
         def _remove_gamemode(self, _button) -> None:
             self._start_streaming(
