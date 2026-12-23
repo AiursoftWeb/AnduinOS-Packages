@@ -141,6 +141,7 @@ def grant_gamemode_group(username: str | None = None) -> bool:
     if target_user in group_entry.gr_mem:
         return True
     _run_checked(["/usr/sbin/usermod", "-aG", "gamemode", target_user], timeout=30)
+    print(f"Added user '{target_user}' to the gamemode group.", flush=True)
     return True
 
 
@@ -171,7 +172,11 @@ def install_gamemode() -> None:
         ],
         env=_apt_env(),
     )
-    grant_gamemode_group()
+    if grant_gamemode_group():
+        print(
+            "Sign out and back in once (no reboot needed) to activate CPU governor and nice permissions.",
+            flush=True,
+        )
 
 
 def remove_gamemode() -> None:

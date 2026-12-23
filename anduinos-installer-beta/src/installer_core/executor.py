@@ -56,7 +56,7 @@ from .steps import (
 )
 from .storage_steps import MountTargetStep, PrepareStorageStep
 from .pro_activation import ActivateProLicenseStep
-from .system_config import ConfigureSystemStep
+from .system_config import ConfigureGameModeStep, ConfigureSystemStep
 from .target_config import ConfigureStorageStep
 from .snapshots_manager import (
     DeployRecoveryEnvironmentStep,
@@ -152,6 +152,7 @@ class InstallerExecutor:
         ):
             steps.append(InstallIntelMediaStep(self.runner))
         steps.append(ConfigureSystemStep(self.runner))
+        steps.append(ConfigureGameModeStep(self.runner))
         if self.execution_policy in (
             ExecutionPolicy.PRO,
             ExecutionPolicy.GUIDED_DESTRUCTIVE_TEST_PRO,

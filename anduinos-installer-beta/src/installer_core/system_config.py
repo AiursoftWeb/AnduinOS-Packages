@@ -10,12 +10,14 @@ from pathlib import Path
 
 from .command import CommandRunner
 from .model import AuthenticationMode
-from .steps import FailurePolicy, InstallContext
+from .steps import FailurePolicy, InstallContext, StepSkipped
 
 
 MACHINE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 PASSWORDLESS_SUDOERS = Path("etc/sudoers.d/90-anduinos-passwordless-admin")
 PASSWORDLESS_SUDO_STATE = Path("var/lib/anduinos-passwordless-sudo/users")
+GAMEMODE_DAEMON_REL = Path("usr/bin/gamemoded")
+GAMEMODE_SYSUSERS_REL = Path("usr/lib/sysusers.d/gamemode.conf")
 
 
 @dataclass
@@ -419,3 +421,76 @@ def _target(context: InstallContext) -> Path:
     if not isinstance(target, Path):
         raise RuntimeError("Target filesystem is not mounted")
     return target
+
+
+@dataclass
+class ConfigureGameModeStep:
+    """Grant the created user `gamemode` group membership when GameMode is preinstalled.
+
+    Capability-driven by design: images that do not ship `gamemode` (such as
+    AnduinOS 2.0 Resolute) cleanly skip this step with no warning, while images
+    that preinstall `gamemode` (2.1 Stonking and later) materialize the system
+    group via `systemd-sysusers` if needed and add the primary user so Feral
+    GameMode works out of the box on first boot without requiring a logout.
+    """
+
+    runner: CommandRunner
+    id: str = "configure-gamemode"
+    title: str = "Configure Game Mode"
+    failure_policy: FailurePolicy = FailurePolicy.WARNING
+    progress_weight: int = 1
+    destructive: bool = False
+
+    def preflight(self, context: InstallContext) -> None:
+        context.validate_plan()
+        self.runner.require_commands(("chroot",))
+
+    def execute(self, context: InstallContext) -> None:
+        target = _target(context)
+        has_daemon = (target / GAMEMODE_DAEMON_REL).is_file()
+        has_sysusers = (target / GAMEMODE_SYSUSERS_REL).is_file()
+        if not (has_daemon or has_sysusers):
+            raise StepSkipped("GameMode is not preinstalled in this system image")
+
+        group_check = self.runner.run(
+            ("chroot", str(target), "getent", "group", "gamemode"),
+            check=False,
+            timeout=10,
+        )
+        if group_check.returncode != 0 and has_sysusers:
+            self.runner.run(
+                (
+                    "chroot",
+                    str(target),
+                    "systemd-sysusers",
+                    "/" + GAMEMODE_SYSUSERS_REL.as_posix(),
+                ),
+                timeout=30,
+            )
+            group_check = self.runner.run(
+                ("chroot", str(target), "getent", "group", "gamemode"),
+                check=False,
+                timeout=10,
+            )
+        if group_check.returncode != 0:
+            raise RuntimeError("GameMode is installed but the gamemode group could not be created")
+
+        username = context.plan.identity.username
+        self.runner.run(
+            ("chroot", str(target), "usermod", "-aG", "gamemode", username),
+            timeout=30,
+        )
+        context.log(f"Added {username} to the gamemode group")
+
+    def verify(self, context: InstallContext) -> None:
+        target = _target(context)
+        username = context.plan.identity.username
+        groups = self.runner.run(
+            ("chroot", str(target), "id", "-nG", username),
+            timeout=10,
+        ).stdout.split()
+        if "gamemode" not in groups:
+            raise RuntimeError(f"User {username} is not a member of gamemode")
+
+    def cleanup(self, _context: InstallContext) -> None:
+        return None

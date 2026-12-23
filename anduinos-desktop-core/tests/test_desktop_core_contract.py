@@ -38,6 +38,31 @@ class DesktopCoreContractTests(unittest.TestCase):
             "switcheroo-control should remain a Recommend so users can remove it",
         )
 
+    def test_gamemode_is_recommended_only_outside_noble_and_resolute(self):
+        tree = ET.parse(PACKAGE_ROOT / "anduinos-desktop-core.aosproj")
+        recommends = [
+            elem
+            for elem in tree.findall(".//Recommend")
+            if elem.attrib.get("Include") == "gamemode"
+        ]
+        self.assertEqual(
+            len(recommends),
+            1,
+            "anduinos-desktop-core must declare gamemode as a Recommend once",
+        )
+        condition = recommends[0].attrib.get("Condition", "")
+        self.assertIn("resolute-addon", condition)
+        self.assertIn("noble-addon", condition)
+        self.assertIn("!=", condition)
+        dependencies = [
+            elem.attrib.get("Include") for elem in tree.findall(".//Dependency")
+        ]
+        self.assertNotIn(
+            "gamemode",
+            dependencies,
+            "gamemode should remain a Recommend so users can remove it",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9108,6 +9108,7 @@ def build_progress_page(plan: InstallPlan, shared, nav_view, *, encryption_crede
         "configure-system": _(
             "Configure account, region, timezone, and machine identity", lang
         ),
+        "configure-gamemode": _("Configure Game Mode", lang),
         "activate-pro-license": _(
             "Activate AnduinOS online", lang
         ),

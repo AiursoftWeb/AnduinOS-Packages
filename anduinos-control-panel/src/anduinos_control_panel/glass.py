@@ -496,17 +496,23 @@ button.cp-applet-card:focus-visible {
   background-color: var(--cp-pill-warning-bg);
   color: var(--cp-pill-warning-fg);
 }
-.cp-gaming-spotlight {
+.cp-window .card.cp-gaming-spotlight {
   padding: 14px 16px;
   border-radius: 14px;
 }
-.cp-gaming-spotlight-ready {
+.cp-window .card.cp-gaming-spotlight-ready {
   background-color: var(--cp-spotlight-ready-bg);
   border-color: var(--cp-spotlight-ready-border);
 }
-.cp-gaming-spotlight-attention {
+.cp-window .card.cp-gaming-spotlight-ready image {
+  color: var(--cp-pill-installed-fg);
+}
+.cp-window .card.cp-gaming-spotlight-attention {
   background-color: var(--cp-spotlight-attention-bg);
   border-color: var(--cp-spotlight-attention-border);
+}
+.cp-window .card.cp-gaming-spotlight-attention image {
+  color: var(--cp-pill-warning-fg);
 }
 """
 

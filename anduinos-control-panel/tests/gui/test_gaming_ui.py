@@ -94,9 +94,19 @@ class GamingUiTests(unittest.TestCase):
         win_gpu = self._open(self._make_state(nvidia_using_nouveau=True))
         self.assertTrue(win_gpu.spotlight_box.has_css_class("cp-gaming-spotlight-attention"))
         win_gpu._on_spotlight_clicked(None)
-        self.owner._launch.assert_called_once_with(
-            ["anduinos-driver-center", "--page", "graphics-0"]
-        )
+        self.owner._launch.assert_called_once_with(["anduinos-driver-center"])
+
+        self.owner._launch.reset_mock()
+        win_gpu.gpu_button.emit("clicked")
+        self.owner._launch.assert_called_once_with(["anduinos-driver-center"])
+
+        self.owner._launch.reset_mock()
+        win_gpu.xbox_button.emit("clicked")
+        self.owner._launch.assert_called_once_with(["anduinos-driver-center"])
+
+        self.owner._launch.reset_mock()
+        win_gpu.uresourced_button.emit("clicked")
+        self.owner._launch.assert_called_once_with(["swapcontrol-gtk"])
 
         win_ctrl = self._open(
             self._make_state(controller_rules_installed=False, controller_package=None)
@@ -161,6 +171,23 @@ class GamingUiTests(unittest.TestCase):
         )
         self.assertFalse(win_ready.gamemode_primary_button.get_visible())
         self.assertTrue(win_ready.gamemode_remove_button.get_visible())
+
+        with patch.object(
+            self.gaming.shutil, "which", return_value="/usr/bin/gnome-session-quit"
+        ):
+            win_signout = self._open(
+                self._make_state(
+                    gamemode_installed=True,
+                    gamemode_in_group=True,
+                    gamemode_group_active=False,
+                    gamemode_daemon_state="inactive",
+                )
+            )
+        self.assertTrue(win_signout.gamemode_primary_button.get_visible())
+        self.assertTrue(win_signout.gamemode_remove_button.get_visible())
+        self.owner._launch.reset_mock()
+        win_signout.gamemode_primary_button.emit("clicked")
+        self.owner._launch.assert_called_once_with(["gnome-session-quit", "--logout"])
 
 
 if __name__ == "__main__":
