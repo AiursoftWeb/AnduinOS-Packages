@@ -489,9 +489,7 @@ def create_gaming_window(owner):
             )
             self.gpu_button.connect(
                 "clicked",
-                lambda _b: self.owner._launch(
-                    ["anduinos-driver-center", "--page", "graphics-0"]
-                ),
+                lambda _b: self.owner._launch(["anduinos-driver-center"]),
             )
             self.gpu_row.add_suffix(self.gpu_button)
             readiness_group.add(self.gpu_row)
@@ -531,9 +529,7 @@ def create_gaming_window(owner):
             )
             self.xbox_button.connect(
                 "clicked",
-                lambda _b: self.owner._launch(
-                    ["anduinos-driver-center", "--page", "xbox"]
-                ),
+                lambda _b: self.owner._launch(["anduinos-driver-center"]),
             )
             self.xbox_row.add_suffix(self.xbox_button)
             readiness_group.add(self.xbox_row)
@@ -938,17 +934,21 @@ def create_gaming_window(owner):
 
                 if state.controller_rules_installed:
                     self.controller_row.set_subtitle(
-                        _(
-                            "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
+                        _esc(
+                            _(
+                                "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
+                            )
+                            % (state.controller_package or "steam-devices")
                         )
-                        % (state.controller_package or "steam-devices")
                     )
                     self._set_pill(self.controller_pill, _("Ready"), "installed")
                     self.controller_fix_button.set_visible(False)
                 else:
                     self.controller_row.set_subtitle(
-                        _(
-                            "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+                        _esc(
+                            _(
+                                "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+                            )
                         )
                     )
                     self._set_pill(self.controller_pill, _("Missing"), "warning")
@@ -956,15 +956,19 @@ def create_gaming_window(owner):
 
                 if state.xbox_driver_installed:
                     self.xbox_row.set_subtitle(
-                        _(
-                            "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
+                        _esc(
+                            _(
+                                "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
+                            )
                         )
                     )
                     self._set_pill(self.xbox_pill, _("Installed"), "installed")
                 else:
                     self.xbox_row.set_subtitle(
-                        _(
-                            "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+                        _esc(
+                            _(
+                                "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+                            )
                         )
                     )
                     self._set_pill(self.xbox_pill, _("Optional"), "muted")
@@ -980,7 +984,7 @@ def create_gaming_window(owner):
                     kernel_parts.append(
                         _("vm.max_map_count = %s") % f"{state.max_map_count:,}"
                     )
-                self.kernel_row.set_subtitle(" · ".join(kernel_parts))
+                self.kernel_row.set_subtitle(_esc(" · ".join(kernel_parts)))
                 kernel_ready = (
                     state.ntsync_available
                     and state.ntsync_world_rw
@@ -1019,8 +1023,10 @@ def create_gaming_window(owner):
                 self.gamemode_primary_button.remove_css_class("suggested-action")
                 if not state.gamemode_installed:
                     self.gamemode_row.set_subtitle(
-                        _(
-                            "Install Feral GameMode to automatically boost CPU and I/O priority while games are running."
+                        _esc(
+                            _(
+                                "Install Feral GameMode to automatically boost CPU and I/O priority while games are running."
+                            )
                         )
                     )
                     self._set_pill(self.gamemode_pill, _("Not installed"), "muted")
@@ -1030,8 +1036,10 @@ def create_gaming_window(owner):
                     self.gamemode_remove_button.set_visible(False)
                 elif not state.gamemode_in_group:
                     self.gamemode_row.set_subtitle(
-                        _(
-                            "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+                        _esc(
+                            _(
+                                "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+                            )
                         )
                     )
                     self._set_pill(
@@ -1043,8 +1051,10 @@ def create_gaming_window(owner):
                     self.gamemode_remove_button.set_visible(True)
                 elif not state.gamemode_group_active:
                     self.gamemode_row.set_subtitle(
-                        _(
-                            "Installed and added to the gamemode group. Sign out and back in once to activate full permissions."
+                        _esc(
+                            _(
+                                "Installed and added to the gamemode group. Sign out and back in once to activate full permissions."
+                            )
                         )
                     )
                     self._set_pill(
@@ -1055,12 +1065,12 @@ def create_gaming_window(owner):
                 else:
                     if state.gamemode_daemon_state == "active":
                         self.gamemode_row.set_subtitle(
-                            _("Currently boosting an active game session.")
+                            _esc(_("Currently boosting an active game session."))
                         )
                         self._set_pill(self.gamemode_pill, _("Active"), "accent")
                     else:
                         self.gamemode_row.set_subtitle(
-                            _("Ready on demand — zero idle background usage.")
+                            _esc(_("Ready on demand — zero idle background usage."))
                         )
                         self._set_pill(self.gamemode_pill, _("Ready"), "installed")
                     self.gamemode_primary_button.set_visible(False)
@@ -1069,8 +1079,10 @@ def create_gaming_window(owner):
                 # 5. Split-lock & uresourced
                 if state.split_lock_supported:
                     self.split_lock_switch.set_subtitle(
-                        _(
-                            "Prevents severe frame-rate stutter in older Windows and Proton games on modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on shared computers."
+                        _esc(
+                            _(
+                                "Prevents severe frame-rate stutter in older Windows and Proton games on modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on shared computers."
+                            )
                         )
                     )
                     self.split_lock_switch.set_active(
@@ -1078,24 +1090,26 @@ def create_gaming_window(owner):
                     )
                 else:
                     self.split_lock_switch.set_subtitle(
-                        _(
-                            "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+                        _esc(
+                            _(
+                                "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+                            )
                         )
                     )
                     self.split_lock_switch.set_active(False)
 
                 if state.uresourced_installed:
                     self.uresourced_row.set_subtitle(
-                        _(
-                            "Prioritizes your active desktop and games over background services."
+                        _esc(
+                            _(
+                                "Prioritizes your active desktop and games over background services."
+                            )
                         )
                     )
                     self._set_pill(self.uresourced_pill, _("Active"), "installed")
                 else:
                     self.uresourced_row.set_subtitle(
-                        _(
-                            "anduinos-uresourced is not installed."
-                        )
+                        _esc(_("anduinos-uresourced is not installed."))
                     )
                     self._set_pill(self.uresourced_pill, _("Not installed"), "muted")
             finally:
@@ -1196,9 +1210,7 @@ def create_gaming_window(owner):
 
         def _on_spotlight_clicked(self, _button) -> None:
             if self._spotlight_action == "driver-center-gpu":
-                self.owner._launch(
-                    ["anduinos-driver-center", "--page", "graphics-0"]
-                )
+                self.owner._launch(["anduinos-driver-center"])
             elif self._spotlight_action == "install-controller-rules":
                 self._install_controller_rules(_button)
             elif self._spotlight_action == "open-steam":
