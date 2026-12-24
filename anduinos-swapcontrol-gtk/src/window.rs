@@ -8,7 +8,6 @@ use std::cell::RefCell;
 use crate::application::SwapcontrolApplication;
 use crate::glass;
 use crate::i18n::i18n;
-use crate::swap::resource_protection;
 use crate::views::{
     dashboard_view::DashboardView, memory_protection_view::MemoryProtectionView,
     processes_view::ProcessesView, stress_test_view::StressTestView, swap_view::SwapView,
@@ -221,8 +220,6 @@ impl SwapcontrolWindow {
             row
         };
 
-        let show_memory_protection = resource_protection::should_show_tab();
-
         // Monitor group
         let dashboard_row =
             create_sidebar_row("dashboard", "computer-symbolic", &i18n("Overview"));
@@ -237,6 +234,11 @@ impl SwapcontrolWindow {
             create_sidebar_row("zram", "media-flash-symbolic", &i18n("Memory Compression"));
         let swap_row =
             create_sidebar_row("swap", "drive-harddisk-symbolic", &i18n("Disk Swap"));
+        let protection_row = create_sidebar_row(
+            "memory-protection",
+            "security-high-symbolic",
+            &i18n("Memory Protection"),
+        );
 
         // Tools group
         let stress_row = create_sidebar_row(
@@ -249,14 +251,7 @@ impl SwapcontrolWindow {
         sidebar_list.append(&processes_row);
         sidebar_list.append(&zram_row);
         sidebar_list.append(&swap_row);
-        if show_memory_protection {
-            let protection_row = create_sidebar_row(
-                "memory-protection",
-                "security-high-symbolic",
-                &i18n("Memory Protection"),
-            );
-            sidebar_list.append(&protection_row);
-        }
+        sidebar_list.append(&protection_row);
         sidebar_list.append(&stress_row);
         sidebar_list.select_row(Some(&dashboard_row));
 
@@ -286,19 +281,14 @@ impl SwapcontrolWindow {
         let processes_view = ProcessesView::new();
         let zram_view = ZramView::new();
         let swap_view = SwapView::new();
+        let memory_protection_view = MemoryProtectionView::new();
         let stress_test_view = StressTestView::new();
 
         stack.add_named(&dashboard_view, Some("dashboard"));
         stack.add_named(&processes_view, Some("processes"));
         stack.add_named(&zram_view, Some("zram"));
         stack.add_named(&swap_view, Some("swap"));
-        let memory_protection_view = if show_memory_protection {
-            let view = MemoryProtectionView::new();
-            stack.add_named(&view, Some("memory-protection"));
-            Some(view)
-        } else {
-            None
-        };
+        stack.add_named(&memory_protection_view, Some("memory-protection"));
         stack.add_named(&stress_test_view, Some("stress"));
 
         let content_header = adw::HeaderBar::builder()
@@ -368,7 +358,7 @@ impl SwapcontrolWindow {
         *imp.processes_view.borrow_mut() = Some(processes_view);
         *imp.swap_view.borrow_mut() = Some(swap_view);
         *imp.zram_view.borrow_mut() = Some(zram_view);
-        *imp.memory_protection_view.borrow_mut() = memory_protection_view;
+        *imp.memory_protection_view.borrow_mut() = Some(memory_protection_view);
         *imp.stress_test_view.borrow_mut() = Some(stress_test_view);
 
         // Initial zero-root data refresh once main loop is running
