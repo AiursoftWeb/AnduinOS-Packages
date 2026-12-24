@@ -386,6 +386,103 @@ class SoftwareSourceUiTests(unittest.TestCase):
             self.ui._("Review Terminal Output for details."),
         )
 
+    def test_confirm_mirror_enters_busy_state_after_speed_test_finishes(self):
+        selected = self.ui.MIRRORS[1]
+        measurement = self.ui.MirrorMeasurement(selected, 10.0, 95.0)
+        with (
+            patch.object(self.ui, "current_mirror", return_value=self.ui.MIRRORS[0]),
+            patch.object(self.ui.Adw, "MessageDialog") as dialog_type,
+            patch.object(self.ui.threading, "Thread") as thread_type,
+        ):
+            # Real automatic flow: _set_mirror_measurements finishes (busy=False)
+            # before _confirm_mirror presents the confirmation dialog.
+            self.window._set_mirror_measurements((measurement,))
+            self.assertFalse(self.window._busy)
+            self.window._confirm_mirror(measurement)
+            response = dialog_type.return_value.connect.call_args.args[1]
+            response(dialog_type.return_value, "switch")
+
+        self.assertTrue(self.window._busy)
+        self.assertTrue(self.window.progress.get_visible())
+        self.assertTrue(self.window.status_box.get_visible())
+        self.assertTrue(self.window.status_spinner.get_visible())
+        self.assertTrue(self.window.status_spinner.get_spinning())
+        self.assertFalse(self.window.status_icon.get_visible())
+        self.assertFalse(self.window.mirror_button.get_sensitive())
+        self.assertFalse(self.window.get_deletable())
+        self.assertTrue(self.window.output_expander.get_expanded())
+        thread_type.return_value.start.assert_called_once()
+
+    def test_mirror_and_flathub_switch_completion_shows_success_collapses_output_and_toasts(self):
+        selected = self.ui.MIRRORS[1]
+        self.window.output_expander.set_visible(True)
+        self.window.output_expander.set_expanded(True)
+        with (
+            patch.object(self.ui, "current_mirror", return_value=selected),
+            patch.object(self.window, "_run_helper", return_value=(0, "ok")),
+            patch.object(self.window, "_show_toast") as toast,
+            patch.object(
+                self.ui.GLib, "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._switch_worker(selected)
+
+        self.assertFalse(self.window._busy)
+        self.assertFalse(self.window.progress.get_visible())
+        self.assertFalse(self.window.status_spinner.get_spinning())
+        self.assertFalse(self.window.status_spinner.get_visible())
+        self.assertTrue(self.window.status_box.get_visible())
+        self.assertTrue(self.window.status.has_css_class("success"))
+        self.assertTrue(self.window.status.has_css_class("heading"))
+        self.assertFalse(self.window.status.has_css_class("dim-label"))
+        # Message already starts with '✓', so no duplicate checkmark icon is shown.
+        self.assertFalse(self.window.status_icon.get_visible())
+        self.assertTrue(self.window.output_expander.get_visible())
+        self.assertFalse(self.window.output_expander.get_expanded())
+        toast.assert_called_once_with(self.ui._("✓ Mirror switched and system updated."))
+
+        # Same clear completion feedback for Flathub switch (adds checkmark icon)
+        self.window.output_expander.set_visible(True)
+        self.window.output_expander.set_expanded(True)
+        with (
+            patch.object(self.window, "_run_helper", return_value=(0, "ok")),
+            patch.object(self.ui, "current_flathub", return_value=self.ui.FLATHUB_SOURCES["official"]),
+            patch.object(self.window, "_show_toast") as flathub_toast,
+            patch.object(
+                self.ui.GLib, "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._flathub_worker(self.ui.FLATHUB_SOURCES["official"])
+
+        self.assertTrue(self.window.status.has_css_class("success"))
+        self.assertTrue(self.window.status_icon.get_visible())
+        self.assertTrue(self.window.status_icon.has_css_class("success"))
+        self.assertFalse(self.window.output_expander.get_expanded())
+        flathub_toast.assert_called_once_with(self.ui._("Flathub source switched."))
+
+    def test_switch_failure_shows_error_style_and_keeps_terminal_output_expanded(self):
+        self.window.output_expander.set_visible(True)
+        self.window.output_expander.set_expanded(False)
+        with (
+            patch.object(self.window, "_run_helper", return_value=(1, "apt failed")),
+            patch.object(self.window, "_show_toast") as toast,
+            patch.object(
+                self.ui.GLib, "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._switch_worker(self.ui.MIRRORS[1])
+
+        self.assertFalse(self.window._busy)
+        self.assertTrue(self.window.status.has_css_class("error"))
+        self.assertFalse(self.window.status.has_css_class("success"))
+        self.assertTrue(self.window.status_icon.get_visible())
+        self.assertTrue(self.window.status_icon.has_css_class("error"))
+        self.assertTrue(self.window.output_expander.get_expanded())
+        toast.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

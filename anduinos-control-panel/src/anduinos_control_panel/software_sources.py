@@ -549,14 +549,17 @@ class SoftwareSourceWindow(Adw.Window):
         self._busy = False
         self._updates_available = False
         self._flathub_loaded = False
+        self._active_toast: Adw.Toast | None = None
         self._measurements: dict[str, MirrorMeasurement] = {}
         self._flathub_measurements: dict[str, MirrorMeasurement] = {}
         apply_glass_window(self)
 
+        self.toast_overlay = Adw.ToastOverlay()
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
         toolbar.add_top_bar(header)
-        self.set_content(toolbar)
+        self.toast_overlay.set_child(toolbar)
+        self.set_content(self.toast_overlay)
         scroll = Gtk.ScrolledWindow(
             hscrollbar_policy=Gtk.PolicyType.NEVER,
             vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
@@ -707,9 +710,23 @@ class SoftwareSourceWindow(Adw.Window):
         output_scroll.set_child(self.output)
         self.output_expander.set_child(output_scroll)
 
-        self.status = Gtk.Label(wrap=True, xalign=0, visible=False)
+        self.status_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL,
+            spacing=8,
+            visible=False,
+        )
+        self.status_spinner = Gtk.Spinner(visible=False, valign=Gtk.Align.CENTER)
+        self.status_box.append(self.status_spinner)
+        self.status_icon = Gtk.Image(
+            visible=False,
+            pixel_size=16,
+            valign=Gtk.Align.CENTER,
+        )
+        self.status_box.append(self.status_icon)
+        self.status = Gtk.Label(wrap=True, xalign=0, hexpand=True, visible=False)
         self.status.add_css_class("dim-label")
-        body.append(self.status)
+        self.status_box.append(self.status)
+        body.append(self.status_box)
 
         self.progress = Gtk.ProgressBar(visible=False)
         body.append(self.progress)
@@ -724,6 +741,7 @@ class SoftwareSourceWindow(Adw.Window):
         if not self._busy:
             self.status.set_label("")
             self.status.set_visible(False)
+            self.status_box.set_visible(False)
             self.output_expander.set_visible(False)
         if flatpak_page and not self._flathub_loaded and not self._busy:
             self._set_busy(True)
@@ -741,9 +759,20 @@ class SoftwareSourceWindow(Adw.Window):
     def _flathub_read_failed(self) -> bool:
         self.flathub_current.set_label(_("Could not read the Flathub source."))
         self.output_expander.set_visible(True)
-        return self._finish(_("✗ Operation failed: ") + _("Review Terminal Output for details."))
+        return self._finish(
+            _("✗ Operation failed: ") + _("Review Terminal Output for details."),
+            outcome="error",
+            toast=True,
+        )
 
-    def _flathub_read_complete(self, uri: str, message: str = "") -> bool:
+    def _flathub_read_complete(
+        self,
+        uri: str,
+        message: str = "",
+        outcome: str | None = None,
+        collapse_output: bool = False,
+        toast: bool = False,
+    ) -> bool:
         self._flathub_loaded = True
         self.flathub_current.set_label(uri or _("Flathub is not configured."))
         known = uri.rstrip("/") in self._flathub_options
@@ -751,7 +780,12 @@ class SoftwareSourceWindow(Adw.Window):
         self.flathub_dropdown.set_selected(
             self._flathub_options.index(uri.rstrip("/")) + 1 if known else 0 if uri else 1
         )
-        return self._finish(message)
+        return self._finish(
+            message,
+            outcome=outcome,
+            collapse_output=collapse_output,
+            toast=toast,
+        )
 
     def _flathub_labels(self):
         names = [_("Official Flathub"), "SJTU", _("USTC (China)")]
@@ -853,6 +887,7 @@ class SoftwareSourceWindow(Adw.Window):
             self._set_busy(True)
             self.status.set_label(_("Switching mirror…"))
             self.output_expander.set_visible(True)
+            self.output_expander.set_expanded(True)
             threading.Thread(target=self._flathub_worker, args=(uri,), daemon=True).start()
 
         dialog.connect("response", response)
@@ -862,15 +897,24 @@ class SoftwareSourceWindow(Adw.Window):
         code, output = self._run_helper("switch-flathub", source)
         if code:
             message = _("✗ Switch failed: ") + self._failure_message(code, output)
+            outcome = "error"
         else:
             message = _("Flathub source switched.")
+            outcome = "success"
         try:
             uri = current_flathub()
         except (OSError, subprocess.TimeoutExpired, RuntimeError) as error:
             GLib.idle_add(self._append_output, f"{error}\n")
             GLib.idle_add(self._flathub_read_failed)
         else:
-            GLib.idle_add(self._flathub_read_complete, uri, message)
+            GLib.idle_add(
+                self._flathub_read_complete,
+                uri,
+                message,
+                outcome,
+                code == 0,
+                True,
+            )
 
 
     def _mirror_selection_changed(self, _dropdown, _property) -> None:
@@ -915,10 +959,59 @@ class SoftwareSourceWindow(Adw.Window):
         self.output.scroll_to_mark(mark, 0.0, True, 0.0, 1.0)
         return GLib.SOURCE_REMOVE
 
+    def _apply_status_style(self, mode: str, message: str = "") -> None:
+        for css_class in ("dim-label", "heading", "success", "error"):
+            self.status.remove_css_class(css_class)
+        for css_class in ("success", "error"):
+            self.status_icon.remove_css_class(css_class)
+        if mode == "busy":
+            self.status.add_css_class("dim-label")
+            self.status_spinner.set_visible(True)
+            self.status_spinner.set_spinning(True)
+            self.status_icon.set_visible(False)
+        elif mode == "success":
+            self.status.add_css_class("heading")
+            self.status.add_css_class("success")
+            self.status_spinner.set_spinning(False)
+            self.status_spinner.set_visible(False)
+            self.status_icon.set_from_icon_name("object-select-symbolic")
+            self.status_icon.add_css_class("success")
+            self.status_icon.set_visible(not message.lstrip().startswith("✓"))
+        elif mode == "error":
+            self.status.add_css_class("heading")
+            self.status.add_css_class("error")
+            self.status_spinner.set_spinning(False)
+            self.status_spinner.set_visible(False)
+            self.status_icon.set_from_icon_name("dialog-error-symbolic")
+            self.status_icon.add_css_class("error")
+            self.status_icon.set_visible(True)
+        else:
+            self.status.add_css_class("heading")
+            self.status_spinner.set_spinning(False)
+            self.status_spinner.set_visible(False)
+            self.status_icon.set_visible(False)
+
+    def _dismiss_active_toast(self) -> None:
+        if self._active_toast is not None:
+            self._active_toast.dismiss()
+            self._active_toast = None
+
+    def _show_toast(self, message: str) -> None:
+        self._dismiss_active_toast()
+        toast = Adw.Toast.new(message)
+        self._active_toast = toast
+        self.toast_overlay.add_toast(toast)
+
     def _set_busy(self, busy: bool) -> None:
         self._busy = busy
         if busy:
+            self._dismiss_active_toast()
+            self._apply_status_style("busy")
+            self.status_box.set_visible(True)
             self.status.set_visible(True)
+        else:
+            self.status_spinner.set_spinning(False)
+            self.status_spinner.set_visible(False)
         self.mirror_button.set_sensitive(not busy)
         self.update_button.set_sensitive(not busy)
         self.mirror_dropdown.set_sensitive(not busy)
@@ -944,10 +1037,34 @@ class SoftwareSourceWindow(Adw.Window):
         self.progress.pulse()
         return GLib.SOURCE_CONTINUE
 
-    def _finish(self, message: str, select_current: bool = False) -> bool:
+    def _finish(
+        self,
+        message: str,
+        select_current: bool = False,
+        outcome: str | None = None,
+        collapse_output: bool = False,
+        toast: bool = False,
+    ) -> bool:
+        resolved_outcome = outcome
+        if resolved_outcome is None:
+            if message.startswith("✗"):
+                resolved_outcome = "error"
+            elif message.startswith("✓"):
+                resolved_outcome = "success"
+            else:
+                resolved_outcome = "info"
         self.status.set_label(message)
         self._set_busy(False)
-        self.status.set_visible(bool(message))
+        has_message = bool(message)
+        self._apply_status_style(resolved_outcome, message)
+        self.status.set_visible(has_message)
+        self.status_box.set_visible(has_message)
+        if collapse_output and resolved_outcome != "error":
+            self.output_expander.set_expanded(False)
+        elif resolved_outcome == "error" and self.output_expander.get_visible():
+            self.output_expander.set_expanded(True)
+        if toast and has_message:
+            self._show_toast(message)
         current = current_mirror()
         if current:
             self.current_source.set_label(current)
@@ -1094,6 +1211,7 @@ class SoftwareSourceWindow(Adw.Window):
             if answer != "switch":
                 self._finish("")
                 return
+            self._set_busy(True)
             self.status.set_label(_("Switching mirror…"))
             self.output_expander.set_visible(True)
             self.output_expander.set_expanded(True)
@@ -1113,9 +1231,11 @@ class SoftwareSourceWindow(Adw.Window):
             self._updates_available = False
             GLib.idle_add(self.update_button.set_label, _("  Check for Updates  ").strip())
             message = _("✓ Mirror switched and system updated.")
+            outcome = "success"
         else:
             message = _("✗ Switch failed: ") + self._failure_message(code, output)
-        GLib.idle_add(self._finish, message, code == 0)
+            outcome = "error"
+        GLib.idle_add(self._finish, message, code == 0, outcome, code == 0, True)
 
     def _update_action(self, _button) -> None:
         self._set_busy(True)
@@ -1169,7 +1289,12 @@ class SoftwareSourceWindow(Adw.Window):
             if count
             else _("✓ System is up to date.")
         )
-        return self._finish(message)
+        return self._finish(
+            message,
+            outcome="info" if count else "success",
+            collapse_output=True,
+            toast=True,
+        )
 
     def _install_updates(self) -> None:
         code, output = self._run_helper("upgrade")
@@ -1179,8 +1304,10 @@ class SoftwareSourceWindow(Adw.Window):
                 self.update_button.set_label, _("  Check for Updates  ").strip()
             )
             message = _("✓ Updates installed successfully!")
+            outcome = "success"
         else:
             message = _("✗ Installation failed: ") + self._failure_message(
                 code, output
             )
-        GLib.idle_add(self._finish, message)
+            outcome = "error"
+        GLib.idle_add(self._finish, message, False, outcome, code == 0, True)
