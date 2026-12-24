@@ -131,6 +131,27 @@ class RecommendationsAuditTest(unittest.TestCase):
                     f"#{idx} ({target}) has app_name without app_id or docs_url",
                 )
 
+            # Semantic consistency guards
+            app_name = rec.get("app_name") or target
+            if tmpl == "creative_drm":
+                self.assertNotEqual(
+                    app_name.lower(), target.lower(),
+                    f"#{idx} creative_drm recommends itself ({target})",
+                )
+            if tmpl == "native_alternative":
+                self.assertNotEqual(
+                    app_name.lower(), target.lower(),
+                    f"#{idx} native_alternative has app_name == target ({target})",
+                )
+            if tmpl in ("web_app", "linux_download"):
+                self.assertIn("docs_url", rec, f"#{idx} ({target}) {tmpl} missing docs_url")
+            for awkward in ("website", "download page", "instructions"):
+                self.assertNotIn(
+                    awkward,
+                    (rec.get("app_name") or "").lower(),
+                    f"#{idx} awkward app_name: {rec.get('app_name')!r}",
+                )
+
     def test_no_rule_shadowing(self):
         for idx, rec, rx in self.compiled:
             sample = synthesize_sample(rec["pattern"])
@@ -160,7 +181,8 @@ class RecommendationsAuditTest(unittest.TestCase):
             ("Teams_windows_x64.exe", "https://teams.microsoft.com/"),
             ("AnyDesk.exe", "com.anydesk.Anydesk"),
             ("TeamViewer_Setup_x64.exe", "https://www.teamviewer.com/download/linux/"),
-            ("CitrixWorkspaceApp.exe", "https://www.citrix.com/downloads/workspace-app/linux/"),
+            ("CitrixWorkspaceApp.exe", "https://www.citrix.com/downloads/workspace-app/"),
+            ("EpicInstaller-15.17.1.msi", "com.heroicgameslauncher.hgl"),
             ("DaVinci_Resolve_19.0_Windows.exe", "https://www.blackmagicdesign.com/products/davinciresolve"),
             ("Fusion360ClientDownloader.exe", "org.freecad.FreeCAD"),
             ("Autodesk_Fusion_Installer.exe", "org.freecad.FreeCAD"),
@@ -221,6 +243,45 @@ class RecommendationsAuditTest(unittest.TestCase):
             self.assertIn("Autodesk Fusion", heading)
             self.assertIn("FreeCAD", body)
             self.assertIn("原生 Linux", body)
+
+            # Verify Adobe Photoshop uses web_app (never recommends installing Photoshop on Linux)
+            ps_rec = next(r for r in self.recs if r["target"] == "Adobe Photoshop")
+            self.assertEqual(ps_rec["template"], "web_app")
+            _, ps_body = self.runner.format_recommendation(ps_rec, translator=zh.gettext)
+            self.assertIn("浏览器", ps_body)
+
+    def test_is_supported_windows_file(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Valid minimal PE executable (.exe): MZ header + PE offset 0x40 + PE\0\0
+            valid_exe = os.path.join(tmpdir, "valid.exe")
+            with open(valid_exe, "wb") as f:
+                header = bytearray(64)
+                header[0:2] = b"MZ"
+                header[60:64] = (64).to_bytes(4, "little")
+                f.write(header)
+                f.write(b"PE\0\0")
+            self.assertTrue(self.runner.is_supported_windows_file(valid_exe))
+
+            # Valid minimal OLE compound file (.msi)
+            valid_msi = os.path.join(tmpdir, "valid.msi")
+            with open(valid_msi, "wb") as f:
+                f.write(self.runner.OLE_COMPOUND_FILE_MAGIC + b"\x00" * 16)
+            self.assertTrue(self.runner.is_supported_windows_file(valid_msi))
+
+            # Plain text renamed to .exe must be rejected
+            fake_exe = os.path.join(tmpdir, "fake.exe")
+            with open(fake_exe, "wb") as f:
+                f.write(b"not a real PE file at all")
+            self.assertFalse(self.runner.is_supported_windows_file(fake_exe))
+
+            # Valid PE magic with .zip extension must be rejected
+            zip_file = os.path.join(tmpdir, "archive.zip")
+            with open(zip_file, "wb") as f:
+                f.write(b"PK\x03\x04")
+            self.assertFalse(self.runner.is_supported_windows_file(zip_file))
+
+            # Non-existent path must return False
+            self.assertFalse(self.runner.is_supported_windows_file(os.path.join(tmpdir, "missing.exe")))
 
 
 if __name__ == "__main__":
