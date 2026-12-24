@@ -201,6 +201,12 @@ pub const COLOR_DISK_DARK: (f64, f64, f64) = (0.435, 0.514, 0.588); // #6f8396
 pub const COLOR_DISK_LIGHT: (f64, f64, f64) = (0.388, 0.467, 0.541); // #63778a
 
 pub fn apply_glass_theme(window: &adw::ApplicationWindow) {
+    apply_glass_window(window);
+}
+
+/// Apply Glass Card v1.3 Focus thin-skin and dark/light sync to any GTK/Adw window
+/// (main application window or modal dialogs). Zero-CSS safe when ANDUINOS_ZERO_CSS is set.
+pub fn apply_glass_window<W: IsA<gtk::Window>>(window: &W) {
     let style_manager = adw::StyleManager::default();
     if let Ok(scheme) = std::env::var("ANDUINOS_COLOR_SCHEME") {
         match scheme.as_str() {
@@ -215,7 +221,8 @@ pub fn apply_glass_theme(window: &adw::ApplicationWindow) {
         return;
     }
 
-    window.add_css_class("swap-window");
+    let gtk_win: &gtk::Window = window.upcast_ref();
+    gtk_win.add_css_class("swap-window");
 
     if let Some(display) = gtk::gdk::Display::default() {
         let provider = gtk::CssProvider::new();
@@ -228,8 +235,8 @@ pub fn apply_glass_theme(window: &adw::ApplicationWindow) {
         );
     }
 
-    sync_color_scheme(window, style_manager.is_dark());
-    let weak_win = window.downgrade();
+    sync_color_scheme(gtk_win, style_manager.is_dark());
+    let weak_win = gtk_win.downgrade();
     style_manager.connect_dark_notify(move |sm| {
         if let Some(win) = weak_win.upgrade() {
             sync_color_scheme(&win, sm.is_dark());
@@ -237,7 +244,7 @@ pub fn apply_glass_theme(window: &adw::ApplicationWindow) {
     });
 }
 
-fn sync_color_scheme(window: &adw::ApplicationWindow, is_dark: bool) {
+fn sync_color_scheme(window: &gtk::Window, is_dark: bool) {
     if is_dark {
         window.add_css_class("is-dark");
         window.remove_css_class("is-light");

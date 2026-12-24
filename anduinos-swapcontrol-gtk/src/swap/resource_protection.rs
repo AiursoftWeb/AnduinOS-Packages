@@ -1,10 +1,13 @@
+use std::io::{BufRead, BufReader};
 use std::path::Path;
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 use serde::{Deserialize, Serialize};
 
 use crate::config;
 use crate::i18n::{i18n, i18n_fmt};
+
+const SWAPCONTROL_HELPER: &str = "/usr/lib/anduinos-swapcontrol/helper";
 
 pub const PRIORITY_VALUES: [u32; 3] = [100, 300, 500];
 pub const CUSTOM_PRIORITY_INDEX: u32 = 3;
@@ -258,6 +261,119 @@ pub fn apply_action(action: &ApplyAction) -> Result<String, String> {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum InstallOutcome {
+    Succeeded,
+    Cancelled,
+    Failed(String),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum InstallEvent {
+    Output(String),
+    Finished(InstallOutcome),
+}
+
+/// Stream installation of `anduinos-uresourced` via the single swapcontrol polkit helper.
+pub fn start_install_memory_protection() -> async_channel::Receiver<InstallEvent> {
+    start_streaming_command(
+        "/usr/bin/pkexec",
+        &[SWAPCONTROL_HELPER, "install-memory-protection"],
+        is_available,
+    )
+}
+
+pub fn start_streaming_command(
+    program: &str,
+    args: &[&str],
+    verify: fn() -> bool,
+) -> async_channel::Receiver<InstallEvent> {
+    let (tx, rx) = async_channel::unbounded();
+    let program = program.to_string();
+    let args: Vec<String> = args.iter().map(|s| (*s).to_string()).collect();
+
+    std::thread::spawn(move || {
+        let mut child = match Command::new(&program)
+            .args(&args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+        {
+            Ok(child) => child,
+            Err(err) => {
+                let msg = i18n_fmt(&i18n("Failed to execute pkexec: {0}"), &[&err.to_string()]);
+                let _ = tx.send_blocking(InstallEvent::Finished(InstallOutcome::Failed(msg)));
+                return;
+            }
+        };
+
+        let stdout = child.stdout.take();
+        let stderr = child.stderr.take();
+
+        let tx_out = tx.clone();
+        let out_handle = std::thread::spawn(move || {
+            if let Some(pipe) = stdout {
+                forward_pipe(pipe, &tx_out);
+            }
+        });
+
+        let tx_err = tx.clone();
+        let err_handle = std::thread::spawn(move || {
+            if let Some(pipe) = stderr {
+                forward_pipe(pipe, &tx_err);
+            }
+        });
+
+        let status = child.wait();
+        let _ = out_handle.join();
+        let _ = err_handle.join();
+
+        let outcome = match status {
+            Ok(exit) if exit.success() => {
+                if verify() {
+                    InstallOutcome::Succeeded
+                } else {
+                    InstallOutcome::Failed(i18n(
+                        "The recommended component could not be installed.",
+                    ))
+                }
+            }
+            Ok(exit) if exit.code() == Some(126) => InstallOutcome::Cancelled,
+            Ok(exit) => InstallOutcome::Failed(i18n_fmt(
+                &i18n("Installer exited with status {0}"),
+                &[&exit.to_string()],
+            )),
+            Err(err) => InstallOutcome::Failed(i18n_fmt(
+                &i18n("Failed to wait on pkexec: {0}"),
+                &[&err.to_string()],
+            )),
+        };
+
+        let _ = tx.send_blocking(InstallEvent::Finished(outcome));
+    });
+
+    rx
+}
+
+fn forward_pipe<R: std::io::Read>(pipe: R, tx: &async_channel::Sender<InstallEvent>) {
+    let mut reader = BufReader::new(pipe);
+    let mut buf = Vec::new();
+    loop {
+        buf.clear();
+        match reader.read_until(b'\n', &mut buf) {
+            Ok(0) => break,
+            Ok(_) => {
+                let text = String::from_utf8_lossy(&buf).into_owned();
+                if tx.send_blocking(InstallEvent::Output(text)).is_err() {
+                    break;
+                }
+            }
+            Err(_) => break,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -432,5 +548,56 @@ mod tests {
         let diag = format_diagnostics(&status);
         assert!(diag.contains("Invalid ActiveCPUWeight"));
         assert!(diag.contains("\"personal_override\": true"));
+    }
+
+    fn collect_events(rx: async_channel::Receiver<InstallEvent>) -> (String, InstallOutcome) {
+        let mut output = String::new();
+        let mut outcome = None;
+        while let Ok(ev) = rx.recv_blocking() {
+            match ev {
+                InstallEvent::Output(chunk) => output.push_str(&chunk),
+                InstallEvent::Finished(res) => {
+                    outcome = Some(res);
+                    break;
+                }
+            }
+        }
+        (output, outcome.expect("expected Finished event"))
+    }
+
+    #[test]
+    fn streaming_command_forwards_stdout_and_stderr_and_succeeds() {
+        let rx = start_streaming_command(
+            "/bin/sh",
+            &["-c", "printf 'out line\\n'; printf 'err line\\n' >&2"],
+            || true,
+        );
+        let (out, outcome) = collect_events(rx);
+        assert!(out.contains("out line"));
+        assert!(out.contains("err line"));
+        assert_eq!(outcome, InstallOutcome::Succeeded);
+    }
+
+    #[test]
+    fn streaming_command_maps_polkit_126_to_cancelled() {
+        let rx = start_streaming_command("/bin/sh", &["-c", "exit 126"], || true);
+        let (_out, outcome) = collect_events(rx);
+        assert_eq!(outcome, InstallOutcome::Cancelled);
+    }
+
+    #[test]
+    fn streaming_command_fails_when_post_verify_missing() {
+        let rx = start_streaming_command("/bin/sh", &["-c", "echo done"], || false);
+        let (out, outcome) = collect_events(rx);
+        assert!(out.contains("done"));
+        assert!(matches!(outcome, InstallOutcome::Failed(_)));
+    }
+
+    #[test]
+    fn streaming_command_fails_on_nonzero_exit() {
+        let rx = start_streaming_command("/bin/sh", &["-c", "echo boom >&2; exit 100"], || true);
+        let (out, outcome) = collect_events(rx);
+        assert!(out.contains("boom"));
+        assert!(matches!(outcome, InstallOutcome::Failed(_)));
     }
 }

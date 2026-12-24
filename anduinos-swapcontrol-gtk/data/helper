@@ -152,6 +152,12 @@ swapfile_resize() {
     ensure_swapfile_fstab_entry
 }
 
+install_memory_protection() {
+    export DEBIAN_FRONTEND=noninteractive
+    /usr/bin/apt-get update
+    /usr/bin/apt-get install -y anduinos-uresourced
+}
+
 cmd="${1:-}"
 [ "$#" -gt 0 ] && shift
 case "$cmd" in
@@ -166,6 +172,10 @@ case "$cmd" in
     swapfile-resize)
         [ "$#" -eq 1 ] || exit 2
         swapfile_resize "$1"
+        ;;
+    install-memory-protection)
+        [ "$#" -eq 0 ] || exit 2
+        install_memory_protection
         ;;
     # Narrow, fixed-target operations retained for zram/zswap/sysctl.
     rm)

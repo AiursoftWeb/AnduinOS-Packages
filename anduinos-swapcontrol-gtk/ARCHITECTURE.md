@@ -8,7 +8,7 @@ AnduinOS 虚拟内存配置的 GTK4 GUI。它必须区分三种完全不同的�
 - 旧版 AnduinOS 的 `/swapfile`：继续支持启停和调整大小；
 - Zram/Zswap/sysctl：写声明式配置，并交给 `anduinos-swap-config` 应用。
 
-当可选的 `anduinos-uresourced` 后端已安装时，它还提供独立的 **Memory Protection（内存保留）** 侧边栏标签页，用于配置桌面 cgroup 内存回收保护与前台应用优先级。
+它始终提供独立的 **Memory Protection（内存保留）** 侧边栏标签页：当可选的 `anduinos-uresourced` 后端已安装时，用于配置桌面 cgroup 内存回收保护与前台应用优先级；当后端未安装时，展示缺失卡片并提供通过单一 Polkit helper（`install-memory-protection`）弹窗流式安装（含进度条与可展开的 Advanced Output 终端输出），安装完成后自动切换回完整配置界面。
 
 `/proc/swaps` 中发现一个非 Zram 设备，绝不意味着它就是 `/swapfile`。状态读取和
 写入目标必须使用同一个明确的设备身份。
