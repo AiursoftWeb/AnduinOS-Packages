@@ -281,9 +281,38 @@ class StorageInventoryTests(unittest.TestCase):
         )
         changed_inventory = replace(inventory, disks=(changed_disk,))
         with self.assertRaisesRegex(
-            StaleStorageInventoryError, "topology changed"
+            StaleStorageInventoryError,
+            r"Selected disk topology changed \(expected=[0-9a-f]{8}, found=[0-9a-f]{8}, table=gpt, partitions=2, geometry_complete=True\)",
         ):
             verify_disk_topology(binding, changed_inventory)
+
+    def test_mountpoints_do_not_change_topology_digest(self):
+        inventory, _calls = self.probe()
+        disk = inventory.disks[0]
+        binding = bind_disk_topology(inventory, "serial:DISK-1")
+
+        mounted_partitions = (
+            replace(disk.partitions[0], mountpoints=("/media/live/DATA",)),
+            *disk.partitions[1:],
+        )
+        mounted_digest = _disk_topology_digest(
+            disk.identity,
+            disk.partition_table,
+            disk.partition_table_uuid,
+            mounted_partitions,
+            disk.free_extents,
+            disk.geometry_probe_error,
+        )
+        self.assertEqual(mounted_digest, disk.topology_digest)
+        mounted_disk = replace(
+            disk,
+            partitions=mounted_partitions,
+            topology_digest=mounted_digest,
+        )
+        self.assertIs(
+            verify_disk_topology(binding, replace(inventory, disks=(mounted_disk,))),
+            mounted_disk,
+        )
 
     def test_binding_rejects_missing_or_resized_disk(self):
         inventory, _calls = self.probe()
