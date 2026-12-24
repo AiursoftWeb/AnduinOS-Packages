@@ -1,0 +1,227 @@
+import gettext
+import glob
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+
+
+PKG_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+RECS_PATH = os.path.join(PKG_DIR, "assets", "recommendations.json")
+RUNNER_PATH = os.path.join(PKG_DIR, "assets", "anduinos-exe-runner")
+PO_DIR = os.path.join(PKG_DIR, "po")
+
+FORBIDDEN_DOMAINS = (
+    "zorin.com",
+    "zorinos.com",
+)
+
+APP_ID_RE = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$")
+
+
+def load_runner_module():
+    """Import assets/anduinos-exe-runner without requiring a display or GTK runtime."""
+    fake_gi = types.ModuleType("gi")
+    fake_gi.require_version = lambda *args, **kwargs: None
+    fake_repo = types.ModuleType("gi.repository")
+    for mod_name in ("Gtk", "Adw", "GLib", "Gio", "Pango"):
+        mod = types.ModuleType(mod_name)
+        if mod_name == "Adw":
+            mod.Application = type("Application", (), {})
+        setattr(fake_repo, mod_name, mod)
+    fake_gi.repository = fake_repo
+
+    prev_gi = sys.modules.get("gi")
+    prev_repo = sys.modules.get("gi.repository")
+    sys.modules["gi"] = fake_gi
+    sys.modules["gi.repository"] = fake_repo
+    try:
+        loader = importlib.machinery.SourceFileLoader("anduinos_exe_runner_mod", RUNNER_PATH)
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        module = importlib.util.module_from_spec(spec)
+        loader.exec_module(module)
+        return module
+    finally:
+        if prev_gi is None:
+            sys.modules.pop("gi", None)
+        else:
+            sys.modules["gi"] = prev_gi
+        if prev_repo is None:
+            sys.modules.pop("gi.repository", None)
+        else:
+            sys.modules["gi.repository"] = prev_repo
+
+
+def synthesize_sample(pattern: str) -> str:
+    s = pattern.lstrip("^").rstrip("$")
+    s = re.sub(r"\\s\+", " ", s)
+    s = re.sub(r"\\s\*", " ", s)
+    s = re.sub(r"\\b", "", s)
+    s = re.sub(r"\[0-9\]\+", "1", s)
+    s = re.sub(r"\\d\+", "1", s)
+    s = re.sub(r"\([^()|]+\|[^()]+\)", lambda m: m.group(0)[1:-1].split("|")[0], s)
+    s = re.sub(r"\([^()]+\)\?", "", s)
+    s = re.sub(r"\([^()]+\)", lambda m: m.group(0)[1:-1], s)
+    s = s.replace(r".*\.", "1.")
+    s = s.replace(".*", "1")
+    s = s.replace(r"\.", ".")
+    s = s.replace("?", "")
+    return s
+
+
+class RecommendationsAuditTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(RECS_PATH, encoding="utf-8") as f:
+            cls.recs = json.load(f)
+        cls.runner = load_runner_module()
+        cls.compiled = [
+            (idx, rec, re.compile(rec["pattern"], re.IGNORECASE))
+            for idx, rec in enumerate(cls.recs)
+        ]
+
+    def test_schema_and_hygiene(self):
+        seen_patterns = set()
+        seen_targets = set()
+        valid_templates = set(self.runner.RECOMMENDATION_REASON_TEMPLATES.keys())
+
+        for idx, rec in enumerate(self.recs):
+            pat = rec.get("pattern", "")
+            self.assertTrue(pat.startswith("^") and pat.endswith("$"), f"#{idx} not anchored: {pat}")
+            self.assertNotIn(pat, seen_patterns, f"Duplicate pattern at #{idx}: {pat}")
+            seen_patterns.add(pat)
+
+            # Must match .exe or .msi only (is_supported_windows_file rejects other extensions)
+            self.assertRegex(
+                pat,
+                r"\\\.(exe|msi|\(exe\|msi\))\$$",
+                f"#{idx} does not end with escaped .exe/.msi: {pat}",
+            )
+            for unreachable in ("|zip", "|msix", "|iso"):
+                self.assertNotIn(unreachable, pat.lower(), f"#{idx} contains unreachable ext: {pat}")
+
+            target = rec.get("target", "")
+            self.assertTrue(target, f"#{idx} missing target")
+            self.assertNotIn("unknown app", target.lower(), f"#{idx} has Unknown App placeholder")
+            self.assertNotIn(target.lower(), seen_targets, f"Duplicate target at #{idx}: {target}")
+            seen_targets.add(target.lower())
+
+            tmpl = rec.get("template")
+            self.assertIn(tmpl, valid_templates, f"#{idx} invalid template: {tmpl}")
+
+            if "app_id" in rec:
+                self.assertRegex(rec["app_id"], APP_ID_RE, f"#{idx} malformed app_id: {rec['app_id']}")
+
+            if "docs_url" in rec:
+                url = rec["docs_url"]
+                self.assertTrue(url.startswith("https://"), f"#{idx} non-HTTPS docs_url: {url}")
+                for bad in FORBIDDEN_DOMAINS:
+                    self.assertNotIn(bad, url.lower(), f"#{idx} forbidden competitor URL: {url}")
+
+            # Ensure action button exists unless explicitly informational/preinstalled
+            if "app_name" in rec and tmpl not in ("preinstalled", "sdk_runtime", "antivirus"):
+                self.assertTrue(
+                    "app_id" in rec or "docs_url" in rec,
+                    f"#{idx} ({target}) has app_name without app_id or docs_url",
+                )
+
+    def test_no_rule_shadowing(self):
+        for idx, rec, rx in self.compiled:
+            sample = synthesize_sample(rec["pattern"])
+            if not rx.match(sample):
+                continue
+            for prev_idx, prev_rec, prev_rx in self.compiled[:idx]:
+                self.assertIsNone(
+                    prev_rx.match(sample),
+                    f"Rule #{idx} ({rec['target']}) is shadowed by #{prev_idx} ({prev_rec['target']}) on {sample!r}",
+                )
+
+    def test_real_world_filename_regression_matrix(self):
+        cases = [
+            ("Rufus-4.5.exe", "io.gitlab.adhami3310.Impression"),
+            ("cpu-z_2.09-en.exe", "io.missioncenter.MissionCenter"),
+            ("WinDirStat-x64.msi", "org.gnome.baobab"),
+            ("VSCodeUserSetup-x64-1.95.0.exe", "com.visualstudio.code"),
+            ("GoLand-2026.1.exe", "com.jetbrains.GoLand"),
+            ("gog_galaxy_2.0.exe", "com.heroicgameslauncher.hgl"),
+            ("GoogleEarthProWin-Setup.exe", "https://www.google.com/earth/about/versions/#download-pro"),
+            ("GoogleDriveSetup.exe", None),
+            ("go1.23.4.windows-amd64.msi", "https://learn.microsoft.com/en-us/dotnet/core/install/linux"),
+            ("Thunderbird Setup 128.0.exe", "org.mozilla.thunderbird"),
+            ("Thunder11Setup.exe", "net.agalwood.Motrix"),
+            ("SteamSetup.exe", "com.valvesoftware.Steam"),
+            ("LibreOffice_24.8.2_Win_x86-64.msi", "org.libreoffice.LibreOffice"),
+            ("Teams_windows_x64.exe", "https://teams.microsoft.com/"),
+            ("AnyDesk.exe", "com.anydesk.Anydesk"),
+            ("TeamViewer_Setup_x64.exe", "https://www.teamviewer.com/download/linux/"),
+            ("CitrixWorkspaceApp.exe", "https://www.citrix.com/downloads/workspace-app/linux/"),
+            ("DaVinci_Resolve_19.0_Windows.exe", "https://www.blackmagicdesign.com/products/davinciresolve"),
+            ("Fusion360ClientDownloader.exe", "org.freecad.FreeCAD"),
+            ("Autodesk_Fusion_Installer.exe", "org.freecad.FreeCAD"),
+            ("PlexMediaServer-1.41.0-x86_64.exe", "https://www.plex.tv/media-server-downloads/?cat=computer&plat=linux#plex-media-server"),
+            ("Plex-1.95-for-Windows-Installer.exe", "tv.plex.PlexDesktop"),
+            ("7z2408-x64.exe", "org.gnome.FileRoller"),
+            ("OutlookSetup.exe", "org.gnome.Evolution"),
+            ("Notion Setup 3.10.exe", "https://www.notion.so/login"),
+            ("SurfsharkSetup.exe", "com.surfshark.Surfshark"),
+            ("NordVPNInstaller.exe", "https://nordvpn.com/download/linux/"),
+            ("MullvadVPN-2026.1.exe", "https://mullvad.net/download/vpn/linux"),
+            ("Sublime_Text_build_4180_x64_setup.exe", "com.sublimehq.SublimeText"),
+            ("JellyfinMediaPlayer-1.11.1-windows-x64.exe", "org.jellyfin.JellyfinDesktop"),
+            ("GitHubDesktopSetup-x64.exe", "https://github.com/shiftkey/desktop/releases"),
+            ("SSMS-Setup-ENU.exe", "io.dbeaver.DBeaverCommunity"),
+            ("DiscordSetup.exe", "com.discordapp.Discord"),
+            ("OBS-Studio-30.2.3-Windows-Installer.exe", "com.obsproject.Studio"),
+            ("WPS_Office_Setup.exe", "com.wps.Office"),
+            ("ONLYOFFICE-DesktopEditors.exe", "org.onlyoffice.desktopeditors"),
+            ("avast_free_antivirus_setup_online.exe", None),
+        ]
+        for filename, expected_action in cases:
+            matched = next((rec for _, rec, rx in self.compiled if rx.match(filename)), None)
+            self.assertIsNotNone(matched, f"Expected a recommendation for {filename}")
+            actual = matched.get("app_id") or matched.get("docs_url")
+            self.assertEqual(actual, expected_action, f"Wrong recommendation for {filename}: {matched}")
+
+    def test_templated_localization_in_all_locales(self):
+        po_files = sorted(glob.glob(os.path.join(PO_DIR, "*.po")))
+        self.assertGreaterEqual(len(po_files), 28)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for po_path in po_files:
+                locale = os.path.basename(po_path)[:-3]
+                mo_dir = os.path.join(tmpdir, locale, "LC_MESSAGES")
+                os.makedirs(mo_dir, exist_ok=True)
+                mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
+                res = subprocess.run(
+                    ["msgfmt", "--check", po_path, "-o", mo_path],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, f"msgfmt failed for {locale}: {res.stderr}")
+
+                trans = gettext.translation("anduinos-exe-runner", localedir=tmpdir, languages=[locale])
+                for rec in self.recs:
+                    heading, body = self.runner.format_recommendation(rec, translator=trans.gettext)
+                    self.assertTrue(heading and body)
+                    self.assertNotIn("{target}", heading, f"Unexpanded placeholder in {locale}: {heading}")
+                    self.assertNotIn("{target}", body, f"Unexpanded placeholder in {locale}: {body}")
+                    self.assertNotIn("{app}", body, f"Unexpanded placeholder in {locale}: {body}")
+
+            # Verify non-English locale actually translates recommendation dialog text
+            zh = gettext.translation("anduinos-exe-runner", localedir=tmpdir, languages=["zh_CN"])
+            sample_rec = next(r for r in self.recs if r["target"] == "Autodesk Fusion")
+            heading, body = self.runner.format_recommendation(sample_rec, translator=zh.gettext)
+            self.assertIn("正在寻找", heading)
+            self.assertIn("Autodesk Fusion", heading)
+            self.assertIn("FreeCAD", body)
+            self.assertIn("原生 Linux", body)
+
+
+if __name__ == "__main__":
+    unittest.main()

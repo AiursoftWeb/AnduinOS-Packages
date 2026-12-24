@@ -18,18 +18,73 @@ import gettext
 
 _LOCALE_DIR = '/usr/share/locale'
 _ = gettext.translation('anduinos-exe-runner', _LOCALE_DIR, fallback=True).gettext
+def N_(message):
+    """Mark a string literal for gettext extraction without translating eagerly."""
+    return message
 DEFAULT_RECOMMENDATION_TITLE = _("Notice")
 DEFAULT_APP_NAME = _("App")
 
+RECOMMENDATION_TITLE_TEMPLATE = N_("Looking for {target}?")
+RECOMMENDATION_REASON_TEMPLATES = {
+    "native_app": N_(
+        "For the best stability and system integration on AnduinOS, we recommend installing the native Linux version of {app}."
+    ),
+    "native_alternative": N_(
+        "For the best stability and system integration on AnduinOS, we recommend using {app} as a native Linux alternative to {target}."
+    ),
+    "web_app": N_(
+        "You can use {target} directly in your web browser on AnduinOS without needing a Windows installer."
+    ),
+    "linux_download": N_(
+        "{target} offers a native Linux version. Visit the official download page to install it on AnduinOS."
+    ),
+    "preinstalled": N_(
+        "AnduinOS already includes {app} for this task, giving you native performance and full system integration."
+    ),
+    "hardware_tool": N_(
+        "Windows utilities like {target} need direct hardware or native filesystem access that a compatibility sandbox cannot provide. We recommend using {app} on AnduinOS."
+    ),
+    "sdk_runtime": N_(
+        "Installing developer runtimes, servers, or container engines inside a Windows sandbox isolates them from your Linux toolchain. Please install {target} natively on AnduinOS."
+    ),
+    "game_launcher": N_(
+        "Windows game launchers and titles run best on Linux through a dedicated native launcher. We recommend using {app} on AnduinOS."
+    ),
+    "antivirus": N_(
+        "Windows antivirus software cannot protect a Linux system and will not function properly inside a compatibility sandbox. AnduinOS is already resistant to Windows malware."
+    ),
+    "creative_drm": N_(
+        "{target} relies on Windows-specific DRM and frameworks that do not work reliably in a compatibility layer. We recommend using {app} on AnduinOS."
+    ),
+    "office_suite": N_(
+        "Microsoft Office uses Windows-specific integrations and DRM that do not work reliably in a compatibility layer. You can use Microsoft 365 on the web, or install a native Linux suite like LibreOffice or ONLYOFFICE."
+    ),
+    "media_comms": N_(
+        "{target} relies on native camera, microphone, screen sharing, or GPU hardware acceleration that is restricted inside a compatibility sandbox. We recommend using the native Linux version of {app}."
+    ),
+    "virtualization": N_(
+        "Virtualization tools require direct hardware virtualization access (KVM) that is unavailable inside a Windows sandbox. We recommend using {app} on AnduinOS."
+    ),
+    "vpn_network": N_(
+        "Network and system tools like {target} cannot manage Linux network interfaces properly from inside a Windows sandbox. We recommend using {app} natively on AnduinOS."
+    ),
+    "emulator": N_(
+        "Running emulators inside a Windows compatibility sandbox severely bottlenecks GPU performance. We recommend installing the native Linux build of {app}."
+    ),
+    "password_manager": N_(
+        "Password managers need native clipboard, keyring, and browser integration that is isolated inside a Windows sandbox. We recommend using the native Linux version of {app}."
+    ),
+}
+
 import json
 
-def load_recommendations():
-    paths = [
+def load_recommendations(path_override=None):
+    paths = [path_override] if path_override else [
         "/usr/share/anduinos-exe-runner/recommendations.json",
         os.path.join(os.path.dirname(__file__), "recommendations.json")
     ]
     for path in paths:
-        if os.path.isfile(path):
+        if path and os.path.isfile(path):
             try:
                 with open(path, "r", encoding="utf-8") as f:
                     recs = json.load(f)
@@ -46,6 +101,29 @@ def recommendation_text(recommendation, field, default=""):
     """Translate user-visible recommendation text loaded from JSON."""
     text = recommendation.get(field)
     return _(text) if text else default
+
+def format_recommendation(recommendation, translator=None):
+    """Return localized (heading, body) for a recommendation entry."""
+    tr = translator or _
+    target = recommendation.get("target") or recommendation.get("app_name") or tr("App")
+    app = recommendation.get("app_name") or target
+
+    if recommendation.get("title"):
+        heading = tr(recommendation["title"])
+    else:
+        heading = tr("Looking for {target}?").format(target=target)
+
+    if recommendation.get("reason"):
+        body = tr(recommendation["reason"])
+    else:
+        template_key = recommendation.get("template", "native_app")
+        template = RECOMMENDATION_REASON_TEMPLATES.get(
+            template_key,
+            RECOMMENDATION_REASON_TEMPLATES["native_app"],
+        )
+        body = tr(template).format(target=target, app=app)
+
+    return heading, body
 
 DEFAULT_BOTTLE_NAME = "Default"
 BOTTLES_CONFIGURATOR_PATHS = (
@@ -216,25 +294,26 @@ class RunnerApp(Adw.Application):
 
             if matched_rec:
                 self.window.present()
+                heading, body = format_recommendation(matched_rec)
                 dialog = Adw.MessageDialog(
                     transient_for=self.window,
-                    heading=recommendation_text(
-                        matched_rec, "title", DEFAULT_RECOMMENDATION_TITLE
-                    ),
-                    body=recommendation_text(matched_rec, "reason")
+                    heading=heading,
+                    body=body
                 )
                 dialog.add_response("cancel", _("Cancel"))
                 dialog.add_response("continue", _("Force Run Anyway"))
 
                 if "app_id" in matched_rec:
-                    app_name = recommendation_text(
-                        matched_rec, "app_name", DEFAULT_APP_NAME
-                    )
+                    app_name = matched_rec.get("app_name") or DEFAULT_APP_NAME
                     btn_label = _("Get {}").format(app_name)
                     dialog.add_response("install", btn_label)
                     dialog.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
                 elif "docs_url" in matched_rec:
-                    dialog.add_response("docs", _("View Documentation"))
+                    if matched_rec.get("template") == "web_app":
+                        docs_label = _("Open in Browser")
+                    else:
+                        docs_label = _("View Download Page")
+                    dialog.add_response("docs", docs_label)
                     dialog.set_response_appearance("docs", Adw.ResponseAppearance.SUGGESTED)
 
                 dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DEFAULT)
