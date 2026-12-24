@@ -343,14 +343,15 @@ class AosverGuiTests(unittest.TestCase):
                 dialog = win.open_activation_dialog()
                 try:
                     form = dialog.activation_form
-                    # Overly long (>20 chars) code is rejected cleanly with 4x5 format guidance
+                    # Holding down '1' / pasting >20 chars auto-caps cleanly at 20 chars (max_length=23)
+                    self.assertEqual(form.code_entry.get_max_length(), 23)
                     form.consent_check.set_active(True)
-                    form.code_entry.set_text("11111-11111-11111-11111-11111")
-                    self.assertFalse(form.activate_button.get_sensitive())
-                    self.assertTrue(form.status_box.get_visible())
-                    self.assertIn("20 characters", form.status_label.get_label())
+                    form.code_entry.set_text("1" * 25)
+                    self.assertEqual(form.code_entry.get_text(), "11111-11111-11111-11111")
+                    self.assertFalse(form.status_box.get_visible())
+                    self.assertTrue(form.activate_button.get_sensitive())
 
-                    # Valid 20-char code clears the error and activates with unified wording
+                    # Valid 20-char code activates with unified wording (no 'permanently')
                     form.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
                     self.assertFalse(form.status_box.get_visible())
                     self.assertTrue(form.activate_button.get_sensitive())

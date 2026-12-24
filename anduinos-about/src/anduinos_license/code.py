@@ -91,13 +91,6 @@ def code_suffix(raw_or_normalized: str) -> str:
     return normalize_code(raw_or_normalized)[-4:]
 
 
-def count_code_chars(raw: str) -> int:
-    """Count non-separator characters in a raw user-entered activation code."""
-    if not isinstance(raw, str):
-        return 0
-    return sum(1 for ch in raw if ch not in ("-", " ", "\t", "\r", "\n"))
-
-
 def compute_hash64(raw_or_normalized: str) -> int:
     """Compute the 64-bit unsigned offline lookup hash matching the server.
 

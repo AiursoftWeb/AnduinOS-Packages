@@ -36,9 +36,7 @@ from .client import (
     activate_saved_privileged,
 )
 from .code import (
-    CODE_LENGTH,
     GROUP_SIZE,
-    count_code_chars,
     format_code,
     format_code_partial,
     try_normalize_code,
@@ -756,7 +754,6 @@ def _build_gtk_app():
             self._use_different_code = False
             self._busy = False
             self._formatting = False
-            self._code_too_long = False
 
             # Optional saved-code notice (State 2)
             self.saved_box = Gtk.Box(
@@ -811,6 +808,7 @@ def _build_gtk_app():
 
             self.code_entry = Gtk.Entry(
                 placeholder_text="XXXXX-XXXXX-XXXXX-XXXXX",
+                max_length=23,
                 hexpand=True,
             )
             self.code_entry.add_css_class("aosver-code-entry")
@@ -901,16 +899,6 @@ def _build_gtk_app():
             if self._formatting:
                 return
             raw = entry.get_text()
-            if count_code_chars(raw) > CODE_LENGTH:
-                self._code_too_long = True
-                self._show_error(
-                    _(
-                        "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
-                    )
-                )
-                self._sync_button_state()
-                return
-            self._code_too_long = False
             formatted = format_code_partial(raw)
             if formatted != raw:
                 self._formatting = True
@@ -931,11 +919,7 @@ def _build_gtk_app():
             if self._using_saved_code():
                 ready = consented
             else:
-                ready = (
-                    consented
-                    and not self._code_too_long
-                    and try_normalize_code(self.code_entry.get_text()) is not None
-                )
+                ready = consented and try_normalize_code(self.code_entry.get_text()) is not None
             self.activate_button.set_sensitive(ready)
 
         def _clear_status(self) -> None:

@@ -32,10 +32,8 @@ try:
     from anduinos_license import (
         ActivationOutcome,
         ActivationResult,
-        CODE_LENGTH,
         PORTAL_MY_LICENSES_URL,
         PURCHASE_URL,
-        count_code_chars,
         format_code_partial,
         precheck_for_installer,
         try_normalize_code,
@@ -47,10 +45,8 @@ except ModuleNotFoundError:
     from anduinos_license import (
         ActivationOutcome,
         ActivationResult,
-        CODE_LENGTH,
         PORTAL_MY_LICENSES_URL,
         PURCHASE_URL,
-        count_code_chars,
         format_code_partial,
         precheck_for_installer,
         try_normalize_code,
@@ -181,8 +177,6 @@ def _wire_code_entry(entry: Gtk.Entry) -> None:
         if updating["active"]:
             return
         raw = widget.get_text()
-        if count_code_chars(raw) > CODE_LENGTH:
-            return
         formatted = format_code_partial(raw)
         if formatted != raw:
             updating["active"] = True
@@ -356,6 +350,7 @@ def build_activation_widget(
     code_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     code_entry = Gtk.Entry(
         placeholder_text="XXXXX-XXXXX-XXXXX-XXXXX",
+        max_length=23,
         hexpand=True,
     )
     code_entry.add_css_class("monospace")
@@ -447,9 +442,7 @@ def build_activation_widget(
             chooser_box.set_visible(not compact)
             show_code = compact or pro_radio.get_active()
             code_box.set_visible(show_code)
-            raw_code = code_entry.get_text()
-            code_too_long = count_code_chars(raw_code) > CODE_LENGTH
-            code_ok = (not code_too_long) and try_normalize_code(raw_code) is not None
+            code_ok = try_normalize_code(code_entry.get_text()) is not None
             consented = consent_check.get_active()
             activate_button.set_sensitive((not busy["active"]) and code_ok and consented)
             code_entry.set_sensitive(not busy["active"])
@@ -466,18 +459,9 @@ def build_activation_widget(
             portal_link.set_visible(False)
         _refresh_ui()
 
-    def _on_code_changed(entry: Gtk.Entry) -> None:
+    def _on_code_changed(_entry: Gtk.Entry) -> None:
+        error_label.set_visible(False)
         portal_link.set_visible(False)
-        if count_code_chars(entry.get_text()) > CODE_LENGTH:
-            error_label.set_text(
-                _(
-                    "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code.",
-                    lang,
-                )
-            )
-            error_label.set_visible(True)
-        else:
-            error_label.set_visible(False)
         _refresh_ui()
 
     def _on_consent_toggled(_button: Gtk.CheckButton) -> None:

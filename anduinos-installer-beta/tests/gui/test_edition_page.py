@@ -181,12 +181,13 @@ class EditionPageGuiTests(unittest.TestCase):
                     self.assertFalse(widget.consent_check.get_active())
                     self.assertFalse(widget.activate_button.get_sensitive())
 
-                    # Overly long (>20 chars) input surfaces clear 4x5 guidance and disables verify
+                    # Holding '1' / pasting >20 chars auto-caps cleanly at 20 chars (max_length=23)
+                    self.assertEqual(widget.code_entry.get_max_length(), 23)
                     widget.consent_check.set_active(True)
-                    widget.code_entry.set_text("11111-11111-11111-11111-11111")
-                    self.assertFalse(widget.activate_button.get_sensitive())
-                    self.assertTrue(widget.error_label.get_visible())
-                    self.assertIn("20 characters", widget.error_label.get_label())
+                    widget.code_entry.set_text("1" * 25)
+                    self.assertEqual(widget.code_entry.get_text(), "11111-11111-11111-11111")
+                    self.assertFalse(widget.error_label.get_visible())
+                    self.assertTrue(widget.activate_button.get_sensitive())
 
                     # Auto-formatting applies hyphens & uppercase, but consent is still required!
                     widget.consent_check.set_active(False)
