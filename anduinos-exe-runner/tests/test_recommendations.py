@@ -167,6 +167,9 @@ class RecommendationsAuditTest(unittest.TestCase):
         cases = [
             ("Rufus-4.5.exe", "io.gitlab.adhami3310.Impression"),
             ("cpu-z_2.09-en.exe", "io.missioncenter.MissionCenter"),
+            ("cpuz_x64.exe", "io.missioncenter.MissionCenter"),
+            ("cpuz_x32.exe", "io.missioncenter.MissionCenter"),
+            ("gpuz.exe", "io.missioncenter.MissionCenter"),
             ("WinDirStat-x64.msi", "org.gnome.baobab"),
             ("VSCodeUserSetup-x64-1.95.0.exe", "com.visualstudio.code"),
             ("GoLand-2026.1.exe", "com.jetbrains.GoLand"),

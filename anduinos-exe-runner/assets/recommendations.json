@@ -396,7 +396,7 @@
         "app_id": "io.gitlab.adhami3310.Impression"
     },
     {
-        "pattern": "^(cpu-z|gpu-z|aida64|openhardwaremonitor|hdtunepro|crystaldisk.*|spsetup|hwmonitor).*\\.exe$",
+        "pattern": "^(cpu[-_]?z|gpu[-_]?z|aida64|openhardwaremonitor|hdtunepro|crystaldisk.*|spsetup|hwmonitor).*\\.exe$",
         "target": "CPU-Z / GPU-Z / HWiNFO",
         "template": "hardware_tool",
         "app_name": "Mission Center",
