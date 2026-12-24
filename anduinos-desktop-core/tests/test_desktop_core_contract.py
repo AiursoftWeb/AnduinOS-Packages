@@ -63,6 +63,22 @@ class DesktopCoreContractTests(unittest.TestCase):
             "gamemode should remain a Recommend so users can remove it",
         )
 
+    def test_time_daemon_allows_alternative_ntp_implementations(self):
+        tree = ET.parse(PACKAGE_ROOT / "anduinos-desktop-core.aosproj")
+        dependencies = [
+            elem.attrib.get("Include", "") for elem in tree.findall(".//Dependency")
+        ]
+        self.assertNotIn(
+            "systemd-timesyncd",
+            dependencies,
+            "Hard-pinning systemd-timesyncd without '| time-daemon' breaks installing chrony/ntpsec",
+        )
+        self.assertIn(
+            "systemd-timesyncd | time-daemon",
+            dependencies,
+            "anduinos-desktop-core must accept any virtual time-daemon while preferring systemd-timesyncd",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
