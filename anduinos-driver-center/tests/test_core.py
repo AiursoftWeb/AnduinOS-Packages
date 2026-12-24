@@ -859,6 +859,36 @@ driver   : xserver-xorg-video-nouveau - distro free builtin
         ).devices[0]
         self.assertEqual(missing.nvidia_load_issue, "module-missing")
 
+    def test_graphics_reports_restart_required_after_purging_nvidia_before_reboot(self):
+        path = "/sys/devices/pci0000:00/0000:01:00.0"
+        output = f"""== {path} ==
+vendor   : NVIDIA Corporation
+model    : GA107 [GeForce RTX 3050 6GB]
+driver   : nvidia-driver-595-open - distro non-free recommended
+driver   : xserver-xorg-video-nouveau - distro free builtin
+"""
+        responses = {
+            ("lspci", "-k", "-s", "0000:01:00.0"): subprocess.CompletedProcess(
+                [],
+                0,
+                "01:00.0 VGA compatible controller: NVIDIA GA107\n"
+                "\tKernel driver in use: nvidia\n"
+                "\tKernel modules: nvidiafb, nouveau\n",
+                "",
+            ),
+            ("modinfo", "-F", "version", "nvidia"): subprocess.CompletedProcess(
+                [], 1, "", "modinfo: ERROR: Module nvidia not found.\n"
+            ),
+        }
+        # Proprietary NVIDIA packages were just purged (none installed), while the
+        # old nvidia module remains bound in RAM until reboot.
+        device = parse_ubuntu_driver_devices(output, FakeRunner(responses, installed=set()))[0]
+        self.assertTrue(device.driver_state_known)
+        self.assertEqual(device.active_driver, "nvidia")
+        self.assertTrue(device.active_driver_healthy)
+        self.assertIsNone(device.active_driver_error)
+        self.assertTrue(device.restart_required)
+
 
 if __name__ == "__main__":
     unittest.main()

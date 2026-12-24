@@ -1365,5 +1365,35 @@ class WindowScanTests(unittest.TestCase):
                     repair_banner.emit("button-clicked")
                 run_action.assert_called_once()
                 self.assertEqual(run_action.call_args.args[1], ["repair-nvidia", "nvidia-driver-595-open"])
+
+                # 4. Immediately after purging NVIDIA before reboot (nvidia still in RAM, packages removed):
+                #    Home and Graphics page calmly show Reboot Required, NOT a fake driver error!
+                post_purge = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "GA107 [GeForce RTX 3050 6GB]",
+                    active_driver="nvidia",
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    restart_required=True,
+                    nvidia_module_available=False,
+                    options=(
+                        DriverOption("nvidia-driver-595-open", "distro non-free recommended", recommended=True, installed=False),
+                        DriverOption("xserver-xorg-video-nouveau", "distro free builtin", free=True, builtin=True),
+                    ),
+                )
+                home_post_purge = window._home_page(
+                    GraphicsScan(devices=(post_purge,)),
+                    ready_sb, xbox, audio_ok, printing_ok, dkms, recovery, EncryptionState(),
+                )
+                post_labels = [w.get_label() for w in descendants(home_post_purge) if isinstance(w, Gtk.Label)]
+                self.assertIn("Reboot Required", post_labels)
+                self.assertNotIn("Support needs attention", post_labels)
+                self.assertNotIn("Recommended", post_labels)
+
+                post_page = window._graphics_page(post_purge, ready_sb)
+                post_banners = [w for w in descendants(post_page) if isinstance(w, Adw.Banner)]
+                self.assertEqual(len(post_banners), 1)
+                self.assertIn("Restart required", post_banners[0].get_title())
             finally:
                 window.destroy()

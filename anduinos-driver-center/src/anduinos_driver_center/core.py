@@ -538,6 +538,13 @@ def _active_driver_health(
             return True, None, None, module_version is not None
         return True, None, None, None
 
+    if not has_installed_nvidia:
+        # Proprietary NVIDIA packages were removed (for example after switching
+        # back to the built-in open-source driver), while the old kernel module
+        # remains bound in RAM until the computer restarts.
+        module_version, _detail = _nvidia_module_version(runner)
+        return True, None, None, module_version is not None
+
     module_version, detail = _nvidia_module_version(runner)
     if not module_version:
         return False, None, detail or "NVIDIA kernel module metadata is unavailable", False
@@ -637,7 +644,16 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
                     active_driver_healthy=driver_healthy,
                     active_driver_version=driver_version,
                     active_driver_error=driver_error,
-                    restart_required=nvidia_restart_required(active_driver, driver_version, runner),
+                    restart_required=(
+                        nvidia_restart_required(active_driver, driver_version, runner)
+                        or (
+                            bool(
+                                active_driver
+                                and active_driver.lower().replace("_", "-").startswith("nvidia")
+                            )
+                            and not has_installed_nvidia
+                        )
+                    ),
                     nvidia_module_available=nvidia_module_available,
                     options=_options_with_active_driver(
                         options, active_driver, driver_version

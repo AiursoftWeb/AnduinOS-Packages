@@ -56,7 +56,7 @@ NVIDIA_DRIVER_PURGE_PATTERNS = (
     re.compile(r"^nvidia-compute-utils-[0-9]+(?:-.*)?$"),
     re.compile(r"^nvidia-firmware-[0-9]+(?:-.*)?$"),
     re.compile(r"^nvidia-headless-(?:no-dkms-)?[0-9]+(?:-.*)?$"),
-    re.compile(r"^xserver-xorg-video-nvidia-[0-9]+$"),
+    re.compile(r"^xserver-xorg-video-nvidia-[0-9]+(?:-.*)?$"),
     re.compile(r"^linux-modules-nvidia-[0-9]+(?:-.*)?$"),
     re.compile(r"^linux-objects-nvidia-[0-9]+(?:-.*)?$"),
     re.compile(r"^linux-signatures-nvidia-[0-9]+(?:-.*)?$"),
@@ -120,7 +120,7 @@ def _query_nvidia_packages(*, include_residual_config: bool = False) -> list[str
         text=True,
         check=False,
     )
-    allowed_states = ("ii ", "rc ") if include_residual_config else ("ii ",)
+    allowed_states = ("ii ", "hi ", "rc ") if include_residual_config else ("ii ",)
     packages = []
     for line in result.stdout.splitlines():
         fields = line.split("\t", 1)
@@ -135,6 +135,11 @@ def installed_nvidia_packages() -> list[str]:
     return _query_nvidia_packages(include_residual_config=False)
 
 
+def is_nvidia_driver_purge_package(binary_package: str) -> bool:
+    name = binary_package.split(":", 1)[0]
+    return any(pattern.fullmatch(name) for pattern in NVIDIA_DRIVER_PURGE_PATTERNS)
+
+
 def nvidia_driver_purge_packages(installed: list[str] | None = None) -> list[str]:
     """Return only installed/residual-config NVIDIA graphics driver stack packages.
 
@@ -147,12 +152,86 @@ def nvidia_driver_purge_packages(installed: list[str] | None = None) -> list[str
         if installed is None
         else installed
     )
-    selected = []
-    for binary_package in candidates:
-        name = binary_package.split(":", 1)[0]
-        if any(pattern.fullmatch(name) for pattern in NVIDIA_DRIVER_PURGE_PATTERNS):
-            selected.append(binary_package)
-    return sorted(set(selected))
+    return sorted(
+        {pkg for pkg in candidates if is_nvidia_driver_purge_package(pkg)}
+    )
+
+
+def verify_nvidia_purge_plan(packages: list[str], cache=None) -> None:
+    """Refuse to purge if APT would break or remove unrelated packages."""
+    import apt
+    import apt_pkg
+
+    def inspect(apt_cache) -> None:
+        if apt_cache.broken_count:
+            raise RuntimeError(
+                "APT has broken dependencies; repair them before switching graphics drivers"
+            )
+        apt_cache.clear()
+        marked_any = False
+        for pkg_name in packages:
+            base = pkg_name.split(":", 1)[0]
+            item = (
+                apt_cache[pkg_name]
+                if pkg_name in apt_cache
+                else (apt_cache[base] if base in apt_cache else None)
+            )
+            if item is None or not item.installed:
+                continue
+            if item._pkg.selected_state == apt_pkg.SELSTATE_HOLD:
+                raise RuntimeError(
+                    f"Switching to open source would change a held package: {item.name}"
+                )
+            if item.essential or item._pkg.important:
+                raise RuntimeError(f"Unsafe package removal refused: {item.name}")
+            item.mark_delete(auto_fix=False, purge=True)
+            marked_any = True
+        if not marked_any:
+            return
+        if apt_cache.broken_count:
+            dependents = sorted(
+                {
+                    item.name
+                    for item in apt_cache
+                    if item.installed and item.is_inst_broken
+                }
+            )
+            if dependents:
+                joined = ", ".join(dependents)
+                raise RuntimeError(
+                    f"Refused to remove NVIDIA drivers because other installed packages depend on them: {joined}"
+                )
+            raise RuntimeError(
+                "APT could not resolve removing the NVIDIA driver packages cleanly"
+            )
+        blocked_removals: list[str] = []
+        unexpected_installs: list[str] = []
+        for item in apt_cache.get_changes():
+            if item.marked_delete:
+                if (
+                    item.essential
+                    or item._pkg.important
+                    or not is_nvidia_driver_purge_package(item.fullname)
+                ):
+                    blocked_removals.append(item.name)
+            elif item.marked_install or item.marked_upgrade or item.marked_downgrade:
+                unexpected_installs.append(item.name)
+        if blocked_removals:
+            joined = ", ".join(sorted(set(blocked_removals)))
+            raise RuntimeError(
+                f"Refused to remove unrelated packages depending on NVIDIA drivers: {joined}"
+            )
+        if unexpected_installs:
+            joined = ", ".join(sorted(set(unexpected_installs)))
+            raise RuntimeError(
+                f"Refused unexpected package installation while switching to open source: {joined}"
+            )
+
+    if cache is not None:
+        inspect(cache)
+        return
+    with apt.Cache() as apt_cache:
+        inspect(apt_cache)
 
 
 def switch_to_open_source_nvidia() -> None:
@@ -160,8 +239,9 @@ def switch_to_open_source_nvidia() -> None:
     if not packages:
         print("No proprietary NVIDIA driver packages are installed.", flush=True)
         return
+    verify_nvidia_purge_plan(packages)
     os.environ["DEBIAN_FRONTEND"] = "noninteractive"
-    run(["apt-get", "purge", "-y", *packages])
+    run(["apt-get", "purge", "-y", "--no-install-recommends", *packages])
     run(["depmod", "-a", os.uname().release])
 
 

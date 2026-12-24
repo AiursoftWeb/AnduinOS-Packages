@@ -1148,25 +1148,33 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             for device in graphics_scan.devices
             if (option := self._recommended_driver(device)) is not None
         ]
-        missing = [item for item in recommendations if not item[1].installed]
-        updates = [item for item in recommendations if item[1].update_available]
-        waiting_for_restart = [
+        missing = [
             item
             for item in recommendations
-            if item[1].installed
+            if not item[1].installed and not item[0].restart_required
+        ]
+        updates = [item for item in recommendations if item[1].update_available]
+        waiting_for_restart = [
+            (device, self._recommended_driver(device))
+            for device in graphics_scan.devices
+            if device.restart_required
+        ]
+        restart_devices = {item[0] for item in waiting_for_restart}
+        waiting_for_restart.extend(
+            item
+            for item in recommendations
+            if item[0] not in restart_devices
+            and item[1].installed
             and not item[1].update_available
-            and (item[0].restart_required or not item[1].active)
+            and not item[1].active
             and item[0].driver_state_known
             and not self._is_broken_nvidia(item[0])
-            and (
-                item[0].restart_required
-                or item[0].nvidia_module_available is not False
-            )
-            and (item[0].restart_required or not (
+            and item[0].nvidia_module_available is not False
+            and not (
                 item[0].active_driver
                 and item[0].active_driver.lower().replace("_", "-").startswith("nvidia")
-            ))
-        ]
+            )
+        )
         unhealthy = [
             device
             for device in graphics_scan.devices
