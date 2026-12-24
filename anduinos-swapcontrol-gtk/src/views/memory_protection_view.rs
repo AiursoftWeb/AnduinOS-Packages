@@ -7,8 +7,8 @@ use gtk::glib;
 use crate::i18n::{i18n, i18n_fmt};
 use crate::progress_dialog;
 use crate::swap::resource_protection::{
-    self, ApplyAction, ResourcePatch, ResourceStatus, CUSTOM_PRIORITY_INDEX, MEMORY_MAX_MIB,
-    MEMORY_MIN_MIB,
+    self, ApplyAction, InstallOutcome, ResourcePatch, ResourceStatus, CUSTOM_PRIORITY_INDEX,
+    MEMORY_MAX_MIB, MEMORY_MIN_MIB,
 };
 use crate::swap::sysctl;
 
@@ -23,6 +23,10 @@ mod imp {
         pub reset_pending: RefCell<bool>,
         pub saved: RefCell<Option<ResourceStatus>>,
         pub saved_memory: RefCell<Option<u32>>,
+
+        pub missing_box: RefCell<Option<gtk::Box>>,
+        pub install_btn: RefCell<Option<gtk::Button>>,
+        pub installed_box: RefCell<Option<gtk::Box>>,
 
         pub spinner: RefCell<Option<gtk::Spinner>>,
         pub status_icon: RefCell<Option<gtk::Image>>,
@@ -124,12 +128,84 @@ impl MemoryProtectionView {
                 .build(),
         );
 
+        // Missing-component card (shown when anduinos-uresourced is not installed)
+        let missing_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(16)
+            .visible(false)
+            .build();
+
+        let missing_card = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(12)
+            .css_classes(["card"])
+            .build();
+        let missing_inner = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(12)
+            .margin_start(28)
+            .margin_end(28)
+            .margin_top(32)
+            .margin_bottom(32)
+            .halign(gtk::Align::Center)
+            .build();
+
+        missing_inner.append(
+            &gtk::Image::builder()
+                .icon_name("security-high-symbolic")
+                .pixel_size(48)
+                .halign(gtk::Align::Center)
+                .css_classes(["dim-label"])
+                .build(),
+        );
+        missing_inner.append(
+            &gtk::Label::builder()
+                .label(&i18n("Memory Protection is not installed"))
+                .css_classes(["title-2"])
+                .halign(gtk::Align::Center)
+                .justify(gtk::Justification::Center)
+                .wrap(true)
+                .build(),
+        );
+        missing_inner.append(
+            &gtk::Label::builder()
+                .label(&i18n(
+                    "The recommended anduinos-uresourced component is not installed on this system. Install it to enable desktop cgroup memory reclaim protection and foreground application priority.",
+                ))
+                .css_classes(["dim-label"])
+                .halign(gtk::Align::Center)
+                .justify(gtk::Justification::Center)
+                .wrap(true)
+                .max_width_chars(60)
+                .build(),
+        );
+
+        let install_btn = gtk::Button::builder()
+            .label(&i18n("Install Memory Protection"))
+            .halign(gtk::Align::Center)
+            .margin_top(8)
+            .css_classes(["suggested-action", "pill"])
+            .build();
+        missing_inner.append(&install_btn);
+        missing_card.append(&missing_inner);
+        missing_box.append(&missing_card);
+        inner.append(&missing_box);
+
+        *imp.missing_box.borrow_mut() = Some(missing_box);
+        *imp.install_btn.borrow_mut() = Some(install_btn);
+
+        // Installed-component container
+        let installed_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(16)
+            .build();
+
         // Loading spinner
         let spinner = gtk::Spinner::builder()
             .halign(gtk::Align::Center)
             .visible(false)
             .build();
-        inner.append(&spinner);
+        installed_box.append(&spinner);
         *imp.spinner.borrow_mut() = Some(spinner);
 
         // Main toggle group
@@ -147,7 +223,7 @@ impl MemoryProtectionView {
             .build();
         enabled_row.add_prefix(&status_icon);
         main_group.add(&enabled_row);
-        inner.append(&main_group);
+        installed_box.append(&main_group);
 
         *imp.status_icon.borrow_mut() = Some(status_icon);
         *imp.enabled_row.borrow_mut() = Some(enabled_row);
@@ -163,7 +239,7 @@ impl MemoryProtectionView {
             .xalign(0.0)
             .visible(false)
             .build();
-        inner.append(&personal_warning);
+        installed_box.append(&personal_warning);
         *imp.personal_warning.borrow_mut() = Some(personal_warning);
 
         let override_notice = gtk::Label::builder()
@@ -176,7 +252,7 @@ impl MemoryProtectionView {
             .xalign(0.0)
             .visible(false)
             .build();
-        inner.append(&override_notice);
+        installed_box.append(&override_notice);
         *imp.override_notice.borrow_mut() = Some(override_notice);
 
         let retry_btn = gtk::Button::builder()
@@ -184,7 +260,7 @@ impl MemoryProtectionView {
             .halign(gtk::Align::Start)
             .visible(false)
             .build();
-        inner.append(&retry_btn);
+        installed_box.append(&retry_btn);
         *imp.retry_btn.borrow_mut() = Some(retry_btn);
 
         // Advanced settings expander (matching SwapView)
@@ -278,7 +354,7 @@ impl MemoryProtectionView {
         expander.add_row(&output_row);
 
         adv_group.add(&expander);
-        inner.append(&adv_group);
+        installed_box.append(&adv_group);
 
         *imp.expander.borrow_mut() = Some(expander);
         *imp.memory_row.borrow_mut() = Some(memory_row);
@@ -298,9 +374,12 @@ impl MemoryProtectionView {
             .css_classes(["suggested-action", "pill"])
             .build();
         revealer.set_child(Some(&apply_btn));
-        inner.append(&revealer);
+        installed_box.append(&revealer);
         *imp.apply_revealer.borrow_mut() = Some(revealer);
         *imp.apply_btn.borrow_mut() = Some(apply_btn);
+
+        inner.append(&installed_box);
+        *imp.installed_box.borrow_mut() = Some(installed_box);
 
         self.append(&scroll);
         self.connect_signals();
@@ -370,6 +449,15 @@ impl MemoryProtectionView {
             });
         }
 
+        if let Some(btn) = imp.install_btn.borrow().as_ref() {
+            let weak = self.downgrade();
+            btn.connect_clicked(move |_| {
+                if let Some(view) = weak.upgrade() {
+                    view.install_memory_protection();
+                }
+            });
+        }
+
         if let Some(btn) = imp.apply_btn.borrow().as_ref() {
             let weak = self.downgrade();
             btn.connect_clicked(move |_| {
@@ -380,11 +468,93 @@ impl MemoryProtectionView {
         }
     }
 
+    pub fn show_missing_state(&self) {
+        let imp = self.imp();
+        *imp.loading.borrow_mut() = false;
+        *imp.saved.borrow_mut() = None;
+        *imp.reset_pending.borrow_mut() = false;
+        if let Some(sp) = imp.spinner.borrow().as_ref() {
+            sp.stop();
+            sp.set_visible(false);
+        }
+        if let Some(installed) = imp.installed_box.borrow().as_ref() {
+            installed.set_visible(false);
+        }
+        if let Some(missing) = imp.missing_box.borrow().as_ref() {
+            missing.set_visible(true);
+        }
+        if let Some(btn) = imp.install_btn.borrow().as_ref() {
+            btn.set_sensitive(!*imp.busy.borrow());
+        }
+    }
+
+    pub fn show_installed_state(&self) {
+        let imp = self.imp();
+        if let Some(missing) = imp.missing_box.borrow().as_ref() {
+            missing.set_visible(false);
+        }
+        if let Some(installed) = imp.installed_box.borrow().as_ref() {
+            installed.set_visible(true);
+        }
+    }
+
     pub fn refresh_data(&self) {
         if *self.imp().busy.borrow() {
             return;
         }
+        if !resource_protection::is_available() {
+            self.show_missing_state();
+            return;
+        }
+        self.show_installed_state();
         self.load_status(None);
+    }
+
+    fn install_memory_protection(&self) {
+        let imp = self.imp();
+        if *imp.busy.borrow() {
+            return;
+        }
+        *imp.busy.borrow_mut() = true;
+        if let Some(btn) = imp.install_btn.borrow().as_ref() {
+            btn.set_sensitive(false);
+        }
+
+        let parent = self.root().and_then(|r| r.downcast::<gtk::Window>().ok());
+        let receiver = resource_protection::start_install_memory_protection();
+        let weak_finished = self.downgrade();
+        let weak_closed = self.downgrade();
+
+        progress_dialog::run_streaming_install_dialog(
+            parent.as_ref(),
+            &i18n("Install Memory Protection"),
+            &i18n("Installing Memory Protection…"),
+            i18n("Memory Protection installed."),
+            receiver,
+            move |outcome| {
+                if let Some(view) = weak_finished.upgrade() {
+                    if matches!(outcome, InstallOutcome::Succeeded) {
+                        view.show_installed_state();
+                        view.load_status(Some(i18n("Memory Protection installed.")));
+                    }
+                }
+            },
+            move || {
+                if let Some(view) = weak_closed.upgrade() {
+                    *view.imp().busy.borrow_mut() = false;
+                    if resource_protection::is_available() {
+                        view.show_installed_state();
+                        if view.imp().saved.borrow().is_none() && !*view.imp().loading.borrow() {
+                            view.load_status(None);
+                        } else {
+                            view.update_sensitivity();
+                        }
+                    } else {
+                        view.show_missing_state();
+                    }
+                }
+            },
+        );
     }
 
     fn current_patch_for(&self, saved: &ResourceStatus) -> ResourcePatch {
@@ -542,6 +712,7 @@ impl MemoryProtectionView {
     }
 
     fn on_load_failed(&self, error: String) {
+        self.show_installed_state();
         let imp = self.imp();
         *imp.loading.borrow_mut() = false;
         *imp.saved.borrow_mut() = None;
@@ -571,6 +742,7 @@ impl MemoryProtectionView {
     }
 
     fn on_loaded(&self, status: ResourceStatus, message: Option<String>) {
+        self.show_installed_state();
         let imp = self.imp();
         *imp.loading.borrow_mut() = false;
         *imp.reset_pending.borrow_mut() = false;
@@ -832,5 +1004,78 @@ mod tests {
         mismatched.values.enabled = false;
         view.on_loaded(mismatched, None);
         assert!(imp.apply_btn.borrow().as_ref().unwrap().is_sensitive());
+
+        // 9. Missing component state hides controls and reveals Install card
+        view.show_missing_state();
+        assert!(imp.missing_box.borrow().as_ref().unwrap().is_visible());
+        assert!(!imp.installed_box.borrow().as_ref().unwrap().is_visible());
+        assert!(imp.install_btn.borrow().as_ref().unwrap().is_sensitive());
+
+        // 10. Transitioning back to installed state restores controls cleanly
+        view.on_loaded(sample_status(), Some("Memory Protection installed.".to_string()));
+        assert!(!imp.missing_box.borrow().as_ref().unwrap().is_visible());
+        assert!(imp.installed_box.borrow().as_ref().unwrap().is_visible());
+        assert!(imp.enabled_row.borrow().as_ref().unwrap().is_active());
+
+        // 11. Streaming install dialog invariants (collapsed while running, auto-expanded on error)
+        let dialog = progress_dialog::StreamingInstallDialog::new(
+            None,
+            "Install Memory Protection",
+            "Installing Memory Protection…",
+        );
+        assert!(dialog.is_running());
+        assert!(!dialog.close_button.is_sensitive());
+        assert!(!dialog.advanced_expander.is_expanded());
+        dialog.append_output("Reading package lists...\n");
+        let buf = dialog.output_view.buffer();
+        let text = buf.text(&buf.start_iter(), &buf.end_iter(), true);
+        assert!(text.contains("Reading package lists..."));
+
+        dialog.finish(
+            &InstallOutcome::Failed("E: Unable to locate package".to_string()),
+            "Memory Protection installed.",
+        );
+        assert!(!dialog.is_running());
+        assert!(dialog.close_button.is_sensitive());
+        assert!(dialog.advanced_expander.is_expanded());
+        assert_eq!(dialog.progress_bar.fraction(), 0.0);
+        let text_after = buf.text(&buf.start_iter(), &buf.end_iter(), true);
+        assert!(text_after.contains("E: Unable to locate package"));
+        dialog.window.close();
+
+        // 12. Successful dialog keeps expander collapsed and sets progress to 1.0
+        let ok_dialog = progress_dialog::StreamingInstallDialog::new(
+            None,
+            "Install Memory Protection",
+            "Installing Memory Protection…",
+        );
+        ok_dialog.finish(&InstallOutcome::Succeeded, "Memory Protection installed.");
+        assert!(!ok_dialog.is_running());
+        assert!(ok_dialog.close_button.is_sensitive());
+        assert!(!ok_dialog.advanced_expander.is_expanded());
+        assert_eq!(ok_dialog.progress_bar.fraction(), 1.0);
+        ok_dialog.window.close();
+
+        // 13. Main window always displays the Memory Protection sidebar row and page
+        let app = crate::application::SwapcontrolApplication::new();
+        let _ = app.register(None::<&gtk::gio::Cancellable>);
+        let main_win = crate::window::SwapcontrolWindow::new(&app);
+        let sidebar = main_win.imp().sidebar_list.borrow();
+        let sidebar = sidebar.as_ref().expect("sidebar list");
+        let mut found_row = false;
+        let mut idx = 0;
+        while let Some(row) = sidebar.row_at_index(idx) {
+            if row.widget_name().as_str() == "memory-protection" {
+                found_row = true;
+                break;
+            }
+            idx += 1;
+        }
+        assert!(found_row, "Memory Protection sidebar row must always be present");
+        assert!(
+            main_win.imp().memory_protection_view.borrow().is_some(),
+            "MemoryProtectionView must always be mounted in stack"
+        );
+        main_win.close();
     }
 }
