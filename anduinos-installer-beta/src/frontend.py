@@ -81,6 +81,37 @@ _PARTED_READ_ONLY_SUFFIX = ("unit", "B", "print", "free")
 _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS = 75
 
 
+def _run_pkexec(
+    command: list[str],
+    *,
+    min_timeout: float | None = None,
+    **kwargs: object,
+) -> subprocess.CompletedProcess[str]:
+    """Run a fixed helper via pkexec when unprivileged.
+
+    When an unprivileged ``subprocess.run()`` times out against setuid-root
+    ``pkexec``, Python's internal ``SIGKILL`` fails with ``EPERM`` and masks
+    the underlying ``TimeoutExpired`` exception. Translate that back so
+    callers see the real timeout rather than "Operation not permitted".
+    """
+
+    if os.geteuid() == 0:
+        return subprocess.run(command, **kwargs)
+    pkexec_kwargs = dict(kwargs)
+    timeout = pkexec_kwargs.get("timeout")
+    if min_timeout is not None and isinstance(timeout, (int, float)):
+        pkexec_kwargs["timeout"] = max(timeout, min_timeout)
+    try:
+        return subprocess.run(
+            ["pkexec", *command],
+            **pkexec_kwargs,
+        )
+    except PermissionError as error:
+        if isinstance(error.__context__, subprocess.TimeoutExpired):
+            raise error.__context__ from error
+        raise
+
+
 def _run_privileged_parted(
     command: list[str], **kwargs: object
 ) -> subprocess.CompletedProcess[str]:
@@ -95,19 +126,11 @@ def _run_privileged_parted(
     disk = command[3]
     if os.geteuid() == 0:
         return subprocess.run(command, **kwargs)
-    pkexec_kwargs = dict(kwargs)
-    timeout = pkexec_kwargs.get("timeout")
-    if isinstance(timeout, (int, float)):
-        pkexec_kwargs["timeout"] = max(timeout, _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS)
-    try:
-        return subprocess.run(
-            ["pkexec", _STORAGE_PROBE_HELPER, disk],
-            **pkexec_kwargs,
-        )
-    except PermissionError as error:
-        if isinstance(error.__context__, subprocess.TimeoutExpired):
-            raise error.__context__ from error
-        raise
+    return _run_pkexec(
+        [_STORAGE_PROBE_HELPER, disk],
+        min_timeout=_PKEXEC_PARTED_MIN_TIMEOUT_SECONDS,
+        **kwargs,
+    )
 
 
 def probe_storage_inventory():
@@ -129,11 +152,9 @@ def probe_esp_replacement(partition, *, development_mode=False):
     if development_mode:
         return None
     command = [_STORAGE_PROBE_HELPER, "--esp-inspect", partition.identity.path]
-    if os.geteuid() != 0:
-        command.insert(0, "pkexec")
     try:
-        result = subprocess.run(command, capture_output=True, text=True,
-                                timeout=600, check=False)
+        result = _run_pkexec(command, capture_output=True, text=True,
+                             timeout=600, check=False)
         if result.returncode:
             raise FrontendPlanError(result.stderr.strip() or "ESP inspection failed")
         payload = json.loads(result.stdout)
@@ -183,10 +204,8 @@ def probe_partition_resize(
         "--ext4-inspect" if filesystem == "ext4" else "--ntfs-inspect",
         partition,
     ]
-    if os.geteuid() != 0:
-        command.insert(0, "pkexec")
     try:
-        result = subprocess.run(
+        result = _run_pkexec(
             command,
             capture_output=True,
             text=True,

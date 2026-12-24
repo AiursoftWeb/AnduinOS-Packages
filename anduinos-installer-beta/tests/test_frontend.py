@@ -254,6 +254,64 @@ class FrontendPlanTests(unittest.TestCase):
             with self.assertRaises(subprocess.TimeoutExpired):
                 _run_privileged_parted(command, capture_output=True, text=True, timeout=30)
 
+    def test_esp_and_resize_probes_translate_pkexec_timeout_eperm(self):
+        from frontend import probe_esp_replacement, probe_partition_resize
+        from installer_core.storage_inventory import (
+            PartitionIdentity,
+            PartitionInventory,
+        )
+
+        esp = PartitionInventory(
+            identity=PartitionIdentity(
+                path="/dev/sda1",
+                number=1,
+                partuuid="11111111-1111-1111-1111-111111111111",
+                start_bytes=1024 * 1024,
+                size_bytes=512 * 1024 * 1024,
+            ),
+            parent_disk_id="serial:test",
+            partition_type="c12a7328-f81f-11d2-ba4b-00a0c93ec93b",
+            filesystem_type="vfat",
+            filesystem_uuid="ABCD-1234",
+            filesystem_label="ESP",
+            mountpoints=(),
+            flags=("esp",),
+        )
+
+        def timeout_then_eperm(cmd, *_args, **kwargs):
+            try:
+                raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout", 600))
+            except subprocess.TimeoutExpired:
+                raise PermissionError(1, "Operation not permitted")
+
+        with (
+            patch("frontend.os.geteuid", return_value=1000),
+            patch("frontend.subprocess.run", side_effect=timeout_then_eperm),
+        ):
+            with self.assertRaises(FrontendPlanError) as esp_err:
+                probe_esp_replacement(esp)
+            self.assertIn("timed out", str(esp_err.exception))
+            self.assertNotIn("Operation not permitted", str(esp_err.exception))
+
+            for fs in ("ntfs", "ext4"):
+                with self.assertRaises(FrontendPlanError) as resize_err:
+                    probe_partition_resize("/dev/sda2", filesystem=fs)
+                self.assertIn("timed out", str(resize_err.exception))
+                self.assertNotIn("Operation not permitted", str(resize_err.exception))
+
+        # A real PermissionError without TimeoutExpired context must stay intact.
+        with (
+            patch("frontend.os.geteuid", return_value=1000),
+            patch(
+                "frontend.subprocess.run",
+                side_effect=PermissionError(1, "Operation not permitted"),
+            ),
+        ):
+            with self.assertRaisesRegex(FrontendPlanError, "Operation not permitted"):
+                probe_esp_replacement(esp)
+            with self.assertRaisesRegex(FrontendPlanError, "Operation not permitted"):
+                probe_partition_resize("/dev/sda2", filesystem="ntfs")
+
     def test_storage_geometry_rejects_any_mutating_privileged_command(self):
         with patch("frontend.subprocess.run") as run:
             with self.assertRaisesRegex(ValueError, "non-read-only"):
