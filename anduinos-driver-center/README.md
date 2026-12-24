@@ -108,6 +108,18 @@ The unprivileged UI reads hardware state. Mutating operations go through a
 fixed polkit helper which only accepts drivers reported by `ubuntu-drivers`,
 the AnduinOS xpadneo package, and fixed audio, printing, Intel graphics, and recovery operations.
 
+Hardware reported by `ubuntu-drivers devices` is classified by package family,
+bus, and PCI class (graphics, camera ISP/bridge, wireless, Ethernet, DMI system
+support, and generic hardware) rather than assuming every entry is a display
+adapter. Non-PCI USB and ACPI entries inspect only their own sysfs `driver`
+symlink, while DMI userspace OEM packages do not require a kernel driver or
+Secure Boot MOK enrollment. Single-package non-NVIDIA devices render as clean
+state cards (with `Install Driver`, `Update`, or `Repair & Reinstall` only when
+actionable), and the privileged helper installs or reinstalls non-NVIDIA
+allowlisted packages directly via APT (adding `linux-headers-$(uname -r)` and
+running `dkms autoinstall` / `depmod` only for DKMS packages) because upstream
+`ubuntu-drivers install <pkg>` ignores non-recommended packages.
+
 ## Intel graphics
 
 Intel display devices are enumerated independently from `ubuntu-drivers` through

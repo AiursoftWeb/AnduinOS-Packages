@@ -84,6 +84,116 @@ class SubprocessRunner:
             return subprocess.CompletedProcess(command, 127, "", str(error))
 
 
+class DeviceKind(str, Enum):
+    GRAPHICS = "graphics"
+    CAMERA = "camera"
+    WIRELESS = "wireless"
+    ETHERNET = "ethernet"
+    SYSTEM = "system"
+    HARDWARE = "hardware"
+
+
+DEVICE_KIND_ICONS: dict[DeviceKind, str] = {
+    DeviceKind.GRAPHICS: "video-display-symbolic",
+    DeviceKind.CAMERA: "camera-web-symbolic",
+    DeviceKind.WIRELESS: "network-wireless-symbolic",
+    DeviceKind.ETHERNET: "network-wired-symbolic",
+    DeviceKind.SYSTEM: "preferences-system-symbolic",
+    DeviceKind.HARDWARE: "preferences-system-symbolic",
+}
+
+KNOWN_DRIVER_MODULES: dict[str, tuple[str, ...]] = {
+    "intel-ipu6-dkms": ("intel-ipu6", "intel-ipu6-psys"),
+    "intel-ipu7-dkms": ("intel-ipu7",),
+    "intel-usbio-dkms": ("usbio", "intel-usbio"),
+    "intel-vision-dkms": ("intel-cvs",),
+    "open-vm-tools-desktop": ("vmwgfx",),
+    "virtualbox-guest-x11": ("vboxvideo", "vboxguest", "vboxx11"),
+    "bcmwl-kernel-source": ("wl",),
+    "broadcom-sta-dkms": ("wl",),
+    "rtl8821ce-dkms": ("8821ce", "rtw88-8821ce"),
+    "r8168-dkms": ("r8168",),
+    "r8125-dkms": ("r8125",),
+}
+
+KNOWN_DKMS_VERIFY_MODULE: dict[str, str] = {
+    "intel-ipu6-dkms": "intel-ipu6-psys",
+    "intel-ipu7-dkms": "intel-ipu7",
+    "intel-usbio-dkms": "usbio",
+    "intel-vision-dkms": "intel_cvs",
+    "bcmwl-kernel-source": "wl",
+    "broadcom-sta-dkms": "wl",
+    "rtl8821ce-dkms": "8821ce",
+    "r8168-dkms": "r8168",
+    "r8125-dkms": "r8125",
+}
+
+KNOWN_USERSPACE_DRIVERS: frozenset[str] = frozenset({
+    "open-vm-tools-desktop",
+    "virtualbox-guest-x11",
+    "lenovo-cfgservice",
+    "lenovo-fccunlock",
+    "hwe-dgx-gb10-meta",
+    "hwe-dgx-server-meta",
+    "oem-qemu-meta",
+})
+
+_PCI_CLASS_PATTERN = re.compile(r"bc([0-9a-fA-F]{2})sc([0-9a-fA-F]{2})")
+_DIRECT_PCI_SLOT_PATTERN = re.compile(
+    r"(?:^|/)((?:[0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7])/?$"
+)
+
+
+def classify_device_kind(
+    identifier: str,
+    modalias: str,
+    option_packages: Sequence[str] = (),
+) -> DeviceKind:
+    """Classify an ubuntu-drivers hardware entry by package family, bus, or PCI class."""
+    lower_id = identifier.lower()
+    lower_alias = modalias.lower()
+    lower_pkgs = tuple(pkg.lower() for pkg in option_packages)
+
+    if any(
+        pkg.startswith(("intel-ipu6", "intel-ipu7", "intel-usbio", "intel-vision", "v4l2loopback"))
+        for pkg in lower_pkgs
+    ):
+        return DeviceKind.CAMERA
+    if any(
+        pkg.startswith(("bcmwl", "broadcom-sta", "rtl88", "rtw8", "backport-iwlwifi"))
+        for pkg in lower_pkgs
+    ):
+        return DeviceKind.WIRELESS
+    if any(pkg.startswith(("r8168", "r8125")) for pkg in lower_pkgs):
+        return DeviceKind.ETHERNET
+    if any(
+        pkg.startswith(("nvidia-driver-", "xserver-xorg-video-", "open-vm-tools", "virtualbox-guest"))
+        for pkg in lower_pkgs
+    ):
+        return DeviceKind.GRAPHICS
+    if lower_alias.startswith("dmi:") or lower_id.startswith("/sys/devices/virtual/dmi"):
+        return DeviceKind.SYSTEM
+    if any(pkg.startswith(("lenovo-", "oem-", "hwe-")) for pkg in lower_pkgs):
+        return DeviceKind.SYSTEM
+
+    if lower_alias.startswith("pci:"):
+        match = _PCI_CLASS_PATTERN.search(lower_alias)
+        if match:
+            base_class, sub_class = match.group(1), match.group(2)
+            if base_class == "03":
+                return DeviceKind.GRAPHICS
+            if base_class == "02":
+                return DeviceKind.WIRELESS if sub_class == "80" else DeviceKind.ETHERNET
+            if base_class == "04" and sub_class == "80":
+                return DeviceKind.CAMERA
+            return DeviceKind.HARDWARE
+
+    if lower_alias.startswith(("usb:", "acpi:")):
+        return DeviceKind.HARDWARE
+
+    return DeviceKind.GRAPHICS
+
+
 @dataclass(frozen=True)
 class DriverOption:
     package: str
@@ -96,6 +206,7 @@ class DriverOption:
     candidate_version: str | None = None
     update_available: bool = False
     active: bool = False
+    requires_secure_boot: bool = True
 
 
 @dataclass(frozen=True)
@@ -113,6 +224,32 @@ class HardwareDevice:
     nvidia_module_available: bool | None = None
     nvidia_load_issue: str | None = None
     options: tuple[DriverOption, ...] = field(default_factory=tuple)
+    kind: DeviceKind | None = None
+    missing_module: str | None = None
+
+    @property
+    def device_kind(self) -> DeviceKind:
+        if self.kind is not None:
+            return self.kind
+        return classify_device_kind(
+            self.identifier,
+            self.modalias,
+            tuple(option.package for option in self.options),
+        )
+
+    @property
+    def icon_name(self) -> str:
+        return DEVICE_KIND_ICONS[self.device_kind]
+
+    @property
+    def is_nvidia(self) -> bool:
+        return any(
+            option.package.startswith("nvidia-driver-")
+            for option in self.options
+        ) or (
+            self.device_kind is DeviceKind.GRAPHICS
+            and "nvidia" in self.vendor.lower()
+        )
 
     @property
     def title(self) -> str:
@@ -123,7 +260,30 @@ class HardwareDevice:
             model = bracketed[-1].strip()
         if vendor and model and not model.lower().startswith(vendor.lower()):
             return f"{vendor} {model}"
-        return model or vendor or _("Graphics device")
+        if model:
+            return model
+        kind = self.device_kind
+        if kind is DeviceKind.GRAPHICS:
+            return vendor or _("Graphics device")
+        if kind is DeviceKind.CAMERA:
+            packages = tuple(option.package.lower() for option in self.options)
+            suffix = (
+                " (IPU6)"
+                if any(pkg.startswith("intel-ipu6") for pkg in packages)
+                else " (IPU7)"
+                if any(pkg.startswith("intel-ipu7") for pkg in packages)
+                else ""
+            )
+            label = _("Camera")
+            return f"{vendor} {label}{suffix}" if vendor else f"{label}{suffix}"
+        labels = {
+            DeviceKind.WIRELESS: _("Wireless adapter"),
+            DeviceKind.ETHERNET: _("Ethernet adapter"),
+            DeviceKind.SYSTEM: _("System support"),
+            DeviceKind.HARDWARE: _("Hardware device"),
+        }
+        label = labels[kind]
+        return f"{vendor} {label}" if vendor else label
 
 
 @dataclass(frozen=True)
@@ -417,6 +577,47 @@ def secure_boot_state(
     )
 
 
+def _package_apt_metadata(
+    package: str, runner: Runner
+) -> tuple[bool | None, str | None]:
+    """Return (uses_dkms, modaliases_module) from apt-cache show when available."""
+    result = runner.run(["apt-cache", "show", package])
+    if result.returncode != 0 or not result.stdout.strip():
+        return None, None
+    uses_dkms = False
+    module_name: str | None = None
+    for line in result.stdout.splitlines():
+        if line == "":
+            break
+        if line.startswith(("Depends:", "Pre-Depends:")):
+            deps = line.split(":", 1)[1]
+            for token in deps.replace("|", ",").split(","):
+                name = token.strip().split(" ", 1)[0].split(":", 1)[0]
+                if name == "dkms":
+                    uses_dkms = True
+        elif line.startswith("Modaliases:"):
+            raw = line.split(":", 1)[1].strip()
+            prefix, sep, _rest = raw.partition("(")
+            if sep and prefix.strip():
+                module_name = prefix.strip()
+    return uses_dkms, module_name
+
+
+def _option_requires_secure_boot(
+    package: str, free: bool, builtin: bool, runner: Runner
+) -> bool:
+    if free and builtin:
+        return False
+    if package.startswith("nvidia-driver-"):
+        return True
+    if package in KNOWN_USERSPACE_DRIVERS or package.startswith(("oem-", "hwe-", "lenovo-")):
+        return False
+    if package.endswith("-dkms") or package in KNOWN_DKMS_VERIFY_MODULE:
+        return True
+    uses_dkms, _module = _package_apt_metadata(package, runner)
+    return True if uses_dkms is None else uses_dkms
+
+
 def _parse_driver_line(line: str, runner: Runner) -> DriverOption | None:
     # ubuntu-drivers emits: "driver : PACKAGE - distro non-free recommended"
     if not line.strip().startswith("driver") or ":" not in line:
@@ -427,45 +628,90 @@ def _parse_driver_line(line: str, runner: Runner) -> DriverOption | None:
         return None
     words = set(flags.lower().split())
     recommended = "recommended" in words
+    free = "free" in words and "non-free" not in words
+    builtin = "builtin" in words
     installed = package_state(package, runner)
     candidate = (
-        package_candidate_version(package, runner) if recommended else None
+        package_candidate_version(package, runner)
+        if recommended or installed.installed
+        else None
     )
     return DriverOption(
         package=package,
         description=flags,
         recommended=recommended,
-        free="free" in words and "non-free" not in words,
-        builtin="builtin" in words,
+        free=free,
+        builtin=builtin,
         installed=installed.installed,
         installed_version=installed.version,
         candidate_version=candidate,
         update_available=package_update_available(
             installed.version, candidate, runner
         ),
+        requires_secure_boot=_option_requires_secure_boot(
+            package, free, builtin, runner
+        ),
     )
 
 
-def _active_graphics_driver(
-    identifier: str, runner: Runner
+def _sysfs_bound_driver(
+    identifier: str, sysfs_root: Path
 ) -> tuple[bool, str | None]:
-    """Return the kernel driver bound to the PCI device in an ubuntu-drivers path."""
-    matches = list(re.finditer(
-        r"(?<![0-9a-fA-F])(?:[0-9a-fA-F]{4}:)?[0-9a-fA-F]{2}:"
-        r"[0-9a-fA-F]{2}\.[0-7](?=$|/)",
-        identifier,
-    ))
-    if not matches:
+    if not identifier.startswith("/sys/"):
         return False, None
-    slot = matches[-1].group(0)
-    result = runner.run(["lspci", "-k", "-s", slot])
-    if result.returncode != 0:
+    device_path = sysfs_root / identifier.lstrip("/")
+    if not device_path.exists():
         return False, None
-    for line in result.stdout.splitlines():
-        if "Kernel driver in use:" in line:
-            driver = line.split(":", 1)[1].strip()
-            return True, driver or None
+    driver_link = device_path / "driver"
+    if driver_link.is_symlink():
+        try:
+            return True, driver_link.resolve().name or None
+        except OSError:
+            return False, None
     return True, None
+
+
+def _active_graphics_driver(
+    identifier: str,
+    runner: Runner,
+    *,
+    kind: DeviceKind = DeviceKind.GRAPHICS,
+    modalias: str = "",
+    sysfs_root: Path | None = None,
+) -> tuple[bool, str | None]:
+    """Return the kernel driver bound to an ubuntu-drivers hardware path."""
+    if (
+        kind is DeviceKind.SYSTEM
+        or modalias.lower().startswith("dmi:")
+        or identifier.startswith("/sys/devices/virtual/dmi")
+    ):
+        return True, None
+
+    match = _DIRECT_PCI_SLOT_PATTERN.search(identifier)
+    if match:
+        slot = match.group(1)
+        result = runner.run(["lspci", "-k", "-s", slot])
+        if result.returncode == 0:
+            for line in result.stdout.splitlines():
+                if "Kernel driver in use:" in line:
+                    driver = line.split(":", 1)[1].strip()
+                    return True, driver or None
+            return True, None
+        root = sysfs_root if sysfs_root is not None else (
+            Path("/") if isinstance(runner, SubprocessRunner) else None
+        )
+        if root is not None:
+            return _sysfs_bound_driver(identifier, root)
+        return False, None
+
+    # Non-PCI paths (USB interfaces, ACPI devices): inspect only the device's
+    # own sysfs driver symlink; never fall back to an ancestor PCI controller.
+    root = sysfs_root if sysfs_root is not None else (
+        Path("/") if isinstance(runner, SubprocessRunner) else None
+    )
+    if root is not None:
+        return _sysfs_bound_driver(identifier, root)
+    return False, None
 
 
 def _has_installed_nvidia_driver(
@@ -516,8 +762,11 @@ def _active_driver_health(
     runner: Runner,
     *,
     has_installed_nvidia: bool = False,
+    kind: DeviceKind = DeviceKind.GRAPHICS,
 ) -> tuple[bool | None, str | None, str | None, bool | None]:
-    """Verify the bound graphics driver without loading or switching modules."""
+    """Verify the bound hardware driver without loading or switching modules."""
+    if kind is DeviceKind.SYSTEM:
+        return True, None, None, None
     if not driver_state_known:
         return None, None, "Kernel driver binding could not be determined", None
     if not active_driver:
@@ -573,12 +822,46 @@ def _active_driver_health(
     return True, module_version, None, True
 
 
+def _non_nvidia_dkms_status(
+    options: Sequence[DriverOption], runner: Runner
+) -> tuple[dict[str, bool], str | None]:
+    """Verify installed non-NVIDIA DKMS packages have built modules for the running kernel."""
+    present: dict[str, bool] = {}
+    missing_module: str | None = None
+    for option in options:
+        if not option.installed or option.package.startswith("nvidia-driver-"):
+            continue
+        verify_module = KNOWN_DKMS_VERIFY_MODULE.get(option.package)
+        if not verify_module:
+            continue
+        result = runner.run(["modinfo", "-F", "filename", verify_module])
+        ok = result.returncode == 0 and bool(result.stdout.strip())
+        present[option.package] = ok
+        if not ok and missing_module is None:
+            missing_module = verify_module
+    return present, missing_module
+
+
 def _options_with_active_driver(
     options: list[DriverOption],
     active_driver: str | None,
     active_driver_version: str | None = None,
+    *,
+    kind: DeviceKind = DeviceKind.GRAPHICS,
+    runner: Runner | None = None,
+    dkms_module_present: dict[str, bool] | None = None,
 ) -> tuple[DriverOption, ...]:
-    """Map a bound kernel driver to one installed ubuntu-drivers package."""
+    """Map a bound kernel driver (or DMI userspace OEM package) to one installed package."""
+    if kind is DeviceKind.SYSTEM:
+        installed = [option for option in options if option.installed]
+        if len(installed) != 1:
+            return tuple(options)
+        active_package = installed[0].package
+        return tuple(
+            replace(option, active=option.package == active_package)
+            for option in options
+        )
+
     if not active_driver:
         return tuple(options)
 
@@ -602,6 +885,21 @@ def _options_with_active_driver(
     else:
         package = f"xserver-xorg-video-{normalized}"
         candidates = [option for option in options if option.package == package]
+        if not candidates:
+            for option in options:
+                if not option.installed or option.package.startswith("nvidia-driver-"):
+                    continue
+                if dkms_module_present and dkms_module_present.get(option.package) is False:
+                    continue
+                known = KNOWN_DRIVER_MODULES.get(option.package, ())
+                matches = normalized in known
+                if not matches and runner is not None:
+                    _uses_dkms, mod = _package_apt_metadata(option.package, runner)
+                    if mod:
+                        mod_norm = mod.lower().replace("_", "-")
+                        matches = normalized == mod_norm or mod_norm.startswith(f"{normalized}-")
+                if matches:
+                    candidates.append(option)
 
     # Package presence cannot distinguish two co-installed NVIDIA variants.
     # Refuse to guess which metapackage owns the running module.
@@ -614,7 +912,12 @@ def _options_with_active_driver(
     )
 
 
-def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDevice]:
+def parse_ubuntu_driver_devices(
+    output: str,
+    runner: Runner,
+    *,
+    sysfs_root: Path | None = None,
+) -> list[HardwareDevice]:
     devices: list[HardwareDevice] = []
     block: dict[str, str] = {}
     options: list[DriverOption] = []
@@ -623,8 +926,16 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
         nonlocal block, options
         if block or options:
             identifier = block.get("path") or block.get("modalias") or f"device-{len(devices)}"
+            modalias = block.get("modalias", "")
+            kind = classify_device_kind(
+                identifier, modalias, tuple(option.package for option in options)
+            )
             driver_state_known, active_driver = _active_graphics_driver(
-                identifier, runner
+                identifier,
+                runner,
+                kind=kind,
+                modalias=modalias,
+                sysfs_root=sysfs_root,
             )
             has_installed_nvidia = _has_installed_nvidia_driver(options, runner)
             driver_healthy, driver_version, driver_error, nvidia_module_available = _active_driver_health(
@@ -632,13 +943,18 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
                 driver_state_known,
                 runner,
                 has_installed_nvidia=has_installed_nvidia,
+                kind=kind,
             )
+            dkms_present, missing_module = _non_nvidia_dkms_status(options, runner)
+            if missing_module:
+                driver_healthy = False
+                driver_error = f"{missing_module} kernel module is missing for the running kernel"
             devices.append(
                 HardwareDevice(
                     identifier=identifier,
                     vendor=block.get("vendor", ""),
                     model=block.get("model", ""),
-                    modalias=block.get("modalias", ""),
+                    modalias=modalias,
                     active_driver=active_driver,
                     driver_state_known=driver_state_known,
                     active_driver_healthy=driver_healthy,
@@ -656,8 +972,15 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
                     ),
                     nvidia_module_available=nvidia_module_available,
                     options=_options_with_active_driver(
-                        options, active_driver, driver_version
+                        options,
+                        active_driver,
+                        driver_version,
+                        kind=kind,
+                        runner=runner,
+                        dkms_module_present=dkms_present,
                     ),
+                    kind=kind,
+                    missing_module=missing_module,
                 )
             )
         block = {}

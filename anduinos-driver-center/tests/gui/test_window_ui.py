@@ -1397,3 +1397,177 @@ class WindowScanTests(unittest.TestCase):
                 self.assertIn("Restart required", post_banners[0].get_title())
             finally:
                 window.destroy()
+
+    def test_single_non_nvidia_device_uses_clean_state_card_and_coexists_with_intel_graphics(self):
+        from anduinos_driver_center.core import DeviceKind
+        from anduinos_driver_center.encryption import EncryptionState
+        from anduinos_driver_center.intel_graphics import IntelDevice, IntelSnapshot
+
+        ready_sb = self._ready_secure_boot()
+        unready_sb = replace(ready_sb, enabled=True, enrolled=False, status=SecureBootStatus.ENABLED)
+        audio_ok = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        printing_ok = PrintingState(True, True, (), (), None, (), (), (), ())
+        xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+        dkms = DkmsState()
+        recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+        intel_snap = IntelSnapshot(
+            devices=(IntelDevice("0000:00:02.0", "46d4", "Intel Alder Lake-N", "i915", "", True),)
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
+            try:
+                # 1. Intel Graphics + installed & active Intel IPU6 camera coexist cleanly.
+                ipu6_active = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:00:05.0",
+                    "Intel Corporation",
+                    "",
+                    modalias="pci:v00008086d0000462Esv00008086sd00007270bc04sc80i00",
+                    active_driver="intel-ipu6",
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    options=(
+                        DriverOption(
+                            "intel-ipu6-dkms", "distro free",
+                            free=True, installed=True, installed_version="0~git20260327", active=True,
+                        ),
+                    ),
+                    kind=DeviceKind.CAMERA,
+                )
+                scan = GraphicsScan(devices=(ipu6_active,), intel=intel_snap)
+                window._apply_scan(scan, ready_sb, xbox, dkms, audio_ok, printing_ok, recovery, EncryptionState())
+
+                # Sidebar puts Intel Graphics before Intel Camera (IPU6) and uses graphics-0 page id.
+                nav_names = []
+                idx = 0
+                while (row := window.device_list.get_row_at_index(idx)) is not None:
+                    nav_names.append((row.page_name, row.page_title))
+                    idx += 1
+                intel_idx = next(i for i, (p, _t) in enumerate(nav_names) if p == "intel-graphics")
+                cam_idx = next(i for i, (p, _t) in enumerate(nav_names) if p == "graphics-0")
+                self.assertLess(intel_idx, cam_idx)
+                self.assertEqual(nav_names[cam_idx][1], "Intel Camera (IPU6)")
+
+                # Home card shows BOTH Intel Graphics and Intel Camera (IPU6), and Hero is All Systems Ready.
+                home = window.stack.get_child_by_name("home")
+                home_labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
+                self.assertIn("All Systems Ready", home_labels)
+                self.assertIn("Intel Graphics · Intel Camera (IPU6)", home_labels)
+
+                # Active single-driver page has ZERO buttons and ZERO warning banners.
+                cam_page = window.stack.get_child_by_name("graphics-0")
+                self.assertEqual([w for w in descendants(cam_page) if isinstance(w, Gtk.Button)], [])
+                self.assertEqual([w for w in descendants(cam_page) if isinstance(w, Adw.Banner)], [])
+
+                # 2. Uninstalled IPU6 (SB ready) offers single Install Driver button -> ["install", "intel-ipu6-dkms"].
+                ipu6_uninstalled = replace(
+                    ipu6_active,
+                    options=(DriverOption("intel-ipu6-dkms", "distro free", free=True, installed=False),),
+                )
+                page_uninstalled = window._single_driver_page(ipu6_uninstalled, ready_sb)
+                install_btn = next(
+                    w for w in descendants(page_uninstalled)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Install Driver"
+                )
+                with patch.object(window, "_run_action") as run_action:
+                    install_btn.emit("clicked")
+                run_action.assert_called_once_with(install_btn, ["install", "intel-ipu6-dkms"])
+
+                # 3. Uninstalled IPU6 (SB unready) shows Secure Boot banner and hides Install Driver.
+                page_sb_blocked = window._single_driver_page(ipu6_uninstalled, unready_sb)
+                self.assertEqual(
+                    [w for w in descendants(page_sb_blocked) if isinstance(w, Gtk.Button) and w.get_label() == "Install Driver"],
+                    [],
+                )
+                sb_banners = [w for w in descendants(page_sb_blocked) if isinstance(w, Adw.Banner)]
+                self.assertEqual(len(sb_banners), 1)
+                self.assertEqual(sb_banners[0].get_button_label(), "Secure Boot")
+
+                # 4. Installed IPU6 with missing DKMS module offers Repair & Reinstall directly on Kernel module row.
+                ipu6_missing_dkms = replace(
+                    ipu6_active,
+                    active_driver_healthy=False,
+                    missing_module="intel-ipu6-psys",
+                    options=(replace(ipu6_active.options[0], active=False),),
+                )
+                page_broken = window._single_driver_page(ipu6_missing_dkms, ready_sb)
+                repair_btns = [
+                    w for w in descendants(page_broken)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Repair & Reinstall"
+                ]
+                self.assertEqual(len(repair_btns), 1)
+                self.assertEqual([w for w in descendants(page_broken) if isinstance(w, Adw.Banner)], [])
+                with patch.object(window, "_run_action") as run_action:
+                    repair_btns[0].emit("clicked")
+                run_action.assert_called_once()
+                self.assertEqual(run_action.call_args.args[1], ["install", "intel-ipu6-dkms"])
+
+                # 5. Userspace DMI OEM package with SB unready is NOT blocked and hides Kernel module row.
+                lenovo_dmi = HardwareDevice(
+                    "/sys/devices/virtual/dmi/id",
+                    "LENOVO",
+                    "ThinkPad X1 Carbon Gen 12",
+                    modalias="dmi:bvnLENOVO:bvrN3AET:pvrThinkPadX1",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    options=(
+                        DriverOption(
+                            "lenovo-cfgservice", "distro free",
+                            free=True, installed=False, requires_secure_boot=False,
+                        ),
+                    ),
+                    kind=DeviceKind.SYSTEM,
+                )
+                dmi_page = window._single_driver_page(lenovo_dmi, unready_sb)
+                self.assertEqual([w for w in descendants(dmi_page) if isinstance(w, Adw.Banner)], [])
+                dmi_rows = [w.get_title() for w in descendants(dmi_page) if isinstance(w, Adw.ActionRow)]
+                self.assertEqual(dmi_rows, ["Driver package"])
+                dmi_btn = next(
+                    w for w in descendants(dmi_page)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Install Driver"
+                )
+                with patch.object(window, "_run_action") as run_action:
+                    dmi_btn.emit("clicked")
+                run_action.assert_called_once_with(dmi_btn, ["install", "lenovo-cfgservice"])
+
+                # 6. Multi-option uninstalled non-recommended device NEVER hides options in Advanced expander.
+                multi_non_nv = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:02:00.0",
+                    "Broadcom Inc.",
+                    "BCM4360",
+                    modalias="pci:v000014E4d000043A0bc02sc80i00",
+                    active_driver="bcma-pci-bridge",
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    options=(
+                        DriverOption("bcmwl-kernel-source", "distro non-free", installed=False),
+                        DriverOption("broadcom-sta-dkms", "distro non-free", installed=False),
+                    ),
+                    kind=DeviceKind.WIRELESS,
+                )
+                multi_page = window._graphics_page(multi_non_nv, ready_sb)
+                action_titles = [w.get_title() for w in descendants(multi_page) if isinstance(w, Adw.ActionRow)]
+                self.assertIn("bcmwl-kernel-source", action_titles)
+                self.assertIn("broadcom-sta-dkms", action_titles)
+                self.assertEqual([w for w in descendants(multi_page) if isinstance(w, Adw.ExpanderRow)], [])
+                # No dead warning banner when neither option is installed and device is healthy.
+                self.assertEqual([w for w in descendants(multi_page) if isinstance(w, Adw.Banner)], [])
+            finally:
+                window.destroy()
