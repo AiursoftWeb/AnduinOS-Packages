@@ -246,12 +246,22 @@ class CodeFormattingTests(unittest.TestCase):
                     normalize_code(bad)
 
     def test_partial_formatting_for_live_entry(self):
+        from anduinos_license.aosver_app import format_masked_code
+        from anduinos_license.code import count_code_chars
+
         self.assertEqual(format_code_partial("ab12i"), "AB121")
         self.assertEqual(format_code_partial("ab12io34l"), "AB121-0341")
         self.assertEqual(
             format_code_partial("a1b2c-d3e4f-56789-abcde-extra"),
             "A1B2C-D3E4F-56789-ABCDE",
         )
+        self.assertEqual(count_code_chars("11111-11111-11111-11111"), 20)
+        self.assertEqual(count_code_chars("11111-11111-11111-11111-11111"), 25)
+        self.assertEqual(count_code_chars("  11111-11111-11111-11111 \n"), 20)
+        self.assertEqual(format_masked_code("1111"), "•••••-•••••-•••••-•1111")
+        self.assertEqual(format_masked_code("7XYZ"), "•••••-•••••-•••••-•7XYZ")
+        self.assertEqual(format_masked_code("A7XYZ"), "•••••-•••••-•••••-A7XYZ")
+        self.assertEqual(format_masked_code(""), "•••••-•••••-•••••-•••••")
 
     def test_hash64_matches_license_server_formula(self):
         code = "0123456789ABCDEFGHJK"

@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Cài đặt thực tế sẽ tạo MOK cục bộ cho máy. Sau khi khởi động lại, hãy chọn Enroll MOK → Continue → Yes trong MOKManager và nhập mật khẩu 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Chọn ngôn ngữ của bạn để bắt đầu cài đặt"
 msgid "Choose your location to set the system clock"
 msgstr "Chọn vị trí của bạn để thiết lập đồng hồ hệ thống"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Mô phỏng phát triển đã hoàn tất"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} tại {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "một ESP ít nhất 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Bạn có thể tiếp tục cấu hình cài đặt. Việc kiểm tra 
 msgid "Firmware check complete"
 msgstr "Đã kiểm tra firmware xong"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Đang kiểm tra phân vùng hệ thống EFI…"
@@ -1946,8 +1936,6 @@ msgstr "ESP dùng chung"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Tạo và định dạng ESP FAT32 mới trong vùng chưa phân bổ (ít nhất 512 MiB). Các ESP hiện có không thay đổi."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Dùng ESP này và thay thế"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Sẽ thay thế EFI/AnduinOS trên {path}. Các tệp khởi động cũ sẽ được sao lưu; mục khởi động AnduinOS trước đó có thể không còn khởi động được hệ thống cũ."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} đã chứa các tệp khởi động AnduinOS. Nếu tiếp tục, EFI/AnduinOS sẽ được thay thế để khởi động bản cài đặt mới. Các tệp khởi động của Windows và hệ thống khác sẽ được giữ nguyên; ESP này sẽ không được định dạng.\n\nViệc thay thế này không xóa phân vùng hệ thống cũ, nhưng AnduinOS cũ có thể không còn khởi động được qua mục khởi động hiện có. Để giữ cả hai bản cài đặt, hãy quay lại và tạo ESP riêng (ít nhất 512 MiB). Các tệp khởi động cũ sẽ được sao lưu trước khi thay thế."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} đã chứa các tệp khởi động AnduinOS. Nếu tiếp tục, EFI/AnduinOS sẽ được thay thế để khởi động bản cài đặt mới. Các tệp khởi động của Windows và hệ thống khác sẽ được giữ nguyên; ESP này sẽ không được định dạng.\n"
+"\n"
+"Việc thay thế này không xóa phân vùng hệ thống cũ, nhưng AnduinOS cũ có thể không còn khởi động được qua mục khởi động hiện có. Để giữ cả hai bản cài đặt, hãy quay lại và tạo ESP riêng (ít nhất 512 MiB). Các tệp khởi động cũ sẽ được sao lưu trước khi thay thế."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Tạo chuỗi khởi động dự phòng"
 msgid "Deploy recovery environment"
 msgstr "Triển khai môi trường khôi phục"
 
-
 msgid "Confirm disk password"
 msgstr "Xác nhận mật khẩu ổ đĩa"
-
 
 msgid "Disk encryption"
 msgstr "Mã hóa ổ đĩa"
 
-
 msgid "Disk password (optional)"
 msgstr "Mật khẩu ổ đĩa (không bắt buộc)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Mật khẩu ổ đĩa phải chứa từ 8 đến 128 ký tự ASCII có thể in"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Phân vùng hoán đổi trên ổ đĩa được mã hóa; không thể dùng chế độ ngủ đông"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Phân vùng hoán đổi trên ổ đĩa không được mã hóa"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Phân vùng hoán đổi trên ổ đĩa sẽ lưu dữ liệu không được mã hóa."
-
 
 msgid "Encrypt disk swap"
 msgstr "Mã hóa phân vùng hoán đổi trên ổ đĩa"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Giảm dung lượng phân vùng hoán đổi trên ổ đĩa để dành chỗ cho mã hóa."
-
 
 msgid "Review disk encryption settings."
 msgstr "Xem lại cài đặt mã hóa ổ đĩa."
 
-
 msgid "The disk passwords do not match"
 msgstr "Mật khẩu ổ đĩa không khớp"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Sử dụng khóa ngẫu nhiên mới mỗi khi khởi động. Không thể dùng chế độ ngủ đông."
@@ -2272,17 +2254,11 @@ msgstr "Bạn thân mến, tùy chọn này cho phép bạn bỏ qua bước tha
 msgid "Install Intel video acceleration"
 msgstr "Cài đặt tăng tốc video Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Chương trình dùng thử công khai AnduinOS 2 Pro đã kết thúc. Truy cập www.anduinos.com/pro để nhận giấy phép vĩnh viễn."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Chương trình dùng thử công khai AnduinOS 2 Pro đã kết thúc. Truy cập www.anduinos.com/pro để nhận giấy phép."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Thiết bị này đã hoàn tất bản dùng thử miễn phí AnduinOS 2 Pro. Truy cập www.anduinos.com/pro để nhận giấy phép vĩnh viễn."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "Đã xác minh AnduinOS 2 Pro (Dùng thử)"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Dùng thử miễn phí 30 ngày (không bao gồm yêu cầu hỗ trợ chính thức). Mọi thứ bạn cài đặt vẫn thuộc về bạn sau khi kết thúc dùng thử."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Thiết bị này đã hoàn tất bản dùng thử miễn phí AnduinOS 2 Pro. Truy cập www.anduinos.com/pro để nhận giấy phép."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Cài đặt các gói AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Tài khoản & Khu vực"
 msgid "Review & Install"
 msgstr "Xem lại & Cài đặt"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Bật/tắt thanh bên các bước"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Cấu hình Chế độ Trò chơi"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "Mã kích hoạt gồm 20 ký tự chia thành 4 nhóm 5 ký tự (XXXXX-XXXXX-XXXXX-XXXXX). Vui lòng kiểm tra lại mã."

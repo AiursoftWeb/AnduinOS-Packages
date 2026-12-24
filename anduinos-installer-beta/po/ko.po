@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "실제 설치를 수행하면 머신 로컬 MOK가 생성됩니다. 재부팅 후 MOKManager에서 MOK 등록 → 계속 → 예(Y)를 선택하고 비밀번호 123456을 입력하세요."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "설치를 시작하려면 언어를 선택하세요"
 msgid "Choose your location to set the system clock"
 msgstr "시스템 시계를 설정하려면 위치를 선택하세요"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "개발 시뮬레이션 완료"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{start} MiB에서 {size}"
 msgid "an ESP of at least 512 MiB"
 msgstr "512 MiB 이상의 ESP"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "설치를 계속 구성할 수 있습니다. 디스크를 변경하기 �
 msgid "Firmware check complete"
 msgstr "펌웨어 확인 완료"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "EFI 시스템 파티션 확인 중…"
@@ -1946,8 +1936,6 @@ msgstr "공유 ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "할당되지 않은 공간에 새 FAT32 ESP를 만들고 포맷합니다(최소 512 MiB). 기존 ESP는 변경하지 않습니다."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "이 ESP를 사용하고 교체"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "{path}의 EFI/AnduinOS를 교체합니다. 기존 부팅 파일은 백업됩니다. 이전 AnduinOS 부팅 항목으로는 이전 시스템이 더 이상 시작되지 않을 수 있습니다."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path}에 이미 AnduinOS 부팅 파일이 있습니다. 계속하면 새 설치를 시작할 수 있도록 EFI/AnduinOS를 교체합니다. Windows 및 다른 시스템의 부팅 파일은 보존되며, 이 ESP는 포맷되지 않습니다.\n\n이 교체로 기존 시스템 파티션이 삭제되지는 않지만, 기존 AnduinOS가 현재 부팅 항목으로 더 이상 시작되지 않을 수 있습니다. 두 설치를 모두 유지하려면 뒤로 가서 별도의 ESP(최소 512 MiB)를 만드세요. 교체하기 전에 기존 부팅 파일이 백업됩니다."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path}에 이미 AnduinOS 부팅 파일이 있습니다. 계속하면 새 설치를 시작할 수 있도록 EFI/AnduinOS를 교체합니다. Windows 및 다른 시스템의 부팅 파일은 보존되며, 이 ESP는 포맷되지 않습니다.\n"
+"\n"
+"이 교체로 기존 시스템 파티션이 삭제되지는 않지만, 기존 AnduinOS가 현재 부팅 항목으로 더 이상 시작되지 않을 수 있습니다. 두 설치를 모두 유지하려면 뒤로 가서 별도의 ESP(최소 512 MiB)를 만드세요. 교체하기 전에 기존 부팅 파일이 백업됩니다."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "폴백 부팅 체인 생성"
 msgid "Deploy recovery environment"
 msgstr "복구 환경 배포"
 
-
 msgid "Confirm disk password"
 msgstr "디스크 암호 확인"
-
 
 msgid "Disk encryption"
 msgstr "디스크 암호화"
 
-
 msgid "Disk password (optional)"
 msgstr "디스크 암호(선택 사항)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "디스크 암호는 출력 가능한 ASCII 문자 8~128자로 입력해야 합니다"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "디스크 스왑이 암호화되어 최대 절전 모드를 사용할 수 없습니다"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "디스크 스왑이 암호화되지 않았습니다"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "디스크 스왑에 암호화되지 않은 데이터가 저장됩니다."
-
 
 msgid "Encrypt disk swap"
 msgstr "디스크 스왑 암호화"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "암호화를 위한 공간을 확보하려면 디스크 스왑을 줄이세요."
-
 
 msgid "Review disk encryption settings."
 msgstr "디스크 암호화 설정을 검토하세요."
 
-
 msgid "The disk passwords do not match"
 msgstr "디스크 암호가 일치하지 않습니다"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "시작할 때마다 새로운 무작위 키를 사용합니다. 최대 절전 모드를 사용할 수 없습니다."
@@ -2272,17 +2254,11 @@ msgstr "이 옵션을 사용하면 결제를 건너뛰고 AnduinOS의 유료 기
 msgid "Install Intel video acceleration"
 msgstr "Intel 동영상 가속 설치"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "AnduinOS 2 Pro 공개 미리보기가 종료되었습니다. 영구 라이선스를 얻으려면 www.anduinos.com/pro를 방문하세요."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro 공개 미리보기가 종료되었습니다. 라이선스를 얻으려면 www.anduinos.com/pro를 방문하세요."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "이 기기는 무료 AnduinOS 2 Pro 미리보기를 이미 완료했습니다. 영구 라이선스를 얻으려면 www.anduinos.com/pro를 방문하세요."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (미리보기) 확인됨"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30일 무료 미리보기(공식 지원 티켓 미포함). 미리보기가 끝난 후에도 설치한 모든 항목은 그대로 유지됩니다."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "이 기기는 무료 AnduinOS 2 Pro 미리보기를 이미 완료했습니다. 라이선스를 얻으려면 www.anduinos.com/pro를 방문하세요."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro 패키지 설치"
@@ -2311,9 +2287,7 @@ msgstr "계정 및 지역"
 msgid "Review & Install"
 msgstr "검토 및 설치"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "단계 사이드바 전환"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "게임 모드 구성"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "정품 인증 코드는 5자씩 4개 그룹으로 된 20자입니다(XXXXX-XXXXX-XXXXX-XXXXX). 코드를 확인해 주세요."

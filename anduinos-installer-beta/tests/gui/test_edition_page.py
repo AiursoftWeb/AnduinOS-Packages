@@ -181,9 +181,18 @@ class EditionPageGuiTests(unittest.TestCase):
                     self.assertFalse(widget.consent_check.get_active())
                     self.assertFalse(widget.activate_button.get_sensitive())
 
+                    # Overly long (>20 chars) input surfaces clear 4x5 guidance and disables verify
+                    widget.consent_check.set_active(True)
+                    widget.code_entry.set_text("11111-11111-11111-11111-11111")
+                    self.assertFalse(widget.activate_button.get_sensitive())
+                    self.assertTrue(widget.error_label.get_visible())
+                    self.assertIn("20 characters", widget.error_label.get_label())
+
                     # Auto-formatting applies hyphens & uppercase, but consent is still required!
+                    widget.consent_check.set_active(False)
                     widget.code_entry.set_text("a1b2cd3e4f567897xyz0")
                     self.assertEqual(widget.code_entry.get_text(), "A1B2C-D3E4F-56789-7XYZ0")
+                    self.assertFalse(widget.error_label.get_visible())
                     self.assertFalse(widget.activate_button.get_sensitive())
 
                     # Ticking privacy consent enables verification
@@ -205,10 +214,10 @@ class EditionPageGuiTests(unittest.TestCase):
                             self.assertFalse(widget.portal_link.get_visible())
                     else:
                         self.assertFalse(widget.error_label.get_visible())
+                        self.assertNotIn("Preview", widget.status_title.get_text())
+                        self.assertIn("AnduinOS 2 Pro verified", widget.status_title.get_text())
                         if result.is_preview:
                             self.assertTrue(shared["pro_is_preview"])
-                            self.assertIn("Preview", widget.status_title.get_text())
-                            self.assertIn("stays yours", widget.status_detail.get_text())
 
 
     def test_hero_banner_stays_visible_on_pro_and_hides_only_on_small_screen(self):

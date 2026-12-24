@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Een echte installatie zal een machine-lokale MOK maken. Na herstart, kies in MOKManager Enroll MOK → Doorgaan → Ja en voer het wachtwoord 123456 in."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Kies uw taal om de installatie te starten"
 msgid "Choose your location to set the system clock"
 msgstr "Kies uw locatie om de systeemklok in te stellen"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Ontwikkelingssimulatie voltooid"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} op {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "een ESP van minstens 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "U kunt de installatie verder configureren. De firmwarecontrole moet slag
 msgid "Firmware check complete"
 msgstr "Firmwarecontrole voltooid"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "EFI-systeempartitie controleren…"
@@ -1946,8 +1936,6 @@ msgstr "Gedeelde ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Een nieuwe FAT32-ESP maken en formatteren in niet-toegewezen ruimte (minstens 512 MiB). Bestaande ESP’s blijven ongewijzigd."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Deze ESP gebruiken en vervangen"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS op {path} wordt vervangen. Van de oude opstartbestanden wordt een back-up gemaakt; mogelijk kunt u het oude systeem daarna niet meer starten via de bestaande AnduinOS-opstartvermelding."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} bevat al AnduinOS-opstartbestanden. Als u doorgaat, wordt EFI/AnduinOS vervangen om de nieuwe installatie te starten. De opstartbestanden van Windows en andere systemen blijven behouden; deze ESP wordt niet geformatteerd.\n\nDoor deze vervanging wordt de oude systeempartitie niet verwijderd, maar mogelijk kunt u het oude AnduinOS daarna niet meer starten via de bestaande opstartvermelding. Als u beide installaties wilt behouden, gaat u terug en maakt u een afzonderlijke ESP (van minstens 512 MiB). Van de oude opstartbestanden wordt een back-up gemaakt voordat ze worden vervangen."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} bevat al AnduinOS-opstartbestanden. Als u doorgaat, wordt EFI/AnduinOS vervangen om de nieuwe installatie te starten. De opstartbestanden van Windows en andere systemen blijven behouden; deze ESP wordt niet geformatteerd.\n"
+"\n"
+"Door deze vervanging wordt de oude systeempartitie niet verwijderd, maar mogelijk kunt u het oude AnduinOS daarna niet meer starten via de bestaande opstartvermelding. Als u beide installaties wilt behouden, gaat u terug en maakt u een afzonderlijke ESP (van minstens 512 MiB). Van de oude opstartbestanden wordt een back-up gemaakt voordat ze worden vervangen."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Fallback-bootketen maken"
 msgid "Deploy recovery environment"
 msgstr "Herstelomgeving installeren"
 
-
 msgid "Confirm disk password"
 msgstr "Schijfwachtwoord bevestigen"
-
 
 msgid "Disk encryption"
 msgstr "Schijfversleuteling"
 
-
 msgid "Disk password (optional)"
 msgstr "Schijfwachtwoord (optioneel)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Het schijfwachtwoord moet 8 tot 128 afdrukbare ASCII-tekens bevatten"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "De schijfswap is versleuteld; de slaapstand is niet beschikbaar"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "De schijfswap is niet versleuteld"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Op de schijfswap worden gegevens zonder versleuteling opgeslagen."
-
 
 msgid "Encrypt disk swap"
 msgstr "Schijfswap versleutelen"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Verklein de schijfswap om ruimte te maken voor versleuteling."
-
 
 msgid "Review disk encryption settings."
 msgstr "Controleer de instellingen voor schijfversleuteling."
 
-
 msgid "The disk passwords do not match"
 msgstr "De schijfwachtwoorden komen niet overeen"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Bij elke start wordt een nieuwe willekeurige sleutel gebruikt. De slaapstand is niet beschikbaar."
@@ -2272,17 +2254,11 @@ msgstr "Vriend, met deze optie kun je betaling overslaan en direct gebruikmaken 
 msgid "Install Intel video acceleration"
 msgstr "Intel-videoversnelling installeren"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "De openbare preview van AnduinOS 2 Pro is beëindigd. Ga naar www.anduinos.com/pro voor een permanente licentie."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "De openbare preview van AnduinOS 2 Pro is beëindigd. Ga naar www.anduinos.com/pro voor een licentie."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Dit apparaat heeft de gratis AnduinOS 2 Pro-preview al voltooid. Ga naar www.anduinos.com/pro voor een permanente licentie."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Preview) geverifieerd"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Gratis preview van 30 dagen (officiële ondersteuningstickets niet inbegrepen). Alles wat je installeert blijft van jou nadat de preview afloopt."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Dit apparaat heeft de gratis AnduinOS 2 Pro-preview al voltooid. Ga naar www.anduinos.com/pro voor een licentie."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro-pakketten installeren"
@@ -2311,9 +2287,7 @@ msgstr "Account en regio"
 msgid "Review & Install"
 msgstr "Controleren en installeren"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Stappenzijbalk in- of uitschakelen"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Gamemodus configureren"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "Activeringscodes bestaan uit 20 tekens in 4 groepen van 5 (XXXXX-XXXXX-XXXXX-XXXXX). Controleer uw code."

@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Prawdziwa instalacja utworzy lokalny dla maszyny klucz MOK. Po ponownym uruchomieniu wybierz Enroll MOK → Continue → Yes w MOKManager i wpisz hasło 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Wybierz język, aby rozpocząć instalację"
 msgid "Choose your location to set the system clock"
 msgstr "Wybierz swoją lokalizację, aby ustawić zegar systemowy"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Symulacja instalacji zakończona"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} na {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "ESP o rozmiarze co najmniej 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Możesz kontynuować konfigurowanie instalacji. Sprawdzenie oprogramowan
 msgid "Firmware check complete"
 msgstr "Sprawdzanie oprogramowania układowego zakończone"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Sprawdzanie partycji systemowej EFI…"
@@ -1946,8 +1936,6 @@ msgstr "Współdzielona ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Utwórz i sformatuj nową partycję ESP FAT32 w nieprzydzielonym miejscu (co najmniej 512 MiB). Istniejące partycje ESP pozostają bez zmian."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Użyj tej partycji ESP i zastąp pliki"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Zastąpi EFI/AnduinOS na {path}. Stare pliki rozruchowe zostaną zarchiwizowane; poprzedni wpis rozruchowy AnduinOS może już nie uruchamiać starego systemu."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} zawiera już pliki rozruchowe AnduinOS. Kontynuowanie spowoduje zastąpienie EFI/AnduinOS, aby uruchomić nową instalację. Pliki rozruchowe Windows i innych systemów zostaną zachowane; ta partycja ESP nie zostanie sformatowana.\n\nZastąpienie nie usuwa starej partycji systemowej, ale stary AnduinOS może już nie uruchamiać się za pomocą istniejącego wpisu rozruchowego. Aby zachować obie instalacje, wróć i utwórz oddzielną partycję ESP (co najmniej 512 MiB). Przed zastąpieniem stare pliki rozruchowe zostaną zarchiwizowane."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} zawiera już pliki rozruchowe AnduinOS. Kontynuowanie spowoduje zastąpienie EFI/AnduinOS, aby uruchomić nową instalację. Pliki rozruchowe Windows i innych systemów zostaną zachowane; ta partycja ESP nie zostanie sformatowana.\n"
+"\n"
+"Zastąpienie nie usuwa starej partycji systemowej, ale stary AnduinOS może już nie uruchamiać się za pomocą istniejącego wpisu rozruchowego. Aby zachować obie instalacje, wróć i utwórz oddzielną partycję ESP (co najmniej 512 MiB). Przed zastąpieniem stare pliki rozruchowe zostaną zarchiwizowane."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Utwórz awaryjny łańcuch rozruchu"
 msgid "Deploy recovery environment"
 msgstr "Wdrażanie środowiska odzyskiwania"
 
-
 msgid "Confirm disk password"
 msgstr "Potwierdź hasło dysku"
-
 
 msgid "Disk encryption"
 msgstr "Szyfrowanie dysku"
 
-
 msgid "Disk password (optional)"
 msgstr "Hasło dysku (opcjonalnie)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Hasło dysku musi zawierać od 8 do 128 drukowalnych znaków ASCII"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Swap dysku jest szyfrowany; hibernacja jest niedostępna"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Swap dysku nie jest szyfrowany"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Dane w swapie dysku będą przechowywane bez szyfrowania."
-
 
 msgid "Encrypt disk swap"
 msgstr "Szyfruj swap dysku"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Zmniejsz swap dysku, aby zwolnić miejsce na szyfrowanie."
-
 
 msgid "Review disk encryption settings."
 msgstr "Sprawdź ustawienia szyfrowania dysku."
 
-
 msgid "The disk passwords do not match"
 msgstr "Hasła dysku nie są zgodne"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Przy każdym uruchomieniu używany jest nowy losowy klucz. Hibernacja jest niedostępna."
@@ -2272,17 +2254,11 @@ msgstr "Przyjacielu, użycie tej opcji pozwala pominąć płatność i bezpośre
 msgid "Install Intel video acceleration"
 msgstr "Zainstaluj akcelerację wideo Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Publiczna wersja zapoznawcza AnduinOS 2 Pro dobiegła końca. Odwiedź www.anduinos.com/pro, aby uzyskać bezterminową licencję."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Publiczna wersja zapoznawcza AnduinOS 2 Pro dobiegła końca. Odwiedź www.anduinos.com/pro, aby uzyskać licencję."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "To urządzenie ukończyło już bezpłatną wersję zapoznawczą AnduinOS 2 Pro. Odwiedź www.anduinos.com/pro, aby uzyskać bezterminową licencję."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "Zweryfikowano AnduinOS 2 Pro (Wersja zapoznawcza)"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30-dniowa bezpłatna wersja zapoznawcza (bez oficjalnych zgłoszeń wsparcia). Wszystko, co zainstalujesz, pozostaje Twoje po jej zakończeniu."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "To urządzenie ukończyło już bezpłatną wersję zapoznawczą AnduinOS 2 Pro. Odwiedź www.anduinos.com/pro, aby uzyskać licencję."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Zainstaluj pakiety AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Konto i region"
 msgid "Review & Install"
 msgstr "Przegląd i instalacja"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Przełącz panel kroków"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Konfiguracja trybu gry"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "Kody aktywacyjne mają 20 znaków w 4 grupach po 5 (XXXXX-XXXXX-XXXXX-XXXXX). Sprawdź swój kod."

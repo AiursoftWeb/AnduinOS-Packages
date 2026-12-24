@@ -32,8 +32,10 @@ try:
     from anduinos_license import (
         ActivationOutcome,
         ActivationResult,
+        CODE_LENGTH,
         PORTAL_MY_LICENSES_URL,
         PURCHASE_URL,
+        count_code_chars,
         format_code_partial,
         precheck_for_installer,
         try_normalize_code,
@@ -45,8 +47,10 @@ except ModuleNotFoundError:
     from anduinos_license import (
         ActivationOutcome,
         ActivationResult,
+        CODE_LENGTH,
         PORTAL_MY_LICENSES_URL,
         PURCHASE_URL,
+        count_code_chars,
         format_code_partial,
         precheck_for_installer,
         try_normalize_code,
@@ -79,10 +83,10 @@ _ERROR_MESSAGES: dict[str, str] = {
         "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
     ),
     "PREVIEW_ENDED": N_(
-        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
+        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
     ),
     "PREVIEW_ALREADY_USED": N_(
-        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
+        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
     ),
     "NOT_IN_ARCHIVE": N_(
         "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
@@ -177,6 +181,8 @@ def _wire_code_entry(entry: Gtk.Entry) -> None:
         if updating["active"]:
             return
         raw = widget.get_text()
+        if count_code_chars(raw) > CODE_LENGTH:
+            return
         formatted = format_code_partial(raw)
         if formatted != raw:
             updating["active"] = True
@@ -350,7 +356,6 @@ def build_activation_widget(
     code_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
     code_entry = Gtk.Entry(
         placeholder_text="XXXXX-XXXXX-XXXXX-XXXXX",
-        max_length=23,
         hexpand=True,
     )
     code_entry.add_css_class("monospace")
@@ -423,15 +428,6 @@ def build_activation_widget(
                     )
                 )
                 change_button.set_visible(True)
-            elif bool(shared.get("pro_is_preview")):
-                status_title.set_text(_("AnduinOS 2 Pro (Preview) verified", lang))
-                status_detail.set_text(
-                    _(
-                        "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends.",
-                        lang,
-                    )
-                )
-                change_button.set_visible(True)
             else:
                 if suffix:
                     status_title.set_text(
@@ -451,7 +447,9 @@ def build_activation_widget(
             chooser_box.set_visible(not compact)
             show_code = compact or pro_radio.get_active()
             code_box.set_visible(show_code)
-            code_ok = try_normalize_code(code_entry.get_text()) is not None
+            raw_code = code_entry.get_text()
+            code_too_long = count_code_chars(raw_code) > CODE_LENGTH
+            code_ok = (not code_too_long) and try_normalize_code(raw_code) is not None
             consented = consent_check.get_active()
             activate_button.set_sensitive((not busy["active"]) and code_ok and consented)
             code_entry.set_sensitive(not busy["active"])
@@ -468,9 +466,18 @@ def build_activation_widget(
             portal_link.set_visible(False)
         _refresh_ui()
 
-    def _on_code_changed(_entry: Gtk.Entry) -> None:
-        error_label.set_visible(False)
+    def _on_code_changed(entry: Gtk.Entry) -> None:
         portal_link.set_visible(False)
+        if count_code_chars(entry.get_text()) > CODE_LENGTH:
+            error_label.set_text(
+                _(
+                    "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code.",
+                    lang,
+                )
+            )
+            error_label.set_visible(True)
+        else:
+            error_label.set_visible(False)
         _refresh_ui()
 
     def _on_consent_toggled(_button: Gtk.CheckButton) -> None:

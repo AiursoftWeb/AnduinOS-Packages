@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -20,16 +19,11 @@ msgstr ""
 
 #: src/pages.py:2244
 msgid "Installing an input method requires an Internet connection."
-msgstr ""
-"L'installazione di un metodo di input richiede una connessione a Internet."
+msgstr "L'installazione di un metodo di input richiede una connessione a Internet."
 
 #: src/pages.py:2255
-msgid ""
-"No Internet connection. Input methods cannot be installed. You can install "
-"them later when connected."
-msgstr ""
-"Nessuna connessione a Internet. Non è possibile installare i metodi di "
-"input. Puoi installarli in seguito quando sarai connesso."
+msgid "No Internet connection. Input methods cannot be installed. You can install them later when connected."
+msgstr "Nessuna connessione a Internet. Non è possibile installare i metodi di input. Puoi installarli in seguito quando sarai connesso."
 
 #: src/pages.py:7174
 msgid ""
@@ -41,8 +35,6 @@ msgstr ""
 "\n"
 "Un'installazione reale creerà un certificato MOK locale alla macchina. Dopo il riavvio, seleziona Enroll MOK → Continue → Yes in MOKManager e inserisci la password 123456."
 
-
-
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
 msgstr "; sudo non richiede una password"
@@ -52,12 +44,8 @@ msgid "; sudo requires the account password"
 msgstr "; sudo richiede la password dell'account"
 
 #: src/pages.py:160
-msgid ""
-"A partition on this disk is mounted. Unmount it and rescan storage before "
-"continuing."
-msgstr ""
-"Una partizione su questo disco è montata. Smonta la partizione ed esegui di "
-"nuovo la scansione dell'archiviazione prima di continuare."
+msgid "A partition on this disk is mounted. Unmount it and rescan storage before continuing."
+msgstr "Una partizione su questo disco è montata. Smonta la partizione ed esegui di nuovo la scansione dell'archiviazione prima di continuare."
 
 #: src/pages.py:3241
 msgid "ALL DATA on {disk} will be permanently erased."
@@ -72,20 +60,12 @@ msgid "Advanced Storage"
 msgstr "Archiviazione avanzata"
 
 #: src/pages.py:195
-msgid ""
-"After changing partitions or unmounting a volume, rescan storage and select "
-"the target again."
-msgstr ""
-"Dopo aver modificato le partizioni o smontato un volume, esegui di nuovo la "
-"scansione dell'archiviazione e seleziona nuovamente il target."
+msgid "After changing partitions or unmounting a volume, rescan storage and select the target again."
+msgstr "Dopo aver modificato le partizioni o smontato un volume, esegui di nuovo la scansione dell'archiviazione e seleziona nuovamente il target."
 
 #: src/pages.py:7042
-msgid ""
-"After restart, MOKManager will open. Choose Enroll MOK → Continue → Yes, "
-"then enter password 123456."
-msgstr ""
-"Dopo il riavvio si aprirà MOKManager. Seleziona Enroll MOK → Continue → Yes,"
-" quindi inserisci la password 123456."
+msgid "After restart, MOKManager will open. Choose Enroll MOK → Continue → Yes, then enter password 123456."
+msgstr "Dopo il riavvio si aprirà MOKManager. Seleziona Enroll MOK → Continue → Yes, quindi inserisci la password 123456."
 
 #: src/pages.py:6636
 msgid ""
@@ -96,14 +76,8 @@ msgstr ""
 "\n"
 
 #: src/pages.py:186
-msgid ""
-"Alternatively, you may explicitly select one entire partition to erase. "
-"Everything in that selected partition will be destroyed; it is never "
-"selected automatically."
-msgstr ""
-"In alternativa, puoi selezionare esplicitamente un'intera partizione da "
-"cancellare. Tutto ciò che si trova nella partizione selezionata verrà "
-"distrutto; questa non viene mai selezionata automaticamente."
+msgid "Alternatively, you may explicitly select one entire partition to erase. Everything in that selected partition will be destroyed; it is never selected automatically."
+msgstr "In alternativa, puoi selezionare esplicitamente un'intera partizione da cancellare. Tutto ciò che si trova nella partizione selezionata verrà distrutto; questa non viene mai selezionata automaticamente."
 
 #: src/pages.py:991 src/pages.py:1053
 msgid "Battery power is too low for a safe installation."
@@ -159,12 +133,8 @@ msgstr ""
 "\n"
 
 #: src/pages.py:164
-msgid ""
-"AnduinOS will use only the selected unallocated space. The installer will "
-"not shrink or move an existing filesystem."
-msgstr ""
-"AnduinOS utilizzerà solo lo spazio non allocato selezionato. L'installer non"
-" ridimensionerà o sposterà un filesystem esistente."
+msgid "AnduinOS will use only the selected unallocated space. The installer will not shrink or move an existing filesystem."
+msgstr "AnduinOS utilizzerà solo lo spazio non allocato selezionato. L'installer non ridimensionerà o sposterà un filesystem esistente."
 
 #: data/languages.json:keyboard_layouts
 msgid "Arabic"
@@ -175,27 +145,16 @@ msgid "Back"
 msgstr "Indietro"
 
 #: src/pages.py:3439
-msgid ""
-"Before continuing: finish Windows updates, disable Fast Startup and "
-"hibernation, and back up the BitLocker recovery key. EFI, Secure Boot, TPM "
-"measurements and boot order can change."
-msgstr ""
-"Prima di continuare: completa gli aggiornamenti di Windows, disabilita "
-"l'avvio rapido e laibernazione, e fai un backup della chiave di recupero "
-"BitLocker. EFI, Secure Boot, le misurazioni TPM e l'ordine di avvio possono "
-"cambiare."
+msgid "Before continuing: finish Windows updates, disable Fast Startup and hibernation, and back up the BitLocker recovery key. EFI, Secure Boot, TPM measurements and boot order can change."
+msgstr "Prima di continuare: completa gli aggiornamenti di Windows, disabilita l'avvio rapido e laibernazione, e fai un backup della chiave di recupero BitLocker. EFI, Secure Boot, le misurazioni TPM e l'ordine di avvio possono cambiare."
 
 #: src/pages.py:2622
 msgid "BitLocker detected"
 msgstr "Rilevato BitLocker"
 
 #: src/pages.py:177
-msgid ""
-"BitLocker storage will be preserved. The installer will not unlock, resize, "
-"repair or otherwise modify it."
-msgstr ""
-"L'archiviazione BitLocker sarà preservata. L'installer non sbloccherà, "
-"ridimensionerà, riparerà o modificherà in altro modo la partizione."
+msgid "BitLocker storage will be preserved. The installer will not unlock, resize, repair or otherwise modify it."
+msgstr "L'archiviazione BitLocker sarà preservata. L'installer non sbloccherà, ridimensionerà, riparerà o modificherà in altro modo la partizione."
 
 #: src/pages.py:6282 src/pages.py:6342
 msgid "Boot policy"
@@ -219,9 +178,7 @@ msgstr "Scegli il metodo di installazione"
 
 #: src/pages.py:2650
 msgid "Choose one target disk. Storage settings come next."
-msgstr ""
-"Scegli un disco di destinazione. Impostazioni di archiviazione verranno "
-"successivamente."
+msgstr "Scegli un disco di destinazione. Impostazioni di archiviazione verranno successivamente."
 
 #: src/pages.py:2351
 msgid "Choose optional software to install"
@@ -234,7 +191,6 @@ msgstr "Scegli la tua lingua per iniziare l'installazione"
 #: src/pages.py:5906
 msgid "Choose your location to set the system clock"
 msgstr "Scegli la tua posizione per impostare l'orologio di sistema"
-
 
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
@@ -281,12 +237,8 @@ msgid "Create a new 1 GiB AnduinOS EFI System Partition"
 msgstr "Crea una nuova partizione di sistema EFI AnduinOS da 1 GiB"
 
 #: src/pages.py:6260
-msgid ""
-"Create and format a dedicated AnduinOS EFI System Partition inside the "
-"selected space."
-msgstr ""
-"Crea e formatta una partizione di sistema EFI AnduinOS dedicata all'interno "
-"dello spazio selezionato."
+msgid "Create and format a dedicated AnduinOS EFI System Partition inside the selected space."
+msgstr "Crea e formatta una partizione di sistema EFI AnduinOS dedicata all'interno dello spazio selezionato."
 
 #: src/pages.py:5532
 msgid "Create your user account"
@@ -297,13 +249,8 @@ msgid "Current disk layout"
 msgstr "Disposizione attuale del disco"
 
 #: src/pages.py:6071
-msgid ""
-"DEVELOPMENT MODE — the plan will be validated and simulated. No privileged "
-"executor or disk command can run."
-msgstr ""
-"MODALITÀ DI SVILUPPO — il piano verrà convalidato e simulato. Non potranno "
-"essere eseguiti né il processo di servizio con privilegi elevati né alcun "
-"comando sul disco."
+msgid "DEVELOPMENT MODE — the plan will be validated and simulated. No privileged executor or disk command can run."
+msgstr "MODALITÀ DI SVILUPPO — il piano verrà convalidato e simulato. Non potranno essere eseguiti né il processo di servizio con privilegi elevati né alcun comando sul disco."
 
 #: data/languages.json:keyboard_layouts
 msgid "Danish"
@@ -329,11 +276,9 @@ msgstr ""
 msgid "Development simulation completed"
 msgstr "Simulazione di sviluppo completata"
 
-
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
-msgstr ""
-"Scarica e installa gli aggiornamenti di sistema durante l'installazione"
+msgstr "Scarica e installa gli aggiornamenti di sistema durante l'installazione"
 
 #: data/languages.json:keyboard_layouts
 msgid "Dutch"
@@ -380,31 +325,16 @@ msgid "Erase the entire selected disk?"
 msgstr "Cancellare l'intero disco selezionato?"
 
 #: src/pages.py:168
-msgid ""
-"Existing Windows, recovery and data partitions remain outside the write set "
-"and will be preserved."
-msgstr ""
-"Le partizioni Windows, di recupero e dati esistenti rimangono al di fuori "
-"dell'insieme di scrittura e verranno preservate."
+msgid "Existing Windows, recovery and data partitions remain outside the write set and will be preserved."
+msgstr "Le partizioni Windows, di recupero e dati esistenti rimangono al di fuori dell'insieme di scrittura e verranno preservate."
 
 #: src/pages.py:3287
-msgid ""
-"Existing partitions were detected. The first two choices delete them; "
-"Advanced is the preservation path."
-msgstr ""
-"Sono state rilevate partizioni esistenti. Le prime due scelte le eliminano; "
-"Avanzata è l'opzione per la conservazione."
+msgid "Existing partitions were detected. The first two choices delete them; Advanced is the preservation path."
+msgstr "Sono state rilevate partizioni esistenti. Le prime due scelte le eliminano; Avanzata è l'opzione per la conservazione."
 
 #: src/pages.py:6650
-msgid ""
-"Existing partitions will be preserved. New AnduinOS partitions will be "
-"created only in the selected unallocated extent; EFI vendor files and the "
-"AnduinOS firmware boot entry may be updated."
-msgstr ""
-"Le partizioni esistenti verranno preservate. Le nuove partizioni AnduinOS "
-"verranno create solo nell'estensione non allocata selezionata; i file del "
-"fornitore EFI e la voce di avvio del firmware AnduinOS potrebbero essere "
-"aggiornati."
+msgid "Existing partitions will be preserved. New AnduinOS partitions will be created only in the selected unallocated extent; EFI vendor files and the AnduinOS firmware boot entry may be updated."
+msgstr "Le partizioni esistenti verranno preservate. Le nuove partizioni AnduinOS verranno create solo nell'estensione non allocata selezionata; i file del fornitore EFI e la voce di avvio del firmware AnduinOS potrebbero essere aggiornati."
 
 #: src/pages.py:3477 src/pages.py:6155 src/pages.py:5127
 msgid "Filesystem"
@@ -439,20 +369,12 @@ msgid "Greek"
 msgstr "Greco"
 
 #: src/pages.py:142
-msgid ""
-"Guided coexistence requires a system booted in UEFI mode and a GPT target "
-"disk. This disk cannot continue in guided mode."
-msgstr ""
-"La coesistenza guidata (dual-boot) richiede un sistema avviato in modalità "
-"UEFI e un disco di destinazione GPT. Questo disco non può continuare in "
-"modalità guidata."
+msgid "Guided coexistence requires a system booted in UEFI mode and a GPT target disk. This disk cannot continue in guided mode."
+msgstr "La coesistenza guidata (dual-boot) richiede un sistema avviato in modalità UEFI e un disco di destinazione GPT. Questo disco non può continuare in modalità guidata."
 
 #: src/pages.py:6393
-msgid ""
-"Guided storage selection is missing. Rescan and select the target again."
-msgstr ""
-"Mancante la selezione dello storage guidata. Esegui una nuova scansione e "
-"seleziona nuovamente la destinazione."
+msgid "Guided storage selection is missing. Rescan and select the target again."
+msgstr "Mancante la selezione dello storage guidata. Esegui una nuova scansione e seleziona nuovamente la destinazione."
 
 #: data/languages.json:keyboard_layouts
 msgid "Hindi (India)"
@@ -527,13 +449,8 @@ msgid "Installation Steps"
 msgstr "Fasi di installazione"
 
 #: src/pages.py:191
-msgid ""
-"Installation cannot continue with this selection. There is no force-continue"
-" option around storage safety checks."
-msgstr ""
-"L'installazione non può continuare con questa selezione. Non esiste "
-"un'opzione per forzare la continuazione che aggiri i controlli di sicurezza "
-"dello spazio di archiviazione."
+msgid "Installation cannot continue with this selection. There is no force-continue option around storage safety checks."
+msgstr "L'installazione non può continuare con questa selezione. Non esiste un'opzione per forzare la continuazione che aggiri i controlli di sicurezza dello spazio di archiviazione."
 
 #: src/pages.py:7160 src/pages.py:7226
 msgid "Installation complete"
@@ -622,24 +539,12 @@ msgid "No suitable disks found."
 msgstr "Nessun disco adatto trovato."
 
 #: src/pages.py:201
-msgid ""
-"No suitable unallocated space was found. To protect your data, create "
-"unallocated space with Windows Disk Management, then boot the installer "
-"again and rescan the disk."
-msgstr ""
-"Nessuno spazio non allocato idoneo è stato trovato. Per proteggere i tuoi "
-"dati, crea dello spazio non allocato con Gestione dischi di Windows, quindi "
-"riavvia l'installatore ed esegui di nuovo lo scan del disco."
+msgid "No suitable unallocated space was found. To protect your data, create unallocated space with Windows Disk Management, then boot the installer again and rescan the disk."
+msgstr "Nessuno spazio non allocato idoneo è stato trovato. Per proteggere i tuoi dati, crea dello spazio non allocato con Gestione dischi di Windows, quindi riavvia l'installatore ed esegui di nuovo lo scan del disco."
 
 #: src/pages.py:206
-msgid ""
-"No suitable unallocated space was found. To protect your data, create "
-"unallocated space with a partitioning tool, then boot the installer again "
-"and rescan the disk."
-msgstr ""
-"Nessuno spazio non allocato idoneo è stato trovato. Per proteggere i tuoi "
-"dati, crea dello spazio non allocato con uno strumento di partizionamento, "
-"quindi riavvia l'installatore ed esegui di nuovo lo scan del disco."
+msgid "No suitable unallocated space was found. To protect your data, create unallocated space with a partitioning tool, then boot the installer again and rescan the disk."
+msgstr "Nessuno spazio non allocato idoneo è stato trovato. Per proteggere i tuoi dati, crea dello spazio non allocato con uno strumento di partizionamento, quindi riavvia l'installatore ed esegui di nuovo lo scan del disco."
 
 #: data/languages.json:keyboard_layouts
 msgid "Norwegian"
@@ -743,12 +648,8 @@ msgstr "Rimuovi il supporto di installazione e riavvia il computer"
 
 #: src/pages.py:1244 src/pages.py:1272 src/pages.py:2372 src/pages.py:734
 #: src/pages.py:1429 src/pages.py:2385
-msgid ""
-"Requires an Internet connection. The base installation remains available "
-"when offline."
-msgstr ""
-"Richiede una connessione a Internet. L'installazione di base rimane "
-"disponibile quando non si è connessi."
+msgid "Requires an Internet connection. The base installation remains available when offline."
+msgstr "Richiede una connessione a Internet. L'installazione di base rimane disponibile quando non si è connessi."
 
 #: src/pages.py:2701
 msgid "Rescan Storage"
@@ -771,12 +672,8 @@ msgid "Reuse {path} ({size})"
 msgstr "Riutilizza {path} ({size})"
 
 #: src/pages.py:6254
-msgid ""
-"Reuse {path}; never format it; verify FAT health, identity and 64 MiB free "
-"before writing."
-msgstr ""
-"Riutilizza {path}; non formattarlo mai; verifica l'integrità FAT, l'identità"
-" e 64 MiB liberi prima di scrivere."
+msgid "Reuse {path}; never format it; verify FAT health, identity and 64 MiB free before writing."
+msgstr "Riutilizza {path}; non formattarlo mai; verifica l'integrità FAT, l'identità e 64 MiB liberi prima di scrivere."
 
 #: data/languages.json:keyboard_layouts
 msgid "Romanian"
@@ -883,83 +780,44 @@ msgid "Thai"
 msgstr "Tailandese"
 
 #: src/pages.py:151
-msgid ""
-"The GPT disk or one of its partitions has no unique stable identifier. "
-"Guided coexistence cannot safely authorize preservation or writes on this "
-"disk."
-msgstr ""
-"Il disco GPT o una delle sue partizioni non ha un identificatore stabile "
-"univoco. La coesistenza guidata non può autorizzare in modo sicuro la "
-"conservazione o le scritture su questo disco."
+msgid "The GPT disk or one of its partitions has no unique stable identifier. Guided coexistence cannot safely authorize preservation or writes on this disk."
+msgstr "Il disco GPT o una delle sue partizioni non ha un identificatore stabile univoco. La coesistenza guidata non può autorizzare in modo sicuro la conservazione o le scritture su questo disco."
 
 #: src/pages.py:146
-msgid ""
-"The complete partition map and free-space geometry could not be read "
-"consistently. No space on this disk is authorized for installation."
-msgstr ""
-"Non è stato possibile leggere in modo coerente la mappa completa delle "
-"partizioni e la geometria dello spazio libero. Nessuno spazio su questo "
-"disco è autorizzato per l'installazione."
+msgid "The complete partition map and free-space geometry could not be read consistently. No space on this disk is authorized for installation."
+msgstr "Non è stato possibile leggere in modo coerente la mappa completa delle partizioni e la geometria dello spazio libero. Nessuno spazio su questo disco è autorizzato per l'installazione."
 
 #: src/pages.py:172
-msgid ""
-"The existing EFI System Partition is only a candidate. Health and free-space"
-" checks must pass before it can be reused, and it will never be formatted."
-msgstr ""
-"La partizione di sistema EFI esistente è solo un candidato. I controlli "
-"sull'integrità e sullo spazio libero devono avere esito positivo prima che "
-"possa essere riutilizzata, e non verrà mai formattata."
+msgid "The existing EFI System Partition is only a candidate. Health and free-space checks must pass before it can be reused, and it will never be formatted."
+msgstr "La partizione di sistema EFI esistente è solo un candidato. I controlli sull'integrità e sullo spazio libero devono avere esito positivo prima che possa essere riutilizzata, e non verrà mai formattata."
 
 #: src/pages.py:7167
-msgid ""
-"The installation plan is valid. No disk, filesystem, bootloader, Secure Boot"
-" state, or installed system was changed."
-msgstr ""
-"Il piano di installazione è valido. Nessun disco, file system, bootloader, "
-"stato Secure Boot o sistema installato è stato modificato."
+msgid "The installation plan is valid. No disk, filesystem, bootloader, Secure Boot state, or installed system was changed."
+msgstr "Il piano di installazione è valido. Nessun disco, file system, bootloader, stato Secure Boot o sistema installato è stato modificato."
 
 #: src/main.py:151
 msgid "The installer cannot be closed while it is modifying the target disk."
-msgstr ""
-"Il programma di installazione non può essere chiuso mentre sta modificando "
-"il disco di destinazione."
+msgstr "Il programma di installazione non può essere chiuso mentre sta modificando il disco di destinazione."
 
 #: src/pages.py:181
-msgid ""
-"The installer will not mount, repair or infer the safety of Windows volumes "
-"from hibernation or Fast Startup state. Any required Windows maintenance "
-"must be completed in Windows."
-msgstr ""
-"Il programma di installazione non monterà, riparerà né verificherà la "
-"sicurezza dei volumi Windows a causa dello stato di ibernazione o dell'avvio"
-" rapido. Qualsiasi manutenzione richiesta per Windows deve essere completata"
-" in Windows."
+msgid "The installer will not mount, repair or infer the safety of Windows volumes from hibernation or Fast Startup state. Any required Windows maintenance must be completed in Windows."
+msgstr "Il programma di installazione non monterà, riparerà né verificherà la sicurezza dei volumi Windows a causa dello stato di ibernazione o dell'avvio rapido. Qualsiasi manutenzione richiesta per Windows deve essere completata in Windows."
 
 #: src/pages.py:6647
 msgid "The privileged executor is disabled."
 msgstr "Il processo di servizio con privilegi elevati è disabilitato."
 
 #: src/pages.py:3654
-msgid ""
-"The selected disk changed or disappeared. Return to the disk page and select"
-" it again. {error}"
-msgstr ""
-"Il disco selezionato è cambiato o è scomparso. Torna alla pagina del disco e"
-" selezionalo nuovamente. {error}"
+msgid "The selected disk changed or disappeared. Return to the disk page and select it again. {error}"
+msgstr "Il disco selezionato è cambiato o è scomparso. Torna alla pagina del disco e selezionalo nuovamente. {error}"
 
 #: src/pages.py:3667
 msgid "The selected disk size changed. Return and select it again."
-msgstr ""
-"La dimensione del disco selezionato è cambiata. Torna indietro e selezionalo"
-" nuovamente."
+msgstr "La dimensione del disco selezionato è cambiata. Torna indietro e selezionalo nuovamente."
 
 #: src/pages.py:3677
-msgid ""
-"The selected disk topology changed. Review the disk and installation method "
-"again."
-msgstr ""
-"La topologia del disco selezionato è cambiata. Esamina nuovamente il disco e"
-" il metodo di installazione."
+msgid "The selected disk topology changed. Review the disk and installation method again."
+msgstr "La topologia del disco selezionato è cambiata. Esamina nuovamente il disco e il metodo di installazione."
 
 #: src/pages.py:5665
 msgid "The two passwords do not match."
@@ -970,21 +828,12 @@ msgid "Third-party drivers"
 msgstr "Driver di terze parti"
 
 #: src/pages.py:3446
-msgid ""
-"This advanced path preserves existing partitions but changes the selected "
-"disk's partition table and the machine's EFI boot state."
-msgstr ""
-"Questo percorso avanzato preserva le partizioni esistenti ma modifica la "
-"tabella delle partizioni del disco selezionato e lo stato di avvio EFI della"
-" macchina."
+msgid "This advanced path preserves existing partitions but changes the selected disk's partition table and the machine's EFI boot state."
+msgstr "Questo percorso avanzato preserva le partizioni esistenti ma modifica la tabella delle partizioni del disco selezionato e lo stato di avvio EFI della macchina."
 
 #: src/pages.py:156
-msgid ""
-"This disk contains an active mapper, array or other nested block-device "
-"topology that guided coexistence does not support."
-msgstr ""
-"Questo disco contiene un mapper attivo, un array o un'altra topologia di "
-"dispositivi a blocchi annidata che la coesistenza guidata non supporta."
+msgid "This disk contains an active mapper, array or other nested block-device topology that guided coexistence does not support."
+msgstr "Questo disco contiene un mapper attivo, un array o un'altra topologia di dispositivi a blocchi annidata che la coesistenza guidata non supporta."
 
 #: src/pages.py
 msgid "25 GiB minimum; 50 GiB recommended."
@@ -1004,8 +853,7 @@ msgstr "Sono necessari almeno 6 GiB per installare AnduinOS."
 
 #: src/pages.py:6665
 msgid "This installer does not shrink or preserve other systems."
-msgstr ""
-"Questo programma di installazione non riduce né preserva altri sistemi."
+msgstr "Questo programma di installazione non riduce né preserva altri sistemi."
 
 #: src/pages.py:6209
 msgid "Timezone"
@@ -1064,12 +912,8 @@ msgid "Username"
 msgstr "Nome utente"
 
 #: src/pages.py:5653
-msgid ""
-"Username must start with a lowercase ASCII letter and contain only lowercase"
-" ASCII letters or digits (maximum 16 characters)."
-msgstr ""
-"Il nome utente deve iniziare con una lettera minuscola ASCII e contenere "
-"solo lettere minuscole ASCII o cifre (massimo 16 caratteri)."
+msgid "Username must start with a lowercase ASCII letter and contain only lowercase ASCII letters or digits (maximum 16 characters)."
+msgstr "Il nome utente deve iniziare con una lettera minuscola ASCII e contenere solo lettere minuscole ASCII o cifre (massimo 16 caratteri)."
 
 #: src/pages.py:3173
 msgid "Uses a traditional single root filesystem."
@@ -1104,18 +948,12 @@ msgid "Windows detected"
 msgstr "Rilevato Windows"
 
 #: src/pages.py:6284
-msgid ""
-"Write only EFI/AnduinOS, do not overwrite EFI/BOOT, and require a verified "
-"AnduinOS NVRAM entry."
-msgstr ""
-"Scrivi solo EFI/AnduinOS, non sovrascrivere EFI/BOOT e richiedi una voce "
-"NVRAM AnduinOS verificata."
+msgid "Write only EFI/AnduinOS, do not overwrite EFI/BOOT, and require a verified AnduinOS NVRAM entry."
+msgstr "Scrivi solo EFI/AnduinOS, non sovrascrivere EFI/BOOT e richiedi una voce NVRAM AnduinOS verificata."
 
 #: src/pages.py:6178
 msgid "create a machine-local MOK; enroll after reboot with password 123456"
-msgstr ""
-"crea un certificato MOK locale alla macchina; registralo dopo il riavvio "
-"inserendo la password 123456"
+msgstr "crea un certificato MOK locale alla macchina; registralo dopo il riavvio inserendo la password 123456"
 
 #: src/pages.py:6165
 msgid "detect and install (may include non-free software)"
@@ -1178,24 +1016,12 @@ msgid "{step} failed"
 msgstr "{step} non riuscito"
 
 #: src/pages.py:6488
-msgid ""
-"⚠ Only the selected unallocated space will be partitioned and formatted. "
-"Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS "
-"firmware boot entry may change. This installer will not shrink Windows for "
-"you."
-msgstr ""
-"⚠ Solo lo spazio non allocato selezionato verrà partizionato e formattato. "
-"Le partizioni esistenti vengono preservate, ma i file EFI/AnduinOS e la voce"
-" di avvio del firmware AnduinOS potrebbero cambiare. Questo installatore non"
-" ridimensionerà Windows per te."
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
+msgstr "⚠ Solo lo spazio non allocato selezionato verrà partizionato e formattato. Le partizioni esistenti vengono preservate, ma i file EFI/AnduinOS e la voce di avvio del firmware AnduinOS potrebbero cambiare. Questo installatore non ridimensionerà Windows per te."
 
 #: src/pages.py:6504
-msgid ""
-"⚠ This will erase ALL data on the selected disk. This action cannot be "
-"undone."
-msgstr ""
-"⚠ Questo cancellerà TUTTI i dati sul disco selezionato. Questa azione non "
-"può essere annullata."
+msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
+msgstr "⚠ Questo cancellerà TUTTI i dati sul disco selezionato. Questa azione non può essere annullata."
 
 #: src/pages.py:1243 src/pages.py:726 src/pages.py:1238
 msgid "Connect to the Internet"
@@ -1235,21 +1061,12 @@ msgid "Extended multimedia formats"
 msgstr "Formati multimediali estesi"
 
 #: src/pages.py:2408
-msgid ""
-"Adds wider GStreamer compatibility and support for additional legacy and "
-"specialist media formats. Some components may be subject to patent or "
-"redistribution terms."
-msgstr ""
-"Aggiunge una compatibilità più ampia con GStreamer e il supporto per "
-"ulteriori formati multimediali meno recenti e specialistici. Alcuni "
-"componenti possono essere soggetti a brevetti o condizioni di "
-"ridistribuzione."
+msgid "Adds wider GStreamer compatibility and support for additional legacy and specialist media formats. Some components may be subject to patent or redistribution terms."
+msgstr "Aggiunge una compatibilità più ampia con GStreamer e il supporto per ulteriori formati multimediali meno recenti e specialistici. Alcuni componenti possono essere soggetti a brevetti o condizioni di ridistribuzione."
 
 #: src/pages.py:1540
 msgid "A saved profile exists. Entering a password updates it securely."
-msgstr ""
-"Esiste un profilo salvato. L'inserimento di una password lo aggiorna in modo"
-" sicuro."
+msgstr "Esiste un profilo salvato. L'inserimento di una password lo aggiorna in modo sicuro."
 
 #: src/pages.py:1591
 msgid "Anonymous identity (optional)"
@@ -1329,12 +1146,8 @@ msgid "Enhanced Open (OWE)"
 msgstr "Open avanzato (OWE)"
 
 #: src/pages.py:1662
-msgid ""
-"Enter the credentials supplied by your organization. Certificate validation "
-"is strongly recommended."
-msgstr ""
-"Inserisci le credenziali fornite dalla tua organizzazione. La convalida del "
-"certificato è fortemente consigliata."
+msgid "Enter the credentials supplied by your organization. Certificate validation is strongly recommended."
+msgstr "Inserisci le credenziali fornite dalla tua organizzazione. La convalida del certificato è fortemente consigliata."
 
 #: src/pages.py:1878
 msgid "Enter the exact network name and choose its security type."
@@ -1389,11 +1202,8 @@ msgid "Security"
 msgstr "Sicurezza"
 
 #: src/pages.py:1472
-msgid ""
-"The installer will keep the saved network profile so it can be used again."
-msgstr ""
-"Il programma di installazione conserverà il profilo di rete salvato, in modo"
-" da poterlo riutilizzare."
+msgid "The installer will keep the saved network profile so it can be used again."
+msgstr "Il programma di installazione conserverà il profilo di rete salvato, in modo da poterlo riutilizzare."
 
 #: src/pages.py:1423
 msgid "The local network is connected, but Internet access is unavailable."
@@ -1416,12 +1226,8 @@ msgid "WEP (legacy)"
 msgstr "WEP (obsoleto)"
 
 #: src/pages.py:1414
-msgid ""
-"Wi-Fi is connected, but the network requires sign-in through a captive "
-"portal."
-msgstr ""
-"La connessione Wi-Fi è attiva, ma la rete richiede l'accesso tramite un "
-"portale di autenticazione."
+msgid "Wi-Fi is connected, but the network requires sign-in through a captive portal."
+msgstr "La connessione Wi-Fi è attiva, ma la rete richiede l'accesso tramite un portale di autenticazione."
 
 #: src/pages.py:1516
 #, python-brace-format
@@ -1449,12 +1255,8 @@ msgid "Automatic desktop login"
 msgstr "Accesso automatico al desktop"
 
 #: src/pages.py:5787
-msgid ""
-"Choose how the local administrator account signs in and authorizes system "
-"changes."
-msgstr ""
-"Scegliere come l’account amministratore locale accede e autorizza le "
-"modifiche al sistema."
+msgid "Choose how the local administrator account signs in and authorizes system changes."
+msgstr "Scegliere come l’account amministratore locale accede e autorizza le modifiche al sistema."
 
 #: src/pages.py:5768
 msgid "Choose optional access and sign-in policies"
@@ -1478,8 +1280,7 @@ msgstr "Accedi al desktop senza password"
 
 #: src/pages.py:5825
 msgid "Open this account's desktop automatically when the computer starts."
-msgstr ""
-"Apri automaticamente il desktop di questo account all’avvio del computer."
+msgstr "Apri automaticamente il desktop di questo account all’avvio del computer."
 
 #: src/pages.py:5793
 msgid "Remote Access"
@@ -1495,8 +1296,7 @@ msgstr "Accesso SSH con password"
 
 #: src/pages.py:5835
 msgid "Start Secure Shell and accept this account password over the network."
-msgstr ""
-"Avvia Secure Shell e accetta la password di questo account tramite la rete."
+msgstr "Avvia Secure Shell e accetta la password di questo account tramite la rete."
 
 #: src/pages.py:5845
 msgid "This will reduce the security of the installed system."
@@ -1511,34 +1311,20 @@ msgid "enabled"
 msgstr "abilitato"
 
 #: src/pages.py:403
-msgid ""
-"AnduinOS has comprehensive Secure Boot support. Secure Boot is not currently"
-" enabled on this computer, and we recommend enabling it for additional "
-"protection."
-msgstr ""
-"AnduinOS ha un supporto completo per Secure Boot. Secure Boot non è "
-"attualmente abilitato su questo computer e consigliamo di abilitarlo per una"
-" protezione aggiuntiva."
+msgid "AnduinOS has comprehensive Secure Boot support. Secure Boot is not currently enabled on this computer, and we recommend enabling it for additional protection."
+msgstr "AnduinOS ha un supporto completo per Secure Boot. Secure Boot non è attualmente abilitato su questo computer e consigliamo di abilitarlo per una protezione aggiuntiva."
 
 #: src/pages.py:385
 msgid "AnduinOS supports Secure Boot"
 msgstr "AnduinOS supporta Secure Boot"
 
 #: src/pages.py:414
-msgid ""
-"Battery power is sufficient or reliable power is connected. You can continue"
-" with the installation."
-msgstr ""
-"L'alimentazione a batteria è sufficiente o è collegata un'alimentazione "
-"affidabile. È possibile continuare con l'installazione."
+msgid "Battery power is sufficient or reliable power is connected. You can continue with the installation."
+msgstr "L'alimentazione a batteria è sufficiente o è collegata un'alimentazione affidabile. È possibile continuare con l'installazione."
 
 #: src/pages.py:420
-msgid ""
-"Connect reliable external power and charge above 25%, or charge above 45% "
-"while unplugged."
-msgstr ""
-"Collega un'alimentazione esterna affidabile e carica oltre il 25%, oppure "
-"carica oltre il 45% con il dispositivo scollegato."
+msgid "Connect reliable external power and charge above 25%, or charge above 45% while unplugged."
+msgstr "Collega un'alimentazione esterna affidabile e carica oltre il 25%, oppure carica oltre il 45% con il dispositivo scollegato."
 
 #: src/pages.py:392
 msgid "Could not open UEFI firmware settings"
@@ -1561,12 +1347,8 @@ msgid "Restart to UEFI Firmware Settings"
 msgstr "Riavvia alle impostazioni del firmware UEFI"
 
 #: src/pages.py:399
-msgid ""
-"Secure Boot is a UEFI security feature that verifies trusted, digitally "
-"signed software while your computer starts."
-msgstr ""
-"Secure Boot è una funzione di sicurezza UEFI che verifica il software fidato"
-" e firmato digitalmente durante l'avvio del computer."
+msgid "Secure Boot is a UEFI security feature that verifies trusted, digitally signed software while your computer starts."
+msgstr "Secure Boot è una funzione di sicurezza UEFI che verifica il software fidato e firmato digitalmente durante l'avvio del computer."
 
 #: src/pages.py:390
 msgid "Skip"
@@ -1574,43 +1356,23 @@ msgstr "Salta"
 
 #: src/pages.py:395
 msgid "The firmware settings could not be opened on this computer."
-msgstr ""
-"Non è stato possibile aprire le impostazioni del firmware su questo "
-"computer."
+msgstr "Non è stato possibile aprire le impostazioni del firmware su questo computer."
 
 #: src/pages.py:408
-msgid ""
-"To enable it, open the UEFI firmware settings and look under Boot, Security,"
-" or Secure Boot. Select Microsoft & 3rd-party CA or turn Secure Boot on. "
-"Firmware wording varies by manufacturer."
-msgstr ""
-"Per abilitarlo, apri le impostazioni del firmware UEFI e cerca sotto Avvio, "
-"Sicurezza o Secure Boot. Seleziona Microsoft & 3rd-party CA o attiva Secure "
-"Boot. La terminologia del firmware varia in base al produttore."
+msgid "To enable it, open the UEFI firmware settings and look under Boot, Security, or Secure Boot. Select Microsoft & 3rd-party CA or turn Secure Boot on. Firmware wording varies by manufacturer."
+msgstr "Per abilitarlo, apri le impostazioni del firmware UEFI e cerca sotto Avvio, Sicurezza o Secure Boot. Seleziona Microsoft & 3rd-party CA o attiva Secure Boot. La terminologia del firmware varia in base al produttore."
 
 #: src/pages.py:3179
 msgid "Advanced"
 msgstr "Avanzate"
 
 #: src/pages.py:3181
-msgid ""
-"Keep Windows or other partitions, reuse or create an ESP, and design Root "
-"and Swap partitions with exact sizes."
-msgstr ""
-"Mantieni Windows o altre partizioni, riutilizza o crea una ESP e progetta "
-"partizioni Root e Swap con dimensioni esatte."
+msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
+msgstr "Mantieni Windows o altre partizioni, riutilizza o crea una ESP e progetta partizioni Root e Swap con dimensioni esatte."
 
 #: src/pages.py:3230
-msgid ""
-"Manual changes are destructive. Existing partition starts are never moved. "
-"Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted"
-" or unclean volumes are never resized."
-msgstr ""
-"Le modifiche manuali sono distruttive. La posizione iniziale delle "
-"partizioni esistenti non viene mai spostata. I volumi NTFS/ext4 non crittografati"
-" possono essere ridotti solo dopo rigorosi controlli di sicurezza; i volumi "
-"crittografati, montati o con un file system che non risulta chiuso "
-"correttamente non vengono mai ridimensionati."
+msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
+msgstr "Le modifiche manuali sono distruttive. La posizione iniziale delle partizioni esistenti non viene mai spostata. I volumi NTFS/ext4 non crittografati possono essere ridotti solo dopo rigorosi controlli di sicurezza; i volumi crittografati, montati o con un file system che non risulta chiuso correttamente non vengono mai ridimensionati."
 
 #: src/pages.py:3410
 msgid "Install Alongside Automatically"
@@ -1646,12 +1408,8 @@ msgid "Advanced: Manual Partitioning"
 msgstr "Avanzato: Partizionamento manuale"
 
 #: src/pages.py:4104
-msgid ""
-"Windows was detected. Its partitions remain preserved unless you explicitly "
-"mark them for deletion."
-msgstr ""
-"È stato rilevato Windows. Le sue partizioni resteranno conservate, a meno "
-"che non vengano contrassegnate esplicitamente per l’eliminazione."
+msgid "Windows was detected. Its partitions remain preserved unless you explicitly mark them for deletion."
+msgstr "È stato rilevato Windows. Le sue partizioni resteranno conservate, a meno che non vengano contrassegnate esplicitamente per l’eliminazione."
 
 #: src/pages.py:4173 src/pages.py:4958
 msgid "Initialize New GPT"
@@ -1662,12 +1420,8 @@ msgid "Existing partitions"
 msgstr "Partizioni esistenti"
 
 #: src/pages.py:4214
-msgid ""
-"Reuse a healthy existing ESP without formatting it, or create a new one in "
-"available space."
-msgstr ""
-"Riutilizza una ESP esistente e integra senza formattarla, oppure creane una "
-"nuova nello spazio disponibile."
+msgid "Reuse a healthy existing ESP without formatting it, or create a new one in available space."
+msgstr "Riutilizza una ESP esistente e integra senza formattarla, oppure creane una nuova nello spazio disponibile."
 
 #: src/pages.py:4248
 msgid "Add a partition"
@@ -1715,12 +1469,8 @@ msgid "Edit {role} partition"
 msgstr "Modifica la partizione {role}"
 
 #: src/pages.py:4620
-msgid ""
-"Choose an exact position and size inside the available range. Other planned "
-"partitions are not moved."
-msgstr ""
-"Scegli una posizione e una dimensione esatte nell’intervallo disponibile. Le"
-" altre partizioni pianificate non vengono spostate."
+msgid "Choose an exact position and size inside the available range. Other planned partitions are not moved."
+msgstr "Scegli una posizione e una dimensione esatte nell’intervallo disponibile. Le altre partizioni pianificate non vengono spostate."
 
 #: src/pages.py:4627
 msgid "Apply Changes"
@@ -1731,69 +1481,28 @@ msgid "Close"
 msgstr "Chiudi"
 
 #: src/pages.py:4673 src/pages.py:4897
-msgid ""
-"BitLocker was detected. Return to Windows, open Manage BitLocker, choose "
-"Turn off BitLocker, and wait until decryption reaches 100%. Suspending "
-"protection is not enough. Back up the recovery key, fully shut Windows down,"
-" then start the installer again."
-msgstr ""
-"Rilevato BitLocker. Torna a Windows, apri Gestisci BitLocker, scegli "
-"Disattiva BitLocker e attendi che la decrittazione raggiunga il 100%. "
-"Sospendere la protezione non è sufficiente. Esegui il backup della chiave di"
-" ripristino, arresta completamente Windows, quindi avvia nuovamente il "
-"programma di installazione."
+msgid "BitLocker was detected. Return to Windows, open Manage BitLocker, choose Turn off BitLocker, and wait until decryption reaches 100%. Suspending protection is not enough. Back up the recovery key, fully shut Windows down, then start the installer again."
+msgstr "Rilevato BitLocker. Torna a Windows, apri Gestisci BitLocker, scegli Disattiva BitLocker e attendi che la decrittazione raggiunga il 100%. Sospendere la protezione non è sufficiente. Esegui il backup della chiave di ripristino, arresta completamente Windows, quindi avvia nuovamente il programma di installazione."
 
 #: src/pages.py:4682
-msgid ""
-"Windows is hibernated or Fast Startup is active. In an Administrator "
-"Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s "
-"/t 0'. Start the installer again only after Windows has fully shut down."
-msgstr ""
-"Windows è in ibernazione o l'avvio rapido è attivo. In un terminale aperto "
-"come amministratore, esegui 'powercfg /h off', disattiva l'avvio rapido, "
-"quindi esegui 'shutdown /s /t 0'. Avvia nuovamente il programma di "
-"installazione solo dopo che Windows si è arrestato completamente."
+msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
+msgstr "Windows è in ibernazione o l'avvio rapido è attivo. In un terminale aperto come amministratore, esegui 'powercfg /h off', disattiva l'avvio rapido, quindi esegui 'shutdown /s /t 0'. Avvia nuovamente il programma di installazione solo dopo che Windows si è arrestato completamente."
 
 #: src/pages.py:4694
-msgid ""
-"Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk"
-" C: /f', allow every requested reboot to finish, then fully shut Windows "
-"down before trying again."
-msgstr ""
-"Windows non ha chiuso correttamente questo volume NTFS. Torna a Windows, "
-"esegui 'chkdsk C: /f', attendi che tutti i riavvii richiesti siano "
-"completati, quindi arresta completamente Windows prima di riprovare."
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows non ha chiuso correttamente questo volume NTFS. Torna a Windows, esegui 'chkdsk C: /f', attendi che tutti i riavvii richiesti siano completati, quindi arresta completamente Windows prima di riprovare."
 
 #: src/pages.py:4701
-msgid ""
-"This target would require moving critical NTFS MFT metadata through a "
-"currently unsafe upstream code path. Choose a larger Windows size or shrink "
-"the volume from Windows."
-msgstr ""
-"La dimensione scelta richiederebbe lo spostamento di metadati critici della "
-"MFT di NTFS tramite un percorso del codice upstream attualmente non sicuro. "
-"Scegli una dimensione maggiore per Windows oppure riduci il volume da "
-"Windows."
+msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
+msgstr "La dimensione scelta richiederebbe lo spostamento di metadati critici della MFT di NTFS tramite un percorso del codice upstream attualmente non sicuro. Scegli una dimensione maggiore per Windows oppure riduci il volume da Windows."
 
 #: src/pages.py:4711
-msgid ""
-"This NTFS volume is mounted or in use. Unmount it and rescan storage before "
-"continuing."
-msgstr ""
-"Questo volume NTFS è montato o in uso. Smontalo ed esegui di nuovo la "
-"scansione dell'archiviazione prima di continuare."
+msgid "This NTFS volume is mounted or in use. Unmount it and rescan storage before continuing."
+msgstr "Questo volume NTFS è montato o in uso. Smontalo ed esegui di nuovo la scansione dell'archiviazione prima di continuare."
 
 #: src/pages.py:4736
-msgid ""
-"This operation moves NTFS data and changes the GPT partition boundary. A "
-"power loss, failing drive, firmware fault or filesystem bug can cause "
-"permanent data loss. Back up all important Windows files before continuing."
-msgstr ""
-"Questa operazione sposta i dati NTFS e modifica il limite della partizione "
-"GPT. Un'interruzione dell'alimentazione, un guasto dell'unità, un "
-"malfunzionamento del firmware o un bug del file system possono causare la "
-"perdita permanente di dati. Esegui il backup di tutti i file Windows "
-"importanti prima di continuare."
+msgid "This operation moves NTFS data and changes the GPT partition boundary. A power loss, failing drive, firmware fault or filesystem bug can cause permanent data loss. Back up all important Windows files before continuing."
+msgstr "Questa operazione sposta i dati NTFS e modifica il limite della partizione GPT. Un'interruzione dell'alimentazione, un guasto dell'unità, un malfunzionamento del firmware o un bug del file system possono causare la perdita permanente di dati. Esegui il backup di tutti i file Windows importanti prima di continuare."
 
 #: src/pages.py:4749
 msgid "New Windows partition size"
@@ -1814,12 +1523,8 @@ msgid "Windows: {windows} · New unallocated space: {free}"
 msgstr "Windows: {windows} · Nuovo spazio non allocato: {free}"
 
 #: src/pages.py:4826
-msgid ""
-"I have backed up my data and understand that shrinking an existing Windows "
-"partition can cause permanent data loss."
-msgstr ""
-"Ho eseguito il backup dei miei dati e comprendo che il ridimensionamento di "
-"una partizione Windows esistente può causare la perdita permanente di dati."
+msgid "I have backed up my data and understand that shrinking an existing Windows partition can cause permanent data loss."
+msgstr "Ho eseguito il backup dei miei dati e comprendo che il ridimensionamento di una partizione Windows esistente può causare la perdita permanente di dati."
 
 #: src/pages.py:4835
 #, python-brace-format
@@ -1827,13 +1532,8 @@ msgid "Change the size of {partition}?"
 msgstr "Modificare la dimensione di {partition}?"
 
 #: src/pages.py:4839
-msgid ""
-"The partition start will not move. Only its end will move left, creating "
-"unallocated space immediately after it."
-msgstr ""
-"L'inizio della partizione non verrà spostato. Solo il limite finale si "
-"sposterà verso sinistra, creando spazio non allocato immediatamente dopo la "
-"partizione."
+msgid "The partition start will not move. Only its end will move left, creating unallocated space immediately after it."
+msgstr "L'inizio della partizione non verrà spostato. Solo il limite finale si sposterà verso sinistra, creando spazio non allocato immediatamente dopo la partizione."
 
 #: src/pages.py:4847
 msgid "Undo Planned Resize"
@@ -1866,9 +1566,7 @@ msgstr "Nuova GPT vuota — tutte le partizioni esistenti verranno eliminate"
 
 #: src/pages.py:4953
 msgid "Keep current GPT — only marked partitions are deleted"
-msgstr ""
-"Mantieni la GPT attuale — verranno eliminate solo le partizioni "
-"contrassegnate"
+msgstr "Mantieni la GPT attuale — verranno eliminate solo le partizioni contrassegnate"
 
 #: src/pages.py:4956
 msgid "Keep Current GPT"
@@ -1941,7 +1639,6 @@ msgstr "{size} a {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "una ESP di almeno 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1956,13 +1653,8 @@ msgid "Initialize a new GPT?"
 msgstr "Inizializzare un nuovo GPT?"
 
 #: src/pages.py:5304
-msgid ""
-"Every existing partition and all data on this disk will be deleted. You must"
-" then create a new ESP and Root partition."
-msgstr ""
-"Tutte le partizioni esistenti e tutti i dati su questo disco verranno "
-"eliminati. Dovrai quindi creare una nuova partizione ESP e una partizione "
-"Root."
+msgid "Every existing partition and all data on this disk will be deleted. You must then create a new ESP and Root partition."
+msgstr "Tutte le partizioni esistenti e tutti i dati su questo disco verranno eliminati. Dovrai quindi creare una nuova partizione ESP e una partizione Root."
 
 #: src/pages.py:5310
 msgid "Initialize GPT"
@@ -2024,29 +1716,16 @@ msgid "Resized partitions"
 msgstr "Partizioni ridimensionate"
 
 #: src/pages.py:6344
-msgid ""
-"Write only EFI/AnduinOS, preserve EFI/BOOT, and create a verified AnduinOS "
-"NVRAM entry."
-msgstr ""
-"Scrivi solo EFI/AnduinOS, conserva EFI/BOOT e crea un elemento NVRAM "
-"verificato di AnduinOS."
+msgid "Write only EFI/AnduinOS, preserve EFI/BOOT, and create a verified AnduinOS NVRAM entry."
+msgstr "Scrivi solo EFI/AnduinOS, conserva EFI/BOOT e crea un elemento NVRAM verificato di AnduinOS."
 
 #: src/pages.py:6402
 msgid "Manual storage selection is missing. Return and review it."
 msgstr "Manca la selezione manuale dello storage. Torna indietro e rivedila."
 
 #: src/pages.py:6496
-msgid ""
-"⚠ Listed NTFS/ext4 resizes will move filesystem data and partition boundaries. "
-"Listed partitions will be deleted and every listed new partition will be "
-"formatted. Back up important data first; these partitioning operations "
-"cannot be undone."
-msgstr ""
-"⚠ I ridimensionamenti NTFS/ext4 elencati sposteranno i dati del file system e i "
-"confini delle partizioni. Le partizioni elencate verranno eliminate e tutte "
-"le nuove partizioni elencate verranno formattate. Esegui prima il backup dei"
-" dati importanti; queste operazioni di partizionamento non possono essere "
-"annullate."
+msgid "⚠ Listed NTFS/ext4 resizes will move filesystem data and partition boundaries. Listed partitions will be deleted and every listed new partition will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ I ridimensionamenti NTFS/ext4 elencati sposteranno i dati del file system e i confini delle partizioni. Le partizioni elencate verranno eliminate e tutte le nuove partizioni elencate verranno formattate. Esegui prima il backup dei dati importanti; queste operazioni di partizionamento non possono essere annullate."
 
 #: src/pages.py:6606
 msgid "Apply this manual disk layout?"
@@ -2066,13 +1745,8 @@ msgstr ""
 "\n"
 
 #: src/pages.py:6658
-msgid ""
-"Only the explicitly listed partitions will be deleted or formatted. "
-"Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr ""
-"Verranno eliminate o formattate solo le partizioni esplicitamente elencate. "
-"Le partizioni non coinvolte rimarranno invariate; EFI/BOOT non verrà "
-"sovrascritto."
+msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Verranno eliminate o formattate solo le partizioni esplicitamente elencate. Le partizioni non coinvolte rimarranno invariate; EFI/BOOT non verrà sovrascritto."
 
 msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
 msgstr "Ridurre ext4 può causare una perdita permanente di dati. Eseguire il backup dei file importanti. La dimensione minima è una stima; il file system viene controllato prima e dopo il ridimensionamento."
@@ -2088,56 +1762,28 @@ msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · Solo ZRAM"
 
 #: src/pages.py:2900
-msgid ""
-"Disk Swap will not be created. ZRAM remains enabled, but sustained memory "
-"pressure can terminate applications and hibernation is unavailable. This is "
-"strongly discouraged."
-msgstr ""
-"Non verrà creata una partizione di swap su disco. ZRAM rimarrà abilitato, ma"
-" una pressione prolungata sulla memoria può causare la chiusura delle "
-"applicazioni e l'ibernazione non sarà disponibile. Questa configurazione è "
-"fortemente sconsigliata."
+msgid "Disk Swap will not be created. ZRAM remains enabled, but sustained memory pressure can terminate applications and hibernation is unavailable. This is strongly discouraged."
+msgstr "Non verrà creata una partizione di swap su disco. ZRAM rimarrà abilitato, ma una pressione prolungata sulla memoria può causare la chiusura delle applicazioni e l'ibernazione non sarà disponibile. Questa configurazione è fortemente sconsigliata."
 
 #: src/pages.py:6702
 msgid "Review your custom Swap size"
 msgstr "Rivedi la dimensione personalizzata di Swap"
 
 #: src/pages.py:2927
-msgid ""
-"This exceeds the AnduinOS recommendation. It consumes more disk space and "
-"normally does not improve runtime performance."
-msgstr ""
-"Questa dimensione supera quella consigliata da AnduinOS. Occupa più spazio "
-"su disco e normalmente non migliora le prestazioni del sistema durante "
-"l’uso."
+msgid "This exceeds the AnduinOS recommendation. It consumes more disk space and normally does not improve runtime performance."
+msgstr "Questa dimensione supera quella consigliata da AnduinOS. Occupa più spazio su disco e normalmente non migliora le prestazioni del sistema durante l’uso."
 
 #: src/pages.py:2913
-msgid ""
-"This is below AnduinOS's runtime safety target. ZRAM still works, but heavy "
-"browser or application workloads can run out of backing memory sooner; "
-"hibernation is also unavailable."
-msgstr ""
-"Questa dimensione è inferiore alla soglia minima di sicurezza prevista da "
-"AnduinOS per l'uso normale. ZRAM continua a funzionare, ma con carichi "
-"pesanti del browser o delle applicazioni lo spazio di swap disponibile può "
-"esaurirsi più rapidamente; inoltre, l'ibernazione non è disponibile."
+msgid "This is below AnduinOS's runtime safety target. ZRAM still works, but heavy browser or application workloads can run out of backing memory sooner; hibernation is also unavailable."
+msgstr "Questa dimensione è inferiore alla soglia minima di sicurezza prevista da AnduinOS per l'uso normale. ZRAM continua a funzionare, ma con carichi pesanti del browser o delle applicazioni lo spazio di swap disponibile può esaurirsi più rapidamente; inoltre, l'ibernazione non è disponibile."
 
 #: src/pages.py:2920
-msgid ""
-"This size protects ordinary memory pressure, but is smaller than the "
-"hibernation target. Hibernation may fail or be unavailable."
-msgstr ""
-"Questa dimensione è sufficiente per gestire la normale pressione sulla "
-"memoria, ma è inferiore a quella necessaria per l'ibernazione. L'ibernazione"
-" potrebbe non riuscire o non essere disponibile."
+msgid "This size protects ordinary memory pressure, but is smaller than the hibernation target. Hibernation may fail or be unavailable."
+msgstr "Questa dimensione è sufficiente per gestire la normale pressione sulla memoria, ma è inferiore a quella necessaria per l'ibernazione. L'ibernazione potrebbe non riuscire o non essere disponibile."
 
 #: src/pages.py:3028
-msgid ""
-"ZRAM always remains enabled: 50% of RAM · LZ4 · priority 100. Disk Swap uses"
-" priority 10."
-msgstr ""
-"ZRAM rimane sempre abilitato: 50% della RAM · LZ4 · priorità 100. Lo Swap su"
-" disco utilizza la priorità 10."
+msgid "ZRAM always remains enabled: 50% of RAM · LZ4 · priority 100. Disk Swap uses priority 10."
+msgstr "ZRAM rimane sempre abilitato: 50% della RAM · LZ4 · priorità 100. Lo Swap su disco utilizza la priorità 10."
 
 #: src/pages.py:6705
 msgid "ZRAM will remain enabled regardless of this choice."
@@ -2153,15 +1799,11 @@ msgstr "Prestazioni ottimali — dimensione di swap consigliata da AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
-msgstr ""
-"L'autenticazione è richiesta per ispezionare le posizioni e le dimensioni "
-"esatte delle partizioni del disco"
+msgstr "L'autenticazione è richiesta per ispezionare le posizioni e le dimensioni esatte delle partizioni del disco"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:10
 msgid "Read exact disk partition geometry for the AnduinOS installer"
-msgstr ""
-"Leggere le posizioni e le dimensioni esatte delle partizioni del disco per "
-"il programma di installazione di AnduinOS"
+msgstr "Leggere le posizioni e le dimensioni esatte delle partizioni del disco per il programma di installazione di AnduinOS"
 
 #: assets/anduinos-installer-beta-live-shortcut.desktop:3
 msgid "Prepare and start AnduinOS Installer"
@@ -2271,10 +1913,6 @@ msgstr "Puoi continuare a configurare l’installazione. La verifica del firmwar
 msgid "Firmware check complete"
 msgstr "Verifica del firmware completata"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Verifica della partizione di sistema EFI…"
@@ -2298,8 +1936,6 @@ msgstr "ESP condivisa"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Creare e formattare una nuova ESP FAT32 nello spazio non allocato (almeno 512 MiB). Le ESP esistenti restano invariate."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -2341,8 +1977,14 @@ msgstr "Usa questo ESP e sostituisci"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Sostituirà EFI/AnduinOS in {path}. I vecchi file di avvio verranno salvati; la voce di avvio AnduinOS precedente potrebbe non avviare più il vecchio sistema."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} contiene già file di avvio AnduinOS. Continuando, EFI/AnduinOS verrà sostituito per avviare la nuova installazione. I file di avvio di Windows e degli altri sistemi verranno preservati; questo ESP non verrà formattato.\n\nQuesta sostituzione non elimina la vecchia partizione di sistema, ma il vecchio AnduinOS potrebbe non avviarsi più tramite la voce di avvio esistente. Per mantenere entrambe le installazioni, torna indietro e crea un ESP separato (di almeno 512 MiB). I vecchi file di avvio verranno salvati prima della sostituzione."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} contiene già file di avvio AnduinOS. Continuando, EFI/AnduinOS verrà sostituito per avviare la nuova installazione. I file di avvio di Windows e degli altri sistemi verranno preservati; questo ESP non verrà formattato.\n"
+"\n"
+"Questa sostituzione non elimina la vecchia partizione di sistema, ma il vecchio AnduinOS potrebbe non avviarsi più tramite la voce di avvio esistente. Per mantenere entrambe le installazioni, torna indietro e crea un ESP separato (di almeno 512 MiB). I vecchi file di avvio verranno salvati prima della sostituzione."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2352,50 +1994,38 @@ msgstr "Crea catena di avvio di riserva"
 msgid "Deploy recovery environment"
 msgstr "Installazione dell’ambiente di ripristino"
 
-
 msgid "Confirm disk password"
 msgstr "Conferma la password del disco"
-
 
 msgid "Disk encryption"
 msgstr "Crittografia del disco"
 
-
 msgid "Disk password (optional)"
 msgstr "Password del disco (facoltativa)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "La password del disco deve contenere da 8 a 128 caratteri ASCII stampabili"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Lo swap del disco è crittografato; l'ibernazione non è disponibile"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Lo swap del disco non è crittografato"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Lo swap del disco memorizzerà i dati senza crittografia."
-
 
 msgid "Encrypt disk swap"
 msgstr "Crittografa lo swap del disco"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Riduci lo swap del disco per lasciare spazio alla crittografia."
-
 
 msgid "Review disk encryption settings."
 msgstr "Rivedi le impostazioni di crittografia del disco."
 
-
 msgid "The disk passwords do not match"
 msgstr "Le password del disco non corrispondono"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "A ogni avvio viene usata una nuova chiave casuale. L'ibernazione non è disponibile."
@@ -2624,17 +2254,11 @@ msgstr "Amico, questa opzione ti permette di saltare il pagamento e utilizzare d
 msgid "Install Intel video acceleration"
 msgstr "Installa l’accelerazione video Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "L’anteprima pubblica di AnduinOS 2 Pro è terminata. Visita www.anduinos.com/pro per ottenere una licenza permanente."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "L’anteprima pubblica di AnduinOS 2 Pro è terminata. Visita www.anduinos.com/pro per ottenere una licenza."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Questo dispositivo ha già completato l’anteprima gratuita di AnduinOS 2 Pro. Visita www.anduinos.com/pro per ottenere una licenza permanente."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Anteprima) verificato"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Anteprima gratuita di 30 giorni (ticket di supporto ufficiale non inclusi). Tutto ciò che installi resta tuo anche al termine dell’anteprima."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Questo dispositivo ha già completato l’anteprima gratuita di AnduinOS 2 Pro. Visita www.anduinos.com/pro per ottenere una licenza."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installa i pacchetti di AnduinOS Pro"
@@ -2663,9 +2287,7 @@ msgstr "Account e area"
 msgid "Review & Install"
 msgstr "Verifica e installa"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Mostra o nascondi la barra dei passaggi"
 
@@ -2759,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Configura modalità gioco"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "I codici di attivazione sono composti da 20 caratteri in 4 gruppi da 5 (XXXXX-XXXXX-XXXXX-XXXXX). Controlla il tuo codice."

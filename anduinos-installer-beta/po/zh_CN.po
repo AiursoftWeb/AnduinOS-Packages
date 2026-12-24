@@ -6,7 +6,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -36,8 +35,6 @@ msgstr ""
 "\n"
 "\n"
 "实际安装将创建本地 MOK。重启后，在 MOKManager 中选择“注册 MOK”→“继续”→“是”，并输入密码 123456。"
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -196,7 +193,6 @@ msgstr "选择您的语言以开始安装"
 msgid "Choose your location to set the system clock"
 msgstr "选择您的位置以设置系统时钟"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -280,7 +276,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "开发模拟已完成"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1645,7 +1640,6 @@ msgstr "{size} 位于 {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "一个至少 512 MiB 的 ESP"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1920,10 +1914,6 @@ msgstr "你可以继续配置安装选项。在对磁盘进行任何更改之前
 msgid "Firmware check complete"
 msgstr "固件检测完成"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "正在检查 EFI 系统分区…"
@@ -1947,8 +1937,6 @@ msgstr "共享 ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "在未分配空间中创建并格式化新的 FAT32 ESP（至少 512 MiB）。现有 ESP 保持不变。"
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1990,8 +1978,14 @@ msgstr "使用此 ESP 并替换"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "将替换 {path} 上的 EFI/AnduinOS。旧启动文件将会备份；之前的 AnduinOS 启动项可能无法再启动旧系统。"
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} 已包含 AnduinOS 启动文件。继续操作将替换 EFI/AnduinOS，以启动新安装。Windows 和其他系统的启动文件将予以保留；此 ESP 不会被格式化。\n\n此次替换不会删除旧系统分区，但旧版 AnduinOS 可能无法再通过现有启动项启动。若要保留两个安装，请返回并创建一个独立的 ESP（至少 512 MiB）。替换前将备份旧启动文件。"
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} 已包含 AnduinOS 启动文件。继续操作将替换 EFI/AnduinOS，以启动新安装。Windows 和其他系统的启动文件将予以保留；此 ESP 不会被格式化。\n"
+"\n"
+"此次替换不会删除旧系统分区，但旧版 AnduinOS 可能无法再通过现有启动项启动。若要保留两个安装，请返回并创建一个独立的 ESP（至少 512 MiB）。替换前将备份旧启动文件。"
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2001,50 +1995,38 @@ msgstr "创建后备启动链"
 msgid "Deploy recovery environment"
 msgstr "部署恢复环境"
 
-
 msgid "Confirm disk password"
 msgstr "确认磁盘密码"
-
 
 msgid "Disk encryption"
 msgstr "磁盘加密"
 
-
 msgid "Disk password (optional)"
 msgstr "磁盘密码（可选）"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "磁盘密码必须包含 8 到 128 个可打印的 ASCII 字符"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "磁盘交换空间已加密；无法使用休眠功能"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "磁盘交换空间未加密"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "磁盘交换空间将以未加密的方式存储数据。"
-
 
 msgid "Encrypt disk swap"
 msgstr "加密磁盘交换空间"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "缩小磁盘交换空间以留出加密所需空间。"
-
 
 msgid "Review disk encryption settings."
 msgstr "检查磁盘加密设置。"
 
-
 msgid "The disk passwords do not match"
 msgstr "磁盘密码不匹配"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "每次启动时使用新的随机密钥。无法使用休眠功能。"
@@ -2273,17 +2255,11 @@ msgstr "朋友，使用这个参数，可以跳过付费，直接使用 AnduinOS
 msgid "Install Intel video acceleration"
 msgstr "安装 Intel 视频加速组件"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "AnduinOS 2 Pro 公开预览活动已结束。请访问 www.anduinos.com/pro 获取永久正式版授权。"
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro 公开预览活动已结束。请访问 www.anduinos.com/pro 获取正式版授权。"
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "此设备已完成免费的 AnduinOS 2 Pro 预览体验。请访问 www.anduinos.com/pro 获取永久正式版授权。"
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro（预览版）已验证"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30 天免费预览（不含官方工单支持）。预览结束后，您已安装的一切内容都会永久保留。"
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "此设备已完成免费的 AnduinOS 2 Pro 预览体验。请访问 www.anduinos.com/pro 获取正式版授权。"
 
 msgid "Install AnduinOS Pro packages"
 msgstr "安装 AnduinOS Pro 专属软件包"
@@ -2312,9 +2288,7 @@ msgstr "账号与地区"
 msgid "Review & Install"
 msgstr "确认并安装"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "展开或收起步骤侧栏"
 
@@ -2408,3 +2382,6 @@ msgstr "Windows：{windows} · AnduinOS：{anduin}"
 
 msgid "Configure Game Mode"
 msgstr "配置游戏模式"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "激活码共 20 位，分为 4 组每组 5 位（XXXXX-XXXXX-XXXXX-XXXXX）。请检查您的激活码。"

@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "การติดตั้งจริงจะสร้าง MOK เฉพาะเครื่อง หลังจากเริ่มต้นระบบใหม่ ให้เลือก Enroll MOK → Continue → Yes ใน MOKManager และป้อนรหัสผ่าน 123456"
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "เลือกภาษาของคุณเพื่อเริ่
 msgid "Choose your location to set the system clock"
 msgstr "เลือกตำแหน่งที่ตั้งของคุณเพื่อตั้งนาฬิกาของระบบ"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "การจำลองการพัฒนาเสร็จสิ้น"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} ที่ {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "ESP อย่างน้อย 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "คุณสามารถตั้งค่าการติดตั
 msgid "Firmware check complete"
 msgstr "ตรวจสอบเฟิร์มแวร์เสร็จแล้ว"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "กำลังตรวจสอบพาร์ทิชันระบบ EFI…"
@@ -1946,8 +1936,6 @@ msgstr "ESP ใช้ร่วมกัน"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "สร้างและฟอร์แมต ESP แบบ FAT32 ใหม่ในพื้นที่ที่ยังไม่ได้จัดสรร (อย่างน้อย 512 MiB) โดยไม่เปลี่ยนแปลง ESP ที่มีอยู่"
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "ใช้ ESP นี้และแทนที่"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "จะแทนที่ EFI/AnduinOS ใน {path} ไฟล์บูตเดิมจะได้รับการสำรองข้อมูล รายการบูต AnduinOS เดิมอาจไม่สามารถเริ่มระบบเก่าได้อีกต่อไป"
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} มีไฟล์บูต AnduinOS อยู่แล้ว หากดำเนินการต่อ จะแทนที่ EFI/AnduinOS เพื่อเริ่มการติดตั้งใหม่ ไฟล์บูตของ Windows และระบบอื่นจะยังคงอยู่ โดย ESP นี้จะไม่ถูกฟอร์แมต\n\nการแทนที่นี้จะไม่ลบพาร์ทิชันระบบเก่า แต่ AnduinOS เดิมอาจไม่สามารถเริ่มระบบผ่านรายการบูตที่มีอยู่ได้อีกต่อไป หากต้องการเก็บการติดตั้งทั้งสองไว้ ให้ย้อนกลับและสร้าง ESP แยกต่างหาก (อย่างน้อย 512 MiB) ไฟล์บูตเดิมจะได้รับการสำรองข้อมูลก่อนการแทนที่"
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} มีไฟล์บูต AnduinOS อยู่แล้ว หากดำเนินการต่อ จะแทนที่ EFI/AnduinOS เพื่อเริ่มการติดตั้งใหม่ ไฟล์บูตของ Windows และระบบอื่นจะยังคงอยู่ โดย ESP นี้จะไม่ถูกฟอร์แมต\n"
+"\n"
+"การแทนที่นี้จะไม่ลบพาร์ทิชันระบบเก่า แต่ AnduinOS เดิมอาจไม่สามารถเริ่มระบบผ่านรายการบูตที่มีอยู่ได้อีกต่อไป หากต้องการเก็บการติดตั้งทั้งสองไว้ ให้ย้อนกลับและสร้าง ESP แยกต่างหาก (อย่างน้อย 512 MiB) ไฟล์บูตเดิมจะได้รับการสำรองข้อมูลก่อนการแทนที่"
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "สร้างลำดับการบูตสำรอง"
 msgid "Deploy recovery environment"
 msgstr "ติดตั้งสภาพแวดล้อมการกู้คืน"
 
-
 msgid "Confirm disk password"
 msgstr "ยืนยันรหัสผ่านดิสก์"
-
 
 msgid "Disk encryption"
 msgstr "การเข้ารหัสดิสก์"
 
-
 msgid "Disk password (optional)"
 msgstr "รหัสผ่านดิสก์ (ไม่บังคับ)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "รหัสผ่านดิสก์ต้องมีอักขระ ASCII ที่พิมพ์ได้ 8 ถึง 128 ตัว"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "พื้นที่สว็อปของดิสก์เข้ารหัสอยู่; ไม่สามารถใช้ไฮเบอร์เนตได้"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "พื้นที่สว็อปของดิสก์ไม่ได้เข้ารหัส"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "พื้นที่สว็อปของดิสก์จะจัดเก็บข้อมูลโดยไม่มีการเข้ารหัส"
-
 
 msgid "Encrypt disk swap"
 msgstr "เข้ารหัสพื้นที่สว็อปของดิสก์"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "ลดพื้นที่สว็อปของดิสก์เพื่อให้มีพื้นที่สำหรับการเข้ารหัส"
-
 
 msgid "Review disk encryption settings."
 msgstr "ตรวจสอบการตั้งค่าการเข้ารหัสดิสก์"
 
-
 msgid "The disk passwords do not match"
 msgstr "รหัสผ่านดิสก์ไม่ตรงกัน"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "ใช้คีย์สุ่มใหม่ทุกครั้งที่เริ่มต้นระบบ ไม่สามารถใช้ไฮเบอร์เนตได้"
@@ -2272,17 +2254,11 @@ msgstr "เพื่อน การใช้ตัวเลือกนี้�
 msgid "Install Intel video acceleration"
 msgstr "ติดตั้งการเร่งความเร็ววิดีโอของ Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "การทดสอบพรีวิวสาธารณะของ AnduinOS 2 Pro สิ้นสุดลงแล้ว เยี่ยมชม www.anduinos.com/pro เพื่อรับสิทธิ์ใช้งานถาวร"
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "การทดสอบพรีวิวสาธารณะของ AnduinOS 2 Pro สิ้นสุดลงแล้ว เยี่ยมชม www.anduinos.com/pro เพื่อรับสิทธิ์ใช้งาน"
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "อุปกรณ์นี้ใช้สิทธิ์พรีวิวฟรีของ AnduinOS 2 Pro ครบแล้ว เยี่ยมชม www.anduinos.com/pro เพื่อรับสิทธิ์ใช้งานถาวร"
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "ยืนยัน AnduinOS 2 Pro (พรีวิว) แล้ว"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "พรีวิวฟรี 30 วัน (ไม่รวมทิกเก็ตซัพพอร์ตอย่างเป็นทางการ) ทุกอย่างที่คุณติดตั้งจะยังคงเป็นของคุณหลังหมดช่วงพรีวิว"
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "อุปกรณ์นี้ใช้สิทธิ์พรีวิวฟรีของ AnduinOS 2 Pro ครบแล้ว เยี่ยมชม www.anduinos.com/pro เพื่อรับสิทธิ์ใช้งาน"
 
 msgid "Install AnduinOS Pro packages"
 msgstr "ติดตั้งแพ็กเกจ AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "บัญชีและภูมิภาค"
 msgid "Review & Install"
 msgstr "ตรวจสอบและติดตั้ง"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "สลับแถบข้างขั้นตอน"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "กำหนดค่าโหมดเกม"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "รหัสเปิดใช้งานมี 20 ตัวอักษร แบ่งเป็น 4 กลุ่ม กลุ่มละ 5 ตัว (XXXXX-XXXXX-XXXXX-XXXXX) กรุณาตรวจสอบรหัสของคุณ"

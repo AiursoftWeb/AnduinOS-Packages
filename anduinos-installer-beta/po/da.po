@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "En rigtig installation vil oprette en maskinelokal MOK. Efter genstart skal du vælge Tilmeld MOK → Fortsæt → Ja i MOKManager og indtaste adgangskoden 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Vælg dit sprog for at starte installationen"
 msgid "Choose your location to set the system clock"
 msgstr "Vælg din placering for at indstille systemuret"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Udviklingssimulation fuldført"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} ved {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "en ESP på mindst 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Du kan fortsætte med at konfigurere installationen. Firmwarekontrollen 
 msgid "Firmware check complete"
 msgstr "Firmwarekontrol fuldført"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Kontrollerer EFI-systempartition…"
@@ -1946,8 +1936,6 @@ msgstr "Delt ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Opret og formatér en ny FAT32-ESP i ikke-allokeret plads (mindst 512 MiB). Eksisterende ESP’er forbliver uændrede."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Brug denne ESP, og erstat"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS på {path} vil blive erstattet. De gamle opstartsfiler sikkerhedskopieres; den tidligere AnduinOS-opstartspost starter muligvis ikke længere det gamle system."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} indeholder allerede AnduinOS-opstartsfiler. Hvis du fortsætter, erstattes EFI/AnduinOS, så den nye installation kan startes. Windows' og andre systemers opstartsfiler bevares; denne ESP formateres ikke.\n\nDenne erstatning sletter ikke den gamle systempartition, men den gamle AnduinOS kan muligvis ikke længere startes via sin eksisterende opstartspost. Gå tilbage, og opret en separat ESP (mindst 512 MiB), hvis du vil beholde begge installationer. De gamle opstartsfiler sikkerhedskopieres, inden de erstattes."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} indeholder allerede AnduinOS-opstartsfiler. Hvis du fortsætter, erstattes EFI/AnduinOS, så den nye installation kan startes. Windows' og andre systemers opstartsfiler bevares; denne ESP formateres ikke.\n"
+"\n"
+"Denne erstatning sletter ikke den gamle systempartition, men den gamle AnduinOS kan muligvis ikke længere startes via sin eksisterende opstartspost. Gå tilbage, og opret en separat ESP (mindst 512 MiB), hvis du vil beholde begge installationer. De gamle opstartsfiler sikkerhedskopieres, inden de erstattes."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Oprette reserve-bootkæde"
 msgid "Deploy recovery environment"
 msgstr "Installer genoprettelsesmiljø"
 
-
 msgid "Confirm disk password"
 msgstr "Bekræft diskadgangskode"
-
 
 msgid "Disk encryption"
 msgstr "Diskkryptering"
 
-
 msgid "Disk password (optional)"
 msgstr "Diskadgangskode (valgfrit)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Diskadgangskoden skal indeholde 8 til 128 ASCII-tegn, der kan udskrives"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Diskens swap er krypteret; dvale er ikke tilgængelig"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Diskens swap er ikke krypteret"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Diskens swap gemmer data uden kryptering."
-
 
 msgid "Encrypt disk swap"
 msgstr "Kryptér diskens swap"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Reducer diskens swap for at gøre plads til kryptering."
-
 
 msgid "Review disk encryption settings."
 msgstr "Gennemse indstillingerne for diskkryptering."
 
-
 msgid "The disk passwords do not match"
 msgstr "Diskadgangskoderne stemmer ikke overens"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Der bruges en ny tilfældig nøgle ved hver opstart. Dvale er ikke tilgængelig."
@@ -2272,17 +2254,11 @@ msgstr "Ven, med denne indstilling kan du springe betaling over og bruge AnduinO
 msgid "Install Intel video acceleration"
 msgstr "Installér Intel-videoacceleration"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Den offentlige forhåndsvisning af AnduinOS 2 Pro er afsluttet. Besøg www.anduinos.com/pro for at få en permanent licens."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Den offentlige forhåndsvisning af AnduinOS 2 Pro er afsluttet. Besøg www.anduinos.com/pro for at få en licens."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Denne enhed har allerede gennemført sin gratis forhåndsvisning af AnduinOS 2 Pro. Besøg www.anduinos.com/pro for en permanent licens."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Forhåndsvisning) bekræftet"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30 dages gratis forhåndsvisning (officielle supportsager ikke inkluderet). Alt, hvad du installerer, forbliver dit efter forhåndsvisningen."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Denne enhed har allerede gennemført sin gratis forhåndsvisning af AnduinOS 2 Pro. Besøg www.anduinos.com/pro for at få en licens."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installer AnduinOS Pro-pakker"
@@ -2311,9 +2287,7 @@ msgstr "Konto og region"
 msgid "Review & Install"
 msgstr "Gennemgå og installér"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Vis eller skjul trinsidebjælke"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Konfigurer spiltilstand"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "Aktiveringskoder består af 20 tegn i 4 grupper á 5 (XXXXX-XXXXX-XXXXX-XXXXX). Kontrollér din kode."

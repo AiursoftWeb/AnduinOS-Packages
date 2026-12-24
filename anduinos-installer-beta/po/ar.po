@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "سيؤدي التثبيت الحقيقي إلى إنشاء MOK محلي للآلة. بعد إعادة التشغيل، اختر Enroll MOK → Continue → Yes في MOKManager وأدخل كلمة المرور 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "اختر لغتك لبدء التثبيت"
 msgid "Choose your location to set the system clock"
 msgstr "اختر موقعك لضبط ساعة النظام"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "اكتملت محاكاة التطوير"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} عند {start} ميجابايت"
 msgid "an ESP of at least 512 MiB"
 msgstr "قسم ESP بسعة 512 MiB على الأقل"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "يمكنك متابعة إعداد التثبيت. يجب أن ينجح 
 msgid "Firmware check complete"
 msgstr "اكتمل فحص البرنامج الثابت"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "جارٍ فحص قسم نظام EFI…"
@@ -1946,8 +1936,6 @@ msgstr "قسم ESP مشترك"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "إنشاء قسم ESP جديد وتهيئته بنظام FAT32 في مساحة غير مخصصة (512 MiB على الأقل). تبقى أقسام ESP الحالية دون تغيير."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "استخدم قسم ESP هذا واستبدل الملفات"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "سيُستبدل EFI/AnduinOS على {path}. ستُنسخ ملفات الإقلاع القديمة احتياطيًا؛ وقد لا يعود إدخال إقلاع AnduinOS السابق قادرًا على بدء تشغيل النظام القديم."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "يحتوي {path} بالفعل على ملفات إقلاع AnduinOS. سيؤدي المتابعة إلى استبدال EFI/AnduinOS لبدء التثبيت الجديد. ستُحفظ ملفات إقلاع Windows والأنظمة الأخرى؛ ولن تتم تهيئة قسم ESP هذا.\n\nلا يؤدي هذا الاستبدال إلى حذف قسم النظام القديم، لكن قد يتعذر بدء تشغيل AnduinOS القديم عبر إدخال الإقلاع الحالي. لإبقاء كلا التثبيتين، ارجع وأنشئ قسم ESP منفصلًا (بحجم لا يقل عن 512 MiB). ستُنسخ ملفات الإقلاع القديمة احتياطيًا قبل استبدالها."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"يحتوي {path} بالفعل على ملفات إقلاع AnduinOS. سيؤدي المتابعة إلى استبدال EFI/AnduinOS لبدء التثبيت الجديد. ستُحفظ ملفات إقلاع Windows والأنظمة الأخرى؛ ولن تتم تهيئة قسم ESP هذا.\n"
+"\n"
+"لا يؤدي هذا الاستبدال إلى حذف قسم النظام القديم، لكن قد يتعذر بدء تشغيل AnduinOS القديم عبر إدخال الإقلاع الحالي. لإبقاء كلا التثبيتين، ارجع وأنشئ قسم ESP منفصلًا (بحجم لا يقل عن 512 MiB). ستُنسخ ملفات الإقلاع القديمة احتياطيًا قبل استبدالها."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "إنشاء سلسلة إقلاع احتياطية"
 msgid "Deploy recovery environment"
 msgstr "نشر بيئة الاسترداد"
 
-
 msgid "Confirm disk password"
 msgstr "تأكيد كلمة مرور القرص"
-
 
 msgid "Disk encryption"
 msgstr "تشفير القرص"
 
-
 msgid "Disk password (optional)"
 msgstr "كلمة مرور القرص (اختياري)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "يجب أن تتكون كلمة مرور القرص من 8 إلى 128 حرفًا قابلاً للطباعة من ASCII"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "مساحة التبديل على القرص مشفّرة؛ الإسبات غير متاح"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "مساحة التبديل على القرص غير مشفّرة"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "ستُخزَّن البيانات في مساحة التبديل على القرص دون تشفير."
-
 
 msgid "Encrypt disk swap"
 msgstr "تشفير مساحة التبديل على القرص"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "قلّل مساحة التبديل على القرص لتوفير مساحة للتشفير."
-
 
 msgid "Review disk encryption settings."
 msgstr "راجع إعدادات تشفير القرص."
 
-
 msgid "The disk passwords do not match"
 msgstr "كلمتا مرور القرص غير متطابقتين"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "يُستخدم مفتاح عشوائي جديد عند كل بدء تشغيل. الإسبات غير متاح."
@@ -2272,17 +2254,11 @@ msgstr "صديقي، يتيح لك استخدام هذا الخيار تخطي �
 msgid "Install Intel video acceleration"
 msgstr "تثبيت تسريع الفيديو من Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "انتهت المعاينة العامة لـ AnduinOS 2 Pro. قم بزيارة www.anduinos.com/pro للحصول على ترخيص دائم."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "انتهت المعاينة العامة لـ AnduinOS 2 Pro. قم بزيارة www.anduinos.com/pro للحصول على ترخيص."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "أكمل هذا الجهاز بالفعل فترة المعاينة المجانية لـ AnduinOS 2 Pro. قم بزيارة www.anduinos.com/pro للحصول على ترخيص دائم."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "تم التحقق من AnduinOS 2 Pro (معاينة)"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "معاينة مجانية لمدة 30 يومًا (لا تشمل تذاكر الدعم الرسمي). سيبقى كل ما تثبته ملكًا لك بعد انتهاء المعاينة."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "أكمل هذا الجهاز بالفعل فترة المعاينة المجانية لـ AnduinOS 2 Pro. قم بزيارة www.anduinos.com/pro للحصول على ترخيص."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "تثبيت حزم AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "الحساب والمنطقة"
 msgid "Review & Install"
 msgstr "المراجعة والتثبيت"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "إظهار أو إخفاء الشريط الجانبي للخطوات"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows: {windows} · AnduinOS: {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "تهيئة وضع الألعاب"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "تتكون رموز التفعيل من 20 حرفاً في 4 مجموعات من 5 أحرف (XXXXX-XXXXX-XXXXX-XXXXX). يرجى التحقق من الرمز."

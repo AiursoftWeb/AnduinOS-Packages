@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Une installation réelle créera un MOK local à la machine. Après redémarrage, choisissez Enroll MOK → Continuer → Oui dans MOKManager et saisissez le mot de passe 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Choisissez votre langue pour commencer l'installation"
 msgid "Choose your location to set the system clock"
 msgstr "Choisissez votre emplacement pour régler l'horloge système"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Simulation de développement terminée"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} à {start} Mio"
 msgid "an ESP of at least 512 MiB"
 msgstr "une ESP d’au moins 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Vous pouvez continuer à configurer l’installation. La vérification d
 msgid "Firmware check complete"
 msgstr "Vérification du micrologiciel terminée"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Vérification de la partition système EFI…"
@@ -1946,8 +1936,6 @@ msgstr "ESP partagée"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Créer et formater une nouvelle ESP FAT32 dans l’espace non alloué (au moins 512 MiB). Les ESP existantes restent inchangées."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Utiliser cette ESP et remplacer les fichiers"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS sur {path} sera remplacé. Les anciens fichiers de démarrage seront sauvegardés ; l’entrée de démarrage AnduinOS précédente risque de ne plus démarrer l’ancien système."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} contient déjà des fichiers de démarrage AnduinOS. Si vous continuez, EFI/AnduinOS sera remplacé pour démarrer la nouvelle installation. Les fichiers de démarrage de Windows et des autres systèmes seront préservés ; cette ESP ne sera pas formatée.\n\nCe remplacement ne supprime pas l’ancienne partition système, mais l’ancien AnduinOS risque de ne plus démarrer via son entrée de démarrage existante. Pour conserver les deux installations, revenez en arrière et créez une ESP distincte (d’au moins 512 MiB). Les anciens fichiers de démarrage seront sauvegardés avant le remplacement."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} contient déjà des fichiers de démarrage AnduinOS. Si vous continuez, EFI/AnduinOS sera remplacé pour démarrer la nouvelle installation. Les fichiers de démarrage de Windows et des autres systèmes seront préservés ; cette ESP ne sera pas formatée.\n"
+"\n"
+"Ce remplacement ne supprime pas l’ancienne partition système, mais l’ancien AnduinOS risque de ne plus démarrer via son entrée de démarrage existante. Pour conserver les deux installations, revenez en arrière et créez une ESP distincte (d’au moins 512 MiB). Les anciens fichiers de démarrage seront sauvegardés avant le remplacement."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Créer la chaîne de démarrage de secours"
 msgid "Deploy recovery environment"
 msgstr "Déployer l’environnement de récupération"
 
-
 msgid "Confirm disk password"
 msgstr "Confirmer le mot de passe du disque"
-
 
 msgid "Disk encryption"
 msgstr "Chiffrement du disque"
 
-
 msgid "Disk password (optional)"
 msgstr "Mot de passe du disque (facultatif)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Le mot de passe du disque doit contenir entre 8 et 128 caractères ASCII imprimables"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "L'espace d'échange du disque est chiffré ; la mise en veille prolongée n'est pas disponible"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "L'espace d'échange du disque n'est pas chiffré"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "L'espace d'échange du disque stockera les données sans chiffrement."
-
 
 msgid "Encrypt disk swap"
 msgstr "Chiffrer l'espace d'échange du disque"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Réduisez l'espace d'échange du disque pour laisser de la place au chiffrement."
-
 
 msgid "Review disk encryption settings."
 msgstr "Vérifiez les paramètres de chiffrement du disque."
 
-
 msgid "The disk passwords do not match"
 msgstr "Les mots de passe du disque ne correspondent pas"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Utilise une nouvelle clé aléatoire à chaque démarrage. La mise en veille prolongée n'est pas disponible."
@@ -2272,17 +2254,11 @@ msgstr "Ami, cette option vous permet d'ignorer le paiement et d'utiliser direct
 msgid "Install Intel video acceleration"
 msgstr "Installer l’accélération vidéo Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "L’aperçu public d’AnduinOS 2 Pro est terminé. Visitez www.anduinos.com/pro pour obtenir une licence permanente."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "L’aperçu public d’AnduinOS 2 Pro est terminé. Visitez www.anduinos.com/pro pour obtenir une licence."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Cet appareil a déjà terminé son aperçu gratuit d’AnduinOS 2 Pro. Visitez www.anduinos.com/pro pour obtenir une licence permanente."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Aperçu) vérifié"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Aperçu gratuit de 30 jours (tickets d’assistance officielle non inclus). Tout ce que vous installez vous appartient toujours après la fin de l’aperçu."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Cet appareil a déjà terminé son aperçu gratuit d’AnduinOS 2 Pro. Visitez www.anduinos.com/pro pour obtenir une licence."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Installer les paquets AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Compte et région"
 msgid "Review & Install"
 msgstr "Vérifier et installer"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Afficher ou masquer la barre d'étapes"
 
@@ -2407,3 +2381,6 @@ msgstr "Windows : {windows} · AnduinOS : {anduin}"
 
 msgid "Configure Game Mode"
 msgstr "Configurer le mode Jeu"
+
+msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
+msgstr "Les codes d’activation comportent 20 caractères répartis en 4 groupes de 5 (XXXXX-XXXXX-XXXXX-XXXXX). Veuillez vérifier votre code."

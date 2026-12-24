@@ -20,8 +20,10 @@ from .client import (
     precheck_online,
 )
 from .code import (
+    CODE_LENGTH,
     code_suffix,
     compute_hash64,
+    count_code_chars,
     format_code,
     format_code_partial,
     normalize_code,
@@ -89,6 +91,7 @@ __all__ = [
     "ActivationResult",
     "ArchiveVerificationResult",
     "BoardModelIdentity",
+    "CODE_LENGTH",
     "DEFAULT_ARCHIVE_DIR",
     "DEFAULT_SERVER_URL",
     "EXPLICIT_REJECTION_CODES",
@@ -125,6 +128,7 @@ __all__ = [
     "collect_board_model_identity",
     "collect_hardware_identity_privileged",
     "compute_hash64",
+    "count_code_chars",
     "detect_pro_entitlements",
     "format_code",
     "format_code_partial",
