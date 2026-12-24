@@ -90,43 +90,6 @@ pub fn is_available_at(path: &Path) -> bool {
     path.is_file()
 }
 
-/// Pure check on `/etc/os-release` content: `anduinos-uresourced` is shipped on
-/// AnduinOS 2.0+ (`resolute`, `stonking`, ...) and is not packaged for AnduinOS 1.x (`noble`).
-pub fn supports_uresourced_for_os_release(content: &str) -> bool {
-    let mut ubuntu_codename: Option<String> = None;
-    let mut version_codename: Option<String> = None;
-    for raw_line in content.lines() {
-        let line = raw_line.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        if let Some((key, val)) = line.split_once('=') {
-            let unquoted = val.trim().trim_matches('"').trim_matches('\'').to_string();
-            match key.trim() {
-                "UBUNTU_CODENAME" => ubuntu_codename = Some(unquoted),
-                "VERSION_CODENAME" => version_codename = Some(unquoted),
-                _ => {}
-            }
-        }
-    }
-    let codename = ubuntu_codename.or(version_codename);
-    !matches!(codename.as_deref(), Some("noble"))
-}
-
-/// Whether the Memory Protection tab should be shown in the sidebar.
-/// Always shown on AnduinOS 2.0+ (offering one-click install if `anduinos-uresourced`
-/// is missing), while staying hidden on AnduinOS 1.x (`noble`) where `anduinos-uresourced`
-/// is not packaged unless the helper is already installed.
-pub fn should_show_tab() -> bool {
-    if is_available() {
-        return true;
-    }
-    match std::fs::read_to_string("/etc/os-release") {
-        Ok(content) => supports_uresourced_for_os_release(&content),
-        Err(_) => true,
-    }
-}
-
 /// Parse a systemd/uresourced memory specification (`250M`, `1G`, `10%`, `262144K`, raw bytes)
 /// into MiB, matching `/usr/lib/anduinos-uresourced/helper`.
 pub fn parse_memory_to_mib(raw: &str, total_ram_bytes: u64) -> Option<f64> {
@@ -636,22 +599,5 @@ mod tests {
         let (out, outcome) = collect_events(rx);
         assert!(out.contains("boom"));
         assert!(matches!(outcome, InstallOutcome::Failed(_)));
-    }
-
-    #[test]
-    fn os_release_support_hides_missing_tab_only_on_noble() {
-        assert!(!supports_uresourced_for_os_release(
-            "NAME=\"AnduinOS\"\nVERSION_CODENAME=noble\nUBUNTU_CODENAME=noble\n"
-        ));
-        assert!(!supports_uresourced_for_os_release(
-            "UBUNTU_CODENAME=\"noble\"\n"
-        ));
-        assert!(supports_uresourced_for_os_release(
-            "NAME=\"AnduinOS\"\nVERSION_CODENAME=resolute\nUBUNTU_CODENAME=resolute\n"
-        ));
-        assert!(supports_uresourced_for_os_release(
-            "VERSION_CODENAME=stonking\nUBUNTU_CODENAME=stonking\n"
-        ));
-        assert!(supports_uresourced_for_os_release(""));
     }
 }
