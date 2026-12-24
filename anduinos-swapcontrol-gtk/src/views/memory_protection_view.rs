@@ -1056,7 +1056,7 @@ mod tests {
         assert_eq!(ok_dialog.progress_bar.fraction(), 1.0);
         ok_dialog.window.close();
 
-        // 13. Main window always displays the Memory Protection sidebar row and page
+        // 13. Main window sidebar visibility matches resource_protection::should_show_tab()
         let app = crate::application::SwapcontrolApplication::new();
         let _ = app.register(None::<&gtk::gio::Cancellable>);
         let main_win = crate::window::SwapcontrolWindow::new(&app);
@@ -1071,10 +1071,15 @@ mod tests {
             }
             idx += 1;
         }
-        assert!(found_row, "Memory Protection sidebar row must always be present");
-        assert!(
+        let expected_tab = resource_protection::should_show_tab();
+        assert_eq!(
+            found_row, expected_tab,
+            "Memory Protection sidebar row presence must match should_show_tab()"
+        );
+        assert_eq!(
             main_win.imp().memory_protection_view.borrow().is_some(),
-            "MemoryProtectionView must always be mounted in stack"
+            expected_tab,
+            "MemoryProtectionView mount state must match should_show_tab()"
         );
         main_win.close();
     }

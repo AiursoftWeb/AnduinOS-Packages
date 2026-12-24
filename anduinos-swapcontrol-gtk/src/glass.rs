@@ -10,7 +10,13 @@
 //! - Zero-CSS degradation safe: structural margins live on GTK widgets,
 //!   and status indicators / hardware maps are drawn via Cairo.
 
+use std::cell::Cell;
+
 use adw::prelude::*;
+
+thread_local! {
+    static CSS_REGISTERED: Cell<bool> = const { Cell::new(false) };
+}
 
 pub const GLASS_CSS: &str = r#"
 window.swap-window {
@@ -224,16 +230,21 @@ pub fn apply_glass_window<W: IsA<gtk::Window>>(window: &W) {
     let gtk_win: &gtk::Window = window.upcast_ref();
     gtk_win.add_css_class("swap-window");
 
-    if let Some(display) = gtk::gdk::Display::default() {
-        let provider = gtk::CssProvider::new();
-        #[allow(deprecated)]
-        provider.load_from_data(GLASS_CSS);
-        gtk::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
-        );
-    }
+    CSS_REGISTERED.with(|registered| {
+        if !registered.get() {
+            if let Some(display) = gtk::gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                #[allow(deprecated)]
+                provider.load_from_data(GLASS_CSS);
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+                registered.set(true);
+            }
+        }
+    });
 
     sync_color_scheme(gtk_win, style_manager.is_dark());
     let weak_win = gtk_win.downgrade();
