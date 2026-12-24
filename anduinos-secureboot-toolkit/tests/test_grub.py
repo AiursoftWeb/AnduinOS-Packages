@@ -591,6 +591,31 @@ class GrubSigningTests(unittest.TestCase):
                 setattr(self.runner, field, False if field == "modified" else "anduinos-grub")
         self.assertFalse(any(command[0] == "sbsign" for command in self.runner.calls))
 
+    def test_dpkg_verify_timeout_or_error_reports_real_failure_not_modification(self):
+        timeout_msg = "Command '['dpkg', '--verify', 'anduinos-grub']' timed out after 90 seconds"
+        orig_run = self.runner.run
+
+        def fail_verify(command, timeout=30):
+            if command[:2] == ["dpkg", "--verify"]:
+                self.runner.calls.append(command)
+                self.assertEqual(timeout, 90)
+                return subprocess.CompletedProcess(command, 127, "", timeout_msg)
+            return orig_run(command, timeout=timeout)
+
+        with patch.object(self.runner, "run", side_effect=fail_verify):
+            with self.assertRaises(ValueError) as err:
+                self.prepare()
+        self.assertIn("Bootloader package verification failed for anduinos-grub", str(err.exception))
+        self.assertIn("timed out after 90 seconds", str(err.exception))
+        self.assertNotIn("was modified", str(err.exception))
+        self.assertFalse(any(command[0] == "sbsign" for command in self.runner.calls))
+
+    def test_prepare_image_verifies_anduinos_grub_package_only_once_with_bootnext(self):
+        self.runner.calls.clear()
+        self.prepare()
+        verify_calls = [c for c in self.runner.calls if c[:2] == ["dpkg", "--verify"]]
+        self.assertEqual(verify_calls, [["dpkg", "--verify", "anduinos-grub"]])
+
     def test_package_replacement_cannot_remove_desktop_or_kernel(self):
         with patch.object(grub.boot_chain, "resolve_target"):
             for package in ("anduinos-desktop", "linux-generic-hwe-26.04", "nvidia-driver-595"):

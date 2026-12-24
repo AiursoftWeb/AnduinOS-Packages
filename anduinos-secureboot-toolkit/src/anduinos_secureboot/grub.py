@@ -106,7 +106,7 @@ def signing_material(runner, *, first_install=False):
     return key, cert
 
 
-def package_payload(path, runner, owners):
+def package_payload(path, runner, owners, *, _verified_packages=None):
     """Refuse locally modified inputs; verify only the immutable EFI payload."""
     safe_path(path)
     owner = boot_chain.command(runner, ["dpkg-query", "--search", str(path)]).strip()
@@ -115,8 +115,17 @@ def package_payload(path, runner, owners):
     package = owner.split(": /", 1)[0]
     if package.split(":")[0] not in owners:
         raise ValueError(f"Unexpected bootloader payload owner: {path}")
-    checked = runner.run(["dpkg", "--verify", package], timeout=60)
-    if checked.returncode or any(str(path) in line for line in checked.stdout.splitlines()):
+    if _verified_packages is not None and package in _verified_packages:
+        checked = _verified_packages[package]
+    else:
+        checked = runner.run(["dpkg", "--verify", package], timeout=90)
+        if _verified_packages is not None:
+            _verified_packages[package] = checked
+    if checked.returncode:
+        detail = (checked.stderr or checked.stdout).strip()
+        suffix = f": {detail}" if detail else f" (exit {checked.returncode})"
+        raise ValueError(f"Bootloader package verification failed for {package}{suffix}")
+    if any(str(path) in line for line in checked.stdout.splitlines()):
         raise ValueError(f"Package bootloader payload was modified: {path}")
     if not path.is_file():
         raise ValueError(f"Bootloader payload is missing: {path}")
@@ -146,10 +155,11 @@ def prepare_image(runner, *, first_install=False, source=None, store=STORE):
     source = source if source is not None else source_image(runner)
     suffix, _, _ = boot_chain.efi_architecture(runner)
     key, certificate = signing_material(runner, first_install=first_install)
-    package_payload(source, runner, {"anduinos-grub"})
+    verified_packages = {}
+    package_payload(source, runner, {"anduinos-grub"}, _verified_packages=verified_packages)
     bootnext_src = _optional_bootnext_source(runner, source=source)
     if bootnext_src is not None:
-        package_payload(bootnext_src, runner, {"anduinos-grub"})
+        package_payload(bootnext_src, runner, {"anduinos-grub"}, _verified_packages=verified_packages)
     safe_path(store)
     store.mkdir(parents=True, exist_ok=True, mode=0o755)
     image, public = store / f"grub{suffix}.efi", store / "certificate.der"
@@ -304,14 +314,15 @@ def verify_first_install(runner, esp=boot_chain.ESP):
     safe_path(vendor)
     source = source_image(runner)
     if source.parent.exists():
-        package_payload(source, runner, {"anduinos-grub"})
+        verified_packages = {}
+        package_payload(source, runner, {"anduinos-grub"}, _verified_packages=verified_packages)
         deployed = vendor / f"grub{suffix}.efi"
         safe_path(deployed)
         certificate = _first_install_certificate(runner)
         verify_signature(deployed, certificate, runner)
         bootnext_src = _optional_bootnext_source(runner, source=source)
         if bootnext_src is not None:
-            package_payload(bootnext_src, runner, {"anduinos-grub"})
+            package_payload(bootnext_src, runner, {"anduinos-grub"}, _verified_packages=verified_packages)
             deployed_bootnext = vendor / bootnext_src.name
             safe_path(deployed_bootnext)
             verify_signature(deployed_bootnext, certificate, runner)
@@ -321,7 +332,7 @@ def verify_first_install(runner, esp=boot_chain.ESP):
                     raise ValueError(f"Installed BootNext helper differs from prepared image: {deployed_bootnext}")
         sources = shim_companions(runner)
         for path in sources.values():
-            package_payload(path, runner, {"anduinos-shim-signed"})
+            package_payload(path, runner, {"anduinos-shim-signed"}, _verified_packages=verified_packages)
     else:
         # Preserve installations using the official Ubuntu signed GRUB.
         sources, machine = boot_chain.payloads(runner)
