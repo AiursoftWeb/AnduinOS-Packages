@@ -35,7 +35,7 @@ class ActualMatcherTests(unittest.TestCase):
                     namespace['DISTRO_ID'] = 'AnduinOS'
                     namespace['DISTRO_CODENAME'] = codename
                     rules = self.module['get_allowed_origins']()
-                    self.assertEqual(len(rules), 4)
+                    self.assertEqual(len(rules), 6)
 
                     def allowed(origin, suite, site=host):
                         record = SimpleNamespace(origin=origin, archive=suite,
@@ -45,6 +45,9 @@ class ActualMatcherTests(unittest.TestCase):
 
                     self.assertTrue(allowed('Ubuntu', codename, 'archive.ubuntu.com'))
                     self.assertTrue(allowed('Ubuntu', codename + '-security', 'security.ubuntu.com'))
+                    self.assertTrue(allowed('Ubuntu', codename + '-updates', 'archive.ubuntu.com'))
+                    self.assertTrue(allowed('Ubuntu', codename + '-updates', 'mirrors.ustc.edu.cn'))
+                    self.assertTrue(allowed('Ubuntu', codename + '-backports', 'archive.ubuntu.com'))
                     for suffix in ('-addon', '-webapps'):
                         suite = codename + suffix
                         self.assertTrue(allowed('Aiursoft Apkg', suite))
@@ -52,8 +55,7 @@ class ActualMatcherTests(unittest.TestCase):
                         for foreign in foreign_hosts:
                             self.assertFalse(allowed('Aiursoft Apkg', suite, foreign))
                         self.assertFalse(allowed('Unrelated vendor', suite))
-                    for suffix in ('-updates', '-backports', '-proposed'):
-                        self.assertFalse(allowed('Ubuntu', codename + suffix))
+                    self.assertFalse(allowed('Ubuntu', codename + '-proposed', 'archive.ubuntu.com'))
                     self.assertFalse(allowed('Aiursoft Apkg', 'other-addon'))
                     self.assertFalse(allowed('Aiursoft Apkg', codename + '-testing'))
 

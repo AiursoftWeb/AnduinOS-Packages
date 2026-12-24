@@ -1,8 +1,14 @@
 // Add defaults without clearing administrator-defined upgrade rules.
 // Match the official host too: the Apkg Origin is shared by other servers.
+// Mirror the full set of default Ubuntu + AnduinOS suites so background
+// upgrades see the same dependency graph as manual `apt upgrade` (Ubuntu's
+// -backports sets NotAutomatic: yes + ButAutomaticUpgrades: yes, so APT only
+// upgrades backported packages the user explicitly opted into).
 Unattended-Upgrade::Origins-Pattern {
     "o=Ubuntu,a=${distro_codename}";
     "o=Ubuntu,a=${distro_codename}-security";
+    "o=Ubuntu,a=${distro_codename}-updates";
+    "o=Ubuntu,a=${distro_codename}-backports";
     "o=Aiursoft Apkg,a=${distro_codename}-addon,site=packages.anduinos.com";
     "o=Aiursoft Apkg,a=${distro_codename}-webapps,site=packages.anduinos.com";
 };
