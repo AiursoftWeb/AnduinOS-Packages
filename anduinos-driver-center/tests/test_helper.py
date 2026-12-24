@@ -656,6 +656,106 @@ class HelperTests(unittest.TestCase):
             ],
         )
 
+    def test_nvidia_driver_purge_packages_excludes_container_and_firmware_packages(self):
+        installed = [
+            "libnvidia-cfg1-595:amd64",
+            "libnvidia-common-595",
+            "libnvidia-compute-595:amd64",
+            "libnvidia-container1:amd64",
+            "libnvidia-container-tools",
+            "libnvidia-decode-595:amd64",
+            "libnvidia-egl-wayland1:amd64",
+            "libnvidia-encode-595:amd64",
+            "libnvidia-extra-595:amd64",
+            "libnvidia-fbc1-595:amd64",
+            "libnvidia-gl-595:amd64",
+            "linux-firmware-nvidia-graphics",
+            "linux-modules-nvidia-595-open-7.0.0-48-generic",
+            "linux-modules-nvidia-595-open-generic-hwe-26.04",
+            "nvidia-compute-utils-595",
+            "nvidia-container-toolkit",
+            "nvidia-container-toolkit-base",
+            "nvidia-driver-595-open",
+            "nvidia-firmware-595-595.112.07",
+            "nvidia-kernel-common-595",
+            "nvidia-kernel-source-595-open",
+            "nvidia-prime",
+            "nvidia-settings",
+            "nvidia-utils-595",
+            "xserver-xorg-video-nvidia-595",
+        ]
+        selected = driver_helper.nvidia_driver_purge_packages(installed)
+        self.assertNotIn("nvidia-container-toolkit", selected)
+        self.assertNotIn("nvidia-container-toolkit-base", selected)
+        self.assertNotIn("libnvidia-container1:amd64", selected)
+        self.assertNotIn("libnvidia-container-tools", selected)
+        self.assertNotIn("linux-firmware-nvidia-graphics", selected)
+        self.assertIn("nvidia-driver-595-open", selected)
+        self.assertIn("nvidia-kernel-common-595", selected)
+        self.assertIn("linux-modules-nvidia-595-open-7.0.0-48-generic", selected)
+        self.assertIn("libnvidia-gl-595:amd64", selected)
+        self.assertIn("libnvidia-egl-wayland1:amd64", selected)
+        self.assertIn("nvidia-prime", selected)
+        self.assertIn("nvidia-settings", selected)
+        self.assertEqual(len(selected), 20)
+
+    def test_switching_to_open_source_nouveau_purges_nvidia_stack_offline(self):
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"nvidia-driver-595-open", "xserver-xorg-video-nouveau"},
+            ),
+            patch.object(
+                driver_helper,
+                "nvidia_driver_purge_packages",
+                return_value=[
+                    "libnvidia-gl-595:amd64",
+                    "nvidia-driver-595-open",
+                    "nvidia-kernel-common-595",
+                ],
+            ),
+            patch.object(
+                driver_helper.os,
+                "uname",
+                return_value=types.SimpleNamespace(release="7.0.0-48-generic"),
+            ),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.install_driver("xserver-xorg-video-nouveau")
+        update.assert_not_called()
+        self.assertEqual(
+            run.call_args_list,
+            [
+                call([
+                    "apt-get",
+                    "purge",
+                    "-y",
+                    "libnvidia-gl-595:amd64",
+                    "nvidia-driver-595-open",
+                    "nvidia-kernel-common-595",
+                ]),
+                call(["depmod", "-a", "7.0.0-48-generic"]),
+            ],
+        )
+
+    def test_switching_to_open_source_nouveau_is_clean_noop_without_nvidia_packages(self):
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"xserver-xorg-video-nouveau"},
+            ),
+            patch.object(driver_helper, "nvidia_driver_purge_packages", return_value=[]),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            driver_helper.install_driver("xserver-xorg-video-nouveau")
+        update.assert_not_called()
+        run.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

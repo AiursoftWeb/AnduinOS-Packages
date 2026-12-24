@@ -1252,3 +1252,118 @@ class WindowScanTests(unittest.TestCase):
                 self.assertIn("All Systems Ready", hero_labels)
             finally:
                 window.destroy()
+
+    def test_graphics_page_diagnoses_secure_boot_block_unbound_and_allows_open_source_switch(self):
+        from anduinos_driver_center.encryption import EncryptionState
+        from anduinos_driver_center.recovery import RecoveryState
+
+        ready_sb = self._ready_secure_boot()
+        unready_sb = replace(ready_sb, enabled=True, enrolled=False, status=SecureBootStatus.ENABLED)
+        audio_ok = AudioState(
+            PackageState("firmware-sof-anduinos", True, "1"),
+            PackageState("alsa-ucm-conf-anduinos", True, "1"),
+            True, True, (), (),
+        )
+        printing_ok = PrintingState(True, True, (), (), None, (), (), (), ())
+        xbox = XboxState(XboxStatus.NOT_INSTALLED, False, False, False, None, False)
+        dkms = DkmsState()
+        recovery = RecoveryState(
+            False, (), PackageState("anduinos-recovery-env", False, None), None, False, False
+        )
+        options = (
+            DriverOption("nvidia-driver-595-open", "distro non-free recommended", recommended=True, installed=True),
+            DriverOption("xserver-xorg-video-nouveau", "distro free builtin", free=True, builtin=True),
+        )
+
+        def descendants(widget):
+            yield widget
+            child = widget.get_first_child()
+            while child:
+                yield from descendants(child)
+                child = child.get_next_sibling()
+
+        with patch.object(app.DriverCenterWindow, "refresh"), \
+             patch.object(app.FirmwareManager, "start"), \
+             patch.object(app.ComputerPage, "reload"), \
+             patch.object(app, "_", side_effect=lambda text: text):
+            window = app.DriverCenterWindow(self.application, has_pro_entitlement=False)
+            try:
+                # 1. Secure-Boot-blocked NVIDIA must show Support needs attention (NOT Reboot Required),
+                #    show a single Secure Boot banner, AND still allow switching to built-in open source!
+                blocked_device = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:01:00.0",
+                    "NVIDIA Corporation",
+                    "GA107 [GeForce RTX 3050 6GB]",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=False,
+                    active_driver_error="NVIDIA kernel module is blocked by Secure Boot",
+                    nvidia_module_available=True,
+                    nvidia_load_issue="secure-boot-blocked",
+                    options=options,
+                )
+                home = window._home_page(
+                    GraphicsScan(devices=(blocked_device,)),
+                    unready_sb, xbox, audio_ok, printing_ok, dkms, recovery, EncryptionState(),
+                )
+                labels = [w.get_label() for w in descendants(home) if isinstance(w, Gtk.Label)]
+                self.assertIn("Support needs attention", labels)
+                self.assertIn("NVIDIA kernel module is blocked by Secure Boot", labels)
+                self.assertNotIn("Reboot Required", labels)
+
+                gpu_page = window._graphics_page(blocked_device, unready_sb)
+                banners = [w for w in descendants(gpu_page) if isinstance(w, Adw.Banner)]
+                self.assertEqual(len(banners), 1)
+                self.assertEqual(banners[0].get_button_label(), "Secure Boot")
+                self.assertIn("Blocked", banners[0].get_title())
+                with patch.object(window, "_select_page") as select_page:
+                    banners[0].emit("button-clicked")
+                    select_page.assert_called_once_with("secure-boot")
+
+                # Built-in open-source option stays selectable and enables Apply Changes even when Secure Boot is unready.
+                apply_btn = next(
+                    w for w in descendants(gpu_page)
+                    if isinstance(w, Gtk.Button) and w.get_label() == "Apply Changes"
+                )
+                self.assertFalse(apply_btn.get_sensitive())
+                nouveau_row = next(
+                    w for w in descendants(gpu_page)
+                    if isinstance(w, app.Adw.ActionRow) and w.get_title() == "xserver-xorg-video-nouveau"
+                )
+                nouveau_radio = next(
+                    w for w in descendants(nouveau_row) if isinstance(w, Gtk.CheckButton)
+                )
+                nouveau_radio.set_active(True)
+                self.assertTrue(apply_btn.get_sensitive())
+                with patch.object(window, "_run_action") as run_action:
+                    apply_btn.emit("clicked")
+                run_action.assert_called_once()
+                self.assertEqual(run_action.call_args.args[1], ["install", "xserver-xorg-video-nouveau"])
+
+                # 2. Unbound NVIDIA when Secure Boot is unready offers Switch to Open Source directly.
+                unbound_device = replace(
+                    blocked_device,
+                    nvidia_load_issue="unbound-driver",
+                    active_driver_error="NVIDIA driver is installed, but no kernel driver is bound to this device",
+                )
+                unbound_page = window._graphics_page(unbound_device, unready_sb)
+                unbound_banners = [w for w in descendants(unbound_page) if isinstance(w, Adw.Banner)]
+                switch_banner = next(b for b in unbound_banners if b.get_button_label() == "Switch to Open Source")
+                self.assertIn("Not loaded", switch_banner.get_title())
+                with patch.object(window, "_run_action") as run_action:
+                    switch_banner.emit("button-clicked")
+                run_action.assert_called_once()
+                self.assertEqual(run_action.call_args.args[1], ["install", "xserver-xorg-video-nouveau"])
+
+                # 3. Unbound NVIDIA when Secure Boot is ready offers Repair & Reinstall.
+                unbound_ready_page = window._graphics_page(unbound_device, ready_sb)
+                repair_banner = next(
+                    b for b in descendants(unbound_ready_page)
+                    if isinstance(b, Adw.Banner) and b.get_button_label() == "Repair & Reinstall"
+                )
+                with patch.object(window, "_run_action") as run_action:
+                    repair_banner.emit("button-clicked")
+                run_action.assert_called_once()
+                self.assertEqual(run_action.call_args.args[1], ["repair-nvidia", "nvidia-driver-595-open"])
+            finally:
+                window.destroy()

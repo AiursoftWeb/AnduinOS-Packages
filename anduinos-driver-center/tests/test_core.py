@@ -760,6 +760,105 @@ driver   : xserver-xorg-video-nouveau - distro free builtin
         self.assertEqual(without_rules.status, XboxStatus.NOT_INSTALLED)
         self.assertFalse(without_rules.controller_rules_installed)
 
+    def test_enrich_graphics_diagnostics_classifies_dkms_secure_boot_and_prebuilt_unbound(self):
+        from anduinos_driver_center.core import (
+            DriverOption,
+            GraphicsScan,
+            HardwareDevice,
+            enrich_graphics_diagnostics,
+        )
+        from anduinos_secureboot import DkmsState, ModuleState, SecureBootState, SecureBootStatus
+
+        unbound = HardwareDevice(
+            "/sys/devices/pci0000:00/0000:01:00.0",
+            "NVIDIA Corporation",
+            "GA107 [GeForce RTX 3050 6GB]",
+            active_driver=None,
+            driver_state_known=True,
+            active_driver_healthy=False,
+            active_driver_error="No kernel driver is bound to this device",
+            nvidia_module_available=True,
+            options=(
+                DriverOption("nvidia-driver-595-open", "distro non-free recommended", recommended=True, installed=True),
+                DriverOption("xserver-xorg-video-nouveau", "distro free builtin", free=True, builtin=True),
+            ),
+        )
+        sb_enabled = SecureBootState(
+            enabled=True,
+            key_present=True,
+            certificate_present=True,
+            enrolled=True,
+            certificate_serial="aaaa",
+            enrollment_pending=False,
+            dkms_available=True,
+            headers_available=True,
+            configuration_present=True,
+            status=SecureBootStatus.ENABLED,
+            enrolled_certificate_serials=("aaaa",),
+        )
+
+        # 1. Untrusted DKMS nvidia module -> secure-boot-blocked
+        untrusted_dkms = DkmsState(
+            modules=("nvidia.ko.zst",),
+            trusted_modules=(),
+            untrusted_modules=("nvidia.ko.zst",),
+            details=(
+                ModuleState("nvidia.ko.zst", "/lib/modules/7.0.0-48-generic/updates/dkms/nvidia.ko.zst", "bbbb", False, False),
+            ),
+        )
+        blocked = enrich_graphics_diagnostics(
+            GraphicsScan(devices=(unbound,)), sb_enabled, untrusted_dkms, FakeRunner({})
+        ).devices[0]
+        self.assertEqual(blocked.nvidia_load_issue, "secure-boot-blocked")
+        self.assertIn("blocked by Secure Boot", blocked.active_driver_error)
+
+        # 2. Untrusted DKMS nvidia module + enrollment pending -> secure-boot-pending
+        sb_pending = SecureBootState(
+            enabled=True,
+            key_present=True,
+            certificate_present=True,
+            enrolled=False,
+            certificate_serial="aaaa",
+            enrollment_pending=True,
+            dkms_available=True,
+            headers_available=True,
+            configuration_present=True,
+            status=SecureBootStatus.ENABLED,
+        )
+        pending = enrich_graphics_diagnostics(
+            GraphicsScan(devices=(unbound,)), sb_pending, untrusted_dkms, FakeRunner({})
+        ).devices[0]
+        self.assertEqual(pending.nvidia_load_issue, "secure-boot-pending")
+        self.assertIn("waiting for Secure Boot key enrollment", pending.active_driver_error)
+
+        # 3. Canonical prebuilt module under /kernel/ must NEVER be falsely flagged as Secure Boot blocked
+        prebuilt_runner = FakeRunner({
+            ("modinfo", "-F", "filename", "nvidia"): subprocess.CompletedProcess(
+                [], 0, "/lib/modules/7.0.0-48-generic/kernel/nvidia-595-open/nvidia.ko\n", ""
+            ),
+        })
+        prebuilt = enrich_graphics_diagnostics(
+            GraphicsScan(devices=(unbound,)), sb_enabled, DkmsState(), prebuilt_runner
+        ).devices[0]
+        self.assertEqual(prebuilt.nvidia_load_issue, "unbound-driver")
+        self.assertIn("no kernel driver is bound", prebuilt.active_driver_error)
+
+        # 4. Missing module -> module-missing
+        missing_mod = HardwareDevice(
+            "/sys/devices/pci0000:00/0000:01:00.0",
+            "NVIDIA Corporation",
+            "GA107 [GeForce RTX 3050 6GB]",
+            active_driver=None,
+            driver_state_known=True,
+            active_driver_healthy=False,
+            active_driver_error="NVIDIA kernel module is missing for the running kernel",
+            nvidia_module_available=False,
+        )
+        missing = enrich_graphics_diagnostics(
+            GraphicsScan(devices=(missing_mod,)), sb_enabled, DkmsState(), FakeRunner({})
+        ).devices[0]
+        self.assertEqual(missing.nvidia_load_issue, "module-missing")
+
 
 if __name__ == "__main__":
     unittest.main()

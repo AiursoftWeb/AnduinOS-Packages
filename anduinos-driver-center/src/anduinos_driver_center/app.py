@@ -1071,12 +1071,29 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         return next((option for option in device.options if option.recommended), None)
 
     @staticmethod
+    def _localized_nvidia_error(device: HardwareDevice) -> str:
+        if device.nvidia_load_issue == "secure-boot-pending":
+            return _("NVIDIA kernel module is waiting for Secure Boot key enrollment")
+        if device.nvidia_load_issue == "secure-boot-blocked":
+            return _("NVIDIA kernel module is blocked by Secure Boot")
+        if device.nvidia_load_issue == "unbound-driver":
+            return _("NVIDIA driver is installed, but no kernel driver is bound to this device")
+        return device.active_driver_error or _("Support needs attention")
+
+    @staticmethod
     def _is_broken_nvidia(device: HardwareDevice) -> bool:
         return (
             device.active_driver_healthy is False
             and not device.restart_required
             and (
                 device.nvidia_module_available is False
+                or device.nvidia_load_issue
+                in {
+                    "module-missing",
+                    "secure-boot-blocked",
+                    "secure-boot-pending",
+                    "unbound-driver",
+                }
                 or bool(
                     device.active_driver
                     and device.active_driver.lower().replace("_", "-").startswith("nvidia")
@@ -1140,6 +1157,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             and not item[1].update_available
             and (item[0].restart_required or not item[1].active)
             and item[0].driver_state_known
+            and not self._is_broken_nvidia(item[0])
             and (
                 item[0].restart_required
                 or item[0].nvidia_module_available is not False
@@ -1268,7 +1286,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 badge_text=_("Support needs attention"),
                 badge_class="warning-pill",
                 title=dev.title,
-                description=dev.active_driver_error or _("Support needs attention"),
+                description=self._localized_nvidia_error(dev),
                 chip_label=dev.title,
                 target=page_id,
                 button_label=_("Available drivers"),
@@ -1299,7 +1317,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 badge_text=_("Support needs attention"),
                 badge_class="warning-pill",
                 title=dev.title,
-                description=dev.active_driver_error or _("Support needs attention"),
+                description=self._localized_nvidia_error(dev),
                 chip_label=dev.title,
                 target=page_id,
                 button_label=_("Available drivers"),
@@ -2407,7 +2425,10 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         page.append(scroll)
         group = Adw.PreferencesGroup(title=_("Available drivers"))
         content.append(group)
-        if not secure_boot.ready:
+        if not secure_boot.ready and device.nvidia_load_issue not in {
+            "secure-boot-blocked",
+            "secure-boot-pending",
+        }:
             warning = self._warning_banner(
                 _(
                     "Secure Boot status or trust must be resolved before installing a third-party driver."
@@ -2419,6 +2440,10 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         selection: dict[str, str | None] = {"package": None}
         active_package = next(
             (option.package for option in device.options if option.active), None
+        )
+        open_source_option = next(
+            (option for option in device.options if option.free and option.builtin),
+            None,
         )
         installed_nvidia = [
             option.package
@@ -2476,6 +2501,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 active_package,
                 secure_boot.ready,
                 button,
+                option.free and option.builtin,
             )
             if option.active or (
                 active_package is None
@@ -2540,6 +2566,28 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             content.append(warning)
         elif (
             device.active_driver_healthy is False
+            and device.nvidia_load_issue == "secure-boot-pending"
+        ):
+            warning = self._warning_banner(
+                f'{_("Kernel module")}: {_("Blocked")} · '
+                f'{_("NVIDIA kernel module is waiting for Secure Boot key enrollment")}',
+                _("Secure Boot"),
+                lambda: self._select_page("secure-boot"),
+            )
+            content.append(warning)
+        elif (
+            device.active_driver_healthy is False
+            and device.nvidia_load_issue == "secure-boot-blocked"
+        ):
+            warning = self._warning_banner(
+                f'{_("Kernel module")}: {_("Blocked")} · '
+                f'{_("NVIDIA kernel module is blocked by Secure Boot")}',
+                _("Secure Boot"),
+                lambda: self._select_page("secure-boot"),
+            )
+            content.append(warning)
+        elif (
+            device.active_driver_healthy is False
             and device.nvidia_module_available is False
             and repairable_nvidia
         ):
@@ -2552,6 +2600,39 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     ["repair-nvidia", repairable_nvidia],
                     success_message=_("Restart required after installation"),
                 ),
+            )
+            content.append(warning)
+        elif (
+            device.active_driver_healthy is False
+            and device.nvidia_load_issue == "unbound-driver"
+            and (repairable_nvidia or open_source_option)
+        ):
+            if repairable_nvidia and secure_boot.ready:
+                banner_label = _("Repair & Reinstall")
+                banner_action = lambda: self._run_action(
+                    button,
+                    ["repair-nvidia", repairable_nvidia],
+                    success_message=_("Restart required after installation"),
+                )
+            elif open_source_option:
+                banner_label = _("Switch to Open Source")
+                banner_action = lambda pkg=open_source_option.package: self._run_action(
+                    button,
+                    ["install", pkg],
+                    success_message=_("Restart required after installation"),
+                )
+            else:
+                banner_label = _("Repair & Reinstall")
+                banner_action = lambda: self._run_action(
+                    button,
+                    ["repair-nvidia", repairable_nvidia],
+                    success_message=_("Restart required after installation"),
+                )
+            warning = self._warning_banner(
+                f'{_("Kernel module")}: {_("Not loaded")} · '
+                f'{_("NVIDIA driver is installed, but no kernel driver is bound to this device")}',
+                banner_label,
+                banner_action,
             )
             content.append(warning)
         elif active_package is None:
@@ -2606,6 +2687,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 btn,
                 ["install", selection["package"]]
                 if selection["package"] else [],
+                success_message=(
+                    _("Restart required after installation")
+                    if open_source_option
+                    and selection["package"] == open_source_option.package
+                    else None
+                ),
             ),
         )
         return page
@@ -2618,11 +2705,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         active_package: str | None,
         secure_boot_ready: bool,
         apply_button: Gtk.Button,
+        allow_without_secure_boot: bool = False,
     ) -> None:
         if radio.get_active():
             selection["package"] = package
             apply_button.set_sensitive(
-                secure_boot_ready and package != active_package
+                (secure_boot_ready or allow_without_secure_boot)
+                and package != active_package
             )
 
     def _xbox_page(self, state: XboxState, secure_boot: SecureBootState) -> Gtk.Widget:
