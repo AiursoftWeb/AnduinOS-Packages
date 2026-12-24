@@ -156,6 +156,19 @@ install_memory_protection() {
     export DEBIAN_FRONTEND=noninteractive
     /usr/bin/apt-get update
     /usr/bin/apt-get install -y anduinos-uresourced
+    # When reinstalling from dpkg rc state (previously removed without purge),
+    # dpkg passes the old version as $2 to postinst, so postinst skips initial
+    # enable/start. Reconcile unit enablement and running services right here
+    # inside the same Polkit elevation, respecting any saved Enabled=false.
+    if [ -x /usr/lib/anduinos-uresourced/helper ]; then
+        if /usr/lib/anduinos-uresourced/helper check-enabled; then
+            case "$(/usr/bin/systemctl is-enabled uresourced.service 2>/dev/null || true)" in
+                masked|masked-runtime) ;;
+                *) /usr/bin/systemctl enable uresourced.service ;;
+            esac
+        fi
+        /usr/lib/anduinos-uresourced/helper apply
+    fi
 }
 
 cmd="${1:-}"
