@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:28+0000\n"
+"POT-Creation-Date: 2026-12-24 11:15+0000\n"
 "PO-Revision-Date: 2026-09-09 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -79,15 +79,14 @@ msgid "Try a different search."
 msgstr "Tente uma pesquisa diferente."
 
 #: src/anduinos_control_panel/app.py:732
-#: src/anduinos_control_panel/gaming.py:968
-#: src/anduinos_control_panel/gaming.py:1136
+#: src/anduinos_control_panel/gaming.py:1209
 msgid "Installed"
 msgstr "Instalado"
 
 #: src/anduinos_control_panel/app.py:734
-#: src/anduinos_control_panel/gaming.py:1035
-#: src/anduinos_control_panel/gaming.py:1121
-#: src/anduinos_control_panel/gaming.py:1142
+#: src/anduinos_control_panel/gaming.py:1095
+#: src/anduinos_control_panel/gaming.py:1193
+#: src/anduinos_control_panel/gaming.py:1215
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
@@ -234,7 +233,7 @@ msgstr "Cancelar"
 
 #: src/anduinos_control_panel/app.py:1378
 #: src/anduinos_control_panel/app.py:2831
-#: src/anduinos_control_panel/gaming.py:1143
+#: src/anduinos_control_panel/gaming.py:1216
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -250,7 +249,7 @@ msgstr "A instalar %s…"
 #: src/anduinos_control_panel/app.py:2571
 #: src/anduinos_control_panel/app.py:2799
 #: src/anduinos_control_panel/app.py:3004
-#: src/anduinos_control_panel/gaming.py:763
+#: src/anduinos_control_panel/gaming.py:775
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
@@ -262,7 +261,7 @@ msgstr "Saída avançada"
 #: src/anduinos_control_panel/app.py:2676
 #: src/anduinos_control_panel/app.py:2928
 #: src/anduinos_control_panel/app.py:3121
-#: src/anduinos_control_panel/gaming.py:790
+#: src/anduinos_control_panel/gaming.py:810
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "Fechar"
@@ -272,7 +271,7 @@ msgid "Installation failed"
 msgstr "Falha na instalação"
 
 #: src/anduinos_control_panel/app.py:1439
-#: src/anduinos_control_panel/gaming.py:1215
+#: src/anduinos_control_panel/gaming.py:1288
 #, python-format
 msgid "%s installed"
 msgstr "Instalação concluída: %s"
@@ -481,7 +480,7 @@ msgid "Available"
 msgstr "Disponível"
 
 #: src/anduinos_control_panel/app.py:1788
-#: src/anduinos_control_panel/gaming.py:1140
+#: src/anduinos_control_panel/gaming.py:1213
 msgid "Unavailable"
 msgstr "Indisponível"
 
@@ -595,7 +594,7 @@ msgstr "Não foi possível ler o menu de arranque."
 #: src/anduinos_control_panel/app.py:2018
 #: src/anduinos_control_panel/app.py:2135
 #: src/anduinos_control_panel/app.py:3215
-#: src/anduinos_control_panel/gaming.py:1321
+#: src/anduinos_control_panel/gaming.py:1386
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
@@ -663,8 +662,8 @@ msgid "Windows Compatibility"
 msgstr "Compatibilidade com o Windows"
 
 #: src/anduinos_control_panel/app.py:2323
-#: src/anduinos_control_panel/gaming.py:582
-#: src/anduinos_control_panel/gaming.py:1238
+#: src/anduinos_control_panel/gaming.py:595
+#: src/anduinos_control_panel/gaming.py:1311
 msgid "Bottles"
 msgstr "Bottles"
 
@@ -978,33 +977,33 @@ msgid "Graphics & GPU"
 msgstr "Gráficos e GPU"
 
 #: src/anduinos_control_panel/gaming.py:488
-#: src/anduinos_control_panel/gaming.py:528
+#: src/anduinos_control_panel/gaming.py:531
 #: src/anduinos_control_panel/topics.py:264
 msgid "Driver Center"
 msgstr "Centro de Controladores"
 
-#: src/anduinos_control_panel/gaming.py:498
+#: src/anduinos_control_panel/gaming.py:499
 msgid "Universal Controller Permissions"
 msgstr "Permissões universais de comando"
 
-#: src/anduinos_control_panel/gaming.py:508
-#: src/anduinos_control_panel/gaming.py:887
+#: src/anduinos_control_panel/gaming.py:509
+#: src/anduinos_control_panel/gaming.py:917
 msgid "Install Rules"
 msgstr "Instalar regras"
 
-#: src/anduinos_control_panel/gaming.py:518
+#: src/anduinos_control_panel/gaming.py:519
 msgid "Xbox Wireless Controller Driver"
 msgstr "Controlador para comando sem fios Xbox"
 
-#: src/anduinos_control_panel/gaming.py:538
+#: src/anduinos_control_panel/gaming.py:543
 msgid "Kernel Sync & Memory Limits"
 msgstr "Sincronização do kernel e limites de memória"
 
-#: src/anduinos_control_panel/gaming.py:553
+#: src/anduinos_control_panel/gaming.py:566
 msgid "Platforms & Tools"
 msgstr "Plataformas e ferramentas"
 
-#: src/anduinos_control_panel/gaming.py:556
+#: src/anduinos_control_panel/gaming.py:569
 msgid ""
 "Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
 "modifying system packages."
@@ -1012,13 +1011,13 @@ msgstr ""
 "As aplicações Flatpak em sandbox incluem as suas próprias bibliotecas "
 "gráficas de 32 bits sem modificar os pacotes do sistema."
 
-#: src/anduinos_control_panel/gaming.py:562
-#: src/anduinos_control_panel/gaming.py:1226
-#: src/anduinos_control_panel/gaming.py:1232
+#: src/anduinos_control_panel/gaming.py:575
+#: src/anduinos_control_panel/gaming.py:1299
+#: src/anduinos_control_panel/gaming.py:1305
 msgid "Steam"
 msgstr "Steam"
 
-#: src/anduinos_control_panel/gaming.py:565
+#: src/anduinos_control_panel/gaming.py:578
 msgid ""
 "Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
 "drivers."
@@ -1026,7 +1025,7 @@ msgstr ""
 "Cliente oficial Steam via Flathub com Vulkan de 32 bits e controladores de "
 "GPU integrados."
 
-#: src/anduinos_control_panel/gaming.py:585
+#: src/anduinos_control_panel/gaming.py:598
 msgid ""
 "Run standalone Windows games and launchers in isolated compatibility "
 "environments."
@@ -1034,26 +1033,26 @@ msgstr ""
 "Execute jogos e iniciadores autónomos do Windows em ambientes de "
 "compatibilidade isolados."
 
-#: src/anduinos_control_panel/gaming.py:602
-#: src/anduinos_control_panel/gaming.py:1244
+#: src/anduinos_control_panel/gaming.py:615
+#: src/anduinos_control_panel/gaming.py:1317
 msgid "ProtonUp-Qt"
 msgstr "ProtonUp-Qt"
 
-#: src/anduinos_control_panel/gaming.py:605
+#: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
 msgstr ""
 "Instale e gira compilações de compatibilidade GE-Proton e Wine da comunidade."
 
-#: src/anduinos_control_panel/gaming.py:626
+#: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
 msgstr "Preparação e ferramentas"
 
-#: src/anduinos_control_panel/gaming.py:648
-#: src/anduinos_control_panel/gaming.py:742
+#: src/anduinos_control_panel/gaming.py:667
+#: src/anduinos_control_panel/gaming.py:753
 msgid "Game Mode"
 msgstr "Modo de Jogo"
 
-#: src/anduinos_control_panel/gaming.py:651
+#: src/anduinos_control_panel/gaming.py:670
 msgid ""
 "Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
 "screensaver inhibition while a game runs, with zero background overhead when "
@@ -1063,19 +1062,15 @@ msgstr ""
 "E/S e inibição da proteção de ecrã enquanto um jogo está em execução, sem "
 "sobrecarga em segundo plano quando inativo."
 
-#: src/anduinos_control_panel/gaming.py:657
+#: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
 msgstr "Feral GameMode"
 
-#: src/anduinos_control_panel/gaming.py:672
-msgid "Remove"
-msgstr "Remover"
-
-#: src/anduinos_control_panel/gaming.py:679
+#: src/anduinos_control_panel/gaming.py:695
 msgid "How games activate GameMode"
 msgstr "Como os jogos ativam o GameMode"
 
-#: src/anduinos_control_panel/gaming.py:682
+#: src/anduinos_control_panel/gaming.py:698
 msgid ""
 "Flatpak Steam connects through the desktop GameMode portal automatically. "
 "For other launchers, set launch options to gamemoderun %command%."
@@ -1084,11 +1079,11 @@ msgstr ""
 "ambiente de trabalho. Para outros iniciadores, defina as opções de arranque "
 "como gamemoderun %command%."
 
-#: src/anduinos_control_panel/gaming.py:695
+#: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
 msgstr "Ajuste de desempenho"
 
-#: src/anduinos_control_panel/gaming.py:698
+#: src/anduinos_control_panel/gaming.py:714
 msgid ""
 "Optional system-level optimizations managed via reversible configuration "
 "files."
@@ -1096,12 +1091,12 @@ msgstr ""
 "Otimizações opcionais ao nível do sistema geridas através de ficheiros de "
 "configuração reversíveis."
 
-#: src/anduinos_control_panel/gaming.py:704
-msgid "Disable Intel split-lock throttling"
-msgstr "Desativar limitação de split-lock da Intel"
+#: src/anduinos_control_panel/gaming.py:720
+msgid "Disable Intel split-lock throttling (Not recommended)"
+msgstr "Desativar limitação de split-lock da Intel (não recomendado)"
 
-#: src/anduinos_control_panel/gaming.py:707
-#: src/anduinos_control_panel/gaming.py:1091
+#: src/anduinos_control_panel/gaming.py:723
+#: src/anduinos_control_panel/gaming.py:1158
 msgid ""
 "Benefit: fixes severe stutter in some older Windows and Proton games on "
 "Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
@@ -1113,24 +1108,20 @@ msgstr ""
 "kernel, pelo que uma aplicação defeituosa ou não fidedigna pode abrandar "
 "brevemente todo o sistema (kernel.split_lock_mitigate=0)."
 
-#: src/anduinos_control_panel/gaming.py:720
+#: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
 msgstr "Proteção de recursos em primeiro plano"
 
-#: src/anduinos_control_panel/gaming.py:730
-msgid "Virtual Memory"
-msgstr "Memória virtual"
-
-#: src/anduinos_control_panel/gaming.py:784
+#: src/anduinos_control_panel/gaming.py:804
 #: src/anduinos_control_panel/wireless_region.py:541
 msgid "Refresh"
 msgstr "Atualizar"
 
-#: src/anduinos_control_panel/gaming.py:866
+#: src/anduinos_control_panel/gaming.py:896
 msgid "Install NVIDIA Graphics Driver"
 msgstr "Instalar controlador gráfico NVIDIA"
 
-#: src/anduinos_control_panel/gaming.py:869
+#: src/anduinos_control_panel/gaming.py:899
 msgid ""
 "Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
 "Install the recommended driver in Driver Center for full gaming performance."
@@ -1139,15 +1130,15 @@ msgstr ""
 "aberto nouveau. Instale o controlador recomendado no Centro de Controladores "
 "para obter o máximo desempenho em jogos."
 
-#: src/anduinos_control_panel/gaming.py:872
+#: src/anduinos_control_panel/gaming.py:902
 msgid "Open Driver Center"
 msgstr "Abrir Centro de Controladores"
 
-#: src/anduinos_control_panel/gaming.py:880
+#: src/anduinos_control_panel/gaming.py:910
 msgid "Controller Permissions Missing"
 msgstr "Permissões de comando em falta"
 
-#: src/anduinos_control_panel/gaming.py:884
+#: src/anduinos_control_panel/gaming.py:914
 msgid ""
 "The steam-devices udev rules package was removed. Reinstall it to restore "
 "plug-and-play access for PlayStation, Nintendo, and third-party controllers."
@@ -1156,11 +1147,11 @@ msgstr ""
 "restaurar o acesso plug-and-play para comandos PlayStation, Nintendo e de "
 "terceiros."
 
-#: src/anduinos_control_panel/gaming.py:894
+#: src/anduinos_control_panel/gaming.py:924
 msgid "Ready for Gaming"
 msgstr "Pronto para jogos"
 
-#: src/anduinos_control_panel/gaming.py:897
+#: src/anduinos_control_panel/gaming.py:927
 msgid ""
 "Graphics, controller support, and kernel performance optimizations are "
 "active."
@@ -1168,15 +1159,15 @@ msgstr ""
 "Gráficos, suporte a comandos e otimizações de desempenho do kernel estão "
 "ativos."
 
-#: src/anduinos_control_panel/gaming.py:901
+#: src/anduinos_control_panel/gaming.py:931
 msgid "Open Steam"
 msgstr "Abrir Steam"
 
-#: src/anduinos_control_panel/gaming.py:905
+#: src/anduinos_control_panel/gaming.py:935
 msgid "Install Steam"
 msgstr "Instalar Steam"
 
-#: src/anduinos_control_panel/gaming.py:918
+#: src/anduinos_control_panel/gaming.py:948
 msgid ""
 "NVIDIA GPU detected on open-source nouveau driver — install recommended "
 "driver for full Vulkan performance."
@@ -1184,33 +1175,21 @@ msgstr ""
 "GPU NVIDIA detetada com o controlador de código aberto nouveau — instale o "
 "controlador recomendado para obter todo o desempenho Vulkan."
 
-#: src/anduinos_control_panel/gaming.py:922
-msgid "Driver needed"
-msgstr "Controlador necessário"
-
-#: src/anduinos_control_panel/gaming.py:927
+#: src/anduinos_control_panel/gaming.py:961
 #, python-format
 msgid "%s (hybrid GPU switching ready)"
 msgstr "%s (comutação híbrida de GPU pronta)"
 
-#: src/anduinos_control_panel/gaming.py:931
-#: src/anduinos_control_panel/gaming.py:936
-#: src/anduinos_control_panel/gaming.py:947
-#: src/anduinos_control_panel/gaming.py:1001
-#: src/anduinos_control_panel/gaming.py:1082
-msgid "Ready"
-msgstr "Pronto"
-
-#: src/anduinos_control_panel/gaming.py:934
+#: src/anduinos_control_panel/gaming.py:972
 msgid "Standard display graphics detected."
 msgstr "Gráficos de ecrã padrão detetados."
 
-#: src/anduinos_control_panel/gaming.py:942
+#: src/anduinos_control_panel/gaming.py:984
 #, python-format
 msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "Comandos PlayStation, Nintendo Switch, 8BitDo, Valve e de RV (%s)."
 
-#: src/anduinos_control_panel/gaming.py:953
+#: src/anduinos_control_panel/gaming.py:997
 msgid ""
 "steam-devices is not installed. Non-root access to raw HID controllers and /"
 "dev/uinput may be unavailable."
@@ -1218,59 +1197,58 @@ msgstr ""
 "steam-devices não está instalado. O acesso sem root a comandos HID em bruto "
 "e a /dev/uinput pode não estar disponível."
 
-#: src/anduinos_control_panel/gaming.py:957
-msgid "Missing"
-msgstr "Em falta"
-
-#: src/anduinos_control_panel/gaming.py:964
+#: src/anduinos_control_panel/gaming.py:1010
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr ""
 "O controlador avançado de Bluetooth e vibração (xpadneo) está instalado."
 
-#: src/anduinos_control_panel/gaming.py:973
+#: src/anduinos_control_panel/gaming.py:1024
 msgid ""
 "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
 msgstr ""
 "Suporte opcional avançado de Bluetooth e vibração para comandos sem fios "
 "Xbox."
 
-#: src/anduinos_control_panel/gaming.py:977
+#: src/anduinos_control_panel/gaming.py:1029
 msgid "Optional"
 msgstr "Opcional"
 
-#: src/anduinos_control_panel/gaming.py:981
+#: src/anduinos_control_panel/gaming.py:1035
 msgid "ntsync active (/dev/ntsync)"
 msgstr "ntsync ativo (/dev/ntsync)"
 
-#: src/anduinos_control_panel/gaming.py:983
+#: src/anduinos_control_panel/gaming.py:1037
 msgid "ntsync present (restricted permissions)"
 msgstr "ntsync presente (permissões restritas)"
 
-#: src/anduinos_control_panel/gaming.py:985
+#: src/anduinos_control_panel/gaming.py:1039
 msgid "ntsync unavailable on this kernel"
 msgstr "ntsync indisponível neste kernel"
 
-#: src/anduinos_control_panel/gaming.py:988
+#: src/anduinos_control_panel/gaming.py:1042
 #, python-format
 msgid "vm.max_map_count = %s"
 msgstr "vm.max_map_count = %s"
 
-#: src/anduinos_control_panel/gaming.py:1001
+#: src/anduinos_control_panel/gaming.py:1061
 msgid "Partial"
 msgstr "Parcial"
 
-#: src/anduinos_control_panel/gaming.py:1031
+#: src/anduinos_control_panel/gaming.py:1090
 msgid ""
 "Installs native 64-bit gamemode (no i386) and adds your account to the "
 "gamemode group. Sign out once after installing to activate CPU governor "
 "permissions."
-msgstr "Instala o gamemode nativo de 64 bits (sem i386) e adiciona a sua conta ao grupo gamemode. Termine a sessão uma vez após instalar para ativar as permissões do gestor de CPU."
+msgstr ""
+"Instala o gamemode nativo de 64 bits (sem i386) e adiciona a sua conta ao "
+"grupo gamemode. Termine a sessão uma vez após instalar para ativar as "
+"permissões do gestor de CPU."
 
-#: src/anduinos_control_panel/gaming.py:1036
+#: src/anduinos_control_panel/gaming.py:1097
 msgid "Install GameMode"
 msgstr "Instalar GameMode"
 
-#: src/anduinos_control_panel/gaming.py:1044
+#: src/anduinos_control_panel/gaming.py:1104
 msgid ""
 "Installed, but your user account is not in the gamemode group yet for "
 "automatic CPU governor and nice permissions."
@@ -1278,44 +1256,42 @@ msgstr ""
 "Instalado, mas a sua conta de utilizador ainda não pertence ao grupo "
 "gamemode para permissões automáticas do governador de CPU e nice."
 
-#: src/anduinos_control_panel/gaming.py:1049
-msgid "Permissions needed"
-msgstr "Permissões necessárias"
-
-#: src/anduinos_control_panel/gaming.py:1051
+#: src/anduinos_control_panel/gaming.py:1113
 msgid "Grant Permissions"
 msgstr "Conceder permissões"
 
-#: src/anduinos_control_panel/gaming.py:1059
+#: src/anduinos_control_panel/gaming.py:1120
 msgid ""
 "Installed and added your account to the gamemode group. No reboot needed — "
 "sign out and back in once so your session picks up CPU governor and nice "
 "permissions."
-msgstr "Instalado e conta adicionada ao grupo gamemode. Não é necessário reiniciar — termine a sessão e volte a entrar uma vez para a sessão obter permissões de CPU e prioridade."
+msgstr ""
+"Instalado e conta adicionada ao grupo gamemode. Não é necessário reiniciar — "
+"termine a sessão e volte a entrar uma vez para a sessão obter permissões de "
+"CPU e prioridade."
 
-#: src/anduinos_control_panel/gaming.py:1064
+#: src/anduinos_control_panel/gaming.py:1126
 msgid "Sign out to finish"
 msgstr "Termine a sessão para concluir"
 
-#: src/anduinos_control_panel/gaming.py:1067
+#: src/anduinos_control_panel/gaming.py:1130
 msgid "Sign Out…"
 msgstr "Terminar sessão…"
 
-#: src/anduinos_control_panel/gaming.py:1075
+#: src/anduinos_control_panel/gaming.py:1137
 msgid "Currently boosting an active game session."
 msgstr "A acelerar atualmente uma sessão de jogo ativa."
 
-#: src/anduinos_control_panel/gaming.py:1077
-#: src/anduinos_control_panel/gaming.py:1116
+#: src/anduinos_control_panel/gaming.py:1140
 #: src/anduinos_control_panel/wireless_region.py:631
 msgid "Active"
 msgstr "Ativo"
 
-#: src/anduinos_control_panel/gaming.py:1080
+#: src/anduinos_control_panel/gaming.py:1144
 msgid "Ready on demand — zero idle background usage."
 msgstr "Pronto a pedido — utilização nula em segundo plano quando inativo."
 
-#: src/anduinos_control_panel/gaming.py:1102
+#: src/anduinos_control_panel/gaming.py:1169
 msgid ""
 "Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
 "unavailable)."
@@ -1323,95 +1299,88 @@ msgstr ""
 "Não aplicável neste processador ou kernel (kernel.split_lock_mitigate não "
 "está disponível)."
 
-#: src/anduinos_control_panel/gaming.py:1112
+#: src/anduinos_control_panel/gaming.py:1179
 msgid "Prioritizes your active desktop and games over background services."
 msgstr ""
 "Prioriza o seu ambiente de trabalho ativo e jogos em detrimento dos serviços "
 "em segundo plano."
 
-#: src/anduinos_control_panel/gaming.py:1119
+#: src/anduinos_control_panel/gaming.py:1190
 msgid "anduinos-uresourced is not installed."
 msgstr "anduinos-uresourced não está instalado."
 
-#: src/anduinos_control_panel/gaming.py:1137
+#: src/anduinos_control_panel/gaming.py:1210
 msgid "Open"
 msgstr "Abrir"
 
-#: src/anduinos_control_panel/gaming.py:1139
+#: src/anduinos_control_panel/gaming.py:1212
 msgid "x86_64 only"
 msgstr "Apenas x86_64"
 
-#: src/anduinos_control_panel/gaming.py:1213
+#: src/anduinos_control_panel/gaming.py:1286
 #, python-format
 msgid "Downloading and installing %s from Flathub…"
 msgstr "A transferir e instalar %s a partir do Flathub…"
 
-#: src/anduinos_control_panel/gaming.py:1214
+#: src/anduinos_control_panel/gaming.py:1287
 #, python-format
 msgid "%s is ready."
 msgstr "%s está pronto."
 
-#: src/anduinos_control_panel/gaming.py:1249
+#: src/anduinos_control_panel/gaming.py:1322
 msgid "Installing controller permission rules (steam-devices)…"
 msgstr "A instalar regras de permissão para comandos (steam-devices)…"
 
-#: src/anduinos_control_panel/gaming.py:1250
+#: src/anduinos_control_panel/gaming.py:1323
 msgid "Controller permission rules installed."
 msgstr "Regras de permissão para comandos instaladas."
 
-#: src/anduinos_control_panel/gaming.py:1251
+#: src/anduinos_control_panel/gaming.py:1324
 msgid "Controller permissions restored"
 msgstr "Permissões de comando restauradas"
 
-#: src/anduinos_control_panel/gaming.py:1258
+#: src/anduinos_control_panel/gaming.py:1331
 msgid "Installing Feral GameMode…"
 msgstr "A instalar Feral GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1260
+#: src/anduinos_control_panel/gaming.py:1333
 msgid ""
 "GameMode installed and your account was added to the gamemode group. No "
 "reboot needed — sign out and back in once to activate full permissions."
-msgstr "GameMode instalado e conta adicionada ao grupo gamemode. Não é necessário reiniciar — termine a sessão e volte a entrar uma vez para ativar todas as permissões."
+msgstr ""
+"GameMode instalado e conta adicionada ao grupo gamemode. Não é necessário "
+"reiniciar — termine a sessão e volte a entrar uma vez para ativar todas as "
+"permissões."
 
-#: src/anduinos_control_panel/gaming.py:1262
+#: src/anduinos_control_panel/gaming.py:1335
 msgid "GameMode installed — sign out to finish"
 msgstr "GameMode instalado — termine a sessão para concluir"
 
-#: src/anduinos_control_panel/gaming.py:1267
+#: src/anduinos_control_panel/gaming.py:1340
 msgid "Updating GameMode group membership…"
 msgstr "A atualizar a associação ao grupo GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1269
+#: src/anduinos_control_panel/gaming.py:1342
 msgid ""
 "Added your account to the gamemode group. No reboot needed — sign out and "
 "back in once to activate full permissions."
-msgstr "Conta adicionada ao grupo gamemode. Não é necessário reiniciar — termine a sessão e volte a entrar uma vez para ativar todas as permissões."
+msgstr ""
+"Conta adicionada ao grupo gamemode. Não é necessário reiniciar — termine a "
+"sessão e volte a entrar uma vez para ativar todas as permissões."
 
-#: src/anduinos_control_panel/gaming.py:1278
-msgid "Removing Feral GameMode…"
-msgstr "A remover Feral GameMode…"
-
-#: src/anduinos_control_panel/gaming.py:1279
-msgid "GameMode removed."
-msgstr "GameMode removido."
-
-#: src/anduinos_control_panel/gaming.py:1280
-msgid "GameMode removed"
-msgstr "GameMode removido"
-
-#: src/anduinos_control_panel/gaming.py:1290
+#: src/anduinos_control_panel/gaming.py:1355
 msgid "Updating split-lock kernel setting…"
 msgstr "A atualizar a definição split-lock do kernel…"
 
-#: src/anduinos_control_panel/gaming.py:1292
+#: src/anduinos_control_panel/gaming.py:1357
 msgid "Split-lock throttling disabled for gaming."
 msgstr "Limitação de split-lock desativada para jogos."
 
-#: src/anduinos_control_panel/gaming.py:1294
+#: src/anduinos_control_panel/gaming.py:1359
 msgid "Default kernel split-lock mitigation restored."
 msgstr "Mitigação predefinida de split-lock do kernel restaurada."
 
-#: src/anduinos_control_panel/gaming.py:1324
+#: src/anduinos_control_panel/gaming.py:1389
 msgid "Could not apply gaming setting."
 msgstr "Não foi possível aplicar a definição de jogos."
 
@@ -2096,36 +2065,3 @@ msgstr "Encontrar e gerir as definições do sistema do AnduinOS"
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr ""
 "definições;controlo;sistema;hardware;controladores;contas;cópia de segurança;"
-
-#~ msgid ""
-#~ "Install Feral GameMode to automatically boost CPU and I/O priority while "
-#~ "games are running."
-#~ msgstr ""
-#~ "Instale o Feral GameMode para aumentar automaticamente a prioridade de "
-#~ "CPU e E/S enquanto os jogos estão em execução."
-
-#~ msgid ""
-#~ "GameMode installed. Sign out and back in once to activate full "
-#~ "permissions."
-#~ msgstr ""
-#~ "GameMode instalado. Termine a sessão e volte a iniciá-la uma vez para "
-#~ "ativar todas as permissões."
-
-#~ msgid "GameMode installed"
-#~ msgstr "GameMode instalado"
-
-#~ msgid ""
-#~ "Added to the gamemode group. Sign out and back in once to take effect."
-#~ msgstr ""
-#~ "Adicionado ao grupo gamemode. Termine a sessão e volte a iniciá-la uma "
-#~ "vez para que produza efeito."
-
-#~ msgid ""
-#~ "Prevents severe frame-rate stutter in older Windows and Proton games on "
-#~ "modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on "
-#~ "shared computers."
-#~ msgstr ""
-#~ "Previne engasgos graves na taxa de fotogramas em jogos antigos de Windows "
-#~ "e Proton em processadores Intel modernos (define "
-#~ "kernel.split_lock_mitigate=0). Deixe desativado em computadores "
-#~ "partilhados."

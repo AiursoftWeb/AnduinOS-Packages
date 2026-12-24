@@ -77,22 +77,44 @@ class GamingUiTests(unittest.TestCase):
             time.sleep(0.01)
 
     def test_ready_state_and_two_tab_navigation(self):
-        win = self._open(self._make_state())
+        win = self._open(self._make_state(xbox_driver_installed=True))
         self.assertTrue(win.spotlight_box.has_css_class("cp-gaming-spotlight-ready"))
         self.assertEqual(win.view_stack.get_visible_child_name(), "readiness")
+        # All-green readiness rows use clean checkmarks with no cluttering buttons
+        self.assertTrue(win.gpu_icon.get_visible())
+        self.assertTrue(win.gpu_icon.has_css_class("success"))
+        self.assertFalse(win.gpu_button.get_visible())
+        self.assertTrue(win.controller_icon.has_css_class("success"))
         self.assertFalse(win.controller_fix_button.get_visible())
+        self.assertTrue(win.xbox_icon.get_visible())
+        self.assertTrue(win.xbox_icon.has_css_class("success"))
+        self.assertFalse(win.xbox_pill.get_visible())
+        self.assertFalse(win.xbox_button.get_visible())
+        self.assertTrue(win.kernel_icon.get_visible())
+        self.assertTrue(win.kernel_icon.has_css_class("success"))
+        self.assertFalse(win.kernel_pill.get_visible())
         self.assertTrue(win.steam_button.get_sensitive())
         self.assertTrue(win.split_lock_switch.get_sensitive())
         self.assertFalse(win.split_lock_switch.get_active())
+        self.assertIn("Not recommended", win.split_lock_switch.get_title())
 
         win.select_page("game-mode")
         self.assertEqual(win.view_stack.get_visible_child_name(), "game-mode")
         self.assertTrue(win.gamemode_primary_button.get_visible())
-        self.assertFalse(win.gamemode_remove_button.get_visible())
+        self.assertFalse(hasattr(win, "gamemode_remove_button"))
+        self.assertTrue(win.uresourced_icon.get_visible())
+        self.assertTrue(win.uresourced_icon.has_css_class("success"))
+        self.assertFalse(win.uresourced_pill.get_visible())
+        self.assertFalse(hasattr(win, "uresourced_button"))
 
     def test_attention_states_for_nouveau_and_missing_controller_rules(self):
         win_gpu = self._open(self._make_state(nvidia_using_nouveau=True))
         self.assertTrue(win_gpu.spotlight_box.has_css_class("cp-gaming-spotlight-attention"))
+        self.assertTrue(win_gpu.gpu_button.get_visible())
+        self.assertTrue(win_gpu.gpu_icon.has_css_class("warning"))
+        self.assertTrue(win_gpu.xbox_button.get_visible())
+        self.assertTrue(win_gpu.xbox_pill.get_visible())
+        self.assertFalse(win_gpu.xbox_icon.get_visible())
         win_gpu._on_spotlight_clicked(None)
         self.owner._launch.assert_called_once_with(["anduinos-driver-center"])
 
@@ -102,16 +124,15 @@ class GamingUiTests(unittest.TestCase):
 
         self.owner._launch.reset_mock()
         win_gpu.xbox_button.emit("clicked")
-        self.owner._launch.assert_called_once_with(["anduinos-driver-center"])
-
-        self.owner._launch.reset_mock()
-        win_gpu.uresourced_button.emit("clicked")
-        self.owner._launch.assert_called_once_with(["swapcontrol-gtk"])
+        self.owner._launch.assert_called_once_with(
+            ["anduinos-driver-center", "--page", "xbox"]
+        )
 
         win_ctrl = self._open(
             self._make_state(controller_rules_installed=False, controller_package=None)
         )
         self.assertTrue(win_ctrl.spotlight_box.has_css_class("cp-gaming-spotlight-attention"))
+        self.assertTrue(win_ctrl.controller_icon.has_css_class("warning"))
         self.assertTrue(win_ctrl.controller_fix_button.get_visible())
         win_ctrl._on_spotlight_clicked(None)
         cmds = self.owner._run_streaming_commands.call_args.args[0]
@@ -159,7 +180,9 @@ class GamingUiTests(unittest.TestCase):
             )
         )
         self.assertTrue(win_perm.gamemode_primary_button.get_visible())
-        self.assertTrue(win_perm.gamemode_remove_button.get_visible())
+        self.assertTrue(win_perm.gamemode_icon.get_visible())
+        self.assertTrue(win_perm.gamemode_icon.has_css_class("warning"))
+        self.assertFalse(win_perm.gamemode_pill.get_visible())
 
         win_ready = self._open(
             self._make_state(
@@ -170,7 +193,9 @@ class GamingUiTests(unittest.TestCase):
             )
         )
         self.assertFalse(win_ready.gamemode_primary_button.get_visible())
-        self.assertTrue(win_ready.gamemode_remove_button.get_visible())
+        self.assertTrue(win_ready.gamemode_icon.get_visible())
+        self.assertTrue(win_ready.gamemode_icon.has_css_class("success"))
+        self.assertFalse(win_ready.gamemode_pill.get_visible())
 
         with patch.object(
             self.gaming.shutil, "which", return_value="/usr/bin/gnome-session-quit"
@@ -184,7 +209,8 @@ class GamingUiTests(unittest.TestCase):
                 )
             )
         self.assertTrue(win_signout.gamemode_primary_button.get_visible())
-        self.assertTrue(win_signout.gamemode_remove_button.get_visible())
+        self.assertTrue(win_signout.gamemode_pill.get_visible())
+        self.assertFalse(win_signout.gamemode_icon.get_visible())
         self.owner._launch.reset_mock()
         win_signout.gamemode_primary_button.emit("clicked")
         self.owner._launch.assert_called_once_with(["gnome-session-quit", "--logout"])
