@@ -236,6 +236,9 @@ class RecommendationsAuditTest(unittest.TestCase):
             ("Godot_v4.3-stable_win64.exe", "org.godotengine.Godot"),
             ("UnityHubSetup.exe", "com.unity.UnityHub"),
             ("LM-Studio-0.3.6-x64.exe", "https://lmstudio.ai/download"),
+            ("sai2-setup.exe", "org.kde.krita"),
+            ("LyX-2.4.2-Installer.exe", "org.lyx.LyX"),
+            ("Zed-0.165-x86_64.exe", "dev.zed.Zed"),
         ]
         for filename, expected_action in cases:
             matched = next((rec for _, rec, rx in self.compiled if rx.match(filename)), None)
@@ -315,6 +318,29 @@ class RecommendationsAuditTest(unittest.TestCase):
 
             # Non-existent path must return False
             self.assertFalse(self.runner.is_supported_windows_file(os.path.join(tmpdir, "missing.exe")))
+
+    def test_no_false_positives_on_unrelated_filenames(self):
+        unrelated = [
+            "setup.exe",
+            "installer.exe",
+            "uninstall.exe",
+            "update.exe",
+            "launcher.exe",
+            "saintsrow.exe",
+            "sailfish.exe",
+            "zedgraph.exe",
+            "lyxus_driver.exe",
+            "goodgame.exe",
+            "gopro_quik.exe",
+            "thunderbolt_firmware.exe",
+            "notepad.exe",
+            "game_patch_v1.2.exe",
+            "my_custom_tool.exe",
+            "foobar_game.exe",
+        ]
+        for filename in unrelated:
+            matched = next((rec for _, rec, rx in self.compiled if rx.match(filename)), None)
+            self.assertIsNone(matched, f"Unexpected false positive for {filename}: {matched}")
 
 
 if __name__ == "__main__":
