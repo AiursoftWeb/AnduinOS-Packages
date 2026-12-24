@@ -416,9 +416,15 @@ pub fn set_logging(level: &str) -> Result<String, UfwError> {
     run_pkexec_ufw(&["logging", level])
 }
 
+/// Build the UFW CLI arguments for `ufw default <policy> <direction>`.
+fn build_default_policy_args(direction: Direction, policy: Policy) -> [&'static str; 3] {
+    ["default", policy.as_ufw_arg(), direction.as_ufw_default_arg()]
+}
+
 /// Set the default policy for a direction.
 pub fn set_default_policy(direction: Direction, policy: Policy) -> Result<String, UfwError> {
-    run_pkexec_ufw(&["default", policy.as_ufw_arg(), direction.as_ufw_arg()])
+    let args = build_default_policy_args(direction, policy);
+    run_pkexec_ufw(&args)
 }
 
 /// Add a new firewall rule.
@@ -1138,5 +1144,33 @@ Status: active
             v6: false,
         }];
         assert!(!is_app_allowed(&deny_rules, &openssh));
+    }
+
+    #[test]
+    fn test_build_default_policy_args_uses_incoming_and_outgoing() {
+        assert_eq!(
+            build_default_policy_args(Direction::In, Policy::Allow),
+            ["default", "allow", "incoming"]
+        );
+        assert_eq!(
+            build_default_policy_args(Direction::In, Policy::Deny),
+            ["default", "deny", "incoming"]
+        );
+        assert_eq!(
+            build_default_policy_args(Direction::In, Policy::Reject),
+            ["default", "reject", "incoming"]
+        );
+        assert_eq!(
+            build_default_policy_args(Direction::Out, Policy::Allow),
+            ["default", "allow", "outgoing"]
+        );
+        assert_eq!(
+            build_default_policy_args(Direction::Out, Policy::Deny),
+            ["default", "deny", "outgoing"]
+        );
+        assert_eq!(
+            build_default_policy_args(Direction::Out, Policy::Reject),
+            ["default", "reject", "outgoing"]
+        );
     }
 }

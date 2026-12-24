@@ -137,6 +137,14 @@ impl Direction {
         }
     }
 
+    /// Direction keyword required by `ufw default <policy> <direction>`.
+    pub fn as_ufw_default_arg(&self) -> &'static str {
+        match self {
+            Self::In => "incoming",
+            Self::Out => "outgoing",
+        }
+    }
+
     pub fn index(&self) -> u32 {
         match self {
             Self::In => 0,
