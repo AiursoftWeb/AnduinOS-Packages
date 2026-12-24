@@ -21,7 +21,7 @@
         "app_id": "com.heroicgameslauncher.hgl"
     },
     {
-        "pattern": "^epicgames.*\\.(exe|msi)$",
+        "pattern": "^(epicgames|epicinstaller).*\\.(exe|msi)$",
         "target": "Epic Games Launcher",
         "template": "game_launcher",
         "app_name": "Heroic Games Launcher",
@@ -198,7 +198,7 @@
         "target": "Citrix Workspace",
         "template": "vpn_network",
         "app_name": "Citrix Workspace",
-        "docs_url": "https://www.citrix.com/downloads/workspace-app/linux/"
+        "docs_url": "https://www.citrix.com/downloads/workspace-app/"
     },
     {
         "pattern": "^davinci.*resolve.*windows.*\\.exe$",
@@ -434,14 +434,14 @@
         "pattern": "^(cursorusersetup).*\\.exe$",
         "target": "Cursor",
         "template": "linux_download",
-        "app_name": "Cursor Download Page",
+        "app_name": "Cursor",
         "docs_url": "https://cursor.com/"
     },
     {
         "pattern": "^(windsurfusersetup).*\\.exe$",
         "target": "Windsurf",
         "template": "linux_download",
-        "app_name": "Windsurf Installation Instructions",
+        "app_name": "Windsurf",
         "docs_url": "https://windsurf.com/download/editor"
     },
     {
@@ -511,7 +511,7 @@
         "pattern": "^jgrasp.*\\.exe$",
         "target": "jGRASP",
         "template": "linux_download",
-        "app_name": "jGRASP website",
+        "app_name": "jGRASP",
         "docs_url": "https://spider.eng.auburn.edu/user-cgi/grasp/grasp.pl?;dl=download_jgrasp.html"
     },
     {
@@ -593,7 +593,7 @@
     {
         "pattern": "^ssms-setup.*\\.exe$",
         "target": "SQL Server Management Studio",
-        "template": "sdk_runtime",
+        "template": "native_alternative",
         "app_name": "DBeaver Community",
         "app_id": "io.dbeaver.DBeaverCommunity"
     },
@@ -606,8 +606,9 @@
     {
         "pattern": "^(rewrite|requestrouter|iiscrypto).*\\.(exe|msi)$",
         "target": "IIS",
-        "template": "sdk_runtime",
-        "docs_url": "https://caddyserver.com/docs/getting-started"
+        "template": "native_alternative",
+        "docs_url": "https://caddyserver.com/docs/getting-started",
+        "app_name": "Caddy"
     },
     {
         "pattern": "^docker.*desktop.*installer.*\\.exe$",
@@ -658,25 +659,25 @@
     {
         "pattern": "^(creative.*cloud.*set-up|adobe.*creative.*cloud.*installer).*\\.(exe|msi)$",
         "target": "Adobe Creative Cloud",
-        "template": "creative_drm",
+        "template": "web_app",
         "docs_url": "https://www.adobe.com/apps/all/web"
     },
     {
         "pattern": "^adobe.*photoshop.*installer.*\\.exe$",
         "target": "Adobe Photoshop",
-        "template": "creative_drm",
+        "template": "web_app",
         "docs_url": "https://www.adobe.com/apps/all/web"
     },
     {
         "pattern": "^adobe.*lightroom.*installer.*\\.exe$",
         "target": "Adobe Lightroom",
-        "template": "creative_drm",
+        "template": "web_app",
         "docs_url": "https://www.adobe.com/apps/all/web"
     },
     {
         "pattern": "^adobe.*illustrator.*installer.*\\.exe$",
         "target": "Adobe Illustrator",
-        "template": "creative_drm",
+        "template": "web_app",
         "docs_url": "https://www.adobe.com/apps/all/web"
     },
     {
@@ -722,8 +723,8 @@
     {
         "pattern": "^gimp.*setup.*\\.(exe|msi)$",
         "target": "GIMP",
-        "template": "native_alternative",
-        "app_name": "GNU Image Manipulation Program",
+        "template": "native_app",
+        "app_name": "GIMP",
         "app_id": "org.gimp.GIMP"
     },
     {
@@ -811,14 +812,16 @@
     {
         "pattern": "^itch-setup.*\\.exe$",
         "target": "Itch",
-        "template": "game_launcher",
-        "docs_url": "https://itch.io/app/"
+        "template": "linux_download",
+        "docs_url": "https://itch.io/app/",
+        "app_name": "Itch"
     },
     {
         "pattern": "^geforcenow-release.*\\.exe$",
         "target": "GeForce NOW",
-        "template": "game_launcher",
-        "docs_url": "https://www.nvidia.com/en-us/geforce-now/download/"
+        "template": "linux_download",
+        "docs_url": "https://www.nvidia.com/en-us/geforce-now/download/",
+        "app_name": "GeForce NOW"
     },
     {
         "pattern": "^minecraft.*\\.(exe|msi)$",
@@ -877,8 +880,9 @@
     {
         "pattern": "^abbyy_finereader_pdf.*\\.(exe|msi)$",
         "target": "ABBYY FineReader PDF",
-        "template": "linux_download",
-        "docs_url": "https://www.naps2.com/download"
+        "template": "native_alternative",
+        "docs_url": "https://www.naps2.com/download",
+        "app_name": "NAPS2"
     },
     {
         "pattern": "^(finaldraftsetup|scrivener.*installer).*\\.(exe|msi)$",
@@ -1135,13 +1139,13 @@
         "pattern": "^dropbox.*\\.exe$",
         "target": "Dropbox",
         "template": "linux_download",
-        "app_name": "Dropbox website",
+        "app_name": "Dropbox",
         "docs_url": "https://www.dropbox.com/install?os=lnx"
     },
     {
         "pattern": "^skype.*\\.exe$",
         "target": "Skype",
-        "template": "web_app",
+        "template": "native_alternative",
         "app_name": "Microsoft Teams",
         "docs_url": "https://teams.microsoft.com/"
     },
@@ -1193,13 +1197,6 @@
         "template": "native_app",
         "app_name": " MusicBrainz Picard",
         "app_id": "org.musicbrainz.Picard"
-    },
-    {
-        "pattern": "^epicinstaller.*\\.msi$",
-        "target": "Epic Games Store",
-        "template": "game_launcher",
-        "app_name": "Heroic Games Launcher",
-        "app_id": "com.heroicgameslauncher.hgl"
     },
     {
         "pattern": "^notion.*setup.*\\.exe$",
@@ -1268,14 +1265,14 @@
         "pattern": "^1passwordsetup.*\\.exe$",
         "target": "1Password",
         "template": "password_manager",
-        "app_name": "1Password website",
+        "app_name": "1Password",
         "docs_url": "https://1password.com/downloads/linux/"
     },
     {
         "pattern": "^lastpassinstaller.*\\.exe$",
         "target": "LastPass",
         "template": "password_manager",
-        "app_name": "LastPass website",
+        "app_name": "LastPass",
         "docs_url": "https://lastpass.com/lplinux.php"
     },
     {
@@ -1317,7 +1314,7 @@
         "pattern": "^teamviewer_setup.*\\.exe$",
         "target": "TeamViewer",
         "template": "vpn_network",
-        "app_name": "TeamViewer website",
+        "app_name": "TeamViewer",
         "docs_url": "https://www.teamviewer.com/download/linux/"
     },
     {
@@ -1345,7 +1342,7 @@
         "pattern": "^antigravity.*\\.exe$",
         "target": "Google Antigravity",
         "template": "linux_download",
-        "app_name": "Antigravity installation instructions",
+        "app_name": "Google Antigravity",
         "docs_url": "https://antigravity.google/download/linux"
     },
     {
@@ -1499,42 +1496,42 @@
         "pattern": "^expressvpn.*windows.*release.*\\.exe$",
         "target": "ExpressVPN",
         "template": "vpn_network",
-        "app_name": "ExpressVPN website",
+        "app_name": "ExpressVPN",
         "docs_url": "https://www.expressvpn.com/support/vpn-setup/app-for-linux/"
     },
     {
         "pattern": "^mullvadvpn.*\\.exe$",
         "target": "Mullvad VPN",
         "template": "vpn_network",
-        "app_name": "Mullvad VPN website",
+        "app_name": "Mullvad VPN",
         "docs_url": "https://mullvad.net/download/vpn/linux"
     },
     {
         "pattern": "^tunnelbear-installer.*\\.exe$",
         "target": "TunnelBear VPN",
         "template": "vpn_network",
-        "app_name": "TunnelBear VPN website",
+        "app_name": "TunnelBear VPN",
         "docs_url": "https://www.tunnelbear.com/blog/setting-up-tunnelbear-on-linux/"
     },
     {
         "pattern": "^pia-windows.*\\.exe$",
         "target": "Private Internet Access",
         "template": "linux_download",
-        "app_name": "Private Internet Access website",
+        "app_name": "Private Internet Access",
         "docs_url": "https://www.privateinternetaccess.com/download/linux-vpn"
     },
     {
         "pattern": "^ipvanish-setup.*\\.exe$",
         "target": "IPVanish VPN",
         "template": "vpn_network",
-        "app_name": "IPVanish VPN website",
+        "app_name": "IPVanish VPN",
         "docs_url": "https://support.ipvanish.com/hc/en-us/articles/31805500046235-OpenVPN-setup-in-Ubuntu"
     },
     {
         "pattern": "^cyberghostvpnsetup.*\\.exe$",
         "target": "CyberGhost VPN",
         "template": "vpn_network",
-        "app_name": "CyberGhost VPN website",
+        "app_name": "CyberGhost VPN",
         "docs_url": "https://www.cyberghostvpn.com/download/linux-vpn"
     },
     {
