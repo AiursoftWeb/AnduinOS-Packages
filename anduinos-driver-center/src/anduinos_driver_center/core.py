@@ -111,6 +111,7 @@ class HardwareDevice:
     active_driver_error: str | None = None
     restart_required: bool = False
     nvidia_module_available: bool | None = None
+    nvidia_load_issue: str | None = None
     options: tuple[DriverOption, ...] = field(default_factory=tuple)
 
     @property
@@ -537,6 +538,13 @@ def _active_driver_health(
             return True, None, None, module_version is not None
         return True, None, None, None
 
+    if not has_installed_nvidia:
+        # Proprietary NVIDIA packages were removed (for example after switching
+        # back to the built-in open-source driver), while the old kernel module
+        # remains bound in RAM until the computer restarts.
+        module_version, _detail = _nvidia_module_version(runner)
+        return True, None, None, module_version is not None
+
     module_version, detail = _nvidia_module_version(runner)
     if not module_version:
         return False, None, detail or "NVIDIA kernel module metadata is unavailable", False
@@ -636,7 +644,16 @@ def parse_ubuntu_driver_devices(output: str, runner: Runner) -> list[HardwareDev
                     active_driver_healthy=driver_healthy,
                     active_driver_version=driver_version,
                     active_driver_error=driver_error,
-                    restart_required=nvidia_restart_required(active_driver, driver_version, runner),
+                    restart_required=(
+                        nvidia_restart_required(active_driver, driver_version, runner)
+                        or (
+                            bool(
+                                active_driver
+                                and active_driver.lower().replace("_", "-").startswith("nvidia")
+                            )
+                            and not has_installed_nvidia
+                        )
+                    ),
                     nvidia_module_available=nvidia_module_available,
                     options=_options_with_active_driver(
                         options, active_driver, driver_version
@@ -751,6 +768,124 @@ def dkms_state(
     return _inspect_dkms(secure_boot, runner, module_directory)
 
 
+def _nvidia_dkms_secure_boot_issue(
+    secure_boot: SecureBootState | None,
+    dkms: DkmsState | None,
+    runner: Runner,
+) -> str | None:
+    """Identify Secure Boot signature rejection on DKMS-built NVIDIA modules only.
+
+    Canonical prebuilt linux-modules-nvidia-* modules live under /kernel/ and
+    are signed with Canonical's built-in kernel key, not the user's MOK.
+    """
+    if (
+        secure_boot is None
+        or not secure_boot.state_known
+        or not secure_boot.enabled
+    ):
+        return None
+    if dkms is not None:
+        nvidia_dkms = [
+            item
+            for item in dkms.details
+            if item.name.startswith(("nvidia.", "nvidia-", "nvidia_"))
+        ]
+        if nvidia_dkms:
+            if any(not item.trusted for item in nvidia_dkms):
+                return (
+                    "secure-boot-pending"
+                    if secure_boot.enrollment_pending
+                    else "secure-boot-blocked"
+                )
+            return None
+    filename = runner.run(["modinfo", "-F", "filename", "nvidia"])
+    path = filename.stdout.strip().splitlines()[0] if (
+        filename.returncode == 0 and filename.stdout.strip()
+    ) else ""
+    if "/updates/dkms/" not in path:
+        return None
+    signature = module_signature("nvidia", runner)
+    matches = bool(
+        signature
+        and secure_boot.certificate_serial
+        and signature == secure_boot.certificate_serial
+    )
+    trusted = bool(
+        signature
+        and (
+            (matches and secure_boot.enrolled)
+            or signature in secure_boot.enrolled_certificate_serials
+        )
+    )
+    if trusted:
+        return None
+    return (
+        "secure-boot-pending"
+        if secure_boot.enrollment_pending
+        else "secure-boot-blocked"
+    )
+
+
+def enrich_graphics_diagnostics(
+    graphics: GraphicsScan,
+    secure_boot: SecureBootState,
+    dkms: DkmsState,
+    runner: Runner,
+) -> GraphicsScan:
+    """Classify unbound NVIDIA driver failures with unprivileged diagnostics."""
+    if not graphics.devices:
+        return graphics
+    updated: list[HardwareDevice] = []
+    sb_issue_checked = False
+    sb_issue: str | None = None
+    for device in graphics.devices:
+        if (
+            device.driver_state_known
+            and device.active_driver is None
+            and device.nvidia_module_available is not None
+        ):
+            if device.nvidia_module_available is False:
+                updated.append(replace(device, nvidia_load_issue="module-missing"))
+                continue
+            if not sb_issue_checked:
+                sb_issue = _nvidia_dkms_secure_boot_issue(secure_boot, dkms, runner)
+                sb_issue_checked = True
+            if sb_issue == "secure-boot-pending":
+                updated.append(
+                    replace(
+                        device,
+                        nvidia_load_issue="secure-boot-pending",
+                        active_driver_error=(
+                            "NVIDIA kernel module is waiting for Secure Boot key enrollment"
+                        ),
+                    )
+                )
+                continue
+            if sb_issue == "secure-boot-blocked":
+                updated.append(
+                    replace(
+                        device,
+                        nvidia_load_issue="secure-boot-blocked",
+                        active_driver_error=(
+                            "NVIDIA kernel module is blocked by Secure Boot"
+                        ),
+                    )
+                )
+                continue
+            updated.append(
+                replace(
+                    device,
+                    nvidia_load_issue="unbound-driver",
+                    active_driver_error=(
+                        "NVIDIA driver is installed, but no kernel driver is bound to this device"
+                    ),
+                )
+            )
+            continue
+        updated.append(device)
+    return replace(graphics, devices=tuple(updated))
+
+
 def scan_system(
     runner: Runner | None = None,
 ) -> tuple[
@@ -780,12 +915,18 @@ def scan_system(
                 package_state(f"{package}:amd64", default_runner)
                 for package in INTEL_ACCELERATION_PACKAGES
             )
-        graphics = replace(graphics, intel=intel, intel_acceleration_packages=intel_packages)
+        dkms = dkms_state(secure_boot, default_runner)
+        graphics = enrich_graphics_diagnostics(
+            replace(graphics, intel=intel, intel_acceleration_packages=intel_packages),
+            secure_boot,
+            dkms,
+            default_runner,
+        )
         return (
             graphics,
             secure_boot,
             xbox_state(secure_boot, default_runner),
-            dkms_state(secure_boot, default_runner),
+            dkms,
             audio,
             printing,
         )
@@ -799,12 +940,18 @@ def scan_system(
             package_state(f"{package}:amd64", runner)
             for package in INTEL_ACCELERATION_PACKAGES
         )
-    graphics = replace(graphics, intel=intel, intel_acceleration_packages=intel_packages)
+    dkms = dkms_state(secure_boot, runner)
+    graphics = enrich_graphics_diagnostics(
+        replace(graphics, intel=intel, intel_acceleration_packages=intel_packages),
+        secure_boot,
+        dkms,
+        runner,
+    )
     return (
         graphics,
         secure_boot,
         xbox_state(secure_boot, runner),
-        dkms_state(secure_boot, runner),
+        dkms,
         audio_state(runner),
         printing_state(runner),
     )
