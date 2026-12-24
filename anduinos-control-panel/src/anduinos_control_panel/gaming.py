@@ -482,11 +482,12 @@ def create_gaming_window(owner):
             self.gpu_row.add_prefix(
                 Gtk.Image.new_from_icon_name("video-display-symbolic")
             )
-            self.gpu_pill = self._make_pill()
-            self.gpu_row.add_suffix(self.gpu_pill)
+            self.gpu_icon = self._make_status_icon()
+            self.gpu_row.add_suffix(self.gpu_icon)
             self.gpu_button = Gtk.Button(
                 label=_("Driver Center"), valign=Gtk.Align.CENTER
             )
+            self.gpu_button.add_css_class("suggested-action")
             self.gpu_button.connect(
                 "clicked",
                 lambda _b: self.owner._launch(["anduinos-driver-center"]),
@@ -502,8 +503,8 @@ def create_gaming_window(owner):
             self.controller_row.add_prefix(
                 Gtk.Image.new_from_icon_name("input-gaming-symbolic")
             )
-            self.controller_pill = self._make_pill()
-            self.controller_row.add_suffix(self.controller_pill)
+            self.controller_icon = self._make_status_icon()
+            self.controller_row.add_suffix(self.controller_icon)
             self.controller_fix_button = Gtk.Button(
                 label=_("Install Rules"), valign=Gtk.Align.CENTER
             )
@@ -522,6 +523,8 @@ def create_gaming_window(owner):
             self.xbox_row.add_prefix(
                 Gtk.Image.new_from_icon_name("input-gaming-symbolic")
             )
+            self.xbox_icon = self._make_status_icon()
+            self.xbox_row.add_suffix(self.xbox_icon)
             self.xbox_pill = self._make_pill()
             self.xbox_row.add_suffix(self.xbox_pill)
             self.xbox_button = Gtk.Button(
@@ -529,7 +532,9 @@ def create_gaming_window(owner):
             )
             self.xbox_button.connect(
                 "clicked",
-                lambda _b: self.owner._launch(["anduinos-driver-center"]),
+                lambda _b: self.owner._launch(
+                    ["anduinos-driver-center", "--page", "xbox"]
+                ),
             )
             self.xbox_row.add_suffix(self.xbox_button)
             readiness_group.add(self.xbox_row)
@@ -542,9 +547,17 @@ def create_gaming_window(owner):
             self.kernel_row.add_prefix(
                 Gtk.Image.new_from_icon_name("emblem-system-symbolic")
             )
+            self.kernel_icon = self._make_status_icon()
+            self.kernel_row.add_suffix(self.kernel_icon)
             self.kernel_pill = self._make_pill()
             self.kernel_row.add_suffix(self.kernel_pill)
             readiness_group.add(self.kernel_row)
+
+            self._readiness_button_size_group = Gtk.SizeGroup(
+                mode=Gtk.SizeGroupMode.HORIZONTAL
+            )
+            for btn in (self.gpu_button, self.controller_fix_button, self.xbox_button):
+                self._readiness_button_size_group.add_widget(btn)
 
             page1.append(readiness_group)
 
@@ -618,6 +631,12 @@ def create_gaming_window(owner):
             self.protonup_row.add_suffix(self.protonup_button)
             tools_group.add(self.protonup_row)
 
+            self._tools_button_size_group = Gtk.SizeGroup(
+                mode=Gtk.SizeGroupMode.HORIZONTAL
+            )
+            for btn in (self.steam_button, self.bottles_button, self.protonup_button):
+                self._tools_button_size_group.add_widget(btn)
+
             page1.append(tools_group)
 
             readiness_page = self.view_stack.add_titled_with_icon(
@@ -661,6 +680,8 @@ def create_gaming_window(owner):
             self.gamemode_row.add_prefix(
                 Gtk.Image.new_from_icon_name("power-profile-performance-symbolic")
             )
+            self.gamemode_icon = self._make_status_icon()
+            self.gamemode_row.add_suffix(self.gamemode_icon)
             self.gamemode_pill = self._make_pill()
             self.gamemode_row.add_suffix(self.gamemode_pill)
             self.gamemode_primary_button = Gtk.Button(valign=Gtk.Align.CENTER)
@@ -668,11 +689,6 @@ def create_gaming_window(owner):
                 "clicked", self._on_gamemode_primary_clicked
             )
             self.gamemode_row.add_suffix(self.gamemode_primary_button)
-            self.gamemode_remove_button = Gtk.Button(
-                label=_("Remove"), valign=Gtk.Align.CENTER
-            )
-            self.gamemode_remove_button.connect("clicked", self._remove_gamemode)
-            self.gamemode_row.add_suffix(self.gamemode_remove_button)
             gm_group.add(self.gamemode_row)
 
             gm_tip_row = Adw.ActionRow(
@@ -701,7 +717,7 @@ def create_gaming_window(owner):
             )
 
             self.split_lock_switch = Adw.SwitchRow(
-                title=_esc(_("Disable Intel split-lock throttling")),
+                title=_esc(_("Disable Intel split-lock throttling (Not recommended)")),
                 subtitle=_esc(
                     _(
                         "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
@@ -724,15 +740,10 @@ def create_gaming_window(owner):
             self.uresourced_row.add_prefix(
                 Gtk.Image.new_from_icon_name("computer-symbolic")
             )
+            self.uresourced_icon = self._make_status_icon()
+            self.uresourced_row.add_suffix(self.uresourced_icon)
             self.uresourced_pill = self._make_pill()
             self.uresourced_row.add_suffix(self.uresourced_pill)
-            self.uresourced_button = Gtk.Button(
-                label=_("Virtual Memory"), valign=Gtk.Align.CENTER
-            )
-            self.uresourced_button.connect(
-                "clicked", lambda _b: self.owner._launch(["swapcontrol-gtk"])
-            )
-            self.uresourced_row.add_suffix(self.uresourced_button)
             tuning_group.add(self.uresourced_row)
             page2.append(tuning_group)
 
@@ -744,10 +755,11 @@ def create_gaming_window(owner):
             )
 
             # ── Shared bottom status / progress / output / action bar ─────
+            outer.append(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
             footer_box = Gtk.Box(
                 orientation=Gtk.Orientation.VERTICAL,
                 spacing=8,
-                margin_top=6,
+                margin_top=10,
                 margin_bottom=14,
                 margin_start=24,
                 margin_end=24,
@@ -766,11 +778,19 @@ def create_gaming_window(owner):
                 cursor_visible=False,
                 monospace=True,
                 wrap_mode=Gtk.WrapMode.WORD_CHAR,
+                top_margin=8,
+                bottom_margin=8,
+                left_margin=10,
+                right_margin=10,
             )
             output_scroll = Gtk.ScrolledWindow(
                 min_content_height=130,
+                margin_top=8,
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
+                vscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
             )
+            output_scroll.add_css_class("card")
+            output_scroll.set_overflow(Gtk.Overflow.HIDDEN)
             output_scroll.set_child(self.output)
             self.output_expander.set_child(output_scroll)
             self.output_expander.set_visible(False)
@@ -795,6 +815,18 @@ def create_gaming_window(owner):
 
             self._spotlight_action = "none"
             self.refresh()
+
+        @staticmethod
+        def _make_status_icon() -> Gtk.Image:
+            icon = Gtk.Image(pixel_size=18, valign=Gtk.Align.CENTER)
+            return icon
+
+        @staticmethod
+        def _set_status_icon(icon: Gtk.Image, name: str, css_class: str) -> None:
+            for cls in ("success", "warning", "dim-label"):
+                icon.remove_css_class(cls)
+            icon.set_from_icon_name(name)
+            icon.add_css_class(css_class)
 
         @staticmethod
         def _make_pill() -> Gtk.Label:
@@ -835,9 +867,7 @@ def create_gaming_window(owner):
             self.controller_fix_button.set_sensitive(enabled)
             self.xbox_button.set_sensitive(enabled)
             self.bottles_button.set_sensitive(enabled)
-            self.uresourced_button.set_sensitive(enabled)
             self.gamemode_primary_button.set_sensitive(enabled)
-            self.gamemode_remove_button.set_sensitive(enabled)
             x86_ok = bool(state and state.is_x86_64)
             self.steam_button.set_sensitive(
                 enabled and (x86_ok or bool(state and state.steam_flatpak_installed))
@@ -919,7 +949,11 @@ def create_gaming_window(owner):
                             )
                         )
                     )
-                    self._set_pill(self.gpu_pill, _("Driver needed"), "warning")
+                    self._set_status_icon(
+                        self.gpu_icon, "dialog-warning-symbolic", "warning"
+                    )
+                    self.gpu_icon.set_visible(True)
+                    self.gpu_button.set_visible(True)
                 elif state.gpus:
                     gpu_names = " · ".join(g.name for g in state.gpus)
                     if len(state.gpus) > 1:
@@ -928,12 +962,20 @@ def create_gaming_window(owner):
                         )
                     else:
                         self.gpu_row.set_subtitle(_esc(gpu_names))
-                    self._set_pill(self.gpu_pill, _("Ready"), "installed")
+                    self._set_status_icon(
+                        self.gpu_icon, "object-select-symbolic", "success"
+                    )
+                    self.gpu_icon.set_visible(True)
+                    self.gpu_button.set_visible(False)
                 else:
                     self.gpu_row.set_subtitle(
                         _esc(_("Standard display graphics detected."))
                     )
-                    self._set_pill(self.gpu_pill, _("Ready"), "installed")
+                    self._set_status_icon(
+                        self.gpu_icon, "object-select-symbolic", "success"
+                    )
+                    self.gpu_icon.set_visible(True)
+                    self.gpu_button.set_visible(False)
 
                 if state.controller_rules_installed:
                     self.controller_row.set_subtitle(
@@ -944,7 +986,9 @@ def create_gaming_window(owner):
                             % (state.controller_package or "steam-devices")
                         )
                     )
-                    self._set_pill(self.controller_pill, _("Ready"), "installed")
+                    self._set_status_icon(
+                        self.controller_icon, "object-select-symbolic", "success"
+                    )
                     self.controller_fix_button.set_visible(False)
                 else:
                     self.controller_row.set_subtitle(
@@ -954,7 +998,9 @@ def create_gaming_window(owner):
                             )
                         )
                     )
-                    self._set_pill(self.controller_pill, _("Missing"), "warning")
+                    self._set_status_icon(
+                        self.controller_icon, "dialog-warning-symbolic", "warning"
+                    )
                     self.controller_fix_button.set_visible(True)
 
                 if state.xbox_driver_installed:
@@ -965,7 +1011,12 @@ def create_gaming_window(owner):
                             )
                         )
                     )
-                    self._set_pill(self.xbox_pill, _("Installed"), "installed")
+                    self._set_status_icon(
+                        self.xbox_icon, "object-select-symbolic", "success"
+                    )
+                    self.xbox_icon.set_visible(True)
+                    self.xbox_pill.set_visible(False)
+                    self.xbox_button.set_visible(False)
                 else:
                     self.xbox_row.set_subtitle(
                         _esc(
@@ -974,7 +1025,10 @@ def create_gaming_window(owner):
                             )
                         )
                     )
+                    self.xbox_icon.set_visible(False)
                     self._set_pill(self.xbox_pill, _("Optional"), "muted")
+                    self.xbox_pill.set_visible(True)
+                    self.xbox_button.set_visible(True)
 
                 kernel_parts: list[str] = []
                 if state.ntsync_available and state.ntsync_world_rw:
@@ -996,11 +1050,16 @@ def create_gaming_window(owner):
                         or state.max_map_count >= RECOMMENDED_MAX_MAP_COUNT
                     )
                 )
-                self._set_pill(
-                    self.kernel_pill,
-                    _("Ready") if kernel_ready else _("Partial"),
-                    "installed" if kernel_ready else "muted",
-                )
+                if kernel_ready:
+                    self._set_status_icon(
+                        self.kernel_icon, "object-select-symbolic", "success"
+                    )
+                    self.kernel_icon.set_visible(True)
+                    self.kernel_pill.set_visible(False)
+                else:
+                    self.kernel_icon.set_visible(False)
+                    self._set_pill(self.kernel_pill, _("Partial"), "muted")
+                    self.kernel_pill.set_visible(True)
 
                 # 3. Platforms & Tools (Flatpak)
                 self._refresh_flatpak_row(
@@ -1032,11 +1091,12 @@ def create_gaming_window(owner):
                             )
                         )
                     )
+                    self.gamemode_icon.set_visible(False)
                     self._set_pill(self.gamemode_pill, _("Not installed"), "muted")
+                    self.gamemode_pill.set_visible(True)
                     self.gamemode_primary_button.set_label(_("Install GameMode"))
                     self.gamemode_primary_button.add_css_class("suggested-action")
                     self.gamemode_primary_button.set_visible(True)
-                    self.gamemode_remove_button.set_visible(False)
                 elif not state.gamemode_in_group:
                     self.gamemode_row.set_subtitle(
                         _esc(
@@ -1045,13 +1105,14 @@ def create_gaming_window(owner):
                             )
                         )
                     )
-                    self._set_pill(
-                        self.gamemode_pill, _("Permissions needed"), "warning"
+                    self._set_status_icon(
+                        self.gamemode_icon, "dialog-warning-symbolic", "warning"
                     )
+                    self.gamemode_icon.set_visible(True)
+                    self.gamemode_pill.set_visible(False)
                     self.gamemode_primary_button.set_label(_("Grant Permissions"))
                     self.gamemode_primary_button.add_css_class("suggested-action")
                     self.gamemode_primary_button.set_visible(True)
-                    self.gamemode_remove_button.set_visible(True)
                 elif not state.gamemode_group_active:
                     self.gamemode_row.set_subtitle(
                         _esc(
@@ -1060,28 +1121,34 @@ def create_gaming_window(owner):
                             )
                         )
                     )
+                    self.gamemode_icon.set_visible(False)
                     self._set_pill(
                         self.gamemode_pill, _("Sign out to finish"), "accent"
                     )
+                    self.gamemode_pill.set_visible(True)
                     can_sign_out = bool(shutil.which("gnome-session-quit"))
                     self.gamemode_primary_button.set_label(_("Sign Out…"))
                     if can_sign_out:
                         self.gamemode_primary_button.add_css_class("suggested-action")
                     self.gamemode_primary_button.set_visible(can_sign_out)
-                    self.gamemode_remove_button.set_visible(True)
                 else:
                     if state.gamemode_daemon_state == "active":
                         self.gamemode_row.set_subtitle(
                             _esc(_("Currently boosting an active game session."))
                         )
+                        self.gamemode_icon.set_visible(False)
                         self._set_pill(self.gamemode_pill, _("Active"), "accent")
+                        self.gamemode_pill.set_visible(True)
                     else:
                         self.gamemode_row.set_subtitle(
                             _esc(_("Ready on demand — zero idle background usage."))
                         )
-                        self._set_pill(self.gamemode_pill, _("Ready"), "installed")
+                        self._set_status_icon(
+                            self.gamemode_icon, "object-select-symbolic", "success"
+                        )
+                        self.gamemode_icon.set_visible(True)
+                        self.gamemode_pill.set_visible(False)
                     self.gamemode_primary_button.set_visible(False)
-                    self.gamemode_remove_button.set_visible(True)
 
                 # 5. Split-lock & uresourced
                 if state.split_lock_supported:
@@ -1113,12 +1180,18 @@ def create_gaming_window(owner):
                             )
                         )
                     )
-                    self._set_pill(self.uresourced_pill, _("Active"), "installed")
+                    self._set_status_icon(
+                        self.uresourced_icon, "object-select-symbolic", "success"
+                    )
+                    self.uresourced_icon.set_visible(True)
+                    self.uresourced_pill.set_visible(False)
                 else:
                     self.uresourced_row.set_subtitle(
                         _esc(_("anduinos-uresourced is not installed."))
                     )
+                    self.uresourced_icon.set_visible(False)
                     self._set_pill(self.uresourced_pill, _("Not installed"), "muted")
+                    self.uresourced_pill.set_visible(True)
             finally:
                 self._updating = False
             self._sync_sensitivity()
@@ -1271,14 +1344,6 @@ def create_gaming_window(owner):
                 )
             elif self.state and not self.state.gamemode_group_active:
                 self.owner._launch(["gnome-session-quit", "--logout"])
-
-        def _remove_gamemode(self, _button) -> None:
-            self._start_streaming(
-                [["/usr/bin/pkexec", GAMING_HELPER, "remove-gamemode"]],
-                _("Removing Feral GameMode…"),
-                _("GameMode removed."),
-                _("GameMode removed"),
-            )
 
         def _on_split_lock_toggled(self, switch: Adw.SwitchRow, _param) -> None:
             if self._updating or self.busy:

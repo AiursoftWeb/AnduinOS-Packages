@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:28+0000\n"
+"POT-Creation-Date: 2026-12-24 11:15+0000\n"
 "PO-Revision-Date: 2026-09-09 11:50+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -79,15 +79,14 @@ msgid "Try a different search."
 msgstr "请尝试其他搜索词。"
 
 #: src/anduinos_control_panel/app.py:732
-#: src/anduinos_control_panel/gaming.py:968
-#: src/anduinos_control_panel/gaming.py:1136
+#: src/anduinos_control_panel/gaming.py:1209
 msgid "Installed"
 msgstr "已安装"
 
 #: src/anduinos_control_panel/app.py:734
-#: src/anduinos_control_panel/gaming.py:1035
-#: src/anduinos_control_panel/gaming.py:1121
-#: src/anduinos_control_panel/gaming.py:1142
+#: src/anduinos_control_panel/gaming.py:1095
+#: src/anduinos_control_panel/gaming.py:1193
+#: src/anduinos_control_panel/gaming.py:1215
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
@@ -233,7 +232,7 @@ msgstr "取消"
 
 #: src/anduinos_control_panel/app.py:1378
 #: src/anduinos_control_panel/app.py:2831
-#: src/anduinos_control_panel/gaming.py:1143
+#: src/anduinos_control_panel/gaming.py:1216
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
@@ -249,7 +248,7 @@ msgstr "正在安装 %s…"
 #: src/anduinos_control_panel/app.py:2571
 #: src/anduinos_control_panel/app.py:2799
 #: src/anduinos_control_panel/app.py:3004
-#: src/anduinos_control_panel/gaming.py:763
+#: src/anduinos_control_panel/gaming.py:775
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
@@ -261,7 +260,7 @@ msgstr "高级输出"
 #: src/anduinos_control_panel/app.py:2676
 #: src/anduinos_control_panel/app.py:2928
 #: src/anduinos_control_panel/app.py:3121
-#: src/anduinos_control_panel/gaming.py:790
+#: src/anduinos_control_panel/gaming.py:810
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "关闭"
@@ -271,7 +270,7 @@ msgid "Installation failed"
 msgstr "安装失败"
 
 #: src/anduinos_control_panel/app.py:1439
-#: src/anduinos_control_panel/gaming.py:1215
+#: src/anduinos_control_panel/gaming.py:1288
 #, python-format
 msgid "%s installed"
 msgstr "%s 已安装"
@@ -475,7 +474,7 @@ msgid "Available"
 msgstr "可用"
 
 #: src/anduinos_control_panel/app.py:1788
-#: src/anduinos_control_panel/gaming.py:1140
+#: src/anduinos_control_panel/gaming.py:1213
 msgid "Unavailable"
 msgstr "不可用"
 
@@ -574,7 +573,7 @@ msgstr "无法读取启动菜单。"
 #: src/anduinos_control_panel/app.py:2018
 #: src/anduinos_control_panel/app.py:2135
 #: src/anduinos_control_panel/app.py:3215
-#: src/anduinos_control_panel/gaming.py:1321
+#: src/anduinos_control_panel/gaming.py:1386
 #: src/anduinos_control_panel/software_sources.py:965
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
@@ -637,8 +636,8 @@ msgid "Windows Compatibility"
 msgstr "Windows 兼容性"
 
 #: src/anduinos_control_panel/app.py:2323
-#: src/anduinos_control_panel/gaming.py:582
-#: src/anduinos_control_panel/gaming.py:1238
+#: src/anduinos_control_panel/gaming.py:595
+#: src/anduinos_control_panel/gaming.py:1311
 msgid "Bottles"
 msgstr "Bottles"
 
@@ -937,75 +936,75 @@ msgid "Graphics & GPU"
 msgstr "显卡与独显切换"
 
 #: src/anduinos_control_panel/gaming.py:488
-#: src/anduinos_control_panel/gaming.py:528
+#: src/anduinos_control_panel/gaming.py:531
 #: src/anduinos_control_panel/topics.py:264
 msgid "Driver Center"
 msgstr "驱动中心"
 
-#: src/anduinos_control_panel/gaming.py:498
+#: src/anduinos_control_panel/gaming.py:499
 msgid "Universal Controller Permissions"
 msgstr "通用手柄权限"
 
-#: src/anduinos_control_panel/gaming.py:508
-#: src/anduinos_control_panel/gaming.py:887
+#: src/anduinos_control_panel/gaming.py:509
+#: src/anduinos_control_panel/gaming.py:917
 msgid "Install Rules"
 msgstr "安装规则"
 
-#: src/anduinos_control_panel/gaming.py:518
+#: src/anduinos_control_panel/gaming.py:519
 msgid "Xbox Wireless Controller Driver"
 msgstr "Xbox 无线手柄驱动"
 
-#: src/anduinos_control_panel/gaming.py:538
+#: src/anduinos_control_panel/gaming.py:543
 msgid "Kernel Sync & Memory Limits"
 msgstr "内核同步与内存映射上限"
 
-#: src/anduinos_control_panel/gaming.py:553
+#: src/anduinos_control_panel/gaming.py:566
 msgid "Platforms & Tools"
 msgstr "游戏平台与工具"
 
-#: src/anduinos_control_panel/gaming.py:556
+#: src/anduinos_control_panel/gaming.py:569
 msgid ""
 "Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
 "modifying system packages."
 msgstr "Flatpak 沙盒应用自带 32 位图形运行库，无需在系统中引入 i386 软件包。"
 
-#: src/anduinos_control_panel/gaming.py:562
-#: src/anduinos_control_panel/gaming.py:1226
-#: src/anduinos_control_panel/gaming.py:1232
+#: src/anduinos_control_panel/gaming.py:575
+#: src/anduinos_control_panel/gaming.py:1299
+#: src/anduinos_control_panel/gaming.py:1305
 msgid "Steam"
 msgstr "Steam"
 
-#: src/anduinos_control_panel/gaming.py:565
+#: src/anduinos_control_panel/gaming.py:578
 msgid ""
 "Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
 "drivers."
 msgstr "来自 Flathub 的官方 Steam 客户端，内置 32 位 Vulkan 与显卡运行库。"
 
-#: src/anduinos_control_panel/gaming.py:585
+#: src/anduinos_control_panel/gaming.py:598
 msgid ""
 "Run standalone Windows games and launchers in isolated compatibility "
 "environments."
 msgstr "在独立兼容容器中运行独立 Windows 游戏与第三方启动器。"
 
-#: src/anduinos_control_panel/gaming.py:602
-#: src/anduinos_control_panel/gaming.py:1244
+#: src/anduinos_control_panel/gaming.py:615
+#: src/anduinos_control_panel/gaming.py:1317
 msgid "ProtonUp-Qt"
 msgstr "ProtonUp-Qt"
 
-#: src/anduinos_control_panel/gaming.py:605
+#: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
 msgstr "安装与管理社区版 GE-Proton 及 Wine 兼容层构建。"
 
-#: src/anduinos_control_panel/gaming.py:626
+#: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
 msgstr "就绪状态与工具"
 
-#: src/anduinos_control_panel/gaming.py:648
-#: src/anduinos_control_panel/gaming.py:742
+#: src/anduinos_control_panel/gaming.py:667
+#: src/anduinos_control_panel/gaming.py:753
 msgid "Game Mode"
 msgstr "游戏模式"
 
-#: src/anduinos_control_panel/gaming.py:651
+#: src/anduinos_control_panel/gaming.py:670
 msgid ""
 "Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
 "screensaver inhibition while a game runs, with zero background overhead when "
@@ -1014,19 +1013,15 @@ msgstr ""
 "Feral GameMode 在游戏运行时自动切换高性能 CPU 调度、提升 I/O 优先级并抑制屏"
 "保，空闲时零后台开销。"
 
-#: src/anduinos_control_panel/gaming.py:657
+#: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
 msgstr "Feral GameMode"
 
-#: src/anduinos_control_panel/gaming.py:672
-msgid "Remove"
-msgstr "卸载"
-
-#: src/anduinos_control_panel/gaming.py:679
+#: src/anduinos_control_panel/gaming.py:695
 msgid "How games activate GameMode"
 msgstr "游戏如何启用 GameMode"
 
-#: src/anduinos_control_panel/gaming.py:682
+#: src/anduinos_control_panel/gaming.py:698
 msgid ""
 "Flatpak Steam connects through the desktop GameMode portal automatically. "
 "For other launchers, set launch options to gamemoderun %command%."
@@ -1034,22 +1029,22 @@ msgstr ""
 "Flatpak 版 Steam 会通过桌面 GameMode Portal 自动接入；其他启动器可将启动选项"
 "设为 gamemoderun %command%。"
 
-#: src/anduinos_control_panel/gaming.py:695
+#: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
 msgstr "性能微调"
 
-#: src/anduinos_control_panel/gaming.py:698
+#: src/anduinos_control_panel/gaming.py:714
 msgid ""
 "Optional system-level optimizations managed via reversible configuration "
 "files."
 msgstr "通过可逆配置文件管理的可选系统级游戏微调。"
 
-#: src/anduinos_control_panel/gaming.py:704
-msgid "Disable Intel split-lock throttling"
-msgstr "关闭 Intel Split-Lock 降频惩罚"
+#: src/anduinos_control_panel/gaming.py:720
+msgid "Disable Intel split-lock throttling (Not recommended)"
+msgstr "关闭 Intel Split-Lock 降频惩罚（不推荐）"
 
-#: src/anduinos_control_panel/gaming.py:707
-#: src/anduinos_control_panel/gaming.py:1091
+#: src/anduinos_control_panel/gaming.py:723
+#: src/anduinos_control_panel/gaming.py:1158
 msgid ""
 "Benefit: fixes severe stutter in some older Windows and Proton games on "
 "Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
@@ -1060,24 +1055,20 @@ msgstr ""
 "消内核总线锁限速，异常或不可信程序可能短暂拖慢整机响应"
 "（kernel.split_lock_mitigate=0）。"
 
-#: src/anduinos_control_panel/gaming.py:720
+#: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
 msgstr "前台算力与内存保护"
 
-#: src/anduinos_control_panel/gaming.py:730
-msgid "Virtual Memory"
-msgstr "虚拟内存"
-
-#: src/anduinos_control_panel/gaming.py:784
+#: src/anduinos_control_panel/gaming.py:804
 #: src/anduinos_control_panel/wireless_region.py:541
 msgid "Refresh"
 msgstr "刷新"
 
-#: src/anduinos_control_panel/gaming.py:866
+#: src/anduinos_control_panel/gaming.py:896
 msgid "Install NVIDIA Graphics Driver"
 msgstr "建议安装 NVIDIA 显卡驱动"
 
-#: src/anduinos_control_panel/gaming.py:869
+#: src/anduinos_control_panel/gaming.py:899
 msgid ""
 "Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
 "Install the recommended driver in Driver Center for full gaming performance."
@@ -1085,15 +1076,15 @@ msgstr ""
 "你的 NVIDIA 显卡当前正在使用基础开源 nouveau 驱动，建议在驱动中心安装推荐驱动"
 "以释放完整游戏性能。"
 
-#: src/anduinos_control_panel/gaming.py:872
+#: src/anduinos_control_panel/gaming.py:902
 msgid "Open Driver Center"
 msgstr "打开驱动中心"
 
-#: src/anduinos_control_panel/gaming.py:880
+#: src/anduinos_control_panel/gaming.py:910
 msgid "Controller Permissions Missing"
 msgstr "缺少通用手柄权限规则"
 
-#: src/anduinos_control_panel/gaming.py:884
+#: src/anduinos_control_panel/gaming.py:914
 msgid ""
 "The steam-devices udev rules package was removed. Reinstall it to restore "
 "plug-and-play access for PlayStation, Nintendo, and third-party controllers."
@@ -1101,25 +1092,25 @@ msgstr ""
 "steam-devices 规则包已被移除，重新安装即可恢复 PlayStation、Nintendo 及第三方"
 "手柄的即插即用权限。"
 
-#: src/anduinos_control_panel/gaming.py:894
+#: src/anduinos_control_panel/gaming.py:924
 msgid "Ready for Gaming"
 msgstr "游戏环境已就绪"
 
-#: src/anduinos_control_panel/gaming.py:897
+#: src/anduinos_control_panel/gaming.py:927
 msgid ""
 "Graphics, controller support, and kernel performance optimizations are "
 "active."
 msgstr "显卡驱动、手柄权限与内核游戏优化均已就绪。"
 
-#: src/anduinos_control_panel/gaming.py:901
+#: src/anduinos_control_panel/gaming.py:931
 msgid "Open Steam"
 msgstr "打开 Steam"
 
-#: src/anduinos_control_panel/gaming.py:905
+#: src/anduinos_control_panel/gaming.py:935
 msgid "Install Steam"
 msgstr "安装 Steam"
 
-#: src/anduinos_control_panel/gaming.py:918
+#: src/anduinos_control_panel/gaming.py:948
 msgid ""
 "NVIDIA GPU detected on open-source nouveau driver — install recommended "
 "driver for full Vulkan performance."
@@ -1127,224 +1118,199 @@ msgstr ""
 "检测到 NVIDIA 显卡正在使用开源 nouveau 驱动，建议安装推荐驱动以获得完整 "
 "Vulkan 性能。"
 
-#: src/anduinos_control_panel/gaming.py:922
-msgid "Driver needed"
-msgstr "建议装驱动"
-
-#: src/anduinos_control_panel/gaming.py:927
+#: src/anduinos_control_panel/gaming.py:961
 #, python-format
 msgid "%s (hybrid GPU switching ready)"
 msgstr "%s（已支持双显卡切换）"
 
-#: src/anduinos_control_panel/gaming.py:931
-#: src/anduinos_control_panel/gaming.py:936
-#: src/anduinos_control_panel/gaming.py:947
-#: src/anduinos_control_panel/gaming.py:1001
-#: src/anduinos_control_panel/gaming.py:1082
-msgid "Ready"
-msgstr "已就绪"
-
-#: src/anduinos_control_panel/gaming.py:934
+#: src/anduinos_control_panel/gaming.py:972
 msgid "Standard display graphics detected."
 msgstr "已检测到标准图形显示设备。"
 
-#: src/anduinos_control_panel/gaming.py:942
+#: src/anduinos_control_panel/gaming.py:984
 #, python-format
 msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "支持 PlayStation、Nintendo Switch、八位堂、Valve 及 VR 手柄（%s）。"
 
-#: src/anduinos_control_panel/gaming.py:953
+#: src/anduinos_control_panel/gaming.py:997
 msgid ""
 "steam-devices is not installed. Non-root access to raw HID controllers and /"
 "dev/uinput may be unavailable."
 msgstr ""
 "未安装 steam-devices，普通用户可能无法直接访问原始 HID 手柄或 /dev/uinput。"
 
-#: src/anduinos_control_panel/gaming.py:957
-msgid "Missing"
-msgstr "缺失"
-
-#: src/anduinos_control_panel/gaming.py:964
+#: src/anduinos_control_panel/gaming.py:1010
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "已安装 Xbox 无线手柄增强驱动（xpadneo，支持蓝牙与震动）。"
 
-#: src/anduinos_control_panel/gaming.py:973
+#: src/anduinos_control_panel/gaming.py:1024
 msgid ""
 "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
 msgstr "可选的 Xbox 无线手柄蓝牙连接与震动增强驱动。"
 
-#: src/anduinos_control_panel/gaming.py:977
+#: src/anduinos_control_panel/gaming.py:1029
 msgid "Optional"
 msgstr "可选"
 
-#: src/anduinos_control_panel/gaming.py:981
+#: src/anduinos_control_panel/gaming.py:1035
 msgid "ntsync active (/dev/ntsync)"
 msgstr "ntsync 已激活（/dev/ntsync）"
 
-#: src/anduinos_control_panel/gaming.py:983
+#: src/anduinos_control_panel/gaming.py:1037
 msgid "ntsync present (restricted permissions)"
 msgstr "已检测到 ntsync（权限受限）"
 
-#: src/anduinos_control_panel/gaming.py:985
+#: src/anduinos_control_panel/gaming.py:1039
 msgid "ntsync unavailable on this kernel"
 msgstr "当前内核不支持 ntsync"
 
-#: src/anduinos_control_panel/gaming.py:988
+#: src/anduinos_control_panel/gaming.py:1042
 #, python-format
 msgid "vm.max_map_count = %s"
 msgstr "vm.max_map_count = %s"
 
-#: src/anduinos_control_panel/gaming.py:1001
+#: src/anduinos_control_panel/gaming.py:1061
 msgid "Partial"
 msgstr "部分就绪"
 
-#: src/anduinos_control_panel/gaming.py:1031
+#: src/anduinos_control_panel/gaming.py:1090
 msgid ""
 "Installs native 64-bit gamemode (no i386) and adds your account to the "
 "gamemode group. Sign out once after installing to activate CPU governor "
 "permissions."
-msgstr "将安装纯 64 位 gamemode（不引入 i386）并自动将当前账户加入 gamemode 用户组；安装后需注销重登一次以激活 CPU 调频权限。"
+msgstr ""
+"将安装纯 64 位 gamemode（不引入 i386）并自动将当前账户加入 gamemode 用户组；"
+"安装后需注销重登一次以激活 CPU 调频权限。"
 
-#: src/anduinos_control_panel/gaming.py:1036
+#: src/anduinos_control_panel/gaming.py:1097
 msgid "Install GameMode"
 msgstr "安装 GameMode"
 
-#: src/anduinos_control_panel/gaming.py:1044
+#: src/anduinos_control_panel/gaming.py:1104
 msgid ""
 "Installed, but your user account is not in the gamemode group yet for "
 "automatic CPU governor and nice permissions."
 msgstr "已安装，但当前账户尚未加入 gamemode 用户组，无法自动调频与提权。"
 
-#: src/anduinos_control_panel/gaming.py:1049
-msgid "Permissions needed"
-msgstr "需要权限"
-
-#: src/anduinos_control_panel/gaming.py:1051
+#: src/anduinos_control_panel/gaming.py:1113
 msgid "Grant Permissions"
 msgstr "授予权限"
 
-#: src/anduinos_control_panel/gaming.py:1059
+#: src/anduinos_control_panel/gaming.py:1120
 msgid ""
 "Installed and added your account to the gamemode group. No reboot needed — "
 "sign out and back in once so your session picks up CPU governor and nice "
 "permissions."
-msgstr "已安装并将当前账户加入 gamemode 用户组。无需重启电脑，注销并重新登录一次即可让当前会话获得 CPU 调频与提权权限。"
+msgstr ""
+"已安装并将当前账户加入 gamemode 用户组。无需重启电脑，注销并重新登录一次即可"
+"让当前会话获得 CPU 调频与提权权限。"
 
-#: src/anduinos_control_panel/gaming.py:1064
+#: src/anduinos_control_panel/gaming.py:1126
 msgid "Sign out to finish"
 msgstr "注销后生效"
 
-#: src/anduinos_control_panel/gaming.py:1067
+#: src/anduinos_control_panel/gaming.py:1130
 msgid "Sign Out…"
 msgstr "注销…"
 
-#: src/anduinos_control_panel/gaming.py:1075
+#: src/anduinos_control_panel/gaming.py:1137
 msgid "Currently boosting an active game session."
 msgstr "当前正在为运行中的游戏提升性能。"
 
-#: src/anduinos_control_panel/gaming.py:1077
-#: src/anduinos_control_panel/gaming.py:1116
+#: src/anduinos_control_panel/gaming.py:1140
 #: src/anduinos_control_panel/wireless_region.py:631
 msgid "Active"
 msgstr "运行中"
 
-#: src/anduinos_control_panel/gaming.py:1080
+#: src/anduinos_control_panel/gaming.py:1144
 msgid "Ready on demand — zero idle background usage."
 msgstr "按需自动启动，空闲时零后台占用。"
 
-#: src/anduinos_control_panel/gaming.py:1102
+#: src/anduinos_control_panel/gaming.py:1169
 msgid ""
 "Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
 "unavailable)."
 msgstr "当前处理器或内核不适用（缺少 kernel.split_lock_mitigate）。"
 
-#: src/anduinos_control_panel/gaming.py:1112
+#: src/anduinos_control_panel/gaming.py:1179
 msgid "Prioritizes your active desktop and games over background services."
 msgstr "优先保障前台桌面与游戏算力，防止后台服务抢占资源。"
 
-#: src/anduinos_control_panel/gaming.py:1119
+#: src/anduinos_control_panel/gaming.py:1190
 msgid "anduinos-uresourced is not installed."
 msgstr "未安装 anduinos-uresourced。"
 
-#: src/anduinos_control_panel/gaming.py:1137
+#: src/anduinos_control_panel/gaming.py:1210
 msgid "Open"
 msgstr "打开"
 
-#: src/anduinos_control_panel/gaming.py:1139
+#: src/anduinos_control_panel/gaming.py:1212
 msgid "x86_64 only"
 msgstr "仅限 x86_64"
 
-#: src/anduinos_control_panel/gaming.py:1213
+#: src/anduinos_control_panel/gaming.py:1286
 #, python-format
 msgid "Downloading and installing %s from Flathub…"
 msgstr "正在从 Flathub 下载并安装 %s…"
 
-#: src/anduinos_control_panel/gaming.py:1214
+#: src/anduinos_control_panel/gaming.py:1287
 #, python-format
 msgid "%s is ready."
 msgstr "%s 已就绪。"
 
-#: src/anduinos_control_panel/gaming.py:1249
+#: src/anduinos_control_panel/gaming.py:1322
 msgid "Installing controller permission rules (steam-devices)…"
 msgstr "正在安装手柄权限规则（steam-devices）…"
 
-#: src/anduinos_control_panel/gaming.py:1250
+#: src/anduinos_control_panel/gaming.py:1323
 msgid "Controller permission rules installed."
 msgstr "手柄权限规则已安装。"
 
-#: src/anduinos_control_panel/gaming.py:1251
+#: src/anduinos_control_panel/gaming.py:1324
 msgid "Controller permissions restored"
 msgstr "已恢复手柄权限规则"
 
-#: src/anduinos_control_panel/gaming.py:1258
+#: src/anduinos_control_panel/gaming.py:1331
 msgid "Installing Feral GameMode…"
 msgstr "正在安装 Feral GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1260
+#: src/anduinos_control_panel/gaming.py:1333
 msgid ""
 "GameMode installed and your account was added to the gamemode group. No "
 "reboot needed — sign out and back in once to activate full permissions."
-msgstr "已安装 GameMode 并配置好 gamemode 用户组。无需重启电脑，注销并重新登录一次即可激活完整权限。"
+msgstr ""
+"已安装 GameMode 并配置好 gamemode 用户组。无需重启电脑，注销并重新登录一次即"
+"可激活完整权限。"
 
-#: src/anduinos_control_panel/gaming.py:1262
+#: src/anduinos_control_panel/gaming.py:1335
 msgid "GameMode installed — sign out to finish"
 msgstr "已安装 GameMode — 注销后生效"
 
-#: src/anduinos_control_panel/gaming.py:1267
+#: src/anduinos_control_panel/gaming.py:1340
 msgid "Updating GameMode group membership…"
 msgstr "正在更新 gamemode 用户组成员…"
 
-#: src/anduinos_control_panel/gaming.py:1269
+#: src/anduinos_control_panel/gaming.py:1342
 msgid ""
 "Added your account to the gamemode group. No reboot needed — sign out and "
 "back in once to activate full permissions."
-msgstr "已将当前账户加入 gamemode 用户组。无需重启电脑，注销并重新登录一次即可激活完整权限。"
+msgstr ""
+"已将当前账户加入 gamemode 用户组。无需重启电脑，注销并重新登录一次即可激活完"
+"整权限。"
 
-#: src/anduinos_control_panel/gaming.py:1278
-msgid "Removing Feral GameMode…"
-msgstr "正在卸载 Feral GameMode…"
-
-#: src/anduinos_control_panel/gaming.py:1279
-msgid "GameMode removed."
-msgstr "已卸载 GameMode。"
-
-#: src/anduinos_control_panel/gaming.py:1280
-msgid "GameMode removed"
-msgstr "已卸载 GameMode"
-
-#: src/anduinos_control_panel/gaming.py:1290
+#: src/anduinos_control_panel/gaming.py:1355
 msgid "Updating split-lock kernel setting…"
 msgstr "正在更新 Split-Lock 内核参数…"
 
-#: src/anduinos_control_panel/gaming.py:1292
+#: src/anduinos_control_panel/gaming.py:1357
 msgid "Split-lock throttling disabled for gaming."
 msgstr "已为游戏关闭 Split-Lock 降频惩罚。"
 
-#: src/anduinos_control_panel/gaming.py:1294
+#: src/anduinos_control_panel/gaming.py:1359
 msgid "Default kernel split-lock mitigation restored."
 msgstr "已恢复默认内核 Split-Lock 限制策略。"
 
-#: src/anduinos_control_panel/gaming.py:1324
+#: src/anduinos_control_panel/gaming.py:1389
 msgid "Could not apply gaming setting."
 msgstr "无法应用游戏设置。"
 
@@ -2003,28 +1969,3 @@ msgstr "查找并管理 AnduinOS 系统设置"
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "设置;控制;系统;硬件;驱动程序;账户;备份;"
-
-#~ msgid ""
-#~ "Install Feral GameMode to automatically boost CPU and I/O priority while "
-#~ "games are running."
-#~ msgstr "安装 Feral GameMode，在游玩期间自动提升 CPU 与 I/O 优先级。"
-
-#~ msgid ""
-#~ "GameMode installed. Sign out and back in once to activate full "
-#~ "permissions."
-#~ msgstr "已安装 GameMode，请注销并重新登录一次以激活完整权限。"
-
-#~ msgid "GameMode installed"
-#~ msgstr "已安装 GameMode"
-
-#~ msgid ""
-#~ "Added to the gamemode group. Sign out and back in once to take effect."
-#~ msgstr "已加入 gamemode 用户组，请注销并重新登录一次以生效。"
-
-#~ msgid ""
-#~ "Prevents severe frame-rate stutter in older Windows and Proton games on "
-#~ "modern Intel processors (sets kernel.split_lock_mitigate=0). Leave off on "
-#~ "shared computers."
-#~ msgstr ""
-#~ "防止部分老 Windows 与 Proton 游戏在现代 Intel 处理器上因内存对齐锁被降频导"
-#~ "致严重卡顿（设置 kernel.split_lock_mitigate=0）。公用电脑建议保持关闭。"
