@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "実際のインストールでは、マシン固有の MOK が作成されます。再起動後、MOKManager で [MOK の登録] → [続行] → [はい] を選択し、パスワードとして 123456 を入力してください。"
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "インストールを開始するには言語を選択してください
 msgid "Choose your location to set the system clock"
 msgstr "システムのクロックを設定するために場所を選択してください"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "開発シミュレーションが完了しました"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "512 MiB 以上の ESP"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "インストールの設定を続けられます。ディスクに変更
 msgid "Firmware check complete"
 msgstr "ファームウェアの確認が完了しました"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "EFI システムパーティションを確認中…"
@@ -1946,8 +1936,6 @@ msgstr "共有 ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "未割り当て領域に新しい FAT32 ESP を作成してフォーマットします（512 MiB 以上）。既存の ESP は変更しません。"
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "この ESP を使用して置き換える"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "{path} の EFI/AnduinOS を置き換えます。古いブートファイルはバックアップされます。以前の AnduinOS のブートエントリーから、古いシステムを起動できなくなる可能性があります。"
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} にはすでに AnduinOS のブートファイルが含まれています。続行すると、新しいインストール環境を起動するために EFI/AnduinOS が置き換えられます。Windows や他のシステムのブートファイルは保持され、この ESP はフォーマットされません。\n\nこの置き換えによって古いシステムのパーティションが削除されることはありませんが、既存のブートエントリーから古い AnduinOS を起動できなくなる可能性があります。両方のインストール環境を保持するには、戻って別の ESP（512 MiB 以上）を作成してください。置き換えの前に古いブートファイルがバックアップされます。"
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} にはすでに AnduinOS のブートファイルが含まれています。続行すると、新しいインストール環境を起動するために EFI/AnduinOS が置き換えられます。Windows や他のシステムのブートファイルは保持され、この ESP はフォーマットされません。\n"
+"\n"
+"この置き換えによって古いシステムのパーティションが削除されることはありませんが、既存のブートエントリーから古い AnduinOS を起動できなくなる可能性があります。両方のインストール環境を保持するには、戻って別の ESP（512 MiB 以上）を作成してください。置き換えの前に古いブートファイルがバックアップされます。"
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "フォールバックブートチェーンを作成"
 msgid "Deploy recovery environment"
 msgstr "リカバリー環境を展開"
 
-
 msgid "Confirm disk password"
 msgstr "ディスクパスワードを確認"
-
 
 msgid "Disk encryption"
 msgstr "ディスクの暗号化"
 
-
 msgid "Disk password (optional)"
 msgstr "ディスクパスワード（任意）"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "ディスクパスワードは、印字可能なASCII文字を8～128文字含める必要があります"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "ディスクスワップは暗号化されています。休止状態は使用できません"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "ディスクスワップは暗号化されていません"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "ディスクスワップには暗号化されていないデータが保存されます。"
-
 
 msgid "Encrypt disk swap"
 msgstr "ディスクスワップを暗号化"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "暗号化のための空き領域を確保するには、ディスクスワップを縮小してください。"
-
 
 msgid "Review disk encryption settings."
 msgstr "ディスク暗号化の設定を確認してください。"
 
-
 msgid "The disk passwords do not match"
 msgstr "ディスクパスワードが一致しません"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "起動するたびに新しいランダムキーを使用します。休止状態は使用できません。"
@@ -2272,17 +2254,11 @@ msgstr "このオプションを使うと、支払いをスキップして Andui
 msgid "Install Intel video acceleration"
 msgstr "Intel 動画アクセラレーションをインストール"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "AnduinOS 2 Pro パブリックプレビューは終了しました。永続ライセンスは www.anduinos.com/pro から入手できます。"
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro パブリックプレビューは終了しました。ライセンスは www.anduinos.com/pro から入手できます。"
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "このデバイスでは無料の AnduinOS 2 Pro プレビュー期間をすでに完了しています。永続ライセンスは www.anduinos.com/pro から入手できます。"
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro（プレビュー）認証済み"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30 日間の無料プレビュー（公式サポートチケットは含まれません）。プレビュー終了後も、インストールした内容はすべてそのままお使いいただけます。"
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "このデバイスでは無料の AnduinOS 2 Pro プレビュー期間をすでに完了しています。ライセンスは www.anduinos.com/pro から入手できます。"
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro パッケージをインストール"
@@ -2311,9 +2287,7 @@ msgstr "アカウントと地域"
 msgid "Review & Install"
 msgstr "確認とインストール"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "手順サイドバーを切り替え"
 

@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Pemasangan asli akan membuat MOK lokal mesin. Setelah reboot, pilih Enroll MOK → Lanjutkan → Ya di MOKManager dan masukkan kata sandi 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Pilih bahasa Anda untuk memulai instalasi"
 msgid "Choose your location to set the system clock"
 msgstr "Pilih lokasi Anda untuk mengatur jam sistem"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Simulasi pengembangan selesai"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} di {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "ESP minimal 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Anda dapat melanjutkan konfigurasi instalasi. Pemeriksaan firmware harus
 msgid "Firmware check complete"
 msgstr "Pemeriksaan firmware selesai"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Memeriksa partisi sistem EFI…"
@@ -1946,8 +1936,6 @@ msgstr "ESP bersama"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Buat dan format ESP FAT32 baru di ruang yang belum dialokasikan (minimal 512 MiB). ESP yang ada tidak diubah."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Gunakan ESP ini dan ganti"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS di {path} akan diganti. Berkas boot lama akan dicadangkan; entri boot AnduinOS sebelumnya mungkin tidak lagi dapat memulai sistem lama."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} sudah berisi berkas boot AnduinOS. Jika dilanjutkan, EFI/AnduinOS akan diganti untuk memulai instalasi baru. Berkas boot Windows dan sistem lain akan dipertahankan; ESP ini tidak akan diformat.\n\nPenggantian ini tidak menghapus partisi sistem lama, tetapi AnduinOS lama mungkin tidak lagi dapat dimulai melalui entri boot yang ada. Agar kedua instalasi tetap dapat digunakan, kembali dan buat ESP terpisah (minimal 512 MiB). Berkas boot lama akan dicadangkan sebelum penggantian."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} sudah berisi berkas boot AnduinOS. Jika dilanjutkan, EFI/AnduinOS akan diganti untuk memulai instalasi baru. Berkas boot Windows dan sistem lain akan dipertahankan; ESP ini tidak akan diformat.\n"
+"\n"
+"Penggantian ini tidak menghapus partisi sistem lama, tetapi AnduinOS lama mungkin tidak lagi dapat dimulai melalui entri boot yang ada. Agar kedua instalasi tetap dapat digunakan, kembali dan buat ESP terpisah (minimal 512 MiB). Berkas boot lama akan dicadangkan sebelum penggantian."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Buat rantai boot cadangan"
 msgid "Deploy recovery environment"
 msgstr "Menerapkan lingkungan pemulihan"
 
-
 msgid "Confirm disk password"
 msgstr "Konfirmasi kata sandi disk"
-
 
 msgid "Disk encryption"
 msgstr "Enkripsi disk"
 
-
 msgid "Disk password (optional)"
 msgstr "Kata sandi disk (opsional)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Kata sandi disk harus berisi 8 hingga 128 karakter ASCII yang dapat dicetak"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Swap disk dienkripsi; hibernasi tidak tersedia"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Swap disk tidak dienkripsi"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Swap disk akan menyimpan data tanpa enkripsi."
-
 
 msgid "Encrypt disk swap"
 msgstr "Enkripsi swap disk"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Kurangi swap disk untuk menyediakan ruang bagi enkripsi."
-
 
 msgid "Review disk encryption settings."
 msgstr "Tinjau pengaturan enkripsi disk."
 
-
 msgid "The disk passwords do not match"
 msgstr "Kata sandi disk tidak cocok"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Menggunakan kunci acak baru setiap kali komputer dinyalakan. Hibernasi tidak tersedia."
@@ -2272,17 +2254,11 @@ msgstr "Sahabat, menggunakan opsi ini memungkinkan Anda melewati pembayaran dan 
 msgid "Install Intel video acceleration"
 msgstr "Pasang akselerasi video Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Pratinjau Publik AnduinOS 2 Pro telah berakhir. Kunjungi www.anduinos.com/pro untuk mendapatkan lisensi permanen."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Pratinjau Publik AnduinOS 2 Pro telah berakhir. Kunjungi www.anduinos.com/pro untuk mendapatkan lisensi."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Perangkat ini telah menyelesaikan Pratinjau AnduinOS 2 Pro gratisnya. Kunjungi www.anduinos.com/pro untuk mendapatkan lisensi permanen."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Pratinjau) terverifikasi"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Pratinjau gratis 30 hari (tidak termasuk tiket dukungan resmi). Semua yang Anda instal tetap menjadi milik Anda setelah pratinjau berakhir."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Perangkat ini telah menyelesaikan Pratinjau AnduinOS 2 Pro gratisnya. Kunjungi www.anduinos.com/pro untuk mendapatkan lisensi."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Pasang paket AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Akun & Wilayah"
 msgid "Review & Install"
 msgstr "Tinjau & Pasang"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Tampilkan atau sembunyikan bilah langkah"
 

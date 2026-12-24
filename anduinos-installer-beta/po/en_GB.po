@@ -6,7 +6,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -36,8 +35,6 @@ msgstr ""
 "\n"
 "\n"
 "A real installation will create a machine-local MOK. After reboot, choose Enroll MOK → Continue → Yes in MOKManager and enter password 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -196,7 +193,6 @@ msgstr "Choose your language to begin installation"
 msgid "Choose your location to set the system clock"
 msgstr "Choose your location to set the system clock"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -280,7 +276,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Development simulation completed"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1645,7 +1640,6 @@ msgstr "{size} at {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "an ESP of at least 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1920,10 +1914,6 @@ msgstr "You can continue configuring the installation. Firmware detection must s
 msgid "Firmware check complete"
 msgstr "Firmware check complete"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Checking EFI System Partition…"
@@ -1947,8 +1937,6 @@ msgstr "Shared ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1990,8 +1978,14 @@ msgstr "Use this ESP and replace"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2001,50 +1995,38 @@ msgstr "Create fallback boot chain"
 msgid "Deploy recovery environment"
 msgstr "Deploy recovery environment"
 
-
 msgid "Confirm disk password"
 msgstr "Confirm disk password"
-
 
 msgid "Disk encryption"
 msgstr "Disk encryption"
 
-
 msgid "Disk password (optional)"
 msgstr "Disk password (optional)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Disk password must contain 8 to 128 printable ASCII characters"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Disk swap is encrypted; hibernation is unavailable"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Disk swap is unencrypted"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Disk swap will store data without encryption."
-
 
 msgid "Encrypt disk swap"
 msgstr "Encrypt disk swap"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Reduce disk swap to leave room for encryption."
-
 
 msgid "Review disk encryption settings."
 msgstr "Review disk encryption settings."
 
-
 msgid "The disk passwords do not match"
 msgstr "The disk passwords do not match"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Uses a new random key at each startup. Hibernation is unavailable."
@@ -2273,17 +2255,11 @@ msgstr "Friend, using this option lets you skip payment and use AnduinOS's paid 
 msgid "Install Intel video acceleration"
 msgstr "Install Intel video acceleration"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent licence."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a licence."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent licence."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Preview) verified"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a licence."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Install AnduinOS Pro packages"
@@ -2312,9 +2288,7 @@ msgstr "Account & Region"
 msgid "Review & Install"
 msgstr "Review & Install"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Toggle steps sidebar"
 

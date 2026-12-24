@@ -35,7 +35,12 @@ from .client import (
     activate_code_privileged,
     activate_saved_privileged,
 )
-from .code import format_code, format_code_partial, try_normalize_code
+from .code import (
+    GROUP_SIZE,
+    format_code,
+    format_code_partial,
+    try_normalize_code,
+)
 from .crypto import LicenseEnvelope, LicenseVerificationError, parse_utc_timestamp
 from .entitlements import (
     InstallProgressEvent,
@@ -92,10 +97,10 @@ _ERROR_MESSAGES: dict[str, str] = {
         "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
     ),
     "PREVIEW_ENDED": N_(
-        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
+        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
     ),
     "PREVIEW_ALREADY_USED": N_(
-        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
+        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
     ),
     "NETWORK_UNREACHABLE": N_(
         "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
@@ -221,11 +226,15 @@ def format_expiration_display(
 
 
 def format_masked_code(suffix: str) -> str:
-    """Format a masked license suffix cleanly as ``•••••-•••••-•••••-WXYZ``."""
+    """Format a masked license suffix cleanly as ``•••••-•••••-•••••-•WXYZ``."""
     clean = (suffix or "").strip()
     tail = clean.split("-")[-1] if clean else ""
     if tail:
-        return f"•••••-•••••-•••••-{tail}"
+        if len(tail) >= GROUP_SIZE:
+            last_group = tail[-GROUP_SIZE:]
+        else:
+            last_group = "•" * (GROUP_SIZE - len(tail)) + tail
+        return f"•••••-•••••-•••••-{last_group}"
     return "•••••-•••••-•••••-•••••"
 
 
@@ -312,8 +321,6 @@ def _print_cli_status(etc_dir: Path, *, as_json: bool) -> int:
         env = status.envelope
         if env.is_permanent_display():
             print("AnduinOS 2 Pro — Activated (Permanent Offline License)")
-        elif env.is_preview:
-            print(f"AnduinOS 2 Pro (Preview) — {format_expiration_display(env)}")
         else:
             print(f"AnduinOS 2 Pro — Activated ({format_expiration_display(env)})")
         print(f"License: {format_masked_code(env.license_code_suffix)}")
@@ -801,6 +808,7 @@ def _build_gtk_app():
 
             self.code_entry = Gtk.Entry(
                 placeholder_text="XXXXX-XXXXX-XXXXX-XXXXX",
+                max_length=23,
                 hexpand=True,
             )
             self.code_entry.add_css_class("aosver-code-entry")
@@ -976,7 +984,7 @@ def _build_gtk_app():
         def _finish_activation(self, result: ActivationResult) -> bool:
             self._set_busy(False)
             if result.granted and result.outcome is ActivationOutcome.ONLINE_ACTIVATED:
-                self._show_success(_("AnduinOS 2 Pro is now permanently activated on this device."))
+                self._show_success(_("AnduinOS 2 Pro is now activated on this device."))
                 self._on_activated(result)
             else:
                 self._show_error(aosver_error_message(result))
@@ -1910,10 +1918,7 @@ def _build_gtk_app():
             title_row.append(Gtk.Box(hexpand=True))
 
             if status.state is SystemLicenseState.PRO_ACTIVATED:
-                if status.envelope and status.envelope.is_preview:
-                    title_row.append(_make_pill(_("Preview"), "aosver-pill-accent"))
-                else:
-                    title_row.append(_make_pill(_("Activated"), "aosver-pill-success"))
+                title_row.append(_make_pill(_("Activated"), "aosver-pill-success"))
             elif status.state in (
                 SystemLicenseState.PRO_OFFLINE_UNSIGNED,
                 SystemLicenseState.PRO_UNACTIVATED,
@@ -1950,26 +1955,6 @@ def _build_gtk_app():
 
             if status.state is SystemLicenseState.PRO_ACTIVATED and status.envelope:
                 env = status.envelope
-                if env.is_preview:
-                    preview_notice = Gtk.Box(
-                        orientation=Gtk.Orientation.HORIZONTAL,
-                        spacing=10,
-                        valign=Gtk.Align.CENTER,
-                    )
-                    preview_notice.add_css_class("aosver-notice-card")
-                    p_lbl = Gtk.Label(
-                        label=_(
-                            "This device is running the AnduinOS 2 Pro Public Preview. Official support tickets are not included during preview. When the preview ends, this device returns to AnduinOS 2 while keeping everything you installed."
-                        ),
-                        xalign=0,
-                        wrap=True,
-                        hexpand=True,
-                    )
-                    p_lbl.add_css_class("caption")
-                    p_lbl.add_css_class("dim-label")
-                    preview_notice.append(p_lbl)
-                    body.append(preview_notice)
-
                 entitlements = self._entitlements_reader()
                 self.current_entitlements = entitlements
                 body.append(self._build_entitlements_section(entitlements))
@@ -2065,38 +2050,21 @@ def _build_gtk_app():
                 )
                 footer.append(self.manage_button)
             else:
-                if status.envelope and status.envelope.is_preview:
-                    self.activate_button = Gtk.Button(label=_("Activate Full Pro…"))
-                    self.activate_button.add_css_class("aosver-pill-btn")
-                    self.activate_button.add_css_class("aosver-pro-cta")
-                    self.activate_button.connect(
-                        "clicked", lambda _b: self.open_activation_dialog()
-                    )
-                    footer.append(self.activate_button)
+                self.manage_button = Gtk.Button(label=_("Manage Devices"))
+                self.manage_button.add_css_class("flat")
+                self.manage_button.add_css_class("aosver-footer-link")
+                self.manage_button.connect(
+                    "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
+                )
+                footer.append(self.manage_button)
 
-                    self.learn_button = Gtk.Button(label=_("Learn More"))
-                    self.learn_button.add_css_class("flat")
-                    self.learn_button.add_css_class("aosver-footer-link")
-                    self.learn_button.connect(
-                        "clicked", lambda _b: _open_url(self, PURCHASE_URL)
-                    )
-                    footer.append(self.learn_button)
-                else:
-                    self.manage_button = Gtk.Button(label=_("Manage Devices"))
-                    self.manage_button.add_css_class("flat")
-                    self.manage_button.add_css_class("aosver-footer-link")
-                    self.manage_button.connect(
-                        "clicked", lambda _b: _open_url(self, PORTAL_MY_LICENSES_URL)
-                    )
-                    footer.append(self.manage_button)
-
-                    self.support_button = Gtk.Button(label=_("Official Support"))
-                    self.support_button.add_css_class("flat")
-                    self.support_button.add_css_class("aosver-footer-link")
-                    self.support_button.connect(
-                        "clicked", lambda _b: _open_url(self, PORTAL_MY_SUPPORT_URL)
-                    )
-                    footer.append(self.support_button)
+                self.support_button = Gtk.Button(label=_("Official Support"))
+                self.support_button.add_css_class("flat")
+                self.support_button.add_css_class("aosver-footer-link")
+                self.support_button.connect(
+                    "clicked", lambda _b: _open_url(self, PORTAL_MY_SUPPORT_URL)
+                )
+                footer.append(self.support_button)
 
             self.oss_button = Gtk.Button(label=_("Open Source (GPL)"))
             self.oss_button.add_css_class("flat")
@@ -2110,8 +2078,7 @@ def _build_gtk_app():
             self.ok_button.add_css_class("aosver-pill-btn")
             self.ok_button.set_size_request(88, -1)
             if status.state is SystemLicenseState.PRO_ACTIVATED:
-                if not (status.envelope and status.envelope.is_preview):
-                    self.ok_button.add_css_class("aosver-pro-cta")
+                self.ok_button.add_css_class("aosver-pro-cta")
             elif status.state is SystemLicenseState.COMMUNITY:
                 self.ok_button.add_css_class("suggested-action")
             self.ok_button.connect("clicked", lambda _b: self.close())

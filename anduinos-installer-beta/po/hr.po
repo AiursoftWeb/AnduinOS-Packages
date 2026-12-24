@@ -4,8 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-installer-beta\n"
-"Report-Msgid-Bugs-To: https://github.com/AiursoftWeb/AnduinOS-Packages/"
-"issues\n"
+"Report-Msgid-Bugs-To: https://github.com/AiursoftWeb/AnduinOS-Packages/issues\n"
 "PO-Revision-Date: 2026-11-23 04:29+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian\n"
@@ -13,8 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/app_menu.py
 msgid "About"
@@ -41,25 +39,18 @@ msgid "Installing an input method requires an Internet connection."
 msgstr "Za instaliranje načina unosa potrebna je internetska veza."
 
 #: src/pages.py:2255
-msgid ""
-"No Internet connection. Input methods cannot be installed. You can install "
-"them later when connected."
-msgstr ""
-"Nema internetske veze. Načine unosa možete instalirati poslije, kad se "
-"povežete s internetom."
+msgid "No Internet connection. Input methods cannot be installed. You can install them later when connected."
+msgstr "Nema internetske veze. Načine unosa možete instalirati poslije, kad se povežete s internetom."
 
 #: src/pages.py:7174
 msgid ""
 "\n"
 "\n"
-"A real installation will create a machine-local MOK. After reboot, choose "
-"Enroll MOK → Continue → Yes in MOKManager and enter password 123456."
+"A real installation will create a machine-local MOK. After reboot, choose Enroll MOK → Continue → Yes in MOKManager and enter password 123456."
 msgstr ""
 "\n"
 "\n"
-"Stvarna instalacija izradit će MOK za ovo računalo. Nakon ponovnog "
-"pokretanja u MOKManageru odaberite Enroll MOK → Continue → Yes i unesite "
-"lozinku 123456."
+"Stvarna instalacija izradit će MOK za ovo računalo. Nakon ponovnog pokretanja u MOKManageru odaberite Enroll MOK → Continue → Yes i unesite lozinku 123456."
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -70,12 +61,8 @@ msgid "; sudo requires the account password"
 msgstr "; sudo traži lozinku računa"
 
 #: src/pages.py:160
-msgid ""
-"A partition on this disk is mounted. Unmount it and rescan storage before "
-"continuing."
-msgstr ""
-"Na ovom je disku montirana particija. Odmontirajte je i ponovno pregledajte "
-"diskove prije nastavka."
+msgid "A partition on this disk is mounted. Unmount it and rescan storage before continuing."
+msgstr "Na ovom je disku montirana particija. Odmontirajte je i ponovno pregledajte diskove prije nastavka."
 
 #: src/pages.py:3241
 msgid "ALL DATA on {disk} will be permanently erased."
@@ -90,20 +77,12 @@ msgid "Advanced Storage"
 msgstr "Napredne postavke pohrane"
 
 #: src/pages.py:195
-msgid ""
-"After changing partitions or unmounting a volume, rescan storage and select "
-"the target again."
-msgstr ""
-"Nakon promjene particija ili odmontiranja volumena ponovno pregledajte "
-"diskove i odaberite odredište."
+msgid "After changing partitions or unmounting a volume, rescan storage and select the target again."
+msgstr "Nakon promjene particija ili odmontiranja volumena ponovno pregledajte diskove i odaberite odredište."
 
 #: src/pages.py:7042
-msgid ""
-"After restart, MOKManager will open. Choose Enroll MOK → Continue → Yes, "
-"then enter password 123456."
-msgstr ""
-"Nakon ponovnog pokretanja otvorit će se MOKManager. Odaberite Enroll MOK → "
-"Continue → Yes pa unesite lozinku 123456."
+msgid "After restart, MOKManager will open. Choose Enroll MOK → Continue → Yes, then enter password 123456."
+msgstr "Nakon ponovnog pokretanja otvorit će se MOKManager. Odaberite Enroll MOK → Continue → Yes pa unesite lozinku 123456."
 
 #: src/pages.py:6636
 msgid ""
@@ -114,14 +93,8 @@ msgstr ""
 "\n"
 
 #: src/pages.py:186
-msgid ""
-"Alternatively, you may explicitly select one entire partition to erase. "
-"Everything in that selected partition will be destroyed; it is never "
-"selected automatically."
-msgstr ""
-"Možete i izričito odabrati cijelu jednu particiju za brisanje. Sav sadržaj "
-"te particije bit će izbrisan. Instalacijski program nikada je neće odabrati "
-"automatski."
+msgid "Alternatively, you may explicitly select one entire partition to erase. Everything in that selected partition will be destroyed; it is never selected automatically."
+msgstr "Možete i izričito odabrati cijelu jednu particiju za brisanje. Sav sadržaj te particije bit će izbrisan. Instalacijski program nikada je neće odabrati automatski."
 
 #: src/pages.py:991 src/pages.py:1053
 msgid "Battery power is too low for a safe installation."
@@ -170,21 +143,15 @@ msgstr "Instalacijski program AnduinOS-a (razvojna verzija)"
 
 #: src/pages.py:6623
 msgid ""
-"AnduinOS will use only the selected unallocated space on {disk}. Existing "
-"partitions will be preserved.\n"
+"AnduinOS will use only the selected unallocated space on {disk}. Existing partitions will be preserved.\n"
 "\n"
 msgstr ""
-"AnduinOS će upotrijebiti samo odabrani nedodijeljeni prostor na disku "
-"{disk}. Postojeće particije ostat će sačuvane.\n"
+"AnduinOS će upotrijebiti samo odabrani nedodijeljeni prostor na disku {disk}. Postojeće particije ostat će sačuvane.\n"
 "\n"
 
 #: src/pages.py:164
-msgid ""
-"AnduinOS will use only the selected unallocated space. The installer will "
-"not shrink or move an existing filesystem."
-msgstr ""
-"AnduinOS će upotrijebiti samo odabrani nedodijeljeni prostor. Instalacijski "
-"program neće smanjivati ni premještati postojeći datotečni sustav."
+msgid "AnduinOS will use only the selected unallocated space. The installer will not shrink or move an existing filesystem."
+msgstr "AnduinOS će upotrijebiti samo odabrani nedodijeljeni prostor. Instalacijski program neće smanjivati ni premještati postojeći datotečni sustav."
 
 #: data/languages.json:keyboard_layouts
 msgid "Arabic"
@@ -195,28 +162,16 @@ msgid "Back"
 msgstr "Natrag"
 
 #: src/pages.py:3439
-msgid ""
-"Before continuing: finish Windows updates, disable Fast Startup and "
-"hibernation, and back up the BitLocker recovery key. EFI, Secure Boot, TPM "
-"measurements and boot order can change."
-msgstr ""
-"Prije nastavka dovršite ažuriranja sustava Windows, isključite brzo "
-"pokretanje i hibernaciju te sigurnosno kopirajte BitLockerov ključ za "
-"oporavak. Mogu se promijeniti EFI, Secure Boot, TPM mjerenja i redoslijed "
-"pokretanja."
+msgid "Before continuing: finish Windows updates, disable Fast Startup and hibernation, and back up the BitLocker recovery key. EFI, Secure Boot, TPM measurements and boot order can change."
+msgstr "Prije nastavka dovršite ažuriranja sustava Windows, isključite brzo pokretanje i hibernaciju te sigurnosno kopirajte BitLockerov ključ za oporavak. Mogu se promijeniti EFI, Secure Boot, TPM mjerenja i redoslijed pokretanja."
 
 #: src/pages.py:2622
 msgid "BitLocker detected"
 msgstr "Otkriven je BitLocker"
 
 #: src/pages.py:177
-msgid ""
-"BitLocker storage will be preserved. The installer will not unlock, resize, "
-"repair or otherwise modify it."
-msgstr ""
-"Pohrana zaštićena BitLockerom ostat će sačuvana. Instalacijski program neće "
-"je otključavati, mijenjati joj veličinu, popravljati je niti je mijenjati na "
-"drugi način."
+msgid "BitLocker storage will be preserved. The installer will not unlock, resize, repair or otherwise modify it."
+msgstr "Pohrana zaštićena BitLockerom ostat će sačuvana. Instalacijski program neće je otključavati, mijenjati joj veličinu, popravljati je niti je mijenjati na drugi način."
 
 #: src/pages.py:6282 src/pages.py:6342
 msgid "Boot policy"
@@ -299,12 +254,8 @@ msgid "Create a new 1 GiB AnduinOS EFI System Partition"
 msgstr "Izradi novu sistemsku particiju EFI za AnduinOS od 1 GiB"
 
 #: src/pages.py:6260
-msgid ""
-"Create and format a dedicated AnduinOS EFI System Partition inside the "
-"selected space."
-msgstr ""
-"Izradi i formatiraj zasebnu sistemsku particiju EFI za AnduinOS unutar "
-"odabranog prostora."
+msgid "Create and format a dedicated AnduinOS EFI System Partition inside the selected space."
+msgstr "Izradi i formatiraj zasebnu sistemsku particiju EFI za AnduinOS unutar odabranog prostora."
 
 #: src/pages.py:5532
 msgid "Create your user account"
@@ -315,12 +266,8 @@ msgid "Current disk layout"
 msgstr "Trenutačni raspored diska"
 
 #: src/pages.py:6071
-msgid ""
-"DEVELOPMENT MODE — the plan will be validated and simulated. No privileged "
-"executor or disk command can run."
-msgstr ""
-"RAZVOJNI NAČIN RADA – plan će se provjeriti i simulirati. Izvršitelj s "
-"povišenim ovlastima i naredbe za rad s diskom ne mogu se pokrenuti."
+msgid "DEVELOPMENT MODE — the plan will be validated and simulated. No privileged executor or disk command can run."
+msgstr "RAZVOJNI NAČIN RADA – plan će se provjeriti i simulirati. Izvršitelj s povišenim ovlastima i naredbe za rad s diskom ne mogu se pokrenuti."
 
 #: data/languages.json:keyboard_layouts
 msgid "Danish"
@@ -336,12 +283,10 @@ msgstr "Provjeri firmver i Secure Boot"
 
 #: src/pages.py:6617
 msgid ""
-"Development mode will simulate installation to {disk}. No disk data will be "
-"changed.\n"
+"Development mode will simulate installation to {disk}. No disk data will be changed.\n"
 "\n"
 msgstr ""
-"U razvojnom načinu rada instalacija na disk {disk} samo će se simulirati. "
-"Podaci na disku neće se promijeniti.\n"
+"U razvojnom načinu rada instalacija na disk {disk} samo će se simulirati. Podaci na disku neće se promijeniti.\n"
 "\n"
 
 #: src/pages.py:7164
@@ -370,9 +315,7 @@ msgstr "Prazan disk – nema particija"
 
 #: src/pages.py:3162
 msgid "Enables shared-space subvolumes, snapshots and Disk Snapshots Manager."
-msgstr ""
-"Omogućuje podvolumene sa zajedničkim prostorom, snimke stanja i Upravitelj "
-"snimki diska."
+msgstr "Omogućuje podvolumene sa zajedničkim prostorom, snimke stanja i Upravitelj snimki diska."
 
 #: data/languages.json:keyboard_layouts
 msgid "English (UK)"
@@ -399,30 +342,16 @@ msgid "Erase the entire selected disk?"
 msgstr "Izbrisati cijeli odabrani disk?"
 
 #: src/pages.py:168
-msgid ""
-"Existing Windows, recovery and data partitions remain outside the write set "
-"and will be preserved."
-msgstr ""
-"Postojeće particije sustava Windows, za oporavak i za podatke ostat će "
-"sačuvane i na njih se neće zapisivati."
+msgid "Existing Windows, recovery and data partitions remain outside the write set and will be preserved."
+msgstr "Postojeće particije sustava Windows, za oporavak i za podatke ostat će sačuvane i na njih se neće zapisivati."
 
 #: src/pages.py:3287
-msgid ""
-"Existing partitions were detected. The first two choices delete them; "
-"Advanced is the preservation path."
-msgstr ""
-"Pronađene su postojeće particije. Prva dva izbora brišu ih, a napredni način "
-"omogućuje njihovo očuvanje."
+msgid "Existing partitions were detected. The first two choices delete them; Advanced is the preservation path."
+msgstr "Pronađene su postojeće particije. Prva dva izbora brišu ih, a napredni način omogućuje njihovo očuvanje."
 
 #: src/pages.py:6650
-msgid ""
-"Existing partitions will be preserved. New AnduinOS partitions will be "
-"created only in the selected unallocated extent; EFI vendor files and the "
-"AnduinOS firmware boot entry may be updated."
-msgstr ""
-"Postojeće particije ostat će sačuvane. Nove particije AnduinOS-a izradit će "
-"se samo u odabranom nedodijeljenom rasponu. Datoteke proizvođača na EFI "
-"particiji i stavka za pokretanje AnduinOS-a u firmveru mogu se ažurirati."
+msgid "Existing partitions will be preserved. New AnduinOS partitions will be created only in the selected unallocated extent; EFI vendor files and the AnduinOS firmware boot entry may be updated."
+msgstr "Postojeće particije ostat će sačuvane. Nove particije AnduinOS-a izradit će se samo u odabranom nedodijeljenom rasponu. Datoteke proizvođača na EFI particiji i stavka za pokretanje AnduinOS-a u firmveru mogu se ažurirati."
 
 #: src/pages.py:3477 src/pages.py:6155 src/pages.py:5127
 msgid "Filesystem"
@@ -457,20 +386,12 @@ msgid "Greek"
 msgstr "Grčki"
 
 #: src/pages.py:142
-msgid ""
-"Guided coexistence requires a system booted in UEFI mode and a GPT target "
-"disk. This disk cannot continue in guided mode."
-msgstr ""
-"Automatska instalacija uz postojeći sustav zahtijeva pokretanje u načinu "
-"UEFI i odredišni disk s GPT-om. Na ovom disku nije moguće nastaviti "
-"automatski."
+msgid "Guided coexistence requires a system booted in UEFI mode and a GPT target disk. This disk cannot continue in guided mode."
+msgstr "Automatska instalacija uz postojeći sustav zahtijeva pokretanje u načinu UEFI i odredišni disk s GPT-om. Na ovom disku nije moguće nastaviti automatski."
 
 #: src/pages.py:6393
-msgid ""
-"Guided storage selection is missing. Rescan and select the target again."
-msgstr ""
-"Nedostaje odabir pohrane za vođenu instalaciju. Ponovno pregledajte diskove "
-"i odaberite odredište."
+msgid "Guided storage selection is missing. Rescan and select the target again."
+msgstr "Nedostaje odabir pohrane za vođenu instalaciju. Ponovno pregledajte diskove i odaberite odredište."
 
 #: data/languages.json:keyboard_layouts
 msgid "Hindi (India)"
@@ -545,12 +466,8 @@ msgid "Installation Steps"
 msgstr "Koraci instalacije"
 
 #: src/pages.py:191
-msgid ""
-"Installation cannot continue with this selection. There is no force-continue "
-"option around storage safety checks."
-msgstr ""
-"Instalaciju nije moguće nastaviti s ovim odabirom. Sigurnosne provjere "
-"pohrane nije moguće zaobići prisilnim nastavkom."
+msgid "Installation cannot continue with this selection. There is no force-continue option around storage safety checks."
+msgstr "Instalaciju nije moguće nastaviti s ovim odabirom. Sigurnosne provjere pohrane nije moguće zaobići prisilnim nastavkom."
 
 #: src/pages.py:7160 src/pages.py:7226
 msgid "Installation complete"
@@ -639,24 +556,12 @@ msgid "No suitable disks found."
 msgstr "Nije pronađen prikladan disk."
 
 #: src/pages.py:201
-msgid ""
-"No suitable unallocated space was found. To protect your data, create "
-"unallocated space with Windows Disk Management, then boot the installer "
-"again and rescan the disk."
-msgstr ""
-"Nije pronađen prikladan nedodijeljeni prostor. Radi zaštite podataka "
-"oslobodite nedodijeljeni prostor u alatu za upravljanje diskovima sustava "
-"Windows. Zatim ponovno pokrenite instalacijski program i pregledajte disk."
+msgid "No suitable unallocated space was found. To protect your data, create unallocated space with Windows Disk Management, then boot the installer again and rescan the disk."
+msgstr "Nije pronađen prikladan nedodijeljeni prostor. Radi zaštite podataka oslobodite nedodijeljeni prostor u alatu za upravljanje diskovima sustava Windows. Zatim ponovno pokrenite instalacijski program i pregledajte disk."
 
 #: src/pages.py:206
-msgid ""
-"No suitable unallocated space was found. To protect your data, create "
-"unallocated space with a partitioning tool, then boot the installer again "
-"and rescan the disk."
-msgstr ""
-"Nije pronađen prikladan nedodijeljeni prostor. Radi zaštite podataka "
-"oslobodite nedodijeljeni prostor alatom za rad s particijama. Zatim ponovno "
-"pokrenite instalacijski program i pregledajte disk."
+msgid "No suitable unallocated space was found. To protect your data, create unallocated space with a partitioning tool, then boot the installer again and rescan the disk."
+msgstr "Nije pronađen prikladan nedodijeljeni prostor. Radi zaštite podataka oslobodite nedodijeljeni prostor alatom za rad s particijama. Zatim ponovno pokrenite instalacijski program i pregledajte disk."
 
 #: data/languages.json:keyboard_layouts
 msgid "Norwegian"
@@ -760,11 +665,8 @@ msgstr "Uklonite instalacijski medij i ponovno pokrenite računalo"
 
 #: src/pages.py:1244 src/pages.py:1272 src/pages.py:2372 src/pages.py:734
 #: src/pages.py:1429 src/pages.py:2385
-msgid ""
-"Requires an Internet connection. The base installation remains available "
-"when offline."
-msgstr ""
-"Potrebna je internetska veza. Osnovna instalacija dostupna je i izvan mreže."
+msgid "Requires an Internet connection. The base installation remains available when offline."
+msgstr "Potrebna je internetska veza. Osnovna instalacija dostupna je i izvan mreže."
 
 #: src/pages.py:2701
 msgid "Rescan Storage"
@@ -787,12 +689,8 @@ msgid "Reuse {path} ({size})"
 msgstr "Ponovno upotrijebi {path} ({size})"
 
 #: src/pages.py:6254
-msgid ""
-"Reuse {path}; never format it; verify FAT health, identity and 64 MiB free "
-"before writing."
-msgstr ""
-"Ponovno upotrijebi {path} bez formatiranja. Prije zapisivanja provjeri "
-"ispravnost FAT-a, identitet particije i barem 64 MiB slobodnog prostora."
+msgid "Reuse {path}; never format it; verify FAT health, identity and 64 MiB free before writing."
+msgstr "Ponovno upotrijebi {path} bez formatiranja. Prije zapisivanja provjeri ispravnost FAT-a, identitet particije i barem 64 MiB slobodnog prostora."
 
 #: data/languages.json:keyboard_layouts
 msgid "Romanian"
@@ -840,8 +738,7 @@ msgstr "Odabrani nedodijeljeni prostor"
 
 #: src/pages.py:2391
 msgid "Some drivers are proprietary or otherwise non-free software."
-msgstr ""
-"Neki upravljački programi vlasnički su ili imaju druge neslobodne licence."
+msgstr "Neki upravljački programi vlasnički su ili imaju druge neslobodne licence."
 
 #: data/languages.json:keyboard_layouts
 msgid "Spanish"
@@ -900,78 +797,44 @@ msgid "Thai"
 msgstr "Tajlandski"
 
 #: src/pages.py:151
-msgid ""
-"The GPT disk or one of its partitions has no unique stable identifier. "
-"Guided coexistence cannot safely authorize preservation or writes on this "
-"disk."
-msgstr ""
-"GPT disk ili jedna od njegovih particija nema jedinstven stalni "
-"identifikator. Vođena instalacija ne može pouzdano utvrditi što treba "
-"sačuvati i gdje smije zapisivati na ovaj disk."
+msgid "The GPT disk or one of its partitions has no unique stable identifier. Guided coexistence cannot safely authorize preservation or writes on this disk."
+msgstr "GPT disk ili jedna od njegovih particija nema jedinstven stalni identifikator. Vođena instalacija ne može pouzdano utvrditi što treba sačuvati i gdje smije zapisivati na ovaj disk."
 
 #: src/pages.py:146
-msgid ""
-"The complete partition map and free-space geometry could not be read "
-"consistently. No space on this disk is authorized for installation."
-msgstr ""
-"Potpunu tablicu particija i položaj slobodnog prostora nije moguće pouzdano "
-"očitati. Na ovom disku nema prostora odobrenog za instalaciju."
+msgid "The complete partition map and free-space geometry could not be read consistently. No space on this disk is authorized for installation."
+msgstr "Potpunu tablicu particija i položaj slobodnog prostora nije moguće pouzdano očitati. Na ovom disku nema prostora odobrenog za instalaciju."
 
 #: src/pages.py:172
-msgid ""
-"The existing EFI System Partition is only a candidate. Health and free-space "
-"checks must pass before it can be reused, and it will never be formatted."
-msgstr ""
-"Postojeća sistemska particija EFI zasad je samo kandidat. Prije ponovne "
-"uporabe mora proći provjeru ispravnosti i slobodnog prostora. Nikada se neće "
-"formatirati."
+msgid "The existing EFI System Partition is only a candidate. Health and free-space checks must pass before it can be reused, and it will never be formatted."
+msgstr "Postojeća sistemska particija EFI zasad je samo kandidat. Prije ponovne uporabe mora proći provjeru ispravnosti i slobodnog prostora. Nikada se neće formatirati."
 
 #: src/pages.py:7167
-msgid ""
-"The installation plan is valid. No disk, filesystem, bootloader, Secure Boot "
-"state, or installed system was changed."
-msgstr ""
-"Plan instalacije je valjan. Disk, datotečni sustav, pokretački program, "
-"stanje funkcije Secure Boot i instalirani sustav nisu promijenjeni."
+msgid "The installation plan is valid. No disk, filesystem, bootloader, Secure Boot state, or installed system was changed."
+msgstr "Plan instalacije je valjan. Disk, datotečni sustav, pokretački program, stanje funkcije Secure Boot i instalirani sustav nisu promijenjeni."
 
 #: src/main.py:151
 msgid "The installer cannot be closed while it is modifying the target disk."
 msgstr "Instalacijski program ne možete zatvoriti dok mijenja odredišni disk."
 
 #: src/pages.py:181
-msgid ""
-"The installer will not mount, repair or infer the safety of Windows volumes "
-"from hibernation or Fast Startup state. Any required Windows maintenance "
-"must be completed in Windows."
-msgstr ""
-"Instalacijski program neće montirati ni popravljati volumene sustava Windows "
-"niti će na temelju stanja hibernacije ili brzog pokretanja zaključiti da su "
-"sigurni za uporabu. Sve potrebno održavanje dovršite u sustavu Windows."
+msgid "The installer will not mount, repair or infer the safety of Windows volumes from hibernation or Fast Startup state. Any required Windows maintenance must be completed in Windows."
+msgstr "Instalacijski program neće montirati ni popravljati volumene sustava Windows niti će na temelju stanja hibernacije ili brzog pokretanja zaključiti da su sigurni za uporabu. Sve potrebno održavanje dovršite u sustavu Windows."
 
 #: src/pages.py:6647
 msgid "The privileged executor is disabled."
 msgstr "Izvršitelj s povišenim ovlastima je onemogućen."
 
 #: src/pages.py:3654
-msgid ""
-"The selected disk changed or disappeared. Return to the disk page and select "
-"it again. {error}"
-msgstr ""
-"Odabrani disk se promijenio ili nestao. Vratite se na stranicu za odabir "
-"diska i odaberite ga ponovno. {error}"
+msgid "The selected disk changed or disappeared. Return to the disk page and select it again. {error}"
+msgstr "Odabrani disk se promijenio ili nestao. Vratite se na stranicu za odabir diska i odaberite ga ponovno. {error}"
 
 #: src/pages.py:3667
 msgid "The selected disk size changed. Return and select it again."
-msgstr ""
-"Veličina odabranog diska se promijenila. Vratite se i odaberite ga ponovno."
+msgstr "Veličina odabranog diska se promijenila. Vratite se i odaberite ga ponovno."
 
 #: src/pages.py:3677
-msgid ""
-"The selected disk topology changed. Review the disk and installation method "
-"again."
-msgstr ""
-"Struktura odabranog diska se promijenila. Ponovno provjerite disk i način "
-"instalacije."
+msgid "The selected disk topology changed. Review the disk and installation method again."
+msgstr "Struktura odabranog diska se promijenila. Ponovno provjerite disk i način instalacije."
 
 #: src/pages.py:5665
 msgid "The two passwords do not match."
@@ -982,20 +845,12 @@ msgid "Third-party drivers"
 msgstr "Upravljački programi drugih proizvođača"
 
 #: src/pages.py:3446
-msgid ""
-"This advanced path preserves existing partitions but changes the selected "
-"disk's partition table and the machine's EFI boot state."
-msgstr ""
-"Ovaj napredni postupak čuva postojeće particije, ali mijenja tablicu "
-"particija odabranog diska i stanje pokretanja putem EFI-ja."
+msgid "This advanced path preserves existing partitions but changes the selected disk's partition table and the machine's EFI boot state."
+msgstr "Ovaj napredni postupak čuva postojeće particije, ali mijenja tablicu particija odabranog diska i stanje pokretanja putem EFI-ja."
 
 #: src/pages.py:156
-msgid ""
-"This disk contains an active mapper, array or other nested block-device "
-"topology that guided coexistence does not support."
-msgstr ""
-"Disk sadrži aktivno mapiranje, niz diskova ili drugi ugniježđeni raspored "
-"blokovnih uređaja koji vođena instalacija ne podržava."
+msgid "This disk contains an active mapper, array or other nested block-device topology that guided coexistence does not support."
+msgstr "Disk sadrži aktivno mapiranje, niz diskova ili drugi ugniježđeni raspored blokovnih uređaja koji vođena instalacija ne podržava."
 
 #: src/pages.py
 msgid "25 GiB minimum; 50 GiB recommended."
@@ -1003,14 +858,11 @@ msgstr "Najmanje 25 GiB, preporučeno 50 GiB."
 
 #: src/pages.py
 msgid "Below the minimum. Installation or updates may fail. Continue?"
-msgstr ""
-"Kapacitet je manji od najmanjeg preporučenog za rad. Instalacija ili "
-"ažuriranja možda neće uspjeti. Nastaviti?"
+msgstr "Kapacitet je manji od najmanjeg preporučenog za rad. Instalacija ili ažuriranja možda neće uspjeti. Nastaviti?"
 
 #: src/pages.py
 msgid "Below the recommended capacity. Space may run out quickly. Continue?"
-msgstr ""
-"Kapacitet je manji od preporučenog. Prostor se može brzo popuniti. Nastaviti?"
+msgstr "Kapacitet je manji od preporučenog. Prostor se može brzo popuniti. Nastaviti?"
 
 #: src/pages.py
 msgid "At least 6 GiB is required to install AnduinOS."
@@ -1077,12 +929,8 @@ msgid "Username"
 msgstr "Korisničko ime"
 
 #: src/pages.py:5653
-msgid ""
-"Username must start with a lowercase ASCII letter and contain only lowercase "
-"ASCII letters or digits (maximum 16 characters)."
-msgstr ""
-"Korisničko ime mora početi malim ASCII slovom i smije sadržavati samo mala "
-"ASCII slova ili znamenke (najviše 16 znakova)."
+msgid "Username must start with a lowercase ASCII letter and contain only lowercase ASCII letters or digits (maximum 16 characters)."
+msgstr "Korisničko ime mora početi malim ASCII slovom i smije sadržavati samo mala ASCII slova ili znamenke (najviše 16 znakova)."
 
 #: src/pages.py:3173
 msgid "Uses a traditional single root filesystem."
@@ -1117,18 +965,12 @@ msgid "Windows detected"
 msgstr "Otkriven je Windows"
 
 #: src/pages.py:6284
-msgid ""
-"Write only EFI/AnduinOS, do not overwrite EFI/BOOT, and require a verified "
-"AnduinOS NVRAM entry."
-msgstr ""
-"Zapisuj samo u EFI/AnduinOS. Ne prepisuj EFI/BOOT i zahtijevaj provjerenu "
-"NVRAM stavku za AnduinOS."
+msgid "Write only EFI/AnduinOS, do not overwrite EFI/BOOT, and require a verified AnduinOS NVRAM entry."
+msgstr "Zapisuj samo u EFI/AnduinOS. Ne prepisuj EFI/BOOT i zahtijevaj provjerenu NVRAM stavku za AnduinOS."
 
 #: src/pages.py:6178
 msgid "create a machine-local MOK; enroll after reboot with password 123456"
-msgstr ""
-"izradi MOK za ovo računalo i upiši ga nakon ponovnog pokretanja lozinkom "
-"123456"
+msgstr "izradi MOK za ovo računalo i upiši ga nakon ponovnog pokretanja lozinkom 123456"
 
 #: src/pages.py:6165
 msgid "detect and install (may include non-free software)"
@@ -1191,24 +1033,12 @@ msgid "{step} failed"
 msgstr "Korak „{step}” nije uspio"
 
 #: src/pages.py:6488
-msgid ""
-"⚠ Only the selected unallocated space will be partitioned and formatted. "
-"Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS "
-"firmware boot entry may change. This installer will not shrink Windows for "
-"you."
-msgstr ""
-"⚠ Particionirat će se i formatirati samo odabrani nedodijeljeni prostor. "
-"Postojeće particije ostat će sačuvane, ali datoteke EFI/AnduinOS i stavka za "
-"pokretanje u firmveru mogu se promijeniti. Instalacijski program neće "
-"smanjiti particije sustava Windows."
+msgid "⚠ Only the selected unallocated space will be partitioned and formatted. Existing partitions are preserved, but EFI/AnduinOS files and the AnduinOS firmware boot entry may change. This installer will not shrink Windows for you."
+msgstr "⚠ Particionirat će se i formatirati samo odabrani nedodijeljeni prostor. Postojeće particije ostat će sačuvane, ali datoteke EFI/AnduinOS i stavka za pokretanje u firmveru mogu se promijeniti. Instalacijski program neće smanjiti particije sustava Windows."
 
 #: src/pages.py:6504
-msgid ""
-"⚠ This will erase ALL data on the selected disk. This action cannot be "
-"undone."
-msgstr ""
-"⚠ Ovim ćete izbrisati SVE podatke na odabranom disku. Ovu radnju nije moguće "
-"poništiti."
+msgid "⚠ This will erase ALL data on the selected disk. This action cannot be undone."
+msgstr "⚠ Ovim ćete izbrisati SVE podatke na odabranom disku. Ovu radnju nije moguće poništiti."
 
 #: src/pages.py:1243 src/pages.py:726 src/pages.py:1238
 msgid "Connect to the Internet"
@@ -1248,14 +1078,8 @@ msgid "Extended multimedia formats"
 msgstr "Dodatni multimedijski formati"
 
 #: src/pages.py:2408
-msgid ""
-"Adds wider GStreamer compatibility and support for additional legacy and "
-"specialist media formats. Some components may be subject to patent or "
-"redistribution terms."
-msgstr ""
-"Proširuje kompatibilnost s GStreamerom i dodaje podršku za starije i posebne "
-"multimedijske formate. Neke komponente mogu podlijegati patentnim ili "
-"distribucijskim uvjetima."
+msgid "Adds wider GStreamer compatibility and support for additional legacy and specialist media formats. Some components may be subject to patent or redistribution terms."
+msgstr "Proširuje kompatibilnost s GStreamerom i dodaje podršku za starije i posebne multimedijske formate. Neke komponente mogu podlijegati patentnim ili distribucijskim uvjetima."
 
 #: src/pages.py:1540
 msgid "A saved profile exists. Entering a password updates it securely."
@@ -1339,12 +1163,8 @@ msgid "Enhanced Open (OWE)"
 msgstr "Enhanced Open (OWE)"
 
 #: src/pages.py:1662
-msgid ""
-"Enter the credentials supplied by your organization. Certificate validation "
-"is strongly recommended."
-msgstr ""
-"Unesite vjerodajnice koje vam je dodijelila organizacija. Preporučujemo "
-"provjeru certifikata."
+msgid "Enter the credentials supplied by your organization. Certificate validation is strongly recommended."
+msgstr "Unesite vjerodajnice koje vam je dodijelila organizacija. Preporučujemo provjeru certifikata."
 
 #: src/pages.py:1878
 msgid "Enter the exact network name and choose its security type."
@@ -1399,15 +1219,12 @@ msgid "Security"
 msgstr "Zaštita"
 
 #: src/pages.py:1472
-msgid ""
-"The installer will keep the saved network profile so it can be used again."
-msgstr ""
-"Instalacijski program zadržat će spremljeni profil mreže za ponovnu uporabu."
+msgid "The installer will keep the saved network profile so it can be used again."
+msgstr "Instalacijski program zadržat će spremljeni profil mreže za ponovnu uporabu."
 
 #: src/pages.py:1423
 msgid "The local network is connected, but Internet access is unavailable."
-msgstr ""
-"Veza s lokalnom mrežom je uspostavljena, ali pristup internetu nije dostupan."
+msgstr "Veza s lokalnom mrežom je uspostavljena, ali pristup internetu nije dostupan."
 
 #: src/pages.py:1923
 msgid "Turning Wi-Fi off…"
@@ -1426,12 +1243,8 @@ msgid "WEP (legacy)"
 msgstr "WEP (zastarjelo)"
 
 #: src/pages.py:1414
-msgid ""
-"Wi-Fi is connected, but the network requires sign-in through a captive "
-"portal."
-msgstr ""
-"Wi-Fi veza je uspostavljena, ali mreža zahtijeva prijavu putem pristupnog "
-"portala."
+msgid "Wi-Fi is connected, but the network requires sign-in through a captive portal."
+msgstr "Wi-Fi veza je uspostavljena, ali mreža zahtijeva prijavu putem pristupnog portala."
 
 #: src/pages.py:1516
 #, python-brace-format
@@ -1459,12 +1272,8 @@ msgid "Automatic desktop login"
 msgstr "Automatska prijava u radnu površinu"
 
 #: src/pages.py:5787
-msgid ""
-"Choose how the local administrator account signs in and authorizes system "
-"changes."
-msgstr ""
-"Odaberite kako se lokalni administratorski račun prijavljuje i odobrava "
-"promjene sustava."
+msgid "Choose how the local administrator account signs in and authorizes system changes."
+msgstr "Odaberite kako se lokalni administratorski račun prijavljuje i odobrava promjene sustava."
 
 #: src/pages.py:5768
 msgid "Choose optional access and sign-in policies"
@@ -1519,34 +1328,20 @@ msgid "enabled"
 msgstr "omogućeno"
 
 #: src/pages.py:403
-msgid ""
-"AnduinOS has comprehensive Secure Boot support. Secure Boot is not currently "
-"enabled on this computer, and we recommend enabling it for additional "
-"protection."
-msgstr ""
-"AnduinOS u potpunosti podržava Secure Boot. Secure Boot trenutačno je "
-"isključen na ovom računalu. Preporučujemo da ga uključite radi dodatne "
-"zaštite."
+msgid "AnduinOS has comprehensive Secure Boot support. Secure Boot is not currently enabled on this computer, and we recommend enabling it for additional protection."
+msgstr "AnduinOS u potpunosti podržava Secure Boot. Secure Boot trenutačno je isključen na ovom računalu. Preporučujemo da ga uključite radi dodatne zaštite."
 
 #: src/pages.py:385
 msgid "AnduinOS supports Secure Boot"
 msgstr "AnduinOS podržava Secure Boot"
 
 #: src/pages.py:414
-msgid ""
-"Battery power is sufficient or reliable power is connected. You can continue "
-"with the installation."
-msgstr ""
-"Baterija je dovoljno napunjena ili je priključeno pouzdano napajanje. Možete "
-"nastaviti instalaciju."
+msgid "Battery power is sufficient or reliable power is connected. You can continue with the installation."
+msgstr "Baterija je dovoljno napunjena ili je priključeno pouzdano napajanje. Možete nastaviti instalaciju."
 
 #: src/pages.py:420
-msgid ""
-"Connect reliable external power and charge above 25%, or charge above 45% "
-"while unplugged."
-msgstr ""
-"Priključite pouzdano vanjsko napajanje i napunite bateriju iznad 25 % ili je "
-"napunite iznad 45 % dok je računalo odspojeno."
+msgid "Connect reliable external power and charge above 25%, or charge above 45% while unplugged."
+msgstr "Priključite pouzdano vanjsko napajanje i napunite bateriju iznad 25 % ili je napunite iznad 45 % dok je računalo odspojeno."
 
 #: src/pages.py:392
 msgid "Could not open UEFI firmware settings"
@@ -1569,12 +1364,8 @@ msgid "Restart to UEFI Firmware Settings"
 msgstr "Ponovno pokreni u postavke UEFI firmvera"
 
 #: src/pages.py:399
-msgid ""
-"Secure Boot is a UEFI security feature that verifies trusted, digitally "
-"signed software while your computer starts."
-msgstr ""
-"Secure Boot sigurnosna je funkcija UEFI-ja koja pri pokretanju računala "
-"provjerava pouzdanost digitalno potpisanog softvera."
+msgid "Secure Boot is a UEFI security feature that verifies trusted, digitally signed software while your computer starts."
+msgstr "Secure Boot sigurnosna je funkcija UEFI-ja koja pri pokretanju računala provjerava pouzdanost digitalno potpisanog softvera."
 
 #: src/pages.py:390
 msgid "Skip"
@@ -1585,38 +1376,20 @@ msgid "The firmware settings could not be opened on this computer."
 msgstr "Na ovom računalu nije moguće otvoriti postavke firmvera."
 
 #: src/pages.py:408
-msgid ""
-"To enable it, open the UEFI firmware settings and look under Boot, Security, "
-"or Secure Boot. Select Microsoft & 3rd-party CA or turn Secure Boot on. "
-"Firmware wording varies by manufacturer."
-msgstr ""
-"Za uključivanje otvorite postavke UEFI firmvera i potražite odjeljak Boot, "
-"Security ili Secure Boot. Odaberite „Microsoft & 3rd-party CA” ili uključite "
-"Secure Boot. Nazivi stavki ovise o proizvođaču."
+msgid "To enable it, open the UEFI firmware settings and look under Boot, Security, or Secure Boot. Select Microsoft & 3rd-party CA or turn Secure Boot on. Firmware wording varies by manufacturer."
+msgstr "Za uključivanje otvorite postavke UEFI firmvera i potražite odjeljak Boot, Security ili Secure Boot. Odaberite „Microsoft & 3rd-party CA” ili uključite Secure Boot. Nazivi stavki ovise o proizvođaču."
 
 #: src/pages.py:3179
 msgid "Advanced"
 msgstr "Napredno"
 
 #: src/pages.py:3181
-msgid ""
-"Keep Windows or other partitions, reuse or create an ESP, and design Root "
-"and Swap partitions with exact sizes."
-msgstr ""
-"Zadržite Windows ili druge particije, ponovno upotrijebite ili izradite "
-"sistemsku particiju EFI te odredite točne veličine korijenske particije i "
-"zamjenskog prostora."
+msgid "Keep Windows or other partitions, reuse or create an ESP, and design Root and Swap partitions with exact sizes."
+msgstr "Zadržite Windows ili druge particije, ponovno upotrijebite ili izradite sistemsku particiju EFI te odredite točne veličine korijenske particije i zamjenskog prostora."
 
 #: src/pages.py:3230
-msgid ""
-"Manual changes are destructive. Existing partition starts are never moved. "
-"Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, "
-"mounted or unclean volumes are never resized."
-msgstr ""
-"Ručne promjene mogu izbrisati podatke. Početni položaji postojećih particija "
-"nikada se ne pomiču. Obične particije NTFS/ext4 mogu se smanjiti tek nakon "
-"strogih sigurnosnih provjera. Veličina šifriranih, montiranih ili nepravilno "
-"odmontiranih volumena nikada se ne mijenja."
+msgid "Manual changes are destructive. Existing partition starts are never moved. Plain NTFS/ext4 can be shrunk only after strict safety checks; encrypted, mounted or unclean volumes are never resized."
+msgstr "Ručne promjene mogu izbrisati podatke. Početni položaji postojećih particija nikada se ne pomiču. Obične particije NTFS/ext4 mogu se smanjiti tek nakon strogih sigurnosnih provjera. Veličina šifriranih, montiranih ili nepravilno odmontiranih volumena nikada se ne mijenja."
 
 #: src/pages.py:3410
 msgid "Install Alongside Automatically"
@@ -1652,12 +1425,8 @@ msgid "Advanced: Manual Partitioning"
 msgstr "Napredno: ručno particioniranje"
 
 #: src/pages.py:4104
-msgid ""
-"Windows was detected. Its partitions remain preserved unless you explicitly "
-"mark them for deletion."
-msgstr ""
-"Otkriven je Windows. Njegove će particije ostati sačuvane ako ih izričito ne "
-"označite za brisanje."
+msgid "Windows was detected. Its partitions remain preserved unless you explicitly mark them for deletion."
+msgstr "Otkriven je Windows. Njegove će particije ostati sačuvane ako ih izričito ne označite za brisanje."
 
 #: src/pages.py:4173 src/pages.py:4958
 msgid "Initialize New GPT"
@@ -1668,12 +1437,8 @@ msgid "Existing partitions"
 msgstr "Postojeće particije"
 
 #: src/pages.py:4214
-msgid ""
-"Reuse a healthy existing ESP without formatting it, or create a new one in "
-"available space."
-msgstr ""
-"Ponovno upotrijebite postojeću ispravnu particiju EFI bez formatiranja ili "
-"izradite novu u slobodnom prostoru."
+msgid "Reuse a healthy existing ESP without formatting it, or create a new one in available space."
+msgstr "Ponovno upotrijebite postojeću ispravnu particiju EFI bez formatiranja ili izradite novu u slobodnom prostoru."
 
 #: src/pages.py:4248
 msgid "Add a partition"
@@ -1721,12 +1486,8 @@ msgid "Edit {role} partition"
 msgstr "Uredi particiju: {role}"
 
 #: src/pages.py:4620
-msgid ""
-"Choose an exact position and size inside the available range. Other planned "
-"partitions are not moved."
-msgstr ""
-"Odaberite točan položaj i veličinu unutar raspoloživog raspona. Ostale "
-"planirane particije neće se pomicati."
+msgid "Choose an exact position and size inside the available range. Other planned partitions are not moved."
+msgstr "Odaberite točan položaj i veličinu unutar raspoloživog raspona. Ostale planirane particije neće se pomicati."
 
 #: src/pages.py:4627
 msgid "Apply Changes"
@@ -1737,67 +1498,28 @@ msgid "Close"
 msgstr "Zatvori"
 
 #: src/pages.py:4673 src/pages.py:4897
-msgid ""
-"BitLocker was detected. Return to Windows, open Manage BitLocker, choose "
-"Turn off BitLocker, and wait until decryption reaches 100%. Suspending "
-"protection is not enough. Back up the recovery key, fully shut Windows down, "
-"then start the installer again."
-msgstr ""
-"Otkriven je BitLocker. Vratite se u Windows, otvorite „Upravljanje "
-"BitLockerom”, odaberite „Isključi BitLocker” i pričekajte da dešifriranje "
-"dosegne 100 %. Privremena obustava zaštite nije dovoljna. Sigurnosno "
-"kopirajte ključ za oporavak, potpuno isključite Windows pa ponovno pokrenite "
-"instalacijski program."
+msgid "BitLocker was detected. Return to Windows, open Manage BitLocker, choose Turn off BitLocker, and wait until decryption reaches 100%. Suspending protection is not enough. Back up the recovery key, fully shut Windows down, then start the installer again."
+msgstr "Otkriven je BitLocker. Vratite se u Windows, otvorite „Upravljanje BitLockerom”, odaberite „Isključi BitLocker” i pričekajte da dešifriranje dosegne 100 %. Privremena obustava zaštite nije dovoljna. Sigurnosno kopirajte ključ za oporavak, potpuno isključite Windows pa ponovno pokrenite instalacijski program."
 
 #: src/pages.py:4682
-msgid ""
-"Windows is hibernated or Fast Startup is active. In an Administrator "
-"Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /"
-"t 0'. Start the installer again only after Windows has fully shut down."
-msgstr ""
-"Windows je u hibernaciji ili je uključeno brzo pokretanje. U "
-"administratorskom terminalu pokrenite 'powercfg /h off', isključite brzo "
-"pokretanje pa pokrenite 'shutdown /s /t 0'. Ponovno pokrenite instalacijski "
-"program tek kad se Windows potpuno isključi."
+msgid "Windows is hibernated or Fast Startup is active. In an Administrator Terminal run 'powercfg /h off', disable Fast Startup, then run 'shutdown /s /t 0'. Start the installer again only after Windows has fully shut down."
+msgstr "Windows je u hibernaciji ili je uključeno brzo pokretanje. U administratorskom terminalu pokrenite 'powercfg /h off', isključite brzo pokretanje pa pokrenite 'shutdown /s /t 0'. Ponovno pokrenite instalacijski program tek kad se Windows potpuno isključi."
 
 #: src/pages.py:4694
-msgid ""
-"Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk "
-"C: /f', allow every requested reboot to finish, then fully shut Windows down "
-"before trying again."
-msgstr ""
-"Windows nije ostavio ovaj NTFS volumen u ispravnom stanju. Vratite se u "
-"Windows i pokrenite 'chkdsk C: /f'. Dopustite da se dovrše sva zatražena "
-"ponovna pokretanja, zatim potpuno isključite Windows i pokušajte ponovno."
+msgid "Windows did not leave this NTFS volume clean. Return to Windows, run 'chkdsk C: /f', allow every requested reboot to finish, then fully shut Windows down before trying again."
+msgstr "Windows nije ostavio ovaj NTFS volumen u ispravnom stanju. Vratite se u Windows i pokrenite 'chkdsk C: /f'. Dopustite da se dovrše sva zatražena ponovna pokretanja, zatim potpuno isključite Windows i pokušajte ponovno."
 
 #: src/pages.py:4701
-msgid ""
-"This target would require moving critical NTFS MFT metadata through a "
-"currently unsafe upstream code path. Choose a larger Windows size or shrink "
-"the volume from Windows."
-msgstr ""
-"Ova bi veličina zahtijevala premještanje ključnih NTFS MFT metapodataka "
-"putem trenutačno nesigurnog postupka u izvornom alatu. Odaberite veću "
-"veličinu za Windows ili smanjite volumen iz sustava Windows."
+msgid "This target would require moving critical NTFS MFT metadata through a currently unsafe upstream code path. Choose a larger Windows size or shrink the volume from Windows."
+msgstr "Ova bi veličina zahtijevala premještanje ključnih NTFS MFT metapodataka putem trenutačno nesigurnog postupka u izvornom alatu. Odaberite veću veličinu za Windows ili smanjite volumen iz sustava Windows."
 
 #: src/pages.py:4711
-msgid ""
-"This NTFS volume is mounted or in use. Unmount it and rescan storage before "
-"continuing."
-msgstr ""
-"Ovaj je NTFS volumen montiran ili se upotrebljava. Odmontirajte ga i ponovno "
-"pregledajte diskove prije nastavka."
+msgid "This NTFS volume is mounted or in use. Unmount it and rescan storage before continuing."
+msgstr "Ovaj je NTFS volumen montiran ili se upotrebljava. Odmontirajte ga i ponovno pregledajte diskove prije nastavka."
 
 #: src/pages.py:4736
-msgid ""
-"This operation moves NTFS data and changes the GPT partition boundary. A "
-"power loss, failing drive, firmware fault or filesystem bug can cause "
-"permanent data loss. Back up all important Windows files before continuing."
-msgstr ""
-"Ova radnja premješta NTFS podatke i mijenja granicu GPT particije. Nestanak "
-"struje, neispravan disk, pogreška firmvera ili greška datotečnog sustava "
-"može izazvati trajan gubitak podataka. Prije nastavka sigurnosno kopirajte "
-"sve važne datoteke iz sustava Windows."
+msgid "This operation moves NTFS data and changes the GPT partition boundary. A power loss, failing drive, firmware fault or filesystem bug can cause permanent data loss. Back up all important Windows files before continuing."
+msgstr "Ova radnja premješta NTFS podatke i mijenja granicu GPT particije. Nestanak struje, neispravan disk, pogreška firmvera ili greška datotečnog sustava može izazvati trajan gubitak podataka. Prije nastavka sigurnosno kopirajte sve važne datoteke iz sustava Windows."
 
 #: src/pages.py:4749
 msgid "New Windows partition size"
@@ -1818,12 +1540,8 @@ msgid "Windows: {windows} · New unallocated space: {free}"
 msgstr "Windows: {windows} · Novi nedodijeljeni prostor: {free}"
 
 #: src/pages.py:4826
-msgid ""
-"I have backed up my data and understand that shrinking an existing Windows "
-"partition can cause permanent data loss."
-msgstr ""
-"Izradio sam sigurnosnu kopiju podataka i razumijem da smanjivanje postojeće "
-"particije sustava Windows može trajno izbrisati podatke."
+msgid "I have backed up my data and understand that shrinking an existing Windows partition can cause permanent data loss."
+msgstr "Izradio sam sigurnosnu kopiju podataka i razumijem da smanjivanje postojeće particije sustava Windows može trajno izbrisati podatke."
 
 #: src/pages.py:4835
 #, python-brace-format
@@ -1831,12 +1549,8 @@ msgid "Change the size of {partition}?"
 msgstr "Promijeniti veličinu particije {partition}?"
 
 #: src/pages.py:4839
-msgid ""
-"The partition start will not move. Only its end will move left, creating "
-"unallocated space immediately after it."
-msgstr ""
-"Početak particije neće se pomicati. Samo će se kraj pomaknuti ulijevo, čime "
-"će se odmah nakon particije osloboditi nedodijeljeni prostor."
+msgid "The partition start will not move. Only its end will move left, creating unallocated space immediately after it."
+msgstr "Početak particije neće se pomicati. Samo će se kraj pomaknuti ulijevo, čime će se odmah nakon particije osloboditi nedodijeljeni prostor."
 
 #: src/pages.py:4847
 msgid "Undo Planned Resize"
@@ -1853,8 +1567,7 @@ msgstr "Isključite BitLocker prije smanjivanja"
 #: src/pages.py:4907
 #, python-brace-format
 msgid "Checking whether {partition} can be resized safely…"
-msgstr ""
-"Provjera može li se sigurno promijeniti veličina particije {partition}…"
+msgstr "Provjera može li se sigurno promijeniti veličina particije {partition}…"
 
 #: src/pages.py:4918
 msgid "NTFS safety check failed"
@@ -1957,12 +1670,8 @@ msgid "Initialize a new GPT?"
 msgstr "Inicijalizirati novi GPT?"
 
 #: src/pages.py:5304
-msgid ""
-"Every existing partition and all data on this disk will be deleted. You must "
-"then create a new ESP and Root partition."
-msgstr ""
-"Sve postojeće particije i podaci na ovom disku bit će izbrisani. Zatim "
-"morate izraditi novu sistemsku particiju EFI i korijensku particiju."
+msgid "Every existing partition and all data on this disk will be deleted. You must then create a new ESP and Root partition."
+msgstr "Sve postojeće particije i podaci na ovom disku bit će izbrisani. Zatim morate izraditi novu sistemsku particiju EFI i korijensku particiju."
 
 #: src/pages.py:5310
 msgid "Initialize GPT"
@@ -2024,28 +1733,16 @@ msgid "Resized partitions"
 msgstr "Particije s promijenjenom veličinom"
 
 #: src/pages.py:6344
-msgid ""
-"Write only EFI/AnduinOS, preserve EFI/BOOT, and create a verified AnduinOS "
-"NVRAM entry."
-msgstr ""
-"Zapisuj samo u EFI/AnduinOS, sačuvaj EFI/BOOT i izradi provjerenu NVRAM "
-"stavku za AnduinOS."
+msgid "Write only EFI/AnduinOS, preserve EFI/BOOT, and create a verified AnduinOS NVRAM entry."
+msgstr "Zapisuj samo u EFI/AnduinOS, sačuvaj EFI/BOOT i izradi provjerenu NVRAM stavku za AnduinOS."
 
 #: src/pages.py:6402
 msgid "Manual storage selection is missing. Return and review it."
 msgstr "Nedostaje ručni odabir pohrane. Vratite se i provjerite ga."
 
 #: src/pages.py:6496
-msgid ""
-"⚠ Listed NTFS/ext4 resizes will move filesystem data and partition "
-"boundaries. Listed partitions will be deleted and every listed new partition "
-"will be formatted. Back up important data first; these partitioning "
-"operations cannot be undone."
-msgstr ""
-"⚠ Navedene promjene veličine NTFS/ext4 premjestit će podatke datotečnih "
-"sustava i granice particija. Navedene particije bit će izbrisane, a svaka "
-"navedena nova particija formatirana. Prvo sigurnosno kopirajte važne "
-"podatke. Ove promjene particija nije moguće poništiti."
+msgid "⚠ Listed NTFS/ext4 resizes will move filesystem data and partition boundaries. Listed partitions will be deleted and every listed new partition will be formatted. Back up important data first; these partitioning operations cannot be undone."
+msgstr "⚠ Navedene promjene veličine NTFS/ext4 premjestit će podatke datotečnih sustava i granice particija. Navedene particije bit će izbrisane, a svaka navedena nova particija formatirana. Prvo sigurnosno kopirajte važne podatke. Ove promjene particija nije moguće poništiti."
 
 #: src/pages.py:6606
 msgid "Apply this manual disk layout?"
@@ -2065,20 +1762,11 @@ msgstr ""
 "\n"
 
 #: src/pages.py:6658
-msgid ""
-"Only the explicitly listed partitions will be deleted or formatted. "
-"Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
-msgstr ""
-"Izbrisat će se ili formatirati samo izričito navedene particije. Ostale "
-"particije ostat će nepromijenjene, a EFI/BOOT neće se prepisati."
+msgid "Only the explicitly listed partitions will be deleted or formatted. Uninvolved partitions remain unchanged; EFI/BOOT is not overwritten."
+msgstr "Izbrisat će se ili formatirati samo izričito navedene particije. Ostale particije ostat će nepromijenjene, a EFI/BOOT neće se prepisati."
 
-msgid ""
-"Shrinking ext4 can cause permanent data loss. Back up important files. The "
-"minimum size is an estimate; filesystem checks run before and after resizing."
-msgstr ""
-"Smanjivanje ext4 može dovesti do trajnog gubitka podataka. Sigurnosno "
-"kopirajte važne datoteke. Najmanja veličina je procjena. Datotečni sustav "
-"provjerava se prije i nakon promjene veličine."
+msgid "Shrinking ext4 can cause permanent data loss. Back up important files. The minimum size is an estimate; filesystem checks run before and after resizing."
+msgstr "Smanjivanje ext4 može dovesti do trajnog gubitka podataka. Sigurnosno kopirajte važne datoteke. Najmanja veličina je procjena. Datotečni sustav provjerava se prije i nakon promjene veličine."
 
 msgid "I have backed up my data."
 msgstr "Izradio sam sigurnosnu kopiju podataka."
@@ -2091,53 +1779,28 @@ msgid "0 GiB · ZRAM only"
 msgstr "0 GiB · Samo ZRAM"
 
 #: src/pages.py:2900
-msgid ""
-"Disk Swap will not be created. ZRAM remains enabled, but sustained memory "
-"pressure can terminate applications and hibernation is unavailable. This is "
-"strongly discouraged."
-msgstr ""
-"Zamjenski prostor na disku neće se izraditi. ZRAM ostaje uključen, ali "
-"dugotrajni nedostatak memorije može prekinuti rad aplikacija, a hibernacija "
-"nije dostupna. Ovaj se odabir ne preporučuje."
+msgid "Disk Swap will not be created. ZRAM remains enabled, but sustained memory pressure can terminate applications and hibernation is unavailable. This is strongly discouraged."
+msgstr "Zamjenski prostor na disku neće se izraditi. ZRAM ostaje uključen, ali dugotrajni nedostatak memorije može prekinuti rad aplikacija, a hibernacija nije dostupna. Ovaj se odabir ne preporučuje."
 
 #: src/pages.py:6702
 msgid "Review your custom Swap size"
 msgstr "Provjerite prilagođenu veličinu zamjenskog prostora"
 
 #: src/pages.py:2927
-msgid ""
-"This exceeds the AnduinOS recommendation. It consumes more disk space and "
-"normally does not improve runtime performance."
-msgstr ""
-"Ovo premašuje preporuku za AnduinOS. Zauzima više prostora na disku i obično "
-"ne poboljšava performanse tijekom rada."
+msgid "This exceeds the AnduinOS recommendation. It consumes more disk space and normally does not improve runtime performance."
+msgstr "Ovo premašuje preporuku za AnduinOS. Zauzima više prostora na disku i obično ne poboljšava performanse tijekom rada."
 
 #: src/pages.py:2913
-msgid ""
-"This is below AnduinOS's runtime safety target. ZRAM still works, but heavy "
-"browser or application workloads can run out of backing memory sooner; "
-"hibernation is also unavailable."
-msgstr ""
-"Ova je veličina ispod sigurnosne preporuke AnduinOS-a. ZRAM će raditi, ali "
-"zahtjevni preglednici ili aplikacije mogu ranije ostati bez memorije, a "
-"hibernacija neće biti dostupna."
+msgid "This is below AnduinOS's runtime safety target. ZRAM still works, but heavy browser or application workloads can run out of backing memory sooner; hibernation is also unavailable."
+msgstr "Ova je veličina ispod sigurnosne preporuke AnduinOS-a. ZRAM će raditi, ali zahtjevni preglednici ili aplikacije mogu ranije ostati bez memorije, a hibernacija neće biti dostupna."
 
 #: src/pages.py:2920
-msgid ""
-"This size protects ordinary memory pressure, but is smaller than the "
-"hibernation target. Hibernation may fail or be unavailable."
-msgstr ""
-"Ova je veličina dovoljna za uobičajeno opterećenje memorije, ali manja od "
-"preporučene za hibernaciju. Hibernacija možda neće uspjeti ili neće biti "
-"dostupna."
+msgid "This size protects ordinary memory pressure, but is smaller than the hibernation target. Hibernation may fail or be unavailable."
+msgstr "Ova je veličina dovoljna za uobičajeno opterećenje memorije, ali manja od preporučene za hibernaciju. Hibernacija možda neće uspjeti ili neće biti dostupna."
 
 #: src/pages.py:3028
-msgid ""
-"ZRAM always remains enabled: 50% of RAM · LZ4 · priority 100. Disk Swap uses "
-"priority 10."
-msgstr ""
-"ZRAM uvijek ostaje uključen: 50 % RAM-a · LZ4 · prioritet 100. Zamjenski "
-"prostor na disku ima prioritet 10."
+msgid "ZRAM always remains enabled: 50% of RAM · LZ4 · priority 100. Disk Swap uses priority 10."
+msgstr "ZRAM uvijek ostaje uključen: 50 % RAM-a · LZ4 · prioritet 100. Zamjenski prostor na disku ima prioritet 10."
 
 #: src/pages.py:6705
 msgid "ZRAM will remain enabled regardless of this choice."
@@ -2149,9 +1812,7 @@ msgstr "{size} GiB · Najviše"
 
 #: src/pages.py:2895
 msgid "Best performance — AnduinOS recommended Swap size."
-msgstr ""
-"✓ Najbolje performanse – veličina zamjenskog prostora koju preporučuje "
-"AnduinOS."
+msgstr "✓ Najbolje performanse – veličina zamjenskog prostora koju preporučuje AnduinOS."
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:11
 msgid "Authorization is required to inspect disk partition geometry"
@@ -2159,9 +1820,7 @@ msgstr "Za pregled položaja i veličina particija potrebno je odobrenje"
 
 #: anduinos-installer-beta/assets/com.anduinos.installer-beta.policy:10
 msgid "Read exact disk partition geometry for the AnduinOS installer"
-msgstr ""
-"Očitaj točne položaje i veličine particija za instalacijski program AnduinOS-"
-"a"
+msgstr "Očitaj točne položaje i veličine particija za instalacijski program AnduinOS-a"
 
 #: assets/anduinos-installer-beta-live-shortcut.desktop:3
 msgid "Prepare and start AnduinOS Installer"
@@ -2209,9 +1868,7 @@ msgstr "Uravnoteži brzinu kompresije i zauzeće diska."
 
 #: src/pages.py
 msgid "Compress more to save space, using more CPU when writing."
-msgstr ""
-"Jače komprimiraj radi uštede prostora, uz veće opterećenje procesora pri "
-"zapisivanju."
+msgstr "Jače komprimiraj radi uštede prostora, uz veće opterećenje procesora pri zapisivanju."
 
 #: src/pages.py
 msgid "External drive"
@@ -2226,31 +1883,16 @@ msgid "Show External Drives"
 msgstr "Prikaži vanjske diskove"
 
 #: src/pages.py
-msgid ""
-"Disconnecting an external drive can cause installation failure or data loss. "
-"Booting on another computer may require additional setup. For portable use, "
-"consider AnduinOS ToGo."
-msgstr ""
-"Odspajanje vanjskog diska može prekinuti instalaciju ili dovesti do gubitka "
-"podataka. Pokretanje na drugom računalu može zahtijevati dodatno "
-"postavljanje. Za prijenosnu uporabu razmislite o AnduinOS ToGo."
+msgid "Disconnecting an external drive can cause installation failure or data loss. Booting on another computer may require additional setup. For portable use, consider AnduinOS ToGo."
+msgstr "Odspajanje vanjskog diska može prekinuti instalaciju ili dovesti do gubitka podataka. Pokretanje na drugom računalu može zahtijevati dodatno postavljanje. Za prijenosnu uporabu razmislite o AnduinOS ToGo."
 
 #: src/pages.py
 msgid "Create initial system recovery point"
 msgstr "Izradi početnu točku oporavka sustava"
 
 #: src/pages.py
-msgid ""
-"This NTFS volume requires a disk check. In Windows, back up important files "
-"and run 'chkdsk X: /f' as administrator (replace X with this volume's drive "
-"letter). If prompted, schedule the check, then restart into Windows. Let the "
-"check finish and fully shut down Windows before trying again."
-msgstr ""
-"Ovaj NTFS volumen treba provjeriti. U sustavu Windows sigurnosno kopirajte "
-"važne datoteke i kao administrator pokrenite 'chkdsk X: /f' (zamijenite X "
-"slovom ovog volumena). Ako se zatraži, zakažite provjeru pa ponovno "
-"pokrenite Windows. Pričekajte da provjera završi i potpuno isključite "
-"Windows prije ponovnog pokušaja."
+msgid "This NTFS volume requires a disk check. In Windows, back up important files and run 'chkdsk X: /f' as administrator (replace X with this volume's drive letter). If prompted, schedule the check, then restart into Windows. Let the check finish and fully shut down Windows before trying again."
+msgstr "Ovaj NTFS volumen treba provjeriti. U sustavu Windows sigurnosno kopirajte važne datoteke i kao administrator pokrenite 'chkdsk X: /f' (zamijenite X slovom ovog volumena). Ako se zatraži, zakažite provjeru pa ponovno pokrenite Windows. Pričekajte da provjera završi i potpuno isključite Windows prije ponovnog pokušaja."
 
 #: src/pages.py
 msgid "View Repair Steps"
@@ -2261,22 +1903,12 @@ msgid "Repair Steps"
 msgstr "Koraci za popravak"
 
 #: src/pages.py
-msgid ""
-"This NTFS volume requires a disk check in Windows before it can be resized "
-"safely."
-msgstr ""
-"Ovaj NTFS volumen treba provjeriti u sustavu Windows prije sigurne promjene "
-"veličine."
+msgid "This NTFS volume requires a disk check in Windows before it can be resized safely."
+msgstr "Ovaj NTFS volumen treba provjeriti u sustavu Windows prije sigurne promjene veličine."
 
 #: src/pages.py
-msgid ""
-"External drive mode — AnduinOS will add a portable UEFI boot path so this "
-"drive can boot on another UEFI computer without an existing AnduinOS "
-"firmware boot entry."
-msgstr ""
-"Način za vanjski disk – AnduinOS će dodati prijenosnu putanju za pokretanje "
-"putem UEFI-ja. Disk će se tako moći pokrenuti na drugom računalu s UEFI-jem "
-"bez postojeće stavke za pokretanje AnduinOS-a u firmveru."
+msgid "External drive mode — AnduinOS will add a portable UEFI boot path so this drive can boot on another UEFI computer without an existing AnduinOS firmware boot entry."
+msgstr "Način za vanjski disk – AnduinOS će dodati prijenosnu putanju za pokretanje putem UEFI-ja. Disk će se tako moći pokrenuti na drugom računalu s UEFI-jem bez postojeće stavke za pokretanje AnduinOS-a u firmveru."
 
 #: src/pages.py
 msgid "Checking firmware"
@@ -2291,12 +1923,8 @@ msgid "Unable to determine Secure Boot support"
 msgstr "Podršku za Secure Boot nije moguće utvrditi"
 
 #: src/pages.py
-msgid ""
-"You can continue configuring the installation. Firmware detection must "
-"succeed before any changes are made to your disks."
-msgstr ""
-"Možete nastaviti s postavljanjem instalacije. Prepoznavanje firmvera mora "
-"uspjeti prije bilo kakvih promjena na diskovima."
+msgid "You can continue configuring the installation. Firmware detection must succeed before any changes are made to your disks."
+msgstr "Možete nastaviti s postavljanjem instalacije. Prepoznavanje firmvera mora uspjeti prije bilo kakvih promjena na diskovima."
 
 #: src/pages.py
 msgid "Firmware check complete"
@@ -2323,24 +1951,12 @@ msgid "Shared ESP"
 msgstr "Zajednička sistemska particija EFI"
 
 #: src/pages.py
-msgid ""
-"Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). "
-"Existing ESPs stay unchanged."
-msgstr ""
-"Izradi i formatiraj novu sistemsku particiju EFI s FAT32 u nedodijeljenom "
-"prostoru (najmanje 512 MiB). Postojeće sistemske particije EFI ostaju "
-"nepromijenjene."
+msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
+msgstr "Izradi i formatiraj novu sistemsku particiju EFI s FAT32 u nedodijeljenom prostoru (najmanje 512 MiB). Postojeće sistemske particije EFI ostaju nepromijenjene."
 
 #: src/pages.py
-msgid ""
-"Both options install boot files in EFI/AnduinOS and put the new AnduinOS "
-"UEFI boot entry first. Detected supported systems get entries in the new "
-"GRUB menu; their files and menus are not changed."
-msgstr ""
-"Obje mogućnosti instaliraju datoteke za pokretanje u EFI/AnduinOS i "
-"postavljaju novu UEFI stavku za AnduinOS na prvo mjesto. Za otkrivene "
-"podržane sustave dodaju se stavke u novi izbornik GRUB-a. Njihove se "
-"datoteke i izbornici ne mijenjaju."
+msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
+msgstr "Obje mogućnosti instaliraju datoteke za pokretanje u EFI/AnduinOS i postavljaju novu UEFI stavku za AnduinOS na prvo mjesto. Za otkrivene podržane sustave dodaju se stavke u novi izbornik GRUB-a. Njihove se datoteke i izbornici ne mijenjaju."
 
 #: src/pages.py
 msgid "Retry"
@@ -2349,49 +1965,23 @@ msgstr "Pokušaj ponovno"
 msgid "Replace existing AnduinOS boot files?"
 msgstr "Zamijeniti postojeće datoteke za pokretanje AnduinOS-a?"
 
-msgid ""
-"Reuse a healthy ESP with enough free space, without formatting it. Other "
-"systems' boot files are preserved. If EFI/AnduinOS already exists, "
-"replacement requires explicit confirmation. To keep both installations "
-"independently bootable, choose another ESP or create a new one."
-msgstr ""
-"Ponovno upotrijebi ispravnu sistemsku particiju EFI s dovoljno slobodnog "
-"prostora, bez formatiranja. Datoteke za pokretanje drugih sustava ostat će "
-"sačuvane. Ako EFI/AnduinOS već postoji, zamjenu morate izričito potvrditi. "
-"Da bi se obje instalacije mogle pokrenuti neovisno, odaberite drugu "
-"sistemsku particiju EFI ili izradite novu."
+msgid "Reuse a healthy ESP with enough free space, without formatting it. Other systems' boot files are preserved. If EFI/AnduinOS already exists, replacement requires explicit confirmation. To keep both installations independently bootable, choose another ESP or create a new one."
+msgstr "Ponovno upotrijebi ispravnu sistemsku particiju EFI s dovoljno slobodnog prostora, bez formatiranja. Datoteke za pokretanje drugih sustava ostat će sačuvane. Ako EFI/AnduinOS već postoji, zamjenu morate izričito potvrditi. Da bi se obje instalacije mogle pokrenuti neovisno, odaberite drugu sistemsku particiju EFI ili izradite novu."
 
 msgid "Use this ESP and replace"
 msgstr "Upotrijebi ovu sistemsku particiju EFI i zamijeni datoteke"
 
-msgid ""
-"Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the "
-"previous AnduinOS boot entry may no longer start the old system."
-msgstr ""
-"Zamijenit će se EFI/AnduinOS na {path}. Stare datoteke za pokretanje spremit "
-"će se u sigurnosnu kopiju, ali prethodna stavka za AnduinOS možda više neće "
-"moći pokrenuti stari sustav."
+msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
+msgstr "Zamijenit će se EFI/AnduinOS na {path}. Stare datoteke za pokretanje spremit će se u sigurnosnu kopiju, ali prethodna stavka za AnduinOS možda više neće moći pokrenuti stari sustav."
 
 msgid ""
-"{path} already contains AnduinOS boot files. Continuing will replace EFI/"
-"AnduinOS to start the new installation. Windows and other systems' boot "
-"files will be preserved; this ESP will not be formatted.\n"
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
 "\n"
-"This replacement does not delete the old system partition, but the old "
-"AnduinOS may no longer start through its existing boot entry. To keep both "
-"installations, go back and create a separate ESP (at least 512 MiB). Old "
-"boot files will be backed up before replacement."
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
 msgstr ""
-"{path} već sadrži datoteke za pokretanje AnduinOS-a. Nastavkom ćete "
-"zamijeniti EFI/AnduinOS kako bi se pokretala nova instalacija. Datoteke za "
-"pokretanje sustava Windows i drugih sustava ostat će sačuvane, a ova "
-"sistemska particija EFI neće se formatirati.\n"
+"{path} već sadrži datoteke za pokretanje AnduinOS-a. Nastavkom ćete zamijeniti EFI/AnduinOS kako bi se pokretala nova instalacija. Datoteke za pokretanje sustava Windows i drugih sustava ostat će sačuvane, a ova sistemska particija EFI neće se formatirati.\n"
 "\n"
-"Ova zamjena ne briše particiju starog sustava, ali se stari AnduinOS možda "
-"više neće moći pokrenuti putem postojeće stavke za pokretanje. Da biste "
-"zadržali obje instalacije, vratite se i izradite zasebnu sistemsku particiju "
-"EFI (najmanje 512 MiB). Stare datoteke za pokretanje spremit će se u "
-"sigurnosnu kopiju prije zamjene."
+"Ova zamjena ne briše particiju starog sustava, ali se stari AnduinOS možda više neće moći pokrenuti putem postojeće stavke za pokretanje. Da biste zadržali obje instalacije, vratite se i izradite zasebnu sistemsku particiju EFI (najmanje 512 MiB). Stare datoteke za pokretanje spremit će se u sigurnosnu kopiju prije zamjene."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2420,23 +2010,16 @@ msgid "Disk swap is unencrypted"
 msgstr "Zamjenski prostor na disku nije šifriran"
 
 msgid "Disk swap will store data without encryption."
-msgstr ""
-"Podaci u zamjenskom prostoru na disku pohranjivat će se bez šifriranja."
+msgstr "Podaci u zamjenskom prostoru na disku pohranjivat će se bez šifriranja."
 
 msgid "Encrypt disk swap"
 msgstr "Šifriraj zamjenski prostor na disku"
 
-msgid ""
-"Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the "
-"boot password uses the US keyboard layout."
-msgstr ""
-"Ostavite prazno ako disk želite ostaviti nešifriranim. Upotrijebite od 8 do "
-"128 ASCII znakova. Pri unosu lozinke tijekom pokretanja koristi se američki "
-"raspored tipkovnice."
+msgid "Leave blank to keep the disk unencrypted. Use 8–128 ASCII characters; the boot password uses the US keyboard layout."
+msgstr "Ostavite prazno ako disk želite ostaviti nešifriranim. Upotrijebite od 8 do 128 ASCII znakova. Pri unosu lozinke tijekom pokretanja koristi se američki raspored tipkovnice."
 
 msgid "Reduce disk swap to leave room for encryption."
-msgstr ""
-"Smanjite zamjenski prostor na disku da biste ostavili mjesta za šifriranje."
+msgstr "Smanjite zamjenski prostor na disku da biste ostavili mjesta za šifriranje."
 
 msgid "Review disk encryption settings."
 msgstr "Provjerite postavke šifriranja diska."
@@ -2445,32 +2028,19 @@ msgid "The disk passwords do not match"
 msgstr "Lozinke diska se ne podudaraju"
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
-msgstr ""
-"Upotrebljava novi nasumični ključ pri svakom pokretanju. Hibernacija nije "
-"dostupna."
+msgstr "Upotrebljava novi nasumični ključ pri svakom pokretanju. Hibernacija nije dostupna."
 
 msgid "Close Rescue Center before installing"
 msgstr "Prije instalacije zatvorite Centar za oporavak"
 
-msgid ""
-"Please close Rescue Center normally, including its emergency terminal, and "
-"wait for disk cleanup before installing."
-msgstr ""
-"Prije početka instalacije zatvorite Centar za oporavak na uobičajen način, "
-"uključujući njegov terminal za hitne slučajeve, i pričekajte da završi "
-"čišćenje diska."
+msgid "Please close Rescue Center normally, including its emergency terminal, and wait for disk cleanup before installing."
+msgstr "Prije početka instalacije zatvorite Centar za oporavak na uobičajen način, uključujući njegov terminal za hitne slučajeve, i pričekajte da završi čišćenje diska."
 
 msgid "Save the emergency recovery key before continuing"
 msgstr "Prije nastavka spremite ključ za hitni oporavak"
 
-msgid ""
-"The emergency recovery key is generated by the system. Like your disk "
-"password, it unlocks the disk. Use your password normally; use the key in an "
-"emergency. Save it on another device."
-msgstr ""
-"Ključ za hitni oporavak generira sustav. Kao i lozinka diska, služi za "
-"otključavanje diska. Uobičajeno se služite lozinkom, a ključem u hitnom "
-"slučaju. Spremite ga na drugi uređaj."
+msgid "The emergency recovery key is generated by the system. Like your disk password, it unlocks the disk. Use your password normally; use the key in an emergency. Save it on another device."
+msgstr "Ključ za hitni oporavak generira sustav. Kao i lozinka diska, služi za otključavanje diska. Uobičajeno se služite lozinkom, a ključem u hitnom slučaju. Spremite ga na drugi uređaj."
 
 msgid "I saved the emergency recovery key outside this computer."
 msgstr "Spremio sam ključ za hitni oporavak izvan ovog računala."
@@ -2490,29 +2060,16 @@ msgid "Choose where to obtain software during installation and future updates"
 msgstr "Odaberite izvore softvera za instalaciju i buduća ažuriranja"
 
 #: src/pages.py
-msgid ""
-"Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining "
-"software from the global service network. (not compliant in mainland China)"
-msgstr ""
-"Nastavite s globalnim AnduinOS-om kojim upravlja AIURSOFT LIMITED i "
-"preuzimajte softver iz globalne mreže usluga. (Nije usklađeno s propisima "
-"kontinentalne Kine.)"
+msgid "Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)"
+msgstr "Nastavite s globalnim AnduinOS-om kojim upravlja AIURSOFT LIMITED i preuzimajte softver iz globalne mreže usluga. (Nije usklađeno s propisima kontinentalne Kine.)"
 
 #: src/pages.py
-msgid ""
-"Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., "
-"Ltd., obtaining software from software servers in China."
-msgstr ""
-"Upotrijebite AnduinOS za kontinentalnu Kinu kojim upravlja Suzhou Aiursoft "
-"Technology Co., Ltd. i preuzimajte softver s poslužitelja u Kini."
+msgid "Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China."
+msgstr "Upotrijebite AnduinOS za kontinentalnu Kinu kojim upravlja Suzhou Aiursoft Technology Co., Ltd. i preuzimajte softver s poslužitelja u Kini."
 
 #: src/pages.py
-msgid ""
-"This option changes how software is obtained. The mainland China version may "
-"not provide access to some software."
-msgstr ""
-"Ovaj odabir mijenja izvore softvera. U izdanju za kontinentalnu Kinu neki "
-"softver možda neće biti dostupan."
+msgid "This option changes how software is obtained. The mainland China version may not provide access to some software."
+msgstr "Ovaj odabir mijenja izvore softvera. U izdanju za kontinentalnu Kinu neki softver možda neće biti dostupan."
 
 #: src/pages.py
 msgid "Software sources"
@@ -2531,12 +2088,8 @@ msgid "Switch to mainland China software sources"
 msgstr "Prebaci se na izvore softvera za kontinentalnu Kinu"
 
 #: src/pages.py
-msgid ""
-"Some Chinese software sources could not be configured. Installation will "
-"continue with the available sources."
-msgstr ""
-"Neke izvore softvera za Kinu nije bilo moguće postaviti. Instalacija će se "
-"nastaviti s dostupnim izvorima."
+msgid "Some Chinese software sources could not be configured. Installation will continue with the available sources."
+msgstr "Neke izvore softvera za Kinu nije bilo moguće postaviti. Instalacija će se nastaviti s dostupnim izvorima."
 
 msgid "Prepare display compatibility mode"
 msgstr "Pripremi način rada kompatibilan sa zaslonom"
@@ -2546,9 +2099,7 @@ msgid "Croatian"
 msgstr "Hrvatski"
 
 #: src/pages.py:3909
-msgid ""
-"Anyone with physical access to this computer will be able to access "
-"your data. Set a disk password to protect your data."
+msgid "Anyone with physical access to this computer will be able to access your data. Set a disk password to protect your data."
 msgstr "Svatko tko ima fizički pristup ovom računalu moći će pristupiti vašim podacima. Postavite lozinku diska kako biste zaštitili svoje podatke."
 
 msgid "Leave blank to keep the disk unencrypted. Use 8–128 printable ASCII characters."
@@ -2703,17 +2254,11 @@ msgstr "Prijatelju, korištenje ove opcije omogućuje vam da preskočite plaćan
 msgid "Install Intel video acceleration"
 msgstr "Instaliraj Intelovo ubrzavanje videa"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Javni pregled za AnduinOS 2 Pro je završio. Posjetite www.anduinos.com/pro za trajnu licencu."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Javni pregled za AnduinOS 2 Pro je završio. Posjetite www.anduinos.com/pro za licencu."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Ovaj je uređaj već dovršio besplatni pregled za AnduinOS 2 Pro. Posjetite www.anduinos.com/pro za trajnu licencu."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Pregled) potvrđen"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Besplatni 30-dnevni pregled (službeni zahtjevi za podršku nisu uključeni). Sve što instalirate ostaje vaše nakon završetka pregleda."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Ovaj je uređaj već dovršio besplatni pregled za AnduinOS 2 Pro. Posjetite www.anduinos.com/pro za licencu."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Instaliraj AnduinOS Pro pakete"
@@ -2742,9 +2287,7 @@ msgstr "Račun i regija"
 msgid "Review & Install"
 msgstr "Pregled i instalacija"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Prikaži ili sakrij bočnu traku koraka"
 

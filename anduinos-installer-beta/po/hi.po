@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "एक वास्तविक इंस्टालेशन मशीन-लोकल MOK बनाएगा। रीबूट के बाद, MOKManager में Enroll MOK → Continue → Yes चुनें और पासवर्ड 123456 दर्ज करें।"
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "इंस्टालेशन शुरू करने के लि�
 msgid "Choose your location to set the system clock"
 msgstr "सिस्टम क्लॉक सेट करने के लिए अपनी स्थिति चुनें"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "विकास अनुकरण पूर्ण हुआ"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} {start} MiB पर"
 msgid "an ESP of at least 512 MiB"
 msgstr "कम से कम 512 MiB का ESP"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "आप इंस्टॉलेशन का कॉन्फ़िगर
 msgid "Firmware check complete"
 msgstr "फ़र्मवेयर की जाँच पूरी हुई"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "EFI सिस्टम विभाजन की जाँच हो रही है…"
@@ -1946,8 +1936,6 @@ msgstr "साझा ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "अनाबंटित स्थान में नया FAT32 ESP बनाएँ और फ़ॉर्मैट करें (कम से कम 512 MiB)। मौजूदा ESP अपरिवर्तित रहते हैं।"
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "इस ESP का उपयोग करें और फ़ाइले
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "{path} पर EFI/AnduinOS बदल दिया जाएगा। पुरानी बूट फ़ाइलों का बैकअप लिया जाएगा; हो सकता है कि पिछली AnduinOS बूट प्रविष्टि अब पुराने सिस्टम को शुरू न करे।"
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} में पहले से AnduinOS बूट फ़ाइलें मौजूद हैं। जारी रखने पर नए इंस्टॉलेशन को शुरू करने के लिए EFI/AnduinOS बदल दिया जाएगा। Windows और अन्य सिस्टम की बूट फ़ाइलें सुरक्षित रखी जाएँगी; इस ESP को फ़ॉर्मैट नहीं किया जाएगा।\n\nइस बदलाव से पुराना सिस्टम पार्टीशन हटेगा नहीं, लेकिन हो सकता है कि पुरानी AnduinOS अपनी मौजूदा बूट प्रविष्टि से शुरू न हो। दोनों इंस्टॉलेशन रखने के लिए, पीछे जाएँ और एक अलग ESP बनाएँ (कम से कम 512 MiB)। बदलने से पहले पुरानी बूट फ़ाइलों का बैकअप लिया जाएगा।"
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} में पहले से AnduinOS बूट फ़ाइलें मौजूद हैं। जारी रखने पर नए इंस्टॉलेशन को शुरू करने के लिए EFI/AnduinOS बदल दिया जाएगा। Windows और अन्य सिस्टम की बूट फ़ाइलें सुरक्षित रखी जाएँगी; इस ESP को फ़ॉर्मैट नहीं किया जाएगा।\n"
+"\n"
+"इस बदलाव से पुराना सिस्टम पार्टीशन हटेगा नहीं, लेकिन हो सकता है कि पुरानी AnduinOS अपनी मौजूदा बूट प्रविष्टि से शुरू न हो। दोनों इंस्टॉलेशन रखने के लिए, पीछे जाएँ और एक अलग ESP बनाएँ (कम से कम 512 MiB)। बदलने से पहले पुरानी बूट फ़ाइलों का बैकअप लिया जाएगा।"
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "फॉलबैक बूट चेन बनाएं"
 msgid "Deploy recovery environment"
 msgstr "रिकवरी वातावरण परिनियोजित करें"
 
-
 msgid "Confirm disk password"
 msgstr "डिस्क पासवर्ड की पुष्टि करें"
-
 
 msgid "Disk encryption"
 msgstr "डिस्क एन्क्रिप्शन"
 
-
 msgid "Disk password (optional)"
 msgstr "डिस्क पासवर्ड (वैकल्पिक)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "डिस्क पासवर्ड में 8 से 128 प्रिंटेबल ASCII अक्षर होने चाहिए"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "डिस्क स्वैप एन्क्रिप्टेड है; हाइबरनेशन उपलब्ध नहीं है"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "डिस्क स्वैप एन्क्रिप्टेड नहीं है"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "डिस्क स्वैप में डेटा बिना एन्क्रिप्शन के संग्रहीत होगा।"
-
 
 msgid "Encrypt disk swap"
 msgstr "डिस्क स्वैप एन्क्रिप्ट करें"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "एन्क्रिप्शन के लिए जगह छोड़ने हेतु डिस्क स्वैप का आकार कम करें।"
-
 
 msgid "Review disk encryption settings."
 msgstr "डिस्क एन्क्रिप्शन सेटिंग की समीक्षा करें।"
 
-
 msgid "The disk passwords do not match"
 msgstr "डिस्क पासवर्ड मेल नहीं खाते"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "हर स्टार्टअप पर एक नई रैंडम कुंजी का उपयोग होता है। हाइबरनेशन उपलब्ध नहीं है।"
@@ -2272,17 +2254,11 @@ msgstr "मित्र, इस विकल्प का उपयोग कर
 msgid "Install Intel video acceleration"
 msgstr "Intel वीडियो त्वरण इंस्टॉल करें"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "AnduinOS 2 Pro सार्वजनिक पूर्वावलोकन समाप्त हो गया है। स्थायी लाइसेंस प्राप्त करने के लिए www.anduinos.com/pro पर जाएँ।"
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro सार्वजनिक पूर्वावलोकन समाप्त हो गया है। लाइसेंस प्राप्त करने के लिए www.anduinos.com/pro पर जाएँ।"
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "यह डिवाइस अपना निःशुल्क AnduinOS 2 Pro पूर्वावलोकन पहले ही पूरा कर चुका है। स्थायी लाइसेंस के लिए www.anduinos.com/pro पर जाएँ।"
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (पूर्वावलोकन) सत्यापित"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30-दिन का निःशुल्क पूर्वावलोकन (आधिकारिक सहायता टिकट शामिल नहीं हैं)। पूर्वावलोकन समाप्त होने के बाद भी आपका इंस्टॉल किया गया सब कुछ आपका ही रहेगा।"
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "यह डिवाइस अपना निःशुल्क AnduinOS 2 Pro पूर्वावलोकन पहले ही पूरा कर चुका है। लाइसेंस के लिए www.anduinos.com/pro पर जाएँ।"
 
 msgid "Install AnduinOS Pro packages"
 msgstr "AnduinOS Pro पैकेज इंस्टॉल करें"
@@ -2311,9 +2287,7 @@ msgstr "खाता और क्षेत्र"
 msgid "Review & Install"
 msgstr "समीक्षा और इंस्टॉल"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "चरण साइडबार टॉगल करें"
 

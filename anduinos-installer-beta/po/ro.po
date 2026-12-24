@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Instalarea reală va crea un MOK local pe mașină. După repornire, alegeți Enroll MOK → Continue → Yes în MOKManager și introduceți parola 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Alegeți limba pentru a începe instalarea"
 msgid "Choose your location to set the system clock"
 msgstr "Alegeți locația dvs. pentru a seta ceasul sistemului"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Simularea de dezvoltare s-a încheiat"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} la {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "un ESP de cel puțin 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Puteți continua configurarea instalării. Verificarea firmware-ului tre
 msgid "Firmware check complete"
 msgstr "Verificarea firmware-ului s-a încheiat"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Se verifică partiția de sistem EFI…"
@@ -1946,8 +1936,6 @@ msgstr "ESP partajată"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Creează și formatează o nouă ESP FAT32 în spațiul nealocat (cel puțin 512 MiB). Partițiile ESP existente rămân neschimbate."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Folosește acest ESP și înlocuiește"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS de pe {path} va fi înlocuit. Fișierele de pornire vechi vor fi salvate; este posibil ca intrarea de pornire AnduinOS anterioară să nu mai poată porni vechiul sistem."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "{path} conține deja fișiere de pornire AnduinOS. Dacă continuați, EFI/AnduinOS va fi înlocuit pentru a porni noua instalare. Fișierele de pornire Windows și ale celorlalte sisteme vor fi păstrate; acest ESP nu va fi formatat.\n\nAceastă înlocuire nu șterge vechea partiție de sistem, dar este posibil ca vechiul AnduinOS să nu mai pornească prin intrarea de pornire existentă. Pentru a păstra ambele instalări, reveniți și creați un ESP separat (de cel puțin 512 MiB). Fișierele de pornire vechi vor fi salvate înainte de înlocuire."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"{path} conține deja fișiere de pornire AnduinOS. Dacă continuați, EFI/AnduinOS va fi înlocuit pentru a porni noua instalare. Fișierele de pornire Windows și ale celorlalte sisteme vor fi păstrate; acest ESP nu va fi formatat.\n"
+"\n"
+"Această înlocuire nu șterge vechea partiție de sistem, dar este posibil ca vechiul AnduinOS să nu mai pornească prin intrarea de pornire existentă. Pentru a păstra ambele instalări, reveniți și creați un ESP separat (de cel puțin 512 MiB). Fișierele de pornire vechi vor fi salvate înainte de înlocuire."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Creeți lanțul de pornire de rezervă"
 msgid "Deploy recovery environment"
 msgstr "Instalează mediul de recuperare"
 
-
 msgid "Confirm disk password"
 msgstr "Confirmați parola discului"
-
 
 msgid "Disk encryption"
 msgstr "Criptarea discului"
 
-
 msgid "Disk password (optional)"
 msgstr "Parola discului (opțională)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Parola discului trebuie să conțină între 8 și 128 de caractere ASCII imprimabile"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Spațiul de swap al discului este criptat; hibernarea nu este disponibilă"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Spațiul de swap al discului nu este criptat"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Spațiul de swap al discului va stoca date fără criptare."
-
 
 msgid "Encrypt disk swap"
 msgstr "Criptați spațiul de swap al discului"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Reduceți spațiul de swap al discului pentru a face loc criptării."
-
 
 msgid "Review disk encryption settings."
 msgstr "Verificați setările de criptare a discului."
 
-
 msgid "The disk passwords do not match"
 msgstr "Parolele discului nu coincid"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Folosește o cheie aleatorie nouă la fiecare pornire. Hibernarea nu este disponibilă."
@@ -2272,17 +2254,11 @@ msgstr "Prietene, folosirea acestei opțiuni îți permite să sari peste plată
 msgid "Install Intel video acceleration"
 msgstr "Instalează accelerarea video Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Previzualizarea publică AnduinOS 2 Pro s-a încheiat. Vizitați www.anduinos.com/pro pentru o licență permanentă."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Previzualizarea publică AnduinOS 2 Pro s-a încheiat. Vizitați www.anduinos.com/pro pentru o licență."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Acest dispozitiv a finalizat deja previzualizarea gratuită AnduinOS 2 Pro. Vizitați www.anduinos.com/pro pentru o licență permanentă."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Previzualizare) verificat"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Previzualizare gratuită de 30 de zile (tichetele de suport oficial nu sunt incluse). Tot ce instalați rămâne al dvs. după încheierea previzualizării."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Acest dispozitiv a finalizat deja previzualizarea gratuită AnduinOS 2 Pro. Vizitați www.anduinos.com/pro pentru o licență."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Instalează pachetele AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Cont și regiune"
 msgid "Review & Install"
 msgstr "Verificare și instalare"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Comutați bara laterală a pașilor"
 

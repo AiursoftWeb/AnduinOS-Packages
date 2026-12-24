@@ -59,9 +59,8 @@ def _cmd_status(args: argparse.Namespace) -> int:
             else:
                 exp_date = (env.expires_at or "")[:10]
                 days = env.remaining_days()
-                label = "AnduinOS 2 Pro (Preview)" if env.is_preview else "AnduinOS 2 Pro"
                 print(
-                    f"{label} — Activated until {exp_date} ({days} days remaining, "
+                    f"AnduinOS 2 Pro — Activated until {exp_date} ({days} days remaining, "
                     f"code ending {env.license_code_suffix}, device {env.short_device_id})"
                 )
         elif status.has_saved_code:

@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Oikea asennus luo konekohtaisen MOK-avaimen. Käynnistämisen jälkeen valitse Enroll MOK → Continue → Yes ohjelmasta MOKManager ja syötä salasana 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Valitse kieli aloittaaksesi asennuksen"
 msgid "Choose your location to set the system clock"
 msgstr "Valitse sijaintisi järjestelmäajan määrittämiseksi"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Kehityssimulaatio suoritettu"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} kohdassa {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "vähintään 512 MiB:n ESP"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Voit jatkaa asennuksen määrittämistä. Laiteohjelmiston tarkistuksen 
 msgid "Firmware check complete"
 msgstr "Laiteohjelmiston tarkistus valmis"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Tarkistetaan EFI-järjestelmäosiota…"
@@ -1946,8 +1936,6 @@ msgstr "Jaettu ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Luo ja alusta uusi FAT32-ESP varaamattomaan tilaan (vähintään 512 MiB). Nykyiset ESP-osiot säilyvät muuttumattomina."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Käytä tätä ESP-osiota ja korvaa tiedostot"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Kohteessa {path} oleva EFI/AnduinOS korvataan. Vanhat käynnistystiedostot varmuuskopioidaan; aiempi AnduinOS-käynnistysmerkintä ei ehkä enää käynnistä vanhaa järjestelmää."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "Kohteessa {path} on jo AnduinOS-käynnistystiedostoja. Jos jatkat, EFI/AnduinOS korvataan uuden asennuksen käynnistämiseksi. Windowsin ja muiden järjestelmien käynnistystiedostot säilytetään; tätä ESP-osiota ei alusteta.\n\nTämä korvaaminen ei poista vanhaa järjestelmäosiota, mutta vanha AnduinOS ei ehkä enää käynnisty nykyisen käynnistysmerkintänsä kautta. Jos haluat pitää molemmat asennukset, palaa takaisin ja luo erillinen ESP-osio (vähintään 512 MiB). Vanhat käynnistystiedostot varmuuskopioidaan ennen korvaamista."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"Kohteessa {path} on jo AnduinOS-käynnistystiedostoja. Jos jatkat, EFI/AnduinOS korvataan uuden asennuksen käynnistämiseksi. Windowsin ja muiden järjestelmien käynnistystiedostot säilytetään; tätä ESP-osiota ei alusteta.\n"
+"\n"
+"Tämä korvaaminen ei poista vanhaa järjestelmäosiota, mutta vanha AnduinOS ei ehkä enää käynnisty nykyisen käynnistysmerkintänsä kautta. Jos haluat pitää molemmat asennukset, palaa takaisin ja luo erillinen ESP-osio (vähintään 512 MiB). Vanhat käynnistystiedostot varmuuskopioidaan ennen korvaamista."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Luo varavarmenkeetetty käynnistysketju"
 msgid "Deploy recovery environment"
 msgstr "Asenna palautusympäristö"
 
-
 msgid "Confirm disk password"
 msgstr "Vahvista levyn salasana"
-
 
 msgid "Disk encryption"
 msgstr "Levyn salaus"
 
-
 msgid "Disk password (optional)"
 msgstr "Levyn salasana (valinnainen)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Levyn salasanassa on oltava 8–128 tulostettavaa ASCII-merkkiä"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Levyn sivutusalue on salattu; horrostila ei ole käytettävissä"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Levyn sivutusaluetta ei ole salattu"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Levyn sivutusalueelle tallennetaan tietoja salaamattomina."
-
 
 msgid "Encrypt disk swap"
 msgstr "Salaa levyn sivutusalue"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Pienennä levyn sivutusaluetta, jotta salaukselle jää tilaa."
-
 
 msgid "Review disk encryption settings."
 msgstr "Tarkista levyn salausasetukset."
 
-
 msgid "The disk passwords do not match"
 msgstr "Levyn salasanat eivät täsmää"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Käyttää uutta satunnaista avainta jokaisella käynnistyskerralla. Horrostila ei ole käytettävissä."
@@ -2272,17 +2254,11 @@ msgstr "Ystävä, tämän valinnan avulla voit ohittaa maksun ja käyttää Andu
 msgid "Install Intel video acceleration"
 msgstr "Asenna Intelin videokiihdytys"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "AnduinOS 2 Pro -julkinen esikatselu on päättynyt. Hanki pysyvä lisenssi osoitteesta www.anduinos.com/pro."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro -julkinen esikatselu on päättynyt. Hanki lisenssi osoitteesta www.anduinos.com/pro."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Tämä laite on jo käyttänyt maksuttoman AnduinOS 2 Pro -esikatselunsa. Hanki pysyvä lisenssi osoitteesta www.anduinos.com/pro."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Esikatselu) vahvistettu"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "30 päivän maksuton esikatselu (ei sisällä virallisia tukipyyntöjä). Kaikki asentamasi säilyy sinulla esikatselun päätyttyä."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Tämä laite on jo käyttänyt maksuttoman AnduinOS 2 Pro -esikatselunsa. Hanki lisenssi osoitteesta www.anduinos.com/pro."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Asenna AnduinOS Pro -paketit"
@@ -2311,9 +2287,7 @@ msgstr "Tili ja alue"
 msgid "Review & Install"
 msgstr "Tarkista ja asenna"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Näytä tai piilota vaihepalkki"
 

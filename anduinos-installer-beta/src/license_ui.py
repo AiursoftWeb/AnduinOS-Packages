@@ -79,10 +79,10 @@ _ERROR_MESSAGES: dict[str, str] = {
         "This activation code has reached its device activation limit. Please contact leadership@aiursoft.com or use a new activation code."
     ),
     "PREVIEW_ENDED": N_(
-        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
+        "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
     ),
     "PREVIEW_ALREADY_USED": N_(
-        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
+        "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
     ),
     "NOT_IN_ARCHIVE": N_(
         "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
@@ -419,15 +419,6 @@ def build_activation_widget(
                 status_detail.set_text(
                     _(
                         "Your activation code will be saved securely so you can finish online activation in About AnduinOS once connected.",
-                        lang,
-                    )
-                )
-                change_button.set_visible(True)
-            elif bool(shared.get("pro_is_preview")):
-                status_title.set_text(_("AnduinOS 2 Pro (Preview) verified", lang))
-                status_detail.set_text(
-                    _(
-                        "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends.",
                         lang,
                     )
                 )

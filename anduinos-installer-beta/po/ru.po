@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "При реальной установке будет создан локальный для машины MOK. После перезагрузки выберите в MOKManager Enroll MOK → Continue → Yes и введите пароль 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Выберите язык для начала установки"
 msgid "Choose your location to set the system clock"
 msgstr "Выберите ваше местоположение для настройки системных часов"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Моделирование разработки завершено"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} на {start} МБ"
 msgid "an ESP of at least 512 MiB"
 msgstr "ESP размером не менее 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Вы можете продолжить настройку установ
 msgid "Firmware check complete"
 msgstr "Проверка прошивки завершена"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Проверка системного раздела EFI…"
@@ -1946,8 +1936,6 @@ msgstr "Общий ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Создать и отформатировать новый ESP в FAT32 в нераспределённом пространстве (не менее 512 MiB). Существующие ESP не изменяются."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Использовать этот ESP и заменить файлы"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "EFI/AnduinOS на {path} будет заменён. Старые загрузочные файлы будут сохранены в резервной копии; прежняя загрузочная запись AnduinOS может перестать запускать старую систему."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "В {path} уже есть загрузочные файлы AnduinOS. Если продолжить, EFI/AnduinOS будет заменён для запуска новой установки. Загрузочные файлы Windows и других систем будут сохранены; этот ESP не будет отформатирован.\n\nЭта замена не удалит старый системный раздел, однако старая AnduinOS может перестать запускаться через существующую загрузочную запись. Чтобы сохранить обе установки, вернитесь и создайте отдельный ESP (не менее 512 MiB). Перед заменой старые загрузочные файлы будут сохранены в резервной копии."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"В {path} уже есть загрузочные файлы AnduinOS. Если продолжить, EFI/AnduinOS будет заменён для запуска новой установки. Загрузочные файлы Windows и других систем будут сохранены; этот ESP не будет отформатирован.\n"
+"\n"
+"Эта замена не удалит старый системный раздел, однако старая AnduinOS может перестать запускаться через существующую загрузочную запись. Чтобы сохранить обе установки, вернитесь и создайте отдельный ESP (не менее 512 MiB). Перед заменой старые загрузочные файлы будут сохранены в резервной копии."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Создать резервную цепочку загрузки"
 msgid "Deploy recovery environment"
 msgstr "Развертывание среды восстановления"
 
-
 msgid "Confirm disk password"
 msgstr "Подтвердите пароль диска"
-
 
 msgid "Disk encryption"
 msgstr "Шифрование диска"
 
-
 msgid "Disk password (optional)"
 msgstr "Пароль диска (необязательно)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Пароль диска должен содержать от 8 до 128 печатных символов ASCII"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Раздел подкачки на диске зашифрован; спящий режим недоступен"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Раздел подкачки на диске не зашифрован"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Раздел подкачки на диске будет хранить данные без шифрования."
-
 
 msgid "Encrypt disk swap"
 msgstr "Зашифровать раздел подкачки на диске"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Уменьшите раздел подкачки на диске, чтобы освободить место для шифрования."
-
 
 msgid "Review disk encryption settings."
 msgstr "Проверьте настройки шифрования диска."
 
-
 msgid "The disk passwords do not match"
 msgstr "Пароли диска не совпадают"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "При каждом запуске используется новый случайный ключ. Спящий режим недоступен."
@@ -2272,17 +2254,11 @@ msgstr "Друг, этот параметр позволяет пропусти�
 msgid "Install Intel video acceleration"
 msgstr "Установить ускорение видео Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Публичное предварительное тестирование AnduinOS 2 Pro завершено. Получите бессрочную лицензию на www.anduinos.com/pro."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Публичное предварительное тестирование AnduinOS 2 Pro завершено. Получите лицензию на www.anduinos.com/pro."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "На этом устройстве уже завершён бесплатный пробный период AnduinOS 2 Pro Preview. Получите бессрочную лицензию на www.anduinos.com/pro."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "AnduinOS 2 Pro (Превью) подтверждён"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Бесплатное превью на 30 дней (официальная поддержка по тикетам не включена). Всё установленное останется у вас после окончания превью."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "На этом устройстве уже завершён бесплатный пробный период AnduinOS 2 Pro Preview. Получите лицензию на www.anduinos.com/pro."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Установка пакетов AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Учётная запись и регион"
 msgid "Review & Install"
 msgstr "Проверка и установка"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Показать или скрыть панель шагов"
 

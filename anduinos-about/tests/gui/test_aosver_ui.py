@@ -263,7 +263,7 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIn("AnduinOS 2", labels)
                 self.assertIn("PRO", labels)
                 self.assertIn("Activated", labels)
-                self.assertIn("•••••-•••••-•••••-7XYZ", labels)
+                self.assertIn("•••••-•••••-•••••-•7XYZ", labels)
                 self.assertIn("AB12CD34", labels)
                 self.assertIn("Valid Until", labels)
                 self.assertIn("Permanently activated", labels)
@@ -289,17 +289,17 @@ class AosverGuiTests(unittest.TestCase):
             finally:
                 win.destroy()
 
-    def test_state4_preview_displays_expiry_pill_notice_and_allows_upgrade_to_full_pro(self):
+    def test_state4_short_term_license_uses_unified_activated_ui_until_expiry(self):
         exp = (datetime.now(timezone.utc) + timedelta(days=20)).strftime("%Y-%m-%dT12:00:00Z")
-        state = {
-            "current": self._activated_status(
-                expires_at=exp,
-                license_type="preview",
-                schema_version=2,
-                suffix="1111",
-            )
-        }
+        short_status = self._activated_status(
+            expires_at=exp,
+            license_type="preview",
+            schema_version=2,
+            suffix="1111",
+        )
+        community = LicenseStatus(SystemLicenseState.COMMUNITY, False, False)
         full_pro = self._activated_status()
+        state = {"current": short_status}
 
         def fake_activate(code: str) -> ActivationResult:
             self.assertEqual(code, "A1B2C-D3E4F-56789-7XYZ0")
@@ -323,22 +323,40 @@ class AosverGuiTests(unittest.TestCase):
             )
             try:
                 labels = _all_labels(win)
-                self.assertIn("Preview", labels)
-                self.assertNotIn("Activated", labels)
+                # Unified Activated UI: no Preview pill, no Preview notice, no re-activate button
+                self.assertIn("Activated", labels)
+                self.assertNotIn("Preview", labels)
+                self.assertIn("•••••-•••••-•••••-•1111", labels)
                 self.assertIn("Valid Until", labels)
                 self.assertTrue(any("days left" in t for t in labels))
-                self.assertTrue(any("Official support tickets are not included" in t for t in labels))
-                self.assertIsNotNone(win.activate_button)
-                self.assertIsNone(win.manage_button)
-                self.assertIsNone(win.support_button)
+                self.assertFalse(any("Permanently activated" in t for t in labels))
+                self.assertFalse(any("Public Preview" in t for t in labels))
+                self.assertIsNone(win.activate_button)
+                self.assertIsNotNone(win.manage_button)
+                self.assertIsNotNone(win.support_button)
+                self.assertTrue(win.ok_button.has_css_class("aosver-pro-cta"))
 
-                # Upgrade directly from Preview to permanent Pro
+                # Once expired, state returns to COMMUNITY and allows activating a new code
+                state["current"] = community
+                win.refresh()
+                self.assertIsNotNone(win.upgrade_button)
                 dialog = win.open_activation_dialog()
                 try:
                     form = dialog.activation_form
-                    form.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                    # Holding down '1' / pasting >20 chars auto-caps cleanly at 20 chars (max_length=23)
+                    self.assertEqual(form.code_entry.get_max_length(), 23)
                     form.consent_check.set_active(True)
+                    form.code_entry.set_text("1" * 25)
+                    self.assertEqual(form.code_entry.get_text(), "11111-11111-11111-11111")
+                    self.assertFalse(form.status_box.get_visible())
+                    self.assertTrue(form.activate_button.get_sensitive())
+
+                    # Valid 20-char code activates with unified wording (no 'permanently')
+                    form.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                    self.assertFalse(form.status_box.get_visible())
+                    self.assertTrue(form.activate_button.get_sensitive())
                     form.activate_button.emit("clicked")
+                    self.assertNotIn("permanently", form.status_label.get_label().lower())
                     labels_after = _all_labels(win)
                     self.assertIn("Activated", labels_after)
                     self.assertIn("Permanently activated", labels_after)

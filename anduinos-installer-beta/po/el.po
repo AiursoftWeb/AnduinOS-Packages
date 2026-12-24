@@ -5,7 +5,6 @@
 #
 msgid ""
 msgstr ""
-
 "Project-Id-Version: anduinos-installer-beta\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-01 11:01+0000\n"
@@ -35,8 +34,6 @@ msgstr ""
 "\n"
 "\n"
 "Μια πραγματική εγκατάσταση θα δημιουργήσει ένα τοπικό στην συσκευή MOK. Μετά την επανεκκίνηση, επιλέξτε Enroll MOK → Continue → Yes στο MOKManager και πληκτρολογήστε τον κωδικό 123456."
-
-
 
 #: src/pages.py:6191
 msgid "; sudo does not require a password"
@@ -195,7 +192,6 @@ msgstr "Επιλέξτε τη γλώσσα σας για να ξεκινήσει
 msgid "Choose your location to set the system clock"
 msgstr "Επιλέξτε την τοποθεσία σας για να ορίσετε το ρολόι του συστήματος"
 
-
 #: src/pages.py:5591 src/pages.py:5598 src/pages.py:6207 src/pages.py:5686
 #: src/pages.py:6644
 msgid "Computer Name"
@@ -279,7 +275,6 @@ msgstr ""
 #: src/pages.py:7164
 msgid "Development simulation completed"
 msgstr "Ολοκληρώθηκε η προσομοίωση ανάπτυξης"
-
 
 #: src/pages.py:1283 src/pages.py:2370
 msgid "Download and install system updates during installation"
@@ -1644,7 +1639,6 @@ msgstr "{size} στο {start} MiB"
 msgid "an ESP of at least 512 MiB"
 msgstr "ένα ESP τουλάχιστον 512 MiB"
 
-
 #: src/pages.py:5209
 #, python-brace-format
 msgid "Complete the plan: {requirements}."
@@ -1919,10 +1913,6 @@ msgstr "Μπορείτε να συνεχίσετε τη διαμόρφωση τ�
 msgid "Firmware check complete"
 msgstr "Ο έλεγχος υλικολογισμικού ολοκληρώθηκε"
 
-
-
-
-
 #: src/pages.py
 msgid "Checking EFI System Partition…"
 msgstr "Έλεγχος διαμερίσματος συστήματος EFI…"
@@ -1946,8 +1936,6 @@ msgstr "Κοινόχρηστο ESP"
 #: src/pages.py
 msgid "Create and format a new FAT32 ESP in unallocated space (at least 512 MiB). Existing ESPs stay unchanged."
 msgstr "Δημιουργία και διαμόρφωση νέου ESP FAT32 σε μη εκχωρημένο χώρο (τουλάχιστον 512 MiB). Τα υπάρχοντα ESP παραμένουν αμετάβλητα."
-
-
 
 #: src/pages.py
 msgid "Both options install boot files in EFI/AnduinOS and put the new AnduinOS UEFI boot entry first. Detected supported systems get entries in the new GRUB menu; their files and menus are not changed."
@@ -1989,8 +1977,14 @@ msgstr "Χρήση αυτού του ESP και αντικατάσταση"
 msgid "Will replace EFI/AnduinOS on {path}. Old boot files will be backed up; the previous AnduinOS boot entry may no longer start the old system."
 msgstr "Θα αντικατασταθεί το EFI/AnduinOS στο {path}. Θα δημιουργηθεί αντίγραφο ασφαλείας των παλιών αρχείων εκκίνησης· η προηγούμενη καταχώριση εκκίνησης του AnduinOS ενδέχεται να μην μπορεί πλέον να εκκινήσει το παλιό σύστημα."
 
-msgid "{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n\nThis replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
-msgstr "Το {path} περιέχει ήδη αρχεία εκκίνησης του AnduinOS. Αν συνεχίσετε, το EFI/AnduinOS θα αντικατασταθεί για την εκκίνηση της νέας εγκατάστασης. Τα αρχεία εκκίνησης των Windows και άλλων συστημάτων θα διατηρηθούν· αυτό το ESP δεν θα διαμορφωθεί.\n\nΑυτή η αντικατάσταση δεν διαγράφει το παλιό διαμέρισμα συστήματος, αλλά το παλιό AnduinOS ενδέχεται να μην μπορεί πλέον να εκκινήσει μέσω της υπάρχουσας καταχώρισης εκκίνησής του. Για να διατηρήσετε και τις δύο εγκαταστάσεις, επιστρέψτε και δημιουργήστε ένα ξεχωριστό ESP (τουλάχιστον 512 MiB). Θα δημιουργηθεί αντίγραφο ασφαλείας των παλιών αρχείων εκκίνησης πριν από την αντικατάσταση."
+msgid ""
+"{path} already contains AnduinOS boot files. Continuing will replace EFI/AnduinOS to start the new installation. Windows and other systems' boot files will be preserved; this ESP will not be formatted.\n"
+"\n"
+"This replacement does not delete the old system partition, but the old AnduinOS may no longer start through its existing boot entry. To keep both installations, go back and create a separate ESP (at least 512 MiB). Old boot files will be backed up before replacement."
+msgstr ""
+"Το {path} περιέχει ήδη αρχεία εκκίνησης του AnduinOS. Αν συνεχίσετε, το EFI/AnduinOS θα αντικατασταθεί για την εκκίνηση της νέας εγκατάστασης. Τα αρχεία εκκίνησης των Windows και άλλων συστημάτων θα διατηρηθούν· αυτό το ESP δεν θα διαμορφωθεί.\n"
+"\n"
+"Αυτή η αντικατάσταση δεν διαγράφει το παλιό διαμέρισμα συστήματος, αλλά το παλιό AnduinOS ενδέχεται να μην μπορεί πλέον να εκκινήσει μέσω της υπάρχουσας καταχώρισης εκκίνησής του. Για να διατηρήσετε και τις δύο εγκαταστάσεις, επιστρέψτε και δημιουργήστε ένα ξεχωριστό ESP (τουλάχιστον 512 MiB). Θα δημιουργηθεί αντίγραφο ασφαλείας των παλιών αρχείων εκκίνησης πριν από την αντικατάσταση."
 
 #: src/pages.py
 msgid "Create fallback boot chain"
@@ -2000,50 +1994,38 @@ msgstr "Δημιουργία αλυσίδας εφεδρικής εκκίνησ�
 msgid "Deploy recovery environment"
 msgstr "Εγκατάσταση περιβάλλοντος αποκατάστασης"
 
-
 msgid "Confirm disk password"
 msgstr "Επιβεβαίωση κωδικού πρόσβασης δίσκου"
-
 
 msgid "Disk encryption"
 msgstr "Κρυπτογράφηση δίσκου"
 
-
 msgid "Disk password (optional)"
 msgstr "Κωδικός πρόσβασης δίσκου (προαιρετικό)"
-
 
 msgid "Disk password must contain 8 to 128 printable ASCII characters"
 msgstr "Ο κωδικός πρόσβασης δίσκου πρέπει να περιέχει 8 έως 128 εκτυπώσιμους χαρακτήρες ASCII"
 
-
 msgid "Disk swap is encrypted; hibernation is unavailable"
 msgstr "Ο χώρος swap του δίσκου είναι κρυπτογραφημένος· η αδρανοποίηση δεν είναι διαθέσιμη"
-
 
 msgid "Disk swap is unencrypted"
 msgstr "Ο χώρος swap του δίσκου δεν είναι κρυπτογραφημένος"
 
-
 msgid "Disk swap will store data without encryption."
 msgstr "Ο χώρος swap του δίσκου θα αποθηκεύει δεδομένα χωρίς κρυπτογράφηση."
-
 
 msgid "Encrypt disk swap"
 msgstr "Κρυπτογράφηση χώρου swap δίσκου"
 
-
 msgid "Reduce disk swap to leave room for encryption."
 msgstr "Μειώστε τον χώρο swap του δίσκου για να δημιουργήσετε χώρο για την κρυπτογράφηση."
-
 
 msgid "Review disk encryption settings."
 msgstr "Ελέγξτε τις ρυθμίσεις κρυπτογράφησης δίσκου."
 
-
 msgid "The disk passwords do not match"
 msgstr "Οι κωδικοί πρόσβασης δίσκου δεν ταιριάζουν"
-
 
 msgid "Uses a new random key at each startup. Hibernation is unavailable."
 msgstr "Χρησιμοποιείται νέο τυχαίο κλειδί σε κάθε εκκίνηση. Η αδρανοποίηση δεν είναι διαθέσιμη."
@@ -2272,17 +2254,11 @@ msgstr "Φίλε, με αυτήν την επιλογή μπορείς να πα
 msgid "Install Intel video acceleration"
 msgstr "Εγκατάσταση επιτάχυνσης βίντεο Intel"
 
-msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Η δημόσια προεπισκόπηση του AnduinOS 2 Pro ολοκληρώθηκε. Επισκεφθείτε το www.anduinos.com/pro για μόνιμη άδεια."
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Η δημόσια προεπισκόπηση του AnduinOS 2 Pro ολοκληρώθηκε. Επισκεφθείτε το www.anduinos.com/pro για να αποκτήσετε άδεια."
 
-msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a permanent license."
-msgstr "Αυτή η συσκευή έχει ήδη ολοκληρώσει τη δωρεάν προεπισκόπηση του AnduinOS 2 Pro. Επισκεφθείτε το www.anduinos.com/pro για μόνιμη άδεια."
-
-msgid "AnduinOS 2 Pro (Preview) verified"
-msgstr "Το AnduinOS 2 Pro (Προεπισκόπηση) επαληθεύτηκε"
-
-msgid "30-day free preview (official support tickets not included). Everything you install stays yours after the preview ends."
-msgstr "Δωρεάν προεπισκόπηση 30 ημερών (δεν περιλαμβάνονται επίσημα αιτήματα υποστήριξης). Όλα όσα εγκαθιστάτε παραμένουν δικά σας μετά τη λήξη."
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Αυτή η συσκευή έχει ήδη ολοκληρώσει τη δωρεάν προεπισκόπηση του AnduinOS 2 Pro. Επισκεφθείτε το www.anduinos.com/pro για να αποκτήσετε άδεια."
 
 msgid "Install AnduinOS Pro packages"
 msgstr "Εγκατάσταση πακέτων AnduinOS Pro"
@@ -2311,9 +2287,7 @@ msgstr "Λογαριασμός και περιοχή"
 msgid "Review & Install"
 msgstr "Έλεγχος και εγκατάσταση"
 
-#: src/ui.py
-
-#: src/main.py
+#: src/ui.py src/main.py
 msgid "Toggle steps sidebar"
 msgstr "Εναλλαγή πλαϊνής στήλης βημάτων"
 
