@@ -366,7 +366,18 @@ def verify_disk_topology(
     if disk.identity.expected_size_bytes != binding.expected_size_bytes:
         raise StaleStorageInventoryError("Selected disk size changed")
     if disk.topology_digest != binding.topology_digest:
-        raise StaleStorageInventoryError("Selected disk topology changed")
+        detail = (
+            f"expected={binding.topology_digest[:8]}, "
+            f"found={disk.topology_digest[:8]}, "
+            f"table={disk.partition_table or 'none'}, "
+            f"partitions={len(disk.partitions)}, "
+            f"geometry_complete={not bool(disk.geometry_probe_error)}"
+        )
+        if disk.geometry_probe_error:
+            detail += f", geometry_error={disk.geometry_probe_error}"
+        raise StaleStorageInventoryError(
+            f"Selected disk topology changed ({detail})"
+        )
     return disk
 
 
@@ -599,7 +610,6 @@ def _disk_topology_digest(
                     "partition_type": item.partition_type,
                     "filesystem_type": item.filesystem_type,
                     "filesystem_uuid": item.filesystem_uuid,
-                    "mountpoints": list(item.mountpoints),
                     "flags": list(item.flags),
                 }
                 for item in partitions
