@@ -1813,6 +1813,34 @@ def create_apps_page():
     page.set_margin_bottom(14)
     page.set_spacing(0)
 
+    # Top Flathub AppStream sync bar (hidden when idle/offline or after success)
+    catalog_status_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+    catalog_status_box.set_halign(Gtk.Align.CENTER)
+    catalog_status_box.set_valign(Gtk.Align.START)
+    catalog_status_box.set_margin_bottom(8)
+    catalog_status_box.set_visible(False)
+
+    catalog_spinner = Gtk.Spinner()
+    catalog_spinner.set_valign(Gtk.Align.CENTER)
+    catalog_status_box.append(catalog_spinner)
+
+    catalog_label = Gtk.Label()
+    catalog_label.add_css_class('caption')
+    catalog_label.add_css_class('dim-label')
+    catalog_label.set_wrap(True)
+    catalog_label.set_max_width_chars(64)
+    catalog_label.set_justify(Gtk.Justification.CENTER)
+    catalog_label.set_valign(Gtk.Align.CENTER)
+    catalog_status_box.append(catalog_label)
+
+    catalog_retry_btn = Gtk.Button(label=_('Retry'))
+    catalog_retry_btn.add_css_class('caption')
+    catalog_retry_btn.set_valign(Gtk.Align.CENTER)
+    catalog_retry_btn.set_visible(False)
+    catalog_status_box.append(catalog_retry_btn)
+
+    page.append(catalog_status_box)
+
     center = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     center.set_valign(Gtk.Align.CENTER)
     center.set_vexpand(True)
@@ -1985,7 +2013,107 @@ def create_apps_page():
         lambda b: subprocess.Popen(['gnome-software']))
     center.append(store_btn)
 
+    sync_state = {'status': 'idle'}
+    destroyed = {'flag': False}
+    page.connect('destroy', lambda _w: destroyed.__setitem__('flag', True))
+
+    def _finish_catalog_sync(ok, detail):
+        if destroyed['flag']:
+            return False
+        catalog_spinner.set_spinning(False)
+        catalog_spinner.set_visible(False)
+        if ok:
+            sync_state['status'] = 'done'
+            catalog_retry_btn.set_visible(False)
+            catalog_status_box.set_visible(False)
+        else:
+            if detail:
+                print(
+                    f'Warning: Flathub appstream refresh failed: {detail}',
+                    file=sys.stderr,
+                )
+            sync_state['status'] = 'failed'
+            catalog_label.remove_css_class('dim-label')
+            catalog_label.add_css_class('error')
+            catalog_label.set_label(
+                _(
+                    'Failed to fetch app list. Check your connection or '
+                    'switch Flathub mirror in Control Panel.'
+                )
+            )
+            catalog_retry_btn.set_visible(True)
+            catalog_status_box.set_visible(True)
+        return False
+
+    def _start_catalog_sync(force=False):
+        if destroyed['flag']:
+            return
+        if sync_state['status'] == 'running':
+            return
+        if not force and sync_state['status'] == 'done':
+            return
+        if not internet_connection_ready():
+            if force:
+                _finish_catalog_sync(False, 'No active internet connection.')
+            else:
+                catalog_status_box.set_visible(False)
+            return
+
+        sync_state['status'] = 'running'
+        catalog_label.remove_css_class('error')
+        catalog_label.add_css_class('dim-label')
+        catalog_label.set_label(_('Fetching app list…'))
+        catalog_retry_btn.set_visible(False)
+        catalog_spinner.set_visible(True)
+        catalog_spinner.set_spinning(True)
+        catalog_status_box.set_visible(True)
+
+        def _worker():
+            ok, detail = _refresh_flathub_appstream()
+            GLib.idle_add(_finish_catalog_sync, ok, detail)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    catalog_retry_btn.connect(
+        'clicked', lambda _b: _start_catalog_sync(force=True)
+    )
+
+    page._catalog_sync_state = sync_state
+    page._catalog_status_box = catalog_status_box
+    page._catalog_spinner = catalog_spinner
+    page._catalog_label = catalog_label
+    page._catalog_retry_btn = catalog_retry_btn
+    page._on_page_shown = _start_catalog_sync
+
     return page
+
+
+def _refresh_flathub_appstream(timeout=60):
+    """Refresh the system Flathub AppStream catalog without prompting."""
+    try:
+        result = subprocess.run(
+            [
+                'flatpak',
+                '--system',
+                'update',
+                '--appstream',
+                '--noninteractive',
+                'flathub',
+            ],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return False, 'Timed out while updating the Flathub app catalog.'
+    except OSError as error:
+        return False, str(error)
+
+    if result.returncode == 0:
+        return True, ''
+
+    detail = (result.stderr or result.stdout or '').strip()
+    return False, detail or f'flatpak exited with status {result.returncode}'
 
 
 def _open_software_center(app_id):
@@ -2846,6 +2974,7 @@ class OobeWindow(Adw.ApplicationWindow):
         self.carousel.connect('page-changed', self._on_page_changed)
         toolbar.add_bottom_bar(self.bottom_bar)
 
+        self._last_shown_page = None
         self._nav_ready = True
         self._update_nav_buttons()
 
@@ -3005,6 +3134,12 @@ class OobeWindow(Adw.ApplicationWindow):
 
         if hasattr(self, '_sync_sidebar'):
             self._sync_sidebar(page, locked=installing)
+
+        if page is not getattr(self, '_last_shown_page', None):
+            self._last_shown_page = page
+            on_shown = getattr(page, '_on_page_shown', None) if page else None
+            if callable(on_shown):
+                on_shown()
 
     def _nav_back(self):
         if not self.back_btn.get_sensitive():
