@@ -1850,7 +1850,7 @@
         "app_id": "org.inkscape.Inkscape"
     },
     {
-        "pattern": "^(clip[-_]?studio|csp[-_]?setup|sai2?|medibang|firealpaca|corel.*painter).*\\.(exe|msi)$",
+        "pattern": "^(clip[-_]?studio|csp[-_]?setup|painttool[-_]?sai|sai2?[-_.\\s]|medibang|firealpaca|corel.*painter).*\\.(exe|msi)$",
         "target": "Clip Studio Paint / PaintTool SAI",
         "template": "native_alternative",
         "app_name": "Krita",
@@ -2060,7 +2060,7 @@
         "app_id": "org.texstudio.TeXstudio"
     },
     {
-        "pattern": "^lyx.*\\.(exe|msi)$",
+        "pattern": "^lyx([-_.0-9].*)?\\.(exe|msi)$",
         "target": "LyX",
         "template": "native_app",
         "app_name": "LyX",
@@ -2270,7 +2270,7 @@
         "app_id": "org.ghidra_sre.Ghidra"
     },
     {
-        "pattern": "^zed.*\\.(exe|msi)$",
+        "pattern": "^zed([-_.0-9].*)?\\.(exe|msi)$",
         "target": "Zed",
         "template": "native_app",
         "app_name": "Zed",
