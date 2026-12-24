@@ -119,6 +119,10 @@ speed=0.0
 # Peripherals - Touchpad
 # ============================================================================
 [org.gnome.desktop.peripherals.touchpad]
+# Default to bottom-right corner secondary click (Windows convention) while
+# preserving two-finger tap right-click; users can switch back to Two Finger
+# Push anytime in GNOME Settings -> Mouse & Touchpad -> Touchpad -> Secondary Click.
+click-method='areas'
 two-finger-scrolling-enabled=true
 
 # ============================================================================
