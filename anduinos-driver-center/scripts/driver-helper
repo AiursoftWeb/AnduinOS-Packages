@@ -390,11 +390,64 @@ def repair_nvidia_stack(package: str) -> None:
     run(["modinfo", "-k", kernel_release, "nvidia"])
 
 
+def package_uses_dkms(package: str) -> bool:
+    if package.endswith("-dkms"):
+        return True
+    try:
+        result = subprocess.run(
+            ["apt-cache", "show", package],
+            capture_output=True,
+            text=True,
+            check=False,
+            env={**os.environ, "LC_ALL": "C"},
+        )
+    except FileNotFoundError:
+        return False
+    if result.returncode != 0:
+        return False
+    for line in result.stdout.splitlines():
+        if line == "":
+            break
+        if line.startswith(("Depends:", "Pre-Depends:")):
+            deps = line.split(":", 1)[1]
+            for token in deps.replace("|", ",").split(","):
+                name = token.strip().split(" ", 1)[0].split(":", 1)[0]
+                if name == "dkms":
+                    return True
+    return False
+
+
+def install_generic_driver(package: str) -> None:
+    """Install or reinstall a non-NVIDIA ubuntu-drivers package via APT."""
+    reinstall = package_is_installed(package)
+    uses_dkms = package_uses_dkms(package)
+    apt_update()
+    os.environ["DEBIAN_FRONTEND"] = "noninteractive"
+    kernel_release = os.uname().release
+    if uses_dkms:
+        headers = f"linux-headers-{kernel_release}"
+        if not package_is_installed(headers) and package_has_candidate(headers):
+            run(["apt-get", "install", "-y", headers])
+    command = ["apt-get", "install", "-y"]
+    if reinstall:
+        command.append("--reinstall")
+    command.append(package)
+    run(command)
+    if uses_dkms:
+        run(["dkms", "autoinstall", "-k", kernel_release])
+        run(["depmod", "-a", kernel_release])
+    if not package_is_installed(package):
+        raise RuntimeError(f"{package} is not installed")
+
+
 def install_driver(package: str) -> None:
     if package not in available_driver_packages():
         raise ValueError("The selected package is not offered by ubuntu-drivers")
     if package == OPEN_SOURCE_NVIDIA_PACKAGE:
         switch_to_open_source_nvidia()
+        return
+    if not NVIDIA_DRIVER_PATTERN.fullmatch(package):
+        install_generic_driver(package)
         return
     repair_existing = package_is_installed(package)
     apt_update()

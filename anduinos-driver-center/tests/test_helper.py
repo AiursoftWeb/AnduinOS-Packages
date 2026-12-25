@@ -856,6 +856,94 @@ class HelperTests(unittest.TestCase):
         update.assert_not_called()
         run.assert_not_called()
 
+    def test_install_driver_installs_and_reinstalls_generic_dkms_package_via_apt(self):
+        for already_installed in (False, True):
+            with (
+                self.subTest(already_installed=already_installed),
+                patch.object(
+                    driver_helper,
+                    "available_driver_packages",
+                    return_value={"intel-ipu6-dkms"},
+                ),
+                patch.object(
+                    driver_helper,
+                    "package_is_installed",
+                    side_effect=lambda pkg: (
+                        already_installed
+                        if pkg == "intel-ipu6-dkms"
+                        else False
+                    ) if pkg != "__verify__" else True,
+                ),
+                patch.object(driver_helper, "package_has_candidate", return_value=True),
+                patch.object(
+                    driver_helper.os,
+                    "uname",
+                    return_value=types.SimpleNamespace(release="7.0.0-56-generic"),
+                ),
+                patch.object(driver_helper, "apt_update") as update,
+                patch.object(driver_helper, "repair_nvidia_stack") as nvidia_repair,
+                patch.object(driver_helper, "run") as run,
+            ):
+                # After install, package_is_installed(pkg) returns True on final verify.
+                state = {"installed": already_installed}
+
+                def fake_is_installed(pkg: str) -> bool:
+                    if pkg == "intel-ipu6-dkms":
+                        return state["installed"]
+                    return False
+
+                def fake_run(cmd: list[str], **_kwargs) -> None:
+                    if "intel-ipu6-dkms" in cmd:
+                        state["installed"] = True
+
+                run.side_effect = fake_run
+                with patch.object(driver_helper, "package_is_installed", side_effect=fake_is_installed):
+                    driver_helper.install_driver("intel-ipu6-dkms")
+
+            update.assert_called_once_with()
+            nvidia_repair.assert_not_called()
+            expected_install = (
+                ["apt-get", "install", "-y", "--reinstall", "intel-ipu6-dkms"]
+                if already_installed
+                else ["apt-get", "install", "-y", "intel-ipu6-dkms"]
+            )
+            self.assertEqual(
+                run.call_args_list,
+                [
+                    call(["apt-get", "install", "-y", "linux-headers-7.0.0-56-generic"]),
+                    call(expected_install),
+                    call(["dkms", "autoinstall", "-k", "7.0.0-56-generic"]),
+                    call(["depmod", "-a", "7.0.0-56-generic"]),
+                ],
+            )
+
+    def test_install_driver_installs_userspace_non_dkms_package_without_headers_or_dkms(self):
+        state = {"installed": False}
+
+        def fake_is_installed(pkg: str) -> bool:
+            return pkg == "lenovo-cfgservice" and state["installed"]
+
+        def fake_run(cmd: list[str], **_kwargs) -> None:
+            if "lenovo-cfgservice" in cmd:
+                state["installed"] = True
+
+        with (
+            patch.object(
+                driver_helper,
+                "available_driver_packages",
+                return_value={"lenovo-cfgservice"},
+            ),
+            patch.object(driver_helper, "package_uses_dkms", return_value=False),
+            patch.object(driver_helper, "package_is_installed", side_effect=fake_is_installed),
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "repair_nvidia_stack") as nvidia_repair,
+            patch.object(driver_helper, "run", side_effect=fake_run) as run,
+        ):
+            driver_helper.install_driver("lenovo-cfgservice")
+        update.assert_called_once_with()
+        nvidia_repair.assert_not_called()
+        run.assert_called_once_with(["apt-get", "install", "-y", "lenovo-cfgservice"])
+
 
 if __name__ == "__main__":
     unittest.main()

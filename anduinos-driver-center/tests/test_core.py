@@ -889,6 +889,254 @@ driver   : xserver-xorg-video-nouveau - distro free builtin
         self.assertIsNone(device.active_driver_error)
         self.assertTrue(device.restart_required)
 
+    def test_classifies_non_graphics_devices_and_localizes_fallback_titles(self):
+        from anduinos_driver_center.core import DeviceKind, DriverOption
+
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Path(directory) / "driver.mo"
+            subprocess.run(
+                ["msgfmt", "-o", str(catalog), str(Path(__file__).resolve().parents[1] / "po/zh_CN.po")],
+                check=True,
+            )
+            with catalog.open("rb") as stream:
+                zh = gettext.GNUTranslations(stream).gettext
+
+            ipu6 = HardwareDevice(
+                "/sys/devices/pci0000:00/0000:00:05.0",
+                "Intel Corporation",
+                "",
+                modalias="pci:v00008086d0000462Esv00008086sd00007270bc04sc80i00",
+                options=(DriverOption("intel-ipu6-dkms", "distro free", free=True),),
+            )
+            self.assertEqual(ipu6.device_kind, DeviceKind.CAMERA)
+            self.assertEqual(ipu6.icon_name, "camera-web-symbolic")
+            self.assertFalse(ipu6.is_nvidia)
+            with patch("anduinos_driver_center.core._", side_effect=lambda s: s):
+                self.assertEqual(ipu6.title, "Intel Camera (IPU6)")
+            with patch("anduinos_driver_center.core._", side_effect=zh):
+                self.assertEqual(ipu6.title, "Intel 摄像头 (IPU6)")
+
+            wifi = HardwareDevice(
+                "/sys/devices/pci0000:00/0000:02:00.0",
+                "Broadcom Inc.",
+                "",
+                modalias="pci:v000014E4d000043A0bc02sc80i00",
+                options=(DriverOption("bcmwl-kernel-source", "distro non-free"),),
+            )
+            self.assertEqual(wifi.device_kind, DeviceKind.WIRELESS)
+            self.assertEqual(wifi.icon_name, "network-wireless-symbolic")
+            with patch("anduinos_driver_center.core._", side_effect=zh):
+                self.assertEqual(wifi.title, "Broadcom Inc. 无线网卡")
+
+            eth = HardwareDevice(
+                "/sys/devices/pci0000:00/0000:03:00.0",
+                "Realtek",
+                "",
+                modalias="pci:v000010ECd00008168bc02sc00i00",
+                options=(DriverOption("r8168-dkms", "distro free", free=True),),
+            )
+            self.assertEqual(eth.device_kind, DeviceKind.ETHERNET)
+            self.assertEqual(eth.icon_name, "network-wired-symbolic")
+
+            dmi = HardwareDevice(
+                "/sys/devices/virtual/dmi/id",
+                "LENOVO",
+                "",
+                modalias="dmi:bvnLENOVO:bvrN3AET:pvrThinkPadX1",
+                options=(DriverOption("lenovo-cfgservice", "distro free", free=True, requires_secure_boot=False),),
+            )
+            self.assertEqual(dmi.device_kind, DeviceKind.SYSTEM)
+            self.assertEqual(dmi.icon_name, "preferences-system-symbolic")
+            with patch("anduinos_driver_center.core._", side_effect=lambda s: s):
+                self.assertEqual(dmi.title, "LENOVO System support")
+
+    def test_ipu6_active_state_requires_installed_package_and_running_kernel_dkms_module(self):
+        from anduinos_driver_center.core import DeviceKind
+
+        output = """== /sys/devices/pci0000:00/0000:00:05.0 ==
+modalias : pci:v00008086d0000462Esv00008086sd00007270bc04sc80i00
+vendor   : Intel Corporation
+driver   : intel-ipu6-dkms - distro free
+"""
+        base_responses = {
+            ("lspci", "-k", "-s", "0000:00:05.0"): subprocess.CompletedProcess(
+                [], 0, "\tKernel driver in use: intel-ipu6\n", ""
+            ),
+        }
+
+        # 1. Not installed while in-tree intel-ipu6 is bound -> NOT active, healthy.
+        uninstalled = parse_ubuntu_driver_devices(output, FakeRunner(base_responses, installed=set()))[0]
+        self.assertEqual(uninstalled.device_kind, DeviceKind.CAMERA)
+        self.assertEqual(uninstalled.active_driver, "intel-ipu6")
+        self.assertTrue(uninstalled.active_driver_healthy)
+        self.assertFalse(uninstalled.options[0].installed)
+        self.assertFalse(uninstalled.options[0].active)
+        self.assertTrue(uninstalled.options[0].requires_secure_boot)
+
+        # 2. Installed and intel-ipu6-psys built for running kernel -> active & healthy.
+        present_responses = {
+            **base_responses,
+            ("modinfo", "-F", "filename", "intel-ipu6-psys"): subprocess.CompletedProcess(
+                [], 0, "/lib/modules/7.0.0-56-generic/updates/dkms/intel-ipu6-psys.ko.zst\n", ""
+            ),
+        }
+        installed = parse_ubuntu_driver_devices(
+            output, FakeRunner(present_responses, installed={"intel-ipu6-dkms"})
+        )[0]
+        self.assertTrue(installed.options[0].installed)
+        self.assertTrue(installed.options[0].active)
+        self.assertTrue(installed.active_driver_healthy)
+        self.assertIsNone(installed.missing_module)
+
+        # 3. Installed but intel-ipu6-psys missing for running kernel -> unhealthy & missing_module set.
+        missing = parse_ubuntu_driver_devices(
+            output, FakeRunner(base_responses, installed={"intel-ipu6-dkms"})
+        )[0]
+        self.assertTrue(missing.options[0].installed)
+        self.assertFalse(missing.options[0].active)
+        self.assertFalse(missing.active_driver_healthy)
+        self.assertEqual(missing.missing_module, "intel-ipu6-psys")
+
+    def test_usb_acpi_and_dmi_driver_resolution_avoids_parent_pci_misread(self):
+        from anduinos_driver_center.core import DeviceKind
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            usb_path = root / "sys/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0"
+            usb_path.mkdir(parents=True)
+            fake_drv = root / "sys/bus/usb/drivers/usbio"
+            fake_drv.mkdir(parents=True)
+            (usb_path / "driver").symlink_to(fake_drv)
+
+            acpi_path = root / "sys/devices/LNXSYSTM:00/LNXSYBUS:00/INTC10E1:00"
+            acpi_path.mkdir(parents=True)
+            cvs_drv = root / "sys/bus/acpi/drivers/intel_cvs"
+            cvs_drv.mkdir(parents=True)
+            (acpi_path / "driver").symlink_to(cvs_drv)
+
+            usb_output = """== /sys/devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0 ==
+modalias : usb:v2AC1p20CBd0100dc00dsc00dp00icFFisc00ip00in00
+vendor   : Intel Corporation
+driver   : intel-usbio-dkms - distro free
+"""
+            responses = {
+                ("lspci", "-k", "-s", "0000:00:14.0"): subprocess.CompletedProcess(
+                    [], 0, "\tKernel driver in use: xhci_hcd\n", ""
+                ),
+                ("modinfo", "-F", "filename", "usbio"): subprocess.CompletedProcess(
+                    [], 0, "/lib/modules/7.0/updates/dkms/usbio.ko.zst\n", ""
+                ),
+                ("modinfo", "-F", "filename", "intel_cvs"): subprocess.CompletedProcess(
+                    [], 0, "/lib/modules/7.0/updates/dkms/intel_cvs.ko.zst\n", ""
+                ),
+            }
+            usb_dev = parse_ubuntu_driver_devices(
+                usb_output,
+                FakeRunner(responses, installed={"intel-usbio-dkms"}),
+                sysfs_root=root,
+            )[0]
+            self.assertEqual(usb_dev.device_kind, DeviceKind.CAMERA)
+            self.assertEqual(usb_dev.active_driver, "usbio")
+            self.assertTrue(usb_dev.options[0].active)
+
+            # Without sysfs node, USB path MUST NOT fall back to ancestor PCI controller xhci_hcd.
+            usb_missing = parse_ubuntu_driver_devices(
+                usb_output,
+                FakeRunner(responses, installed=set()),
+                sysfs_root=Path(tmp) / "empty",
+            )[0]
+            self.assertFalse(usb_missing.driver_state_known)
+            self.assertIsNone(usb_missing.active_driver)
+
+            # ACPI device reads its own sysfs driver symlink.
+            acpi_output = """== /sys/devices/LNXSYSTM:00/LNXSYBUS:00/INTC10E1:00 ==
+modalias : acpi:INTC10E1:
+vendor   : Intel Corporation
+driver   : intel-vision-dkms - distro free
+"""
+            acpi_dev = parse_ubuntu_driver_devices(
+                acpi_output,
+                FakeRunner(responses, installed={"intel-vision-dkms"}),
+                sysfs_root=root,
+            )[0]
+            self.assertEqual(acpi_dev.active_driver, "intel_cvs")
+            self.assertTrue(acpi_dev.options[0].active)
+
+            # DMI userspace OEM package has no kernel driver yet is known & healthy.
+            dmi_output = """== /sys/devices/virtual/dmi/id ==
+modalias : dmi:bvnLENOVO:bvrN3AET:pvrThinkPadX1
+vendor   : LENOVO
+model    : ThinkPad X1 Carbon Gen 12
+driver   : lenovo-cfgservice - distro free
+"""
+            dmi_installed = parse_ubuntu_driver_devices(
+                dmi_output, FakeRunner(installed={"lenovo-cfgservice"})
+            )[0]
+            self.assertEqual(dmi_installed.device_kind, DeviceKind.SYSTEM)
+            self.assertTrue(dmi_installed.driver_state_known)
+            self.assertTrue(dmi_installed.active_driver_healthy)
+            self.assertIsNone(dmi_installed.active_driver)
+            self.assertTrue(dmi_installed.options[0].active)
+            self.assertFalse(dmi_installed.options[0].requires_secure_boot)
+
+    def test_vmware_and_broadcom_active_matching_checks_actual_bound_driver(self):
+        vm_output = """== /sys/devices/pci0000:00/0000:00:0f.0 ==
+modalias : pci:v000015ADd00000405bc03sc00i00
+vendor   : VMware
+model    : SVGA II Adapter
+driver   : open-vm-tools-desktop - distro free
+"""
+        vm_resp = {
+            ("lspci", "-k", "-s", "0000:00:0f.0"): subprocess.CompletedProcess(
+                [], 0, "\tKernel driver in use: vmwgfx\n", ""
+            ),
+        }
+        vm_inst = parse_ubuntu_driver_devices(
+            vm_output, FakeRunner(vm_resp, installed={"open-vm-tools-desktop"})
+        )[0]
+        self.assertTrue(vm_inst.options[0].active)
+        self.assertFalse(vm_inst.options[0].requires_secure_boot)
+
+        vm_not = parse_ubuntu_driver_devices(vm_output, FakeRunner(vm_resp, installed=set()))[0]
+        self.assertFalse(vm_not.options[0].active)
+
+        bcm_output = """== /sys/devices/pci0000:00/0000:02:00.0 ==
+modalias : pci:v000014E4d000043A0bc02sc80i00
+vendor   : Broadcom Inc.
+driver   : bcmwl-kernel-source - distro non-free
+"""
+        bcm_wl = parse_ubuntu_driver_devices(
+            bcm_output,
+            FakeRunner(
+                {
+                    ("lspci", "-k", "-s", "0000:02:00.0"): subprocess.CompletedProcess(
+                        [], 0, "\tKernel driver in use: wl\n", ""
+                    ),
+                    ("modinfo", "-F", "filename", "wl"): subprocess.CompletedProcess(
+                        [], 0, "/lib/modules/7.0/updates/dkms/wl.ko.zst\n", ""
+                    ),
+                },
+                installed={"bcmwl-kernel-source"},
+            ),
+        )[0]
+        self.assertTrue(bcm_wl.options[0].active)
+
+        bcm_conflict = parse_ubuntu_driver_devices(
+            bcm_output,
+            FakeRunner(
+                {
+                    ("lspci", "-k", "-s", "0000:02:00.0"): subprocess.CompletedProcess(
+                        [], 0, "\tKernel driver in use: bcma-pci-bridge\n", ""
+                    ),
+                    ("modinfo", "-F", "filename", "wl"): subprocess.CompletedProcess(
+                        [], 0, "/lib/modules/7.0/updates/dkms/wl.ko.zst\n", ""
+                    ),
+                },
+                installed={"bcmwl-kernel-source"},
+            ),
+        )[0]
+        self.assertFalse(bcm_conflict.options[0].active)
+
 
 if __name__ == "__main__":
     unittest.main()

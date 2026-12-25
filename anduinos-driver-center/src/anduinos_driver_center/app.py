@@ -25,6 +25,7 @@ from .encryption_ui import create_encryption_page, encryption_summary
 
 from .core import (
     AudioState,
+    DeviceKind,
     DkmsState,
     GraphicsScan,
     HardwareDevice,
@@ -561,28 +562,51 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             self._computer_page.reload()
         self.stack.add_named(self._computer_page, "computer")
 
-        for index, device in enumerate(graphics):
-            if graphics_scan.intel and any(
-                intel.address in device.identifier for intel in graphics_scan.intel.devices
-            ):
-                continue
+        def add_hardware_device_row(index: int, device: HardwareDevice) -> None:
             label = device.title
             subtitle = self._graphics_navigation_summary(device)
             recommended = self._recommended_driver(device)
+            has_update = any(
+                option.installed and option.update_available
+                for option in device.options
+            )
+            uninstalled_only = bool(
+                device.options and not any(option.installed for option in device.options)
+            )
             if device.restart_required or device.active_driver_healthy is False:
                 gfx_tone = "warning"
-            elif recommended and (not recommended.installed or recommended.update_available):
+            elif (
+                (recommended and (not recommended.installed or recommended.update_available))
+                or has_update
+                or uninstalled_only
+            ):
                 gfx_tone = "accent"
             else:
                 gfx_tone = None
             row = self._device_row(
-                "video-display-symbolic", label, subtitle,
+                device.icon_name, label, subtitle,
                 section=section_hardware, tone=gfx_tone,
             )
             row.page_name = f"graphics-{index}"
             row.page_title = device.title
             self.device_list.append(row)
-            self.stack.add_named(self._graphics_page(device, secure_boot), row.page_name)
+            page_widget = (
+                self._single_driver_page(device, secure_boot)
+                if len(device.options) == 1 and not device.is_nvidia
+                else self._graphics_page(device, secure_boot)
+            )
+            self.stack.add_named(page_widget, row.page_name)
+
+        non_graphics_devices: list[tuple[int, HardwareDevice]] = []
+        for index, device in enumerate(graphics):
+            if graphics_scan.intel and any(
+                intel.address in device.identifier for intel in graphics_scan.intel.devices
+            ):
+                continue
+            if device.device_kind is DeviceKind.GRAPHICS:
+                add_hardware_device_row(index, device)
+            else:
+                non_graphics_devices.append((index, device))
 
         if graphics_scan.intel and graphics_scan.intel.devices:
             row = self._device_row(
@@ -598,6 +622,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 ),
                 row.page_name,
             )
+
+        for index, device in non_graphics_devices:
+            add_hardware_device_row(index, device)
 
         audio_row = self._device_row(
             "audio-card-symbolic", _("Audio"),
@@ -1078,6 +1105,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             return _("NVIDIA kernel module is blocked by Secure Boot")
         if device.nvidia_load_issue == "unbound-driver":
             return _("NVIDIA driver is installed, but no kernel driver is bound to this device")
+        if device.missing_module:
+            return _("%s kernel module is missing for the running kernel") % device.missing_module
         return device.active_driver_error or _("Support needs attention")
 
     @staticmethod
@@ -1114,8 +1143,12 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             status = _("Unknown")
         elif device.active_driver_healthy is False:
             status = _("Support needs attention")
-        elif recommended and recommended.update_available:
+        elif (recommended and recommended.update_available) or any(
+            option.installed and option.update_available for option in device.options
+        ):
             status = _("Update available")
+        elif device.options and not any(option.installed for option in device.options):
+            status = _("Not installed")
         elif device.active_driver_healthy is True:
             status = _("Ready")
         else:
@@ -1154,6 +1187,17 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             if not item[1].installed and not item[0].restart_required
         ]
         updates = [item for item in recommendations if item[1].update_available]
+        seen_update_devices = {item[0] for item in updates}
+        for device in graphics_scan.devices:
+            if device in seen_update_devices:
+                continue
+            updatable = next(
+                (opt for opt in device.options if opt.installed and opt.update_available),
+                None,
+            )
+            if updatable is not None:
+                updates.append((device, updatable))
+                seen_update_devices.add(device)
         waiting_for_restart = [
             (device, self._recommended_driver(device))
             for device in graphics_scan.devices
@@ -1290,7 +1334,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             page_id = graphics_page_name(dev)
             add_issue(
                 tone="warning",
-                icon="video-display-symbolic",
+                icon=dev.icon_name,
                 badge_text=_("Support needs attention"),
                 badge_class="warning-pill",
                 title=dev.title,
@@ -1301,7 +1345,11 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 on_click=lambda _b, page=page_id: self._select_page(page),
                 suggested=True,
             )
-        if (missing or updates) and not secure_boot.ready:
+        sb_gated_actions = any(
+            opt.requires_secure_boot and not (opt.free and opt.builtin)
+            for _dev, opt in (*missing, *updates)
+        )
+        if sb_gated_actions and not secure_boot.ready:
             add_issue(
                 tone="warning",
                 icon="security-high-symbolic",
@@ -1321,7 +1369,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             page_id = graphics_page_name(dev)
             add_issue(
                 tone="warning",
-                icon="video-display-symbolic",
+                icon=dev.icon_name,
                 badge_text=_("Support needs attention"),
                 badge_class="warning-pill",
                 title=dev.title,
@@ -1424,7 +1472,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             summary = version_summary(opt)
             add_issue(
                 tone="accent",
-                icon="video-display-symbolic",
+                icon=dev.icon_name,
                 badge_text=_("Recommended"),
                 badge_class="recommended-pill",
                 title=dev.title,
@@ -1444,7 +1492,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             dev, opt = updates[0]
             add_issue(
                 tone="accent",
-                icon="video-display-symbolic",
+                icon=dev.icon_name,
                 badge_text=_("Update available"),
                 badge_class="recommended-pill",
                 title=dev.title,
@@ -1606,54 +1654,79 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             homogeneous=True,
         )
 
+        graphics_icon = "video-display-symbolic"
         if graphics_scan.error:
             graphics_state = _("Action required")
             graphics_subtitle = _("Not detected")
             graphics_class = "warning-pill"
             graphics_target = None
         elif waiting_for_restart:
+            graphics_icon = waiting_for_restart[0][0].icon_name
             graphics_state = _("Reboot Required")
             graphics_subtitle = waiting_for_restart[0][0].title
             graphics_class = "warning-pill"
             graphics_target = graphics_page_name(waiting_for_restart[0][0])
         elif nvidia_broken:
+            graphics_icon = nvidia_broken[0].icon_name
             graphics_state = _("Support needs attention")
             graphics_subtitle = nvidia_broken[0].title
             graphics_class = "warning-pill"
             graphics_target = graphics_page_name(nvidia_broken[0])
         elif missing:
+            graphics_icon = missing[0][0].icon_name
             graphics_state = _("Recommended")
             graphics_subtitle = missing[0][0].title
             graphics_class = "recommended-pill"
             graphics_target = graphics_page_name(missing[0][0])
         elif unhealthy:
+            graphics_icon = unhealthy[0].icon_name
             graphics_state = _("Support needs attention")
             graphics_subtitle = unhealthy[0].title
             graphics_class = "warning-pill"
             graphics_target = graphics_page_name(unhealthy[0])
         elif updates:
+            graphics_icon = updates[0][0].icon_name
             graphics_state = _("Update available")
             graphics_subtitle = version_summary(updates[0][1])
             graphics_class = "recommended-pill"
             graphics_target = graphics_page_name(updates[0][0])
         else:
             graphics_state = _("Ready")
-            graphics_subtitle = (
-                graphics_scan.devices[0].title
-                if graphics_scan.devices
-                else _("No additional drivers are needed.")
-            )
             graphics_class = "success-pill"
-            graphics_target = graphics_page_name(graphics_scan.devices[0]) if graphics_scan.devices else None
-            if graphics_scan.intel and graphics_scan.intel.devices and not graphics_scan.devices:
+            gpu_devices = [
+                dev for dev in graphics_scan.devices
+                if dev.device_kind is DeviceKind.GRAPHICS
+            ]
+            other_devices = [
+                dev for dev in graphics_scan.devices
+                if dev.device_kind is not DeviceKind.GRAPHICS
+            ]
+            if gpu_devices:
+                graphics_subtitle = gpu_devices[0].title
+                graphics_target = graphics_page_name(gpu_devices[0])
+            elif graphics_scan.intel and graphics_scan.intel.devices:
                 graphics_target = "intel-graphics"
-                graphics_subtitle = "Intel Graphics"
+                graphics_subtitle = (
+                    "Intel Graphics"
+                    if not other_devices
+                    else " · ".join(["Intel Graphics", *(dev.title for dev in other_devices)])
+                )
                 if not all(device.driver in {"i915", "xe"} for device in graphics_scan.intel.devices):
                     graphics_state = _("Kernel module")
                     graphics_class = "installed-pill"
+            elif other_devices:
+                graphics_icon = other_devices[0].icon_name
+                graphics_subtitle = " · ".join(dev.title for dev in other_devices)
+                graphics_target = graphics_page_name(other_devices[0])
+                if not any(opt.installed for dev in other_devices for opt in dev.options):
+                    graphics_state = _("Not installed")
+                    graphics_class = "installed-pill"
+            else:
+                graphics_subtitle = _("No additional drivers are needed.")
+                graphics_target = None
         cards.insert(
             self._overview_card(
-                "video-display-symbolic",
+                graphics_icon,
                 _("Available drivers"),
                 graphics_state,
                 graphics_subtitle,
@@ -1828,7 +1901,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     title=device.title,
                     subtitle=version_summary(option),
                 )
-                icon = Gtk.Image.new_from_icon_name("video-display-symbolic")
+                icon = Gtk.Image.new_from_icon_name(device.icon_name)
                 icon.set_pixel_size(24)
                 row.add_prefix(icon)
                 if not option.installed:
@@ -2422,18 +2495,148 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         )
         dialog.present()
 
+    def _single_driver_page(
+        self, device: HardwareDevice, secure_boot: SecureBootState
+    ) -> Gtk.Widget:
+        """Clean state-card page for single-package non-NVIDIA hardware drivers."""
+        scroll, content = self._page_shell(
+            device.title,
+            _("Additional hardware driver detected for this device."),
+            None,
+        )
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        scroll.set_vexpand(True)
+        page.append(scroll)
+
+        option = device.options[0]
+        needs_sb = option.requires_secure_boot and not (option.free and option.builtin)
+        sb_ok = (not needs_sb) or secure_boot.ready
+
+        if needs_sb and not secure_boot.ready:
+            content.append(
+                self._warning_banner(
+                    _(
+                        "Secure Boot status or trust must be resolved before installing a third-party driver."
+                    ),
+                    _("Secure Boot"),
+                    lambda: self._select_page("secure-boot"),
+                )
+            )
+        elif device.restart_required:
+            content.append(
+                Adw.Banner(title=_("Restart required after installation"), revealed=True)
+            )
+
+        group = Adw.PreferencesGroup(title=_("Driver status"))
+        content.append(group)
+
+        traits = [_("open source") if option.free else _("proprietary")]
+        if option.installed_version:
+            traits.append(option.installed_version)
+
+        if option.installed and option.update_available:
+            self._add_state_row(
+                group,
+                _("Driver package"),
+                f"{option.package} · {self._driver_version_summary(option)}",
+                True,
+                _("Update") if sb_ok else None,
+                (lambda btn, opt=option: self._confirm_driver_update(btn, opt)) if sb_ok else None,
+            )
+        elif option.active and device.active_driver_healthy is not False:
+            self._add_state_row(
+                group,
+                _("Driver package"),
+                f"{option.package} · {' · '.join(traits)} · {_('In use')}",
+                True,
+            )
+        elif not option.installed:
+            self._add_state_row(
+                group,
+                _("Driver package"),
+                f"{option.package} · {' · '.join(traits)} · {_('Not installed')}",
+                None,
+                _("Install Driver") if sb_ok else None,
+                (
+                    lambda btn, pkg=option.package: self._run_action(
+                        btn, ["install", pkg]
+                    )
+                )
+                if sb_ok
+                else None,
+            )
+        else:
+            self._add_state_row(
+                group,
+                _("Driver package"),
+                f"{option.package} · {' · '.join(traits)} · {_('Installed')}",
+                True,
+            )
+
+        if device.device_kind is not DeviceKind.SYSTEM:
+            if device.active_driver_healthy is False:
+                error_detail = self._localized_nvidia_error(device)
+                drv_subtitle = (
+                    f"{device.active_driver} · {error_detail}"
+                    if device.active_driver
+                    else error_detail
+                )
+                if needs_sb and not secure_boot.ready:
+                    action_label = _("Secure Boot")
+                    action = lambda _btn: self._select_page("secure-boot")
+                elif option.installed:
+                    action_label = _("Repair & Reinstall")
+                    action = lambda btn, pkg=option.package: self._run_action(
+                        btn,
+                        ["install", pkg],
+                        success_message=_("Restart required after installation"),
+                    )
+                else:
+                    action_label = _("Install Driver")
+                    action = lambda btn, pkg=option.package: self._run_action(
+                        btn, ["install", pkg]
+                    )
+                self._add_state_row(
+                    group, _("Kernel module"), drv_subtitle, False, action_label, action
+                )
+            elif not device.driver_state_known:
+                self._add_state_row(
+                    group,
+                    _("Kernel module"),
+                    _("Not detected"),
+                    None,
+                    _("Scan again"),
+                    lambda _btn: self.refresh(),
+                )
+            else:
+                self._add_state_row(
+                    group,
+                    _("Kernel module"),
+                    device.active_driver or _("Not detected"),
+                    True if device.active_driver else None,
+                )
+
+        return page
+
     def _graphics_page(self, device: HardwareDevice, secure_boot: SecureBootState) -> Gtk.Widget:
         scroll, content = self._page_shell(
             device.title,
             _("Choose the driver used by this device. AnduinOS marks the hardware-tested recommendation."),
-            "nvidia.svg" if "nvidia" in device.vendor.lower() else None,
+            "nvidia.svg" if device.is_nvidia else None,
         )
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         scroll.set_vexpand(True)
         page.append(scroll)
         group = Adw.PreferencesGroup(title=_("Available drivers"))
         content.append(group)
-        if not secure_boot.ready and device.nvidia_load_issue not in {
+        needs_secure_boot = (
+            not device.options
+            or any(
+                option.requires_secure_boot and not (option.free and option.builtin)
+                for option in device.options
+            )
+        )
+        if needs_secure_boot and not secure_boot.ready and device.nvidia_load_issue not in {
             "secure-boot-blocked",
             "secure-boot-pending",
         }:
@@ -2509,7 +2712,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 active_package,
                 secure_boot.ready,
                 button,
-                option.free and option.builtin,
+                (option.free and option.builtin) or not option.requires_secure_boot,
             )
             if option.active or (
                 active_package is None
@@ -2531,6 +2734,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             option for option in device.options
             if option.installed or option.recommended or option.builtin
         ]
+        if not primary or len(device.options) <= 2:
+            primary = list(device.options)
         advanced = [option for option in device.options if option not in primary]
         primary.sort(
             key=lambda option: (
@@ -2643,11 +2848,14 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 banner_action,
             )
             content.append(warning)
-        elif active_package is None:
+        elif active_package is None and (
+            any(option.installed for option in device.options)
+            or device.active_driver_healthy is False
+        ):
             warning = self._warning_banner(
                 f'{_("Kernel module")}: {device.active_driver or _("Not detected")}',
                 _("Apply Changes"),
-                lambda: button.emit("clicked"),
+                lambda: button.emit("clicked") if button.get_sensitive() else None,
             )
             content.append(warning)
 
@@ -2721,6 +2929,9 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 (secure_boot_ready or allow_without_secure_boot)
                 and package != active_package
             )
+        elif selection["package"] == package:
+            selection["package"] = None
+            apply_button.set_sensitive(False)
 
     def _xbox_page(self, state: XboxState, secure_boot: SecureBootState) -> Gtk.Widget:
         page, content = self._page_shell(
