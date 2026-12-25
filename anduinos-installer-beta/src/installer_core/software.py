@@ -288,13 +288,20 @@ def _package_state_is_consistent(
     target: Path,
     runner: CommandRunner,
 ) -> bool:
+    env_prefix = (
+        "chroot",
+        str(target),
+        "/usr/bin/env",
+        "DEBIAN_FRONTEND=noninteractive",
+        "LC_ALL=C",
+    )
     audit = runner.run(
-        ("chroot", str(target), "dpkg", "--audit"),
+        (*env_prefix, "dpkg", "--audit"),
         check=False,
         timeout=300,
     )
     dependency_check = runner.run(
-        ("chroot", str(target), "apt-get", "check"),
+        (*env_prefix, "apt-get", "check"),
         check=False,
         timeout=600,
     )
@@ -303,6 +310,30 @@ def _package_state_is_consistent(
         and not audit.stdout.strip()
         and dependency_check.returncode == 0
     )
+
+
+def _recover_package_state(
+    target: Path,
+    runner: CommandRunner,
+) -> bool:
+    """Attempt one noninteractive dpkg --configure -a before failing."""
+    if _package_state_is_consistent(target, runner):
+        return True
+    runner.run(
+        (
+            "chroot",
+            str(target),
+            "/usr/bin/env",
+            "DEBIAN_FRONTEND=noninteractive",
+            "LC_ALL=C",
+            "dpkg",
+            "--configure",
+            "-a",
+        ),
+        check=False,
+        timeout=600,
+    )
+    return _package_state_is_consistent(target, runner)
 
 
 @dataclass
@@ -358,7 +389,7 @@ class InstallMultimediaCodecsStep:
             context, self.runner, (MULTIMEDIA_CODECS_PACKAGE,),
         )
         if result.returncode != 0:
-            if not _package_state_is_consistent(target, self.runner):
+            if not _recover_package_state(target, self.runner):
                 raise CommandError(
                     "Extended multimedia format installation failed and "
                     "left an inconsistent package state"
@@ -388,6 +419,9 @@ class InstallMultimediaCodecsStep:
             raise RuntimeError(
                 "Extended multimedia format metapackage is not installed"
             )
+
+    def cleanup(self, context: InstallContext) -> None:
+        return None
 
 
 @dataclass
@@ -482,9 +516,6 @@ class InstallProPackagesStep:
     def cleanup(self, context: InstallContext) -> None:
         return None
 
-    def cleanup(self, context: InstallContext) -> None:
-        return None
-
 
 @dataclass
 class InstallIntelMediaStep:
@@ -524,7 +555,7 @@ class InstallIntelMediaStep:
                 if result.returncode:
                     raise CommandError(f"APT could not install {package}")
             except CommandError as error:
-                if not _package_state_is_consistent(target, self.runner):
+                if not _recover_package_state(target, self.runner):
                     raise CommandError("Intel video acceleration installation left an inconsistent package state") from error
                 skipped.append(package)
         if skipped:

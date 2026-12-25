@@ -272,10 +272,108 @@ class PackageUpdateTests(unittest.TestCase):
                 MULTIMEDIA_CODECS_PACKAGE,
             )
             runner.outputs[install] = ("", "dpkg failed", 100)
-            audit = ("chroot", str(target), "dpkg", "--audit")
+            audit = (
+                "chroot",
+                str(target),
+                "/usr/bin/env",
+                "DEBIAN_FRONTEND=noninteractive",
+                "LC_ALL=C",
+                "dpkg",
+                "--audit",
+            )
             runner.outputs[audit] = ("half-configured package", "", 0)
             with self.assertRaisesRegex(RuntimeError, "inconsistent"):
                 InstallMultimediaCodecsStep(runner).execute(context)
+            self.assertTrue(
+                any(
+                    command[-3:] == ("dpkg", "--configure", "-a")
+                    and "LC_ALL=C" in command
+                    for command, _ in runner.commands
+                )
+            )
+
+    def test_recoverable_multimedia_dpkg_state_warns_instead_of_aborting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            prepare_apt(target)
+            audit = (
+                "chroot",
+                str(target),
+                "/usr/bin/env",
+                "DEBIAN_FRONTEND=noninteractive",
+                "LC_ALL=C",
+                "dpkg",
+                "--audit",
+            )
+            configure = (
+                "chroot",
+                str(target),
+                "/usr/bin/env",
+                "DEBIAN_FRONTEND=noninteractive",
+                "LC_ALL=C",
+                "dpkg",
+                "--configure",
+                "-a",
+            )
+
+            class RecoveringRunner(CodecInstallRunner):
+                def __init__(self):
+                    super().__init__()
+                    self.repaired = False
+
+                def run(self, command, **kwargs):
+                    command = tuple(command)
+                    if command == configure:
+                        self.commands.append((command, kwargs))
+                        self.repaired = True
+                        return subprocess.CompletedProcess(command, 0, "", "")
+                    if command == audit:
+                        self.commands.append((command, kwargs))
+                        if not self.repaired:
+                            return subprocess.CompletedProcess(
+                                command, 0, "libc-bin half-configured\n", ""
+                            )
+                        return subprocess.CompletedProcess(command, 0, "", "")
+                    return super().run(command, **kwargs)
+
+            runner = RecoveringRunner()
+            context = InstallContext(
+                valid_plan(install_multimedia_codecs=True),
+                lambda _message: None,
+                {
+                    "target": target,
+                    "chroot_environment_ready": True,
+                    "network_online": True,
+                    "package_indexes_refreshed": True,
+                },
+            )
+            install = (
+                "chroot",
+                str(target),
+                "/usr/bin/env",
+                "DEBIAN_FRONTEND=noninteractive",
+                "LC_ALL=C",
+                "apt-get",
+                "--yes",
+                "--no-install-recommends",
+                "-o",
+                "Acquire::Retries=1",
+                "-o",
+                "Acquire::http::Timeout=15",
+                "-o",
+                "Acquire::https::Timeout=15",
+                "--no-download",
+                "install",
+                MULTIMEDIA_CODECS_PACKAGE,
+            )
+            runner.outputs[install] = ("", "libc-bin postinst failed", 100)
+            with self.assertRaisesRegex(StepWarning, "Could not download or install"):
+                InstallMultimediaCodecsStep(runner).execute(context)
+
+        self.assertFalse(context.values["multimedia_codecs_installed"])
+        self.assertTrue(
+            any(command == configure for command, _ in runner.commands)
+        )
 
     def test_refresh_then_upgrade_and_audit(self):
         with tempfile.TemporaryDirectory() as directory:
