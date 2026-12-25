@@ -592,7 +592,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             self.device_list.append(row)
             page_widget = (
                 self._single_driver_page(device, secure_boot)
-                if len(device.options) == 1 and not device.is_nvidia
+                if (len(device.options) == 1 and not device.is_nvidia)
+                or (device.device_kind is DeviceKind.SYSTEM and bool(device.options))
                 else self._graphics_page(device, secure_boot)
             )
             self.stack.add_named(page_widget, row.page_name)
@@ -1107,6 +1108,8 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             return _("NVIDIA driver is installed, but no kernel driver is bound to this device")
         if device.missing_module:
             return _("%s kernel module is missing for the running kernel") % device.missing_module
+        if device.active_driver_error == "No kernel driver is bound to this device":
+            return f'{_("Kernel module")}: {_("Not detected")}'
         return device.active_driver_error or _("Support needs attention")
 
     @staticmethod
@@ -2498,7 +2501,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
     def _single_driver_page(
         self, device: HardwareDevice, secure_boot: SecureBootState
     ) -> Gtk.Widget:
-        """Clean state-card page for single-package non-NVIDIA hardware drivers."""
+        """Clean state-card page for single-package non-NVIDIA and DMI OEM devices."""
         scroll, content = self._page_shell(
             device.title,
             _("Additional hardware driver detected for this device."),
@@ -2508,11 +2511,20 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         scroll.set_vexpand(True)
         page.append(scroll)
 
-        option = device.options[0]
-        needs_sb = option.requires_secure_boot and not (option.free and option.builtin)
-        sb_ok = (not needs_sb) or secure_boot.ready
+        any_installed = any(option.installed for option in device.options)
+        any_needs_sb = any(
+            option.requires_secure_boot and not (option.free and option.builtin)
+            for option in device.options
+        )
+        row_handles_sb = (
+            device.device_kind is not DeviceKind.SYSTEM
+            and any_installed
+            and device.active_driver_healthy is False
+            and any_needs_sb
+            and not secure_boot.ready
+        )
 
-        if needs_sb and not secure_boot.ready:
+        if any_needs_sb and not secure_boot.ready and not row_handles_sb:
             content.append(
                 self._warning_banner(
                     _(
@@ -2530,71 +2542,77 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         group = Adw.PreferencesGroup(title=_("Driver status"))
         content.append(group)
 
-        traits = [_("open source") if option.free else _("proprietary")]
-        if option.installed_version:
-            traits.append(option.installed_version)
+        multi_package = len(device.options) > 1
+        for option in device.options:
+            needs_sb = option.requires_secure_boot and not (option.free and option.builtin)
+            sb_ok = (not needs_sb) or secure_boot.ready
+            traits = [_("open source") if option.free else _("proprietary")]
+            if option.installed_version:
+                traits.append(option.installed_version)
 
-        if option.installed and option.update_available:
-            self._add_state_row(
-                group,
-                _("Driver package"),
-                f"{option.package} · {self._driver_version_summary(option)}",
-                True,
-                _("Update") if sb_ok else None,
-                (lambda btn, opt=option: self._confirm_driver_update(btn, opt)) if sb_ok else None,
-            )
-        elif option.active and device.active_driver_healthy is not False:
-            self._add_state_row(
-                group,
-                _("Driver package"),
-                f"{option.package} · {' · '.join(traits)} · {_('In use')}",
-                True,
-            )
-        elif not option.installed:
-            self._add_state_row(
-                group,
-                _("Driver package"),
-                f"{option.package} · {' · '.join(traits)} · {_('Not installed')}",
-                None,
-                _("Install Driver") if sb_ok else None,
-                (
-                    lambda btn, pkg=option.package: self._run_action(
-                        btn, ["install", pkg]
-                    )
+            row_title = option.package if multi_package else _("Driver package")
+            prefix = "" if multi_package else f"{option.package} · "
+
+            if option.installed and option.update_available:
+                self._add_state_row(
+                    group,
+                    row_title,
+                    f"{prefix}{self._driver_version_summary(option)}",
+                    True,
+                    _("Update") if sb_ok else None,
+                    (lambda btn, opt=option: self._confirm_driver_update(btn, opt)) if sb_ok else None,
                 )
-                if sb_ok
-                else None,
-            )
-        else:
-            self._add_state_row(
-                group,
-                _("Driver package"),
-                f"{option.package} · {' · '.join(traits)} · {_('Installed')}",
-                True,
-            )
+            elif option.active and device.active_driver_healthy is not False:
+                self._add_state_row(
+                    group,
+                    row_title,
+                    f"{prefix}{' · '.join(traits)} · {_('In use')}",
+                    True,
+                )
+            elif not option.installed:
+                self._add_state_row(
+                    group,
+                    row_title,
+                    f"{prefix}{' · '.join(traits)} · {_('Not installed')}",
+                    None,
+                    _("Install Driver") if sb_ok else None,
+                    (
+                        lambda btn, pkg=option.package: self._run_action(
+                            btn, ["install", pkg]
+                        )
+                    )
+                    if sb_ok
+                    else None,
+                )
+            else:
+                self._add_state_row(
+                    group,
+                    row_title,
+                    f"{prefix}{' · '.join(traits)} · {_('Installed')}",
+                    True,
+                )
 
         if device.device_kind is not DeviceKind.SYSTEM:
-            if device.active_driver_healthy is False:
+            primary_option = device.options[0]
+            primary_needs_sb = primary_option.requires_secure_boot and not (
+                primary_option.free and primary_option.builtin
+            )
+            if any_installed and device.active_driver_healthy is False:
                 error_detail = self._localized_nvidia_error(device)
                 drv_subtitle = (
                     f"{device.active_driver} · {error_detail}"
                     if device.active_driver
                     else error_detail
                 )
-                if needs_sb and not secure_boot.ready:
+                if primary_needs_sb and not secure_boot.ready:
                     action_label = _("Secure Boot")
                     action = lambda _btn: self._select_page("secure-boot")
-                elif option.installed:
+                else:
                     action_label = _("Repair & Reinstall")
-                    action = lambda btn, pkg=option.package: self._run_action(
+                    action = lambda btn, pkg=primary_option.package: self._run_action(
                         btn,
                         ["install", pkg],
                         success_message=_("Restart required after installation"),
-                    )
-                else:
-                    action_label = _("Install Driver")
-                    action = lambda btn, pkg=option.package: self._run_action(
-                        btn, ["install", pkg]
                     )
                 self._add_state_row(
                     group, _("Kernel module"), drv_subtitle, False, action_label, action

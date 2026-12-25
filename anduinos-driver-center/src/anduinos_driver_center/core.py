@@ -272,6 +272,10 @@ class HardwareDevice:
                 if any(pkg.startswith("intel-ipu6") for pkg in packages)
                 else " (IPU7)"
                 if any(pkg.startswith("intel-ipu7") for pkg in packages)
+                else " (USBIO)"
+                if any(pkg.startswith("intel-usbio") for pkg in packages)
+                else " (Vision)"
+                if any(pkg.startswith("intel-vision") for pkg in packages)
                 else ""
             )
             label = _("Camera")
@@ -853,12 +857,10 @@ def _options_with_active_driver(
 ) -> tuple[DriverOption, ...]:
     """Map a bound kernel driver (or DMI userspace OEM package) to one installed package."""
     if kind is DeviceKind.SYSTEM:
-        installed = [option for option in options if option.installed]
-        if len(installed) != 1:
-            return tuple(options)
-        active_package = installed[0].package
+        # DMI OEM userspace packages (e.g. lenovo-cfgservice + lenovo-fccunlock)
+        # are independent support packages rather than mutually exclusive drivers.
         return tuple(
-            replace(option, active=option.package == active_package)
+            replace(option, active=option.installed)
             for option in options
         )
 
