@@ -128,7 +128,10 @@ def inspect_identity(runner, root: Path = ROOT, *, privileged=False) -> Identity
     # Root-owned private keys stay private. The existing fixed read-only probe
     # returns status only; it accepts no caller-selected paths.
     if root == ROOT and os.geteuid() != 0 and not privileged:
-        result = runner.run(['pkexec', '/usr/libexec/anduinos-grub-probe', 'identity'], timeout=60)
+        result = runner.run(
+            ['pkexec', '--disable-internal-agent', '/usr/libexec/anduinos-grub-probe', 'identity'],
+            timeout=60,
+        )
         try:
             if result.returncode:
                 raise ValueError(result.stderr.strip() or 'Signing identity inspection was not authorized')

@@ -637,7 +637,7 @@ def inspect_grub(runner=None, *, privileged=False, esp=boot_chain.ESP):
     if not packages_installed(runner):
         return GrubState(detail="AnduinOS GRUB and shim are not installed")
     if os.geteuid() != 0 and not privileged:
-        result = runner.run(["pkexec", PROBE], timeout=60)
+        result = runner.run(["pkexec", "--disable-internal-agent", PROBE], timeout=60)
         try:
             if result.returncode:
                 raise ValueError(result.stderr.strip() or "Bootloader inspection was not authorized")
