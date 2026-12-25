@@ -193,9 +193,35 @@ class FrontendPlanTests(unittest.TestCase):
             ],
             capture_output=True,
             text=True,
-            timeout=600,
+            timeout=720,
             check=False,
         )
+
+    def test_pkexec_probe_timeouts_exceed_worst_case_inner_sums(self):
+        from frontend import (
+            _PKEXEC_EXT4_INSPECT_TIMEOUT_SECONDS,
+            _PKEXEC_NTFS_INSPECT_TIMEOUT_SECONDS,
+            _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS,
+        )
+        from installer_core.ntfs_resize import (
+            NTFS_CHECK_TIMEOUT_SECONDS,
+            NTFS_INFO_TIMEOUT_SECONDS,
+            NTFS_PROBE_TIMEOUT_SECONDS,
+        )
+        from storage_probe_cli import PROBE_COMMAND_TIMEOUT_SECONDS
+
+        parted_inner = 2 * PROBE_COMMAND_TIMEOUT_SECONDS
+        ntfs_inner = (
+            PROBE_COMMAND_TIMEOUT_SECONDS
+            + NTFS_PROBE_TIMEOUT_SECONDS
+            + NTFS_CHECK_TIMEOUT_SECONDS
+            + NTFS_INFO_TIMEOUT_SECONDS
+        )
+        ext4_inner = PROBE_COMMAND_TIMEOUT_SECONDS + 3 * 1800
+
+        self.assertGreater(_PKEXEC_PARTED_MIN_TIMEOUT_SECONDS, parted_inner)
+        self.assertGreater(_PKEXEC_NTFS_INSPECT_TIMEOUT_SECONDS, ntfs_inner)
+        self.assertGreater(_PKEXEC_EXT4_INSPECT_TIMEOUT_SECONDS, ext4_inner)
 
     def test_storage_geometry_uses_only_the_polkit_probe_when_unprivileged(self):
         command = [
