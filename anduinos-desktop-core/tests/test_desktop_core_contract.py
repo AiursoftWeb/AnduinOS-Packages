@@ -79,6 +79,64 @@ class DesktopCoreContractTests(unittest.TestCase):
             "anduinos-desktop-core must accept any virtual time-daemon while preferring systemd-timesyncd",
         )
 
+    def test_audio_firmware_overrides_are_scoped_to_legacy_suites_only(self):
+        tree = ET.parse(PACKAGE_ROOT / "anduinos-desktop-core.aosproj")
+        expected_legacy_conditions = {
+            "'$(Suite)' == 'noble-addon'",
+            "'$(Suite)' == 'resolute-addon'",
+            "'$(Suite)' == 'stonking-addon'",
+        }
+
+        for tag, include in (
+            ("Dependency", "firmware-sof-anduinos | firmware-sof-signed"),
+            ("Dependency", "alsa-ucm-conf-anduinos | alsa-ucm-conf"),
+            ("Recommend", "firmware-sof-anduinos"),
+            ("Recommend", "alsa-ucm-conf-anduinos"),
+        ):
+            elems = [
+                elem
+                for elem in tree.findall(f".//{tag}")
+                if elem.attrib.get("Include") == include
+            ]
+            conditions = {elem.attrib.get("Condition", "") for elem in elems}
+            self.assertEqual(
+                conditions,
+                expected_legacy_conditions,
+                f"{tag} {include!r} must be scoped strictly to legacy suites "
+                "(noble, resolute, stonking) so 27.04+ uses official Ubuntu packages",
+            )
+            self.assertEqual(
+                len(elems),
+                len(expected_legacy_conditions),
+                f"{tag} {include!r} should have one single-clause Condition per legacy suite",
+            )
+
+        # Ensure every future suite beyond legacy explicitly gets official packages
+        # if/when added to TargetSuites.
+        target_suites = set(
+            (tree.findtext(".//TargetSuites") or "").split()
+        )
+        future_suites = target_suites - {"noble-addon", "resolute-addon", "stonking-addon"}
+        for suite in future_suites:
+            cond = f"'$(Suite)' == '{suite}'"
+            for tag, official in (
+                ("Dependency", "firmware-sof-signed"),
+                ("Dependency", "alsa-ucm-conf"),
+                ("Recommend", "firmware-sof-signed"),
+                ("Recommend", "alsa-ucm-conf"),
+            ):
+                matched = [
+                    elem
+                    for elem in tree.findall(f".//{tag}")
+                    if elem.attrib.get("Include") == official
+                    and elem.attrib.get("Condition") == cond
+                ]
+                self.assertEqual(
+                    len(matched),
+                    1,
+                    f"Post-stonking suite {suite!r} must declare {tag} {official!r}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

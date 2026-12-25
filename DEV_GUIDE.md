@@ -145,7 +145,18 @@ Before adding a suite, confirm that the package still serves that release.
 One-shot migration and transitional compatibility packages should target only
 releases with that legacy upgrade path, not every new suite. For example,
 `anduinos-dracut-migration` is Resolute-only; Stonking already starts with
-Dracut. Retire such helpers when their supported migration path ends.
+Dracut. Similarly, `alsa-ucm-conf-anduinos` and `firmware-sof-anduinos` are
+frozen to legacy suites (`noble-addon`, `resolute-addon`, `stonking-addon`) and
+**retired for Ubuntu 27.04 and all later suites**: do not add 27.04+ to their
+`TargetSuites`. In `anduinos-desktop-core`, the legacy `-anduinos` audio
+entries are already scoped exclusively to `noble`/`resolute`/`stonking`, and
+its contract test requires any new suite beyond `stonking-addon` to declare
+Ubuntu's official `alsa-ucm-conf` and `firmware-sof-signed` (`Depends` and
+`Recommends`) directly (when onboarding 27.04, also update
+`anduinos-driver-center`'s audio package checks in
+`src/anduinos_driver_center/core.py` and `scripts/driver-helper` to accept and
+install the upstream package names). Retire such helpers and overrides when
+their supported legacy suites end.
 
 Keep `TargetSuites`, `TargetArchitectures`, conditional inputs, and upstream
 suite mappings consistent. Declare only targets the package supports.

@@ -100,8 +100,8 @@ User **cannot** install both.  Dpkg removes the Ubuntu package at install time.
 | 11 | `anduinos-gnome-extensions` | `gnome-shell-ubuntu-extensions` | yes | Metapackage — AnduinOS-curated extension set |
 | 13 | `anduinos-software-properties-common` | `software-properties-common` | yes | Patches `add-apt-repository` → `--distro=ubuntu` |
 | 15 | `firefox-anduinos` | `firefox` | — | Mozilla Apt `.deb`, not the snap wrapper |
-| 16 | `firmware-sof-anduinos` | `firmware-sof-signed` | yes | Newer Intel SOF from `thesofproject/sof-bin` (monthly stable refresh while Ubuntu 26.04 LTS stays frozen on `2025.12`) |
-| 17 | `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | yes | Pinned at `2026-11-16` (`Syntax <= 8` cap); **scheduled for 2027-04 retirement review** once Ubuntu SRUs catch up |
+| 16 | `firmware-sof-anduinos` | `firmware-sof-signed` | yes | Legacy suites only (`noble`/`resolute`/`stonking`); monthly stable refresh from `thesofproject/sof-bin` while 26.04 LTS stays frozen on `2025.12`. **Retired for Ubuntu 27.04+** (use official `firmware-sof-signed`) |
+| 17 | `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | yes | Legacy suites only (`noble`/`resolute`/`stonking`), pinned at `2026-11-16` (`Syntax <= 8` cap). **Retired for Ubuntu 27.04+** (use official `alsa-ucm-conf`) |
 | 18 | `plymouth-anduinos` | `plymouth-theme-spinner` | yes | Boot splash in `themes/anduinos/` namespace |
 | 19 | `gnome-shell-extension-appindicator-anduinos` | `gnome-shell-extension-appindicator` | yes | Same UUID: `appindicatorsupport@rgcjonas.gmail.com` |
 | 20 | `gnome-shell-extension-dash-to-panel-anduinos` | `gnome-shell-extension-dash-to-panel` | yes | Same UUID: `dash-to-panel@jderose9.github.com` |
@@ -118,8 +118,8 @@ to switch back.
 | Preferred (AnduinOS) | Fallback options | Line | Notes |
 |---|---|---|---|
 | `anduinos-session` | `ubuntu-session` \| `gnome-session` | 52 | |
-| `firmware-sof-anduinos` | `firmware-sof-signed` | 81 | |
-| `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | 82 | |
+| `firmware-sof-anduinos` | `firmware-sof-signed` | 107–109 | Legacy suites (`noble`/`resolute`/`stonking`) only; Ubuntu 27.04+ depends on & recommends official `firmware-sof-signed` directly |
+| `alsa-ucm-conf-anduinos` | `alsa-ucm-conf` | 110–112 | Legacy suites (`noble`/`resolute`/`stonking`) only; Ubuntu 27.04+ depends on & recommends official `alsa-ucm-conf` directly |
 | `anduinos-wallpapers` | `ubuntu-wallpapers` | — | `Provides` only — `gnome-shell` hard-depends on `ubuntu-wallpapers`, satisfied without pulling the real package |
 
 ---
@@ -368,7 +368,7 @@ Compare upstream HEAD with the pinned commit in each `download.sh`, then select 
 
 For **ALSA UCM Conf**, check the upstream `configure.ac` for the version. For **Fluent** packages, check [GitHub releases](https://github.com/vinceliuice/Fluent-gtk-theme/releases) for the current upstream version (informational — not encoded in PackageVersion).
 
-> **⚠️ ALSA UCM2 Syntax compatibility trap:** Do **not** blindly advance `alsa-ucm-conf-anduinos` to upstream `HEAD`. Upstream UCM2 profiles can adopt a newer `Syntax N` level (for example, commit `4bbf5cc` bumped `HDA.conf` and `sof-hda-dsp.conf` to `Syntax 10` for an unreleased `alsa-lib`) before Ubuntu's `libasound2t64` supports it (Resolute `1.2.15.3` and Stonking `1.2.16.1` support up to `Syntax 8`), which causes `alsaucm` to fail with `Incompatible syntax` (`-22`) and breaks Intel SOF/HDA audio routing on real hardware. Keep `MAX_UCM_SYNTAX` in `alsa-ucm-conf-anduinos/download.sh` aligned with target suites' `libasound2t64`, keep `scripts/verify-ucm-syntax.py` enforced, and verify `sudo alsaucm listcards` on a real machine after upgrading.
+> **⚠️ ALSA UCM2 Syntax compatibility trap & 27.04+ retirement:** `alsa-ucm-conf-anduinos` is **frozen to legacy suites (`noble-addon`, `resolute-addon`, `stonking-addon`) and retired for Ubuntu 27.04+**—do **not** add 27.04 or newer suites to its `TargetSuites` (`anduinos-desktop-core` scopes the legacy entries strictly to `noble`/`resolute`/`stonking`, and its contract test enforces declaring official `alsa-ucm-conf` for any new suite). For legacy suites, do **not** blindly advance `alsa-ucm-conf-anduinos` to upstream `HEAD`: upstream UCM2 profiles can adopt a newer `Syntax N` level (for example, commit `4bbf5cc` bumped `HDA.conf` and `sof-hda-dsp.conf` to `Syntax 10` for an unreleased `alsa-lib`) before Ubuntu's `libasound2t64` supports it (Resolute `1.2.15.3` and Stonking `1.2.16.1` support up to `Syntax 8`), which causes `alsaucm` to fail with `Incompatible syntax` (`-22`) and breaks Intel SOF/HDA audio routing on real hardware. Keep `MAX_UCM_SYNTAX` in `alsa-ucm-conf-anduinos/download.sh` aligned with target suites' `libasound2t64`, keep `scripts/verify-ucm-syntax.py` enforced, and verify `sudo alsaucm listcards` on a real machine after upgrading.
 
 ##### B.2 Apply the update
 
@@ -458,7 +458,9 @@ Check their upstream stable tags monthly. Upgrade only when a new stable tag car
 
 #### C. Firmware SOF (Version-Pinned Tarball)
 
-`firmware-sof-anduinos` replaces Ubuntu's SOF firmware with a newer Intel `sof-bin` release tarball.
+`firmware-sof-anduinos` replaces Ubuntu's SOF firmware with a newer Intel `sof-bin` release tarball on legacy suites (`noble-addon`, `resolute-addon`, `stonking-addon`).
+
+> **⚠️ Retired for Ubuntu 27.04+:** Do **not** add Ubuntu 27.04 or any later suite to `firmware-sof-anduinos`'s `TargetSuites` or `UpstreamSuiteMapping`. `anduinos-desktop-core` scopes the legacy entries strictly to `noble`/`resolute`/`stonking`, and its contract test enforces declaring Ubuntu's official `firmware-sof-signed` directly for any suite after `stonking-addon`. Keep monthly updates strictly for existing legacy suites (especially 2.0 LTS / Resolute, where Ubuntu stays frozen on `2025.12`).
 
 > **⚠️ Version sync trap:** When upgrading `SOF_VERSION` in `download.sh`, also increment the Debian revision in `.aosproj` (`PackageVersion`) so CI publishes a new package. Keep the existing AnduinOS version and suite suffix conventions.
 
@@ -742,7 +744,9 @@ For a new OS point release, follow the
 
 **Bottom line:** Check the pinned upstreams, DING zip IDs, GNOME version map, and `prod` Firefox freshness monthly. Any changed package needs a higher `<PackageVersion>` before CI publishes it; unchanged published versions are skipped.
 
-**Upstream-override retirement & reuse policy:** Prefer reusing actively maintained Debian/Ubuntu packages directly (e.g., `steam-devices`) instead of maintaining duplicate wrappers. Among existing hardware overrides: keep `firmware-sof-anduinos` refreshed monthly from stable `thesofproject/sof-bin` releases while Ubuntu 26.04 LTS remains frozen on `2025.12`; re-evaluate retiring `alsa-ucm-conf-anduinos` in **2027-04** (currently capped at `2026-11-16` by `libasound2t64` UCM2 `Syntax <= 8` while Canonical ships ongoing SRUs); and keep `anduinos-xbox-controller-driver` (`xpadneo`) while Ubuntu 26.04 LTS lacks `xpadneo-dkms`, re-evaluating upstream `xpadneo-dkms` (introduced in 26.10) alongside the **2027-04** review.
+**Upstream-override retirement & reuse policy:** Prefer reusing actively maintained Debian/Ubuntu packages directly (e.g., `steam-devices`, `gamemode`) instead of maintaining duplicate wrappers. Among existing hardware overrides:
+- **`alsa-ucm-conf-anduinos` & `firmware-sof-anduinos` — retired starting with Ubuntu 27.04 (next suite after `stonking-addon`):** Do **not** publish either package to 27.04 or any newer suite (`TargetSuites` stays frozen at `noble-addon resolute-addon stonking-addon`). In `anduinos-desktop-core`, the legacy `-anduinos` `Depends` and `Recommends` are already scoped strictly to `noble`/`resolute`/`stonking`, and its contract test (`test_desktop_core_contract.py`) requires any newer suite added to `TargetSuites` to depend on and recommend Ubuntu's official `alsa-ucm-conf` and `firmware-sof-signed` directly. When onboarding 27.04, also update `anduinos-driver-center` (`src/anduinos_driver_center/core.py` and `scripts/driver-helper`) to accept and install the official upstream audio packages. On legacy suites, continue refreshing `firmware-sof-anduinos` monthly while Ubuntu 26.04 LTS stays frozen on `2025.12`, and re-evaluate in **2027-04** whether 26.04 LTS SRUs also allow retiring `alsa-ucm-conf-anduinos` on legacy suites.
+- **`anduinos-xbox-controller-driver` (`xpadneo`):** Keep while Ubuntu 26.04 LTS lacks `xpadneo-dkms`, and re-evaluate upstream `xpadneo-dkms` (introduced in 26.10) alongside the **2027-04** review.
 
 ---
 

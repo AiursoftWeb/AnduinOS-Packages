@@ -88,10 +88,28 @@
     <Dependency Include="ibus" />
 
     <!-- ============================================================
-         Firmware sof and alsa-ucm-conf: for audio on Intel devices
+         Firmware SOF and ALSA UCM: audio support on Intel devices.
+         RETIREMENT POLICY (Ubuntu 27.04+ / post-stonking):
+         firmware-sof-anduinos and alsa-ucm-conf-anduinos are frozen to
+         legacy suites (noble / resolute / stonking) only. When adding
+         Ubuntu 27.04 or any newer suite to TargetSuites:
+           1. Do NOT add the new suite to firmware-sof-anduinos or
+              alsa-ucm-conf-anduinos TargetSuites.
+           2. Add official Ubuntu package entries for the new suite here
+              and in <Recommend> below:
+                <Dependency Include="firmware-sof-signed" Condition="'$(Suite)' == '<new>-addon'" />
+                <Dependency Include="alsa-ucm-conf" Condition="'$(Suite)' == '<new>-addon'" />
+              (Keep conditions to 1-2 clauses: Apkg 10.0.x ConditionEvaluator
+              does not recursively parse 3+ chained and/or clauses.)
+           3. Update anduinos-driver-center (core.py & scripts/driver-helper)
+              to accept and install the official upstream package names.
          ============================================================ -->
-    <Dependency Include="firmware-sof-anduinos | firmware-sof-signed" />
-    <Dependency Include="alsa-ucm-conf-anduinos | alsa-ucm-conf" />
+    <Dependency Include="firmware-sof-anduinos | firmware-sof-signed" Condition="'$(Suite)' == 'noble-addon'" />
+    <Dependency Include="firmware-sof-anduinos | firmware-sof-signed" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Dependency Include="firmware-sof-anduinos | firmware-sof-signed" Condition="'$(Suite)' == 'stonking-addon'" />
+    <Dependency Include="alsa-ucm-conf-anduinos | alsa-ucm-conf" Condition="'$(Suite)' == 'noble-addon'" />
+    <Dependency Include="alsa-ucm-conf-anduinos | alsa-ucm-conf" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Dependency Include="alsa-ucm-conf-anduinos | alsa-ucm-conf" Condition="'$(Suite)' == 'stonking-addon'" />
 
     <!-- ============================================================
          Power Management
@@ -121,10 +139,18 @@
     <Recommend Include="anduinos-session" />
 
     <!-- ============================================================
-         Recommends: Brand firmware & audio config
+         Recommends: Intel SOF firmware & ALSA UCM audio config.
+         Scoped explicitly to legacy suites (noble / resolute / stonking).
+         For Ubuntu 27.04 and every later suite, add <Recommend> for the
+         official Ubuntu packages (firmware-sof-signed and alsa-ucm-conf)
+         instead of the retired -anduinos overrides.
          ============================================================ -->
-    <Recommend Include="firmware-sof-anduinos" />
-    <Recommend Include="alsa-ucm-conf-anduinos" />
+    <Recommend Include="firmware-sof-anduinos" Condition="'$(Suite)' == 'noble-addon'" />
+    <Recommend Include="firmware-sof-anduinos" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="firmware-sof-anduinos" Condition="'$(Suite)' == 'stonking-addon'" />
+    <Recommend Include="alsa-ucm-conf-anduinos" Condition="'$(Suite)' == 'noble-addon'" />
+    <Recommend Include="alsa-ucm-conf-anduinos" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="alsa-ucm-conf-anduinos" Condition="'$(Suite)' == 'stonking-addon'" />
 
     <!-- ============================================================
          Recommends: GNOME menus & terminal
