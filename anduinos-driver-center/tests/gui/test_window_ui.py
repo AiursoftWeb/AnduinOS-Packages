@@ -1569,5 +1569,60 @@ class WindowScanTests(unittest.TestCase):
                 self.assertEqual([w for w in descendants(multi_page) if isinstance(w, Adw.ExpanderRow)], [])
                 # No dead warning banner when neither option is installed and device is healthy.
                 self.assertEqual([w for w in descendants(multi_page) if isinstance(w, Adw.Banner)], [])
+
+                # 7. Multi-package DMI OEM device (e.g. ThinkPad lenovo-cfgservice + lenovo-fccunlock):
+                #    renders independent state rows with ZERO warning banner when both or one is installed.
+                thinkpad_dmi = HardwareDevice(
+                    "/sys/devices/virtual/dmi/id",
+                    "LENOVO",
+                    "ThinkPad X1 Carbon Gen 12",
+                    modalias="dmi:bvnLENOVO:bvrN3AET:pvrThinkPadX1",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=True,
+                    options=(
+                        DriverOption("lenovo-cfgservice", "distro free", free=True, installed=True, active=True, requires_secure_boot=False),
+                        DriverOption("lenovo-fccunlock", "distro free", free=True, installed=False, active=False, requires_secure_boot=False),
+                    ),
+                    kind=DeviceKind.SYSTEM,
+                )
+                window._apply_scan(
+                    GraphicsScan(devices=(thinkpad_dmi,), intel=intel_snap),
+                    unready_sb, xbox, dkms, audio_ok, printing_ok, recovery, EncryptionState(),
+                )
+                tp_page = window.stack.get_child_by_name("graphics-0")
+                self.assertEqual([w for w in descendants(tp_page) if isinstance(w, Adw.Banner)], [])
+                self.assertEqual(
+                    [w.get_title() for w in descendants(tp_page) if isinstance(w, Adw.ActionRow)],
+                    ["lenovo-cfgservice", "lenovo-fccunlock"],
+                )
+                tp_btns = [w for w in descendants(tp_page) if isinstance(w, Gtk.Button) and w.get_label() == "Install Driver"]
+                self.assertEqual(len(tp_btns), 1)
+                with patch.object(window, "_run_action") as run_action:
+                    tp_btns[0].emit("clicked")
+                run_action.assert_called_once_with(tp_btns[0], ["install", "lenovo-fccunlock"])
+
+                # 8. Uninstalled Broadcom Wi-Fi with no bound kernel driver shows ONLY ONE Install Driver button.
+                bcm_unbound = HardwareDevice(
+                    "/sys/devices/pci0000:00/0000:02:00.0",
+                    "Broadcom Inc.",
+                    "BCM4360",
+                    modalias="pci:v000014E4d000043A0bc02sc80i00",
+                    active_driver=None,
+                    driver_state_known=True,
+                    active_driver_healthy=False,
+                    active_driver_error="No kernel driver is bound to this device",
+                    options=(DriverOption("bcmwl-kernel-source", "distro non-free", installed=False),),
+                    kind=DeviceKind.WIRELESS,
+                )
+                bcm_page = window._single_driver_page(bcm_unbound, ready_sb)
+                bcm_btns = [w.get_label() for w in descendants(bcm_page) if isinstance(w, Gtk.Button)]
+                self.assertEqual(bcm_btns, ["Install Driver"])
+
+                # 9. Installed IPU6 with missing DKMS module AND unready Secure Boot shows ONLY ONE Secure Boot button.
+                broken_sb_page = window._single_driver_page(ipu6_missing_dkms, unready_sb)
+                self.assertEqual([w for w in descendants(broken_sb_page) if isinstance(w, Adw.Banner)], [])
+                sb_row_btns = [w.get_label() for w in descendants(broken_sb_page) if isinstance(w, Gtk.Button)]
+                self.assertEqual(sb_row_btns, ["Secure Boot"])
             finally:
                 window.destroy()

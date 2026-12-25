@@ -1038,6 +1038,8 @@ driver   : intel-usbio-dkms - distro free
             self.assertEqual(usb_dev.device_kind, DeviceKind.CAMERA)
             self.assertEqual(usb_dev.active_driver, "usbio")
             self.assertTrue(usb_dev.options[0].active)
+            with patch("anduinos_driver_center.core._", side_effect=lambda s: s):
+                self.assertEqual(usb_dev.title, "Intel Camera (USBIO)")
 
             # Without sysfs node, USB path MUST NOT fall back to ancestor PCI controller xhci_hcd.
             usb_missing = parse_ubuntu_driver_devices(
@@ -1061,23 +1063,32 @@ driver   : intel-vision-dkms - distro free
             )[0]
             self.assertEqual(acpi_dev.active_driver, "intel_cvs")
             self.assertTrue(acpi_dev.options[0].active)
+            with patch("anduinos_driver_center.core._", side_effect=lambda s: s):
+                self.assertEqual(acpi_dev.title, "Intel Camera (Vision)")
 
-            # DMI userspace OEM package has no kernel driver yet is known & healthy.
+            # DMI userspace OEM packages are independent: both installed -> both active!
             dmi_output = """== /sys/devices/virtual/dmi/id ==
 modalias : dmi:bvnLENOVO:bvrN3AET:pvrThinkPadX1
 vendor   : LENOVO
 model    : ThinkPad X1 Carbon Gen 12
 driver   : lenovo-cfgservice - distro free
+driver   : lenovo-fccunlock - distro free
 """
-            dmi_installed = parse_ubuntu_driver_devices(
+            dmi_both = parse_ubuntu_driver_devices(
+                dmi_output, FakeRunner(installed={"lenovo-cfgservice", "lenovo-fccunlock"})
+            )[0]
+            self.assertEqual(dmi_both.device_kind, DeviceKind.SYSTEM)
+            self.assertTrue(dmi_both.driver_state_known)
+            self.assertTrue(dmi_both.active_driver_healthy)
+            self.assertIsNone(dmi_both.active_driver)
+            self.assertTrue(all(opt.active for opt in dmi_both.options))
+            self.assertTrue(all(not opt.requires_secure_boot for opt in dmi_both.options))
+
+            dmi_partial = parse_ubuntu_driver_devices(
                 dmi_output, FakeRunner(installed={"lenovo-cfgservice"})
             )[0]
-            self.assertEqual(dmi_installed.device_kind, DeviceKind.SYSTEM)
-            self.assertTrue(dmi_installed.driver_state_known)
-            self.assertTrue(dmi_installed.active_driver_healthy)
-            self.assertIsNone(dmi_installed.active_driver)
-            self.assertTrue(dmi_installed.options[0].active)
-            self.assertFalse(dmi_installed.options[0].requires_secure_boot)
+            self.assertTrue(dmi_partial.options[0].active)
+            self.assertFalse(dmi_partial.options[1].active)
 
     def test_vmware_and_broadcom_active_matching_checks_actual_bound_driver(self):
         vm_output = """== /sys/devices/pci0000:00/0000:00:0f.0 ==
