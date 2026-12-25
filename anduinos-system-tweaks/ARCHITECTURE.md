@@ -77,3 +77,28 @@ Workstation). Desktop responsiveness under memory pressure is owned by the
 existing `anduinos-uresourced` (`session.slice` `MemoryMin`) + Zram +
 `systemd-oomd` stack. Re-evaluate only if mainline MGLRU introduces
 cgroup-scoped OOM selection rather than global single-PID `out_of_memory()`.
+
+## Deliberate Non-Goal: `kernel.nmi_watchdog` Stays at `1`
+
+Do **not** add `kernel.nmi_watchdog = 0` to `60-anduinos-tweaks.conf` to chase
+PowerTOP "Good" flags or mimic desktop tuning scripts.
+
+- **Does not wake idle CPUs from deep C-states:** In mainline
+  `kernel/watchdog_perf.c`, the x86 hard-lockup detector counts **unhalted CPU
+  cycles** via PMU—the counter pauses when cores enter C1–C10 idle states. On a
+  20-thread workstation (`ms`, 4+ days uptime), `/proc/interrupts` recorded
+  only **1 NMI in 5 seconds across all 20 CPUs** (averaging 1 NMI every 4–20
+  minutes per core vs. 20,000+ regular timer interrupts). Modern Intel/AMD idle
+  power savings are negligible (~0–0.1 W).
+- **Preserves hard-lockup diagnostics with zero reboot risk:** Ubuntu ships
+  `kernel.hardlockup_panic = 0`, so the NMI watchdog logs stack traces if a
+  GPU/Wi-Fi driver or spinlock freezes a core with interrupts disabled, without
+  forcing a reboot. Disabling it leaves only `soft_watchdog`, turning hard
+  lockups into silent hangs with empty journals.
+- **Cross-architecture hygiene:** `anduinos-system-tweaks` is `Architecture:
+  all`; `/proc/sys/kernel/nmi_watchdog` does not exist on ARM64 or PMU-less
+  guests (and KVM guests already default to `0` in mainline Linux).
+
+Keep the upstream default `1` (matching Ubuntu, Fedora, Pop!_OS, and Zorin OS).
+Developers who need every hardware PMU counter for `perf` can override locally
+in `/etc/sysctl.d/95-custom-watchdog.conf` with `-kernel.nmi_watchdog = 0`.
