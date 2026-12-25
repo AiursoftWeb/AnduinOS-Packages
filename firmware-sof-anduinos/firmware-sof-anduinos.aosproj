@@ -11,6 +11,12 @@
          /usr/share/doc/firmware-sof-signed/copyright in the installed package. -->
     <LicenseType>Various</LicenseType>
     <TargetDistro>anduinos</TargetDistro>
+    <!-- RETIRED FOR NEW SUITES (Ubuntu 27.04+ / post-stonking):
+         Do NOT add Ubuntu 27.04 or any later suite to TargetSuites or
+         UpstreamSuiteMapping. This override is frozen to legacy suites
+         (noble, resolute, stonking) only; newer suites use Ubuntu's official
+         firmware-sof-signed directly via anduinos-desktop-core (see
+         README.md and DEV_GUIDE.md). -->
     <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
