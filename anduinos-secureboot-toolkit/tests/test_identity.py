@@ -165,7 +165,7 @@ class IdentityTests(unittest.TestCase):
             with patch.object(identity.os, 'geteuid', return_value=1000):
                 state = identity.inspect_identity(CallableRunner(run))
             self.assertEqual(state.usable, expected)
-        self.assertEqual(calls, [['pkexec', '/usr/libexec/anduinos-grub-probe', 'identity']] * 5)
+        self.assertEqual(calls, [['pkexec', '--disable-internal-agent', '/usr/libexec/anduinos-grub-probe', 'identity']] * 5)
 
     def test_prepare_retries_same_identity_and_never_runs_driver_or_boot_commands(self):
         key, cert = self.candidate()

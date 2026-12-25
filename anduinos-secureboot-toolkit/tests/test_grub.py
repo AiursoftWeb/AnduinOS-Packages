@@ -82,6 +82,38 @@ class GrubArchitectureTests(unittest.TestCase):
                 for preserved in ("os-prober", "memtest86+", "anduinos-desktop"):
                     self.assertNotIn(preserved, packages)
 
+    def test_unprivileged_grub_probe_never_spawns_tty_agent_and_policy_is_non_interactive(self):
+        import xml.etree.ElementTree as ET
+
+        calls = []
+
+        def run(command, timeout=10):
+            calls.append(list(command))
+            if command[:2] == ["dpkg", "--print-architecture"]:
+                return subprocess.CompletedProcess(command, 0, "amd64\n", "")
+            if command[0] == "dpkg-query":
+                return subprocess.CompletedProcess(command, 0, "installed\n", "")
+            return subprocess.CompletedProcess(
+                command, 127, "", "Error executing command as another user: No authentication agent found.\n"
+            )
+
+        runner = Mock()
+        runner.run.side_effect = run
+        with patch.object(grub.os, "geteuid", return_value=1000):
+            state = grub.inspect_grub(runner)
+
+        self.assertIn(["pkexec", "--disable-internal-agent", grub.PROBE], calls)
+        self.assertTrue(state.installed)
+        self.assertEqual(state.deployment, "unknown")
+
+        policy_path = Path(__file__).resolve().parents[1] / "data/com.anduinos.GrubProbe.policy"
+        root = ET.fromstring(policy_path.read_text(encoding="utf-8"))
+        defaults = root.find(".//action[@id='com.anduinos.grub-probe.inspect']/defaults")
+        self.assertIsNotNone(defaults)
+        self.assertEqual(defaults.findtext("allow_any"), "no")
+        self.assertEqual(defaults.findtext("allow_inactive"), "no")
+        self.assertEqual(defaults.findtext("allow_active"), "yes")
+
 
 class GrubSigningTests(unittest.TestCase):
     architecture = "amd64"
