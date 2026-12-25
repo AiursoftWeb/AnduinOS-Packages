@@ -1,0 +1,59 @@
+Upstream: https://github.com/vinceliuice/Fluent-gtk-theme/pull/240
+Subject: Use min-height on .popup-separator-menu-item so labeled separators are not clipped
+
+GNOME Shell's PopupSeparatorMenuItem(text) and ArcMenu's alphabetical section
+headers (A, B, C, ...) place a visible St.Label inside .popup-separator-menu-item.
+Fixed height (4px normal / 2px compact) collapses the content box to 0px and clips
+the label in both Light and Dark themes. Switching to min-height keeps empty
+separators identical at 4px / 2px while letting labeled separators expand cleanly.
+
+Remove once FLUENT_GTK_COMMIT advances to a commit containing PR #240.
+
+diff --git a/src/gnome-shell/sass/_common-3-28.scss b/src/gnome-shell/sass/_common-3-28.scss
+--- a/src/gnome-shell/sass/_common-3-28.scss
++++ b/src/gnome-shell/sass/_common-3-28.scss
+@@ -820,7 +820,7 @@
+   border: none;
+   padding: 0 0;
+   margin: 0 0;
+-  height: $container_padding - 2px;
++  min-height: $container_padding - 2px;
+ 
+   .popup-separator-menu-item-separator {
+     //-margin-horizontal: 24px;
+diff --git a/src/gnome-shell/sass/widgets/_popovers-42.scss b/src/gnome-shell/sass/widgets/_popovers-42.scss
+--- a/src/gnome-shell/sass/widgets/_popovers-42.scss
++++ b/src/gnome-shell/sass/widgets/_popovers-42.scss
+@@ -161,7 +161,7 @@
+   border: none;
+   padding: 0 0;
+   margin: 0 0;
+-  height: $container_padding - 2px;
++  min-height: $container_padding - 2px;
+ 
+   .popup-separator-menu-item-separator {
+     //-margin-horizontal: 24px;
+diff --git a/src/gnome-shell/sass/widgets/_popovers-47.scss b/src/gnome-shell/sass/widgets/_popovers-47.scss
+--- a/src/gnome-shell/sass/widgets/_popovers-47.scss
++++ b/src/gnome-shell/sass/widgets/_popovers-47.scss
+@@ -152,7 +152,7 @@
+   border: none;
+   padding: 0 0;
+   margin: 0 0;
+-  height: $container_padding - 2px;
++  min-height: $container_padding - 2px;
+ 
+   .popup-separator-menu-item-separator {
+     //-margin-horizontal: 24px;
+diff --git a/src/gnome-shell/sass/widgets/_popovers.scss b/src/gnome-shell/sass/widgets/_popovers.scss
+--- a/src/gnome-shell/sass/widgets/_popovers.scss
++++ b/src/gnome-shell/sass/widgets/_popovers.scss
+@@ -144,7 +144,7 @@
+   border: none;
+   padding: 0 0;
+   margin: 0 0;
+-  height: $container_padding - 2px;
++  min-height: $container_padding - 2px;
+ 
+   .popup-separator-menu-item-separator {
+     //-margin-horizontal: 24px;
