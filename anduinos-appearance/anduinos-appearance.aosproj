@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-appearance</PackageName>
-    <PackageVersion>2.1.1-10+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-11+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Appearance — choose Classic, Separated, Centered or GNOME layouts</PackageDescription>
     <Section>utils</Section>
@@ -47,7 +47,8 @@
 
   <ItemGroup>
     <AppStreamApplication Include="data/anduinos-appearance.desktop" Icon="data/anduinos-appearance.svg" />
-    <AppStreamScreenshot Include="screenshots/taskbar-style.png" Default="true" Caption="Choose a desktop layout and taskbar position that matches your workflow" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/theme-and-wallpaper.png" Default="true" Caption="Choose light or dark mode, accent colors, icon themes, and wallpapers" Environment="GNOME:dark" />
+    <AppStreamScreenshot Include="screenshots/taskbar-style.png" Caption="Choose a desktop layout and taskbar position that matches your workflow" Environment="GNOME:dark" />
     <AppStreamScreenshot Include="screenshots/panel-widgets.png" Caption="Customize taskbar size, behavior, and live panel indicators" Environment="GNOME:dark" />
   </ItemGroup>
 
