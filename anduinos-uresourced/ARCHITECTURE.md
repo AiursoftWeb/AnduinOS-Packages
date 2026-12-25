@@ -62,6 +62,11 @@ memory PSI for 20 seconds, and cancel base root/user@ monitoring. Administrator
 monitoring on other ancestors must still be considered. The switch does not
 change these boundaries, swap settings or existing GNOME notifications.
 
+Kernel MGLRU `/sys/kernel/mm/lru_gen/min_ttl_ms` is intentionally left at the
+mainline default `0` so global single-PID `kswapd0` OOM kills do not preempt
+cgroup-scoped `systemd-oomd` handling or available swap capacity; see
+[`anduinos-system-tweaks/ARCHITECTURE.md`](../anduinos-system-tweaks/ARCHITECTURE.md#deliberate-non-goal-mglru-min_ttl_ms-stays-at-0).
+
 ## Build
 
 Use APKG CLI 10.0.78 or later for the service management scripts and run
