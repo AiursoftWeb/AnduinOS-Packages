@@ -79,6 +79,13 @@ _PARTED_READ_ONLY_SUFFIX = ("unit", "B", "print", "free")
 # outer pkexec deadline wider so inner timeouts fire as root rather than making
 # unprivileged subprocess.run() SIGKILL setuid-root pkexec with EPERM.
 _PKEXEC_PARTED_MIN_TIMEOUT_SECONDS = 75
+# The Polkit helper runs lsblk (30s) + ntfs-3g.probe (30s) + ntfsresize --check
+# (300s) + ntfsresize --info (300s) = 660s worst-case; keep the outer pkexec
+# deadline wider so inner root timeouts fire cleanly instead of hitting EPERM
+# and leaving an orphaned root ntfsresize scanning a slow disk.
+_PKEXEC_NTFS_INSPECT_TIMEOUT_SECONDS = 720
+# The Polkit helper runs lsblk (30s) + dumpe2fs/e2fsck/resize2fs (3 * 1800s) = 5430s.
+_PKEXEC_EXT4_INSPECT_TIMEOUT_SECONDS = 5500
 
 
 def _run_pkexec(
@@ -209,7 +216,11 @@ def probe_partition_resize(
             command,
             capture_output=True,
             text=True,
-            timeout=5500 if filesystem == "ext4" else 600,
+            timeout=(
+                _PKEXEC_EXT4_INSPECT_TIMEOUT_SECONDS
+                if filesystem == "ext4"
+                else _PKEXEC_NTFS_INSPECT_TIMEOUT_SECONDS
+            ),
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired) as error:

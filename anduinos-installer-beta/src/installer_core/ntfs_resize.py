@@ -15,6 +15,10 @@ MIB = 1024 * 1024
 GIB = 1024 * MIB
 NTFS_PROBE = "/usr/bin/ntfs-3g.probe"
 NTFS_RESIZE = "/usr/sbin/ntfsresize"
+NTFS_PROBE_TIMEOUT_SECONDS = 30
+NTFS_CHECK_TIMEOUT_SECONDS = 300
+NTFS_INFO_TIMEOUT_SECONDS = 300
+NTFS_DRY_RUN_TIMEOUT_SECONDS = 1800
 _MINIMUM_RE = re.compile(r"You might resize at\s+([0-9]+)\s+bytes", re.I)
 _MFT_RELOCATION_RE = re.compile(r"Relocate record\s+0(?::|\s)", re.I)
 
@@ -72,7 +76,7 @@ def inspect_ntfs_resize(
     probe = _run_read_only(
         run,
         (NTFS_PROBE, "--readwrite", device),
-        timeout=30,
+        timeout=NTFS_PROBE_TIMEOUT_SECONDS,
         environment=environment,
     )
     probe_failure = _probe_failure(probe.returncode)
@@ -91,7 +95,7 @@ def inspect_ntfs_resize(
     check = _run_read_only(
         run,
         (NTFS_RESIZE, "--check", "--no-action", device),
-        timeout=300,
+        timeout=NTFS_CHECK_TIMEOUT_SECONDS,
         environment=environment,
     )
     if check.returncode != 0:
@@ -108,7 +112,7 @@ def inspect_ntfs_resize(
     info = _run_read_only(
         run,
         (NTFS_RESIZE, "--info", "--no-action", device),
-        timeout=300,
+        timeout=NTFS_INFO_TIMEOUT_SECONDS,
         environment=environment,
     )
     if info.returncode != 0:
@@ -183,7 +187,7 @@ def inspect_ntfs_resize(
                 str(target_size_bytes),
                 device,
             ),
-            timeout=1800,
+            timeout=NTFS_DRY_RUN_TIMEOUT_SECONDS,
             environment=environment,
             input_text="n\n",
         )
