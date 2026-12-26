@@ -14,6 +14,12 @@ import sys
 XBOX_PACKAGE = "anduinos-xbox-controller-driver"
 CONTROLLER_RULES_PACKAGE = "steam-devices"
 AUDIO_PACKAGES = ("firmware-sof-anduinos", "alsa-ucm-conf-anduinos")
+FINGERPRINT_PACKAGES = (
+    "fprintd",
+    "libpam-fprintd",
+    "libfprint-2-2",
+    "libfprint-2-tod1",
+)
 PRINTING_PACKAGES = (
     "cups",
     "cups-client",
@@ -536,6 +542,15 @@ def install_audio(reinstall: bool = False) -> None:
     run([*command, *AUDIO_PACKAGES])
 
 
+def install_fingerprint(reinstall: bool = False) -> None:
+    apt_update()
+    command = ["apt-get", "install", "-y"]
+    if reinstall:
+        command.append("--reinstall")
+    run([*command, *FINGERPRINT_PACKAGES])
+    run(["systemctl", "restart", "fprintd.service"])
+
+
 def install_intel_acceleration(package: str) -> None:
     from anduinos_driver_center.driver_update import install
     from anduinos_driver_center.intel_graphics import (
@@ -684,6 +699,10 @@ def main(arguments: list[str]) -> int:
                 install_audio()
             case ["repair-audio"]:
                 install_audio(reinstall=True)
+            case ["install-fingerprint"]:
+                install_fingerprint()
+            case ["repair-fingerprint"]:
+                install_fingerprint(reinstall=True)
             case ["install-printing-support"]:
                 install_printing_support()
             case ["set-printing-enabled", "true"]:

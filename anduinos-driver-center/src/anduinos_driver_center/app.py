@@ -22,6 +22,12 @@ from .intel_graphics_ui import IntelGraphicsPage
 from .recovery import RecoveryState, bootloader_status, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
 from .encryption_ui import create_encryption_page, encryption_summary
+from .fingerprint import FingerprintState, fingerprint_state
+from .fingerprint_ui import (
+    create_fingerprint_page,
+    fingerprint_navigation_summary,
+    fingerprint_navigation_tone,
+)
 
 from .core import (
     AudioState,
@@ -497,12 +503,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
 
         def worker() -> None:
             result = scan_system()
+            fingerprint = fingerprint_state()
             recovery = RecoveryState(None, (), PackageState("anduinos-recovery-env", False, None),
                                      None, None, None)
             encryption = EncryptionState()
             if self.has_pro_entitlement:
                 recovery, encryption = recovery_state(), encryption_state()
-            GLib.idle_add(self._apply_scan, *result, recovery, encryption)
+            GLib.idle_add(self._apply_scan, *result, recovery, encryption, fingerprint)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -516,6 +523,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         printing: PrintingState,
         recovery: RecoveryState,
         encryption: EncryptionState | None = None,
+        fingerprint: FingerprintState | None = None,
     ) -> bool:
         graphics = list(graphics_scan.devices)
         self._graphics_scan = graphics_scan
@@ -527,6 +535,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self._printing = printing
         self._recovery = recovery
         self._encryption = encryption or EncryptionState()
+        self._fingerprint = fingerprint or FingerprintState()
         self.refresh_button.set_sensitive(True)
         self.device_list.set_sensitive(True)
         self._clear(self.device_list)
@@ -545,7 +554,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self.device_list.append(home_row)
         self.stack.add_named(
             self._home_page(graphics_scan, secure_boot, xbox, audio, printing, dkms,
-                            recovery, self._encryption),
+                            recovery, self._encryption, self._fingerprint),
             "home",
         )
 
@@ -693,6 +702,22 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         xbox_row.page_title = _("Xbox Controller")
         self.device_list.append(xbox_row)
         self.stack.add_named(self._xbox_page(xbox, secure_boot), "xbox")
+
+        if self._fingerprint.detected:
+            fingerprint_row = self._device_row(
+                "auth-fingerprint-symbolic",
+                _("Fingerprint Reader"),
+                fingerprint_navigation_summary(self._fingerprint),
+                section=section_hardware,
+                tone=fingerprint_navigation_tone(self._fingerprint),
+            )
+            fingerprint_row.page_name = "fingerprint"
+            fingerprint_row.page_title = _("Fingerprint Reader")
+            self.device_list.append(fingerprint_row)
+            self.stack.add_named(
+                create_fingerprint_page(self, self._fingerprint),
+                "fingerprint",
+            )
 
         firmware_snapshot = self._firmware_manager.snapshot
         firmware_row = self._device_row(
@@ -1168,6 +1193,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         dkms: DkmsState,
         recovery: RecoveryState,
         encryption: EncryptionState,
+        fingerprint: FingerprintState | None = None,
     ) -> Gtk.Widget:
         scroll = _scrolled_window()
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
@@ -1455,6 +1481,20 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 target="xbox",
                 button_label=_("Xbox Controller"),
                 on_click=lambda _b: self._select_page("xbox"),
+                suggested=True,
+            )
+        if fingerprint is not None and fingerprint.has_supported and not fingerprint.ready:
+            add_issue(
+                tone="warning",
+                icon="auth-fingerprint-symbolic",
+                badge_text=_("Needs attention"),
+                badge_class="warning-pill",
+                title=_("Fingerprint Reader"),
+                description=_("Support needs attention"),
+                chip_label=_("Fingerprint Reader"),
+                target="fingerprint",
+                button_label=_("Fingerprint Reader"),
+                on_click=lambda _b: self._select_page("fingerprint"),
                 suggested=True,
             )
         if fw_snapshot.error:
