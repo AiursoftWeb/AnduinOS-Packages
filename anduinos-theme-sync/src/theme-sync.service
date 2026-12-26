@@ -1,11 +1,10 @@
 [Unit]
-Description=Expose the selected GTK3 theme to Flatpak applications
+Description=Synchronize AnduinOS Fluent accent themes and Flatpak GTK3 theme bridge
 PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStartPre=/bin/sleep 5
 ExecStart=/usr/bin/anduinos-theme-sync
 Restart=on-failure
 RestartSec=5s

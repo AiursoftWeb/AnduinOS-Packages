@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// AnduinOS GTK3 Flatpak theme bridge
+// AnduinOS Theme Sync
 //
-// Watches org.gnome.desktop.interface::gtk-theme and publishes the selected
-// host GTK3 theme as a user-local, unmaintained Flatpak theme extension:
+// 1. Synchronizes AnduinOS Fluent GTK, icon, and GNOME Shell user-theme
+//    variants with org.gnome.desktop.interface::{color-scheme,accent-color}
+//    while preserving any custom non-Fluent themes chosen by the user.
+// 2. Watches org.gnome.desktop.interface::gtk-theme and publishes the selected
+//    host GTK3 theme as a user-local, unmaintained Flatpak theme extension:
 //
 //   $XDG_DATA_HOME/flatpak/extension/
 //     org.gtk.Gtk3theme.<theme>/<arch>/3.22/
@@ -24,7 +27,9 @@
 #include <string.h>
 #include <unistd.h>
 
+#ifndef FLATPAK_BIN
 #define FLATPAK_BIN "/usr/bin/flatpak"
+#endif
 #define GTK3_EXTENSION_BRANCH "3.22"
 #define LEGACY_THEME_DARK "Adwaita:dark"
 #define LEGACY_THEME_LIGHT "Adwaita:light"
@@ -32,10 +37,130 @@
 #define MARKER_GROUP "AnduinOS Theme Sync"
 #define MARKER_VERSION 1
 
+typedef struct {
+    const gchar *accent;
+    const gchar *suffix;
+} AccentMapping;
+
+// Exact 9-color mapping shared with anduinos-appearance/reconcile.py.
+static const AccentMapping ACCENT_MAPPINGS[] = {
+    {"blue", ""},
+    {"teal", "-teal"},
+    {"green", "-green"},
+    {"yellow", "-yellow"},
+    {"orange", "-orange"},
+    {"red", "-red"},
+    {"pink", "-pink"},
+    {"purple", "-purple"},
+    {"slate", "-grey"},
+};
+
 static GSettings *settings = NULL;
+static GSettings *user_theme_settings = NULL;
+static gboolean has_color_scheme_key = FALSE;
+static gboolean has_accent_color_key = FALSE;
 static GMainLoop *main_loop = NULL;
 static gchar *flatpak_arch = NULL;
 static guint retry_source_id = 0;
+
+static const gchar *accent_suffix(const gchar *accent) {
+    if (!accent || !*accent)
+        return "";
+
+    for (gsize i = 0; i < G_N_ELEMENTS(ACCENT_MAPPINGS); i++) {
+        if (g_str_equal(accent, ACCENT_MAPPINGS[i].accent))
+            return ACCENT_MAPPINGS[i].suffix;
+    }
+
+    return "";
+}
+
+static gboolean is_dark_color_scheme(const gchar *scheme) {
+    return scheme != NULL && g_str_equal(scheme, "prefer-dark");
+}
+
+static gboolean is_fluent_theme(const gchar *theme_name) {
+    return theme_name != NULL && g_str_has_prefix(theme_name, "Fluent");
+}
+
+static gchar *fluent_gtk_theme_for(const gchar *accent, gboolean dark) {
+    return g_strdup_printf("Fluent-round%s-%s", accent_suffix(accent),
+                           dark ? "Dark" : "Light");
+}
+
+static gchar *fluent_icon_theme_for(const gchar *accent, gboolean dark) {
+    return g_strdup_printf("Fluent%s-%s", accent_suffix(accent),
+                           dark ? "dark" : "light");
+}
+
+static void read_color_scheme_and_accent(gboolean *dark_out,
+                                         gchar **accent_out) {
+    g_autofree gchar *scheme = has_color_scheme_key
+        ? g_settings_get_string(settings, "color-scheme")
+        : g_strdup("prefer-dark");
+    *dark_out = is_dark_color_scheme(scheme);
+    *accent_out = has_accent_color_key
+        ? g_settings_get_string(settings, "accent-color")
+        : g_strdup("blue");
+}
+
+static gboolean update_fluent_setting(GSettings *target_settings,
+                                      const gchar *schema_label,
+                                      const gchar *key,
+                                      const gchar *desired) {
+    if (!target_settings || !desired)
+        return FALSE;
+
+    g_autofree gchar *current = g_settings_get_string(target_settings, key);
+    if (!is_fluent_theme(current))
+        return FALSE;
+
+    if (g_str_equal(current, desired))
+        return FALSE;
+
+    if (!g_settings_is_writable(target_settings, key)) {
+        g_message("Setting '%s::%s' is not writable; keeping '%s'",
+                  schema_label, key, current);
+        return FALSE;
+    }
+
+    if (!g_settings_set_string(target_settings, key, desired)) {
+        g_warning("Failed to update '%s::%s' to '%s'", schema_label, key,
+                  desired);
+        return FALSE;
+    }
+
+    g_message("Synchronized %s::%s: %s -> %s", schema_label, key, current,
+              desired);
+    return TRUE;
+}
+
+static void sync_accent_themes(void) {
+    gboolean dark = TRUE;
+    g_autofree gchar *accent = NULL;
+    read_color_scheme_and_accent(&dark, &accent);
+
+    g_autofree gchar *desired_gtk = fluent_gtk_theme_for(accent, dark);
+    g_autofree gchar *desired_icon = fluent_icon_theme_for(accent, dark);
+
+    update_fluent_setting(settings, "org.gnome.desktop.interface",
+                          "gtk-theme", desired_gtk);
+    update_fluent_setting(settings, "org.gnome.desktop.interface",
+                          "icon-theme", desired_icon);
+    update_fluent_setting(user_theme_settings,
+                          "org.gnome.shell.extensions.user-theme",
+                          "name", desired_gtk);
+}
+
+static void sync_icon_theme_only(void) {
+    gboolean dark = TRUE;
+    g_autofree gchar *accent = NULL;
+    read_color_scheme_and_accent(&dark, &accent);
+
+    g_autofree gchar *desired_icon = fluent_icon_theme_for(accent, dark);
+    update_fluent_setting(settings, "org.gnome.desktop.interface",
+                          "icon-theme", desired_icon);
+}
 
 static gint compare_strings(gconstpointer left, gconstpointer right) {
     const gchar *left_string = *(gchar *const *)left;
@@ -529,6 +654,9 @@ static gchar *get_flatpak_arch(GError **error) {
 }
 
 static gboolean apply_current_theme(void) {
+    if (!flatpak_arch)
+        return TRUE;
+
     g_autofree gchar *theme_name =
         g_settings_get_string(settings, "gtk-theme");
     g_message("Selected host GTK theme: %s", theme_name);
@@ -546,6 +674,9 @@ static gboolean retry_current_theme(gpointer user_data) {
 }
 
 static void sync_or_schedule_retry(void) {
+    if (!flatpak_arch)
+        return;
+
     if (retry_source_id) {
         g_source_remove(retry_source_id);
         retry_source_id = 0;
@@ -555,6 +686,22 @@ static void sync_or_schedule_retry(void) {
         g_message("GTK3 theme synchronization will be retried in 5 seconds");
         retry_source_id = g_timeout_add_seconds(5, retry_current_theme, NULL);
     }
+}
+
+static void on_accent_or_scheme_changed(GSettings *changed_settings,
+                                        const gchar *key, gpointer user_data) {
+    (void)changed_settings;
+    (void)key;
+    (void)user_data;
+    sync_accent_themes();
+}
+
+static void on_icon_theme_changed(GSettings *changed_settings,
+                                  const gchar *key, gpointer user_data) {
+    (void)changed_settings;
+    (void)key;
+    (void)user_data;
+    sync_icon_theme_only();
 }
 
 static void on_gtk_theme_changed(GSettings *changed_settings,
@@ -572,21 +719,82 @@ static gboolean on_shutdown_signal(gpointer user_data) {
     return G_SOURCE_REMOVE;
 }
 
-int main(void) {
-    g_message("anduinos-theme-sync starting as a GTK3 Flatpak theme bridge");
+int main(int argc, char **argv) {
+    gboolean run_once = FALSE;
+    if (argc == 2 && g_str_equal(argv[1], "--once")) {
+        run_once = TRUE;
+    } else if (argc != 1) {
+        g_warning("Usage: %s [--once]", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    g_message("anduinos-theme-sync starting (Fluent accent sync + GTK3 Flatpak bridge)");
+
+    GSettingsSchemaSource *schema_source =
+        g_settings_schema_source_get_default();
+    g_autoptr(GSettingsSchema) interface_schema = schema_source
+        ? g_settings_schema_source_lookup(schema_source,
+                                          "org.gnome.desktop.interface", TRUE)
+        : NULL;
+    if (!interface_schema) {
+        g_warning("Settings schema 'org.gnome.desktop.interface' is not "
+                  "installed");
+        return EXIT_FAILURE;
+    }
+
+    settings = g_settings_new_full(interface_schema, NULL, NULL);
+    has_color_scheme_key =
+        g_settings_schema_has_key(interface_schema, "color-scheme");
+    has_accent_color_key =
+        g_settings_schema_has_key(interface_schema, "accent-color");
+
+    g_autoptr(GSettingsSchema) user_theme_schema =
+        g_settings_schema_source_lookup(
+            schema_source, "org.gnome.shell.extensions.user-theme", TRUE);
+    if (user_theme_schema &&
+        g_settings_schema_has_key(user_theme_schema, "name")) {
+        user_theme_settings =
+            g_settings_new_full(user_theme_schema, NULL, NULL);
+    } else {
+        g_message("Settings schema 'org.gnome.shell.extensions.user-theme' is "
+                  "not installed; GNOME Shell user-theme sync disabled.");
+    }
 
     g_autoptr(GError) error = NULL;
     flatpak_arch = get_flatpak_arch(&error);
     if (!flatpak_arch) {
-        g_warning("Failed to determine Flatpak architecture: %s",
+        g_warning("Failed to determine Flatpak architecture (%s); "
+                  "Flatpak GTK3 theme bridge disabled.",
                   error->message);
-        return EXIT_FAILURE;
+        g_clear_error(&error);
+    } else if (!cleanup_legacy_gtk_theme_override()) {
+        g_warning("Failed to clean up legacy Flatpak GTK_THEME override; "
+                  "continuing.");
     }
 
-    if (!cleanup_legacy_gtk_theme_override())
-        return EXIT_FAILURE;
+    if (run_once) {
+        sync_accent_themes();
+        apply_current_theme();
+        g_settings_sync();
+        g_clear_pointer(&flatpak_arch, g_free);
+        g_clear_object(&user_theme_settings);
+        g_clear_object(&settings);
+        return EXIT_SUCCESS;
+    }
 
-    settings = g_settings_new("org.gnome.desktop.interface");
+    if (has_color_scheme_key) {
+        g_signal_connect(settings, "changed::color-scheme",
+                         G_CALLBACK(on_accent_or_scheme_changed), NULL);
+    }
+    if (has_accent_color_key) {
+        g_signal_connect(settings, "changed::accent-color",
+                         G_CALLBACK(on_accent_or_scheme_changed), NULL);
+    }
+    g_signal_connect(settings, "changed::icon-theme",
+                     G_CALLBACK(on_icon_theme_changed), NULL);
+
+    sync_accent_themes();
+
     g_signal_connect(settings, "changed::gtk-theme",
                      G_CALLBACK(on_gtk_theme_changed), NULL);
 
@@ -597,9 +805,11 @@ int main(void) {
     g_main_loop_run(main_loop);
 
     g_message("anduinos-theme-sync shutting down");
+    g_settings_sync();
     if (retry_source_id)
         g_source_remove(retry_source_id);
     g_clear_pointer(&flatpak_arch, g_free);
+    g_clear_object(&user_theme_settings);
     g_clear_object(&settings);
     g_clear_pointer(&main_loop, g_main_loop_unref);
     return EXIT_SUCCESS;

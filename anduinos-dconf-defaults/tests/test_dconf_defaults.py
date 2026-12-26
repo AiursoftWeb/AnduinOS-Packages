@@ -37,6 +37,21 @@ class DconfDefaultsTests(unittest.TestCase):
         self.assertEqual(touchpad.get("click-method"), "'areas'")
         self.assertEqual(touchpad.get("two-finger-scrolling-enabled"), "true")
 
+    def test_retired_brgvos_accent_extensions_are_not_enabled_and_breaks_old_theme_sync(self):
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.read(OVERRIDE_PATH, encoding="utf-8")
+        enabled = parser["org.gnome.shell"]["enabled-extensions"]
+        for retired_uuid in (
+            "accent-gtk-theme@brgvos",
+            "accent-icons-theme@brgvos",
+            "accent-user-theme@brgvos",
+        ):
+            self.assertNotIn(retired_uuid, enabled)
+
+        tree = ET.parse(PROJECT_PATH)
+        breaks = tree.findtext(".//Breaks") or ""
+        self.assertIn("anduinos-theme-sync (<< 2.1.1-1)", breaks)
+
     def test_compiled_gschema_evaluates_touchpad_click_method_to_areas(self):
         if not (
             shutil.which("glib-compile-schemas")
