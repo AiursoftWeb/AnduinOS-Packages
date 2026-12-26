@@ -2949,28 +2949,31 @@ class OobeWindow(Adw.ApplicationWindow):
         carousel_clamp.set_child(self.carousel)
         toolbar.set_content(carousel_clamp)
 
-        # ── Clean pill bottom bar (native GTK margins for zero-CSS safety) ──
-        self.bottom_bar = Gtk.CenterBox(
-            margin_top=12,
-            margin_bottom=18,
+        # ── Clean pill bottom bar (full-width hairline wrapper + native inner margins for zero-CSS safety) ──
+        self.bottom_bar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.bottom_bar.add_css_class('oobe-bottom-bar')
+
+        self._bottom_nav = Gtk.CenterBox(
+            margin_top=16,
+            margin_bottom=16,
             margin_start=32,
             margin_end=32,
         )
-        self.bottom_bar.add_css_class('oobe-bottom-bar')
 
         self.back_btn = Gtk.Button(label=_('Back'))
         self.back_btn.add_css_class('oobe-nav-pill')
         self.back_btn.add_css_class('oobe-nav-secondary')
         self.back_btn.set_visible(False)
         self.back_btn.connect('clicked', lambda b: self._nav_back())
-        self.bottom_bar.set_start_widget(self.back_btn)
+        self._bottom_nav.set_start_widget(self.back_btn)
 
         self.next_btn = Gtk.Button(label=_('Next'))
         self.next_btn.add_css_class('oobe-nav-pill')
         self.next_btn.add_css_class('suggested-action')
         self.next_btn.connect('clicked', lambda b: self._nav_next())
-        self.bottom_bar.set_end_widget(self.next_btn)
+        self._bottom_nav.set_end_widget(self.next_btn)
 
+        self.bottom_bar.append(self._bottom_nav)
         self.carousel.connect('page-changed', self._on_page_changed)
         toolbar.add_bottom_bar(self.bottom_bar)
 

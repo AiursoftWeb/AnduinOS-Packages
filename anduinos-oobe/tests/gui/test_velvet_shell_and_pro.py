@@ -200,6 +200,35 @@ class VelvetShellAndProTests(unittest.TestCase):
         self.assertTrue(active_btns[0].has_css_class("suggested-action"))
         self.assertFalse(inactive_btns[0].has_css_class("suggested-action"))
 
+    def test_bottom_bar_hairline_is_full_width_with_symmetric_button_padding(self):
+        win = self._build_window(is_oobe=True, is_pro=False)
+        win._nav_next()
+        for _ in range(25):
+            self.settle()
+            if win.bottom_bar.get_visible() and win.back_btn.get_visible():
+                break
+
+        self.assertTrue(win.bottom_bar.get_visible())
+        self.assertTrue(win.bottom_bar.has_css_class("oobe-bottom-bar"))
+        self.assertEqual(win.bottom_bar.get_margin_top(), 0)
+        self.assertEqual(win.bottom_bar.get_margin_bottom(), 0)
+        self.assertEqual(win.bottom_bar.get_margin_start(), 0)
+        self.assertEqual(win.bottom_bar.get_margin_end(), 0)
+
+        content_width = win.split_view.get_content().get_width()
+        self.assertGreater(content_width, 400)
+        self.assertAlmostEqual(win.bottom_bar.get_width(), content_width, delta=1.0)
+
+        bar_height = win.bottom_bar.get_height()
+        for btn in (win.back_btn, win.next_btn):
+            self.assertTrue(btn.get_visible())
+            ok, bounds = btn.compute_bounds(win.bottom_bar)
+            self.assertTrue(ok)
+            top_gap = bounds.get_y()
+            bottom_gap = bar_height - (bounds.get_y() + bounds.get_height())
+            self.assertGreaterEqual(top_gap, 15.0)
+            self.assertGreaterEqual(bottom_gap, 15.0)
+
 
 if __name__ == "__main__":
     unittest.main()
