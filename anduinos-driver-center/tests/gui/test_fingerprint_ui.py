@@ -17,6 +17,12 @@ from anduinos_driver_center.fingerprint_ui import (
 
 
 class _DummyWindow:
+    def __init__(self):
+        self.toasts: list[str] = []
+
+    def _toast(self, message: str):
+        self.toasts.append(message)
+
     def _page_shell(self, title: str, subtitle: str, icon: str):
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -137,6 +143,35 @@ class FingerprintUiTests(unittest.TestCase):
         page = create_fingerprint_page(win, state)
         texts = "\n".join(_collect_texts(page))
         self.assertIn("Install Fingerprint Support", texts)
+
+    def test_unverified_usb_reader_shows_repair_instead_of_unsupported_claim(self):
+        state = FingerprintState(
+            unverified_devices=(
+                FingerprintDevice("Synaptics Fingerprint Reader", supported=False, usb_id="06cb:00bd"),
+            ),
+            packages=(
+                PackageState("fprintd", False, None),
+                PackageState("libpam-fprintd", False, None),
+            ),
+            service_state="not-found",
+            service_unit_present=False,
+        )
+        self.assertEqual(fingerprint_navigation_summary(state), "Support needs attention")
+        self.assertEqual(fingerprint_navigation_tone(state), "warning")
+
+        win = _DummyWindow()
+        page = create_fingerprint_page(win, state)
+        texts = "\n".join(_collect_texts(page))
+        self.assertIn("Synaptics Fingerprint Reader", texts)
+        self.assertIn("Install Fingerprint Support", texts)
+        self.assertNotIn("Unsupported Fingerprint Hardware", texts)
+
+    def test_copy_usb_id_updates_button_label_non_blocking(self):
+        from anduinos_driver_center.fingerprint_ui import _copy_text
+
+        button = Gtk.Button(label="Copy USB ID")
+        _copy_text(button, "27c6:5335")
+        self.assertEqual(button.get_label(), "Copied to clipboard")
 
 
 if __name__ == "__main__":

@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import gettext
-import subprocess
 from typing import Any
 
-from gi.repository import Adw, Gdk, GLib, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from .fingerprint import (
     LIBFPRINT_SUPPORTED_URL,
@@ -23,13 +22,15 @@ _ = gettext.gettext
 def fingerprint_navigation_summary(state: FingerprintState) -> str:
     if state.has_supported:
         return _("Fingerprint support ready") if state.ready else _("Support needs attention")
+    if state.has_unverified:
+        return _("Support needs attention")
     if state.has_unsupported:
         return _("Unsupported hardware")
     return _("Not detected")
 
 
 def fingerprint_navigation_tone(state: FingerprintState) -> str | None:
-    if state.has_supported and not state.ready:
+    if state.needs_attention:
         return "warning"
     return None
 
@@ -39,10 +40,29 @@ def _open_uri(window: Any, url: str) -> None:
     launcher.launch(window, None, None)
 
 
-def _copy_text(text: str) -> None:
+def _open_user_settings(window: Any) -> None:
+    try:
+        Gio.Subprocess.new(
+            ["gnome-control-center", "system", "users"],
+            Gio.SubprocessFlags.NONE,
+        )
+    except GLib.Error as error:
+        if hasattr(window, "_toast"):
+            window._toast(str(error))
+
+
+def _copy_text(button: Gtk.Button, text: str) -> None:
     display = Gdk.Display.get_default()
     if display is not None:
         display.get_clipboard().set(text)
+    original_label = _("Copy USB ID")
+    button.set_label(_("Copied to clipboard"))
+
+    def _restore() -> bool:
+        button.set_label(original_label)
+        return False
+
+    GLib.timeout_add(2000, _restore)
 
 
 def _service_subtitle(state: FingerprintState) -> str:
@@ -101,7 +121,10 @@ def _build_unsupported_section(
         if device.usb_id:
             copy_button = Gtk.Button(label=_("Copy USB ID"), valign=Gtk.Align.CENTER)
             copy_button.add_css_class("flat")
-            copy_button.connect("clicked", lambda _b, uid=device.usb_id: _copy_text(uid))
+            copy_button.connect(
+                "clicked",
+                lambda btn, uid=device.usb_id: _copy_text(btn, uid),
+            )
             row.add_suffix(copy_button)
         notice_group.add(row)
 
@@ -160,7 +183,7 @@ def create_fingerprint_page(window: Any, state: FingerprintState) -> Gtk.Widget:
         "fingerprint.svg",
     )
 
-    if state.has_supported:
+    if state.has_supported or state.has_unverified:
         devices_group = Adw.PreferencesGroup(title=_("Detected Fingerprint Readers"))
         content.append(devices_group)
         for device in state.supported_devices:
@@ -174,9 +197,18 @@ def create_fingerprint_page(window: Any, state: FingerprintState) -> Gtk.Widget:
                 open_settings.add_css_class("suggested-action")
                 open_settings.connect(
                     "clicked",
-                    lambda _b: subprocess.Popen(["gnome-control-center", "system", "users"]),
+                    lambda _b: _open_user_settings(window),
                 )
                 row.add_suffix(open_settings)
+            devices_group.add(row)
+        for device in state.unverified_devices:
+            subtitle_parts = [part for part in (device.manufacturer, device.usb_id) if part]
+            row = Adw.ActionRow(
+                title=_escape(device.name),
+                subtitle=_escape(
+                    " · ".join(subtitle_parts) if subtitle_parts else _("Support needs attention")
+                ),
+            )
             devices_group.add(row)
 
         packages_group = Adw.PreferencesGroup(title=_("Support packages"))

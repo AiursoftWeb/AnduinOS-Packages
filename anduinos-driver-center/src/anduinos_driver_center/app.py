@@ -1483,7 +1483,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 on_click=lambda _b: self._select_page("xbox"),
                 suggested=True,
             )
-        if fingerprint is not None and fingerprint.has_supported and not fingerprint.ready:
+        if fingerprint is not None and fingerprint.needs_attention:
             add_issue(
                 tone="warning",
                 icon="auth-fingerprint-symbolic",
