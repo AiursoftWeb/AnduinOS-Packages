@@ -328,7 +328,7 @@ Run through this table each month. If anything has changed upstream, follow the 
 | 6 | **Xbox Controller Driver** | `anduinos-xbox-controller-driver/download.sh` (`COMMIT_ID`, `VERSION`) + [xpadneo-repo] | Update commit + DKMS version in scripts → section B |
 | 7 | **Pinned native upstream builds** | `anduinos-uresourced/build.sh` ([uresourced-tags]) + `anduinos-recovery-env/build.py` (`LVGL_VERSION`, [lvgl-releases]) | Check stable tags; update when relevant fixes ship → section B.5 |
 | 8 | **GNOME Shell version map** | `lib/gnome-versions.sh` — compare with Ubuntu's `gnome-shell` package for each supported suite | Update map & audit extensions for pruning → section D |
-| 9 | **GNOME Shell extensions (13 auto + 2 DING)** | 13 packages via `lib/resolve-gnome-ext.py`; **2 DING packages** (`gnome-shell-extension-desktop-icons-ng*-anduinos/download.sh`) use hardcoded EGO review zip IDs | Check EGO `pk` IDs for `ding@rastersoft.com`; bump revisions when publishing updates → section D |
+| 9 | **GNOME Shell extensions (10 auto + 2 DING)** | 10 packages via `lib/resolve-gnome-ext.py`; **2 DING packages** (`gnome-shell-extension-desktop-icons-ng*-anduinos/download.sh`) use hardcoded EGO review zip IDs | Check EGO `pk` IDs for `ding@rastersoft.com`; bump revisions when publishing updates → section D |
 | 10 | **Upstream-derived `.deb` & `prod` freshness** | `firefox-anduinos` (Mozilla APT) + 4 Ubuntu-derived `.aosproj` packages (`base-files`, `plymouth-anduinos`, `anduinos-software-properties-common`, `firmware-sof-anduinos`) | Verify mirrors **and** check that `packages.anduinos.com` (`prod`) is not lagging behind `apkg-dev` / Mozilla → section E |
 
 **Explicitly excluded from the monthly routine (on-demand only):** `anduinos-bash-guess-command` (`carapace-bin` is an offline corpus generator, not packaged into the `.deb`), `anduinos-why-ai` (pinned GGUF weight), and `anduinos-whisper-worker` (pinned Whisper weight). Keep their versions and hashes pinned; upgrade only when intentionally refreshing the corpus or model.
@@ -493,13 +493,14 @@ apkg publish
 
 ---
 
-#### D. GNOME Shell Extensions (19 packages: 13 auto-resolved, 2 pinned-ID DING, 4 first-party)
+#### D. GNOME Shell Extensions (16 packages: 10 auto-resolved, 2 pinned-ID DING, 4 first-party)
 
-Of the 19 `gnome-shell-extension-*` packages in this repository:
+Of the 16 `gnome-shell-extension-*` packages in this repository:
 
-- **13 packages** are resolved dynamically at build time via `lib/resolve-gnome-ext.py` against `extensions.gnome.org`.
+- **10 packages** are resolved dynamically at build time via `lib/resolve-gnome-ext.py` against `extensions.gnome.org`.
 - **2 DING packages** (`gnome-shell-extension-desktop-icons-ng-anduinos` and `gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos`) currently pin explicit `extensions.gnome.org` review download zip IDs in `download.sh` and must be checked explicitly.
 - **4 first-party extensions** (`anduinos-loc`, `no-power-icon`, `noti-bottom-right`, `proxy-switcher`) are maintained directly in `assets/`.
+- *(Retired in 2.1.1-1)*: The three third-party `accent-*-theme@brgvos` extensions were folded into the native C user service [`anduinos-theme-sync`](anduinos-theme-sync/src/theme-sync.c) and replaced with empty `oldlibs` transitional dummy packages (not recommended on fresh installs; cleanly auto-removable after `apt upgrade`, and to be dropped completely on Ubuntu 27.04+).
 
 Three things need regular attention:
 

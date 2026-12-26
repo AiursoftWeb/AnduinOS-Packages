@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-theme-sync</PackageName>
-    <PackageVersion>2.0.2-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>AnduinOS Theme Sync — expose the selected host GTK3 theme to Flatpak applications</PackageDescription>
+    <PackageDescription>AnduinOS Theme Sync — synchronize Fluent GTK, icon, and GNOME Shell themes with accent color and color scheme, and expose the host GTK3 theme to Flatpak applications</PackageDescription>
     <Section>utils</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
@@ -36,5 +36,10 @@
   <ItemGroup>
     <PostInstallScript Include="scripts/postinst.sh" />
     <PreRemoveScript Include="scripts/prerm.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test"
+                 Run="PYTHONDONTWRITEBYTECODE=1 LANGUAGE=C python3 -m unittest discover -s tests -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>

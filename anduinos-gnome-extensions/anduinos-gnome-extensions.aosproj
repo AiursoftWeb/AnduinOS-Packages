@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-gnome-extensions</PackageName>
-    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Meta-package that installs all AnduinOS GNOME Shell extensions. Installing this package pulls in the complete set of extensions used by AnduinOS desktop. Individual extensions can be removed separately.</PackageDescription>
     <Section>metapackages</Section>
@@ -28,9 +28,6 @@
     <!-- Third-party extensions packaged by AnduinOS -->
     <Recommend Include="gnome-shell-extension-appindicator-anduinos" />
     <Recommend Include="gnome-shell-extension-arcmenu" />
-    <Recommend Include="gnome-shell-extension-accent-gtk-theme" />
-    <Recommend Include="gnome-shell-extension-accent-icons-theme" />
-    <Recommend Include="gnome-shell-extension-accent-user-theme" />
     <Recommend Include="gnome-shell-extension-blur-my-shell" />
     <Recommend Include="gnome-shell-extension-clipboard-indicator" />
     <Recommend Include="gnome-shell-extension-customize-ibus" />

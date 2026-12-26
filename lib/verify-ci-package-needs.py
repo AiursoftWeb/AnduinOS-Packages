@@ -156,6 +156,11 @@ def verify() -> tuple[int, int]:
         # otherwise their upgrade can resolve Breaks by removing the old core.
         if package in {"plymouth-anduinos", "anduinos-btrfs-snapshots-manager"}:
             expected_jobs.add(package_to_job["anduinos-core-system"])
+        # Publish anduinos-theme-sync before anduinos-dconf-defaults because
+        # anduinos-dconf-defaults drops the retired brgvos accent extensions
+        # and Breaks older anduinos-theme-sync versions.
+        if package == "anduinos-dconf-defaults":
+            expected_jobs.add(package_to_job["anduinos-theme-sync"])
         actual_jobs = set(job_map[job_name].needs)
         missing = sorted(expected_jobs - actual_jobs)
         extra = sorted(actual_jobs - expected_jobs - REQUIRED_GATES)

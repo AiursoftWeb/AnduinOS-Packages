@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-dconf-defaults</PackageName>
-    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS system-wide dconf/gschema/GDM defaults</PackageDescription>
     <Section>admin</Section>
@@ -13,6 +13,9 @@
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
     <SuiteShortNameMap>noble-addon=noble resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Do not drop the retired brgvos accent extensions from enabled-extensions
+         while an older anduinos-theme-sync without native accent sync is installed. -->
+    <Breaks>anduinos-theme-sync (&lt;&lt; 2.1.1-1)</Breaks>
   </PropertyGroup>
 
   <ItemGroup>
