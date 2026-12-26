@@ -554,7 +554,8 @@ button.oobe-pro-cta:hover {
   background-color: #896319;
 }
 
-/* Bottom bar & navigation pills (outer margins live on Gtk.CenterBox for zero-CSS safety) */
+/* Bottom bar & navigation pills (outer wrapper carries full-width hairline;
+   inner Gtk.CenterBox carries native GTK margins for zero-CSS safety) */
 .oobe-bottom-bar {
   border-top: 1px solid alpha(@window_fg_color, 0.06);
 }
