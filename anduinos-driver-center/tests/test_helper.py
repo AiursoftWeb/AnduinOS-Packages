@@ -353,6 +353,56 @@ class HelperTests(unittest.TestCase):
             ]
         )
 
+    def test_fingerprint_install_and_repair_packages_and_service(self):
+        with (
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.install_fingerprint()
+        update.assert_called_once_with()
+        self.assertEqual(
+            run.call_args_list,
+            [
+                unittest.mock.call(
+                    [
+                        "apt-get",
+                        "install",
+                        "-y",
+                        "fprintd",
+                        "libpam-fprintd",
+                        "libfprint-2-2",
+                        "libfprint-2-tod1",
+                    ]
+                ),
+                unittest.mock.call(["systemctl", "restart", "fprintd.service"]),
+            ],
+        )
+
+        with (
+            patch.object(driver_helper, "apt_update") as update,
+            patch.object(driver_helper, "run") as run,
+        ):
+            driver_helper.install_fingerprint(reinstall=True)
+        update.assert_called_once_with()
+        self.assertEqual(
+            run.call_args_list,
+            [
+                unittest.mock.call(
+                    [
+                        "apt-get",
+                        "install",
+                        "-y",
+                        "--reinstall",
+                        "fprintd",
+                        "libpam-fprintd",
+                        "libfprint-2-2",
+                        "libfprint-2-tod1",
+                    ]
+                ),
+                unittest.mock.call(["systemctl", "restart", "fprintd.service"]),
+            ],
+        )
+
     def test_audio_repair_reinstalls_both_support_packages(self):
         with (
             patch.object(driver_helper, "apt_update"),
