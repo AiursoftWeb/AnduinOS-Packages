@@ -374,6 +374,7 @@ class HelperTests(unittest.TestCase):
                         "libfprint-2-tod1",
                     ]
                 ),
+                unittest.mock.call(["systemctl", "unmask", "fprintd.service"]),
                 unittest.mock.call(["systemctl", "restart", "fprintd.service"]),
             ],
         )
@@ -399,6 +400,7 @@ class HelperTests(unittest.TestCase):
                         "libfprint-2-tod1",
                     ]
                 ),
+                unittest.mock.call(["systemctl", "unmask", "fprintd.service"]),
                 unittest.mock.call(["systemctl", "restart", "fprintd.service"]),
             ],
         )

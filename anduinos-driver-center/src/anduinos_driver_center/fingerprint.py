@@ -43,6 +43,7 @@ class FingerprintDevice:
 @dataclass(frozen=True)
 class FingerprintState:
     supported_devices: tuple[FingerprintDevice, ...] = ()
+    unverified_devices: tuple[FingerprintDevice, ...] = ()
     unsupported_devices: tuple[FingerprintDevice, ...] = ()
     packages: tuple[PackageState, ...] = ()
     service_state: str = "not-found"
@@ -50,11 +51,17 @@ class FingerprintState:
 
     @property
     def detected(self) -> bool:
-        return bool(self.supported_devices or self.unsupported_devices)
+        return bool(
+            self.supported_devices or self.unverified_devices or self.unsupported_devices
+        )
 
     @property
     def has_supported(self) -> bool:
         return bool(self.supported_devices)
+
+    @property
+    def has_unverified(self) -> bool:
+        return bool(self.unverified_devices)
 
     @property
     def has_unsupported(self) -> bool:
@@ -71,6 +78,12 @@ class FingerprintState:
     @property
     def service_healthy(self) -> bool:
         return self.service_unit_present and self.service_state != "failed"
+
+    @property
+    def needs_attention(self) -> bool:
+        return (self.has_supported or self.has_unverified) and (
+            not self.packages_installed or not self.service_healthy
+        )
 
     @property
     def ready(self) -> bool:
@@ -311,15 +324,24 @@ def fingerprint_state(
     active_runner = runner or SubprocessRunner()
     packages = tuple(package_state(pkg, active_runner) for pkg in FINGERPRINT_PACKAGES)
     unit_present, active_state = _service_status(active_runner)
+    packages_installed = bool(packages) and all(pkg.installed for pkg in packages)
+    service_healthy = unit_present and active_state != "failed"
     usb_devices = discover_usb_fingerprint_devices(active_runner, sysfs_root=sysfs_root)
     fprintd_devices = (
         query_fprintd_devices(active_runner)
-        if unit_present or any(pkg.name == "fprintd" and pkg.installed for pkg in packages)
+        if unit_present and active_state != "failed"
         else ()
     )
-    supported, unsupported = _match_usb_to_fprintd(fprintd_devices, usb_devices)
+    supported, remaining_usb = _match_usb_to_fprintd(fprintd_devices, usb_devices)
+    if packages_installed and service_healthy:
+        unverified: tuple[FingerprintDevice, ...] = ()
+        unsupported = remaining_usb
+    else:
+        unverified = remaining_usb
+        unsupported = ()
     return FingerprintState(
         supported_devices=supported,
+        unverified_devices=unverified,
         unsupported_devices=unsupported,
         packages=packages,
         service_state=active_state,

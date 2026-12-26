@@ -259,7 +259,55 @@ class FingerprintTests(unittest.TestCase):
         self.assertTrue(state.has_supported)
         self.assertFalse(state.packages_installed)
         self.assertFalse(state.ready)
+        self.assertTrue(state.needs_attention)
         self.assertEqual([p.name for p in state.missing_packages], ["libpam-fprintd"])
+
+    def test_missing_fprintd_marks_usb_reader_unverified_instead_of_unsupported(self):
+        responses = _pkg_responses({})
+        responses[
+            ("systemctl", "show", "-p", "LoadState", "-p", "ActiveState", "--value", "fprintd.service")
+        ] = CommandResult(0, "not-found\ninactive\n", "")
+        responses[("lsusb",)] = CommandResult(
+            0,
+            "Bus 001 Device 004: ID 06cb:00bd Synaptics, Inc. Prometheus MIS Touch Fingerprint Reader\n",
+            "",
+        )
+
+        with tempfile.TemporaryDirectory() as empty_sysfs:
+            state = fingerprint_state(FakeRunner(responses), sysfs_root=Path(empty_sysfs))
+
+        self.assertTrue(state.detected)
+        self.assertFalse(state.has_supported)
+        self.assertTrue(state.has_unverified)
+        self.assertFalse(state.has_unsupported)
+        self.assertTrue(state.needs_attention)
+        self.assertEqual(state.unverified_devices[0].usb_id, "06cb:00bd")
+
+    def test_failed_fprintd_service_marks_usb_reader_unverified(self):
+        responses = _pkg_responses(
+            {
+                "fprintd": "1.94.5-4",
+                "libpam-fprintd": "1.94.5-4",
+                "libfprint-2-2": "1:1.95.1+tod1-0ubuntu2",
+                "libfprint-2-tod1": "1:1.95.1+tod1-0ubuntu2",
+            }
+        )
+        responses[
+            ("systemctl", "show", "-p", "LoadState", "-p", "ActiveState", "--value", "fprintd.service")
+        ] = CommandResult(0, "loaded\nfailed\n", "")
+        responses[("lsusb",)] = CommandResult(
+            0,
+            "Bus 003 Device 004: ID 27c6:5335 Shenzhen Goodix Technology Co.,Ltd. Goodix Fingerprint Device\n",
+            "",
+        )
+
+        with tempfile.TemporaryDirectory() as empty_sysfs:
+            state = fingerprint_state(FakeRunner(responses), sysfs_root=Path(empty_sysfs))
+
+        self.assertTrue(state.detected)
+        self.assertTrue(state.has_unverified)
+        self.assertFalse(state.has_unsupported)
+        self.assertTrue(state.needs_attention)
 
 
 if __name__ == "__main__":

@@ -548,6 +548,7 @@ def install_fingerprint(reinstall: bool = False) -> None:
     if reinstall:
         command.append("--reinstall")
     run([*command, *FINGERPRINT_PACKAGES])
+    run(["systemctl", "unmask", "fprintd.service"])
     run(["systemctl", "restart", "fprintd.service"])
 
 
