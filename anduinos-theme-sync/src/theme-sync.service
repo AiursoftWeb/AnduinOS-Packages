@@ -1,5 +1,9 @@
 [Unit]
 Description=Synchronize AnduinOS Fluent accent themes and Flatpak GTK3 theme bridge
+# Skip system accounts and GDM greeter sessions (static gdm on 24.04 and dynamic
+# gdm-greeter UIDs in group gdm on 26.04+, matching gdm3's 70-gdm-skip.conf).
+ConditionUser=!@system
+ConditionGroup=!gdm
 PartOf=graphical-session.target
 After=graphical-session.target
 
