@@ -63,6 +63,7 @@ class PackageTests(unittest.TestCase):
                     str(ROOT / "src" / "anduinos_driver_center" / "operation_ui.py"),
                     str(ROOT / "src" / "anduinos_driver_center" / "encryption_ui.py"),
                     str(ROOT / "src" / "anduinos_driver_center" / "fingerprint_ui.py"),
+                    str(ROOT / "src" / "anduinos_driver_center" / "displays_ui.py"),
                     str(toolkit_ui),
                 ],
                 check=True,

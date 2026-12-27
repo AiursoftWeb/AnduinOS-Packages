@@ -22,6 +22,13 @@ from .intel_graphics_ui import IntelGraphicsPage
 from .recovery import RecoveryState, bootloader_status, recovery_state, repair_step
 from .encryption import EncryptionState, encryption_state
 from .encryption_ui import create_encryption_page, encryption_summary
+from .displays import DisplaysState, displays_state
+from .displays_ui import (
+    create_displays_page,
+    displays_navigation_summary,
+    displays_navigation_tone,
+    displays_overview_description,
+)
 from .fingerprint import FingerprintState, fingerprint_state
 from .fingerprint_ui import (
     create_fingerprint_page,
@@ -504,12 +511,13 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         def worker() -> None:
             result = scan_system()
             fingerprint = fingerprint_state()
+            displays = displays_state()
             recovery = RecoveryState(None, (), PackageState("anduinos-recovery-env", False, None),
                                      None, None, None)
             encryption = EncryptionState()
             if self.has_pro_entitlement:
                 recovery, encryption = recovery_state(), encryption_state()
-            GLib.idle_add(self._apply_scan, *result, recovery, encryption, fingerprint)
+            GLib.idle_add(self._apply_scan, *result, recovery, encryption, fingerprint, displays)
 
         threading.Thread(target=worker, daemon=True).start()
 
@@ -524,6 +532,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         recovery: RecoveryState,
         encryption: EncryptionState | None = None,
         fingerprint: FingerprintState | None = None,
+        displays: DisplaysState | None = None,
     ) -> bool:
         graphics = list(graphics_scan.devices)
         self._graphics_scan = graphics_scan
@@ -536,6 +545,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self._recovery = recovery
         self._encryption = encryption or EncryptionState()
         self._fingerprint = fingerprint or FingerprintState()
+        self._displays = displays or DisplaysState()
         self.refresh_button.set_sensitive(True)
         self.device_list.set_sensitive(True)
         self._clear(self.device_list)
@@ -554,7 +564,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         self.device_list.append(home_row)
         self.stack.add_named(
             self._home_page(graphics_scan, secure_boot, xbox, audio, printing, dkms,
-                            recovery, self._encryption, self._fingerprint),
+                            recovery, self._encryption, self._fingerprint, self._displays),
             "home",
         )
 
@@ -702,6 +712,22 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         xbox_row.page_title = _("Xbox Controller")
         self.device_list.append(xbox_row)
         self.stack.add_named(self._xbox_page(xbox, secure_boot), "xbox")
+
+        if self._displays.displays:
+            displays_row = self._device_row(
+                "video-display-symbolic",
+                _("Displays"),
+                displays_navigation_summary(self._displays),
+                section=section_hardware,
+                tone=displays_navigation_tone(self._displays),
+            )
+            displays_row.page_name = "displays"
+            displays_row.page_title = _("Displays")
+            self.device_list.append(displays_row)
+            self.stack.add_named(
+                create_displays_page(self, self._displays),
+                "displays",
+            )
 
         if self._fingerprint.detected:
             fingerprint_row = self._device_row(
@@ -1194,6 +1220,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         recovery: RecoveryState,
         encryption: EncryptionState,
         fingerprint: FingerprintState | None = None,
+        displays: DisplaysState | None = None,
     ) -> Gtk.Widget:
         scroll = _scrolled_window()
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
@@ -1421,6 +1448,20 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                 target="secure-boot",
                 button_label=_("Secure Boot"),
                 on_click=lambda _b: self._select_page("secure-boot"),
+                suggested=True,
+            )
+        if displays and displays.has_refresh_rate_warning:
+            add_issue(
+                tone="warning",
+                icon="video-display-symbolic",
+                badge_text=_("Refresh rate"),
+                badge_class="warning-pill",
+                title=_("Displays"),
+                description=displays_overview_description(displays),
+                chip_label=_("Displays"),
+                target="displays",
+                button_label=_("Displays"),
+                on_click=lambda _b: self._select_page("displays"),
                 suggested=True,
             )
         if recovery_broken:
@@ -1778,6 +1819,18 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             ),
             -1,
         )
+        if displays and displays.displays:
+            cards.insert(
+                self._overview_card(
+                    "video-display-symbolic",
+                    _("Displays"),
+                    _("Refresh rate") if displays.has_refresh_rate_warning else _("Ready"),
+                    displays_navigation_summary(displays),
+                    "warning-pill" if displays.has_refresh_rate_warning else "success-pill",
+                    "displays",
+                ),
+                -1,
+            )
 
         cards.insert(
             self._overview_card(
