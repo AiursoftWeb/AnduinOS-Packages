@@ -1,13 +1,15 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-rescue-center</PackageName>
-    <PackageVersion>2.1.1-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Live-session rescue center for discovering and repairing AnduinOS installations</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
     <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
     <TargetDistro>anduinos</TargetDistro>
     <TargetSuites>resolute-addon stonking-addon</TargetSuites>
     <TargetArchitectures>all</TargetArchitectures>
@@ -63,6 +65,10 @@
                  Target="/usr/share/polkit-1/actions/com.anduinos.RescueCenter.policy" Mode="644" />
     <IncludeFile Include="README.md"
                  Target="/usr/share/doc/anduinos-rescue-center/README.md" Mode="644" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamScreenshot Include="screenshots/overview.png" Default="true" Caption="Find recovery tools for an installed AnduinOS system" Environment="GNOME:light" />
   </ItemGroup>
 
   <ItemGroup>
