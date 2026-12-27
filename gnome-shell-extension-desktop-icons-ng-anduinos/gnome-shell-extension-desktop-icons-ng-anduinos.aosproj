@@ -9,6 +9,10 @@
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
     <LicenseType>GPL-3.0</LicenseType>
     <TargetDistro>anduinos</TargetDistro>
+    <!-- Forward path for DING (GTK 4 on Resolute, Stonking, and all Ubuntu 27.04+
+         suites; GTK 3 only on Noble). Starting with Ubuntu 27.04+, this becomes
+         the sole DING package in anduinos-gnome-extensions once the legacy GTK 3
+         package is retired for new suites. -->
     <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>

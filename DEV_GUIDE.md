@@ -74,9 +74,10 @@ auditable, and bounded in maintenance surface:
   and degrade gracefully rather than hardcoding private internal paths or
   undocumented APIs as OS contracts.
 - **Actively prune each release cycle:** On every Ubuntu/GNOME cycle, review
-  GNOME Shell extensions, temporary compatibility fallbacks (excluding
-  explicitly dual-maintained pairs such as DING GTK 3 / GTK 4 in
-  [README.md §D.3](README.md#d3-special-cased-extensions-desktop-icons-ng-dingrastersoftcom)),
+  GNOME Shell extensions, temporary compatibility fallbacks (including
+  legacy-only pairs such as DING GTK 3 / GTK 4 in
+  [README.md §D.3](README.md#d3-special-cased-extensions-desktop-icons-ng-dingrastersoftcom),
+  where GTK 3 is frozen to `noble`/`resolute`/`stonking` and retired for Ubuntu 27.04+),
   and one-shot migration helpers. Retire extensions once upstream
   GNOME absorbs the capability and retire migration helpers once their source
   release is out of support.
@@ -155,8 +156,15 @@ Ubuntu's official `alsa-ucm-conf` and `firmware-sof-signed` (`Depends` and
 `Recommends`) directly (when onboarding 27.04, also update
 `anduinos-driver-center`'s audio package checks in
 `src/anduinos_driver_center/core.py` and `scripts/driver-helper` to accept and
-install the upstream package names). Retire such helpers and overrides when
-their supported legacy suites end.
+install the upstream package names). Likewise,
+`gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos` (and the three empty
+`oldlibs` `gnome-shell-extension-accent-{gtk,icons,user}-theme` transitional
+packages) are frozen to legacy suites (`noble-addon`, `resolute-addon`,
+`stonking-addon`) and **retired for Ubuntu 27.04 and all later suites**: do not
+add 27.04+ to their `TargetSuites`, and add a single-clause GTK 4-only
+`<Recommend Include="gnome-shell-extension-desktop-icons-ng-anduinos" Condition="'$(Suite)' == '<new>-addon'" />`
+entry in `anduinos-gnome-extensions` (enforced by its contract test). Retire
+such helpers and overrides when their supported legacy suites end.
 
 Keep `TargetSuites`, `TargetArchitectures`, conditional inputs, and upstream
 suite mappings consistent. Declare only targets the package supports.

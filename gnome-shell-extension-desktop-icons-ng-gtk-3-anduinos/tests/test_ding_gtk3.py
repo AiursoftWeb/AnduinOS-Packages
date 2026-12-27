@@ -12,6 +12,15 @@ UUID = "ding@rastersoft.com"
 
 
 class DingGtk3PackageTests(unittest.TestCase):
+    def test_target_suites_remain_frozen_to_legacy_suites(self):
+        project = ET.parse(ROOT / "gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos.aosproj")
+        suites = set((project.findtext(".//TargetSuites") or "").split())
+        self.assertEqual(
+            suites,
+            {"noble-addon", "resolute-addon", "stonking-addon"},
+            "GTK 3 DING is retired for Ubuntu 27.04+; do not add post-stonking suites",
+        )
+
     def test_suites_downloaded_with_expected_version_and_permissions(self):
         project = ET.parse(ROOT / "gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos.aosproj")
         suites = project.findtext(".//TargetSuites").split()
