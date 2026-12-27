@@ -282,6 +282,8 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIsNotNone(win.manage_button)
                 self.assertIsNotNone(win.support_button)
                 self.assertIsNotNone(win.ok_button)
+                self.assertIsNone(win.change_code_button)
+                self.assertNotIn("Change Code…", labels)
                 all_text = " ".join(labels).lower()
                 self.assertNotIn("all rights reserved", all_text)
                 for forbidden in ("ed25519", "rsa", "signature", "certificate", "public key", "sha-256"):
@@ -332,6 +334,8 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertFalse(any("Permanently activated" in t for t in labels))
                 self.assertFalse(any("Public Preview" in t for t in labels))
                 self.assertIsNone(win.activate_button)
+                self.assertIsNotNone(win.change_code_button)
+                self.assertEqual(win.change_code_button.get_label(), "Change Code…")
                 self.assertIsNotNone(win.manage_button)
                 self.assertIsNotNone(win.support_button)
                 self.assertTrue(win.ok_button.has_css_class("aosver-pro-cta"))
@@ -366,6 +370,146 @@ class AosverGuiTests(unittest.TestCase):
                     dialog.destroy()
             finally:
                 win.destroy()
+
+    def test_state4_short_term_license_allows_changing_code_in_place(self):
+        exp_20d = (datetime.now(timezone.utc) + timedelta(days=20)).strftime("%Y-%m-%dT12:00:00Z")
+        exp_365d = (datetime.now(timezone.utc) + timedelta(days=365)).strftime("%Y-%m-%dT12:00:00Z")
+        preview_status = self._activated_status(
+            expires_at=exp_20d,
+            license_type="preview",
+            schema_version=2,
+            suffix="1111",
+        )
+        one_year_status = self._activated_status(
+            expires_at=exp_365d,
+            license_type="standard",
+            schema_version=1,
+            suffix="9ABC",
+        )
+        permanent_status = self._activated_status(suffix="7XYZ")
+        state = {"current": preview_status}
+        submitted_codes: list[str] = []
+
+        def fake_activate(code: str) -> ActivationResult:
+            submitted_codes.append(code)
+            if code == "BAD11-BAD11-BAD11-BAD11":
+                return ActivationResult(
+                    outcome=ActivationOutcome.SERVER_REJECTED,
+                    granted=False,
+                    error_code="INVALID_CODE",
+                )
+            if code == "YEAR1-YEAR1-YEAR1-9ABC0":
+                state["current"] = one_year_status
+                return ActivationResult(
+                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                    granted=True,
+                    license_code_suffix="9ABC",
+                )
+            if code == "A1B2C-D3E4F-56789-7XYZ0":
+                state["current"] = permanent_status
+                return ActivationResult(
+                    outcome=ActivationOutcome.ONLINE_ACTIVATED,
+                    granted=True,
+                    license_code_suffix="7XYZ",
+                )
+            raise AssertionError(f"Unexpected code: {code}")
+
+        with (
+            patch.object(aosver_app, "_", side_effect=lambda s: s),
+            patch.object(aosver_app.threading, "Thread", side_effect=lambda *, target, **kw: Mock(start=target)),
+            patch.object(GLib, "idle_add", side_effect=lambda fn, *a: fn(*a)),
+        ):
+            win = self.AboutAnduinOSWindow(
+                self.app,
+                status_reader=lambda: state["current"],
+                overview_reader=lambda: self.overview,
+                activate_code_fn=fake_activate,
+            )
+            toasts: list[str] = []
+            orig_add_toast = win.toast_overlay.add_toast
+
+            def record_toast(toast: Adw.Toast) -> None:
+                toasts.append(toast.get_title())
+                orig_add_toast(toast)
+
+            try:
+                with patch.object(win.toast_overlay, "add_toast", side_effect=record_toast):
+                    self.assertIsNotNone(win.change_code_button)
+                    self.assertEqual(win.change_code_button.get_label(), "Change Code…")
+
+                    # Click Change Code… on the license card
+                    win.change_code_button.emit("clicked")
+                    dialog = win._active_dialog
+                    self.assertIsNotNone(dialog)
+                    try:
+                        self.assertEqual(dialog.get_title(), "Change Activation Code")
+                        form = dialog.activation_form
+                        self.assertEqual(form.activate_button.get_label(), "Activate New Code")
+                        self.assertIsNotNone(form.notice_label)
+                        self.assertIn(
+                            "current license stays active",
+                            form.notice_label.get_label(),
+                        )
+                        self.assertFalse(form.consent_check.get_active())
+                        self.assertFalse(form.activate_button.get_sensitive())
+                        self.assertIn("Purchase a license", _all_labels(dialog))
+
+                        # Invalid code fails cleanly without touching existing license
+                        form.code_entry.set_text("BAD11-BAD11-BAD11-BAD11")
+                        form.consent_check.set_active(True)
+                        form.activate_button.emit("clicked")
+                        self.assertTrue(form.status_box.get_visible())
+                        self.assertIn("not valid", form.status_label.get_label())
+                        self.assertEqual(
+                            win.current_status.envelope.license_code_suffix,
+                            "1111",
+                        )
+                        self.assertIsNotNone(win.change_code_button)
+                        self.assertEqual(toasts, [])
+
+                        # Replacing with another time-limited key updates suffix & keeps Change Code…
+                        form.code_entry.set_text("YEAR1-YEAR1-YEAR1-9ABC0")
+                        form.activate_button.emit("clicked")
+                        self.assertEqual(
+                            win.current_status.envelope.license_code_suffix,
+                            "9ABC",
+                        )
+                        self.assertIsNotNone(win.change_code_button)
+                        self.assertEqual(toasts, ["Activation code updated"])
+                    finally:
+                        dialog.destroy()
+
+                    # Replacing with a permanent key removes Change Code… automatically
+                    win.change_code_button.emit("clicked")
+                    dialog2 = win._active_dialog
+                    self.assertIsNotNone(dialog2)
+                    try:
+                        form2 = dialog2.activation_form
+                        form2.code_entry.set_text("A1B2C-D3E4F-56789-7XYZ0")
+                        form2.consent_check.set_active(True)
+                        form2.activate_button.emit("clicked")
+                        labels_final = _all_labels(win)
+                        self.assertIn("•••••-•••••-•••••-•7XYZ", labels_final)
+                        self.assertIn("Permanently activated", labels_final)
+                        self.assertIsNone(win.change_code_button)
+                        self.assertNotIn("Change Code…", labels_final)
+                        self.assertEqual(
+                            toasts,
+                            ["Activation code updated", "Activation code updated"],
+                        )
+                    finally:
+                        dialog2.destroy()
+            finally:
+                win.destroy()
+
+        self.assertEqual(
+            submitted_codes,
+            [
+                "BAD11-BAD11-BAD11-BAD11",
+                "YEAR1-YEAR1-YEAR1-9ABC0",
+                "A1B2C-D3E4F-56789-7XYZ0",
+            ],
+        )
 
     def test_preview_ended_error_renders_cleanly_in_dialog(self):
         community = LicenseStatus(SystemLicenseState.COMMUNITY, False, False)

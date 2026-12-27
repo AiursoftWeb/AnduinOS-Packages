@@ -537,6 +537,19 @@ def _build_gtk_app():
         font-size: 12px;
         opacity: 0.78;
     }
+    button.aosver-license-action {
+        min-height: 26px;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 999px;
+        background-color: alpha(@window_fg_color, 0.06);
+        border: 1px solid var(--aosver-border);
+    }
+    button.aosver-license-action:hover {
+        background-color: var(--aosver-surface-hover);
+        border-color: var(--aosver-border-hover);
+    }
     .aosver-meta-key {
         font-size: 11px;
         opacity: 0.62;
@@ -743,6 +756,7 @@ def _build_gtk_app():
             button_label: str,
             saved_code_mode: bool = False,
             show_purchase_link: bool = False,
+            notice_text: str | None = None,
         ) -> None:
             super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             self._parent_window = parent_window
@@ -815,6 +829,17 @@ def _build_gtk_app():
             self.code_entry.connect("changed", self._on_code_changed)
             self.code_entry.connect("activate", lambda _e: self._start_activation())
             self.code_box.append(self.code_entry)
+            self.notice_label: Gtk.Label | None = None
+            if notice_text:
+                self.notice_label = Gtk.Label(
+                    label=notice_text,
+                    xalign=0,
+                    wrap=True,
+                    margin_top=2,
+                )
+                self.notice_label.add_css_class("caption")
+                self.notice_label.add_css_class("dim-label")
+                self.code_box.append(self.notice_label)
             self.code_box.set_visible(not saved_code_mode)
             self.append(self.code_box)
 
@@ -1009,6 +1034,7 @@ def _build_gtk_app():
             on_activated: Callable[[ActivationResult], None],
             activate_code_fn: Callable[[str], ActivationResult],
             activate_saved_fn: Callable[[], ActivationResult],
+            notice_text: str | None = None,
         ) -> None:
             super().__init__(
                 transient_for=parent,
@@ -1040,6 +1066,7 @@ def _build_gtk_app():
                 button_label=button_label,
                 saved_code_mode=saved_code_mode,
                 show_purchase_link=show_purchase_link,
+                notice_text=notice_text,
             )
             self._on_activated_cb = on_activated
             body.append(self.activation_form)
@@ -1291,6 +1318,7 @@ def _build_gtk_app():
             self.oss_button: Gtk.Button | None = None
             self.license_revealer: Gtk.Revealer | None = None
             self.license_toggle_button: Gtk.Button | None = None
+            self.change_code_button: Gtk.Button | None = None
             self.ok_button: Gtk.Button | None = None
             self.entitlement_buttons: dict[str, Gtk.Button] = {}
             self._install_buttons: dict[str, tuple[Gtk.Button, Gtk.Spinner, str]] = {}
@@ -1332,6 +1360,7 @@ def _build_gtk_app():
             self.oss_button = None
             self.license_revealer = None
             self.license_toggle_button = None
+            self.change_code_button = None
             self.ok_button = None
             self.entitlement_buttons = {}
             self._install_buttons = {}
@@ -1339,6 +1368,8 @@ def _build_gtk_app():
         def open_activation_dialog(self) -> ActivationDialog:
             """Open the focused modal activation/upgrade dialog for the current state."""
             status = self.current_status or self._status_reader()
+            notice_text: str | None = None
+            toast_title: str | None = None
             if status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
                 title = _("Activate AnduinOS 2 Pro")
                 button_label = _("Activate Online")
@@ -1349,6 +1380,15 @@ def _build_gtk_app():
                 button_label = _("Activate Online")
                 saved_code_mode = False
                 show_purchase_link = True
+            elif status.state is SystemLicenseState.PRO_ACTIVATED:
+                title = _("Change Activation Code")
+                button_label = _("Activate New Code")
+                saved_code_mode = False
+                show_purchase_link = True
+                notice_text = _(
+                    "Your current license stays active until the new code is verified."
+                )
+                toast_title = _("Activation code updated")
             else:
                 title = _("Upgrade to AnduinOS 2 Pro")
                 button_label = _("Activate & Upgrade")
@@ -1361,9 +1401,12 @@ def _build_gtk_app():
                 button_label=button_label,
                 saved_code_mode=saved_code_mode,
                 show_purchase_link=show_purchase_link,
-                on_activated=self._handle_activated,
+                on_activated=lambda result, msg=toast_title: self._handle_activated(
+                    result, toast_title=msg
+                ),
                 activate_code_fn=self._activate_code_fn,
                 activate_saved_fn=self._activate_saved_fn,
+                notice_text=notice_text,
             )
             self._active_dialog = dialog
             dialog.present()
@@ -1375,10 +1418,15 @@ def _build_gtk_app():
                 display.get_clipboard().set(short_id)
                 self.toast_overlay.add_toast(Adw.Toast(title=_("Device ID copied")))
 
-        def _handle_activated(self, _result: ActivationResult) -> None:
+        def _handle_activated(
+            self,
+            _result: ActivationResult,
+            *,
+            toast_title: str | None = None,
+        ) -> None:
             self.refresh()
             self.toast_overlay.add_toast(
-                Adw.Toast(title=_("AnduinOS 2 Pro activated"))
+                Adw.Toast(title=toast_title or _("AnduinOS 2 Pro activated"))
             )
 
         def _launch_feature_app(self, argv: Sequence[str], feature_name: str) -> None:
@@ -1765,6 +1813,19 @@ def _build_gtk_app():
             summary_lbl.add_css_class("aosver-license-summary")
             summary_lbl.add_css_class("monospace")
             summary_row.append(summary_lbl)
+
+            if not env.is_permanent_display():
+                change_btn = Gtk.Button(
+                    label=_("Change Code…"),
+                    tooltip_text=_("Change Activation Code"),
+                    valign=Gtk.Align.CENTER,
+                )
+                change_btn.add_css_class("aosver-license-action")
+                change_btn.connect(
+                    "clicked", lambda _b: self.open_activation_dialog()
+                )
+                self.change_code_button = change_btn
+                summary_row.append(change_btn)
 
             copy_btn = Gtk.Button(
                 icon_name="edit-copy-symbolic",

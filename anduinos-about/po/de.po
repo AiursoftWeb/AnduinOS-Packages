@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-about\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:45+0000\n"
+"POT-Creation-Date: 2026-12-27 13:42+0000\n"
 "PO-Revision-Date: 2026-12-02 16:00+0000\n"
 "Last-Translator: AnduinOS Team <leadership@aiursoft.com>\n"
 "Language-Team: AnduinOS Team <leadership@aiursoft.com>\n"
@@ -11,244 +11,355 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#~ msgid "This activation code is not valid. Please check it and try again."
-#~ msgstr "Dieser Aktivierungscode ist ungültig. Bitte überprüfen Sie ihn und versuchen Sie es erneut."
+#: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
+#: src/anduinos_license/aosver_app.py:82
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Dieser Aktivierungscode ist ungültig. Bitte überprüfen Sie ihn und versuchen Sie es erneut."
 
-#~ msgid "This activation code is not active yet. Please check your purchase confirmation."
-#~ msgstr "Dieser Aktivierungscode ist noch nicht aktiv. Bitte prüfen Sie Ihre Kaufbestätigung."
+#: src/anduinos_license/aosver_app.py:85
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Dieser Aktivierungscode ist noch nicht aktiv. Bitte prüfen Sie Ihre Kaufbestätigung."
 
-#~ msgid "This activation code has been revoked and cannot be used."
-#~ msgstr "Dieser Aktivierungscode wurde widerrufen und kann nicht verwendet werden."
+#: src/anduinos_license/aosver_app.py:88
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Dieser Aktivierungscode wurde widerrufen und kann nicht verwendet werden."
 
-#~ msgid "This activation code was refunded and is no longer active."
-#~ msgstr "Dieser Aktivierungscode wurde erstattet und ist nicht mehr aktiv."
+#: src/anduinos_license/aosver_app.py:91
+msgid "This activation code was refunded and is no longer active."
+msgstr "Dieser Aktivierungscode wurde erstattet und ist nicht mehr aktiv."
 
-#~ msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-#~ msgstr "Dieser Aktivierungscode wird bereits auf 7 aktiven Geräten verwendet. Besuchen Sie licenses.anduinos.com, um ein älteres Gerät zu entfernen und es erneut zu versuchen (falls ohne Konto gekauft, lösen Sie den Code zuerst ein)."
+#: src/anduinos_license/aosver_app.py:94
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Dieser Aktivierungscode wird bereits auf 7 aktiven Geräten verwendet. Besuchen Sie licenses.anduinos.com, um ein älteres Gerät zu entfernen und es erneut zu versuchen (falls ohne Konto gekauft, lösen Sie den Code zuerst ein)."
 
-#~ msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
-#~ msgstr "Dieser Aktivierungscode hat das Limit für Geräteaktivierungen erreicht. Kontaktieren Sie den offiziellen Support unter leadership@aiursoft.com oder verwenden Sie einen neuen Code."
+#: src/anduinos_license/aosver_app.py:97
+msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
+msgstr "Dieser Aktivierungscode hat das Limit für Geräteaktivierungen erreicht. Kontaktieren Sie den offiziellen Support unter leadership@aiursoft.com oder verwenden Sie einen neuen Code."
 
-#~ msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "Die öffentliche Vorschau von AnduinOS 2 Pro ist beendet. Besuchen Sie www.anduinos.com/pro, um eine Lizenz zu erhalten."
+#: src/anduinos_license/aosver_app.py:100
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "Die öffentliche Vorschau von AnduinOS 2 Pro ist beendet. Besuchen Sie www.anduinos.com/pro, um eine Lizenz zu erhalten."
 
-#~ msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "Dieses Gerät hat seine kostenlose AnduinOS 2 Pro-Vorschau bereits abgeschlossen. Besuchen Sie www.anduinos.com/pro, um eine Lizenz zu erhalten."
+#: src/anduinos_license/aosver_app.py:103
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Dieses Gerät hat seine kostenlose AnduinOS 2 Pro-Vorschau bereits abgeschlossen. Besuchen Sie www.anduinos.com/pro, um eine Lizenz zu erhalten."
 
-#~ msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
-#~ msgstr "licenses.anduinos.com konnte nicht erreicht werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+#: src/anduinos_license/aosver_app.py:106
+msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
+msgstr "licenses.anduinos.com konnte nicht erreicht werden. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
-#~ msgid "No saved activation code was found on this device. Enter an activation code below."
-#~ msgstr "Auf diesem Gerät wurde kein gespeicherter Aktivierungscode gefunden. Geben Sie unten einen Aktivierungscode ein."
+#: src/anduinos_license/aosver_app.py:109
+msgid "No saved activation code was found on this device. Enter an activation code below."
+msgstr "Auf diesem Gerät wurde kein gespeicherter Aktivierungscode gefunden. Geben Sie unten einen Aktivierungscode ein."
 
-#~ msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
-#~ msgstr "licenses.anduinos.com konnte nicht erreicht werden, und dieser Code wurde im Offline-Archiv nicht gefunden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut (Vorschaucodes erfordern eine Internetverbindung)."
+#: src/anduinos_license/aosver_app.py:112
+msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+msgstr "licenses.anduinos.com konnte nicht erreicht werden, und dieser Code wurde im Offline-Archiv nicht gefunden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut (Vorschaucodes erfordern eine Internetverbindung)."
 
-#~ msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-#~ msgstr "Die Aktivierung konnte nicht abgeschlossen werden. Prüfen Sie Ihre Internetverbindung oder besuchen Sie licenses.anduinos.com."
+#: src/anduinos_license/aosver_app.py:117
+msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
+msgstr "Die Aktivierung konnte nicht abgeschlossen werden. Prüfen Sie Ihre Internetverbindung oder besuchen Sie licenses.anduinos.com."
 
-#~ msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-#~ msgstr "Für die Online-Aktivierung von AnduinOS 2 Pro erhält AIURSOFT LIMITED Ihren Aktivierungscode, Ihre Verbindungs-IP-Adresse, das Mainboard-Modell, den Computernamen sowie eine lokal einweg-gehashte Hardware-Kennung. Diese Daten dienen ausschließlich zur Lizenzprüfung, Geräteverwaltung und Missbrauchsverhinderung, werden niemals verkauft oder weitergegeben und enthalten keine Hintergrund-Telemetrie. AnduinOS Community erfasst keine dieser Daten."
+#: src/anduinos_license/aosver_app.py:121
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "Für die Online-Aktivierung von AnduinOS 2 Pro erhält AIURSOFT LIMITED Ihren Aktivierungscode, Ihre Verbindungs-IP-Adresse, das Mainboard-Modell, den Computernamen sowie eine lokal einweg-gehashte Hardware-Kennung. Diese Daten dienen ausschließlich zur Lizenzprüfung, Geräteverwaltung und Missbrauchsverhinderung, werden niemals verkauft oder weitergegeben und enthalten keine Hintergrund-Telemetrie. AnduinOS Community erfasst keine dieser Daten."
 
-#~ msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
-#~ msgstr "Ich ermächtige AIURSOFT LIMITED, die oben genannten Aktivierungsdaten zur Aktivierung von AnduinOS 2 Pro zu verarbeiten"
+#: src/anduinos_license/aosver_app.py:125
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Ich ermächtige AIURSOFT LIMITED, die oben genannten Aktivierungsdaten zur Aktivierung von AnduinOS 2 Pro zu verarbeiten"
 
-#~ msgid "Permanently activated"
-#~ msgstr "Dauerhaft aktiviert"
+#: src/anduinos_license/aosver_app.py:217
+#: src/anduinos_license/aosver_app.py:220
+msgid "Permanently activated"
+msgstr "Dauerhaft aktiviert"
 
+#: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-#~ msgid "{date} ({days} days left)"
-#~ msgstr "{date} (noch {days} Tage)"
+msgid "{date} ({days} days left)"
+msgstr "{date} (noch {days} Tage)"
 
-#~ msgid "Administrator authorization was cancelled."
-#~ msgstr "Die Administrator-Authentifizierung wurde abgebrochen."
+#: src/anduinos_license/aosver_app.py:244
+#: src/anduinos_license/aosver_app.py:1514
+msgid "Administrator authorization was cancelled."
+msgstr "Die Administrator-Authentifizierung wurde abgebrochen."
 
-#~ msgid "Your activation code from installation is already saved on this device."
-#~ msgstr "Ihr Aktivierungscode aus der Installation ist bereits auf diesem Gerät gespeichert."
+#: src/anduinos_license/aosver_app.py:785
+msgid "Your activation code from installation is already saved on this device."
+msgstr "Ihr Aktivierungscode aus der Installation ist bereits auf diesem Gerät gespeichert."
 
-#~ msgid "Use another code"
-#~ msgstr "Anderen Code verwenden"
+#: src/anduinos_license/aosver_app.py:794
+#: src/anduinos_license/aosver_app.py:920
+msgid "Use another code"
+msgstr "Anderen Code verwenden"
 
-#~ msgid "Activation Code"
-#~ msgstr "Aktivierungscode"
+#: src/anduinos_license/aosver_app.py:807
+#: src/anduinos_license/aosver_app.py:1896
+msgid "Activation Code"
+msgstr "Aktivierungscode"
 
-#~ msgid "Purchase a license"
-#~ msgstr "Lizenz kaufen"
+#: src/anduinos_license/aosver_app.py:814
+msgid "Purchase a license"
+msgstr "Lizenz kaufen"
 
-#~ msgid "Online Activation & Privacy"
-#~ msgstr "Online-Aktivierung & Datenschutz"
+#: src/anduinos_license/aosver_app.py:850
+msgid "Online Activation & Privacy"
+msgstr "Online-Aktivierung & Datenschutz"
 
-#~ msgid "Cancel"
-#~ msgstr "Abbrechen"
+#: src/anduinos_license/aosver_app.py:899
+msgid "Cancel"
+msgstr "Abbrechen"
 
-#~ msgid "Use saved code"
-#~ msgstr "Gespeicherten Code nutzen"
+#: src/anduinos_license/aosver_app.py:917
+msgid "Use saved code"
+msgstr "Gespeicherten Code nutzen"
 
-#~ msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
-#~ msgstr "Aktivierungscodes bestehen aus 20 Zeichen in 4 Gruppen zu je 5 Zeichen (XXXXX-XXXXX-XXXXX-XXXXX). Bitte prüfen Sie Ihren Code."
+#: src/anduinos_license/aosver_app.py:1012
+msgid "AnduinOS 2 Pro is now activated on this device."
+msgstr "AnduinOS 2 Pro ist jetzt auf diesem Gerät aktiviert."
 
-#~ msgid "AnduinOS 2 Pro is now activated on this device."
-#~ msgstr "AnduinOS 2 Pro ist jetzt auf diesem Gerät aktiviert."
-
+#: src/anduinos_license/aosver_app.py:1083
 #, python-brace-format
-#~ msgid "Installing {feature}"
-#~ msgstr "{feature} wird installiert"
+msgid "Installing {feature}"
+msgstr "{feature} wird installiert"
 
-#~ msgid "Updating package lists…"
-#~ msgstr "Paketlisten werden aktualisiert…"
+#: src/anduinos_license/aosver_app.py:1124
+#: src/anduinos_license/aosver_app.py:1210
+msgid "Updating package lists…"
+msgstr "Paketlisten werden aktualisiert…"
 
-#~ msgid "Advanced Output"
-#~ msgstr "Erweiterte Ausgabe"
+#: src/anduinos_license/aosver_app.py:1151
+msgid "Advanced Output"
+msgstr "Erweiterte Ausgabe"
 
-#~ msgid "Close"
-#~ msgstr "Schließen"
+#: src/anduinos_license/aosver_app.py:1178
+msgid "Close"
+msgstr "Schließen"
 
-#~ msgid "Downloading and installing…"
-#~ msgstr "Wird heruntergeladen und installiert…"
+#: src/anduinos_license/aosver_app.py:1214
+msgid "Downloading and installing…"
+msgstr "Wird heruntergeladen und installiert…"
 
-#~ msgid "Applying exclusive wallpapers…"
-#~ msgstr "Exklusive Hintergrundbilder werden angewendet…"
+#: src/anduinos_license/aosver_app.py:1216
+msgid "Applying exclusive wallpapers…"
+msgstr "Exklusive Hintergrundbilder werden angewendet…"
 
-#~ msgid "About AnduinOS"
-#~ msgstr "Über AnduinOS"
+#: src/anduinos_license/aosver_app.py:1275
+#: src/anduinos_license/aosver_app.py:1333
+msgid "About AnduinOS"
+msgstr "Über AnduinOS"
 
-#~ msgid "Activate AnduinOS 2 Pro"
-#~ msgstr "AnduinOS 2 Pro aktivieren"
+#: src/anduinos_license/aosver_app.py:1374
+#: src/anduinos_license/aosver_app.py:1379
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro aktivieren"
 
-#~ msgid "Activate Online"
-#~ msgstr "Online aktivieren"
+#: src/anduinos_license/aosver_app.py:1375
+#: src/anduinos_license/aosver_app.py:1380
+msgid "Activate Online"
+msgstr "Online aktivieren"
 
-#~ msgid "Upgrade to AnduinOS 2 Pro"
-#~ msgstr "Auf AnduinOS 2 Pro upgraden"
+#: src/anduinos_license/aosver_app.py:1384
+#: src/anduinos_license/aosver_app.py:1820
+msgid "Change Activation Code"
+msgstr "Aktivierungscode ändern"
 
-#~ msgid "Activate & Upgrade"
-#~ msgstr "Aktivieren & upgraden"
+#: src/anduinos_license/aosver_app.py:1385
+msgid "Activate New Code"
+msgstr "Neuen Code aktivieren"
 
-#~ msgid "Device ID copied"
-#~ msgstr "Geräte-ID kopiert"
+#: src/anduinos_license/aosver_app.py:1389
+msgid "Your current license stays active until the new code is verified."
+msgstr "Ihre aktuelle Lizenz bleibt aktiv, bis der neue Code überprüft wurde."
 
-#~ msgid "AnduinOS 2 Pro activated"
-#~ msgstr "AnduinOS 2 Pro aktiviert"
+#: src/anduinos_license/aosver_app.py:1391
+msgid "Activation code updated"
+msgstr "Aktivierungscode aktualisiert"
 
+#: src/anduinos_license/aosver_app.py:1393
+msgid "Upgrade to AnduinOS 2 Pro"
+msgstr "Auf AnduinOS 2 Pro upgraden"
+
+#: src/anduinos_license/aosver_app.py:1394
+msgid "Activate & Upgrade"
+msgstr "Aktivieren & upgraden"
+
+#: src/anduinos_license/aosver_app.py:1419
+msgid "Device ID copied"
+msgstr "Geräte-ID kopiert"
+
+#: src/anduinos_license/aosver_app.py:1429
+msgid "AnduinOS 2 Pro activated"
+msgstr "AnduinOS 2 Pro aktiviert"
+
+#: src/anduinos_license/aosver_app.py:1436
 #, python-brace-format
-#~ msgid "Could not open {feature}."
-#~ msgstr "{feature} konnte nicht geöffnet werden."
+msgid "Could not open {feature}."
+msgstr "{feature} konnte nicht geöffnet werden."
 
-#~ msgid "Installing…"
-#~ msgstr "Wird installiert…"
+#: src/anduinos_license/aosver_app.py:1447
+msgid "Installing…"
+msgstr "Wird installiert…"
 
+#: src/anduinos_license/aosver_app.py:1498
 #, python-brace-format
-#~ msgid "{feature} installed"
-#~ msgstr "{feature} installiert"
+msgid "{feature} installed"
+msgstr "{feature} installiert"
 
-#~ msgid "Install…"
-#~ msgstr "Installieren…"
+#: src/anduinos_license/aosver_app.py:1505
+#: src/anduinos_license/aosver_app.py:1686
+#: src/anduinos_license/aosver_app.py:1718
+msgid "Install…"
+msgstr "Installieren…"
 
+#: src/anduinos_license/aosver_app.py:1519
 #, python-brace-format
-#~ msgid "Could not install {feature}. Please check your internet connection."
-#~ msgstr "{feature} konnte nicht installiert werden. Bitte prüfen Sie Ihre Internetverbindung."
+msgid "Could not install {feature}. Please check your internet connection."
+msgstr "{feature} konnte nicht installiert werden. Bitte prüfen Sie Ihre Internetverbindung."
 
-#~ msgid "Pro Features"
-#~ msgstr "Pro-Funktionen"
+#: src/anduinos_license/aosver_app.py:1534
+msgid "Pro Features"
+msgstr "Pro-Funktionen"
 
-#~ msgid "Exclusive Wallpapers"
-#~ msgstr "Exklusive Hintergrundbilder"
+#: src/anduinos_license/aosver_app.py:1661
+msgid "Exclusive Wallpapers"
+msgstr "Exklusive Hintergrundbilder"
 
-#~ msgid "Installed"
-#~ msgstr "Installiert"
+#: src/anduinos_license/aosver_app.py:1670
+#: src/anduinos_license/aosver_app.py:1702
+msgid "Installed"
+msgstr "Installiert"
 
-#~ msgid "Open Settings"
-#~ msgstr "Einstellungen öffnen"
+#: src/anduinos_license/aosver_app.py:1672
+msgid "Open Settings"
+msgstr "Einstellungen öffnen"
 
-#~ msgid "Not installed"
-#~ msgstr "Nicht installiert"
+#: src/anduinos_license/aosver_app.py:1685
+#: src/anduinos_license/aosver_app.py:1717
+msgid "Not installed"
+msgstr "Nicht installiert"
 
-#~ msgid "Offline Updater"
-#~ msgstr "Offline-Updater"
+#: src/anduinos_license/aosver_app.py:1693
+msgid "Offline Updater"
+msgstr "Offline-Updater"
 
-#~ msgid "Open"
-#~ msgstr "Öffnen"
+#: src/anduinos_license/aosver_app.py:1704
+msgid "Open"
+msgstr "Öffnen"
 
-#~ msgid "Recovery Environment"
-#~ msgstr "Wiederherstellungsumgebung"
+#: src/anduinos_license/aosver_app.py:1725
+msgid "Recovery Environment"
+msgstr "Wiederherstellungsumgebung"
 
-#~ msgid "Ready"
-#~ msgstr "Bereit"
+#: src/anduinos_license/aosver_app.py:1734
+msgid "Ready"
+msgstr "Bereit"
 
-#~ msgid "Manage…"
-#~ msgstr "Verwalten…"
+#: src/anduinos_license/aosver_app.py:1736
+#: src/anduinos_license/aosver_app.py:1767
+msgid "Manage…"
+msgstr "Verwalten…"
 
-#~ msgid "Not set up"
-#~ msgstr "Nicht eingerichtet"
+#: src/anduinos_license/aosver_app.py:1749
+msgid "Not set up"
+msgstr "Nicht eingerichtet"
 
-#~ msgid "Set Up…"
-#~ msgstr "Einrichten…"
+#: src/anduinos_license/aosver_app.py:1750
+msgid "Set Up…"
+msgstr "Einrichten…"
 
-#~ msgid "Full-Disk Encryption"
-#~ msgstr "Vollständige Festplattenverschlüsselung"
+#: src/anduinos_license/aosver_app.py:1756
+msgid "Full-Disk Encryption"
+msgstr "Vollständige Festplattenverschlüsselung"
 
-#~ msgid "Enabled"
-#~ msgstr "Aktiviert"
+#: src/anduinos_license/aosver_app.py:1765
+msgid "Enabled"
+msgstr "Aktiviert"
 
-#~ msgid "Requires a fresh installation to configure"
-#~ msgstr "Erfordert eine Neuinstallation zur Einrichtung"
+#: src/anduinos_license/aosver_app.py:1780
+msgid "Requires a fresh installation to configure"
+msgstr "Erfordert eine Neuinstallation zur Einrichtung"
 
-#~ msgid "License"
-#~ msgstr "Lizenz"
+#: src/anduinos_license/aosver_app.py:1804
+msgid "License"
+msgstr "Lizenz"
 
-#~ msgid "Copy Device ID"
-#~ msgstr "Geräte-ID kopieren"
+#: src/anduinos_license/aosver_app.py:1819
+msgid "Change Code…"
+msgstr "Code ändern…"
 
-#~ msgid "License Details"
-#~ msgstr "Lizenzdetails"
+#: src/anduinos_license/aosver_app.py:1832
+msgid "Copy Device ID"
+msgstr "Geräte-ID kopieren"
 
-#~ msgid "Device ID"
-#~ msgstr "Geräte-ID"
+#: src/anduinos_license/aosver_app.py:1851
+msgid "License Details"
+msgstr "Lizenzdetails"
 
-#~ msgid "Activated On"
-#~ msgstr "Aktiviert am"
+#: src/anduinos_license/aosver_app.py:1906
+msgid "Device ID"
+msgstr "Geräte-ID"
 
-#~ msgid "Valid Until"
-#~ msgstr "Gültig bis"
+#: src/anduinos_license/aosver_app.py:1914
+msgid "Activated On"
+msgstr "Aktiviert am"
 
-#~ msgid "Activated"
-#~ msgstr "Aktiviert"
+#: src/anduinos_license/aosver_app.py:1923
+msgid "Valid Until"
+msgstr "Gültig bis"
 
-#~ msgid "Not Activated"
-#~ msgstr "Nicht aktiviert"
+#: src/anduinos_license/aosver_app.py:1982
+msgid "Activated"
+msgstr "Aktiviert"
 
-#~ msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
-#~ msgstr "AnduinOS ist freie Open-Source-Software unter der GNU General Public License. Genießen Sie vollständige Sicherheitsupdates, volle Systemleistung und Schnappschüsse."
+#: src/anduinos_license/aosver_app.py:1987
+msgid "Not Activated"
+msgstr "Nicht aktiviert"
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "AnduinOS 2 Pro ist auf diesem Gerät installiert und Ihr Aktivierungscode wurde gespeichert. Verbinden Sie sich mit dem Internet und aktivieren Sie online, um Festplattenverschlüsselung und die Wiederherstellungsumgebung freizuschalten."
+#: src/anduinos_license/aosver_app.py:2032
+msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS ist freie Open-Source-Software unter der GNU General Public License. Genießen Sie vollständige Sicherheitsupdates, volle Systemleistung und Schnappschüsse."
 
-#~ msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
-#~ msgstr "Auf diesem Gerät wurden größere Hardwareänderungen erkannt. Besuchen Sie licenses.anduinos.com, um Ihre Lizenz zu übertragen, oder aktivieren Sie erneut online mit Ihrem Aktivierungscode."
+#: src/anduinos_license/aosver_app.py:2037
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "AnduinOS 2 Pro ist auf diesem Gerät installiert und Ihr Aktivierungscode wurde gespeichert. Verbinden Sie sich mit dem Internet und aktivieren Sie online, um Festplattenverschlüsselung und die Wiederherstellungsumgebung freizuschalten."
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "AnduinOS 2 Pro ist auf diesem Gerät installiert, aber die Online-Aktivierung wurde noch nicht abgeschlossen. Aktivieren Sie online, um Festplattenverschlüsselung und die Wiederherstellungsumgebung freizuschalten."
+#: src/anduinos_license/aosver_app.py:2042
+msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
+msgstr "Auf diesem Gerät wurden größere Hardwareänderungen erkannt. Besuchen Sie licenses.anduinos.com, um Ihre Lizenz zu übertragen, oder aktivieren Sie erneut online mit Ihrem Aktivierungscode."
 
-#~ msgid "Switch to Pro…"
-#~ msgstr "Zu Pro wechseln…"
+#: src/anduinos_license/aosver_app.py:2047
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "AnduinOS 2 Pro ist auf diesem Gerät installiert, aber die Online-Aktivierung wurde noch nicht abgeschlossen. Aktivieren Sie online, um Festplattenverschlüsselung und die Wiederherstellungsumgebung freizuschalten."
 
-#~ msgid "Learn More"
-#~ msgstr "Mehr erfahren"
+#: src/anduinos_license/aosver_app.py:2075
+msgid "Switch to Pro…"
+msgstr "Zu Pro wechseln…"
 
-#~ msgid "Activate Online…"
-#~ msgstr "Online aktivieren…"
+#: src/anduinos_license/aosver_app.py:2082
+msgid "Learn More"
+msgstr "Mehr erfahren"
 
-#~ msgid "Activate Pro…"
-#~ msgstr "Pro aktivieren…"
+#: src/anduinos_license/aosver_app.py:2090
+msgid "Activate Online…"
+msgstr "Online aktivieren…"
 
-#~ msgid "Manage Devices"
-#~ msgstr "Geräte verwalten"
+#: src/anduinos_license/aosver_app.py:2098
+msgid "Activate Pro…"
+msgstr "Pro aktivieren…"
 
-#~ msgid "Official Support"
-#~ msgstr "Offizieller Support"
+#: src/anduinos_license/aosver_app.py:2106
+#: src/anduinos_license/aosver_app.py:2114
+msgid "Manage Devices"
+msgstr "Geräte verwalten"
 
-#~ msgid "Open Source (GPL)"
-#~ msgstr "Open Source (GPL)"
+#: src/anduinos_license/aosver_app.py:2122
+msgid "Official Support"
+msgstr "Offizieller Support"
 
-#~ msgid "OK"
-#~ msgstr "OK"
+#: src/anduinos_license/aosver_app.py:2130
+msgid "Open Source (GPL)"
+msgstr "Open Source (GPL)"
+
+#: src/anduinos_license/aosver_app.py:2138
+msgid "OK"
+msgstr "OK"
