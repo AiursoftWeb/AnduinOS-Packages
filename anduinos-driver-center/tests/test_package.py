@@ -109,5 +109,16 @@ class PackageTests(unittest.TestCase):
                         f"{po_file.name} contains {selector.removeprefix('--')} messages",
                     )
 
+    def test_every_python_module_is_packaged_in_aosproj(self):
+        aosproj = (ROOT / "anduinos-driver-center.aosproj").read_text(encoding="utf-8")
+        for py_file in sorted((ROOT / "src" / "anduinos_driver_center").glob("*.py")):
+            rel = f"src/anduinos_driver_center/{py_file.name}"
+            self.assertIn(
+                f'Include="{rel}"',
+                aosproj,
+                f"{rel} is missing from anduinos-driver-center.aosproj",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
