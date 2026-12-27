@@ -32,11 +32,28 @@
     <Recommend Include="gnome-shell-extension-clipboard-indicator" />
     <Recommend Include="gnome-shell-extension-customize-ibus" />
     <Recommend Include="gnome-shell-extension-dash-to-panel-anduinos" />
-    <!-- Keep the established GTK 3 default on Resolute/Noble. Stonking follows
-         upstream GTK 4 for GNOME 51. Both alternatives remain valid so ordinary
-         upgrades preserve the user's installed variant instead of forcing a swap. -->
+    <!-- Desktop Icons NG (ding@rastersoft.com):
+         RETIREMENT POLICY (Ubuntu 27.04+ / post-stonking):
+         gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos is frozen to
+         legacy suites (noble / resolute / stonking) only.
+           - Noble & Resolute (2.0.x): default to GTK 3, accepting GTK 4 as an
+             alternative so ordinary upgrades preserve existing installs.
+           - Stonking (2.1.x): default to GTK 4, keeping GTK 3 as an
+             alternative so Resolute -> Stonking upgrades preserve GTK 3.
+           - Ubuntu 27.04+ (any new suite beyond stonking-addon):
+             1. Do NOT add the new suite to
+                gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos
+                TargetSuites (nor to the 3 retired oldlibs accent-*-theme
+                transitional packages).
+             2. Add a single-clause GTK 4-only entry here:
+                <Recommend Include="gnome-shell-extension-desktop-icons-ng-anduinos"
+                           Condition="'$(Suite)' == '<new>-addon'" />
+         (Single-clause Condition per legacy suite keeps compatibility across
+         all Apkg 10.0.x versions and avoids accidentally matching 27.04+.) -->
     <Recommend Include="gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos | gnome-shell-extension-desktop-icons-ng-anduinos"
-               Condition="'$(Suite)' != 'stonking-addon'" />
+               Condition="'$(Suite)' == 'noble-addon'" />
+    <Recommend Include="gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos | gnome-shell-extension-desktop-icons-ng-anduinos"
+               Condition="'$(Suite)' == 'resolute-addon'" />
     <Recommend Include="gnome-shell-extension-desktop-icons-ng-anduinos | gnome-shell-extension-desktop-icons-ng-gtk-3-anduinos"
                Condition="'$(Suite)' == 'stonking-addon'" />
     <Recommend Include="gnome-shell-extension-lockkeys" />
@@ -51,5 +68,10 @@
 
     <!-- Extension for managing installed extensions -->
     <Recommend Include="gnome-shell-extension-prefs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="gnome-extensions-contract" Profile="anduinos-package-release-test"
+                 Run="PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v" TimeoutSeconds="60" />
   </ItemGroup>
 </Project>

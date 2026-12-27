@@ -9,6 +9,13 @@
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
     <LicenseType>GPL-3.0</LicenseType>
     <TargetDistro>anduinos</TargetDistro>
+    <!-- RETIRED FOR NEW SUITES (Ubuntu 27.04+ / post-stonking):
+         Do NOT add Ubuntu 27.04 or any later suite to TargetSuites.
+         This GTK 3 v85 variant is frozen to legacy suites (noble, resolute,
+         stonking) only so existing 2.0 / 2.1 systems stay supported without
+         forcing a variant swap. Ubuntu 27.04+ ships the GTK 4 package
+         (gnome-shell-extension-desktop-icons-ng-anduinos) exclusively via
+         anduinos-gnome-extensions (see README.md and DEV_GUIDE.md). -->
     <TargetSuites>noble-addon resolute-addon stonking-addon</TargetSuites>
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
