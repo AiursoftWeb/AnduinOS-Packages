@@ -200,6 +200,24 @@ class SoftwareSourceTests(unittest.TestCase):
             ),
             0,
         )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "12 upgraded, 0 newly installed, 1 downgraded, 0 to remove and 0 not upgraded.\n"
+            ),
+            12,
+        )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "0 upgraded, 0 newly installed, 1 downgraded, 0 to remove and 0 not upgraded.\n"
+            ),
+            0,
+        )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "1 upgraded, 2 newly installed, 3 reinstalled, 4 downgraded, 5 to remove and 6 not upgraded.\n"
+            ),
+            11,
+        )
         with self.assertRaises(ValueError):
             simulated_upgrade_count("localized or malformed output")
 
