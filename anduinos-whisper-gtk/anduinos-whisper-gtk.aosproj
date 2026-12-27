@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-whisper-gtk</PackageName>
-    <PackageVersion>2.1.1-0+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Voice Typing settings, microphone training, GNOME shortcut, and non-focusing floating microphone bar.</PackageDescription>
     <Section>gnome</Section>
@@ -41,6 +41,7 @@
 
   <ItemGroup>
     <AppStreamApplication Include="data/com.anduinos.VoiceTyping.Settings.desktop" Icon="resources/com.anduinos.VoiceTyping.Settings.svg" />
+    <AppStreamScreenshot Include="screenshots/models.png" Default="true" Caption="Choose local speech models for private, offline voice typing" Environment="GNOME:dark" />
   </ItemGroup>
 
   <ItemGroup>
