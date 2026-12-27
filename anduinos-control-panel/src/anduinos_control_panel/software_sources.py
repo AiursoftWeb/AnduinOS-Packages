@@ -503,10 +503,13 @@ def measure_flathub_mirrors(
 
 
 def simulated_upgrade_count(output: str) -> int:
-    match = re.search(r"(?m)^(\d+) upgraded,", output)
+    match = re.search(
+        r"(?m)^(\d+) upgraded,\s*(\d+) newly installed,\s*(\d+) to remove\b",
+        output,
+    )
     if not match:
         raise ValueError("Could not read the package update summary")
-    return int(match.group(1))
+    return sum(int(group) for group in match.groups())
 
 
 def _icon_path(name="yast-upgrade.svg") -> Path:
@@ -1259,8 +1262,10 @@ class SoftwareSourceWindow(Adw.Window):
         try:
             environment = os.environ.copy()
             environment["LC_ALL"] = "C"
+            # Match software-source-helper's dist-upgrade action so new-dependency
+            # updates (such as kernel releases) are not missed as kept-back.
             result = subprocess.run(
-                ["/usr/bin/apt-get", "--simulate", "upgrade"],
+                ["/usr/bin/apt-get", "--simulate", "dist-upgrade"],
                 capture_output=True,
                 text=True,
                 timeout=120,

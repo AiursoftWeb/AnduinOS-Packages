@@ -182,6 +182,24 @@ class SoftwareSourceTests(unittest.TestCase):
             simulated_upgrade_count("3 upgraded, 0 newly installed, 0 to remove\n"),
             3,
         )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.\n"
+            ),
+            2,
+        )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "1 upgraded, 2 newly installed, 1 to remove and 0 not upgraded.\n"
+            ),
+            4,
+        )
+        self.assertEqual(
+            simulated_upgrade_count(
+                "0 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.\n"
+            ),
+            0,
+        )
         with self.assertRaises(ValueError):
             simulated_upgrade_count("localized or malformed output")
 
@@ -252,6 +270,9 @@ class SoftwareSourceTests(unittest.TestCase):
         ):
             self.assertEqual(helper.main(["refresh"]), 0)
             apt.assert_called_once_with("update")
+            apt.reset_mock()
+            self.assertEqual(helper.main(["upgrade"]), 0)
+            apt.assert_called_once_with("dist-upgrade", "--yes")
             self.assertEqual(helper.main(["shell", "anything"]), 64)
 
 
