@@ -246,9 +246,28 @@ def _resource_path(name: str) -> Path:
     return Path(__file__).resolve().parents[2] / "resources" / name
 
 
-def _status_icon(name: str, css_class: str) -> Gtk.Image:
+_BUNDLED_SYMBOLIC_ICONS = frozenset({
+    "graphics-card-symbolic",
+    "processor-symbolic",
+    "memory-symbolic",
+    "motherboard-symbolic",
+})
+
+
+def _symbolic_image(name: str, pixel_size: int) -> Gtk.Image:
+    if name in _BUNDLED_SYMBOLIC_ICONS:
+        path = _resource_path(f"{name}.svg")
+        if path.is_file():
+            icon = Gtk.Image.new_from_gicon(Gio.FileIcon.new(Gio.File.new_for_path(str(path))))
+            icon.set_pixel_size(pixel_size)
+            return icon
     icon = Gtk.Image.new_from_icon_name(name)
-    icon.set_pixel_size(18)
+    icon.set_pixel_size(pixel_size)
+    return icon
+
+
+def _status_icon(name: str, css_class: str) -> Gtk.Image:
+    icon = _symbolic_image(name, 16)
     icon.add_css_class(css_class)
     return icon
 
@@ -569,7 +588,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         )
 
         computer_row = self._device_row(
-            "computer-symbolic", _("About This Computer"), _("Hardware overview"),
+            "preferences-system-details-symbolic", _("About This Computer"), _("Hardware overview"),
             section=section_overview,
         )
         computer_row.page_name = "computer"
@@ -630,7 +649,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
 
         if graphics_scan.intel and graphics_scan.intel.devices:
             row = self._device_row(
-                "video-display-symbolic", "Intel Graphics", _("Kernel module"),
+                "graphics-card-symbolic", "Intel Graphics", _("Kernel module"),
                 section=section_hardware,
             )
             row.page_name = "intel-graphics"
@@ -850,8 +869,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         box.set_margin_bottom(7)
         box.set_margin_start(10)
         box.set_margin_end(10)
-        icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(18)
+        icon = _symbolic_image(icon_name, 16)
         name = Gtk.Label(label=title, xalign=0, ellipsize=Pango.EllipsizeMode.END, hexpand=True)
         indicator = Gtk.Image()
         indicator.set_pixel_size(14)
@@ -1590,7 +1608,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
         if graphics_scan.intel and graphics_scan.intel.devices and intel_missing_packages:
             add_issue(
                 tone="accent",
-                icon="video-display-symbolic",
+                icon="graphics-card-symbolic",
                 badge_text=_("Recommended"),
                 badge_class="recommended-pill",
                 title="Intel Graphics",
@@ -1645,8 +1663,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             hero.add_css_class("hero-warning" if primary["tone"] == "warning" else "hero-accent")
             if primary["tone"] == "warning":
                 hero_badge.add_css_class("tone-warning")
-            hero_icon = Gtk.Image.new_from_icon_name(primary["icon"])
-            hero_icon.set_pixel_size(34)
+            hero_icon = _symbolic_image(primary["icon"], 34)
             hero_icon.set_margin_start(17)
             hero_icon.set_margin_end(17)
             hero_icon.set_margin_top(17)
@@ -1738,7 +1755,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             homogeneous=True,
         )
 
-        graphics_icon = "video-display-symbolic"
+        graphics_icon = "graphics-card-symbolic"
         if graphics_scan.error:
             graphics_state = _("Action required")
             graphics_subtitle = _("Not detected")
@@ -1997,8 +2014,7 @@ class DriverCenterWindow(Adw.ApplicationWindow):
                     title=device.title,
                     subtitle=version_summary(option),
                 )
-                icon = Gtk.Image.new_from_icon_name(device.icon_name)
-                icon.set_pixel_size(24)
+                icon = _symbolic_image(device.icon_name, 24)
                 row.add_prefix(icon)
                 if not option.installed:
                     state = _("Recommended")
@@ -2100,12 +2116,11 @@ class DriverCenterWindow(Adw.ApplicationWindow):
             icon_tray.add_css_class("tone-warning")
         elif state_class == "installed-pill":
             icon_tray.add_css_class("tone-neutral")
-        icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(20)
-        icon.set_margin_start(9)
-        icon.set_margin_end(9)
-        icon.set_margin_top(9)
-        icon.set_margin_bottom(9)
+        icon = _symbolic_image(icon_name, 16)
+        icon.set_margin_start(11)
+        icon.set_margin_end(11)
+        icon.set_margin_top(11)
+        icon.set_margin_bottom(11)
         icon.set_halign(Gtk.Align.CENTER)
         icon.set_valign(Gtk.Align.CENTER)
         icon_tray.append(icon)

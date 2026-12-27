@@ -94,7 +94,7 @@ class DeviceKind(str, Enum):
 
 
 DEVICE_KIND_ICONS: dict[DeviceKind, str] = {
-    DeviceKind.GRAPHICS: "video-display-symbolic",
+    DeviceKind.GRAPHICS: "graphics-card-symbolic",
     DeviceKind.CAMERA: "camera-web-symbolic",
     DeviceKind.WIRELESS: "network-wireless-symbolic",
     DeviceKind.ETHERNET: "network-wired-symbolic",
