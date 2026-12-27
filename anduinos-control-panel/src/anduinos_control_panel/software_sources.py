@@ -503,13 +503,20 @@ def measure_flathub_mirrors(
 
 
 def simulated_upgrade_count(output: str) -> int:
+    # Match apt-private/private-output.cc (outVer < 30):
+    # "%lu upgraded, %lu newly installed, [%lu reinstalled, ][%lu downgraded, ]%lu to remove and %lu not upgraded."
+    # Downgraded packages are parsed so the summary stays valid, but not counted
+    # as available updates because 'apt-get dist-upgrade --yes' refuses downgrades.
     match = re.search(
-        r"(?m)^(\d+) upgraded,\s*(\d+) newly installed,\s*(\d+) to remove\b",
+        r"(?m)^(\d+) upgraded,\s*(\d+) newly installed,"
+        r"(?:\s*(\d+) reinstalled,)?"
+        r"(?:\s*\d+ downgraded,)?"
+        r"\s*(\d+) to remove\b",
         output,
     )
     if not match:
         raise ValueError("Could not read the package update summary")
-    return sum(int(group) for group in match.groups())
+    return sum(int(group) for group in match.groups() if group is not None)
 
 
 def _icon_path(name="yast-upgrade.svg") -> Path:
