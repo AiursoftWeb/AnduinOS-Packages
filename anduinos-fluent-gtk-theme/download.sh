@@ -5,18 +5,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # ── Build-time dependency guards ──
 source "$SCRIPT_DIR/../lib/build-guards.sh"
 need_cmd git
-need_cmd patch patch
 need_cmd sassc
 
-FLUENT_GTK_COMMIT="7a49a464b0188c340101c52965c18190b1c694cf"
+# Includes upstream PR #240 (min-height on .popup-separator-menu-item) and PR #238.
+FLUENT_GTK_COMMIT="781a4b267faf55935141bdbd86af6a726c24ffaf"
 
 rm -rf "$SCRIPT_DIR/deploy" /tmp/Fluent-gtk-theme
 git clone https://github.com/vinceliuice/Fluent-gtk-theme.git /tmp/Fluent-gtk-theme
 git -C /tmp/Fluent-gtk-theme checkout --detach "$FLUENT_GTK_COMMIT"
-
-echo "Applying AnduinOS patches (upstream PR #240)..."
-patch --batch --forward --fuzz=0 --directory="/tmp/Fluent-gtk-theme" --strip=1 \
-    < "$SCRIPT_DIR/patches/popup-separator-min-height.patch"
 
 echo "Building Fluent GTK theme (all colors, noborder + round)..."
 mkdir -p "$SCRIPT_DIR/deploy/themes"

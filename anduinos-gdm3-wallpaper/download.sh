@@ -9,7 +9,8 @@ source "$SCRIPT_DIR/../lib/build-guards.sh"
 need_cmd git
 need_cmd sassc
 
-FLUENT_GTK_COMMIT="7a49a464b0188c340101c52965c18190b1c694cf"
+# Keep aligned with anduinos-fluent-gtk-theme/download.sh (includes upstream PR #240).
+FLUENT_GTK_COMMIT="781a4b267faf55935141bdbd86af6a726c24ffaf"
 OUT_DIR="$SCRIPT_DIR/deploy/fluent-gnome-shell"
 
 rm -rf "$OUT_DIR" /tmp/Fluent-gtk-theme-gdm
