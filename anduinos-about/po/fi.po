@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-about\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:45+0000\n"
+"POT-Creation-Date: 2026-12-27 13:42+0000\n"
 "PO-Revision-Date: 2026-12-02 16:00+0000\n"
 "Last-Translator: AnduinOS Team <leadership@aiursoft.com>\n"
 "Language-Team: AnduinOS Team <leadership@aiursoft.com>\n"
@@ -11,244 +11,355 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#~ msgid "This activation code is not valid. Please check it and try again."
-#~ msgstr "Tämä aktivointikoodi ei kelpaa. Tarkista se ja yritä uudelleen."
+#: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
+#: src/anduinos_license/aosver_app.py:82
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Tämä aktivointikoodi ei kelpaa. Tarkista se ja yritä uudelleen."
 
-#~ msgid "This activation code is not active yet. Please check your purchase confirmation."
-#~ msgstr "Tämä aktivointikoodi ei ole vielä aktiivinen. Tarkista ostovahvistuksesi."
+#: src/anduinos_license/aosver_app.py:85
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Tämä aktivointikoodi ei ole vielä aktiivinen. Tarkista ostovahvistuksesi."
 
-#~ msgid "This activation code has been revoked and cannot be used."
-#~ msgstr "Tämä aktivointikoodi on peruutettu eikä sitä voi käyttää."
+#: src/anduinos_license/aosver_app.py:88
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Tämä aktivointikoodi on peruutettu eikä sitä voi käyttää."
 
-#~ msgid "This activation code was refunded and is no longer active."
-#~ msgstr "Tämä aktivointikoodi on hyvitetty eikä ole enää aktiivinen."
+#: src/anduinos_license/aosver_app.py:91
+msgid "This activation code was refunded and is no longer active."
+msgstr "Tämä aktivointikoodi on hyvitetty eikä ole enää aktiivinen."
 
-#~ msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-#~ msgstr "Tämä aktivointikoodi on jo käytössä 7 aktiivisessa laitteessa. Poista vanhempi laite osoitteessa licenses.anduinos.com ja yritä uudelleen (jos ostit ilman tiliä, lunasta koodi ensin)."
+#: src/anduinos_license/aosver_app.py:94
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Tämä aktivointikoodi on jo käytössä 7 aktiivisessa laitteessa. Poista vanhempi laite osoitteessa licenses.anduinos.com ja yritä uudelleen (jos ostit ilman tiliä, lunasta koodi ensin)."
 
-#~ msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
-#~ msgstr "Tämä aktivointikoodi on saavuttanut laiteaktivointirajan. Ota yhteyttä tukeen osoitteessa leadership@aiursoft.com tai käytä uutta koodia."
+#: src/anduinos_license/aosver_app.py:97
+msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
+msgstr "Tämä aktivointikoodi on saavuttanut laiteaktivointirajan. Ota yhteyttä tukeen osoitteessa leadership@aiursoft.com tai käytä uutta koodia."
 
-#~ msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "AnduinOS 2 Pro -julkinen esikatselu on päättynyt. Hanki lisenssi osoitteesta www.anduinos.com/pro."
+#: src/anduinos_license/aosver_app.py:100
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro -julkinen esikatselu on päättynyt. Hanki lisenssi osoitteesta www.anduinos.com/pro."
 
-#~ msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "Tämä laite on jo käyttänyt maksuttoman AnduinOS 2 Pro -esikatselunsa. Hanki lisenssi osoitteesta www.anduinos.com/pro."
+#: src/anduinos_license/aosver_app.py:103
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Tämä laite on jo käyttänyt maksuttoman AnduinOS 2 Pro -esikatselunsa. Hanki lisenssi osoitteesta www.anduinos.com/pro."
 
-#~ msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
-#~ msgstr "Osoitteeseen licenses.anduinos.com ei saatu yhteyttä. Tarkista internetyhteytesi ja yritä uudelleen."
+#: src/anduinos_license/aosver_app.py:106
+msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
+msgstr "Osoitteeseen licenses.anduinos.com ei saatu yhteyttä. Tarkista internetyhteytesi ja yritä uudelleen."
 
-#~ msgid "No saved activation code was found on this device. Enter an activation code below."
-#~ msgstr "Tältä laitteelta ei löytynyt tallennettua aktivointikoodia. Anna aktivointikoodi alla."
+#: src/anduinos_license/aosver_app.py:109
+msgid "No saved activation code was found on this device. Enter an activation code below."
+msgstr "Tältä laitteelta ei löytynyt tallennettua aktivointikoodia. Anna aktivointikoodi alla."
 
-#~ msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
-#~ msgstr "Yhteyttä osoitteeseen licenses.anduinos.com ei saatu, eikä tätä koodia löytynyt offline-arkistosta. Tarkista internetyhteytesi ja yritä uudelleen (esikatselukoodit vaativat internetyhteyden)."
+#: src/anduinos_license/aosver_app.py:112
+msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+msgstr "Yhteyttä osoitteeseen licenses.anduinos.com ei saatu, eikä tätä koodia löytynyt offline-arkistosta. Tarkista internetyhteytesi ja yritä uudelleen (esikatselukoodit vaativat internetyhteyden)."
 
-#~ msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-#~ msgstr "Aktivointia ei voitu suorittaa loppuun. Tarkista internetyhteytesi tai käy osoitteessa licenses.anduinos.com."
+#: src/anduinos_license/aosver_app.py:117
+msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
+msgstr "Aktivointia ei voitu suorittaa loppuun. Tarkista internetyhteytesi tai käy osoitteessa licenses.anduinos.com."
 
-#~ msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-#~ msgstr "AnduinOS 2 Pro -version verkkoaktivointia varten AIURSOFT LIMITED vastaanottaa aktivointikoodisi, yhteyden IP-osoitteen, emolevyn mallin, tietokoneen nimen sekä paikallisesti yksisuuntaisesti tiivistetyn laitteistotunnisteen. Tietoja käytetään vain lisenssin tarkistamiseen, liitettyjen laitteiden hallintaan ja väärinkäytösten estämiseen; niitä ei koskaan myydä tai jaeta, eikä taustatelemetriaa ole. AnduinOS Community ei kerää mitään näistä tiedoista."
+#: src/anduinos_license/aosver_app.py:121
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro -version verkkoaktivointia varten AIURSOFT LIMITED vastaanottaa aktivointikoodisi, yhteyden IP-osoitteen, emolevyn mallin, tietokoneen nimen sekä paikallisesti yksisuuntaisesti tiivistetyn laitteistotunnisteen. Tietoja käytetään vain lisenssin tarkistamiseen, liitettyjen laitteiden hallintaan ja väärinkäytösten estämiseen; niitä ei koskaan myydä tai jaeta, eikä taustatelemetriaa ole. AnduinOS Community ei kerää mitään näistä tiedoista."
 
-#~ msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
-#~ msgstr "Valtuutan AIURSOFT LIMITEDin käsittelemään yllä olevia aktivointitietoja AnduinOS 2 Pro -version aktivoimiseksi"
+#: src/anduinos_license/aosver_app.py:125
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "Valtuutan AIURSOFT LIMITEDin käsittelemään yllä olevia aktivointitietoja AnduinOS 2 Pro -version aktivoimiseksi"
 
-#~ msgid "Permanently activated"
-#~ msgstr "Pysyvästi aktivoitu"
+#: src/anduinos_license/aosver_app.py:217
+#: src/anduinos_license/aosver_app.py:220
+msgid "Permanently activated"
+msgstr "Pysyvästi aktivoitu"
 
+#: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-#~ msgid "{date} ({days} days left)"
-#~ msgstr "{date} ({days} päivää jäljellä)"
+msgid "{date} ({days} days left)"
+msgstr "{date} ({days} päivää jäljellä)"
 
-#~ msgid "Administrator authorization was cancelled."
-#~ msgstr "Järjestelmänvalvojan tunnistautuminen peruutettiin."
+#: src/anduinos_license/aosver_app.py:244
+#: src/anduinos_license/aosver_app.py:1514
+msgid "Administrator authorization was cancelled."
+msgstr "Järjestelmänvalvojan tunnistautuminen peruutettiin."
 
-#~ msgid "Your activation code from installation is already saved on this device."
-#~ msgstr "Asennuksen yhteydessä annettu aktivointikoodi on jo tallennettu tälle laitteelle."
+#: src/anduinos_license/aosver_app.py:785
+msgid "Your activation code from installation is already saved on this device."
+msgstr "Asennuksen yhteydessä annettu aktivointikoodi on jo tallennettu tälle laitteelle."
 
-#~ msgid "Use another code"
-#~ msgstr "Käytä toista koodia"
+#: src/anduinos_license/aosver_app.py:794
+#: src/anduinos_license/aosver_app.py:920
+msgid "Use another code"
+msgstr "Käytä toista koodia"
 
-#~ msgid "Activation Code"
-#~ msgstr "Aktivointikoodi"
+#: src/anduinos_license/aosver_app.py:807
+#: src/anduinos_license/aosver_app.py:1896
+msgid "Activation Code"
+msgstr "Aktivointikoodi"
 
-#~ msgid "Purchase a license"
-#~ msgstr "Osta lisenssi"
+#: src/anduinos_license/aosver_app.py:814
+msgid "Purchase a license"
+msgstr "Osta lisenssi"
 
-#~ msgid "Online Activation & Privacy"
-#~ msgstr "Verkkoaktivointi ja tietosuoja"
+#: src/anduinos_license/aosver_app.py:850
+msgid "Online Activation & Privacy"
+msgstr "Verkkoaktivointi ja tietosuoja"
 
-#~ msgid "Cancel"
-#~ msgstr "Peruuta"
+#: src/anduinos_license/aosver_app.py:899
+msgid "Cancel"
+msgstr "Peruuta"
 
-#~ msgid "Use saved code"
-#~ msgstr "Käytä tallennettua koodia"
+#: src/anduinos_license/aosver_app.py:917
+msgid "Use saved code"
+msgstr "Käytä tallennettua koodia"
 
-#~ msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
-#~ msgstr "Aktivointikoodit koostuvat 20 merkistä neljässä 5 merkin ryhmässä (XXXXX-XXXXX-XXXXX-XXXXX). Tarkista koodisi."
+#: src/anduinos_license/aosver_app.py:1012
+msgid "AnduinOS 2 Pro is now activated on this device."
+msgstr "AnduinOS 2 Pro on nyt aktivoitu tällä laitteella."
 
-#~ msgid "AnduinOS 2 Pro is now activated on this device."
-#~ msgstr "AnduinOS 2 Pro on nyt aktivoitu tällä laitteella."
-
+#: src/anduinos_license/aosver_app.py:1083
 #, python-brace-format
-#~ msgid "Installing {feature}"
-#~ msgstr "Asennetaan: {feature}"
+msgid "Installing {feature}"
+msgstr "Asennetaan: {feature}"
 
-#~ msgid "Updating package lists…"
-#~ msgstr "Päivitetään pakettiluetteloita…"
+#: src/anduinos_license/aosver_app.py:1124
+#: src/anduinos_license/aosver_app.py:1210
+msgid "Updating package lists…"
+msgstr "Päivitetään pakettiluetteloita…"
 
-#~ msgid "Advanced Output"
-#~ msgstr "Lisätuloste"
+#: src/anduinos_license/aosver_app.py:1151
+msgid "Advanced Output"
+msgstr "Lisätuloste"
 
-#~ msgid "Close"
-#~ msgstr "Sulje"
+#: src/anduinos_license/aosver_app.py:1178
+msgid "Close"
+msgstr "Sulje"
 
-#~ msgid "Downloading and installing…"
-#~ msgstr "Ladataan ja asennetaan…"
+#: src/anduinos_license/aosver_app.py:1214
+msgid "Downloading and installing…"
+msgstr "Ladataan ja asennetaan…"
 
-#~ msgid "Applying exclusive wallpapers…"
-#~ msgstr "Otetaan käyttöön eksklusiivisia taustakuvia…"
+#: src/anduinos_license/aosver_app.py:1216
+msgid "Applying exclusive wallpapers…"
+msgstr "Otetaan käyttöön eksklusiivisia taustakuvia…"
 
-#~ msgid "About AnduinOS"
-#~ msgstr "Tietoja AnduinOS:sta"
+#: src/anduinos_license/aosver_app.py:1275
+#: src/anduinos_license/aosver_app.py:1333
+msgid "About AnduinOS"
+msgstr "Tietoja AnduinOS:sta"
 
-#~ msgid "Activate AnduinOS 2 Pro"
-#~ msgstr "Aktivoi AnduinOS 2 Pro"
+#: src/anduinos_license/aosver_app.py:1374
+#: src/anduinos_license/aosver_app.py:1379
+msgid "Activate AnduinOS 2 Pro"
+msgstr "Aktivoi AnduinOS 2 Pro"
 
-#~ msgid "Activate Online"
-#~ msgstr "Aktivoi verkossa"
+#: src/anduinos_license/aosver_app.py:1375
+#: src/anduinos_license/aosver_app.py:1380
+msgid "Activate Online"
+msgstr "Aktivoi verkossa"
 
-#~ msgid "Upgrade to AnduinOS 2 Pro"
-#~ msgstr "Päivitä AnduinOS 2 Pro -versioon"
+#: src/anduinos_license/aosver_app.py:1384
+#: src/anduinos_license/aosver_app.py:1820
+msgid "Change Activation Code"
+msgstr "Vaihda aktivointikoodi"
 
-#~ msgid "Activate & Upgrade"
-#~ msgstr "Aktivoi ja päivitä"
+#: src/anduinos_license/aosver_app.py:1385
+msgid "Activate New Code"
+msgstr "Aktivoi uusi koodi"
 
-#~ msgid "Device ID copied"
-#~ msgstr "Laitetunnus kopioitu"
+#: src/anduinos_license/aosver_app.py:1389
+msgid "Your current license stays active until the new code is verified."
+msgstr "Nykyinen lisenssisi pysyy aktiivisena, kunnes uusi koodi on vahvistettu."
 
-#~ msgid "AnduinOS 2 Pro activated"
-#~ msgstr "AnduinOS 2 Pro aktivoitu"
+#: src/anduinos_license/aosver_app.py:1391
+msgid "Activation code updated"
+msgstr "Aktivointikoodi päivitetty"
 
+#: src/anduinos_license/aosver_app.py:1393
+msgid "Upgrade to AnduinOS 2 Pro"
+msgstr "Päivitä AnduinOS 2 Pro -versioon"
+
+#: src/anduinos_license/aosver_app.py:1394
+msgid "Activate & Upgrade"
+msgstr "Aktivoi ja päivitä"
+
+#: src/anduinos_license/aosver_app.py:1419
+msgid "Device ID copied"
+msgstr "Laitetunnus kopioitu"
+
+#: src/anduinos_license/aosver_app.py:1429
+msgid "AnduinOS 2 Pro activated"
+msgstr "AnduinOS 2 Pro aktivoitu"
+
+#: src/anduinos_license/aosver_app.py:1436
 #, python-brace-format
-#~ msgid "Could not open {feature}."
-#~ msgstr "Kohdetta {feature} ei voitu avata."
+msgid "Could not open {feature}."
+msgstr "Kohdetta {feature} ei voitu avata."
 
-#~ msgid "Installing…"
-#~ msgstr "Asennetaan…"
+#: src/anduinos_license/aosver_app.py:1447
+msgid "Installing…"
+msgstr "Asennetaan…"
 
+#: src/anduinos_license/aosver_app.py:1498
 #, python-brace-format
-#~ msgid "{feature} installed"
-#~ msgstr "{feature} asennettu"
+msgid "{feature} installed"
+msgstr "{feature} asennettu"
 
-#~ msgid "Install…"
-#~ msgstr "Asenna…"
+#: src/anduinos_license/aosver_app.py:1505
+#: src/anduinos_license/aosver_app.py:1686
+#: src/anduinos_license/aosver_app.py:1718
+msgid "Install…"
+msgstr "Asenna…"
 
+#: src/anduinos_license/aosver_app.py:1519
 #, python-brace-format
-#~ msgid "Could not install {feature}. Please check your internet connection."
-#~ msgstr "Kohteen {feature} asentaminen epäonnistui. Tarkista internetyhteytesi."
+msgid "Could not install {feature}. Please check your internet connection."
+msgstr "Kohteen {feature} asentaminen epäonnistui. Tarkista internetyhteytesi."
 
-#~ msgid "Pro Features"
-#~ msgstr "Pro-ominaisuudet"
+#: src/anduinos_license/aosver_app.py:1534
+msgid "Pro Features"
+msgstr "Pro-ominaisuudet"
 
-#~ msgid "Exclusive Wallpapers"
-#~ msgstr "Eksklusiiviset taustakuvat"
+#: src/anduinos_license/aosver_app.py:1661
+msgid "Exclusive Wallpapers"
+msgstr "Eksklusiiviset taustakuvat"
 
-#~ msgid "Installed"
-#~ msgstr "Asennettu"
+#: src/anduinos_license/aosver_app.py:1670
+#: src/anduinos_license/aosver_app.py:1702
+msgid "Installed"
+msgstr "Asennettu"
 
-#~ msgid "Open Settings"
-#~ msgstr "Avaa asetukset"
+#: src/anduinos_license/aosver_app.py:1672
+msgid "Open Settings"
+msgstr "Avaa asetukset"
 
-#~ msgid "Not installed"
-#~ msgstr "Ei asennettu"
+#: src/anduinos_license/aosver_app.py:1685
+#: src/anduinos_license/aosver_app.py:1717
+msgid "Not installed"
+msgstr "Ei asennettu"
 
-#~ msgid "Offline Updater"
-#~ msgstr "Offline-päivittäjä"
+#: src/anduinos_license/aosver_app.py:1693
+msgid "Offline Updater"
+msgstr "Offline-päivittäjä"
 
-#~ msgid "Open"
-#~ msgstr "Avaa"
+#: src/anduinos_license/aosver_app.py:1704
+msgid "Open"
+msgstr "Avaa"
 
-#~ msgid "Recovery Environment"
-#~ msgstr "Palautusympäristö"
+#: src/anduinos_license/aosver_app.py:1725
+msgid "Recovery Environment"
+msgstr "Palautusympäristö"
 
-#~ msgid "Ready"
-#~ msgstr "Valmis"
+#: src/anduinos_license/aosver_app.py:1734
+msgid "Ready"
+msgstr "Valmis"
 
-#~ msgid "Manage…"
-#~ msgstr "Hallitse…"
+#: src/anduinos_license/aosver_app.py:1736
+#: src/anduinos_license/aosver_app.py:1767
+msgid "Manage…"
+msgstr "Hallitse…"
 
-#~ msgid "Not set up"
-#~ msgstr "Ei määritetty"
+#: src/anduinos_license/aosver_app.py:1749
+msgid "Not set up"
+msgstr "Ei määritetty"
 
-#~ msgid "Set Up…"
-#~ msgstr "Määritä…"
+#: src/anduinos_license/aosver_app.py:1750
+msgid "Set Up…"
+msgstr "Määritä…"
 
-#~ msgid "Full-Disk Encryption"
-#~ msgstr "Koko levyn salaus"
+#: src/anduinos_license/aosver_app.py:1756
+msgid "Full-Disk Encryption"
+msgstr "Koko levyn salaus"
 
-#~ msgid "Enabled"
-#~ msgstr "Käytössä"
+#: src/anduinos_license/aosver_app.py:1765
+msgid "Enabled"
+msgstr "Käytössä"
 
-#~ msgid "Requires a fresh installation to configure"
-#~ msgstr "Vaatii puhtaan asennuksen määrittämistä varten"
+#: src/anduinos_license/aosver_app.py:1780
+msgid "Requires a fresh installation to configure"
+msgstr "Vaatii puhtaan asennuksen määrittämistä varten"
 
-#~ msgid "License"
-#~ msgstr "Lisenssi"
+#: src/anduinos_license/aosver_app.py:1804
+msgid "License"
+msgstr "Lisenssi"
 
-#~ msgid "Copy Device ID"
-#~ msgstr "Kopioi laitetunnus"
+#: src/anduinos_license/aosver_app.py:1819
+msgid "Change Code…"
+msgstr "Vaihda koodi…"
 
-#~ msgid "License Details"
-#~ msgstr "Lisenssitiedot"
+#: src/anduinos_license/aosver_app.py:1832
+msgid "Copy Device ID"
+msgstr "Kopioi laitetunnus"
 
-#~ msgid "Device ID"
-#~ msgstr "Laitetunnus"
+#: src/anduinos_license/aosver_app.py:1851
+msgid "License Details"
+msgstr "Lisenssitiedot"
 
-#~ msgid "Activated On"
-#~ msgstr "Aktivoitu"
+#: src/anduinos_license/aosver_app.py:1906
+msgid "Device ID"
+msgstr "Laitetunnus"
 
-#~ msgid "Valid Until"
-#~ msgstr "Voimassa"
+#: src/anduinos_license/aosver_app.py:1914
+msgid "Activated On"
+msgstr "Aktivoitu"
 
-#~ msgid "Activated"
-#~ msgstr "Aktivoitu"
+#: src/anduinos_license/aosver_app.py:1923
+msgid "Valid Until"
+msgstr "Voimassa"
 
-#~ msgid "Not Activated"
-#~ msgstr "Ei aktivoitu"
+#: src/anduinos_license/aosver_app.py:1982
+msgid "Activated"
+msgstr "Aktivoitu"
 
-#~ msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
-#~ msgstr "AnduinOS on vapaa avoimen lähdekoodin käyttöjärjestelmä GNU General Public License -lisenssillä. Saat täydet tietoturvapäivitykset, suorituskyvyn ja tilannevedokset."
+#: src/anduinos_license/aosver_app.py:1987
+msgid "Not Activated"
+msgstr "Ei aktivoitu"
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "AnduinOS 2 Pro on asennettu tälle laitteelle ja aktivointikoodisi on tallennettu. Yhdistä internetiin ja aktivoi verkossa avataksesi levyn salauksen ja palautusympäristön."
+#: src/anduinos_license/aosver_app.py:2032
+msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS on vapaa avoimen lähdekoodin käyttöjärjestelmä GNU General Public License -lisenssillä. Saat täydet tietoturvapäivitykset, suorituskyvyn ja tilannevedokset."
 
-#~ msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
-#~ msgstr "Tällä laitteella havaittiin merkittäviä laitteistomuutoksia. Siirrä lisenssisi osoitteessa licenses.anduinos.com tai aktivoi uudelleen verkossa aktivointikoodillasi."
+#: src/anduinos_license/aosver_app.py:2037
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "AnduinOS 2 Pro on asennettu tälle laitteelle ja aktivointikoodisi on tallennettu. Yhdistä internetiin ja aktivoi verkossa avataksesi levyn salauksen ja palautusympäristön."
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "AnduinOS 2 Pro on asennettu tälle laitteelle, mutta verkkoaktivointia ei ole vielä suoritettu. Aktivoi verkossa avataksesi levyn salauksen ja palautusympäristön."
+#: src/anduinos_license/aosver_app.py:2042
+msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
+msgstr "Tällä laitteella havaittiin merkittäviä laitteistomuutoksia. Siirrä lisenssisi osoitteessa licenses.anduinos.com tai aktivoi uudelleen verkossa aktivointikoodillasi."
 
-#~ msgid "Switch to Pro…"
-#~ msgstr "Vaihda Pro-versioon…"
+#: src/anduinos_license/aosver_app.py:2047
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "AnduinOS 2 Pro on asennettu tälle laitteelle, mutta verkkoaktivointia ei ole vielä suoritettu. Aktivoi verkossa avataksesi levyn salauksen ja palautusympäristön."
 
-#~ msgid "Learn More"
-#~ msgstr "Lue lisää"
+#: src/anduinos_license/aosver_app.py:2075
+msgid "Switch to Pro…"
+msgstr "Vaihda Pro-versioon…"
 
-#~ msgid "Activate Online…"
-#~ msgstr "Aktivoi verkossa…"
+#: src/anduinos_license/aosver_app.py:2082
+msgid "Learn More"
+msgstr "Lue lisää"
 
-#~ msgid "Activate Pro…"
-#~ msgstr "Aktivoi Pro…"
+#: src/anduinos_license/aosver_app.py:2090
+msgid "Activate Online…"
+msgstr "Aktivoi verkossa…"
 
-#~ msgid "Manage Devices"
-#~ msgstr "Hallitse laitteita"
+#: src/anduinos_license/aosver_app.py:2098
+msgid "Activate Pro…"
+msgstr "Aktivoi Pro…"
 
-#~ msgid "Official Support"
-#~ msgstr "Virallinen tuki"
+#: src/anduinos_license/aosver_app.py:2106
+#: src/anduinos_license/aosver_app.py:2114
+msgid "Manage Devices"
+msgstr "Hallitse laitteita"
 
-#~ msgid "Open Source (GPL)"
-#~ msgstr "Avoin lähdekoodi (GPL)"
+#: src/anduinos_license/aosver_app.py:2122
+msgid "Official Support"
+msgstr "Virallinen tuki"
 
-#~ msgid "OK"
-#~ msgstr "OK"
+#: src/anduinos_license/aosver_app.py:2130
+msgid "Open Source (GPL)"
+msgstr "Avoin lähdekoodi (GPL)"
+
+#: src/anduinos_license/aosver_app.py:2138
+msgid "OK"
+msgstr "OK"

@@ -549,7 +549,7 @@ class CryptoAndFourStateTests(unittest.TestCase):
             self.assertFalse(st_expired_other_board.licensed)
             self.assertFalse(st_expired_other_board.hardware_mismatch)
 
-            # Writing an already-expired envelope is refused
+            # Writing an already-expired envelope is refused and never clobbers the live license
             past_env = _make_signed_envelope(
                 priv,
                 tmp,
@@ -561,7 +561,42 @@ class CryptoAndFourStateTests(unittest.TestCase):
                 license_type="preview",
             )
             with self.assertRaises(LicenseVerificationError):
-                write_verified_license(past_env, tmp / "expired-dir", public_keys=keys)
+                write_verified_license(past_env, etc_dir, public_keys=keys)
+            st_still_active = read_system_license(
+                etc_dir,
+                board_model_hash=board_h,
+                public_keys=keys,
+                now=datetime.now(timezone.utc) + timedelta(days=5),
+            )
+            self.assertEqual(st_still_active.state, SystemLicenseState.PRO_ACTIVATED)
+            self.assertEqual(st_still_active.envelope.license_code_suffix, "1111")
+
+            # Replacing a live preview license with a verified permanent license succeeds atomically
+            perm_future = (datetime.now(timezone.utc) + timedelta(days=36500)).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            perm_env = _make_signed_envelope(
+                priv,
+                tmp,
+                schema_version=1,
+                suffix="7XYZ",
+                board_model_hash=board_h,
+                hw_fingerprint_hash=exact_h,
+                expires_at=perm_future,
+                license_type="standard",
+            )
+            write_verified_license(perm_env, etc_dir, public_keys=keys)
+            st_replaced = read_system_license(
+                etc_dir,
+                board_model_hash=board_h,
+                public_keys=keys,
+            )
+            self.assertEqual(st_replaced.state, SystemLicenseState.PRO_ACTIVATED)
+            self.assertIsNotNone(st_replaced.envelope)
+            self.assertEqual(st_replaced.envelope.license_code_suffix, "7XYZ")
+            self.assertFalse(st_replaced.envelope.is_preview)
+            self.assertTrue(st_replaced.envelope.is_permanent_display())
+            self.assertEqual((etc_dir / "license-signed.json").stat().st_mode & 0o777, 0o644)
 
 
 class InstallerPrecheckAndActivationTests(unittest.TestCase):

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-about\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 03:45+0000\n"
+"POT-Creation-Date: 2026-12-27 13:42+0000\n"
 "PO-Revision-Date: 2026-12-02 16:00+0000\n"
 "Last-Translator: AnduinOS Team <leadership@aiursoft.com>\n"
 "Language-Team: AnduinOS Team <leadership@aiursoft.com>\n"
@@ -11,244 +11,355 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#~ msgid "This activation code is not valid. Please check it and try again."
-#~ msgstr "Bu etkinleştirme kodu geçerli değil. Lütfen kontrol edip tekrar deneyin."
+#: src/anduinos_license/aosver_app.py:76 src/anduinos_license/aosver_app.py:79
+#: src/anduinos_license/aosver_app.py:82
+msgid "This activation code is not valid. Please check it and try again."
+msgstr "Bu etkinleştirme kodu geçerli değil. Lütfen kontrol edip tekrar deneyin."
 
-#~ msgid "This activation code is not active yet. Please check your purchase confirmation."
-#~ msgstr "Bu etkinleştirme kodu henüz etkin değil. Lütfen satın alma onayınızı kontrol edin."
+#: src/anduinos_license/aosver_app.py:85
+msgid "This activation code is not active yet. Please check your purchase confirmation."
+msgstr "Bu etkinleştirme kodu henüz etkin değil. Lütfen satın alma onayınızı kontrol edin."
 
-#~ msgid "This activation code has been revoked and cannot be used."
-#~ msgstr "Bu etkinleştirme kodu iptal edildi ve kullanılamaz."
+#: src/anduinos_license/aosver_app.py:88
+msgid "This activation code has been revoked and cannot be used."
+msgstr "Bu etkinleştirme kodu iptal edildi ve kullanılamaz."
 
-#~ msgid "This activation code was refunded and is no longer active."
-#~ msgstr "Bu etkinleştirme kodu iade edildi ve artık etkin değil."
+#: src/anduinos_license/aosver_app.py:91
+msgid "This activation code was refunded and is no longer active."
+msgstr "Bu etkinleştirme kodu iade edildi ve artık etkin değil."
 
-#~ msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
-#~ msgstr "Bu etkinleştirme kodu zaten 7 etkin cihazda kullanılıyor. Eski bir cihazı kaldırmak için licenses.anduinos.com adresini ziyaret edin ve tekrar deneyin (hesapsız satın aldıysanız önce kodunuzu tanımlayın)."
+#: src/anduinos_license/aosver_app.py:94
+msgid "This activation code is already used on 7 active devices. Visit licenses.anduinos.com to remove an older device and try again (if you purchased without an account, redeem your code first)."
+msgstr "Bu etkinleştirme kodu zaten 7 etkin cihazda kullanılıyor. Eski bir cihazı kaldırmak için licenses.anduinos.com adresini ziyaret edin ve tekrar deneyin (hesapsız satın aldıysanız önce kodunuzu tanımlayın)."
 
-#~ msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
-#~ msgstr "Bu etkinleştirme kodu cihaz etkinleştirme sınırına ulaştı. Lütfen leadership@aiursoft.com üzerinden resmi destekle iletişime geçin veya yeni bir kod kullanın."
+#: src/anduinos_license/aosver_app.py:97
+msgid "This activation code has reached its device activation limit. Please contact official support at leadership@aiursoft.com or use a new activation code."
+msgstr "Bu etkinleştirme kodu cihaz etkinleştirme sınırına ulaştı. Lütfen leadership@aiursoft.com üzerinden resmi destekle iletişime geçin veya yeni bir kod kullanın."
 
-#~ msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "AnduinOS 2 Pro Genel Önizleme sona erdi. Lisans almak için www.anduinos.com/pro adresini ziyaret edin."
+#: src/anduinos_license/aosver_app.py:100
+msgid "The AnduinOS 2 Pro Public Preview has ended. Visit www.anduinos.com/pro to get a license."
+msgstr "AnduinOS 2 Pro Genel Önizleme sona erdi. Lisans almak için www.anduinos.com/pro adresini ziyaret edin."
 
-#~ msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
-#~ msgstr "Bu cihaz ücretsiz AnduinOS 2 Pro Önizleme süresini zaten tamamladı. Lisans için www.anduinos.com/pro adresini ziyaret edin."
+#: src/anduinos_license/aosver_app.py:103
+msgid "This device has already completed its free AnduinOS 2 Pro Preview. Visit www.anduinos.com/pro to get a license."
+msgstr "Bu cihaz ücretsiz AnduinOS 2 Pro Önizleme süresini zaten tamamladı. Lisans için www.anduinos.com/pro adresini ziyaret edin."
 
-#~ msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
-#~ msgstr "licenses.anduinos.com adresine ulaşılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin."
+#: src/anduinos_license/aosver_app.py:106
+msgid "Could not reach licenses.anduinos.com. Please check your internet connection and try again."
+msgstr "licenses.anduinos.com adresine ulaşılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin."
 
-#~ msgid "No saved activation code was found on this device. Enter an activation code below."
-#~ msgstr "Bu cihazda kayıtlı bir etkinleştirme kodu bulunamadı. Aşağıya bir etkinleştirme kodu girin."
+#: src/anduinos_license/aosver_app.py:109
+msgid "No saved activation code was found on this device. Enter an activation code below."
+msgstr "Bu cihazda kayıtlı bir etkinleştirme kodu bulunamadı. Aşağıya bir etkinleştirme kodu girin."
 
-#~ msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
-#~ msgstr "licenses.anduinos.com adresine ulaşılamadı ve bu kod çevrimdışı arşivde bulunamadı. İnternet bağlantınızı kontrol edip tekrar deneyin (önizleme kodları internet erişimi gerektirir)."
+#: src/anduinos_license/aosver_app.py:112
+msgid "Could not reach licenses.anduinos.com, and this code was not found in the offline archive. Check your internet connection and try again (preview codes require internet access)."
+msgstr "licenses.anduinos.com adresine ulaşılamadı ve bu kod çevrimdışı arşivde bulunamadı. İnternet bağlantınızı kontrol edip tekrar deneyin (önizleme kodları internet erişimi gerektirir)."
 
-#~ msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
-#~ msgstr "Etkinleştirme tamamlanamadı. Lütfen internet bağlantınızı kontrol edin veya licenses.anduinos.com adresini ziyaret edin."
+#: src/anduinos_license/aosver_app.py:117
+msgid "Activation could not be completed. Please check your internet connection or visit licenses.anduinos.com."
+msgstr "Etkinleştirme tamamlanamadı. Lütfen internet bağlantınızı kontrol edin veya licenses.anduinos.com adresini ziyaret edin."
 
-#~ msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
-#~ msgstr "AnduinOS 2 Pro'yu çevrimiçi etkinleştirmek için AIURSOFT LIMITED etkinleştirme kodunuzu, bağlantı IP adresinizi, anakart modelinizi, bilgisayar adınızı ve yerel olarak tek yönlü özetlenmiş donanım tanımlayıcısını alır. Bu bilgiler yalnızca lisans doğrulama, bağlı cihazları yönetme ve kötüye kullanımı önleme amacıyla kullanılır; asla satılmaz veya paylaşılmaz ve arka plan telemetrisi içermez. AnduinOS Community bu bilgilerin hiçbirini toplamaz."
+#: src/anduinos_license/aosver_app.py:121
+msgid "To activate AnduinOS 2 Pro online, AIURSOFT LIMITED receives your activation code, connection IP address, motherboard model, computer name, and a local one-way hashed hardware identifier. This information is used solely to verify your license, manage bound devices, and prevent abuse. It is never sold or shared, and includes no background telemetry. AnduinOS Community collects none of this information."
+msgstr "AnduinOS 2 Pro'yu çevrimiçi etkinleştirmek için AIURSOFT LIMITED etkinleştirme kodunuzu, bağlantı IP adresinizi, anakart modelinizi, bilgisayar adınızı ve yerel olarak tek yönlü özetlenmiş donanım tanımlayıcısını alır. Bu bilgiler yalnızca lisans doğrulama, bağlı cihazları yönetme ve kötüye kullanımı önleme amacıyla kullanılır; asla satılmaz veya paylaşılmaz ve arka plan telemetrisi içermez. AnduinOS Community bu bilgilerin hiçbirini toplamaz."
 
-#~ msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
-#~ msgstr "AnduinOS 2 Pro'yu etkinleştirmek için yukarıdaki etkinleştirme bilgilerinin AIURSOFT LIMITED tarafından işlenmesine izin veriyorum"
+#: src/anduinos_license/aosver_app.py:125
+msgid "I authorize AIURSOFT LIMITED to process the above activation details to activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'yu etkinleştirmek için yukarıdaki etkinleştirme bilgilerinin AIURSOFT LIMITED tarafından işlenmesine izin veriyorum"
 
-#~ msgid "Permanently activated"
-#~ msgstr "Kalıcı olarak etkinleştirildi"
+#: src/anduinos_license/aosver_app.py:217
+#: src/anduinos_license/aosver_app.py:220
+msgid "Permanently activated"
+msgstr "Kalıcı olarak etkinleştirildi"
 
+#: src/anduinos_license/aosver_app.py:224
 #, python-brace-format
-#~ msgid "{date} ({days} days left)"
-#~ msgstr "{date} ({days} gün kaldı)"
+msgid "{date} ({days} days left)"
+msgstr "{date} ({days} gün kaldı)"
 
-#~ msgid "Administrator authorization was cancelled."
-#~ msgstr "Yönetici yetkilendirmesi iptal edildi."
+#: src/anduinos_license/aosver_app.py:244
+#: src/anduinos_license/aosver_app.py:1514
+msgid "Administrator authorization was cancelled."
+msgstr "Yönetici yetkilendirmesi iptal edildi."
 
-#~ msgid "Your activation code from installation is already saved on this device."
-#~ msgstr "Kurulum sırasında girilen etkinleştirme kodunuz bu cihazda zaten kayıtlı."
+#: src/anduinos_license/aosver_app.py:785
+msgid "Your activation code from installation is already saved on this device."
+msgstr "Kurulum sırasında girilen etkinleştirme kodunuz bu cihazda zaten kayıtlı."
 
-#~ msgid "Use another code"
-#~ msgstr "Başka kod kullan"
+#: src/anduinos_license/aosver_app.py:794
+#: src/anduinos_license/aosver_app.py:920
+msgid "Use another code"
+msgstr "Başka kod kullan"
 
-#~ msgid "Activation Code"
-#~ msgstr "Etkinleştirme Kodu"
+#: src/anduinos_license/aosver_app.py:807
+#: src/anduinos_license/aosver_app.py:1896
+msgid "Activation Code"
+msgstr "Etkinleştirme Kodu"
 
-#~ msgid "Purchase a license"
-#~ msgstr "Lisans satın al"
+#: src/anduinos_license/aosver_app.py:814
+msgid "Purchase a license"
+msgstr "Lisans satın al"
 
-#~ msgid "Online Activation & Privacy"
-#~ msgstr "Çevrimiçi Etkinleştirme ve Gizlilik"
+#: src/anduinos_license/aosver_app.py:850
+msgid "Online Activation & Privacy"
+msgstr "Çevrimiçi Etkinleştirme ve Gizlilik"
 
-#~ msgid "Cancel"
-#~ msgstr "İptal"
+#: src/anduinos_license/aosver_app.py:899
+msgid "Cancel"
+msgstr "İptal"
 
-#~ msgid "Use saved code"
-#~ msgstr "Kayıtlı kodu kullan"
+#: src/anduinos_license/aosver_app.py:917
+msgid "Use saved code"
+msgstr "Kayıtlı kodu kullan"
 
-#~ msgid "Activation codes are 20 characters in 4 groups of 5 (XXXXX-XXXXX-XXXXX-XXXXX). Please check your code."
-#~ msgstr "Etkinleştirme kodları 5'erli 4 grupta 20 karakterden oluşur (XXXXX-XXXXX-XXXXX-XXXXX). Lütfen kodunuzu kontrol edin."
+#: src/anduinos_license/aosver_app.py:1012
+msgid "AnduinOS 2 Pro is now activated on this device."
+msgstr "AnduinOS 2 Pro artık bu cihazda etkinleştirildi."
 
-#~ msgid "AnduinOS 2 Pro is now activated on this device."
-#~ msgstr "AnduinOS 2 Pro artık bu cihazda etkinleştirildi."
-
+#: src/anduinos_license/aosver_app.py:1083
 #, python-brace-format
-#~ msgid "Installing {feature}"
-#~ msgstr "{feature} kuruluyor"
+msgid "Installing {feature}"
+msgstr "{feature} kuruluyor"
 
-#~ msgid "Updating package lists…"
-#~ msgstr "Paket listeleri güncelleniyor…"
+#: src/anduinos_license/aosver_app.py:1124
+#: src/anduinos_license/aosver_app.py:1210
+msgid "Updating package lists…"
+msgstr "Paket listeleri güncelleniyor…"
 
-#~ msgid "Advanced Output"
-#~ msgstr "Gelişmiş Çıktı"
+#: src/anduinos_license/aosver_app.py:1151
+msgid "Advanced Output"
+msgstr "Gelişmiş Çıktı"
 
-#~ msgid "Close"
-#~ msgstr "Kapat"
+#: src/anduinos_license/aosver_app.py:1178
+msgid "Close"
+msgstr "Kapat"
 
-#~ msgid "Downloading and installing…"
-#~ msgstr "İndiriliyor ve kuruluyor…"
+#: src/anduinos_license/aosver_app.py:1214
+msgid "Downloading and installing…"
+msgstr "İndiriliyor ve kuruluyor…"
 
-#~ msgid "Applying exclusive wallpapers…"
-#~ msgstr "Özel duvar kağıtları uygulanıyor…"
+#: src/anduinos_license/aosver_app.py:1216
+msgid "Applying exclusive wallpapers…"
+msgstr "Özel duvar kağıtları uygulanıyor…"
 
-#~ msgid "About AnduinOS"
-#~ msgstr "AnduinOS Hakkında"
+#: src/anduinos_license/aosver_app.py:1275
+#: src/anduinos_license/aosver_app.py:1333
+msgid "About AnduinOS"
+msgstr "AnduinOS Hakkında"
 
-#~ msgid "Activate AnduinOS 2 Pro"
-#~ msgstr "AnduinOS 2 Pro'yu Etkinleştir"
+#: src/anduinos_license/aosver_app.py:1374
+#: src/anduinos_license/aosver_app.py:1379
+msgid "Activate AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'yu Etkinleştir"
 
-#~ msgid "Activate Online"
-#~ msgstr "Çevrimiçi Etkinleştir"
+#: src/anduinos_license/aosver_app.py:1375
+#: src/anduinos_license/aosver_app.py:1380
+msgid "Activate Online"
+msgstr "Çevrimiçi Etkinleştir"
 
-#~ msgid "Upgrade to AnduinOS 2 Pro"
-#~ msgstr "AnduinOS 2 Pro'ya Yükselt"
+#: src/anduinos_license/aosver_app.py:1384
+#: src/anduinos_license/aosver_app.py:1820
+msgid "Change Activation Code"
+msgstr "Etkinleştirme Kodunu Değiştir"
 
-#~ msgid "Activate & Upgrade"
-#~ msgstr "Etkinleştir ve Yükselt"
+#: src/anduinos_license/aosver_app.py:1385
+msgid "Activate New Code"
+msgstr "Yeni Kodu Etkinleştir"
 
-#~ msgid "Device ID copied"
-#~ msgstr "Cihaz kimliği kopyalandı"
+#: src/anduinos_license/aosver_app.py:1389
+msgid "Your current license stays active until the new code is verified."
+msgstr "Yeni kod doğrulanana kadar mevcut lisansınız etkin kalır."
 
-#~ msgid "AnduinOS 2 Pro activated"
-#~ msgstr "AnduinOS 2 Pro etkinleştirildi"
+#: src/anduinos_license/aosver_app.py:1391
+msgid "Activation code updated"
+msgstr "Etkinleştirme kodu güncellendi"
 
+#: src/anduinos_license/aosver_app.py:1393
+msgid "Upgrade to AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro'ya Yükselt"
+
+#: src/anduinos_license/aosver_app.py:1394
+msgid "Activate & Upgrade"
+msgstr "Etkinleştir ve Yükselt"
+
+#: src/anduinos_license/aosver_app.py:1419
+msgid "Device ID copied"
+msgstr "Cihaz kimliği kopyalandı"
+
+#: src/anduinos_license/aosver_app.py:1429
+msgid "AnduinOS 2 Pro activated"
+msgstr "AnduinOS 2 Pro etkinleştirildi"
+
+#: src/anduinos_license/aosver_app.py:1436
 #, python-brace-format
-#~ msgid "Could not open {feature}."
-#~ msgstr "{feature} açılamadı."
+msgid "Could not open {feature}."
+msgstr "{feature} açılamadı."
 
-#~ msgid "Installing…"
-#~ msgstr "Yükleniyor…"
+#: src/anduinos_license/aosver_app.py:1447
+msgid "Installing…"
+msgstr "Yükleniyor…"
 
+#: src/anduinos_license/aosver_app.py:1498
 #, python-brace-format
-#~ msgid "{feature} installed"
-#~ msgstr "{feature} yüklendi"
+msgid "{feature} installed"
+msgstr "{feature} yüklendi"
 
-#~ msgid "Install…"
-#~ msgstr "Yükle…"
+#: src/anduinos_license/aosver_app.py:1505
+#: src/anduinos_license/aosver_app.py:1686
+#: src/anduinos_license/aosver_app.py:1718
+msgid "Install…"
+msgstr "Yükle…"
 
+#: src/anduinos_license/aosver_app.py:1519
 #, python-brace-format
-#~ msgid "Could not install {feature}. Please check your internet connection."
-#~ msgstr "{feature} yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
+msgid "Could not install {feature}. Please check your internet connection."
+msgstr "{feature} yüklenemedi. Lütfen internet bağlantınızı kontrol edin."
 
-#~ msgid "Pro Features"
-#~ msgstr "Pro Özellikleri"
+#: src/anduinos_license/aosver_app.py:1534
+msgid "Pro Features"
+msgstr "Pro Özellikleri"
 
-#~ msgid "Exclusive Wallpapers"
-#~ msgstr "Özel Duvar Kağıtları"
+#: src/anduinos_license/aosver_app.py:1661
+msgid "Exclusive Wallpapers"
+msgstr "Özel Duvar Kağıtları"
 
-#~ msgid "Installed"
-#~ msgstr "Yüklü"
+#: src/anduinos_license/aosver_app.py:1670
+#: src/anduinos_license/aosver_app.py:1702
+msgid "Installed"
+msgstr "Yüklü"
 
-#~ msgid "Open Settings"
-#~ msgstr "Ayarları Aç"
+#: src/anduinos_license/aosver_app.py:1672
+msgid "Open Settings"
+msgstr "Ayarları Aç"
 
-#~ msgid "Not installed"
-#~ msgstr "Yüklü değil"
+#: src/anduinos_license/aosver_app.py:1685
+#: src/anduinos_license/aosver_app.py:1717
+msgid "Not installed"
+msgstr "Yüklü değil"
 
-#~ msgid "Offline Updater"
-#~ msgstr "Çevrimdışı Güncelleyici"
+#: src/anduinos_license/aosver_app.py:1693
+msgid "Offline Updater"
+msgstr "Çevrimdışı Güncelleyici"
 
-#~ msgid "Open"
-#~ msgstr "Aç"
+#: src/anduinos_license/aosver_app.py:1704
+msgid "Open"
+msgstr "Aç"
 
-#~ msgid "Recovery Environment"
-#~ msgstr "Kurtarma Ortamı"
+#: src/anduinos_license/aosver_app.py:1725
+msgid "Recovery Environment"
+msgstr "Kurtarma Ortamı"
 
-#~ msgid "Ready"
-#~ msgstr "Hazır"
+#: src/anduinos_license/aosver_app.py:1734
+msgid "Ready"
+msgstr "Hazır"
 
-#~ msgid "Manage…"
-#~ msgstr "Yönet…"
+#: src/anduinos_license/aosver_app.py:1736
+#: src/anduinos_license/aosver_app.py:1767
+msgid "Manage…"
+msgstr "Yönet…"
 
-#~ msgid "Not set up"
-#~ msgstr "Kurulmadı"
+#: src/anduinos_license/aosver_app.py:1749
+msgid "Not set up"
+msgstr "Kurulmadı"
 
-#~ msgid "Set Up…"
-#~ msgstr "Kur…"
+#: src/anduinos_license/aosver_app.py:1750
+msgid "Set Up…"
+msgstr "Kur…"
 
-#~ msgid "Full-Disk Encryption"
-#~ msgstr "Tam Disk Şifreleme"
+#: src/anduinos_license/aosver_app.py:1756
+msgid "Full-Disk Encryption"
+msgstr "Tam Disk Şifreleme"
 
-#~ msgid "Enabled"
-#~ msgstr "Etkin"
+#: src/anduinos_license/aosver_app.py:1765
+msgid "Enabled"
+msgstr "Etkin"
 
-#~ msgid "Requires a fresh installation to configure"
-#~ msgstr "Yapılandırmak için temiz kurulum gerektirir"
+#: src/anduinos_license/aosver_app.py:1780
+msgid "Requires a fresh installation to configure"
+msgstr "Yapılandırmak için temiz kurulum gerektirir"
 
-#~ msgid "License"
-#~ msgstr "Lisans"
+#: src/anduinos_license/aosver_app.py:1804
+msgid "License"
+msgstr "Lisans"
 
-#~ msgid "Copy Device ID"
-#~ msgstr "Cihaz Kimliğini Kopyala"
+#: src/anduinos_license/aosver_app.py:1819
+msgid "Change Code…"
+msgstr "Kodu Değiştir…"
 
-#~ msgid "License Details"
-#~ msgstr "Lisans Ayrıntıları"
+#: src/anduinos_license/aosver_app.py:1832
+msgid "Copy Device ID"
+msgstr "Cihaz Kimliğini Kopyala"
 
-#~ msgid "Device ID"
-#~ msgstr "Cihaz Kimliği"
+#: src/anduinos_license/aosver_app.py:1851
+msgid "License Details"
+msgstr "Lisans Ayrıntıları"
 
-#~ msgid "Activated On"
-#~ msgstr "Etkinleştirme Tarihi"
+#: src/anduinos_license/aosver_app.py:1906
+msgid "Device ID"
+msgstr "Cihaz Kimliği"
 
-#~ msgid "Valid Until"
-#~ msgstr "Geçerlilik"
+#: src/anduinos_license/aosver_app.py:1914
+msgid "Activated On"
+msgstr "Etkinleştirme Tarihi"
 
-#~ msgid "Activated"
-#~ msgstr "Etkinleştirildi"
+#: src/anduinos_license/aosver_app.py:1923
+msgid "Valid Until"
+msgstr "Geçerlilik"
 
-#~ msgid "Not Activated"
-#~ msgstr "Etkinleştirilmedi"
+#: src/anduinos_license/aosver_app.py:1982
+msgid "Activated"
+msgstr "Etkinleştirildi"
 
-#~ msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
-#~ msgstr "AnduinOS, GNU Genel Kamu Lisansı altında özgür ve açık kaynaklı bir yazılımdır. Tam güvenlik güncellemelerinin, tam sistem performansının ve anlık görüntü özelliklerinin keyfini çıkarın."
+#: src/anduinos_license/aosver_app.py:1987
+msgid "Not Activated"
+msgstr "Etkinleştirilmedi"
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "Bu cihazda AnduinOS 2 Pro kurulu ve etkinleştirme kodunuz kaydedildi. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için internete bağlanın ve çevrimiçi etkinleştirin."
+#: src/anduinos_license/aosver_app.py:2032
+msgid "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+msgstr "AnduinOS, GNU Genel Kamu Lisansı altında özgür ve açık kaynaklı bir yazılımdır. Tam güvenlik güncellemelerinin, tam sistem performansının ve anlık görüntü özelliklerinin keyfini çıkarın."
 
-#~ msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
-#~ msgstr "Bu cihazda önemli donanım değişiklikleri algılandı. Lisansınızı aktarmak için licenses.anduinos.com adresini ziyaret edin veya etkinleştirme kodunuzla yeniden çevrimiçi etkinleştirin."
+#: src/anduinos_license/aosver_app.py:2037
+msgid "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "Bu cihazda AnduinOS 2 Pro kurulu ve etkinleştirme kodunuz kaydedildi. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için internete bağlanın ve çevrimiçi etkinleştirin."
 
-#~ msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-#~ msgstr "Bu cihazda AnduinOS 2 Pro kurulu ancak çevrimiçi etkinleştirme henüz tamamlanmadı. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için çevrimiçi etkinleştirin."
+#: src/anduinos_license/aosver_app.py:2042
+msgid "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
+msgstr "Bu cihazda önemli donanım değişiklikleri algılandı. Lisansınızı aktarmak için licenses.anduinos.com adresini ziyaret edin veya etkinleştirme kodunuzla yeniden çevrimiçi etkinleştirin."
 
-#~ msgid "Switch to Pro…"
-#~ msgstr "Pro’ya geç…"
+#: src/anduinos_license/aosver_app.py:2047
+msgid "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+msgstr "Bu cihazda AnduinOS 2 Pro kurulu ancak çevrimiçi etkinleştirme henüz tamamlanmadı. Disk Şifreleme ve Kurtarma Ortamı özelliklerini açmak için çevrimiçi etkinleştirin."
 
-#~ msgid "Learn More"
-#~ msgstr "Daha Fazla Bilgi"
+#: src/anduinos_license/aosver_app.py:2075
+msgid "Switch to Pro…"
+msgstr "Pro’ya geç…"
 
-#~ msgid "Activate Online…"
-#~ msgstr "Çevrimiçi Etkinleştir…"
+#: src/anduinos_license/aosver_app.py:2082
+msgid "Learn More"
+msgstr "Daha Fazla Bilgi"
 
-#~ msgid "Activate Pro…"
-#~ msgstr "Pro'yu Etkinleştir…"
+#: src/anduinos_license/aosver_app.py:2090
+msgid "Activate Online…"
+msgstr "Çevrimiçi Etkinleştir…"
 
-#~ msgid "Manage Devices"
-#~ msgstr "Cihazları Yönet"
+#: src/anduinos_license/aosver_app.py:2098
+msgid "Activate Pro…"
+msgstr "Pro'yu Etkinleştir…"
 
-#~ msgid "Official Support"
-#~ msgstr "Resmi Destek"
+#: src/anduinos_license/aosver_app.py:2106
+#: src/anduinos_license/aosver_app.py:2114
+msgid "Manage Devices"
+msgstr "Cihazları Yönet"
 
-#~ msgid "Open Source (GPL)"
-#~ msgstr "Açık Kaynak (GPL)"
+#: src/anduinos_license/aosver_app.py:2122
+msgid "Official Support"
+msgstr "Resmi Destek"
 
-#~ msgid "OK"
-#~ msgstr "Tamam"
+#: src/anduinos_license/aosver_app.py:2130
+msgid "Open Source (GPL)"
+msgstr "Açık Kaynak (GPL)"
+
+#: src/anduinos_license/aosver_app.py:2138
+msgid "OK"
+msgstr "Tamam"
