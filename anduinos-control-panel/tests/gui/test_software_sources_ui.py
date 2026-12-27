@@ -483,6 +483,76 @@ class SoftwareSourceUiTests(unittest.TestCase):
         self.assertTrue(self.window.output_expander.get_expanded())
         toast.assert_called_once()
 
+    def test_check_updates_simulates_dist_upgrade_and_counts_new_packages(self):
+        with (
+            patch.object(self.window, "_run_helper", return_value=(0, "")) as helper,
+            patch.object(
+                self.ui.subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess(
+                    [],
+                    0,
+                    "0 upgraded, 2 newly installed, 0 to remove and 0 not upgraded.\n",
+                    "",
+                ),
+            ) as run,
+            patch.object(self.window, "_show_toast"),
+            patch.object(
+                self.ui.GLib,
+                "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._check_updates()
+
+        helper.assert_called_once_with("refresh")
+        self.assertEqual(
+            run.call_args.args[0],
+            ["/usr/bin/apt-get", "--simulate", "dist-upgrade"],
+        )
+        self.assertEqual(run.call_args.kwargs["env"]["LC_ALL"], "C")
+        self.assertTrue(self.window._updates_available)
+        self.assertEqual(
+            self.window.update_button.get_label().strip(),
+            self.ui._("  Install Updates  ").strip(),
+        )
+        self.assertEqual(
+            self.window.status.get_label(),
+            self.ui._("Updates are available."),
+        )
+
+        # Phased/held-back packages that dist-upgrade will not act on report up to date.
+        with (
+            patch.object(self.window, "_run_helper", return_value=(0, "")),
+            patch.object(
+                self.ui.subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess(
+                    [],
+                    0,
+                    "0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.\n",
+                    "",
+                ),
+            ),
+            patch.object(self.window, "_show_toast"),
+            patch.object(
+                self.ui.GLib,
+                "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._check_updates()
+
+        self.assertFalse(self.window._updates_available)
+        self.assertEqual(
+            self.window.update_button.get_label().strip(),
+            self.ui._("  Check for Updates  ").strip(),
+        )
+        self.assertEqual(
+            self.window.status.get_label(),
+            self.ui._("✓ System is up to date."),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
