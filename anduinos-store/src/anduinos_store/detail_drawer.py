@@ -49,6 +49,7 @@ class DetailDrawerController:
         *,
         on_action: Callable[[str, AppEntry], None],
         get_active_progress: Callable[[str], int | None] | None = None,
+        get_task_status: Callable[[str], str | None] | None = None,
     ) -> None:
         self.parent_window = parent_window
         self.engine = engine
@@ -56,6 +57,7 @@ class DetailDrawerController:
         self.drawer_box = drawer_box
         self.on_action = on_action
         self._get_progress = get_active_progress or (lambda _aid: None)
+        self._get_status = get_task_status or (lambda _aid: None)
 
         self.selected_app: AppEntry | None = None
         self.current_live: AppLiveDetail | None = None
@@ -63,6 +65,9 @@ class DetailDrawerController:
         self.history_stack: list[AppEntry] = []
         self.drawer_scroll: Gtk.ScrolledWindow | None = None
         self.lightbox_state: LightboxState | None = None
+        self._action_col: Gtk.Box | None = None
+        self._action_progress_bar: Gtk.ProgressBar | None = None
+        self._action_app_id: str = ""
         self._lightbox_index: int = 0
         self._lightbox_urls: list[str] = []
         self._request_seq: int = 0
@@ -133,13 +138,44 @@ class DetailDrawerController:
         return True
 
     def refresh_current(self) -> None:
-        """Re-render the open drawer in-place (e.g. after install/uninstall progress updates)."""
+        """Re-render the open drawer in-place (e.g. after install/uninstall completion)."""
         if self.selected_app is None or not self.is_open:
             return
         vpos = self._get_scroll_pos()
         cached = self.engine.api.get_cached_detail(self.selected_app.app_id) or self.current_live
         self._render(self.selected_app, live=cached, loading=False)
         GLib.idle_add(self._restore_scroll_pos, vpos)
+
+    def update_task_progress(self, app_id: str, progress: int) -> bool:
+        """Mutate only the open drawer's ProgressBar in-place (zero DOM rebuild on ticks)."""
+        if (
+            self._destroyed
+            or not self.is_open
+            or self.selected_app is None
+            or self.selected_app.app_id != app_id
+            or self._action_progress_bar is None
+            or self._action_app_id != app_id
+        ):
+            return False
+        clamped = max(0, min(100, int(progress)))
+        self._action_progress_bar.set_fraction(clamped / 100.0)
+        self._action_progress_bar.set_text(f"{clamped}%")
+        return True
+
+    def refresh_actions_in_place(self, app_id: str) -> bool:
+        """Rebuild only the 1-2 action buttons inside the open drawer on task state transitions."""
+        if (
+            self._destroyed
+            or not self.is_open
+            or self.selected_app is None
+            or self.selected_app.app_id != app_id
+            or self._action_col is None
+        ):
+            return False
+        while c := self._action_col.get_first_child():
+            self._action_col.remove(c)
+        self._populate_actions(self._action_col, self.selected_app)
+        return True
 
     def close(self) -> None:
         self.close_lightbox()
@@ -318,6 +354,7 @@ class DetailDrawerController:
         t_in.append(info)
 
         act_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER)
+        self._action_col = act_col
         self._populate_actions(act_col, app)
         t_in.append(act_col)
 
@@ -325,18 +362,29 @@ class DetailDrawerController:
         return top_card
 
     def _populate_actions(self, box: Gtk.Box, app: AppEntry) -> None:
+        self._action_progress_bar = None
+        self._action_app_id = app.app_id
         progress = self._get_progress(app.app_id)
+        status = self._get_status(app.app_id)
         if progress is not None:
             bar = Gtk.ProgressBar(fraction=max(0.0, min(1.0, progress / 100.0)))
-            bar.set_size_request(104, -1)
+            bar.set_size_request(112, -1)
+            bar.set_show_text(True)
+            bar.set_text(_("Queued") if status == "queued" else f"{progress}%")
+            self._action_progress_bar = bar
             box.append(bar)
             cb = Gtk.Button(label=_("Cancel"))
             cb.add_css_class("btn-get-soft")
             cb.connect("clicked", lambda _b, a=app: self.on_action("cancel", a))
             box.append(cb)
         elif app.installed:
+            if app.update_available:
+                upb = Gtk.Button(label=_("Update"))
+                upb.add_css_class("btn-primary-pill")
+                upb.connect("clicked", lambda _b, a=app: self.on_action("update", a))
+                box.append(upb)
             ob = Gtk.Button(label=_("Open"))
-            ob.add_css_class("btn-primary-pill")
+            ob.add_css_class("btn-get-soft" if app.update_available else "btn-primary-pill")
             ob.connect("clicked", lambda _b, a=app: self.on_action("open", a))
             box.append(ob)
             ub = Gtk.Button(label=_("Uninstall"))

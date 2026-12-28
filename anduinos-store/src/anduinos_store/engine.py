@@ -103,12 +103,18 @@ class StoreEngine:
                 app.update_available = False
         return found
 
+    def refresh_updates_with_status(self) -> tuple[set[str], bool]:
+        """Query pending Flatpak updates and report whether Flathub was reachable."""
+        updates, ok = self.flatpak.check_available_updates()
+        if ok:
+            self.available_updates = updates
+            for aid, app in self.apps.items():
+                app.update_available = app.installed and (aid in updates)
+        return self.available_updates, ok
+
     def refresh_updates(self) -> set[str]:
         """Query pending Flatpak updates (manual on-demand, zero background daemon)."""
-        updates = self.flatpak.list_available_updates()
-        self.available_updates = updates
-        for aid, app in self.apps.items():
-            app.update_available = app.installed and (aid in updates)
+        updates, _ok = self.refresh_updates_with_status()
         return updates
 
     def get_installed_apps(self) -> list[AppEntry]:

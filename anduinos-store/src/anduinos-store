@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 
 from anduinos_store import APP_ID, APP_NAME, __version__
@@ -37,6 +38,17 @@ def _build_parser() -> argparse.ArgumentParser:
         "--page",
         default="discover",
         help="Initial view to display (discover, installed, cat:<key>, col:<id>)",
+    )
+    parser.add_argument(
+        "--mode",
+        default=None,
+        help="Compatibility alias for --page (e.g. --mode=installed)",
+    )
+    parser.add_argument(
+        "--details",
+        metavar="TARGET",
+        default=None,
+        help="Open the detail drawer for an app ID, desktop ID, URI, or Flatpak file",
     )
     parser.add_argument(
         "--color-scheme",
@@ -129,7 +141,23 @@ def main(argv: list[str] | None = None) -> int:
     # Lazy-import GTK4/Libadwaita only when launching the graphical UI so headless CLI stays instant
     from anduinos_store.window import run_gui
 
-    return run_gui(color_scheme=args.color_scheme, initial_page=args.page)
+    page = args.mode or args.page
+    if page == "system-apps":
+        page = "system_apps"
+    target = args.details
+    if not target:
+        for token in _extra:
+            if token and not token.startswith("-"):
+                target = token
+                break
+
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    return run_gui(
+        color_scheme=args.color_scheme,
+        initial_page=page,
+        initial_target=target,
+        raw_argv=raw_argv,
+    )
 
 
 if __name__ == "__main__":

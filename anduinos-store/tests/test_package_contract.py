@@ -44,6 +44,9 @@ class PackageContractTests(unittest.TestCase):
         self.assertIn("Icon=com.anduinos.Store\n", desktop)
         self.assertIn("Type=Application\n", desktop)
         self.assertNotIn("NoDisplay=true", desktop)
+        self.assertIn("x-scheme-handler/appstream;", desktop)
+        self.assertIn("x-scheme-handler/flatpak+https;", desktop)
+        self.assertIn("application/vnd.flatpak.ref;", desktop)
         for kw in ("App Store", "Store", "Software", "Market"):
             self.assertIn(kw, desktop)
 
