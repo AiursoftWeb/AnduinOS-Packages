@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=AnduinOS Kiosk (Wayland)
+Comment=Dedicated fullscreen kiosk session powered by gnome-kiosk
+Exec=/usr/libexec/anduinos-kiosk/kiosk-session-launch
+TryExec=gnome-session
+Type=Application
+DesktopNames=GNOME-Kiosk;GNOME;
+X-GDM-SessionRegisters=true
+X-GDM-CanRunHeadless=true

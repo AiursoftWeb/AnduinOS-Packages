@@ -445,6 +445,14 @@ anduinos-kernel-parameters:
   variables:
     PACKAGE_DIR: anduinos-kernel-parameters
 
+anduinos-kiosk:
+  extends: .publish
+  needs:
+    - test-all
+    - anduinos-about
+  variables:
+    PACKAGE_DIR: anduinos-kiosk
+
 anduinos-system-tweaks-server:
   extends: .publish
   needs:

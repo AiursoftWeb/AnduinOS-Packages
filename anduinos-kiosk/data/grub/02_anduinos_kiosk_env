@@ -1,0 +1,60 @@
+#!/bin/sh
+set -e
+
+# Resolve EFI/AnduinOS case-insensitively (FAT32 vfat mount safety).
+efi_dir=""
+if [ -d /boot/efi/EFI ]; then
+    efi_dir="$(find /boot/efi/EFI -maxdepth 1 -mindepth 1 -type d -iname anduinos 2>/dev/null | head -n 1 || true)"
+fi
+
+if [ -n "$efi_dir" ]; then
+    efi_dir_name="$(basename "$efi_dir")"
+    efi_uuid=$(/usr/sbin/grub-probe --target=fs_uuid /boot/efi 2>/dev/null || true)
+    case "$efi_uuid" in
+        ''|*[!A-Fa-f0-9-]*) efi_uuid="" ;;
+    esac
+    if [ -n "$efi_uuid" ]; then
+        cat <<EOF
+# AnduinOS Kiosk Mode runtime state stored on writable EFI partition.
+set anduinos_kiosk_args=""
+search --no-floppy --fs-uuid --set=anduinos_kiosk_esp $efi_uuid
+if [ -s (\$anduinos_kiosk_esp)/EFI/$efi_dir_name/kiosk-grubenv ]; then
+  load_env -f (\$anduinos_kiosk_esp)/EFI/$efi_dir_name/kiosk-grubenv
+  if [ "\${anduinos_kiosk}" = "1" ]; then
+    set anduinos_kiosk_args="anduinos.kiosk=1"
+    if [ "\${anduinos_kiosk_overlay}" = "1" ]; then
+      set anduinos_kiosk_args="\${anduinos_kiosk_args} anduinos.kiosk.overlay=1"
+    fi
+    if [ "\${anduinos_kiosk_rollback_root}" = "1" ]; then
+      set anduinos_kiosk_args="\${anduinos_kiosk_args} anduinos.kiosk.rollback_root=1"
+    fi
+    if [ "\${anduinos_kiosk_rollback_home}" = "1" ]; then
+      set anduinos_kiosk_args="\${anduinos_kiosk_args} anduinos.kiosk.rollback_home=1"
+    fi
+  fi
+fi
+EOF
+        exit 0
+    fi
+fi
+
+# Legacy BIOS fallback: /boot/grub/kiosk-grubenv
+cat <<'EOF'
+# AnduinOS Kiosk Mode runtime state (BIOS fallback).
+set anduinos_kiosk_args=""
+if [ -s ${prefix}/kiosk-grubenv ]; then
+  load_env -f ${prefix}/kiosk-grubenv
+  if [ "${anduinos_kiosk}" = "1" ]; then
+    set anduinos_kiosk_args="anduinos.kiosk=1"
+    if [ "${anduinos_kiosk_overlay}" = "1" ]; then
+      set anduinos_kiosk_args="${anduinos_kiosk_args} anduinos.kiosk.overlay=1"
+    fi
+    if [ "${anduinos_kiosk_rollback_root}" = "1" ]; then
+      set anduinos_kiosk_args="${anduinos_kiosk_args} anduinos.kiosk.rollback_root=1"
+    fi
+    if [ "${anduinos_kiosk_rollback_home}" = "1" ]; then
+      set anduinos_kiosk_args="${anduinos_kiosk_args} anduinos.kiosk.rollback_home=1"
+    fi
+  fi
+fi
+EOF

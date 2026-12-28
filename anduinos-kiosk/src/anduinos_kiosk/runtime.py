@@ -1,0 +1,372 @@
+"""Runtime boot preparation, DCONF_PROFILE RAM overlay, Watchdog session runner, and evdev hotkeyd."""
+
+from __future__ import annotations
+
+import glob
+import json
+import os
+from pathlib import Path
+import pwd
+import selectors
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+
+from .config import (
+    CONFIG_PATH,
+    PUBLIC_CONFIG_PATH,
+    KioskConfig,
+    load_config,
+    load_public_config,
+    verify_exit_password,
+)
+from .system_ops import build_target_exec, write_grubenv
+
+RUNTIME_DIR = Path("/run/anduinos-kiosk")
+CONTROL_SOCK = RUNTIME_DIR / "control.sock"
+DCONF_PROFILE_PATH = RUNTIME_DIR / "dconf-profile"
+DCONF_DB_PATH = RUNTIME_DIR / "dconf-kiosk.db"
+
+AUTOSTART_MASK_LIST = (
+    "anduinos-oobe.desktop",
+    "org.anduinos.BtrfsSnapshotsManager.Notifier.desktop",
+    "org.gnome.Evolution-alarm-notify.desktop",
+    "org.gnome.SettingsDaemon.DiskUtilityNotify.desktop",
+    "user-dirs-update-gtk.desktop",
+)
+
+
+def build_dconf_keyfile_and_locks(cfg: KioskConfig) -> tuple[str, list[str]]:
+    """Build declarative dconf keyfile + lock paths strictly from KioskConfig."""
+    sections: dict[str, list[str]] = {}
+    locks: list[str] = []
+
+    def add(section: str, key: str, value: str) -> None:
+        sections.setdefault(section, []).append(f"{key}={value}")
+        locks.append(f"/{section}/{key}")
+
+    if cfg.session_mode == "single_app" and cfg.behavior.hide_window_buttons:
+        add("org/gnome/desktop/wm/preferences", "button-layout", "''")
+
+    if cfg.power.inhibit_idle_ac:
+        add("org/gnome/desktop/session", "idle-delay", "uint32 0")
+        add("org/gnome/settings-daemon/plugins/power", "sleep-inactive-ac-type", "'nothing'")
+        add("org/gnome/desktop/screensaver", "lock-enabled", "false")
+        add("org/gnome/desktop/screensaver", "idle-activation-enabled", "false")
+
+    if not cfg.power.allow_battery_sleep:
+        add("org/gnome/settings-daemon/plugins/power", "sleep-inactive-battery-type", "'nothing'")
+
+    add("org/gnome/desktop/notifications", "show-banners", "false")
+
+    if cfg.behavior.block_shortcuts:
+        add("org/gnome/desktop/interface", "enable-hot-corners", "false")
+        add("org/gnome/mutter", "overlay-key", "''")
+
+    lines: list[str] = []
+    for section, pairs in sections.items():
+        lines.append(f"[{section}]")
+        lines.extend(pairs)
+        lines.append("")
+    return "\n".join(lines).strip() + "\n", locks
+
+
+def compile_runtime_dconf_profile(cfg: KioskConfig, runtime_dir: Path = RUNTIME_DIR) -> Path | None:
+    """Compile RAM-only dconf overlay DB & profile without writing a single byte to user home."""
+    if not shutil.which("dconf"):
+        return None
+    keyfile_text, locks = build_dconf_keyfile_and_locks(cfg)
+    src_dir = runtime_dir / "dconf-keyfiles"
+    locks_dir = src_dir / "locks"
+    locks_dir.mkdir(parents=True, exist_ok=True)
+    (src_dir / "00-kiosk").write_text(keyfile_text, encoding="utf-8")
+    (locks_dir / "00-kiosk").write_text("\n".join(locks) + "\n", encoding="utf-8")
+
+    db_path = runtime_dir / "dconf-kiosk.db"
+    subprocess.run(["dconf", "compile", str(db_path), str(src_dir)], check=True)
+
+    profile_path = runtime_dir / "dconf-profile"
+    profile_path.write_text(
+        f"user-db:user\nfile-db:{db_path}\n",
+        encoding="utf-8",
+    )
+    os.chmod(runtime_dir, 0o755)
+    os.chmod(db_path, 0o644)
+    os.chmod(profile_path, 0o644)
+
+    gen_dir = Path("/run/systemd/user-environment-generators")
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    gen_script = gen_dir / "99-anduinos-kiosk"
+    gen_script.write_text(
+        "#!/bin/sh\n"
+        f"[ -r {profile_path} ] && echo \"DCONF_PROFILE={profile_path}\"\n",
+        encoding="utf-8",
+    )
+    os.chmod(gen_script, 0o755)
+    return profile_path
+
+
+def _bind_mount(src: Path, dst: Path) -> None:
+    subprocess.run(["mount", "--bind", str(src), str(dst)], check=True)
+
+
+def run_boot_prepare() -> int:
+    """Execute volatile RAM-only Kiosk projection before GDM starts (anduinos.kiosk=1 only)."""
+    cfg = load_config(CONFIG_PATH)
+    if cfg is None:
+        return 0
+
+    RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+    os.chmod(RUNTIME_DIR, 0o755)
+
+    # 1. Runtime GDM AutomaticLogin override (in RAM, zero mutation to /etc/gdm3/custom.conf on disk)
+    gdm_conf = RUNTIME_DIR / "gdm-custom.conf"
+    gdm_conf.write_text(
+        "[daemon]\n"
+        "AutomaticLoginEnable=true\n"
+        f"AutomaticLogin={cfg.user}\n"
+        "[security]\n"
+        "[debug]\n",
+        encoding="utf-8",
+    )
+    target_gdm = Path("/etc/gdm3/custom.conf")
+    if target_gdm.exists():
+        _bind_mount(gdm_conf, target_gdm)
+
+    # 2. Runtime AccountsService session override -> anduinos-kiosk (or default GNOME for desktop mode)
+    session_name = "anduinos-kiosk" if cfg.session_mode == "single_app" else "ubuntu"
+    acc_dir = Path("/var/lib/AccountsService/users")
+    acc_dir.mkdir(parents=True, exist_ok=True)
+    acc_target = acc_dir / cfg.user
+    existing_lines: list[str] = []
+    if acc_target.is_file():
+        existing_lines = [
+            line
+            for line in acc_target.read_text(encoding="utf-8", errors="replace").splitlines()
+            if not line.startswith("Session=")
+        ]
+    else:
+        acc_target.touch()
+        existing_lines = ["[User]", "SystemAccount=false"]
+    if "[User]" not in existing_lines:
+        existing_lines.insert(0, "[User]")
+    existing_lines.append(f"Session={session_name}")
+    acc_runtime = RUNTIME_DIR / "accounts-user"
+    acc_runtime.write_text("\n".join(existing_lines) + "\n", encoding="utf-8")
+    os.chmod(acc_runtime, 0o600)
+    _bind_mount(acc_runtime, acc_target)
+
+    # 3. Compile RAM DCONF_PROFILE overlay (zero writes to ~/.config/dconf/user)
+    compile_runtime_dconf_profile(cfg, RUNTIME_DIR)
+
+    # 4. Mask noisy XDG desktop autostart popups (OOBE, snapshot/disk/alarm notifiers) in RAM
+    hidden_desktop = RUNTIME_DIR / "hidden-autostart.desktop"
+    hidden_desktop.write_text("[Desktop Entry]\nType=Application\nHidden=true\n", encoding="utf-8")
+    for name in AUTOSTART_MASK_LIST:
+        dst = Path("/etc/xdg/autostart") / name
+        if dst.is_file():
+            _bind_mount(hidden_desktop, dst)
+
+    # 5. Pause automatic updates in volatile /run/systemd/system if configured
+    if cfg.behavior.updates_paused:
+        sys_run = Path("/run/systemd/system")
+        sys_run.mkdir(parents=True, exist_ok=True)
+        for unit in (
+            "unattended-upgrades.service",
+            "apt-daily.timer",
+            "apt-daily-upgrade.timer",
+        ):
+            link = sys_run / unit
+            if not link.exists() and not link.is_symlink():
+                link.symlink_to("/dev/null")
+        subprocess.run(["systemctl", "daemon-reload"], check=False)
+
+    return 0
+
+
+def run_session() -> int:
+    """Run inside gnome-kiosk session as the unprivileged Kiosk user with Watchdog & backoff."""
+    home = Path.home()
+    (home / ".config").mkdir(parents=True, exist_ok=True)
+    (home / ".config/gnome-initial-setup-done").touch()
+
+    xdg = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    env_dump = {
+        "WAYLAND_DISPLAY": os.environ.get("WAYLAND_DISPLAY", "wayland-0"),
+        "DBUS_SESSION_BUS_ADDRESS": os.environ.get("DBUS_SESSION_BUS_ADDRESS", f"unix:path={xdg}/bus"),
+        "XDG_RUNTIME_DIR": xdg,
+        "DISPLAY": os.environ.get("DISPLAY", ""),
+    }
+    if DCONF_PROFILE_PATH.is_file():
+        env_dump["DCONF_PROFILE"] = str(DCONF_PROFILE_PATH)
+    Path(f"{xdg}/anduinos-kiosk-env.json").write_text(json.dumps(env_dump), encoding="utf-8")
+
+    cfg = load_public_config(PUBLIC_CONFIG_PATH)
+    if cfg is None:
+        return 1
+    argv = build_target_exec(cfg)
+    if not argv:
+        return 1
+
+    crash_times: list[float] = []
+    while True:
+        started = time.monotonic()
+        subprocess.run(argv, check=False)
+        elapsed = time.monotonic() - started
+        if not cfg.behavior.watchdog_restart:
+            return 0
+        now = time.monotonic()
+        if elapsed < 3.0:
+            crash_times = [t for t in crash_times if now - t < 10.0]
+            crash_times.append(now)
+        else:
+            crash_times.clear()
+
+        if len(crash_times) >= 5:
+            # Backoff to prevent 100% CPU crash loop; user can press Ctrl+Shift+F9 anytime
+            time.sleep(5.0)
+        else:
+            time.sleep(1.0)
+
+
+def _spawn_exit_dialog() -> None:
+    cfg = load_config(CONFIG_PATH)
+    if cfg is None:
+        return
+    pw = pwd.getpwnam(cfg.user)
+    env_file = Path(f"/run/user/{pw.pw_uid}/anduinos-kiosk-env.json")
+    env = os.environ.copy()
+    env.update(
+        {
+            "HOME": pw.pw_dir,
+            "USER": cfg.user,
+            "LOGNAME": cfg.user,
+            "XDG_RUNTIME_DIR": f"/run/user/{pw.pw_uid}",
+            "WAYLAND_DISPLAY": "wayland-0",
+            "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{pw.pw_uid}/bus",
+        }
+    )
+    if env_file.is_file():
+        try:
+            env.update(json.loads(env_file.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+
+    def preexec() -> None:
+        os.setgid(pw.pw_gid)
+        os.setuid(pw.pw_uid)
+
+    subprocess.Popen(
+        ["/usr/libexec/anduinos-kiosk/exit-dialog"],
+        env=env,
+        preexec_fn=preexec,
+    )
+
+
+def _serve_control_socket() -> None:
+    CONTROL_SOCK.parent.mkdir(parents=True, exist_ok=True)
+    CONTROL_SOCK.unlink(missing_ok=True)
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    srv.bind(str(CONTROL_SOCK))
+    os.chmod(CONTROL_SOCK, 0o666)
+    srv.listen(5)
+
+    while True:
+        conn, _ = srv.accept()
+        with conn:
+            try:
+                raw = conn.recv(4096).decode("utf-8", "replace").strip()
+                req = json.loads(raw)
+                action = req.get("action")
+                if action in ("exit_reboot", "exit_reconfigure"):
+                    cfg = load_config(CONFIG_PATH)
+                    if cfg is None:
+                        conn.sendall(json.dumps({"ok": False, "error": "Kiosk config missing"}).encode())
+                        continue
+                    if verify_exit_password(req.get("password", ""), cfg.exit_password_salt, cfg.exit_password_hash):
+                        write_grubenv({"anduinos_kiosk": "0"})
+                        conn.sendall(json.dumps({"ok": True}).encode())
+                        threading.Timer(0.5, lambda: subprocess.run(["systemctl", "reboot"], check=False)).start()
+                    else:
+                        conn.sendall(json.dumps({"ok": False, "error": "Incorrect exit password."}).encode())
+                else:
+                    conn.sendall(json.dumps({"ok": False, "error": "Unknown action"}).encode())
+            except Exception as exc:
+                conn.sendall(json.dumps({"ok": False, "error": str(exc)}).encode())
+
+
+def run_hotkeyd() -> int:
+    """Watch evdev keyboards for Ctrl+Shift+F9 and serve exit verification socket."""
+    import evdev
+    from evdev import ecodes
+
+    threading.Thread(target=_serve_control_socket, daemon=True).start()
+
+    sel = selectors.DefaultSelector()
+    devices: dict[str, evdev.InputDevice] = {}
+
+    def refresh_devices() -> None:
+        for path in sorted(glob.glob("/dev/input/event*")):
+            if path in devices:
+                continue
+            try:
+                dev = evdev.InputDevice(path)
+                caps = dev.capabilities()
+                if ecodes.EV_KEY in caps and ecodes.KEY_F9 in caps[ecodes.EV_KEY]:
+                    devices[path] = dev
+                    sel.register(dev, selectors.EVENT_READ)
+                    print(f"Watching keyboard: {path} ({dev.name})", flush=True)
+            except Exception:
+                continue
+
+    refresh_devices()
+    pressed: set[int] = set()
+    last_trigger = 0.0
+
+    while True:
+        events = sel.select(timeout=2.0)
+        if not events:
+            refresh_devices()
+            continue
+        for key, _ in events:
+            dev = key.fileobj
+            try:
+                for ev in dev.read():
+                    if ev.type != ecodes.EV_KEY:
+                        continue
+                    if ev.value in (1, 2):
+                        pressed.add(ev.code)
+                    elif ev.value == 0:
+                        pressed.discard(ev.code)
+                    ctrl = ecodes.KEY_LEFTCTRL in pressed or ecodes.KEY_RIGHTCTRL in pressed
+                    shift = ecodes.KEY_LEFTSHIFT in pressed or ecodes.KEY_RIGHTSHIFT in pressed
+                    if ctrl and shift and ecodes.KEY_F9 in pressed and (time.monotonic() - last_trigger > 2.0):
+                        last_trigger = time.monotonic()
+                        print("Ctrl+Shift+F9 triggered — spawning exit dialog", flush=True)
+                        _spawn_exit_dialog()
+            except OSError:
+                sel.unregister(dev)
+                devices.pop(dev.path, None)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    if not args:
+        print("Usage: runtime.py <boot-prepare|session-runner|hotkeyd>", file=sys.stderr)
+        return 2
+    mode = args[0]
+    if mode == "boot-prepare":
+        return run_boot_prepare()
+    if mode == "session-runner":
+        return run_session()
+    if mode == "hotkeyd":
+        return run_hotkeyd()
+    print(f"Unknown runtime mode: {mode}", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
