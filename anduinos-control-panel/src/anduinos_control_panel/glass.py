@@ -22,12 +22,20 @@ GLASS_CSS = """
   --card-shade-color: transparent;
 }
 
-/* Sapphire-Slate Velvet Canvas — unified with Appearance Settings & Transfers */
+/* Sapphire-Slate Velvet Canvas — unified with Appearance Settings & Transfers.
+   Each sidebar category subtly shifts --cp-canvas-tint to match its section
+   color while keeping the same quiet Glass Card Tier 2 (Focus) luminance. */
 .cp-window.cp-dark {
+  --cp-canvas-tint: #3d69a1;
   background-image:
-    linear-gradient(225deg, color-mix(in srgb, #3d69a1 22%, transparent) 0%, transparent 54%),
+    linear-gradient(225deg, color-mix(in srgb, var(--cp-canvas-tint) 19%, transparent) 0%, transparent 55%),
     linear-gradient(45deg, color-mix(in srgb, #0b1019 46%, transparent) 0%, transparent 60%),
-    linear-gradient(155deg, #182334 0%, #121a28 56%, #0f1521 100%);
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--cp-canvas-tint) 7%, #151e2c) 0%,
+      color-mix(in srgb, var(--cp-canvas-tint) 3%, #111825) 56%,
+      color-mix(in srgb, var(--cp-canvas-tint) 2%, #0e141f) 100%
+    );
   /* Glass Card Tier 2 (Focus): serious system configuration apps */
   --sidebar-bg-color: rgb(0 0 0 / 44%);
   --sidebar-backdrop-color: rgb(0 0 0 / 38%);
@@ -66,9 +74,15 @@ GLASS_CSS = """
 }
 
 .cp-window.cp-light {
+  --cp-canvas-tint: #bfd6f6;
   background-image:
-    linear-gradient(225deg, color-mix(in srgb, #bfd6f6 22%, transparent) 0%, transparent 54%),
-    linear-gradient(155deg, #eef2f8 0%, #f5f7fb 58%, #edf1f7 100%);
+    linear-gradient(225deg, color-mix(in srgb, var(--cp-canvas-tint) 21%, transparent) 0%, transparent 55%),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--cp-canvas-tint) 9%, #f1f3f7) 0%,
+      color-mix(in srgb, var(--cp-canvas-tint) 4%, #f6f7fa) 58%,
+      color-mix(in srgb, var(--cp-canvas-tint) 6%, #eef0f5) 100%
+    );
   /* Glass Card Tier 2 (Focus): serious system configuration apps */
   --sidebar-bg-color: rgb(15 23 42 / 8%);
   --sidebar-backdrop-color: rgb(15 23 42 / 6%);
@@ -105,6 +119,27 @@ GLASS_CSS = """
   --cp-spotlight-attention-bg: rgba(217, 119, 6, 0.10);
   --cp-spotlight-attention-border: rgba(217, 119, 6, 0.28);
 }
+
+/* Per-category whisper-subtle ambient canvas tints (matched to each category icon) */
+.cp-window.cp-dark.cp-tab-home       { --cp-canvas-tint: #3d69a1; }
+.cp-window.cp-dark.cp-tab-security   { --cp-canvas-tint: #586f8c; }
+.cp-window.cp-dark.cp-tab-network    { --cp-canvas-tint: #227c9c; }
+.cp-window.cp-dark.cp-tab-hardware   { --cp-canvas-tint: #427c4c; }
+.cp-window.cp-dark.cp-tab-programs   { --cp-canvas-tint: #4869c9; }
+.cp-window.cp-dark.cp-tab-appearance { --cp-canvas-tint: #745ba8; }
+.cp-window.cp-dark.cp-tab-accounts   { --cp-canvas-tint: #2b77bd; }
+.cp-window.cp-dark.cp-tab-ai         { --cp-canvas-tint: #268c62; }
+.cp-window.cp-dark.cp-tab-recovery   { --cp-canvas-tint: #9e7335; }
+
+.cp-window.cp-light.cp-tab-home       { --cp-canvas-tint: #bfd6f6; }
+.cp-window.cp-light.cp-tab-security   { --cp-canvas-tint: #c2cfe0; }
+.cp-window.cp-light.cp-tab-network    { --cp-canvas-tint: #9ed6ea; }
+.cp-window.cp-light.cp-tab-hardware   { --cp-canvas-tint: #b4dab8; }
+.cp-window.cp-light.cp-tab-programs   { --cp-canvas-tint: #b8c8f6; }
+.cp-window.cp-light.cp-tab-appearance { --cp-canvas-tint: #d2c3f0; }
+.cp-window.cp-light.cp-tab-accounts   { --cp-canvas-tint: #aad3f5; }
+.cp-window.cp-light.cp-tab-ai         { --cp-canvas-tint: #a4e0c5; }
+.cp-window.cp-light.cp-tab-recovery   { --cp-canvas-tint: #ebd0a5; }
 
 .cp-window headerbar {
   background: transparent;
@@ -517,6 +552,31 @@ button.cp-applet-card:focus-visible {
 """
 
 _INSTALLED_DISPLAYS: set[int] = set()
+
+TAB_TINT_SLUGS: tuple[str, ...] = (
+    "home",
+    "security",
+    "network",
+    "hardware",
+    "programs",
+    "appearance",
+    "accounts",
+    "ai",
+    "recovery",
+)
+
+
+def set_window_tab_tint(window: Gtk.Window, slug: str) -> str:
+    """Apply one subtle per-tab canvas tint CSS class, removing any prior one."""
+    resolved = slug if slug in TAB_TINT_SLUGS else "home"
+    target_class = f"cp-tab-{resolved}"
+    for candidate in TAB_TINT_SLUGS:
+        css_class = f"cp-tab-{candidate}"
+        if css_class == target_class:
+            window.add_css_class(css_class)
+        else:
+            window.remove_css_class(css_class)
+    return resolved
 
 
 def install_glass_style(display: Gdk.Display | None = None) -> None:

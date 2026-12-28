@@ -144,6 +144,61 @@ class GlassCardViewsUiTests(unittest.TestCase):
             finally:
                 window.destroy()
 
+    def test_each_tab_applies_unique_subtle_canvas_tint_and_search_resets_to_neutral(self):
+        app = self.app_module
+        from anduinos_control_panel.glass import TAB_TINT_SLUGS
+
+        with (
+            patch.object(app, "_", side_effect=lambda value: value),
+            patch.object(app, "is_system_licensed", return_value=True),
+            patch.object(app, "package_installed", return_value=True),
+            patch.object(app, "flatpak_installed", return_value=False),
+            patch.object(app, "command_available", return_value=True),
+        ):
+            window = self._build_window()
+            try:
+                expected_sequence = [
+                    ("home", "home"),
+                    ("cat:0", "security"),
+                    ("cat:1", "network"),
+                    ("cat:2", "hardware"),
+                    ("cat:3", "programs"),
+                    ("cat:4", "appearance"),
+                    ("cat:5", "accounts"),
+                    ("cat:6", "ai"),
+                    ("cat:7", "recovery"),
+                ]
+                seen_tints: set[str] = set()
+                for page_key, expected_slug in expected_sequence:
+                    window.navigate_to(page_key)
+                    self.assertEqual(window.active_tab_tint, expected_slug)
+                    seen_tints.add(expected_slug)
+                    active_classes = [
+                        f"cp-tab-{slug}"
+                        for slug in TAB_TINT_SLUGS
+                        if window.has_css_class(f"cp-tab-{slug}")
+                    ]
+                    self.assertEqual(active_classes, [f"cp-tab-{expected_slug}"])
+                self.assertEqual(len(seen_tints), len(expected_sequence))
+
+                # Searching uses neutral home tint; clearing search restores prior tab tint.
+                window.navigate_to("cat:6")
+                self.assertEqual(window.active_tab_tint, "ai")
+                window.search.set_text("Voice")
+                window._search_changed(window.search)
+                self.assertEqual(window.active_page, "search")
+                self.assertEqual(window.active_tab_tint, "home")
+                self.assertTrue(window.has_css_class("cp-tab-home"))
+                self.assertFalse(window.has_css_class("cp-tab-ai"))
+
+                window.search.set_text("")
+                window._search_changed(window.search)
+                self.assertEqual(window.active_page, "cat:6")
+                self.assertEqual(window.active_tab_tint, "ai")
+                self.assertTrue(window.has_css_class("cp-tab-ai"))
+            finally:
+                window.destroy()
+
     def test_pro_encryption_and_recovery_visibility_matches_license_state(self):
         app = self.app_module
         for licensed in (False, True):
