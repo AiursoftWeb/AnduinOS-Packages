@@ -1,10 +1,8 @@
-"""GTK4 + Libadwaita Glass Card dual-mode Kiosk UI (4-Step Wizard + Active Status/Exit View)."""
+"""GTK4 + Libadwaita Obsidian Glass Card v1.3 dual-mode Kiosk UI (OOBE-style Wizard + Active Status/Exit)."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
-import shutil
 import subprocess
 import threading
 
@@ -26,7 +24,6 @@ from .config import (  # noqa: E402
 from .i18n import _  # noqa: E402
 from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated  # noqa: E402
 from .system_ops import (  # noqa: E402
-    build_target_exec,
     detect_browser_installed,
     detect_mpv_installed,
     is_btrfs_root,
@@ -38,54 +35,273 @@ from .system_ops import (  # noqa: E402
     read_grubenv,
 )
 
+# ── AnduinOS Glass Card v1.3 — Obsidian Pro Tier (Thin-Skin, Public Libadwaita Vars Only) ──
 GLASS_CSS = """
-.kiosk-card {
-    background: alpha(@card_bg_color, 0.88);
-    border: 1px solid alpha(@window_fg_color, 0.12);
-    border-radius: 16px;
-    padding: 16px;
+window.kiosk-window {
+  --headerbar-bg-color: transparent;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: transparent;
+  --headerbar-border-color: transparent;
+  --view-bg-color: transparent;
+  --card-shade-color: transparent;
 }
-.kiosk-preset-btn {
-    border-radius: 14px;
-    padding: 14px 16px;
-    border: 1px solid alpha(@window_fg_color, 0.14);
-    background: alpha(@card_bg_color, 0.72);
+window.kiosk-window headerbar {
+  background: transparent;
+  box-shadow: none;
 }
-.kiosk-preset-btn.selected-preset {
-    border: 2px solid @accent_bg_color;
-    background: alpha(@accent_bg_color, 0.14);
+.kiosk-sidebar {
+  background-color: transparent;
 }
-.kiosk-pro-pill {
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-weight: 700;
-    font-size: 12px;
-    background: alpha(#10b981, 0.18);
-    color: #10b981;
+
+/* Obsidian Dark (Glass Card v1.3: 64% sidebar / 5% surface / 9% border / 25% top glint) */
+window.kiosk-window.kiosk-dark {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 62% 24%, color-mix(in srgb, #c8a252 13%, transparent) 0%, transparent 72%),
+    linear-gradient(220deg, color-mix(in srgb, #446292 26%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #171d2a 0%, #111621 56%, #0c1018 100%);
+  --sidebar-bg-color: rgb(0 0 0 / 64%);
+  --sidebar-backdrop-color: rgb(0 0 0 / 56%);
+  --sidebar-shade-color: rgb(0 0 0 / 34%);
+  --sidebar-border-color: rgba(212, 178, 106, 0.16);
+  --popover-bg-color: oklch(22% 0.024 255);
+  --accent-bg-color: oklch(76% 0.095 82);
+  --accent-color: oklch(83% 0.09 84);
+  --accent-fg-color: #14120c;
+  --kiosk-surface: rgb(255 255 255 / 5%);
+  --kiosk-surface-hover: rgb(255 255 255 / 9%);
+  --kiosk-border: rgb(255 255 255 / 9%);
+  --kiosk-glint: inset 0 1px 0 rgb(255 255 255 / 25%);
+  --kiosk-active-bg: color-mix(in srgb, #c8a252 14%, rgb(255 255 255 / 4%));
+  --kiosk-active-border: rgba(212, 178, 106, 0.36);
+  --kiosk-gold-bg: rgba(212, 178, 106, 0.16);
+  --kiosk-gold-border: rgba(212, 178, 106, 0.42);
+  --kiosk-gold-fg: #e9cf93;
+  --kiosk-gold-solid: #d4b26a;
+  --kiosk-gold-solid-hover: #dfc17f;
+  --kiosk-gold-ink: #11151d;
+  --kiosk-btn-sec-bg: rgb(255 255 255 / 8%);
+  --kiosk-btn-sec-border: rgb(255 255 255 / 16%);
+  --kiosk-well-bg: rgb(255 255 255 / 6%);
+  --kiosk-well-border: rgb(255 255 255 / 9%);
+  --kiosk-done-bg: rgba(46, 194, 126, 0.16);
+  --kiosk-done-fg: #57e389;
+  --kiosk-done-border: rgba(46, 194, 126, 0.34);
 }
-.kiosk-step-pill {
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    background: alpha(@window_fg_color, 0.08);
+
+/* Obsidian Light (Glass Card v1.3: 74% ivory sidebar / 78% surface / 8% border / 14% elevation + 92% glint) */
+window.kiosk-window.kiosk-light {
+  background-image:
+    radial-gradient(ellipse 68% 52% at 62% 22%, color-mix(in srgb, #d4b26a 15%, transparent) 0%, transparent 72%),
+    linear-gradient(220deg, color-mix(in srgb, #cbd6e8 22%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #f3f1ec 0%, #f6f6f8 100%);
+  --sidebar-bg-color: rgb(255 255 255 / 74%);
+  --sidebar-backdrop-color: rgb(255 255 255 / 66%);
+  --sidebar-shade-color: rgb(0 0 0 / 6%);
+  --sidebar-border-color: rgba(154, 117, 42, 0.16);
+  --popover-bg-color: oklch(99% 0.005 255);
+  --accent-bg-color: oklch(54% 0.105 78);
+  --accent-color: oklch(46% 0.105 78);
+  --accent-fg-color: #ffffff;
+  --kiosk-surface: rgb(255 255 255 / 78%);
+  --kiosk-surface-hover: rgb(255 255 255 / 94%);
+  --kiosk-border: rgb(15 23 42 / 8%);
+  --kiosk-glint: 0 1px 3px rgb(15 23 42 / 14%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --kiosk-active-bg: color-mix(in srgb, #c8a252 14%, rgb(255 255 255 / 72%));
+  --kiosk-active-border: rgba(154, 117, 42, 0.36);
+  --kiosk-gold-bg: rgba(176, 132, 42, 0.14);
+  --kiosk-gold-border: rgba(154, 117, 42, 0.40);
+  --kiosk-gold-fg: #7c5b16;
+  --kiosk-gold-solid: #9e7523;
+  --kiosk-gold-solid-hover: #896319;
+  --kiosk-gold-ink: #ffffff;
+  --kiosk-btn-sec-bg: rgb(255 255 255 / 86%);
+  --kiosk-btn-sec-border: rgb(15 23 42 / 12%);
+  --kiosk-well-bg: rgb(15 23 42 / 5%);
+  --kiosk-well-border: rgb(15 23 42 / 8%);
+  --kiosk-done-bg: rgba(38, 162, 105, 0.14);
+  --kiosk-done-fg: #1b8a57;
+  --kiosk-done-border: rgba(22, 163, 74, 0.32);
 }
-.kiosk-step-pill.active-step {
-    background: @accent_bg_color;
-    color: @accent_fg_color;
+
+/* Sidebar Brand Chrome & Native Gtk.ListBox (.navigation-sidebar) */
+.kiosk-sidebar-title { font-size: 15.5px; font-weight: 800; }
+.kiosk-sidebar-subtitle { font-size: 11.5px; opacity: 0.64; }
+.kiosk-sidebar-footer { font-size: 11.5px; opacity: 0.56; }
+.kiosk-pro-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--kiosk-gold-bg);
+  border: 1px solid var(--kiosk-gold-border);
+  color: var(--kiosk-gold-fg);
 }
+.kiosk-eyebrow {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--kiosk-gold-fg);
+}
+.kiosk-status-pill {
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--kiosk-done-bg);
+  border: 1px solid var(--kiosk-done-border);
+  color: var(--kiosk-done-fg);
+}
+
+list.kiosk-nav-list { background-color: transparent; padding: 2px 0; }
+list.kiosk-nav-list > row {
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin: 2px 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+list.kiosk-nav-list > row:hover:not(:selected) { background-color: var(--kiosk-surface); }
+list.kiosk-nav-list > row:selected {
+  background-color: var(--kiosk-active-bg);
+  border-color: var(--kiosk-active-border);
+}
+.kiosk-nav-icon {
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 9px;
+  background-color: var(--kiosk-well-bg);
+}
+.kiosk-nav-icon.is-done {
+  background-color: var(--kiosk-done-bg);
+  color: var(--kiosk-done-fg);
+}
+list.kiosk-nav-list > row:selected .kiosk-nav-icon {
+  background-color: var(--kiosk-gold-solid);
+  color: var(--kiosk-gold-ink);
+}
+.kiosk-step-title { font-size: 13.5px; font-weight: 700; }
+.kiosk-step-sub { font-size: 11.5px; opacity: 0.68; }
+
+/* Glass Cards, Hero Emblem, PreferencesGroup & Choice Cards */
+.kiosk-card,
+window.kiosk-window preferencesgroup list.boxed-list {
+  background-color: var(--kiosk-surface);
+  border: 1px solid var(--kiosk-border);
+  box-shadow: var(--kiosk-glint);
+  border-radius: 14px;
+}
+window.kiosk-window preferencesgroup list.boxed-list > row { background-color: transparent; }
+.kiosk-card { padding: 13px 15px; }
+.kiosk-hero-emblem {
+  min-width: 68px;
+  min-height: 68px;
+  border-radius: 18px;
+  background-color: var(--kiosk-surface);
+  border: 1px solid var(--kiosk-active-border);
+  box-shadow: var(--kiosk-glint);
+  color: var(--kiosk-gold-fg);
+}
+.kiosk-icon-well {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 10px;
+  background-color: var(--kiosk-well-bg);
+  border: 1px solid var(--kiosk-well-border);
+}
+
+button.kiosk-choice-card {
+  background-color: var(--kiosk-surface);
+  border: 1.5px solid var(--kiosk-border);
+  box-shadow: var(--kiosk-glint);
+  border-radius: 14px;
+  padding: 13px 15px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+button.kiosk-choice-card:hover { background-color: var(--kiosk-surface-hover); }
+button.kiosk-choice-card.is-selected {
+  background-color: var(--kiosk-active-bg);
+  border-color: var(--kiosk-gold-solid);
+}
+.kiosk-choice-check {
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid alpha(@window_fg_color, 0.24);
+  background-color: transparent;
+}
+button.kiosk-choice-card.is-selected .kiosk-choice-check {
+  border-color: transparent;
+  background-color: var(--kiosk-gold-solid);
+  color: var(--kiosk-gold-ink);
+}
+
+/* Bottom Navigation Hairline & Pills */
+.kiosk-bottom-bar { border-top: 1px solid alpha(@window_fg_color, 0.08); }
+button.kiosk-btn-secondary {
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0 20px;
+  font-weight: 600;
+  background-color: var(--kiosk-btn-sec-bg);
+  border: 1px solid var(--kiosk-btn-sec-border);
+}
+button.kiosk-btn-secondary:hover { background-color: var(--kiosk-surface-hover); }
+button.kiosk-btn-pro {
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0 22px;
+  font-weight: 700;
+  background-color: var(--kiosk-gold-solid);
+  color: var(--kiosk-gold-ink);
+}
+button.kiosk-btn-pro:hover { background-color: var(--kiosk-gold-solid-hover); }
+window.kiosk-window.kiosk-dark .suggested-action { color: #14120c; }
+
 .kiosk-avatar-btn {
-    border-radius: 999px;
-    padding: 4px;
-    border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 4px;
+  border: 2px solid transparent;
 }
 .kiosk-avatar-btn.selected-avatar {
-    border-color: @accent_bg_color;
-    background: alpha(@accent_bg_color, 0.16);
+  border-color: var(--kiosk-gold-solid);
+  background-color: var(--kiosk-gold-bg);
 }
 """
 
 HELPER_PATH = "/usr/libexec/anduinos-kiosk/kiosk-helper"
+
+WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
+    ("intro", "Overview & Welcome", "go-home-symbolic"),
+    ("scenario", "Scenario & Target", "input-gaming-symbolic"),
+    ("account", "Account & Exit Key", "system-users-symbolic"),
+    ("protect", "Protection & Launch", "security-high-symbolic"),
+)
+
+
+def _centered_icon_box(
+    icon_name: str,
+    pixel_size: int,
+    box_size: int,
+    *css_classes: str,
+) -> Gtk.CenterBox:
+    box = Gtk.CenterBox(
+        width_request=box_size,
+        height_request=box_size,
+        halign=Gtk.Align.CENTER,
+        valign=Gtk.Align.CENTER,
+        hexpand=False,
+        vexpand=False,
+    )
+    for cls in css_classes:
+        box.add_css_class(cls)
+    img = Gtk.Image.new_from_icon_name(icon_name)
+    img.set_pixel_size(pixel_size)
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_valign(Gtk.Align.CENTER)
+    box.set_center_widget(img)
+    return box
 
 
 def _make_info_button(title: str, body: str) -> Gtk.MenuButton:
@@ -128,8 +344,11 @@ class KioskWindow(Adw.ApplicationWindow):
         force_active_view: bool | None = None,
     ):
         super().__init__(application=app, title=_("Kiosk Mode"))
-        self.set_default_size(860, 680)
-        self.set_size_request(680, 560)
+        self.add_css_class("kiosk-window")
+        self._style_manager = Adw.StyleManager.get_default()
+        self._style_manager.connect("notify::dark", lambda *_: self._sync_color_scheme())
+        self._sync_color_scheme()
+
         self._bypass_payment = bypass_payment
         self._pro_ok = is_pro_activated(bypass_payment=bypass_payment)
         self._btrfs_ok = is_btrfs_root()
@@ -139,24 +358,52 @@ class KioskWindow(Adw.ApplicationWindow):
         self._selected_avatar: str = ""
         self._selected_browser_guard = False
         self._step_index = 0
-        self._step_names = ("intro", "scenario", "account", "protect")
+        self._step_names = tuple(stage[0] for stage in WIZARD_STAGES)
+        self._nav_sync_guard = False
 
         self._toast_overlay = Adw.ToastOverlay()
-        toolbar_view = Adw.ToolbarView()
-        header = Adw.HeaderBar()
-        self._title_widget = Adw.WindowTitle(title=_("Kiosk Mode"), subtitle=_("AnduinOS 2 Pro"))
-        header.set_title_widget(self._title_widget)
-        toolbar_view.add_top_bar(header)
 
         if self._active:
-            toolbar_view.set_content(self._build_active_kiosk_view())
+            self.set_default_size(760, 720)
+            self.set_size_request(620, 560)
+            self._toast_overlay.set_child(self._wrap_single_pane(self._build_active_kiosk_view()))
         elif not self._pro_ok:
-            toolbar_view.set_content(self._build_pro_gate_view())
+            self.set_default_size(740, 560)
+            self.set_size_request(600, 480)
+            self._toast_overlay.set_child(self._wrap_single_pane(self._build_pro_gate_view()))
         else:
-            toolbar_view.set_content(self._build_wizard_view())
+            self.set_default_size(980, 680)
+            self.set_size_request(760, 560)
+            self._toast_overlay.set_child(self._build_wizard_view())
 
-        self._toast_overlay.set_child(toolbar_view)
         self.set_content(self._toast_overlay)
+
+    def _sync_color_scheme(self, *, force_dark: bool | None = None) -> None:
+        is_dark = self._style_manager.get_dark() if force_dark is None else force_dark
+        if is_dark:
+            self.add_css_class("kiosk-dark")
+            self.remove_css_class("kiosk-light")
+        else:
+            self.add_css_class("kiosk-light")
+            self.remove_css_class("kiosk-dark")
+
+    def _build_brand_header_title(self) -> Gtk.Widget:
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
+        title = Gtk.Label(label=_("Kiosk Mode"))
+        title.add_css_class("heading")
+        row.append(title)
+        tag = Gtk.Label(label="PRO")
+        tag.add_css_class("kiosk-pro-tag")
+        row.append(tag)
+        return row
+
+    def _wrap_single_pane(self, child: Gtk.Widget) -> Gtk.Widget:
+        toolbar = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        header.set_title_widget(self._build_brand_header_title())
+        toolbar.add_top_bar(header)
+        toolbar.set_content(child)
+        return toolbar
 
     def _toast(self, msg: str) -> None:
         self._toast_overlay.add_toast(Adw.Toast.new(msg))
@@ -192,45 +439,75 @@ class KioskWindow(Adw.ApplicationWindow):
         threading.Thread(target=worker, daemon=True).start()
 
     # ------------------------------------------------------------------
-    # View 0: Non-Pro Gate
+    # View 0: Obsidian Pro Gate (Unlicensed Free Edition)
     # ------------------------------------------------------------------
     def _build_pro_gate_view(self) -> Gtk.Widget:
-        page = Adw.StatusPage()
-        page.set_icon_name("system-lock-screen-symbolic")
-        page.set_title(_("AnduinOS 2 Pro Required"))
-        page.set_description(_(PRO_REQUIRED_MESSAGE))
+        clamp = Adw.Clamp(maximum_size=540)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, valign=Gtk.Align.CENTER)
+        box.set_margin_top(36)
+        box.set_margin_bottom(36)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
+
+        emblem = _centered_icon_box("system-lock-screen-symbolic", 38, 80, "kiosk-hero-emblem")
+        box.append(emblem)
+
+        eyebrow = Gtk.Label(label=_("AnduinOS 2 Pro"))
+        eyebrow.add_css_class("kiosk-eyebrow")
+        box.append(eyebrow)
+
+        title = Gtk.Label(label=_("AnduinOS 2 Pro Required"))
+        title.add_css_class("title-1")
+        title.set_wrap(True)
+        title.set_justify(Gtk.Justification.CENTER)
+        box.append(title)
+
+        desc = Gtk.Label(label=_(PRO_REQUIRED_MESSAGE))
+        desc.set_wrap(True)
+        desc.add_css_class("dim-label")
+        desc.set_justify(Gtk.Justification.CENTER)
+        box.append(desc)
 
         btn = Gtk.Button(label=_("Open About AnduinOS"))
-        btn.add_css_class("suggested-action")
+        btn.add_css_class("kiosk-btn-pro")
         btn.add_css_class("pill")
         btn.set_halign(Gtk.Align.CENTER)
+        btn.set_margin_top(8)
         btn.connect("clicked", lambda *_: subprocess.Popen(["aosver"]))
-        page.set_child(btn)
-        return page
+        box.append(btn)
+
+        clamp.set_child(box)
+        return Gtk.ScrolledWindow(child=clamp)
 
     # ------------------------------------------------------------------
     # View 1: Active Kiosk Status & Exit View (Same App to Exit!)
     # ------------------------------------------------------------------
     def _build_active_kiosk_view(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=640)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        box.set_margin_top(28)
-        box.set_margin_bottom(28)
-        box.set_margin_start(24)
-        box.set_margin_end(24)
+        clamp = Adw.Clamp(maximum_size=620)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.set_margin_top(10)
+        box.set_margin_bottom(20)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
 
         kiosk_boot = is_kiosk_boot()
         pub = load_public_config()
         env = read_grubenv()
 
-        status_icon = Gtk.Image.new_from_icon_name("video-display-symbolic")
-        status_icon.set_pixel_size(56)
-        box.append(status_icon)
+        emblem = _centered_icon_box("video-display-symbolic", 32, 68, "kiosk-hero-emblem")
+        box.append(emblem)
+
+        status_pill = Gtk.Label(label=_("Active Kiosk Session") if kiosk_boot else _("Kiosk Enabled (Bypassed)"))
+        status_pill.add_css_class("kiosk-status-pill")
+        status_pill.set_halign(Gtk.Align.CENTER)
+        box.append(status_pill)
 
         heading = Gtk.Label(
-            label=_("Kiosk Mode Is Active") if kiosk_boot else _("Kiosk Mode Enabled (Bypassed on This Boot)")
+            label=_("Kiosk Mode Is Active") if kiosk_boot else _("Kiosk Mode Enabled (Bypassed)")
         )
-        heading.add_css_class("title-1")
+        heading.add_css_class("title-2")
+        heading.set_wrap(True)
+        heading.set_justify(Gtk.Justification.CENTER)
         box.append(heading)
 
         sub = Gtk.Label(
@@ -277,11 +554,13 @@ class KioskWindow(Adw.ApplicationWindow):
         box.append(err_lbl)
 
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, homogeneous=True)
+        btn_row.set_margin_top(4)
         exit_btn = Gtk.Button(label=_("Exit Kiosk Mode & Reboot"))
         exit_btn.add_css_class("destructive-action")
         exit_btn.add_css_class("pill")
 
         reconf_btn = Gtk.Button(label=_("Exit & Reconfigure"))
+        reconf_btn.add_css_class("kiosk-btn-secondary")
         reconf_btn.add_css_class("pill")
 
         def trigger_disable(reconfigure: bool) -> None:
@@ -315,36 +594,118 @@ class KioskWindow(Adw.ApplicationWindow):
         box.append(btn_row)
 
         clamp.set_child(box)
-        scroll = Gtk.ScrolledWindow(child=clamp)
-        return scroll
+        return Gtk.ScrolledWindow(child=clamp)
 
     # ------------------------------------------------------------------
-    # View 2: 4-Step Declarative Setup Wizard
+    # View 2: OOBE-Style Obsidian Velvet Split Setup Wizard
     # ------------------------------------------------------------------
+    def _build_wizard_sidebar(self) -> Gtk.Widget:
+        sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        sidebar.add_css_class("kiosk-sidebar")
+        sidebar.set_margin_top(10)
+        sidebar.set_margin_bottom(14)
+        sidebar.set_margin_start(14)
+        sidebar.set_margin_end(14)
+
+        # v1.3 guardrail: host left WindowControls inside WindowHandle bound to notify::empty
+        self._start_controls = Gtk.WindowControls(side=Gtk.PackType.START)
+        start_handle = Gtk.WindowHandle()
+        start_handle.set_child(self._start_controls)
+
+        def _sync_start_controls(*_args) -> None:
+            start_handle.set_visible(not self._start_controls.get_empty())
+
+        self._start_controls.connect("notify::empty", _sync_start_controls)
+        _sync_start_controls()
+        sidebar.append(start_handle)
+
+        # Top brand row (AnduinOS + PRO badge + Kiosk Mode subtitle)
+        brand_handle = Gtk.WindowHandle()
+        brand_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
+        brand_row.set_margin_top(6)
+        brand_row.set_margin_bottom(8)
+        brand_row.set_margin_start(4)
+
+        brand_icon = _centered_icon_box("video-display-symbolic", 20, 36, "kiosk-icon-well")
+        brand_row.append(brand_icon)
+
+        brand_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        title_line = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
+        brand_title = Gtk.Label(label="AnduinOS", xalign=0)
+        brand_title.add_css_class("kiosk-sidebar-title")
+        title_line.append(brand_title)
+        pro_tag = Gtk.Label(label="PRO")
+        pro_tag.add_css_class("kiosk-pro-tag")
+        title_line.append(pro_tag)
+        brand_text.append(title_line)
+
+        brand_sub = Gtk.Label(label=_("Kiosk Mode"), xalign=0)
+        brand_sub.add_css_class("kiosk-sidebar-subtitle")
+        brand_text.append(brand_sub)
+        brand_row.append(brand_text)
+        brand_handle.set_child(brand_row)
+        sidebar.append(brand_handle)
+
+        # Standard Gtk.ListBox (.navigation-sidebar) — native keyboard navigation & a11y
+        self._nav_list = Gtk.ListBox()
+        self._nav_list.add_css_class("navigation-sidebar")
+        self._nav_list.add_css_class("kiosk-nav-list")
+        self._nav_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self._nav_list.set_vexpand(True)
+
+        self._nav_rows: list[Gtk.ListBoxRow] = []
+        self._nav_icons: list[Gtk.CenterBox] = []
+        self._nav_subs: list[Gtk.Label] = []
+
+        for idx, (_key, label, icon_name) in enumerate(WIZARD_STAGES):
+            row = Gtk.ListBoxRow()
+            inner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
+            icon_box = _centered_icon_box(icon_name, 15, 30, "kiosk-nav-icon")
+            inner.append(icon_box)
+
+            tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1, valign=Gtk.Align.CENTER)
+            tlbl = Gtk.Label(label=_(label), xalign=0)
+            tlbl.add_css_class("kiosk-step-title")
+            tbox.append(tlbl)
+
+            slbl = Gtk.Label(label="", xalign=0)
+            slbl.add_css_class("kiosk-step-sub")
+            slbl.set_visible(False)
+            tbox.append(slbl)
+            inner.append(tbox)
+
+            row.set_child(inner)
+            self._nav_list.append(row)
+            self._nav_rows.append(row)
+            self._nav_icons.append(icon_box)
+            self._nav_subs.append(slbl)
+
+        self._nav_list.connect("row-selected", self._on_sidebar_row_selected)
+        sidebar.append(self._nav_list)
+
+        footer = Gtk.Label(label=_("AnduinOS 2 Pro · Kiosk Mode"), xalign=0)
+        footer.add_css_class("kiosk-sidebar-footer")
+        footer.set_margin_start(6)
+        sidebar.append(footer)
+        return sidebar
+
     def _build_wizard_view(self) -> Gtk.Widget:
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        self._split_view = Adw.OverlaySplitView()
+        self._split_view.set_min_sidebar_width(248)
+        self._split_view.set_max_sidebar_width(276)
+        self._split_view.set_sidebar_width_fraction(0.28)
+        self._split_view.set_enable_hide_gesture(False)
+        self._split_view.set_enable_show_gesture(False)
+        self._split_view.set_sidebar(self._build_wizard_sidebar())
 
-        # Step indicator bar
-        step_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        step_bar.set_halign(Gtk.Align.CENTER)
-        step_bar.set_margin_top(12)
-        step_bar.set_margin_bottom(8)
-        self._step_pills: list[Gtk.Label] = []
-        for idx, label in enumerate(
-            (
-                _("1. Overview"),
-                _("2. Scenario & Target"),
-                _("3. Account & Password"),
-                _("4. Protection & Launch"),
-            )
-        ):
-            pill = Gtk.Label(label=label)
-            pill.add_css_class("kiosk-step-pill")
-            if idx == 0:
-                pill.add_css_class("active-step")
-            step_bar.append(pill)
-            self._step_pills.append(pill)
-        root.append(step_bar)
+        content_toolbar = Adw.ToolbarView()
+        content_header = Adw.HeaderBar()
+        content_header.set_show_start_title_buttons(False)
+        content_header.set_show_end_title_buttons(True)
+        content_header.set_title_widget(Gtk.Box())
+        content_toolbar.add_top_bar(content_header)
+
+        content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
 
         self._stack = Gtk.Stack()
         self._stack.set_transition_type(Gtk.StackTransitionType.SLIDE_LEFT_RIGHT)
@@ -354,76 +715,89 @@ class KioskWindow(Adw.ApplicationWindow):
         self._stack.add_named(self._build_step2_scenario(), "scenario")
         self._stack.add_named(self._build_step3_account(), "account")
         self._stack.add_named(self._build_step4_protect(), "protect")
-        root.append(self._stack)
+        content_box.append(self._stack)
 
-        # Bottom navigation bar
-        nav = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        nav.set_margin_top(10)
-        nav.set_margin_bottom(14)
-        nav.set_margin_start(20)
-        nav.set_margin_end(20)
+        # OOBE-style bottom bar: outer hairline + inner CenterBox carrying native GTK margins
+        bottom_wrap = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        bottom_wrap.add_css_class("kiosk-bottom-bar")
+
+        nav = Gtk.CenterBox()
+        nav.set_margin_top(14)
+        nav.set_margin_bottom(16)
+        nav.set_margin_start(28)
+        nav.set_margin_end(28)
 
         self._back_btn = Gtk.Button(label=_("Back"))
+        self._back_btn.add_css_class("kiosk-btn-secondary")
+        self._back_btn.add_css_class("pill")
         self._back_btn.set_sensitive(False)
         self._back_btn.connect("clicked", self._on_back)
-        nav.append(self._back_btn)
+        nav.set_start_widget(self._back_btn)
 
-        spacer = Gtk.Box()
-        spacer.set_hexpand(True)
-        nav.append(spacer)
-
+        end_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         self._next_btn = Gtk.Button(label=_("Next"))
-        self._next_btn.add_css_class("suggested-action")
+        self._next_btn.add_css_class("kiosk-btn-pro")
         self._next_btn.add_css_class("pill")
         self._next_btn.connect("clicked", self._on_next)
-        nav.append(self._next_btn)
+        end_box.append(self._next_btn)
 
         self._enable_btn = Gtk.Button(label=_("Enable Kiosk Mode & Reboot"))
-        self._enable_btn.add_css_class("suggested-action")
+        self._enable_btn.add_css_class("kiosk-btn-pro")
         self._enable_btn.add_css_class("pill")
         self._enable_btn.set_visible(False)
         self._enable_btn.connect("clicked", self._on_enable_kiosk)
-        nav.append(self._enable_btn)
+        end_box.append(self._enable_btn)
+        nav.set_end_widget(end_box)
 
-        root.append(nav)
-        return root
+        bottom_wrap.append(nav)
+        content_box.append(bottom_wrap)
+
+        content_toolbar.set_content(content_box)
+        self._split_view.set_content(content_toolbar)
+        self._sync_sidebar_stage(0)
+        return self._split_view
 
     def _build_step1_intro(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=720)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(20)
-        box.set_margin_bottom(20)
-        box.set_margin_start(24)
-        box.set_margin_end(24)
+        clamp = Adw.Clamp(maximum_size=640)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=11, valign=Gtk.Align.CENTER)
+        box.set_margin_top(4)
+        box.set_margin_bottom(12)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
 
-        pill = Gtk.Label(label=_("AnduinOS 2 Pro · Active"))
-        pill.add_css_class("kiosk-pro-pill")
-        pill.set_halign(Gtk.Align.START)
-        box.append(pill)
+        emblem = _centered_icon_box("video-display-symbolic", 32, 68, "kiosk-hero-emblem")
+        box.append(emblem)
 
-        title = Gtk.Label(label=_("Turn This PC Into a Dedicated Appliance"), xalign=0)
+        eyebrow = Gtk.Label(label=_("AnduinOS 2 Pro"))
+        eyebrow.add_css_class("kiosk-eyebrow")
+        box.append(eyebrow)
+
+        title = Gtk.Label(label=_("Turn This PC Into a Dedicated Appliance"))
         title.add_css_class("title-1")
         title.set_wrap(True)
+        title.set_justify(Gtk.Justification.CENTER)
         box.append(title)
 
         desc = Gtk.Label(
             label=_(
-                "Kiosk Mode boots directly into your chosen web dashboard, video signage, game console, "
+                "Boot directly into your chosen web dashboard, video signage, game console, "
                 "simulator rig, or public terminal — without permanently altering your normal desktop. "
-                "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) and enter your exit password anytime to return."
-            ),
-            xalign=0,
+                "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to return."
+            )
         )
         desc.set_wrap(True)
         desc.add_css_class("dim-label")
+        desc.set_justify(Gtk.Justification.CENTER)
         box.append(desc)
 
         grid = Gtk.FlowBox()
         grid.set_max_children_per_line(2)
         grid.set_min_children_per_line(2)
+        grid.set_homogeneous(True)
         grid.set_selection_mode(Gtk.SelectionMode.NONE)
         grid.set_row_spacing(12)
         grid.set_column_spacing(12)
+        grid.set_margin_top(8)
 
         for icon, head, sub in (
             ("input-gaming-symbolic", _("Gaming & Simulators"), _("Steam Big Picture, flight & train sim rigs, Kodi")),
@@ -431,14 +805,13 @@ class KioskWindow(Adw.ApplicationWindow):
             ("applications-multimedia-symbolic", _("Digital Signage & Music"), _("Looping video folders, menus, zero-write SSD safety")),
             ("computer-symbolic", _("Public & Classroom Terminals"), _("Dedicated non-sudo account, instant reset on reboot")),
         ):
-            card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.START)
             card.add_css_class("kiosk-card")
-            img = Gtk.Image.new_from_icon_name(icon)
-            img.set_pixel_size(28)
-            card.append(img)
+            card.append(_centered_icon_box(icon, 20, 38, "kiosk-icon-well"))
             tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
             hl = Gtk.Label(label=head, xalign=0)
             hl.add_css_class("heading")
+            hl.set_wrap(True)
             sl = Gtk.Label(label=sub, xalign=0)
             sl.set_wrap(True)
             sl.add_css_class("dim-label")
@@ -452,27 +825,27 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step2_scenario(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=760)
+        clamp = Adw.Clamp(maximum_size=680)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(16)
-        box.set_margin_bottom(20)
-        box.set_margin_start(24)
-        box.set_margin_end(24)
+        box.set_margin_top(8)
+        box.set_margin_bottom(24)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
 
         hdr = Gtk.Label(label=_("Choose a Scenario Preset"), xalign=0)
-        hdr.add_css_class("title-3")
+        hdr.add_css_class("title-2")
         box.append(hdr)
 
         self._preset_buttons: dict[str, Gtk.Button] = {}
-        preset_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self._preset_checks: dict[str, Gtk.Image] = {}
+        preset_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         for preset in PRESETS:
             btn = Gtk.Button()
-            btn.add_css_class("kiosk-preset-btn")
-            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-            ic = Gtk.Image.new_from_icon_name(preset.icon_name)
-            ic.set_pixel_size(24)
-            row.append(ic)
-            tb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            btn.add_css_class("flat")
+            btn.add_css_class("kiosk-choice-card")
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.CENTER)
+            row.append(_centered_icon_box(preset.icon_name, 20, 38, "kiosk-icon-well"))
+            tb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
             t1 = Gtk.Label(label=_(preset.title), xalign=0)
             t1.add_css_class("heading")
             t2 = Gtk.Label(label=_(preset.subtitle), xalign=0)
@@ -481,10 +854,18 @@ class KioskWindow(Adw.ApplicationWindow):
             tb.append(t1)
             tb.append(t2)
             row.append(tb)
+
+            check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
+            check_img = check_badge.get_center_widget()
+            assert isinstance(check_img, Gtk.Image)
+            check_img.set_opacity(0.0)
+            row.append(check_badge)
+
             btn.set_child(row)
             btn.connect("clicked", self._on_select_preset, preset.id)
             preset_box.append(btn)
             self._preset_buttons[preset.id] = btn
+            self._preset_checks[preset.id] = check_img
         box.append(preset_box)
 
         # Target Configuration Group
@@ -584,12 +965,16 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step3_account(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=720)
+        clamp = Adw.Clamp(maximum_size=680)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(16)
-        box.set_margin_bottom(20)
-        box.set_margin_start(24)
-        box.set_margin_end(24)
+        box.set_margin_top(8)
+        box.set_margin_bottom(24)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
+
+        hdr = Gtk.Label(label=_("Account Isolation & Exit Password"), xalign=0)
+        hdr.add_css_class("title-2")
+        box.append(hdr)
 
         acct_grp = Adw.PreferencesGroup(
             title=_("Dedicated Non-Sudo Kiosk User"),
@@ -612,7 +997,6 @@ class KioskWindow(Adw.ApplicationWindow):
         self._new_display_row.set_text("Kiosk")
         self._create_user_expander.add_row(self._new_display_row)
 
-        # Avatar picker from /usr/share/pixmaps/faces/
         avatar_flow = Gtk.FlowBox()
         avatar_flow.set_max_children_per_line(6)
         avatar_flow.set_selection_mode(Gtk.SelectionMode.NONE)
@@ -624,6 +1008,7 @@ class KioskWindow(Adw.ApplicationWindow):
         avatars = list_system_avatars()[:12]
         for idx, apath in enumerate(avatars):
             abtn = Gtk.Button()
+            abtn.add_css_class("flat")
             abtn.add_css_class("kiosk-avatar-btn")
             pic = Gtk.Picture.new_for_filename(str(apath))
             pic.set_size_request(44, 44)
@@ -636,8 +1021,7 @@ class KioskWindow(Adw.ApplicationWindow):
                 self._on_select_avatar(abtn, str(apath))
 
         if avatars:
-            av_row = Adw.PreferencesRow(child=avatar_flow)
-            self._create_user_expander.add_row(av_row)
+            self._create_user_expander.add_row(Adw.PreferencesRow(child=avatar_flow))
 
         create_btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         create_btn_box.set_margin_top(8)
@@ -645,7 +1029,8 @@ class KioskWindow(Adw.ApplicationWindow):
         create_btn_box.set_margin_start(12)
         create_btn_box.set_margin_end(12)
         self._create_user_btn = Gtk.Button(label=_("Create Non-Sudo User"))
-        self._create_user_btn.add_css_class("suggested-action")
+        self._create_user_btn.add_css_class("kiosk-btn-pro")
+        self._create_user_btn.add_css_class("pill")
         self._create_user_btn.connect("clicked", self._on_create_user)
         create_btn_box.append(self._create_user_btn)
         self._create_user_expander.add_row(Adw.PreferencesRow(child=create_btn_box))
@@ -653,7 +1038,6 @@ class KioskWindow(Adw.ApplicationWindow):
         acct_grp.add(self._create_user_expander)
         box.append(acct_grp)
 
-        # Exit password group
         pw_grp = Adw.PreferencesGroup(
             title=_("Kiosk Exit Password"),
             description=_(
@@ -671,12 +1055,16 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step4_protect(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=740)
+        clamp = Adw.Clamp(maximum_size=680)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(16)
-        box.set_margin_bottom(20)
-        box.set_margin_start(24)
-        box.set_margin_end(24)
+        box.set_margin_top(8)
+        box.set_margin_bottom(24)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
+
+        hdr = Gtk.Label(label=_("Storage Protection & Ready to Launch"), xalign=0)
+        hdr.add_css_class("title-2")
+        box.append(hdr)
 
         self._summary_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self._summary_card.add_css_class("kiosk-card")
@@ -695,7 +1083,6 @@ class KioskWindow(Adw.ApplicationWindow):
             subtitle=_("Automatically configured by your selected preset — expand to customize"),
         )
 
-        # 3-way Radio: System Disk Protection
         self._sys_radio_none = Gtk.CheckButton()
         row_none = Adw.ActionRow(
             title=_("Do not reset system disk (Writable)"),
@@ -744,7 +1131,6 @@ class KioskWindow(Adw.ApplicationWindow):
         row_ovl.set_activatable_widget(self._sys_radio_ovl)
         self._adv_expander.add_row(row_ovl)
 
-        # Independent CheckBox: Home Rollback (Not recommended)
         self._home_rb_switch = Adw.SwitchRow(
             title=_("Roll back user home golden snapshot on boot (Not recommended)"),
             subtitle=_("Wipes browser cookies, saved logins, and downloads on every reboot"),
@@ -764,7 +1150,6 @@ class KioskWindow(Adw.ApplicationWindow):
             self._home_rb_switch.set_sensitive(False)
         self._adv_expander.add_row(self._home_rb_switch)
 
-        # Power & Behavior switches
         self._ac_nosleep_switch = Adw.SwitchRow(
             title=_("Never sleep or blank screen on AC power"),
             subtitle=_("Essential for flight/train simulators, projectors, dashboards, and signage"),
@@ -810,10 +1195,13 @@ class KioskWindow(Adw.ApplicationWindow):
     # ------------------------------------------------------------------
     def _highlight_preset(self, preset_id: str) -> None:
         for pid, btn in self._preset_buttons.items():
+            check_img = self._preset_checks[pid]
             if pid == preset_id:
-                btn.add_css_class("selected-preset")
+                btn.add_css_class("is-selected")
+                check_img.set_opacity(1.0)
             else:
-                btn.remove_css_class("selected-preset")
+                btn.remove_css_class("is-selected")
+                check_img.set_opacity(0.0)
 
     def _on_select_preset(self, _btn: Gtk.Button, preset_id: str) -> None:
         apply_preset(self.cfg, preset_id)
@@ -946,7 +1334,6 @@ class KioskWindow(Adw.ApplicationWindow):
         self._refresh_summary()
 
     def _collect_cfg_from_ui(self, *, require_pw: bool = True) -> KioskConfig:
-        # Target
         ttype = self.cfg.target.type
         if ttype == "web":
             self.cfg.target.urls = [self._url_row.get_text().strip()]
@@ -966,13 +1353,11 @@ class KioskWindow(Adw.ApplicationWindow):
         elif ttype == "custom":
             self.cfg.target.custom_command = self._custom_cmd_row.get_text().strip()
 
-        # User
         if self._users:
             sel_u = self._user_combo.get_selected()
             if 0 <= sel_u < len(self._users):
                 self.cfg.user = self._users[sel_u].username
 
-        # Protection & Power
         if self._sys_radio_ovl.get_active():
             self.cfg.storage.system_protection = "overlayfs"
         elif self._sys_radio_rb.get_active():
@@ -1014,14 +1399,43 @@ class KioskWindow(Adw.ApplicationWindow):
             )
         )
 
+    def _sync_sidebar_stage(self, active_idx: int) -> None:
+        self._nav_sync_guard = True
+        try:
+            self._nav_list.select_row(self._nav_rows[active_idx])
+            for idx, (icon_box, sub_lbl) in enumerate(zip(self._nav_icons, self._nav_subs)):
+                img = icon_box.get_center_widget()
+                if idx < active_idx:
+                    icon_box.add_css_class("is-done")
+                    if isinstance(img, Gtk.Image):
+                        img.set_from_icon_name("object-select-symbolic")
+                    sub_lbl.set_text(_("Completed"))
+                    sub_lbl.set_visible(True)
+                elif idx == active_idx:
+                    icon_box.remove_css_class("is-done")
+                    if isinstance(img, Gtk.Image):
+                        img.set_from_icon_name(WIZARD_STAGES[idx][2])
+                    sub_lbl.set_text(_("Current step"))
+                    sub_lbl.set_visible(True)
+                else:
+                    icon_box.remove_css_class("is-done")
+                    if isinstance(img, Gtk.Image):
+                        img.set_from_icon_name(WIZARD_STAGES[idx][2])
+                    sub_lbl.set_visible(False)
+        finally:
+            self._nav_sync_guard = False
+
+    def _on_sidebar_row_selected(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
+        if self._nav_sync_guard or row is None:
+            return
+        idx = row.get_index()
+        if 0 <= idx < len(self._step_names) and idx != self._step_index:
+            self._go_step(idx)
+
     def _go_step(self, new_index: int) -> None:
         self._step_index = new_index
         self._stack.set_visible_child_name(self._step_names[new_index])
-        for idx, pill in enumerate(self._step_pills):
-            if idx == new_index:
-                pill.add_css_class("active-step")
-            else:
-                pill.remove_css_class("active-step")
+        self._sync_sidebar_stage(new_index)
         self._back_btn.set_sensitive(new_index > 0)
         is_last = new_index == len(self._step_names) - 1
         self._next_btn.set_visible(not is_last)

@@ -22,7 +22,7 @@ from anduinos_kiosk.config import (
     save_configs,
     verify_exit_password,
 )
-from anduinos_kiosk.runtime import build_dconf_keyfile_and_locks
+from anduinos_kiosk.runtime import build_dconf_keyfile_and_locks, build_firefox_kiosk_policies
 from anduinos_kiosk.system_ops import (
     build_target_exec,
     find_kiosk_grubenv,
@@ -209,6 +209,31 @@ class SystemOpsTests(unittest.TestCase):
         self.assertIn("# [kiosk-overlay] UUID=4cf26993 /var/log btrfs defaults,subvol=@log 0 0\n", rewritten)
         self.assertIn("tmpfs /var/log tmpfs defaults,nosuid,nodev,size=256M 0 0\n", rewritten)
         self.assertIn("UUID=ABCD-1234 /boot/efi vfat umask=0077 0 1", rewritten)
+
+    def test_firefox_kiosk_policy_suppresses_terms_and_preserves_existing(self) -> None:
+        merged = build_firefox_kiosk_policies(
+            {
+                "policies": {
+                    "Homepage": {"URL": "https://intranet.local"},
+                    "Preferences": {"custom.pref": {"Value": 1, "Status": "default"}},
+                }
+            }
+        )
+        pol = merged["policies"]
+        self.assertEqual(pol["Homepage"], {"URL": "https://intranet.local"})
+        self.assertTrue(pol["SkipTermsOfUse"])
+        self.assertEqual(pol["OverrideFirstRunPage"], "")
+        self.assertTrue(pol["DontCheckDefaultBrowser"])
+        self.assertTrue(pol["UserMessaging"]["SkipOnboarding"])
+        self.assertEqual(pol["Preferences"]["custom.pref"], {"Value": 1, "Status": "default"})
+        self.assertEqual(pol["Preferences"]["termsofuse.bypassNotification"]["Value"], True)
+
+    def test_desktop_session_mode_validates_without_app_exec(self) -> None:
+        cfg = apply_preset(KioskConfig(), "gaming_console")
+        cfg.user = "kiosk"
+        cfg.session_mode = "desktop"
+        cfg.exit_password_salt, cfg.exit_password_hash = hash_exit_password("123456")
+        cfg.validate(require_password_hash=True)
 
 
 if __name__ == "__main__":

@@ -38,6 +38,84 @@ AUTOSTART_MASK_LIST = (
     "user-dirs-update-gtk.desktop",
 )
 
+FIREFOX_POLICIES_DIR = Path("/etc/firefox/policies")
+
+KIOSK_FIREFOX_POLICIES: dict[str, object] = {
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "SkipTermsOfUse": True,
+    "DontCheckDefaultBrowser": True,
+    "DisableTelemetry": True,
+    "NoDefaultBookmarks": True,
+    "DisableAppUpdate": True,
+    "DisablePocket": True,
+    "UserMessaging": {
+        "WhatsNew": False,
+        "ExtensionRecommendations": False,
+        "FeatureRecommendations": False,
+        "UrlbarInterventions": False,
+        "SkipOnboarding": True,
+        "MoreFromMozilla": False,
+        "FirefoxLabs": False,
+    },
+    "Preferences": {
+        "termsofuse.bypassNotification": {"Value": True, "Status": "locked"},
+        "browser.aboutwelcome.enabled": {"Value": False, "Status": "locked"},
+        "browser.shell.checkDefaultBrowser": {"Value": False, "Status": "locked"},
+        "datareporting.policy.firstRunURL": {"Value": "", "Status": "locked"},
+    },
+}
+
+
+def build_firefox_kiosk_policies(existing: dict | None = None) -> dict:
+    """Merge Kiosk first-run/Terms-of-Use suppression into Firefox enterprise policies."""
+    base_policies: dict[str, object] = {}
+    if isinstance(existing, dict) and isinstance(existing.get("policies"), dict):
+        base_policies = dict(existing["policies"])
+
+    merged = dict(base_policies)
+    for key, val in KIOSK_FIREFOX_POLICIES.items():
+        if isinstance(val, dict) and isinstance(merged.get(key), dict):
+            nested = dict(merged[key])  # type: ignore[arg-type]
+            nested.update(val)
+            merged[key] = nested
+        else:
+            merged[key] = dict(val) if isinstance(val, dict) else val
+    return {"policies": merged}
+
+
+def prepare_runtime_firefox_policies(
+    runtime_dir: Path = RUNTIME_DIR,
+    host_dir: Path = FIREFOX_POLICIES_DIR,
+) -> Path | None:
+    """Bind-mount a RAM-only Firefox policies dir suppressing first-run & Terms-of-Use modals."""
+    try:
+        host_dir.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        if not host_dir.is_dir():
+            return None
+
+    ram_dir = runtime_dir / "firefox-policies"
+    ram_dir.mkdir(parents=True, exist_ok=True)
+    os.chmod(ram_dir, 0o755)
+
+    existing_doc: dict | None = None
+    existing_json = host_dir / "policies.json"
+    if existing_json.is_file():
+        try:
+            existing_doc = json.loads(existing_json.read_text(encoding="utf-8"))
+        except Exception:
+            existing_doc = None
+
+    out_path = ram_dir / "policies.json"
+    out_path.write_text(
+        json.dumps(build_firefox_kiosk_policies(existing_doc), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    os.chmod(out_path, 0o644)
+    _bind_mount(ram_dir, host_dir)
+    return out_path
+
 
 def build_dconf_keyfile_and_locks(cfg: KioskConfig) -> tuple[str, list[str]]:
     """Build declarative dconf keyfile + lock paths strictly from KioskConfig."""
@@ -169,6 +247,9 @@ def run_boot_prepare() -> int:
         dst = Path("/etc/xdg/autostart") / name
         if dst.is_file():
             _bind_mount(hidden_desktop, dst)
+
+    # 4b. Suppress Firefox first-run / Terms-of-Use modals via RAM-only enterprise policy
+    prepare_runtime_firefox_policies(RUNTIME_DIR, FIREFOX_POLICIES_DIR)
 
     # 5. Pause automatic updates in volatile /run/systemd/system if configured
     if cfg.behavior.updates_paused:
