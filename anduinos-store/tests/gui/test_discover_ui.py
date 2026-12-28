@@ -403,7 +403,36 @@ class AppCenterGuiTests(unittest.TestCase):
             self.assertIsNotNone(first)
             self.assertTrue(first.has_css_class("exe-banner-card"))
 
-            # Clearing search restores previous navigation highlight cleanly
+            # Spurious GTK4 row-selected (e.g. sidebar un-collapse focus restore on window resize)
+            # must NEVER hijack active search results or leave a ghost sidebar highlight
+            win.nav_list.select_row(win._nav_rows["installed"])
+            _pump()
+            self.assertEqual(win.search_entry.get_text(), "photoshop")
+            self.assertEqual(win.current_nav, "cat:develop")
+            self.assertIsNone(win.nav_list.get_selected_row())
+
+            # Explicit sidebar row activation DOES navigate & auto-collapses narrow overlay sidebar
+            win.left_split.set_collapsed(True)
+            win.left_split.set_show_sidebar(True)
+            win.nav_list.emit("row-activated", win._nav_rows["discover"])
+            _pump()
+            self.assertEqual(win.current_nav, "discover")
+            self.assertEqual(win.search_entry.get_text(), "")
+            self.assertFalse(win.left_split.get_show_sidebar())
+
+            # Re-entering a Collection subpage and activating Discover returns to Discover cleanly
+            win.select_nav("col:creator-studio")
+            _pump()
+            self.assertEqual(win.current_nav, "col:creator-studio")
+            win.nav_list.emit("row-activated", win._nav_rows["discover"])
+            _pump()
+            self.assertEqual(win.current_nav, "discover")
+
+            # Re-verify clearing search restores previous category highlight
+            win.select_nav("cat:develop")
+            win.search_entry.set_text("photoshop")
+            win.run_search_now()
+            _pump()
             win.search_entry.set_text("")
             win.run_search_now()
             _pump()

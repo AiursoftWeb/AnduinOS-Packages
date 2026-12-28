@@ -183,9 +183,13 @@ class StoreWindow(Adw.ApplicationWindow):
 
         self.nav_list = Gtk.ListBox()
         self.nav_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.nav_list.set_activate_on_single_click(True)
         self.nav_list.add_css_class("navigation-sidebar")
         self.nav_list.add_css_class("store-nav-list")
-        self.nav_list.connect("row-selected", self._on_nav_row_selected)
+        # Drive navigation strictly via `row-activated` (never `row-selected`), because GTK4
+        # auto-emits `row-selected` on focus restore / AdwOverlaySplitView uncollapse on resize.
+        self.nav_list.connect("row-activated", self._on_nav_row_activated)
+        self.nav_list.connect("row-selected", self._on_nav_row_selected_guard)
 
         self._add_nav_row("discover", _("Discover"), "starred-symbolic")
 
@@ -291,12 +295,27 @@ class StoreWindow(Adw.ApplicationWindow):
         finally:
             self._syncing_nav_selection = False
 
-    def _on_nav_row_selected(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
+    def _clear_sidebar_selection_if_searching(self) -> bool:
+        if not self._destroyed and self.search_entry.get_text().strip():
+            self._clear_sidebar_selection()
+        return False
+
+    def _on_nav_row_selected_guard(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
+        # Keep sidebar visually unselected if GTK4 focus restoration tries to select a row
+        # (e.g. when un-collapsing the sidebar during a window resize while search is active).
+        if self._syncing_nav_selection or row is None:
+            return
+        if self.search_entry.get_text().strip():
+            GLib.idle_add(self._clear_sidebar_selection_if_searching)
+
+    def _on_nav_row_activated(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
         if self._syncing_nav_selection or row is None:
             return
         key = getattr(row, "_nav_key", None)
         if key:
             self.select_nav(key)
+            if self.left_split.get_collapsed():
+                self.left_split.set_show_sidebar(False)
 
     # ── Main Area & HeaderBar ───────────────────────────────────────────────
     def _build_main_area(self) -> Gtk.Widget:
