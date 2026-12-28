@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from anduinos_kiosk.runtime import run_hotkeyd
+
+raise SystemExit(run_hotkeyd())

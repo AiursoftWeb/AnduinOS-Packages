@@ -1,0 +1,9 @@
+[Unit]
+Description=AnduinOS Kiosk Application Runner
+BindsTo=gnome-session.target
+After=gnome-session.target
+
+[Service]
+ExecStart=/usr/libexec/anduinos-kiosk/session-runner
+Restart=always
+RestartSec=1

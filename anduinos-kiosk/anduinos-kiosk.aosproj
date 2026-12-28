@@ -1,0 +1,67 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-kiosk</PackageName>
+    <PackageVersion>2.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>Declarative dual-state Kiosk Mode for AnduinOS 2 Pro</PackageDescription>
+    <Section>admin</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+    <Dependency Include="python3" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="python3-evdev" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+    <Dependency Include="gnome-kiosk" />
+    <Dependency Include="dconf-cli" />
+    <Dependency Include="pkexec" />
+    <Dependency Include="grub2-common" />
+    <Dependency Include="systemd" />
+    <Dependency Include="anduinos-about (&gt;= 2.1.0-1)" />
+  </ItemGroup>
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-kiosk" Target="/usr/bin/anduinos-kiosk" />
+    <IncludeScript Include="scripts/kiosk-helper" Target="/usr/libexec/anduinos-kiosk/kiosk-helper" />
+    <IncludeScript Include="scripts/boot-prepare" Target="/usr/libexec/anduinos-kiosk/boot-prepare" />
+    <IncludeScript Include="scripts/hotkeyd" Target="/usr/libexec/anduinos-kiosk/hotkeyd" />
+    <IncludeScript Include="scripts/session-runner" Target="/usr/libexec/anduinos-kiosk/session-runner" />
+    <IncludeScript Include="scripts/exit-dialog" Target="/usr/libexec/anduinos-kiosk/exit-dialog" />
+    <IncludeScript Include="scripts/kiosk-session-launch" Target="/usr/libexec/anduinos-kiosk/kiosk-session-launch" />
+    <IncludeFolder Include="src/anduinos_kiosk/" Target="/usr/lib/python3/dist-packages/anduinos_kiosk/" />
+    <IncludeFile Include="data/com.anduinos.Kiosk.policy" Target="/usr/share/polkit-1/actions/com.anduinos.Kiosk.policy" Mode="644" />
+    <IncludeFile Include="data/wayland/anduinos-kiosk.desktop" Target="/usr/share/wayland-sessions/anduinos-kiosk.desktop" Mode="644" />
+    <IncludeFile Include="data/wayland/anduinos-kiosk.session" Target="/usr/share/gnome-session/sessions/anduinos-kiosk.session" Mode="644" />
+    <IncludeFile Include="data/systemd/session.conf" Target="/usr/lib/systemd/user/gnome-session@anduinos-kiosk.target.d/session.conf" Mode="644" />
+    <IncludeFile Include="data/systemd/anduinos-kiosk-session.service" Target="/usr/lib/systemd/user/anduinos-kiosk-session.service" Mode="644" />
+    <SystemdUnit Include="data/systemd/anduinos-kiosk-boot.service" AutoEnable="true" />
+    <SystemdUnit Include="data/systemd/anduinos-kiosk-hotkeyd.service" AutoEnable="true" />
+    <IncludeScript Include="data/dracut/93anduinos-kiosk/module-setup.sh" Target="/usr/lib/dracut/modules.d/93anduinos-kiosk/module-setup.sh" />
+    <IncludeScript Include="data/dracut/93anduinos-kiosk/kiosk-pre-pivot.sh" Target="/usr/lib/dracut/modules.d/93anduinos-kiosk/kiosk-pre-pivot.sh" />
+    <IncludeScript Include="data/grub/02_anduinos_kiosk_env" Target="/etc/grub.d/02_anduinos_kiosk_env" />
+    <IncludeScript Include="data/grub/43_anduinos_kiosk_escape" Target="/etc/grub.d/43_anduinos_kiosk_escape" />
+    <IncludeFile Include="data/grub/95-anduinos-kiosk.cfg" Target="/etc/default/grub.d/95-anduinos-kiosk.cfg" Mode="644" />
+    <IncludeFile Include="README.md" Target="/usr/share/doc/anduinos-kiosk/README.md" Mode="644" />
+    <PrebuildCommand Run="rm -rf src/anduinos_kiosk/__pycache__" />
+    <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n data/dracut/93anduinos-kiosk/kiosk-pre-pivot.sh" />
+    <PrebuildCommand Run="sh -n data/grub/02_anduinos_kiosk_env" />
+    <PrebuildCommand Run="sh -n data/grub/43_anduinos_kiosk_escape" />
+    <PostInstallScript Include="scripts/postinst.sh" />
+    <AppStreamApplication Include="data/com.anduinos.Kiosk.desktop" Icon="data/com.anduinos.Kiosk.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_kiosk.py -v" TimeoutSeconds="300" />
+    <TestCommand Name="desktop" Profile="gui" Run="LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 GTK_A11Y=none PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests -p test_gui.py -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>

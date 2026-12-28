@@ -1,0 +1,13 @@
+[Unit]
+Description=AnduinOS Kiosk Ctrl+Shift+F9 Exit Hotkey Daemon
+ConditionKernelCommandLine=anduinos.kiosk=1
+After=anduinos-kiosk-boot.service gdm.service
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/anduinos-kiosk/hotkeyd
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

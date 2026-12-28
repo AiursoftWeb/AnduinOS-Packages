@@ -1,0 +1,14 @@
+[Unit]
+Description=AnduinOS Kiosk Runtime Boot Preparation
+ConditionKernelCommandLine=anduinos.kiosk=1
+DefaultDependencies=no
+After=local-fs.target
+Before=gdm.service accounts-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/anduinos-kiosk/boot-prepare
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

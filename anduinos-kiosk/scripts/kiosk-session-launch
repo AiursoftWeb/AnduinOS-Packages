@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ -r /run/anduinos-kiosk/dconf-profile ]; then
+    export DCONF_PROFILE=/run/anduinos-kiosk/dconf-profile
+fi
+exec gnome-session --session anduinos-kiosk "$@"

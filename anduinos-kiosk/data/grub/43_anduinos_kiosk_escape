@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+# Provide an automatic GRUB escape entry whenever Kiosk Mode is enabled so
+# administrators can always boot into the normal password-protected desktop.
+root_uuid=$(/usr/sbin/grub-probe --target=fs_uuid / 2>/dev/null || true)
+[ -n "$root_uuid" ] || exit 0
+
+vmlinuz="$(ls -1 /boot/vmlinuz-* 2>/dev/null | sort -V | tail -n 1 || true)"
+[ -n "$vmlinuz" ] || exit 0
+kver="${vmlinuz#/boot/vmlinuz-}"
+initrd="/boot/initrd.img-${kver}"
+[ -f "$initrd" ] || exit 0
+
+subvol_prefix=""
+rootflags=""
+fstype=$(/usr/sbin/grub-probe --target=fs / 2>/dev/null || true)
+if [ "$fstype" = "btrfs" ]; then
+    subvol_prefix="/@root"
+    rootflags="rootflags=subvol=@root"
+fi
+
+cat <<EOF
+if [ "\${anduinos_kiosk}" = "1" ]; then
+  menuentry 'AnduinOS 2 Pro (Exit Kiosk / Normal Desktop)' --class anduinos --class gnu-linux --id anduinos-kiosk-escape {
+    search --no-floppy --fs-uuid --set=root $root_uuid
+    linux ${subvol_prefix}/boot/vmlinuz-${kver} root=UUID=${root_uuid} ro ${rootflags} quiet splash
+    initrd ${subvol_prefix}/boot/initrd.img-${kver}
+  }
+fi
+EOF
