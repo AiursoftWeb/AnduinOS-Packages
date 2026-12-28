@@ -929,3 +929,10 @@ anduinos-store:
     - test-all
   variables:
     PACKAGE_DIR: anduinos-store
+
+anduinos-deb-installer:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-deb-installer
