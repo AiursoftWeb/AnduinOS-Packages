@@ -302,7 +302,7 @@ WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
 # Concise card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x User x Sleep)
 PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
     "gaming_console": (
-        N_("Gaming & Simulators"),
+        N_("Gaming Device"),
         N_("Steam, simulators & Kodi"),
         "preset-gaming.svg",
         (N_("Writable OS"), N_("Keep Home"), N_("No AC Sleep")),
@@ -900,7 +900,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
         for idx, (svg_name, fallback, head, sub) in enumerate(
             (
-                ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam, simulators & Kodi")),
+                ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming Device"), _("Steam, simulators & Kodi")),
                 ("preset-dashboard.svg", "video-display-symbolic", _("Personal Dashboard"), _("Home Assistant & Grafana")),
                 ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage"), _("Looping videos & menus")),
                 ("preset-public.svg", "computer-symbolic", _("Public Terminal"), _("Libraries & classrooms")),
