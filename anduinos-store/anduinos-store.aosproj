@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.4.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.5.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="bash compile-locales.sh" />
   </ItemGroup>
 
   <ItemGroup>
@@ -57,6 +58,7 @@
     <IncludeFile Include="src/anduinos_store/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_store/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/window.py" Target="/usr/lib/python3/dist-packages/anduinos_store/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <PostInstallScript Include="scripts/postinst.sh" />
   </ItemGroup>
 

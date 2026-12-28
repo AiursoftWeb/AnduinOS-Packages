@@ -73,6 +73,7 @@ class PackageContractTests(unittest.TestCase):
         body = postinst.read_text(encoding="utf-8")
         self.assertIn("/var/lib/flatpak/exports/share/dbus-1/services", body)
         self.assertIn("remote-add --if-not-exists", body)
+        self.assertIn("checked-hash", body)
 
 
 if __name__ == "__main__":

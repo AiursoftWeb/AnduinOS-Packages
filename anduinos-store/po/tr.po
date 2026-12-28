@@ -1,0 +1,968 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AnduinOS Team
+# This file is distributed under the same license as the anduinos-store package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-store 0.5.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"PO-Revision-Date: 2026-12-28 17:05+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS tr Team <anduin@aiursoft.com>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/anduinos_store/__init__.py:8
+msgid "App Center"
+msgstr "Uygulama Merkezi"
+
+#: src/anduinos_store/detail_drawer.py:245
+#, python-format
+msgid "Back to %s"
+msgstr "Geri: %s"
+
+#: src/anduinos_store/detail_drawer.py:249
+msgid "App Details"
+msgstr "Uygulama Ayrıntıları"
+
+#: src/anduinos_store/detail_drawer.py:252
+msgid "Live Flathub Stats"
+msgstr "Canlı Flathub İstatistikleri"
+
+#: src/anduinos_store/detail_drawer.py:264
+msgid "Close (Esc)"
+msgstr "Kapat (Esc)"
+
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
+#: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
+#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:187
+#: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
+#: src/anduinos_store/widgets.py:747
+msgid "Official Publisher"
+msgstr "Resmi Yayıncı"
+
+#: src/anduinos_store/detail_drawer.py:343
+#: src/anduinos_store/detail_drawer.py:684 src/anduinos_store/widgets.py:160
+msgid "Verified official publisher"
+msgstr "Doğrulanmış resmi yayıncı"
+
+#: src/anduinos_store/detail_drawer.py:344
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
+#: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
+#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:188
+#: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
+#: src/anduinos_store/widgets.py:748
+#, python-format
+msgid "Verified by %s"
+msgstr "Doğrulayan: %s"
+
+#: src/anduinos_store/detail_drawer.py:348
+msgid "Community packaged on Flathub"
+msgstr "Flathub topluluğu tarafından paketlendi"
+
+#: src/anduinos_store/detail_drawer.py:373
+#: src/anduinos_store/installed_page.py:201
+msgid "Queued"
+msgstr "Sırada"
+
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
+#: src/anduinos_store/window.py:1028
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/anduinos_store/detail_drawer.py:382
+#: src/anduinos_store/installed_page.py:206
+msgid "Update"
+msgstr "Güncelle"
+
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:432
+#: src/anduinos_store/discover.py:869 src/anduinos_store/widgets.py:559
+msgid "Open"
+msgstr "Aç"
+
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+msgid "Uninstall"
+msgstr "Kaldır"
+
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
+#: src/anduinos_store/window.py:1029
+msgid "Install"
+msgstr "Yükle"
+
+#: src/anduinos_store/detail_drawer.py:408
+msgid "FLATHUB INSTALLS"
+msgstr "FLATHUB KURULUMLARI"
+
+#: src/anduinos_store/detail_drawer.py:409
+#, python-format
+msgid "%s total"
+msgstr "Toplam %s"
+
+#: src/anduinos_store/detail_drawer.py:411
+msgid "LICENSE"
+msgstr "LİSANS"
+
+#: src/anduinos_store/detail_drawer.py:412
+msgid "Open Source"
+msgstr "Açık Kaynak"
+
+#: src/anduinos_store/detail_drawer.py:417
+#: src/anduinos_store/detail_drawer.py:538
+msgid "Latest"
+msgstr "En Yeni"
+
+#: src/anduinos_store/detail_drawer.py:422
+msgid "DOWNLOAD SIZE"
+msgstr "İNDİRME BOYUTU"
+
+#: src/anduinos_store/detail_drawer.py:423
+msgid "INSTALLED SIZE"
+msgstr "KURULU BOYUT"
+
+#: src/anduinos_store/detail_drawer.py:425
+msgid "VERSION"
+msgstr "SÜRÜM"
+
+#: src/anduinos_store/detail_drawer.py:454
+msgid "Install Activity · Last 60 Days"
+msgstr "Kurulum Etkinliği · Son 60 Gün"
+
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:861
+msgid "day"
+msgstr "gün"
+
+#: src/anduinos_store/detail_drawer.py:492
+#, python-format
+msgid "Screenshots (%d)"
+msgstr "Ekran Görüntüleri (%d)"
+
+#: src/anduinos_store/detail_drawer.py:498
+msgid "Click to zoom"
+msgstr "Yakınlaştırmak için tıklayın"
+
+#: src/anduinos_store/detail_drawer.py:539
+#, python-format
+msgid "What's New in %s"
+msgstr "%s Yenilikleri"
+
+#: src/anduinos_store/detail_drawer.py:561
+msgid "About"
+msgstr "Hakkında"
+
+#: src/anduinos_store/detail_drawer.py:583
+msgid "Visit Project Website →"
+msgstr "Proje Web Sitesine Git →"
+
+#: src/anduinos_store/detail_drawer.py:600
+msgid "Permissions & Safety"
+msgstr "İzinler ve Güvenlik"
+
+#: src/anduinos_store/detail_drawer.py:608
+msgid "Verified Manifest"
+msgstr "Doğrulanmış Bildirim"
+
+#: src/anduinos_store/detail_drawer.py:612
+msgid "Installed Manifest"
+msgstr "Kurulu Bildirim"
+
+#: src/anduinos_store/detail_drawer.py:618
+msgid "Safe"
+msgstr "Güvenli"
+
+#: src/anduinos_store/detail_drawer.py:619
+msgid "Standard"
+msgstr "Standart"
+
+#: src/anduinos_store/detail_drawer.py:620
+msgid "Broad"
+msgstr "Geniş"
+
+#: src/anduinos_store/detail_drawer.py:660
+msgid "Publisher"
+msgstr "Yayıncı"
+
+#: src/anduinos_store/detail_drawer.py:661
+#, python-format
+msgid "More by %s"
+msgstr "%s — Diğer Uygulamalar"
+
+#: src/anduinos_store/detail_drawer.py:707
+msgid "Screenshots"
+msgstr "Ekran Görüntüleri"
+
+#: src/anduinos_store/detail_drawer.py:716
+msgid "Previous Screenshot (Left)"
+msgstr "Önceki Ekran Görüntüsü (Sol)"
+
+#: src/anduinos_store/detail_drawer.py:718
+msgid "Next Screenshot (Right)"
+msgstr "Sonraki Ekran Görüntüsü (Sağ)"
+
+#: src/anduinos_store/discover.py:52
+msgid "Developer Power Tools"
+msgstr "Geliştirici Araçları"
+
+#: src/anduinos_store/discover.py:54
+msgid "DEVELOPER PICKS"
+msgstr "GELİŞTİRİCİ SEÇİMLERİ"
+
+#: src/anduinos_store/discover.py:64
+msgid "Play & Games Highlights"
+msgstr "Öne Çıkan Oyunlar"
+
+#: src/anduinos_store/discover.py:66
+msgid "GAMING"
+msgstr "OYUN"
+
+#: src/anduinos_store/discover.py:155
+msgid "Apps of the Week"
+msgstr "Haftanın Uygulamaları"
+
+#: src/anduinos_store/discover.py:157
+msgid "WEEKLY PICKS"
+msgstr "HAFTALIK SEÇİMLER"
+
+#: src/anduinos_store/discover.py:160 src/anduinos_store/discover.py:692
+msgid "Create & Media →"
+msgstr "Üretim ve Medya →"
+
+#: src/anduinos_store/discover.py:173
+msgid "Popular in Your Region"
+msgstr "Bölgenizde Popüler"
+
+#: src/anduinos_store/discover.py:269
+msgid "Keep Exploring · Load More Visual Spotlights ↓"
+msgstr "Keşfetmeye Devam Et · Daha Fazla Vitrin Yükle ↓"
+
+#: src/anduinos_store/discover.py:279
+msgid "← Back to Discover"
+msgstr "← Keşfet'e Dön"
+
+#: src/anduinos_store/discover.py:302
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d Seçkin Uygulama"
+
+#: src/anduinos_store/discover.py:311
+msgid "No apps available for this architecture"
+msgstr "Bu mimari için uygulama bulunmuyor"
+
+#: src/anduinos_store/discover.py:312
+msgid "Apps in this curated collection are not currently published for your platform or mirror."
+msgstr "Bu seçkideki uygulamalar şu anda platformunuz veya yansınız için yayımlanmamış."
+
+#: src/anduinos_store/discover.py:409
+msgid "APP OF THE DAY"
+msgstr "GÜNÜN UYGULAMASI"
+
+#: src/anduinos_store/discover.py:412
+msgid "APP OF THE WEEK"
+msgstr "HAFTANIN UYGULAMASI"
+
+#: src/anduinos_store/discover.py:419
+msgid "Verified"
+msgstr "Doğrulanmış"
+
+#: src/anduinos_store/discover.py:428
+msgid "Discover on Flathub"
+msgstr "Flathub'da Keşfet"
+
+#: src/anduinos_store/discover.py:432 src/anduinos_store/widgets.py:569
+msgid "Get"
+msgstr "Al"
+
+#: src/anduinos_store/discover.py:437 src/anduinos_store/discover.py:874
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: src/anduinos_store/discover.py:443 src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:700 src/anduinos_store/discover.py:832
+#: src/anduinos_store/widgets.py:620 src/anduinos_store/widgets.py:751
+#, python-format
+msgid "%s/mo"
+msgstr "%s/ay"
+
+#: src/anduinos_store/discover.py:481
+msgid "Trending"
+msgstr "Trendler"
+
+#: src/anduinos_store/discover.py:482
+msgid "Collections"
+msgstr "Koleksiyonlar"
+
+#: src/anduinos_store/discover.py:483
+msgid "Favorites"
+msgstr "Favoriler"
+
+#: src/anduinos_store/discover.py:484
+msgid "Fresh Arrivals"
+msgstr "Yeni Gelenler"
+
+#: src/anduinos_store/discover.py:485
+msgid "Top Charts"
+msgstr "En Popüler"
+
+#: src/anduinos_store/discover.py:486
+msgid "Play & Games →"
+msgstr "Oyunlar →"
+
+#: src/anduinos_store/discover.py:487
+msgid "Develop →"
+msgstr "Geliştirme →"
+
+#: src/anduinos_store/discover.py:525 src/anduinos_store/discover.py:600
+msgid "See All →"
+msgstr "Tümünü Gör →"
+
+#: src/anduinos_store/discover.py:622
+msgid "Trending Now"
+msgstr "Şu An Trend"
+
+#: src/anduinos_store/discover.py:623 src/anduinos_store/discover.py:644
+msgid "RISING"
+msgstr "YÜKSELENLER"
+
+#: src/anduinos_store/discover.py:628
+msgid "Fastest-growing on Flathub this week"
+msgstr "Bu hafta Flathub'da en hızlı yükselenler"
+
+#: src/anduinos_store/discover.py:686
+msgid "Editor's Spotlight · Create & Stream"
+msgstr "Editörün Seçimi · Üretim ve Yayın"
+
+#: src/anduinos_store/discover.py:687
+msgid "PRO PICKS"
+msgstr "PRO SEÇİMLER"
+
+#: src/anduinos_store/discover.py:709
+msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
+msgstr "EDİTÖR SEÇİMİ · AÇIK KAYNAK PRO"
+
+#: src/anduinos_store/discover.py:748
+msgid "Curated Collections"
+msgstr "Özel Koleksiyonlar"
+
+#: src/anduinos_store/discover.py:749
+msgid "STORIES"
+msgstr "HİKÂYELER"
+
+#: src/anduinos_store/discover.py:754
+msgid "Handpicked starter kits for AnduinOS"
+msgstr "AnduinOS için özenle seçilmiş başlangıç paketleri"
+
+#: src/anduinos_store/discover.py:783
+#, python-format
+msgid "%d curated apps"
+msgstr "%d seçkin uygulama"
+
+#: src/anduinos_store/discover.py:785
+msgid "Explore →"
+msgstr "Keşfet →"
+
+#: src/anduinos_store/discover.py:800
+msgid "Community Favorites"
+msgstr "Topluluk Favorileri"
+
+#: src/anduinos_store/discover.py:801
+msgid "MOST LOVED"
+msgstr "EN SEVİLENLER"
+
+#: src/anduinos_store/discover.py:806
+msgid "Highest hearted gems on Flathub"
+msgstr "Flathub'da en çok beğenilen uygulamalar"
+
+#: src/anduinos_store/discover.py:827
+msgid "#1 COMMUNITY FAVORITE"
+msgstr "1 NUMARALI TOPLULUK FAVORİSİ"
+
+#: src/anduinos_store/discover.py:859
+msgid "60-Day Install Pulse"
+msgstr "60 Günlük Kurulum Grafiği"
+
+#: src/anduinos_store/discover.py:913
+msgid "New on Flathub"
+msgstr "Flathub'da Yeni"
+
+#: src/anduinos_store/discover.py:914
+msgid "NEW ARRIVALS"
+msgstr "YENİ GELENLER"
+
+#: src/anduinos_store/discover.py:919
+msgid "Brand-new apps vetted this week"
+msgstr "Bu hafta onaylanan yepyeni uygulamalar"
+
+#: src/anduinos_store/discover.py:929
+msgid "NEW"
+msgstr "YENİ"
+
+#: src/anduinos_store/discover.py:943
+msgid "Fresh Releases & Major Updates"
+msgstr "Yeni Sürümler ve Büyük Güncellemeler"
+
+#: src/anduinos_store/discover.py:944
+msgid "JUST UPDATED"
+msgstr "YENİ GÜNCELLENDİ"
+
+#: src/anduinos_store/discover.py:974
+msgid "Updated"
+msgstr "Güncellendi"
+
+#: src/anduinos_store/discover.py:1003
+msgid "Top Charts · Most Popular Worldwide"
+msgstr "En Popüler · Dünya Genelinde"
+
+#: src/anduinos_store/discover.py:1004
+msgid "TOP 9"
+msgstr "İLK 9"
+
+#: src/anduinos_store/discover.py:1009
+msgid "All Work & Office →"
+msgstr "Tüm İş ve Ofis →"
+
+#: src/anduinos_store/discover.py:1047
+msgid "Explore by Category"
+msgstr "Kategoriye Göre Keşfet"
+
+#: src/anduinos_store/discover.py:1049
+msgid "Ranked by live Flathub popularity"
+msgstr "Canlı Flathub popülerliğine göre sıralandı"
+
+#: src/anduinos_store/engine.py:131
+#, python-format
+msgid "Installed Flatpak (%s)"
+msgstr "Kurulu Flatpak (%s)"
+
+#: src/anduinos_store/engine.py:240
+msgid "Flatpak sandbox"
+msgstr "Flatpak yalıtımı"
+
+#: src/anduinos_store/engine.py:241
+msgid "Isolated via Flathub; never modifies system libraries"
+msgstr "Flathub ile yalıtılmıştır; sistem kitaplıklarını değiştirmez"
+
+#: src/anduinos_store/engine.py:246
+msgid "Verified publisher"
+msgstr "Doğrulanmış yayıncı"
+
+#: src/anduinos_store/engine.py:246
+msgid "Community packaged"
+msgstr "Topluluk paketi"
+
+#: src/anduinos_store/engine.py:247
+#, python-format
+msgid "Published by %s"
+msgstr "Yayıncı: %s"
+
+#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+msgid "Full system files"
+msgstr "Tam sistem dosyaları"
+
+#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+msgid "Can read or write files across your computer"
+msgstr "Bilgisayarınızdaki tüm dosyaları okuyabilir veya yazabilir"
+
+#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+msgid "Home folder access"
+msgstr "Ev klasörü erişimi"
+
+#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+msgid "Can access files inside your personal home directory"
+msgstr "Kişisel ev dizininizdeki dosyalara erişebilir"
+
+#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+msgid "Scoped folder access"
+msgstr "Kısıtlı klasör erişimi"
+
+#: src/anduinos_store/flatpak_env.py:296
+msgid "Limited to specific user folders only"
+msgstr "Yalnızca belirli kullanıcı klasörleriyle sınırlıdır"
+
+#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+msgid "Sandboxed storage"
+msgstr "Yalıtılmış depolama"
+
+#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+msgid "Only sees files you explicitly open via file picker"
+msgstr "Yalnızca dosya seçiciyle açtığınız dosyaları görür"
+
+#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+msgid "Network access"
+msgstr "Ağ erişimi"
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+msgid "Can connect to the internet"
+msgstr "İnternete bağlanabilir"
+
+#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+msgid "Offline sandbox"
+msgstr "Çevrimdışı yalıtım"
+
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+msgid "No internet access requested"
+msgstr "İnternet erişimi istenmiyor"
+
+#: src/anduinos_store/flatpak_env.py:376
+#, python-format
+msgid "Limited to specific folders (%s)"
+msgstr "Belirli klasörlerle sınırlı (%s)"
+
+#: src/anduinos_store/flatpak_env.py:413
+msgid "Hardware & USB devices"
+msgstr "Donanım ve USB aygıtları"
+
+#: src/anduinos_store/flatpak_env.py:414
+msgid "Can access webcams, controllers, capture cards, or USB"
+msgstr "Web kameralarına, oyun kollarına, yakalama kartlarına veya USB'ye erişebilir"
+
+#: src/anduinos_store/flatpak_env.py:422
+msgid "GPU acceleration"
+msgstr "GPU hızlandırma"
+
+#: src/anduinos_store/flatpak_env.py:423
+msgid "Uses graphics hardware for smooth rendering"
+msgstr "Akıcı görüntüleme için grafik donanımını kullanır"
+
+#: src/anduinos_store/flatpak_env.py:432
+msgid "Wayland display"
+msgstr "Wayland ekranı"
+
+#: src/anduinos_store/flatpak_env.py:433
+msgid "Native isolated display protocol"
+msgstr "Yerel yalıtılmış görüntü protokolü"
+
+#: src/anduinos_store/flatpak_env.py:441
+msgid "Legacy X11 windowing"
+msgstr "Eski X11 pencereleme"
+
+#: src/anduinos_store/flatpak_env.py:442
+msgid "Uses XWayland compatibility layer"
+msgstr "XWayland uyumluluk katmanını kullanır"
+
+#: src/anduinos_store/installed_page.py:58
+msgid "No Flatpak apps installed yet"
+msgstr "Henüz yüklü Flatpak uygulaması yok"
+
+#: src/anduinos_store/installed_page.py:59
+msgid "Browse Discover to explore verified apps on Flathub."
+msgstr "Flathub'daki doğrulanmış uygulamaları keşfetmek için Keşfet'e göz atın."
+
+#: src/anduinos_store/installed_page.py:99
+msgid "Flatpak App Updates"
+msgstr "Flatpak Uygulama Güncellemeleri"
+
+#: src/anduinos_store/installed_page.py:102
+msgid "1 update"
+msgstr "1 güncelleme"
+
+#: src/anduinos_store/installed_page.py:104
+#, python-format
+msgid "%d updates"
+msgstr "%d güncelleme"
+
+#: src/anduinos_store/installed_page.py:113
+msgid "Updating installed Flatpak apps..."
+msgstr "Kurulu Flatpak uygulamaları güncelleniyor..."
+
+#: src/anduinos_store/installed_page.py:115
+msgid "Checking Flathub for available Flatpak updates..."
+msgstr "Flathub'da kullanılabilir Flatpak güncellemeleri denetleniyor..."
+
+#: src/anduinos_store/installed_page.py:118
+msgid "1 installed Flatpak app has a newer version available"
+msgstr "1 kurulu Flatpak uygulaması için yeni sürüm mevcut"
+
+#: src/anduinos_store/installed_page.py:120
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available"
+msgstr "%d kurulu Flatpak uygulaması için yeni sürüm mevcut"
+
+#: src/anduinos_store/installed_page.py:123
+msgid "All installed Flatpak apps are up to date"
+msgstr "Tüm kurulu Flatpak uygulamaları güncel"
+
+#: src/anduinos_store/installed_page.py:125
+msgid "Check for newer versions of your installed Flathub apps anytime"
+msgstr "Kurulu Flathub uygulamalarınız için yeni sürümleri dilediğiniz zaman denetleyin"
+
+#: src/anduinos_store/installed_page.py:136
+msgid "Check Updates"
+msgstr "Güncelleme Denetle"
+
+#: src/anduinos_store/installed_page.py:144
+msgid "Updating..."
+msgstr "Güncelleniyor..."
+
+#: src/anduinos_store/installed_page.py:146
+msgid "Up to Date"
+msgstr "Güncel"
+
+#: src/anduinos_store/installed_page.py:148
+#, python-format
+msgid "Update All (%d)"
+msgstr "Tümünü Güncelle (%d)"
+
+#: src/anduinos_store/installed_page.py:150
+msgid "Update All Flatpaks"
+msgstr "Flatpak'leri Güncelle"
+
+#: src/anduinos_store/installed_page.py:164
+#, python-format
+msgid "Updates Available (%d)"
+msgstr "Mevcut Güncellemeler (%d)"
+
+#: src/anduinos_store/installed_page.py:190
+msgid "Update ready"
+msgstr "Güncelleme hazır"
+
+#: src/anduinos_store/installed_page.py:220
+#, python-format
+msgid "Installed Flatpak Apps (%d)"
+msgstr "Kurulu Flatpak Uygulamaları (%d)"
+
+#: src/anduinos_store/models.py:225
+msgid "CREATOR STUDIO"
+msgstr "ÜRETİCİ STÜDYOSU"
+
+#: src/anduinos_store/models.py:226
+msgid "Everything You Need to Create"
+msgstr "Üretmek İçin İhtiyacınız Olan Her Şey"
+
+#: src/anduinos_store/models.py:227
+msgid "3D modeling, painting, video editing & live streaming"
+msgstr "3D modelleme, çizim, video düzenleme ve canlı yayın"
+
+#: src/anduinos_store/models.py:243
+msgid "PLAY ON LINUX"
+msgstr "LINUX'TA OYNA"
+
+#: src/anduinos_store/models.py:244
+msgid "Gaming Powerhouse"
+msgstr "Oyun Merkezi"
+
+#: src/anduinos_store/models.py:245
+msgid "Steam, Epic, Minecraft, Proton & classic emulators"
+msgstr "Steam, Epic, Minecraft, Proton ve klasik öykünücüler"
+
+#: src/anduinos_store/models.py:264
+msgid "NEW TO ANDUINOS"
+msgstr "ANDUINOS'TA YENİ"
+
+#: src/anduinos_store/models.py:265
+msgid "Windows Switcher Essentials"
+msgstr "Windows'tan Geçenler İçin Temel Araçlar"
+
+#: src/anduinos_store/models.py:266
+msgid "Fast, trusted native tools for work, notes & files"
+msgstr "İş, notlar ve dosyalar için hızlı, güvenilir yerel araçlar"
+
+#: src/anduinos_store/models.py:417
+msgid "Proprietary"
+msgstr "Özel Mülk"
+
+#: src/anduinos_store/models.py:421
+msgid "Custom License"
+msgstr "Özel Lisans"
+
+#: src/anduinos_store/transactions.py:217
+#, python-format
+msgid "Installing %s"
+msgstr "%s yükleniyor"
+
+#: src/anduinos_store/transactions.py:219
+#, python-format
+msgid "Uninstalling %s"
+msgstr "%s kaldırılıyor"
+
+#: src/anduinos_store/transactions.py:221
+#, python-format
+msgid "Updating %s"
+msgstr "%s güncelleniyor"
+
+#: src/anduinos_store/transactions.py:223
+msgid "Updating Flatpak apps"
+msgstr "Flatpak uygulamaları güncelleniyor"
+
+#: src/anduinos_store/transactions.py:292
+msgid "Administrator permission is required"
+msgstr "Yönetici izni gerekiyor"
+
+#: src/anduinos_store/transactions.py:300
+msgid "Could not reach Flathub — check your network"
+msgstr "Flathub'a ulaşılamadı — ağ bağlantınızı kontrol edin"
+
+#: src/anduinos_store/transactions.py:403
+msgid "All Flatpak Apps"
+msgstr "Tüm Flatpak Uygulamaları"
+
+#: src/anduinos_store/transactions.py:496
+msgid "Missing application ID"
+msgstr "Uygulama kimliği eksik"
+
+#: src/anduinos_store/transactions.py:648
+#, python-format
+msgid "flatpak exited with status %d"
+msgstr "flatpak %d çıkış koduyla sonlandı"
+
+#: src/anduinos_store/transactions.py:652
+msgid "flatpak command not found"
+msgstr "flatpak komutu bulunamadı"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Work & Office"
+msgstr "İş ve Ofis"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Office, Notes & PDFs"
+msgstr "Ofis, Notlar ve PDF"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Create & Media"
+msgstr "Üretim ve Medya"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Video, 3D, Art & Audio"
+msgstr "Video, 3D, Sanat ve Ses"
+
+#: src/anduinos_store/widgets.py:28
+msgid "Develop"
+msgstr "Geliştirme"
+
+#: src/anduinos_store/widgets.py:28
+msgid "IDEs, Containers & APIs"
+msgstr "IDE, Konteyner ve API"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Play & Games"
+msgstr "Oyunlar"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Steam, Emulators & Indie"
+msgstr "Steam, Öykünücüler ve Bağımsız"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Chat & Web"
+msgstr "Sohbet ve Web"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Messengers, Mail & Web"
+msgstr "Mesajlaşma, Posta ve Web"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Utilities"
+msgstr "Araçlar"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Passwords, System & Files"
+msgstr "Parolalar, Sistem ve Dosyalar"
+
+#: src/anduinos_store/widgets.py:561
+#, python-format
+msgid "Open %s"
+msgstr "%s uygulamasını aç"
+
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
+#: src/anduinos_store/window.py:699
+msgid "Installed"
+msgstr "Yüklü"
+
+#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+msgid "Flathub · AnduinOS"
+msgstr "Flathub · AnduinOS"
+
+#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
+#: src/anduinos_store/window.py:696
+msgid "Discover"
+msgstr "Keşfet"
+
+#: src/anduinos_store/window.py:246
+msgid "Updates"
+msgstr "Güncellemeler"
+
+#: src/anduinos_store/window.py:248
+msgid "System Apps"
+msgstr "Sistem"
+
+#: src/anduinos_store/window.py:255
+msgid "CATEGORIES"
+msgstr "KATEGORİLER"
+
+#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+msgid "Working..."
+msgstr "İşleniyor..."
+
+#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+msgid "Cancel active task"
+msgstr "Etkin görevi iptal et"
+
+#: src/anduinos_store/window.py:384
+msgid "Toggle Sidebar"
+msgstr "Kenar Çubuğunu Aç/Kapat"
+
+#: src/anduinos_store/window.py:401
+msgid "Search Flathub apps or Windows software..."
+msgstr "Flathub uygulamaları veya Windows yazılımları arayın..."
+
+#: src/anduinos_store/window.py:403
+msgid "Search Flathub apps..."
+msgstr "Flathub uygulamalarında ara..."
+
+#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#, python-format
+msgid "%(downloads)s downloads · %(verified)s verified"
+msgstr "%(downloads)s indirme · %(verified)s doğrulanmış"
+
+#: src/anduinos_store/window.py:495
+#, python-format
+msgid "Flathub · %s apps"
+msgstr "Flathub · %s uygulama"
+
+#: src/anduinos_store/window.py:589
+msgid "Search"
+msgstr "Ara"
+
+#: src/anduinos_store/window.py:604
+msgid "No matching Flathub apps"
+msgstr "Eşleşen Flathub uygulaması bulunamadı"
+
+#: src/anduinos_store/window.py:606
+msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+msgstr "Başka bir ad deneyin veya Photoshop, Notepad++, CPU-Z, IDM ya da 7-Zip gibi bir Windows uygulaması arayın."
+
+#: src/anduinos_store/window.py:612
+#, python-format
+msgid "1 result for \"%(query)s\""
+msgstr "\"%(query)s\" için 1 sonuç"
+
+#: src/anduinos_store/window.py:614
+#, python-format
+msgid "%(count)d results for \"%(query)s\""
+msgstr "\"%(query)s\" için %(count)d sonuç"
+
+#: src/anduinos_store/window.py:644
+#, python-format
+msgid "Looking for a Windows app matching \"%s\"?"
+msgstr "\"%s\" ile eşleşen bir Windows uygulaması mı arıyorsunuz?"
+
+#: src/anduinos_store/window.py:654
+#, python-format
+msgid "%(target)s → Native Linux app on Flathub: %(app)s"
+msgstr "%(target)s → Flathub'da yerel Linux uygulaması: %(app)s"
+
+#: src/anduinos_store/window.py:662
+msgid "Inspect"
+msgstr "İncele"
+
+#: src/anduinos_store/window.py:717
+msgid "Ranked by Flathub Popularity"
+msgstr "Flathub Popülerliğine Göre Sıralandı"
+
+#: src/anduinos_store/window.py:719
+msgid "Top Picks"
+msgstr "Öne Çıkanlar"
+
+#: src/anduinos_store/window.py:735
+msgid "Companion integration connects here once the companion service is active."
+msgstr "Yardımcı hizmet etkinleştiğinde eşlikçi entegrasyonu burada bağlanır."
+
+#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#, python-format
+msgid "Cancelling %s..."
+msgstr "%s iptal ediliyor..."
+
+#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#, python-format
+msgid "%s is already in the queue"
+msgstr "%s zaten sırada"
+
+#: src/anduinos_store/window.py:796
+#, python-format
+msgid "Launching %s..."
+msgstr "%s başlatılıyor..."
+
+#: src/anduinos_store/window.py:798
+#, python-format
+msgid "Could not launch %(app)s: %(err)s"
+msgstr "%(app)s başlatılamadı: %(err)s"
+
+#: src/anduinos_store/window.py:803
+#, python-format
+msgid "Uninstall %s?"
+msgstr "%s kaldırılsın mı?"
+
+#: src/anduinos_store/window.py:804
+#, python-format
+msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
+msgstr "%(app)s sisteminizden kaldırılacak. Kişisel dosyalarınız ve ayarlarınız güvende kalır."
+
+#: src/anduinos_store/window.py:845
+msgid "Could not check for updates — check your network"
+msgstr "Güncellemeler denetlenemedi — ağ bağlantınızı kontrol edin"
+
+#: src/anduinos_store/window.py:853
+msgid "All Flatpak apps are up to date"
+msgstr "Tüm Flatpak uygulamaları güncel"
+
+#: src/anduinos_store/window.py:855
+msgid "1 Flatpak update available"
+msgstr "1 Flatpak güncellemesi mevcut"
+
+#: src/anduinos_store/window.py:857
+#, python-format
+msgid "%d Flatpak updates available"
+msgstr "%d Flatpak güncellemesi mevcut"
+
+#: src/anduinos_store/window.py:864
+msgid "Flatpak update is already in progress"
+msgstr "Flatpak güncellemesi zaten sürüyor"
+
+#: src/anduinos_store/window.py:879
+#, python-format
+msgid "%(pct)d%% · %(queued)d queued"
+msgstr "%(pct)d%% · %(queued)d sırada"
+
+#: src/anduinos_store/window.py:934
+#, python-format
+msgid "Cancelled %s"
+msgstr "%s iptal edildi"
+
+#: src/anduinos_store/window.py:936
+msgid "Operation failed"
+msgstr "İşlem başarısız oldu"
+
+#: src/anduinos_store/window.py:938
+#, python-format
+msgid "%(action)s failed: %(err)s"
+msgstr "%(action)s başarısız: %(err)s"
+
+#: src/anduinos_store/window.py:975
+#, python-format
+msgid "Installed %s"
+msgstr "%s yüklendi"
+
+#: src/anduinos_store/window.py:977
+#, python-format
+msgid "Uninstalled %s"
+msgstr "%s kaldırıldı"
+
+#: src/anduinos_store/window.py:979
+#, python-format
+msgid "Updated %s"
+msgstr "%s güncellendi"
+
+#: src/anduinos_store/window.py:982
+msgid "All Flatpak apps updated"
+msgstr "Tüm Flatpak uygulamaları güncellendi"
+
+#: src/anduinos_store/window.py:1025
+#, python-format
+msgid "Install %s?"
+msgstr "%s yüklensin mi?"
+
+#: src/anduinos_store/window.py:1026
+#, python-format
+msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr "%s kaynağındaki bu Flatpak paketi sistem Flatpak kurulumuna yüklensin mi?"

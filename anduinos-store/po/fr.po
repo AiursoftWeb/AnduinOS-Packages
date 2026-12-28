@@ -1,0 +1,968 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AnduinOS Team
+# This file is distributed under the same license as the anduinos-store package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-store 0.5.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"PO-Revision-Date: 2026-12-28 17:05+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS fr Team <anduin@aiursoft.com>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/anduinos_store/__init__.py:8
+msgid "App Center"
+msgstr "Logithèque"
+
+#: src/anduinos_store/detail_drawer.py:245
+#, python-format
+msgid "Back to %s"
+msgstr "Retour à %s"
+
+#: src/anduinos_store/detail_drawer.py:249
+msgid "App Details"
+msgstr "Détails de l'application"
+
+#: src/anduinos_store/detail_drawer.py:252
+msgid "Live Flathub Stats"
+msgstr "Statistiques Flathub en direct"
+
+#: src/anduinos_store/detail_drawer.py:264
+msgid "Close (Esc)"
+msgstr "Fermer (Échap)"
+
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
+#: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
+#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:187
+#: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
+#: src/anduinos_store/widgets.py:747
+msgid "Official Publisher"
+msgstr "Éditeur officiel"
+
+#: src/anduinos_store/detail_drawer.py:343
+#: src/anduinos_store/detail_drawer.py:684 src/anduinos_store/widgets.py:160
+msgid "Verified official publisher"
+msgstr "Éditeur officiel vérifié"
+
+#: src/anduinos_store/detail_drawer.py:344
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
+#: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
+#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:188
+#: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
+#: src/anduinos_store/widgets.py:748
+#, python-format
+msgid "Verified by %s"
+msgstr "Vérifié par %s"
+
+#: src/anduinos_store/detail_drawer.py:348
+msgid "Community packaged on Flathub"
+msgstr "Empaqueté par la communauté sur Flathub"
+
+#: src/anduinos_store/detail_drawer.py:373
+#: src/anduinos_store/installed_page.py:201
+msgid "Queued"
+msgstr "En file"
+
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
+#: src/anduinos_store/window.py:1028
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/anduinos_store/detail_drawer.py:382
+#: src/anduinos_store/installed_page.py:206
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:432
+#: src/anduinos_store/discover.py:869 src/anduinos_store/widgets.py:559
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
+#: src/anduinos_store/window.py:1029
+msgid "Install"
+msgstr "Installer"
+
+#: src/anduinos_store/detail_drawer.py:408
+msgid "FLATHUB INSTALLS"
+msgstr "INSTALLATIONS FLATHUB"
+
+#: src/anduinos_store/detail_drawer.py:409
+#, python-format
+msgid "%s total"
+msgstr "%s au total"
+
+#: src/anduinos_store/detail_drawer.py:411
+msgid "LICENSE"
+msgstr "LICENCE"
+
+#: src/anduinos_store/detail_drawer.py:412
+msgid "Open Source"
+msgstr "Open source"
+
+#: src/anduinos_store/detail_drawer.py:417
+#: src/anduinos_store/detail_drawer.py:538
+msgid "Latest"
+msgstr "Dernière"
+
+#: src/anduinos_store/detail_drawer.py:422
+msgid "DOWNLOAD SIZE"
+msgstr "À TÉLÉCHARGER"
+
+#: src/anduinos_store/detail_drawer.py:423
+msgid "INSTALLED SIZE"
+msgstr "TAILLE INSTALLÉE"
+
+#: src/anduinos_store/detail_drawer.py:425
+msgid "VERSION"
+msgstr "VERSION"
+
+#: src/anduinos_store/detail_drawer.py:454
+msgid "Install Activity · Last 60 Days"
+msgstr "Activité d'installation · 60 derniers jours"
+
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:861
+msgid "day"
+msgstr "jour"
+
+#: src/anduinos_store/detail_drawer.py:492
+#, python-format
+msgid "Screenshots (%d)"
+msgstr "Captures d'écran (%d)"
+
+#: src/anduinos_store/detail_drawer.py:498
+msgid "Click to zoom"
+msgstr "Cliquer pour agrandir"
+
+#: src/anduinos_store/detail_drawer.py:539
+#, python-format
+msgid "What's New in %s"
+msgstr "Nouveautés de %s"
+
+#: src/anduinos_store/detail_drawer.py:561
+msgid "About"
+msgstr "À propos"
+
+#: src/anduinos_store/detail_drawer.py:583
+msgid "Visit Project Website →"
+msgstr "Visiter le site du projet →"
+
+#: src/anduinos_store/detail_drawer.py:600
+msgid "Permissions & Safety"
+msgstr "Autorisations et sécurité"
+
+#: src/anduinos_store/detail_drawer.py:608
+msgid "Verified Manifest"
+msgstr "Manifeste vérifié"
+
+#: src/anduinos_store/detail_drawer.py:612
+msgid "Installed Manifest"
+msgstr "Manifeste installé"
+
+#: src/anduinos_store/detail_drawer.py:618
+msgid "Safe"
+msgstr "Sûr"
+
+#: src/anduinos_store/detail_drawer.py:619
+msgid "Standard"
+msgstr "Standard"
+
+#: src/anduinos_store/detail_drawer.py:620
+msgid "Broad"
+msgstr "Étendu"
+
+#: src/anduinos_store/detail_drawer.py:660
+msgid "Publisher"
+msgstr "Éditeur"
+
+#: src/anduinos_store/detail_drawer.py:661
+#, python-format
+msgid "More by %s"
+msgstr "Plus par %s"
+
+#: src/anduinos_store/detail_drawer.py:707
+msgid "Screenshots"
+msgstr "Captures d'écran"
+
+#: src/anduinos_store/detail_drawer.py:716
+msgid "Previous Screenshot (Left)"
+msgstr "Capture précédente (Gauche)"
+
+#: src/anduinos_store/detail_drawer.py:718
+msgid "Next Screenshot (Right)"
+msgstr "Capture suivante (Droite)"
+
+#: src/anduinos_store/discover.py:52
+msgid "Developer Power Tools"
+msgstr "Outils avancés de développement"
+
+#: src/anduinos_store/discover.py:54
+msgid "DEVELOPER PICKS"
+msgstr "CHOIX DÉVELOPPEURS"
+
+#: src/anduinos_store/discover.py:64
+msgid "Play & Games Highlights"
+msgstr "Temps forts jeux"
+
+#: src/anduinos_store/discover.py:66
+msgid "GAMING"
+msgstr "JEUX"
+
+#: src/anduinos_store/discover.py:155
+msgid "Apps of the Week"
+msgstr "Applications de la semaine"
+
+#: src/anduinos_store/discover.py:157
+msgid "WEEKLY PICKS"
+msgstr "CHOIX DE LA SEMAINE"
+
+#: src/anduinos_store/discover.py:160 src/anduinos_store/discover.py:692
+msgid "Create & Media →"
+msgstr "Création & Médias →"
+
+#: src/anduinos_store/discover.py:173
+msgid "Popular in Your Region"
+msgstr "Populaires dans votre région"
+
+#: src/anduinos_store/discover.py:269
+msgid "Keep Exploring · Load More Visual Spotlights ↓"
+msgstr "Continuer l'exploration · Plus de sélections ↓"
+
+#: src/anduinos_store/discover.py:279
+msgid "← Back to Discover"
+msgstr "← Retour à Découvrir"
+
+#: src/anduinos_store/discover.py:302
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d applications choisies"
+
+#: src/anduinos_store/discover.py:311
+msgid "No apps available for this architecture"
+msgstr "Aucune application disponible pour cette architecture"
+
+#: src/anduinos_store/discover.py:312
+msgid "Apps in this curated collection are not currently published for your platform or mirror."
+msgstr "Les applications de cette collection ne sont pas encore publiées pour votre plateforme ou votre miroir."
+
+#: src/anduinos_store/discover.py:409
+msgid "APP OF THE DAY"
+msgstr "APP DU JOUR"
+
+#: src/anduinos_store/discover.py:412
+msgid "APP OF THE WEEK"
+msgstr "APP DE LA SEMAINE"
+
+#: src/anduinos_store/discover.py:419
+msgid "Verified"
+msgstr "Vérifié"
+
+#: src/anduinos_store/discover.py:428
+msgid "Discover on Flathub"
+msgstr "Découvrir sur Flathub"
+
+#: src/anduinos_store/discover.py:432 src/anduinos_store/widgets.py:569
+msgid "Get"
+msgstr "Obtenir"
+
+#: src/anduinos_store/discover.py:437 src/anduinos_store/discover.py:874
+msgid "Details"
+msgstr "Détails"
+
+#: src/anduinos_store/discover.py:443 src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:700 src/anduinos_store/discover.py:832
+#: src/anduinos_store/widgets.py:620 src/anduinos_store/widgets.py:751
+#, python-format
+msgid "%s/mo"
+msgstr "%s/mois"
+
+#: src/anduinos_store/discover.py:481
+msgid "Trending"
+msgstr "Tendances"
+
+#: src/anduinos_store/discover.py:482
+msgid "Collections"
+msgstr "Collections"
+
+#: src/anduinos_store/discover.py:483
+msgid "Favorites"
+msgstr "Favoris"
+
+#: src/anduinos_store/discover.py:484
+msgid "Fresh Arrivals"
+msgstr "Nouveautés"
+
+#: src/anduinos_store/discover.py:485
+msgid "Top Charts"
+msgstr "Classements"
+
+#: src/anduinos_store/discover.py:486
+msgid "Play & Games →"
+msgstr "Jeux →"
+
+#: src/anduinos_store/discover.py:487
+msgid "Develop →"
+msgstr "Développement →"
+
+#: src/anduinos_store/discover.py:525 src/anduinos_store/discover.py:600
+msgid "See All →"
+msgstr "Tout voir →"
+
+#: src/anduinos_store/discover.py:622
+msgid "Trending Now"
+msgstr "Tendances actuelles"
+
+#: src/anduinos_store/discover.py:623 src/anduinos_store/discover.py:644
+msgid "RISING"
+msgstr "EN HAUSSE"
+
+#: src/anduinos_store/discover.py:628
+msgid "Fastest-growing on Flathub this week"
+msgstr "Les plus fortes hausses sur Flathub cette semaine"
+
+#: src/anduinos_store/discover.py:686
+msgid "Editor's Spotlight · Create & Stream"
+msgstr "Sélection · Création et streaming"
+
+#: src/anduinos_store/discover.py:687
+msgid "PRO PICKS"
+msgstr "SÉLECTION PRO"
+
+#: src/anduinos_store/discover.py:709
+msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
+msgstr "COUP DE CŒUR · OPEN SOURCE PRO"
+
+#: src/anduinos_store/discover.py:748
+msgid "Curated Collections"
+msgstr "Collections thématiques"
+
+#: src/anduinos_store/discover.py:749
+msgid "STORIES"
+msgstr "SÉLECTIONS"
+
+#: src/anduinos_store/discover.py:754
+msgid "Handpicked starter kits for AnduinOS"
+msgstr "Kits de démarrage choisis pour AnduinOS"
+
+#: src/anduinos_store/discover.py:783
+#, python-format
+msgid "%d curated apps"
+msgstr "%d applications choisies"
+
+#: src/anduinos_store/discover.py:785
+msgid "Explore →"
+msgstr "Explorer →"
+
+#: src/anduinos_store/discover.py:800
+msgid "Community Favorites"
+msgstr "Favoris de la communauté"
+
+#: src/anduinos_store/discover.py:801
+msgid "MOST LOVED"
+msgstr "LES PLUS AIMÉES"
+
+#: src/anduinos_store/discover.py:806
+msgid "Highest hearted gems on Flathub"
+msgstr "Les pépites les plus aimées sur Flathub"
+
+#: src/anduinos_store/discover.py:827
+msgid "#1 COMMUNITY FAVORITE"
+msgstr "N° 1 DE LA COMMUNAUTÉ"
+
+#: src/anduinos_store/discover.py:859
+msgid "60-Day Install Pulse"
+msgstr "Tendance d'installation sur 60 jours"
+
+#: src/anduinos_store/discover.py:913
+msgid "New on Flathub"
+msgstr "Nouveau sur Flathub"
+
+#: src/anduinos_store/discover.py:914
+msgid "NEW ARRIVALS"
+msgstr "NOUVEAUTÉS"
+
+#: src/anduinos_store/discover.py:919
+msgid "Brand-new apps vetted this week"
+msgstr "Toutes nouvelles applications validées cette semaine"
+
+#: src/anduinos_store/discover.py:929
+msgid "NEW"
+msgstr "NOUVEAU"
+
+#: src/anduinos_store/discover.py:943
+msgid "Fresh Releases & Major Updates"
+msgstr "Nouvelles versions et mises à jour majeures"
+
+#: src/anduinos_store/discover.py:944
+msgid "JUST UPDATED"
+msgstr "MISES À JOUR RÉCENTES"
+
+#: src/anduinos_store/discover.py:974
+msgid "Updated"
+msgstr "Mis à jour"
+
+#: src/anduinos_store/discover.py:1003
+msgid "Top Charts · Most Popular Worldwide"
+msgstr "Classements · Les plus populaires dans le monde"
+
+#: src/anduinos_store/discover.py:1004
+msgid "TOP 9"
+msgstr "TOP 9"
+
+#: src/anduinos_store/discover.py:1009
+msgid "All Work & Office →"
+msgstr "Tout Travail & Bureau →"
+
+#: src/anduinos_store/discover.py:1047
+msgid "Explore by Category"
+msgstr "Explorer par catégorie"
+
+#: src/anduinos_store/discover.py:1049
+msgid "Ranked by live Flathub popularity"
+msgstr "Classées par popularité Flathub en direct"
+
+#: src/anduinos_store/engine.py:131
+#, python-format
+msgid "Installed Flatpak (%s)"
+msgstr "Flatpak installé (%s)"
+
+#: src/anduinos_store/engine.py:240
+msgid "Flatpak sandbox"
+msgstr "Bac à sable Flatpak"
+
+#: src/anduinos_store/engine.py:241
+msgid "Isolated via Flathub; never modifies system libraries"
+msgstr "Isolé via Flathub ; ne modifie jamais les bibliothèques système"
+
+#: src/anduinos_store/engine.py:246
+msgid "Verified publisher"
+msgstr "Éditeur vérifié"
+
+#: src/anduinos_store/engine.py:246
+msgid "Community packaged"
+msgstr "Empaqueté par la communauté"
+
+#: src/anduinos_store/engine.py:247
+#, python-format
+msgid "Published by %s"
+msgstr "Publié par %s"
+
+#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+msgid "Full system files"
+msgstr "Accès complet aux fichiers"
+
+#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+msgid "Can read or write files across your computer"
+msgstr "Peut lire ou écrire des fichiers sur tout votre ordinateur"
+
+#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+msgid "Home folder access"
+msgstr "Accès au dossier personnel"
+
+#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+msgid "Can access files inside your personal home directory"
+msgstr "Peut accéder aux fichiers de votre dossier personnel"
+
+#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+msgid "Scoped folder access"
+msgstr "Accès à des dossiers limités"
+
+#: src/anduinos_store/flatpak_env.py:296
+msgid "Limited to specific user folders only"
+msgstr "Limité à certains dossiers utilisateur uniquement"
+
+#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+msgid "Sandboxed storage"
+msgstr "Stockage isolé"
+
+#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+msgid "Only sees files you explicitly open via file picker"
+msgstr "Ne voit que les fichiers ouverts via le sélecteur de fichiers"
+
+#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+msgid "Network access"
+msgstr "Accès réseau"
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+msgid "Can connect to the internet"
+msgstr "Peut se connecter à Internet"
+
+#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+msgid "Offline sandbox"
+msgstr "Bac à sable hors ligne"
+
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+msgid "No internet access requested"
+msgstr "Aucun accès Internet demandé"
+
+#: src/anduinos_store/flatpak_env.py:376
+#, python-format
+msgid "Limited to specific folders (%s)"
+msgstr "Limité à certains dossiers (%s)"
+
+#: src/anduinos_store/flatpak_env.py:413
+msgid "Hardware & USB devices"
+msgstr "Matériel et périphériques USB"
+
+#: src/anduinos_store/flatpak_env.py:414
+msgid "Can access webcams, controllers, capture cards, or USB"
+msgstr "Peut accéder aux webcams, manettes, cartes d'acquisition ou USB"
+
+#: src/anduinos_store/flatpak_env.py:422
+msgid "GPU acceleration"
+msgstr "Accélération GPU"
+
+#: src/anduinos_store/flatpak_env.py:423
+msgid "Uses graphics hardware for smooth rendering"
+msgstr "Utilise le matériel graphique pour un rendu fluide"
+
+#: src/anduinos_store/flatpak_env.py:432
+msgid "Wayland display"
+msgstr "Affichage Wayland"
+
+#: src/anduinos_store/flatpak_env.py:433
+msgid "Native isolated display protocol"
+msgstr "Protocole d'affichage natif isolé"
+
+#: src/anduinos_store/flatpak_env.py:441
+msgid "Legacy X11 windowing"
+msgstr "Fenêtrage X11 hérité"
+
+#: src/anduinos_store/flatpak_env.py:442
+msgid "Uses XWayland compatibility layer"
+msgstr "Utilise la couche de compatibilité XWayland"
+
+#: src/anduinos_store/installed_page.py:58
+msgid "No Flatpak apps installed yet"
+msgstr "Aucune application Flatpak installée"
+
+#: src/anduinos_store/installed_page.py:59
+msgid "Browse Discover to explore verified apps on Flathub."
+msgstr "Parcourez Découvrir pour explorer les applications vérifiées sur Flathub."
+
+#: src/anduinos_store/installed_page.py:99
+msgid "Flatpak App Updates"
+msgstr "Mises à jour Flatpak"
+
+#: src/anduinos_store/installed_page.py:102
+msgid "1 update"
+msgstr "1 mise à jour"
+
+#: src/anduinos_store/installed_page.py:104
+#, python-format
+msgid "%d updates"
+msgstr "%d mises à jour"
+
+#: src/anduinos_store/installed_page.py:113
+msgid "Updating installed Flatpak apps..."
+msgstr "Mise à jour des applications Flatpak installées…"
+
+#: src/anduinos_store/installed_page.py:115
+msgid "Checking Flathub for available Flatpak updates..."
+msgstr "Recherche des mises à jour Flatpak sur Flathub…"
+
+#: src/anduinos_store/installed_page.py:118
+msgid "1 installed Flatpak app has a newer version available"
+msgstr "1 application Flatpak installée dispose d'une nouvelle version"
+
+#: src/anduinos_store/installed_page.py:120
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available"
+msgstr "%d applications Flatpak installées disposent d'une nouvelle version"
+
+#: src/anduinos_store/installed_page.py:123
+msgid "All installed Flatpak apps are up to date"
+msgstr "Toutes les applications Flatpak installées sont à jour"
+
+#: src/anduinos_store/installed_page.py:125
+msgid "Check for newer versions of your installed Flathub apps anytime"
+msgstr "Vérifiez à tout moment les nouvelles versions de vos applications Flathub"
+
+#: src/anduinos_store/installed_page.py:136
+msgid "Check Updates"
+msgstr "Vérifier"
+
+#: src/anduinos_store/installed_page.py:144
+msgid "Updating..."
+msgstr "Mise à jour…"
+
+#: src/anduinos_store/installed_page.py:146
+msgid "Up to Date"
+msgstr "À jour"
+
+#: src/anduinos_store/installed_page.py:148
+#, python-format
+msgid "Update All (%d)"
+msgstr "Tout mettre à jour (%d)"
+
+#: src/anduinos_store/installed_page.py:150
+msgid "Update All Flatpaks"
+msgstr "Mettre à jour les Flatpak"
+
+#: src/anduinos_store/installed_page.py:164
+#, python-format
+msgid "Updates Available (%d)"
+msgstr "Mises à jour disponibles (%d)"
+
+#: src/anduinos_store/installed_page.py:190
+msgid "Update ready"
+msgstr "Mise à jour prête"
+
+#: src/anduinos_store/installed_page.py:220
+#, python-format
+msgid "Installed Flatpak Apps (%d)"
+msgstr "Applications Flatpak installées (%d)"
+
+#: src/anduinos_store/models.py:225
+msgid "CREATOR STUDIO"
+msgstr "STUDIO CRÉATIF"
+
+#: src/anduinos_store/models.py:226
+msgid "Everything You Need to Create"
+msgstr "Tout pour donner vie à vos créations"
+
+#: src/anduinos_store/models.py:227
+msgid "3D modeling, painting, video editing & live streaming"
+msgstr "Modélisation 3D, peinture, montage vidéo et streaming en direct"
+
+#: src/anduinos_store/models.py:243
+msgid "PLAY ON LINUX"
+msgstr "JOUER SUR LINUX"
+
+#: src/anduinos_store/models.py:244
+msgid "Gaming Powerhouse"
+msgstr "Le jeu à pleine puissance"
+
+#: src/anduinos_store/models.py:245
+msgid "Steam, Epic, Minecraft, Proton & classic emulators"
+msgstr "Steam, Epic, Minecraft, Proton et émulateurs classiques"
+
+#: src/anduinos_store/models.py:264
+msgid "NEW TO ANDUINOS"
+msgstr "NOUVEAU SUR ANDUINOS"
+
+#: src/anduinos_store/models.py:265
+msgid "Windows Switcher Essentials"
+msgstr "L'essentiel après Windows"
+
+#: src/anduinos_store/models.py:266
+msgid "Fast, trusted native tools for work, notes & files"
+msgstr "Des outils natifs rapides et fiables pour le travail, les notes et les fichiers"
+
+#: src/anduinos_store/models.py:417
+msgid "Proprietary"
+msgstr "Propriétaire"
+
+#: src/anduinos_store/models.py:421
+msgid "Custom License"
+msgstr "Licence personnalisée"
+
+#: src/anduinos_store/transactions.py:217
+#, python-format
+msgid "Installing %s"
+msgstr "Installation de %s"
+
+#: src/anduinos_store/transactions.py:219
+#, python-format
+msgid "Uninstalling %s"
+msgstr "Désinstallation de %s"
+
+#: src/anduinos_store/transactions.py:221
+#, python-format
+msgid "Updating %s"
+msgstr "Mise à jour de %s"
+
+#: src/anduinos_store/transactions.py:223
+msgid "Updating Flatpak apps"
+msgstr "Mise à jour des applications Flatpak"
+
+#: src/anduinos_store/transactions.py:292
+msgid "Administrator permission is required"
+msgstr "Autorisation administrateur requise"
+
+#: src/anduinos_store/transactions.py:300
+msgid "Could not reach Flathub — check your network"
+msgstr "Impossible de joindre Flathub — vérifiez votre réseau"
+
+#: src/anduinos_store/transactions.py:403
+msgid "All Flatpak Apps"
+msgstr "Toutes les applications Flatpak"
+
+#: src/anduinos_store/transactions.py:496
+msgid "Missing application ID"
+msgstr "Identifiant d'application manquant"
+
+#: src/anduinos_store/transactions.py:648
+#, python-format
+msgid "flatpak exited with status %d"
+msgstr "flatpak s'est terminé avec le code %d"
+
+#: src/anduinos_store/transactions.py:652
+msgid "flatpak command not found"
+msgstr "Commande flatpak introuvable"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Work & Office"
+msgstr "Travail & Bureau"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Office, Notes & PDFs"
+msgstr "Bureautique, notes et PDF"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Create & Media"
+msgstr "Création & Médias"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Video, 3D, Art & Audio"
+msgstr "Vidéo, 3D, art et audio"
+
+#: src/anduinos_store/widgets.py:28
+msgid "Develop"
+msgstr "Développement"
+
+#: src/anduinos_store/widgets.py:28
+msgid "IDEs, Containers & APIs"
+msgstr "IDE, conteneurs et API"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Play & Games"
+msgstr "Jeux"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Steam, Emulators & Indie"
+msgstr "Steam, émulateurs et indés"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Chat & Web"
+msgstr "Discussion & Web"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Messengers, Mail & Web"
+msgstr "Messageries, e-mail et web"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Utilities"
+msgstr "Utilitaires"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Passwords, System & Files"
+msgstr "Mots de passe, système et fichiers"
+
+#: src/anduinos_store/widgets.py:561
+#, python-format
+msgid "Open %s"
+msgstr "Ouvrir %s"
+
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
+#: src/anduinos_store/window.py:699
+msgid "Installed"
+msgstr "Installé"
+
+#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+msgid "Flathub · AnduinOS"
+msgstr "Flathub · AnduinOS"
+
+#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
+#: src/anduinos_store/window.py:696
+msgid "Discover"
+msgstr "Découvrir"
+
+#: src/anduinos_store/window.py:246
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: src/anduinos_store/window.py:248
+msgid "System Apps"
+msgstr "Apps système"
+
+#: src/anduinos_store/window.py:255
+msgid "CATEGORIES"
+msgstr "CATÉGORIES"
+
+#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+msgid "Working..."
+msgstr "En cours…"
+
+#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+msgid "Cancel active task"
+msgstr "Annuler la tâche en cours"
+
+#: src/anduinos_store/window.py:384
+msgid "Toggle Sidebar"
+msgstr "Afficher/masquer le panneau latéral"
+
+#: src/anduinos_store/window.py:401
+msgid "Search Flathub apps or Windows software..."
+msgstr "Rechercher des apps Flathub ou logiciels Windows…"
+
+#: src/anduinos_store/window.py:403
+msgid "Search Flathub apps..."
+msgstr "Rechercher des apps Flathub…"
+
+#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#, python-format
+msgid "%(downloads)s downloads · %(verified)s verified"
+msgstr "%(downloads)s téléchargements · %(verified)s vérifiées"
+
+#: src/anduinos_store/window.py:495
+#, python-format
+msgid "Flathub · %s apps"
+msgstr "Flathub · %s applications"
+
+#: src/anduinos_store/window.py:589
+msgid "Search"
+msgstr "Recherche"
+
+#: src/anduinos_store/window.py:604
+msgid "No matching Flathub apps"
+msgstr "Aucune application Flathub correspondante"
+
+#: src/anduinos_store/window.py:606
+msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+msgstr "Essayez un autre nom ou recherchez une application Windows comme Photoshop, Notepad++, CPU-Z, IDM ou 7-Zip."
+
+#: src/anduinos_store/window.py:612
+#, python-format
+msgid "1 result for \"%(query)s\""
+msgstr "1 résultat pour « %(query)s »"
+
+#: src/anduinos_store/window.py:614
+#, python-format
+msgid "%(count)d results for \"%(query)s\""
+msgstr "%(count)d résultats pour « %(query)s »"
+
+#: src/anduinos_store/window.py:644
+#, python-format
+msgid "Looking for a Windows app matching \"%s\"?"
+msgstr "Vous cherchez une application Windows comme « %s » ?"
+
+#: src/anduinos_store/window.py:654
+#, python-format
+msgid "%(target)s → Native Linux app on Flathub: %(app)s"
+msgstr "%(target)s → Application Linux native sur Flathub : %(app)s"
+
+#: src/anduinos_store/window.py:662
+msgid "Inspect"
+msgstr "Voir"
+
+#: src/anduinos_store/window.py:717
+msgid "Ranked by Flathub Popularity"
+msgstr "Classées par popularité Flathub"
+
+#: src/anduinos_store/window.py:719
+msgid "Top Picks"
+msgstr "Meilleurs choix"
+
+#: src/anduinos_store/window.py:735
+msgid "Companion integration connects here once the companion service is active."
+msgstr "L'intégration compagnon se connecte ici dès que le service compagnon est actif."
+
+#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#, python-format
+msgid "Cancelling %s..."
+msgstr "Annulation de %s…"
+
+#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#, python-format
+msgid "%s is already in the queue"
+msgstr "%s est déjà dans la file d'attente"
+
+#: src/anduinos_store/window.py:796
+#, python-format
+msgid "Launching %s..."
+msgstr "Lancement de %s…"
+
+#: src/anduinos_store/window.py:798
+#, python-format
+msgid "Could not launch %(app)s: %(err)s"
+msgstr "Impossible de lancer %(app)s : %(err)s"
+
+#: src/anduinos_store/window.py:803
+#, python-format
+msgid "Uninstall %s?"
+msgstr "Désinstaller %s ?"
+
+#: src/anduinos_store/window.py:804
+#, python-format
+msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
+msgstr "Cela supprimera %(app)s de votre système. Vos fichiers personnels et votre configuration restent intacts."
+
+#: src/anduinos_store/window.py:845
+msgid "Could not check for updates — check your network"
+msgstr "Impossible de vérifier les mises à jour — vérifiez votre réseau"
+
+#: src/anduinos_store/window.py:853
+msgid "All Flatpak apps are up to date"
+msgstr "Toutes les applications Flatpak sont à jour"
+
+#: src/anduinos_store/window.py:855
+msgid "1 Flatpak update available"
+msgstr "1 mise à jour Flatpak disponible"
+
+#: src/anduinos_store/window.py:857
+#, python-format
+msgid "%d Flatpak updates available"
+msgstr "%d mises à jour Flatpak disponibles"
+
+#: src/anduinos_store/window.py:864
+msgid "Flatpak update is already in progress"
+msgstr "Une mise à jour Flatpak est déjà en cours"
+
+#: src/anduinos_store/window.py:879
+#, python-format
+msgid "%(pct)d%% · %(queued)d queued"
+msgstr "%(pct)d%% · %(queued)d en file"
+
+#: src/anduinos_store/window.py:934
+#, python-format
+msgid "Cancelled %s"
+msgstr "Annulé : %s"
+
+#: src/anduinos_store/window.py:936
+msgid "Operation failed"
+msgstr "Échec de l'opération"
+
+#: src/anduinos_store/window.py:938
+#, python-format
+msgid "%(action)s failed: %(err)s"
+msgstr "%(action)s a échoué : %(err)s"
+
+#: src/anduinos_store/window.py:975
+#, python-format
+msgid "Installed %s"
+msgstr "%s installé"
+
+#: src/anduinos_store/window.py:977
+#, python-format
+msgid "Uninstalled %s"
+msgstr "%s désinstallé"
+
+#: src/anduinos_store/window.py:979
+#, python-format
+msgid "Updated %s"
+msgstr "%s mis à jour"
+
+#: src/anduinos_store/window.py:982
+msgid "All Flatpak apps updated"
+msgstr "Toutes les applications Flatpak ont été mises à jour"
+
+#: src/anduinos_store/window.py:1025
+#, python-format
+msgid "Install %s?"
+msgstr "Installer %s ?"
+
+#: src/anduinos_store/window.py:1026
+#, python-format
+msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr "Installer ce paquet Flatpak depuis %s dans l'installation Flatpak du système ?"
