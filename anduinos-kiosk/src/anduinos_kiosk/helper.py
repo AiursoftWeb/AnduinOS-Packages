@@ -21,11 +21,9 @@ from .config import (
 )
 from .license_gate import LicenseError, require_pro_license_exact
 from .system_ops import (
-    build_target_exec,
-    detect_browser_installed,
     detect_gnome_kiosk_installed,
-    detect_mpv_installed,
     find_kiosk_grubenv,
+    has_system_flatpak,
     is_btrfs_root,
     is_kiosk_active,
     is_kiosk_boot,
@@ -116,20 +114,20 @@ def _create_readonly_snapshot(source_mount: str, snapshot_name: str) -> Path:
 
 
 def _preflight_dependencies(cfg: KioskConfig) -> None:
-    if cfg.session_mode == "single_app" and not detect_gnome_kiosk_installed():
+    if cfg.session == "kiosk" and not detect_gnome_kiosk_installed():
         raise RuntimeError("gnome-kiosk is not installed. Reinstall the anduinos-kiosk package.")
-    if cfg.target.type == "web":
-        if not detect_browser_installed(cfg.target.browser):
-            raise RuntimeError(f"Selected web browser '{cfg.target.browser}' is not installed.")
-    elif cfg.target.type in ("video", "music"):
-        if not detect_mpv_installed():
-            raise RuntimeError("mpv is not installed.")
-    elif cfg.target.type == "app":
-        argv = build_target_exec(cfg)
-        if not argv:
-            raise RuntimeError("Selected application has no executable command.")
-        if not Path(argv[0]).is_file() and not shutil.which(argv[0]):
-            raise RuntimeError(f"Application binary not found: {argv[0]}")
+    if cfg.launch_mode == "none":
+        return
+    argv = [tok for tok in cfg.command if tok.strip()]
+    if not argv:
+        raise RuntimeError("A launch command is required unless launch mode is 'none'.")
+    bin0 = argv[0]
+    if not Path(bin0).is_file() and not shutil.which(bin0):
+        raise RuntimeError(f"Executable not found: {bin0}")
+    if Path(bin0).name == "flatpak" and len(argv) >= 3 and argv[1] == "run":
+        app_id = next((tok for tok in argv[2:] if not tok.startswith("-")), "")
+        if app_id and not has_system_flatpak(app_id):
+            raise RuntimeError(f"System Flatpak application is not installed: {app_id}")
 
 
 def cmd_enable(raw_json: str, *, bypass_payment: bool = False, reboot: bool = False) -> dict:

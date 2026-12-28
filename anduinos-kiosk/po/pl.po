@@ -24,14 +24,6 @@ msgstr "0 zapisów SSD"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "Konto i klucz wyjścia"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "Izolacja konta i hasło wyjścia"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "Aktywna sesja kiosku"
@@ -80,11 +72,6 @@ msgid ""
 msgstr ""
 "Automatyczne logowanie na dedykowanego użytkownika bez sudo. Otwórz ponownie „Tryb kiosku” z menu aplikacji w dowolnej chwili, aby wyjść."
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr ""
-"Automatycznie uruchom ponownie aplikację po zamknięciu lub awarii (Watchdog)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr ""
@@ -121,10 +108,6 @@ msgstr "Anuluj"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "Wybierz awatar"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "Wybierz gotowy scenariusz"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -258,10 +241,6 @@ msgstr "Wyjdź z trybu kiosku i uruchom ponownie"
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "Hasło wyjścia (co najmniej 4 znaki)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "Hasło wyjścia nie jest jeszcze ustawione (Krok 3)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -418,10 +397,6 @@ msgid ""
 msgstr ""
 "Montuje wzorcową migawkę tylko do odczytu + RAM tmpfs dla / i /var/log; odporne na nagłe odcięcie zasilania"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "Odtwarzacz muzyki (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "Nigdy nie usypiaj ani nie wygaszaj ekranu na zasilaniu sieciowym"
@@ -496,10 +471,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Blokuj zapis na dysku systemowym (OverlayFS · 0 zapisu SSD)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "Ochrona i uruchamianie"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "Chroni konsole przenośne i laptopy po odłączeniu zasilacza"
@@ -543,10 +514,6 @@ msgstr ""
 msgid "Scenario"
 msgstr "Scenariusz"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "Scenariusz i cel"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "Wybierz istniejącego użytkownika bez sudo"
@@ -576,10 +543,6 @@ msgstr "Uruchom wyciszone"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, symulatory i Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "Ochrona dysku i gotowość do startu"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "Ochrona dysku systemowego"
@@ -592,15 +555,6 @@ msgstr "Zmień ten komputer w dedykowane urządzenie"
 msgid "Unknown"
 msgstr "Nieznane"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"Użytkownik: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Nazwa użytkownika (małe litery, np. kiosk lub chess)"
@@ -608,10 +562,6 @@ msgstr "Nazwa użytkownika (małe litery, np. kiosk lub chess)"
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Zweryfikowano. Ponowne uruchamianie zwykłego pulpitu…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "Pętla wideo / zdjęć (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -628,10 +578,6 @@ msgstr "Strona WWW / panel"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Adres URL (np. https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "Co ma uruchamiać się automatycznie?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -673,3 +619,94 @@ msgid ""
 "{name} is not installed on this computer yet. Download and install it now so Kiosk Mode can run 100% offline?"
 msgstr ""
 "Pakiet {name} nie jest jeszcze zainstalowany na tym komputerze. Pobrać i zainstalować go teraz, aby tryb kiosku działał w 100% offline?"
+
+msgid "Account & Launch"
+msgstr "Konto i uruchamianie"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "Izolacja konta, hasło wyjścia i uruchamianie"
+
+msgid "Advanced: Execution Primitives"
+msgstr "Zaawansowane: prymitywy wykonania"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "Wybierz ochronę i tryb pracy"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "Wybierz gotowy scenariusz"
+
+msgid "Command Lifecycle"
+msgstr "Cykl życia polecenia"
+
+msgid "Command to Execute"
+msgstr "Polecenie do wykonania"
+
+msgid "Desktop Environment"
+msgstr "Środowisko pulpitu"
+
+msgid "Desktop Only"
+msgstr "Tylko pulpit"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "Czas wyświetlania każdego obrazu w pokazie slajdów"
+
+msgid "Execution Mode"
+msgstr "Tryb wykonania"
+
+msgid "Full Desktop"
+msgstr "Pełny pulpit"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "Sprawdź lub dostosuj powłokę sesji, polecenie i cykl życia"
+
+msgid "Keep Alive"
+msgstr "Podtrzymuj działanie"
+
+msgid "Kiosk Fullscreen"
+msgstr "Pełnoekranowy kiosk"
+
+msgid "Music Loop (mpv)"
+msgstr "Pętla muzyki (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "Pokaz zdjęć (mpv)"
+
+msgid "Protection & Mode"
+msgstr "Ochrona i tryb"
+
+msgid "Run Once"
+msgstr "Uruchom raz"
+
+msgid "Seconds per Photo"
+msgstr "Sekundy na zdjęcie"
+
+msgid "Set exit password below"
+msgstr "Ustaw hasło wyjścia poniżej"
+
+msgid "Startup Action"
+msgstr "Akcja startowa"
+
+msgid "Video Loop (mpv)"
+msgstr "Pętla wideo (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "Co ma uruchamiać się po rozruchu?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"Użytkownik: {u} · {p}\n"
+"{s} · {pw}"
+
+msgid "No AC Sleep"
+msgstr "Bez uśpienia AC"
+
+msgid "System Snapshot"
+msgstr "Migawka systemu"
+
+msgid "Never Sleep"
+msgstr "Nigdy nie usypiaj"

@@ -24,14 +24,6 @@ msgstr "ไม่เขียน SSD"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "บัญชีและรหัสออก"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "การแยกบัญชีและรหัสผ่านสำหรับออก"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "เซสชัน Kiosk ที่ใช้งานอยู่"
@@ -84,10 +76,6 @@ msgstr ""
 "เข้าสู่ระบบผู้ใช้เฉพาะแบบไม่มีสิทธิ์ sudo โดยอัตโนมัติ เปิดโหมด Kiosk จากเมนู"
 "แอปอีกครั้งได้ทุกเมื่อเพื่อออก"
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr "เปิดแอปพลิเคชันใหม่อัตโนมัติหากถูกปิดหรือหยุดทำงาน (Watchdog)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "กำหนดค่าอัตโนมัติตามชุดค่าที่เลือก — ขยายเพื่อปรับแต่งเอง"
@@ -126,10 +114,6 @@ msgstr "ยกเลิก"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "เลือกรูปประจำตัว"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "เลือกชุดรูปแบบการใช้งาน"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -274,10 +258,6 @@ msgstr "ออกจากโหมด Kiosk และรีบูต"
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "รหัสผ่านสำหรับออก (อย่างน้อย 4 ตัวอักษร)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "ยังไม่ได้ตั้งรหัสผ่านสำหรับออก (ขั้นตอนที่ 3)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -443,10 +423,6 @@ msgstr ""
 "เมานต์สแนปช็อตหลักแบบอ่านอย่างเดียว + RAM tmpfs สำหรับ / และ /var/log ทนทาน"
 "ต่อการถอดปลั๊กไฟกะทันหัน"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "เครื่องเล่นเพลง (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "ไม่พักเครื่องหรือดับหน้าจอเมื่อเสียบไฟ AC"
@@ -523,10 +499,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "ป้องกันการเขียนลงดิสก์ระบบ (OverlayFS อ่านอย่างเดียว · ไม่เขียน SSD)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "การป้องกันและเริ่มทำงาน"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "ปกป้องเครื่องเกมพกพาและโน้ตบุ๊กเมื่อถอดสายชาร์จ"
@@ -573,10 +545,6 @@ msgstr "ย้อนกลับสแนปช็อตหลักโฟลเ
 msgid "Scenario"
 msgstr "รูปแบบการใช้งาน"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "รูปแบบและเป้าหมาย"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "เลือกผู้ใช้แบบไม่มีสิทธิ์ sudo ที่มีอยู่"
@@ -606,10 +574,6 @@ msgstr "เริ่มต้นแบบปิดเสียง"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, เครื่องจำลอง และ Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "การป้องกันพื้นที่จัดเก็บและพร้อมเริ่มทำงาน"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "การป้องกันดิสก์ระบบ"
@@ -622,15 +586,6 @@ msgstr "เปลี่ยนพีซีเครื่องนี้ให้
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"ผู้ใช้: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "ชื่อผู้ใช้ (ตัวพิมพ์เล็ก เช่น kiosk หรือ chess)"
@@ -638,10 +593,6 @@ msgstr "ชื่อผู้ใช้ (ตัวพิมพ์เล็ก เ
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "ยืนยันแล้ว กำลังรีบูตเข้าสู่เดสก์ท็อปปกติ…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "เล่นวิดีโอ / รูปภาพวนซ้ำ (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -658,10 +609,6 @@ msgstr "หน้าเว็บ / แดชบอร์ด"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "URL เว็บ (เช่น https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "ควรเปิดสิ่งใดโดยอัตโนมัติ?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -704,3 +651,94 @@ msgid ""
 msgstr ""
 "ยังไม่ได้ติดตั้ง {name} บนคอมพิวเตอร์เครื่องนี้ ต้องการดาวน์โหลดและติดตั้ง"
 "ตอนนี้เพื่อให้โหมด Kiosk ทำงานแบบออฟไลน์ 100% หรือไม่?"
+
+msgid "Account & Launch"
+msgstr "บัญชีและเริ่มทำงาน"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "การแยกบัญชี รหัสผ่านสำหรับออก และเริ่มทำงาน"
+
+msgid "Advanced: Execution Primitives"
+msgstr "ขั้นสูง: องค์ประกอบการรัน"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "เลือกการป้องกันและโหมดการทำงาน"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "เลือกสูตรสำเร็จพร้อมใช้งาน"
+
+msgid "Command Lifecycle"
+msgstr "วงจรชีวิตของคำสั่ง"
+
+msgid "Command to Execute"
+msgstr "คำสั่งที่จะรัน"
+
+msgid "Desktop Environment"
+msgstr "สภาพแวดล้อมเดสก์ท็อป"
+
+msgid "Desktop Only"
+msgstr "เฉพาะเดสก์ท็อป"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "ระยะเวลาแสดงภาพแต่ละภาพในโหมดสไลด์โชว์"
+
+msgid "Execution Mode"
+msgstr "โหมดการทำงาน"
+
+msgid "Full Desktop"
+msgstr "เดสก์ท็อปเต็มรูปแบบ"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "ตรวจสอบหรือปรับแต่งเชลล์เซสชัน คำสั่ง และวงจรชีวิตโดยละเอียด"
+
+msgid "Keep Alive"
+msgstr "ทำงานต่อเนื่อง"
+
+msgid "Kiosk Fullscreen"
+msgstr "Kiosk เต็มหน้าจอ"
+
+msgid "Music Loop (mpv)"
+msgstr "เล่นเพลงวนซ้ำ (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "สไลด์โชว์รูปภาพ (mpv)"
+
+msgid "Protection & Mode"
+msgstr "การป้องกันและโหมด"
+
+msgid "Run Once"
+msgstr "รันครั้งเดียว"
+
+msgid "Seconds per Photo"
+msgstr "วินาทีต่อภาพ"
+
+msgid "Set exit password below"
+msgstr "ตั้งรหัสผ่านสำหรับออกด้านล่าง"
+
+msgid "Startup Action"
+msgstr "การทำงานเมื่อเริ่มต้น"
+
+msgid "Video Loop (mpv)"
+msgstr "เล่นวิดีโอวนซ้ำ (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "ควรรันสิ่งใดหลังบูตเครื่อง?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"ผู้ใช้: {u} · {p}\n"
+"{s} · {pw}"
+
+msgid "No AC Sleep"
+msgstr "ไม่พักเมื่อเสียบปลั๊ก"
+
+msgid "System Snapshot"
+msgstr "สแนปช็อตระบบ"
+
+msgid "Never Sleep"
+msgstr "ห้ามพักเครื่อง"

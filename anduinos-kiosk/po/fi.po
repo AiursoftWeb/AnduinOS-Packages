@@ -24,14 +24,6 @@ msgstr "0-kirjoitus SSD"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSKI"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "Tili ja poistumisnäppäin"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "Tilin eristys ja poistumissalasana"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "Aktiivinen kioski-istunto"
@@ -84,10 +76,6 @@ msgstr ""
 "Kirjautuu automaattisesti erilliselle sudo-oikeudettomalle käyttäjälle. Avaa "
 "Kioskitila sovellusvalikosta milloin tahansa poistuaksesi."
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr "Käynnistä sovellus uudelleen, jos se suljetaan tai kaatuu (Watchdog)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "Määritetty automaattisesti valitun esiasetuksen mukaan — laajenna mukauttaaksesi"
@@ -127,10 +115,6 @@ msgstr "Peruuta"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "Valitse avatar"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "Valitse käyttötilanteen esiasetus"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -278,10 +262,6 @@ msgstr "Poistu Kioskitilasta ja käynnistä uudelleen"
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "Poistumissalasana (vähintään 4 merkkiä)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "Poistumissalasanaa ei ole vielä asetettu (Vaihe 3)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -448,10 +428,6 @@ msgstr ""
 "Liittää vain luku -muotoisen kultatilannevedoksen + RAM tmpfs:n hakemistoille "
 "/ ja /var/log; kestää virtajohdon irrotuksen"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "Musiikkisoitin (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "Älä koskaan mene lepotilaan tai sammuta näyttöä verkkovirralla"
@@ -528,10 +504,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Estä kirjoitukset järjestelmälevylle (OverlayFS vain luku · 0 SSD-kirjoitusta)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "Suojaus ja käynnistys"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "Suojaa käsikonsolit ja kannettavat, kun virtajohto on irrotettu"
@@ -579,10 +551,6 @@ msgstr "Palauta käyttäjän kotikansion kultatilannevedos käynnistyksessä (Ei
 msgid "Scenario"
 msgstr "Käyttötilanne"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "Käyttötilanne ja kohde"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "Valitse olemassa oleva sudo-oikeudeton käyttäjä"
@@ -612,10 +580,6 @@ msgstr "Käynnistä mykistettynä"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, simulaattorit ja Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "Tallennussuojaus ja valmiina käynnistykseen"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "Järjestelmälevyn suojaus"
@@ -628,15 +592,6 @@ msgstr "Muuta tämä tietokone erikoislaitteeksi"
 msgid "Unknown"
 msgstr "Tuntematon"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"Käyttäjä: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Käyttäjänimi (pienillä kirjaimilla, esim. kiosk tai chess)"
@@ -644,10 +599,6 @@ msgstr "Käyttäjänimi (pienillä kirjaimilla, esim. kiosk tai chess)"
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Vahvistettu. Käynnistetään normaaliin työpöytään…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "Video-/kuvasilmukka (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -664,10 +615,6 @@ msgstr "Verkkosivu / koontinäyttö"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Verkko-osoite (esim. https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "Mikä käynnistetään automaattisesti?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -710,3 +657,94 @@ msgid ""
 msgstr ""
 "{name} ei ole vielä asennettu tähän tietokoneeseen. Ladataanko ja asennetaanko "
 "se nyt, jotta Kioskitila voi toimia 100 % ilman verkkoyhteyttä?"
+
+msgid "Account & Launch"
+msgstr "Tili ja käynnistys"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "Tilin eristys, poistumissalasana ja käynnistys"
+
+msgid "Advanced: Execution Primitives"
+msgstr "Edistynyt: suoritusprimitiivit"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "Valitse suojaus ja toimintatila"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "Valitse käyttövalmis malli"
+
+msgid "Command Lifecycle"
+msgstr "Komennon elinkaari"
+
+msgid "Command to Execute"
+msgstr "Suoritettava komento"
+
+msgid "Desktop Environment"
+msgstr "Työpöytäympäristö"
+
+msgid "Desktop Only"
+msgstr "Vain työpöytä"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "Kunkin kuvan näyttöaika diaesitystilassa"
+
+msgid "Execution Mode"
+msgstr "Suoritustila"
+
+msgid "Full Desktop"
+msgstr "Täysi työpöytä"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "Tarkastele tai mukauta tarkkaa istuntokomentotulkkia, komentoa ja elinkaarta"
+
+msgid "Keep Alive"
+msgstr "Pidä käynnissä"
+
+msgid "Kiosk Fullscreen"
+msgstr "Kioski koko näytössä"
+
+msgid "Music Loop (mpv)"
+msgstr "Musiikkisilmukka (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "Kuvadiaesitys (mpv)"
+
+msgid "Protection & Mode"
+msgstr "Suojaus ja tila"
+
+msgid "Run Once"
+msgstr "Suorita kerran"
+
+msgid "Seconds per Photo"
+msgstr "Sekuntia kuvaa kohden"
+
+msgid "Set exit password below"
+msgstr "Aseta poistumissalasana alla"
+
+msgid "Startup Action"
+msgstr "Käynnistystoiminto"
+
+msgid "Video Loop (mpv)"
+msgstr "Videosilmukka (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "Mitä suoritetaan käynnistyksen jälkeen?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"Käyttäjä: {u} · {p}\n"
+"{s} · {pw}"
+
+msgid "No AC Sleep"
+msgstr "Ei virta-unta"
+
+msgid "System Snapshot"
+msgstr "Järjestelmätilanne"
+
+msgid "Never Sleep"
+msgstr "Ei koskaan unta"

@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -f /run/anduinos-kiosk/desktop-autostart ] || exit 0
+exec /usr/libexec/anduinos-kiosk/session-runner --desktop-autostart
