@@ -303,13 +303,15 @@ def make_async_media_frame(
     width: int,
     height: int,
     *,
+    min_width: int = -1,
     frameless: bool = False,
     smart_fit: bool = True,
 ) -> Gtk.Widget:
     """Smart aspect-ratio screenshot frame with seamless dominant-color frosted fallback."""
     frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     frame.add_css_class("shot-frame-frameless" if frameless else "shot-frame")
-    frame.set_size_request(width, height)
+    frame.set_size_request(min_width, height)
+    frame.set_hexpand(True)
     frame.set_overflow(Gtk.Overflow.HIDDEN)
 
     fallback = make_dominant_fallback_canvas(app, width, height, frameless=frameless)

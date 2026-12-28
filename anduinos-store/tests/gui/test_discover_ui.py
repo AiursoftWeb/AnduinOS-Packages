@@ -306,6 +306,9 @@ class AppCenterGuiTests(unittest.TestCase):
             ]
             self.assertEqual(win.discover_builder.rendered_sections, expected_sections)
 
+            # Concise live Flathub footer fits 248px sidebar without ellipsis
+            self.assertEqual(win.footer_lbl.get_text(), "5.25B downloads · 2,336 verified")
+
             # Lazy load more appends both preset spotlight rows then hides button
             self.assertTrue(win.discover_builder.load_next_spotlight())
             self.assertTrue(win.discover_builder.load_next_spotlight())
@@ -387,35 +390,61 @@ class AppCenterGuiTests(unittest.TestCase):
             self.assertIn("updates", win._nav_rows)
             self.assertIn("system_apps", win._nav_rows)
 
+            win.select_nav("cat:develop")
+            _pump()
+            self.assertIs(win.nav_list.get_selected_row(), win._nav_rows["cat:develop"])
+
             win.search_entry.set_text("photoshop")
             win.run_search_now()
             _pump()
+            # Active search clears sidebar category highlight so users know search is global
+            self.assertIsNone(win.nav_list.get_selected_row())
             first = win.content_box.get_first_child()
             self.assertIsNotNone(first)
             self.assertTrue(first.has_css_class("exe-banner-card"))
 
-            # Clearing search restores Discover cleanly
+            # Clearing search restores previous navigation highlight cleanly
             win.search_entry.set_text("")
             win.run_search_now()
             _pump()
-            self.assertEqual(win.current_nav, "discover")
+            self.assertEqual(win.current_nav, "cat:develop")
+            self.assertIs(win.nav_list.get_selected_row(), win._nav_rows["cat:develop"])
         finally:
             win.close()
             _pump()
             engine.close()
 
-    def test_window_minimum_width_never_exceeds_default_width(self) -> None:
+    def test_window_minimum_width_fits_narrow_desktop_without_clipping(self) -> None:
         engine = _StubEngine(self.tmp_path / "width", with_live_feeds=True)
         win = StoreWindow(self.app, engine=engine, auto_load=False)
         try:
-            for nav in ("discover", "installed", "cat:create", "col:linux-gaming"):
+            navs = (
+                "discover",
+                "installed",
+                "cat:work",
+                "cat:create",
+                "cat:develop",
+                "cat:play",
+                "cat:chat",
+                "cat:utilities",
+                "col:creator-studio",
+                "col:linux-gaming",
+                "col:windows-switchers",
+            )
+            for nav in navs:
                 win.select_nav(nav)
                 _pump()
+                content_min_w, _c_nat, _c1, _c2 = win.content_box.measure(Gtk.Orientation.HORIZONTAL, -1)
+                self.assertLessEqual(
+                    content_min_w,
+                    740,
+                    f"Page {nav!r} content_box min width {content_min_w}px risks clipping at 820px narrow window",
+                )
                 min_w, _nat_w, _b1, _b2 = win.measure(Gtk.Orientation.HORIZONTAL, -1)
                 self.assertLessEqual(
                     min_w,
-                    1280,
-                    f"Page {nav!r} minimum width {min_w}px exceeds default window width",
+                    800,
+                    f"Page {nav!r} window min width {min_w}px exceeds narrow desktop threshold",
                 )
         finally:
             win.close()
