@@ -1,0 +1,404 @@
+"""Dynamic Flatpak environment inspection (remotes, AppStream paths, installed apps, updates)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import glob
+import os
+import pathlib
+import subprocess
+from typing import Callable
+
+from .models import FlatpakRemote, InstalledFlatpak, PermissionBadge
+
+SYSTEM_FLATPAK_ROOT = pathlib.Path("/var/lib/flatpak")
+
+
+@dataclass(frozen=True)
+class AppStreamSource:
+    remote_name: str
+    scope: str  # "system" or "user"
+    xml_path: pathlib.Path
+    icons_dir: pathlib.Path | None
+
+
+RunCommand = Callable[[list[str], float], subprocess.CompletedProcess[str]]
+
+
+def _default_run(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=False,
+    )
+
+
+class FlatpakEnvironment:
+    """Inspects host Flatpak remotes, AppStream catalogs, installed apps, and pending updates."""
+
+    def __init__(
+        self,
+        *,
+        system_root: pathlib.Path = SYSTEM_FLATPAK_ROOT,
+        user_root: pathlib.Path | None = None,
+        runner: RunCommand | None = None,
+    ) -> None:
+        self.system_root = pathlib.Path(system_root)
+        if user_root is None:
+            xdg_data = os.environ.get("XDG_DATA_HOME")
+            base = pathlib.Path(xdg_data) if xdg_data else (pathlib.Path.home() / ".local/share")
+            self.user_root = base / "flatpak"
+        else:
+            self.user_root = pathlib.Path(user_root)
+        self._run = runner or _default_run
+
+    def list_remotes(self, *, include_user: bool = True, include_disabled: bool = False) -> list[FlatpakRemote]:
+        """Dynamically enumerate Flatpak remotes via `flatpak remotes --system` (and `--user`)."""
+        remotes: list[FlatpakRemote] = []
+        seen: set[tuple[str, str]] = set()
+        scopes = ["system", "user"] if include_user else ["system"]
+
+        for scope in scopes:
+            cmd = [
+                "flatpak",
+                "remotes",
+                f"--{scope}",
+                "--show-disabled",
+                "--columns=name,url,title,options",
+            ]
+            try:
+                proc = self._run(cmd, 5.0)
+            except Exception:
+                continue
+            if proc.returncode != 0:
+                continue
+
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                parts = line.split("\t")
+                name = parts[0].strip()
+                if not name:
+                    continue
+                url = parts[1].strip() if len(parts) > 1 else ""
+                title = parts[2].strip() if len(parts) > 2 else ""
+                options = parts[3].strip().lower() if len(parts) > 3 else ""
+                disabled = "disabled" in options.split(",") or "disabled" in options.split()
+                if disabled and not include_disabled:
+                    continue
+                key = (scope, name)
+                if key in seen:
+                    continue
+                seen.add(key)
+                remotes.append(
+                    FlatpakRemote(
+                        name=name,
+                        url=url,
+                        title=title,
+                        scope=scope,
+                        disabled=disabled,
+                    )
+                )
+
+        # Fallback: if flatpak CLI is unavailable or returned nothing, scan filesystem remotes
+        if not remotes:
+            for scope, root in (("system", self.system_root), ("user", self.user_root)):
+                if scope == "user" and not include_user:
+                    continue
+                as_root = root / "appstream"
+                if not as_root.is_dir():
+                    continue
+                for child in sorted(as_root.iterdir()):
+                    if child.is_dir() and (scope, child.name) not in seen:
+                        seen.add((scope, child.name))
+                        remotes.append(FlatpakRemote(name=child.name, url="", scope=scope))
+
+        return remotes
+
+    def find_appstream_sources(self, *, include_user: bool = True) -> list[AppStreamSource]:
+        """Locate active `appstream.xml.gz` files for all enabled remotes (preferring system scope)."""
+        remotes = self.list_remotes(include_user=include_user, include_disabled=False)
+        sources: list[AppStreamSource] = []
+        seen_paths: set[pathlib.Path] = set()
+
+        # Put Flathub-compatible system remotes first so Flathub metadata wins ties
+        ordered = sorted(
+            remotes,
+            key=lambda r: (0 if r.scope == "system" else 1, 0 if r.is_flathub_compatible else 1, r.name),
+        )
+
+        for remote in ordered:
+            root = self.system_root if remote.scope == "system" else self.user_root
+            as_base = root / "appstream" / remote.name
+            if not as_base.is_dir():
+                continue
+
+            patterns = [
+                str(as_base / "*" / "active" / "appstream.xml.gz"),
+                str(as_base / "*" / "*" / "appstream.xml.gz"),
+            ]
+            found_xml: pathlib.Path | None = None
+            for pat in patterns:
+                matches = sorted(glob.glob(pat))
+                if matches:
+                    found_xml = pathlib.Path(matches[0])
+                    break
+
+            if found_xml is None or found_xml in seen_paths or not found_xml.is_file():
+                continue
+            seen_paths.add(found_xml)
+            icons_dir = found_xml.parent / "icons"
+            sources.append(
+                AppStreamSource(
+                    remote_name=remote.name,
+                    scope=remote.scope,
+                    xml_path=found_xml,
+                    icons_dir=icons_dir if icons_dir.is_dir() else None,
+                )
+            )
+
+        return sources
+
+    def list_installed_apps(self) -> dict[str, InstalledFlatpak]:
+        """Return installed Flatpak apps across system + user, deduplicated (system wins ties)."""
+        found: dict[str, InstalledFlatpak] = {}
+        try:
+            proc = self._run(
+                [
+                    "flatpak",
+                    "list",
+                    "--app",
+                    "--columns=application,installation,version,size,origin",
+                ],
+                8.0,
+            )
+            if proc.returncode != 0:
+                return found
+            for line in proc.stdout.splitlines():
+                if not line.strip():
+                    continue
+                parts = line.split("\t")
+                app_id = parts[0].strip()
+                if not app_id:
+                    continue
+                raw_scope = parts[1].strip().lower() if len(parts) > 1 else "system"
+                scope = "user" if raw_scope.startswith("user") else "system"
+                version = parts[2].strip() if len(parts) > 2 else ""
+                size = parts[3].strip() if len(parts) > 3 else ""
+                origin = parts[4].strip() if len(parts) > 4 else "flathub"
+
+                existing = found.get(app_id)
+                if existing is not None and existing.scope == "system" and scope == "user":
+                    continue
+                found[app_id] = InstalledFlatpak(
+                    app_id=app_id,
+                    scope=scope,
+                    version=version,
+                    size=size,
+                    origin=origin or "flathub",
+                )
+        except Exception:
+            pass
+        return found
+
+    def list_available_updates(self) -> set[str]:
+        """Return app_ids with pending Flatpak updates (best-effort, zero daemon)."""
+        updates: set[str] = set()
+        for scope_flag in ("--system", "--user"):
+            try:
+                proc = self._run(
+                    ["flatpak", "remote-ls", scope_flag, "--updates", "--app", "--columns=application"],
+                    12.0,
+                )
+                if proc.returncode != 0:
+                    continue
+                for line in proc.stdout.splitlines():
+                    aid = line.strip()
+                    if aid:
+                        updates.add(aid)
+            except Exception:
+                continue
+        return updates
+
+    def get_installed_permissions(self, app_id: str) -> list[PermissionBadge]:
+        """Parse `flatpak info --show-permissions` into human-readable PermissionBadges."""
+        try:
+            proc = self._run(["flatpak", "info", "--show-permissions", app_id], 4.0)
+            if proc.returncode != 0 or not proc.stdout.strip():
+                return []
+        except Exception:
+            return []
+        return parse_flatpak_keyfile_permissions(proc.stdout)
+
+
+def parse_flatpak_keyfile_permissions(keyfile_text: str) -> list[PermissionBadge]:
+    """Convert `flatpak info --show-permissions` INI text into 3-tier PermissionBadges."""
+    if not keyfile_text.strip():
+        return []
+
+    context: dict[str, list[str]] = {}
+    in_context = False
+    for line in keyfile_text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("[") and stripped.endswith("]"):
+            in_context = stripped == "[Context]"
+            continue
+        if in_context and "=" in stripped:
+            k, v = stripped.split("=", 1)
+            values = [item.strip() for item in v.split(";") if item.strip()]
+            context[k.strip()] = values
+
+    if not context:
+        # Fallback if simplified output without [Context] header was passed
+        text = keyfile_text
+        badges: list[PermissionBadge] = []
+        if "filesystems=" in text:
+            if "host" in text:
+                badges.append(
+                    PermissionBadge("broad", "Full system files", "Can read and write files across your computer", "drive-harddisk-symbolic")
+                )
+            elif "home" in text:
+                badges.append(
+                    PermissionBadge("standard", "Home folder access", "Can access files inside your home directory", "user-home-symbolic")
+                )
+            else:
+                badges.append(
+                    PermissionBadge("safe", "Scoped folder access", "Limited to specific user folders only", "folder-symbolic")
+                )
+        else:
+            badges.append(
+                PermissionBadge("safe", "Sandboxed storage", "Only accesses files you explicitly open", "security-high-symbolic")
+            )
+        if "network" in text:
+            badges.append(
+                PermissionBadge("standard", "Network access", "Can connect to the internet", "network-wireless-symbolic")
+            )
+        else:
+            badges.append(
+                PermissionBadge("safe", "Offline sandbox", "No internet access requested", "network-offline-symbolic")
+            )
+        return badges
+
+    return build_permission_badges(
+        filesystems=context.get("filesystems", []),
+        shared=context.get("shared", []),
+        sockets=context.get("sockets", []),
+        devices=context.get("devices", []),
+    )
+
+
+def build_permission_badges(
+    *,
+    filesystems: list[str],
+    shared: list[str],
+    sockets: list[str],
+    devices: list[str],
+) -> list[PermissionBadge]:
+    """Shared 3-tier plain-language sandbox permission classifier."""
+    badges: list[PermissionBadge] = []
+    # Filter negated permissions like '!host'
+    fs_active = [x for x in filesystems if not x.startswith("!")]
+    shared_active = [x for x in shared if not x.startswith("!")]
+    sockets_active = [x for x in sockets if not x.startswith("!")]
+    devices_active = [x for x in devices if not x.startswith("!")]
+
+    if any(x == "host" or x.startswith("host:") or x.startswith("host-os") for x in fs_active):
+        badges.append(
+            PermissionBadge(
+                "broad",
+                "Full system files",
+                "Can read or write files across your computer",
+                "drive-harddisk-symbolic",
+            )
+        )
+    elif any(x == "home" or x.startswith("home:") for x in fs_active):
+        badges.append(
+            PermissionBadge(
+                "standard",
+                "Home folder access",
+                "Can access files inside your personal home directory",
+                "user-home-symbolic",
+            )
+        )
+    elif fs_active:
+        scoped = ", ".join(x.split(":", 1)[0] for x in fs_active[:2])
+        badges.append(
+            PermissionBadge(
+                "safe",
+                "Scoped folder access",
+                f"Limited to specific folders ({scoped})",
+                "folder-symbolic",
+            )
+        )
+    else:
+        badges.append(
+            PermissionBadge(
+                "safe",
+                "Sandboxed storage",
+                "Only sees files you explicitly open via file picker",
+                "security-high-symbolic",
+            )
+        )
+
+    if "network" in shared_active:
+        badges.append(
+            PermissionBadge(
+                "standard",
+                "Network access",
+                "Can connect to the internet",
+                "network-wireless-symbolic",
+            )
+        )
+    else:
+        badges.append(
+            PermissionBadge(
+                "safe",
+                "Offline sandbox",
+                "No internet access requested",
+                "network-offline-symbolic",
+            )
+        )
+
+    if "all" in devices_active:
+        badges.append(
+            PermissionBadge(
+                "standard",
+                "Hardware & USB devices",
+                "Can access webcams, controllers, capture cards, or USB",
+                "computer-symbolic",
+            )
+        )
+    elif "dri" in devices_active:
+        badges.append(
+            PermissionBadge(
+                "safe",
+                "GPU acceleration",
+                "Uses graphics hardware for smooth rendering",
+                "video-display-symbolic",
+            )
+        )
+
+    if "wayland" in sockets_active or "fallback-x11" in sockets_active:
+        badges.append(
+            PermissionBadge(
+                "safe",
+                "Wayland display",
+                "Native isolated display protocol",
+                "preferences-desktop-display-symbolic",
+            )
+        )
+    elif "x11" in sockets_active:
+        badges.append(
+            PermissionBadge(
+                "standard",
+                "Legacy X11 windowing",
+                "Uses XWayland compatibility layer",
+                "preferences-desktop-display-symbolic",
+            )
+        )
+
+    return badges

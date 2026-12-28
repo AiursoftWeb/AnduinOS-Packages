@@ -1,0 +1,63 @@
+"""Packaging and metadata contract tests for anduinos-store."""
+
+from __future__ import annotations
+
+import pathlib
+import subprocess
+import unittest
+import xml.etree.ElementTree as ET
+
+
+PKG_ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class PackageContractTests(unittest.TestCase):
+    def test_aosproj_dependencies_and_architecture(self):
+        tree = ET.parse(PKG_ROOT / "anduinos-store.aosproj")
+        self.assertEqual(tree.findtext(".//PackageName"), "anduinos-store")
+        self.assertEqual(tree.findtext(".//TargetArchitectures"), "all")
+
+        deps = {elem.attrib.get("Include", "") for elem in tree.findall(".//Dependency")}
+        for required in (
+            "python3",
+            "python3-gi",
+            "python3-gi-cairo",
+            "gir1.2-gdkpixbuf-2.0",
+            "gir1.2-gtk-4.0",
+            "gir1.2-adw-1",
+            "flatpak",
+        ):
+            self.assertIn(required, deps, f"Missing required dependency: {required}")
+
+        # Must never depend on optional companions (runtime soft-probe only)
+        for optional in (
+            "anduinos-exe-runner",
+            "anduinos-system-updater",
+            "anduinos-apt-apps-manager",
+            "anduinos-deb-installer",
+        ):
+            self.assertNotIn(optional, deps, f"Optional companion must not be a hard Dependency: {optional}")
+
+    def test_desktop_entry_brand_and_keywords(self):
+        desktop = (PKG_ROOT / "data" / "com.anduinos.Store.desktop").read_text(encoding="utf-8")
+        self.assertIn("Name=App Center\n", desktop)
+        self.assertIn("Icon=com.anduinos.Store\n", desktop)
+        self.assertIn("Type=Application\n", desktop)
+        for kw in ("App Store", "Store", "Software", "Market"):
+            self.assertIn(kw, desktop)
+
+    def test_icon_svg_is_valid_xml(self):
+        svg = ET.parse(PKG_ROOT / "data" / "com.anduinos.Store.svg").getroot()
+        self.assertTrue(svg.tag.endswith("svg"))
+
+    def test_postinst_shell_syntax_and_dbus_broker_guard(self):
+        postinst = PKG_ROOT / "scripts" / "postinst.sh"
+        res = subprocess.run(["sh", "-n", str(postinst)], capture_output=True, text=True, check=False)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        body = postinst.read_text(encoding="utf-8")
+        self.assertIn("/var/lib/flatpak/exports/share/dbus-1/services", body)
+        self.assertIn("remote-add --if-not-exists", body)
+
+
+if __name__ == "__main__":
+    unittest.main()

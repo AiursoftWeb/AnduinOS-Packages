@@ -1,0 +1,311 @@
+"""Unit tests for Flathub API v2 caching, offline degradation, mirror intersection, and circuit breaker."""
+
+from __future__ import annotations
+
+import datetime
+import json
+import os
+import pathlib
+import tempfile
+import unittest
+import urllib.error
+
+from anduinos_store.flathub_api import FlathubApiClient, parse_flathub_summary_permissions
+from anduinos_store.models import AppEntry
+
+
+def _make_app(app_id: str, name: str, developer: str = "Dev") -> AppEntry:
+    return AppEntry(
+        app_id=app_id,
+        name=name,
+        summary=f"{name} summary",
+        description="",
+        developer=developer,
+        license="GPL-3.0",
+        homepage="",
+        version="1.0",
+        release_date="2026-12-01",
+        verified=True,
+        verified_by="example.org",
+        thumb_url="https://dl.flathub.org/media/sample.png",
+    )
+
+
+class FlathubApiClientTests(unittest.TestCase):
+    def test_12h_disk_cache_cold_warm_and_stale_fallback(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            now = [1_700_000_000.0]
+            calls: list[str] = []
+            fail_mode = [False]
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                calls.append(url)
+                if fail_mode[0]:
+                    raise TimeoutError("simulated timeout")
+                return json.dumps({"ok": True, "call": len(calls)}).encode("utf-8")
+
+            client = FlathubApiClient(
+                root / "api",
+                root / "shots",
+                api_ttl_seconds=43200,
+                http_get=fake_get,
+                clock=lambda: now[0],
+            )
+            try:
+                # 1. Cold fetch hits HTTP
+                d1 = client.fetch_json("/stats")
+                self.assertEqual(d1, {"ok": True, "call": 1})
+                self.assertEqual(len(calls), 1)
+
+                # Set file mtime to fake clock so age math is deterministic
+                cache_file = next((root / "api").glob("*.json"))
+                os.utime(cache_file, (now[0], now[0]))
+
+                # 2. Warm fetch within 12h hits cache (0 new HTTP requests)
+                now[0] += 3600.0
+                d2 = client.fetch_json("/stats")
+                self.assertEqual(d2, {"ok": True, "call": 1})
+                self.assertEqual(len(calls), 1)
+
+                # 3. Expired (> 12h) + network timeout falls back silently to stale cache
+                now[0] += 50000.0
+                fail_mode[0] = True
+                d3 = client.fetch_json("/stats")
+                self.assertEqual(d3, {"ok": True, "call": 1})
+                self.assertEqual(len(calls), 2)
+
+                # 4. Expired + network recovered refreshes cache
+                fail_mode[0] = False
+                d4 = client.fetch_json("/stats")
+                self.assertEqual(d4, {"ok": True, "call": 3})
+                self.assertEqual(len(calls), 3)
+
+                # 5. Uncached path + network error returns None silently
+                fail_mode[0] = True
+                self.assertIsNone(client.fetch_json("/never-cached"))
+            finally:
+                client.close()
+
+    def test_mirror_sync_lag_intersection_filters_unknown_app_ids(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            # Local China mirror only knows Blender and OBS (NOT BrandNewApp or MissingHero)
+            catalog_apps = {
+                "org.blender.Blender": _make_app("org.blender.Blender", "Blender", "Blender Foundation"),
+                "com.obsproject.Studio": _make_app("com.obsproject.Studio", "OBS Studio", "OBS"),
+            }
+
+            responses = {
+                "/app-picks/app-of-the-day/2026-12-28": {"app_id": "com.brandnew.LaggingApp"},
+                "/app-picks/apps-of-the-week/2026-12-28": {
+                    "apps": [
+                        {"app_id": "org.blender.Blender"},
+                        {"app_id": "com.brandnew.NotOnMirrorYet"},
+                    ]
+                },
+                "/collection/trending?page=1&per_page=18": {
+                    "hits": [
+                        {"app_id": "com.brandnew.NotOnMirrorYet", "installs_last_month": 9999},
+                        {"app_id": "com.obsproject.Studio", "installs_last_month": 123456},
+                    ]
+                },
+                "/collection/favorites?page=1&per_page=18": {
+                    "hits": [
+                        {"app_id": "org.blender.Blender", "installs_last_month": 200000},
+                    ]
+                },
+                "/collection/recently-added?page=1&per_page=18": {
+                    "hits": [
+                        {"app_id": "com.brandnew.JustUploadedToday"},
+                        {"app_id": "com.obsproject.Studio"},
+                    ]
+                },
+                "/collection/recently-updated?page=1&per_page=18": {"hits": []},
+                "/collection/popular?page=1&per_page=24": {
+                    "hits": [
+                        {"app_id": "org.blender.Blender", "installs_last_month": 200000},
+                        {"app_id": "com.ghost.App"},
+                    ]
+                },
+                "/stats": {"totals": {"downloads": 2_000_000_000, "verified_apps": 1500, "number_of_apps": 3200}},
+                "/stats/org.blender.Blender": {
+                    "installs_total": 5_000_000,
+                    "installs_per_day": {"2026-12-26": 1000, "2026-12-27": 1200},
+                },
+                "/collection/category/Graphics?page=1&per_page=36": {
+                    "hits": [
+                        {"app_id": "com.ghost.App", "installs_last_month": 50},
+                        {"app_id": "org.blender.Blender", "installs_last_month": 200000},
+                    ]
+                },
+                "/collection/category/AudioVideo?page=1&per_page=36": {"hits": []},
+            }
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                path = url.replace("https://flathub.org/api/v2", "")
+                if path not in responses:
+                    raise urllib.error.URLError("not mocked")
+                return json.dumps(responses[path]).encode("utf-8")
+
+            client = FlathubApiClient(
+                root / "api",
+                root / "shots",
+                http_get=fake_get,
+                today_fn=lambda: datetime.date(2026, 12, 28),
+            )
+            try:
+                feeds = client.fetch_discover_feeds(catalog_apps)
+                self.assertTrue(feeds.loaded_from_api)
+                # Lagging hero app must be dropped (not in local catalog!)
+                self.assertEqual(feeds.app_of_day_id, "")
+                # Only local mirror apps survive across EVERY list
+                self.assertEqual(feeds.apps_of_week_ids, ["org.blender.Blender"])
+                self.assertEqual(feeds.trending_ids, ["com.obsproject.Studio"])
+                self.assertEqual(feeds.recently_added_ids, ["com.obsproject.Studio"])
+                self.assertEqual(feeds.popular_ids, ["org.blender.Blender"])
+                self.assertEqual(catalog_apps["com.obsproject.Studio"].monthly_installs, 123456)
+                self.assertEqual(feeds.featured_fav_id, "org.blender.Blender")
+                self.assertEqual(feeds.featured_fav_series, [1000, 1200])
+                self.assertEqual(feeds.featured_fav_avg_daily, 1100)
+
+                # Category endpoint also enforces strict mirror intersection
+                cat_ids = client.fetch_category_order("create", catalog_apps)
+                self.assertEqual(cat_ids, ["org.blender.Blender"])
+            finally:
+                client.close()
+
+    def test_monday_empty_weekly_and_lagging_daily_picks_fall_back_to_yesterday(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            catalog_apps = {
+                "org.blender.Blender": _make_app("org.blender.Blender", "Blender"),
+                "com.obsproject.Studio": _make_app("com.obsproject.Studio", "OBS Studio"),
+            }
+            responses = {
+                "/app-picks/app-of-the-day/2026-12-28": {"app_id": "com.not.OnMirrorYet"},
+                "/app-picks/app-of-the-day/2026-12-27": {"app_id": "com.obsproject.Studio"},
+                "/app-picks/apps-of-the-week/2026-12-28": {"apps": []},
+                "/app-picks/apps-of-the-week/2026-12-27": {
+                    "apps": [{"app_id": "org.blender.Blender"}, {"app_id": "com.obsproject.Studio"}]
+                },
+                "/collection/trending?page=1&per_page=18": {"hits": []},
+                "/collection/favorites?page=1&per_page=18": {"hits": []},
+                "/collection/recently-added?page=1&per_page=18": {"hits": []},
+                "/collection/recently-updated?page=1&per_page=18": {"hits": []},
+                "/collection/popular?page=1&per_page=24": {"hits": []},
+                "/stats": {"totals": {"downloads": 1, "verified_apps": 1, "number_of_apps": 2}},
+            }
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                path = url.replace("https://flathub.org/api/v2", "")
+                if path not in responses:
+                    raise urllib.error.URLError("not mocked")
+                return json.dumps(responses[path]).encode("utf-8")
+
+            client = FlathubApiClient(
+                root / "api",
+                root / "shots",
+                http_get=fake_get,
+                today_fn=lambda: datetime.date(2026, 12, 28),
+            )
+            try:
+                feeds = client.fetch_discover_feeds(catalog_apps)
+                self.assertTrue(feeds.loaded_from_api)
+                self.assertEqual(feeds.app_of_day_id, "com.obsproject.Studio")
+                self.assertEqual(feeds.apps_of_week_ids, ["org.blender.Blender", "com.obsproject.Studio"])
+            finally:
+                client.close()
+
+    def test_offline_degradation_returns_empty_feeds_without_raising(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            catalog_apps = {"org.blender.Blender": _make_app("org.blender.Blender", "Blender")}
+
+            def always_timeout(url: str, timeout: float) -> bytes:
+                raise TimeoutError("offline")
+
+            client = FlathubApiClient(root / "api", root / "shots", api_timeout=0.5, http_get=always_timeout)
+            try:
+                feeds = client.fetch_discover_feeds(catalog_apps)
+                self.assertFalse(feeds.loaded_from_api)
+                self.assertEqual(feeds.trending_ids, [])
+                self.assertEqual(feeds.popular_ids, [])
+            finally:
+                client.close()
+
+    def test_screenshot_circuit_breaker_trips_after_3_consecutive_failures(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            calls: list[str] = []
+            fail_mode = [True]
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                calls.append(url)
+                if fail_mode[0]:
+                    raise TimeoutError("blocked dl.flathub.org")
+                return b"\x89PNG\r\n\x1a\n" + b"x" * 300
+
+            client = FlathubApiClient(
+                root / "api",
+                root / "shots",
+                shot_circuit_threshold=3,
+                http_get=fake_get,
+            )
+            try:
+                self.assertIsNone(client.fetch_screenshot_sync("https://dl.flathub.org/media/1.png"))
+                self.assertIsNone(client.fetch_screenshot_sync("https://dl.flathub.org/media/2.png"))
+                self.assertFalse(client.screenshot_circuit_open)
+                self.assertIsNone(client.fetch_screenshot_sync("https://dl.flathub.org/media/3.png"))
+                self.assertTrue(client.screenshot_circuit_open)
+                self.assertEqual(len(calls), 3)
+
+                # 4th call must short-circuit immediately WITHOUT making an HTTP request
+                self.assertIsNone(client.fetch_screenshot_sync("https://dl.flathub.org/media/4.png"))
+                self.assertEqual(len(calls), 3)
+
+                # Resetting circuit allows recovery
+                fail_mode[0] = False
+                client.reset_screenshot_circuit()
+                self.assertFalse(client.screenshot_circuit_open)
+                saved = client.fetch_screenshot_sync("https://dl.flathub.org/media/4.png")
+                self.assertIsNotNone(saved)
+                self.assertTrue(pathlib.Path(saved).is_file())
+            finally:
+                client.close()
+
+    def test_verified_manifest_permissions_parser(self):
+        badges = parse_flathub_summary_permissions(
+            {
+                "permissions": {
+                    "filesystems": ["host", "!home"],
+                    "shared": ["network"],
+                    "devices": ["all"],
+                    "sockets": ["wayland"],
+                }
+            }
+        )
+        levels = {b.title: b.level for b in badges}
+        self.assertEqual(levels["Full system files"], "broad")
+        self.assertEqual(levels["Network access"], "standard")
+        self.assertEqual(levels["Hardware & USB devices"], "standard")
+        self.assertEqual(levels["Wayland display"], "safe")
+
+        sandboxed = parse_flathub_summary_permissions(
+            {
+                "permissions": {
+                    "filesystems": ["!host"],
+                    "shared": [],
+                    "devices": ["dri"],
+                    "sockets": ["fallback-x11"],
+                }
+            }
+        )
+        levels2 = {b.title: b.level for b in sandboxed}
+        self.assertEqual(levels2["Sandboxed storage"], "safe")
+        self.assertEqual(levels2["Offline sandbox"], "safe")
+        self.assertEqual(levels2["GPU acceleration"], "safe")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,63 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-store</PackageName>
+    <PackageVersion>0.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
+    <Section>utils</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- NOTE: Conflicts/Replaces: gnome-software and companion Recommends
+         (anduinos-deb-installer, anduinos-apt-apps-manager, anduinos-system-updater)
+         are added progressively once the D-Bus bridge (Step 09) and companion
+         packages (Steps 11/13/16) land in the repository. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="python3-gi-cairo" />
+    <Dependency Include="gir1.2-gdkpixbuf-2.0" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+    <Dependency Include="flatpak" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-store" Target="/usr/bin/anduinos-store" />
+    <IncludeFile Include="src/anduinos_store/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_store/__init__.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_store/i18n.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/models.py" Target="/usr/lib/python3/dist-packages/anduinos_store/models.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/flatpak_env.py" Target="/usr/lib/python3/dist-packages/anduinos_store/flatpak_env.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/catalog.py" Target="/usr/lib/python3/dist-packages/anduinos_store/catalog.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/flathub_api.py" Target="/usr/lib/python3/dist-packages/anduinos_store/flathub_api.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_store/integrations.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/engine.py" Target="/usr/lib/python3/dist-packages/anduinos_store/engine.py" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
+    <PostInstallScript Include="scripts/postinst.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppStreamApplication Include="data/com.anduinos.Store.desktop" Icon="data/com.anduinos.Store.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>
