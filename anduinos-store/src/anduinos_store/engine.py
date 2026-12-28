@@ -1,0 +1,223 @@
+"""Unified thread-safe StoreEngine facade coordinating Catalog, Flatpak, Flathub API, and Probes."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+import os
+import pathlib
+
+from .catalog import AppStreamCatalog
+from .flathub_api import FlathubApiClient
+from .flatpak_env import FlatpakEnvironment
+from .i18n import detect_locale_tag, is_zh_locale
+from .integrations import CompanionAvailability, probe_companions, query_exe_runner
+from .models import (
+    AppEntry,
+    AppLiveDetail,
+    ExerunnerMatch,
+    FlatpakRemote,
+    InstalledFlatpak,
+    LiveDiscoverFeeds,
+    PermissionBadge,
+)
+
+
+def default_cache_root() -> pathlib.Path:
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    base = pathlib.Path(xdg) if xdg else (pathlib.Path.home() / ".cache")
+    return base / "anduinos-store"
+
+
+class StoreEngine:
+    """Pure-data backend facade for AnduinOS App Center (zero GTK dependency)."""
+
+    def __init__(
+        self,
+        *,
+        cache_root: pathlib.Path | None = None,
+        locale_tag: str | None = None,
+        flatpak_env: FlatpakEnvironment | None = None,
+        api_client: FlathubApiClient | None = None,
+        which_fn: Callable[[str], str | None] | None = None,
+        exe_runner_exec: Callable | None = None,
+    ) -> None:
+        self.cache_root = pathlib.Path(cache_root) if cache_root is not None else default_cache_root()
+        self.cache_root.mkdir(parents=True, exist_ok=True)
+
+        self.locale_tag = locale_tag or detect_locale_tag()
+        self.want_zh = is_zh_locale(self.locale_tag)
+
+        self.flatpak = flatpak_env or FlatpakEnvironment()
+        self.catalog = AppStreamCatalog(self.cache_root / "catalog.db", locale_tag=self.locale_tag)
+        self.api = api_client or FlathubApiClient(
+            api_cache_dir=self.cache_root / "flathub_api_v2",
+            shot_cache_dir=self.cache_root / "screenshots",
+        )
+        self._which = which_fn
+        self._exe_runner_exec = exe_runner_exec
+
+        self.remotes: list[FlatpakRemote] = []
+        self.installed_map: dict[str, InstalledFlatpak] = {}
+        self.available_updates: set[str] = set()
+        self.feeds = LiveDiscoverFeeds()
+        self.category_live_order: dict[str, list[str]] = {}
+
+    @property
+    def apps(self) -> dict[str, AppEntry]:
+        return self.catalog.apps
+
+    def close(self) -> None:
+        self.api.close()
+
+    def probe_companions(self) -> CompanionAvailability:
+        return probe_companions(which=self._which)
+
+    def ensure_catalog(self) -> int:
+        """Enumerate remotes, load/rebuild local AppStream FTS5 catalog, and sync installed state."""
+        self.remotes = self.flatpak.list_remotes(include_user=True, include_disabled=False)
+        sources = self.flatpak.find_appstream_sources(include_user=True)
+        count = self.catalog.ensure_loaded(sources)
+        self.refresh_installed()
+        return count
+
+    def refresh_installed(self) -> dict[str, InstalledFlatpak]:
+        """Refresh installed Flatpak applications across system + user scopes."""
+        found = self.flatpak.list_installed_apps()
+        self.installed_map = found
+        for aid, app in self.apps.items():
+            inst = found.get(aid)
+            if inst is not None:
+                app.installed = True
+                app.install_scope = inst.scope
+                app.installed_version = inst.version
+                app.installed_size = inst.size
+                app.update_available = aid in self.available_updates
+            else:
+                app.installed = False
+                app.install_scope = ""
+                app.installed_version = ""
+                app.installed_size = ""
+                app.update_available = False
+        return found
+
+    def refresh_updates(self) -> set[str]:
+        """Query pending Flatpak updates (manual on-demand, zero background daemon)."""
+        updates = self.flatpak.list_available_updates()
+        self.available_updates = updates
+        for aid, app in self.apps.items():
+            app.update_available = app.installed and (aid in updates)
+        return updates
+
+    def get_installed_apps(self) -> list[AppEntry]:
+        out: list[AppEntry] = []
+        for aid, inst in self.installed_map.items():
+            app = self.apps.get(aid)
+            if app is not None:
+                out.append(app)
+            else:
+                out.append(
+                    AppEntry(
+                        app_id=aid,
+                        name=aid.split(".")[-1],
+                        summary=f"Installed Flatpak ({inst.scope})",
+                        description="",
+                        developer="",
+                        license="",
+                        homepage="",
+                        version=inst.version,
+                        release_date="",
+                        verified=False,
+                        verified_by="",
+                        remote_name=inst.origin,
+                        installed=True,
+                        install_scope=inst.scope,
+                        installed_version=inst.version,
+                        installed_size=inst.size,
+                        update_available=aid in self.available_updates,
+                    )
+                )
+        out.sort(key=lambda a: (not a.update_available, a.name.lower()))
+        return out
+
+    def get_by_ids(self, app_ids: list[str] | tuple[str, ...]) -> list[AppEntry]:
+        return self.catalog.get_by_ids(app_ids)
+
+    def get_category_apps(self, cat_key: str, *, limit: int = 36) -> list[AppEntry]:
+        return self.catalog.get_category_apps(
+            cat_key,
+            live_order=self.category_live_order.get(cat_key),
+            limit=limit,
+        )
+
+    def search_apps(
+        self,
+        query: str,
+        *,
+        limit: int = 48,
+        include_windows_alternatives: bool = True,
+    ) -> tuple[list[ExerunnerMatch], list[AppEntry]]:
+        """Search local FTS5 catalog and (when `anduinos-exe-runner` is installed) Windows aliases."""
+        q = (query or "").strip()
+        if not q:
+            return [], []
+
+        exe_matches: list[ExerunnerMatch] = []
+        if include_windows_alternatives:
+            raw_matches = query_exe_runner(
+                q,
+                limit=5,
+                alternatives_only=True,
+                which=self._which,
+                runner=self._exe_runner_exec,
+            )
+            # Intersect with local catalog (prevents recommending apps unavailable on local mirror)
+            exe_matches = [m for m in raw_matches if m.app_id in self.apps]
+
+        results = self.catalog.search(q, limit=limit)
+        return exe_matches, results
+
+    def fetch_live_discover_sync(self) -> LiveDiscoverFeeds:
+        self.feeds = self.api.fetch_discover_feeds(self.apps)
+        return self.feeds
+
+    def fetch_live_discover_async(self, on_ready: Callable[[LiveDiscoverFeeds], None]) -> None:
+        def _done(feeds: LiveDiscoverFeeds) -> None:
+            self.feeds = feeds
+            on_ready(feeds)
+
+        self.api.fetch_discover_feeds_async(self.apps, _done)
+
+    def fetch_category_live_async(self, cat_key: str, on_ready: Callable[[str, list[AppEntry]], None]) -> None:
+        def _done(key: str, ids: list[str]) -> None:
+            if ids:
+                self.category_live_order[key] = ids
+                on_ready(key, self.get_by_ids(ids)[:36])
+
+        self.api.fetch_category_order_async(cat_key, self.apps, _done)
+
+    def fetch_app_detail_async(self, app: AppEntry, on_ready: Callable[[AppLiveDetail], None]) -> None:
+        self.api.fetch_app_detail_async(app, self.apps, on_ready)
+
+    def get_permission_badges(self, app: AppEntry) -> list[PermissionBadge]:
+        """Prefer Flathub Verified Manifest permissions; fall back to local `flatpak info` or sandbox summary."""
+        cached = self.api.get_cached_detail(app.app_id)
+        if cached and cached.real_permissions:
+            return cached.real_permissions
+        if app.installed:
+            local_badges = self.flatpak.get_installed_permissions(app.app_id)
+            if local_badges:
+                return local_badges
+        return [
+            PermissionBadge(
+                "safe",
+                "Flatpak sandbox",
+                "Isolated via Flathub; never modifies system libraries",
+                "security-high-symbolic",
+            ),
+            PermissionBadge(
+                "safe" if app.verified else "standard",
+                "Verified publisher" if app.verified else "Community packaged",
+                f"Published by {app.verified_by or app.developer or app.remote_name}",
+                "object-select-symbolic" if app.verified else "system-users-symbolic",
+            ),
+        ]

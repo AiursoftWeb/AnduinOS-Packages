@@ -1,0 +1,409 @@
+"""Core domain models, category definitions, and formatting helpers for App Center."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import html as html_mod
+import re
+from typing import Any
+
+FLATHUB_API_BASE = "https://flathub.org/api/v2"
+
+CATEGORY_MAP: dict[str, tuple[str, ...]] = {
+    "work": (
+        "Office",
+        "Finance",
+        "Calendar",
+        "Spreadsheet",
+        "WordProcessor",
+        "Presentation",
+        "Publishing",
+        "Dictionary",
+    ),
+    "create": (
+        "AudioVideo",
+        "Graphics",
+        "Photography",
+        "Music",
+        "Audio",
+        "Video",
+        "2DGraphics",
+        "3DGraphics",
+        "Recorder",
+        "Player",
+        "RasterGraphics",
+        "VectorGraphics",
+    ),
+    "develop": (
+        "Development",
+        "IDE",
+        "Debugger",
+        "RevisionControl",
+        "WebDevelopment",
+        "Building",
+    ),
+    "play": (
+        "Game",
+        "Emulator",
+        "ActionGame",
+        "AdventureGame",
+        "ArcadeGame",
+        "RolePlaying",
+        "Simulation",
+        "StrategyGame",
+        "BoardGame",
+        "CardGame",
+        "LogicGame",
+        "SportsGame",
+    ),
+    "chat": (
+        "Network",
+        "Chat",
+        "InstantMessaging",
+        "Email",
+        "IRCClient",
+        "VideoConference",
+        "WebBrowser",
+        "News",
+        "Feed",
+        "P2P",
+        "FileTransfer",
+    ),
+    "utilities": (
+        "Utility",
+        "System",
+        "Settings",
+        "Archiving",
+        "Calculator",
+        "Clock",
+        "FileManager",
+        "FileTools",
+        "Monitor",
+        "Security",
+        "TerminalEmulator",
+        "Accessibility",
+        "Education",
+        "Science",
+    ),
+}
+
+FLATHUB_CATEGORY_API_MAP: dict[str, tuple[str, ...]] = {
+    "work": ("Office",),
+    "create": ("Graphics", "AudioVideo"),
+    "develop": ("Development",),
+    "play": ("Game",),
+    "chat": ("Network",),
+    "utilities": ("Utility", "System"),
+}
+
+CURATED_HERO_IDS: tuple[str, ...] = (
+    "org.blender.Blender",
+    "com.obsproject.Studio",
+    "org.kde.krita",
+    "md.obsidian.Obsidian",
+)
+
+CURATED_GLOBAL_ESSENTIALS: tuple[str, ...] = (
+    "org.libreoffice.LibreOffice",
+    "md.obsidian.Obsidian",
+    "org.telegram.desktop",
+    "com.discordapp.Discord",
+    "com.bitwarden.desktop",
+    "com.valvesoftware.Steam",
+    "com.usebottles.bottles",
+    "org.gimp.GIMP",
+    "org.kde.kdenlive",
+    "org.videolan.VLC",
+    "com.spotify.Client",
+    "org.mozilla.Thunderbird",
+    "com.github.tchx84.Flatseal",
+    "com.obsproject.Studio",
+    "org.blender.Blender",
+    "org.kde.krita",
+    "io.github.peazip.PeaZip",
+    "org.qbittorrent.qBittorrent",
+)
+
+CURATED_REGIONAL_ZH: tuple[str, ...] = (
+    "com.tencent.WeChat",
+    "com.qq.QQ",
+    "com.wps.Office",
+    "org.localsend.localsend_app",
+    "com.obsproject.Studio",
+    "com.valvesoftware.Steam",
+    "md.obsidian.Obsidian",
+    "com.bitwarden.desktop",
+    "org.telegram.desktop",
+    "org.kde.kdenlive",
+    "org.videolan.VLC",
+    "com.usebottles.bottles",
+    "org.gimp.GIMP",
+    "io.github.peazip.PeaZip",
+    "org.blender.Blender",
+    "org.qbittorrent.qBittorrent",
+    "com.github.tchx84.Flatseal",
+    "com.visualstudio.code",
+)
+
+CURATED_CATEGORY_BOOST: dict[str, tuple[str, ...]] = {
+    "work": (
+        "org.libreoffice.LibreOffice",
+        "md.obsidian.Obsidian",
+        "com.wps.Office",
+        "org.mozilla.Thunderbird",
+        "com.logseq.Logseq",
+        "org.zotero.Zotero",
+        "net.ankiweb.Anki",
+        "com.calibre_ebook.calibre",
+        "com.xournalpp.xournalpp",
+    ),
+    "create": (
+        "org.gimp.GIMP",
+        "com.bambulab.BambuStudio",
+        "org.kde.krita",
+        "org.blender.Blender",
+        "com.obsproject.Studio",
+        "org.kde.kdenlive",
+        "org.inkscape.Inkscape",
+        "org.audacityteam.Audacity",
+        "org.videolan.VLC",
+    ),
+    "develop": (
+        "com.visualstudio.code",
+        "com.vscodium.codium",
+        "io.podman_desktop.PodmanDesktop",
+        "rest.insomnia.Insomnia",
+        "com.getpostman.Postman",
+        "io.dbeaver.DBeaverCommunity",
+        "org.gnome.Builder",
+        "org.meldmerge.Meld",
+        "com.jetbrains.PyCharm-Community",
+    ),
+    "play": (
+        "com.valvesoftware.Steam",
+        "com.heroicgameslauncher.hgl",
+        "org.prismlauncher.PrismLauncher",
+        "com.usebottles.bottles",
+        "net.lutris.Lutris",
+        "org.libretro.RetroArch",
+        "org.DolphinEmu.dolphin-emu",
+        "net.davidotek.pupgui2",
+        "com.play0ad.zeroad",
+    ),
+    "chat": (
+        "org.telegram.desktop",
+        "com.discordapp.Discord",
+        "com.tencent.WeChat",
+        "com.qq.QQ",
+        "org.signal.Signal",
+        "im.riot.Riot",
+        "com.slack.Slack",
+        "us.zoom.Zoom",
+        "com.brave.Browser",
+        "org.localsend.localsend_app",
+    ),
+    "utilities": (
+        "com.bitwarden.desktop",
+        "org.keepassxc.KeePassXC",
+        "com.github.tchx84.Flatseal",
+        "io.github.peazip.PeaZip",
+        "org.localsend.localsend_app",
+        "org.flameshot.Flameshot",
+        "org.qbittorrent.qBittorrent",
+        "com.rustdesk.RustDesk",
+        "io.missioncenter.MissionCenter",
+    ),
+}
+
+CURATED_COLLECTIONS: tuple[dict[str, Any], ...] = (
+    {
+        "id": "creator-studio",
+        "eyebrow": "CREATOR STUDIO",
+        "title": "Everything You Need to Create",
+        "subtitle": "3D modeling, painting, video editing & live streaming",
+        "css": "collection-card-purple",
+        "tint": "create",
+        "apps": (
+            "org.blender.Blender",
+            "org.kde.krita",
+            "com.obsproject.Studio",
+            "org.kde.kdenlive",
+            "org.inkscape.Inkscape",
+            "org.gimp.GIMP",
+            "org.audacityteam.Audacity",
+            "com.bambulab.BambuStudio",
+        ),
+    },
+    {
+        "id": "linux-gaming",
+        "eyebrow": "PLAY ON LINUX",
+        "title": "Gaming Powerhouse",
+        "subtitle": "Steam, Epic, Minecraft, Proton & classic emulators",
+        "css": "collection-card-green",
+        "tint": "play",
+        "apps": (
+            "com.valvesoftware.Steam",
+            "com.heroicgameslauncher.hgl",
+            "org.prismlauncher.PrismLauncher",
+            "com.usebottles.bottles",
+            "net.lutris.Lutris",
+            "org.libretro.RetroArch",
+            "org.DolphinEmu.dolphin-emu",
+            "net.davidotek.pupgui2",
+        ),
+    },
+    {
+        "id": "windows-switchers",
+        "eyebrow": "NEW TO ANDUINOS",
+        "title": "Windows Switcher Essentials",
+        "subtitle": "Fast, trusted native tools for work, notes & files",
+        "css": "collection-card-blue",
+        "tint": "chat",
+        "apps": (
+            "org.libreoffice.LibreOffice",
+            "md.obsidian.Obsidian",
+            "org.localsend.localsend_app",
+            "io.github.peazip.PeaZip",
+            "com.bitwarden.desktop",
+            "org.videolan.VLC",
+            "org.qbittorrent.qBittorrent",
+            "com.github.tchx84.Flatseal",
+        ),
+    },
+)
+
+
+@dataclass(frozen=True)
+class FlatpakRemote:
+    name: str
+    url: str
+    title: str = ""
+    scope: str = "system"  # "system" or "user"
+    disabled: bool = False
+
+    @property
+    def is_flathub_compatible(self) -> bool:
+        """True for official Flathub and Flathub mirrors (e.g. USTC, SJTU)."""
+        return self.name.lower() == "flathub" or "flathub" in self.url.lower()
+
+
+@dataclass(frozen=True)
+class InstalledFlatpak:
+    app_id: str
+    scope: str  # "system" or "user"
+    version: str = ""
+    size: str = ""
+    origin: str = "flathub"
+
+
+@dataclass
+class AppEntry:
+    app_id: str
+    name: str
+    summary: str
+    description: str
+    developer: str
+    license: str
+    homepage: str
+    version: str
+    release_date: str
+    verified: bool
+    verified_by: str
+    remote_name: str = "flathub"
+    categories: list[str] = field(default_factory=list)
+    icon_path: str = ""
+    thumb_url: str = ""
+    screenshots: list[str] = field(default_factory=list)
+    installed: bool = False
+    install_scope: str = ""
+    installed_size: str = ""
+    installed_version: str = ""
+    update_available: bool = False
+    monthly_installs: int = 0
+
+
+@dataclass(frozen=True)
+class ExerunnerMatch:
+    app_id: str
+    app_name: str
+    target: str
+    template: str
+    is_alternative: bool
+    heading: str
+    reason: str
+    match_kind: str = ""
+    score: int = 0
+
+
+@dataclass(frozen=True)
+class PermissionBadge:
+    level: str  # "safe", "standard", "broad"
+    title: str
+    detail: str
+    icon_name: str
+
+
+@dataclass
+class LiveDiscoverFeeds:
+    app_of_day_id: str = ""
+    apps_of_week_ids: list[str] = field(default_factory=list)
+    trending_ids: list[str] = field(default_factory=list)
+    favorites_ids: list[str] = field(default_factory=list)
+    recently_added_ids: list[str] = field(default_factory=list)
+    recently_updated_ids: list[str] = field(default_factory=list)
+    popular_ids: list[str] = field(default_factory=list)
+    total_downloads: int = 0
+    verified_apps: int = 0
+    total_apps: int = 0
+    monthly_counts: dict[str, int] = field(default_factory=dict)
+    featured_fav_id: str = ""
+    featured_fav_series: list[int] = field(default_factory=list)
+    featured_fav_avg_daily: int = 0
+    featured_fav_total: int = 0
+    loaded_from_api: bool = False
+
+
+@dataclass
+class AppLiveDetail:
+    download_bytes: int = 0
+    installed_bytes: int = 0
+    installs_total: int = 0
+    daily_series: list[int] = field(default_factory=list)
+    avg_daily: int = 0
+    whats_new_version: str = ""
+    whats_new_date: str = ""
+    whats_new_text: str = ""
+    real_permissions: list[PermissionBadge] = field(default_factory=list)
+    more_by_dev_ids: list[str] = field(default_factory=list)
+    developer_label: str = ""
+
+
+def format_count(n: int) -> str:
+    if n >= 1_000_000_000:
+        return f"{n / 1_000_000_000:.2f}B"
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}K"
+    return str(n)
+
+
+def format_bytes(b: int) -> str:
+    if b <= 0:
+        return "—"
+    if b >= 1_000_000_000:
+        return f"{b / 1_000_000_000:.2f} GB"
+    if b >= 1_000_000:
+        return f"{b / 1_000_000:.0f} MB"
+    return f"{b / 1_000:.0f} KB"
+
+
+def strip_html(raw: str) -> str:
+    if not raw:
+        return ""
+    s = re.sub(r"<li[^>]*>", "\n• ", raw, flags=re.IGNORECASE)
+    s = re.sub(r"</p>|<br\s*/?>|</li>", "\n", s, flags=re.IGNORECASE)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = html_mod.unescape(s)
+    lines = [" ".join(line.split()) for line in s.splitlines()]
+    return "\n".join(line for line in lines if line).strip()
