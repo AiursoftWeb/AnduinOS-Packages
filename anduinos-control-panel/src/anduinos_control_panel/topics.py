@@ -12,6 +12,14 @@ LOCALE_DIR = "/usr/share/locale"
 TEXT_DOMAIN = "anduinos-control-panel"
 gettext.bindtextdomain(TEXT_DOMAIN, LOCALE_DIR)
 
+# Topics gated strictly on active AnduinOS Pro licensing (invisible on Community).
+PRO_ONLY_TOPICS: frozenset[str] = frozenset(
+    {
+        "security.disk-encryption",
+        "recovery.environment",
+    }
+)
+
 
 def N_(message: str) -> str:
     """Mark a deferred topic string for extraction without translating it."""
@@ -156,6 +164,30 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             ("secure boot", "uefi", "mok", "firmware", "安全启动", "固件"),
             "security-high",
             command=("anduinos-driver-center", "--page", "secure-boot"),
+        ),
+        _topic(
+            "security.disk-encryption",
+            "security",
+            N_("Disk Encryption"),
+            N_("Manage LUKS encryption, recovery keys, and TPM unlock"),
+            (
+                "disk encryption",
+                "encryption",
+                "luks",
+                "luks2",
+                "tpm",
+                "tpm2",
+                "bitlocker",
+                "recovery key",
+                "passphrase",
+                "full disk encryption",
+                "磁盘加密",
+                "加密",
+                "恢复密钥",
+                "自动解锁",
+            ),
+            "preferences-desktop-cryptography",
+            command=("anduinos-driver-center", "--page", "encryption"),
         ),
         _topic(
             "security.passwords-keys",
@@ -405,6 +437,26 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             ("snapshot", "btrfs", "rollback", "restore", "快照", "回滚", "恢复"),
             "org.anduinos.BtrfsSnapshotsManager",
             command=("anduinos-btrfs-snapshots-manager",),
+        ),
+        _topic(
+            "recovery.environment",
+            "recovery",
+            N_("Recovery Environment"),
+            N_("Manage the independent offline recovery environment"),
+            (
+                "recovery environment",
+                "offline recovery",
+                "independent recovery",
+                "aos_recovery",
+                "recovery partition",
+                "rescue",
+                "恢复环境",
+                "独立恢复环境",
+                "离线恢复",
+                "恢复分区",
+            ),
+            "drive-harddisk",
+            command=("anduinos-driver-center", "--page", "recovery"),
         ),
         _topic(
             "recovery.factory-reset",

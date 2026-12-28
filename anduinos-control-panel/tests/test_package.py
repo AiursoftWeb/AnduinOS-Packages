@@ -187,6 +187,69 @@ class LaunchTests(unittest.TestCase):
                         self.window._show_error.assert_called_once_with("Setting not found", "Offline Update")
                     self.window._offer_recommended_install.assert_not_called()
 
+    def test_pro_disk_encryption_and_recovery_environment_require_pro_activation(self):
+        self.window._activate_topic.side_effect = lambda identifier: (
+            app.ControlPanelWindow._activate_topic(self.window, identifier)
+        )
+        self.window._backup_actions.side_effect = (
+            lambda deja_dup_installed, *, pro_licensed=None: (
+                app.ControlPanelWindow._backup_actions(
+                    self.window,
+                    deja_dup_installed,
+                    pro_licensed=pro_licensed,
+                )
+            )
+        )
+        cases = (
+            (
+                "System and Security",
+                "security.disk-encryption",
+                "Disk Encryption",
+                ["anduinos-driver-center", "--page", "encryption"],
+            ),
+            (
+                "Backup and Recovery",
+                "recovery.environment",
+                "Recovery Environment",
+                ["anduinos-driver-center", "--page", "recovery"],
+            ),
+        )
+        for licensed in (False, True):
+            with self.subTest(licensed=licensed), \
+                    patch.object(app, "is_system_licensed", return_value=licensed), \
+                    patch.object(app, "package_installed", return_value=False), \
+                    patch.object(app, "flatpak_installed", return_value=False), \
+                    patch.object(app, "command_available", return_value=False):
+                self.window.reset_mock()
+                app.ControlPanelWindow._rebuild_categories(self.window)
+                for category_title, identifier, title, command in cases:
+                    actions = next(
+                        call.args[2]
+                        for call in self.window._append_category.call_args_list
+                        if call.args[0] == category_title
+                    )
+                    entries = [action for action in actions if action[0] == title]
+                    if licensed:
+                        self.assertEqual(len(entries), 1)
+                        self.assertEqual(
+                            self.window._action_badges.get(title),
+                            ("PRO", "cp-pill-pro"),
+                        )
+                        self.window._launch.reset_mock()
+                        self.window._show_error.reset_mock()
+                        entries[0][2]()
+                        self.window._launch.assert_called_once_with(command)
+                        self.window._show_error.assert_not_called()
+                    else:
+                        self.assertEqual(entries, [])
+                        self.window._launch.reset_mock()
+                        self.window._show_error.reset_mock()
+                        app.ControlPanelWindow._activate_topic(self.window, identifier)
+                        self.window._launch.assert_not_called()
+                        self.window._show_error.assert_called_once_with(
+                            "Setting not found", title
+                        )
+
     def test_launch_reports_failed_process_output_but_not_success(self):
         for successful, stdout, stderr, detail in (
             (True, "", "harmless warning", None),

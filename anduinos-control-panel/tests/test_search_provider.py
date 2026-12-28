@@ -141,6 +141,44 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(_result_metas(results), [])
             self.assertIsNone(_activation_arguments(identifier))
 
+    def test_pro_disk_encryption_and_recovery_environment_track_pro_activation(self):
+        cases = (
+            (
+                "security.disk-encryption",
+                "luks",
+                "Disk Encryption",
+                ["anduinos-driver-center", "--page", "encryption"],
+            ),
+            (
+                "recovery.environment",
+                "aos_recovery",
+                "Recovery Environment",
+                ["anduinos-driver-center", "--page", "recovery"],
+            ),
+        )
+        for identifier, query, title, command in cases:
+            with self.subTest(identifier=identifier), patch(
+                "anduinos_control_panel.search_provider.is_system_licensed",
+                return_value=False,
+            ) as licensed:
+                # Hidden on Community installations.
+                self.assertEqual(_result_ids([query]), [])
+                self.assertEqual(_result_metas([identifier]), [])
+                self.assertIsNone(_activation_arguments(identifier))
+
+                # Visible once Pro-activated and routes directly to Driver Center page.
+                licensed.return_value = True
+                results = _result_ids([query])
+                self.assertEqual(results, [identifier])
+                self.assertEqual(_result_metas(results)[0]["name"].unpack(), title)
+                self.assertEqual(_activation_arguments(identifier), command)
+
+                # Hidden again immediately if Pro license becomes inactive.
+                licensed.return_value = False
+                self.assertEqual(_result_ids([query], results), [])
+                self.assertEqual(_result_metas(results), [])
+                self.assertIsNone(_activation_arguments(identifier))
+
     def test_external_results_open_directly_and_internal_results_deep_link(self):
         self.assertEqual(_activation_arguments("network.firewall"), ["ufwall-gtk"])
         self.assertEqual(

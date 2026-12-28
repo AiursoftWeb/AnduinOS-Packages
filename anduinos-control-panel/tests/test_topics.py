@@ -49,6 +49,14 @@ class TopicCatalogTests(unittest.TestCase):
             "gamemode": "compatibility.gaming",
             "split-lock": "compatibility.gaming",
             "游戏模式": "compatibility.gaming",
+            "disk encryption": "security.disk-encryption",
+            "luks": "security.disk-encryption",
+            "bitlocker": "security.disk-encryption",
+            "磁盘加密": "security.disk-encryption",
+            "recovery environment": "recovery.environment",
+            "aos_recovery": "recovery.environment",
+            "独立恢复环境": "recovery.environment",
+            "恢复环境": "recovery.environment",
         }
         for query, identifier in expected.items():
             with self.subTest(query=query):
