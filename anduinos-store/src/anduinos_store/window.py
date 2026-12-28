@@ -270,6 +270,13 @@ class StoreWindow(Adw.ApplicationWindow):
         finally:
             self._syncing_nav_selection = False
 
+    def _clear_sidebar_selection(self) -> None:
+        self._syncing_nav_selection = True
+        try:
+            self.nav_list.unselect_all()
+        finally:
+            self._syncing_nav_selection = False
+
     def _on_nav_row_selected(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
         if self._syncing_nav_selection or row is None:
             return
@@ -352,7 +359,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
         if self.engine.feeds.total_downloads > 0:
             self.footer_lbl.set_text(
-                _("Flathub · %s downloads · %s verified")
+                _("%s downloads · %s verified")
                 % (format_count(self.engine.feeds.total_downloads), f"{self.engine.feeds.verified_apps:,}")
             )
         else:
@@ -368,7 +375,7 @@ class StoreWindow(Adw.ApplicationWindow):
             return False
         if feeds.total_downloads > 0:
             self.footer_lbl.set_text(
-                _("Flathub · %s downloads · %s verified")
+                _("%s downloads · %s verified")
                 % (format_count(feeds.total_downloads), f"{feeds.verified_apps:,}")
             )
         if self.current_nav == "discover" and not self.search_entry.get_text().strip():
@@ -439,10 +446,12 @@ class StoreWindow(Adw.ApplicationWindow):
     def run_search_now(self) -> None:
         q = self.search_entry.get_text().strip()
         if not q:
+            self._sync_sidebar_selection(self.current_nav)
             self._apply_tint_for_current_nav()
             self._render_current()
             return
         self.page_title_lbl.set_text(_("Search"))
+        self._clear_sidebar_selection()
         self.active_tint = set_window_category_tint(self, None)
         exe_matches, apps = self.engine.search_apps(
             q,

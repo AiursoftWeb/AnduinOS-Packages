@@ -149,7 +149,7 @@ window.store-window.store-light.tint-utilities { --store-canvas-tint: #c5d1e0; }
   font-weight: 700;
 }
 .spotlight-search {
-  min-width: 360px;
+  min-width: 300px;
 }
 
 list.store-nav-list {
@@ -556,8 +556,8 @@ window.store-window.store-light .collection-card-blue {
 .collection-icon-dock {
   background-color: rgba(0, 0, 0, 0.22);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 13px;
-  padding: 8px 10px;
+  border-radius: 12px;
+  padding: 6px 8px;
 }
 window.store-window.store-light .collection-icon-dock {
   background-color: rgba(255, 255, 255, 0.72);

@@ -439,8 +439,9 @@ class DiscoverFeedBuilder:
         shot_wrap.set_margin_top(16)
         shot_wrap.set_margin_bottom(16)
         shot_wrap.set_margin_end(20)
+        shot_wrap.set_hexpand(True)
         shot_wrap.set_valign(Gtk.Align.CENTER)
-        media = make_async_media_frame(self.engine, app, app.thumb_url, 424, 222)
+        media = make_async_media_frame(self.engine, app, app.thumb_url, 424, 222, min_width=240)
         attach_card_activation(media, lambda a=app: self.on_open_app(a))
         shot_wrap.append(media)
         card.append(shot_wrap)
@@ -704,7 +705,7 @@ class DiscoverFeedBuilder:
 
         if rail_apps:
             right_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-            right_col.set_size_request(340, -1)
+            right_col.set_size_request(280, -1)
             for app in rail_apps:
                 c = make_app_card(
                     app,
@@ -742,19 +743,19 @@ class DiscoverFeedBuilder:
             inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
             inner.set_margin_top(18)
             inner.set_margin_bottom(16)
-            inner.set_margin_start(18)
-            inner.set_margin_end(18)
+            inner.set_margin_start(15)
+            inner.set_margin_end(15)
 
             inner.append(ellipsize_label(_(col["eyebrow"]), css=["collection-eyebrow"]))
             inner.append(ellipsize_label(_(col["title"]), lines=2, css=["collection-title"]))
             inner.append(ellipsize_label(_(col["subtitle"]), lines=2, css=["store-card-summary"]))
 
-            dock = Gtk.Box(spacing=8, halign=Gtk.Align.START)
+            dock = Gtk.Box(spacing=6, halign=Gtk.Align.START)
             dock.add_css_class("collection-icon-dock")
             dock.set_margin_top(4)
             col_apps = self.engine.get_by_ids(col["apps"])
             for ca in col_apps[:5]:
-                dock.append(make_app_icon(ca, 38))
+                dock.append(make_app_icon(ca, 32))
             inner.append(dock)
 
             foot = Gtk.Box(spacing=6)
@@ -795,7 +796,7 @@ class DiscoverFeedBuilder:
         # Left 44%: Tall Rose-Tinted Spotlight Card w/ Live 60-Day Sparkline
         left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         left.add_css_class("fav-spotlight-card")
-        left.set_size_request(380, -1)
+        left.set_size_request(300, -1)
         li = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         li.set_margin_top(16)
         li.set_margin_bottom(16)
