@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
+import tempfile
+import time
 import unittest
 
 import gi
@@ -161,36 +164,129 @@ class DebInstallerGuiTests(unittest.TestCase):
             _pump()
 
     def test_multilocale_zh_cn_and_fallback_toast(self) -> None:
-        reload_translations(locale_tag="zh_CN", locale_dir=str(PKG_ROOT / "locale"))
+        locale_dir = PKG_ROOT / "locale"
+        tmp_dir: tempfile.TemporaryDirectory[str] | None = None
+        if not (locale_dir / "zh_CN" / "LC_MESSAGES" / "anduinos-deb-installer.mo").is_file():
+            tmp_dir = tempfile.TemporaryDirectory()
+            locale_dir = pathlib.Path(tmp_dir.name)
+            mo_dir = locale_dir / "zh_CN" / "LC_MESSAGES"
+            mo_dir.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                ["msgfmt", str(PKG_ROOT / "po" / "zh_CN.po"), "-o", str(mo_dir / "anduinos-deb-installer.mo")],
+                check=True,
+            )
+        try:
+            reload_translations(locale_tag="zh_CN", locale_dir=str(locale_dir))
+            win = DebInstallerWindow(self.app, color_scheme="dark")
+            win.present()
+            _pump()
+
+            rep = DebReport(
+                file_path="/tmp/demo_1.0_all.deb",
+                file_name="demo_1.0_all.deb",
+                file_size_bytes=160 * 1024,
+                status="install",
+                package_name="demo-pkg",
+                version="1.0-1",
+                architecture="all",
+                host_architecture="amd64",
+                maintainer="AnduinOS Team <anduin@aiursoft.com>",
+                summary="Sample Chinese test package",
+            )
+            win.load_report(rep)
+            _pump()
+            labels = " ".join(_collect_labels(win))
+            self.assertIn("已满足", labels)
+            self.assertIn("安装", labels)
+            self.assertNotIn("未安装", labels)
+
+            assert win.primary_btn is not None
+            win.primary_btn.emit("clicked")
+            _pump()
+            self.assertIsNotNone(win._active_toast)
+
+            win.destroy()
+            _pump()
+        finally:
+            if tmp_dir is not None:
+                tmp_dir.cleanup()
+
+    def test_hostile_markup_async_exception_and_race_recovery(self) -> None:
+        # 1. Hostile `& < >` characters in filename, maintainer, summary, and dep names render literally with 0 Gtk warnings
         win = DebInstallerWindow(self.app, color_scheme="dark")
         win.present()
         _pump()
 
-        rep = DebReport(
-            file_path="/tmp/demo_1.0_all.deb",
-            file_name="demo_1.0_all.deb",
-            file_size_bytes=160 * 1024,
+        rep_hostile = DebReport(
+            file_path="/tmp/中文 & <tag> #1 ?v=2.deb",
+            file_name="中文 & <tag> #1 ?v=2.deb",
+            file_size_bytes=4096,
             status="install",
-            package_name="demo-pkg",
+            package_name="markup-safe-demo",
             version="1.0-1",
-            architecture="all",
+            architecture="amd64",
             host_architecture="amd64",
-            maintainer="AnduinOS Team <anduin@aiursoft.com>",
-            summary="Sample Chinese test package",
+            summary="Summary with <script>&amp;</script> & quotes",
+            maintainer="<evil>&amp;</evil> <a@b.c>",
+            homepage="javascript:alert(1)",
+            to_remove=(PackageChange(name="old & <pkg>", action="remove", current_version="1.0"),),
+            warning_message="Installing this package will remove 1 existing package(s).",
         )
-        win.load_report(rep)
+        win.load_report(rep_hostile)
         _pump()
-        labels = " ".join(_collect_labels(win))
-        self.assertIn("已满足", labels)
-        self.assertIn("安装", labels)
-        self.assertNotIn("未安装", labels)
-
+        labels = " ".join(_collect_labels(win.review_container))
+        self.assertIn("中文 & <tag> #1 ?v=2.deb", labels)
+        self.assertIn("old & <pkg>", labels)
         assert win.primary_btn is not None
-        win.primary_btn.emit("clicked")
-        _pump()
-        self.assertIsNotNone(win._active_toast)
-
+        self.assertTrue(win.primary_btn.has_css_class("destructive-action"))
         win.destroy()
+        _pump()
+
+        # 2. Uncaught exception inside inspect_fn MUST NOT leave the window stuck on the loading spinner
+        def _explode(_path: str) -> DebReport:
+            raise RuntimeError("Simulated broken APT cache")
+
+        win_err = DebInstallerWindow(self.app, color_scheme="dark", inspect_fn=_explode)
+        win_err.present()
+        win_err.inspect_file_async("/tmp/explode.deb")
+        for _ in range(40):
+            _pump(20)
+            if win_err.stack.get_visible_child_name() == "review":
+                break
+            time.sleep(0.02)
+        self.assertEqual(win_err.stack.get_visible_child_name(), "review")
+        self.assertIsNotNone(win_err.current_report)
+        assert win_err.current_report is not None
+        self.assertEqual(win_err.current_report.status, "invalid")
+        self.assertIsNone(win_err.primary_btn)
+        win_err.destroy()
+        _pump()
+
+        # 3. Rapid-fire async switch: fast second inspection wins, stale slow inspection discarded
+        def _racy(path: str) -> DebReport:
+            if "slow" in path:
+                time.sleep(0.18)
+                return DebReport(file_path=path, file_name="slow.deb", file_size_bytes=10, status="install", package_name="STALE")
+            return DebReport(file_path=path, file_name="fast.deb", file_size_bytes=10, status="install", package_name="WINNER")
+
+        win_race = DebInstallerWindow(self.app, color_scheme="dark", inspect_fn=_racy)
+        win_race.present()
+        win_race.inspect_file_async("/tmp/slow.deb")
+        win_race.inspect_file_async("/tmp/fast.deb")
+        time.sleep(0.28)
+        _pump(80)
+        assert win_race.current_report is not None
+        self.assertEqual(win_race.current_report.package_name, "WINNER")
+        win_race.destroy()
+        _pump()
+
+        # 4. Single-instance _ensure_window recreates cleanly after destroy
+        w1 = self.app._ensure_window()
+        w1.destroy()
+        _pump()
+        w2 = self.app._ensure_window()
+        self.assertIsNot(w1, w2)
+        w2.destroy()
         _pump()
 
 

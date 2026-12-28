@@ -332,6 +332,152 @@ class DebInspectorTests(unittest.TestCase):
             self.assertEqual(data["status"], "install")
             self.assertTrue(data["can_install"])
 
+            # Unknown flag MUST fail fast (exit 2) without hanging or launching GTK
+            bad_flag = subprocess.run(
+                [sys.executable, str(cli), "--bogus-unknown-flag"],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            self.assertEqual(bad_flag.returncode, 2)
+            self.assertNotIn("Traceback", bad_flag.stderr)
+            self.assertNotIn("Gtk-CRITICAL", bad_flag.stderr)
+
+            # Graphical invocation without DISPLAY/WAYLAND_DISPLAY MUST fail fast cleanly (exit 1)
+            no_disp = subprocess.run(
+                [sys.executable, str(cli), str(deb)],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            self.assertEqual(no_disp.returncode, 1)
+            self.assertIn("--inspect", no_disp.stderr)
+            self.assertNotIn("Traceback", no_disp.stderr)
+            self.assertNotIn("Gtk-CRITICAL", no_disp.stderr)
+
+    def test_conflicts_replaces_breaks_essential_and_foreign_arch_edges(self) -> None:
+        pkg_name, _inst_ver, inst_arch = self._find_installed_sample()
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+
+            # 1. Conflicts + Replaces on an installed non-essential leaf MUST report removal + warning
+            deb_rep = _build_real_deb(
+                root,
+                "replacement-demo_1.0_all.deb",
+                {
+                    "Package": "anduinos-replacement-demo",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Conflicts": pkg_name,
+                    "Replaces": pkg_name,
+                    "Maintainer": "AnduinOS Team <anduin@aiursoft.com>",
+                    "Description": "Replacement package conflict check",
+                },
+            )
+            rep_rep = inspect_deb(deb_rep)
+            self.assertEqual(rep_rep.status, "install")
+            self.assertTrue(rep_rep.can_install)
+            self.assertIn(pkg_name, [c.name for c in rep_rep.to_remove])
+            self.assertTrue(rep_rep.warning_message)
+
+            # 2. Breaks on an installed non-essential leaf MUST also report removal + warning
+            deb_brk = _build_real_deb(
+                root,
+                "breaks-demo_1.0_all.deb",
+                {
+                    "Package": "anduinos-breaks-demo",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Breaks": f"{pkg_name} (<< 99:99)",
+                    "Maintainer": "AnduinOS Team <anduin@aiursoft.com>",
+                    "Description": "Breaks removal check",
+                },
+            )
+            rep_brk = inspect_deb(deb_brk)
+            self.assertEqual(rep_brk.status, "install")
+            self.assertIn(pkg_name, [c.name for c in rep_brk.to_remove])
+            self.assertTrue(rep_brk.warning_message)
+
+            # 3. Hostile Conflicts + Replaces against Essential `bash` MUST be blocked
+            deb_ess = _build_real_deb(
+                root,
+                "hostile-bash-replace_1.0_all.deb",
+                {
+                    "Package": "anduinos-hostile-bash-replace",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Conflicts": "bash",
+                    "Replaces": "bash",
+                    "Maintainer": "Test <test@example.org>",
+                    "Description": "Attempts to replace essential bash",
+                },
+            )
+            rep_ess = inspect_deb(deb_ess)
+            self.assertEqual(rep_ess.status, "broken_deps")
+            self.assertFalse(rep_ess.can_install)
+
+            # 4. Foreign architecture (i386 on amd64) MUST NOT falsely match installed native pkg
+            if inst_arch != "all":
+                foreign_arch = "i386" if inst_arch != "i386" else "arm64"
+                deb_foreign = _build_real_deb(
+                    root,
+                    f"{pkg_name}_1.0_{foreign_arch}.deb",
+                    {
+                        "Package": pkg_name,
+                        "Version": "1.0-1",
+                        "Architecture": foreign_arch,
+                        "Maintainer": "Test <test@example.org>",
+                        "Description": "Foreign arch isolation check",
+                    },
+                )
+                rep_for = inspect_deb(deb_foreign, host_arch=inst_arch, supported_archs=(inst_arch, foreign_arch))
+                self.assertEqual(rep_for.installed_version, "")
+
+            # 5. Pre-Depends missing + multi-arch :any / virtual Provides zero false positives
+            deb_pre = _build_real_deb(
+                root,
+                "predep-and-virtual_1.0_all.deb",
+                {
+                    "Package": "anduinos-predep-virtual-demo",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Pre-Depends": "libnonexistent-predep-xyz (>= 2.0)",
+                    "Depends": "python3:any, awk",
+                    "Maintainer": "Test <test@example.org>",
+                    "Description": "Pre-Depends and virtual package check",
+                },
+            )
+            rep_pre = inspect_deb(deb_pre)
+            self.assertEqual(rep_pre.status, "broken_deps")
+            self.assertEqual(rep_pre.missing_deps, ("libnonexistent-predep-xyz (>= 2.0)",))
+
+            # 6. Filesystem edges: FIFO must not hang, dangling symlink, special-char filename + URI
+            fifo = root / "named-pipe.deb"
+            os.mkfifo(fifo)
+            self.assertEqual(inspect_deb(fifo).status, "invalid")
+
+            dangling = root / "dangling.deb"
+            dangling.symlink_to(root / "missing-target.deb")
+            self.assertEqual(inspect_deb(dangling).status, "invalid")
+
+            weird_deb = _build_real_deb(
+                root,
+                "中文 & <tag> #1 ?v=2.deb",
+                {
+                    "Package": "anduinos-weird-name-demo",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Maintainer": "AnduinOS Team <anduin@aiursoft.com>",
+                    "Description": "Special character filename test",
+                },
+            )
+            self.assertEqual(inspect_deb(weird_deb).status, "install")
+            self.assertEqual(inspect_deb(weird_deb.as_uri()).status, "install")
+
 
 if __name__ == "__main__":
     unittest.main()
