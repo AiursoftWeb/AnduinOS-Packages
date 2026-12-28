@@ -817,13 +817,13 @@ class KioskWindow(Adw.ApplicationWindow):
 
     def _build_step1_intro(self) -> Gtk.Widget:
         clamp = Adw.Clamp(maximum_size=640)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=11, valign=Gtk.Align.CENTER)
-        box.set_margin_top(4)
-        box.set_margin_bottom(12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        box.set_margin_top(6)
+        box.set_margin_bottom(10)
         box.set_margin_start(28)
         box.set_margin_end(28)
 
-        emblem = _load_svg_icon("kiosk-hero.svg", 82, "video-display-symbolic")
+        emblem = _load_svg_icon("kiosk-hero.svg", 72, "video-display-symbolic")
         box.append(emblem)
 
         eyebrow = Gtk.Label(label=_("AnduinOS 2 Pro"))
@@ -848,25 +848,38 @@ class KioskWindow(Adw.ApplicationWindow):
         desc.set_justify(Gtk.Justification.CENTER)
         box.append(desc)
 
-        grid = Gtk.FlowBox()
-        grid.set_max_children_per_line(2)
-        grid.set_min_children_per_line(2)
-        grid.set_homogeneous(True)
-        grid.set_selection_mode(Gtk.SelectionMode.NONE)
+        grid = Gtk.Grid()
+        grid.set_column_homogeneous(True)
+        grid.set_row_homogeneous(True)
         grid.set_row_spacing(12)
         grid.set_column_spacing(12)
-        grid.set_margin_top(8)
+        grid.set_margin_top(10)
 
-        for svg_name, fallback, head, sub in (
-            ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam Big Picture, flight & train sim rigs, Kodi")),
-            ("preset-dashboard.svg", "video-display-symbolic", _("Dashboards & Fridge Screens"), _("Home Assistant, Grafana, always-on displays")),
-            ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage & Music"), _("Looping video folders, menus, zero-write SSD safety")),
-            ("preset-public.svg", "computer-symbolic", _("Public & Classroom Terminals"), _("Dedicated non-sudo account, instant reset on reboot")),
+        for idx, (svg_name, fallback, head, sub) in enumerate(
+            (
+                ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam, simulators & Kodi")),
+                ("preset-dashboard.svg", "video-display-symbolic", _("Personal Dashboard"), _("Home Assistant & Grafana")),
+                ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage"), _("Looping videos & menus")),
+                ("preset-public.svg", "computer-symbolic", _("Public Terminal"), _("Libraries & classrooms")),
+            )
         ):
-            card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.START)
+            card = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=12,
+                hexpand=True,
+                halign=Gtk.Align.FILL,
+                valign=Gtk.Align.FILL,
+            )
             card.add_css_class("kiosk-card")
-            card.append(_load_svg_icon(svg_name, 38, fallback))
-            tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            icon = _load_svg_icon(svg_name, 38, fallback)
+            icon.set_valign(Gtk.Align.CENTER)
+            card.append(icon)
+            tbox = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=3,
+                hexpand=True,
+                valign=Gtk.Align.CENTER,
+            )
             hl = Gtk.Label(label=head, xalign=0)
             hl.add_css_class("heading")
             hl.set_wrap(True)
@@ -876,7 +889,7 @@ class KioskWindow(Adw.ApplicationWindow):
             tbox.append(hl)
             tbox.append(sl)
             card.append(tbox)
-            grid.append(card)
+            grid.attach(card, idx % 2, idx // 2, 1, 1)
         box.append(grid)
 
         clamp.set_child(box)
@@ -901,14 +914,21 @@ class KioskWindow(Adw.ApplicationWindow):
             short_title, short_sub, svg_name, pill_text = PRESET_CARDS.get(
                 preset.id, (preset.title, preset.subtitle, "preset-advanced.svg", "")
             )
-            btn = Gtk.Button(hexpand=True)
+            btn = Gtk.Button(hexpand=True, halign=Gtk.Align.FILL, valign=Gtk.Align.FILL)
             btn.add_css_class("flat")
             btn.add_css_class("kiosk-choice-card")
 
             if compact:
-                vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-                top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
-                top.append(_load_svg_icon(svg_name, 36, preset.icon_name))
+                vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, vexpand=True)
+                top = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=10,
+                    valign=Gtk.Align.START,
+                    vexpand=True,
+                )
+                icon = _load_svg_icon(svg_name, 36, preset.icon_name)
+                icon.set_valign(Gtk.Align.CENTER)
+                top.append(icon)
                 tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
                 t1 = Gtk.Label(label=_(short_title), xalign=0)
                 t1.add_css_class("heading")
