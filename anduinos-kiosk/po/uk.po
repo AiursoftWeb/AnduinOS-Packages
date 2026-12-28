@@ -24,14 +24,6 @@ msgstr "0-запис SSD"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · КІОСК"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "Обліковий запис і ключ виходу"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "Ізоляція облікового запису та пароль виходу"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "Активний сеанс кіоску"
@@ -80,10 +72,6 @@ msgid ""
 msgstr ""
 "Автоматичний вхід під окремим користувачем без sudo. Щоб вийти, будь-коли відкрийте «Режим кіоску» з меню програм."
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr "Автоматично перезапускати застосунок після закриття чи збою (Watchdog)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "Налаштовується автоматично обраним профілем — розгорніть для змін"
@@ -119,10 +107,6 @@ msgstr "Скасувати"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "Вибрати аватар"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "Виберіть готовий сценарій"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -256,10 +240,6 @@ msgstr "Вийти з режиму кіоску та перезавантажи�
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "Пароль виходу (щонайменше 4 символи)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "Пароль виходу ще не задано (крок 3)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -416,10 +396,6 @@ msgid ""
 msgstr ""
 "Монтує еталонний знімок лише для читання + tmpfs в ОЗП для / і /var/log; витримує висмикування живлення"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "Музичний програвач (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "Не засинати й не вимикати екран від мережі"
@@ -494,10 +470,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Заборонити запис на системний диск (OverlayFS · 0 запису SSD)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "Захист і запуск"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "Захищає портативні консолі та ноутбуки при роботі від батареї"
@@ -541,10 +513,6 @@ msgstr ""
 msgid "Scenario"
 msgstr "Сценарій"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "Сценарій і ціль"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "Вибрати наявного користувача без sudo"
@@ -574,10 +542,6 @@ msgstr "Запускати без звуку"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, симулятори та Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "Захист сховища та готовність до запуску"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "Захист системного диска"
@@ -590,15 +554,6 @@ msgstr "Перетворіть цей ПК на спеціалізований �
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"Користувач: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Ім'я користувача (малими літерами, напр., kiosk або chess)"
@@ -606,10 +561,6 @@ msgstr "Ім'я користувача (малими літерами, напр.
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Підтверджено. Перезавантаження у звичайну стільницю…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "Цикл відео / фото (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -626,10 +577,6 @@ msgstr "Вебсторінка / панель"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Веб-URL (напр., https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "Що має запускатися автоматично?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -671,3 +618,85 @@ msgid ""
 "{name} is not installed on this computer yet. Download and install it now so Kiosk Mode can run 100% offline?"
 msgstr ""
 "{name} ще не встановлено на цьому комп'ютері. Завантажити та встановити його зараз, щоб режим кіоску працював 100% offline (автономно)?"
+
+msgid "Account & Launch"
+msgstr "Обліковий запис і запуск"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "Ізоляція облікового запису, пароль виходу та запуск"
+
+msgid "Advanced: Execution Primitives"
+msgstr "Додатково: примітиви виконання"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "Виберіть захист і режим роботи"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "Виберіть готовий сценарій"
+
+msgid "Command Lifecycle"
+msgstr "Життєвий цикл команди"
+
+msgid "Command to Execute"
+msgstr "Команда для виконання"
+
+msgid "Desktop Environment"
+msgstr "Середовище стільниці"
+
+msgid "Desktop Only"
+msgstr "Лише стільниця"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "Тривалість показу кожного зображення в режимі слайд-шоу"
+
+msgid "Execution Mode"
+msgstr "Режим виконання"
+
+msgid "Full Desktop"
+msgstr "Повна стільниця"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "Перегляд і налаштування оболонки сеансу, команди та життєвого циклу"
+
+msgid "Keep Alive"
+msgstr "Безперервна робота"
+
+msgid "Kiosk Fullscreen"
+msgstr "Повноекранний кіоск"
+
+msgid "Music Loop (mpv)"
+msgstr "Цикл музики (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "Слайд-шоу фото (mpv)"
+
+msgid "Protection & Mode"
+msgstr "Захист і режим"
+
+msgid "Run Once"
+msgstr "Одноразовий запуск"
+
+msgid "Seconds per Photo"
+msgstr "Секунд на фото"
+
+msgid "Set exit password below"
+msgstr "Задайте пароль виходу нижче"
+
+msgid "Startup Action"
+msgstr "Дія при запуску"
+
+msgid "Video Loop (mpv)"
+msgstr "Цикл відео (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "Що має запускатися після завантаження?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"Користувач: {u} · {p}\n"
+"{s} · {pw}"

@@ -85,15 +85,36 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(win._step_index, 1)
             self.assertTrue(win._nav_icons[0].has_css_class("is-done"))
 
-            # Selecting Gaming Console keeps advanced drawer collapsed & system writable
+            # Selecting Gaming Console keeps advanced drawers collapsed & configures desktop+once
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
             self.assertEqual(win.cfg.storage.system_protection, "none")
+            self.assertEqual(win.cfg.session, "desktop")
+            self.assertEqual(win.cfg.launch_mode, "once")
             self.assertFalse(win._adv_expander.get_expanded())
+            self.assertFalse(win._primitives_expander.get_expanded())
             self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
 
-            # Selecting Advanced Mode automatically expands all advanced controls flat
+            # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
             self.assertTrue(win._adv_expander.get_expanded())
+            self.assertTrue(win._primitives_expander.get_expanded())
+
+            # Recipe -> primitive live compilation (Photo Slideshow)
+            win._go_step(2)
+            photo_idx = win._target_type_keys.index("photo")
+            win._target_type_row.set_selected(photo_idx)
+            win._media_dir_row.set_text("/home/kiosk/Photos")
+            win._photo_seconds_row.set_value(10)
+            self.assertEqual(win.cfg.session, "kiosk")
+            self.assertEqual(win.cfg.launch_mode, "keepalive")
+            self.assertIn("--image-display-duration=10", win.cfg.command)
+            self.assertIn("/home/kiosk/Photos", win._prim_cmd_row.get_text())
+
+            # Manual primitive override: selecting Desktop Only forces desktop session & disables command entry
+            win._launch_mode_combo.set_selected(win._launch_mode_keys.index("none"))
+            self.assertEqual(win.cfg.session, "desktop")
+            self.assertEqual(win.cfg.launch_mode, "none")
+            self.assertFalse(win._prim_cmd_row.get_sensitive())
             win.close()
 
     def test_zero_css_graceful_degradation(self) -> None:
@@ -148,7 +169,8 @@ class KioskGuiTests(unittest.TestCase):
                 )
                 with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
                     win = KioskWindow(app, bypass_payment=True, force_active_view=False)
-                    win._go_step(3)
+                    for step_idx in (1, 2, 3):
+                        win._go_step(step_idx)
                     win.close()
         finally:
             kiosk_i18n._translation = orig_trans

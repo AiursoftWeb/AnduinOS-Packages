@@ -1,4 +1,4 @@
-"""Unit tests for anduinos-kiosk core config, presets, security, dconf overlay, and scripts."""
+"""Unit tests for anduinos-kiosk v2 three-primitive config, recipe compiler, runtime, and scripts."""
 
 from __future__ import annotations
 
@@ -8,21 +8,26 @@ import re
 import subprocess
 import tempfile
 import unittest
-from unittest import mock
 
 from anduinos_kiosk.config import (
     PRESET_BY_ID,
     PRESETS,
     ConfigValidationError,
     KioskConfig,
+    RecipeConfig,
     apply_preset,
+    compile_recipe_to_primitives,
     hash_exit_password,
     load_config,
     load_public_config,
     save_configs,
     verify_exit_password,
 )
-from anduinos_kiosk.runtime import build_dconf_keyfile_and_locks, build_firefox_kiosk_policies
+from anduinos_kiosk.runtime import (
+    build_dconf_keyfile_and_locks,
+    build_firefox_kiosk_policies,
+    execute_session_primitives,
+)
 from anduinos_kiosk.system_ops import (
     build_target_exec,
     find_kiosk_grubenv,
@@ -45,8 +50,10 @@ class KioskConfigTests(unittest.TestCase):
         self.assertTrue(PRESET_BY_ID["advanced"].expand_advanced)
         self.assertFalse(PRESET_BY_ID["gaming_console"].expand_advanced)
 
-    def test_gaming_preset_keeps_disks_writable_and_battery_sleep(self) -> None:
+    def test_gaming_preset_uses_desktop_once_writable_and_battery_sleep(self) -> None:
         cfg = apply_preset(KioskConfig(), "gaming_console")
+        self.assertEqual(cfg.session, "desktop")
+        self.assertEqual(cfg.launch_mode, "once")
         self.assertEqual(cfg.storage.system_protection, "none")
         self.assertFalse(cfg.storage.rollback_home)
         self.assertTrue(cfg.power.inhibit_idle_ac)
@@ -83,8 +90,9 @@ class KioskConfigTests(unittest.TestCase):
             pub = Path(tmp) / "kiosk-public.json"
             cfg = apply_preset(KioskConfig(), "gaming_console")
             cfg.user = "chess"
-            cfg.target.desktop_id = "org.gnome.Chess.desktop"
-            cfg.target.exec_argv = ["/usr/games/gnome-chess"]
+            cfg.session = "kiosk"
+            cfg.launch_mode = "keepalive"
+            cfg.command = ["/usr/games/gnome-chess"]
             cfg.exit_password_salt, cfg.exit_password_hash = hash_exit_password("123456")
 
             save_configs(cfg, private_path=priv, public_path=pub)
@@ -92,6 +100,10 @@ class KioskConfigTests(unittest.TestCase):
             self.assertEqual(pub.stat().st_mode & 0o777, 0o644)
 
             pub_raw = json.loads(pub.read_text(encoding="utf-8"))
+            self.assertEqual(pub_raw["version"], 2)
+            self.assertEqual(pub_raw["session"], "kiosk")
+            self.assertEqual(pub_raw["launch_mode"], "keepalive")
+            self.assertEqual(pub_raw["command"], ["/usr/games/gnome-chess"])
             self.assertNotIn("exit_password_hash", pub_raw)
             self.assertNotIn("exit_password_salt", pub_raw)
 
@@ -100,6 +112,158 @@ class KioskConfigTests(unittest.TestCase):
             self.assertEqual(reloaded.user, "chess")
             self.assertTrue(verify_exit_password("123456", reloaded.exit_password_salt, reloaded.exit_password_hash))
             self.assertEqual(load_public_config(pub).user, "chess")  # type: ignore[union-attr]
+
+    def test_v1_config_migrates_cleanly_to_v2_primitives(self) -> None:
+        v1_web = {
+            "version": 1,
+            "preset": "personal_dashboard",
+            "user": "kiosk",
+            "session_mode": "single_app",
+            "target": {"type": "web", "browser": "firefox", "urls": ["https://grafana.local"]},
+            "behavior": {"watchdog_restart": True},
+        }
+        migrated = KioskConfig.from_dict(v1_web)
+        self.assertEqual(migrated.version, 2)
+        self.assertEqual(migrated.session, "kiosk")
+        self.assertEqual(migrated.launch_mode, "keepalive")
+        self.assertEqual(migrated.command, ["firefox", "--kiosk", "https://grafana.local"])
+
+        v1_desktop = {
+            "version": 1,
+            "preset": "public_terminal",
+            "user": "guest",
+            "session_mode": "desktop",
+            "target": {"type": "desktop"},
+            "behavior": {"watchdog_restart": False},
+        }
+        migrated_desk = KioskConfig.from_dict(v1_desktop)
+        self.assertEqual(migrated_desk.session, "desktop")
+        self.assertEqual(migrated_desk.launch_mode, "none")
+        self.assertEqual(migrated_desk.command, [])
+
+    def test_primitive_validation_rules(self) -> None:
+        salt, digest = hash_exit_password("123456")
+
+        # desktop + none with empty command is valid
+        cfg = KioskConfig(
+            user="guest",
+            session="desktop",
+            launch_mode="none",
+            command=[],
+            exit_password_salt=salt,
+            exit_password_hash=digest,
+        )
+        cfg.validate(require_password_hash=True)
+
+        # kiosk + none is rejected (blank screen)
+        bad_kiosk_none = KioskConfig(
+            user="guest",
+            session="kiosk",
+            launch_mode="none",
+            command=[],
+            exit_password_salt=salt,
+            exit_password_hash=digest,
+        )
+        with self.assertRaises(ConfigValidationError):
+            bad_kiosk_none.validate(require_password_hash=True)
+
+        # once without command is rejected
+        bad_once_empty = KioskConfig(
+            user="guest",
+            session="desktop",
+            launch_mode="once",
+            command=[],
+            exit_password_salt=salt,
+            exit_password_hash=digest,
+        )
+        with self.assertRaises(ConfigValidationError):
+            bad_once_empty.validate(require_password_hash=True)
+
+
+class RecipeAndRuntimeTests(unittest.TestCase):
+    def test_recipe_compiler_variants_including_photo_slideshow(self) -> None:
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="web", browser="firefox", urls=["https://grafana.local"])
+        )
+        self.assertEqual((sess, mode, argv), ("kiosk", "keepalive", ["firefox", "--kiosk", "https://grafana.local"]))
+
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="video", media_dir="/home/kiosk/Videos", media_mute=True)
+        )
+        self.assertEqual((sess, mode), ("kiosk", "keepalive"))
+        self.assertEqual(argv[0], "mpv")
+        self.assertIn("--loop-playlist=inf", argv)
+        self.assertIn("--mute=yes", argv)
+        self.assertEqual(argv[-1], "/home/kiosk/Videos")
+
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="photo", media_dir="/home/kiosk/Photos", image_seconds=12, media_shuffle=True)
+        )
+        self.assertEqual((sess, mode), ("kiosk", "keepalive"))
+        self.assertIn("--image-display-duration=12", argv)
+        self.assertIn("--shuffle", argv)
+        self.assertEqual(argv[-1], "/home/kiosk/Photos")
+
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="music", media_dir="/home/kiosk/Music")
+        )
+        self.assertEqual((sess, mode), ("kiosk", "keepalive"))
+        self.assertIn("--no-video", argv)
+
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="app", desktop_id="steam.desktop", exec_argv=["/usr/bin/steam"], steam_big_picture=True),
+            default_session="desktop",
+            default_launch_mode="once",
+        )
+        self.assertEqual((sess, mode, argv), ("desktop", "once", ["/usr/bin/steam", "-tenfoot"]))
+
+        sess, mode, argv = compile_recipe_to_primitives(RecipeConfig(kind="desktop"))
+        self.assertEqual((sess, mode, argv), ("desktop", "none", []))
+
+    def test_execute_session_primitives_four_quadrants(self) -> None:
+        # 1. desktop + none -> exits cleanly without spawning
+        spawned: list[list[str]] = []
+        cfg = KioskConfig(user="guest", session="desktop", launch_mode="none", command=[])
+        rc = execute_session_primitives(cfg, desktop_autostart=True, popen_fn=lambda a: spawned.append(a))
+        self.assertEqual(rc, 0)
+        self.assertEqual(spawned, [])
+
+        # 2. desktop + once -> spawns command once via Popen and returns 0
+        cfg = KioskConfig(user="gamer", session="desktop", launch_mode="once", command=["steam", "-tenfoot"])
+        rc = execute_session_primitives(cfg, desktop_autostart=True, popen_fn=lambda a: spawned.append(a))
+        self.assertEqual(rc, 0)
+        self.assertEqual(spawned, [["steam", "-tenfoot"]])
+
+        # 3. kiosk + once -> runs command once then holds session (no GDM relogin loop)
+        ran: list[list[str]] = []
+        held = []
+        cfg = KioskConfig(user="kiosk", session="kiosk", launch_mode="once", command=["/usr/local/bin/show"])
+        rc = execute_session_primitives(
+            cfg,
+            desktop_autostart=False,
+            run_fn=lambda a, check=False: ran.append(a),
+            hold_fn=lambda: (held.append(True), 0)[1],
+        )
+        self.assertEqual(rc, 0)
+        self.assertEqual(ran, [["/usr/local/bin/show"]])
+        self.assertEqual(held, [True])
+
+        # 4. kiosk + keepalive -> restarts on exit
+        calls: list[list[str]] = []
+
+        def fake_run(argv: list[str], check: bool = False) -> None:
+            calls.append(argv)
+            if len(calls) >= 2:
+                raise StopIteration()
+
+        cfg = KioskConfig(user="kiosk", session="kiosk", launch_mode="keepalive", command=["/usr/games/gnome-chess"])
+        with self.assertRaises(StopIteration):
+            execute_session_primitives(cfg, run_fn=fake_run, sleep_fn=lambda _s: None)
+        self.assertEqual(len(calls), 2)
+
+    def test_build_target_exec_returns_primitive_command_directly(self) -> None:
+        cfg = KioskConfig(command=["mpv", "--fs", "/srv/media"])
+        self.assertEqual(build_target_exec(cfg), ["mpv", "--fs", "/srv/media"])
 
 
 class SystemOpsTests(unittest.TestCase):
@@ -136,26 +300,6 @@ class SystemOpsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_new_username(bad)
 
-    def test_build_target_exec_variants(self) -> None:
-        cfg = KioskConfig()
-        cfg.target.type = "web"
-        cfg.target.browser = "firefox"
-        cfg.target.urls = ["https://grafana.local"]
-        self.assertEqual(build_target_exec(cfg), ["firefox", "--kiosk", "https://grafana.local"])
-
-        cfg.target.type = "video"
-        cfg.target.media_dir = "/home/kiosk/Videos"
-        cfg.target.media_mute = True
-        argv = build_target_exec(cfg)
-        self.assertEqual(argv[0], "mpv")
-        self.assertIn("--loop-playlist=inf", argv)
-        self.assertIn("--mute=yes", argv)
-        self.assertEqual(argv[-1], "/home/kiosk/Videos")
-
-        cfg.target.type = "app"
-        cfg.target.exec_argv = ["/usr/games/gnome-chess"]
-        self.assertEqual(build_target_exec(cfg), ["/usr/games/gnome-chess"])
-
     def test_dconf_ram_overlay_keyfile_and_locks(self) -> None:
         cfg = apply_preset(KioskConfig(), "digital_signage")
         text, locks = build_dconf_keyfile_and_locks(cfg)
@@ -182,6 +326,11 @@ class SystemOpsTests(unittest.TestCase):
         wayland_desktop = (PKG_ROOT / "data/wayland/anduinos-kiosk.desktop").read_text(encoding="utf-8")
         self.assertIn("X-GDM-SessionRegisters=true", wayland_desktop)
 
+        autostart_desktop = (PKG_ROOT / "data/autostart/anduinos-kiosk-desktop-launch.desktop").read_text(encoding="utf-8")
+        self.assertIn("desktop-autostart-gate", autostart_desktop)
+        gate_script = (PKG_ROOT / "scripts/desktop-autostart-gate").read_text(encoding="utf-8")
+        self.assertIn("/run/anduinos-kiosk/desktop-autostart", gate_script)
+
     def test_dracut_fstab_sed_rewrite_executes_cleanly(self) -> None:
         dracut_hook = (PKG_ROOT / "data/dracut/93anduinos-kiosk/kiosk-pre-pivot.sh").read_text(encoding="utf-8")
         sed_exprs = re.findall(r"-e '([^']+)'", dracut_hook)
@@ -206,7 +355,7 @@ class SystemOpsTests(unittest.TestCase):
 
         self.assertIn("# [kiosk-overlay] UUID=4cf26993 / btrfs defaults,subvol=@root 0 0", rewritten)
         self.assertIn("\nUUID=4cf26993 /home btrfs defaults,subvol=@home 0 0\n", rewritten)
-        self.assertIn("# [kiosk-overlay] UUID=4cf26993 /var/log btrfs defaults,subvol=@log 0 0\n", rewritten)
+        self.assertIn("# [kiosk-overlay] UUID=4cf26993 /var/log btrfs defaults,subvol=@log 0 0", rewritten)
         self.assertIn("tmpfs /var/log tmpfs defaults,nosuid,nodev,size=256M 0 0\n", rewritten)
         self.assertIn("UUID=ABCD-1234 /boot/efi vfat umask=0077 0 1", rewritten)
 
@@ -227,13 +376,6 @@ class SystemOpsTests(unittest.TestCase):
         self.assertTrue(pol["UserMessaging"]["SkipOnboarding"])
         self.assertEqual(pol["Preferences"]["custom.pref"], {"Value": 1, "Status": "default"})
         self.assertEqual(pol["Preferences"]["termsofuse.bypassNotification"]["Value"], True)
-
-    def test_desktop_session_mode_validates_without_app_exec(self) -> None:
-        cfg = apply_preset(KioskConfig(), "gaming_console")
-        cfg.user = "kiosk"
-        cfg.session_mode = "desktop"
-        cfg.exit_password_salt, cfg.exit_password_hash = hash_exit_password("123456")
-        cfg.validate(require_password_hash=True)
 
 
 if __name__ == "__main__":

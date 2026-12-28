@@ -223,7 +223,7 @@ def list_system_avatars() -> list[Path]:
     return avatars
 
 
-def _has_system_flatpak(app_id: str) -> bool:
+def has_system_flatpak(app_id: str) -> bool:
     if not shutil.which("flatpak"):
         return False
     proc = subprocess.run(
@@ -238,9 +238,9 @@ def detect_browser_installed(browser: str) -> bool:
     if browser == "firefox":
         return bool(shutil.which("firefox"))
     if browser == "chrome":
-        return bool(shutil.which("google-chrome") or shutil.which("google-chrome-stable")) or _has_system_flatpak("com.google.Chrome")
+        return bool(shutil.which("google-chrome") or shutil.which("google-chrome-stable")) or has_system_flatpak("com.google.Chrome")
     if browser == "chromium":
-        return bool(shutil.which("chromium") or shutil.which("chromium-browser")) or _has_system_flatpak("org.chromium.Chromium")
+        return bool(shutil.which("chromium") or shutil.which("chromium-browser")) or has_system_flatpak("org.chromium.Chromium")
     return False
 
 
@@ -320,40 +320,5 @@ def list_installed_apps(dirs: tuple[Path, ...] = APP_DESKTOP_DIRS) -> list[Insta
 
 
 def build_target_exec(cfg: KioskConfig) -> list[str]:
-    """Resolve the concrete argv executed by session-runner for a KioskConfig."""
-    t = cfg.target
-    if t.type == "web":
-        urls = [u.strip() for u in t.urls if u.strip()]
-        primary = urls[0] if urls else "about:blank"
-        if t.browser == "firefox":
-            return ["firefox", "--kiosk", primary]
-        if t.browser == "chrome":
-            if shutil.which("google-chrome"):
-                return ["google-chrome", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-            if shutil.which("google-chrome-stable"):
-                return ["google-chrome-stable", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-            return ["flatpak", "run", "com.google.Chrome", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-        if t.browser == "chromium":
-            if shutil.which("chromium"):
-                return ["chromium", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-            if shutil.which("chromium-browser"):
-                return ["chromium-browser", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-            return ["flatpak", "run", "org.chromium.Chromium", "--kiosk", "--no-first-run", "--disable-infobars", primary]
-    if t.type in ("video", "music"):
-        args = ["mpv", "--fs", "--loop-playlist=inf", "--no-osd-bar", "--really-quiet"]
-        if t.media_shuffle:
-            args.append("--shuffle")
-        if t.media_mute:
-            args.append("--mute=yes")
-        if t.type == "music" and not t.media_dir and t.urls:
-            args.append(t.urls[0].strip())
-        else:
-            args.append(t.media_dir.strip())
-        return args
-    if t.type == "app":
-        return list(t.exec_argv)
-    if t.type == "custom":
-        if t.exec_argv:
-            return list(t.exec_argv)
-        return shlex.split(t.custom_command)
-    return []
+    """Return the concrete argv to execute (v2 primitive ``cfg.command`` directly)."""
+    return [tok for tok in cfg.command if tok.strip()]

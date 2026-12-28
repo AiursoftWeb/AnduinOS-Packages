@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-kiosk</PackageName>
-    <PackageVersion>2.1.0-5+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.2.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Declarative dual-state Kiosk Mode for AnduinOS 2 Pro</PackageDescription>
     <Section>admin</Section>
@@ -36,12 +36,14 @@
     <IncludeScript Include="scripts/boot-prepare" Target="/usr/libexec/anduinos-kiosk/boot-prepare" />
     <IncludeScript Include="scripts/hotkeyd" Target="/usr/libexec/anduinos-kiosk/hotkeyd" />
     <IncludeScript Include="scripts/session-runner" Target="/usr/libexec/anduinos-kiosk/session-runner" />
+    <IncludeScript Include="scripts/desktop-autostart-gate" Target="/usr/libexec/anduinos-kiosk/desktop-autostart-gate" />
     <IncludeScript Include="scripts/exit-dialog" Target="/usr/libexec/anduinos-kiosk/exit-dialog" />
     <IncludeScript Include="scripts/kiosk-session-launch" Target="/usr/libexec/anduinos-kiosk/kiosk-session-launch" />
     <IncludeFolder Include="src/anduinos_kiosk/" Target="/usr/lib/python3/dist-packages/anduinos_kiosk/" />
     <IncludeFolder Include="data/icons/" Target="/usr/share/anduinos-kiosk/icons/" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <IncludeFile Include="data/com.anduinos.Kiosk.policy" Target="/usr/share/polkit-1/actions/com.anduinos.Kiosk.policy" Mode="644" />
+    <IncludeFile Include="data/autostart/anduinos-kiosk-desktop-launch.desktop" Target="/etc/xdg/autostart/anduinos-kiosk-desktop-launch.desktop" Mode="644" />
     <IncludeFile Include="data/wayland/anduinos-kiosk.desktop" Target="/usr/share/wayland-sessions/anduinos-kiosk.desktop" Mode="644" />
     <IncludeFile Include="data/wayland/anduinos-kiosk.session" Target="/usr/share/gnome-session/sessions/anduinos-kiosk.session" Mode="644" />
     <IncludeFile Include="data/systemd/session.conf" Target="/usr/lib/systemd/user/gnome-session@anduinos-kiosk.target.d/session.conf" Mode="644" />
@@ -57,6 +59,7 @@
     <PrebuildCommand Run="bash compile-locales.sh" />
     <PrebuildCommand Run="rm -rf src/anduinos_kiosk/__pycache__" />
     <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n scripts/desktop-autostart-gate" />
     <PrebuildCommand Run="sh -n data/dracut/93anduinos-kiosk/kiosk-pre-pivot.sh" />
     <PrebuildCommand Run="sh -n data/grub/02_anduinos_kiosk_env" />
     <PrebuildCommand Run="sh -n data/grub/43_anduinos_kiosk_escape" />

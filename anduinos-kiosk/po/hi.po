@@ -24,14 +24,6 @@ msgstr "0-लेखन SSD"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · कियोस्क"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "खाता व निकास कुंजी"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "खाता अलगाव और निकास पासवर्ड"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "सक्रिय कियोस्क सत्र"
@@ -84,10 +76,6 @@ msgstr ""
 "समर्पित बिना-sudo उपयोगकर्ता में स्वतः लॉग इन होता है। बाहर निकलने के लिए "
 "ऐप मेनू से कभी भी कियोस्क मोड पुनः खोलें।"
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr "बंद होने या क्रैश होने पर ऐप स्वतः पुनः लॉन्च करें (Watchdog)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "आपके चयनित प्रीसेट द्वारा स्वतः कॉन्फ़िगर — अनुकूलित करने के लिए विस्तृत करें"
@@ -126,10 +114,6 @@ msgstr "रद्द करें"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "अवतार चुनें"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "एक परिदृश्य प्रीसेट चुनें"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -275,10 +259,6 @@ msgstr "कियोस्क मोड से निकलें और री�
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "निकास पासवर्ड (कम से कम 4 अक्षर)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "निकास पासवर्ड अभी सेट नहीं है (चरण 3)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -444,10 +424,6 @@ msgstr ""
 "/ और /var/log के लिए रीड-ओनली गोल्डन स्नैपशॉट + RAM tmpfs माउंट करता है; "
 "अचानक बिजली कटने पर भी सुरक्षित"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "म्यूज़िक प्लेयर (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "AC पावर पर कभी स्लीप न हों या स्क्रीन बंद न करें"
@@ -524,10 +500,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "सिस्टम डिस्क लेखन रोकें (OverlayFS रीड-ओनली · 0 SSD लेखन)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "सुरक्षा व लॉन्च"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "अनप्लग होने पर गेमिंग हैंडहेल्ड और लैपटॉप की सुरक्षा करता है"
@@ -574,10 +546,6 @@ msgstr "बूट पर उपयोगकर्ता होम गोल्�
 msgid "Scenario"
 msgstr "परिदृश्य"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "परिदृश्य व लक्ष्य"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "मौजूदा बिना-Sudo उपयोगकर्ता चुनें"
@@ -607,10 +575,6 @@ msgstr "म्यूट में शुरू करें"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, सिम्युलेटर व Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "स्टोरेज सुरक्षा और लॉन्च के लिए तैयार"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "सिस्टम डिस्क सुरक्षा"
@@ -623,15 +587,6 @@ msgstr "इस पीसी को एक समर्पित उपकरण 
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"उपयोगकर्ता: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "उपयोगकर्ता नाम (छोटे अक्षर, जैसे kiosk या chess)"
@@ -639,10 +594,6 @@ msgstr "उपयोगकर्ता नाम (छोटे अक्षर, 
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "सत्यापित। सामान्य डेस्कटॉप में रीबूट हो रहा है…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "वीडियो / फ़ोटो लूप (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -659,10 +610,6 @@ msgstr "वेब पेज / डैशबोर्ड"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "वेब URL (जैसे https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "स्वचालित रूप से क्या लॉन्च होना चाहिए?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -705,3 +652,85 @@ msgid ""
 msgstr ""
 "{name} अभी इस कंप्यूटर पर इंस्टॉल नहीं है। क्या इसे अभी डाउनलोड और इंस्टॉल "
 "करें ताकि कियोस्क मोड 100% ऑफ़लाइन चल सके?"
+
+msgid "Account & Launch"
+msgstr "खाता व लॉन्च"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "खाता अलगाव, निकास पासवर्ड व लॉन्च"
+
+msgid "Advanced: Execution Primitives"
+msgstr "उन्नत: निष्पादन प्रिमिटिव"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "सुरक्षा व संचालन मोड चुनें"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "तैयार रेसिपी चुनें"
+
+msgid "Command Lifecycle"
+msgstr "कमांड जीवनचक्र"
+
+msgid "Command to Execute"
+msgstr "निष्पादित करने के लिए कमांड"
+
+msgid "Desktop Environment"
+msgstr "डेस्कटॉप वातावरण"
+
+msgid "Desktop Only"
+msgstr "केवल डेस्कटॉप"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "स्लाइडशो मोड में प्रत्येक छवि के लिए प्रदर्शन अवधि"
+
+msgid "Execution Mode"
+msgstr "निष्पादन मोड"
+
+msgid "Full Desktop"
+msgstr "पूर्ण डेस्कटॉप"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "सटीक सत्र शेल, कमांड और जीवनचक्र की जाँच या अनुकूलन करें"
+
+msgid "Keep Alive"
+msgstr "सक्रिय रखें"
+
+msgid "Kiosk Fullscreen"
+msgstr "कियोस्क फ़ुलस्क्रीन"
+
+msgid "Music Loop (mpv)"
+msgstr "संगीत लूप (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "फ़ोटो स्लाइडशो (mpv)"
+
+msgid "Protection & Mode"
+msgstr "सुरक्षा व मोड"
+
+msgid "Run Once"
+msgstr "एक बार चलाएँ"
+
+msgid "Seconds per Photo"
+msgstr "प्रति फ़ोटो सेकंड"
+
+msgid "Set exit password below"
+msgstr "नीचे निकास पासवर्ड सेट करें"
+
+msgid "Startup Action"
+msgstr "स्टार्टअप क्रिया"
+
+msgid "Video Loop (mpv)"
+msgstr "वीडियो लूप (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "बूट के बाद क्या चलना चाहिए?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"उपयोगकर्ता: {u} · {p}\n"
+"{s} · {pw}"

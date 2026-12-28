@@ -24,14 +24,6 @@ msgstr "SSD 쓰기 0"
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:297
-msgid "Account & Exit Key"
-msgstr "계정 및 종료 키"
-
-#: src/anduinos_kiosk/gui.py:1083
-msgid "Account Isolation & Exit Password"
-msgstr "계정 격리 및 종료 비밀번호"
-
 #: src/anduinos_kiosk/gui.py:556
 msgid "Active Kiosk Session"
 msgstr "활성 키오스크 세션"
@@ -84,10 +76,6 @@ msgstr ""
 "전용 비-sudo 사용자로 자동 로그인합니다. 종료하려면 언제든 앱 메뉴에서 키오스"
 "크 모드를 다시 여세요."
 
-#: src/anduinos_kiosk/gui.py:1296
-msgid "Auto-relaunch application if closed or crashed (Watchdog)"
-msgstr "애플리케이션이 닫히거나 충돌하면 자동 재실행 (워치독)"
-
 #: src/anduinos_kiosk/gui.py:1208
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "선택한 프리셋에 따라 자동으로 구성됨 — 펼쳐서 사용자 지정"
@@ -126,10 +114,6 @@ msgstr "취소"
 #: src/anduinos_kiosk/gui.py:1143
 msgid "Choose Avatar"
 msgstr "아바타 선택"
-
-#: src/anduinos_kiosk/gui.py:891
-msgid "Choose a Scenario Preset"
-msgstr "시나리오 프리셋 선택"
 
 #: src/anduinos_kiosk/gui.py:1065
 msgid "Command Line (e.g. /usr/games/gnome-chess)"
@@ -273,10 +257,6 @@ msgstr "키오스크 모드 종료 및 재부팅"
 #: src/anduinos_kiosk/gui.py:1172
 msgid "Exit Password (at least 4 characters)"
 msgstr "종료 비밀번호 (최소 4자)"
-
-#: src/anduinos_kiosk/gui.py:1551
-msgid "Exit password not set yet (Step 3)"
-msgstr "종료 비밀번호 미설정 (3단계)"
 
 #: src/anduinos_kiosk/gui.py:1551
 msgid "Exit password ready"
@@ -442,10 +422,6 @@ msgstr ""
 "읽기 전용 골든 스냅샷과 / 및 /var/log용 RAM tmpfs를 마운트하여 갑작스러운 전"
 "원 차단에도 안전합니다"
 
-#: src/anduinos_kiosk/gui.py:988
-msgid "Music Player (mpv)"
-msgstr "음악 플레이어 (mpv)"
-
 #: src/anduinos_kiosk/gui.py:1279
 msgid "Never sleep or blank screen on AC power"
 msgstr "AC 전원 연결 시 절전 및 화면 끄기 안 함"
@@ -522,10 +498,6 @@ msgstr ""
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "시스템 디스크 쓰기 방지 (OverlayFS 읽기 전용 · SSD 쓰기 0)"
 
-#: src/anduinos_kiosk/gui.py:298
-msgid "Protection & Launch"
-msgstr "보호 및 실행"
-
 #: src/anduinos_kiosk/gui.py:1286
 msgid "Protects gaming handhelds and laptops when unplugged"
 msgstr "전원 어댑터 분리 시 휴대용 게이밍 기기와 노트북을 보호합니다"
@@ -572,10 +544,6 @@ msgstr "부팅 시 사용자 홈 골든 스냅샷으로 롤백 (권장하지 않
 msgid "Scenario"
 msgstr "시나리오"
 
-#: src/anduinos_kiosk/gui.py:296
-msgid "Scenario & Target"
-msgstr "시나리오 및 대상"
-
 #: src/anduinos_kiosk/gui.py:1093
 msgid "Select Existing Non-Sudo User"
 msgstr "기존 비-sudo 사용자 선택"
@@ -605,10 +573,6 @@ msgstr "음소거 상태로 시작"
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, 시뮬레이터 및 Kodi"
 
-#: src/anduinos_kiosk/gui.py:1190
-msgid "Storage Protection & Ready to Launch"
-msgstr "저장소 보호 및 실행 준비"
-
 #: src/anduinos_kiosk/gui.py:595
 msgid "System Disk Protection"
 msgstr "시스템 디스크 보호"
@@ -621,15 +585,6 @@ msgstr "이 PC를 전용 어플라이언스로 전환"
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/anduinos_kiosk/gui.py:1553
-#, python-brace-format
-msgid ""
-"User: {u} · {p}\n"
-"{s} · {pw}"
-msgstr ""
-"사용자: {u} · {p}\n"
-"{s} · {pw}"
-
 #: src/anduinos_kiosk/gui.py:1100
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "사용자 이름 (소문자, 예: kiosk 또는 chess)"
@@ -637,10 +592,6 @@ msgstr "사용자 이름 (소문자, 예: kiosk 또는 chess)"
 #: src/anduinos_kiosk/exit_dialog.py:128
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "확인되었습니다. 일반 데스크톱으로 재부팅 중…"
-
-#: src/anduinos_kiosk/gui.py:987
-msgid "Video / Photo Loop (mpv)"
-msgstr "동영상 / 사진 반복 재생 (mpv)"
 
 #: src/anduinos_kiosk/gui.py:1008
 msgid "Web Browser Engine"
@@ -657,10 +608,6 @@ msgstr "웹 페이지 / 대시보드"
 #: src/anduinos_kiosk/gui.py:1004
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "웹 URL (예: https://grafana.local)"
-
-#: src/anduinos_kiosk/gui.py:980
-msgid "What Should Launch Automatically?"
-msgstr "자동으로 무엇을 실행할까요?"
 
 #: src/anduinos_kiosk/gui.py:1228
 msgid "Why is System Golden Snapshot recommended?"
@@ -703,3 +650,85 @@ msgid ""
 msgstr ""
 "이 컴퓨터에 {name}이(가) 아직 설치되어 있지 않습니다. 키오스크 모드가 100% 오"
 "프라인으로 실행될 수 있도록 지금 다운로드하여 설치하시겠습니까?"
+
+msgid "Account & Launch"
+msgstr "계정 및 실행"
+
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "계정 격리, 종료 비밀번호 및 실행"
+
+msgid "Advanced: Execution Primitives"
+msgstr "고급: 실행 기본 요소"
+
+msgid "Choose Protection & Operating Mode"
+msgstr "보호 및 작동 모드 선택"
+
+msgid "Choose a Ready-to-Use Recipe"
+msgstr "바로 사용할 수 있는 레시피 선택"
+
+msgid "Command Lifecycle"
+msgstr "명령 수명 주기"
+
+msgid "Command to Execute"
+msgstr "실행할 명령"
+
+msgid "Desktop Environment"
+msgstr "데스크톱 환경"
+
+msgid "Desktop Only"
+msgstr "데스크톱만"
+
+msgid "Display duration for each image in slideshow mode"
+msgstr "슬라이드쇼 모드에서 각 이미지의 표시 시간"
+
+msgid "Execution Mode"
+msgstr "실행 모드"
+
+msgid "Full Desktop"
+msgstr "전체 데스크톱"
+
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "정확한 세션 셸, 명령 및 수명 주기를 확인하거나 사용자 지정"
+
+msgid "Keep Alive"
+msgstr "계속 유지"
+
+msgid "Kiosk Fullscreen"
+msgstr "키오스크 전체 화면"
+
+msgid "Music Loop (mpv)"
+msgstr "음악 반복 재생 (mpv)"
+
+msgid "Photo Slideshow (mpv)"
+msgstr "사진 슬라이드쇼 (mpv)"
+
+msgid "Protection & Mode"
+msgstr "보호 및 모드"
+
+msgid "Run Once"
+msgstr "한 번 실행"
+
+msgid "Seconds per Photo"
+msgstr "사진당 표시 시간 (초)"
+
+msgid "Set exit password below"
+msgstr "아래에서 종료 비밀번호 설정"
+
+msgid "Startup Action"
+msgstr "시작 동작"
+
+msgid "Video Loop (mpv)"
+msgstr "동영상 반복 재생 (mpv)"
+
+msgid "What Should Run After Boot?"
+msgstr "부팅 후 무엇을 실행할까요?"
+
+#, python-brace-format
+msgid ""
+"{e}\n"
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"{e}\n"
+"사용자: {u} · {p}\n"
+"{s} · {pw}"

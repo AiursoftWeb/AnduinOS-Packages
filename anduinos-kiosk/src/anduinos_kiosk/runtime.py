@@ -1,4 +1,11 @@
-"""Runtime boot preparation, DCONF_PROFILE RAM overlay, Watchdog session runner, and evdev hotkeyd."""
+"""Runtime boot preparation, DCONF_PROFILE RAM overlay, 3-primitive session runner, and evdev hotkeyd.
+
+The runtime has ZERO knowledge of business recipes (web/video/photo/music/app).
+It strictly projects and executes the 3 declarative primitives:
+  - ``session``: ``"kiosk"`` (gnome-kiosk fullscreen) | ``"desktop"`` (full controlled GNOME desktop)
+  - ``launch_mode``: ``"keepalive"`` (supervised restart) | ``"once"`` (run once) | ``"none"`` (desktop only)
+  - ``command``: ``list[str]`` argv
+"""
 
 from __future__ import annotations
 
@@ -9,6 +16,7 @@ from pathlib import Path
 import pwd
 import selectors
 import shutil
+import signal
 import socket
 import subprocess
 import sys
@@ -23,12 +31,13 @@ from .config import (
     load_public_config,
     verify_exit_password,
 )
-from .system_ops import build_target_exec, write_grubenv
+from .system_ops import write_grubenv
 
 RUNTIME_DIR = Path("/run/anduinos-kiosk")
 CONTROL_SOCK = RUNTIME_DIR / "control.sock"
 DCONF_PROFILE_PATH = RUNTIME_DIR / "dconf-profile"
 DCONF_DB_PATH = RUNTIME_DIR / "dconf-kiosk.db"
+DESKTOP_AUTOSTART_FLAG = RUNTIME_DIR / "desktop-autostart"
 
 AUTOSTART_MASK_LIST = (
     "anduinos-oobe.desktop",
@@ -126,7 +135,7 @@ def build_dconf_keyfile_and_locks(cfg: KioskConfig) -> tuple[str, list[str]]:
         sections.setdefault(section, []).append(f"{key}={value}")
         locks.append(f"/{section}/{key}")
 
-    if cfg.session_mode == "single_app" and cfg.behavior.hide_window_buttons:
+    if cfg.session == "kiosk" and cfg.behavior.hide_window_buttons:
         add("org/gnome/desktop/wm/preferences", "button-layout", "''")
 
     if cfg.power.inhibit_idle_ac:
@@ -215,7 +224,7 @@ def run_boot_prepare() -> int:
         _bind_mount(gdm_conf, target_gdm)
 
     # 2. Runtime AccountsService session override -> anduinos-kiosk (or default GNOME for desktop mode)
-    session_name = "anduinos-kiosk" if cfg.session_mode == "single_app" else "ubuntu"
+    session_name = "anduinos-kiosk" if cfg.session == "kiosk" else "ubuntu"
     acc_dir = Path("/var/lib/AccountsService/users")
     acc_dir.mkdir(parents=True, exist_ok=True)
     acc_target = acc_dir / cfg.user
@@ -236,6 +245,14 @@ def run_boot_prepare() -> int:
     acc_runtime.write_text("\n".join(existing_lines) + "\n", encoding="utf-8")
     os.chmod(acc_runtime, 0o600)
     _bind_mount(acc_runtime, acc_target)
+
+    # 2b. Arm RAM desktop-autostart flag when session == "desktop" so XDG autostart records
+    #     session env (for Ctrl+Shift+F9) and executes once/keepalive commands cleanly.
+    if cfg.session == "desktop":
+        DESKTOP_AUTOSTART_FLAG.write_text("1\n", encoding="utf-8")
+        os.chmod(DESKTOP_AUTOSTART_FLAG, 0o644)
+    else:
+        DESKTOP_AUTOSTART_FLAG.unlink(missing_ok=True)
 
     # 3. Compile RAM DCONF_PROFILE overlay (zero writes to ~/.config/dconf/user)
     compile_runtime_dconf_profile(cfg, RUNTIME_DIR)
@@ -268,8 +285,8 @@ def run_boot_prepare() -> int:
     return 0
 
 
-def run_session() -> int:
-    """Run inside gnome-kiosk session as the unprivileged Kiosk user with Watchdog & backoff."""
+def _write_session_env_dump() -> None:
+    """Record active Wayland/DBus/DCONF_PROFILE env in /run/user/<uid> for hotkeyd exit-dialog."""
     home = Path.home()
     (home / ".config").mkdir(parents=True, exist_ok=True)
     (home / ".config/gnome-initial-setup-done").touch()
@@ -285,20 +302,14 @@ def run_session() -> int:
         env_dump["DCONF_PROFILE"] = str(DCONF_PROFILE_PATH)
     Path(f"{xdg}/anduinos-kiosk-env.json").write_text(json.dumps(env_dump), encoding="utf-8")
 
-    cfg = load_public_config(PUBLIC_CONFIG_PATH)
-    if cfg is None:
-        return 1
-    argv = build_target_exec(cfg)
-    if not argv:
-        return 1
 
+def _run_keepalive_loop(argv: list[str], *, run_fn=subprocess.run, sleep_fn=time.sleep) -> int:
+    """Run ``argv`` forever with crash-loop backoff (1s normal, 5s after 5 rapid exits in 10s)."""
     crash_times: list[float] = []
     while True:
         started = time.monotonic()
-        subprocess.run(argv, check=False)
+        run_fn(argv, check=False)
         elapsed = time.monotonic() - started
-        if not cfg.behavior.watchdog_restart:
-            return 0
         now = time.monotonic()
         if elapsed < 3.0:
             crash_times = [t for t in crash_times if now - t < 10.0]
@@ -307,10 +318,68 @@ def run_session() -> int:
             crash_times.clear()
 
         if len(crash_times) >= 5:
-            # Backoff to prevent 100% CPU crash loop; user can press Ctrl+Shift+F9 anytime
-            time.sleep(5.0)
+            sleep_fn(5.0)
         else:
-            time.sleep(1.0)
+            sleep_fn(1.0)
+
+
+def _hold_kiosk_session() -> int:
+    """Keep gnome-kiosk session alive after a ``once`` command finishes so GDM does not relogin-loop."""
+    stop_event = threading.Event()
+
+    def _handle_term(_signum: int, _frame: object) -> None:
+        stop_event.set()
+
+    signal.signal(signal.SIGTERM, _handle_term)
+    signal.signal(signal.SIGINT, _handle_term)
+    while not stop_event.is_set():
+        stop_event.wait(3600.0)
+    return 0
+
+
+def execute_session_primitives(
+    cfg: KioskConfig,
+    *,
+    desktop_autostart: bool = False,
+    run_fn=subprocess.run,
+    popen_fn=subprocess.Popen,
+    hold_fn=_hold_kiosk_session,
+    sleep_fn=time.sleep,
+) -> int:
+    """Pure 3-primitive execution engine: (session, launch_mode, command)."""
+    mode = cfg.launch_mode
+    argv = [tok for tok in cfg.command if tok.strip()]
+
+    if mode == "none" or not argv:
+        if desktop_autostart or cfg.session == "desktop":
+            return 0
+        return hold_fn()
+
+    if mode == "once":
+        if desktop_autostart or cfg.session == "desktop":
+            popen_fn(argv)
+            return 0
+        run_fn(argv, check=False)
+        return hold_fn()
+
+    # mode == "keepalive"
+    return _run_keepalive_loop(argv, run_fn=run_fn, sleep_fn=sleep_fn)
+
+
+def run_session(*, desktop_autostart: bool = False) -> int:
+    """Entry point invoked by gnome-kiosk session or desktop XDG autostart gate."""
+    if desktop_autostart and not DESKTOP_AUTOSTART_FLAG.is_file():
+        return 0
+
+    _write_session_env_dump()
+
+    cfg = load_public_config(PUBLIC_CONFIG_PATH)
+    if cfg is None:
+        return 0 if desktop_autostart else 1
+    if desktop_autostart and cfg.session != "desktop":
+        return 0
+
+    return execute_session_primitives(cfg, desktop_autostart=desktop_autostart)
 
 
 def _spawn_exit_dialog() -> None:
@@ -436,13 +505,13 @@ def run_hotkeyd() -> int:
 def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     if not args:
-        print("Usage: runtime.py <boot-prepare|session-runner|hotkeyd>", file=sys.stderr)
+        print("Usage: runtime.py <boot-prepare|session-runner|hotkeyd> [--desktop-autostart]", file=sys.stderr)
         return 2
     mode = args[0]
     if mode == "boot-prepare":
         return run_boot_prepare()
     if mode == "session-runner":
-        return run_session()
+        return run_session(desktop_autostart="--desktop-autostart" in args[1:])
     if mode == "hotkeyd":
         return run_hotkeyd()
     print(f"Unknown runtime mode: {mode}", file=sys.stderr)

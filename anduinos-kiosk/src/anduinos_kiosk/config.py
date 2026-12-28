@@ -1,4 +1,9 @@
-"""Declarative Kiosk configuration model, 5 scenario presets, and scrypt password verification."""
+"""Declarative Kiosk v2 configuration model: 3 runtime primitives (session x launch_mode x command),
+recipe compiler, 5 scenario presets, and scrypt exit-password verification.
+
+Runtime code reads ONLY ``session``, ``launch_mode``, and ``command`` (plus storage/power/behavior).
+``recipe`` is pure UI wizard metadata used to compile friendly beginner options into those 3 primitives.
+"""
 
 from __future__ import annotations
 
@@ -9,15 +14,18 @@ import hmac
 import json
 import os
 from pathlib import Path
+import shlex
+import shutil
 from typing import Any
 
 CONFIG_PATH = Path("/etc/anduinos/kiosk.json")
 PUBLIC_CONFIG_PATH = Path("/etc/anduinos/kiosk-public.json")
 
 SYSTEM_PROTECTION_MODES = ("none", "btrfs_rollback", "overlayfs")
-TARGET_TYPES = ("web", "video", "music", "app", "desktop", "custom")
+SESSION_TYPES = ("kiosk", "desktop")
+LAUNCH_MODES = ("keepalive", "once", "none")
+RECIPE_KINDS = ("web", "video", "photo", "music", "app", "desktop", "custom")
 WEB_BROWSERS = ("firefox", "chrome", "chromium")
-SESSION_MODES = ("single_app", "desktop")
 
 SCRYPT_N = 16384
 SCRYPT_R = 8
@@ -30,8 +38,10 @@ class ConfigValidationError(ValueError):
 
 
 @dataclass
-class TargetConfig:
-    type: str = "web"
+class RecipeConfig:
+    """UI-only metadata describing the beginner recipe that compiled into (session, launch_mode, command)."""
+
+    kind: str = "web"  # "web" | "video" | "photo" | "music" | "app" | "desktop" | "custom"
     desktop_id: str = ""
     exec_argv: list[str] = field(default_factory=list)
     urls: list[str] = field(default_factory=list)
@@ -39,8 +49,8 @@ class TargetConfig:
     media_dir: str = ""
     media_shuffle: bool = False
     media_mute: bool = False
-    carousel_seconds: int = 0
-    auto_reload_on_reconnect: bool = True
+    image_seconds: int = 8
+    steam_big_picture: bool = True
     custom_command: str = ""
 
 
@@ -59,7 +69,6 @@ class PowerConfig:
 
 @dataclass
 class BehaviorConfig:
-    watchdog_restart: bool = True
     hide_window_buttons: bool = True
     updates_paused: bool = True
     hide_cursor: bool = False
@@ -67,41 +76,150 @@ class BehaviorConfig:
     rotation_degrees: int = 0  # 0, 90, 180, 270
 
 
+def resolve_browser_argv(browser: str, url: str) -> list[str]:
+    """Build concrete fullscreen kiosk browser argv for a URL."""
+    target_url = url.strip() or "about:blank"
+    if browser == "firefox":
+        return ["firefox", "--kiosk", target_url]
+    if browser == "chrome":
+        if shutil.which("google-chrome"):
+            return ["google-chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+        if shutil.which("google-chrome-stable"):
+            return ["google-chrome-stable", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+        return ["flatpak", "run", "com.google.Chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+    if browser == "chromium":
+        if shutil.which("chromium"):
+            return ["chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+        if shutil.which("chromium-browser"):
+            return ["chromium-browser", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+        return ["flatpak", "run", "org.chromium.Chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+    return ["firefox", "--kiosk", target_url]
+
+
+def compile_recipe_to_primitives(
+    recipe: RecipeConfig,
+    *,
+    default_session: str = "kiosk",
+    default_launch_mode: str = "keepalive",
+) -> tuple[str, str, list[str]]:
+    """Compile a user-friendly RecipeConfig into the 3 runtime primitives: (session, launch_mode, command)."""
+    kind = recipe.kind
+    if kind == "web":
+        urls = [u.strip() for u in recipe.urls if u.strip()]
+        if not urls:
+            return ("kiosk", "keepalive", [])
+        return ("kiosk", "keepalive", resolve_browser_argv(recipe.browser, urls[0]))
+
+    if kind == "video":
+        media = recipe.media_dir.strip()
+        if not media:
+            return ("kiosk", "keepalive", [])
+        args = ["mpv", "--fs", "--loop-playlist=inf", "--no-osd-bar", "--really-quiet"]
+        if recipe.media_shuffle:
+            args.append("--shuffle")
+        if recipe.media_mute:
+            args.append("--mute=yes")
+        args.append(media)
+        return ("kiosk", "keepalive", args)
+
+    if kind == "photo":
+        media = recipe.media_dir.strip()
+        if not media:
+            return ("kiosk", "keepalive", [])
+        secs = max(1, int(recipe.image_seconds or 8))
+        args = [
+            "mpv",
+            "--fs",
+            "--loop-playlist=inf",
+            f"--image-display-duration={secs}",
+            "--no-osd-bar",
+            "--really-quiet",
+        ]
+        if recipe.media_shuffle:
+            args.append("--shuffle")
+        args.append(media)
+        return ("kiosk", "keepalive", args)
+
+    if kind == "music":
+        target = recipe.media_dir.strip() or next((u.strip() for u in recipe.urls if u.strip()), "")
+        if not target:
+            return ("kiosk", "keepalive", [])
+        args = ["mpv", "--no-video", "--loop-playlist=inf", "--really-quiet"]
+        if recipe.media_shuffle:
+            args.append("--shuffle")
+        if recipe.media_mute:
+            args.append("--mute=yes")
+        args.append(target)
+        return ("kiosk", "keepalive", args)
+
+    if kind == "app":
+        argv = list(recipe.exec_argv)
+        if argv and recipe.steam_big_picture:
+            bin_name = Path(argv[0]).name.lower()
+            if (bin_name == "steam" or "steam" in recipe.desktop_id.lower()) and "-tenfoot" not in argv and "-bigpicture" not in argv:
+                argv.append("-tenfoot")
+        sess = default_session if default_session in SESSION_TYPES else "kiosk"
+        mode = default_launch_mode if default_launch_mode in ("keepalive", "once") else "keepalive"
+        return (sess, mode, argv)
+
+    if kind == "desktop":
+        return ("desktop", "none", [])
+
+    if kind == "custom":
+        argv = list(recipe.exec_argv)
+        if not argv and recipe.custom_command.strip():
+            try:
+                argv = shlex.split(recipe.custom_command.strip())
+            except ValueError:
+                argv = []
+        sess = default_session if default_session in SESSION_TYPES else "kiosk"
+        mode = default_launch_mode if default_launch_mode in LAUNCH_MODES else "keepalive"
+        if mode == "none":
+            return ("desktop", "none", [])
+        return (sess, mode, argv)
+
+    return (default_session, default_launch_mode, [])
+
+
 @dataclass
 class KioskConfig:
-    version: int = 1
+    version: int = 2
     preset: str = "personal_dashboard"
     user: str = ""
-    session_mode: str = "single_app"
-    target: TargetConfig = field(default_factory=TargetConfig)
+    session: str = "kiosk"  # "kiosk" | "desktop"
+    launch_mode: str = "keepalive"  # "keepalive" | "once" | "none"
+    command: list[str] = field(default_factory=list)
+    recipe: RecipeConfig = field(default_factory=RecipeConfig)
     storage: StorageConfig = field(default_factory=StorageConfig)
     power: PowerConfig = field(default_factory=PowerConfig)
     behavior: BehaviorConfig = field(default_factory=BehaviorConfig)
     exit_password_salt: str = ""
     exit_password_hash: str = ""
 
+    def compile_from_recipe(self) -> None:
+        """Update (session, launch_mode, command) from the current UI recipe."""
+        sess, mode, argv = compile_recipe_to_primitives(
+            self.recipe,
+            default_session=self.session,
+            default_launch_mode=self.launch_mode,
+        )
+        self.session = sess
+        self.launch_mode = mode
+        self.command = argv
+
     def validate(self, *, require_password_hash: bool = True) -> None:
         if not self.user or not self.user.strip():
             raise ConfigValidationError("A non-sudo Kiosk user must be selected.")
-        if self.session_mode not in SESSION_MODES:
-            raise ConfigValidationError(f"Invalid session_mode: {self.session_mode}")
-        if self.target.type not in TARGET_TYPES:
-            raise ConfigValidationError(f"Invalid target.type: {self.target.type}")
-        if self.session_mode != "desktop" and self.target.type != "desktop":
-            if self.target.type == "web":
-                if self.target.browser not in WEB_BROWSERS:
-                    raise ConfigValidationError(f"Invalid web browser: {self.target.browser}")
-                if not [u for u in self.target.urls if u.strip()]:
-                    raise ConfigValidationError("At least one URL is required for Web Kiosk mode.")
-            elif self.target.type in ("video", "music"):
-                if not self.target.media_dir.strip() and not [u for u in self.target.urls if u.strip()]:
-                    raise ConfigValidationError("Select a media folder (or URL) for media playback.")
-            elif self.target.type == "app":
-                if not self.target.exec_argv and not self.target.desktop_id:
-                    raise ConfigValidationError("Select an application to launch in Kiosk mode.")
-            elif self.target.type == "custom":
-                if not self.target.custom_command.strip() and not self.target.exec_argv:
-                    raise ConfigValidationError("Enter a command to execute in custom Kiosk mode.")
+        if self.session not in SESSION_TYPES:
+            raise ConfigValidationError(f"Invalid session: {self.session}")
+        if self.launch_mode not in LAUNCH_MODES:
+            raise ConfigValidationError(f"Invalid launch_mode: {self.launch_mode}")
+        if self.session == "kiosk" and self.launch_mode == "none":
+            raise ConfigValidationError(
+                "Kiosk fullscreen session requires a command (use 'desktop' session for Desktop Only mode)."
+            )
+        if self.launch_mode != "none" and not [tok for tok in self.command if tok.strip()]:
+            raise ConfigValidationError("A launch command is required unless launch mode is 'none'.")
         if self.storage.system_protection not in SYSTEM_PROTECTION_MODES:
             raise ConfigValidationError(
                 f"Invalid system_protection: {self.storage.system_protection}"
@@ -112,13 +230,7 @@ class KioskConfig:
             raise ConfigValidationError("Kiosk exit password must be set.")
 
     def planned_snapshots(self, *, btrfs_available: bool = True) -> list[str]:
-        """Return the exact golden snapshots required by the 3x2 storage matrix.
-
-        - 'none': no root snapshot
-        - 'btrfs_rollback': 'golden-root'
-        - 'overlayfs': 'golden-root' on Btrfs (mounted ro directly as lowerdir for 0 disk write)
-        - rollback_home=True: 'golden-home' on Btrfs
-        """
+        """Return the exact golden snapshots required by the 3x2 storage matrix."""
         if not btrfs_available:
             return []
         snaps: list[str] = []
@@ -137,23 +249,86 @@ class KioskConfig:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> KioskConfig:
-        target_raw = raw.get("target") or {}
-        # Accept legacy 'exec' key seamlessly
-        if "exec" in target_raw and "exec_argv" not in target_raw:
-            target_raw = dict(target_raw)
-            target_raw["exec_argv"] = target_raw.pop("exec")
+        ver = int(raw.get("version", 1))
         storage_raw = raw.get("storage") or {}
         power_raw = raw.get("power") or {}
         behavior_raw = raw.get("behavior") or {}
+
+        storage = StorageConfig(
+            **{k: v for k, v in storage_raw.items() if k in StorageConfig.__dataclass_fields__}
+        )
+        power = PowerConfig(
+            **{k: v for k, v in power_raw.items() if k in PowerConfig.__dataclass_fields__}
+        )
+        behavior = BehaviorConfig(
+            **{k: v for k, v in behavior_raw.items() if k in BehaviorConfig.__dataclass_fields__}
+        )
+
+        # v2 native payload
+        if ver >= 2 or ("session" in raw and "launch_mode" in raw):
+            recipe_raw = raw.get("recipe") or {}
+            recipe = RecipeConfig(
+                **{k: v for k, v in recipe_raw.items() if k in RecipeConfig.__dataclass_fields__}
+            )
+            cmd_raw = raw.get("command") or []
+            if isinstance(cmd_raw, str):
+                cmd_list = shlex.split(cmd_raw)
+            else:
+                cmd_list = [str(x) for x in cmd_raw]
+            return cls(
+                version=2,
+                preset=str(raw.get("preset", "advanced")),
+                user=str(raw.get("user", "")),
+                session=str(raw.get("session", "kiosk")),
+                launch_mode=str(raw.get("launch_mode", "keepalive")),
+                command=cmd_list,
+                recipe=recipe,
+                storage=storage,
+                power=power,
+                behavior=behavior,
+                exit_password_salt=str(raw.get("exit_password_salt", "")),
+                exit_password_hash=str(raw.get("exit_password_hash", "")),
+            )
+
+        # Seamless v1 -> v2 migration
+        target_raw = dict(raw.get("target") or {})
+        if "exec" in target_raw and "exec_argv" not in target_raw:
+            target_raw["exec_argv"] = target_raw.pop("exec")
+        ttype = str(target_raw.get("type", "web"))
+        recipe = RecipeConfig(
+            kind=ttype if ttype in RECIPE_KINDS else "custom",
+            desktop_id=str(target_raw.get("desktop_id", "")),
+            exec_argv=[str(x) for x in (target_raw.get("exec_argv") or [])],
+            urls=[str(x) for x in (target_raw.get("urls") or [])],
+            browser=str(target_raw.get("browser", "firefox")),
+            media_dir=str(target_raw.get("media_dir", "")),
+            media_shuffle=bool(target_raw.get("media_shuffle", False)),
+            media_mute=bool(target_raw.get("media_mute", False)),
+            custom_command=str(target_raw.get("custom_command", "")),
+        )
+        legacy_session = "desktop" if str(raw.get("session_mode", "single_app")) == "desktop" else "kiosk"
+        legacy_watchdog = bool(behavior_raw.get("watchdog_restart", True))
+        default_mode = "keepalive" if legacy_watchdog else "once"
+        sess, mode, argv = compile_recipe_to_primitives(
+            recipe,
+            default_session=legacy_session,
+            default_launch_mode=default_mode,
+        )
+        if legacy_session == "desktop":
+            sess = "desktop"
+            if not argv:
+                mode = "none"
         return cls(
-            version=int(raw.get("version", 1)),
+            version=2,
             preset=str(raw.get("preset", "advanced")),
             user=str(raw.get("user", "")),
-            session_mode=str(raw.get("session_mode", "single_app")),
-            target=TargetConfig(**{k: v for k, v in target_raw.items() if k in TargetConfig.__dataclass_fields__}),
-            storage=StorageConfig(**{k: v for k, v in storage_raw.items() if k in StorageConfig.__dataclass_fields__}),
-            power=PowerConfig(**{k: v for k, v in power_raw.items() if k in PowerConfig.__dataclass_fields__}),
-            behavior=BehaviorConfig(**{k: v for k, v in behavior_raw.items() if k in BehaviorConfig.__dataclass_fields__}),
+            session=sess,
+            launch_mode=mode,
+            command=argv,
+            recipe=recipe,
+            storage=storage,
+            power=power,
+            behavior=behavior,
             exit_password_salt=str(raw.get("exit_password_salt", "")),
             exit_password_hash=str(raw.get("exit_password_hash", "")),
         )
@@ -201,14 +376,14 @@ class PresetSpec:
     title: str
     subtitle: str
     icon_name: str
-    default_target_type: str
-    session_mode: str
+    default_recipe_kind: str
+    session: str
+    launch_mode: str
     system_protection: str
     rollback_home: bool
     inhibit_idle_ac: bool
     allow_battery_sleep: bool
     updates_paused: bool
-    watchdog_restart: bool
     hide_window_buttons: bool
     hide_cursor: bool
     block_shortcuts: bool
@@ -221,15 +396,15 @@ PRESETS: tuple[PresetSpec, ...] = (
         title="Gaming Handheld / Sim Cockpit / TV Console",
         subtitle="Steam Big Picture, flight & train simulators, Kodi. Keeps game installs & saves writable; never blanks on AC power.",
         icon_name="input-gaming-symbolic",
-        default_target_type="app",
-        session_mode="single_app",
+        default_recipe_kind="app",
+        session="desktop",
+        launch_mode="once",
         system_protection="none",
         rollback_home=False,
         inhibit_idle_ac=True,
         allow_battery_sleep=True,
         updates_paused=False,
-        watchdog_restart=True,
-        hide_window_buttons=True,
+        hide_window_buttons=False,
         hide_cursor=False,
         block_shortcuts=False,
         expand_advanced=False,
@@ -239,14 +414,14 @@ PRESETS: tuple[PresetSpec, ...] = (
         title="Personal Dashboard / Fridge Display / Home Player",
         subtitle="Home Assistant, Grafana, family photos, music player. Resets system cleanly on boot while preserving login cookies.",
         icon_name="video-display-symbolic",
-        default_target_type="web",
-        session_mode="single_app",
+        default_recipe_kind="web",
+        session="kiosk",
+        launch_mode="keepalive",
         system_protection="btrfs_rollback",
         rollback_home=False,
         inhibit_idle_ac=True,
         allow_battery_sleep=True,
         updates_paused=True,
-        watchdog_restart=True,
         hide_window_buttons=True,
         hide_cursor=True,
         block_shortcuts=True,
@@ -257,14 +432,14 @@ PRESETS: tuple[PresetSpec, ...] = (
         title="Digital Signage / Storefront Display",
         subtitle="Looping videos, posters, digital menus. OverlayFS read-only protection prevents disk wear and survives sudden power cuts.",
         icon_name="applications-multimedia-symbolic",
-        default_target_type="video",
-        session_mode="single_app",
+        default_recipe_kind="video",
+        session="kiosk",
+        launch_mode="keepalive",
         system_protection="overlayfs",
         rollback_home=False,
         inhibit_idle_ac=True,
         allow_battery_sleep=False,
         updates_paused=True,
-        watchdog_restart=True,
         hide_window_buttons=True,
         hide_cursor=True,
         block_shortcuts=True,
@@ -275,14 +450,14 @@ PRESETS: tuple[PresetSpec, ...] = (
         title="Public Terminal / Library / Classroom",
         subtitle="Unattended public access. Resets both system and visitor home directory on every reboot to wipe cookies and downloads.",
         icon_name="computer-symbolic",
-        default_target_type="desktop",
-        session_mode="desktop",
+        default_recipe_kind="desktop",
+        session="desktop",
+        launch_mode="none",
         system_protection="btrfs_rollback",
         rollback_home=True,
         inhibit_idle_ac=True,
         allow_battery_sleep=False,
         updates_paused=True,
-        watchdog_restart=True,
         hide_window_buttons=False,
         hide_cursor=False,
         block_shortcuts=True,
@@ -293,14 +468,14 @@ PRESETS: tuple[PresetSpec, ...] = (
         title="Advanced Mode (Full Control)",
         subtitle="Expose all storage protection, snapshot, power, shortcut, and custom command options directly without hiding anything.",
         icon_name="preferences-system-symbolic",
-        default_target_type="custom",
-        session_mode="single_app",
+        default_recipe_kind="custom",
+        session="kiosk",
+        launch_mode="keepalive",
         system_protection="overlayfs",
         rollback_home=False,
         inhibit_idle_ac=True,
         allow_battery_sleep=True,
         updates_paused=True,
-        watchdog_restart=True,
         hide_window_buttons=True,
         hide_cursor=False,
         block_shortcuts=True,
@@ -314,18 +489,21 @@ PRESET_BY_ID: dict[str, PresetSpec] = {p.id: p for p in PRESETS}
 def apply_preset(cfg: KioskConfig, preset_id: str) -> KioskConfig:
     """Apply a preset's declarative defaults onto a KioskConfig."""
     preset = PRESET_BY_ID[preset_id]
+    cfg.version = 2
     cfg.preset = preset.id
-    cfg.session_mode = preset.session_mode
-    cfg.target.type = preset.default_target_type
+    cfg.session = preset.session
+    cfg.launch_mode = preset.launch_mode
+    cfg.recipe.kind = preset.default_recipe_kind
     cfg.storage.system_protection = preset.system_protection
     cfg.storage.rollback_home = preset.rollback_home
     cfg.power.inhibit_idle_ac = preset.inhibit_idle_ac
     cfg.power.allow_battery_sleep = preset.allow_battery_sleep
     cfg.behavior.updates_paused = preset.updates_paused
-    cfg.behavior.watchdog_restart = preset.watchdog_restart
     cfg.behavior.hide_window_buttons = preset.hide_window_buttons
     cfg.behavior.hide_cursor = preset.hide_cursor
     cfg.behavior.block_shortcuts = preset.block_shortcuts
+    if preset.launch_mode == "none":
+        cfg.command = []
     return cfg
 
 
