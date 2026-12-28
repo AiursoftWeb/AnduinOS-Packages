@@ -129,7 +129,15 @@
         "target": "Windows Game Launchers",
         "template": "game_launcher",
         "app_name": "Lutris",
-        "app_id": "net.lutris.Lutris"
+        "app_id": "net.lutris.Lutris",
+        "store_aliases": [
+            "battle.net",
+            "battlenet",
+            "origin",
+            "ea app",
+            "ubisoft",
+            "ubisoft connect"
+        ]
     },
     {
         "pattern": "^.*distance.*windows_setup.*\\.exe$",
@@ -150,7 +158,16 @@
         "target": "Adobe Acrobat / PDF Readers",
         "template": "preinstalled",
         "app_name": "Papers (Document Viewer)",
-        "app_id": "org.gnome.Papers"
+        "app_id": "org.gnome.Papers",
+        "store_aliases": [
+            "adobe reader",
+            "acrobat reader",
+            "foxit",
+            "foxit reader",
+            "sumatra",
+            "sumatrapdf",
+            "nitro pdf"
+        ]
     },
     {
         "pattern": "^wireshark.*\\.(exe|msi)$",
@@ -219,7 +236,12 @@
         "target": "IDM / Xunlei / BitComet",
         "template": "vpn_network",
         "app_name": "Motrix",
-        "app_id": "net.agalwood.Motrix"
+        "app_id": "net.agalwood.Motrix",
+        "store_aliases": [
+            "internet download manager",
+            "free download manager",
+            "fdm"
+        ]
     },
     {
         "pattern": "^(plexmediaserver|plex.*media.*server.*installer).*\\.exe$",
@@ -599,7 +621,10 @@
         "target": "SQL Server Management Studio",
         "template": "native_alternative",
         "app_name": "DBeaver Community",
-        "app_id": "io.dbeaver.DBeaverCommunity"
+        "app_id": "io.dbeaver.DBeaverCommunity",
+        "store_aliases": [
+            "ssms"
+        ]
     },
     {
         "pattern": "^.*sql_server.*\\.exe$",
@@ -948,7 +973,11 @@
             "microsoft powerpoint",
             "word",
             "excel",
-            "powerpoint"
+            "powerpoint",
+            "ms word",
+            "ms excel",
+            "ms powerpoint",
+            "ms visio"
         ],
         "store_alternatives": [
             {
@@ -1165,7 +1194,12 @@
         "target": "Screenshot Tools",
         "template": "native_alternative",
         "app_name": "Flameshot",
-        "app_id": "org.flameshot.Flameshot"
+        "app_id": "org.flameshot.Flameshot",
+        "store_aliases": [
+            "sharex",
+            "greenshot",
+            "snipaste"
+        ]
     },
     {
         "pattern": "^.*flash.*player.*\\.exe$",

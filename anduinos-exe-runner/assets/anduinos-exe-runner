@@ -75,6 +75,7 @@ APP_ID_RE = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$")
 SEARCH_SCHEMA_VERSION = 1
 DEFAULT_SEARCH_LIMIT = 8
 MAX_SEARCH_LIMIT = 50
+MAX_QUERY_LENGTH = 128
 _VENDOR_PREFIXES = (
     "adobe ",
     "microsoft ",
@@ -89,6 +90,7 @@ _VENDOR_PREFIXES = (
     "amazon ",
 )
 _WINDOWS_EXT_RE = re.compile(r"\.(exe|msi)$", re.IGNORECASE)
+_TRAILING_YEAR_RE = re.compile(r"\s+20\d{2}$")
 _SEARCH_SEP_RE = re.compile(r"[-_./\s]+", re.UNICODE)
 _PAREN_SUFFIX_RE = re.compile(r"\s*\([^)]*\)\s*")
 _GENERIC_SINGLE_TOKENS = frozenset({
@@ -357,14 +359,19 @@ def search_recommendations(
     """Search Windows software rules and return native Flathub candidates as JSON-ready dict."""
     raw_query = (query or "").strip()
     clamped_limit = max(1, min(int(limit), MAX_SEARCH_LIMIT))
-    if not raw_query or any(ord(ch) < 32 for ch in raw_query):
+    if not raw_query or len(raw_query) > MAX_QUERY_LENGTH or any(ord(ch) < 32 for ch in raw_query):
         return {
             "schema_version": SEARCH_SCHEMA_VERSION,
-            "query": raw_query,
+            "query": raw_query[:MAX_QUERY_LENGTH],
             "results": [],
         }
     base_query = _WINDOWS_EXT_RE.sub("", raw_query).strip()
     norm_q = _normalize_search_text(base_query)
+    if _TRAILING_YEAR_RE.search(norm_q):
+        stripped_year = _TRAILING_YEAR_RE.sub("", norm_q).strip()
+        if _alnum_count(stripped_year) >= 2:
+            norm_q = stripped_year
+            base_query = _TRAILING_YEAR_RE.sub("", base_query).strip()
     compact_q = norm_q.replace(" ", "")
     alnum_len = _alnum_count(compact_q)
 

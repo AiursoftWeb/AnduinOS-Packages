@@ -386,8 +386,11 @@ class SearchJsonTests(unittest.TestCase):
         cases = [
             ("photoshop", "org.gimp.GIMP", True),
             ("Adobe Photoshop", "org.gimp.GIMP", True),
+            ("Adobe Photoshop 2026", "org.gimp.GIMP", True),
+            ("photoshop 2025", "org.gimp.GIMP", True),
             ("photoshop.exe", "org.gimp.GIMP", True),
             ("ps", "org.gimp.GIMP", True),
+            ("ps 2026", "org.gimp.GIMP", True),
             ("illustrator", "org.inkscape.Inkscape", True),
             ("lightroom", "org.darktable.Darktable", True),
             ("premiere", "org.kde.kdenlive", True),
@@ -409,10 +412,26 @@ class SearchJsonTests(unittest.TestCase):
             ("paint.net", "com.github.PintaProject.Pinta", True),
             ("paintnet", "com.github.PintaProject.Pinta", True),
             ("word", "org.libreoffice.LibreOffice", True),
+            ("ms word", "org.libreoffice.LibreOffice", True),
             ("excel", "org.libreoffice.LibreOffice", True),
+            ("ms excel", "org.libreoffice.LibreOffice", True),
             ("powerpoint", "org.libreoffice.LibreOffice", True),
+            ("ms powerpoint", "org.libreoffice.LibreOffice", True),
+            ("office 2024", "org.libreoffice.LibreOffice", True),
             ("microsoft office", "org.libreoffice.LibreOffice", True),
             ("autocad", "org.librecad.librecad", True),
+            ("autocad 2026", "org.librecad.librecad", True),
+            ("adobe reader", "org.gnome.Papers", True),
+            ("foxit", "org.gnome.Papers", True),
+            ("sumatra", "org.gnome.Papers", True),
+            ("ssms", "io.dbeaver.DBeaverCommunity", True),
+            ("greenshot", "org.flameshot.Flameshot", True),
+            ("snipaste", "org.flameshot.Flameshot", True),
+            ("origin", "net.lutris.Lutris", True),
+            ("ubisoft", "net.lutris.Lutris", True),
+            ("ea app", "net.lutris.Lutris", True),
+            ("internet download manager", "net.agalwood.Motrix", True),
+            ("foobar2000", "org.strawberrymusicplayer.strawberry", True),
             ("potplayer", "io.github.celluloid_player.Celluloid", True),
             ("everything", "io.github.cboxdoerfer.FSearch", True),
             ("navicat", "io.dbeaver.DBeaverCommunity", True),
@@ -482,6 +501,8 @@ class SearchJsonTests(unittest.TestCase):
             "'; DROP TABLE apps;--",
             "--limit",
             "foo\nbar",
+            "2026",
+            "a 2026",
             "日本語アプリ存在しない",
             "nonexistent_windows_app_xyz_9999",
         ]
@@ -492,6 +513,26 @@ class SearchJsonTests(unittest.TestCase):
                 payload["results"],
                 [],
                 f"Expected empty results for boundary query {query!r}, got {payload['results']!r}",
+            )
+
+    def test_oversized_queries_are_bounded_without_redos(self):
+        stress_inputs = [
+            "a" * 10000,
+            "adobe " + "photoshop " * 1000,
+            "win" * 3000 + ".exe",
+            "cpu-" * 2000 + "z",
+            "photoshop" + "!" * 5000,
+        ]
+        for query in stress_inputs:
+            t0 = time.perf_counter()
+            payload = self._search(query)
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            self.assertEqual(payload["results"], [])
+            self.assertLessEqual(len(payload["query"]), self.runner.MAX_QUERY_LENGTH)
+            self.assertLess(
+                elapsed_ms,
+                5.0,
+                f"Oversized query took {elapsed_ms:.2f}ms (expected < 5ms)",
             )
 
     def test_no_false_positives_on_generic_terms_or_web_only_rules(self):
@@ -552,17 +593,35 @@ class SearchJsonTests(unittest.TestCase):
         self.assertEqual(len(res_limited["results"]), 1)
         self.assertEqual(res_limited["results"][0]["app_id"], "org.libreoffice.LibreOffice")
 
-    def test_localized_search_output(self):
+    def test_localized_search_output_in_all_locales(self):
+        po_files = sorted(glob.glob(os.path.join(PO_DIR, "*.po")))
+        self.assertGreaterEqual(len(po_files), 28)
+        sample_queries = ("photoshop", "notepad++", "cpuz", "microsoft office")
+
         with tempfile.TemporaryDirectory() as tmpdir:
-            mo_dir = os.path.join(tmpdir, "zh_CN", "LC_MESSAGES")
-            os.makedirs(mo_dir, exist_ok=True)
-            mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
-            subprocess.run(
-                ["msgfmt", "--check", os.path.join(PO_DIR, "zh_CN.po"), "-o", mo_path],
-                check=True,
-                capture_output=True,
-                text=True,
-            )
+            for po_path in po_files:
+                locale = os.path.basename(po_path)[:-3]
+                mo_dir = os.path.join(tmpdir, locale, "LC_MESSAGES")
+                os.makedirs(mo_dir, exist_ok=True)
+                mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
+                subprocess.run(
+                    ["msgfmt", "--check", po_path, "-o", mo_path],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                )
+                trans = gettext.translation("anduinos-exe-runner", localedir=tmpdir, languages=[locale])
+                for q in sample_queries:
+                    payload = self._search(q, translator=trans.gettext)
+                    encoded = json.dumps(payload, ensure_ascii=False)
+                    parsed = json.loads(encoded)
+                    self.assertGreater(len(parsed["results"]), 0, f"{locale} returned empty for {q!r}")
+                    for item in parsed["results"]:
+                        self.assertNotIn("{target}", item["heading"])
+                        self.assertNotIn("{app}", item["heading"])
+                        self.assertNotIn("{target}", item["reason"])
+                        self.assertNotIn("{app}", item["reason"])
+
             zh = gettext.translation("anduinos-exe-runner", localedir=tmpdir, languages=["zh_CN"])
             payload = self._search("photoshop", translator=zh.gettext)
             top = payload["results"][0]
