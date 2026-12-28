@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import argparse
+import os
+import pathlib
 import threading
 
 import gi
@@ -18,8 +21,10 @@ from .detail_drawer import DetailDrawerController
 from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
 from .i18n import _
+from .installed_page import InstalledPageBuilder
 from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, format_count
 from .theme import apply_store_theme, set_window_category_tint
+from .transactions import FlatpakTask, FlatpakTransactionQueue, parse_incoming_target
 from .widgets import (
     CATEGORIES,
     ellipsize_label,
@@ -35,8 +40,10 @@ class StoreWindow(Adw.ApplicationWindow):
         app: Adw.Application,
         *,
         engine: StoreEngine | None = None,
+        tx_queue: FlatpakTransactionQueue | None = None,
         auto_load: bool = True,
         initial_page: str = "discover",
+        initial_target: str | None = None,
     ) -> None:
         super().__init__(
             application=app,
@@ -50,6 +57,15 @@ class StoreWindow(Adw.ApplicationWindow):
         self._owns_engine = engine is None
         self.companions = self.engine.probe_companions()
 
+        self.tx_queue = tx_queue or FlatpakTransactionQueue(
+            on_progress=lambda t: GLib.idle_add(self._on_tx_progress, t),
+            on_state_change=lambda t: GLib.idle_add(self._on_tx_state_change, t),
+        )
+        if tx_queue is not None:
+            # Bind UI callbacks onto injected queue as well (e.g. deterministic GUI tests)
+            tx_queue._on_progress = lambda t: GLib.idle_add(self._on_tx_progress, t)
+            tx_queue._on_state_change = lambda t: GLib.idle_add(self._on_tx_state_change, t)
+
         self._sync_theme = apply_store_theme(self)
 
         self.current_nav: str = initial_page
@@ -59,6 +75,11 @@ class StoreWindow(Adw.ApplicationWindow):
         self._syncing_nav_selection: bool = False
         self._search_timer: int = 0
         self._destroyed: bool = False
+        self._catalog_loaded: bool = False
+        self._checking_updates: bool = False
+        self._updates_checked: bool = False
+        self._pending_target: str | None = initial_target
+        self._confirm_dialog: Adw.AlertDialog | None = None
 
         self.discover_builder = DiscoverFeedBuilder(
             self.engine,
@@ -66,6 +87,22 @@ class StoreWindow(Adw.ApplicationWindow):
             on_quick_action=self._on_quick_action,
             on_select_nav=self.select_nav,
             on_scroll_to_widget=self._scroll_to_widget,
+            get_active_progress=self.tx_queue.get_progress,
+        )
+
+        self.installed_builder = InstalledPageBuilder(
+            self.engine,
+            on_open_app=self.open_app_detail,
+            on_quick_action=self._on_quick_action,
+            on_update_app=self._enqueue_update_app,
+            on_check_updates=self.check_flatpak_updates_async,
+            on_update_all=self.enqueue_update_all_flatpaks,
+            get_active_progress=self.tx_queue.get_progress,
+            get_task_status=self.tx_queue.get_status,
+            is_update_all_active=lambda: self.tx_queue.is_update_all_active,
+            is_checking_updates=lambda: self._checking_updates,
+            has_checked_updates=lambda: self._updates_checked,
+            show_flatpak_updates_card=not self.companions.system_updater,
         )
 
         self.toast_overlay = Adw.ToastOverlay()
@@ -80,7 +117,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self.toast_overlay.set_child(self.left_split)
         self.left_split.set_sidebar(self._build_sidebar())
 
-        # Inner 590px Right-Side Glass Detail Drawer Split (Step 06 extends body cleanly)
+        # Inner 590px Right-Side Glass Detail Drawer Split
         self.drawer_split = Adw.OverlaySplitView()
         self.drawer_split.set_sidebar_position(Gtk.PackType.END)
         self.drawer_split.set_collapsed(True)
@@ -100,6 +137,8 @@ class StoreWindow(Adw.ApplicationWindow):
             self.drawer_split,
             self.drawer_box,
             on_action=self._on_drawer_action,
+            get_active_progress=self.tx_queue.get_progress,
+            get_task_status=self.tx_queue.get_status,
         )
 
         # Responsive narrow-window breakpoint collapses sidebar and exposes toggle button
@@ -126,6 +165,7 @@ class StoreWindow(Adw.ApplicationWindow):
         if self._search_timer:
             GLib.source_remove(self._search_timer)
             self._search_timer = 0
+        self.tx_queue.shutdown()
         if self._owns_engine:
             self.engine.close()
 
@@ -228,7 +268,7 @@ class StoreWindow(Adw.ApplicationWindow):
         scroller.set_child(self.nav_list)
         outer.append(scroller)
 
-        # Progress pill container (populated by Step 07 async install/update queue)
+        # Merged Bottom-Left Transaction Progress Pill
         self.task_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.task_box.add_css_class("glass-card")
         self.task_box.set_margin_top(10)
@@ -237,11 +277,22 @@ class StoreWindow(Adw.ApplicationWindow):
         ti.set_margin_top(9)
         ti.set_margin_bottom(9)
         ti.set_margin_start(11)
-        ti.set_margin_end(11)
+        ti.set_margin_end(9)
+        th = Gtk.Box(spacing=4)
         self.task_label = ellipsize_label(_("Working..."), css=["store-card-title"])
+        self.task_label.set_hexpand(True)
+        self.task_label.set_valign(Gtk.Align.CENTER)
+        th.append(self.task_label)
+        self.task_cancel_btn = Gtk.Button(icon_name="process-stop-symbolic")
+        self.task_cancel_btn.add_css_class("flat")
+        self.task_cancel_btn.set_tooltip_text(_("Cancel active task"))
+        self.task_cancel_btn.connect("clicked", lambda _b: self._on_cancel_active_task())
+        th.append(self.task_cancel_btn)
+        ti.append(th)
         self.task_bar = Gtk.ProgressBar()
-        ti.append(self.task_label)
         ti.append(self.task_bar)
+        self.task_sub_lbl = ellipsize_label("", css=["store-subtle"])
+        ti.append(self.task_sub_lbl)
         self.task_box.append(ti)
         outer.append(self.task_box)
 
@@ -389,6 +440,7 @@ class StoreWindow(Adw.ApplicationWindow):
 
     def refresh_from_loaded_catalog(self, *, fetch_live: bool = True) -> None:
         """Render immediately from local catalog and optionally refresh live Flathub API v2 feeds."""
+        self._catalog_loaded = True
         count = len(self.engine.apps)
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
         if self.engine.feeds.total_downloads > 0:
@@ -402,6 +454,10 @@ class StoreWindow(Adw.ApplicationWindow):
         else:
             self.footer_lbl.set_text(_("Flathub · %s apps · 0 daemon") % f"{count:,}")
         self._render_current()
+        if self._pending_target:
+            pending = self._pending_target
+            self._pending_target = None
+            self.handle_incoming_target(pending)
         if fetch_live:
             self.engine.fetch_live_discover_async(
                 lambda feeds: GLib.idle_add(self._on_live_feeds_ready, feeds)
@@ -583,7 +639,8 @@ class StoreWindow(Adw.ApplicationWindow):
             self.discover_builder.populate_discover(self.content_box)
         elif self.current_nav == "installed":
             self.page_title_lbl.set_text(_("Installed"))
-            self._render_installed()
+            count = self.installed_builder.populate(self.content_box)
+            self.installed_badge.set_text(str(count))
         elif self.current_nav.startswith("col:"):
             cid = self.current_nav.split(":", 1)[1]
             col = next((c for c in CURATED_COLLECTIONS if c["id"] == cid), None)
@@ -621,62 +678,7 @@ class StoreWindow(Adw.ApplicationWindow):
                 )
             )
 
-    def _render_installed(self) -> None:
-        apps = self.engine.get_installed_apps()
-        self.installed_badge.set_text(str(len(apps)))
-
-        if not self.companions.system_updater:
-            upd_card = Gtk.Box()
-            upd_card.add_css_class("glass-card")
-            ui = Gtk.Box(spacing=14)
-            ui.set_margin_top(14)
-            ui.set_margin_bottom(14)
-            ui.set_margin_start(18)
-            ui.set_margin_end(18)
-            ui.set_hexpand(True)
-            ic = Gtk.Image.new_from_icon_name("software-update-available-symbolic")
-            ic.set_pixel_size(24)
-            ui.append(ic)
-            tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-            tc.set_hexpand(True)
-            tc.append(ellipsize_label(_("Flatpak App Updates"), css=["store-card-title"]))
-            tc.append(
-                ellipsize_label(
-                    _("On-demand check & update for your installed Flathub apps · 0 background daemon"),
-                    css=["store-card-summary"],
-                )
-            )
-            ui.append(tc)
-            ub = Gtk.Button(label=_("Update All Flatpaks"))
-            ub.add_css_class("btn-primary-pill")
-            ub.set_valign(Gtk.Align.CENTER)
-            ub.connect(
-                "clicked",
-                lambda _b: self.toast_overlay.add_toast(
-                    Adw.Toast.new(_("Flatpak transaction queue lands in the next milestone"))
-                ),
-            )
-            ui.append(ub)
-            upd_card.append(ui)
-            self.content_box.append(upd_card)
-
-        if not apps:
-            self.content_box.append(
-                Adw.StatusPage(
-                    icon_name="folder-download-symbolic",
-                    title=_("No Flatpak apps installed yet"),
-                    description=_("Browse Discover to explore verified apps on Flathub."),
-                )
-            )
-        else:
-            self.content_box.append(
-                self.discover_builder.build_3col_section(
-                    _("Installed Flatpak Apps (%d)") % len(apps),
-                    apps,
-                )
-            )
-
-    # ── 590px Glass Detail Drawer Delegation (Step 06) ─────────────────────
+    # ── 590px Glass Detail Drawer & Flatpak Transaction Wiring (Step 07) ───
     @property
     def selected_app(self) -> AppEntry | None:
         return self.detail_drawer.selected_app
@@ -688,39 +690,343 @@ class StoreWindow(Adw.ApplicationWindow):
     def close_app_detail(self) -> None:
         self.detail_drawer.close()
 
+    def show_toast(self, message: str) -> None:
+        if not self._destroyed:
+            self.toast_overlay.add_toast(Adw.Toast.new(message))
+
     def _on_drawer_action(self, action: str, app: AppEntry) -> None:
-        # Step 07 connects real `flatpak install --system` / `uninstall` / `run` transactions.
-        labels = {
-            "install": _("Install queue for %s arrives in the next milestone") % app.name,
-            "open": _("Launching %s arrives in the next milestone") % app.name,
-            "uninstall": _("Uninstall queue for %s arrives in the next milestone") % app.name,
-            "cancel": _("Cancelled pending task for %s") % app.name,
-        }
-        self.toast_overlay.add_toast(Adw.Toast.new(labels.get(action, app.name)))
+        if action == "install":
+            self._enqueue_install_app(app)
+        elif action == "update":
+            self._enqueue_update_app(app)
+        elif action == "open":
+            self._launch_installed_app(app)
+        elif action == "uninstall":
+            self.confirm_and_uninstall(app)
+        elif action == "cancel":
+            if self.tx_queue.cancel(app.app_id):
+                self.show_toast(_("Cancelling %s...") % app.name)
 
     def _on_quick_action(self, app: AppEntry) -> None:
-        # Step 07 wires real `flatpak install --system` / `flatpak run`; opens detail drawer cleanly until then.
-        self.open_app_detail(app)
+        if app.installed:
+            self._launch_installed_app(app)
+        else:
+            self._enqueue_install_app(app)
+
+    def _enqueue_install_app(self, app: AppEntry) -> None:
+        _task, added = self.tx_queue.enqueue_install(app)
+        if not added:
+            self.show_toast(_("%s is already in the queue") % app.name)
+
+    def _enqueue_update_app(self, app: AppEntry) -> None:
+        _task, added = self.tx_queue.enqueue_update(app)
+        if not added:
+            self.show_toast(_("%s is already in the queue") % app.name)
+
+    def _launch_installed_app(self, app: AppEntry) -> None:
+        ok, err = self.tx_queue.launch_app(app.app_id, app.install_scope)
+        if ok:
+            self.show_toast(_("Launching %s...") % app.name)
+        else:
+            self.show_toast(_("Could not launch %(app)s: %(err)s") % {"app": app.name, "err": err})
+
+    def confirm_and_uninstall(self, app: AppEntry) -> Adw.AlertDialog:
+        """Present a native Libadwaita confirmation dialog before uninstalling an app."""
+        dlg = Adw.AlertDialog.new(
+            _("Uninstall %s?") % app.name,
+            _("This will remove %(app)s from your system. Your personal files and configuration are kept safe.")
+            % {"app": app.name},
+        )
+        dlg.add_response("cancel", _("Cancel"))
+        dlg.add_response("uninstall", _("Uninstall"))
+        dlg.set_response_appearance("uninstall", Adw.ResponseAppearance.DESTRUCTIVE)
+        dlg.set_default_response("cancel")
+        dlg.set_close_response("cancel")
+
+        def _on_response(_d: Adw.AlertDialog, response: str) -> None:
+            if self._confirm_dialog is dlg:
+                self._confirm_dialog = None
+            if response == "uninstall":
+                self.tx_queue.enqueue_uninstall(app)
+
+        dlg.connect("response", _on_response)
+        self._confirm_dialog = dlg
+        dlg.present(self)
+        return dlg
+
+    def check_flatpak_updates_async(self) -> None:
+        """Run on-demand Flatpak update check on a worker thread (0 background daemon)."""
+        if self._checking_updates or self.tx_queue.is_update_all_active:
+            return
+        self._checking_updates = True
+        if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+            self._render_current()
+
+        def _worker() -> None:
+            updates = self.engine.refresh_updates()
+            GLib.idle_add(self._on_updates_checked, len(updates))
+
+        threading.Thread(target=_worker, daemon=True, name="store-check-updates").start()
+
+    def _on_updates_checked(self, count: int) -> bool:
+        if self._destroyed:
+            return False
+        self._checking_updates = False
+        self._updates_checked = True
+        if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+            self._render_current()
+        if self.detail_drawer.is_open and self.selected_app is not None:
+            self.detail_drawer.refresh_actions_in_place(self.selected_app.app_id)
+        if count == 0:
+            self.show_toast(_("All Flatpak apps are up to date"))
+        elif count == 1:
+            self.show_toast(_("1 Flatpak update available"))
+        else:
+            self.show_toast(_("%d Flatpak updates available") % count)
+        return False
+
+    def enqueue_update_all_flatpaks(self) -> None:
+        include_user = any(inst.scope == "user" for inst in self.engine.installed_map.values())
+        _task, added = self.tx_queue.enqueue_update_all(include_user=include_user)
+        if not added:
+            self.show_toast(_("Flatpak update is already in progress"))
+
+    def _sync_task_pill(self) -> None:
+        active = self.tx_queue.active_task
+        queued = self.tx_queue.pending_count
+        if active is None:
+            self.task_box.set_visible(False)
+            return
+        self.task_box.set_visible(True)
+        self.task_label.set_text(active.describe_action())
+        self.task_bar.set_fraction(max(0.0, min(1.0, active.progress / 100.0)))
+        if queued > 0:
+            self.task_sub_lbl.set_text(
+                _("%(pct)d%% · %(queued)d queued") % {"pct": active.progress, "queued": queued}
+            )
+        else:
+            self.task_sub_lbl.set_text(f"{active.progress}%")
+
+    def _on_tx_progress(self, task: FlatpakTask) -> bool:
+        if self._destroyed:
+            return False
+        # Zero-rebuild fast path: mutate only progress bars in place!
+        self._sync_task_pill()
+        if task.app_id:
+            self.detail_drawer.update_task_progress(task.app_id, task.progress)
+        return False
+
+    def _on_cancel_active_task(self) -> None:
+        active = self.tx_queue.active_task
+        if active is not None and self.tx_queue.cancel_active():
+            self.show_toast(_("Cancelling %s...") % active.app_name)
+
+    def _on_tx_state_change(self, task: FlatpakTask) -> bool:
+        if self._destroyed:
+            return False
+        self._sync_task_pill()
+
+        if task.status in ("queued", "running"):
+            if task.app_id:
+                self.detail_drawer.refresh_actions_in_place(task.app_id)
+            if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+                vpos = self.scroll.get_vadjustment().get_value()
+                self._render_current()
+                GLib.idle_add(self._restore_scroll_pos, vpos)
+            return False
+
+        if task.status == "succeeded":
+            self._refresh_installed_after_tx_async(task)
+            return False
+
+        if task.status == "cancelled":
+            self.show_toast(_("Cancelled %s") % task.app_name)
+        elif task.status == "failed":
+            err = task.error or _("Operation failed")
+            self.show_toast(_("%(action)s failed: %(err)s") % {"action": task.describe_action(), "err": err})
+
+        if task.app_id:
+            self.detail_drawer.refresh_actions_in_place(task.app_id)
+        elif self.selected_app is not None:
+            self.detail_drawer.refresh_actions_in_place(self.selected_app.app_id)
+        if not self.search_entry.get_text().strip():
+            vpos = self.scroll.get_vadjustment().get_value()
+            self._render_current()
+            GLib.idle_add(self._restore_scroll_pos, vpos)
+        return False
+
+    def _refresh_installed_after_tx_async(self, task: FlatpakTask) -> None:
+        def _worker() -> None:
+            if task.kind == "update_all":
+                self.engine.available_updates.clear()
+            elif task.kind == "update" and task.app_id:
+                self.engine.available_updates.discard(task.app_id)
+            self.engine.refresh_installed()
+            GLib.idle_add(self._on_installed_refreshed_after_tx, task)
+
+        threading.Thread(target=_worker, daemon=True, name="store-refresh-installed").start()
+
+    def _on_installed_refreshed_after_tx(self, task: FlatpakTask) -> bool:
+        if self._destroyed:
+            return False
+        self.installed_badge.set_text(str(len(self.engine.installed_map)))
+        if self.selected_app is not None and self.selected_app.app_id:
+            inst = self.engine.installed_map.get(self.selected_app.app_id)
+            self.selected_app.installed = inst is not None
+            self.selected_app.install_scope = inst.scope if inst is not None else ""
+            self.selected_app.installed_version = inst.version if inst is not None else ""
+            self.selected_app.installed_size = inst.size if inst is not None else ""
+            self.selected_app.update_available = (
+                inst is not None and self.selected_app.app_id in self.engine.available_updates
+            )
+
+        if task.kind in ("install", "install_file"):
+            self.show_toast(_("Installed %s") % task.app_name)
+        elif task.kind == "uninstall":
+            self.show_toast(_("Uninstalled %s") % task.app_name)
+        elif task.kind == "update":
+            self.show_toast(_("Updated %s") % task.app_name)
+        elif task.kind == "update_all":
+            self._updates_checked = True
+            self.show_toast(_("All Flatpak apps updated"))
+
+        if task.app_id:
+            self.detail_drawer.refresh_actions_in_place(task.app_id)
+        elif self.selected_app is not None:
+            self.detail_drawer.refresh_actions_in_place(self.selected_app.app_id)
+        if self.search_entry.get_text().strip():
+            self.run_search_now()
+        else:
+            vpos = self.scroll.get_vadjustment().get_value()
+            self._render_current()
+            GLib.idle_add(self._restore_scroll_pos, vpos)
+        return False
+
+    def handle_incoming_target(self, raw: str) -> bool:
+        """Open a `--details`, `appstream://`, `flatpak+https://`, `.flatpakref`, or `.flatpak` target."""
+        target = parse_incoming_target(raw)
+        if target is None:
+            return False
+
+        # Prefer opening the rich Glass Detail Drawer whenever the app is in our local catalog
+        if target.app_id:
+            app = self.engine.apps.get(target.app_id)
+            if app is not None:
+                self.open_app_detail(app)
+                return True
+
+        # Local .flatpakref / .flatpak bundle or remote flatpak+https:// URI not yet in catalog
+        if target.kind in ("flatpakref", "flatpak_bundle", "flatpakref_url"):
+            src = target.file_path or target.uri
+            if src:
+                self._confirm_install_file(src, target.title or src, target.app_id)
+                return True
+
+        # Fallback: run local Spotlight search for an unrecognized app ID
+        if target.app_id:
+            self.search_entry.set_text(target.app_id)
+            self.run_search_now()
+            return True
+        return False
+
+    def _confirm_install_file(self, src: str, title: str, app_id: str) -> Adw.AlertDialog:
+        dlg = Adw.AlertDialog.new(
+            _("Install %s?") % title,
+            _("Install this Flatpak package from %s into the system Flatpak installation?") % src,
+        )
+        dlg.add_response("cancel", _("Cancel"))
+        dlg.add_response("install", _("Install"))
+        dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
+        dlg.set_default_response("install")
+        dlg.set_close_response("cancel")
+
+        def _on_response(_d: Adw.AlertDialog, response: str) -> None:
+            if self._confirm_dialog is dlg:
+                self._confirm_dialog = None
+            if response == "install":
+                self.tx_queue.enqueue_install_file(src, display_name=title, app_id=app_id)
+
+        dlg.connect("response", _on_response)
+        self._confirm_dialog = dlg
+        dlg.present(self)
+        return dlg
+
+
+def _parse_gui_command_line(
+    argv: list[str],
+    *,
+    cwd: str | None = None,
+) -> tuple[str | None, str | None, str | None]:
+    """Parse GUI invocation flags and resolve relative local file targets against `cwd`."""
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--page", default=None)
+    parser.add_argument("--mode", default=None)
+    parser.add_argument("--details", default=None)
+    parser.add_argument("--color-scheme", choices=("dark", "light"), default=None)
+    args, extra = parser.parse_known_args(argv)
+
+    page = args.mode or args.page
+    if page == "system-apps":
+        page = "system_apps"
+
+    target = args.details
+    if not target:
+        for token in extra:
+            if token and not token.startswith("-"):
+                target = token
+                break
+
+    if target and cwd and "://" not in target and not target.startswith("appstream:") and not os.path.isabs(target):
+        candidate = pathlib.Path(cwd) / target
+        if candidate.is_file():
+            target = str(candidate.resolve())
+
+    return page, target, args.color_scheme
 
 
 class StoreApplication(Adw.Application):
-    """GTK4/Libadwaita application entry point for AnduinOS App Center."""
+    """GTK4/Libadwaita single-instance application entry point for AnduinOS App Center."""
 
     def __init__(
         self,
         *,
         color_scheme: str | None = None,
         initial_page: str = "discover",
+        initial_target: str | None = None,
         engine: StoreEngine | None = None,
     ) -> None:
         super().__init__(
             application_id=APP_ID,
-            flags=Gio.ApplicationFlags.FLAGS_NONE,
+            flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
         )
         self._color_scheme = color_scheme
         self._initial_page = initial_page
+        self._initial_target = initial_target
         self._engine = engine
         self.window: StoreWindow | None = None
+
+    def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
+        argv = list(command_line.get_arguments())[1:]
+        page, target, color_scheme = _parse_gui_command_line(argv, cwd=command_line.get_cwd())
+        if color_scheme is not None:
+            self._color_scheme = color_scheme
+
+        if self.window is None:
+            if page is not None:
+                self._initial_page = page
+            if target is not None:
+                self._initial_target = target
+            self.activate()
+        else:
+            if page is not None:
+                self.window.select_nav(page)
+            if target is not None:
+                if self.window._catalog_loaded:
+                    self.window.handle_incoming_target(target)
+                else:
+                    self.window._pending_target = target
+            self.window.present()
+        return 0
 
     def do_activate(self) -> None:
         if self._color_scheme == "dark":
@@ -733,7 +1039,15 @@ class StoreApplication(Adw.Application):
                 self,
                 engine=self._engine,
                 initial_page=self._initial_page,
+                initial_target=self._initial_target,
             )
+            self._initial_target = None
+        elif self._initial_target:
+            if self.window._catalog_loaded:
+                self.window.handle_incoming_target(self._initial_target)
+            else:
+                self.window._pending_target = self._initial_target
+            self._initial_target = None
         self.window.present()
 
 
@@ -741,8 +1055,14 @@ def run_gui(
     *,
     color_scheme: str | None = None,
     initial_page: str = "discover",
+    initial_target: str | None = None,
+    raw_argv: list[str] | None = None,
 ) -> int:
     """Launch the graphical AnduinOS App Center application."""
     Adw.init()
-    app = StoreApplication(color_scheme=color_scheme, initial_page=initial_page)
-    return int(app.run([]))
+    app = StoreApplication(
+        color_scheme=color_scheme,
+        initial_page=initial_page,
+        initial_target=initial_target,
+    )
+    return int(app.run(["anduinos-store", *(raw_argv or [])]))
