@@ -10,6 +10,9 @@ if [ "${1:-}" = configure ]; then
         systemctl enable anduinos-kiosk-boot.service anduinos-kiosk-hotkeyd.service 2>/dev/null || true
     fi
 
+    # Ensure mountpoint exists for RAM-only Kiosk Firefox policy overlay (empty on normal boot)
+    mkdir -p /etc/firefox/policies 2>/dev/null || true
+
     if command -v dracut >/dev/null 2>&1; then
         kver="$(uname -r 2>/dev/null || true)"
         if [ -n "$kver" ] && [ -d "/lib/modules/$kver" ] && [ -f "/boot/initrd.img-$kver" ]; then

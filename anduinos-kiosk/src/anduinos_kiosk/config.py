@@ -87,20 +87,21 @@ class KioskConfig:
             raise ConfigValidationError(f"Invalid session_mode: {self.session_mode}")
         if self.target.type not in TARGET_TYPES:
             raise ConfigValidationError(f"Invalid target.type: {self.target.type}")
-        if self.target.type == "web":
-            if self.target.browser not in WEB_BROWSERS:
-                raise ConfigValidationError(f"Invalid web browser: {self.target.browser}")
-            if not [u for u in self.target.urls if u.strip()]:
-                raise ConfigValidationError("At least one URL is required for Web Kiosk mode.")
-        elif self.target.type in ("video", "music"):
-            if not self.target.media_dir.strip() and not [u for u in self.target.urls if u.strip()]:
-                raise ConfigValidationError("Select a media folder (or URL) for media playback.")
-        elif self.target.type == "app":
-            if not self.target.exec_argv and not self.target.desktop_id:
-                raise ConfigValidationError("Select an application to launch in Kiosk mode.")
-        elif self.target.type == "custom":
-            if not self.target.custom_command.strip() and not self.target.exec_argv:
-                raise ConfigValidationError("Enter a command to execute in custom Kiosk mode.")
+        if self.session_mode != "desktop" and self.target.type != "desktop":
+            if self.target.type == "web":
+                if self.target.browser not in WEB_BROWSERS:
+                    raise ConfigValidationError(f"Invalid web browser: {self.target.browser}")
+                if not [u for u in self.target.urls if u.strip()]:
+                    raise ConfigValidationError("At least one URL is required for Web Kiosk mode.")
+            elif self.target.type in ("video", "music"):
+                if not self.target.media_dir.strip() and not [u for u in self.target.urls if u.strip()]:
+                    raise ConfigValidationError("Select a media folder (or URL) for media playback.")
+            elif self.target.type == "app":
+                if not self.target.exec_argv and not self.target.desktop_id:
+                    raise ConfigValidationError("Select an application to launch in Kiosk mode.")
+            elif self.target.type == "custom":
+                if not self.target.custom_command.strip() and not self.target.exec_argv:
+                    raise ConfigValidationError("Enter a command to execute in custom Kiosk mode.")
         if self.storage.system_protection not in SYSTEM_PROTECTION_MODES:
             raise ConfigValidationError(
                 f"Invalid system_protection: {self.storage.system_protection}"
