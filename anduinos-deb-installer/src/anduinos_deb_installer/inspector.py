@@ -11,6 +11,8 @@ from collections.abc import Sequence
 import hashlib
 import os
 import pathlib
+import shutil
+import subprocess
 from typing import Any
 from urllib.parse import unquote, urlparse
 
@@ -97,10 +99,19 @@ def _parse_installed_size_bytes(raw_value: str) -> int:
     return max(0, kib * 1024)
 
 
-def _lookup_installed_version(cache: Any, pkg_name: str, deb_arch: str) -> str:
-    candidates = [pkg_name]
-    if deb_arch and deb_arch != "all":
-        candidates.append(f"{pkg_name}:{deb_arch}")
+def _lookup_installed_version(
+    cache: Any,
+    pkg_name: str,
+    deb_arch: str,
+    native_arch: str = "",
+) -> str:
+    """Look up the installed version of `pkg_name` for `deb_arch` without cross-arch confusion."""
+    if deb_arch and deb_arch != "all" and native_arch and deb_arch != native_arch:
+        candidates = [f"{pkg_name}:{deb_arch}"]
+    elif deb_arch and deb_arch != "all":
+        candidates = [f"{pkg_name}:{deb_arch}", pkg_name]
+    else:
+        candidates = [pkg_name]
     for key in candidates:
         if key in cache:
             pkg = cache[key]
@@ -173,6 +184,63 @@ def _or_group_has_candidate(
         if apt_pkg.check_dep(str(cand.version), op, ver):
             return True
     return False
+
+
+def _simulate_apt_conflicts(
+    path: pathlib.Path,
+    native_arch: str,
+) -> tuple[bool, set[str], set[str], str]:
+    """Run read-only `apt-get -s` to resolve `Conflicts`/`Breaks`/`Replaces` accurately.
+
+    `python3-apt`'s `DebPackage.check()` can skip removals when a `.deb` declares both
+    `Conflicts` and `Replaces` (or `Breaks`). Running `apt-get -s` requires no root
+    privileges or dpkg lock and matches the exact C++ APT solver that will execute the
+    transaction.
+    """
+    apt_bin = shutil.which("apt-get")
+    if not apt_bin:
+        return True, set(), set(), ""
+
+    env = dict(os.environ)
+    env["LC_ALL"] = "C"
+    env["LANG"] = "C"
+    try:
+        proc = subprocess.run(
+            [apt_bin, "-s", "--allow-downgrades", "--no-install-recommends", "install", str(path)],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return True, set(), set(), ""
+
+    if proc.returncode != 0:
+        err_lines = [
+            ln.strip()
+            for ln in (proc.stderr or proc.stdout).splitlines()
+            if ln.strip() and not ln.startswith("NOTE:")
+        ]
+        summary = " ".join(err_lines[:4]).strip()
+        return False, set(), set(), summary
+
+    def _norm(tok: str) -> str:
+        suffix = f":{native_arch}"
+        if native_arch and tok.endswith(suffix):
+            return tok[: -len(suffix)]
+        return tok
+
+    sim_install: set[str] = set()
+    sim_remove: set[str] = set()
+    for line in proc.stdout.splitlines():
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        if parts[0] == "Remv":
+            sim_remove.add(_norm(parts[1]))
+        elif parts[0] == "Inst":
+            sim_install.add(_norm(parts[1]))
+    return True, sim_install, sim_remove, ""
 
 
 def _find_unsatisfiable_depends(deb_pkg: Any, apt_cache: Any) -> tuple[str, ...]:
@@ -314,13 +382,15 @@ def inspect_deb(
     import apt_pkg
 
     owns_cache = cache is None
-    apt_cache = apt.Cache() if owns_cache else cache
-    assert apt_cache is not None
+    apt_cache: Any | None = None
+    installed_version = ""
     try:
+        apt_cache = apt.Cache() if owns_cache else cache
+        assert apt_cache is not None
         if not owns_cache:
             apt_cache.clear()
 
-        installed_version = _lookup_installed_version(apt_cache, pkg_name, deb_arch)
+        installed_version = _lookup_installed_version(apt_cache, pkg_name, deb_arch, native_arch)
         if not installed_version:
             base_status = "install"
         else:
@@ -369,7 +439,43 @@ def inspect_deb(
                 error_message=err_msg,
             )
 
-        req_install, req_remove, _unauth = deb_pkg.required_changes
+        req_install_raw, req_remove_raw, _unauth = deb_pkg.required_changes
+        req_install: set[str] = set(req_install_raw)
+        req_remove: set[str] = set(req_remove_raw)
+
+        # Cross-check with real read-only `apt-get -s` whenever Conflicts/Breaks are declared
+        # so `Conflicts + Replaces` / `Breaks` removals (and Essential conflicts) are never missed.
+        if fields.get("Conflicts") or fields.get("Breaks"):
+            sim_ok, sim_install, sim_remove, sim_err = _simulate_apt_conflicts(path, native_arch)
+            if not sim_ok:
+                err_msg = (
+                    _("Dependency check failed: %s") % sim_err
+                    if sim_err
+                    else _("This package cannot be installed because of unsatisfied dependencies or package conflicts.")
+                )
+                return DebReport(
+                    file_path=str(path),
+                    file_name=file_name,
+                    file_size_bytes=file_size,
+                    status="broken_deps",
+                    package_name=pkg_name,
+                    version=deb_version,
+                    architecture=deb_arch,
+                    host_architecture=native_arch,
+                    supported_architectures=supported,
+                    installed_version=installed_version,
+                    summary=summary,
+                    description=description,
+                    maintainer=maintainer,
+                    homepage=homepage,
+                    section=section,
+                    sha256=sha256,
+                    installed_size_bytes=installed_size,
+                    error_message=err_msg,
+                )
+            req_install.update(sim_install)
+            req_remove.update(sim_remove)
+
         self_names = {pkg_name}
         if deb_arch and deb_arch != "all":
             self_names.add(f"{pkg_name}:{deb_arch}")
@@ -459,6 +565,27 @@ def inspect_deb(
             to_remove=tuple(to_remove),
             warning_message=warning,
         )
+    except Exception as exc:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status="broken_deps",
+            package_name=pkg_name,
+            version=deb_version,
+            architecture=deb_arch,
+            host_architecture=native_arch,
+            supported_architectures=supported,
+            installed_version=installed_version,
+            summary=summary,
+            description=description,
+            maintainer=maintainer,
+            homepage=homepage,
+            section=section,
+            sha256=sha256,
+            installed_size_bytes=installed_size,
+            error_message=_("Dependency check failed: %s") % str(exc),
+        )
     finally:
-        if owns_cache:
+        if owns_cache and apt_cache is not None:
             apt_cache.close()

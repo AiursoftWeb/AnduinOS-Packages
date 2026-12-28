@@ -46,7 +46,8 @@ def _pill(label: str, variant: str) -> Gtk.Label:
 
 
 def _make_info_row(title: str, value: str, *, pill_variant: str | None = None) -> Adw.ActionRow:
-    row = Adw.ActionRow(title=title, use_markup=False)
+    row = Adw.ActionRow(use_markup=False)
+    row.set_title(title)
     row.set_activatable(False)
     if pill_variant is not None:
         row.add_suffix(_pill(value, pill_variant))
@@ -102,6 +103,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self._style_handler_id = self._style_manager.connect("notify::dark", self._sync_theme_class)
         self._sync_theme_class()
 
+        self.connect("close-request", self._on_close_request)
         self.connect("destroy", self._on_destroy)
 
         self.toast_overlay = Adw.ToastOverlay()
@@ -187,6 +189,10 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         key_ctrl = Gtk.EventControllerKey.new()
         key_ctrl.connect("key-pressed", self._on_key_pressed)
         self.add_controller(key_ctrl)
+
+    def _on_close_request(self, *_args: object) -> bool:
+        self._on_destroy()
+        return False
 
     def _on_destroy(self, *_args: object) -> None:
         self._destroyed = True
@@ -349,7 +355,16 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self.stack.set_visible_child_name("loading")
 
         def _worker() -> None:
-            report = self._inspect_fn(raw_path)
+            try:
+                report = self._inspect_fn(raw_path)
+            except Exception as exc:
+                report = DebReport(
+                    file_path=str(raw_path),
+                    file_name=fname,
+                    file_size_bytes=0,
+                    status="invalid",
+                    error_message=_("Could not read package file: %s") % str(exc),
+                )
             GLib.idle_add(self._on_inspect_ready, seq, report)
 
         threading.Thread(target=_worker, daemon=True, name="deb-inspect").start()
@@ -536,7 +551,10 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         else:
             sub = change.current_version
             pill = _pill(_("Remove"), "err")
-        row = Adw.ActionRow(title=change.name, subtitle=sub, use_markup=False)
+        row = Adw.ActionRow(use_markup=False)
+        row.set_title(change.name)
+        if sub:
+            row.set_subtitle(sub)
         row.set_activatable(False)
         row.add_suffix(pill)
         return row
@@ -654,7 +672,8 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             if report.status not in ("incompatible_arch", "invalid"):
                 dep_text, dep_variant = self._dependency_badge(report)
                 if report.total_extra_changes > 0 or report.missing_deps:
-                    exp_deps = Adw.ExpanderRow(title=_("Dependencies"), use_markup=False)
+                    exp_deps = Adw.ExpanderRow(use_markup=False)
+                    exp_deps.set_title(_("Dependencies"))
                     exp_deps.add_suffix(_pill(dep_text, dep_variant))
                     for ch in report.to_remove:
                         exp_deps.add_row(self._build_change_row(ch))
@@ -663,7 +682,8 @@ class DebInstallerWindow(Adw.ApplicationWindow):
                     for ch in report.to_upgrade:
                         exp_deps.add_row(self._build_change_row(ch))
                     for dep_str in report.missing_deps:
-                        m_row = Adw.ActionRow(title=dep_str, use_markup=False)
+                        m_row = Adw.ActionRow(use_markup=False)
+                        m_row.set_title(dep_str)
                         m_row.set_activatable(False)
                         m_row.add_suffix(_pill(_("Missing"), "err"))
                         exp_deps.add_row(m_row)
@@ -674,11 +694,9 @@ class DebInstallerWindow(Adw.ApplicationWindow):
                     card_group.add(_make_info_row(_("Dependencies"), dep_text, pill_variant=dep_variant))
 
             # Collapsed Details expander absorbs description, filename, section, full maintainer, homepage, SHA-256
-            exp_tech = Adw.ExpanderRow(
-                title=_("Details"),
-                subtitle=report.file_name,
-                use_markup=False,
-            )
+            exp_tech = Adw.ExpanderRow(use_markup=False)
+            exp_tech.set_title(_("Details"))
+            exp_tech.set_subtitle(report.file_name)
             tech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             tech_box.set_margin_top(10)
             tech_box.set_margin_bottom(12)
@@ -799,7 +817,7 @@ class DebInstallerApplication(Adw.Application):
         self.window: DebInstallerWindow | None = None
 
     def _ensure_window(self) -> DebInstallerWindow:
-        if self.window is None:
+        if self.window is None or self.window._destroyed or self.window.get_application() is None:
             self.window = DebInstallerWindow(
                 self,
                 inspect_fn=self._inspect_fn,
@@ -831,6 +849,10 @@ class DebInstallerApplication(Adw.Application):
         i = 0
         while i < len(argv):
             tok = argv[i]
+            if tok == "--":
+                if i + 1 < len(argv):
+                    target = argv[i + 1]
+                break
             if tok == "--color-scheme" and i + 1 < len(argv):
                 i += 2
                 continue
@@ -841,6 +863,11 @@ class DebInstallerApplication(Adw.Application):
                 target = tok
                 break
             i += 1
+        if target:
+            gfile = command_line.create_file_for_arg(target)
+            resolved = gfile.get_path() or gfile.get_uri()
+            if resolved:
+                target = resolved
         win = self._ensure_window()
         if target:
             win.inspect_file_async(target)

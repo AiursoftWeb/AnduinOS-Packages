@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from anduinos_deb_installer import APP_ID, APP_NAME, __version__
@@ -38,18 +39,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
-    args, extra = parser.parse_known_args(argv)
+    args = parser.parse_args(argv)
 
     if args.version:
         print(f"{APP_NAME} ({APP_ID}) {__version__}")
         return 0
 
     target = args.file
-    if not target:
-        for tok in extra:
-            if tok and not tok.startswith("-"):
-                target = tok
-                break
 
     if args.inspect:
         from anduinos_deb_installer.inspector import inspect_deb
@@ -73,10 +69,19 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Warning: {report.warning_message}")
         return 0 if report.can_install else 1
 
+    # Fail fast with a clean message if invoked graphically without X11/Wayland
+    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        print(
+            "Error: No graphical display found (DISPLAY/WAYLAND_DISPLAY not set). "
+            "Use --inspect for headless package inspection.",
+            file=sys.stderr,
+        )
+        return 1
+
     # Lazy-import GTK4/Libadwaita only when opening the graphical window
     from anduinos_deb_installer.window import run_gui
 
-    raw_argv = [target] if target else []
+    raw_argv = ["--", target] if target else []
     if args.color_scheme:
         raw_argv = ["--color-scheme", args.color_scheme, *raw_argv]
     return run_gui(initial_file=target, color_scheme=args.color_scheme, raw_argv=raw_argv)
