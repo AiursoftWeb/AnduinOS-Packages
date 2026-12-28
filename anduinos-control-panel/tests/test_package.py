@@ -124,6 +124,20 @@ class PackageTests(unittest.TestCase):
 
 
 
+    def test_store_dependency_allows_gnome_software_or_anduinos_store(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        deps = {
+            node.attrib.get("Include", "")
+            for node in package.findall(".//Dependency")
+        }
+        self.assertIn("gnome-software | anduinos-store", deps)
+        self.assertNotIn("gnome-software", deps)
+        rec = package.find(".//Recommend[@Include='gnome-software']")
+        self.assertIsNotNone(rec)
+        condition = rec.attrib.get("Condition", "")
+        self.assertIn("resolute-addon", condition)
+        self.assertIn("stonking-addon", condition)
+
     def test_about_anduinos_depends_on_license_client_and_launches_aosver(self):
         package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
         deps = {node.attrib.get("Include", "") for node in package.findall(".//Dependency")}
@@ -282,6 +296,52 @@ class LaunchTests(unittest.TestCase):
         self.window._show_store_prompt.assert_called_once_with(
             "Deja Dup Backups", f"{app.DEJA_DUP_APP_ID}.desktop"
         )
+
+    def test_uninstall_applications_uses_gnome_software_or_anduinos_store(self):
+        self.window._open_uninstall_applications.side_effect = lambda: (
+            app.ControlPanelWindow._open_uninstall_applications(self.window)
+        )
+        cases = [
+            ({"gnome-software"}, ["gnome-software", "--mode=installed"]),
+            ({"gnome-software", "anduinos-store"}, ["gnome-software", "--mode=installed"]),
+            ({"anduinos-store"}, ["anduinos-store", "--page=installed"]),
+            (set(), ["gnome-software", "--mode=installed"]),
+        ]
+        for available, expected in cases:
+            with self.subTest(available=sorted(available)):
+                self.window.reset_mock()
+                with patch(
+                    "anduinos_control_panel.model.shutil.which",
+                    side_effect=lambda cmd, av=available: f"/usr/bin/{cmd}" if cmd in av else None,
+                ):
+                    app.ControlPanelWindow._activate_topic(self.window, "programs.uninstall")
+                self.window._launch.assert_called_once_with(expected)
+
+    def test_store_prompt_routes_details_to_active_store(self):
+        cases = [
+            ({"gnome-software"}, ["gnome-software", "--details=org.gnome.DejaDup.desktop"]),
+            ({"anduinos-store"}, ["anduinos-store", "--details=org.gnome.DejaDup.desktop"]),
+            (set(), ["gnome-software", "--details=org.gnome.DejaDup.desktop"]),
+        ]
+        for available, expected in cases:
+            with self.subTest(available=sorted(available)):
+                self.window.reset_mock()
+                with (
+                    patch.object(app.Adw, "MessageDialog") as dialog_type,
+                    patch(
+                        "anduinos_control_panel.model.shutil.which",
+                        side_effect=lambda cmd, av=available: f"/usr/bin/{cmd}" if cmd in av else None,
+                    ),
+                ):
+                    app.ControlPanelWindow._show_store_prompt(
+                        self.window, "Deja Dup Backups", "org.gnome.DejaDup.desktop"
+                    )
+                    dialog = dialog_type.return_value
+                    response_cb = dialog.connect.call_args.args[1]
+                    response_cb(dialog, "cancel")
+                    self.window._launch.assert_not_called()
+                    response_cb(dialog, "store")
+                self.window._launch.assert_called_once_with(expected)
 
 
 class StreamingCommandTests(unittest.TestCase):

@@ -12,7 +12,12 @@ import gi
 gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
-from .model import OFFLINE_UPDATER_PACKAGE, SNAPSHOT_PACKAGE, package_installed
+from .model import (
+    OFFLINE_UPDATER_PACKAGE,
+    SNAPSHOT_PACKAGE,
+    package_installed,
+    store_installed_apps_command,
+)
 from .topics import ControlPanelTopic, get_topic, search_topics
 
 try:
@@ -116,6 +121,8 @@ def _activation_arguments(identifier: str) -> list[str] | None:
     topic = get_topic(identifier)
     if topic is None or not _topic_is_searchable(topic):
         return None
+    if identifier == "programs.uninstall":
+        return store_installed_apps_command(shutil.which)
     if topic.command and (
         not topic.install_package or shutil.which(topic.command[0]) is not None
     ):
