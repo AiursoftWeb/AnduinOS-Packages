@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import types
 import unittest
 
@@ -117,6 +118,31 @@ class RecommendationsAuditTest(unittest.TestCase):
 
             if "app_id" in rec:
                 self.assertRegex(rec["app_id"], APP_ID_RE, f"#{idx} malformed app_id: {rec['app_id']}")
+
+            if "store_alternatives" in rec:
+                alts = rec["store_alternatives"]
+                self.assertIsInstance(alts, list, f"#{idx} store_alternatives must be a list")
+                self.assertGreater(len(alts), 0, f"#{idx} store_alternatives must not be empty")
+                seen_alt_ids = set()
+                for alt in alts:
+                    self.assertIsInstance(alt, dict, f"#{idx} store_alternatives item must be a dict")
+                    alt_id = alt.get("app_id", "")
+                    alt_name = alt.get("app_name", "")
+                    self.assertRegex(alt_id, APP_ID_RE, f"#{idx} malformed store_alternatives app_id: {alt_id}")
+                    self.assertTrue(isinstance(alt_name, str) and alt_name.strip(), f"#{idx} missing store_alternatives app_name")
+                    self.assertNotIn(alt_id, seen_alt_ids, f"#{idx} duplicate store_alternatives app_id: {alt_id}")
+                    seen_alt_ids.add(alt_id)
+
+            if "store_aliases" in rec:
+                aliases = rec["store_aliases"]
+                self.assertIsInstance(aliases, list, f"#{idx} store_aliases must be a list")
+                self.assertGreater(len(aliases), 0, f"#{idx} store_aliases must not be empty")
+                seen_aliases = set()
+                for alias in aliases:
+                    self.assertTrue(isinstance(alias, str) and alias.strip(), f"#{idx} invalid store_aliases item: {alias!r}")
+                    key = alias.strip().lower()
+                    self.assertNotIn(key, seen_aliases, f"#{idx} duplicate store_aliases item: {alias!r}")
+                    seen_aliases.add(key)
 
             if "docs_url" in rec:
                 url = rec["docs_url"]
@@ -344,6 +370,289 @@ class RecommendationsAuditTest(unittest.TestCase):
         for filename in unrelated:
             matched = next((rec for _, rec, rx in self.compiled if rx.match(filename)), None)
             self.assertIsNone(matched, f"Unexpected false positive for {filename}: {matched}")
+
+
+class SearchJsonTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.runner = load_runner_module()
+        cls.recs = cls.runner.load_recommendations(RECS_PATH)
+
+    def _search(self, query, **kwargs):
+        return self.runner.search_recommendations(query, recommendations=self.recs, **kwargs)
+
+    def test_common_windows_software_queries(self):
+        # 30+ real-world Windows switcher queries -> expected top Flathub App ID
+        cases = [
+            ("photoshop", "org.gimp.GIMP", True),
+            ("Adobe Photoshop", "org.gimp.GIMP", True),
+            ("photoshop.exe", "org.gimp.GIMP", True),
+            ("ps", "org.gimp.GIMP", True),
+            ("illustrator", "org.inkscape.Inkscape", True),
+            ("lightroom", "org.darktable.Darktable", True),
+            ("premiere", "org.kde.kdenlive", True),
+            ("premiere pro", "org.kde.kdenlive", True),
+            ("notepad++", "com.github.dail8859.NotepadNext", True),
+            ("npp", "com.github.dail8859.NotepadNext", True),
+            ("notepad", "com.github.dail8859.NotepadNext", True),
+            ("cpuz", "io.missioncenter.MissionCenter", True),
+            ("cpu-z", "io.missioncenter.MissionCenter", True),
+            ("gpuz", "io.missioncenter.MissionCenter", True),
+            ("aida64", "io.missioncenter.MissionCenter", True),
+            ("crystaldiskinfo", "io.missioncenter.MissionCenter", True),
+            ("winrar", "org.gnome.FileRoller", True),
+            ("7-zip", "org.gnome.FileRoller", True),
+            ("7zip", "org.gnome.FileRoller", True),
+            ("7z", "org.gnome.FileRoller", True),
+            ("rufus", "io.gitlab.adhami3310.Impression", True),
+            ("Rufus-4.5.exe", "io.gitlab.adhami3310.Impression", True),
+            ("paint.net", "com.github.PintaProject.Pinta", True),
+            ("paintnet", "com.github.PintaProject.Pinta", True),
+            ("word", "org.libreoffice.LibreOffice", True),
+            ("excel", "org.libreoffice.LibreOffice", True),
+            ("powerpoint", "org.libreoffice.LibreOffice", True),
+            ("microsoft office", "org.libreoffice.LibreOffice", True),
+            ("autocad", "org.librecad.librecad", True),
+            ("potplayer", "io.github.celluloid_player.Celluloid", True),
+            ("everything", "io.github.cboxdoerfer.FSearch", True),
+            ("navicat", "io.dbeaver.DBeaverCommunity", True),
+            ("mobaxterm", "org.remmina.Remmina", True),
+            ("msi afterburner", "io.github.ilya_zlobintsev.LACT", True),
+            ("ccleaner", "org.bleachbit.BleachBit", True),
+            ("sai2", "org.kde.krita", True),
+            ("capcut", "org.kde.kdenlive", True),
+            ("affinity photo", "org.gimp.GIMP", True),
+            ("kindle", "com.calibre_ebook.calibre", True),
+            ("notion", "md.obsidian.Obsidian", True),
+            ("evernote", "net.cozic.joplin_desktop", True),
+            ("1password", "com.bitwarden.desktop", True),
+            ("teamviewer", "com.rustdesk.RustDesk", True),
+            ("wechat", "com.tencent.WeChat", False),
+            ("qq", "com.qq.QQ", False),
+            ("vscode", "com.visualstudio.code", False),
+            ("vs code", "com.visualstudio.code", False),
+            ("steam", "com.valvesoftware.Steam", False),
+        ]
+        for query, expected_top_id, expected_is_alt in cases:
+            payload = self._search(query)
+            self.assertEqual(payload["schema_version"], 1)
+            self.assertGreater(
+                len(payload["results"]),
+                0,
+                f"Expected at least one result for query {query!r}",
+            )
+            top = payload["results"][0]
+            self.assertEqual(
+                top["app_id"],
+                expected_top_id,
+                f"Wrong top app_id for {query!r}: got {top!r}",
+            )
+            self.assertEqual(
+                top["is_alternative"],
+                expected_is_alt,
+                f"Wrong is_alternative flag for {query!r}: got {top!r}",
+            )
+            self.assertTrue(top["heading"] and top["reason"])
+
+        # Photoshop should include both GIMP and Krita, and never surface PlayOnLinux
+        ps_ids = [r["app_id"] for r in self._search("photoshop")["results"]]
+        self.assertIn("org.gimp.GIMP", ps_ids)
+        self.assertIn("org.kde.krita", ps_ids)
+        self.assertNotIn("com.playonlinux.PlayOnLinux4", ps_ids)
+
+        # Microsoft Office / word should include both LibreOffice and ONLYOFFICE,
+        # and NEVER match 1Password or Bitwarden due to mid-word 'word'
+        word_ids = [r["app_id"] for r in self._search("word")["results"]]
+        self.assertEqual(word_ids[:2], ["org.libreoffice.LibreOffice", "org.onlyoffice.desktopeditors"])
+        self.assertNotIn("com.bitwarden.desktop", word_ids)
+        self.assertNotIn("org.keepassxc.KeePassXC", word_ids)
+
+    def test_special_characters_and_boundary_queries(self):
+        empty_cases = [
+            "",
+            "   ",
+            "a",
+            "x",
+            ".",
+            "+++",
+            "---",
+            "(unclosed[",
+            ".*$",
+            "^foo.*bar$",
+            "'; DROP TABLE apps;--",
+            "--limit",
+            "foo\nbar",
+            "日本語アプリ存在しない",
+            "nonexistent_windows_app_xyz_9999",
+        ]
+        for query in empty_cases:
+            payload = self._search(query)
+            self.assertEqual(payload["schema_version"], 1)
+            self.assertEqual(
+                payload["results"],
+                [],
+                f"Expected empty results for boundary query {query!r}, got {payload['results']!r}",
+            )
+
+    def test_no_false_positives_on_generic_terms_or_web_only_rules(self):
+        generic_or_non_flathub = [
+            "setup",
+            "installer",
+            "app",
+            "win",
+            "exe",
+            "in",
+            "on",
+            "pro",
+            "studio",
+            "player",
+            "browser",
+            "music",
+            "video",
+            "pdf",
+            "vpn",
+            "avast",
+            "antivirus",
+            "chatgpt",
+            "claude",
+            "perplexity",
+        ]
+        for query in generic_or_non_flathub:
+            payload = self._search(query)
+            self.assertEqual(
+                payload["results"],
+                [],
+                f"Unexpected results for {query!r}: {payload['results']!r}",
+            )
+
+    def test_strict_flathub_id_contract_and_deduplication_across_all_rules(self):
+        for rec in self.recs:
+            payload = self._search(rec["target"], limit=20)
+            seen = set()
+            for item in payload["results"]:
+                self.assertRegex(item["app_id"], APP_ID_RE)
+                self.assertNotIn(item["app_id"], seen)
+                seen.add(item["app_id"])
+                self.assertTrue(item["app_name"])
+                self.assertTrue(item["target"])
+                self.assertTrue(item["heading"])
+                self.assertTrue(item["reason"])
+                self.assertIsInstance(item["is_alternative"], bool)
+                self.assertIsInstance(item["score"], int)
+
+    def test_alternatives_only_and_limit(self):
+        res_all = self._search("wechat")
+        self.assertEqual(res_all["results"][0]["app_id"], "com.tencent.WeChat")
+        self.assertFalse(res_all["results"][0]["is_alternative"])
+
+        res_alt = self._search("wechat", alternatives_only=True)
+        self.assertEqual(res_alt["results"], [])
+
+        res_limited = self._search("microsoft office", limit=1)
+        self.assertEqual(len(res_limited["results"]), 1)
+        self.assertEqual(res_limited["results"][0]["app_id"], "org.libreoffice.LibreOffice")
+
+    def test_localized_search_output(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            mo_dir = os.path.join(tmpdir, "zh_CN", "LC_MESSAGES")
+            os.makedirs(mo_dir, exist_ok=True)
+            mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
+            subprocess.run(
+                ["msgfmt", "--check", os.path.join(PO_DIR, "zh_CN.po"), "-o", mo_path],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            zh = gettext.translation("anduinos-exe-runner", localedir=tmpdir, languages=["zh_CN"])
+            payload = self._search("photoshop", translator=zh.gettext)
+            top = payload["results"][0]
+            self.assertEqual(top["app_id"], "org.gimp.GIMP")
+            self.assertIn("正在寻找", top["heading"])
+            self.assertIn("Adobe Photoshop", top["heading"])
+            self.assertIn("GIMP", top["reason"])
+            self.assertIn("原生 Linux", top["reason"])
+
+    def test_cli_headless_performance_and_zero_regression(self):
+        # Verify real subprocess runs headlessly without GTK/DISPLAY and stays fast (< 80ms)
+        env = dict(os.environ)
+        env.pop("DISPLAY", None)
+        env.pop("WAYLAND_DISPLAY", None)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        env["LANGUAGE"] = "C"
+
+        # Warm OS page cache once, then measure 5 runs
+        subprocess.run(
+            [sys.executable, RUNNER_PATH, "--search-json", "photoshop"],
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        timings_ms = []
+        last_stdout = ""
+        for query in ("photoshop", "notepad++", "cpuz", "winrar", "microsoft office"):
+            t0 = time.perf_counter()
+            res = subprocess.run(
+                [sys.executable, RUNNER_PATH, "--search-json", query],
+                env=env,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            timings_ms.append((time.perf_counter() - t0) * 1000.0)
+            last_stdout = res.stdout
+            data = json.loads(res.stdout)
+            self.assertEqual(data["schema_version"], 1)
+            self.assertGreater(len(data["results"]), 0, f"CLI returned no results for {query!r}")
+            self.assertEqual(res.stderr, "")
+
+        median_ms = sorted(timings_ms)[len(timings_ms) // 2]
+        self.assertLess(
+            median_ms,
+            80.0,
+            f"Expected --search-json median latency < 80ms, got {median_ms:.1f}ms ({timings_ms})",
+        )
+
+        # Verify --search-json=value syntax and --limit / --alternatives-only flags
+        res_eq = subprocess.run(
+            [sys.executable, RUNNER_PATH, "--search-json=notepad++", "--limit=1", "--alternatives-only"],
+            env=env,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(res_eq.stdout)
+        self.assertEqual(len(parsed["results"]), 1)
+        self.assertEqual(parsed["results"][0]["app_id"], "com.github.dail8859.NotepadNext")
+
+        # Missing argument to --search-json exits 2
+        res_bad = subprocess.run(
+            [sys.executable, RUNNER_PATH, "--search-json"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res_bad.returncode, 2)
+
+        # Existing CLI regression: missing file exits 1, non-PE file exits 2
+        res_missing = subprocess.run(
+            [sys.executable, RUNNER_PATH, "/nonexistent/does-not-exist.exe"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res_missing.returncode, 1)
+
+        with tempfile.NamedTemporaryFile(suffix=".exe") as tmp:
+            tmp.write(b"not a valid PE file")
+            tmp.flush()
+            res_invalid = subprocess.run(
+                [sys.executable, RUNNER_PATH, tmp.name],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res_invalid.returncode, 2)
 
 
 if __name__ == "__main__":
