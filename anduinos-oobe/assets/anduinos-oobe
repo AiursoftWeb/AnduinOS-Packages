@@ -8,6 +8,7 @@ gi.require_version('Adw', '1')
 gi.require_version('Gio', '2.0')
 gi.require_version('GdkPixbuf', '2.0')
 from gi.repository import Gtk, Adw, Gio, GLib, Gdk, GdkPixbuf, GObject
+import shutil
 import subprocess
 import os
 import sys
@@ -2009,8 +2010,7 @@ def create_apps_page():
     store_btn.add_css_class('oobe-nav-secondary')
     store_btn.set_halign(Gtk.Align.CENTER)
     store_btn.set_margin_top(12)
-    store_btn.connect('clicked',
-        lambda b: subprocess.Popen(['gnome-software']))
+    store_btn.connect('clicked', lambda _b: _open_software_center())
     center.append(store_btn)
 
     sync_state = {'status': 'idle'}
@@ -2116,9 +2116,31 @@ def _refresh_flathub_appstream(timeout=60):
     return False, detail or f'flatpak exited with status {result.returncode}'
 
 
-def _open_software_center(app_id):
+GNOME_SOFTWARE_EXECUTABLE = 'gnome-software'
+ANDUINOS_STORE_EXECUTABLE = 'anduinos-store'
+
+
+def _store_command(app_id=None, which=None):
+    """Return the launch command for the active app store.
+
+    Prefer GNOME Software when installed so existing 1.x/2.0/2.1 desktops see
+    zero behavior change; fall back to anduinos-store when replaced.
+    """
+    resolve = shutil.which if which is None else which
+    if resolve(GNOME_SOFTWARE_EXECUTABLE):
+        executable = GNOME_SOFTWARE_EXECUTABLE
+    elif resolve(ANDUINOS_STORE_EXECUTABLE):
+        executable = ANDUINOS_STORE_EXECUTABLE
+    else:
+        executable = GNOME_SOFTWARE_EXECUTABLE
+    if app_id:
+        return [executable, f'--details={app_id}']
+    return [executable]
+
+
+def _open_software_center(app_id=None):
     try:
-        subprocess.Popen(['gnome-software', f'--details={app_id}'])
+        subprocess.Popen(_store_command(app_id))
     except Exception as e:
         print(f"Failed to open software center: {e}")
 
