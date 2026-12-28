@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlparse
 
 from .i18n import _
 from .models import DebReport, PackageChange
+from .privileged import PROTECTED_CORE_PACKAGES
 
 _AR_MAGIC = b"!<arch>\n"
 
@@ -97,6 +98,19 @@ def _parse_installed_size_bytes(raw_value: str) -> int:
     except ValueError:
         return 0
     return max(0, kib * 1024)
+
+
+def _is_installed_protected(cache: Any, pkg_name: str, deb_arch: str, native_arch: str) -> bool:
+    """Return True if removing the installed package would be unsafe (Essential/Core)."""
+    if pkg_name in PROTECTED_CORE_PACKAGES:
+        return True
+    keys = [f"{pkg_name}:{deb_arch}"] if (deb_arch and deb_arch != "all" and deb_arch != native_arch) else [pkg_name]
+    for key in keys:
+        if key in cache:
+            p = cache[key]
+            if p.installed is not None and (p.essential or getattr(p, "is_important", False)):
+                return True
+    return False
 
 
 def _lookup_installed_version(
@@ -384,6 +398,7 @@ def inspect_deb(
     owns_cache = cache is None
     apt_cache: Any | None = None
     installed_version = ""
+    is_protected = False
     try:
         apt_cache = apt.Cache() if owns_cache else cache
         assert apt_cache is not None
@@ -391,6 +406,7 @@ def inspect_deb(
             apt_cache.clear()
 
         installed_version = _lookup_installed_version(apt_cache, pkg_name, deb_arch, native_arch)
+        is_protected = bool(installed_version) and _is_installed_protected(apt_cache, pkg_name, deb_arch, native_arch)
         if not installed_version:
             base_status = "install"
         else:
@@ -551,6 +567,7 @@ def inspect_deb(
             host_architecture=native_arch,
             supported_architectures=supported,
             installed_version=installed_version,
+            is_protected=is_protected,
             summary=summary,
             description=description,
             maintainer=maintainer,
@@ -577,6 +594,7 @@ def inspect_deb(
             host_architecture=native_arch,
             supported_architectures=supported,
             installed_version=installed_version,
+            is_protected=is_protected,
             summary=summary,
             description=description,
             maintainer=maintainer,

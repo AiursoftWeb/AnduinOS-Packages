@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
 "packages/-/issues\n"
-"POT-Creation-Date: 2026-12-28 20:39+0000\n"
+"POT-Creation-Date: 2026-12-28 21:58+0000\n"
 "PO-Revision-Date: 2026-12-28 20:42+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: th\n"
@@ -18,36 +18,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_deb_installer/inspector.py:217
+#: src/anduinos_deb_installer/inspector.py:299
 msgid "The selected package file could not be found."
 msgstr "ไม่พบไฟล์แพ็กเกจที่เลือก"
 
-#: src/anduinos_deb_installer/inspector.py:225
+#: src/anduinos_deb_installer/inspector.py:307
 msgid "The selected path is not a regular .deb package file."
 msgstr "เส้นทางที่เลือกไม่ใช่ไฟล์แพ็กเกจ .deb ปกติ"
 
-#: src/anduinos_deb_installer/inspector.py:238
+#: src/anduinos_deb_installer/inspector.py:320
+#: src/anduinos_deb_installer/window.py:490
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "ไม่สามารถอ่านไฟล์แพ็กเกจได้: %s"
 
-#: src/anduinos_deb_installer/inspector.py:247
+#: src/anduinos_deb_installer/inspector.py:329
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "ไฟล์นี้ไม่ใช่ไฟล์เก็บถาวรของแพ็กเกจ Debian (.deb) ที่ถูกต้อง"
 
-#: src/anduinos_deb_installer/inspector.py:259
+#: src/anduinos_deb_installer/inspector.py:341
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "แพ็กเกจ .deb นี้ดูเหมือนจะเสียหายหรือไม่สมบูรณ์ (%s)"
 
-#: src/anduinos_deb_installer/inspector.py:274
+#: src/anduinos_deb_installer/inspector.py:356
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
 msgstr ""
 "แพ็กเกจนี้ขาดข้อมูลเมตาของ Debian ที่จำเป็น (Package, Version หรือ Architecture)"
 
-#: src/anduinos_deb_installer/inspector.py:306
+#: src/anduinos_deb_installer/inspector.py:388
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -56,23 +57,26 @@ msgstr ""
 "แพ็กเกจนี้สร้างขึ้นสำหรับสถาปัตยกรรม %(pkg_arch)s ซึ่งไม่เข้ากันกับคอมพิวเตอร์เครื่องนี้ "
 "(%(host_arch)s)"
 
-#: src/anduinos_deb_installer/inspector.py:345
+#: src/anduinos_deb_installer/inspector.py:431
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "ไม่สามารถจัดหาแพ็กเกจที่ต้องพึ่งพาที่จำเป็นได้: %s"
 
-#: src/anduinos_deb_installer/inspector.py:347
+#: src/anduinos_deb_installer/inspector.py:433
+#: src/anduinos_deb_installer/inspector.py:468
+#: src/anduinos_deb_installer/inspector.py:605
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "การตรวจสอบแพ็กเกจที่ต้องพึ่งพาล้มเหลว: %s"
 
-#: src/anduinos_deb_installer/inspector.py:349
+#: src/anduinos_deb_installer/inspector.py:435
+#: src/anduinos_deb_installer/inspector.py:470
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
 msgstr "ไม่สามารถติดตั้งแพ็กเกจนี้ได้ เนื่องจากแพ็กเกจที่ต้องพึ่งพาไม่ครบถ้วนหรือมีแพ็กเกจขัดแย้งกัน"
 
-#: src/anduinos_deb_installer/inspector.py:432
+#: src/anduinos_deb_installer/inspector.py:554
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -81,177 +85,305 @@ msgstr ""
 "การติดตั้งแพ็กเกจนี้จะลบแพ็กเกจที่มีอยู่ %d รายการ "
 "โปรดตรวจสอบการเปลี่ยนแปลงแพ็กเกจก่อนดำเนินการต่อ"
 
-#: src/anduinos_deb_installer/inspector.py:435
+#: src/anduinos_deb_installer/inspector.py:557
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
 msgstr "การติดตั้งเวอร์ชันที่เก่ากว่าเวอร์ชันที่ติดตั้งอยู่ในปัจจุบันอาจทำให้เกิดปัญหาความเข้ากันได้"
 
-#: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:114
+#: src/anduinos_deb_installer/window.py:83
+#: src/anduinos_deb_installer/window.py:127
+#: src/anduinos_deb_installer/window.py:1212
 msgid "Package Installer"
 msgstr "ตัวติดตั้งแพ็กเกจ"
 
-#: src/anduinos_deb_installer/window.py:120
+#: src/anduinos_deb_installer/window.py:133
 msgid "Open another .deb package"
 msgstr "เปิดแพ็กเกจ .deb อื่น"
 
-#: src/anduinos_deb_installer/window.py:165
+#: src/anduinos_deb_installer/window.py:182
 msgid "Only install packages from trusted sources."
 msgstr "ติดตั้งแพ็กเกจจากแหล่งที่เชื่อถือได้เท่านั้น"
 
-#: src/anduinos_deb_installer/window.py:266
+#: src/anduinos_deb_installer/window.py:228
+#: src/anduinos_deb_installer/window.py:267
+#: src/anduinos_deb_installer/window.py:289
+#: src/anduinos_deb_installer/window.py:1379
+#: src/anduinos_deb_installer/window.py:1416
+msgid "Please wait until the package operation finishes."
+msgstr "โปรดรอจนกว่าการดำเนินการแพ็กเกจจะเสร็จสิ้น"
+
+#: src/anduinos_deb_installer/window.py:320
 msgid "Install a Package"
 msgstr "ติดตั้งแพ็กเกจ"
 
-#: src/anduinos_deb_installer/window.py:274
+#: src/anduinos_deb_installer/window.py:328
 msgid "Drop a .deb file here or choose one to inspect."
 msgstr "วางไฟล์ .deb ที่นี่หรือเลือกไฟล์เพื่อตรวจสอบ"
 
-#: src/anduinos_deb_installer/window.py:282
-#: src/anduinos_deb_installer/window.py:316
+#: src/anduinos_deb_installer/window.py:336
+#: src/anduinos_deb_installer/window.py:446
 msgid "Open .deb File"
 msgstr "เปิดไฟล์ .deb"
 
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:361
 msgid "Inspecting package…"
 msgstr "กำลังตรวจสอบแพ็กเกจ…"
 
-#: src/anduinos_deb_installer/window.py:318
+#: src/anduinos_deb_installer/window.py:412
+#: src/anduinos_deb_installer/window.py:822
+#: src/anduinos_deb_installer/window.py:1250
+msgid "Details"
+msgstr "รายละเอียด"
+
+#: src/anduinos_deb_installer/window.py:448
 msgid "Debian Packages (*.deb)"
 msgstr "แพ็กเกจ Debian (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:342
+#: src/anduinos_deb_installer/window.py:472
 #, python-format
 msgid "Inspecting %s…"
 msgstr "กำลังตรวจสอบ %s…"
 
-#: src/anduinos_deb_installer/window.py:379
+#: src/anduinos_deb_installer/window.py:518
 msgid "Removes Packages"
 msgstr "จะลบแพ็กเกจ"
 
-#: src/anduinos_deb_installer/window.py:381
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:520
+#: src/anduinos_deb_installer/window.py:671
 msgid "Install"
 msgstr "ติดตั้ง"
 
-#: src/anduinos_deb_installer/window.py:387
-#: src/anduinos_deb_installer/window.py:389
-#: src/anduinos_deb_installer/window.py:535
+#: src/anduinos_deb_installer/window.py:526
+#: src/anduinos_deb_installer/window.py:528
+#: src/anduinos_deb_installer/window.py:674
 msgid "Upgrade"
 msgstr "อัปเกรด"
 
-#: src/anduinos_deb_installer/window.py:395
+#: src/anduinos_deb_installer/window.py:534
 msgid "Already Installed"
 msgstr "ติดตั้งแล้ว"
 
-#: src/anduinos_deb_installer/window.py:397
+#: src/anduinos_deb_installer/window.py:536
 msgid "Reinstall"
 msgstr "ติดตั้งใหม่"
 
-#: src/anduinos_deb_installer/window.py:403
-#: src/anduinos_deb_installer/window.py:405
+#: src/anduinos_deb_installer/window.py:542
+#: src/anduinos_deb_installer/window.py:544
 msgid "Downgrade"
 msgstr "ดาวน์เกรด"
 
-#: src/anduinos_deb_installer/window.py:411
+#: src/anduinos_deb_installer/window.py:550
 msgid "Incompatible Architecture"
 msgstr "สถาปัตยกรรมไม่เข้ากัน"
 
-#: src/anduinos_deb_installer/window.py:419
+#: src/anduinos_deb_installer/window.py:558
 msgid "Missing Dependencies"
 msgstr "ขาดแพ็กเกจที่ต้องพึ่งพา"
 
-#: src/anduinos_deb_installer/window.py:426
+#: src/anduinos_deb_installer/window.py:565
 msgid "Invalid Package"
 msgstr "แพ็กเกจไม่ถูกต้อง"
 
-#: src/anduinos_deb_installer/window.py:440
+#: src/anduinos_deb_installer/window.py:579
+#: src/anduinos_deb_installer/window.py:1165
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
-#: src/anduinos_deb_installer/window.py:475
+#: src/anduinos_deb_installer/window.py:614
 msgid "New"
 msgstr "ใหม่"
 
-#: src/anduinos_deb_installer/window.py:477
+#: src/anduinos_deb_installer/window.py:616
 msgid "Older"
 msgstr "เก่ากว่า"
 
-#: src/anduinos_deb_installer/window.py:479
+#: src/anduinos_deb_installer/window.py:618
 msgid "Package"
 msgstr "แพ็กเกจ"
 
-#: src/anduinos_deb_installer/window.py:510
+#: src/anduinos_deb_installer/window.py:649
 #, python-format
 msgid "%d missing"
 msgstr "ขาด %d รายการ"
 
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:650
 msgid "Unsatisfied"
 msgstr "ไม่ครบถ้วน"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:654
 #, python-format
 msgid "+%d install"
 msgstr "+%d ติดตั้ง"
 
-#: src/anduinos_deb_installer/window.py:517
+#: src/anduinos_deb_installer/window.py:656
 #, python-format
 msgid "%d upgrade"
 msgstr "%d อัปเกรด"
 
-#: src/anduinos_deb_installer/window.py:519
+#: src/anduinos_deb_installer/window.py:658
 #, python-format
 msgid "%d remove"
 msgstr "%d ลบ"
 
-#: src/anduinos_deb_installer/window.py:521
+#: src/anduinos_deb_installer/window.py:660
 msgid "Satisfied"
 msgstr "ครบถ้วน"
 
-#: src/anduinos_deb_installer/window.py:538
+#: src/anduinos_deb_installer/window.py:677
 msgid "Remove"
 msgstr "ลบ"
 
-#: src/anduinos_deb_installer/window.py:549
+#: src/anduinos_deb_installer/window.py:694
 msgid "All architectures"
 msgstr "ทุกสถาปัตยกรรม"
 
-#: src/anduinos_deb_installer/window.py:646
-#: src/anduinos_deb_installer/window.py:693
+#: src/anduinos_deb_installer/window.py:794
+#: src/anduinos_deb_installer/window.py:841
 msgid "Maintainer"
 msgstr "ผู้ดูแล"
 
-#: src/anduinos_deb_installer/window.py:651
-#: src/anduinos_deb_installer/window.py:668
+#: src/anduinos_deb_installer/window.py:800
+#: src/anduinos_deb_installer/window.py:818
 msgid "Dependencies"
 msgstr "แพ็กเกจที่ต้องพึ่งพา"
 
-#: src/anduinos_deb_installer/window.py:662
+#: src/anduinos_deb_installer/window.py:812
 msgid "Missing"
 msgstr "ขาดหาย"
 
-#: src/anduinos_deb_installer/window.py:672
-msgid "Details"
-msgstr "รายละเอียด"
-
-#: src/anduinos_deb_installer/window.py:689
+#: src/anduinos_deb_installer/window.py:837
 msgid "Section"
 msgstr "หมวดหมู่"
 
-#: src/anduinos_deb_installer/window.py:691
+#: src/anduinos_deb_installer/window.py:839
 msgid "File size"
 msgstr "ขนาดไฟล์"
 
-#: src/anduinos_deb_installer/window.py:713
+#: src/anduinos_deb_installer/window.py:861
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/anduinos_deb_installer/window.py:752
+#: src/anduinos_deb_installer/window.py:896
+#: src/anduinos_deb_installer/window.py:953
+msgid "Uninstall"
+msgstr "ถอนการติดตั้ง"
+
+#: src/anduinos_deb_installer/window.py:906
 msgid "Open Another File"
 msgstr "เปิดไฟล์อื่น"
 
-#: src/anduinos_deb_installer/window.py:771
+#: src/anduinos_deb_installer/window.py:940
+#: src/anduinos_deb_installer/window.py:964
 msgid "Privileged installation helper is not installed yet."
 msgstr "ยังไม่ได้ติดตั้งตัวช่วยการติดตั้งที่มีสิทธิ์ระดับสูง"
+
+#: src/anduinos_deb_installer/window.py:949
+#, python-format
+msgid "Uninstall %s?"
+msgstr "ถอนการติดตั้ง %s หรือไม่"
+
+#: src/anduinos_deb_installer/window.py:950
+msgid "This package will be removed from this computer."
+msgstr "แพ็กเกจนี้จะถูกลบออกจากคอมพิวเตอร์เครื่องนี้"
+
+#: src/anduinos_deb_installer/window.py:952
+#: src/anduinos_deb_installer/window.py:1012
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/anduinos_deb_installer/window.py:1043
+msgid "Cancelling…"
+msgstr "กำลังยกเลิก…"
+
+#: src/anduinos_deb_installer/window.py:1059
+msgid "Waiting for authentication…"
+msgstr "กำลังรอการยืนยันตัวตน…"
+
+#: src/anduinos_deb_installer/window.py:1097
+msgid "Waiting for another package operation…"
+msgstr "กำลังรอการดำเนินการแพ็กเกจอื่น…"
+
+#: src/anduinos_deb_installer/window.py:1107
+msgid "Saving system snapshot…"
+msgstr "กำลังบันทึกสแนปช็อตระบบ…"
+
+#: src/anduinos_deb_installer/window.py:1114
+msgid "Verifying package…"
+msgstr "กำลังตรวจสอบแพ็กเกจ…"
+
+#: src/anduinos_deb_installer/window.py:1117
+msgid "Downloading dependencies…"
+msgstr "กำลังดาวน์โหลดแพ็กเกจที่ต้องพึ่งพา…"
+
+#: src/anduinos_deb_installer/window.py:1120
+#, python-format
+msgid "Configuring %s…"
+msgstr "กำลังกำหนดค่า %s…"
+
+#: src/anduinos_deb_installer/window.py:1123
+#, python-format
+msgid "Removing %s…"
+msgstr "กำลังลบ %s…"
+
+#: src/anduinos_deb_installer/window.py:1126
+#, python-format
+msgid "Installing %s…"
+msgstr "กำลังติดตั้ง %s…"
+
+#: src/anduinos_deb_installer/window.py:1158
+msgid "Upgraded"
+msgstr "อัปเกรดแล้ว"
+
+#: src/anduinos_deb_installer/window.py:1160
+msgid "Reinstalled"
+msgstr "ติดตั้งใหม่แล้ว"
+
+#: src/anduinos_deb_installer/window.py:1162
+msgid "Downgraded"
+msgstr "ดาวน์เกรดแล้ว"
+
+#: src/anduinos_deb_installer/window.py:1164
+msgid "Uninstalled"
+msgstr "ถอนการติดตั้งแล้ว"
+
+#: src/anduinos_deb_installer/window.py:1167
+msgid "Removal Failed"
+msgstr "การลบล้มเหลว"
+
+#: src/anduinos_deb_installer/window.py:1168
+msgid "Installation Failed"
+msgstr "การติดตั้งล้มเหลว"
+
+#: src/anduinos_deb_installer/window.py:1179
+msgid "Could not launch application."
+msgstr "ไม่สามารถเปิดใช้งานแอปพลิเคชันได้"
+
+#: src/anduinos_deb_installer/window.py:1223
+msgid "System snapshot saved"
+msgstr "บันทึกสแนปช็อตระบบแล้ว"
+
+#: src/anduinos_deb_installer/window.py:1233
+msgid "Administrator authentication failed."
+msgstr "การยืนยันตัวตนผู้ดูแลระบบล้มเหลว"
+
+#: src/anduinos_deb_installer/window.py:1235
+msgid "The package operation could not be completed."
+msgstr "ไม่สามารถดำเนินการแพ็กเกจให้เสร็จสมบูรณ์ได้"
+
+#: src/anduinos_deb_installer/window.py:1289
+msgid "Open"
+msgstr "เปิด"
+
+#: src/anduinos_deb_installer/window.py:1298
+#: src/anduinos_deb_installer/window.py:1304
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+#: src/anduinos_deb_installer/window.py:1312
+msgid "Try Again"
+msgstr "ลองอีกครั้ง"
+
+#: src/anduinos_deb_installer/window.py:1320
+msgid "Close"
+msgstr "ปิด"

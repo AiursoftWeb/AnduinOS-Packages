@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-deb-installer</PackageName>
-    <PackageVersion>0.1.0-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.2.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS Package Installer — a fast, zero-daemon GTK4/Libadwaita graphical installer for local Debian (.deb) packages.</PackageDescription>
     <Section>utils</Section>
@@ -40,14 +40,18 @@
 
   <ItemGroup>
     <IncludeScript Include="src/anduinos-deb-installer" Target="/usr/bin/anduinos-deb-installer" />
+    <IncludeScript Include="scripts/anduinos-deb-installer-helper" Target="/usr/libexec/anduinos-deb-installer-helper" />
     <IncludeFile Include="src/anduinos_deb_installer/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/__init__.py" Mode="644" />
     <IncludeFile Include="src/anduinos_deb_installer/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/i18n.py" Mode="644" />
     <IncludeFile Include="src/anduinos_deb_installer/models.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/models.py" Mode="644" />
     <IncludeFile Include="src/anduinos_deb_installer/inspector.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/inspector.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_deb_installer/privileged.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/privileged.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_deb_installer/runner.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/runner.py" Mode="644" />
     <IncludeFile Include="src/anduinos_deb_installer/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/theme.py" Mode="644" />
     <IncludeFile Include="src/anduinos_deb_installer/window.py" Target="/usr/lib/python3/dist-packages/anduinos_deb_installer/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.DebInstaller.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.DebInstaller.svg" Mode="644" />
     <IncludeFile Include="data/com.anduinos.DebInstaller.desktop" Target="/usr/share/applications/com.anduinos.DebInstaller.desktop" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.DebInstaller.policy" Target="/usr/share/polkit-1/actions/com.anduinos.DebInstaller.policy" Mode="644" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <PostInstallScript Include="scripts/postinst.sh" />
     <PreRemoveScript Include="scripts/prerm.sh" />

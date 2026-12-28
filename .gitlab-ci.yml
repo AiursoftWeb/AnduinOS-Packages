@@ -927,6 +927,7 @@ anduinos-store:
   extends: .publish
   needs:
     - test-all
+    - anduinos-deb-installer
   variables:
     PACKAGE_DIR: anduinos-store
 

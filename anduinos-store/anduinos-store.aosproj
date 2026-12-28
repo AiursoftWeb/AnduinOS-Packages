@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.6.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.6.0-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -16,9 +16,9 @@
     <Component>main</Component>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
     <!-- Step 09: take over org.gnome.Software D-Bus bridge & desktop identity.
-         Companion Recommends (anduinos-deb-installer, anduinos-apt-apps-manager,
-         anduinos-system-updater) are added progressively in Steps 11/13/16 once
-         each companion package lands in the repository. -->
+         Companion Recommends are added progressively once each package lands in
+         the repository (Step 11: anduinos-deb-installer; Steps 13/16:
+         anduinos-apt-apps-manager, anduinos-system-updater). -->
     <Conflicts>gnome-software</Conflicts>
     <Replaces>gnome-software</Replaces>
   </PropertyGroup>
@@ -35,6 +35,7 @@
     <Dependency Include="gir1.2-gtk-4.0" />
     <Dependency Include="gir1.2-adw-1" />
     <Dependency Include="flatpak" />
+    <Recommend Include="anduinos-deb-installer" />
   </ItemGroup>
 
   <ItemGroup>

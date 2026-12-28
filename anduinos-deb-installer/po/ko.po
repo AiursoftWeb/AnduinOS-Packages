@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
 "packages/-/issues\n"
-"POT-Creation-Date: 2026-12-28 20:39+0000\n"
+"POT-Creation-Date: 2026-12-28 21:58+0000\n"
 "PO-Revision-Date: 2026-12-28 20:42+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: ko\n"
@@ -18,29 +18,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_deb_installer/inspector.py:217
+#: src/anduinos_deb_installer/inspector.py:299
 msgid "The selected package file could not be found."
 msgstr "선택한 패키지 파일을 찾을 수 없습니다."
 
-#: src/anduinos_deb_installer/inspector.py:225
+#: src/anduinos_deb_installer/inspector.py:307
 msgid "The selected path is not a regular .deb package file."
 msgstr "선택한 경로는 일반 .deb 패키지 파일이 아닙니다."
 
-#: src/anduinos_deb_installer/inspector.py:238
+#: src/anduinos_deb_installer/inspector.py:320
+#: src/anduinos_deb_installer/window.py:490
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "패키지 파일을 읽을 수 없습니다: %s"
 
-#: src/anduinos_deb_installer/inspector.py:247
+#: src/anduinos_deb_installer/inspector.py:329
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "이 파일은 올바른 Debian (.deb) 패키지 아카이브가 아닙니다."
 
-#: src/anduinos_deb_installer/inspector.py:259
+#: src/anduinos_deb_installer/inspector.py:341
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "이 .deb 패키지가 손상되었거나 불완전한 것 같습니다 (%s)."
 
-#: src/anduinos_deb_installer/inspector.py:274
+#: src/anduinos_deb_installer/inspector.py:356
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
@@ -48,7 +49,7 @@ msgstr ""
 "이 패키지에는 필수 Debian 메타데이터(Package, Version 또는 Architecture)가 누"
 "락되어 있습니다."
 
-#: src/anduinos_deb_installer/inspector.py:306
+#: src/anduinos_deb_installer/inspector.py:388
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -57,24 +58,27 @@ msgstr ""
 "이 패키지는 %(pkg_arch)s용으로 빌드되었으므로 이 컴퓨터(%(host_arch)s)와 호환"
 "되지 않습니다."
 
-#: src/anduinos_deb_installer/inspector.py:345
+#: src/anduinos_deb_installer/inspector.py:431
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "필요한 의존성을 충족할 수 없습니다: %s"
 
-#: src/anduinos_deb_installer/inspector.py:347
+#: src/anduinos_deb_installer/inspector.py:433
+#: src/anduinos_deb_installer/inspector.py:468
+#: src/anduinos_deb_installer/inspector.py:605
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "의존성 검사에 실패했습니다: %s"
 
-#: src/anduinos_deb_installer/inspector.py:349
+#: src/anduinos_deb_installer/inspector.py:435
+#: src/anduinos_deb_installer/inspector.py:470
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
 msgstr ""
 "충족되지 않은 의존성이나 패키지 충돌로 인해 이 패키지를 설치할 수 없습니다."
 
-#: src/anduinos_deb_installer/inspector.py:432
+#: src/anduinos_deb_installer/inspector.py:554
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -83,178 +87,306 @@ msgstr ""
 "이 패키지를 설치하면 기존 패키지 %d개가 제거됩니다. 계속하기 전에 패키지 변"
 "경 사항을 검토하십시오."
 
-#: src/anduinos_deb_installer/inspector.py:435
+#: src/anduinos_deb_installer/inspector.py:557
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
 msgstr ""
 "현재 설치된 버전보다 이전 버전을 설치하면 호환성 문제가 발생할 수 있습니다."
 
-#: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:114
+#: src/anduinos_deb_installer/window.py:83
+#: src/anduinos_deb_installer/window.py:127
+#: src/anduinos_deb_installer/window.py:1212
 msgid "Package Installer"
 msgstr "패키지 설치 관리자"
 
-#: src/anduinos_deb_installer/window.py:120
+#: src/anduinos_deb_installer/window.py:133
 msgid "Open another .deb package"
 msgstr "다른 .deb 패키지 열기"
 
-#: src/anduinos_deb_installer/window.py:165
+#: src/anduinos_deb_installer/window.py:182
 msgid "Only install packages from trusted sources."
 msgstr "신뢰할 수 있는 출처의 패키지만 설치하세요."
 
-#: src/anduinos_deb_installer/window.py:266
+#: src/anduinos_deb_installer/window.py:228
+#: src/anduinos_deb_installer/window.py:267
+#: src/anduinos_deb_installer/window.py:289
+#: src/anduinos_deb_installer/window.py:1379
+#: src/anduinos_deb_installer/window.py:1416
+msgid "Please wait until the package operation finishes."
+msgstr "패키지 작업이 완료될 때까지 기다려 주세요."
+
+#: src/anduinos_deb_installer/window.py:320
 msgid "Install a Package"
 msgstr "패키지 설치"
 
-#: src/anduinos_deb_installer/window.py:274
+#: src/anduinos_deb_installer/window.py:328
 msgid "Drop a .deb file here or choose one to inspect."
 msgstr ".deb 파일을 여기에 놓거나 선택하여 검사하세요."
 
-#: src/anduinos_deb_installer/window.py:282
-#: src/anduinos_deb_installer/window.py:316
+#: src/anduinos_deb_installer/window.py:336
+#: src/anduinos_deb_installer/window.py:446
 msgid "Open .deb File"
 msgstr ".deb 파일 열기"
 
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:361
 msgid "Inspecting package…"
 msgstr "패키지 검사 중…"
 
-#: src/anduinos_deb_installer/window.py:318
+#: src/anduinos_deb_installer/window.py:412
+#: src/anduinos_deb_installer/window.py:822
+#: src/anduinos_deb_installer/window.py:1250
+msgid "Details"
+msgstr "세부 정보"
+
+#: src/anduinos_deb_installer/window.py:448
 msgid "Debian Packages (*.deb)"
 msgstr "Debian 패키지 (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:342
+#: src/anduinos_deb_installer/window.py:472
 #, python-format
 msgid "Inspecting %s…"
 msgstr "%s 검사 중…"
 
-#: src/anduinos_deb_installer/window.py:379
+#: src/anduinos_deb_installer/window.py:518
 msgid "Removes Packages"
 msgstr "패키지 제거"
 
-#: src/anduinos_deb_installer/window.py:381
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:520
+#: src/anduinos_deb_installer/window.py:671
 msgid "Install"
 msgstr "설치"
 
-#: src/anduinos_deb_installer/window.py:387
-#: src/anduinos_deb_installer/window.py:389
-#: src/anduinos_deb_installer/window.py:535
+#: src/anduinos_deb_installer/window.py:526
+#: src/anduinos_deb_installer/window.py:528
+#: src/anduinos_deb_installer/window.py:674
 msgid "Upgrade"
 msgstr "업그레이드"
 
-#: src/anduinos_deb_installer/window.py:395
+#: src/anduinos_deb_installer/window.py:534
 msgid "Already Installed"
 msgstr "이미 설치됨"
 
-#: src/anduinos_deb_installer/window.py:397
+#: src/anduinos_deb_installer/window.py:536
 msgid "Reinstall"
 msgstr "다시 설치"
 
-#: src/anduinos_deb_installer/window.py:403
-#: src/anduinos_deb_installer/window.py:405
+#: src/anduinos_deb_installer/window.py:542
+#: src/anduinos_deb_installer/window.py:544
 msgid "Downgrade"
 msgstr "다운그레이드"
 
-#: src/anduinos_deb_installer/window.py:411
+#: src/anduinos_deb_installer/window.py:550
 msgid "Incompatible Architecture"
 msgstr "호환되지 않는 아키텍처"
 
-#: src/anduinos_deb_installer/window.py:419
+#: src/anduinos_deb_installer/window.py:558
 msgid "Missing Dependencies"
 msgstr "누락된 의존성"
 
-#: src/anduinos_deb_installer/window.py:426
+#: src/anduinos_deb_installer/window.py:565
 msgid "Invalid Package"
 msgstr "올바르지 않은 패키지"
 
-#: src/anduinos_deb_installer/window.py:440
+#: src/anduinos_deb_installer/window.py:579
+#: src/anduinos_deb_installer/window.py:1165
 msgid "Installed"
 msgstr "설치됨"
 
-#: src/anduinos_deb_installer/window.py:475
+#: src/anduinos_deb_installer/window.py:614
 msgid "New"
 msgstr "새 버전"
 
-#: src/anduinos_deb_installer/window.py:477
+#: src/anduinos_deb_installer/window.py:616
 msgid "Older"
 msgstr "이전 버전"
 
-#: src/anduinos_deb_installer/window.py:479
+#: src/anduinos_deb_installer/window.py:618
 msgid "Package"
 msgstr "패키지"
 
-#: src/anduinos_deb_installer/window.py:510
+#: src/anduinos_deb_installer/window.py:649
 #, python-format
 msgid "%d missing"
 msgstr "%d개 누락"
 
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:650
 msgid "Unsatisfied"
 msgstr "충족되지 않음"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:654
 #, python-format
 msgid "+%d install"
 msgstr "+%d 설치"
 
-#: src/anduinos_deb_installer/window.py:517
+#: src/anduinos_deb_installer/window.py:656
 #, python-format
 msgid "%d upgrade"
 msgstr "%d 업그레이드"
 
-#: src/anduinos_deb_installer/window.py:519
+#: src/anduinos_deb_installer/window.py:658
 #, python-format
 msgid "%d remove"
 msgstr "%d 제거"
 
-#: src/anduinos_deb_installer/window.py:521
+#: src/anduinos_deb_installer/window.py:660
 msgid "Satisfied"
 msgstr "충족됨"
 
-#: src/anduinos_deb_installer/window.py:538
+#: src/anduinos_deb_installer/window.py:677
 msgid "Remove"
 msgstr "제거"
 
-#: src/anduinos_deb_installer/window.py:549
+#: src/anduinos_deb_installer/window.py:694
 msgid "All architectures"
 msgstr "모든 아키텍처"
 
-#: src/anduinos_deb_installer/window.py:646
-#: src/anduinos_deb_installer/window.py:693
+#: src/anduinos_deb_installer/window.py:794
+#: src/anduinos_deb_installer/window.py:841
 msgid "Maintainer"
 msgstr "메인테이너"
 
-#: src/anduinos_deb_installer/window.py:651
-#: src/anduinos_deb_installer/window.py:668
+#: src/anduinos_deb_installer/window.py:800
+#: src/anduinos_deb_installer/window.py:818
 msgid "Dependencies"
 msgstr "의존성"
 
-#: src/anduinos_deb_installer/window.py:662
+#: src/anduinos_deb_installer/window.py:812
 msgid "Missing"
 msgstr "누락됨"
 
-#: src/anduinos_deb_installer/window.py:672
-msgid "Details"
-msgstr "세부 정보"
-
-#: src/anduinos_deb_installer/window.py:689
+#: src/anduinos_deb_installer/window.py:837
 msgid "Section"
 msgstr "섹션"
 
-#: src/anduinos_deb_installer/window.py:691
+#: src/anduinos_deb_installer/window.py:839
 msgid "File size"
 msgstr "파일 크기"
 
-#: src/anduinos_deb_installer/window.py:713
+#: src/anduinos_deb_installer/window.py:861
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: src/anduinos_deb_installer/window.py:752
+#: src/anduinos_deb_installer/window.py:896
+#: src/anduinos_deb_installer/window.py:953
+msgid "Uninstall"
+msgstr "설치 제거"
+
+#: src/anduinos_deb_installer/window.py:906
 msgid "Open Another File"
 msgstr "다른 파일 열기"
 
-#: src/anduinos_deb_installer/window.py:771
+#: src/anduinos_deb_installer/window.py:940
+#: src/anduinos_deb_installer/window.py:964
 msgid "Privileged installation helper is not installed yet."
 msgstr "권한 상승 설치 도우미가 아직 설치되지 않았습니다."
+
+#: src/anduinos_deb_installer/window.py:949
+#, python-format
+msgid "Uninstall %s?"
+msgstr "%s 설치를 제거하시겠습니까?"
+
+#: src/anduinos_deb_installer/window.py:950
+msgid "This package will be removed from this computer."
+msgstr "이 패키지가 이 컴퓨터에서 제거됩니다."
+
+#: src/anduinos_deb_installer/window.py:952
+#: src/anduinos_deb_installer/window.py:1012
+msgid "Cancel"
+msgstr "취소"
+
+#: src/anduinos_deb_installer/window.py:1043
+msgid "Cancelling…"
+msgstr "취소 중…"
+
+#: src/anduinos_deb_installer/window.py:1059
+msgid "Waiting for authentication…"
+msgstr "인증 대기 중…"
+
+#: src/anduinos_deb_installer/window.py:1097
+msgid "Waiting for another package operation…"
+msgstr "다른 패키지 작업 대기 중…"
+
+#: src/anduinos_deb_installer/window.py:1107
+msgid "Saving system snapshot…"
+msgstr "시스템 스냅샷 저장 중…"
+
+#: src/anduinos_deb_installer/window.py:1114
+msgid "Verifying package…"
+msgstr "패키지 검증 중…"
+
+#: src/anduinos_deb_installer/window.py:1117
+msgid "Downloading dependencies…"
+msgstr "의존성 다운로드 중…"
+
+#: src/anduinos_deb_installer/window.py:1120
+#, python-format
+msgid "Configuring %s…"
+msgstr "%s 구성 중…"
+
+#: src/anduinos_deb_installer/window.py:1123
+#, python-format
+msgid "Removing %s…"
+msgstr "%s 제거 중…"
+
+#: src/anduinos_deb_installer/window.py:1126
+#, python-format
+msgid "Installing %s…"
+msgstr "%s 설치 중…"
+
+#: src/anduinos_deb_installer/window.py:1158
+msgid "Upgraded"
+msgstr "업그레이드됨"
+
+#: src/anduinos_deb_installer/window.py:1160
+msgid "Reinstalled"
+msgstr "다시 설치됨"
+
+#: src/anduinos_deb_installer/window.py:1162
+msgid "Downgraded"
+msgstr "다운그레이드됨"
+
+#: src/anduinos_deb_installer/window.py:1164
+msgid "Uninstalled"
+msgstr "설치 제거됨"
+
+#: src/anduinos_deb_installer/window.py:1167
+msgid "Removal Failed"
+msgstr "제거 실패"
+
+#: src/anduinos_deb_installer/window.py:1168
+msgid "Installation Failed"
+msgstr "설치 실패"
+
+#: src/anduinos_deb_installer/window.py:1179
+msgid "Could not launch application."
+msgstr "애플리케이션을 실행할 수 없습니다."
+
+#: src/anduinos_deb_installer/window.py:1223
+msgid "System snapshot saved"
+msgstr "시스템 스냅샷 저장됨"
+
+#: src/anduinos_deb_installer/window.py:1233
+msgid "Administrator authentication failed."
+msgstr "관리자 인증에 실패했습니다."
+
+#: src/anduinos_deb_installer/window.py:1235
+msgid "The package operation could not be completed."
+msgstr "패키지 작업을 완료할 수 없습니다."
+
+#: src/anduinos_deb_installer/window.py:1289
+msgid "Open"
+msgstr "열기"
+
+#: src/anduinos_deb_installer/window.py:1298
+#: src/anduinos_deb_installer/window.py:1304
+msgid "Done"
+msgstr "완료"
+
+#: src/anduinos_deb_installer/window.py:1312
+msgid "Try Again"
+msgstr "다시 시도"
+
+#: src/anduinos_deb_installer/window.py:1320
+msgid "Close"
+msgstr "닫기"

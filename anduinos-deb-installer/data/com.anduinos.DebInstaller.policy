@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AnduinOS</vendor>
+  <vendor_url>https://www.anduinos.com</vendor_url>
+  <action id="com.anduinos.DebInstaller.manage">
+    <description>Install or remove a local Debian package</description>
+    <description xml:lang="ar">تثبيت حزمة Debian محلية أو إزالتها</description>
+    <description xml:lang="da">Installer eller fjern en lokal Debian-pakke</description>
+    <description xml:lang="de">Ein lokales Debian-Paket installieren oder entfernen</description>
+    <description xml:lang="el">Εγκατάσταση ή κατάργηση τοπικού πακέτου Debian</description>
+    <description xml:lang="en_GB">Install or remove a local Debian package</description>
+    <description xml:lang="es">Instalar o quitar un paquete Debian local</description>
+    <description xml:lang="fi">Asenna tai poista paikallinen Debian-paketti</description>
+    <description xml:lang="fr">Installer ou supprimer un paquet Debian local</description>
+    <description xml:lang="hi">स्थानीय Debian पैकेज इंस्टॉल या हटाएँ</description>
+    <description xml:lang="hr">Instaliraj ili ukloni lokalni Debian paket</description>
+    <description xml:lang="id">Pasang atau hapus paket Debian lokal</description>
+    <description xml:lang="it">Installa o rimuovi un pacchetto Debian locale</description>
+    <description xml:lang="ja">ローカルの Debian パッケージをインストールまたは削除</description>
+    <description xml:lang="ko">로컬 Debian 패키지 설치 또는 제거</description>
+    <description xml:lang="nl">Een lokaal Debian-pakket installeren of verwijderen</description>
+    <description xml:lang="pl">Zainstaluj lub usuń lokalny pakiet Debiana</description>
+    <description xml:lang="pt">Instalar ou remover um pacote Debian local</description>
+    <description xml:lang="pt_BR">Instalar ou remover um pacote Debian local</description>
+    <description xml:lang="ro">Instalează sau elimină un pachet Debian local</description>
+    <description xml:lang="ru">Установить или удалить локальный пакет Debian</description>
+    <description xml:lang="sv">Installera eller ta bort ett lokalt Debian-paket</description>
+    <description xml:lang="th">ติดตั้งหรือลบแพ็กเกจ Debian ในเครื่อง</description>
+    <description xml:lang="tr">Yerel bir Debian paketini kur veya kaldır</description>
+    <description xml:lang="uk">Встановити або вилучити локальний пакунок Debian</description>
+    <description xml:lang="vi">Cài đặt hoặc gỡ bỏ gói Debian cục bộ</description>
+    <description xml:lang="zh_CN">安装或卸载本地 Debian 软件包</description>
+    <description xml:lang="zh_HK">安裝或移除本機 Debian 軟件包</description>
+    <description xml:lang="zh_TW">安裝或移除本機 Debian 套件</description>
+    <message>Authentication is required to install or remove software packages</message>
+    <message xml:lang="ar">المصادقة مطلوبة لتثبيت حزم البرامج أو إزالتها</message>
+    <message xml:lang="da">Godkendelse kræves for at installere eller fjerne softwarepakker</message>
+    <message xml:lang="de">Zum Installieren oder Entfernen von Softwarepaketen ist eine Legitimierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την εγκατάσταση ή κατάργηση πακέτων λογισμικού</message>
+    <message xml:lang="en_GB">Authentication is required to install or remove software packages</message>
+    <message xml:lang="es">Se requiere autenticación para instalar o quitar paquetes de software</message>
+    <message xml:lang="fi">Ohjelmistopakettien asentaminen tai poistaminen vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour installer ou supprimer des paquets logiciels</message>
+    <message xml:lang="hi">सॉफ़्टवेयर पैकेज इंस्टॉल करने या हटाने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za instalaciju ili uklanjanje softverskih paketa potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk memasang atau menghapus paket perangkat lunak</message>
+    <message xml:lang="it">È richiesta l'autenticazione per installare o rimuovere pacchetti software</message>
+    <message xml:lang="ja">ソフトウェアパッケージをインストールまたは削除するには認証が必要です</message>
+    <message xml:lang="ko">소프트웨어 패키지를 설치하거나 제거하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om softwarepakketten te installeren of verwijderen</message>
+    <message xml:lang="pl">Do instalowania lub usuwania pakietów oprogramowania wymagane jest uwierzytelnienie</message>
+    <message xml:lang="pt">É necessária autenticação para instalar ou remover pacotes de software</message>
+    <message xml:lang="pt_BR">É necessária autenticação para instalar ou remover pacotes de software</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a instala sau elimina pachete software</message>
+    <message xml:lang="ru">Для установки или удаления пакетов ПО требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att installera eller ta bort programpaket</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อติดตั้งหรือลบแพ็กเกจซอฟต์แวร์</message>
+    <message xml:lang="tr">Yazılım paketlerini kurmak veya kaldırmak için kimlik doğrulaması gerekir</message>
+    <message xml:lang="uk">Для встановлення або вилучення пакунків програмного забезпечення потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để cài đặt hoặc gỡ bỏ gói phần mềm</message>
+    <message xml:lang="zh_CN">安装或卸载软件包需要管理员身份验证</message>
+    <message xml:lang="zh_HK">安裝或移除軟件包需要管理員身份驗證</message>
+    <message xml:lang="zh_TW">安裝或移除套件需要管理員身分驗證</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-deb-installer-helper</annotate>
+  </action>
+</policyconfig>
