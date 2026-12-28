@@ -24,6 +24,7 @@ from .models import (
     LiveDiscoverFeeds,
     PermissionBadge,
     strip_html,
+    truncate_text_clean,
 )
 
 DEFAULT_API_TTL_SECONDS = 43200  # 12 hours
@@ -365,10 +366,12 @@ class FlathubApiClient:
 
         detail = AppLiveDetail(developer_label=dev_name)
         wait_limit = max(self.api_timeout + 1.0, 2.0)
+        any_ok = False
 
         try:
             s = f_sum.result(timeout=wait_limit)
             if isinstance(s, dict):
+                any_ok = True
                 detail.download_bytes = int(s.get("download_size") or 0)
                 detail.installed_bytes = int(s.get("installed_size") or 0)
                 meta = s.get("metadata")
@@ -380,6 +383,7 @@ class FlathubApiClient:
         try:
             st = f_stat.result(timeout=wait_limit)
             if isinstance(st, dict):
+                any_ok = True
                 detail.installs_total = int(st.get("installs_total") or 0)
                 per_day = st.get("installs_per_day")
                 if isinstance(per_day, dict) and per_day:
@@ -394,6 +398,7 @@ class FlathubApiClient:
         try:
             as_data = f_as.result(timeout=wait_limit)
             if isinstance(as_data, dict):
+                any_ok = True
                 rels = as_data.get("releases")
                 if isinstance(rels, list) and rels and isinstance(rels[0], dict):
                     latest = rels[0]
@@ -401,10 +406,17 @@ class FlathubApiClient:
                     ts = latest.get("timestamp")
                     if ts:
                         try:
-                            detail.whats_new_date = datetime.date.fromtimestamp(int(ts)).isoformat()
+                            detail.whats_new_date = (
+                                datetime.datetime.fromtimestamp(int(ts), tz=datetime.timezone.utc)
+                                .date()
+                                .isoformat()
+                            )
                         except Exception:
                             pass
-                    detail.whats_new_text = strip_html(str(latest.get("description") or ""))[:500]
+                    detail.whats_new_text = truncate_text_clean(
+                        strip_html(str(latest.get("description") or "")),
+                        max_chars=520,
+                    )
         except Exception:
             pass
 
@@ -412,6 +424,7 @@ class FlathubApiClient:
             try:
                 dd = f_dev.result(timeout=wait_limit)
                 if isinstance(dd, dict) and isinstance(dd.get("hits"), list):
+                    any_ok = True
                     detail.more_by_dev_ids = [
                         h["app_id"]
                         for h in dd["hits"]
@@ -423,8 +436,11 @@ class FlathubApiClient:
             except Exception:
                 pass
 
-        with self._detail_lock:
-            self._detail_cache[app.app_id] = detail
+        # Only cache in memory when at least one endpoint responded so transient offline
+        # errors never poison the session cache after connectivity returns.
+        if any_ok:
+            with self._detail_lock:
+                self._detail_cache[app.app_id] = detail
         return detail
 
     def fetch_app_detail_async(
@@ -444,16 +460,32 @@ class FlathubApiClient:
 
         threading.Thread(target=_worker, daemon=True, name="store-app-detail").start()
 
+    def get_cached_screenshot_path(self, url: str) -> str | None:
+        """Return the local cached screenshot path synchronously if already downloaded."""
+        if not url or not url.startswith(("https://", "http://")):
+            return None
+        digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
+        ext = ".webp" if ".webp" in url.lower() else ".png"
+        local = self.shot_cache_dir / f"{digest}{ext}"
+        try:
+            if local.is_file() and local.stat().st_size > 200:
+                return str(local)
+        except OSError:
+            pass
+        return None
+
     def fetch_screenshot_sync(self, url: str) -> str | None:
         """Download & cache screenshot with 4s timeout and 3-consecutive-failure session circuit breaker."""
         if not url or not url.startswith(("https://", "http://")):
             return None
 
+        cached_local = self.get_cached_screenshot_path(url)
+        if cached_local is not None:
+            return cached_local
+
         digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
         ext = ".webp" if ".webp" in url.lower() else ".png"
         local = self.shot_cache_dir / f"{digest}{ext}"
-        if local.is_file() and local.stat().st_size > 200:
-            return str(local)
 
         with self._shot_lock:
             if self._shots_circuit_open:

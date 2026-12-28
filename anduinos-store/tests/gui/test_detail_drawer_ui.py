@@ -373,6 +373,13 @@ class DetailDrawerGuiTests(unittest.TestCase):
             self.assertIn("Flatpak sandbox", labels)
             self.assertNotIn("sparkline", win.detail_drawer.rendered_sections)
             self.assertNotIn("gallery", win.detail_drawer.rendered_sections)
+            # Community unverified app must also stay well inside narrow 590px width budget
+            drawer_min_w, _, _, _ = win.drawer_box.measure(Gtk.Orientation.HORIZONTAL, -1)
+            self.assertLessEqual(
+                drawer_min_w,
+                360,
+                f"Community app drawer min width {drawer_min_w}px is bloated (non-ellipsizing pill regression)",
+            )
         finally:
             win.close()
             _pump()
@@ -451,6 +458,82 @@ class DetailDrawerGuiTests(unittest.TestCase):
             _pump()
             self.assertEqual(win.selected_app.app_id, "org.kde.krita")
             self.assertEqual(len(win.detail_drawer.history_stack), 0)
+
+            # Alt+Left keyboard shortcut also navigates back cleanly
+            win.detail_drawer.open_app(kdenlive, push_history=True)
+            _pump()
+            self.assertEqual(win.selected_app.app_id, "org.kde.kdenlive")
+            alt_handled = win._on_key_pressed(
+                None,  # type: ignore[arg-type]
+                Gdk.KEY_Left,
+                0,
+                Gdk.ModifierType.ALT_MASK,
+            )
+            _pump()
+            self.assertTrue(alt_handled)
+            self.assertEqual(win.selected_app.app_id, "org.kde.krita")
+        finally:
+            win.close()
+            _pump()
+            engine.close()
+
+    def test_adversarial_edge_cases_empty_lightbox_proprietary_url_license_and_narrow_780x560(self) -> None:
+        engine = _DrawerStubEngine(self.tmp_path / "adversarial")
+        extreme = AppEntry(
+            app_id="com.example.ExtremeTool",
+            name="Super Long Application Title That Must Ellipsize Cleanly Inside The Glass Drawer",
+            summary="Stress-test extreme metadata, duplicate screenshots, and proprietary SPDX URL",
+            description="Long description body.",
+            developer="Very Long Developer Consortium With Many Co-Maintainers",
+            license="LicenseRef-proprietary=https://example.com/legal/very-long-license-agreement-v1.html",
+            homepage="  https://example.com/project  ",
+            version="0.3a-20261025-git-1481545-nightly",
+            release_date="2026-12-20",
+            verified=False,
+            verified_by="",
+            screenshots=[
+                "https://example.invalid/shot-a.png",
+                "https://example.invalid/shot-a.png",
+                "https://example.invalid/shot-b.png",
+            ],
+            installed=False,
+        )
+        engine.catalog.apps[extreme.app_id] = extreme
+        win = StoreWindow(self.app, engine=engine, auto_load=False)
+        try:
+            # 1. Empty URL list must never raise IndexError
+            self.assertIsNone(win.detail_drawer.open_lightbox(extreme, [], 0))
+            self.assertIsNone(win.detail_drawer.active_lightbox)
+
+            # 2. Extreme unverified app cleans proprietary URL license & deduplicates screenshots
+            win.open_app_detail(extreme, fetch_live=False)
+            _pump()
+            labels = "\n".join(_collect_labels(win.drawer_box))
+            self.assertIn("Proprietary", labels)
+            self.assertNotIn("LicenseRef-proprietary", labels)
+            self.assertIn("Screenshots (2)", labels)
+
+            drawer_min_w, _, _, _ = win.drawer_box.measure(Gtk.Orientation.HORIZONTAL, -1)
+            self.assertLessEqual(drawer_min_w, 360)
+
+            # 3. Lightbox supports Home/End/Left/Right keys and fits 780x560 narrow window without clipping
+            dlg = win.detail_drawer.open_lightbox(extreme, extreme.screenshots, 0)
+            self.assertIsNotNone(dlg)
+            _pump()
+            self.assertEqual(dlg._counter_lbl.get_text(), "1 / 2")
+            self.assertTrue(dlg._on_key(None, Gdk.KEY_End, 0, Gdk.ModifierType(0)))
+            _pump()
+            self.assertEqual(dlg._counter_lbl.get_text(), "2 / 2")
+            self.assertTrue(dlg._on_key(None, Gdk.KEY_Home, 0, Gdk.ModifierType(0)))
+            _pump()
+            self.assertEqual(dlg._counter_lbl.get_text(), "1 / 2")
+
+            dlg_min_w, _, _, _ = dlg.measure(Gtk.Orientation.HORIZONTAL, -1)
+            dlg_min_h, _, _, _ = dlg.measure(Gtk.Orientation.VERTICAL, -1)
+            self.assertLessEqual(dlg_min_w, 700)
+            self.assertLessEqual(dlg_min_h, 500)
+            win.detail_drawer.close_lightbox()
+            _pump()
         finally:
             win.close()
             _pump()

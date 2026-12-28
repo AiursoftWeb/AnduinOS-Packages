@@ -395,7 +395,35 @@ def format_bytes(b: int) -> str:
         return f"{b / 1_000_000_000:.2f} GB"
     if b >= 1_000_000:
         return f"{b / 1_000_000:.0f} MB"
-    return f"{b / 1_000:.0f} KB"
+    return f"{max(1, round(b / 1_000))} KB"
+
+
+def format_license(raw: str) -> str:
+    """Turn verbose SPDX / LicenseRef URL strings into clean human-readable license labels."""
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    low = text.lower()
+    if low.startswith("licenseref-proprietary"):
+        return "Proprietary"
+    if low.startswith("licenseref-"):
+        head = text.split("=", 1)[0].strip()
+        label = head[len("LicenseRef-"):].replace("-", " ").replace("_", " ").strip()
+        return label.title() if label else "Custom License"
+    return text
+
+
+def truncate_text_clean(text: str, max_chars: int = 520) -> str:
+    """Truncate multi-line release notes cleanly at a word or newline boundary with an ellipsis."""
+    cleaned = (text or "").strip()
+    if len(cleaned) <= max_chars:
+        return cleaned
+    window = cleaned[: max_chars - 1].rstrip()
+    # Prefer cutting at the last line break or whitespace past 60% of the budget
+    cut = max(window.rfind("\n"), window.rfind(" "))
+    if cut >= int(max_chars * 0.6):
+        window = window[:cut].rstrip(" ,;:-•\n\t")
+    return f"{window}…"
 
 
 def strip_html(raw: str) -> str:

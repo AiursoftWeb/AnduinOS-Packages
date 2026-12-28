@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from collections.abc import Callable
 import math
 import pathlib
@@ -43,8 +44,27 @@ VERIFIED_MEDAL_SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" width="18" heig
 
 _ICON_CACHE: dict[str, Gdk.Texture] = {}
 _DOMINANT_RGB_CACHE: dict[str, tuple[float, float, float]] = {}
+_SCREENSHOT_TEXTURE_CACHE: OrderedDict[str, Gdk.Texture] = OrderedDict()
+_MAX_SCREENSHOT_TEXTURES = 48
 _MEDAL_TEXTURE: Gdk.Texture | None = None
 _DEFAULT_ACCENT_RGB: tuple[float, float, float] = (0.24, 0.51, 0.94)
+
+
+def _load_cached_screenshot_texture(local_path: str) -> Gdk.Texture | None:
+    tex = _SCREENSHOT_TEXTURE_CACHE.get(local_path)
+    if tex is not None:
+        _SCREENSHOT_TEXTURE_CACHE.move_to_end(local_path)
+        return tex
+    if not local_path or not pathlib.Path(local_path).is_file():
+        return None
+    try:
+        tex = Gdk.Texture.new_from_filename(local_path)
+    except Exception:
+        return None
+    _SCREENSHOT_TEXTURE_CACHE[local_path] = tex
+    while len(_SCREENSHOT_TEXTURE_CACHE) > _MAX_SCREENSHOT_TEXTURES:
+        _SCREENSHOT_TEXTURE_CACHE.popitem(last=False)
+    return tex
 
 
 def ellipsize_label(
@@ -304,16 +324,56 @@ def make_async_media_frame(
     height: int,
     *,
     min_width: int = -1,
+    min_height: int | None = None,
     frameless: bool = False,
     smart_fit: bool = True,
     content_fit: Gtk.ContentFit | None = None,
 ) -> Gtk.Widget:
-    """Smart aspect-ratio screenshot frame with seamless dominant-color frosted fallback."""
+    """Smart aspect-ratio screenshot frame with zero-flicker cache fast-path and dominant-color fallback."""
     frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     frame.add_css_class("shot-frame-frameless" if frameless else "shot-frame")
-    frame.set_size_request(min_width, height)
+    frame.set_size_request(min_width, height if min_height is None else min_height)
     frame.set_hexpand(True)
     frame.set_overflow(Gtk.Overflow.HIDDEN)
+
+    def _build_picture(local_path: str) -> Gtk.Picture | None:
+        tex = _load_cached_screenshot_texture(local_path)
+        if tex is None:
+            return None
+        pic = Gtk.Picture.new_for_paintable(tex)
+        pic.set_can_shrink(True)
+        pic.set_hexpand(True)
+        pic.set_vexpand(True)
+        tw = max(1, tex.get_width())
+        th = max(1, tex.get_height())
+        aspect = tw / th
+        if content_fit is not None:
+            pic.set_content_fit(content_fit)
+            if content_fit == Gtk.ContentFit.CONTAIN:
+                pic.set_margin_top(6)
+                pic.set_margin_bottom(6)
+                pic.set_margin_start(10)
+                pic.set_margin_end(10)
+                frame.add_css_class("shot-stage-contain")
+        elif smart_fit and aspect < 1.28:
+            pic.set_content_fit(Gtk.ContentFit.CONTAIN)
+            pic.set_margin_top(6)
+            pic.set_margin_bottom(6)
+            pic.set_margin_start(10)
+            pic.set_margin_end(10)
+            frame.add_css_class("shot-stage-contain")
+        else:
+            pic.set_content_fit(Gtk.ContentFit.COVER)
+        return pic
+
+    # Fast-path: render already-cached screenshots synchronously on frame 0 (zero fallback flicker!)
+    if url:
+        cached_path = engine.api.get_cached_screenshot_path(url)
+        if cached_path:
+            pic_now = _build_picture(cached_path)
+            if pic_now is not None:
+                frame.append(pic_now)
+                return frame
 
     fallback = make_dominant_fallback_canvas(app, width, height, frameless=frameless)
     frame.append(fallback)
@@ -321,43 +381,20 @@ def make_async_media_frame(
     if not url or engine.api.screenshot_circuit_open:
         return frame
 
+    detached = [False]
+    frame.connect("unmap", lambda *_a: detached.__setitem__(0, True))
+    frame.connect("map", lambda *_a: detached.__setitem__(0, False))
+
     def _on_loaded(local_path: str | None) -> None:
         def _apply() -> bool:
-            if not frame.get_root() and not frame.get_parent():
+            if detached[0] or (not frame.get_root() and not frame.get_parent()):
                 return False
-            if local_path and pathlib.Path(local_path).is_file():
-                try:
-                    tex = Gdk.Texture.new_from_filename(local_path)
-                    pic = Gtk.Picture.new_for_paintable(tex)
-                    pic.set_can_shrink(True)
-                    pic.set_hexpand(True)
-                    pic.set_vexpand(True)
-                    tw = max(1, tex.get_width())
-                    th = max(1, tex.get_height())
-                    aspect = tw / th
-                    if content_fit is not None:
-                        pic.set_content_fit(content_fit)
-                        if content_fit == Gtk.ContentFit.CONTAIN:
-                            pic.set_margin_top(6)
-                            pic.set_margin_bottom(6)
-                            pic.set_margin_start(10)
-                            pic.set_margin_end(10)
-                            frame.add_css_class("shot-stage-contain")
-                    elif smart_fit and aspect < 1.28:
-                        pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-                        pic.set_margin_top(6)
-                        pic.set_margin_bottom(6)
-                        pic.set_margin_start(10)
-                        pic.set_margin_end(10)
-                        frame.add_css_class("shot-stage-contain")
-                    else:
-                        pic.set_content_fit(Gtk.ContentFit.COVER)
+            if local_path:
+                pic = _build_picture(local_path)
+                if pic is not None:
                     if fallback.get_parent() is frame:
                         frame.remove(fallback)
                     frame.append(pic)
-                    return False
-                except Exception:
-                    pass
             return False
 
         GLib.idle_add(_apply)
@@ -656,10 +693,10 @@ def make_leaderboard_row(
     active_progress: int | None = None,
 ) -> Gtk.Widget:
     """Single numbered row inside a Top Charts 3-column glass leaderboard."""
-    row = Gtk.Box(spacing=10)
+    row = Gtk.Box(spacing=8)
     row.add_css_class("leaderboard-row")
 
-    click_area = Gtk.Box(spacing=10)
+    click_area = Gtk.Box(spacing=8)
     click_area.set_hexpand(True)
     click_area.set_margin_top(2)
     click_area.set_margin_bottom(2)
@@ -670,7 +707,7 @@ def make_leaderboard_row(
     rl.set_valign(Gtk.Align.CENTER)
     click_area.append(rl)
 
-    click_area.append(make_app_icon(app, 42))
+    click_area.append(make_app_icon(app, 38))
 
     tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
     tc.set_hexpand(True)

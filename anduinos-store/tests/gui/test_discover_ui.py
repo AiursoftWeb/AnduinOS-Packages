@@ -437,14 +437,14 @@ class AppCenterGuiTests(unittest.TestCase):
                 content_min_w, _c_nat, _c1, _c2 = win.content_box.measure(Gtk.Orientation.HORIZONTAL, -1)
                 self.assertLessEqual(
                     content_min_w,
-                    740,
-                    f"Page {nav!r} content_box min width {content_min_w}px risks clipping at 820px narrow window",
+                    720,
+                    f"Page {nav!r} content_box min width {content_min_w}px risks clipping at 780x560 minimum window",
                 )
                 min_w, _nat_w, _b1, _b2 = win.measure(Gtk.Orientation.HORIZONTAL, -1)
                 self.assertLessEqual(
                     min_w,
-                    800,
-                    f"Page {nav!r} window min width {min_w}px exceeds narrow desktop threshold",
+                    780,
+                    f"Page {nav!r} window min width {min_w}px exceeds 780px minimum desktop window",
                 )
         finally:
             win.close()
