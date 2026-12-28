@@ -12,9 +12,9 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 
-from . import APP_ID, APP_NAME
+from . import APP_ID
 from .i18n import _
-from .inspector import format_bytes, inspect_deb
+from .inspector import format_bytes, format_maintainer_name, inspect_deb
 from .models import DebReport, PackageChange
 from .theme import GLASS_FOCUS_CSS
 
@@ -56,7 +56,7 @@ def _make_info_row(title: str, value: str, *, pill_variant: str | None = None) -
             xalign=1.0,
             valign=Gtk.Align.CENTER,
             ellipsize=Pango.EllipsizeMode.END,
-            max_width_chars=34,
+            max_width_chars=32,
         )
         lbl.add_css_class("dim-label")
         lbl.set_tooltip_text(value)
@@ -65,7 +65,7 @@ def _make_info_row(title: str, value: str, *, pill_variant: str | None = None) -
 
 
 class DebInstallerWindow(Adw.ApplicationWindow):
-    """Focused single-window Glass Card installer for local `.deb` packages."""
+    """Focused, GNOME-minimalist Glass Card installer for local `.deb` packages."""
 
     def __init__(
         self,
@@ -78,12 +78,12 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         super().__init__(
             application=app,
             title=_("Package Installer"),
-            default_width=640,
-            default_height=720,
+            default_width=600,
+            default_height=680,
         )
         _ensure_css_loaded()
         self.add_css_class("deb-installer")
-        self.set_size_request(440, 500)
+        self.set_size_request(440, 480)
 
         self._inspect_fn = inspect_fn or inspect_deb
         self._on_install = on_install
@@ -92,6 +92,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self._inspect_seq = 0
         self.current_report: DebReport | None = None
         self._active_toast: Adw.Toast | None = None
+        self.primary_btn: Gtk.Button | None = None
 
         self._style_manager = Adw.StyleManager.get_default()
         if color_scheme == "dark":
@@ -110,14 +111,15 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self.toast_overlay.set_child(toolbar)
 
         header = Adw.HeaderBar()
-        title_lbl = Gtk.Label(label=_("Package Installer"))
-        title_lbl.add_css_class("deb-header-title")
-        header.set_title_widget(title_lbl)
+        self._header_title = Gtk.Label(label=_("Package Installer"))
+        self._header_title.add_css_class("deb-header-title")
+        header.set_title_widget(self._header_title)
 
         self.open_btn = Gtk.Button(
             icon_name="document-open-symbolic",
             tooltip_text=_("Open another .deb package"),
         )
+        self.open_btn.set_visible(False)
         self.open_btn.connect("clicked", lambda _b: self.prompt_open_file())
         header.pack_start(self.open_btn)
         toolbar.add_top_bar(header)
@@ -125,10 +127,10 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self.scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         toolbar.set_content(self.scroller)
 
-        self.clamp = Adw.Clamp(maximum_size=540, tightening_threshold=500)
-        self.clamp.set_margin_start(22)
-        self.clamp.set_margin_end(22)
-        self.clamp.set_margin_top(6)
+        self.clamp = Adw.Clamp(maximum_size=500, tightening_threshold=460)
+        self.clamp.set_margin_start(24)
+        self.clamp.set_margin_end(24)
+        self.clamp.set_margin_top(4)
         self.clamp.set_margin_bottom(18)
         self.scroller.set_child(self.clamp)
 
@@ -137,17 +139,17 @@ class DebInstallerWindow(Adw.ApplicationWindow):
 
         self.picker_page = self._build_picker_page()
         self.loading_page = self._build_loading_page()
-        self.review_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=13)
+        self.review_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
 
         self.stack.add_named(self.picker_page, "picker")
         self.stack.add_named(self.loading_page, "loading")
         self.stack.add_named(self.review_container, "review")
         self.stack.set_visible_child_name("picker")
 
-        # Pinned bottom dock: keeps the primary Install/Upgrade/Downgrade CTA ALWAYS visible!
+        # Pinned bottom dock: keeps the primary CTA always visible without scrolling
         self._bottom_dock = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        self._bottom_dock.set_margin_top(10)
-        self._bottom_dock.set_margin_bottom(12)
+        self._bottom_dock.set_margin_top(12)
+        self._bottom_dock.set_margin_bottom(14)
         self._bottom_dock.set_margin_start(20)
         self._bottom_dock.set_margin_end(20)
 
@@ -159,15 +161,17 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         self._action_bar.set_visible(False)
         self._bottom_dock.append(self._action_bar)
 
-        footer = Gtk.Label(
-            label=_("Install local packages only from sources you trust."),
+        self._footer_note = Gtk.Label(
+            label=_("Only install packages from trusted sources."),
             wrap=True,
             justify=Gtk.Justification.CENTER,
         )
-        footer.add_css_class("caption")
-        footer.add_css_class("dim-label")
-        footer.add_css_class("deb-footer-note")
-        self._bottom_dock.append(footer)
+        self._footer_note.add_css_class("caption")
+        self._footer_note.add_css_class("dim-label")
+        self._footer_note.add_css_class("deb-footer-note")
+        self._footer_note.set_visible(False)
+        self._bottom_dock.append(self._footer_note)
+        self._bottom_dock.set_visible(False)
 
         self._dock_wrap = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self._dock_wrap.append(self._bottom_dock)
@@ -249,17 +253,17 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             halign=Gtk.Align.CENTER,
             valign=Gtk.Align.CENTER,
         )
-        box.set_margin_top(64)
+        box.set_margin_top(68)
         box.set_margin_bottom(48)
 
         icon = Gtk.Image.new_from_icon_name("package-x-generic-symbolic")
-        icon.set_pixel_size(52)
+        icon.set_pixel_size(48)
         icon.add_css_class("deb-hero-icon")
         icon.set_halign(Gtk.Align.CENTER)
         box.append(icon)
 
         title = Gtk.Label(
-            label=_("Install a Debian Package"),
+            label=_("Install a Package"),
             wrap=True,
             justify=Gtk.Justification.CENTER,
         )
@@ -267,15 +271,15 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         box.append(title)
 
         sub = Gtk.Label(
-            label=_("Drop a .deb package anywhere in this window or choose a file to inspect dependencies before installing."),
+            label=_("Drop a .deb file here or choose one to inspect."),
             wrap=True,
             justify=Gtk.Justification.CENTER,
-            max_width_chars=46,
+            max_width_chars=44,
         )
         sub.add_css_class("deb-hero-summary")
         box.append(sub)
 
-        btn = Gtk.Button(label=_("Choose a .deb Package"))
+        btn = Gtk.Button(label=_("Open .deb File"))
         btn.add_css_class("suggested-action")
         btn.add_css_class("pill")
         btn.add_css_class("deb-primary-btn")
@@ -288,7 +292,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
     def _build_loading_page(self) -> Gtk.Widget:
         box = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
-            spacing=14,
+            spacing=12,
             halign=Gtk.Align.CENTER,
             valign=Gtk.Align.CENTER,
         )
@@ -296,7 +300,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         box.set_margin_bottom(48)
 
         spinner = Gtk.Spinner(spinning=True)
-        spinner.set_size_request(40, 40)
+        spinner.set_size_request(36, 36)
         box.append(spinner)
 
         self._loading_title = Gtk.Label(
@@ -306,18 +310,10 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         )
         self._loading_title.add_css_class("title-2")
         box.append(self._loading_title)
-
-        self._loading_sub = Gtk.Label(
-            label=_("Reading package metadata and checking APT dependencies"),
-            wrap=True,
-            justify=Gtk.Justification.CENTER,
-        )
-        self._loading_sub.add_css_class("dim-label")
-        box.append(self._loading_sub)
         return box
 
     def prompt_open_file(self) -> None:
-        dialog = Gtk.FileDialog(title=_("Choose a .deb Package"))
+        dialog = Gtk.FileDialog(title=_("Open .deb File"))
         flt = Gtk.FileFilter()
         flt.set_name(_("Debian Packages (*.deb)"))
         flt.add_pattern("*.deb")
@@ -344,7 +340,11 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         seq = self._inspect_seq
         fname = pathlib.Path(raw_path).name or raw_path
         self._loading_title.set_text(_("Inspecting %s…") % fname)
+        self._header_title.set_visible(False)
+        self.open_btn.set_visible(True)
         self._action_bar.set_visible(False)
+        self._footer_note.set_visible(False)
+        self._bottom_dock.set_visible(False)
         self._dock_wrap.remove_css_class("deb-bottom-dock")
         self.stack.set_visible_child_name("loading")
 
@@ -368,38 +368,41 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             child = nxt
 
     def _status_presentation(self, report: DebReport) -> tuple[str, str, str, str, str]:
-        """Return `(icon_name, icon_class, pill_text, pill_variant, action_label)`."""
+        """Return `(icon_name, icon_class, pill_text, pill_variant, action_label)`.
+
+        `pill_text` is empty on a clean new install so the UI stays quiet and focused.
+        """
         if report.status == "install":
             return (
                 "package-x-generic-symbolic",
-                "is-ok" if not report.to_remove else "is-warn",
-                _("Ready to Install"),
-                "ok" if not report.to_remove else "warn",
-                _("Install Package"),
+                "is-warn" if report.to_remove else "",
+                _("Removes Packages") if report.to_remove else "",
+                "warn" if report.to_remove else "ok",
+                _("Install"),
             )
         if report.status == "upgrade":
             return (
                 "package-x-generic-symbolic",
                 "is-warn" if report.to_remove else "",
-                _("Upgrade Available"),
+                _("Upgrade"),
                 "warn" if report.to_remove else "info",
-                _("Upgrade Package"),
+                _("Upgrade"),
             )
         if report.status == "reinstall":
             return (
                 "object-select-symbolic",
                 "is-ok",
-                _("Same Version Installed"),
+                _("Already Installed"),
                 "muted",
-                _("Reinstall Package"),
+                _("Reinstall"),
             )
         if report.status == "downgrade":
             return (
                 "dialog-warning-symbolic",
                 "is-warn",
-                _("Older Version (Downgrade)"),
+                _("Downgrade"),
                 "warn",
-                _("Downgrade Package"),
+                _("Downgrade"),
             )
         if report.status == "incompatible_arch":
             return (
@@ -407,7 +410,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
                 "is-err",
                 _("Incompatible Architecture"),
                 "err",
-                _("Cannot Install"),
+                "",
             )
         if report.status == "broken_deps":
             return (
@@ -415,51 +418,39 @@ class DebInstallerWindow(Adw.ApplicationWindow):
                 "is-err",
                 _("Missing Dependencies"),
                 "err",
-                _("Cannot Install"),
+                "",
             )
         return (
             "dialog-error-symbolic",
             "is-err",
             _("Invalid Package"),
             "err",
-            _("Cannot Install"),
+            "",
         )
 
     def _build_version_comparison(self, report: DebReport) -> Gtk.Widget:
+        """Compact side-by-side comparison shown ONLY when a version is already installed."""
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.set_valign(Gtk.Align.CENTER)
 
-        # Left card: Installed state on this computer
-        left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
         left.add_css_class("deb-version-card")
         left.set_hexpand(True)
 
-        l_top = Gtk.Label(label=_("This computer"), justify=Gtk.Justification.CENTER)
+        l_top = Gtk.Label(label=_("Installed"), justify=Gtk.Justification.CENTER)
         l_top.add_css_class("caption")
         l_top.add_css_class("dim-label")
         left.append(l_top)
 
-        inst_text = report.installed_version or _("Not installed")
         l_ver = Gtk.Label(
-            label=inst_text,
+            label=f"\u2066{report.installed_version}\u2069",
             ellipsize=Pango.EllipsizeMode.END,
             max_width_chars=20,
             justify=Gtk.Justification.CENTER,
         )
         l_ver.add_css_class("deb-version-num")
-        if not report.installed_version:
-            l_ver.add_css_class("dim-label")
-        l_ver.set_tooltip_text(inst_text)
+        l_ver.set_tooltip_text(report.installed_version)
         left.append(l_ver)
-
-        l_sub = Gtk.Label(
-            label=report.host_architecture or "—",
-            ellipsize=Pango.EllipsizeMode.END,
-            justify=Gtk.Justification.CENTER,
-        )
-        l_sub.add_css_class("caption")
-        l_sub.add_css_class("dim-label")
-        left.append(l_sub)
 
         arrow = Gtk.Image.new_from_icon_name("go-next-symbolic")
         arrow.set_pixel_size(18)
@@ -470,8 +461,7 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             arrow.add_css_class("is-warn")
         arrow.set_valign(Gtk.Align.CENTER)
 
-        # Right card: Selected .deb package
-        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
         right.add_css_class("deb-version-card")
         if report.status in ("incompatible_arch", "broken_deps", "invalid"):
             right.add_css_class("is-err")
@@ -481,51 +471,44 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             right.add_css_class("is-target")
         right.set_hexpand(True)
 
-        r_top = Gtk.Label(label=_("Selected package"), justify=Gtk.Justification.CENTER)
+        if report.status == "upgrade":
+            r_label = _("New")
+        elif report.status == "downgrade":
+            r_label = _("Older")
+        else:
+            r_label = _("Package")
+
+        r_top = Gtk.Label(label=r_label, justify=Gtk.Justification.CENTER)
         r_top.add_css_class("caption")
         r_top.add_css_class("dim-label")
         right.append(r_top)
 
-        pkg_ver_text = report.version or "—"
         r_ver = Gtk.Label(
-            label=pkg_ver_text,
+            label=f"\u2066{report.version}\u2069" if report.version else "—",
             ellipsize=Pango.EllipsizeMode.END,
             max_width_chars=20,
             justify=Gtk.Justification.CENTER,
         )
         r_ver.add_css_class("deb-version-num")
-        r_ver.set_tooltip_text(pkg_ver_text)
+        r_ver.set_tooltip_text(report.version or "")
         right.append(r_ver)
 
-        arch_text = _("All architectures") if report.architecture == "all" else (report.architecture or "—")
-        r_sub = Gtk.Label(
-            label=arch_text,
-            ellipsize=Pango.EllipsizeMode.END,
-            justify=Gtk.Justification.CENTER,
-        )
-        r_sub.add_css_class("caption")
-        r_sub.add_css_class("dim-label")
-        right.append(r_sub)
-
-        # Keep the arrow unstretched between two equal-width cards via SizeGroup
         sg = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
         sg.add_widget(left)
         sg.add_widget(right)
         row.append(left)
         row.append(arrow)
         row.append(right)
-        left.set_size_request(150, -1)
-        right.set_size_request(150, -1)
+        left.set_size_request(145, -1)
+        right.set_size_request(145, -1)
         return row
 
-    def _dependency_summary(self, report: DebReport) -> tuple[str, str]:
-        """Return `(badge_text, pill_variant)` for the Dependencies summary row."""
+    def _dependency_badge(self, report: DebReport) -> tuple[str, str]:
+        """Return compact `(badge_text, pill_variant)` for the Dependencies row."""
         if report.status == "broken_deps":
             if report.missing_deps:
                 return (_("%d missing") % len(report.missing_deps), "err")
             return (_("Unsatisfied"), "err")
-        if report.status in ("incompatible_arch", "invalid"):
-            return (_("Blocked"), "err")
 
         parts: list[str] = []
         if report.to_install:
@@ -535,9 +518,11 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         if report.to_remove:
             parts.append(_("%d remove") % len(report.to_remove))
         if not parts:
-            return (_("All satisfied"), "ok")
-        variant = "warn" if report.to_remove else "info"
-        return (" · ".join(parts), variant)
+            return (_("Satisfied"), "ok")
+        summary = " · ".join(parts)
+        if report.download_size_bytes > 0:
+            summary = f"{summary} · {format_bytes(report.download_size_bytes)}"
+        return (summary, "warn" if report.to_remove else "info")
 
     def _build_change_row(self, change: PackageChange) -> Adw.ActionRow:
         if change.action == "install":
@@ -556,20 +541,36 @@ class DebInstallerWindow(Adw.ApplicationWindow):
         row.add_suffix(pill)
         return row
 
+    def _build_spec_line(self, report: DebReport) -> str:
+        def _ltr(text: str) -> str:
+            return f"\u2066{text}\u2069"
+
+        parts: list[str] = []
+        if report.version and not report.installed_version:
+            parts.append(_ltr(report.version))
+        if report.architecture:
+            parts.append(_("All architectures") if report.architecture == "all" else _ltr(report.architecture))
+        size = report.installed_size_bytes or report.file_size_bytes
+        if size > 0:
+            parts.append(_ltr(format_bytes(size)))
+        return " · ".join(parts)
+
     def load_report(self, report: DebReport) -> None:
-        """Render a completed `DebReport` into the Glass Card `focus` review layout."""
+        """Render a completed `DebReport` in the streamlined GNOME-minimalist layout."""
         self.current_report = report
         self._clear_review()
+        self._header_title.set_visible(False)
+        self.open_btn.set_visible(True)
 
         icon_name, icon_cls, pill_text, pill_variant, action_label = self._status_presentation(report)
 
-        # 1. Hero block (emblem + package name + summary + status pill)
-        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        # 1. Centered Hero spotlighting the package itself
+        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
         hero.set_halign(Gtk.Align.CENTER)
-        hero.set_margin_top(2)
+        hero.set_margin_top(4)
 
         emblem = Gtk.Image.new_from_icon_name(icon_name)
-        emblem.set_pixel_size(36)
+        emblem.set_pixel_size(40)
         emblem.add_css_class("deb-hero-icon")
         if icon_cls:
             emblem.add_css_class(icon_cls)
@@ -590,40 +591,38 @@ class DebInstallerWindow(Adw.ApplicationWindow):
                 label=report.summary,
                 wrap=True,
                 justify=Gtk.Justification.CENTER,
-                max_width_chars=52,
+                max_width_chars=48,
             )
             sum_lbl.add_css_class("deb-hero-summary")
             hero.append(sum_lbl)
 
-        status_pill = _pill(pill_text, pill_variant)
-        status_pill.set_halign(Gtk.Align.CENTER)
-        status_pill.set_margin_top(2)
-        hero.append(status_pill)
+        spec_text = self._build_spec_line(report)
+        if spec_text:
+            spec_lbl = Gtk.Label(
+                label=spec_text,
+                ellipsize=Pango.EllipsizeMode.END,
+                justify=Gtk.Justification.CENTER,
+                max_width_chars=48,
+            )
+            spec_lbl.add_css_class("deb-spec-line")
+            hero.append(spec_lbl)
+
+        if pill_text:
+            status_pill = _pill(pill_text, pill_variant)
+            status_pill.set_halign(Gtk.Align.CENTER)
+            status_pill.set_margin_top(2)
+            hero.append(status_pill)
         self.review_container.append(hero)
 
-        # 2. Side-by-side Version Comparison Glass Cards (whenever control metadata parsed)
-        if report.package_name:
+        # 2. Version comparison card ONLY when an existing version is installed on this PC
+        if report.package_name and report.installed_version:
             self.review_container.append(self._build_version_comparison(report))
 
-        # File subtitle caption (exact filename + archive size)
-        file_meta = (
-            f"{report.file_name} · {format_bytes(report.file_size_bytes)}"
-            if report.file_size_bytes > 0
-            else report.file_name
+        # 3. Error or warning glass banner (omit duplicate banner when missing deps are auto-expanded below)
+        show_err_banner = bool(report.error_message) and not (
+            report.status == "broken_deps" and bool(report.missing_deps)
         )
-        file_cap = Gtk.Label(
-            label=file_meta,
-            ellipsize=Pango.EllipsizeMode.MIDDLE,
-            justify=Gtk.Justification.CENTER,
-            max_width_chars=56,
-        )
-        file_cap.add_css_class("caption")
-        file_cap.add_css_class("dim-label")
-        file_cap.set_tooltip_text(report.file_path)
-        self.review_container.append(file_cap)
-
-        # 3. Error or Warning Glass Banner (when blocked or caution warranted)
-        if report.error_message:
+        if show_err_banner:
             banner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
             banner.add_css_class("deb-banner-err")
             b_icon = Gtk.Image.new_from_icon_name("dialog-error-symbolic")
@@ -644,127 +643,126 @@ class DebInstallerWindow(Adw.ApplicationWindow):
             banner.append(b_lbl)
             self.review_container.append(banner)
 
-        # 4. Metadata & Dependency Summary Glass Card
+        # 4. Single Unified Glass Card (Maintainer + inline-expandable Dependencies + collapsed Details)
         if report.package_name:
-            info_group = Adw.PreferencesGroup()
-            if report.maintainer:
-                info_group.add(_make_info_row(_("Maintainer"), report.maintainer))
-            if report.installed_size_bytes > 0:
-                info_group.add(_make_info_row(_("Installed size"), format_bytes(report.installed_size_bytes)))
-            dep_text, dep_variant = self._dependency_summary(report)
-            info_group.add(_make_info_row(_("Dependencies"), dep_text, pill_variant=dep_variant))
-            if report.download_size_bytes > 0:
-                info_group.add(
-                    _make_info_row(_("Additional download"), format_bytes(report.download_size_bytes))
-                )
+            card_group = Adw.PreferencesGroup()
+
+            clean_maint = format_maintainer_name(report.maintainer)
+            if clean_maint:
+                card_group.add(_make_info_row(_("Maintainer"), clean_maint))
+
+            if report.status not in ("incompatible_arch", "invalid"):
+                dep_text, dep_variant = self._dependency_badge(report)
+                if report.total_extra_changes > 0 or report.missing_deps:
+                    exp_deps = Adw.ExpanderRow(title=_("Dependencies"), use_markup=False)
+                    exp_deps.add_suffix(_pill(dep_text, dep_variant))
+                    for ch in report.to_remove:
+                        exp_deps.add_row(self._build_change_row(ch))
+                    for ch in report.to_install:
+                        exp_deps.add_row(self._build_change_row(ch))
+                    for ch in report.to_upgrade:
+                        exp_deps.add_row(self._build_change_row(ch))
+                    for dep_str in report.missing_deps:
+                        m_row = Adw.ActionRow(title=dep_str, use_markup=False)
+                        m_row.set_activatable(False)
+                        m_row.add_suffix(_pill(_("Missing"), "err"))
+                        exp_deps.add_row(m_row)
+                    if report.to_remove or report.missing_deps:
+                        exp_deps.set_expanded(True)
+                    card_group.add(exp_deps)
+                else:
+                    card_group.add(_make_info_row(_("Dependencies"), dep_text, pill_variant=dep_variant))
+
+            # Collapsed Details expander absorbs description, filename, section, full maintainer, homepage, SHA-256
+            exp_tech = Adw.ExpanderRow(
+                title=_("Details"),
+                subtitle=report.file_name,
+                use_markup=False,
+            )
+            tech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            tech_box.set_margin_top(10)
+            tech_box.set_margin_bottom(12)
+            tech_box.set_margin_start(14)
+            tech_box.set_margin_end(14)
+
+            if report.description:
+                desc_lbl = Gtk.Label(label=report.description, wrap=True, xalign=0.0)
+                desc_lbl.set_selectable(True)
+                tech_box.append(desc_lbl)
+
+            meta_bits: list[str] = []
             if report.section:
-                info_group.add(_make_info_row(_("Section"), report.section))
-            self.review_container.append(info_group)
+                meta_bits.append(f"{_('Section')}: {report.section}")
+            if report.file_size_bytes > 0:
+                meta_bits.append(f"{_('File size')}: {format_bytes(report.file_size_bytes)}")
+            if report.maintainer and report.maintainer != clean_maint:
+                meta_bits.append(f"{_('Maintainer')}: {report.maintainer}")
+            if meta_bits:
+                meta_lbl = Gtk.Label(label="\n".join(meta_bits), wrap=True, xalign=0.0)
+                meta_lbl.add_css_class("caption")
+                meta_lbl.add_css_class("dim-label")
+                meta_lbl.set_selectable(True)
+                tech_box.append(meta_lbl)
 
-            # 5. Expandable Package Changes & Technical Details Glass Card
-            details_group = Adw.PreferencesGroup()
-            has_details = False
+            if report.homepage and report.homepage.startswith(("https://", "http://")):
+                hp_btn = Gtk.LinkButton(uri=report.homepage, label=report.homepage)
+                hp_btn.set_halign(Gtk.Align.START)
+                hp_child = hp_btn.get_child()
+                if isinstance(hp_child, Gtk.Label):
+                    hp_child.set_ellipsize(Pango.EllipsizeMode.END)
+                    hp_child.set_max_width_chars(44)
+                tech_box.append(hp_btn)
 
-            if report.total_extra_changes > 0 or report.missing_deps:
-                has_details = True
-                exp_deps = Adw.ExpanderRow(
-                    title=_("Package changes"),
-                    subtitle=_("%d additional package change(s)") % report.total_extra_changes
-                    if report.total_extra_changes > 0
-                    else _("%d unsatisfied dependency(s)") % len(report.missing_deps),
-                    use_markup=False,
-                )
-                for ch in report.to_remove:
-                    exp_deps.add_row(self._build_change_row(ch))
-                for ch in report.to_install:
-                    exp_deps.add_row(self._build_change_row(ch))
-                for ch in report.to_upgrade:
-                    exp_deps.add_row(self._build_change_row(ch))
-                for dep_str in report.missing_deps:
-                    m_row = Adw.ActionRow(title=dep_str, use_markup=False)
-                    m_row.set_activatable(False)
-                    m_row.add_suffix(_pill(_("Missing"), "err"))
-                    exp_deps.add_row(m_row)
-                if report.to_remove or report.missing_deps:
-                    exp_deps.set_expanded(True)
-                details_group.add(exp_deps)
+            if report.sha256:
+                well = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+                well.add_css_class("deb-tech-well")
+                sha_hdr = Gtk.Label(label=_("SHA-256"), xalign=0.0)
+                sha_hdr.add_css_class("caption")
+                sha_hdr.add_css_class("dim-label")
+                sha_val = Gtk.Label(label=report.sha256, xalign=0.0, wrap=True, wrap_mode=Pango.WrapMode.CHAR)
+                sha_val.add_css_class("monospace")
+                sha_val.add_css_class("caption")
+                sha_val.set_selectable(True)
+                well.append(sha_hdr)
+                well.append(sha_val)
+                tech_box.append(well)
 
-            if report.description or report.sha256 or report.homepage:
-                has_details = True
-                exp_tech = Adw.ExpanderRow(
-                    title=_("Description & technical details"),
-                    subtitle=report.homepage or report.file_name,
-                    use_markup=False,
-                )
-                tech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-                tech_box.set_margin_top(10)
-                tech_box.set_margin_bottom(12)
-                tech_box.set_margin_start(14)
-                tech_box.set_margin_end(14)
+            tech_row = Gtk.ListBoxRow(activatable=False, selectable=False)
+            tech_row.set_child(tech_box)
+            exp_tech.add_row(tech_row)
+            card_group.add(exp_tech)
 
-                if report.description:
-                    desc_lbl = Gtk.Label(label=report.description, wrap=True, xalign=0.0)
-                    desc_lbl.set_selectable(True)
-                    tech_box.append(desc_lbl)
+            self.review_container.append(card_group)
 
-                if report.homepage and report.homepage.startswith(("https://", "http://")):
-                    hp_btn = Gtk.LinkButton(uri=report.homepage, label=report.homepage)
-                    hp_btn.set_halign(Gtk.Align.START)
-                    hp_child = hp_btn.get_child()
-                    if isinstance(hp_child, Gtk.Label):
-                        hp_child.set_ellipsize(Pango.EllipsizeMode.END)
-                        hp_child.set_max_width_chars(46)
-                    tech_box.append(hp_btn)
-
-                if report.sha256:
-                    well = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-                    well.add_css_class("deb-tech-well")
-                    sha_hdr = Gtk.Label(label=_("SHA-256 checksum"), xalign=0.0)
-                    sha_hdr.add_css_class("caption")
-                    sha_hdr.add_css_class("dim-label")
-                    sha_val = Gtk.Label(label=report.sha256, xalign=0.0, wrap=True, wrap_mode=Pango.WrapMode.CHAR)
-                    sha_val.add_css_class("monospace")
-                    sha_val.add_css_class("caption")
-                    sha_val.set_selectable(True)
-                    well.append(sha_hdr)
-                    well.append(sha_val)
-                    tech_box.append(well)
-
-                tech_row = Gtk.ListBoxRow(activatable=False, selectable=False)
-                tech_row.set_child(tech_box)
-                exp_tech.add_row(tech_row)
-                details_group.add(exp_tech)
-
-            if has_details:
-                self.review_container.append(details_group)
-
-        # 6. Pinned Bottom Action Buttons (always visible without scrolling!)
+        # 5. Pinned Bottom Dock: crisp verb when installable; single "Open Another File" when blocked
         child = self._action_bar.get_first_child()
         while child is not None:
             nxt = child.get_next_sibling()
             self._action_bar.remove(child)
             child = nxt
 
-        self.primary_btn = Gtk.Button(label=action_label)
-        self.primary_btn.add_css_class("pill")
-        self.primary_btn.add_css_class("deb-primary-btn")
         if report.can_install:
+            btn = Gtk.Button(label=action_label)
+            btn.add_css_class("pill")
+            btn.add_css_class("deb-primary-btn")
             if report.status == "downgrade" or report.to_remove:
-                self.primary_btn.add_css_class("destructive-action")
+                btn.add_css_class("destructive-action")
             else:
-                self.primary_btn.add_css_class("suggested-action")
-            self.primary_btn.connect("clicked", lambda _b: self._handle_primary_clicked())
+                btn.add_css_class("suggested-action")
+            btn.connect("clicked", lambda _b: self._handle_primary_clicked())
+            self.primary_btn = btn
+            self._action_bar.append(btn)
+            self._footer_note.set_visible(True)
         else:
-            self.primary_btn.set_sensitive(False)
-        self._action_bar.append(self.primary_btn)
-
-        if not report.can_install:
-            choose_btn = Gtk.Button(label=_("Choose Another File"))
+            self.primary_btn = None
+            choose_btn = Gtk.Button(label=_("Open Another File"))
             choose_btn.add_css_class("pill")
             choose_btn.add_css_class("deb-secondary-btn")
             choose_btn.connect("clicked", lambda _b: self.prompt_open_file())
             self._action_bar.append(choose_btn)
+            self._footer_note.set_visible(False)
 
+        self._bottom_dock.set_visible(True)
         self._action_bar.set_visible(True)
         self._dock_wrap.add_css_class("deb-bottom-dock")
         self.stack.set_visible_child_name("review")

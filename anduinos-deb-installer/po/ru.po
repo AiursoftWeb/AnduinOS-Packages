@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
-"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:15+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
+"packages/-/issues\n"
+"POT-Creation-Date: 2026-12-28 20:39+0000\n"
 "PO-Revision-Date: 2026-12-28 20:15+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -18,29 +19,29 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: src/anduinos_deb_installer/inspector.py:165
+#: src/anduinos_deb_installer/inspector.py:217
 msgid "The selected package file could not be found."
 msgstr "Не удалось найти выбранный файл пакета."
 
-#: src/anduinos_deb_installer/inspector.py:173
+#: src/anduinos_deb_installer/inspector.py:225
 msgid "The selected path is not a regular .deb package file."
 msgstr "Указанный путь не является обычным файлом пакета .deb."
 
-#: src/anduinos_deb_installer/inspector.py:186
+#: src/anduinos_deb_installer/inspector.py:238
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "Не удалось прочитать файл пакета: %s"
 
-#: src/anduinos_deb_installer/inspector.py:195
+#: src/anduinos_deb_installer/inspector.py:247
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "Этот файл не является корректным архивом пакета Debian (.deb)."
 
-#: src/anduinos_deb_installer/inspector.py:207
+#: src/anduinos_deb_installer/inspector.py:259
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "Похоже, этот пакет .deb повреждён или неполный (%s)."
 
-#: src/anduinos_deb_installer/inspector.py:222
+#: src/anduinos_deb_installer/inspector.py:274
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
@@ -48,7 +49,7 @@ msgstr ""
 "В этом пакете отсутствуют обязательные метаданные Debian (Package, Version "
 "или Architecture)."
 
-#: src/anduinos_deb_installer/inspector.py:254
+#: src/anduinos_deb_installer/inspector.py:306
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -57,17 +58,17 @@ msgstr ""
 "Этот пакет собран для архитектуры %(pkg_arch)s, которая несовместима с этим "
 "компьютером (%(host_arch)s)."
 
-#: src/anduinos_deb_installer/inspector.py:290
+#: src/anduinos_deb_installer/inspector.py:345
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "Не удалось удовлетворить необходимые зависимости: %s"
 
-#: src/anduinos_deb_installer/inspector.py:292
+#: src/anduinos_deb_installer/inspector.py:347
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "Ошибка проверки зависимостей: %s"
 
-#: src/anduinos_deb_installer/inspector.py:294
+#: src/anduinos_deb_installer/inspector.py:349
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
@@ -75,7 +76,7 @@ msgstr ""
 "Этот пакет невозможно установить из-за неудовлетворённых зависимостей или "
 "конфликтов пакетов."
 
-#: src/anduinos_deb_installer/inspector.py:377
+#: src/anduinos_deb_installer/inspector.py:432
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -84,7 +85,7 @@ msgstr ""
 "Установка этого пакета приведёт к удалению существующих пакетов (%d). "
 "Проверьте изменения пакетов перед продолжением."
 
-#: src/anduinos_deb_installer/inspector.py:380
+#: src/anduinos_deb_installer/inspector.py:435
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
@@ -93,212 +94,170 @@ msgstr ""
 "привести к проблемам совместимости."
 
 #: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:113
+#: src/anduinos_deb_installer/window.py:114
 msgid "Package Installer"
 msgstr "Установщик пакетов"
 
-#: src/anduinos_deb_installer/window.py:119
+#: src/anduinos_deb_installer/window.py:120
 msgid "Open another .deb package"
 msgstr "Открыть другой пакет .deb"
 
-#: src/anduinos_deb_installer/window.py:148
-msgid "Install local packages only from sources you trust."
-msgstr "Устанавливайте локальные пакеты только из надёжных источников."
+#: src/anduinos_deb_installer/window.py:165
+msgid "Only install packages from trusted sources."
+msgstr "Устанавливайте пакеты только из доверенных источников."
 
-#: src/anduinos_deb_installer/window.py:247
-msgid "Install a Debian Package"
-msgstr "Установка пакета Debian"
+#: src/anduinos_deb_installer/window.py:266
+msgid "Install a Package"
+msgstr "Установка пакета"
 
-#: src/anduinos_deb_installer/window.py:255
-msgid ""
-"Drop a .deb package anywhere in this window or choose a file to inspect "
-"dependencies before installing."
-msgstr ""
-"Перетащите пакет .deb в это окно или выберите файл, чтобы проверить "
-"зависимости перед установкой."
+#: src/anduinos_deb_installer/window.py:274
+msgid "Drop a .deb file here or choose one to inspect."
+msgstr "Перетащите файл .deb сюда или выберите его для проверки."
 
-#: src/anduinos_deb_installer/window.py:263
-#: src/anduinos_deb_installer/window.py:305
-msgid "Choose a .deb Package"
-msgstr "Выберите пакет .deb"
+#: src/anduinos_deb_installer/window.py:282
+#: src/anduinos_deb_installer/window.py:316
+msgid "Open .deb File"
+msgstr "Открыть файл .deb"
 
-#: src/anduinos_deb_installer/window.py:288
+#: src/anduinos_deb_installer/window.py:307
 msgid "Inspecting package…"
 msgstr "Проверка пакета…"
 
-#: src/anduinos_deb_installer/window.py:296
-msgid "Reading package metadata and checking APT dependencies"
-msgstr "Чтение метаданных пакета и проверка зависимостей APT"
-
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:318
 msgid "Debian Packages (*.deb)"
 msgstr "Пакеты Debian (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:331
+#: src/anduinos_deb_installer/window.py:342
 #, python-format
 msgid "Inspecting %s…"
 msgstr "Проверка %s…"
 
-#: src/anduinos_deb_installer/window.py:359
-msgid "Ready to Install"
-msgstr "Готово к установке"
+#: src/anduinos_deb_installer/window.py:379
+msgid "Removes Packages"
+msgstr "Удаляет пакеты"
 
-#: src/anduinos_deb_installer/window.py:361
-msgid "Install Package"
-msgstr "Установить пакет"
+#: src/anduinos_deb_installer/window.py:381
+#: src/anduinos_deb_installer/window.py:532
+msgid "Install"
+msgstr "Установить"
 
-#: src/anduinos_deb_installer/window.py:367
-msgid "Upgrade Available"
-msgstr "Доступно обновление"
+#: src/anduinos_deb_installer/window.py:387
+#: src/anduinos_deb_installer/window.py:389
+#: src/anduinos_deb_installer/window.py:535
+msgid "Upgrade"
+msgstr "Обновить"
 
-#: src/anduinos_deb_installer/window.py:369
-msgid "Upgrade Package"
-msgstr "Обновить пакет"
+#: src/anduinos_deb_installer/window.py:395
+msgid "Already Installed"
+msgstr "Уже установлен"
 
-#: src/anduinos_deb_installer/window.py:375
-msgid "Same Version Installed"
-msgstr "Установлена та же версия"
+#: src/anduinos_deb_installer/window.py:397
+msgid "Reinstall"
+msgstr "Переустановить"
 
-#: src/anduinos_deb_installer/window.py:377
-msgid "Reinstall Package"
-msgstr "Переустановить пакет"
+#: src/anduinos_deb_installer/window.py:403
+#: src/anduinos_deb_installer/window.py:405
+msgid "Downgrade"
+msgstr "Понизить версию"
 
-#: src/anduinos_deb_installer/window.py:383
-msgid "Older Version (Downgrade)"
-msgstr "Более старая версия (понижение)"
-
-#: src/anduinos_deb_installer/window.py:385
-msgid "Downgrade Package"
-msgstr "Понизить версию пакета"
-
-#: src/anduinos_deb_installer/window.py:391
+#: src/anduinos_deb_installer/window.py:411
 msgid "Incompatible Architecture"
 msgstr "Несовместимая архитектура"
 
-#: src/anduinos_deb_installer/window.py:393
-#: src/anduinos_deb_installer/window.py:401
-#: src/anduinos_deb_installer/window.py:408
-msgid "Cannot Install"
-msgstr "Установка невозможна"
-
-#: src/anduinos_deb_installer/window.py:399
+#: src/anduinos_deb_installer/window.py:419
 msgid "Missing Dependencies"
 msgstr "Отсутствуют зависимости"
 
-#: src/anduinos_deb_installer/window.py:406
+#: src/anduinos_deb_installer/window.py:426
 msgid "Invalid Package"
 msgstr "Некорректный пакет"
 
-#: src/anduinos_deb_installer/window.py:420
-msgid "This computer"
-msgstr "Этот компьютер"
+#: src/anduinos_deb_installer/window.py:440
+msgid "Installed"
+msgstr "Установлен"
 
-#: src/anduinos_deb_installer/window.py:425
-msgid "Not installed"
-msgstr "Не установлен"
+#: src/anduinos_deb_installer/window.py:475
+msgid "New"
+msgstr "Новый"
 
-#: src/anduinos_deb_installer/window.py:463
-msgid "Selected package"
-msgstr "Выбранный пакет"
+#: src/anduinos_deb_installer/window.py:477
+msgid "Older"
+msgstr "Старый"
 
 #: src/anduinos_deb_installer/window.py:479
-msgid "All architectures"
-msgstr "Все архитектуры"
+msgid "Package"
+msgstr "Пакет"
 
-#: src/anduinos_deb_installer/window.py:504
+#: src/anduinos_deb_installer/window.py:510
 #, python-format
 msgid "%d missing"
 msgstr "Не хватает: %d"
 
-#: src/anduinos_deb_installer/window.py:505
+#: src/anduinos_deb_installer/window.py:511
 msgid "Unsatisfied"
 msgstr "Не удовлетворены"
 
-#: src/anduinos_deb_installer/window.py:507
-msgid "Blocked"
-msgstr "Заблокировано"
-
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:515
 #, python-format
 msgid "+%d install"
 msgstr "+%d к установке"
 
-#: src/anduinos_deb_installer/window.py:513
+#: src/anduinos_deb_installer/window.py:517
 #, python-format
 msgid "%d upgrade"
 msgstr "Обновить: %d"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:519
 #, python-format
 msgid "%d remove"
 msgstr "Удалить: %d"
 
-#: src/anduinos_deb_installer/window.py:517
-msgid "All satisfied"
-msgstr "Все удовлетворены"
+#: src/anduinos_deb_installer/window.py:521
+msgid "Satisfied"
+msgstr "Удовлетворены"
 
-#: src/anduinos_deb_installer/window.py:526
-msgid "Install"
-msgstr "Установить"
-
-#: src/anduinos_deb_installer/window.py:529
-msgid "Upgrade"
-msgstr "Обновить"
-
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:538
 msgid "Remove"
 msgstr "Удалить"
 
-#: src/anduinos_deb_installer/window.py:630
+#: src/anduinos_deb_installer/window.py:549
+msgid "All architectures"
+msgstr "Все архитектуры"
+
+#: src/anduinos_deb_installer/window.py:646
+#: src/anduinos_deb_installer/window.py:693
 msgid "Maintainer"
 msgstr "Сопровождающий"
 
-#: src/anduinos_deb_installer/window.py:632
-msgid "Installed size"
-msgstr "Размер после установки"
-
-#: src/anduinos_deb_installer/window.py:634
+#: src/anduinos_deb_installer/window.py:651
+#: src/anduinos_deb_installer/window.py:668
 msgid "Dependencies"
 msgstr "Зависимости"
 
-#: src/anduinos_deb_installer/window.py:637
-msgid "Additional download"
-msgstr "Дополнительная загрузка"
-
-#: src/anduinos_deb_installer/window.py:640
-msgid "Section"
-msgstr "Раздел"
-
-#: src/anduinos_deb_installer/window.py:650
-msgid "Package changes"
-msgstr "Изменения пакетов"
-
-#: src/anduinos_deb_installer/window.py:651
-#, python-format
-msgid "%d additional package change(s)"
-msgstr "Дополнительных изменений пакетов: %d"
-
-#: src/anduinos_deb_installer/window.py:653
-#, python-format
-msgid "%d unsatisfied dependency(s)"
-msgstr "Неудовлетворённых зависимостей: %d"
-
-#: src/anduinos_deb_installer/window.py:664
+#: src/anduinos_deb_installer/window.py:662
 msgid "Missing"
 msgstr "Отсутствует"
 
-#: src/anduinos_deb_installer/window.py:673
-msgid "Description & technical details"
-msgstr "Описание и технические сведения"
+#: src/anduinos_deb_installer/window.py:672
+msgid "Details"
+msgstr "Подробности"
 
-#: src/anduinos_deb_installer/window.py:699
-msgid "SHA-256 checksum"
-msgstr "Контрольная сумма SHA-256"
+#: src/anduinos_deb_installer/window.py:689
+msgid "Section"
+msgstr "Раздел"
 
-#: src/anduinos_deb_installer/window.py:736
-msgid "Choose Another File"
-msgstr "Выбрать другой файл"
+#: src/anduinos_deb_installer/window.py:691
+msgid "File size"
+msgstr "Размер файла"
+
+#: src/anduinos_deb_installer/window.py:713
+msgid "SHA-256"
+msgstr "SHA-256"
 
 #: src/anduinos_deb_installer/window.py:752
+msgid "Open Another File"
+msgstr "Открыть другой файл"
+
+#: src/anduinos_deb_installer/window.py:771
 msgid "Privileged installation helper is not installed yet."
 msgstr "Привилегированный помощник установки ещё не установлен."

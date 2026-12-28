@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
-"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:15+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
+"packages/-/issues\n"
+"POT-Creation-Date: 2026-12-28 20:39+0000\n"
 "PO-Revision-Date: 2026-12-28 20:15+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Greek <el@li.org>\n"
@@ -17,29 +18,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_deb_installer/inspector.py:165
+#: src/anduinos_deb_installer/inspector.py:217
 msgid "The selected package file could not be found."
 msgstr "Δεν ήταν δυνατή η εύρεση του επιλεγμένου αρχείου πακέτου."
 
-#: src/anduinos_deb_installer/inspector.py:173
+#: src/anduinos_deb_installer/inspector.py:225
 msgid "The selected path is not a regular .deb package file."
 msgstr "Η επιλεγμένη διαδρομή δεν είναι κανονικό αρχείο πακέτου .deb."
 
-#: src/anduinos_deb_installer/inspector.py:186
+#: src/anduinos_deb_installer/inspector.py:238
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "Αδυναμία ανάγνωσης του αρχείου πακέτου: %s"
 
-#: src/anduinos_deb_installer/inspector.py:195
+#: src/anduinos_deb_installer/inspector.py:247
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "Αυτό το αρχείο δεν είναι έγκυρο αρχείο πακέτου Debian (.deb)."
 
-#: src/anduinos_deb_installer/inspector.py:207
+#: src/anduinos_deb_installer/inspector.py:259
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "Αυτό το πακέτο .deb φαίνεται κατεστραμμένο ή ελλιπές (%s)."
 
-#: src/anduinos_deb_installer/inspector.py:222
+#: src/anduinos_deb_installer/inspector.py:274
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
@@ -47,7 +48,7 @@ msgstr ""
 "Από αυτό το πακέτο λείπουν απαιτούμενα μεταδεδομένα Debian (Package, Version "
 "ή Architecture)."
 
-#: src/anduinos_deb_installer/inspector.py:254
+#: src/anduinos_deb_installer/inspector.py:306
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -56,17 +57,17 @@ msgstr ""
 "Αυτό το πακέτο έχει δημιουργηθεί για %(pkg_arch)s, το οποίο δεν είναι "
 "συμβατό με αυτόν τον υπολογιστή (%(host_arch)s)."
 
-#: src/anduinos_deb_installer/inspector.py:290
+#: src/anduinos_deb_installer/inspector.py:345
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "Δεν ήταν δυνατή η ικανοποίηση των απαιτούμενων εξαρτήσεων: %s"
 
-#: src/anduinos_deb_installer/inspector.py:292
+#: src/anduinos_deb_installer/inspector.py:347
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "Αποτυχία ελέγχου εξαρτήσεων: %s"
 
-#: src/anduinos_deb_installer/inspector.py:294
+#: src/anduinos_deb_installer/inspector.py:349
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
@@ -74,7 +75,7 @@ msgstr ""
 "Αυτό το πακέτο δεν μπορεί να εγκατασταθεί λόγω μη ικανοποιημένων εξαρτήσεων "
 "ή διενέξεων πακέτων."
 
-#: src/anduinos_deb_installer/inspector.py:377
+#: src/anduinos_deb_installer/inspector.py:432
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -83,7 +84,7 @@ msgstr ""
 "Η εγκατάσταση αυτού του πακέτου θα αφαιρέσει %d υπάρχοντα πακέτα. Ελέγξτε "
 "τις αλλαγές πακέτων πριν συνεχίσετε."
 
-#: src/anduinos_deb_installer/inspector.py:380
+#: src/anduinos_deb_installer/inspector.py:435
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
@@ -92,212 +93,170 @@ msgstr ""
 "προκαλέσει προβλήματα συμβατότητας."
 
 #: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:113
+#: src/anduinos_deb_installer/window.py:114
 msgid "Package Installer"
 msgstr "Πρόγραμμα εγκατάστασης πακέτων"
 
-#: src/anduinos_deb_installer/window.py:119
+#: src/anduinos_deb_installer/window.py:120
 msgid "Open another .deb package"
 msgstr "Άνοιγμα άλλου πακέτου .deb"
 
-#: src/anduinos_deb_installer/window.py:148
-msgid "Install local packages only from sources you trust."
-msgstr "Εγκαθιστάτε τοπικά πακέτα μόνο από πηγές που εμπιστεύεστε."
+#: src/anduinos_deb_installer/window.py:165
+msgid "Only install packages from trusted sources."
+msgstr "Εγκαθιστάτε πακέτα μόνο από αξιόπιστες πηγές."
 
-#: src/anduinos_deb_installer/window.py:247
-msgid "Install a Debian Package"
-msgstr "Εγκατάσταση πακέτου Debian"
+#: src/anduinos_deb_installer/window.py:266
+msgid "Install a Package"
+msgstr "Εγκατάσταση πακέτου"
 
-#: src/anduinos_deb_installer/window.py:255
-msgid ""
-"Drop a .deb package anywhere in this window or choose a file to inspect "
-"dependencies before installing."
-msgstr ""
-"Σύρετε ένα πακέτο .deb οπουδήποτε σε αυτό το παράθυρο ή επιλέξτε ένα αρχείο "
-"για να ελέγξετε τις εξαρτήσεις πριν από την εγκατάσταση."
+#: src/anduinos_deb_installer/window.py:274
+msgid "Drop a .deb file here or choose one to inspect."
+msgstr "Αποθέστε ένα αρχείο .deb εδώ ή επιλέξτε ένα για έλεγχο."
 
-#: src/anduinos_deb_installer/window.py:263
-#: src/anduinos_deb_installer/window.py:305
-msgid "Choose a .deb Package"
-msgstr "Επιλογή πακέτου .deb"
+#: src/anduinos_deb_installer/window.py:282
+#: src/anduinos_deb_installer/window.py:316
+msgid "Open .deb File"
+msgstr "Άνοιγμα αρχείου .deb"
 
-#: src/anduinos_deb_installer/window.py:288
+#: src/anduinos_deb_installer/window.py:307
 msgid "Inspecting package…"
 msgstr "Έλεγχος πακέτου…"
 
-#: src/anduinos_deb_installer/window.py:296
-msgid "Reading package metadata and checking APT dependencies"
-msgstr "Ανάγνωση μεταδεδομένων πακέτου και έλεγχος εξαρτήσεων APT"
-
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:318
 msgid "Debian Packages (*.deb)"
 msgstr "Πακέτα Debian (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:331
+#: src/anduinos_deb_installer/window.py:342
 #, python-format
 msgid "Inspecting %s…"
 msgstr "Έλεγχος του %s…"
 
-#: src/anduinos_deb_installer/window.py:359
-msgid "Ready to Install"
-msgstr "Έτοιμο για εγκατάσταση"
+#: src/anduinos_deb_installer/window.py:379
+msgid "Removes Packages"
+msgstr "Αφαιρεί πακέτα"
 
-#: src/anduinos_deb_installer/window.py:361
-msgid "Install Package"
-msgstr "Εγκατάσταση πακέτου"
+#: src/anduinos_deb_installer/window.py:381
+#: src/anduinos_deb_installer/window.py:532
+msgid "Install"
+msgstr "Εγκατάσταση"
 
-#: src/anduinos_deb_installer/window.py:367
-msgid "Upgrade Available"
-msgstr "Διαθέσιμη αναβάθμιση"
+#: src/anduinos_deb_installer/window.py:387
+#: src/anduinos_deb_installer/window.py:389
+#: src/anduinos_deb_installer/window.py:535
+msgid "Upgrade"
+msgstr "Αναβάθμιση"
 
-#: src/anduinos_deb_installer/window.py:369
-msgid "Upgrade Package"
-msgstr "Αναβάθμιση πακέτου"
+#: src/anduinos_deb_installer/window.py:395
+msgid "Already Installed"
+msgstr "Ήδη εγκατεστημένο"
 
-#: src/anduinos_deb_installer/window.py:375
-msgid "Same Version Installed"
-msgstr "Εγκατεστημένη η ίδια έκδοση"
+#: src/anduinos_deb_installer/window.py:397
+msgid "Reinstall"
+msgstr "Επανεγκατάσταση"
 
-#: src/anduinos_deb_installer/window.py:377
-msgid "Reinstall Package"
-msgstr "Επανεγκατάσταση πακέτου"
+#: src/anduinos_deb_installer/window.py:403
+#: src/anduinos_deb_installer/window.py:405
+msgid "Downgrade"
+msgstr "Υποβάθμιση"
 
-#: src/anduinos_deb_installer/window.py:383
-msgid "Older Version (Downgrade)"
-msgstr "Παλαιότερη έκδοση (Υποβάθμιση)"
-
-#: src/anduinos_deb_installer/window.py:385
-msgid "Downgrade Package"
-msgstr "Υποβάθμιση πακέτου"
-
-#: src/anduinos_deb_installer/window.py:391
+#: src/anduinos_deb_installer/window.py:411
 msgid "Incompatible Architecture"
 msgstr "Ασύμβατη αρχιτεκτονική"
 
-#: src/anduinos_deb_installer/window.py:393
-#: src/anduinos_deb_installer/window.py:401
-#: src/anduinos_deb_installer/window.py:408
-msgid "Cannot Install"
-msgstr "Αδύνατη η εγκατάσταση"
-
-#: src/anduinos_deb_installer/window.py:399
+#: src/anduinos_deb_installer/window.py:419
 msgid "Missing Dependencies"
 msgstr "Ελλιπείς εξαρτήσεις"
 
-#: src/anduinos_deb_installer/window.py:406
+#: src/anduinos_deb_installer/window.py:426
 msgid "Invalid Package"
 msgstr "Μη έγκυρο πακέτο"
 
-#: src/anduinos_deb_installer/window.py:420
-msgid "This computer"
-msgstr "Αυτός ο υπολογιστής"
+#: src/anduinos_deb_installer/window.py:440
+msgid "Installed"
+msgstr "Εγκατεστημένο"
 
-#: src/anduinos_deb_installer/window.py:425
-msgid "Not installed"
-msgstr "Μη εγκατεστημένο"
+#: src/anduinos_deb_installer/window.py:475
+msgid "New"
+msgstr "Νέο"
 
-#: src/anduinos_deb_installer/window.py:463
-msgid "Selected package"
-msgstr "Επιλεγμένο πακέτο"
+#: src/anduinos_deb_installer/window.py:477
+msgid "Older"
+msgstr "Παλαιότερο"
 
 #: src/anduinos_deb_installer/window.py:479
-msgid "All architectures"
-msgstr "Όλες οι αρχιτεκτονικές"
+msgid "Package"
+msgstr "Πακέτο"
 
-#: src/anduinos_deb_installer/window.py:504
+#: src/anduinos_deb_installer/window.py:510
 #, python-format
 msgid "%d missing"
 msgstr "Λείπουν: %d"
 
-#: src/anduinos_deb_installer/window.py:505
+#: src/anduinos_deb_installer/window.py:511
 msgid "Unsatisfied"
 msgstr "Μη ικανοποιημένες"
 
-#: src/anduinos_deb_installer/window.py:507
-msgid "Blocked"
-msgstr "Αποκλεισμένο"
-
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:515
 #, python-format
 msgid "+%d install"
 msgstr "+%d εγκατάσταση"
 
-#: src/anduinos_deb_installer/window.py:513
+#: src/anduinos_deb_installer/window.py:517
 #, python-format
 msgid "%d upgrade"
 msgstr "Αναβάθμιση: %d"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:519
 #, python-format
 msgid "%d remove"
 msgstr "Αφαίρεση: %d"
 
-#: src/anduinos_deb_installer/window.py:517
-msgid "All satisfied"
-msgstr "Όλες ικανοποιημένες"
+#: src/anduinos_deb_installer/window.py:521
+msgid "Satisfied"
+msgstr "Ικανοποιημένες"
 
-#: src/anduinos_deb_installer/window.py:526
-msgid "Install"
-msgstr "Εγκατάσταση"
-
-#: src/anduinos_deb_installer/window.py:529
-msgid "Upgrade"
-msgstr "Αναβάθμιση"
-
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:538
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#: src/anduinos_deb_installer/window.py:630
+#: src/anduinos_deb_installer/window.py:549
+msgid "All architectures"
+msgstr "Όλες οι αρχιτεκτονικές"
+
+#: src/anduinos_deb_installer/window.py:646
+#: src/anduinos_deb_installer/window.py:693
 msgid "Maintainer"
 msgstr "Συντηρητής"
 
-#: src/anduinos_deb_installer/window.py:632
-msgid "Installed size"
-msgstr "Μέγεθος εγκατάστασης"
-
-#: src/anduinos_deb_installer/window.py:634
+#: src/anduinos_deb_installer/window.py:651
+#: src/anduinos_deb_installer/window.py:668
 msgid "Dependencies"
 msgstr "Εξαρτήσεις"
 
-#: src/anduinos_deb_installer/window.py:637
-msgid "Additional download"
-msgstr "Πρόσθετη λήψη"
-
-#: src/anduinos_deb_installer/window.py:640
-msgid "Section"
-msgstr "Ενότητα"
-
-#: src/anduinos_deb_installer/window.py:650
-msgid "Package changes"
-msgstr "Αλλαγές πακέτων"
-
-#: src/anduinos_deb_installer/window.py:651
-#, python-format
-msgid "%d additional package change(s)"
-msgstr "Επιπλέον αλλαγές πακέτων: %d"
-
-#: src/anduinos_deb_installer/window.py:653
-#, python-format
-msgid "%d unsatisfied dependency(s)"
-msgstr "Μη ικανοποιημένες εξαρτήσεις: %d"
-
-#: src/anduinos_deb_installer/window.py:664
+#: src/anduinos_deb_installer/window.py:662
 msgid "Missing"
 msgstr "Λείπει"
 
-#: src/anduinos_deb_installer/window.py:673
-msgid "Description & technical details"
-msgstr "Περιγραφή και τεχνικές λεπτομέρειες"
+#: src/anduinos_deb_installer/window.py:672
+msgid "Details"
+msgstr "Λεπτομέρειες"
 
-#: src/anduinos_deb_installer/window.py:699
-msgid "SHA-256 checksum"
-msgstr "Άθροισμα ελέγχου SHA-256"
+#: src/anduinos_deb_installer/window.py:689
+msgid "Section"
+msgstr "Ενότητα"
 
-#: src/anduinos_deb_installer/window.py:736
-msgid "Choose Another File"
-msgstr "Επιλογή άλλου αρχείου"
+#: src/anduinos_deb_installer/window.py:691
+msgid "File size"
+msgstr "Μέγεθος αρχείου"
+
+#: src/anduinos_deb_installer/window.py:713
+msgid "SHA-256"
+msgstr "SHA-256"
 
 #: src/anduinos_deb_installer/window.py:752
+msgid "Open Another File"
+msgstr "Άνοιγμα άλλου αρχείου"
+
+#: src/anduinos_deb_installer/window.py:771
 msgid "Privileged installation helper is not installed yet."
 msgstr "Ο προνομιούχος βοηθός εγκατάστασης δεν έχει εγκατασταθεί ακόμα."

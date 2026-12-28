@@ -6,8 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
-"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:15+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
+"packages/-/issues\n"
+"POT-Creation-Date: 2026-12-28 20:39+0000\n"
 "PO-Revision-Date: 2026-12-28 20:15+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -17,29 +18,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_deb_installer/inspector.py:165
+#: src/anduinos_deb_installer/inspector.py:217
 msgid "The selected package file could not be found."
 msgstr "Den valda paketfilen kunde inte hittas."
 
-#: src/anduinos_deb_installer/inspector.py:173
+#: src/anduinos_deb_installer/inspector.py:225
 msgid "The selected path is not a regular .deb package file."
 msgstr "Den valda sökvägen är inte en vanlig .deb-paketfil."
 
-#: src/anduinos_deb_installer/inspector.py:186
+#: src/anduinos_deb_installer/inspector.py:238
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "Kunde inte läsa paketfilen: %s"
 
-#: src/anduinos_deb_installer/inspector.py:195
+#: src/anduinos_deb_installer/inspector.py:247
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "Den här filen är inte ett giltigt Debian-paketarkiv (.deb)."
 
-#: src/anduinos_deb_installer/inspector.py:207
+#: src/anduinos_deb_installer/inspector.py:259
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "Detta .deb-paket verkar vara skadat eller ofullständigt (%s)."
 
-#: src/anduinos_deb_installer/inspector.py:222
+#: src/anduinos_deb_installer/inspector.py:274
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
@@ -47,7 +48,7 @@ msgstr ""
 "Det här paketet saknar nödvändig Debian-metadata (Package, Version eller "
 "Architecture)."
 
-#: src/anduinos_deb_installer/inspector.py:254
+#: src/anduinos_deb_installer/inspector.py:306
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -56,17 +57,17 @@ msgstr ""
 "Det här paketet är byggt för %(pkg_arch)s, vilket inte är kompatibelt med "
 "den här datorn (%(host_arch)s)."
 
-#: src/anduinos_deb_installer/inspector.py:290
+#: src/anduinos_deb_installer/inspector.py:345
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "Nödvändiga beroenden kunde inte uppfyllas: %s"
 
-#: src/anduinos_deb_installer/inspector.py:292
+#: src/anduinos_deb_installer/inspector.py:347
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "Beroendekontroll misslyckades: %s"
 
-#: src/anduinos_deb_installer/inspector.py:294
+#: src/anduinos_deb_installer/inspector.py:349
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
@@ -74,7 +75,7 @@ msgstr ""
 "Det här paketet kan inte installeras på grund av ouppfyllda beroenden eller "
 "paketkonflikter."
 
-#: src/anduinos_deb_installer/inspector.py:377
+#: src/anduinos_deb_installer/inspector.py:432
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -83,7 +84,7 @@ msgstr ""
 "Installation av det här paketet kommer att ta bort %d befintliga paket. "
 "Granska paketändringarna innan du fortsätter."
 
-#: src/anduinos_deb_installer/inspector.py:380
+#: src/anduinos_deb_installer/inspector.py:435
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
@@ -92,212 +93,172 @@ msgstr ""
 "orsaka kompatibilitetsproblem."
 
 #: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:113
+#: src/anduinos_deb_installer/window.py:114
 msgid "Package Installer"
 msgstr "Paketinstallerare"
 
-#: src/anduinos_deb_installer/window.py:119
+#: src/anduinos_deb_installer/window.py:120
 msgid "Open another .deb package"
 msgstr "Öppna ett annat .deb-paket"
 
-#: src/anduinos_deb_installer/window.py:148
-msgid "Install local packages only from sources you trust."
-msgstr "Installera endast lokala paket från källor du litar på."
+#: src/anduinos_deb_installer/window.py:165
+msgid "Only install packages from trusted sources."
+msgstr "Installera endast paket från betrodda källor."
 
-#: src/anduinos_deb_installer/window.py:247
-msgid "Install a Debian Package"
-msgstr "Installera ett Debian-paket"
+#: src/anduinos_deb_installer/window.py:266
+msgid "Install a Package"
+msgstr "Installera ett paket"
 
-#: src/anduinos_deb_installer/window.py:255
-msgid ""
-"Drop a .deb package anywhere in this window or choose a file to inspect "
-"dependencies before installing."
-msgstr ""
-"Släpp ett .deb-paket var som helst i det här fönstret eller välj en fil för "
-"att granska beroenden före installation."
+#: src/anduinos_deb_installer/window.py:274
+msgid "Drop a .deb file here or choose one to inspect."
+msgstr "Släpp en .deb-fil här eller välj en att granska."
 
-#: src/anduinos_deb_installer/window.py:263
-#: src/anduinos_deb_installer/window.py:305
-msgid "Choose a .deb Package"
-msgstr "Välj ett .deb-paket"
+#: src/anduinos_deb_installer/window.py:282
+#: src/anduinos_deb_installer/window.py:316
+msgid "Open .deb File"
+msgstr "Öppna .deb-fil"
 
-#: src/anduinos_deb_installer/window.py:288
+#: src/anduinos_deb_installer/window.py:307
 msgid "Inspecting package…"
 msgstr "Granskar paket…"
 
-#: src/anduinos_deb_installer/window.py:296
-msgid "Reading package metadata and checking APT dependencies"
-msgstr "Läser paketmetadata och kontrollerar APT-beroenden"
-
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:318
 msgid "Debian Packages (*.deb)"
 msgstr "Debian-paket (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:331
+#: src/anduinos_deb_installer/window.py:342
 #, python-format
 msgid "Inspecting %s…"
 msgstr "Granskar %s…"
 
-#: src/anduinos_deb_installer/window.py:359
-msgid "Ready to Install"
-msgstr "Redo att installera"
+#: src/anduinos_deb_installer/window.py:379
+msgid "Removes Packages"
+msgstr "Tar bort paket"
 
-#: src/anduinos_deb_installer/window.py:361
-msgid "Install Package"
-msgstr "Installera paket"
+#: src/anduinos_deb_installer/window.py:381
+#: src/anduinos_deb_installer/window.py:532
+msgid "Install"
+msgstr "Installera"
 
-#: src/anduinos_deb_installer/window.py:367
-msgid "Upgrade Available"
-msgstr "Uppgradering tillgänglig"
+#: src/anduinos_deb_installer/window.py:387
+#: src/anduinos_deb_installer/window.py:389
+#: src/anduinos_deb_installer/window.py:535
+msgid "Upgrade"
+msgstr "Uppgradera"
 
-#: src/anduinos_deb_installer/window.py:369
-msgid "Upgrade Package"
-msgstr "Uppgradera paket"
+#: src/anduinos_deb_installer/window.py:395
+msgid "Already Installed"
+msgstr "Redan installerat"
 
-#: src/anduinos_deb_installer/window.py:375
-msgid "Same Version Installed"
-msgstr "Samma version installerad"
+#: src/anduinos_deb_installer/window.py:397
+msgid "Reinstall"
+msgstr "Installera om"
 
-#: src/anduinos_deb_installer/window.py:377
-msgid "Reinstall Package"
-msgstr "Installera om paket"
+#: src/anduinos_deb_installer/window.py:403
+#: src/anduinos_deb_installer/window.py:405
+msgid "Downgrade"
+msgstr "Nedgradera"
 
-#: src/anduinos_deb_installer/window.py:383
-msgid "Older Version (Downgrade)"
-msgstr "Äldre version (nedgradering)"
-
-#: src/anduinos_deb_installer/window.py:385
-msgid "Downgrade Package"
-msgstr "Nedgradera paket"
-
-#: src/anduinos_deb_installer/window.py:391
+#: src/anduinos_deb_installer/window.py:411
 msgid "Incompatible Architecture"
 msgstr "Inkompatibel arkitektur"
 
-#: src/anduinos_deb_installer/window.py:393
-#: src/anduinos_deb_installer/window.py:401
-#: src/anduinos_deb_installer/window.py:408
-msgid "Cannot Install"
-msgstr "Kan inte installera"
-
-#: src/anduinos_deb_installer/window.py:399
+#: src/anduinos_deb_installer/window.py:419
 msgid "Missing Dependencies"
 msgstr "Saknade beroenden"
 
-#: src/anduinos_deb_installer/window.py:406
+#: src/anduinos_deb_installer/window.py:426
 msgid "Invalid Package"
 msgstr "Ogiltigt paket"
 
-#: src/anduinos_deb_installer/window.py:420
-msgid "This computer"
-msgstr "Den här datorn"
+#: src/anduinos_deb_installer/window.py:440
+msgid "Installed"
+msgstr "Installerad"
 
-#: src/anduinos_deb_installer/window.py:425
-msgid "Not installed"
-msgstr "Inte installerat"
+#: src/anduinos_deb_installer/window.py:475
+msgid "New"
+msgstr "Ny"
 
-#: src/anduinos_deb_installer/window.py:463
-msgid "Selected package"
-msgstr "Valt paket"
+#: src/anduinos_deb_installer/window.py:477
+msgid "Older"
+msgstr "Äldre"
 
 #: src/anduinos_deb_installer/window.py:479
-msgid "All architectures"
-msgstr "Alla arkitekturer"
+msgid "Package"
+msgstr "Paket"
 
-#: src/anduinos_deb_installer/window.py:504
+#: src/anduinos_deb_installer/window.py:510
 #, python-format
 msgid "%d missing"
 msgstr "%d saknas"
 
-#: src/anduinos_deb_installer/window.py:505
+#: src/anduinos_deb_installer/window.py:511
 msgid "Unsatisfied"
 msgstr "Ej uppfyllda"
 
-#: src/anduinos_deb_installer/window.py:507
-msgid "Blocked"
-msgstr "Blockerad"
-
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:515
 #, python-format
 msgid "+%d install"
 msgstr "+%d installera"
 
-#: src/anduinos_deb_installer/window.py:513
+#: src/anduinos_deb_installer/window.py:517
 #, python-format
 msgid "%d upgrade"
 msgstr "%d uppgradera"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:519
 #, python-format
 msgid "%d remove"
 msgstr "%d ta bort"
 
-#: src/anduinos_deb_installer/window.py:517
-msgid "All satisfied"
-msgstr "Alla uppfyllda"
+#: src/anduinos_deb_installer/window.py:521
+msgid "Satisfied"
+msgstr "Uppfyllda"
 
-#: src/anduinos_deb_installer/window.py:526
-msgid "Install"
-msgstr "Installera"
-
-#: src/anduinos_deb_installer/window.py:529
-msgid "Upgrade"
-msgstr "Uppgradera"
-
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:538
 msgid "Remove"
 msgstr "Ta bort"
 
-#: src/anduinos_deb_installer/window.py:630
+#: src/anduinos_deb_installer/window.py:549
+msgid "All architectures"
+msgstr "Alla arkitekturer"
+
+#: src/anduinos_deb_installer/window.py:646
+#: src/anduinos_deb_installer/window.py:693
 msgid "Maintainer"
 msgstr "Underhållare"
 
-#: src/anduinos_deb_installer/window.py:632
-msgid "Installed size"
-msgstr "Installerad storlek"
-
-#: src/anduinos_deb_installer/window.py:634
+#: src/anduinos_deb_installer/window.py:651
+#: src/anduinos_deb_installer/window.py:668
 msgid "Dependencies"
 msgstr "Beroenden"
 
-#: src/anduinos_deb_installer/window.py:637
-msgid "Additional download"
-msgstr "Ytterligare hämtning"
-
-#: src/anduinos_deb_installer/window.py:640
-msgid "Section"
-msgstr "Avsnitt"
-
-#: src/anduinos_deb_installer/window.py:650
-msgid "Package changes"
-msgstr "Paketändringar"
-
-#: src/anduinos_deb_installer/window.py:651
-#, python-format
-msgid "%d additional package change(s)"
-msgstr "%d ytterligare paketändring(ar)"
-
-#: src/anduinos_deb_installer/window.py:653
-#, python-format
-msgid "%d unsatisfied dependency(s)"
-msgstr "%d ouppfyllt beroende(n)"
-
-#: src/anduinos_deb_installer/window.py:664
+#: src/anduinos_deb_installer/window.py:662
 msgid "Missing"
 msgstr "Saknas"
 
-#: src/anduinos_deb_installer/window.py:673
-msgid "Description & technical details"
-msgstr "Beskrivning och teknisk information"
+#: src/anduinos_deb_installer/window.py:672
+msgid "Details"
+msgstr "Detaljer"
 
-#: src/anduinos_deb_installer/window.py:699
-msgid "SHA-256 checksum"
-msgstr "SHA-256-kontrollsumma"
+#: src/anduinos_deb_installer/window.py:689
+msgid "Section"
+msgstr "Avsnitt"
 
-#: src/anduinos_deb_installer/window.py:736
-msgid "Choose Another File"
-msgstr "Välj en annan fil"
+#: src/anduinos_deb_installer/window.py:691
+msgid "File size"
+msgstr "Filstorlek"
+
+#: src/anduinos_deb_installer/window.py:713
+msgid "SHA-256"
+msgstr "SHA-256"
 
 #: src/anduinos_deb_installer/window.py:752
+msgid "Open Another File"
+msgstr "Öppna en annan fil"
+
+#: src/anduinos_deb_installer/window.py:771
 msgid "Privileged installation helper is not installed yet."
-msgstr "Hjälpverktyget för installation med utökade rättigheter är inte installerat ännu."
+msgstr ""
+"Hjälpverktyget för installation med utökade rättigheter är inte installerat "
+"ännu."
