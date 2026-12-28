@@ -1,0 +1,452 @@
+"""Pure-Python + `python3-apt` local `.deb` inspector (ZERO GTK4 import).
+
+Validates `.deb` integrity, extracts Debian control metadata, enforces host/foreign
+architecture compatibility, compares against installed system versions, and previews
+exact APT dependency additions, upgrades, and conflicting removals.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+import hashlib
+import os
+import pathlib
+from typing import Any
+from urllib.parse import unquote, urlparse
+
+from .i18n import _
+from .models import DebReport, PackageChange
+
+_AR_MAGIC = b"!<arch>\n"
+
+
+def normalize_deb_path(raw: str) -> pathlib.Path:
+    """Normalize a local path or `file://` URI into a filesystem `Path`."""
+    text = (raw or "").strip()
+    if text.lower().startswith("file://"):
+        parsed = urlparse(text)
+        text = unquote(parsed.path)
+    return pathlib.Path(os.path.expanduser(text)).resolve() if text else pathlib.Path("")
+
+
+def format_bytes(size: int) -> str:
+    """Format byte counts into concise, human-readable units."""
+    val = max(0, int(size))
+    if val < 1024:
+        return f"{val} B"
+    if val < 1024 * 1024:
+        kb = val / 1024.0
+        return f"{kb:.0f} KB" if kb >= 10 else f"{kb:.1f} KB"
+    if val < 1024 * 1024 * 1024:
+        mb = val / (1024.0 * 1024.0)
+        return f"{mb:.1f} MB"
+    gb = val / (1024.0 * 1024.0 * 1024.0)
+    return f"{gb:.2f} GB"
+
+
+def parse_debian_description(raw_desc: str) -> tuple[str, str]:
+    """Split Debian `Description` field into `(one_line_summary, clean_body)`."""
+    if not raw_desc:
+        return "", ""
+    lines = raw_desc.splitlines()
+    summary = lines[0].strip() if lines else ""
+    body_lines: list[str] = []
+    for line in lines[1:]:
+        stripped = line.strip()
+        if stripped == ".":
+            body_lines.append("")
+        elif line.startswith(" "):
+            body_lines.append(line[1:].rstrip())
+        else:
+            body_lines.append(stripped)
+    body = "\n".join(body_lines).strip()
+    return summary, body
+
+
+def _compute_sha256(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(262144)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _parse_installed_size_bytes(raw_value: str) -> int:
+    text = (raw_value or "").strip()
+    if not text:
+        return 0
+    try:
+        kib = int(text)
+    except ValueError:
+        return 0
+    return max(0, kib * 1024)
+
+
+def _lookup_installed_version(cache: Any, pkg_name: str, deb_arch: str) -> str:
+    candidates = [pkg_name]
+    if deb_arch and deb_arch != "all":
+        candidates.append(f"{pkg_name}:{deb_arch}")
+    for key in candidates:
+        if key in cache:
+            pkg = cache[key]
+            if pkg.installed is not None:
+                return str(pkg.installed.version)
+    return ""
+
+
+def _read_control_fields(path: pathlib.Path) -> dict[str, str]:
+    import apt_inst
+    import apt_pkg
+
+    deb_file = apt_inst.DebFile(str(path))
+    raw_bytes = deb_file.control.extractdata("control")
+    raw_text = raw_bytes.decode("utf-8", errors="replace").rstrip() + "\n"
+    section = apt_pkg.TagSection(raw_text)
+    fields: dict[str, str] = {}
+    for key in (
+        "Package",
+        "Version",
+        "Architecture",
+        "Maintainer",
+        "Description",
+        "Homepage",
+        "Section",
+        "Installed-Size",
+        "Depends",
+        "Pre-Depends",
+        "Conflicts",
+        "Breaks",
+    ):
+        if key in section:
+            fields[key] = str(section[key]).strip()
+    return fields
+
+
+def _host_architectures(
+    host_arch: str | None,
+    supported_archs: Sequence[str] | None,
+) -> tuple[str, tuple[str, ...]]:
+    import apt_pkg
+
+    apt_pkg.init_config()
+    native = (host_arch or apt_pkg.config.get("APT::Architecture") or "amd64").strip()
+    if supported_archs is not None:
+        supported = tuple(dict.fromkeys(a.strip() for a in supported_archs if a and a.strip()))
+    else:
+        raw_list = [a.strip() for a in apt_pkg.get_architectures() if a and a.strip()]
+        if native not in raw_list:
+            raw_list.insert(0, native)
+        supported = tuple(dict.fromkeys(raw_list))
+    return native, supported
+
+
+def _or_group_has_candidate(
+    or_group: Sequence[tuple[str, str, str]],
+    apt_cache: Any,
+) -> bool:
+    import apt_pkg
+
+    for name, ver, op in or_group:
+        if name not in apt_cache:
+            continue
+        pkg = apt_cache[name]
+        cand = pkg.candidate or pkg.installed
+        if cand is None:
+            continue
+        if not op or not ver:
+            return True
+        if apt_pkg.check_dep(str(cand.version), op, ver):
+            return True
+    return False
+
+
+def _find_unsatisfiable_depends(deb_pkg: Any, apt_cache: Any) -> tuple[str, ...]:
+    """Return every dependency OR-group in `deb_pkg.depends` that APT cannot satisfy."""
+    missing: list[str] = []
+    for or_group in getattr(deb_pkg, "depends", ()) or ():
+        try:
+            if deb_pkg._is_or_group_satisfied(or_group):
+                continue
+        except Exception:
+            pass
+        if _or_group_has_candidate(or_group, apt_cache):
+            continue
+        formatted = " | ".join(
+            f"{name} ({op} {ver})" if op and ver else name
+            for name, ver, op in or_group
+        )
+        if formatted and formatted not in missing:
+            missing.append(formatted)
+    return tuple(missing)
+
+
+def inspect_deb(
+    raw_path: str | pathlib.Path,
+    *,
+    cache: Any | None = None,
+    host_arch: str | None = None,
+    supported_archs: Sequence[str] | None = None,
+    compute_checksum: bool = True,
+) -> DebReport:
+    """Inspect a local `.deb` file and produce a complete `DebReport`."""
+    path = normalize_deb_path(str(raw_path))
+    file_name = path.name or str(raw_path)
+
+    # 1. File existence & basic archive magic validation
+    if not str(raw_path).strip() or not path.exists():
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=0,
+            status="invalid",
+            error_message=_("The selected package file could not be found."),
+        )
+    if not path.is_file():
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=0,
+            status="invalid",
+            error_message=_("The selected path is not a regular .deb package file."),
+        )
+
+    try:
+        file_size = path.stat().st_size
+        with path.open("rb") as fh:
+            magic = fh.read(len(_AR_MAGIC))
+    except OSError as exc:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=0,
+            status="invalid",
+            error_message=_("Could not read package file: %s") % str(exc),
+        )
+
+    if file_size == 0 or magic != _AR_MAGIC:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status="invalid",
+            error_message=_("This file is not a valid Debian (.deb) package archive."),
+        )
+
+    # 2. Extract Debian control metadata safely via apt_inst
+    try:
+        fields = _read_control_fields(path)
+    except Exception as exc:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status="invalid",
+            error_message=_("This .deb package appears to be corrupted or incomplete (%s).") % str(exc),
+        )
+
+    pkg_name = fields.get("Package", "").strip()
+    deb_version = fields.get("Version", "").strip()
+    deb_arch = fields.get("Architecture", "").strip()
+    if not pkg_name or not deb_version or not deb_arch:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status="invalid",
+            package_name=pkg_name,
+            version=deb_version,
+            architecture=deb_arch,
+            error_message=_("This package is missing required Debian metadata (Package, Version, or Architecture)."),
+        )
+
+    summary, description = parse_debian_description(fields.get("Description", ""))
+    maintainer = fields.get("Maintainer", "")
+    homepage = fields.get("Homepage", "")
+    section = fields.get("Section", "")
+    installed_size = _parse_installed_size_bytes(fields.get("Installed-Size", ""))
+    sha256 = _compute_sha256(path) if compute_checksum else ""
+
+    native_arch, supported = _host_architectures(host_arch, supported_archs)
+
+    # 3. Strict architecture compatibility gate (before touching APT dependency solver)
+    if deb_arch != "all" and deb_arch != native_arch and deb_arch not in supported:
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status="incompatible_arch",
+            package_name=pkg_name,
+            version=deb_version,
+            architecture=deb_arch,
+            host_architecture=native_arch,
+            supported_architectures=supported,
+            summary=summary,
+            description=description,
+            maintainer=maintainer,
+            homepage=homepage,
+            section=section,
+            sha256=sha256,
+            installed_size_bytes=installed_size,
+            error_message=_(
+                "This package is built for %(pkg_arch)s, which is not compatible with this computer (%(host_arch)s)."
+            )
+            % {"pkg_arch": deb_arch, "host_arch": native_arch},
+        )
+
+    # 4. Open APT cache, compare against installed version, and preview dependency resolution
+    import apt
+    import apt.debfile
+    import apt_pkg
+
+    owns_cache = cache is None
+    apt_cache = apt.Cache() if owns_cache else cache
+    assert apt_cache is not None
+    try:
+        if not owns_cache:
+            apt_cache.clear()
+
+        installed_version = _lookup_installed_version(apt_cache, pkg_name, deb_arch)
+        if not installed_version:
+            base_status = "install"
+        else:
+            cmp_res = apt_pkg.version_compare(deb_version, installed_version)
+            if cmp_res > 0:
+                base_status = "upgrade"
+            elif cmp_res == 0:
+                base_status = "reinstall"
+            else:
+                base_status = "downgrade"
+
+        deb_pkg = apt.debfile.DebPackage(str(path), cache=apt_cache)
+        # Allow downgrades through the solver so we still validate real conflicts,
+        # reverse-dependency breakage, and dependency satisfaction while showing an
+        # explicit downgrade warning to the user.
+        deps_ok = bool(deb_pkg.check(allow_downgrade=True))
+
+        if not deps_ok:
+            missing = _find_unsatisfiable_depends(deb_pkg, apt_cache)
+            raw_failure = str(getattr(deb_pkg, "_failure_string", "") or "").strip()
+            if missing:
+                err_msg = _("Required dependencies could not be satisfied: %s") % ", ".join(missing)
+            elif raw_failure:
+                err_msg = _("Dependency check failed: %s") % raw_failure
+            else:
+                err_msg = _("This package cannot be installed because of unsatisfied dependencies or package conflicts.")
+            return DebReport(
+                file_path=str(path),
+                file_name=file_name,
+                file_size_bytes=file_size,
+                status="broken_deps",
+                package_name=pkg_name,
+                version=deb_version,
+                architecture=deb_arch,
+                host_architecture=native_arch,
+                supported_architectures=supported,
+                installed_version=installed_version,
+                summary=summary,
+                description=description,
+                maintainer=maintainer,
+                homepage=homepage,
+                section=section,
+                sha256=sha256,
+                installed_size_bytes=installed_size,
+                missing_deps=missing,
+                error_message=err_msg,
+            )
+
+        req_install, req_remove, _unauth = deb_pkg.required_changes
+        self_names = {pkg_name}
+        if deb_arch and deb_arch != "all":
+            self_names.add(f"{pkg_name}:{deb_arch}")
+
+        to_install: list[PackageChange] = []
+        to_upgrade: list[PackageChange] = []
+        to_remove: list[PackageChange] = []
+        download_bytes = 0
+
+        for dep_name in sorted(req_install):
+            if dep_name in self_names:
+                continue
+            cand_ver = ""
+            inst_ver = ""
+            dl_size = 0
+            if dep_name in apt_cache:
+                p = apt_cache[dep_name]
+                if p.installed is not None:
+                    inst_ver = str(p.installed.version)
+                if p.candidate is not None:
+                    cand_ver = str(p.candidate.version)
+                    dl_size = int(getattr(p.candidate, "size", 0) or 0)
+            download_bytes += dl_size
+            if inst_ver:
+                to_upgrade.append(
+                    PackageChange(
+                        name=dep_name,
+                        action="upgrade",
+                        current_version=inst_ver,
+                        target_version=cand_ver,
+                        size_bytes=dl_size,
+                    )
+                )
+            else:
+                to_install.append(
+                    PackageChange(
+                        name=dep_name,
+                        action="install",
+                        target_version=cand_ver,
+                        size_bytes=dl_size,
+                    )
+                )
+
+        for rem_name in sorted(req_remove):
+            if rem_name in self_names:
+                continue
+            inst_ver = ""
+            if rem_name in apt_cache and apt_cache[rem_name].installed is not None:
+                inst_ver = str(apt_cache[rem_name].installed.version)
+            to_remove.append(PackageChange(name=rem_name, action="remove", current_version=inst_ver))
+
+        try:
+            extra_disk = max(0, int(apt_cache.required_space))
+        except Exception:
+            extra_disk = 0
+
+        warning = ""
+        if to_remove:
+            warning = _(
+                "Installing this package will remove %d existing package(s). Review the package changes before continuing."
+            ) % len(to_remove)
+        elif base_status == "downgrade":
+            warning = _("Installing an older version than the one currently installed may cause compatibility issues.")
+
+        return DebReport(
+            file_path=str(path),
+            file_name=file_name,
+            file_size_bytes=file_size,
+            status=base_status,
+            package_name=pkg_name,
+            version=deb_version,
+            architecture=deb_arch,
+            host_architecture=native_arch,
+            supported_architectures=supported,
+            installed_version=installed_version,
+            summary=summary,
+            description=description,
+            maintainer=maintainer,
+            homepage=homepage,
+            section=section,
+            sha256=sha256,
+            installed_size_bytes=installed_size,
+            download_size_bytes=download_bytes,
+            extra_disk_bytes=extra_disk,
+            to_install=tuple(to_install),
+            to_upgrade=tuple(to_upgrade),
+            to_remove=tuple(to_remove),
+            warning_message=warning,
+        )
+    finally:
+        if owns_cache:
+            apt_cache.close()

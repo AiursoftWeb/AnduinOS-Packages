@@ -1,0 +1,303 @@
+# Romanian translations for anduinos-deb-installer.
+# Copyright (C) 2026 AnduinOS contributors
+# This file is distributed under the same license as the anduinos-deb-installer package.
+# AnduinOS Team <anduin@aiursoft.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-deb-installer 0.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-28 20:15+0000\n"
+"PO-Revision-Date: 2026-12-28 20:15+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: Romanian <ro@li.org>\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+#: src/anduinos_deb_installer/inspector.py:165
+msgid "The selected package file could not be found."
+msgstr "Fișierul de pachet selectat nu a putut fi găsit."
+
+#: src/anduinos_deb_installer/inspector.py:173
+msgid "The selected path is not a regular .deb package file."
+msgstr "Calea selectată nu este un fișier de pachet .deb obișnuit."
+
+#: src/anduinos_deb_installer/inspector.py:186
+#, python-format
+msgid "Could not read package file: %s"
+msgstr "Nu s-a putut citi fișierul de pachet: %s"
+
+#: src/anduinos_deb_installer/inspector.py:195
+msgid "This file is not a valid Debian (.deb) package archive."
+msgstr "Acest fișier nu este o arhivă de pachet Debian (.deb) validă."
+
+#: src/anduinos_deb_installer/inspector.py:207
+#, python-format
+msgid "This .deb package appears to be corrupted or incomplete (%s)."
+msgstr "Acest pachet .deb pare să fie corupt sau incomplet (%s)."
+
+#: src/anduinos_deb_installer/inspector.py:222
+msgid ""
+"This package is missing required Debian metadata (Package, Version, or "
+"Architecture)."
+msgstr ""
+"Acestui pachet îi lipsesc metadatele Debian necesare (Package, Version sau "
+"Architecture)."
+
+#: src/anduinos_deb_installer/inspector.py:254
+#, python-format
+msgid ""
+"This package is built for %(pkg_arch)s, which is not compatible with this "
+"computer (%(host_arch)s)."
+msgstr ""
+"Acest pachet este compilat pentru %(pkg_arch)s, ceea ce nu este compatibil "
+"cu acest computer (%(host_arch)s)."
+
+#: src/anduinos_deb_installer/inspector.py:290
+#, python-format
+msgid "Required dependencies could not be satisfied: %s"
+msgstr "Dependențele necesare nu au putut fi satisfăcute: %s"
+
+#: src/anduinos_deb_installer/inspector.py:292
+#, python-format
+msgid "Dependency check failed: %s"
+msgstr "Verificarea dependențelor a eșuat: %s"
+
+#: src/anduinos_deb_installer/inspector.py:294
+msgid ""
+"This package cannot be installed because of unsatisfied dependencies or "
+"package conflicts."
+msgstr ""
+"Acest pachet nu poate fi instalat din cauza dependențelor nesatisfăcute sau "
+"a conflictelor între pachete."
+
+#: src/anduinos_deb_installer/inspector.py:377
+#, python-format
+msgid ""
+"Installing this package will remove %d existing package(s). Review the "
+"package changes before continuing."
+msgstr ""
+"Instalarea acestui pachet va elimina %d pachet(e) existent(e). Verificați "
+"modificările de pachete înainte de a continua."
+
+#: src/anduinos_deb_installer/inspector.py:380
+msgid ""
+"Installing an older version than the one currently installed may cause "
+"compatibility issues."
+msgstr ""
+"Instalarea unei versiuni mai vechi decât cea instalată în prezent poate "
+"cauza probleme de compatibilitate."
+
+#: src/anduinos_deb_installer/window.py:80
+#: src/anduinos_deb_installer/window.py:113
+msgid "Package Installer"
+msgstr "Instalator de pachete"
+
+#: src/anduinos_deb_installer/window.py:119
+msgid "Open another .deb package"
+msgstr "Deschide alt pachet .deb"
+
+#: src/anduinos_deb_installer/window.py:148
+msgid "Install local packages only from sources you trust."
+msgstr "Instalați pachete locale numai din surse de încredere."
+
+#: src/anduinos_deb_installer/window.py:247
+msgid "Install a Debian Package"
+msgstr "Instalează un pachet Debian"
+
+#: src/anduinos_deb_installer/window.py:255
+msgid ""
+"Drop a .deb package anywhere in this window or choose a file to inspect "
+"dependencies before installing."
+msgstr ""
+"Trageți un pachet .deb oriunde în această fereastră sau alegeți un fișier "
+"pentru a inspecta dependențele înainte de instalare."
+
+#: src/anduinos_deb_installer/window.py:263
+#: src/anduinos_deb_installer/window.py:305
+msgid "Choose a .deb Package"
+msgstr "Alegeți un pachet .deb"
+
+#: src/anduinos_deb_installer/window.py:288
+msgid "Inspecting package…"
+msgstr "Se inspectează pachetul…"
+
+#: src/anduinos_deb_installer/window.py:296
+msgid "Reading package metadata and checking APT dependencies"
+msgstr "Se citesc metadatele pachetului și se verifică dependențele APT"
+
+#: src/anduinos_deb_installer/window.py:307
+msgid "Debian Packages (*.deb)"
+msgstr "Pachete Debian (*.deb)"
+
+#: src/anduinos_deb_installer/window.py:331
+#, python-format
+msgid "Inspecting %s…"
+msgstr "Se inspectează %s…"
+
+#: src/anduinos_deb_installer/window.py:359
+msgid "Ready to Install"
+msgstr "Gata de instalare"
+
+#: src/anduinos_deb_installer/window.py:361
+msgid "Install Package"
+msgstr "Instalează pachetul"
+
+#: src/anduinos_deb_installer/window.py:367
+msgid "Upgrade Available"
+msgstr "Actualizare disponibilă"
+
+#: src/anduinos_deb_installer/window.py:369
+msgid "Upgrade Package"
+msgstr "Actualizează pachetul"
+
+#: src/anduinos_deb_installer/window.py:375
+msgid "Same Version Installed"
+msgstr "Aceeași versiune este instalată"
+
+#: src/anduinos_deb_installer/window.py:377
+msgid "Reinstall Package"
+msgstr "Reinstalează pachetul"
+
+#: src/anduinos_deb_installer/window.py:383
+msgid "Older Version (Downgrade)"
+msgstr "Versiune mai veche (retrogradare)"
+
+#: src/anduinos_deb_installer/window.py:385
+msgid "Downgrade Package"
+msgstr "Retrogradează pachetul"
+
+#: src/anduinos_deb_installer/window.py:391
+msgid "Incompatible Architecture"
+msgstr "Arhitectură incompatibilă"
+
+#: src/anduinos_deb_installer/window.py:393
+#: src/anduinos_deb_installer/window.py:401
+#: src/anduinos_deb_installer/window.py:408
+msgid "Cannot Install"
+msgstr "Nu se poate instala"
+
+#: src/anduinos_deb_installer/window.py:399
+msgid "Missing Dependencies"
+msgstr "Dependențe lipsă"
+
+#: src/anduinos_deb_installer/window.py:406
+msgid "Invalid Package"
+msgstr "Pachet nevalid"
+
+#: src/anduinos_deb_installer/window.py:420
+msgid "This computer"
+msgstr "Acest computer"
+
+#: src/anduinos_deb_installer/window.py:425
+msgid "Not installed"
+msgstr "Neinstalat"
+
+#: src/anduinos_deb_installer/window.py:463
+msgid "Selected package"
+msgstr "Pachet selectat"
+
+#: src/anduinos_deb_installer/window.py:479
+msgid "All architectures"
+msgstr "Toate arhitecturile"
+
+#: src/anduinos_deb_installer/window.py:504
+#, python-format
+msgid "%d missing"
+msgstr "%d lipsă"
+
+#: src/anduinos_deb_installer/window.py:505
+msgid "Unsatisfied"
+msgstr "Nesatisfăcute"
+
+#: src/anduinos_deb_installer/window.py:507
+msgid "Blocked"
+msgstr "Blocat"
+
+#: src/anduinos_deb_installer/window.py:511
+#, python-format
+msgid "+%d install"
+msgstr "+%d de instalat"
+
+#: src/anduinos_deb_installer/window.py:513
+#, python-format
+msgid "%d upgrade"
+msgstr "%d de actualizat"
+
+#: src/anduinos_deb_installer/window.py:515
+#, python-format
+msgid "%d remove"
+msgstr "%d de eliminat"
+
+#: src/anduinos_deb_installer/window.py:517
+msgid "All satisfied"
+msgstr "Toate satisfăcute"
+
+#: src/anduinos_deb_installer/window.py:526
+msgid "Install"
+msgstr "Instalare"
+
+#: src/anduinos_deb_installer/window.py:529
+msgid "Upgrade"
+msgstr "Actualizare"
+
+#: src/anduinos_deb_installer/window.py:532
+msgid "Remove"
+msgstr "Eliminare"
+
+#: src/anduinos_deb_installer/window.py:630
+msgid "Maintainer"
+msgstr "Întreținător"
+
+#: src/anduinos_deb_installer/window.py:632
+msgid "Installed size"
+msgstr "Dimensiune instalată"
+
+#: src/anduinos_deb_installer/window.py:634
+msgid "Dependencies"
+msgstr "Dependențe"
+
+#: src/anduinos_deb_installer/window.py:637
+msgid "Additional download"
+msgstr "Descărcare suplimentară"
+
+#: src/anduinos_deb_installer/window.py:640
+msgid "Section"
+msgstr "Secțiune"
+
+#: src/anduinos_deb_installer/window.py:650
+msgid "Package changes"
+msgstr "Modificări de pachete"
+
+#: src/anduinos_deb_installer/window.py:651
+#, python-format
+msgid "%d additional package change(s)"
+msgstr "%d modificări suplimentare de pachete"
+
+#: src/anduinos_deb_installer/window.py:653
+#, python-format
+msgid "%d unsatisfied dependency(s)"
+msgstr "%d dependențe nesatisfăcute"
+
+#: src/anduinos_deb_installer/window.py:664
+msgid "Missing"
+msgstr "Lipsă"
+
+#: src/anduinos_deb_installer/window.py:673
+msgid "Description & technical details"
+msgstr "Descriere și detalii tehnice"
+
+#: src/anduinos_deb_installer/window.py:699
+msgid "SHA-256 checksum"
+msgstr "Sumă de control SHA-256"
+
+#: src/anduinos_deb_installer/window.py:736
+msgid "Choose Another File"
+msgstr "Alegeți alt fișier"
+
+#: src/anduinos_deb_installer/window.py:752
+msgid "Privileged installation helper is not installed yet."
+msgstr "Asistentul de instalare cu privilegii nu este încă instalat."

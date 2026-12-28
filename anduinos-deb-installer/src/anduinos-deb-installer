@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""AnduinOS Package Installer (`anduinos-deb-installer`) CLI & GTK4 launcher."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from anduinos_deb_installer import APP_ID, APP_NAME, __version__
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="anduinos-deb-installer",
+        description="AnduinOS Package Installer — inspect and install local Debian (.deb) packages.",
+    )
+    parser.add_argument("--version", action="store_true", help="Print version and exit")
+    parser.add_argument(
+        "--inspect",
+        action="store_true",
+        help="Inspect the given .deb file headlessly without importing GTK4",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Format --inspect output as JSON",
+    )
+    parser.add_argument(
+        "--color-scheme",
+        choices=("dark", "light"),
+        default=None,
+        help="Override system dark/light preference for this session",
+    )
+    parser.add_argument("file", nargs="?", default=None, help="Path or file:// URI to a local .deb package")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
+    args, extra = parser.parse_known_args(argv)
+
+    if args.version:
+        print(f"{APP_NAME} ({APP_ID}) {__version__}")
+        return 0
+
+    target = args.file
+    if not target:
+        for tok in extra:
+            if tok and not tok.startswith("-"):
+                target = tok
+                break
+
+    if args.inspect:
+        from anduinos_deb_installer.inspector import inspect_deb
+
+        if not target:
+            print("Error: --inspect requires a .deb file path.", file=sys.stderr)
+            return 2
+        report = inspect_deb(target)
+        if args.json:
+            print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            print(f"Package: {report.package_name or report.file_name}")
+            print(f"Version: {report.version or '-'}")
+            print(f"Architecture: {report.architecture or '-'}")
+            print(f"Status: {report.status}")
+            if report.installed_version:
+                print(f"Installed: {report.installed_version}")
+            if report.error_message:
+                print(f"Error: {report.error_message}")
+            elif report.warning_message:
+                print(f"Warning: {report.warning_message}")
+        return 0 if report.can_install else 1
+
+    # Lazy-import GTK4/Libadwaita only when opening the graphical window
+    from anduinos_deb_installer.window import run_gui
+
+    raw_argv = [target] if target else []
+    if args.color_scheme:
+        raw_argv = ["--color-scheme", args.color_scheme, *raw_argv]
+    return run_gui(initial_file=target, color_scheme=args.color_scheme, raw_argv=raw_argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
