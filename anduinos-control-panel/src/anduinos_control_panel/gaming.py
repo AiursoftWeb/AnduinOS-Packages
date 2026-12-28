@@ -866,11 +866,13 @@ def create_gaming_window(owner):
             self.gpu_button.set_sensitive(enabled)
             self.controller_fix_button.set_sensitive(enabled)
             self.xbox_button.set_sensitive(enabled)
-            self.bottles_button.set_sensitive(enabled)
             self.gamemode_primary_button.set_sensitive(enabled)
             x86_ok = bool(state and state.is_x86_64)
             self.steam_button.set_sensitive(
                 enabled and (x86_ok or bool(state and state.steam_flatpak_installed))
+            )
+            self.bottles_button.set_sensitive(
+                enabled and (x86_ok or bool(state and state.bottles_flatpak_installed))
             )
             self.protonup_button.set_sensitive(
                 enabled and (x86_ok or bool(state and state.protonup_flatpak_installed))
@@ -1070,7 +1072,7 @@ def create_gaming_window(owner):
                 )
                 self._refresh_flatpak_row(
                     installed=state.bottles_flatpak_installed,
-                    supported=True,
+                    supported=state.is_x86_64,
                     pill=self.bottles_pill,
                     button=self.bottles_button,
                 )

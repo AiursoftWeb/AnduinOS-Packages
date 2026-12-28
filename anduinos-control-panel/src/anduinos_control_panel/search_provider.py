@@ -13,8 +13,11 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 from .model import (
+    BOTTLES_APP_ID,
     OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
+    flatpak_installed,
+    is_x86_64_host,
     package_installed,
     store_installed_apps_command,
 )
@@ -76,6 +79,10 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
     ):
         return False
     if topic.identifier in PRO_ONLY_TOPICS and not is_system_licensed():
+        return False
+    if topic.identifier == "compatibility.windows" and not (
+        is_x86_64_host() or flatpak_installed(BOTTLES_APP_ID)
+    ):
         return False
     if not topic.availability_command:
         return True

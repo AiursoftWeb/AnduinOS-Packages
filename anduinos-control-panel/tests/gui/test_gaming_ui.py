@@ -151,7 +151,8 @@ class GamingUiTests(unittest.TestCase):
         )
         self.assertFalse(win.steam_button.get_sensitive())
         self.assertFalse(win.protonup_button.get_sensitive())
-        self.assertTrue(win.bottles_button.get_sensitive())
+        self.assertFalse(win.bottles_button.get_sensitive())
+        self.assertEqual(win.bottles_pill.get_label(), "x86_64 only")
         self.assertFalse(win.split_lock_switch.get_sensitive())
 
     def test_split_lock_toggle_applies_and_reverts_on_polkit_cancel(self):
