@@ -115,5 +115,58 @@ class StoreLaunchTests(unittest.TestCase):
             oobe._open_software_center("com.obsproject.Studio")
 
 
+class RecommendedAppsArm64FilterTests(unittest.TestCase):
+    SAMPLE_APPS = [
+        ("WeChat", "com.tencent.WeChat", "chat", "wechat.svg"),
+        ("QQ", "com.qq.QQ", "chat", "qq.svg"),
+        ("WPS Office", "com.wps.Office", "office", "wps-office.svg"),
+        ("Google Chrome", "com.google.Chrome", "browser", "chrome.svg"),
+        ("Visual Studio Code", "com.visualstudio.code", "code", "visualstudiocode.svg"),
+        ("Steam", "com.valvesoftware.Steam", "games", "steam.svg"),
+        ("Discord", "com.discordapp.Discord", "chat", "discord.svg"),
+        ("Spotify", "com.spotify.Client", "music", "spotify-client.svg"),
+        ("OnlyOffice", "org.onlyoffice.desktopeditors", "office", "asc-de.svg"),
+        ("Thunderbird", "org.mozilla.thunderbird", "mail", "thunderbird.svg"),
+        ("Nextcloud", "com.nextcloud.desktopclient.nextcloud", "sync", "nextcloud.svg"),
+        ("Blender", "org.blender.Blender", "3d", "blender.svg"),
+        ("GNOME Boxes", "org.gnome.Boxes", "vm", "gnome-boxes.svg"),
+        ("VLC", "org.videolan.VLC", "video", "vlc.svg"),
+        ("Krita", "org.kde.krita", "art", "gnome-paint.svg"),
+        ("OBS Studio", "com.obsproject.Studio", "stream", "obs.svg"),
+    ]
+
+    def test_x86_64_keeps_all_recommended_apps(self):
+        filtered = oobe._filter_recommended_apps(self.SAMPLE_APPS, arm64=False)
+        self.assertEqual([a[1] for a in filtered], [a[1] for a in self.SAMPLE_APPS])
+
+    def test_arm64_hides_x86_only_flathub_apps_unless_already_installed(self):
+        filtered = oobe._filter_recommended_apps(self.SAMPLE_APPS, arm64=True)
+        ids = [a[1] for a in filtered]
+        self.assertEqual(
+            ids,
+            [
+                "com.tencent.WeChat",
+                "com.qq.QQ",
+                "com.google.Chrome",
+                "com.visualstudio.code",
+                "org.onlyoffice.desktopeditors",
+                "com.nextcloud.desktopclient.nextcloud",
+                "org.gnome.Boxes",
+                "org.videolan.VLC",
+                "org.kde.krita",
+            ],
+        )
+        for x86_id in oobe.X86_ONLY_RECOMMENDED_APP_IDS:
+            self.assertNotIn(x86_id, ids)
+
+        # Already-installed apps remain visible even if listed as x86_64-only.
+        with_installed = oobe._filter_recommended_apps(
+            self.SAMPLE_APPS,
+            installed_apps={"com.valvesoftware.Steam"},
+            arm64=True,
+        )
+        self.assertIn("com.valvesoftware.Steam", [a[1] for a in with_installed])
+
+
 if __name__ == "__main__":
     unittest.main()

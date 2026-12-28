@@ -333,6 +333,38 @@ class GlassCardViewsUiTests(unittest.TestCase):
             self.assertIsNotNone(img.get_paintable())
             self.assertEqual(img.get_pixel_size(), 26)
 
+    def test_bottles_entry_hidden_on_arm64_unless_installed(self):
+        app = self.app_module
+        for x86_host, bottles_installed, expect_visible in (
+            (False, False, False),
+            (False, True, True),
+            (True, False, True),
+        ):
+            with (
+                self.subTest(x86_host=x86_host, bottles_installed=bottles_installed),
+                patch.object(app, "_", side_effect=lambda value: value),
+                patch.object(app, "is_system_licensed", return_value=False),
+                patch.object(app, "package_installed", return_value=False),
+                patch.object(app, "flatpak_installed", return_value=bottles_installed),
+                patch.object(app, "command_available", return_value=False),
+                patch.object(app, "is_x86_64_host", return_value=x86_host),
+            ):
+                window = self._build_window()
+                try:
+                    titles = [str(rec["title"]) for rec in window._all_item_records]
+                    if expect_visible:
+                        self.assertIn("Configure Bottles", titles)
+                    else:
+                        self.assertNotIn("Configure Bottles", titles)
+                        window.search.set_text("bottles")
+                        window._search_changed(window.search)
+                        self.assertTrue(window.empty.get_visible())
+                        with patch.object(window, "_show_error") as show_err:
+                            window._activate_topic("compatibility.windows")
+                        show_err.assert_called_once()
+                finally:
+                    window.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 import importlib.util
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
@@ -107,6 +108,13 @@ def command_available(command: str) -> bool:
     """Return whether *command* can be launched from PATH."""
 
     return shutil.which(command) is not None
+
+
+def is_x86_64_host(machine: str | None = None) -> bool:
+    """Return whether the host architecture supports x86_64-only Flathub apps."""
+
+    raw = (platform.machine() if machine is None else machine).strip().lower()
+    return raw in {"x86_64", "amd64"}
 
 
 def store_installed_apps_command(

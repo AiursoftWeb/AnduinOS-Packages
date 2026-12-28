@@ -230,6 +230,33 @@ class SearchProviderTests(unittest.TestCase):
                         _activation_arguments("programs.uninstall"), expected
                     )
 
+    def test_bottles_search_hidden_on_arm64_unless_installed(self):
+        identifier = "compatibility.windows"
+        with (
+            patch(
+                "anduinos_control_panel.search_provider.is_x86_64_host",
+                return_value=False,
+            ) as is_x86,
+            patch(
+                "anduinos_control_panel.search_provider.flatpak_installed",
+                return_value=False,
+            ) as installed,
+        ):
+            self.assertNotIn(identifier, _result_ids(["bottles"]))
+            self.assertEqual(_result_metas([identifier]), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
+            installed.return_value = True
+            self.assertIn(identifier, _result_ids(["bottles"]))
+            self.assertEqual(
+                _activation_arguments(identifier),
+                [CONTROL_PANEL_EXECUTABLE, "--topic", identifier],
+            )
+
+            installed.return_value = False
+            is_x86.return_value = True
+            self.assertIn(identifier, _result_ids(["bottles"]))
+
 
 if __name__ == "__main__":
     unittest.main()

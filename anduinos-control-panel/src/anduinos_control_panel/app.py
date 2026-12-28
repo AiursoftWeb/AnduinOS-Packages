@@ -39,6 +39,7 @@ from .model import (
     command_available,
     flatpak_installed,
     inspect_boot_policy,
+    is_x86_64_host,
     legacy_bootloader_upgrade_recommended,
     package_installed,
     preview_boot_policy,
@@ -727,6 +728,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         bash_pred_installed = package_installed("anduinos-bash-guess-command")
         network_tweaks_installed = package_installed("anduinos-network-tweaks")
         bottles_installed = flatpak_installed(BOTTLES_APP_ID)
+        bottles_available = is_x86_64_host() or bottles_installed
         flatseal_installed = package_installed("flatseal")
         deja_dup_installed = command_available("deja-dup") or flatpak_installed(
             DEJA_DUP_APP_ID
@@ -806,15 +808,18 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     else _("Install Flatseal to manage application permissions")
                 ),
             ),
-            action(
-                "compatibility.windows",
-                (
-                    _("Open your Windows application environments")
-                    if bottles_installed
-                    else _("Install Bottles to run Windows applications")
-                ),
-            ),
         ]
+        if bottles_available:
+            programs_actions.append(
+                action(
+                    "compatibility.windows",
+                    (
+                        _("Open your Windows application environments")
+                        if bottles_installed
+                        else _("Install Bottles to run Windows applications")
+                    ),
+                )
+            )
         if pro_offline_available:
             programs_actions.append(action("programs.offline-update"))
 
@@ -951,6 +956,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self._show_error(_("Setting not found"), topic.title)
             return
         if identifier in PRO_ONLY_TOPICS and not is_system_licensed():
+            self._show_error(_("Setting not found"), topic.title)
+            return
+        if identifier == "compatibility.windows" and not (
+            is_x86_64_host() or flatpak_installed(BOTTLES_APP_ID)
+        ):
             self._show_error(_("Setting not found"), topic.title)
             return
 
