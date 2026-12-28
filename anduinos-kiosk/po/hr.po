@@ -1,0 +1,704 @@
+# Croatian translation for anduinos-kiosk.
+# Copyright (C) 2026 AnduinOS
+# This file is distributed under the same license as the anduinos-kiosk package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-kiosk 2.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-28 16:31+0000\n"
+"PO-Revision-Date: 2026-12-28 16:35+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: Croatian <anduin@aiursoft.com>\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: src/anduinos_kiosk/gui.py:305
+msgid "0-Write SSD"
+msgstr "0 pisanja SSD"
+
+#: src/anduinos_kiosk/exit_dialog.py:75
+msgid "ANDUINOS 2 PRO · KIOSK"
+msgstr "ANDUINOS 2 PRO · KIOSK"
+
+#: src/anduinos_kiosk/gui.py:297
+msgid "Account & Exit Key"
+msgstr "Račun i ključ izlaza"
+
+#: src/anduinos_kiosk/gui.py:1083
+msgid "Account Isolation & Exit Password"
+msgstr "Izolacija računa i lozinka za izlaz"
+
+#: src/anduinos_kiosk/gui.py:556
+msgid "Active Kiosk Session"
+msgstr "Aktivna kiosk sesija"
+
+#: src/anduinos_kiosk/gui.py:307
+msgid "Advanced Mode"
+msgstr "Napredni način"
+
+#: src/anduinos_kiosk/gui.py:1207
+msgid "Advanced Storage Protection and Power Policy"
+msgstr "Napredna zaštita pohrane i pravila napajanja"
+
+#: src/anduinos_kiosk/gui.py:1285
+msgid "Allow sleep on battery power"
+msgstr "Dopusti mirovanje na bateriji"
+
+#: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
+msgid "AnduinOS 2 Pro"
+msgstr "AnduinOS 2 Pro"
+
+#: src/anduinos_kiosk/gui.py:515
+msgid "AnduinOS 2 Pro Required"
+msgstr "Potreban je AnduinOS 2 Pro"
+
+#: src/anduinos_kiosk/license_gate.py:11
+msgid ""
+"AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
+msgstr ""
+"Za konfiguraciju Kiosk načina potrebna je aktivacija sustava AnduinOS 2 Pro. Otvorite O sustavu AnduinOS (aosver) za aktivaciju."
+
+#: src/anduinos_kiosk/gui.py:742
+msgid "AnduinOS 2 Pro · Kiosk Mode"
+msgstr "AnduinOS 2 Pro · Kiosk način"
+
+#: src/anduinos_kiosk/gui.py:1040
+msgid "Application Settings"
+msgstr "Postavke aplikacije"
+
+#: src/anduinos_kiosk/gui.py:1302
+msgid "Applied via non-mutating RAM DCONF_PROFILE overlay"
+msgstr "Primjenjuje se putem neizmjenjivog DCONF_PROFILE sloja u RAM-u"
+
+#: src/anduinos_kiosk/gui.py:1058
+msgid ""
+"Auto-logs into the dedicated non-sudo user. Reopen Kiosk Mode from the app menu anytime to exit."
+msgstr ""
+"Automatska prijava na namjenskog korisnika bez sudo ovlasti. Za izlaz u bilo kojem trenutku ponovno otvorite Kiosk način iz izbornika aplikacija."
+
+#: src/anduinos_kiosk/gui.py:1296
+msgid "Auto-relaunch application if closed or crashed (Watchdog)"
+msgstr ""
+"Automatski ponovno pokreni aplikaciju ako se zatvori ili sruši (Watchdog)"
+
+#: src/anduinos_kiosk/gui.py:1208
+msgid "Automatically configured by your selected preset — expand to customize"
+msgstr ""
+"Automatski konfigurirano odabranim predloškom — proširite za prilagodbu"
+
+#: src/anduinos_kiosk/gui.py:1223
+msgid ""
+"Automatically snapshots /@root when enabling; resets cleanly every boot"
+msgstr ""
+"Automatski snima /@root pri uključivanju; čisto vraća stanje pri svakom pokretanju"
+
+#: src/anduinos_kiosk/gui.py:786
+msgid "Back"
+msgstr "Natrag"
+
+#: src/anduinos_kiosk/gui.py:839
+msgid ""
+"Boot directly into your chosen web dashboard, video signage, game console, simulator rig, or public terminal — without permanently altering your normal desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to return."
+msgstr ""
+"Pokrenite sustav izravno u odabranu web nadzornu ploču, video zaslon, igraću konzolu, simulator ili javni terminal — bez trajnih promjena uobičajene radne površine. Pritisnite Ctrl+Shift+F9 (ili otvorite Kiosk način iz izbornika) u bilo kojem trenutku za povratak."
+
+#: src/anduinos_kiosk/gui.py:587
+msgid "Btrfs System Golden Snapshot Rollback"
+msgstr "Vraćanje zlatne Btrfs snimke sustava"
+
+#: src/anduinos_kiosk/gui.py:1537
+msgid "Btrfs System Snapshot Rollback"
+msgstr "Vraćanje Btrfs snimke sustava"
+
+#: src/anduinos_kiosk/exit_dialog.py:104
+msgid "Cancel"
+msgstr "Odustani"
+
+#: src/anduinos_kiosk/gui.py:1143
+msgid "Choose Avatar"
+msgstr "Odaberi avatar"
+
+#: src/anduinos_kiosk/gui.py:891
+msgid "Choose a Scenario Preset"
+msgstr "Odaberite predložak scenarija"
+
+#: src/anduinos_kiosk/gui.py:1065
+msgid "Command Line (e.g. /usr/games/gnome-chess)"
+msgstr "Naredbeni redak (npr. /usr/games/gnome-chess)"
+
+#: src/anduinos_kiosk/gui.py:1571
+msgid "Completed"
+msgstr "Dovršeno"
+
+#: src/anduinos_kiosk/gui.py:1174
+msgid "Confirm Exit Password"
+msgstr "Potvrdi lozinku za izlaz"
+
+#: src/anduinos_kiosk/gui.py:1444
+msgid "Could not create user."
+msgstr "Nije moguće stvoriti korisnika."
+
+#: src/anduinos_kiosk/exit_dialog.py:136
+msgid "Could not reach Kiosk exit service"
+msgstr "Nije moguće kontaktirati uslugu za izlaz iz kioska"
+
+#: src/anduinos_kiosk/gui.py:1156
+msgid "Create Non-Sudo User"
+msgstr "Stvori korisnika bez sudo"
+
+#: src/anduinos_kiosk/gui.py:1097
+msgid "Create a New Passwordless Kiosk User"
+msgstr "Stvori novog kiosk korisnika bez lozinke"
+
+#: src/anduinos_kiosk/gui.py:1441
+#, python-brace-format
+msgid "Created non-sudo user '{u}'."
+msgstr "Stvoren korisnik bez sudo ovlasti '{u}'."
+
+#: src/anduinos_kiosk/gui.py:579
+msgid "Current Kiosk Configuration"
+msgstr "Trenutna kiosk konfiguracija"
+
+#: src/anduinos_kiosk/gui.py:1577
+msgid "Current step"
+msgstr "Trenutni korak"
+
+#: src/anduinos_kiosk/gui.py:991 src/anduinos_kiosk/gui.py:1064
+msgid "Custom Command"
+msgstr "Prilagođena naredba"
+
+#: src/anduinos_kiosk/gui.py:860
+msgid "Dashboards & Fridge Screens"
+msgstr "Nadzorne ploče i zidni ekrani"
+
+#: src/anduinos_kiosk/gui.py:1088
+msgid "Dedicated Non-Sudo Kiosk User"
+msgstr "Namjenski kiosk korisnik bez sudo"
+
+#: src/anduinos_kiosk/gui.py:594
+msgid "Dedicated User"
+msgstr "Namjenski korisnik"
+
+#: src/anduinos_kiosk/gui.py:862
+msgid "Dedicated non-sudo account, instant reset on reboot"
+msgstr ""
+"Namjenski račun bez sudo ovlasti, trenutno vraćanje pri ponovnom pokretanju"
+
+#: src/anduinos_kiosk/gui.py:305
+msgid "Digital Signage"
+msgstr "Digitalni zasloni"
+
+#: src/anduinos_kiosk/gui.py:861
+msgid "Digital Signage & Music"
+msgstr "Digitalni zasloni i glazba"
+
+#: src/anduinos_kiosk/gui.py:1307
+msgid "Disable hot corners and overview shortcut"
+msgstr "Onemogući aktivne kutove i prečac pregleda"
+
+#: src/anduinos_kiosk/gui.py:596
+msgid "Disabled (Logins Preserved)"
+msgstr "Onemogućeno (prijave sačuvane)"
+
+#: src/anduinos_kiosk/gui.py:1104
+msgid "Display Name (e.g. Kiosk Display)"
+msgstr "Prikazani naziv (npr. Kiosk Display)"
+
+#: src/anduinos_kiosk/gui.py:1213
+msgid "Do not reset system disk (Writable)"
+msgstr "Ne resetiraj sistemski disk (pisanje dopušteno)"
+
+#: src/anduinos_kiosk/gui.py:800
+msgid "Enable Kiosk Mode & Reboot"
+msgstr "Omogući Kiosk način i ponovno pokreni"
+
+#: src/anduinos_kiosk/gui.py:596
+msgid "Enabled"
+msgstr "Omogućeno"
+
+#: src/anduinos_kiosk/gui.py:1267
+msgid ""
+"Enabling this wipes browser cookies, login tokens, and game saves on every reboot. Services like Grafana, Home Assistant, and Steam will require logging in again after every power cut (modern OAuth refresh token rotation also invalidates rolled-back cookies). Only enable this for public library/exhibit terminals used by strangers."
+msgstr ""
+"Omogućavanje ove opcije briše kolačiće preglednika, tokene prijave i spremljene igre pri svakom ponovnom pokretanju. Usluge kao što su Grafana, Home Assistant i Steam zahtijevat će ponovnu prijavu nakon svakog nestanka struje (moderna rotacija OAuth tokena za osvježavanje također poništava vraćene kolačiće). Omogućite samo za javne terminale u knjižnicama ili na izložbama."
+
+#: src/anduinos_kiosk/gui.py:604
+msgid "Enter Kiosk exit password"
+msgstr "Unesite lozinku za izlaz iz kioska"
+
+#: src/anduinos_kiosk/exit_dialog.py:85
+msgid ""
+"Enter the Kiosk exit password to disable Kiosk Mode and reboot cleanly into the normal desktop."
+msgstr ""
+"Unesite lozinku za izlaz iz kioska kako biste onemogućili Kiosk način i ponovno se pokrenuli u normalnu radnu površinu."
+
+#: src/anduinos_kiosk/gui.py:571
+msgid ""
+"Enter your Kiosk exit password below to disable Kiosk Mode and reboot cleanly into the normal desktop."
+msgstr ""
+"Unesite svoju lozinku za izlaz iz kioska u nastavku kako biste onemogućili Kiosk način i čisto se pokrenuli u normalnu radnu površinu."
+
+#: src/anduinos_kiosk/gui.py:1280
+msgid ""
+"Essential for flight/train simulators, projectors, dashboards, and signage"
+msgstr ""
+"Neophodno za simulatore leta/vlaka, projektore, nadzorne ploče i zaslone"
+
+#: src/anduinos_kiosk/gui.py:618
+msgid "Exit & Reconfigure"
+msgstr "Izađi i ponovno konfiguriraj"
+
+#: src/anduinos_kiosk/exit_dialog.py:79
+msgid "Exit AnduinOS Kiosk Mode"
+msgstr "Izađi iz AnduinOS Kiosk načina"
+
+#: src/anduinos_kiosk/exit_dialog.py:109
+msgid "Exit Kiosk & Reboot"
+msgstr "Izađi iz kioska i ponovno pokreni"
+
+#: src/anduinos_kiosk/exit_dialog.py:64
+msgid "Exit Kiosk Mode"
+msgstr "Izađi iz Kiosk načina"
+
+#: src/anduinos_kiosk/gui.py:614
+msgid "Exit Kiosk Mode & Reboot"
+msgstr "Izađi iz Kiosk načina i ponovno pokreni"
+
+#: src/anduinos_kiosk/gui.py:1172
+msgid "Exit Password (at least 4 characters)"
+msgstr "Lozinka za izlaz (najmanje 4 znaka)"
+
+#: src/anduinos_kiosk/gui.py:1551
+msgid "Exit password not set yet (Step 3)"
+msgstr "Lozinka za izlaz još nije postavljena (Korak 3)"
+
+#: src/anduinos_kiosk/gui.py:1551
+msgid "Exit password ready"
+msgstr "Lozinka za izlaz je spremna"
+
+#: src/anduinos_kiosk/gui.py:1510
+msgid "Exit passwords do not match."
+msgstr "Lozinke za izlaz se ne podudaraju."
+
+#: src/anduinos_kiosk/gui.py:1632
+msgid "Failed to enable Kiosk Mode."
+msgstr "Omogućavanje Kiosk načina nije uspjelo."
+
+#: src/anduinos_kiosk/gui.py:640
+msgid "Failed to exit Kiosk Mode."
+msgstr "Izlazak iz Kiosk načina nije uspio."
+
+#: src/anduinos_kiosk/gui.py:1009
+msgid ""
+"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if needed."
+msgstr ""
+"Firefox je predinstaliran; Chrome / Chromium se po potrebi instaliraju putem sustava Flatpak."
+
+#: src/anduinos_kiosk/gui.py:1251
+msgid ""
+"Freezes your system into a read-only golden snapshot mounted directly as OverlayFS lowerdir, sending all runtime system and /var/log writes to RAM. Ideal for 24/7 signage and power-cut safety."
+msgstr ""
+"Zamrzava sustav u zlatnu snimku samo za čitanje montiranu izravno kao OverlayFS lowerdir, preusmjeravajući sva pisanja sustava i /var/log u RAM. Idealno za neprekidne zaslone i zaštitu od nestanka struje."
+
+#: src/anduinos_kiosk/gui.py:307
+msgid "Full Control"
+msgstr "Potpuna kontrola"
+
+#: src/anduinos_kiosk/gui.py:306
+msgid "Full Reset"
+msgstr "Potpuno vraćanje"
+
+#: src/anduinos_kiosk/gui.py:307
+msgid "Full control over snapshots, OverlayFS, power & custom commands"
+msgstr "Potpuna kontrola nad snimkama, OverlayFS-om, napajanjem i naredbama"
+
+#: src/anduinos_kiosk/gui.py:303 src/anduinos_kiosk/gui.py:859
+msgid "Gaming & Simulators"
+msgstr "Igre i simulatori"
+
+#: src/anduinos_kiosk/gui.py:1301
+msgid "Hide window minimize/maximize/close buttons (— □ ×)"
+msgstr "Sakrij gumbe za smanjenje/uvećanje/zatvaranje prozora (— □ ×)"
+
+#: src/anduinos_kiosk/gui.py:304
+msgid "Home Assistant & Grafana"
+msgstr "Home Assistant i Grafana"
+
+#: src/anduinos_kiosk/gui.py:860
+msgid "Home Assistant, Grafana, always-on displays"
+msgstr "Home Assistant, Grafana, stalno uključeni zasloni"
+
+#: src/anduinos_kiosk/gui.py:596
+msgid "Home Rollback"
+msgstr "Vraćanje korisničke mape"
+
+#: src/anduinos_kiosk/exit_dialog.py:132
+msgid "Incorrect exit password."
+msgstr "Neispravna lozinka za izlaz."
+
+#: src/anduinos_kiosk/gui.py:1372
+msgid "Install Required Software?"
+msgstr "Instalirati potreban softver?"
+
+#: src/anduinos_kiosk/gui.py:1397
+msgid "Installation failed."
+msgstr "Instalacija nije uspjela."
+
+#: src/anduinos_kiosk/gui.py:1042
+msgid "Installed Application"
+msgstr "Instalirana aplikacija"
+
+#: src/anduinos_kiosk/gui.py:1389
+#, python-brace-format
+msgid "Installing {name}…"
+msgstr "Instaliranje {name}…"
+
+#: src/anduinos_kiosk/gui.py:304
+msgid "Keeps Logins"
+msgstr "Čuva prijave"
+
+#: src/anduinos_kiosk/gui.py:1214
+msgid "Keeps game installs, updates, and drivers across reboots"
+msgstr ""
+"Čuva instalirane igre, ažuriranja i upravljačke programe nakon ponovnog pokretanja"
+
+#: src/anduinos_kiosk/gui.py:556
+msgid "Kiosk Enabled (Bypassed)"
+msgstr "Kiosk omogućen (zaobiđen)"
+
+#: src/anduinos_kiosk/gui.py:1167
+msgid "Kiosk Exit Password"
+msgstr "Lozinka za izlaz iz kioska"
+
+#: src/anduinos_kiosk/gui.py:402 src/anduinos_kiosk/gui.py:448
+#: src/anduinos_kiosk/gui.py:698
+msgid "Kiosk Mode"
+msgstr "Kiosk način"
+
+#: src/anduinos_kiosk/gui.py:562
+msgid "Kiosk Mode Enabled (Bypassed)"
+msgstr "Kiosk način omogućen (privremeni izlaz)"
+
+#: src/anduinos_kiosk/gui.py:562
+msgid "Kiosk Mode Is Active"
+msgstr "Kiosk način je aktivan"
+
+#: src/anduinos_kiosk/gui.py:1090
+msgid ""
+"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin accounts are strictly excluded."
+msgstr ""
+"Kiosk način uvijek radi pod izoliranim korisnikom bez sudo ovlasti. Povlašteni administratorski računi su strogo isključeni."
+
+#: src/anduinos_kiosk/gui.py:636
+msgid "Kiosk Mode disabled. Rebooting…"
+msgstr "Kiosk način onemogućen. Ponovno pokretanje…"
+
+#: src/anduinos_kiosk/gui.py:1629
+msgid "Kiosk Mode enabled! Rebooting…"
+msgstr "Kiosk način omogućen! Ponovno pokretanje…"
+
+#: src/anduinos_kiosk/exit_dialog.py:95
+msgid "Kiosk exit password"
+msgstr "Lozinka za izlaz iz kioska"
+
+#: src/anduinos_kiosk/gui.py:1047
+msgid "Launch Steam in Big Picture Mode (-tenfoot)"
+msgstr "Pokreni Steam u Big Picture načinu (-tenfoot)"
+
+#: src/anduinos_kiosk/gui.py:981
+msgid "Launch Type"
+msgstr "Vrsta pokretanja"
+
+#: src/anduinos_kiosk/gui.py:306
+msgid "Libraries & classrooms"
+msgstr "Knjižnice i učionice"
+
+#: src/anduinos_kiosk/gui.py:1031
+msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
+msgstr "Putanja lokalne medijske mape (npr. /home/kiosk/Videos)"
+
+#: src/anduinos_kiosk/gui.py:861
+msgid "Looping video folders, menus, zero-write SSD safety"
+msgstr "Ponavljajući videozapisi, izbornici, zaštita SSD-a bez pisanja"
+
+#: src/anduinos_kiosk/gui.py:305
+msgid "Looping videos & menus"
+msgstr "Video petlje i izbornici"
+
+#: src/anduinos_kiosk/gui.py:1030
+msgid "Media Playback Settings (mpv)"
+msgstr "Postavke reprodukcije medija (mpv)"
+
+#: src/anduinos_kiosk/gui.py:1244
+msgid ""
+"Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives power plug pull"
+msgstr ""
+"Montira zlatnu snimku samo za čitanje + RAM tmpfs za / i /var/log; preživljava nagli prekid napajanja"
+
+#: src/anduinos_kiosk/gui.py:988
+msgid "Music Player (mpv)"
+msgstr "Glazbeni svirač (mpv)"
+
+#: src/anduinos_kiosk/gui.py:1279
+msgid "Never sleep or blank screen on AC power"
+msgstr "Nikada ne spavaj niti gasi zaslon na mrežnom napajanju"
+
+#: src/anduinos_kiosk/gui.py:794
+msgid "Next"
+msgstr "Dalje"
+
+#: src/anduinos_kiosk/gui.py:1377
+msgid "No"
+msgstr "Ne"
+
+#: src/anduinos_kiosk/gui.py:1043
+msgid "No GUI apps found"
+msgstr "Nema pronađenih GUI aplikacija"
+
+#: src/anduinos_kiosk/gui.py:1429
+msgid "No non-sudo users yet — create one below"
+msgstr "Još nema korisnika bez sudo ovlasti — stvorite jednog ispod"
+
+#: src/anduinos_kiosk/gui.py:1546
+msgid "No snapshots needed"
+msgstr "Snimke nisu potrebne"
+
+#: src/anduinos_kiosk/gui.py:1554
+msgid "Not selected"
+msgstr "Nije odabrano"
+
+#: src/anduinos_kiosk/gui.py:527
+msgid "Open About AnduinOS"
+msgstr "Otvori O sustavu AnduinOS"
+
+#: src/anduinos_kiosk/gui.py:584
+msgid "OverlayFS Read-Only (0 Disk Write)"
+msgstr "OverlayFS samo za čitanje (0 pisanja)"
+
+#: src/anduinos_kiosk/gui.py:1536
+msgid "OverlayFS Read-Only (0 SSD Write)"
+msgstr "OverlayFS samo za čitanje (0 pisanja SSD)"
+
+#: src/anduinos_kiosk/gui.py:295
+msgid "Overview & Welcome"
+msgstr "Pregled i dobrodošlica"
+
+#: src/anduinos_kiosk/gui.py:1291
+msgid "Pause automatic system updates and notifications"
+msgstr "Pauziraj automatska ažuriranja sustava i obavijesti"
+
+#: src/anduinos_kiosk/gui.py:304
+msgid "Personal Dashboard"
+msgstr "Osobna ploča"
+
+#: src/anduinos_kiosk/gui.py:1098
+msgid "Pick a name and avatar — no login password required"
+msgstr "Odaberite ime i avatar — lozinka za prijavu nije potrebna"
+
+#: src/anduinos_kiosk/gui.py:625
+msgid "Please enter the Kiosk exit password."
+msgstr "Unesite lozinku za izlaz iz kioska."
+
+#: src/anduinos_kiosk/exit_dialog.py:116
+msgid "Please enter the exit password."
+msgstr "Unesite lozinku za izlaz."
+
+#: src/anduinos_kiosk/gui.py:1169
+msgid ""
+"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app menu) and enter this password to exit."
+msgstr ""
+"Pritisnite Ctrl+Shift+F9 bilo gdje u Kiosk načinu (ili otvorite Kiosk način iz izbornika aplikacija) i unesite ovu lozinku za izlaz."
+
+#: src/anduinos_kiosk/gui.py:1243
+msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
+msgstr "Spriječi pisanje na sistemski disk (OverlayFS · 0 pisanja SSD)"
+
+#: src/anduinos_kiosk/gui.py:298
+msgid "Protection & Launch"
+msgstr "Zaštita i pokretanje"
+
+#: src/anduinos_kiosk/gui.py:1286
+msgid "Protects gaming handhelds and laptops when unplugged"
+msgstr "Štiti prijenosne igraće konzole i prijenosnike na bateriji"
+
+#: src/anduinos_kiosk/gui.py:862
+msgid "Public & Classroom Terminals"
+msgstr "Javni i školski terminali"
+
+#: src/anduinos_kiosk/gui.py:990
+msgid "Public Desktop"
+msgstr "Javna radna površina"
+
+#: src/anduinos_kiosk/gui.py:306
+msgid "Public Terminal"
+msgstr "Javni terminal"
+
+#: src/anduinos_kiosk/gui.py:1048
+msgid "Recommended for handhelds and living-room TVs"
+msgstr "Preporučeno za prijenosne konzole i televizore u dnevnom boravku"
+
+#: src/anduinos_kiosk/gui.py:1238
+msgid "Requires a Btrfs root filesystem"
+msgstr "Zahtijeva Btrfs korijenski datotečni sustav"
+
+#: src/anduinos_kiosk/gui.py:1230
+msgid ""
+"Restores system files, drivers, and system configuration to your golden snapshot on every reboot or power recovery. Does NOT erase your web or app login sessions (Grafana, Home Assistant, Steam)."
+msgstr ""
+"Vraća sistemske datoteke, upravljačke programe i konfiguraciju sustava na zlatnu snimku pri svakom ponovnom pokretanju ili povratku struje. NE briše vaše prijave na web ili u aplikacije (Grafana, Home Assistant, Steam)."
+
+#: src/anduinos_kiosk/gui.py:1054
+msgid "Restricted Public Desktop"
+msgstr "Ograničena javna radna površina"
+
+#: src/anduinos_kiosk/gui.py:1222
+msgid "Roll back system golden snapshot on boot (Recommended)"
+msgstr "Vrati zlatnu snimku sustava pri pokretanju (preporučeno)"
+
+#: src/anduinos_kiosk/gui.py:1260
+msgid "Roll back user home golden snapshot on boot (Not recommended)"
+msgstr "Vrati zlatnu snimku korisničke mape pri pokretanju (ne preporučuje se)"
+
+#: src/anduinos_kiosk/gui.py:593
+msgid "Scenario"
+msgstr "Scenarij"
+
+#: src/anduinos_kiosk/gui.py:296
+msgid "Scenario & Target"
+msgstr "Scenarij i cilj"
+
+#: src/anduinos_kiosk/gui.py:1093
+msgid "Select Existing Non-Sudo User"
+msgstr "Odaberi postojećeg korisnika bez sudo"
+
+#: src/anduinos_kiosk/gui.py:1033
+msgid "Shuffle Playlist"
+msgstr "Izmiješaj popis"
+
+#: src/anduinos_kiosk/gui.py:989
+msgid "Single Application"
+msgstr "Jedna aplikacija"
+
+#: src/anduinos_kiosk/gui.py:1544
+#, python-brace-format
+msgid "Snapshots on enable: {s}"
+msgstr "Snimke pri uključivanju: {s}"
+
+#: src/anduinos_kiosk/gui.py:1057
+msgid "Standard Desktop Session"
+msgstr "Standardna sesija radne površine"
+
+#: src/anduinos_kiosk/gui.py:1035
+msgid "Start Muted"
+msgstr "Pokreni utišano"
+
+#: src/anduinos_kiosk/gui.py:859
+msgid "Steam Big Picture, flight & train sim rigs, Kodi"
+msgstr "Steam Big Picture, simulatori leta i vlakova, Kodi"
+
+#: src/anduinos_kiosk/gui.py:303
+msgid "Steam, simulators & Kodi"
+msgstr "Steam, simulatori i Kodi"
+
+#: src/anduinos_kiosk/gui.py:1190
+msgid "Storage Protection & Ready to Launch"
+msgstr "Zaštita pohrane i spremnost za pokretanje"
+
+#: src/anduinos_kiosk/gui.py:595
+msgid "System Disk Protection"
+msgstr "Zaštita sistemskog diska"
+
+#: src/anduinos_kiosk/gui.py:831
+msgid "Turn This PC Into a Dedicated Appliance"
+msgstr "Pretvorite ovo računalo u namjenski uređaj"
+
+#: src/anduinos_kiosk/gui.py:580 src/anduinos_kiosk/gui.py:581
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: src/anduinos_kiosk/gui.py:1553
+#, python-brace-format
+msgid ""
+"User: {u} · {p}\n"
+"{s} · {pw}"
+msgstr ""
+"Korisnik: {u} · {p}\n"
+"{s} · {pw}"
+
+#: src/anduinos_kiosk/gui.py:1100
+msgid "Username (lowercase, e.g. kiosk or chess)"
+msgstr "Korisničko ime (mala slova, npr. kiosk ili chess)"
+
+#: src/anduinos_kiosk/exit_dialog.py:128
+msgid "Verified. Rebooting into normal desktop…"
+msgstr "Potvrđeno. Ponovno pokretanje u normalnu radnu površinu…"
+
+#: src/anduinos_kiosk/gui.py:987
+msgid "Video / Photo Loop (mpv)"
+msgstr "Video / foto petlja (mpv)"
+
+#: src/anduinos_kiosk/gui.py:1008
+msgid "Web Browser Engine"
+msgstr "Pogon web preglednika"
+
+#: src/anduinos_kiosk/gui.py:1003
+msgid "Web Kiosk Settings"
+msgstr "Postavke web kioska"
+
+#: src/anduinos_kiosk/gui.py:986
+msgid "Web Page / Dashboard"
+msgstr "Web stranica / ploča"
+
+#: src/anduinos_kiosk/gui.py:1004
+msgid "Web URL (e.g. https://grafana.local)"
+msgstr "Web URL (npr. https://grafana.local)"
+
+#: src/anduinos_kiosk/gui.py:980
+msgid "What Should Launch Automatically?"
+msgstr "Što bi se trebalo pokrenuti automatski?"
+
+#: src/anduinos_kiosk/gui.py:1228
+msgid "Why is System Golden Snapshot recommended?"
+msgstr "Zašto se preporučuje zlatna snimka sustava?"
+
+#: src/anduinos_kiosk/gui.py:1265
+msgid "Why is User Home Rollback not recommended by default?"
+msgstr ""
+"Zašto vraćanje korisničke mape nije preporučeno prema zadanim postavkama?"
+
+#: src/anduinos_kiosk/gui.py:1261
+msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
+msgstr ""
+"Briše kolačiće preglednika, spremljene prijave i preuzimanja pri svakom ponovnom pokretanju"
+
+#: src/anduinos_kiosk/gui.py:303
+msgid "Writable Disk"
+msgstr "Pisanje dopušteno"
+
+#: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
+msgid "Writable System Disk"
+msgstr "Sistemski disk s dopuštenim pisanjem"
+
+#: src/anduinos_kiosk/gui.py:1378
+msgid "Yes, Install Now"
+msgstr "Da, instaliraj sada"
+
+#: src/anduinos_kiosk/gui.py:1249
+msgid "Zero-Write OverlayFS Protection"
+msgstr "OverlayFS zaštita bez pisanja"
+
+#: src/anduinos_kiosk/gui.py:1395
+#, python-brace-format
+msgid "{name} installed successfully."
+msgstr "{name} je uspješno instaliran."
+
+#: src/anduinos_kiosk/gui.py:1374
+#, python-format, python-brace-format
+msgid ""
+"{name} is not installed on this computer yet. Download and install it now so Kiosk Mode can run 100% offline?"
+msgstr ""
+"{name} još nije instaliran na ovom računalu. Preuzeti i instalirati ga sada kako bi Kiosk način mogao raditi 100% izvanmrežno?"

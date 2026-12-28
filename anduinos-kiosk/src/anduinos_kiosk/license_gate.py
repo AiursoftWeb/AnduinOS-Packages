@@ -5,7 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 
-PRO_REQUIRED_MESSAGE = (
+from .i18n import N_
+
+PRO_REQUIRED_MESSAGE = N_(
     "AnduinOS 2 Pro activation is required to configure Kiosk Mode. "
     "Open About AnduinOS (aosver) to activate."
 )

@@ -19,12 +19,20 @@ def _resolve_locale_dir() -> str | None:
     return None
 
 
-_translation = gettext.translation(
-    GETTEXT_DOMAIN,
-    localedir=_resolve_locale_dir(),
-    fallback=True,
-)
+try:
+    _translation: gettext.NullTranslations = gettext.translation(
+        GETTEXT_DOMAIN,
+        localedir=_resolve_locale_dir(),
+        fallback=True,
+    )
+except OSError:
+    _translation = gettext.NullTranslations()
 
 
 def _(message: str) -> str:
     return _translation.gettext(message)
+
+
+def N_(message: str) -> str:
+    """No-op marker so xgettext extracts constant strings translated later via _()."""
+    return message

@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-kiosk</PackageName>
-    <PackageVersion>2.1.0-4+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-5+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Declarative dual-state Kiosk Mode for AnduinOS 2 Pro</PackageDescription>
     <Section>admin</Section>
@@ -40,6 +40,7 @@
     <IncludeScript Include="scripts/kiosk-session-launch" Target="/usr/libexec/anduinos-kiosk/kiosk-session-launch" />
     <IncludeFolder Include="src/anduinos_kiosk/" Target="/usr/lib/python3/dist-packages/anduinos_kiosk/" />
     <IncludeFolder Include="data/icons/" Target="/usr/share/anduinos-kiosk/icons/" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <IncludeFile Include="data/com.anduinos.Kiosk.policy" Target="/usr/share/polkit-1/actions/com.anduinos.Kiosk.policy" Mode="644" />
     <IncludeFile Include="data/wayland/anduinos-kiosk.desktop" Target="/usr/share/wayland-sessions/anduinos-kiosk.desktop" Mode="644" />
     <IncludeFile Include="data/wayland/anduinos-kiosk.session" Target="/usr/share/gnome-session/sessions/anduinos-kiosk.session" Mode="644" />
@@ -53,6 +54,7 @@
     <IncludeScript Include="data/grub/43_anduinos_kiosk_escape" Target="/etc/grub.d/43_anduinos_kiosk_escape" />
     <IncludeFile Include="data/grub/95-anduinos-kiosk.cfg" Target="/etc/default/grub.d/95-anduinos-kiosk.cfg" Mode="644" />
     <IncludeFile Include="README.md" Target="/usr/share/doc/anduinos-kiosk/README.md" Mode="644" />
+    <PrebuildCommand Run="bash compile-locales.sh" />
     <PrebuildCommand Run="rm -rf src/anduinos_kiosk/__pycache__" />
     <PrebuildCommand Run="sh -n scripts/postinst.sh" />
     <PrebuildCommand Run="sh -n data/dracut/93anduinos-kiosk/kiosk-pre-pivot.sh" />

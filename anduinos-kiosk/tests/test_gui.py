@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import gettext
+from pathlib import Path
 import unittest
 from unittest import mock
 
@@ -9,8 +11,9 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, Gtk  # noqa: E402
+from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
+import anduinos_kiosk.i18n as kiosk_i18n  # noqa: E402
 from anduinos_kiosk.exit_dialog import EXIT_DIALOG_CSS, KioskExitDialogApp  # noqa: E402
 from anduinos_kiosk.gui import GLASS_CSS, WIZARD_STAGES, KioskApplication, KioskWindow  # noqa: E402
 
@@ -122,6 +125,37 @@ class KioskGuiTests(unittest.TestCase):
     def test_exit_dialog_instantiates_without_error(self) -> None:
         dialog_app = KioskExitDialogApp()
         self.assertEqual(dialog_app.get_application_id(), "com.anduinos.Kiosk.ExitDialog")
+
+    def test_all_compiled_locales_render_without_pango_markup_warnings(self) -> None:
+        locale_root = Path(__file__).resolve().parents[1] / "locale"
+        if not locale_root.is_dir():
+            self.skipTest("Compiled locale/ directory not built yet")
+        locales = sorted(p.parent.parent.name for p in locale_root.glob("*/LC_MESSAGES/anduinos-kiosk.mo"))
+        self.assertGreaterEqual(len(locales), 28)
+
+        warnings: list[str] = []
+
+        def _log_handler(_domain, _level, message, *_args):
+            warnings.append(message)
+
+        handler_id = GLib.log_set_handler("Gtk", GLib.LogLevelFlags.LEVEL_WARNING, _log_handler)
+        orig_trans = kiosk_i18n._translation
+        try:
+            app = self._make_app(bypass_payment=True)
+            for lang in locales:
+                kiosk_i18n._translation = gettext.translation(
+                    "anduinos-kiosk", localedir=str(locale_root), languages=[lang]
+                )
+                with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
+                    win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+                    win._go_step(3)
+                    win.close()
+        finally:
+            kiosk_i18n._translation = orig_trans
+            GLib.log_remove_handler("Gtk", handler_id)
+
+        markup_warnings = [w for w in warnings if "markup" in w.lower() or "pango" in w.lower()]
+        self.assertEqual(markup_warnings, [], f"Pango markup warnings across locales: {markup_warnings}")
 
 
 if __name__ == "__main__":
