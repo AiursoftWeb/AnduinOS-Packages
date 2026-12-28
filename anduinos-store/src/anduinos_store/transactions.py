@@ -29,6 +29,7 @@ _PCT_RE = re.compile(r"(\d{1,3})\s*%")
 # Flatpak 1.16 prints e.g. "Installing 1/2… ████ 50%" (with U+2026 ellipsis or ASCII '?' right after N/M)
 _STEP_RE = re.compile(r"(?:^|\s)(\d{1,2})\s*/\s*(\d{1,2})(?=\s|[….\-:\?]|$)")
 _ERROR_RE = re.compile(r"\berror:\s*(.+)$", re.IGNORECASE)
+_FAILED_PREFIX_RE = re.compile(r"^Failed to (?:install|uninstall|update)\s+\S+:\s*", re.IGNORECASE)
 
 ProcessFactory = Callable[[list[str], dict[str, str], int | None], subprocess.Popen[bytes]]
 LaunchRunner = Callable[[list[str]], Any]
@@ -261,7 +262,8 @@ def _default_launch(cmd: list[str]) -> subprocess.Popen[bytes]:
 
 
 def extract_flatpak_error(lines: deque[str] | list[str]) -> str:
-    """Extract a clean human-readable error message from Flatpak's trailing PTY output."""
+    """Extract a clean, human-readable error message from Flatpak's trailing PTY output."""
+    raw = ""
     for line in reversed(lines):
         if not line:
             continue
@@ -269,11 +271,34 @@ def extract_flatpak_error(lines: deque[str] | list[str]) -> str:
         if m:
             msg = m.group(1).strip()
             if msg:
-                return msg
-    for line in reversed(lines):
-        if line and not _PCT_RE.fullmatch(line):
-            return line
-    return ""
+                raw = msg
+                break
+    if not raw:
+        for line in reversed(lines):
+            if line and not _PCT_RE.fullmatch(line):
+                raw = line
+                break
+    if not raw:
+        return ""
+
+    raw = _FAILED_PREFIX_RE.sub("", raw).strip() or raw
+    low = raw.lower()
+    if (
+        "not allowed for user" in low
+        or "not authorized" in low
+        or "authentication" in low
+        or "permission denied" in low
+    ):
+        return _("Administrator permission is required")
+    if (
+        "could not resolve" in low
+        or "unable to load summary" in low
+        or "network is unreachable" in low
+        or "temporary failure in name resolution" in low
+        or "failed to download" in low
+    ):
+        return _("Could not reach Flathub — check your network")
+    return raw
 
 
 class FlatpakTransactionQueue:

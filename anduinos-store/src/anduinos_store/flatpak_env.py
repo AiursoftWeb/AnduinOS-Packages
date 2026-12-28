@@ -204,9 +204,14 @@ class FlatpakEnvironment:
             pass
         return found
 
-    def list_available_updates(self) -> set[str]:
-        """Return app_ids with pending Flatpak updates (best-effort, zero daemon)."""
+    def check_available_updates(self) -> tuple[set[str], bool]:
+        """Return `(app_ids, ok)` for pending Flatpak updates (best-effort, zero daemon).
+
+        `ok` is False when any scope's remote query fails (e.g. offline/DNS failure) so the UI
+        never misleadingly claims apps are up to date when Flathub could not be reached.
+        """
         updates: set[str] = set()
+        any_error = False
         for scope_flag in ("--system", "--user"):
             try:
                 proc = self._run(
@@ -214,13 +219,20 @@ class FlatpakEnvironment:
                     12.0,
                 )
                 if proc.returncode != 0:
+                    any_error = True
                     continue
                 for line in proc.stdout.splitlines():
                     aid = line.strip()
                     if aid:
                         updates.add(aid)
             except Exception:
+                any_error = True
                 continue
+        return updates, (not any_error)
+
+    def list_available_updates(self) -> set[str]:
+        """Return app_ids with pending Flatpak updates (best-effort, zero daemon)."""
+        updates, _ok = self.check_available_updates()
         return updates
 
     def get_installed_permissions(self, app_id: str) -> list[PermissionBadge]:

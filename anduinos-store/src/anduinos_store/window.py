@@ -80,6 +80,8 @@ class StoreWindow(Adw.ApplicationWindow):
         self._updates_checked: bool = False
         self._pending_target: str | None = initial_target
         self._confirm_dialog: Adw.AlertDialog | None = None
+        self._active_toast: Adw.Toast | None = None
+        self._progress_pills: dict[str, list[Gtk.Label]] = {}
 
         self.discover_builder = DiscoverFeedBuilder(
             self.engine,
@@ -114,6 +116,7 @@ class StoreWindow(Adw.ApplicationWindow):
             max_sidebar_width=264,
             sidebar_width_fraction=0.19,
         )
+        self.left_split.connect("notify::collapsed", lambda *_a: self._sync_task_pill())
         self.toast_overlay.set_child(self.left_split)
         self.left_split.set_sidebar(self._build_sidebar())
 
@@ -296,7 +299,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self.task_box.append(ti)
         outer.append(self.task_box)
 
-        self.footer_lbl = ellipsize_label(_("Flathub · --system · 0 daemon"), css=["store-subtle"])
+        self.footer_lbl = ellipsize_label(_("Flathub · AnduinOS"), css=["store-subtle"])
         self.footer_lbl.set_margin_top(10)
         self.footer_lbl.set_margin_start(6)
         outer.append(self.footer_lbl)
@@ -422,6 +425,43 @@ class StoreWindow(Adw.ApplicationWindow):
         clamp.set_child(self.content_box)
         self.scroll.set_child(clamp)
         tb.set_content(self.scroll)
+
+        # Compact top progress strip shown ONLY when sidebar is collapsed (narrow window)
+        # Placed under the HeaderBar so bottom Adw.Toasts never overlap progress or Cancel.
+        self.narrow_task_box = Gtk.Box(spacing=10)
+        self.narrow_task_box.add_css_class("glass-card")
+        self.narrow_task_box.set_margin_top(4)
+        self.narrow_task_box.set_margin_bottom(4)
+        self.narrow_task_box.set_margin_start(14)
+        self.narrow_task_box.set_margin_end(14)
+        self.narrow_task_box.set_visible(False)
+
+        ni = Gtk.Box(spacing=10)
+        ni.set_margin_top(6)
+        ni.set_margin_bottom(6)
+        ni.set_margin_start(12)
+        ni.set_margin_end(8)
+        ni.set_hexpand(True)
+        self.narrow_task_label = ellipsize_label(_("Working..."), css=["store-card-title"], max_chars=24)
+        self.narrow_task_label.set_valign(Gtk.Align.CENTER)
+        ni.append(self.narrow_task_label)
+
+        self.narrow_task_bar = Gtk.ProgressBar()
+        self.narrow_task_bar.set_hexpand(True)
+        self.narrow_task_bar.set_valign(Gtk.Align.CENTER)
+        ni.append(self.narrow_task_bar)
+
+        self.narrow_task_sub_lbl = ellipsize_label("", css=["store-subtle"])
+        self.narrow_task_sub_lbl.set_valign(Gtk.Align.CENTER)
+        ni.append(self.narrow_task_sub_lbl)
+
+        self.narrow_task_cancel_btn = Gtk.Button(icon_name="process-stop-symbolic")
+        self.narrow_task_cancel_btn.add_css_class("flat")
+        self.narrow_task_cancel_btn.set_tooltip_text(_("Cancel active task"))
+        self.narrow_task_cancel_btn.connect("clicked", lambda _b: self._on_cancel_active_task())
+        ni.append(self.narrow_task_cancel_btn)
+        self.narrow_task_box.append(ni)
+        tb.add_top_bar(self.narrow_task_box)
         return tb
 
     # ── Async Catalog & Live Feeds ──────────────────────────────────────────
@@ -452,7 +492,7 @@ class StoreWindow(Adw.ApplicationWindow):
                 }
             )
         else:
-            self.footer_lbl.set_text(_("Flathub · %s apps · 0 daemon") % f"{count:,}")
+            self.footer_lbl.set_text(_("Flathub · %s apps") % f"{count:,}")
         self._render_current()
         if self._pending_target:
             pending = self._pending_target
@@ -576,6 +616,7 @@ class StoreWindow(Adw.ApplicationWindow):
             self.content_box.append(
                 self.discover_builder.build_3col_section(heading, apps)
             )
+        self._index_progress_pills()
 
     def _apply_tint_for_current_nav(self) -> None:
         if self.current_nav.startswith("cat:"):
@@ -629,8 +670,25 @@ class StoreWindow(Adw.ApplicationWindow):
 
     # ── Page Rendering ──────────────────────────────────────────────────────
     def _clear_content(self) -> None:
+        self._progress_pills.clear()
         while c := self.content_box.get_first_child():
             self.content_box.remove(c)
+
+    def _index_progress_pills(self) -> None:
+        """Index visible card progress labels (`tx-prog:<app_id>`) for O(1) zero-rebuild ticks."""
+        self._progress_pills.clear()
+
+        def _walk(w: Gtk.Widget) -> None:
+            if isinstance(w, Gtk.Label):
+                name = w.get_name() or ""
+                if name.startswith("tx-prog:"):
+                    self._progress_pills.setdefault(name[8:], []).append(w)
+            child = w.get_first_child()
+            while child is not None:
+                _walk(child)
+                child = child.get_next_sibling()
+
+        _walk(self.content_box)
 
     def _render_current(self) -> None:
         self._clear_content()
@@ -677,6 +735,7 @@ class StoreWindow(Adw.ApplicationWindow):
                     description=_("Companion integration connects here once the companion service is active."),
                 )
             )
+        self._index_progress_pills()
 
     # ── 590px Glass Detail Drawer & Flatpak Transaction Wiring (Step 07) ───
     @property
@@ -690,9 +749,17 @@ class StoreWindow(Adw.ApplicationWindow):
     def close_app_detail(self) -> None:
         self.detail_drawer.close()
 
-    def show_toast(self, message: str) -> None:
+    def show_toast(self, message: str, *, timeout: int = 3) -> None:
         if not self._destroyed:
-            self.toast_overlay.add_toast(Adw.Toast.new(message))
+            if self._active_toast is not None:
+                try:
+                    self._active_toast.dismiss()
+                except Exception:
+                    pass
+            toast = Adw.Toast.new(message)
+            toast.set_timeout(timeout)
+            self._active_toast = toast
+            self.toast_overlay.add_toast(toast)
 
     def _on_drawer_action(self, action: str, app: AppEntry) -> None:
         if action == "install":
@@ -763,15 +830,20 @@ class StoreWindow(Adw.ApplicationWindow):
             self._render_current()
 
         def _worker() -> None:
-            updates = self.engine.refresh_updates()
-            GLib.idle_add(self._on_updates_checked, len(updates))
+            updates, ok = self.engine.refresh_updates_with_status()
+            GLib.idle_add(self._on_updates_checked, len(updates), ok)
 
         threading.Thread(target=_worker, daemon=True, name="store-check-updates").start()
 
-    def _on_updates_checked(self, count: int) -> bool:
+    def _on_updates_checked(self, count: int, ok: bool = True) -> bool:
         if self._destroyed:
             return False
         self._checking_updates = False
+        if not ok:
+            if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+                self._render_current()
+            self.show_toast(_("Could not check for updates — check your network"), timeout=5)
+            return False
         self._updates_checked = True
         if self.current_nav == "installed" and not self.search_entry.get_text().strip():
             self._render_current()
@@ -792,34 +864,55 @@ class StoreWindow(Adw.ApplicationWindow):
             self.show_toast(_("Flatpak update is already in progress"))
 
     def _sync_task_pill(self) -> None:
+        if self._destroyed or not hasattr(self, "task_box") or not hasattr(self, "narrow_task_box"):
+            return
         active = self.tx_queue.active_task
         queued = self.tx_queue.pending_count
         if active is None:
             self.task_box.set_visible(False)
+            self.narrow_task_box.set_visible(False)
             return
-        self.task_box.set_visible(True)
-        self.task_label.set_text(active.describe_action())
-        self.task_bar.set_fraction(max(0.0, min(1.0, active.progress / 100.0)))
+        collapsed = bool(self.left_split.get_collapsed())
+        title = active.describe_action()
+        frac = max(0.0, min(1.0, active.progress / 100.0))
         if queued > 0:
-            self.task_sub_lbl.set_text(
-                _("%(pct)d%% · %(queued)d queued") % {"pct": active.progress, "queued": queued}
-            )
+            sub = _("%(pct)d%% · %(queued)d queued") % {"pct": active.progress, "queued": queued}
         else:
-            self.task_sub_lbl.set_text(f"{active.progress}%")
+            sub = f"{active.progress}%"
+
+        self.task_box.set_visible(not collapsed)
+        self.task_label.set_text(title)
+        self.task_bar.set_fraction(frac)
+        self.task_sub_lbl.set_text(sub)
+
+        self.narrow_task_box.set_visible(collapsed)
+        self.narrow_task_label.set_text(title)
+        self.narrow_task_bar.set_fraction(frac)
+        self.narrow_task_sub_lbl.set_text(sub)
 
     def _on_tx_progress(self, task: FlatpakTask) -> bool:
         if self._destroyed:
             return False
-        # Zero-rebuild fast path: mutate only progress bars in place!
+        # Zero-rebuild fast path: mutate only progress bars & indexed card pills in place!
         self._sync_task_pill()
         if task.app_id:
             self.detail_drawer.update_task_progress(task.app_id, task.progress)
+            for lbl in self._progress_pills.get(task.app_id, ()):
+                lbl.set_text(f"{task.progress}%")
         return False
 
     def _on_cancel_active_task(self) -> None:
         active = self.tx_queue.active_task
         if active is not None and self.tx_queue.cancel_active():
             self.show_toast(_("Cancelling %s...") % active.app_name)
+
+    def _rerender_preserving_scroll(self) -> None:
+        vpos = self.scroll.get_vadjustment().get_value()
+        if self.search_entry.get_text().strip():
+            self.run_search_now()
+        else:
+            self._render_current()
+        GLib.idle_add(self._restore_scroll_pos, vpos)
 
     def _on_tx_state_change(self, task: FlatpakTask) -> bool:
         if self._destroyed:
@@ -829,10 +922,8 @@ class StoreWindow(Adw.ApplicationWindow):
         if task.status in ("queued", "running"):
             if task.app_id:
                 self.detail_drawer.refresh_actions_in_place(task.app_id)
-            if self.current_nav == "installed" and not self.search_entry.get_text().strip():
-                vpos = self.scroll.get_vadjustment().get_value()
-                self._render_current()
-                GLib.idle_add(self._restore_scroll_pos, vpos)
+            if task.status == "running" or self.current_nav == "installed":
+                self._rerender_preserving_scroll()
             return False
 
         if task.status == "succeeded":
@@ -843,16 +934,16 @@ class StoreWindow(Adw.ApplicationWindow):
             self.show_toast(_("Cancelled %s") % task.app_name)
         elif task.status == "failed":
             err = task.error or _("Operation failed")
-            self.show_toast(_("%(action)s failed: %(err)s") % {"action": task.describe_action(), "err": err})
+            self.show_toast(
+                _("%(action)s failed: %(err)s") % {"action": task.describe_action(), "err": err},
+                timeout=5,
+            )
 
         if task.app_id:
             self.detail_drawer.refresh_actions_in_place(task.app_id)
         elif self.selected_app is not None:
             self.detail_drawer.refresh_actions_in_place(self.selected_app.app_id)
-        if not self.search_entry.get_text().strip():
-            vpos = self.scroll.get_vadjustment().get_value()
-            self._render_current()
-            GLib.idle_add(self._restore_scroll_pos, vpos)
+        self._rerender_preserving_scroll()
         return False
 
     def _refresh_installed_after_tx_async(self, task: FlatpakTask) -> None:

@@ -156,15 +156,22 @@ class ProgressParserTests(unittest.TestCase):
             self.assertEqual(pct, expected_pct, f"Mismatch on line: {line!r}")
             self.assertEqual(step, expected_step)
 
-    def test_extract_flatpak_error_strips_trailing_progress_prefix(self) -> None:
-        raw_lines = [
+    def test_extract_flatpak_error_strips_trailing_progress_prefix_and_humanizes(self) -> None:
+        raw_polkit = [
             "Installing 2/2… ████████████████████ 100%error: Failed to install com.github.tchx84.Flatseal: "
             "Flatpak system operation Deploy not allowed for user",
         ]
-        self.assertEqual(
-            extract_flatpak_error(raw_lines),
-            "Failed to install com.github.tchx84.Flatseal: Flatpak system operation Deploy not allowed for user",
-        )
+        self.assertEqual(extract_flatpak_error(raw_polkit), "Administrator permission is required")
+
+        raw_net = [
+            "error: Unable to load summary from remote flathub: Could not resolve hostname",
+        ]
+        self.assertEqual(extract_flatpak_error(raw_net), "Could not reach Flathub — check your network")
+
+        raw_other = [
+            "error: Failed to install org.fake.App: Ref org.fake.App not found in remote flathub",
+        ]
+        self.assertEqual(extract_flatpak_error(raw_other), "Ref org.fake.App not found in remote flathub")
 
 
 class CommandBuildTests(unittest.TestCase):

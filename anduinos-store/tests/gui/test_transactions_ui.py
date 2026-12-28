@@ -92,8 +92,15 @@ def _find_buttons(widget: Gtk.Widget) -> dict[str, Gtk.Button]:
 class _TxStubEngine(StoreEngine):
     """Zero-network deterministic StoreEngine backed by mutable installed/updates state."""
 
-    def __init__(self, tmp_dir: pathlib.Path, *, has_system_updater: bool = False) -> None:
+    def __init__(
+        self,
+        tmp_dir: pathlib.Path,
+        *,
+        has_system_updater: bool = False,
+        updates_online: bool = True,
+    ) -> None:
         self._has_system_updater = has_system_updater
+        self._updates_online = updates_online
         self._fake_installed: dict[str, InstalledFlatpak] = {
             "com.obsproject.Studio": InstalledFlatpak(
                 app_id="com.obsproject.Studio",
@@ -202,11 +209,17 @@ class _TxStubEngine(StoreEngine):
                 app.update_available = False
         return self.installed_map
 
-    def refresh_updates(self) -> set[str]:
+    def refresh_updates_with_status(self) -> tuple[set[str], bool]:
+        if not self._updates_online:
+            return set(self.available_updates), False
         self.available_updates = set(self._fake_updates) & set(self.installed_map.keys())
         for aid, app in self.apps.items():
             app.update_available = app.installed and (aid in self.available_updates)
-        return self.available_updates
+        return self.available_updates, True
+
+    def refresh_updates(self) -> set[str]:
+        updates, _ok = self.refresh_updates_with_status()
+        return updates
 
     def fetch_app_detail_async(self, app: AppEntry, on_ready) -> None:
         return
@@ -412,6 +425,8 @@ class TransactionsGuiTests(unittest.TestCase):
             btns = _find_buttons(win.content_box)
             self.assertIn("Check Updates", btns)
             self.assertIn("Update All Flatpaks", btns)
+            # Installed page cards expose 1-click Open buttons instead of non-clickable Installed badges
+            self.assertIn("Open", btns)
 
             # Trigger on-demand check updates -> discovers OBS Studio update
             btns["Check Updates"].emit("clicked")
@@ -420,6 +435,7 @@ class TransactionsGuiTests(unittest.TestCase):
                 timeout=3.0,
             )
             self.assertTrue(found, "Expected 'Updates Available (1)' section after check")
+            self.assertIn("Update All (1)", _find_buttons(win.content_box))
 
             # Verify width containment at narrow 780x560 layout (<= 720px)
             min_w, _nat_w, _mb, _nb = win.content_box.measure(Gtk.Orientation.HORIZONTAL, -1)
@@ -430,8 +446,8 @@ class TransactionsGuiTests(unittest.TestCase):
             _pump()
             self.assertIn("Update", _find_buttons(win.drawer_box))
 
-            # Click Update All Flatpaks -> runs both --system and --user (VLC is user scope!)
-            _find_buttons(win.content_box)["Update All Flatpaks"].emit("clicked")
+            # Click Update All (1) -> runs both --system and --user (VLC is user scope!)
+            _find_buttons(win.content_box)["Update All (1)"].emit("clicked")
             done = _wait_until(
                 lambda: (not win.task_box.get_visible()) and len(ran_cmds) == 2 and (not engine.available_updates),
                 timeout=4.0,
@@ -444,9 +460,70 @@ class TransactionsGuiTests(unittest.TestCase):
                     ["flatpak", "update", "--user", "-y"],
                 ],
             )
-            # Open drawer's Update button should also clear automatically after Update All finishes
+            # Open drawer's Update button clears and header button switches to disabled 'Up to Date'
             self.assertNotIn("Update", _find_buttons(win.drawer_box))
+            btns_final = _find_buttons(win.content_box)
+            self.assertIn("Up to Date", btns_final)
+            self.assertFalse(btns_final["Up to Date"].get_sensitive())
             self.assertIn("All installed Flatpak apps are up to date", "\n".join(_collect_labels(win.content_box)))
+        finally:
+            win.close()
+            _pump()
+
+    def test_offline_check_updates_does_not_claim_up_to_date(self) -> None:
+        engine = _TxStubEngine(self.tmp_path / "offline_check", updates_online=False)
+        win = StoreWindow(self.app, engine=engine, auto_load=False, initial_page="installed")
+        try:
+            _pump()
+            _find_buttons(win.content_box)["Check Updates"].emit("clicked")
+            settled = _wait_until(lambda: not win._checking_updates, timeout=3.0)
+            self.assertTrue(settled)
+            self.assertFalse(win._updates_checked)
+            self.assertNotIn("Up to Date", _find_buttons(win.content_box))
+            self.assertNotIn("All installed Flatpak apps are up to date", "\n".join(_collect_labels(win.content_box)))
+        finally:
+            win.close()
+            _pump()
+
+    def test_narrow_collapsed_sidebar_shows_bottom_progress_strip_and_cancels(self) -> None:
+        engine = _TxStubEngine(self.tmp_path / "narrow_progress")
+
+        def _spawn(_cmd: list[str], env: dict[str, str], _slave_fd: int | None) -> subprocess.Popen[bytes]:
+            code = "import time\nprint('25%', flush=True)\ntime.sleep(30)\n"
+            return subprocess.Popen(
+                [sys.executable, "-u", "-c", code],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                env=env,
+                start_new_session=True,
+                close_fds=True,
+            )
+
+        tx_queue = FlatpakTransactionQueue(process_factory=_spawn, use_pty=False)
+        win = StoreWindow(self.app, engine=engine, tx_queue=tx_queue, auto_load=False)
+        try:
+            win.left_split.set_collapsed(True)
+            _pump()
+            win.tx_queue.enqueue_install(engine.apps["org.gimp.GIMP"])
+            shown = _wait_until(
+                lambda: (
+                    win.narrow_task_box.get_visible()
+                    and (not win.task_box.get_visible())
+                    and win.narrow_task_bar.get_fraction() >= 0.2
+                ),
+                timeout=3.0,
+            )
+            self.assertTrue(shown, "Narrow bottom progress bar must be visible when sidebar is collapsed")
+            # Card progress pill in content_box must also tick in-place!
+            win.search_entry.set_text("GIMP")
+            win.run_search_now()
+            _pump()
+            self.assertIn("org.gimp.GIMP", win._progress_pills)
+
+            win.narrow_task_cancel_btn.emit("clicked")
+            cleared = _wait_until(lambda: not win.narrow_task_box.get_visible(), timeout=4.0)
+            self.assertTrue(cleared)
         finally:
             win.close()
             _pump()

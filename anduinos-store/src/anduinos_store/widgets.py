@@ -545,14 +545,23 @@ def make_status_or_action_widget(
     on_action: Callable[[AppEntry], None],
     primary: bool = False,
     active_progress: int | None = None,
+    installed_as_open: bool = False,
 ) -> Gtk.Widget:
-    """Render Installed badge, active progress pill, or soft/primary Get button."""
+    """Render Installed badge / Open button, active progress pill, or soft/primary Get button."""
     if active_progress is not None:
         pill = Gtk.Label(label=f"{active_progress}%")
+        pill.set_name(f"tx-prog:{app.app_id}")
         pill.add_css_class("badge-standard")
         pill.set_valign(Gtk.Align.CENTER)
         return pill
     if app.installed:
+        if installed_as_open:
+            btn = Gtk.Button(label=_("Open"))
+            btn.add_css_class("btn-get-soft")
+            btn.set_tooltip_text(_("Open %s") % app.name)
+            btn.set_valign(Gtk.Align.CENTER)
+            btn.connect("clicked", lambda _b, a=app: on_action(a))
+            return btn
         pill = Gtk.Label(label=_("Installed"))
         pill.add_css_class("badge-installed-pill")
         pill.set_valign(Gtk.Align.CENTER)
@@ -572,6 +581,7 @@ def make_app_card(
     show_monthly: bool = False,
     rank_num: int | None = None,
     active_progress: int | None = None,
+    installed_as_open: bool = False,
 ) -> Gtk.Widget:
     """Breathing Glass Card row with non-nested card click area and clean action button."""
     outer = Gtk.Box(spacing=10)
@@ -621,6 +631,7 @@ def make_app_card(
             on_action=on_action,
             primary=False,
             active_progress=active_progress,
+            installed_as_open=installed_as_open,
         )
     )
     outer.append(action_wrap)

@@ -133,6 +133,17 @@ filesystems=home;xdg-download;
         scoped_badge = next(b for b in badges if "xdg-download" in b.detail)
         self.assertEqual(scoped_badge.detail, "TR:Limited to specific folders (xdg-download, xdg-pictures)")
 
+    def test_check_available_updates_reports_offline_when_system_fails_even_if_user_ok(self):
+        def fake_run(cmd, _timeout):
+            if "--system" in cmd:
+                return subprocess.CompletedProcess(cmd, 1, "", "Could not resolve hostname")
+            return subprocess.CompletedProcess(cmd, 0, "", "")
+
+        env = FlatpakEnvironment(runner=fake_run)
+        updates, ok = env.check_available_updates()
+        self.assertEqual(updates, set())
+        self.assertFalse(ok)
+
 
 if __name__ == "__main__":
     unittest.main()

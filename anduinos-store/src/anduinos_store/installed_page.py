@@ -110,7 +110,7 @@ class InstalledPageBuilder:
         tc.append(title_row)
 
         if updating_all:
-            subtitle = _("Updating installed Flatpak apps in the background...")
+            subtitle = _("Updating installed Flatpak apps...")
         elif checking:
             subtitle = _("Checking Flathub for available Flatpak updates...")
         elif update_count > 0:
@@ -122,7 +122,7 @@ class InstalledPageBuilder:
         elif checked:
             subtitle = _("All installed Flatpak apps are up to date")
         else:
-            subtitle = _("On-demand check & update for your installed Flathub apps · 0 background daemon")
+            subtitle = _("Check for newer versions of your installed Flathub apps anytime")
 
         tc.append(ellipsize_label(subtitle, lines=2, css=["store-card-summary"]))
         row.append(tc)
@@ -139,9 +139,18 @@ class InstalledPageBuilder:
         chk_btn.connect("clicked", lambda _b: self.on_check_updates())
         btn_box.append(chk_btn)
 
-        upd_btn = Gtk.Button(label=_("Updating...") if updating_all else _("Update All Flatpaks"))
-        upd_btn.add_css_class("btn-primary-pill")
-        upd_btn.set_sensitive(not checking and not updating_all)
+        up_to_date = checked and update_count == 0 and not checking and not updating_all
+        if updating_all:
+            upd_label = _("Updating...")
+        elif up_to_date:
+            upd_label = _("Up to Date")
+        elif update_count > 0:
+            upd_label = _("Update All (%d)") % update_count
+        else:
+            upd_label = _("Update All Flatpaks")
+        upd_btn = Gtk.Button(label=upd_label)
+        upd_btn.add_css_class("btn-get-soft" if up_to_date else "btn-primary-pill")
+        upd_btn.set_sensitive(not checking and not updating_all and not up_to_date)
         upd_btn.connect("clicked", lambda _b: self.on_update_all())
         btn_box.append(upd_btn)
 
@@ -190,6 +199,7 @@ class InstalledPageBuilder:
             updating_all = self._is_update_all_active()
             if prog is not None:
                 pill = Gtk.Label(label=_("Queued") if status == "queued" else f"{prog}%")
+                pill.set_name(f"tx-prog:{app.app_id}")
                 pill.add_css_class("badge-standard")
                 act_wrap.append(pill)
             else:
@@ -217,6 +227,7 @@ class InstalledPageBuilder:
                 on_open=self.on_open_app,
                 on_action=self.on_quick_action,
                 active_progress=self._get_progress(app.app_id),
+                installed_as_open=True,
             )
             grid.attach(card, idx % 3, idx // 3, 1, 1)
         sec.append(grid)
