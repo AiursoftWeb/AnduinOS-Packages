@@ -43,8 +43,21 @@ class PackageContractTests(unittest.TestCase):
         self.assertIn("Name=App Center\n", desktop)
         self.assertIn("Icon=com.anduinos.Store\n", desktop)
         self.assertIn("Type=Application\n", desktop)
+        self.assertNotIn("NoDisplay=true", desktop)
         for kw in ("App Store", "Store", "Software", "Market"):
             self.assertIn(kw, desktop)
+
+    def test_all_python_modules_are_packaged_with_mode_644(self):
+        tree = ET.parse(PKG_ROOT / "anduinos-store.aosproj")
+        packaged = {
+            elem.attrib.get("Include", ""): elem.attrib.get("Mode", "")
+            for elem in tree.findall(".//IncludeFile")
+        }
+        pkg_src = PKG_ROOT / "src" / "anduinos_store"
+        for py_file in sorted(pkg_src.glob("*.py")):
+            rel = f"src/anduinos_store/{py_file.name}"
+            self.assertIn(rel, packaged, f"Python module missing from aosproj: {rel}")
+            self.assertEqual(packaged[rel], "644", f"Python module must declare Mode='644': {rel}")
 
     def test_icon_svg_is_valid_xml(self):
         svg = ET.parse(PKG_ROOT / "data" / "com.anduinos.Store.svg").getroot()

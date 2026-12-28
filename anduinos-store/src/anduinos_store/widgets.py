@@ -1,0 +1,689 @@
+"""Reusable GTK4 + Cairo Glass Card widgets for AnduinOS App Center."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+import math
+import pathlib
+
+import cairo
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+gi.require_version("Gdk", "4.0")
+gi.require_version("GdkPixbuf", "2.0")
+gi.require_version("GLib", "2.0")
+from gi.repository import Adw, Gdk, GdkPixbuf, GLib, Gtk, Pango
+
+from .engine import StoreEngine
+from .i18n import N_, _
+from .models import AppEntry, format_count
+
+# (cat_key, translatable_label, symbolic_icon, translatable_portal_subtitle)
+CATEGORIES: tuple[tuple[str, str, str, str], ...] = (
+    ("work", N_("Work & Office"), "x-office-document-symbolic", N_("Office, Notes & PDFs")),
+    ("create", N_("Create & Media"), "applications-multimedia-symbolic", N_("Video, 3D, Art & Audio")),
+    ("develop", N_("Develop"), "applications-engineering-symbolic", N_("IDEs, Containers & APIs")),
+    ("play", N_("Play & Games"), "input-gaming-symbolic", N_("Steam, Emulators & Indie")),
+    ("chat", N_("Chat & Web"), "mail-send-receive-symbolic", N_("Messengers, Mail & Web")),
+    ("utilities", N_("Utilities"), "applications-utilities-symbolic", N_("Passwords, System & Files")),
+)
+
+VERIFIED_MEDAL_SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mg)" d="M12 1.8l2.3 1.7 2.8-.2 1.1 2.6 2.6 1.1-.2 2.8 1.7 2.2-1.7 2.3.2 2.8-2.6 1.1-1.1 2.6-2.8-.2L12 22.2l-2.3-1.7-2.8.2-1.1-2.6-2.6-1.1.2-2.8L1.7 12l1.7-2.2-.2-2.8 2.6-1.1 1.1-2.6 2.8.2z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.4 2.4 4.9-5.1"/>
+</svg>"""
+
+_ICON_CACHE: dict[str, Gdk.Texture] = {}
+_DOMINANT_RGB_CACHE: dict[str, tuple[float, float, float]] = {}
+_MEDAL_TEXTURE: Gdk.Texture | None = None
+_DEFAULT_ACCENT_RGB: tuple[float, float, float] = (0.24, 0.51, 0.94)
+
+
+def ellipsize_label(
+    text: str,
+    *,
+    lines: int = 1,
+    css: list[str] | tuple[str, ...] | None = None,
+    wrap: bool = False,
+    max_chars: int = -1,
+) -> Gtk.Label:
+    lbl = Gtk.Label(label=text)
+    lbl.set_xalign(0)
+    lbl.set_ellipsize(Pango.EllipsizeMode.END)
+    if max_chars > 0:
+        lbl.set_max_width_chars(max_chars)
+        lbl.set_width_chars(min(max_chars, 12))
+    if lines > 1:
+        lbl.set_wrap(True)
+        lbl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        lbl.set_lines(lines)
+    elif wrap:
+        lbl.set_wrap(True)
+        lbl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+    for cls in (css or ()):
+        lbl.add_css_class(cls)
+    return lbl
+
+
+def make_brand_emblem(size: int = 30) -> Gtk.Image:
+    """Load the bundled App Center SVG icon (source tree first, then installed hicolor theme)."""
+    candidates = (
+        pathlib.Path(__file__).resolve().parents[2] / "data" / "com.anduinos.Store.svg",
+        pathlib.Path("/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg"),
+    )
+    for path in candidates:
+        if path.is_file():
+            try:
+                tex = Gdk.Texture.new_from_filename(str(path))
+                img = Gtk.Image.new_from_paintable(tex)
+                img.set_pixel_size(size)
+                return img
+            except Exception:
+                pass
+    img = Gtk.Image.new_from_icon_name("system-software-install-symbolic")
+    img.set_pixel_size(size)
+    return img
+
+
+def make_app_icon(app: AppEntry, size: int = 48) -> Gtk.Widget:
+    """Cached local AppStream 128px icon widget locked cleanly to requested pixel size."""
+    if app.icon_path:
+        tex = _ICON_CACHE.get(app.icon_path)
+        if tex is None and pathlib.Path(app.icon_path).is_file():
+            try:
+                tex = Gdk.Texture.new_from_filename(app.icon_path)
+                _ICON_CACHE[app.icon_path] = tex
+            except Exception:
+                tex = None
+        if tex is not None:
+            img = Gtk.Image.new_from_paintable(tex)
+            img.set_pixel_size(size)
+            img.set_halign(Gtk.Align.CENTER)
+            img.set_valign(Gtk.Align.CENTER)
+            return img
+    img = Gtk.Image.new_from_icon_name("application-x-executable-symbolic")
+    img.set_pixel_size(size)
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_valign(Gtk.Align.CENTER)
+    return img
+
+
+def make_verified_medal(size: int = 16, tooltip: str = "") -> Gtk.Widget:
+    """Custom scalloped blue gradient SVG verified-publisher medal."""
+    global _MEDAL_TEXTURE
+    if _MEDAL_TEXTURE is None:
+        try:
+            _MEDAL_TEXTURE = Gdk.Texture.new_from_bytes(GLib.Bytes.new(VERIFIED_MEDAL_SVG))
+        except Exception:
+            _MEDAL_TEXTURE = None
+    tip = tooltip or _("Verified official publisher")
+    if _MEDAL_TEXTURE is not None:
+        img = Gtk.Image.new_from_paintable(_MEDAL_TEXTURE)
+        img.set_pixel_size(size)
+        img.set_valign(Gtk.Align.CENTER)
+        img.set_tooltip_text(tip)
+        return img
+    fallback = Gtk.Image.new_from_icon_name("security-high-symbolic")
+    fallback.set_pixel_size(size)
+    fallback.set_valign(Gtk.Align.CENTER)
+    fallback.set_tooltip_text(tip)
+    return fallback
+
+
+def extract_dominant_rgb(icon_path: str) -> tuple[float, float, float]:
+    """Extract a harmonious dominant vibrant RGB (0..1) from an app's local 128px icon (zero Pillow)."""
+    if not icon_path:
+        return _DEFAULT_ACCENT_RGB
+    cached = _DOMINANT_RGB_CACHE.get(icon_path)
+    if cached is not None:
+        return cached
+    if not pathlib.Path(icon_path).is_file():
+        return _DEFAULT_ACCENT_RGB
+
+    try:
+        pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(icon_path, 24, 24, True)
+        pixels = pb.get_pixels()
+        n_channels = pb.get_n_channels()
+        rowstride = pb.get_rowstride()
+        w = pb.get_width()
+        h = pb.get_height()
+        if n_channels < 3 or w <= 0 or h <= 0:
+            return _DEFAULT_ACCENT_RGB
+
+        sum_r = 0.0
+        sum_g = 0.0
+        sum_b = 0.0
+        sum_w = 0.0
+        has_alpha = n_channels >= 4
+
+        for y in range(h):
+            row_off = y * rowstride
+            for x in range(w):
+                idx = row_off + x * n_channels
+                if has_alpha and pixels[idx + 3] < 120:
+                    continue
+                r = pixels[idx] / 255.0
+                g = pixels[idx + 1] / 255.0
+                b = pixels[idx + 2] / 255.0
+                mx = max(r, g, b)
+                mn = min(r, g, b)
+                lum = 0.299 * r + 0.587 * g + 0.114 * b
+                if lum < 0.07 or lum > 0.94:
+                    continue
+                sat = (mx - mn) / max(mx, 1e-4)
+                # Prefer saturated brand colors while keeping graceful fallback for subtle icons
+                weight = 0.15 + sat * sat * 3.2
+                sum_r += r * weight
+                sum_g += g * weight
+                sum_b += b * weight
+                sum_w += weight
+
+        if sum_w > 0.0:
+            rgb = (
+                min(1.0, max(0.0, sum_r / sum_w)),
+                min(1.0, max(0.0, sum_g / sum_w)),
+                min(1.0, max(0.0, sum_b / sum_w)),
+            )
+            _DOMINANT_RGB_CACHE[icon_path] = rgb
+            return rgb
+    except Exception:
+        pass
+
+    _DOMINANT_RGB_CACHE[icon_path] = _DEFAULT_ACCENT_RGB
+    return _DEFAULT_ACCENT_RGB
+
+
+def make_dominant_fallback_canvas(
+    app: AppEntry,
+    width: int,
+    height: int,
+    *,
+    frameless: bool = False,
+) -> Gtk.Widget:
+    """High-craft frosted gradient canvas tinted by the app icon's dominant color (zero grey boxes)."""
+    r, g, b = extract_dominant_rgb(app.icon_path)
+    style_mgr = Adw.StyleManager.get_default()
+
+    overlay = Gtk.Overlay()
+    overlay.set_hexpand(True)
+    overlay.set_vexpand(True)
+
+    da = Gtk.DrawingArea()
+    da.set_hexpand(True)
+    da.set_vexpand(True)
+
+    def _draw(_area: Gtk.DrawingArea, cr: cairo.Context, w: int, h: int) -> None:
+        if w <= 2 or h <= 2:
+            return
+        is_dark = bool(style_mgr.get_dark())
+
+        # Base soft diagonal brand gradient
+        lin = cairo.LinearGradient(0.0, 0.0, float(w), float(h))
+        if is_dark:
+            lin.add_color_stop_rgba(0.0, r * 0.48 + 0.05, g * 0.48 + 0.06, b * 0.48 + 0.09, 1.0)
+            lin.add_color_stop_rgba(0.55, r * 0.24 + 0.06, g * 0.24 + 0.08, b * 0.24 + 0.12, 1.0)
+            lin.add_color_stop_rgba(1.0, 0.07, 0.09, 0.14, 1.0)
+        else:
+            lin.add_color_stop_rgba(0.0, 0.80 + r * 0.16, 0.82 + g * 0.14, 0.86 + b * 0.12, 1.0)
+            lin.add_color_stop_rgba(0.6, 0.90 + r * 0.07, 0.91 + g * 0.06, 0.93 + b * 0.05, 1.0)
+            lin.add_color_stop_rgba(1.0, 0.94, 0.95, 0.97, 1.0)
+        cr.set_source(lin)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+        # Soft radial brand halo behind centered icon
+        cx, cy = w * 0.5, h * 0.5
+        rad = max(w, h) * 0.52
+        halo = cairo.RadialGradient(cx, cy, 4.0, cx, cy, rad)
+        if is_dark:
+            halo.add_color_stop_rgba(0.0, min(1.0, r * 1.15), min(1.0, g * 1.15), min(1.0, b * 1.15), 0.36)
+            halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
+        else:
+            halo.add_color_stop_rgba(0.0, r, g, b, 0.24)
+            halo.add_color_stop_rgba(1.0, r, g, b, 0.0)
+        cr.set_source(halo)
+        cr.rectangle(0, 0, w, h)
+        cr.fill()
+
+        # Frosted icon medallion plate
+        plate_r = min(w, h) * 0.28
+        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+        if is_dark:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.09)
+        else:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.64)
+        cr.fill()
+
+        cr.arc(cx, cy, plate_r, 0, 2 * math.pi)
+        if is_dark:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.18)
+        else:
+            cr.set_source_rgba(r * 0.6, g * 0.6, b * 0.6, 0.22)
+        cr.set_line_width(1.2)
+        cr.stroke()
+
+    da.set_draw_func(_draw)
+    dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
+
+    def _cleanup(*_args: object) -> None:
+        nonlocal dark_hid
+        if dark_hid:
+            try:
+                style_mgr.disconnect(dark_hid)
+            except Exception:
+                pass
+            dark_hid = 0
+
+    da.connect("destroy", _cleanup)
+    overlay.set_child(da)
+
+    icon_px = max(40, min(68, int(min(width, height) * 0.38)))
+    icon_widget = make_app_icon(app, icon_px)
+    icon_widget.set_halign(Gtk.Align.CENTER)
+    icon_widget.set_valign(Gtk.Align.CENTER)
+    overlay.add_overlay(icon_widget)
+
+    if not frameless:
+        overlay.set_overflow(Gtk.Overflow.HIDDEN)
+    return overlay
+
+
+def make_async_media_frame(
+    engine: StoreEngine,
+    app: AppEntry,
+    url: str,
+    width: int,
+    height: int,
+    *,
+    frameless: bool = False,
+    smart_fit: bool = True,
+) -> Gtk.Widget:
+    """Smart aspect-ratio screenshot frame with seamless dominant-color frosted fallback."""
+    frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    frame.add_css_class("shot-frame-frameless" if frameless else "shot-frame")
+    frame.set_size_request(width, height)
+    frame.set_overflow(Gtk.Overflow.HIDDEN)
+
+    fallback = make_dominant_fallback_canvas(app, width, height, frameless=frameless)
+    frame.append(fallback)
+
+    if not url or engine.api.screenshot_circuit_open:
+        return frame
+
+    def _on_loaded(local_path: str | None) -> None:
+        def _apply() -> bool:
+            if not frame.get_root() and not frame.get_parent():
+                return False
+            if local_path and pathlib.Path(local_path).is_file():
+                try:
+                    tex = Gdk.Texture.new_from_filename(local_path)
+                    pic = Gtk.Picture.new_for_paintable(tex)
+                    pic.set_can_shrink(True)
+                    pic.set_hexpand(True)
+                    pic.set_vexpand(True)
+                    tw = max(1, tex.get_width())
+                    th = max(1, tex.get_height())
+                    aspect = tw / th
+                    if smart_fit and aspect < 1.28:
+                        pic.set_content_fit(Gtk.ContentFit.CONTAIN)
+                        pic.set_margin_top(6)
+                        pic.set_margin_bottom(6)
+                        pic.set_margin_start(10)
+                        pic.set_margin_end(10)
+                        frame.add_css_class("shot-stage-contain")
+                    else:
+                        pic.set_content_fit(Gtk.ContentFit.COVER)
+                    if fallback.get_parent() is frame:
+                        frame.remove(fallback)
+                    frame.append(pic)
+                    return False
+                except Exception:
+                    pass
+            return False
+
+        GLib.idle_add(_apply)
+
+    engine.api.fetch_screenshot_async(url, _on_loaded)
+    return frame
+
+
+def make_sparkline_widget(series: list[int], height: int = 58) -> Gtk.DrawingArea:
+    """Native Cairo glowing 60-day install-trend sparkline adapting live to dark and light modes."""
+    da = Gtk.DrawingArea()
+    da.set_content_height(height)
+    da.set_hexpand(True)
+    style_mgr = Adw.StyleManager.get_default()
+
+    def _draw(_area: Gtk.DrawingArea, cr: cairo.Context, width: int, h: int) -> None:
+        if not series or len(series) < 2 or width < 20 or h < 16:
+            return
+        is_dark = bool(style_mgr.get_dark())
+        pad_x, pad_y = 6.0, 8.0
+        w = width - 2 * pad_x
+        ch = h - 2 * pad_y
+        mn = min(series)
+        mx = max(series)
+        span = max(1, mx - mn)
+
+        pts: list[tuple[float, float]] = []
+        n = len(series)
+        for i, v in enumerate(series):
+            x = pad_x + (w * i) / (n - 1)
+            y = pad_y + ch * (1.0 - (v - mn) / span)
+            pts.append((x, y))
+
+        # Baseline hairline
+        if is_dark:
+            cr.set_source_rgba(1.0, 1.0, 1.0, 0.10)
+        else:
+            cr.set_source_rgba(0.06, 0.09, 0.16, 0.10)
+        cr.set_line_width(1.0)
+        cr.move_to(pad_x, h - pad_y)
+        cr.line_to(width - pad_x, h - pad_y)
+        cr.stroke()
+
+        # Gradient fill beneath curve
+        pat = cairo.LinearGradient(0, pad_y, 0, h - pad_y)
+        if is_dark:
+            pat.add_color_stop_rgba(0.0, 0.36, 0.67, 0.98, 0.36)
+            pat.add_color_stop_rgba(1.0, 0.36, 0.67, 0.98, 0.0)
+        else:
+            pat.add_color_stop_rgba(0.0, 0.15, 0.43, 0.92, 0.28)
+            pat.add_color_stop_rgba(1.0, 0.15, 0.43, 0.92, 0.0)
+        cr.new_path()
+        cr.move_to(pts[0][0], h - pad_y)
+        for x, y in pts:
+            cr.line_to(x, y)
+        cr.line_to(pts[-1][0], h - pad_y)
+        cr.close_path()
+        cr.set_source(pat)
+        cr.fill()
+
+        # Glowing curve stroke
+        cr.new_path()
+        cr.move_to(*pts[0])
+        for x, y in pts[1:]:
+            cr.line_to(x, y)
+        if is_dark:
+            cr.set_source_rgba(0.45, 0.78, 1.0, 0.96)
+        else:
+            cr.set_source_rgba(0.14, 0.39, 0.90, 0.94)
+        cr.set_line_width(2.2)
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.stroke()
+
+        # Highlight end-point dot
+        ex, ey = pts[-1]
+        if is_dark:
+            cr.set_source_rgba(0.45, 0.78, 1.0, 0.35)
+        else:
+            cr.set_source_rgba(0.14, 0.39, 0.90, 0.24)
+        cr.arc(ex, ey, 6.0, 0, 2 * math.pi)
+        cr.fill()
+        if is_dark:
+            cr.set_source_rgba(0.70, 0.92, 1.0, 1.0)
+        else:
+            cr.set_source_rgba(0.11, 0.31, 0.85, 1.0)
+        cr.arc(ex, ey, 3.0, 0, 2 * math.pi)
+        cr.fill()
+
+    da.set_draw_func(_draw)
+    dark_hid = style_mgr.connect("notify::dark", lambda *_a: da.queue_draw())
+
+    def _cleanup(*_args: object) -> None:
+        nonlocal dark_hid
+        if dark_hid:
+            try:
+                style_mgr.disconnect(dark_hid)
+            except Exception:
+                pass
+            dark_hid = 0
+
+    da.connect("destroy", _cleanup)
+    return da
+
+
+def attach_card_activation(widget: Gtk.Widget, on_activate: Callable[[], None]) -> None:
+    """Attach clean mouse click + Enter/Space keyboard activation to a non-Button card container."""
+    widget.set_focusable(True)
+    widget.set_cursor(Gdk.Cursor.new_from_name("pointer"))
+
+    click = Gtk.GestureClick.new()
+    click.connect("released", lambda _g, _n, _x, _y: on_activate())
+    widget.add_controller(click)
+
+    key_ctrl = Gtk.EventControllerKey.new()
+
+    def _on_key(_ctrl: Gtk.EventControllerKey, keyval: int, _code: int, _state: Gdk.ModifierType) -> bool:
+        if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter, Gdk.KEY_space):
+            on_activate()
+            return True
+        return False
+
+    key_ctrl.connect("key-pressed", _on_key)
+    widget.add_controller(key_ctrl)
+
+
+def make_status_or_action_widget(
+    app: AppEntry,
+    *,
+    on_action: Callable[[AppEntry], None],
+    primary: bool = False,
+    active_progress: int | None = None,
+) -> Gtk.Widget:
+    """Render Installed badge, active progress pill, or soft/primary Get button."""
+    if active_progress is not None:
+        pill = Gtk.Label(label=f"{active_progress}%")
+        pill.add_css_class("badge-standard")
+        pill.set_valign(Gtk.Align.CENTER)
+        return pill
+    if app.installed:
+        pill = Gtk.Label(label=_("Installed"))
+        pill.add_css_class("badge-installed-pill")
+        pill.set_valign(Gtk.Align.CENTER)
+        return pill
+    btn = Gtk.Button(label=_("Get"))
+    btn.add_css_class("btn-primary-pill" if primary else "btn-get-soft")
+    btn.set_valign(Gtk.Align.CENTER)
+    btn.connect("clicked", lambda _b, a=app: on_action(a))
+    return btn
+
+
+def make_app_card(
+    app: AppEntry,
+    *,
+    on_open: Callable[[AppEntry], None],
+    on_action: Callable[[AppEntry], None],
+    show_monthly: bool = False,
+    rank_num: int | None = None,
+    active_progress: int | None = None,
+) -> Gtk.Widget:
+    """Breathing Glass Card row with non-nested card click area and clean action button."""
+    outer = Gtk.Box(spacing=10)
+    outer.add_css_class("glass-card-interactive")
+    outer.set_hexpand(True)
+
+    main_area = Gtk.Box(spacing=12)
+    main_area.set_margin_top(13)
+    main_area.set_margin_bottom(13)
+    main_area.set_margin_start(14)
+    main_area.set_hexpand(True)
+    main_area.set_size_request(-1, 66)
+    attach_card_activation(main_area, lambda a=app: on_open(a))
+
+    if rank_num is not None:
+        rl = Gtk.Label(label=f"#{rank_num}")
+        rl.add_css_class("chart-rank-num")
+        rl.set_valign(Gtk.Align.CENTER)
+        main_area.append(rl)
+
+    main_area.append(make_app_icon(app, 48))
+
+    text_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+    text_col.set_hexpand(True)
+    text_col.set_valign(Gtk.Align.CENTER)
+
+    name_row = Gtk.Box(spacing=5)
+    name_row.append(ellipsize_label(app.name, css=["store-card-title"]))
+    if app.verified:
+        pub = app.verified_by or app.developer or _("Official Publisher")
+        name_row.append(make_verified_medal(15, _("Verified by %s") % pub))
+    text_col.append(name_row)
+
+    sub = app.summary or app.app_id
+    if show_monthly and app.monthly_installs >= 100:
+        sub = f"{format_count(app.monthly_installs)}/mo · {sub}"
+    text_col.append(ellipsize_label(sub, lines=2, css=["store-card-summary"]))
+    main_area.append(text_col)
+    outer.append(main_area)
+
+    action_wrap = Gtk.Box()
+    action_wrap.set_margin_end(14)
+    action_wrap.set_valign(Gtk.Align.CENTER)
+    action_wrap.append(
+        make_status_or_action_widget(
+            app,
+            on_action=on_action,
+            primary=False,
+            active_progress=active_progress,
+        )
+    )
+    outer.append(action_wrap)
+    return outer
+
+
+def make_cinema_poster_card(
+    engine: StoreEngine,
+    app: AppEntry,
+    *,
+    shot_w: int,
+    shot_h: int,
+    floating_badge: str,
+    floating_css: str = "poster-badge-floating",
+    subtitle_override: str = "",
+    on_open: Callable[[AppEntry], None],
+    on_action: Callable[[AppEntry], None],
+    active_progress: int | None = None,
+) -> Gtk.Widget:
+    """Large 16:9 cinema poster card with floating pill badge and frosted glass footer."""
+    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+    card.add_css_class("cinema-poster-card")
+    card.set_overflow(Gtk.Overflow.HIDDEN)
+    card.set_hexpand(True)
+
+    overlay = Gtk.Overlay()
+    overlay.set_child(
+        make_async_media_frame(engine, app, app.thumb_url, shot_w, shot_h, frameless=True)
+    )
+    attach_card_activation(overlay, lambda a=app: on_open(a))
+
+    badge = Gtk.Label(label=floating_badge)
+    badge.add_css_class(floating_css)
+    badge.set_halign(Gtk.Align.START)
+    badge.set_valign(Gtk.Align.START)
+    badge.set_margin_top(12)
+    badge.set_margin_start(12)
+    overlay.add_overlay(badge)
+    card.append(overlay)
+
+    footer = Gtk.Box(spacing=10)
+    footer.add_css_class("poster-footer")
+
+    info_click = Gtk.Box(spacing=12)
+    info_click.set_margin_top(12)
+    info_click.set_margin_bottom(12)
+    info_click.set_margin_start(14)
+    info_click.set_hexpand(True)
+    attach_card_activation(info_click, lambda a=app: on_open(a))
+    info_click.append(make_app_icon(app, 44))
+
+    tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    tc.set_hexpand(True)
+    tc.set_valign(Gtk.Align.CENTER)
+    nr = Gtk.Box(spacing=5)
+    nr.append(ellipsize_label(app.name, css=["store-card-title"]))
+    if app.verified:
+        pub = app.verified_by or app.developer or _("Official Publisher")
+        nr.append(make_verified_medal(15, _("Verified by %s") % pub))
+    tc.append(nr)
+    sub_txt = subtitle_override or (app.summary or app.app_id)
+    tc.append(ellipsize_label(sub_txt, lines=1, css=["store-card-summary"]))
+    info_click.append(tc)
+    footer.append(info_click)
+
+    act_wrap = Gtk.Box()
+    act_wrap.set_margin_end(14)
+    act_wrap.set_valign(Gtk.Align.CENTER)
+    act_wrap.append(
+        make_status_or_action_widget(
+            app,
+            on_action=on_action,
+            primary=True,
+            active_progress=active_progress,
+        )
+    )
+    footer.append(act_wrap)
+    card.append(footer)
+    return card
+
+
+def make_leaderboard_row(
+    app: AppEntry,
+    rank: int,
+    *,
+    on_open: Callable[[AppEntry], None],
+    on_action: Callable[[AppEntry], None],
+    active_progress: int | None = None,
+) -> Gtk.Widget:
+    """Single numbered row inside a Top Charts 3-column glass leaderboard."""
+    row = Gtk.Box(spacing=10)
+    row.add_css_class("leaderboard-row")
+
+    click_area = Gtk.Box(spacing=10)
+    click_area.set_hexpand(True)
+    click_area.set_margin_top(2)
+    click_area.set_margin_bottom(2)
+    attach_card_activation(click_area, lambda a=app: on_open(a))
+
+    rl = Gtk.Label(label=str(rank))
+    rl.add_css_class("chart-rank-top" if rank <= 3 else "chart-rank-num")
+    rl.set_valign(Gtk.Align.CENTER)
+    click_area.append(rl)
+
+    click_area.append(make_app_icon(app, 42))
+
+    tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    tc.set_hexpand(True)
+    tc.set_valign(Gtk.Align.CENTER)
+    nr = Gtk.Box(spacing=4)
+    nr.append(ellipsize_label(app.name, css=["store-card-title"]))
+    if app.verified:
+        pub = app.verified_by or app.developer or _("Official Publisher")
+        nr.append(make_verified_medal(14, _("Verified by %s") % pub))
+    tc.append(nr)
+    metric = (
+        f"{format_count(app.monthly_installs)}/mo"
+        if app.monthly_installs >= 100
+        else (app.developer or "Flathub")
+    )
+    tc.append(ellipsize_label(metric, css=["store-subtle"]))
+    click_area.append(tc)
+    row.append(click_area)
+
+    act = make_status_or_action_widget(
+        app,
+        on_action=on_action,
+        primary=False,
+        active_progress=active_progress,
+    )
+    row.append(act)
+    return row

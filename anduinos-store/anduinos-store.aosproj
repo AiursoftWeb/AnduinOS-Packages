@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.1.0-2+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.2.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -49,6 +49,10 @@
     <IncludeFile Include="src/anduinos_store/flathub_api.py" Target="/usr/lib/python3/dist-packages/anduinos_store/flathub_api.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_store/integrations.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/engine.py" Target="/usr/lib/python3/dist-packages/anduinos_store/engine.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_store/theme.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_store/widgets.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/discover.py" Target="/usr/lib/python3/dist-packages/anduinos_store/discover.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/window.py" Target="/usr/lib/python3/dist-packages/anduinos_store/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
     <PostInstallScript Include="scripts/postinst.sh" />
   </ItemGroup>
@@ -59,5 +63,6 @@
 
   <ItemGroup>
     <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+    <TestCommand Name="gui" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 GTK_A11Y=none dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -p 'test_*.py' -v" TimeoutSeconds="300" />
   </ItemGroup>
 </Project>
