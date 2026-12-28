@@ -159,8 +159,12 @@ x-scheme-handler/magnet=com.anduinos.TorrentClient.desktop;transmission-gtk.desk
 application/x-cd-image=gnome-disk-image-mounter.desktop;
 application/x-raw-disk-image=gnome-disk-image-mounter.desktop;
 
-# Deb with GNOME Software
-application/vnd.debian.binary-package=gnome-software.desktop;
+# Deb & Flatpak packages (prefer GNOME Software on 1.x/2.0/2.1, fall back to AnduinOS tools when replaced)
+application/vnd.debian.binary-package=gnome-software-local-file-packagekit.desktop;com.anduinos.DebInstaller.desktop;
+application/x-deb=gnome-software-local-file-packagekit.desktop;com.anduinos.DebInstaller.desktop;
+application/vnd.flatpak.ref=gnome-software-local-file-flatpak.desktop;com.anduinos.Store.desktop;
+application/vnd.flatpak=gnome-software-local-file-flatpak.desktop;com.anduinos.Store.desktop;
+application/vnd.flatpak.repo=gnome-software-local-file-flatpak.desktop;com.anduinos.Store.desktop;
 
 # Windows Executables with AnduinOS EXE Runner (prevent Bottles takeover)
 application/x-msdownload=com.anduinos.ExeRunner.desktop;
