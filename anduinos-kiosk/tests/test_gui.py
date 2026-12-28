@@ -70,7 +70,9 @@ class KioskGuiTests(unittest.TestCase):
             self.assertIsInstance(win._nav_list, Gtk.ListBox)
             self.assertTrue(win._nav_list.has_css_class("navigation-sidebar"))
             self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
+            self.assertEqual(len(WIZARD_STAGES), 5)
             self.assertEqual(len(win._preset_buttons), 5)
+            self.assertEqual(len(win._launch_buttons), 7)
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
@@ -94,21 +96,34 @@ class KioskGuiTests(unittest.TestCase):
             self.assertFalse(win._primitives_expander.get_expanded())
             self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
 
-            # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers
+            # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers & picks custom card
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
             self.assertTrue(win._adv_expander.get_expanded())
             self.assertTrue(win._primitives_expander.get_expanded())
+            self.assertTrue(win._launch_buttons["custom"].has_css_class("is-selected"))
+            self.assertFalse(win._target_stack.get_visible())
 
-            # Recipe -> primitive live compilation (Photo Slideshow)
+            # Step 3 -> Step 4: 7-card launch picker + details live compilation (Photo Slideshow)
             win._go_step(2)
-            photo_idx = win._target_type_keys.index("photo")
-            win._target_type_row.set_selected(photo_idx)
+            with mock.patch("anduinos_kiosk.gui.detect_mpv_installed", return_value=True):
+                win._on_select_launch_type(win._launch_buttons["photo"], "photo")
+            self.assertTrue(win._launch_buttons["photo"].has_css_class("is-selected"))
+            self.assertTrue(win._target_stack.get_visible())
+            win._go_step(3)
             win._media_dir_row.set_text("/home/kiosk/Photos")
             win._photo_seconds_row.set_value(10)
             self.assertEqual(win.cfg.session, "kiosk")
             self.assertEqual(win.cfg.launch_mode, "keepalive")
             self.assertIn("--image-display-duration=10", win.cfg.command)
             self.assertIn("/home/kiosk/Photos", win._prim_cmd_row.get_text())
+
+            # Selecting Custom Command hides redundant recipe stack & auto-expands Execution Primitives
+            win._on_select_launch_type(win._launch_buttons["custom"], "custom")
+            self.assertFalse(win._target_stack.get_visible())
+            self.assertTrue(win._primitives_expander.get_expanded())
+            win._prim_cmd_row.set_text("/usr/games/gnome-chess")
+            self.assertEqual(win.cfg.command, ["/usr/games/gnome-chess"])
+            self.assertEqual(win.cfg.recipe.custom_command, "/usr/games/gnome-chess")
 
             # Manual primitive override: selecting Desktop Only forces desktop session & disables command entry
             win._launch_mode_combo.set_selected(win._launch_mode_keys.index("none"))
@@ -158,7 +173,7 @@ class KioskGuiTests(unittest.TestCase):
             # Structural outer margins live on GTK widgets, never exclusively in CSS padding
             self.assertGreater(sidebar.get_margin_start(), 0)
             self.assertGreater(sidebar.get_margin_end(), 0)
-            win._go_step(3)
+            win._go_step(4)
             self.assertTrue(win._enable_btn.get_visible())
             win.close()
 
@@ -196,7 +211,7 @@ class KioskGuiTests(unittest.TestCase):
                 )
                 with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
                     win = KioskWindow(app, bypass_payment=True, force_active_view=False)
-                    for step_idx in (1, 2, 3):
+                    for step_idx in (1, 2, 3, 4):
                         win._go_step(step_idx)
                     win.close()
         finally:

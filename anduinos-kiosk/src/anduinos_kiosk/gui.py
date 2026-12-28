@@ -296,9 +296,67 @@ HELPER_PATH = "/usr/libexec/anduinos-kiosk/kiosk-helper"
 WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
     ("intro", N_("Overview & Welcome"), "go-home-symbolic"),
     ("mode", N_("Protection & Mode"), "security-high-symbolic"),
-    ("launch", N_("Startup Action"), "view-grid-symbolic"),
+    ("launch_type", N_("Launch Type"), "view-grid-symbolic"),
+    ("launch_config", N_("Launch Details"), "preferences-system-symbolic"),
     ("finish", N_("Account & Launch"), "system-users-symbolic"),
 )
+
+# 7 launch branches: 6 primary cards in a 3x2 grid + slim Custom Command card at bottom
+LAUNCH_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
+    (
+        "web",
+        N_("Web Page / Dashboard"),
+        N_("Firefox, Chrome or Chromium"),
+        "launch-web.svg",
+        "web-browser-symbolic",
+    ),
+    (
+        "video",
+        N_("Video Loop"),
+        N_("Full-screen mpv playlist"),
+        "launch-video.svg",
+        "video-display-symbolic",
+    ),
+    (
+        "photo",
+        N_("Photo Slideshow"),
+        N_("Timed full-screen gallery"),
+        "launch-photo.svg",
+        "image-x-generic-symbolic",
+    ),
+    (
+        "music",
+        N_("Music Loop"),
+        N_("Background audio playback"),
+        "launch-music.svg",
+        "audio-x-generic-symbolic",
+    ),
+    (
+        "app",
+        N_("Single Application"),
+        N_("Steam, Kodi or any app"),
+        "launch-app.svg",
+        "application-x-executable-symbolic",
+    ),
+    (
+        "desktop",
+        N_("Public Desktop"),
+        N_("Clean restricted GNOME"),
+        "launch-desktop.svg",
+        "computer-symbolic",
+    ),
+    (
+        "custom",
+        N_("Custom Command"),
+        N_("Configure desktop shell, command & lifecycle directly"),
+        "launch-custom.svg",
+        "utilities-terminal-symbolic",
+    ),
+)
+
+LAUNCH_CARD_BY_ID: dict[str, tuple[str, str, str, str, str]] = {
+    item[0]: item for item in LAUNCH_CARDS
+}
 
 # Concise card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x User x Sleep)
 PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
@@ -813,8 +871,9 @@ class KioskWindow(Adw.ApplicationWindow):
 
         self._stack.add_named(self._build_step1_intro(), "intro")
         self._stack.add_named(self._build_step2_mode(), "mode")
-        self._stack.add_named(self._build_step3_launch(), "launch")
-        self._stack.add_named(self._build_step4_finish(), "finish")
+        self._stack.add_named(self._build_step3_launch_type(), "launch_type")
+        self._stack.add_named(self._build_step4_launch_config(), "launch_config")
+        self._stack.add_named(self._build_step5_finish(), "finish")
         content_box.append(self._stack)
 
         # OOBE-style bottom bar: outer hairline + inner CenterBox carrying native GTK margins
@@ -855,6 +914,8 @@ class KioskWindow(Adw.ApplicationWindow):
         content_toolbar.set_content(content_box)
         self._split_view.set_content(content_toolbar)
         self._sync_mode_controls_from_cfg()
+        self._highlight_launch_type(self.cfg.recipe.kind)
+        self._sync_launch_config_page()
         self._sync_primitives_from_recipe()
         self._refresh_summary()
         self._sync_sidebar_stage(0)
@@ -1194,11 +1255,11 @@ class KioskWindow(Adw.ApplicationWindow):
         clamp.set_child(box)
         return Gtk.ScrolledWindow(child=clamp)
 
-    def _build_step3_launch(self) -> Gtk.Widget:
+    def _build_step3_launch_type(self) -> Gtk.Widget:
         clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         box.set_margin_top(8)
-        box.set_margin_bottom(24)
+        box.set_margin_bottom(20)
         box.set_margin_start(28)
         box.set_margin_end(28)
 
@@ -1206,28 +1267,106 @@ class KioskWindow(Adw.ApplicationWindow):
         hdr.add_css_class("title-2")
         box.append(hdr)
 
-        # Beginner multi-choice recipe selector
-        target_grp = Adw.PreferencesGroup(title=_("Choose a Ready-to-Use Recipe"))
-        self._target_type_row = Adw.ComboRow(title=_("Launch Type"), use_markup=False)
-        self._target_type_keys = ["web", "video", "photo", "music", "app", "desktop", "custom"]
-        self._target_type_row.set_model(
-            Gtk.StringList.new(
-                [
-                    _("Web Page / Dashboard"),
-                    _("Video Loop (mpv)"),
-                    _("Photo Slideshow (mpv)"),
-                    _("Music Loop (mpv)"),
-                    _("Single Application"),
-                    _("Public Desktop"),
-                    _("Custom Command"),
-                ]
-            )
-        )
-        self._target_type_row.connect("notify::selected", self._on_target_type_changed)
-        target_grp.add(self._target_type_row)
-        box.append(target_grp)
+        self._launch_buttons: dict[str, Gtk.Button] = {}
+        self._launch_checks: dict[str, Gtk.Image] = {}
 
-        # Dynamic recipe settings stack (non-homogeneous height so short recipes leave no dead void)
+        def _make_launch_card(
+            key: str,
+            title: str,
+            subtitle: str,
+            svg_name: str,
+            fallback_icon: str,
+            *,
+            slim: bool = False,
+        ) -> Gtk.Button:
+            btn = Gtk.Button(hexpand=True, halign=Gtk.Align.FILL, valign=Gtk.Align.FILL)
+            btn.add_css_class("flat")
+            btn.add_css_class("kiosk-choice-card")
+
+            row = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=12,
+                valign=Gtk.Align.CENTER,
+                vexpand=not slim,
+            )
+            icon = _load_svg_icon(svg_name, 34 if slim else 38, fallback_icon)
+            icon.set_valign(Gtk.Align.CENTER)
+            row.append(icon)
+
+            tbox = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=2,
+                hexpand=True,
+                valign=Gtk.Align.CENTER,
+            )
+            t1 = Gtk.Label(label=_(title), xalign=0)
+            t1.add_css_class("heading")
+            t1.set_wrap(True)
+            t2 = Gtk.Label(label=_(subtitle), xalign=0)
+            t2.set_wrap(True)
+            t2.add_css_class("dim-label")
+            tbox.append(t1)
+            tbox.append(t2)
+            row.append(tbox)
+
+            check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
+            check_badge.set_valign(Gtk.Align.CENTER if slim else Gtk.Align.START)
+            check_img = check_badge.get_center_widget()
+            assert isinstance(check_img, Gtk.Image)
+            check_img.set_opacity(0.0)
+            row.append(check_badge)
+
+            btn.set_child(row)
+            btn.connect("clicked", self._on_select_launch_type, key)
+            self._launch_buttons[key] = btn
+            self._launch_checks[key] = check_img
+            return btn
+
+        launch_grid = Gtk.Grid()
+        launch_grid.set_column_homogeneous(True)
+        launch_grid.set_row_homogeneous(True)
+        launch_grid.set_column_spacing(10)
+        launch_grid.set_row_spacing(10)
+
+        primary_cards = [item for item in LAUNCH_CARDS if item[0] != "custom"]
+        for idx, (key, title, subtitle, svg_name, fallback_icon) in enumerate(primary_cards):
+            card = _make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=False)
+            launch_grid.attach(card, idx % 2, idx // 2, 1, 1)
+        box.append(launch_grid)
+
+        if "custom" in LAUNCH_CARD_BY_ID:
+            key, title, subtitle, svg_name, fallback_icon = LAUNCH_CARD_BY_ID["custom"]
+            box.append(_make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=True))
+
+        clamp.set_child(box)
+        return Gtk.ScrolledWindow(child=clamp)
+
+    def _build_step4_launch_config(self) -> Gtk.Widget:
+        clamp = Adw.Clamp(maximum_size=680)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        box.set_margin_top(8)
+        box.set_margin_bottom(24)
+        box.set_margin_start(28)
+        box.set_margin_end(28)
+
+        # Dynamic header echoing the selected launch card from Step 3
+        hdr_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.CENTER)
+        self._launch_cfg_icon_slot = Gtk.Box(valign=Gtk.Align.CENTER)
+        hdr_row.append(self._launch_cfg_icon_slot)
+
+        hdr_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+        self._launch_cfg_hdr = Gtk.Label(label="", xalign=0)
+        self._launch_cfg_hdr.add_css_class("title-2")
+        self._launch_cfg_hdr.set_wrap(True)
+        self._launch_cfg_sub = Gtk.Label(label="", xalign=0)
+        self._launch_cfg_sub.add_css_class("dim-label")
+        self._launch_cfg_sub.set_wrap(True)
+        hdr_text.append(self._launch_cfg_hdr)
+        hdr_text.append(self._launch_cfg_sub)
+        hdr_row.append(hdr_text)
+        box.append(hdr_row)
+
+        # Dynamic recipe settings stack (hidden when Custom Command is chosen so Execution Primitives is the sole editor)
         self._target_stack = Gtk.Stack()
         self._target_stack.set_vhomogeneous(False)
 
@@ -1313,13 +1452,6 @@ class KioskWindow(Adw.ApplicationWindow):
         )
         self._target_stack.add_named(desk_grp, "desktop")
 
-        # Custom command recipe
-        cust_grp = Adw.PreferencesGroup(title=_("Custom Command"))
-        self._custom_cmd_row = Adw.EntryRow(title=_("Command Line (e.g. /usr/games/gnome-chess)"), use_markup=False)
-        self._custom_cmd_row.connect("notify::text", lambda *_: self._on_recipe_field_changed())
-        cust_grp.add(self._custom_cmd_row)
-        self._target_stack.add_named(cust_grp, "custom")
-
         box.append(self._target_stack)
 
         # Collapsible Advanced Primitives Drawer: Has Desktop? / Command / Keep Alive?
@@ -1376,7 +1508,7 @@ class KioskWindow(Adw.ApplicationWindow):
         clamp.set_child(box)
         return Gtk.ScrolledWindow(child=clamp)
 
-    def _build_step4_finish(self) -> Gtk.Widget:
+    def _build_step5_finish(self) -> Gtk.Widget:
         clamp = Adw.Clamp(maximum_size=680)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         box.set_margin_top(8)
@@ -1527,6 +1659,16 @@ class KioskWindow(Adw.ApplicationWindow):
                 btn.remove_css_class("is-selected")
                 check_img.set_opacity(0.0)
 
+    def _highlight_launch_type(self, kind: str) -> None:
+        for lid, btn in self._launch_buttons.items():
+            check_img = self._launch_checks[lid]
+            if lid == kind:
+                btn.add_css_class("is-selected")
+                check_img.set_opacity(1.0)
+            else:
+                btn.remove_css_class("is-selected")
+                check_img.set_opacity(0.0)
+
     def _on_select_preset(self, _btn: Gtk.Button, preset_id: str) -> None:
         apply_preset(self.cfg, preset_id)
         self._manual_primitives = False
@@ -1534,32 +1676,44 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sync_mode_controls_from_cfg()
         expand = PRESET_BY_ID[preset_id].expand_advanced
         self._adv_expander.set_expanded(expand)
-        self._primitives_expander.set_expanded(expand)
 
-        idx = self._target_type_keys.index(self.cfg.recipe.kind)
-        self._target_type_row.set_selected(idx)
-        self._sync_target_stack()
-        self._sync_primitives_from_recipe()
+        self._select_launch_type(self.cfg.recipe.kind, prompt_install=False)
+        self._primitives_expander.set_expanded(expand or self.cfg.recipe.kind == "custom")
         self._refresh_summary()
 
-    def _on_target_type_changed(self, _row, _pspec) -> None:
-        idx = self._target_type_row.get_selected()
-        if 0 <= idx < len(self._target_type_keys):
-            kind = self._target_type_keys[idx]
-            self.cfg.recipe.kind = kind
-            self._manual_primitives = False
-            self._sync_target_stack()
-            self._sync_primitives_from_recipe()
-            if kind in ("video", "photo", "music") and not detect_mpv_installed():
-                self._prompt_install_dep("mpv", "mpv")
+    def _on_select_launch_type(self, _btn: Gtk.Button, kind: str) -> None:
+        self._select_launch_type(kind, prompt_install=True)
 
-    def _sync_target_stack(self) -> None:
+    def _select_launch_type(self, kind: str, *, prompt_install: bool) -> None:
+        self.cfg.recipe.kind = kind
+        self._manual_primitives = False
+        self._highlight_launch_type(kind)
+        self._sync_launch_config_page()
+        self._sync_primitives_from_recipe()
+        if prompt_install and kind in ("video", "photo", "music") and not detect_mpv_installed():
+            self._prompt_install_dep("mpv", "mpv")
+
+    def _sync_launch_config_page(self) -> None:
         kind = self.cfg.recipe.kind
-        page = "media" if kind in ("video", "photo", "music") else kind
-        self._target_stack.set_visible_child_name(page)
-        if page == "media":
-            self._photo_seconds_row.set_visible(kind == "photo")
-            self._media_mute_row.set_visible(kind in ("video", "music"))
+        card = LAUNCH_CARD_BY_ID.get(kind)
+        if card is not None:
+            _key, title, subtitle, svg_name, fallback_icon = card
+            while (child := self._launch_cfg_icon_slot.get_first_child()) is not None:
+                self._launch_cfg_icon_slot.remove(child)
+            self._launch_cfg_icon_slot.append(_load_svg_icon(svg_name, 38, fallback_icon))
+            self._launch_cfg_hdr.set_text(_(title))
+            self._launch_cfg_sub.set_text(_(subtitle))
+
+        if kind == "custom":
+            self._target_stack.set_visible(False)
+            self._primitives_expander.set_expanded(True)
+        else:
+            self._target_stack.set_visible(True)
+            page = "media" if kind in ("video", "photo", "music") else kind
+            self._target_stack.set_visible_child_name(page)
+            if page == "media":
+                self._photo_seconds_row.set_visible(kind == "photo")
+                self._media_mute_row.set_visible(kind in ("video", "music"))
 
     def _read_recipe_fields_into_cfg(self) -> None:
         kind = self.cfg.recipe.kind
@@ -1578,7 +1732,6 @@ class KioskWindow(Adw.ApplicationWindow):
                 self.cfg.recipe.exec_argv = list(app_info.exec_argv)
                 self.cfg.recipe.steam_big_picture = self._steam_tenfoot_row.get_active()
         elif kind == "custom":
-            self.cfg.recipe.custom_command = self._custom_cmd_row.get_text().strip()
             self.cfg.recipe.exec_argv = []
 
     def _sync_primitives_from_recipe(self) -> None:
@@ -1648,6 +1801,8 @@ class KioskWindow(Adw.ApplicationWindow):
         else:
             self._prim_cmd_row.set_sensitive(True)
             raw_cmd = self._prim_cmd_row.get_text().strip()
+            if self.cfg.recipe.kind == "custom":
+                self.cfg.recipe.custom_command = raw_cmd
             try:
                 self.cfg.command = shlex.split(raw_cmd) if raw_cmd else []
             except ValueError:

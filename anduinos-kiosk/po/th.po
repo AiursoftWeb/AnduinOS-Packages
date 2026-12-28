@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:31+0000\n"
+"POT-Creation-Date: 2026-12-28 20:53+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Thai <th@li.org>\n"
@@ -17,178 +17,277 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/anduinos_kiosk/exit_dialog.py:75
+#, no-python-format
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:556
+#: src/anduinos_kiosk/gui.py:301
+#, no-python-format
+msgid "Account & Launch"
+msgstr "บัญชีและเริ่มทำงาน"
+
+#: src/anduinos_kiosk/gui.py:1519
+#, no-python-format
+msgid "Account Isolation, Exit Password & Launch"
+msgstr "การแยกบัญชี รหัสผ่านสำหรับออก และเริ่มทำงาน"
+
+#: src/anduinos_kiosk/gui.py:647
+#, no-python-format
 msgid "Active Kiosk Session"
 msgstr "เซสชัน Kiosk ที่ใช้งานอยู่"
 
-#: src/anduinos_kiosk/gui.py:307
+#: src/anduinos_kiosk/gui.py:388
+#, no-python-format
 msgid "Advanced Mode"
 msgstr "โหมดขั้นสูง"
 
-#: src/anduinos_kiosk/gui.py:1207
+#: src/anduinos_kiosk/gui.py:1120
+#, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "การป้องกันพื้นที่จัดเก็บขั้นสูงและนโยบายพลังงาน"
 
-#: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
+#: src/anduinos_kiosk/gui.py:1460
+#, no-python-format
+msgid "Advanced: Execution Primitives"
+msgstr "ขั้นสูง: องค์ประกอบการรัน"
+
+#: src/anduinos_kiosk/gui.py:1209
+#, no-python-format
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "พักเครื่องได้เมื่อถอดปลั๊ก และเปิดจอตลอดเมื่อเสียบไฟภายนอก"
+
+#: src/anduinos_kiosk/gui.py:602 src/anduinos_kiosk/gui.py:935
+#, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:515
+#: src/anduinos_kiosk/gui.py:606
+#, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "ต้องใช้ AnduinOS 2 Pro"
 
 #: src/anduinos_kiosk/license_gate.py:11
+#, no-python-format
 msgid ""
 "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About "
 "AnduinOS (aosver) to activate."
 msgstr ""
-"จำเป็นต้องเปิดใช้งาน AnduinOS 2 Pro เพื่อตั้งค่าโหมด Kiosk โปรดเปิด เกี่ยวกับ "
-"AnduinOS (aosver) เพื่อเปิดใช้งาน"
+"จำเป็นต้องเปิดใช้งาน AnduinOS 2 Pro เพื่อตั้งค่าโหมด Kiosk โปรดเปิด เกี่ยวกับ AnduinOS "
+"(aosver) เพื่อเปิดใช้งาน"
 
-#: src/anduinos_kiosk/gui.py:742
+#: src/anduinos_kiosk/gui.py:844
+#, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · โหมด Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1040
+#: src/anduinos_kiosk/gui.py:1427
+#, no-python-format
 msgid "Application Settings"
 msgstr "การตั้งค่าแอปพลิเคชัน"
 
-#: src/anduinos_kiosk/gui.py:1302
+#: src/anduinos_kiosk/gui.py:1235
+#, no-python-format
 msgid "Applied via non-mutating RAM DCONF_PROFILE overlay"
 msgstr "ใช้งานผ่านโอเวอร์เลย์ RAM DCONF_PROFILE แบบไม่แก้ไขดิสก์"
 
-#: src/anduinos_kiosk/gui.py:1058
+#: src/anduinos_kiosk/gui.py:1449
+#, no-python-format
 msgid ""
 "Auto-logs into the dedicated non-sudo user. Reopen Kiosk Mode from the app "
 "menu anytime to exit."
 msgstr ""
-"เข้าสู่ระบบผู้ใช้เฉพาะแบบไม่มีสิทธิ์ sudo โดยอัตโนมัติ เปิดโหมด Kiosk จากเมนู"
-"แอปอีกครั้งได้ทุกเมื่อเพื่อออก"
+"เข้าสู่ระบบผู้ใช้เฉพาะแบบไม่มีสิทธิ์ sudo โดยอัตโนมัติ เปิดโหมด Kiosk "
+"จากเมนูแอปอีกครั้งได้ทุกเมื่อเพื่อออก"
 
-#: src/anduinos_kiosk/gui.py:1208
+#: src/anduinos_kiosk/gui.py:1121
+#, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "กำหนดค่าอัตโนมัติตามชุดค่าที่เลือก — ขยายเพื่อปรับแต่งเอง"
 
-#: src/anduinos_kiosk/gui.py:1223
+#: src/anduinos_kiosk/gui.py:1138
+#, no-python-format
 msgid "Automatically snapshots /@root when enabling; resets cleanly every boot"
 msgstr "สร้างสแนปช็อตของ /@root อัตโนมัติเมื่อเปิดใช้งาน และรีเซ็ตใหม่ทุกครั้งที่บูต"
 
-#: src/anduinos_kiosk/gui.py:786
+#: src/anduinos_kiosk/gui.py:889
+#, no-python-format
 msgid "Back"
 msgstr "ย้อนกลับ"
 
-#: src/anduinos_kiosk/gui.py:839
+#: src/anduinos_kiosk/gui.py:330
+#, no-python-format
+msgid "Background audio playback"
+msgstr "เล่นเสียงในพื้นหลัง"
+
+#: src/anduinos_kiosk/gui.py:947
+#, no-python-format
 msgid ""
 "Boot directly into your chosen web dashboard, video signage, game console, "
 "simulator rig, or public terminal — without permanently altering your normal "
 "desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
 "return."
 msgstr ""
-"บูตเข้าสู่แดชบอร์ดเว็บ ป้ายวิดีโอ คอนโซลเกม เครื่องจำลอง หรือเทอร์มินัลสาธารณะ"
-"ที่เลือกได้โดยตรง โดยไม่เปลี่ยนแปลงเดสก์ท็อปปกติของคุณอย่างถาวร กด Ctrl+Shift+"
-"F9 (หรือเปิดโหมด Kiosk จากเมนูอีกครั้ง) ได้ทุกเมื่อเพื่อกลับสู่ปกติ"
+"บูตเข้าสู่แดชบอร์ดเว็บ ป้ายวิดีโอ คอนโซลเกม เครื่องจำลอง หรือเทอร์มินัลสาธารณะที่เลือกได้โดยตรง "
+"โดยไม่เปลี่ยนแปลงเดสก์ท็อปปกติของคุณอย่างถาวร กด Ctrl+Shift+F9 (หรือเปิดโหมด Kiosk "
+"จากเมนูอีกครั้ง) ได้ทุกเมื่อเพื่อกลับสู่ปกติ"
 
-#: src/anduinos_kiosk/gui.py:587
+#: src/anduinos_kiosk/gui.py:688
+#, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "ย้อนกลับสแนปช็อตหลักระบบ Btrfs"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:2002
+#, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "ย้อนกลับสแนปช็อตระบบ Btrfs"
 
 #: src/anduinos_kiosk/exit_dialog.py:104
+#, no-python-format
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/anduinos_kiosk/gui.py:1143
+#: src/anduinos_kiosk/gui.py:1593
+#, no-python-format
 msgid "Choose Avatar"
 msgstr "เลือกรูปประจำตัว"
 
-#: src/anduinos_kiosk/gui.py:1065
-msgid "Command Line (e.g. /usr/games/gnome-chess)"
-msgstr "บรรทัดคำสั่ง (เช่น /usr/games/gnome-chess)"
+#: src/anduinos_kiosk/gui.py:1012
+#, no-python-format
+msgid "Choose Protection & Operating Mode"
+msgstr "เลือกการป้องกันและโหมดการทำงาน"
 
-#: src/anduinos_kiosk/gui.py:1571
+#: src/anduinos_kiosk/gui.py:344
+#, no-python-format
+msgid "Clean restricted GNOME"
+msgstr "GNOME แบบเรียบง่ายและจำกัดสิทธิ์"
+
+#: src/anduinos_kiosk/gui.py:1483
+#, no-python-format
+msgid "Command Lifecycle"
+msgstr "วงจรชีวิตของคำสั่ง"
+
+#: src/anduinos_kiosk/gui.py:1499
+#, no-python-format
+msgid "Command to Execute"
+msgstr "คำสั่งที่จะรัน"
+
+#: src/anduinos_kiosk/gui.py:2038
+#, no-python-format
 msgid "Completed"
 msgstr "เสร็จสิ้น"
 
-#: src/anduinos_kiosk/gui.py:1174
+#: src/anduinos_kiosk/gui.py:351
+#, no-python-format
+msgid "Configure desktop shell, command & lifecycle directly"
+msgstr "ตั้งค่าสภาพแวดล้อมเดสก์ท็อป คำสั่ง และวงจรการทำงานโดยตรง"
+
+#: src/anduinos_kiosk/gui.py:1625
+#, no-python-format
 msgid "Confirm Exit Password"
 msgstr "ยืนยันรหัสผ่านสำหรับออก"
 
-#: src/anduinos_kiosk/gui.py:1444
+#: src/anduinos_kiosk/gui.py:1904
+#, no-python-format
 msgid "Could not create user."
 msgstr "ไม่สามารถสร้างผู้ใช้ได้"
 
 #: src/anduinos_kiosk/exit_dialog.py:136
+#, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "ไม่สามารถเชื่อมต่อบริการออกจาก Kiosk ได้"
 
-#: src/anduinos_kiosk/gui.py:1156
+#: src/anduinos_kiosk/gui.py:1606
+#, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "สร้างผู้ใช้แบบไม่มีสิทธิ์ sudo"
 
-#: src/anduinos_kiosk/gui.py:1097
+#: src/anduinos_kiosk/gui.py:1546
+#, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "สร้างผู้ใช้ Kiosk ใหม่แบบไม่ต้องใช้รหัสผ่าน"
 
-#: src/anduinos_kiosk/gui.py:1441
-#, python-brace-format
+#: src/anduinos_kiosk/gui.py:1900
+#, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "สร้างผู้ใช้แบบไม่มีสิทธิ์ sudo '{u}' แล้ว"
 
-#: src/anduinos_kiosk/gui.py:579
+#: src/anduinos_kiosk/gui.py:670
+#, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "การตั้งค่า Kiosk ปัจจุบัน"
 
-#: src/anduinos_kiosk/gui.py:1577
+#: src/anduinos_kiosk/gui.py:2044
+#, no-python-format
 msgid "Current step"
 msgstr "ขั้นตอนปัจจุบัน"
 
-#: src/anduinos_kiosk/gui.py:991 src/anduinos_kiosk/gui.py:1064
+#: src/anduinos_kiosk/gui.py:350
+#, no-python-format
 msgid "Custom Command"
 msgstr "คำสั่งกำหนดเอง"
 
-#: src/anduinos_kiosk/gui.py:1088
+#: src/anduinos_kiosk/gui.py:1536
+#, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "ผู้ใช้ Kiosk เฉพาะแบบไม่มีสิทธิ์ sudo"
 
-#: src/anduinos_kiosk/gui.py:594
+#: src/anduinos_kiosk/gui.py:696
+#, no-python-format
 msgid "Dedicated User"
 msgstr "ผู้ใช้เฉพาะ"
 
-#: src/anduinos_kiosk/gui.py:305
+#: src/anduinos_kiosk/gui.py:1467
+#, no-python-format
+msgid "Desktop Environment"
+msgstr "สภาพแวดล้อมเดสก์ท็อป"
+
+#: src/anduinos_kiosk/gui.py:1491 src/anduinos_kiosk/gui.py:1642
+#, no-python-format
+msgid "Desktop Only"
+msgstr "เฉพาะเดสก์ท็อป"
+
+#: src/anduinos_kiosk/gui.py:376 src/anduinos_kiosk/gui.py:968
+#, no-python-format
 msgid "Digital Signage"
 msgstr "ป้ายดิจิทัล"
 
-#: src/anduinos_kiosk/gui.py:1307
+#: src/anduinos_kiosk/gui.py:1241
+#, no-python-format
 msgid "Disable hot corners and overview shortcut"
 msgstr "ปิดมุมลัดและทางลัดมุมมองภาพรวม"
 
-#: src/anduinos_kiosk/gui.py:596
+#: src/anduinos_kiosk/gui.py:698
+#, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "ปิดใช้งาน (คงการเข้าสู่ระบบไว้)"
 
-#: src/anduinos_kiosk/gui.py:1104
+#: src/anduinos_kiosk/gui.py:1554
+#, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "ชื่อที่แสดง (เช่น Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1213
+#: src/anduinos_kiosk/gui.py:1411
+#, no-python-format
+msgid "Display duration for each image in slideshow mode"
+msgstr "ระยะเวลาแสดงภาพแต่ละภาพในโหมดสไลด์โชว์"
+
+#: src/anduinos_kiosk/gui.py:1127
+#, no-python-format
 msgid "Do not reset system disk (Writable)"
 msgstr "ไม่ต้องรีเซ็ตดิสก์ระบบ (เขียนข้อมูลได้)"
 
-#: src/anduinos_kiosk/gui.py:800
+#: src/anduinos_kiosk/gui.py:903
+#, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "เปิดใช้งานโหมด Kiosk และรีบูต"
 
-#: src/anduinos_kiosk/gui.py:596
+#: src/anduinos_kiosk/gui.py:698
+#, no-python-format
 msgid "Enabled"
 msgstr "เปิดใช้งานแล้ว"
 
-#: src/anduinos_kiosk/gui.py:1267
+#: src/anduinos_kiosk/gui.py:1185
+#, no-python-format
 msgid ""
 "Enabling this wipes browser cookies, login tokens, and game saves on every "
 "reboot. Services like Grafana, Home Assistant, and Steam will require "
@@ -196,501 +295,653 @@ msgid ""
 "also invalidates rolled-back cookies). Only enable this for public library/"
 "exhibit terminals used by strangers."
 msgstr ""
-"การเปิดใช้งานตัวเลือกนี้จะล้างคุกกี้เบราว์เซอร์ โทเค็นการเข้าสู่ระบบ และข้อมูล"
-"เซฟเกมทุกครั้งที่รีบูต บริการอย่าง Grafana, Home Assistant และ Steam จะต้อง"
-"เข้าสู่ระบบใหม่ทุกครั้งหลังไฟดับ (การหมุนเวียน OAuth refresh token สมัยใหม่จะ"
-"ทำให้คุกกี้ที่ย้อนกลับใช้งานไม่ได้เช่นกัน) ควรเปิดใช้เฉพาะกับเครื่องห้องสมุด"
-"หรือเครื่องจัดแสดงสาธารณะเท่านั้น"
+"การเปิดใช้งานตัวเลือกนี้จะล้างคุกกี้เบราว์เซอร์ โทเค็นการเข้าสู่ระบบ และข้อมูลเซฟเกมทุกครั้งที่รีบูต "
+"บริการอย่าง Grafana, Home Assistant และ Steam จะต้องเข้าสู่ระบบใหม่ทุกครั้งหลังไฟดับ "
+"(การหมุนเวียน OAuth refresh token สมัยใหม่จะทำให้คุกกี้ที่ย้อนกลับใช้งานไม่ได้เช่นกัน) "
+"ควรเปิดใช้เฉพาะกับเครื่องห้องสมุดหรือเครื่องจัดแสดงสาธารณะเท่านั้น"
 
-#: src/anduinos_kiosk/gui.py:604
+#: src/anduinos_kiosk/gui.py:706
+#, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "ป้อนรหัสผ่านออกจาก Kiosk"
 
 #: src/anduinos_kiosk/exit_dialog.py:85
+#, no-python-format
 msgid ""
 "Enter the Kiosk exit password to disable Kiosk Mode and reboot cleanly into "
 "the normal desktop."
-msgstr ""
-"ป้อนรหัสผ่านออกจาก Kiosk เพื่อปิดโหมด Kiosk และรีบูตกลับสู่เดสก์ท็อปปกติอย่าง"
-"เรียบร้อย"
+msgstr "ป้อนรหัสผ่านออกจาก Kiosk เพื่อปิดโหมด Kiosk และรีบูตกลับสู่เดสก์ท็อปปกติอย่างเรียบร้อย"
 
-#: src/anduinos_kiosk/gui.py:571
+#: src/anduinos_kiosk/gui.py:662
+#, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
 "cleanly into the normal desktop."
 msgstr ""
-"ป้อนรหัสผ่านออกจาก Kiosk ของคุณด้านล่างเพื่อปิดโหมด Kiosk และรีบูตกลับสู่"
-"เดสก์ท็อปปกติอย่างเรียบร้อย"
+"ป้อนรหัสผ่านออกจาก Kiosk ของคุณด้านล่างเพื่อปิดโหมด Kiosk "
+"และรีบูตกลับสู่เดสก์ท็อปปกติอย่างเรียบร้อย"
 
-#: src/anduinos_kiosk/gui.py:618
+#: src/anduinos_kiosk/gui.py:695
+#, no-python-format
+msgid "Execution Mode"
+msgstr "โหมดการทำงาน"
+
+#: src/anduinos_kiosk/gui.py:720
+#, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "ออกและตั้งค่าใหม่"
 
 #: src/anduinos_kiosk/exit_dialog.py:79
+#, no-python-format
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "ออกจากโหมด Kiosk ของ AnduinOS"
 
 #: src/anduinos_kiosk/exit_dialog.py:109
+#, no-python-format
 msgid "Exit Kiosk & Reboot"
 msgstr "ออกจาก Kiosk และรีบูต"
 
 #: src/anduinos_kiosk/exit_dialog.py:64
+#, no-python-format
 msgid "Exit Kiosk Mode"
 msgstr "ออกจากโหมด Kiosk"
 
-#: src/anduinos_kiosk/gui.py:614
+#: src/anduinos_kiosk/gui.py:716
+#, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "ออกจากโหมด Kiosk และรีบูต"
 
-#: src/anduinos_kiosk/gui.py:1172
+#: src/anduinos_kiosk/gui.py:1622
+#, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "รหัสผ่านสำหรับออก (อย่างน้อย 4 ตัวอักษร)"
 
-#: src/anduinos_kiosk/gui.py:1551
+#: src/anduinos_kiosk/gui.py:2016
+#, no-python-format
 msgid "Exit password ready"
 msgstr "รหัสผ่านสำหรับออกพร้อมใช้งาน"
 
-#: src/anduinos_kiosk/gui.py:1510
+#: src/anduinos_kiosk/gui.py:1964
+#, no-python-format
 msgid "Exit passwords do not match."
 msgstr "รหัสผ่านสำหรับออกไม่ตรงกัน"
 
-#: src/anduinos_kiosk/gui.py:1632
+#: src/anduinos_kiosk/gui.py:2099
+#, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "ไม่สามารถเปิดใช้งานโหมด Kiosk ได้"
 
-#: src/anduinos_kiosk/gui.py:640
+#: src/anduinos_kiosk/gui.py:742
+#, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "ไม่สามารถออกจากโหมด Kiosk ได้"
 
-#: src/anduinos_kiosk/gui.py:1009
+#: src/anduinos_kiosk/gui.py:1381
+#, no-python-format
 msgid ""
 "Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
 "needed."
 msgstr ""
-"ติดตั้ง Firefox ไว้ล่วงหน้าแล้ว; Chrome / Chromium จะติดตั้งผ่าน Flatpak ของ"
-"ระบบหากจำเป็น"
+"ติดตั้ง Firefox ไว้ล่วงหน้าแล้ว; Chrome / Chromium จะติดตั้งผ่าน Flatpak ของระบบหากจำเป็น"
 
-#: src/anduinos_kiosk/gui.py:1251
+#: src/anduinos_kiosk/gui.py:309
+#, no-python-format
+msgid "Firefox, Chrome or Chromium"
+msgstr "Firefox, Chrome หรือ Chromium"
+
+#: src/anduinos_kiosk/gui.py:1199
+#, no-python-format
+msgid "Follow standard system sleep and screen blanking"
+msgstr "ใช้ค่าพักเครื่องและปิดหน้าจอมาตรฐานของระบบ"
+
+#: src/anduinos_kiosk/gui.py:1168
+#, no-python-format
 msgid ""
 "Freezes your system into a read-only golden snapshot mounted directly as "
 "OverlayFS lowerdir, sending all runtime system and /var/log writes to RAM. "
 "Ideal for 24/7 signage and power-cut safety."
 msgstr ""
-"ตรึงระบบให้เป็นสแนปช็อตหลักแบบอ่านอย่างเดียวที่เมานต์เป็น OverlayFS lowerdir "
-"โดยตรง และส่งการเขียนระบบขณะทำงานและ /var/log ทั้งหมดไปยัง RAM เหมาะสำหรับ"
-"ป้ายโฆษณา 24 ชั่วโมงและความปลอดภัยเมื่อไฟดับ"
+"ตรึงระบบให้เป็นสแนปช็อตหลักแบบอ่านอย่างเดียวที่เมานต์เป็น OverlayFS lowerdir โดยตรง "
+"และส่งการเขียนระบบขณะทำงานและ /var/log ทั้งหมดไปยัง RAM เหมาะสำหรับป้ายโฆษณา 24 "
+"ชั่วโมงและความปลอดภัยเมื่อไฟดับ"
 
-#: src/anduinos_kiosk/gui.py:307
+#: src/anduinos_kiosk/gui.py:391
+#, no-python-format
 msgid "Full Control"
 msgstr "ควบคุมเต็มที่"
 
-#: src/anduinos_kiosk/gui.py:307
+#: src/anduinos_kiosk/gui.py:1474 src/anduinos_kiosk/gui.py:1638
+#, no-python-format
+msgid "Full Desktop"
+msgstr "เดสก์ท็อปเต็มรูปแบบ"
+
+#: src/anduinos_kiosk/gui.py:389
+#, no-python-format
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "ควบคุมสแนปช็อต, OverlayFS, พลังงาน และคำสั่งกำหนดเองอย่างเต็มรูปแบบ"
 
+#: src/anduinos_kiosk/gui.py:316
+#, no-python-format
+msgid "Full-screen mpv playlist"
+msgstr "เพลย์ลิสต์ mpv แบบเต็มหน้าจอ"
+
+#: src/anduinos_kiosk/gui.py:364 src/anduinos_kiosk/gui.py:966
+#, no-python-format
 msgid "Gaming Device"
 msgstr "อุปกรณ์เล่นเกมเฉพาะทาง"
 
-#: src/anduinos_kiosk/gui.py:1301
+#: src/anduinos_kiosk/gui.py:1234
+#, no-python-format
 msgid "Hide window minimize/maximize/close buttons (— □ ×)"
 msgstr "ซ่อนปุ่มย่อ/ขยาย/ปิดหน้าต่าง (— □ ×)"
 
-#: src/anduinos_kiosk/gui.py:304
+#: src/anduinos_kiosk/gui.py:371 src/anduinos_kiosk/gui.py:967
+#, no-python-format
 msgid "Home Assistant & Grafana"
 msgstr "Home Assistant และ Grafana"
 
-#: src/anduinos_kiosk/gui.py:596
+#: src/anduinos_kiosk/gui.py:698
+#, no-python-format
 msgid "Home Rollback"
 msgstr "ย้อนกลับโฟลเดอร์ Home"
 
 #: src/anduinos_kiosk/exit_dialog.py:132
+#, no-python-format
 msgid "Incorrect exit password."
 msgstr "รหัสผ่านสำหรับออกไม่ถูกต้อง"
 
-#: src/anduinos_kiosk/gui.py:1372
+#: src/anduinos_kiosk/gui.py:1461
+#, no-python-format
+msgid "Inspect or customize the exact session shell, command, and lifecycle"
+msgstr "ตรวจสอบหรือปรับแต่งเชลล์เซสชัน คำสั่ง และวงจรชีวิตโดยละเอียด"
+
+#: src/anduinos_kiosk/gui.py:1826
+#, no-python-format
 msgid "Install Required Software?"
 msgstr "ติดตั้งซอฟต์แวร์ที่จำเป็นหรือไม่?"
 
-#: src/anduinos_kiosk/gui.py:1397
+#: src/anduinos_kiosk/gui.py:1852
+#, no-python-format
 msgid "Installation failed."
 msgstr "การติดตั้งล้มเหลว"
 
-#: src/anduinos_kiosk/gui.py:1042
+#: src/anduinos_kiosk/gui.py:1429
+#, no-python-format
 msgid "Installed Application"
 msgstr "แอปพลิเคชันที่ติดตั้งแล้ว"
 
-#: src/anduinos_kiosk/gui.py:1389
-#, python-brace-format
+#: src/anduinos_kiosk/gui.py:1843
+#, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "กำลังติดตั้ง {name}…"
 
-#: src/anduinos_kiosk/gui.py:1214
+#: src/anduinos_kiosk/gui.py:1489 src/anduinos_kiosk/gui.py:1640
+#, no-python-format
+msgid "Keep Alive"
+msgstr "ทำงานต่อเนื่อง"
+
+#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
+#: src/anduinos_kiosk/gui.py:379
+#, no-python-format
+msgid "Keep Home"
+msgstr "เก็บ Home"
+
+#: src/anduinos_kiosk/gui.py:1220
+#, no-python-format
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "เปิดหน้าจอตลอดเวลาสำหรับป้ายดิจิทัล แดชบอร์ด และเครื่องสาธารณะ"
+
+#: src/anduinos_kiosk/gui.py:1128
+#, no-python-format
 msgid "Keeps game installs, updates, and drivers across reboots"
 msgstr "เก็บเกมที่ติดตั้ง การอัปเดต และไดรเวอร์ไว้หลังรีบูต"
 
-#: src/anduinos_kiosk/gui.py:556
+#: src/anduinos_kiosk/gui.py:647
+#, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "เปิดใช้ Kiosk แล้ว (ข้ามชั่วคราว)"
 
-#: src/anduinos_kiosk/gui.py:1167
+#: src/anduinos_kiosk/gui.py:1617
+#, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "รหัสผ่านออกจาก Kiosk"
 
-#: src/anduinos_kiosk/gui.py:402 src/anduinos_kiosk/gui.py:448
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:1473 src/anduinos_kiosk/gui.py:1638
+#, no-python-format
+msgid "Kiosk Fullscreen"
+msgstr "Kiosk เต็มหน้าจอ"
+
+#: src/anduinos_kiosk/gui.py:490 src/anduinos_kiosk/gui.py:539
+#: src/anduinos_kiosk/gui.py:800
+#, no-python-format
 msgid "Kiosk Mode"
 msgstr "โหมด Kiosk"
 
-#: src/anduinos_kiosk/gui.py:562
+#: src/anduinos_kiosk/gui.py:653
+#, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "เปิดใช้โหมด Kiosk แล้ว (ข้ามชั่วคราว)"
 
-#: src/anduinos_kiosk/gui.py:562
+#: src/anduinos_kiosk/gui.py:653
+#, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "โหมด Kiosk กำลังทำงานอยู่"
 
-#: src/anduinos_kiosk/gui.py:1090
+#: src/anduinos_kiosk/gui.py:1538
+#, no-python-format
 msgid ""
 "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
 "accounts are strictly excluded."
 msgstr ""
-"โหมด Kiosk จะทำงานภายใต้ผู้ใช้ที่แยกส่วนและไม่มีสิทธิ์ sudo เสมอ โดยตัดบัญชี"
-"ผู้ดูแลระบบที่มีสิทธิ์สูงออกอย่างเคร่งครัด"
+"โหมด Kiosk จะทำงานภายใต้ผู้ใช้ที่แยกส่วนและไม่มีสิทธิ์ sudo เสมอ "
+"โดยตัดบัญชีผู้ดูแลระบบที่มีสิทธิ์สูงออกอย่างเคร่งครัด"
 
-#: src/anduinos_kiosk/gui.py:636
+#: src/anduinos_kiosk/gui.py:738
+#, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "ปิดใช้งานโหมด Kiosk แล้ว กำลังรีบูต…"
 
-#: src/anduinos_kiosk/gui.py:1629
+#: src/anduinos_kiosk/gui.py:2096
+#, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "เปิดใช้งานโหมด Kiosk แล้ว! กำลังรีบูต…"
 
 #: src/anduinos_kiosk/exit_dialog.py:95
+#, no-python-format
 msgid "Kiosk exit password"
 msgstr "รหัสผ่านออกจาก Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1047
+#: src/anduinos_kiosk/gui.py:300
+#, no-python-format
+msgid "Launch Details"
+msgstr "รายละเอียดการเปิดใช้งาน"
+
+#: src/anduinos_kiosk/gui.py:1435
+#, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "เปิด Steam ในโหมด Big Picture (-tenfoot)"
 
-#: src/anduinos_kiosk/gui.py:981
+#: src/anduinos_kiosk/gui.py:299
+#, no-python-format
 msgid "Launch Type"
 msgstr "ประเภทการเปิดใช้งาน"
 
-#: src/anduinos_kiosk/gui.py:306
+#: src/anduinos_kiosk/gui.py:383 src/anduinos_kiosk/gui.py:969
+#, no-python-format
 msgid "Libraries & classrooms"
 msgstr "ห้องสมุดและห้องเรียน"
 
-#: src/anduinos_kiosk/gui.py:1031
+#: src/anduinos_kiosk/gui.py:1404
+#, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "พาธโฟลเดอร์สื่อในเครื่อง (เช่น /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:305
+#: src/anduinos_kiosk/gui.py:377 src/anduinos_kiosk/gui.py:968
+#, no-python-format
 msgid "Looping videos & menus"
 msgstr "วิดีโอและเมนูวนซ้ำ"
 
-#: src/anduinos_kiosk/gui.py:1030
+#: src/anduinos_kiosk/gui.py:1403
+#, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "การตั้งค่าการเล่นสื่อ (mpv)"
 
-#: src/anduinos_kiosk/gui.py:1244
+#: src/anduinos_kiosk/gui.py:1160
+#, no-python-format
 msgid ""
 "Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives "
 "power plug pull"
 msgstr ""
-"เมานต์สแนปช็อตหลักแบบอ่านอย่างเดียว + RAM tmpfs สำหรับ / และ /var/log ทนทาน"
-"ต่อการถอดปลั๊กไฟกะทันหัน"
+"เมานต์สแนปช็อตหลักแบบอ่านอย่างเดียว + RAM tmpfs สำหรับ / และ /var/log "
+"ทนทานต่อการถอดปลั๊กไฟกะทันหัน"
 
-#: src/anduinos_kiosk/gui.py:794
+#: src/anduinos_kiosk/gui.py:329
+#, no-python-format
+msgid "Music Loop"
+msgstr "เล่นเพลงวนซ้ำ"
+
+#: src/anduinos_kiosk/gui.py:379 src/anduinos_kiosk/gui.py:385
+#, no-python-format
+msgid "Never Sleep"
+msgstr "ห้ามพักเครื่อง"
+
+#: src/anduinos_kiosk/gui.py:1219
+#, no-python-format
+msgid "Never sleep"
+msgstr "ห้ามพักเครื่อง"
+
+#: src/anduinos_kiosk/gui.py:897
+#, no-python-format
 msgid "Next"
 msgstr "ถัดไป"
 
-#: src/anduinos_kiosk/gui.py:1377
+#: src/anduinos_kiosk/gui.py:1831
+#, no-python-format
 msgid "No"
 msgstr "ไม่"
 
-#: src/anduinos_kiosk/gui.py:1043
+#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
+#, no-python-format
+msgid "No AC Sleep"
+msgstr "ไม่พักเมื่อเสียบปลั๊ก"
+
+#: src/anduinos_kiosk/gui.py:1430
+#, no-python-format
 msgid "No GUI apps found"
 msgstr "ไม่พบแอป GUI"
 
-#: src/anduinos_kiosk/gui.py:1429
+#: src/anduinos_kiosk/gui.py:1887
+#, no-python-format
 msgid "No non-sudo users yet — create one below"
 msgstr "ยังไม่มีผู้ใช้แบบไม่มีสิทธิ์ sudo — สร้างได้ที่ด้านล่าง"
 
-#: src/anduinos_kiosk/gui.py:1546
+#: src/anduinos_kiosk/gui.py:2011
+#, no-python-format
 msgid "No snapshots needed"
 msgstr "ไม่จำเป็นต้องสร้างสแนปช็อต"
 
-#: src/anduinos_kiosk/gui.py:1554
+#: src/anduinos_kiosk/gui.py:1198
+#, no-python-format
+msgid "Normal sleep"
+msgstr "พักเครื่องตามปกติ"
+
+#: src/anduinos_kiosk/gui.py:2021
+#, no-python-format
 msgid "Not selected"
 msgstr "ไม่ได้เลือก"
 
-#: src/anduinos_kiosk/gui.py:527
+#: src/anduinos_kiosk/gui.py:618
+#, no-python-format
 msgid "Open About AnduinOS"
 msgstr "เปิด เกี่ยวกับ AnduinOS"
 
-#: src/anduinos_kiosk/gui.py:584
+#: src/anduinos_kiosk/gui.py:685
+#, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS อ่านอย่างเดียว (ไม่เขียนดิสก์)"
 
-#: src/anduinos_kiosk/gui.py:1536
+#: src/anduinos_kiosk/gui.py:2001
+#, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS อ่านอย่างเดียว (ไม่เขียน SSD)"
 
-#: src/anduinos_kiosk/gui.py:295
+#: src/anduinos_kiosk/gui.py:297
+#, no-python-format
 msgid "Overview & Welcome"
 msgstr "ภาพรวมและยินดีต้อนรับ"
 
-#: src/anduinos_kiosk/gui.py:1291
+#: src/anduinos_kiosk/gui.py:1228
+#, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "หยุดการอัปเดตระบบอัตโนมัติและการแจ้งเตือนชั่วคราว"
 
-#: src/anduinos_kiosk/gui.py:304
+#: src/anduinos_kiosk/gui.py:370 src/anduinos_kiosk/gui.py:967
+#, no-python-format
 msgid "Personal Dashboard"
 msgstr "แดชบอร์ดส่วนตัว"
 
-#: src/anduinos_kiosk/gui.py:1098
+#: src/anduinos_kiosk/gui.py:322
+#, no-python-format
+msgid "Photo Slideshow"
+msgstr "สไลด์โชว์ภาพถ่าย"
+
+#: src/anduinos_kiosk/gui.py:1547
+#, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "เลือกชื่อและรูปประจำตัว — ไม่ต้องตั้งรหัสผ่านเข้าสู่ระบบ"
 
-#: src/anduinos_kiosk/gui.py:625
+#: src/anduinos_kiosk/gui.py:727
+#, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "โปรดป้อนรหัสผ่านออกจาก Kiosk"
 
 #: src/anduinos_kiosk/exit_dialog.py:116
+#, no-python-format
 msgid "Please enter the exit password."
 msgstr "โปรดป้อนรหัสผ่านสำหรับออก"
 
-#: src/anduinos_kiosk/gui.py:1169
+#: src/anduinos_kiosk/gui.py:1619
+#, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
 "menu) and enter this password to exit."
 msgstr ""
-"กด Ctrl+Shift+F9 ที่ใดก็ได้ในโหมด Kiosk (หรือเปิดโหมด Kiosk จากเมนูแอป) และ"
-"ป้อนรหัสผ่านนี้เพื่อออก"
+"กด Ctrl+Shift+F9 ที่ใดก็ได้ในโหมด Kiosk (หรือเปิดโหมด Kiosk จากเมนูแอป) "
+"และป้อนรหัสผ่านนี้เพื่อออก"
 
-#: src/anduinos_kiosk/gui.py:1243
+#: src/anduinos_kiosk/gui.py:1159
+#, no-python-format
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "ป้องกันการเขียนลงดิสก์ระบบ (OverlayFS อ่านอย่างเดียว · ไม่เขียน SSD)"
 
-#: src/anduinos_kiosk/gui.py:990
+#: src/anduinos_kiosk/gui.py:298
+#, no-python-format
+msgid "Protection & Mode"
+msgstr "การป้องกันและโหมด"
+
+#: src/anduinos_kiosk/gui.py:343
+#, no-python-format
 msgid "Public Desktop"
 msgstr "เดสก์ท็อปสาธารณะ"
 
-#: src/anduinos_kiosk/gui.py:306
+#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:969
+#, no-python-format
 msgid "Public Terminal"
 msgstr "เครื่องสาธารณะ"
 
-#: src/anduinos_kiosk/gui.py:1048
+#: src/anduinos_kiosk/gui.py:379
+#, no-python-format
+msgid "Read-Only OS"
+msgstr "OS อ่านอย่างเดียว"
+
+#: src/anduinos_kiosk/gui.py:1436
+#, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "แนะนำสำหรับเครื่องเกมพกพาและทีวีในห้องนั่งเล่น"
 
-#: src/anduinos_kiosk/gui.py:1238
+#: src/anduinos_kiosk/gui.py:1154
+#, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "ต้องใช้ระบบไฟล์รากแบบ Btrfs"
 
-#: src/anduinos_kiosk/gui.py:1230
+#: src/anduinos_kiosk/gui.py:385
+#, no-python-format
+msgid "Reset Home"
+msgstr "รีเซ็ต Home"
+
+#: src/anduinos_kiosk/gui.py:373 src/anduinos_kiosk/gui.py:385
+#, no-python-format
+msgid "Reset OS"
+msgstr "รีเซ็ต OS"
+
+#: src/anduinos_kiosk/gui.py:1146
+#, no-python-format
 msgid ""
 "Restores system files, drivers, and system configuration to your golden "
 "snapshot on every reboot or power recovery. Does NOT erase your web or app "
 "login sessions (Grafana, Home Assistant, Steam)."
 msgstr ""
-"กู้คืนไฟล์ระบบ ไดรเวอร์ และการตั้งค่าระบบกลับไปยังสแนปช็อตหลักทุกครั้งที่รี"
-"บูตหรือหลังไฟดับกลับมา โดยไม่ลบเซสชันการเข้าสู่ระบบเว็บหรือแอปของคุณ "
-"(Grafana, Home Assistant, Steam)"
+"กู้คืนไฟล์ระบบ ไดรเวอร์ และการตั้งค่าระบบกลับไปยังสแนปช็อตหลักทุกครั้งที่รีบูตหรือหลังไฟดับกลับมา "
+"โดยไม่ลบเซสชันการเข้าสู่ระบบเว็บหรือแอปของคุณ (Grafana, Home Assistant, Steam)"
 
-#: src/anduinos_kiosk/gui.py:1054
+#: src/anduinos_kiosk/gui.py:1445
+#, no-python-format
 msgid "Restricted Public Desktop"
 msgstr "เดสก์ท็อปสาธารณะแบบจำกัดสิทธิ์"
 
-#: src/anduinos_kiosk/gui.py:1222
+#: src/anduinos_kiosk/gui.py:1137
+#, no-python-format
 msgid "Roll back system golden snapshot on boot (Recommended)"
 msgstr "ย้อนกลับสแนปช็อตหลักของระบบเมื่อบูต (แนะนำ)"
 
-#: src/anduinos_kiosk/gui.py:1260
+#: src/anduinos_kiosk/gui.py:1177
+#, no-python-format
 msgid "Roll back user home golden snapshot on boot (Not recommended)"
 msgstr "ย้อนกลับสแนปช็อตหลักโฟลเดอร์ Home เมื่อบูต (ไม่แนะนำ)"
 
-#: src/anduinos_kiosk/gui.py:593
+#: src/anduinos_kiosk/gui.py:1490 src/anduinos_kiosk/gui.py:1641
+#, no-python-format
+msgid "Run Once"
+msgstr "รันครั้งเดียว"
+
+#: src/anduinos_kiosk/gui.py:694
+#, no-python-format
 msgid "Scenario"
 msgstr "รูปแบบการใช้งาน"
 
-#: src/anduinos_kiosk/gui.py:1093
+#: src/anduinos_kiosk/gui.py:1410
+#, no-python-format
+msgid "Seconds per Photo"
+msgstr "วินาทีต่อภาพ"
+
+#: src/anduinos_kiosk/gui.py:1541
+#, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "เลือกผู้ใช้แบบไม่มีสิทธิ์ sudo ที่มีอยู่"
 
-#: src/anduinos_kiosk/gui.py:1033
+#: src/anduinos_kiosk/gui.py:2016
+#, no-python-format
+msgid "Set exit password below"
+msgstr "ตั้งรหัสผ่านสำหรับออกด้านล่าง"
+
+#: src/anduinos_kiosk/gui.py:1417
+#, no-python-format
 msgid "Shuffle Playlist"
 msgstr "สุ่มลำดับรายการเล่น"
 
-#: src/anduinos_kiosk/gui.py:989
+#: src/anduinos_kiosk/gui.py:336
+#, no-python-format
 msgid "Single Application"
 msgstr "แอปพลิเคชันเดียว"
 
-#: src/anduinos_kiosk/gui.py:1544
-#, python-brace-format
+#: src/anduinos_kiosk/gui.py:1208
+#, no-python-format
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "อนุญาตให้พักเมื่อใช้แบตเตอรี่ ห้ามพักเมื่อเสียบปลั๊ก"
+
+#: src/anduinos_kiosk/gui.py:2009
+#, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "สแนปช็อตเมื่อเปิดใช้งาน: {s}"
 
-#: src/anduinos_kiosk/gui.py:1057
+#: src/anduinos_kiosk/gui.py:1448
+#, no-python-format
 msgid "Standard Desktop Session"
 msgstr "เซสชันเดสก์ท็อปมาตรฐาน"
 
-#: src/anduinos_kiosk/gui.py:1035
+#: src/anduinos_kiosk/gui.py:1421
+#, no-python-format
 msgid "Start Muted"
 msgstr "เริ่มต้นแบบปิดเสียง"
 
-#: src/anduinos_kiosk/gui.py:303
+#: src/anduinos_kiosk/gui.py:337
+#, no-python-format
+msgid "Steam, Kodi or any app"
+msgstr "Steam, Kodi หรือแอปใดก็ได้"
+
+#: src/anduinos_kiosk/gui.py:365 src/anduinos_kiosk/gui.py:966
+#, no-python-format
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, เครื่องจำลอง และ Kodi"
 
-#: src/anduinos_kiosk/gui.py:595
+#: src/anduinos_kiosk/gui.py:697
+#, no-python-format
 msgid "System Disk Protection"
 msgstr "การป้องกันดิสก์ระบบ"
 
-#: src/anduinos_kiosk/gui.py:831
+#: src/anduinos_kiosk/gui.py:323
+#, no-python-format
+msgid "Timed full-screen gallery"
+msgstr "แกลเลอรีเต็มหน้าจอแบบตั้งเวลา"
+
+#: src/anduinos_kiosk/gui.py:939
+#, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "เปลี่ยนพีซีเครื่องนี้ให้เป็นอุปกรณ์เฉพาะทาง"
 
-#: src/anduinos_kiosk/gui.py:580 src/anduinos_kiosk/gui.py:581
+#: src/anduinos_kiosk/gui.py:678 src/anduinos_kiosk/gui.py:681
+#: src/anduinos_kiosk/gui.py:682
+#, no-python-format
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
-#: src/anduinos_kiosk/gui.py:1100
+#: src/anduinos_kiosk/gui.py:1550
+#, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "ชื่อผู้ใช้ (ตัวพิมพ์เล็ก เช่น kiosk หรือ chess)"
 
 #: src/anduinos_kiosk/exit_dialog.py:128
+#, no-python-format
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "ยืนยันแล้ว กำลังรีบูตเข้าสู่เดสก์ท็อปปกติ…"
 
-#: src/anduinos_kiosk/gui.py:1008
+#: src/anduinos_kiosk/gui.py:315
+#, no-python-format
+msgid "Video Loop"
+msgstr "เล่นวิดีโอวนซ้ำ"
+
+#: src/anduinos_kiosk/gui.py:1380
+#, no-python-format
 msgid "Web Browser Engine"
 msgstr "เอนจินเว็บเบราว์เซอร์"
 
-#: src/anduinos_kiosk/gui.py:1003
+#: src/anduinos_kiosk/gui.py:1374
+#, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "การตั้งค่าเว็บ Kiosk"
 
-#: src/anduinos_kiosk/gui.py:986
+#: src/anduinos_kiosk/gui.py:308
+#, no-python-format
 msgid "Web Page / Dashboard"
 msgstr "หน้าเว็บ / แดชบอร์ด"
 
-#: src/anduinos_kiosk/gui.py:1004
+#: src/anduinos_kiosk/gui.py:1375
+#, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "URL เว็บ (เช่น https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1228
-msgid "Why is System Golden Snapshot recommended?"
-msgstr "เหตุใดจึงแนะนำให้ใช้สแนปช็อตหลักของระบบ?"
-
-#: src/anduinos_kiosk/gui.py:1265
-msgid "Why is User Home Rollback not recommended by default?"
-msgstr "เหตุใดจึงไม่แนะนำให้ย้อนกลับโฟลเดอร์ Home เป็นค่าเริ่มต้น?"
-
-#: src/anduinos_kiosk/gui.py:1261
-msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
-msgstr "ล้างคุกกี้เบราว์เซอร์ ข้อมูลเข้าสู่ระบบที่บันทึกไว้ และไฟล์ดาวน์โหลดทุกครั้งที่รีบูต"
-
-#: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
-msgid "Writable System Disk"
-msgstr "ดิสก์ระบบที่เขียนข้อมูลได้"
-
-#: src/anduinos_kiosk/gui.py:1378
-msgid "Yes, Install Now"
-msgstr "ใช่ ติดตั้งทันที"
-
-#: src/anduinos_kiosk/gui.py:1249
-msgid "Zero-Write OverlayFS Protection"
-msgstr "การป้องกัน OverlayFS แบบไม่เขียนดิสก์"
-
-#: src/anduinos_kiosk/gui.py:1395
-#, python-brace-format
-msgid "{name} installed successfully."
-msgstr "ติดตั้ง {name} สำเร็จแล้ว"
-
-#: src/anduinos_kiosk/gui.py:1374
-#, python-brace-format
-msgid ""
-"{name} is not installed on this computer yet. Download and install it now so "
-"Kiosk Mode can run 100% offline?"
-msgstr ""
-"ยังไม่ได้ติดตั้ง {name} บนคอมพิวเตอร์เครื่องนี้ ต้องการดาวน์โหลดและติดตั้ง"
-"ตอนนี้เพื่อให้โหมด Kiosk ทำงานแบบออฟไลน์ 100% หรือไม่?"
-
-msgid "Account & Launch"
-msgstr "บัญชีและเริ่มทำงาน"
-
-msgid "Account Isolation, Exit Password & Launch"
-msgstr "การแยกบัญชี รหัสผ่านสำหรับออก และเริ่มทำงาน"
-
-msgid "Advanced: Execution Primitives"
-msgstr "ขั้นสูง: องค์ประกอบการรัน"
-
-msgid "Choose Protection & Operating Mode"
-msgstr "เลือกการป้องกันและโหมดการทำงาน"
-
-msgid "Choose a Ready-to-Use Recipe"
-msgstr "เลือกสูตรสำเร็จพร้อมใช้งาน"
-
-msgid "Command Lifecycle"
-msgstr "วงจรชีวิตของคำสั่ง"
-
-msgid "Command to Execute"
-msgstr "คำสั่งที่จะรัน"
-
-msgid "Desktop Environment"
-msgstr "สภาพแวดล้อมเดสก์ท็อป"
-
-msgid "Desktop Only"
-msgstr "เฉพาะเดสก์ท็อป"
-
-msgid "Display duration for each image in slideshow mode"
-msgstr "ระยะเวลาแสดงภาพแต่ละภาพในโหมดสไลด์โชว์"
-
-msgid "Execution Mode"
-msgstr "โหมดการทำงาน"
-
-msgid "Full Desktop"
-msgstr "เดสก์ท็อปเต็มรูปแบบ"
-
-msgid "Inspect or customize the exact session shell, command, and lifecycle"
-msgstr "ตรวจสอบหรือปรับแต่งเชลล์เซสชัน คำสั่ง และวงจรชีวิตโดยละเอียด"
-
-msgid "Keep Alive"
-msgstr "ทำงานต่อเนื่อง"
-
-msgid "Kiosk Fullscreen"
-msgstr "Kiosk เต็มหน้าจอ"
-
-msgid "Music Loop (mpv)"
-msgstr "เล่นเพลงวนซ้ำ (mpv)"
-
-msgid "Photo Slideshow (mpv)"
-msgstr "สไลด์โชว์รูปภาพ (mpv)"
-
-msgid "Protection & Mode"
-msgstr "การป้องกันและโหมด"
-
-msgid "Run Once"
-msgstr "รันครั้งเดียว"
-
-msgid "Seconds per Photo"
-msgstr "วินาทีต่อภาพ"
-
-msgid "Set exit password below"
-msgstr "ตั้งรหัสผ่านสำหรับออกด้านล่าง"
-
-msgid "Startup Action"
-msgstr "การทำงานเมื่อเริ่มต้น"
-
-msgid "Video Loop (mpv)"
-msgstr "เล่นวิดีโอวนซ้ำ (mpv)"
-
+#: src/anduinos_kiosk/gui.py:1266
+#, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "ควรรันสิ่งใดหลังบูตเครื่อง?"
 
-#, python-brace-format
+#: src/anduinos_kiosk/gui.py:1144
+#, no-python-format
+msgid "Why is System Golden Snapshot recommended?"
+msgstr "เหตุใดจึงแนะนำให้ใช้สแนปช็อตหลักของระบบ?"
+
+#: src/anduinos_kiosk/gui.py:1183
+#, no-python-format
+msgid "Why is User Home Rollback not recommended by default?"
+msgstr "เหตุใดจึงไม่แนะนำให้ย้อนกลับโฟลเดอร์ Home เป็นค่าเริ่มต้น?"
+
+#: src/anduinos_kiosk/gui.py:1178
+#, no-python-format
+msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
+msgstr "ล้างคุกกี้เบราว์เซอร์ ข้อมูลเข้าสู่ระบบที่บันทึกไว้ และไฟล์ดาวน์โหลดทุกครั้งที่รีบูต"
+
+#: src/anduinos_kiosk/gui.py:367
+#, no-python-format
+msgid "Writable OS"
+msgstr "OS เขียนได้"
+
+#: src/anduinos_kiosk/gui.py:690 src/anduinos_kiosk/gui.py:2003
+#, no-python-format
+msgid "Writable System Disk"
+msgstr "ดิสก์ระบบที่เขียนข้อมูลได้"
+
+#: src/anduinos_kiosk/gui.py:1832
+#, no-python-format
+msgid "Yes, Install Now"
+msgstr "ใช่ ติดตั้งทันที"
+
+#: src/anduinos_kiosk/gui.py:1166
+#, no-python-format
+msgid "Zero-Write OverlayFS Protection"
+msgstr "การป้องกัน OverlayFS แบบไม่เขียนดิสก์"
+
+#: src/anduinos_kiosk/gui.py:2019
+#, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
 "User: {u} · {p}\n"
@@ -700,41 +951,16 @@ msgstr ""
 "ผู้ใช้: {u} · {p}\n"
 "{s} · {pw}"
 
-msgid "No AC Sleep"
-msgstr "ไม่พักเมื่อเสียบปลั๊ก"
+#: src/anduinos_kiosk/gui.py:1850
+#, no-python-format, python-brace-format
+msgid "{name} installed successfully."
+msgstr "ติดตั้ง {name} สำเร็จแล้ว"
 
-msgid "Never Sleep"
-msgstr "ห้ามพักเครื่อง"
-
-msgid "Writable OS"
-msgstr "OS เขียนได้"
-
-msgid "Reset OS"
-msgstr "รีเซ็ต OS"
-
-msgid "Read-Only OS"
-msgstr "OS อ่านอย่างเดียว"
-
-msgid "Keep Home"
-msgstr "เก็บ Home"
-
-msgid "Reset Home"
-msgstr "รีเซ็ต Home"
-
-msgid "Normal sleep"
-msgstr "พักเครื่องตามปกติ"
-
-msgid "Follow standard system sleep and screen blanking"
-msgstr "ใช้ค่าพักเครื่องและปิดหน้าจอมาตรฐานของระบบ"
-
-msgid "Sleep on battery, never sleep on AC power"
-msgstr "อนุญาตให้พักเมื่อใช้แบตเตอรี่ ห้ามพักเมื่อเสียบปลั๊ก"
-
-msgid "Allows sleep when unplugged while staying awake on external power"
-msgstr "พักเครื่องได้เมื่อถอดปลั๊ก และเปิดจอตลอดเมื่อเสียบไฟภายนอก"
-
-msgid "Never sleep"
-msgstr "ห้ามพักเครื่อง"
-
-msgid "Keep screen awake at all times for signage, dashboards, and terminals"
-msgstr "เปิดหน้าจอตลอดเวลาสำหรับป้ายดิจิทัล แดชบอร์ด และเครื่องสาธารณะ"
+#: src/anduinos_kiosk/gui.py:1828
+#, no-python-format, python-brace-format
+msgid ""
+"{name} is not installed on this computer yet. Download and install it now so "
+"Kiosk Mode can run 100% offline?"
+msgstr ""
+"ยังไม่ได้ติดตั้ง {name} บนคอมพิวเตอร์เครื่องนี้ ต้องการดาวน์โหลดและติดตั้งตอนนี้เพื่อให้โหมด Kiosk "
+"ทำงานแบบออฟไลน์ 100% หรือไม่?"
