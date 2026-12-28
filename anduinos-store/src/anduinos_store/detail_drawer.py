@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import gi
 
@@ -23,6 +24,17 @@ from .widgets import (
     make_sparkline_widget,
     make_verified_medal,
 )
+
+
+@dataclass
+class LightboxState:
+    """Typed handle to an open screenshot Lightbox dialog and its slide controls."""
+
+    dialog: Adw.Dialog
+    step_slide: Callable[[int], None]
+    jump_to: Callable[[int], None]
+    handle_key: Callable[[Gtk.EventControllerKey | None, int, int, Gdk.ModifierType], bool]
+    counter_label: Gtk.Label
 
 
 class DetailDrawerController:
@@ -50,7 +62,7 @@ class DetailDrawerController:
         self.rendered_sections: list[str] = []
         self.history_stack: list[AppEntry] = []
         self.drawer_scroll: Gtk.ScrolledWindow | None = None
-        self.active_lightbox: Adw.Dialog | None = None
+        self.lightbox_state: LightboxState | None = None
         self._lightbox_index: int = 0
         self._lightbox_urls: list[str] = []
         self._request_seq: int = 0
@@ -59,6 +71,10 @@ class DetailDrawerController:
     def mark_destroyed(self) -> None:
         self._destroyed = True
         self.close_lightbox()
+
+    @property
+    def active_lightbox(self) -> Adw.Dialog | None:
+        return self.lightbox_state.dialog if self.lightbox_state is not None else None
 
     @property
     def is_open(self) -> bool:
@@ -130,12 +146,13 @@ class DetailDrawerController:
         self.drawer_split.set_show_sidebar(False)
 
     def close_lightbox(self) -> None:
-        if self.active_lightbox is not None:
+        if self.lightbox_state is not None:
+            dlg = self.lightbox_state.dialog
+            self.lightbox_state = None
             try:
-                self.active_lightbox.close()
+                dlg.close()
             except Exception:
                 pass
-            self.active_lightbox = None
 
     def _on_live_detail_ready(self, app_id: str, seq: int, detail: AppLiveDetail) -> bool:
         if self._destroyed or seq != self._request_seq:
@@ -545,8 +562,8 @@ class DetailDrawerController:
 
             ptxt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
             ptxt.set_hexpand(True)
-            ptxt.append(ellipsize_label(_(pb.title), css=["store-card-title"]))
-            ptxt.append(ellipsize_label(_(pb.detail), lines=2, css=["store-card-summary"]))
+            ptxt.append(ellipsize_label(pb.title, css=["store-card-title"]))
+            ptxt.append(ellipsize_label(pb.detail, lines=2, css=["store-card-summary"]))
             prow.append(ptxt)
 
             lvl_key = pb.level if pb.level in level_labels else "standard"
@@ -698,7 +715,7 @@ class DetailDrawerController:
         key_ctrl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
 
         def _on_key(
-            _ctrl: Gtk.EventControllerKey,
+            _ctrl: Gtk.EventControllerKey | None,
             keyval: int,
             _code: int,
             _state: Gdk.ModifierType,
@@ -721,15 +738,18 @@ class DetailDrawerController:
         dlg.add_controller(key_ctrl)
 
         def _on_closed(_d: Adw.Dialog) -> None:
-            if self.active_lightbox is dlg:
-                self.active_lightbox = None
+            if self.lightbox_state is not None and self.lightbox_state.dialog is dlg:
+                self.lightbox_state = None
 
         dlg.connect("closed", _on_closed)
-        dlg._step_slide = _step  # type: ignore[attr-defined]
-        dlg._on_key = _on_key  # type: ignore[attr-defined]
-        dlg._counter_lbl = counter_lbl  # type: ignore[attr-defined]
 
         _render_slide()
-        self.active_lightbox = dlg
+        self.lightbox_state = LightboxState(
+            dialog=dlg,
+            step_slide=_step,
+            jump_to=_jump_to,
+            handle_key=_on_key,
+            counter_label=counter_lbl,
+        )
         dlg.present(self.parent_window)
         return dlg

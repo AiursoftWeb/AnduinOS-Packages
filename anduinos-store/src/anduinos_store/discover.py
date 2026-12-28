@@ -12,10 +12,10 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk
+from gi.repository import Adw, Gtk
 
 from .engine import StoreEngine
-from .i18n import _
+from .i18n import N_, _
 from .models import (
     CURATED_COLLECTIONS,
     CURATED_GLOBAL_ESSENTIALS,
@@ -49,9 +49,9 @@ _CHINA_MIRROR_MARKERS: tuple[str, ...] = (
 
 _EXTRA_SPOTLIGHT_PRESETS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
     (
-        "Developer Power Tools",
+        N_("Developer Power Tools"),
         "develop",
-        "DEVELOPER PICKS",
+        N_("DEVELOPER PICKS"),
         (
             "com.visualstudio.code",
             "io.podman_desktop.PodmanDesktop",
@@ -61,15 +61,17 @@ _EXTRA_SPOTLIGHT_PRESETS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
         ),
     ),
     (
-        "Play & Games Highlights",
+        N_("Play & Games Highlights"),
         "play",
-        "GAMING",
+        N_("GAMING"),
         (
             "com.heroicgameslauncher.hgl",
             "org.prismlauncher.PrismLauncher",
             "net.lutris.Lutris",
             "org.libretro.RetroArch",
             "org.DolphinEmu.dolphin-emu",
+            "net.supertuxkart.SuperTuxKart",
+            "com.play0ad.zeroad",
         ),
     ),
 )
@@ -195,11 +197,12 @@ class DiscoverFeedBuilder:
             container.append(bento_sec)
             self.rendered_sections.append("bento_spotlight")
 
-        # 6. [L STORY CARDS] Curated Editorial Collections (3 Gradient Posters w/ 5-Icon Docks)
+        # 6. [L STORY CARDS] Curated Editorial Collections (auto-skips empty collections on ARM64/mirrors)
         col_sec = self._build_collections_row()
-        self.section_anchors["collections"] = col_sec
-        container.append(col_sec)
-        self.rendered_sections.append("collections")
+        if col_sec is not None:
+            self.section_anchors["collections"] = col_sec
+            container.append(col_sec)
+            self.rendered_sections.append("collections")
 
         # 7. [L + S ASYMMETRIC SPLIT] Community Favorites w/ Live 60-Day Sparkline
         favorites = (
@@ -262,9 +265,11 @@ class DiscoverFeedBuilder:
         self._extra_spotlights_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
         container.append(self._extra_spotlights_box)
 
+        has_extra = any(bool(self.engine.get_by_ids(ids)) for _t, _c, _b, ids in _EXTRA_SPOTLIGHT_PRESETS)
         self.load_more_btn = Gtk.Button(label=_("Keep Exploring · Load More Visual Spotlights ↓"))
         self.load_more_btn.add_css_class("quick-chip")
         self.load_more_btn.set_halign(Gtk.Align.CENTER)
+        self.load_more_btn.set_visible(has_extra)
         self.load_more_btn.connect("clicked", lambda _b: self.load_next_spotlight())
         container.append(self.load_more_btn)
 
@@ -297,6 +302,14 @@ class DiscoverFeedBuilder:
                     _("%d Handpicked Apps") % len(apps),
                     apps,
                     show_monthly=True,
+                )
+            )
+        else:
+            container.append(
+                Adw.StatusPage(
+                    icon_name="view-grid-symbolic",
+                    title=_("No apps available for this architecture"),
+                    description=_("Apps in this curated collection are not currently published for your platform or mirror."),
                 )
             )
 
@@ -427,7 +440,7 @@ class DiscoverFeedBuilder:
         btn_row.append(info_btn)
 
         if app.monthly_installs > 0:
-            mi = Gtk.Label(label=f"{format_count(app.monthly_installs)}/mo")
+            mi = Gtk.Label(label=_("%s/mo") % format_count(app.monthly_installs))
             mi.add_css_class("badge-tag-pill")
             mi.set_valign(Gtk.Align.CENTER)
             btn_row.append(mi)
@@ -622,7 +635,7 @@ class DiscoverFeedBuilder:
 
         poster_grid = Gtk.Grid(column_homogeneous=True, column_spacing=16)
         for idx, app in enumerate(top2):
-            m_str = f" · {format_count(app.monthly_installs)}/mo" if app.monthly_installs >= 100 else ""
+            m_str = f" · {_('%s/mo') % format_count(app.monthly_installs)}" if app.monthly_installs >= 100 else ""
             poster = make_cinema_poster_card(
                 self.engine,
                 app,
@@ -684,7 +697,7 @@ class DiscoverFeedBuilder:
 
         row = Gtk.Box(spacing=16)
         sub_ov = (
-            f"{format_count(hero_pick.monthly_installs)}/mo · {hero_pick.summary}"
+            f"{_('%s/mo') % format_count(hero_pick.monthly_installs)} · {hero_pick.summary}"
             if hero_pick.monthly_installs >= 100
             else hero_pick.summary
         )
@@ -721,7 +734,15 @@ class DiscoverFeedBuilder:
         sec.append(row)
         return sec
 
-    def _build_collections_row(self) -> Gtk.Widget:
+    def _build_collections_row(self) -> Gtk.Widget | None:
+        populated: list[tuple[dict[str, Any], list[AppEntry]]] = []
+        for col in CURATED_COLLECTIONS:
+            col_apps = self.engine.get_by_ids(col["apps"])
+            if col_apps:
+                populated.append((col, col_apps))
+        if not populated:
+            return None
+
         sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         hdr = Gtk.Box(spacing=8)
         hdr.append(ellipsize_label(_("Curated Collections"), css=["store-section-title"]))
@@ -734,7 +755,7 @@ class DiscoverFeedBuilder:
         sec.append(hdr)
 
         grid = Gtk.Grid(column_homogeneous=True, column_spacing=14)
-        for idx, col in enumerate(CURATED_COLLECTIONS):
+        for idx, (col, col_apps) in enumerate(populated):
             card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
             card.add_css_class(col["css"])
             card.set_hexpand(True)
@@ -753,7 +774,6 @@ class DiscoverFeedBuilder:
             dock = Gtk.Box(spacing=6, halign=Gtk.Align.START)
             dock.add_css_class("collection-icon-dock")
             dock.set_margin_top(4)
-            col_apps = self.engine.get_by_ids(col["apps"])
             for ca in col_apps[:5]:
                 dock.append(make_app_icon(ca, 28))
             inner.append(dock)
@@ -809,7 +829,7 @@ class DiscoverFeedBuilder:
         lh.append(lbadge)
         lh.append(Gtk.Box(hexpand=True))
         if lead.monthly_installs >= 100:
-            lm = Gtk.Label(label=f"{format_count(lead.monthly_installs)}/mo")
+            lm = Gtk.Label(label=_("%s/mo") % format_count(lead.monthly_installs))
             lm.add_css_class("badge-tag-pill")
             lh.append(lm)
         li.append(lh)
@@ -838,7 +858,7 @@ class DiscoverFeedBuilder:
             sp_hdr = Gtk.Box()
             sp_hdr.append(ellipsize_label(_("60-Day Install Pulse"), css=["store-subtle"]))
             sp_hdr.append(Gtk.Box(hexpand=True))
-            avg = Gtk.Label(label=f"~{format_count(feeds.featured_fav_avg_daily)} / day")
+            avg = Gtk.Label(label=f"~{format_count(feeds.featured_fav_avg_daily)} / {_('day')}")
             avg.add_css_class("badge-verified-pill")
             sp_hdr.append(avg)
             li.append(sp_hdr)

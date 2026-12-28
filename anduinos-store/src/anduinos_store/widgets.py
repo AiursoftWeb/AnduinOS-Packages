@@ -42,12 +42,31 @@ VERIFIED_MEDAL_SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" width="18" heig
   <path fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.4 2.4 4.9-5.1"/>
 </svg>"""
 
-_ICON_CACHE: dict[str, Gdk.Texture] = {}
-_DOMINANT_RGB_CACHE: dict[str, tuple[float, float, float]] = {}
+_ICON_CACHE: OrderedDict[str, Gdk.Texture] = OrderedDict()
+_MAX_ICON_TEXTURES = 256
+_DOMINANT_RGB_CACHE: OrderedDict[str, tuple[float, float, float]] = OrderedDict()
+_MAX_DOMINANT_RGB_ENTRIES = 512
 _SCREENSHOT_TEXTURE_CACHE: OrderedDict[str, Gdk.Texture] = OrderedDict()
 _MAX_SCREENSHOT_TEXTURES = 48
 _MEDAL_TEXTURE: Gdk.Texture | None = None
 _DEFAULT_ACCENT_RGB: tuple[float, float, float] = (0.24, 0.51, 0.94)
+
+
+def _load_cached_icon_texture(icon_path: str) -> Gdk.Texture | None:
+    tex = _ICON_CACHE.get(icon_path)
+    if tex is not None:
+        _ICON_CACHE.move_to_end(icon_path)
+        return tex
+    if not icon_path or not pathlib.Path(icon_path).is_file():
+        return None
+    try:
+        tex = Gdk.Texture.new_from_filename(icon_path)
+    except Exception:
+        return None
+    _ICON_CACHE[icon_path] = tex
+    while len(_ICON_CACHE) > _MAX_ICON_TEXTURES:
+        _ICON_CACHE.popitem(last=False)
+    return tex
 
 
 def _load_cached_screenshot_texture(local_path: str) -> Gdk.Texture | None:
@@ -116,13 +135,7 @@ def make_brand_emblem(size: int = 30) -> Gtk.Image:
 def make_app_icon(app: AppEntry, size: int = 48) -> Gtk.Widget:
     """Cached local AppStream 128px icon widget locked cleanly to requested pixel size."""
     if app.icon_path:
-        tex = _ICON_CACHE.get(app.icon_path)
-        if tex is None and pathlib.Path(app.icon_path).is_file():
-            try:
-                tex = Gdk.Texture.new_from_filename(app.icon_path)
-                _ICON_CACHE[app.icon_path] = tex
-            except Exception:
-                tex = None
+        tex = _load_cached_icon_texture(app.icon_path)
         if tex is not None:
             img = Gtk.Image.new_from_paintable(tex)
             img.set_pixel_size(size)
@@ -164,6 +177,7 @@ def extract_dominant_rgb(icon_path: str) -> tuple[float, float, float]:
         return _DEFAULT_ACCENT_RGB
     cached = _DOMINANT_RGB_CACHE.get(icon_path)
     if cached is not None:
+        _DOMINANT_RGB_CACHE.move_to_end(icon_path)
         return cached
     if not pathlib.Path(icon_path).is_file():
         return _DEFAULT_ACCENT_RGB
@@ -213,11 +227,15 @@ def extract_dominant_rgb(icon_path: str) -> tuple[float, float, float]:
                 min(1.0, max(0.0, sum_b / sum_w)),
             )
             _DOMINANT_RGB_CACHE[icon_path] = rgb
+            while len(_DOMINANT_RGB_CACHE) > _MAX_DOMINANT_RGB_ENTRIES:
+                _DOMINANT_RGB_CACHE.popitem(last=False)
             return rgb
     except Exception:
         pass
 
     _DOMINANT_RGB_CACHE[icon_path] = _DEFAULT_ACCENT_RGB
+    while len(_DOMINANT_RGB_CACHE) > _MAX_DOMINANT_RGB_ENTRIES:
+        _DOMINANT_RGB_CACHE.popitem(last=False)
     return _DEFAULT_ACCENT_RGB
 
 
@@ -589,7 +607,7 @@ def make_app_card(
 
     sub = app.summary or app.app_id
     if show_monthly and app.monthly_installs >= 100:
-        sub = f"{format_count(app.monthly_installs)}/mo · {sub}"
+        sub = f"{_('%s/mo') % format_count(app.monthly_installs)} · {sub}"
     text_col.append(ellipsize_label(sub, lines=2, css=["store-card-summary"]))
     main_area.append(text_col)
     outer.append(main_area)
@@ -719,7 +737,7 @@ def make_leaderboard_row(
         nr.append(make_verified_medal(14, _("Verified by %s") % pub))
     tc.append(nr)
     metric = (
-        f"{format_count(app.monthly_installs)}/mo"
+        _("%s/mo") % format_count(app.monthly_installs)
         if app.monthly_installs >= 100
         else (app.developer or "Flathub")
     )
