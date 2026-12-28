@@ -299,13 +299,38 @@ WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
     ("finish", N_("Account & Launch"), "system-users-symbolic"),
 )
 
-# Concise card copy + colorful flat SVG icon + scannable behavior pill for Step 2 presets
-PRESET_CARDS: dict[str, tuple[str, str, str, str]] = {
-    "gaming_console": (N_("Gaming & Simulators"), N_("Steam, simulators & Kodi"), "preset-gaming.svg", N_("Writable Disk")),
-    "personal_dashboard": (N_("Personal Dashboard"), N_("Home Assistant & Grafana"), "preset-dashboard.svg", N_("Keeps Logins")),
-    "digital_signage": (N_("Digital Signage"), N_("Looping videos & menus"), "preset-signage.svg", N_("0-Write SSD")),
-    "public_terminal": (N_("Public Terminal"), N_("Libraries & classrooms"), "preset-public.svg", N_("Full Reset")),
-    "advanced": (N_("Advanced Mode"), N_("Full control over snapshots, OverlayFS, power & custom commands"), "preset-advanced.svg", N_("Full Control")),
+# Concise card copy + colorful flat SVG icon + scannable multi-pill summaries for Step 2 presets
+PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
+    "gaming_console": (
+        N_("Gaming & Simulators"),
+        N_("Steam, simulators & Kodi"),
+        "preset-gaming.svg",
+        (N_("Writable Disk"), N_("No AC Sleep")),
+    ),
+    "personal_dashboard": (
+        N_("Personal Dashboard"),
+        N_("Home Assistant & Grafana"),
+        "preset-dashboard.svg",
+        (N_("System Snapshot"), N_("Keeps Logins")),
+    ),
+    "digital_signage": (
+        N_("Digital Signage"),
+        N_("Looping videos & menus"),
+        "preset-signage.svg",
+        (N_("0-Write SSD"), N_("Never Sleep")),
+    ),
+    "public_terminal": (
+        N_("Public Terminal"),
+        N_("Libraries & classrooms"),
+        "preset-public.svg",
+        (N_("Full Reset"), N_("Never Sleep")),
+    ),
+    "advanced": (
+        N_("Advanced Mode"),
+        N_("Full control over snapshots, OverlayFS, power & custom commands"),
+        "preset-advanced.svg",
+        (N_("Full Control"),),
+    ),
 }
 
 
@@ -929,8 +954,8 @@ class KioskWindow(Adw.ApplicationWindow):
         self._preset_checks: dict[str, Gtk.Image] = {}
 
         def _make_preset_card(preset, *, compact: bool) -> Gtk.Button:
-            short_title, short_sub, svg_name, pill_text = PRESET_CARDS.get(
-                preset.id, (preset.title, preset.subtitle, "preset-advanced.svg", "")
+            short_title, short_sub, svg_name, pill_texts = PRESET_CARDS.get(
+                preset.id, (preset.title, preset.subtitle, "preset-advanced.svg", ())
             )
             btn = Gtk.Button(hexpand=True, halign=Gtk.Align.FILL, valign=Gtk.Align.FILL)
             btn.add_css_class("flat")
@@ -958,11 +983,14 @@ class KioskWindow(Adw.ApplicationWindow):
                 top.append(tbox)
                 vbox.append(top)
 
-                foot = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
-                if pill_text:
-                    tag = Gtk.Label(label=_(pill_text))
-                    tag.add_css_class("kiosk-behavior-tag")
-                    foot.append(tag)
+                foot = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
+                if pill_texts:
+                    pills_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
+                    for pill_text in pill_texts:
+                        tag = Gtk.Label(label=_(pill_text))
+                        tag.add_css_class("kiosk-behavior-tag")
+                        pills_box.append(tag)
+                    foot.append(pills_box)
                 spacer = Gtk.Box(hexpand=True)
                 foot.append(spacer)
                 check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
@@ -984,7 +1012,7 @@ class KioskWindow(Adw.ApplicationWindow):
                 tb.append(t1)
                 tb.append(t2)
                 row.append(tb)
-                if pill_text:
+                for pill_text in pill_texts:
                     tag = Gtk.Label(label=_(pill_text))
                     tag.add_css_class("kiosk-behavior-tag")
                     tag.set_valign(Gtk.Align.CENTER)
