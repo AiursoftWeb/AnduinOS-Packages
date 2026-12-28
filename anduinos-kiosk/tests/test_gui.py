@@ -1,4 +1,4 @@
-"""Headless GTK4/Libadwaita GUI smoke tests for anduinos-kiosk."""
+"""Headless GTK4/Libadwaita GUI & Glass Card v1.3 gate tests for anduinos-kiosk."""
 
 from __future__ import annotations
 
@@ -9,10 +9,20 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, GLib  # noqa: E402
+from gi.repository import Adw, Gio, Gtk  # noqa: E402
 
-from anduinos_kiosk.exit_dialog import KioskExitDialogApp  # noqa: E402
-from anduinos_kiosk.gui import KioskApplication, KioskWindow  # noqa: E402
+from anduinos_kiosk.exit_dialog import EXIT_DIALOG_CSS, KioskExitDialogApp  # noqa: E402
+from anduinos_kiosk.gui import GLASS_CSS, WIZARD_STAGES, KioskApplication, KioskWindow  # noqa: E402
+
+BANNED_V13_SELECTORS = (
+    "overlay-split-view > border",
+    "popover > contents",
+    "popover > arrow",
+    "scale trough",
+    "scale highlight",
+    "scale slider",
+    "color-mix(in oklch",
+)
 
 
 class KioskGuiTests(unittest.TestCase):
@@ -27,6 +37,17 @@ class KioskGuiTests(unittest.TestCase):
         app.register(None)
         return app
 
+    def test_glass_card_v13_css_parses_zero_errors_and_no_banned_selectors(self) -> None:
+        for name, css in (("gui.GLASS_CSS", GLASS_CSS), ("exit_dialog.EXIT_DIALOG_CSS", EXIT_DIALOG_CSS)):
+            for banned in BANNED_V13_SELECTORS:
+                self.assertNotIn(banned, css, f"Banned v1.3 selector {banned!r} found in {name}")
+
+            errors: list[str] = []
+            provider = Gtk.CssProvider()
+            provider.connect("parsing-error", lambda _p, _sec, err: errors.append(err.message))
+            provider.load_from_string(css)
+            self.assertEqual(errors, [], f"CSS parse errors in {name}: {errors}")
+
     def test_pro_gate_window_renders_when_unlicensed(self) -> None:
         app = self._make_app(bypass_payment=False)
         with mock.patch("anduinos_kiosk.gui.is_pro_activated", return_value=False), \
@@ -34,23 +55,60 @@ class KioskGuiTests(unittest.TestCase):
             win = KioskWindow(app, bypass_payment=False, force_active_view=False)
             self.assertFalse(win._pro_ok)
             self.assertFalse(win._active)
+            self.assertTrue(win.has_css_class("kiosk-window"))
             win.close()
 
-    def test_wizard_presets_and_advanced_auto_expand(self) -> None:
+    def test_oobe_split_shell_sidebar_dark_light_and_presets(self) -> None:
         app = self._make_app(bypass_payment=True)
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertTrue(win._pro_ok)
+            self.assertIsInstance(win._split_view, Adw.OverlaySplitView)
+            self.assertIsInstance(win._nav_list, Gtk.ListBox)
+            self.assertTrue(win._nav_list.has_css_class("navigation-sidebar"))
+            self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
             self.assertEqual(len(win._preset_buttons), 5)
+
+            # Dark / Light dynamic theme classes
+            win._sync_color_scheme(force_dark=True)
+            self.assertTrue(win.has_css_class("kiosk-dark"))
+            self.assertFalse(win.has_css_class("kiosk-light"))
+            win._sync_color_scheme(force_dark=False)
+            self.assertTrue(win.has_css_class("kiosk-light"))
+            self.assertFalse(win.has_css_class("kiosk-dark"))
+
+            # Sidebar row navigation updates step stack & Done badges
+            win._go_step(1)
+            self.assertEqual(win._step_index, 1)
+            self.assertTrue(win._nav_icons[0].has_css_class("is-done"))
 
             # Selecting Gaming Console keeps advanced drawer collapsed & system writable
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
             self.assertEqual(win.cfg.storage.system_protection, "none")
             self.assertFalse(win._adv_expander.get_expanded())
+            self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
 
             # Selecting Advanced Mode automatically expands all advanced controls flat
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
             self.assertTrue(win._adv_expander.get_expanded())
+            win.close()
+
+    def test_zero_css_graceful_degradation(self) -> None:
+        # Instantiate KioskWindow directly without loading GLASS_CSS (pure stock Libadwaita)
+        app = Adw.Application(
+            application_id="com.anduinos.Kiosk.ZeroCssTest",
+            flags=Gio.ApplicationFlags.NON_UNIQUE,
+        )
+        app.register(None)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            sidebar = win._split_view.get_sidebar()
+            self.assertIsNotNone(sidebar)
+            # Structural outer margins live on GTK widgets, never exclusively in CSS padding
+            self.assertGreater(sidebar.get_margin_start(), 0)
+            self.assertGreater(sidebar.get_margin_end(), 0)
+            win._go_step(3)
+            self.assertTrue(win._enable_btn.get_visible())
             win.close()
 
     def test_active_kiosk_status_exit_view_renders(self) -> None:
