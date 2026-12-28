@@ -7,6 +7,8 @@ import html as html_mod
 import re
 from typing import Any
 
+from .i18n import N_, _
+
 FLATHUB_API_BASE = "https://flathub.org/api/v2"
 
 CATEGORY_MAP: dict[str, tuple[str, ...]] = {
@@ -143,6 +145,8 @@ CURATED_REGIONAL_ZH: tuple[str, ...] = (
     "org.qbittorrent.qBittorrent",
     "com.github.tchx84.Flatseal",
     "com.visualstudio.code",
+    "org.libreoffice.LibreOffice",
+    "org.kde.krita",
 )
 
 CURATED_CATEGORY_BOOST: dict[str, tuple[str, ...]] = {
@@ -218,9 +222,9 @@ CURATED_CATEGORY_BOOST: dict[str, tuple[str, ...]] = {
 CURATED_COLLECTIONS: tuple[dict[str, Any], ...] = (
     {
         "id": "creator-studio",
-        "eyebrow": "CREATOR STUDIO",
-        "title": "Everything You Need to Create",
-        "subtitle": "3D modeling, painting, video editing & live streaming",
+        "eyebrow": N_("CREATOR STUDIO"),
+        "title": N_("Everything You Need to Create"),
+        "subtitle": N_("3D modeling, painting, video editing & live streaming"),
         "css": "collection-card-purple",
         "tint": "create",
         "apps": (
@@ -236,9 +240,9 @@ CURATED_COLLECTIONS: tuple[dict[str, Any], ...] = (
     },
     {
         "id": "linux-gaming",
-        "eyebrow": "PLAY ON LINUX",
-        "title": "Gaming Powerhouse",
-        "subtitle": "Steam, Epic, Minecraft, Proton & classic emulators",
+        "eyebrow": N_("PLAY ON LINUX"),
+        "title": N_("Gaming Powerhouse"),
+        "subtitle": N_("Steam, Epic, Minecraft, Proton & classic emulators"),
         "css": "collection-card-green",
         "tint": "play",
         "apps": (
@@ -250,13 +254,16 @@ CURATED_COLLECTIONS: tuple[dict[str, Any], ...] = (
             "org.libretro.RetroArch",
             "org.DolphinEmu.dolphin-emu",
             "net.davidotek.pupgui2",
+            "net.supertuxkart.SuperTuxKart",
+            "com.play0ad.zeroad",
+            "org.ppsspp.PPSSPP",
         ),
     },
     {
         "id": "windows-switchers",
-        "eyebrow": "NEW TO ANDUINOS",
-        "title": "Windows Switcher Essentials",
-        "subtitle": "Fast, trusted native tools for work, notes & files",
+        "eyebrow": N_("NEW TO ANDUINOS"),
+        "title": N_("Windows Switcher Essentials"),
+        "subtitle": N_("Fast, trusted native tools for work, notes & files"),
         "css": "collection-card-blue",
         "tint": "chat",
         "apps": (
@@ -268,6 +275,8 @@ CURATED_COLLECTIONS: tuple[dict[str, Any], ...] = (
             "org.videolan.VLC",
             "org.qbittorrent.qBittorrent",
             "com.github.tchx84.Flatseal",
+            "org.mozilla.Thunderbird",
+            "org.keepassxc.KeePassXC",
         ),
     },
 )
@@ -405,11 +414,11 @@ def format_license(raw: str) -> str:
         return ""
     low = text.lower()
     if low.startswith("licenseref-proprietary"):
-        return "Proprietary"
+        return _("Proprietary")
     if low.startswith("licenseref-"):
         head = text.split("=", 1)[0].strip()
         label = head[len("LicenseRef-"):].replace("-", " ").replace("_", " ").strip()
-        return label.title() if label else "Custom License"
+        return label.title() if label else _("Custom License")
     return text
 
 

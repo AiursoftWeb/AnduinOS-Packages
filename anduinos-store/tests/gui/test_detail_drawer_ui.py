@@ -395,22 +395,26 @@ class DetailDrawerGuiTests(unittest.TestCase):
 
             dlg = win.detail_drawer.open_lightbox(obs, obs.screenshots, 0)
             _pump()
+            state = win.detail_drawer.lightbox_state
+            self.assertIsNotNone(state)
             self.assertIs(win.detail_drawer.active_lightbox, dlg)
-            self.assertEqual(dlg._counter_lbl.get_text(), "1 / 3")
+            self.assertIs(state.dialog, dlg)
+            self.assertEqual(state.counter_label.get_text(), "1 / 3")
 
-            dlg._step_slide(1)
+            state.step_slide(1)
             _pump()
-            self.assertEqual(dlg._counter_lbl.get_text(), "2 / 3")
+            self.assertEqual(state.counter_label.get_text(), "2 / 3")
 
-            dlg._step_slide(1)
+            state.step_slide(1)
             _pump()
-            self.assertEqual(dlg._counter_lbl.get_text(), "3 / 3")
+            self.assertEqual(state.counter_label.get_text(), "3 / 3")
 
             # First Esc closes Lightbox while keeping detail drawer open
             handled = win._on_key_pressed(None, Gdk.KEY_Escape, 0, Gdk.ModifierType(0))  # type: ignore[arg-type]
             _pump()
             self.assertTrue(handled)
             self.assertIsNone(win.detail_drawer.active_lightbox)
+            self.assertIsNone(win.detail_drawer.lightbox_state)
             self.assertTrue(win.detail_drawer.is_open)
 
             # Second Esc closes the detail drawer cleanly
@@ -516,17 +520,19 @@ class DetailDrawerGuiTests(unittest.TestCase):
             drawer_min_w, _, _, _ = win.drawer_box.measure(Gtk.Orientation.HORIZONTAL, -1)
             self.assertLessEqual(drawer_min_w, 360)
 
-            # 3. Lightbox supports Home/End/Left/Right keys and fits 780x560 narrow window without clipping
+            # 3. Lightbox supports Home/End/Left/Right keys via typed LightboxState and fits 780x560
             dlg = win.detail_drawer.open_lightbox(extreme, extreme.screenshots, 0)
             self.assertIsNotNone(dlg)
+            state = win.detail_drawer.lightbox_state
+            self.assertIsNotNone(state)
             _pump()
-            self.assertEqual(dlg._counter_lbl.get_text(), "1 / 2")
-            self.assertTrue(dlg._on_key(None, Gdk.KEY_End, 0, Gdk.ModifierType(0)))
+            self.assertEqual(state.counter_label.get_text(), "1 / 2")
+            self.assertTrue(state.handle_key(None, Gdk.KEY_End, 0, Gdk.ModifierType(0)))
             _pump()
-            self.assertEqual(dlg._counter_lbl.get_text(), "2 / 2")
-            self.assertTrue(dlg._on_key(None, Gdk.KEY_Home, 0, Gdk.ModifierType(0)))
+            self.assertEqual(state.counter_label.get_text(), "2 / 2")
+            self.assertTrue(state.handle_key(None, Gdk.KEY_Home, 0, Gdk.ModifierType(0)))
             _pump()
-            self.assertEqual(dlg._counter_lbl.get_text(), "1 / 2")
+            self.assertEqual(state.counter_label.get_text(), "1 / 2")
 
             dlg_min_w, _, _, _ = dlg.measure(Gtk.Orientation.HORIZONTAL, -1)
             dlg_min_h, _, _, _ = dlg.measure(Gtk.Orientation.VERTICAL, -1)

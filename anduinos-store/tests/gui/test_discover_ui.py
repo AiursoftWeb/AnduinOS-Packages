@@ -24,6 +24,7 @@ from anduinos_store.models import (
     LiveDiscoverFeeds,
 )
 from anduinos_store.theme import TINT_KEYS, build_css_provider
+from anduinos_store import widgets as store_widgets
 from anduinos_store.widgets import CATEGORIES, extract_dominant_rgb, make_sparkline_widget
 from anduinos_store.window import StoreApplication, StoreWindow
 
@@ -475,6 +476,73 @@ class AppCenterGuiTests(unittest.TestCase):
                     780,
                     f"Page {nav!r} window min width {min_w}px exceeds 780px minimum desktop window",
                 )
+        finally:
+            win.close()
+            _pump()
+            engine.close()
+
+    def test_icon_cache_lru_is_bounded_and_arm64_empty_collections_hide_cleanly(self) -> None:
+        # 1. Verify _ICON_CACHE enforces bounded LRU cap (prevents unbounded RAM growth)
+        orig_cap = store_widgets._MAX_ICON_TEXTURES
+        store_widgets._ICON_CACHE.clear()
+        try:
+            store_widgets._MAX_ICON_TEXTURES = 3
+            icon_dir = self.tmp_path / "lru_icons"
+            icon_dir.mkdir(parents=True, exist_ok=True)
+            paths = [
+                _write_solid_png(icon_dir / f"ic_{i}.png", 0.2 * (i % 5), 0.4, 0.7, 32)
+                for i in range(6)
+            ]
+            for p in paths:
+                self.assertIsNotNone(store_widgets._load_cached_icon_texture(p))
+                self.assertLessEqual(len(store_widgets._ICON_CACHE), 3)
+            # Only the 3 most recently loaded icons remain cached
+            self.assertEqual(list(store_widgets._ICON_CACHE.keys()), paths[-3:])
+        finally:
+            store_widgets._MAX_ICON_TEXTURES = orig_cap
+            store_widgets._ICON_CACHE.clear()
+
+        # 2. Simulate an ARM64 / minimal mirror where NO curated collection or spotlight preset matches
+        engine = _StubEngine(self.tmp_path / "arm64_minimal", with_live_feeds=False)
+        only_app = AppEntry(
+            app_id="org.example.Arm64OnlyApp",
+            name="ARM64 Native Tool",
+            summary="Cross-architecture sample app",
+            description="Minimal test app.",
+            developer="ARM64 Dev",
+            license="MIT",
+            homepage="",
+            version="1.0",
+            release_date="2026-12-20",
+            verified=True,
+            verified_by="example.org",
+            categories=["Utility"],
+        )
+        engine.catalog.apps.clear()
+        engine.catalog.apps[only_app.app_id] = only_app
+        engine.installed_map.clear()
+
+        win = StoreWindow(self.app, engine=engine, auto_load=False)
+        try:
+            _pump()
+            # Empty collections must be omitted cleanly instead of rendering 0-app cards
+            self.assertNotIn("collections", win.discover_builder.rendered_sections)
+            self.assertNotIn("collections", win.discover_builder.section_anchors)
+            # Load More button must stay hidden when no extra spotlight presets have apps
+            self.assertIsNotNone(win.discover_builder.load_more_btn)
+            self.assertFalse(win.discover_builder.load_more_btn.get_visible())
+
+            # Navigating directly to an empty collection renders a clean StatusPage fallback
+            win.select_nav("col:linux-gaming")
+            _pump()
+            found_status = False
+            child = win.content_box.get_first_child()
+            while child is not None:
+                if isinstance(child, Adw.StatusPage):
+                    found_status = True
+                    break
+                child = child.get_next_sibling()
+            self.assertTrue(found_status, "Empty collection subpage must render an Adw.StatusPage fallback")
         finally:
             win.close()
             _pump()

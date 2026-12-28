@@ -55,6 +55,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self.current_nav: str = initial_page
         self.active_tint: str | None = None
         self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
+        self._row_keys: dict[Gtk.ListBoxRow, str] = {}
         self._syncing_nav_selection: bool = False
         self._search_timer: int = 0
         self._destroyed: bool = False
@@ -261,7 +262,6 @@ class StoreWindow(Adw.ApplicationWindow):
         badge: Gtk.Widget | None = None,
     ) -> Gtk.ListBoxRow:
         row = Gtk.ListBoxRow()
-        row._nav_key = key  # type: ignore[attr-defined]
         box = Gtk.Box(spacing=10)
         ic = Gtk.Image.new_from_icon_name(icon_name)
         ic.set_pixel_size(16)
@@ -274,6 +274,7 @@ class StoreWindow(Adw.ApplicationWindow):
         row.set_child(box)
         self.nav_list.append(row)
         self._nav_rows[key] = row
+        self._row_keys[row] = key
         return row
 
     def _sync_sidebar_selection(self, key: str) -> None:
@@ -311,7 +312,7 @@ class StoreWindow(Adw.ApplicationWindow):
     def _on_nav_row_activated(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow | None) -> None:
         if self._syncing_nav_selection or row is None:
             return
-        key = getattr(row, "_nav_key", None)
+        key = self._row_keys.get(row)
         if key:
             self.select_nav(key)
             if self.left_split.get_collapsed():
@@ -392,8 +393,11 @@ class StoreWindow(Adw.ApplicationWindow):
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
         if self.engine.feeds.total_downloads > 0:
             self.footer_lbl.set_text(
-                _("%s downloads · %s verified")
-                % (format_count(self.engine.feeds.total_downloads), f"{self.engine.feeds.verified_apps:,}")
+                _("%(downloads)s downloads · %(verified)s verified")
+                % {
+                    "downloads": format_count(self.engine.feeds.total_downloads),
+                    "verified": f"{self.engine.feeds.verified_apps:,}",
+                }
             )
         else:
             self.footer_lbl.set_text(_("Flathub · %s apps · 0 daemon") % f"{count:,}")
@@ -408,8 +412,11 @@ class StoreWindow(Adw.ApplicationWindow):
             return False
         if feeds.total_downloads > 0:
             self.footer_lbl.set_text(
-                _("%s downloads · %s verified")
-                % (format_count(feeds.total_downloads), f"{feeds.verified_apps:,}")
+                _("%(downloads)s downloads · %(verified)s verified")
+                % {
+                    "downloads": format_count(feeds.total_downloads),
+                    "verified": f"{feeds.verified_apps:,}",
+                }
             )
         if self.current_nav == "discover" and not self.search_entry.get_text().strip():
             vpos = self.scroll.get_vadjustment().get_value()

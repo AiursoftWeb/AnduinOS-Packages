@@ -9,7 +9,7 @@ import pathlib
 from .catalog import AppStreamCatalog
 from .flathub_api import FlathubApiClient
 from .flatpak_env import FlatpakEnvironment
-from .i18n import detect_locale_tag, is_zh_locale
+from .i18n import _, detect_locale_tag, is_zh_locale
 from .integrations import CompanionAvailability, probe_companions, query_exe_runner
 from .models import (
     AppEntry,
@@ -122,7 +122,7 @@ class StoreEngine:
                     AppEntry(
                         app_id=aid,
                         name=aid.split(".")[-1],
-                        summary=f"Installed Flatpak ({inst.scope})",
+                        summary=_("Installed Flatpak (%s)") % inst.scope,
                         description="",
                         developer="",
                         license="",
@@ -227,17 +227,18 @@ class StoreEngine:
                 self._installed_perms_cache[app.app_id] = local_badges
             if local_badges:
                 return local_badges
+        publisher = app.verified_by or app.developer or app.remote_name
         return [
             PermissionBadge(
                 "safe",
-                "Flatpak sandbox",
-                "Isolated via Flathub; never modifies system libraries",
+                _("Flatpak sandbox"),
+                _("Isolated via Flathub; never modifies system libraries"),
                 "security-high-symbolic",
             ),
             PermissionBadge(
                 "safe" if app.verified else "standard",
-                "Verified publisher" if app.verified else "Community packaged",
-                f"Published by {app.verified_by or app.developer or app.remote_name}",
+                _("Verified publisher") if app.verified else _("Community packaged"),
+                _("Published by %s") % publisher,
                 "object-select-symbolic" if app.verified else "system-users-symbolic",
             ),
         ]

@@ -9,6 +9,7 @@ import pathlib
 import subprocess
 from typing import Callable
 
+from .i18n import _
 from .models import FlatpakRemote, InstalledFlatpak, PermissionBadge
 
 SYSTEM_FLATPAK_ROOT = pathlib.Path("/var/lib/flatpak")
@@ -259,27 +260,57 @@ def parse_flatpak_keyfile_permissions(keyfile_text: str) -> list[PermissionBadge
         if "filesystems=" in text:
             if "host" in text:
                 badges.append(
-                    PermissionBadge("broad", "Full system files", "Can read and write files across your computer", "drive-harddisk-symbolic")
+                    PermissionBadge(
+                        "broad",
+                        _("Full system files"),
+                        _("Can read or write files across your computer"),
+                        "drive-harddisk-symbolic",
+                    )
                 )
             elif "home" in text:
                 badges.append(
-                    PermissionBadge("standard", "Home folder access", "Can access files inside your home directory", "user-home-symbolic")
+                    PermissionBadge(
+                        "standard",
+                        _("Home folder access"),
+                        _("Can access files inside your personal home directory"),
+                        "user-home-symbolic",
+                    )
                 )
             else:
                 badges.append(
-                    PermissionBadge("safe", "Scoped folder access", "Limited to specific user folders only", "folder-symbolic")
+                    PermissionBadge(
+                        "safe",
+                        _("Scoped folder access"),
+                        _("Limited to specific user folders only"),
+                        "folder-symbolic",
+                    )
                 )
         else:
             badges.append(
-                PermissionBadge("safe", "Sandboxed storage", "Only accesses files you explicitly open", "security-high-symbolic")
+                PermissionBadge(
+                    "safe",
+                    _("Sandboxed storage"),
+                    _("Only sees files you explicitly open via file picker"),
+                    "security-high-symbolic",
+                )
             )
         if "network" in text:
             badges.append(
-                PermissionBadge("standard", "Network access", "Can connect to the internet", "network-wireless-symbolic")
+                PermissionBadge(
+                    "standard",
+                    _("Network access"),
+                    _("Can connect to the internet"),
+                    "network-wireless-symbolic",
+                )
             )
         else:
             badges.append(
-                PermissionBadge("safe", "Offline sandbox", "No internet access requested", "network-offline-symbolic")
+                PermissionBadge(
+                    "safe",
+                    _("Offline sandbox"),
+                    _("No internet access requested"),
+                    "network-offline-symbolic",
+                )
             )
         return badges
 
@@ -310,8 +341,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "broad",
-                "Full system files",
-                "Can read or write files across your computer",
+                _("Full system files"),
+                _("Can read or write files across your computer"),
                 "drive-harddisk-symbolic",
             )
         )
@@ -319,8 +350,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "standard",
-                "Home folder access",
-                "Can access files inside your personal home directory",
+                _("Home folder access"),
+                _("Can access files inside your personal home directory"),
                 "user-home-symbolic",
             )
         )
@@ -329,8 +360,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "safe",
-                "Scoped folder access",
-                f"Limited to specific folders ({scoped})",
+                _("Scoped folder access"),
+                _("Limited to specific folders (%s)") % scoped,
                 "folder-symbolic",
             )
         )
@@ -338,8 +369,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "safe",
-                "Sandboxed storage",
-                "Only sees files you explicitly open via file picker",
+                _("Sandboxed storage"),
+                _("Only sees files you explicitly open via file picker"),
                 "security-high-symbolic",
             )
         )
@@ -348,8 +379,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "standard",
-                "Network access",
-                "Can connect to the internet",
+                _("Network access"),
+                _("Can connect to the internet"),
                 "network-wireless-symbolic",
             )
         )
@@ -357,8 +388,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "safe",
-                "Offline sandbox",
-                "No internet access requested",
+                _("Offline sandbox"),
+                _("No internet access requested"),
                 "network-offline-symbolic",
             )
         )
@@ -367,8 +398,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "standard",
-                "Hardware & USB devices",
-                "Can access webcams, controllers, capture cards, or USB",
+                _("Hardware & USB devices"),
+                _("Can access webcams, controllers, capture cards, or USB"),
                 "computer-symbolic",
             )
         )
@@ -376,8 +407,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "safe",
-                "GPU acceleration",
-                "Uses graphics hardware for smooth rendering",
+                _("GPU acceleration"),
+                _("Uses graphics hardware for smooth rendering"),
                 "video-display-symbolic",
             )
         )
@@ -386,8 +417,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "safe",
-                "Wayland display",
-                "Native isolated display protocol",
+                _("Wayland display"),
+                _("Native isolated display protocol"),
                 "preferences-desktop-display-symbolic",
             )
         )
@@ -395,8 +426,8 @@ def build_permission_badges(
         badges.append(
             PermissionBadge(
                 "standard",
-                "Legacy X11 windowing",
-                "Uses XWayland compatibility layer",
+                _("Legacy X11 windowing"),
+                _("Uses XWayland compatibility layer"),
                 "preferences-desktop-display-symbolic",
             )
         )

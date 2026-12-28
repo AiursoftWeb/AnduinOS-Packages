@@ -112,6 +112,27 @@ filesystems=home;xdg-download;
         self.assertEqual(titles["GPU acceleration"], "safe")
         self.assertEqual(titles["Wayland display"], "safe")
 
+    def test_permission_badges_use_translatable_templates_without_fstring_baking(self):
+        from unittest import mock
+        from anduinos_store import flatpak_env
+
+        seen_msgids: list[str] = []
+
+        def fake_gettext(msg: str) -> str:
+            seen_msgids.append(msg)
+            return f"TR:{msg}"
+
+        with mock.patch.object(flatpak_env, "_", side_effect=fake_gettext):
+            badges = flatpak_env.build_permission_badges(
+                filesystems=["xdg-download:ro", "xdg-pictures"],
+                shared=["network"],
+                sockets=["wayland"],
+                devices=["dri"],
+            )
+        self.assertIn("Limited to specific folders (%s)", seen_msgids)
+        scoped_badge = next(b for b in badges if "xdg-download" in b.detail)
+        self.assertEqual(scoped_badge.detail, "TR:Limited to specific folders (xdg-download, xdg-pictures)")
+
 
 if __name__ == "__main__":
     unittest.main()
