@@ -16,6 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 import anduinos_kiosk.i18n as kiosk_i18n  # noqa: E402
 from anduinos_kiosk.exit_dialog import EXIT_DIALOG_CSS, KioskExitDialogApp  # noqa: E402
 from anduinos_kiosk.gui import GLASS_CSS, WIZARD_STAGES, KioskApplication, KioskWindow  # noqa: E402
+from anduinos_kiosk.system_ops import InstalledApp  # noqa: E402
 
 BANNED_V13_SELECTORS = (
     "overlay-split-view > border",
@@ -157,6 +158,40 @@ class KioskGuiTests(unittest.TestCase):
             cfg = win._collect_cfg_from_ui(require_pw=False)
             self.assertTrue(cfg.power.inhibit_idle_ac)
             self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
+    def test_steam_big_picture_switch_only_visible_for_steam_app(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        fake_apps = [
+            InstalledApp("nm-connection-editor.desktop", "Advanced Network Configuration", ("nm-connection-editor",), ""),
+            InstalledApp("com.valvesoftware.Steam.desktop", "Steam", ("flatpak", "run", "com.valvesoftware.Steam"), "", True),
+            InstalledApp("org.gnome.Chess.desktop", "GNOME Chess", ("/usr/games/gnome-chess",), ""),
+        ]
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.list_installed_apps", return_value=fake_apps):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            win._on_select_launch_type(win._launch_buttons["app"], "app")
+            win._go_step(3)
+
+            # Non-Steam app -> Steam Big Picture switch MUST be hidden
+            win._app_combo.set_selected(0)
+            self.assertFalse(win._steam_tenfoot_row.get_visible())
+            self.assertEqual(win.cfg.command, ["nm-connection-editor"])
+
+            # Steam app -> Steam Big Picture switch visible & appends -tenfoot
+            win._app_combo.set_selected(1)
+            self.assertTrue(win._steam_tenfoot_row.get_visible())
+            self.assertIn("-tenfoot", win.cfg.command)
+
+            # Switching back to GNOME Chess hides it again
+            win._app_combo.set_selected(2)
+            self.assertFalse(win._steam_tenfoot_row.get_visible())
+            self.assertEqual(win.cfg.command, ["/usr/games/gnome-chess"])
+
+            # Gaming Device preset auto-selects Steam when installed
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._app_combo.get_selected(), 1)
+            self.assertTrue(win._steam_tenfoot_row.get_visible())
             win.close()
 
     def test_zero_css_graceful_degradation(self) -> None:

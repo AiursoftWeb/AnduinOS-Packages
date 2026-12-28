@@ -22,6 +22,7 @@ from .config import (  # noqa: E402
     apply_preset,
     compile_recipe_to_primitives,
     hash_exit_password,
+    is_steam_app,
     load_public_config,
 )
 from .i18n import N_, _  # noqa: E402
@@ -1429,7 +1430,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._app_combo = Adw.ComboRow(title=_("Installed Application"), use_markup=False)
         app_labels = [f"{a.name} ({a.desktop_id})" for a in self._installed_apps] or [_("No GUI apps found")]
         self._app_combo.set_model(Gtk.StringList.new(app_labels))
-        self._app_combo.connect("notify::selected", lambda *_: self._on_recipe_field_changed())
+        self._app_combo.connect("notify::selected", lambda *_: self._on_app_selection_changed())
         app_grp.add(self._app_combo)
         self._steam_tenfoot_row = Adw.SwitchRow(
             title=_("Launch Steam in Big Picture Mode (-tenfoot)"),
@@ -1439,6 +1440,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._steam_tenfoot_row.set_active(True)
         self._steam_tenfoot_row.connect("notify::active", lambda *_: self._on_recipe_field_changed())
         app_grp.add(self._steam_tenfoot_row)
+        self._sync_app_specific_rows()
         self._target_stack.add_named(app_grp, "app")
 
         # Public Desktop recipe
@@ -1677,6 +1679,12 @@ class KioskWindow(Adw.ApplicationWindow):
         expand = PRESET_BY_ID[preset_id].expand_advanced
         self._adv_expander.set_expanded(expand)
 
+        if preset_id == "gaming_console":
+            for idx, app_info in enumerate(self._installed_apps):
+                if is_steam_app(app_info.desktop_id, app_info.exec_argv):
+                    self._app_combo.set_selected(idx)
+                    break
+
         self._select_launch_type(self.cfg.recipe.kind, prompt_install=False)
         self._primitives_expander.set_expanded(expand or self.cfg.recipe.kind == "custom")
         self._refresh_summary()
@@ -1714,6 +1722,21 @@ class KioskWindow(Adw.ApplicationWindow):
             if page == "media":
                 self._photo_seconds_row.set_visible(kind == "photo")
                 self._media_mute_row.set_visible(kind in ("video", "music"))
+            elif page == "app":
+                self._sync_app_specific_rows()
+
+    def _sync_app_specific_rows(self) -> None:
+        is_steam = False
+        if self._installed_apps:
+            sel = self._app_combo.get_selected()
+            if 0 <= sel < len(self._installed_apps):
+                app_info = self._installed_apps[sel]
+                is_steam = is_steam_app(app_info.desktop_id, app_info.exec_argv)
+        self._steam_tenfoot_row.set_visible(is_steam)
+
+    def _on_app_selection_changed(self) -> None:
+        self._sync_app_specific_rows()
+        self._on_recipe_field_changed()
 
     def _read_recipe_fields_into_cfg(self) -> None:
         kind = self.cfg.recipe.kind

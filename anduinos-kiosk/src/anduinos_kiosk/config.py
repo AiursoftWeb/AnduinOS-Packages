@@ -96,6 +96,20 @@ def resolve_browser_argv(browser: str, url: str) -> list[str]:
     return ["firefox", "--kiosk", target_url]
 
 
+def is_steam_app(desktop_id: str, exec_argv: list[str] | tuple[str, ...]) -> bool:
+    """Return True only when the selected desktop entry is Steam (native or Flatpak)."""
+    if exec_argv:
+        bin_name = Path(exec_argv[0]).name.lower()
+        if bin_name in ("steam", "steam-runtime", "steam-native"):
+            return True
+    did = desktop_id.lower()
+    return (
+        did in ("steam.desktop", "com.valvesoftware.steam.desktop")
+        or did.startswith("steam.")
+        or did.endswith(".steam.desktop")
+    )
+
+
 def compile_recipe_to_primitives(
     recipe: RecipeConfig,
     *,
@@ -155,8 +169,7 @@ def compile_recipe_to_primitives(
     if kind == "app":
         argv = list(recipe.exec_argv)
         if argv and recipe.steam_big_picture:
-            bin_name = Path(argv[0]).name.lower()
-            if (bin_name == "steam" or "steam" in recipe.desktop_id.lower()) and "-tenfoot" not in argv and "-bigpicture" not in argv:
+            if is_steam_app(recipe.desktop_id, argv) and "-tenfoot" not in argv and "-bigpicture" not in argv:
                 argv.append("-tenfoot")
         sess = default_session if default_session in SESSION_TYPES else "kiosk"
         mode = default_launch_mode if default_launch_mode in ("keepalive", "once") else "keepalive"
