@@ -11,6 +11,12 @@ if [ "$1" = "configure" ]; then
         flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo || \
             echo "Warning: Failed to ensure Flathub remote. You may configure it manually." >&2
     fi
+    # Clear stale bytecode (reproducible .deb builds pin mtime=0, so equal-size .py upgrades
+    # would otherwise load stale mtime-based .pyc) and pre-compile with PEP 552 hash validation.
+    rm -rf /usr/lib/python3/dist-packages/anduinos_store/__pycache__
+    if command -v python3 >/dev/null 2>&1; then
+        python3 -m compileall -q --invalidation-mode=checked-hash /usr/lib/python3/dist-packages/anduinos_store 2>/dev/null || true
+    fi
 fi
 #DEBHELPER#
 exit 0

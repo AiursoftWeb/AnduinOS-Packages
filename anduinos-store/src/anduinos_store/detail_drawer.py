@@ -466,6 +466,25 @@ class DetailDrawerController:
         gal_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         gal_card.add_css_class("glass-card")
 
+        # When screenshots are blocked/circuit-broken and none are cached locally,
+        # display a single clean brand-tinted frosted showcase instead of duplicate icons.
+        cached_urls = [u for u in urls if self.engine.api.get_cached_screenshot_path(u) is not None]
+        if self.engine.api.screenshot_circuit_open and not cached_urls:
+            showcase = make_async_media_frame(
+                self.engine,
+                app,
+                "",
+                520,
+                190,
+                min_width=240,
+            )
+            showcase.set_margin_top(12)
+            showcase.set_margin_bottom(12)
+            showcase.set_margin_start(14)
+            showcase.set_margin_end(14)
+            gal_card.append(showcase)
+            return gal_card
+
         gal_hdr = Gtk.Box(spacing=8)
         gal_hdr.set_margin_top(12)
         gal_hdr.set_margin_start(14)

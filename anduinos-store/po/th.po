@@ -1,0 +1,968 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR AnduinOS Team
+# This file is distributed under the same license as the anduinos-store package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-store 0.5.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"PO-Revision-Date: 2026-12-28 17:05+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS th Team <anduin@aiursoft.com>\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/anduinos_store/__init__.py:8
+msgid "App Center"
+msgstr "ศูนย์แอป"
+
+#: src/anduinos_store/detail_drawer.py:245
+#, python-format
+msgid "Back to %s"
+msgstr "กลับไปยัง %s"
+
+#: src/anduinos_store/detail_drawer.py:249
+msgid "App Details"
+msgstr "รายละเอียดแอป"
+
+#: src/anduinos_store/detail_drawer.py:252
+msgid "Live Flathub Stats"
+msgstr "สถิติ Flathub สด"
+
+#: src/anduinos_store/detail_drawer.py:264
+msgid "Close (Esc)"
+msgstr "ปิด (Esc)"
+
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
+#: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
+#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:187
+#: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
+#: src/anduinos_store/widgets.py:747
+msgid "Official Publisher"
+msgstr "ผู้เผยแพร่อย่างเป็นทางการ"
+
+#: src/anduinos_store/detail_drawer.py:343
+#: src/anduinos_store/detail_drawer.py:684 src/anduinos_store/widgets.py:160
+msgid "Verified official publisher"
+msgstr "ผู้เผยแพร่อย่างเป็นทางการที่ยืนยันแล้ว"
+
+#: src/anduinos_store/detail_drawer.py:344
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
+#: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
+#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:188
+#: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
+#: src/anduinos_store/widgets.py:748
+#, python-format
+msgid "Verified by %s"
+msgstr "ยืนยันโดย %s"
+
+#: src/anduinos_store/detail_drawer.py:348
+msgid "Community packaged on Flathub"
+msgstr "แพ็กเกจโดยชุมชนบน Flathub"
+
+#: src/anduinos_store/detail_drawer.py:373
+#: src/anduinos_store/installed_page.py:201
+msgid "Queued"
+msgstr "อยู่ในคิว"
+
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
+#: src/anduinos_store/window.py:1028
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/anduinos_store/detail_drawer.py:382
+#: src/anduinos_store/installed_page.py:206
+msgid "Update"
+msgstr "อัปเดต"
+
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:432
+#: src/anduinos_store/discover.py:869 src/anduinos_store/widgets.py:559
+msgid "Open"
+msgstr "เปิด"
+
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+msgid "Uninstall"
+msgstr "ถอนการติดตั้ง"
+
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
+#: src/anduinos_store/window.py:1029
+msgid "Install"
+msgstr "ติดตั้ง"
+
+#: src/anduinos_store/detail_drawer.py:408
+msgid "FLATHUB INSTALLS"
+msgstr "ยอดติดตั้งบน FLATHUB"
+
+#: src/anduinos_store/detail_drawer.py:409
+#, python-format
+msgid "%s total"
+msgstr "รวม %s"
+
+#: src/anduinos_store/detail_drawer.py:411
+msgid "LICENSE"
+msgstr "สัญญาอนุญาต"
+
+#: src/anduinos_store/detail_drawer.py:412
+msgid "Open Source"
+msgstr "โอเพนซอร์ส"
+
+#: src/anduinos_store/detail_drawer.py:417
+#: src/anduinos_store/detail_drawer.py:538
+msgid "Latest"
+msgstr "เวอร์ชันล่าสุด"
+
+#: src/anduinos_store/detail_drawer.py:422
+msgid "DOWNLOAD SIZE"
+msgstr "ขนาดดาวน์โหลด"
+
+#: src/anduinos_store/detail_drawer.py:423
+msgid "INSTALLED SIZE"
+msgstr "ขนาดเมื่อติดตั้ง"
+
+#: src/anduinos_store/detail_drawer.py:425
+msgid "VERSION"
+msgstr "เวอร์ชัน"
+
+#: src/anduinos_store/detail_drawer.py:454
+msgid "Install Activity · Last 60 Days"
+msgstr "ยอดการติดตั้ง · 60 วันที่ผ่านมา"
+
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:861
+msgid "day"
+msgstr "วัน"
+
+#: src/anduinos_store/detail_drawer.py:492
+#, python-format
+msgid "Screenshots (%d)"
+msgstr "ภาพหน้าจอ (%d)"
+
+#: src/anduinos_store/detail_drawer.py:498
+msgid "Click to zoom"
+msgstr "คลิกเพื่อขยาย"
+
+#: src/anduinos_store/detail_drawer.py:539
+#, python-format
+msgid "What's New in %s"
+msgstr "มีอะไรใหม่ใน %s"
+
+#: src/anduinos_store/detail_drawer.py:561
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: src/anduinos_store/detail_drawer.py:583
+msgid "Visit Project Website →"
+msgstr "เยี่ยมชมเว็บไซต์โปรเจกต์ →"
+
+#: src/anduinos_store/detail_drawer.py:600
+msgid "Permissions & Safety"
+msgstr "สิทธิ์และความปลอดภัย"
+
+#: src/anduinos_store/detail_drawer.py:608
+msgid "Verified Manifest"
+msgstr "แมนิเฟสต์ที่ยืนยันแล้ว"
+
+#: src/anduinos_store/detail_drawer.py:612
+msgid "Installed Manifest"
+msgstr "แมนิเฟสต์ที่ติดตั้งแล้ว"
+
+#: src/anduinos_store/detail_drawer.py:618
+msgid "Safe"
+msgstr "ปลอดภัย"
+
+#: src/anduinos_store/detail_drawer.py:619
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: src/anduinos_store/detail_drawer.py:620
+msgid "Broad"
+msgstr "กว้าง"
+
+#: src/anduinos_store/detail_drawer.py:660
+msgid "Publisher"
+msgstr "ผู้เผยแพร่"
+
+#: src/anduinos_store/detail_drawer.py:661
+#, python-format
+msgid "More by %s"
+msgstr "เพิ่มเติมจาก %s"
+
+#: src/anduinos_store/detail_drawer.py:707
+msgid "Screenshots"
+msgstr "ภาพหน้าจอ"
+
+#: src/anduinos_store/detail_drawer.py:716
+msgid "Previous Screenshot (Left)"
+msgstr "ภาพหน้าจอก่อนหน้า (ซ้าย)"
+
+#: src/anduinos_store/detail_drawer.py:718
+msgid "Next Screenshot (Right)"
+msgstr "ภาพหน้าจอถัดไป (ขวา)"
+
+#: src/anduinos_store/discover.py:52
+msgid "Developer Power Tools"
+msgstr "เครื่องมือทรงพลังสำหรับนักพัฒนา"
+
+#: src/anduinos_store/discover.py:54
+msgid "DEVELOPER PICKS"
+msgstr "คัดสรรสำหรับนักพัฒนา"
+
+#: src/anduinos_store/discover.py:64
+msgid "Play & Games Highlights"
+msgstr "ไฮไลต์เกมน่าเล่น"
+
+#: src/anduinos_store/discover.py:66
+msgid "GAMING"
+msgstr "เกม"
+
+#: src/anduinos_store/discover.py:155
+msgid "Apps of the Week"
+msgstr "แอปเด่นประจำสัปดาห์"
+
+#: src/anduinos_store/discover.py:157
+msgid "WEEKLY PICKS"
+msgstr "คัดสรรประจำสัปดาห์"
+
+#: src/anduinos_store/discover.py:160 src/anduinos_store/discover.py:692
+msgid "Create & Media →"
+msgstr "สร้างสรรค์และสื่อ →"
+
+#: src/anduinos_store/discover.py:173
+msgid "Popular in Your Region"
+msgstr "ยอดนิยมในภูมิภาคของคุณ"
+
+#: src/anduinos_store/discover.py:269
+msgid "Keep Exploring · Load More Visual Spotlights ↓"
+msgstr "สำรวจต่อ · โหลดไฮไลต์เพิ่มเติม ↓"
+
+#: src/anduinos_store/discover.py:279
+msgid "← Back to Discover"
+msgstr "← กลับไปที่สำรวจ"
+
+#: src/anduinos_store/discover.py:302
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "แอปคัดพิเศษ %d รายการ"
+
+#: src/anduinos_store/discover.py:311
+msgid "No apps available for this architecture"
+msgstr "ไม่มีแอปที่รองรับสถาปัตยกรรมนี้"
+
+#: src/anduinos_store/discover.py:312
+msgid "Apps in this curated collection are not currently published for your platform or mirror."
+msgstr "แอปในคอลเลกชันคัดสรรนี้ยังไม่ได้เผยแพร่สำหรับแพลตฟอร์มหรือเซิร์ฟเวอร์มิร์เรอร์ของคุณ"
+
+#: src/anduinos_store/discover.py:409
+msgid "APP OF THE DAY"
+msgstr "แอปเด่นประจำวัน"
+
+#: src/anduinos_store/discover.py:412
+msgid "APP OF THE WEEK"
+msgstr "แอปเด่นประจำสัปดาห์"
+
+#: src/anduinos_store/discover.py:419
+msgid "Verified"
+msgstr "ยืนยันแล้ว"
+
+#: src/anduinos_store/discover.py:428
+msgid "Discover on Flathub"
+msgstr "สำรวจบน Flathub"
+
+#: src/anduinos_store/discover.py:432 src/anduinos_store/widgets.py:569
+msgid "Get"
+msgstr "รับ"
+
+#: src/anduinos_store/discover.py:437 src/anduinos_store/discover.py:874
+msgid "Details"
+msgstr "รายละเอียด"
+
+#: src/anduinos_store/discover.py:443 src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:700 src/anduinos_store/discover.py:832
+#: src/anduinos_store/widgets.py:620 src/anduinos_store/widgets.py:751
+#, python-format
+msgid "%s/mo"
+msgstr "%s/เดือน"
+
+#: src/anduinos_store/discover.py:481
+msgid "Trending"
+msgstr "มาแรง"
+
+#: src/anduinos_store/discover.py:482
+msgid "Collections"
+msgstr "คอลเลกชัน"
+
+#: src/anduinos_store/discover.py:483
+msgid "Favorites"
+msgstr "ยอดนิยม"
+
+#: src/anduinos_store/discover.py:484
+msgid "Fresh Arrivals"
+msgstr "มาใหม่"
+
+#: src/anduinos_store/discover.py:485
+msgid "Top Charts"
+msgstr "อันดับยอดนิยม"
+
+#: src/anduinos_store/discover.py:486
+msgid "Play & Games →"
+msgstr "เกมและความบันเทิง →"
+
+#: src/anduinos_store/discover.py:487
+msgid "Develop →"
+msgstr "พัฒนาซอฟต์แวร์ →"
+
+#: src/anduinos_store/discover.py:525 src/anduinos_store/discover.py:600
+msgid "See All →"
+msgstr "ดูทั้งหมด →"
+
+#: src/anduinos_store/discover.py:622
+msgid "Trending Now"
+msgstr "กำลังมาแรง"
+
+#: src/anduinos_store/discover.py:623 src/anduinos_store/discover.py:644
+msgid "RISING"
+msgstr "มาแรง"
+
+#: src/anduinos_store/discover.py:628
+msgid "Fastest-growing on Flathub this week"
+msgstr "เติบโตเร็วที่สุดบน Flathub สัปดาห์นี้"
+
+#: src/anduinos_store/discover.py:686
+msgid "Editor's Spotlight · Create & Stream"
+msgstr "บรรณาธิการแนะนำ · สร้างสรรค์และสตรีม"
+
+#: src/anduinos_store/discover.py:687
+msgid "PRO PICKS"
+msgstr "คัดสรรระดับโปร"
+
+#: src/anduinos_store/discover.py:709
+msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
+msgstr "บรรณาธิการแนะนำ · โอเพนซอร์สระดับโปร"
+
+#: src/anduinos_store/discover.py:748
+msgid "Curated Collections"
+msgstr "คอลเลกชันคัดสรร"
+
+#: src/anduinos_store/discover.py:749
+msgid "STORIES"
+msgstr "เรื่องราว"
+
+#: src/anduinos_store/discover.py:754
+msgid "Handpicked starter kits for AnduinOS"
+msgstr "ชุดแอปเริ่มต้นที่คัดสรรมาเพื่อ AnduinOS"
+
+#: src/anduinos_store/discover.py:783
+#, python-format
+msgid "%d curated apps"
+msgstr "แอปคัดสรร %d รายการ"
+
+#: src/anduinos_store/discover.py:785
+msgid "Explore →"
+msgstr "สำรวจ →"
+
+#: src/anduinos_store/discover.py:800
+msgid "Community Favorites"
+msgstr "ขวัญใจชุมชน"
+
+#: src/anduinos_store/discover.py:801
+msgid "MOST LOVED"
+msgstr "ถูกใจสูงสุด"
+
+#: src/anduinos_store/discover.py:806
+msgid "Highest hearted gems on Flathub"
+msgstr "แอปคุณภาพที่ได้รับหัวใจสูงสุดบน Flathub"
+
+#: src/anduinos_store/discover.py:827
+msgid "#1 COMMUNITY FAVORITE"
+msgstr "ขวัญใจชุมชนอันดับ 1"
+
+#: src/anduinos_store/discover.py:859
+msgid "60-Day Install Pulse"
+msgstr "สถิติการติดตั้ง 60 วัน"
+
+#: src/anduinos_store/discover.py:913
+msgid "New on Flathub"
+msgstr "ใหม่บน Flathub"
+
+#: src/anduinos_store/discover.py:914
+msgid "NEW ARRIVALS"
+msgstr "มาใหม่"
+
+#: src/anduinos_store/discover.py:919
+msgid "Brand-new apps vetted this week"
+msgstr "แอปใหม่แกะกล่องที่ผ่านการตรวจสอบสัปดาห์นี้"
+
+#: src/anduinos_store/discover.py:929
+msgid "NEW"
+msgstr "ใหม่"
+
+#: src/anduinos_store/discover.py:943
+msgid "Fresh Releases & Major Updates"
+msgstr "รุ่นใหม่และอัปเดตครั้งใหญ่"
+
+#: src/anduinos_store/discover.py:944
+msgid "JUST UPDATED"
+msgstr "อัปเดตล่าสุด"
+
+#: src/anduinos_store/discover.py:974
+msgid "Updated"
+msgstr "อัปเดตแล้ว"
+
+#: src/anduinos_store/discover.py:1003
+msgid "Top Charts · Most Popular Worldwide"
+msgstr "อันดับยอดนิยม · ยอดนิยมทั่วโลก"
+
+#: src/anduinos_store/discover.py:1004
+msgid "TOP 9"
+msgstr "9 อันดับแรก"
+
+#: src/anduinos_store/discover.py:1009
+msgid "All Work & Office →"
+msgstr "งานและสำนักงานทั้งหมด →"
+
+#: src/anduinos_store/discover.py:1047
+msgid "Explore by Category"
+msgstr "สำรวจตามหมวดหมู่"
+
+#: src/anduinos_store/discover.py:1049
+msgid "Ranked by live Flathub popularity"
+msgstr "จัดอันดับตามความนิยมสดบน Flathub"
+
+#: src/anduinos_store/engine.py:131
+#, python-format
+msgid "Installed Flatpak (%s)"
+msgstr "Flatpak ที่ติดตั้งแล้ว (%s)"
+
+#: src/anduinos_store/engine.py:240
+msgid "Flatpak sandbox"
+msgstr "แซนด์บ็อกซ์ Flatpak"
+
+#: src/anduinos_store/engine.py:241
+msgid "Isolated via Flathub; never modifies system libraries"
+msgstr "ทำงานแยกส่วนผ่าน Flathub และไม่แก้ไขไลบรารีของระบบ"
+
+#: src/anduinos_store/engine.py:246
+msgid "Verified publisher"
+msgstr "ผู้เผยแพร่ที่ยืนยันแล้ว"
+
+#: src/anduinos_store/engine.py:246
+msgid "Community packaged"
+msgstr "แพ็กเกจโดยชุมชน"
+
+#: src/anduinos_store/engine.py:247
+#, python-format
+msgid "Published by %s"
+msgstr "เผยแพร่โดย %s"
+
+#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+msgid "Full system files"
+msgstr "เข้าถึงไฟล์ระบบทั้งหมด"
+
+#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+msgid "Can read or write files across your computer"
+msgstr "สามารถอ่านหรือเขียนไฟล์ได้ทั่วทั้งคอมพิวเตอร์"
+
+#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+msgid "Home folder access"
+msgstr "เข้าถึงโฟลเดอร์โฮม"
+
+#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+msgid "Can access files inside your personal home directory"
+msgstr "สามารถเข้าถึงไฟล์ภายในโฟลเดอร์ส่วนตัวของคุณได้"
+
+#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+msgid "Scoped folder access"
+msgstr "เข้าถึงเฉพาะโฟลเดอร์ที่กำหนด"
+
+#: src/anduinos_store/flatpak_env.py:296
+msgid "Limited to specific user folders only"
+msgstr "จำกัดเฉพาะโฟลเดอร์ผู้ใช้ที่ระบุเท่านั้น"
+
+#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+msgid "Sandboxed storage"
+msgstr "พื้นที่จัดเก็บแบบแซนด์บ็อกซ์"
+
+#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+msgid "Only sees files you explicitly open via file picker"
+msgstr "เห็นเฉพาะไฟล์ที่คุณเลือกเปิดผ่านตัวเลือกไฟล์เท่านั้น"
+
+#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+msgid "Network access"
+msgstr "การเข้าถึงเครือข่าย"
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+msgid "Can connect to the internet"
+msgstr "สามารถเชื่อมต่ออินเทอร์เน็ตได้"
+
+#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+msgid "Offline sandbox"
+msgstr "แซนด์บ็อกซ์ออฟไลน์"
+
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+msgid "No internet access requested"
+msgstr "ไม่ได้ขอสิทธิ์เข้าถึงอินเทอร์เน็ต"
+
+#: src/anduinos_store/flatpak_env.py:376
+#, python-format
+msgid "Limited to specific folders (%s)"
+msgstr "จำกัดเฉพาะโฟลเดอร์ (%s)"
+
+#: src/anduinos_store/flatpak_env.py:413
+msgid "Hardware & USB devices"
+msgstr "ฮาร์ดแวร์และอุปกรณ์ USB"
+
+#: src/anduinos_store/flatpak_env.py:414
+msgid "Can access webcams, controllers, capture cards, or USB"
+msgstr "สามารถเข้าถึงเว็บแคม จอยเกม การ์ดจับภาพ หรืออุปกรณ์ USB"
+
+#: src/anduinos_store/flatpak_env.py:422
+msgid "GPU acceleration"
+msgstr "การเร่งความเร็ว GPU"
+
+#: src/anduinos_store/flatpak_env.py:423
+msgid "Uses graphics hardware for smooth rendering"
+msgstr "ใช้ฮาร์ดแวร์กราฟิกเพื่อการเรนเดอร์ที่ลื่นไหล"
+
+#: src/anduinos_store/flatpak_env.py:432
+msgid "Wayland display"
+msgstr "การแสดงผล Wayland"
+
+#: src/anduinos_store/flatpak_env.py:433
+msgid "Native isolated display protocol"
+msgstr "โปรโตคอลแสดงผลแบบแยกส่วนโดยตรง"
+
+#: src/anduinos_store/flatpak_env.py:441
+msgid "Legacy X11 windowing"
+msgstr "หน้าต่าง X11 รุ่นเก่า"
+
+#: src/anduinos_store/flatpak_env.py:442
+msgid "Uses XWayland compatibility layer"
+msgstr "ใช้เลเยอร์ความเข้ากันได้ XWayland"
+
+#: src/anduinos_store/installed_page.py:58
+msgid "No Flatpak apps installed yet"
+msgstr "ยังไม่ได้ติดตั้งแอป Flatpak"
+
+#: src/anduinos_store/installed_page.py:59
+msgid "Browse Discover to explore verified apps on Flathub."
+msgstr "ไปที่หน้าสำรวจเพื่อค้นหาแอปที่ยืนยันแล้วบน Flathub"
+
+#: src/anduinos_store/installed_page.py:99
+msgid "Flatpak App Updates"
+msgstr "อัปเดตแอป Flatpak"
+
+#: src/anduinos_store/installed_page.py:102
+msgid "1 update"
+msgstr "1 อัปเดต"
+
+#: src/anduinos_store/installed_page.py:104
+#, python-format
+msgid "%d updates"
+msgstr "%d อัปเดต"
+
+#: src/anduinos_store/installed_page.py:113
+msgid "Updating installed Flatpak apps..."
+msgstr "กำลังอัปเดตแอป Flatpak ที่ติดตั้งแล้ว…"
+
+#: src/anduinos_store/installed_page.py:115
+msgid "Checking Flathub for available Flatpak updates..."
+msgstr "กำลังตรวจสอบอัปเดต Flatpak บน Flathub…"
+
+#: src/anduinos_store/installed_page.py:118
+msgid "1 installed Flatpak app has a newer version available"
+msgstr "มีแอป Flatpak ที่ติดตั้งแล้ว 1 แอปที่มีเวอร์ชันใหม่"
+
+#: src/anduinos_store/installed_page.py:120
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available"
+msgstr "มีแอป Flatpak ที่ติดตั้งแล้ว %d แอปที่มีเวอร์ชันใหม่"
+
+#: src/anduinos_store/installed_page.py:123
+msgid "All installed Flatpak apps are up to date"
+msgstr "แอป Flatpak ที่ติดตั้งแล้วทั้งหมดเป็นเวอร์ชันล่าสุด"
+
+#: src/anduinos_store/installed_page.py:125
+msgid "Check for newer versions of your installed Flathub apps anytime"
+msgstr "ตรวจสอบเวอร์ชันใหม่ของแอป Flathub ที่ติดตั้งได้ทุกเมื่อ"
+
+#: src/anduinos_store/installed_page.py:136
+msgid "Check Updates"
+msgstr "ตรวจอัปเดต"
+
+#: src/anduinos_store/installed_page.py:144
+msgid "Updating..."
+msgstr "กำลังอัปเดต…"
+
+#: src/anduinos_store/installed_page.py:146
+msgid "Up to Date"
+msgstr "เป็นปัจจุบัน"
+
+#: src/anduinos_store/installed_page.py:148
+#, python-format
+msgid "Update All (%d)"
+msgstr "อัปเดตทั้งหมด (%d)"
+
+#: src/anduinos_store/installed_page.py:150
+msgid "Update All Flatpaks"
+msgstr "อัปเดต Flatpak ทั้งหมด"
+
+#: src/anduinos_store/installed_page.py:164
+#, python-format
+msgid "Updates Available (%d)"
+msgstr "อัปเดตที่พร้อมใช้งาน (%d)"
+
+#: src/anduinos_store/installed_page.py:190
+msgid "Update ready"
+msgstr "พร้อมอัปเดต"
+
+#: src/anduinos_store/installed_page.py:220
+#, python-format
+msgid "Installed Flatpak Apps (%d)"
+msgstr "แอป Flatpak ที่ติดตั้งแล้ว (%d)"
+
+#: src/anduinos_store/models.py:225
+msgid "CREATOR STUDIO"
+msgstr "สตูดิโอนักสร้างสรรค์"
+
+#: src/anduinos_store/models.py:226
+msgid "Everything You Need to Create"
+msgstr "ครบทุกเครื่องมือสำหรับงานสร้างสรรค์"
+
+#: src/anduinos_store/models.py:227
+msgid "3D modeling, painting, video editing & live streaming"
+msgstr "ปั้นโมเดล 3D วาดภาพ ตัดต่อวิดีโอ และไลฟ์สตรีม"
+
+#: src/anduinos_store/models.py:243
+msgid "PLAY ON LINUX"
+msgstr "เล่นเกมบน LINUX"
+
+#: src/anduinos_store/models.py:244
+msgid "Gaming Powerhouse"
+msgstr "ศูนย์รวมพลังเกมเมอร์"
+
+#: src/anduinos_store/models.py:245
+msgid "Steam, Epic, Minecraft, Proton & classic emulators"
+msgstr "Steam, Epic, Minecraft, Proton และอีมูเลเตอร์คลาสสิก"
+
+#: src/anduinos_store/models.py:264
+msgid "NEW TO ANDUINOS"
+msgstr "เริ่มต้นกับ ANDUINOS"
+
+#: src/anduinos_store/models.py:265
+msgid "Windows Switcher Essentials"
+msgstr "แอปจำเป็นสำหรับผู้ย้ายจาก Windows"
+
+#: src/anduinos_store/models.py:266
+msgid "Fast, trusted native tools for work, notes & files"
+msgstr "เครื่องมือเนทีฟที่รวดเร็วและเชื่อถือได้สำหรับงาน โน้ต และไฟล์"
+
+#: src/anduinos_store/models.py:417
+msgid "Proprietary"
+msgstr "ซอฟต์แวร์กรรมสิทธิ์"
+
+#: src/anduinos_store/models.py:421
+msgid "Custom License"
+msgstr "สัญญาอนุญาตกำหนดเอง"
+
+#: src/anduinos_store/transactions.py:217
+#, python-format
+msgid "Installing %s"
+msgstr "กำลังติดตั้ง %s"
+
+#: src/anduinos_store/transactions.py:219
+#, python-format
+msgid "Uninstalling %s"
+msgstr "กำลังถอนการติดตั้ง %s"
+
+#: src/anduinos_store/transactions.py:221
+#, python-format
+msgid "Updating %s"
+msgstr "กำลังอัปเดต %s"
+
+#: src/anduinos_store/transactions.py:223
+msgid "Updating Flatpak apps"
+msgstr "กำลังอัปเดตแอป Flatpak"
+
+#: src/anduinos_store/transactions.py:292
+msgid "Administrator permission is required"
+msgstr "ต้องใช้สิทธิ์ผู้ดูแลระบบ"
+
+#: src/anduinos_store/transactions.py:300
+msgid "Could not reach Flathub — check your network"
+msgstr "ไม่สามารถเชื่อมต่อ Flathub — โปรดตรวจสอบเครือข่ายของคุณ"
+
+#: src/anduinos_store/transactions.py:403
+msgid "All Flatpak Apps"
+msgstr "แอป Flatpak ทั้งหมด"
+
+#: src/anduinos_store/transactions.py:496
+msgid "Missing application ID"
+msgstr "ไม่พบรหัสแอปพลิเคชัน"
+
+#: src/anduinos_store/transactions.py:648
+#, python-format
+msgid "flatpak exited with status %d"
+msgstr "flatpak จบการทำงานด้วยสถานะ %d"
+
+#: src/anduinos_store/transactions.py:652
+msgid "flatpak command not found"
+msgstr "ไม่พบคำสั่ง flatpak"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Work & Office"
+msgstr "งานและสำนักงาน"
+
+#: src/anduinos_store/widgets.py:26
+msgid "Office, Notes & PDFs"
+msgstr "เอกสาร โน้ต และ PDF"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Create & Media"
+msgstr "สร้างสรรค์และสื่อ"
+
+#: src/anduinos_store/widgets.py:27
+msgid "Video, 3D, Art & Audio"
+msgstr "วิดีโอ 3D ศิลปะ และเสียง"
+
+#: src/anduinos_store/widgets.py:28
+msgid "Develop"
+msgstr "พัฒนาซอฟต์แวร์"
+
+#: src/anduinos_store/widgets.py:28
+msgid "IDEs, Containers & APIs"
+msgstr "IDE คอนเทนเนอร์ และ API"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Play & Games"
+msgstr "เกมและความบันเทิง"
+
+#: src/anduinos_store/widgets.py:29
+msgid "Steam, Emulators & Indie"
+msgstr "Steam อีมูเลเตอร์ และเกมอินดี้"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Chat & Web"
+msgstr "แชตและเว็บ"
+
+#: src/anduinos_store/widgets.py:30
+msgid "Messengers, Mail & Web"
+msgstr "แชต อีเมล และเว็บ"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Utilities"
+msgstr "อรรถประโยชน์"
+
+#: src/anduinos_store/widgets.py:31
+msgid "Passwords, System & Files"
+msgstr "รหัสผ่าน ระบบ และไฟล์"
+
+#: src/anduinos_store/widgets.py:561
+#, python-format
+msgid "Open %s"
+msgstr "เปิด %s"
+
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
+#: src/anduinos_store/window.py:699
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+msgid "Flathub · AnduinOS"
+msgstr "Flathub · AnduinOS"
+
+#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
+#: src/anduinos_store/window.py:696
+msgid "Discover"
+msgstr "สำรวจ"
+
+#: src/anduinos_store/window.py:246
+msgid "Updates"
+msgstr "อัปเดต"
+
+#: src/anduinos_store/window.py:248
+msgid "System Apps"
+msgstr "แอประบบ"
+
+#: src/anduinos_store/window.py:255
+msgid "CATEGORIES"
+msgstr "หมวดหมู่"
+
+#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+msgid "Working..."
+msgstr "กำลังดำเนินการ…"
+
+#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+msgid "Cancel active task"
+msgstr "ยกเลิกงานที่กำลังทำ"
+
+#: src/anduinos_store/window.py:384
+msgid "Toggle Sidebar"
+msgstr "สลับแถบด้านข้าง"
+
+#: src/anduinos_store/window.py:401
+msgid "Search Flathub apps or Windows software..."
+msgstr "ค้นหาแอป Flathub หรือซอฟต์แวร์ Windows…"
+
+#: src/anduinos_store/window.py:403
+msgid "Search Flathub apps..."
+msgstr "ค้นหาแอป Flathub…"
+
+#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#, python-format
+msgid "%(downloads)s downloads · %(verified)s verified"
+msgstr "ดาวน์โหลด %(downloads)s ครั้ง · ยืนยันแล้ว %(verified)s รายการ"
+
+#: src/anduinos_store/window.py:495
+#, python-format
+msgid "Flathub · %s apps"
+msgstr "Flathub · %s แอป"
+
+#: src/anduinos_store/window.py:589
+msgid "Search"
+msgstr "ค้นหา"
+
+#: src/anduinos_store/window.py:604
+msgid "No matching Flathub apps"
+msgstr "ไม่พบแอป Flathub ที่ตรงกัน"
+
+#: src/anduinos_store/window.py:606
+msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+msgstr "ลองใช้ชื่ออื่น หรือค้นหาแอป Windows เช่น Photoshop, Notepad++, CPU-Z, IDM หรือ 7-Zip"
+
+#: src/anduinos_store/window.py:612
+#, python-format
+msgid "1 result for \"%(query)s\""
+msgstr "พบ 1 ผลลัพธ์สำหรับ \"%(query)s\""
+
+#: src/anduinos_store/window.py:614
+#, python-format
+msgid "%(count)d results for \"%(query)s\""
+msgstr "พบ %(count)d ผลลัพธ์สำหรับ \"%(query)s\""
+
+#: src/anduinos_store/window.py:644
+#, python-format
+msgid "Looking for a Windows app matching \"%s\"?"
+msgstr "กำลังมองหาแอป Windows ที่ตรงกับ \"%s\" อยู่ใช่ไหม?"
+
+#: src/anduinos_store/window.py:654
+#, python-format
+msgid "%(target)s → Native Linux app on Flathub: %(app)s"
+msgstr "%(target)s → แอป Linux เนทีฟบน Flathub: %(app)s"
+
+#: src/anduinos_store/window.py:662
+msgid "Inspect"
+msgstr "ดูข้อมูล"
+
+#: src/anduinos_store/window.py:717
+msgid "Ranked by Flathub Popularity"
+msgstr "จัดอันดับตามความนิยมบน Flathub"
+
+#: src/anduinos_store/window.py:719
+msgid "Top Picks"
+msgstr "แอปแนะนำ"
+
+#: src/anduinos_store/window.py:735
+msgid "Companion integration connects here once the companion service is active."
+msgstr "การเชื่อมต่อเสริมจะแสดงที่นี่เมื่อบริการเสริมทำงานอยู่"
+
+#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#, python-format
+msgid "Cancelling %s..."
+msgstr "กำลังยกเลิก %s…"
+
+#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#, python-format
+msgid "%s is already in the queue"
+msgstr "%s อยู่ในคิวแล้ว"
+
+#: src/anduinos_store/window.py:796
+#, python-format
+msgid "Launching %s..."
+msgstr "กำลังเปิด %s…"
+
+#: src/anduinos_store/window.py:798
+#, python-format
+msgid "Could not launch %(app)s: %(err)s"
+msgstr "ไม่สามารถเปิด %(app)s: %(err)s"
+
+#: src/anduinos_store/window.py:803
+#, python-format
+msgid "Uninstall %s?"
+msgstr "ถอนการติดตั้ง %s หรือไม่?"
+
+#: src/anduinos_store/window.py:804
+#, python-format
+msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
+msgstr "การดำเนินการนี้จะลบ %(app)s ออกจากระบบของคุณ ไฟล์ส่วนตัวและการตั้งค่าของคุณจะยังคงปลอดภัย"
+
+#: src/anduinos_store/window.py:845
+msgid "Could not check for updates — check your network"
+msgstr "ไม่สามารถตรวจสอบอัปเดตได้ — โปรดตรวจสอบเครือข่ายของคุณ"
+
+#: src/anduinos_store/window.py:853
+msgid "All Flatpak apps are up to date"
+msgstr "แอป Flatpak ทั้งหมดเป็นเวอร์ชันล่าสุดแล้ว"
+
+#: src/anduinos_store/window.py:855
+msgid "1 Flatpak update available"
+msgstr "มีอัปเดต Flatpak 1 รายการ"
+
+#: src/anduinos_store/window.py:857
+#, python-format
+msgid "%d Flatpak updates available"
+msgstr "มีอัปเดต Flatpak %d รายการ"
+
+#: src/anduinos_store/window.py:864
+msgid "Flatpak update is already in progress"
+msgstr "กำลังอัปเดต Flatpak อยู่แล้ว"
+
+#: src/anduinos_store/window.py:879
+#, python-format
+msgid "%(pct)d%% · %(queued)d queued"
+msgstr "%(pct)d%% · อยู่ในคิว %(queued)d รายการ"
+
+#: src/anduinos_store/window.py:934
+#, python-format
+msgid "Cancelled %s"
+msgstr "ยกเลิก %s แล้ว"
+
+#: src/anduinos_store/window.py:936
+msgid "Operation failed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: src/anduinos_store/window.py:938
+#, python-format
+msgid "%(action)s failed: %(err)s"
+msgstr "%(action)s ไม่สำเร็จ: %(err)s"
+
+#: src/anduinos_store/window.py:975
+#, python-format
+msgid "Installed %s"
+msgstr "ติดตั้ง %s แล้ว"
+
+#: src/anduinos_store/window.py:977
+#, python-format
+msgid "Uninstalled %s"
+msgstr "ถอนการติดตั้ง %s แล้ว"
+
+#: src/anduinos_store/window.py:979
+#, python-format
+msgid "Updated %s"
+msgstr "อัปเดต %s แล้ว"
+
+#: src/anduinos_store/window.py:982
+msgid "All Flatpak apps updated"
+msgstr "อัปเดตแอป Flatpak ทั้งหมดแล้ว"
+
+#: src/anduinos_store/window.py:1025
+#, python-format
+msgid "Install %s?"
+msgstr "ติดตั้ง %s หรือไม่?"
+
+#: src/anduinos_store/window.py:1026
+#, python-format
+msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr "ติดตั้งแพ็กเกจ Flatpak นี้จาก %s ลงในการติดตั้ง Flatpak ของระบบหรือไม่?"

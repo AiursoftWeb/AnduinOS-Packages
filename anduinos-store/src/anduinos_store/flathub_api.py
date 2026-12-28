@@ -75,6 +75,8 @@ class FlathubApiClient:
         api_timeout: float = DEFAULT_API_TIMEOUT_SECONDS,
         shot_timeout: float = DEFAULT_SHOT_TIMEOUT_SECONDS,
         shot_circuit_threshold: int = DEFAULT_SHOT_CIRCUIT_THRESHOLD,
+        api_circuit_threshold: int = 8,
+        api_backoff_seconds: float = 90.0,
         http_get: HttpGetter | None = None,
         clock: Callable[[], float] | None = None,
         today_fn: Callable[[], datetime.date] | None = None,
@@ -89,6 +91,8 @@ class FlathubApiClient:
         self.api_timeout = api_timeout
         self.shot_timeout = shot_timeout
         self.shot_circuit_threshold = max(1, shot_circuit_threshold)
+        self.api_circuit_threshold = max(1, api_circuit_threshold)
+        self.api_backoff_seconds = max(0.0, api_backoff_seconds)
         self._http_get = http_get or _default_http_get
         self._clock = clock or time.time
         self._today = today_fn or datetime.date.today
@@ -97,6 +101,10 @@ class FlathubApiClient:
         self._shot_pool = concurrent.futures.ThreadPoolExecutor(max_workers=6, thread_name_prefix="flathub-shot")
         self._detail_cache: dict[str, AppLiveDetail] = {}
         self._detail_lock = threading.Lock()
+
+        self._api_lock = threading.Lock()
+        self._consecutive_api_failures: int = 0
+        self._api_circuit_until: float = 0.0
 
         self._shot_lock = threading.Lock()
         self._shot_waiters: dict[str, list[Callable[[str | None], None]]] = {}
@@ -108,10 +116,20 @@ class FlathubApiClient:
         with self._shot_lock:
             return self._shots_circuit_open
 
+    @property
+    def api_circuit_open(self) -> bool:
+        with self._api_lock:
+            return self._clock() < self._api_circuit_until
+
     def reset_screenshot_circuit(self) -> None:
         with self._shot_lock:
             self._consecutive_shot_failures = 0
             self._shots_circuit_open = False
+
+    def reset_api_circuit(self) -> None:
+        with self._api_lock:
+            self._consecutive_api_failures = 0
+            self._api_circuit_until = 0.0
 
     def close(self) -> None:
         self._api_pool.shutdown(wait=False, cancel_futures=True)
@@ -140,6 +158,16 @@ class FlathubApiClient:
             except Exception:
                 pass
 
+        with self._api_lock:
+            circuit_open = now < self._api_circuit_until
+        if circuit_open:
+            if cache_file.is_file():
+                try:
+                    return json.loads(cache_file.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+            return None
+
         url = f"{self.api_base}{path}"
         try:
             raw_bytes = self._http_get(url, req_timeout)
@@ -150,8 +178,15 @@ class FlathubApiClient:
             tmp = cache_file.with_suffix(f".{threading.get_ident()}.tmp")
             tmp.write_text(raw, encoding="utf-8")
             tmp.replace(cache_file)
+            with self._api_lock:
+                self._consecutive_api_failures = 0
+                self._api_circuit_until = 0.0
             return data
         except Exception:
+            with self._api_lock:
+                self._consecutive_api_failures += 1
+                if self._consecutive_api_failures >= self.api_circuit_threshold and self.api_backoff_seconds > 0:
+                    self._api_circuit_until = self._clock() + self.api_backoff_seconds
             if cache_file.is_file():
                 try:
                     return json.loads(cache_file.read_text(encoding="utf-8"))
@@ -514,7 +549,14 @@ class FlathubApiClient:
         if not url:
             callback(None)
             return
+        cached_local = self.get_cached_screenshot_path(url)
+        if cached_local is not None:
+            callback(cached_local)
+            return
         with self._shot_lock:
+            if self._shots_circuit_open:
+                callback(None)
+                return
             waiters = self._shot_waiters.get(url)
             if waiters is not None:
                 waiters.append(callback)

@@ -5,12 +5,64 @@ from __future__ import annotations
 import gettext
 import locale
 import os
+import pathlib
 from collections.abc import Sequence
 
 TEXTDOMAIN = "anduinos-store"
-LOCALE_DIR = "/usr/share/locale"
+SYSTEM_LOCALE_DIR = "/usr/share/locale"
+LOCALE_DIR = SYSTEM_LOCALE_DIR
 
-_translator = gettext.translation(TEXTDOMAIN, LOCALE_DIR, fallback=True)
+_translator: gettext.NullTranslations = gettext.NullTranslations()
+
+
+def _resolve_locale_dir(locale_dir: str | pathlib.Path | None = None) -> str:
+    if locale_dir is not None:
+        return str(locale_dir)
+    # Prefer packaged system locale dir when installed, fall back to source-tree `locale/`
+    source_locale = pathlib.Path(__file__).resolve().parents[2] / "locale"
+    sys_dir = pathlib.Path(SYSTEM_LOCALE_DIR)
+    if (sys_dir / "zh_CN" / "LC_MESSAGES" / f"{TEXTDOMAIN}.mo").is_file():
+        return SYSTEM_LOCALE_DIR
+    if source_locale.is_dir():
+        return str(source_locale)
+    return SYSTEM_LOCALE_DIR
+
+
+def _gettext_languages_for_tag(tag: str) -> list[str]:
+    norm = (tag or "").strip().replace("-", "_")
+    low = norm.lower()
+    if not norm or low in ("c", "posix", "en", "en_us"):
+        return []
+    out: list[str] = [norm]
+    if low == "zh_sg":
+        out.append("zh_CN")
+    elif low == "zh_mo":
+        out.extend(["zh_HK", "zh_TW"])
+    elif "_" in norm:
+        base = norm.split("_", 1)[0]
+        if base != "zh":
+            out.append(base)
+    return list(dict.fromkeys(out))
+
+
+def reload_translations(
+    locale_tag: str | None = None,
+    locale_dir: str | pathlib.Path | None = None,
+) -> gettext.NullTranslations:
+    """Load/reload the active gettext catalog (safe for runtime switches and multi-locale tests)."""
+    global _translator, LOCALE_DIR
+    LOCALE_DIR = _resolve_locale_dir(locale_dir)
+    try:
+        locale.bindtextdomain(TEXTDOMAIN, LOCALE_DIR)
+    except Exception:
+        pass
+    tag = detect_locale_tag() if locale_tag is None else locale_tag
+    langs = _gettext_languages_for_tag(tag)
+    if not langs:
+        _translator = gettext.NullTranslations()
+    else:
+        _translator = gettext.translation(TEXTDOMAIN, LOCALE_DIR, languages=langs, fallback=True)
+    return _translator
 
 
 def _(message: str) -> str:
@@ -93,3 +145,6 @@ def rank_xml_lang(xml_lang: str, chain: Sequence[str]) -> int | None:
         if key == candidate or key.replace("-", "_") == candidate:
             return idx
     return None
+
+
+reload_translations()

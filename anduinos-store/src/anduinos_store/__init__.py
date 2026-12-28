@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from .i18n import N_
+
 APP_ID = "com.anduinos.Store"
-APP_NAME = "App Center"
-__version__ = "0.4.0"
+APP_NAME = N_("App Center")
+__version__ = "0.5.0"
 
 __all__ = ["APP_ID", "APP_NAME", "__version__"]
