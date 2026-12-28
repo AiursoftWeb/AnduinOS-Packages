@@ -32,10 +32,6 @@ msgstr "उन्नत मोड"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "उन्नत स्टोरेज सुरक्षा और पावर नीति"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "बैटरी पावर पर स्लीप की अनुमति दें"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -226,12 +222,6 @@ msgstr ""
 "कियोस्क मोड अक्षम करने और सामान्य डेस्कटॉप में साफ रीबूट करने के लिए नीचे "
 "अपना कियोस्क निकास पासवर्ड दर्ज करें।"
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"फ्लाइट/ट्रेन सिम्युलेटर, प्रोजेक्टर, डैशबोर्ड और साइनेज के लिए आवश्यक"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "बाहर निकलें और पुनः कॉन्फ़िगर करें"
@@ -411,10 +401,6 @@ msgstr ""
 "/ और /var/log के लिए रीड-ओनली गोल्डन स्नैपशॉट + RAM tmpfs माउंट करता है; "
 "अचानक बिजली कटने पर भी सुरक्षित"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "AC पावर पर कभी स्लीप न हों या स्क्रीन बंद न करें"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "आगे"
@@ -486,10 +472,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "सिस्टम डिस्क लेखन रोकें (OverlayFS रीड-ओनली · 0 SSD लेखन)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "अनप्लग होने पर गेमिंग हैंडहेल्ड और लैपटॉप की सुरक्षा करता है"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -738,3 +720,21 @@ msgstr "Home सुरक्षित"
 
 msgid "Reset Home"
 msgstr "Home रीसेट"
+
+msgid "Normal sleep"
+msgstr "सामान्य स्लीप"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "मानक सिस्टम स्लीप और स्क्रीन ब्लैंकिंग का पालन करें"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "बैटरी पर स्लीप की अनुमति, बाहरी पावर पर स्लीप नहीं"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "बैटरी पर स्लीप की अनुमति देता है और बाहरी पावर पर हमेशा चालू रखता है"
+
+msgid "Never sleep"
+msgstr "कभी स्लीप न करें"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "साइनेज, डैशबोर्ड और टर्मिनल के लिए स्क्रीन हमेशा चालू रखें"

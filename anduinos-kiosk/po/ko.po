@@ -32,10 +32,6 @@ msgstr "고급 모드"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "고급 저장소 보호 및 전원 정책"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "배터리 전원 사용 시 절전 허용"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -225,11 +221,6 @@ msgstr ""
 "키오스크 모드를 비활성화하고 일반 데스크톱으로 깔끔하게 재부팅하려면 아래에 "
 "키오스크 종료 비밀번호를 입력하세요."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr "비행/열차 시뮬레이터, 프로젝터, 대시보드 및 사이니지에 필수"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "종료 및 재구성"
@@ -409,10 +400,6 @@ msgstr ""
 "읽기 전용 골든 스냅샷과 / 및 /var/log용 RAM tmpfs를 마운트하여 갑작스러운 전"
 "원 차단에도 안전합니다"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "AC 전원 연결 시 절전 및 화면 끄기 안 함"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "다음"
@@ -484,10 +471,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "시스템 디스크 쓰기 방지 (OverlayFS 읽기 전용 · SSD 쓰기 0)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "전원 어댑터 분리 시 휴대용 게이밍 기기와 노트북을 보호합니다"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -736,3 +719,21 @@ msgstr "홈 유지"
 
 msgid "Reset Home"
 msgstr "홈 초기화"
+
+msgid "Normal sleep"
+msgstr "일반 절전"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "표준 시스템 절전 및 화면 끄기 설정 사용"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "배터리 사용 시 절전 허용, 외부 전원 시 절전 금지"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "배터리 사용 시 절전하고 전원 연결 시 항상 켜짐 유지"
+
+msgid "Never sleep"
+msgstr "절전 금지"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "사이니지, 대시보드, 공용 단말기를 위해 항상 화면 유지"

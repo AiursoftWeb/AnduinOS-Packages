@@ -32,10 +32,6 @@ msgstr "الوضع المتقدم"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "حماية التخزين المتقدمة وسياسة الطاقة"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "السماح بالسكون عند التشغيل بالبطارية"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -207,12 +203,6 @@ msgid ""
 msgstr ""
 "أدخل كلمة مرور الخروج من الكشك أدناه لتعطيل وضع الكشك وإعادة التشغيل بنظافة إلى سطح المكتب المعتاد."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"ضروري لمحاكيات الطيران والقطارات وأجهزة العرض ولوحات المعلومات واللافتات"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "خروج وإعادة ضبط"
@@ -382,10 +372,6 @@ msgid ""
 msgstr ""
 "يضمّ اللقطة الذهبية للقراءة فقط + RAM tmpfs لـ / و/var/log؛ يصمد أمام فصل الكهرباء المفاجئ"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "عدم السكون أو إطفاء الشاشة أبدًا على التيار الكهربائي"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "التالي"
@@ -455,10 +441,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "منع الكتابة على قرص النظام (OverlayFS للقراءة فقط · 0 كتابة SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "يحمي أجهزة الألعاب المحمولة والحواسيب المحمولة عند فصل الشاحن"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -702,3 +684,21 @@ msgstr "حفظ مجلد المستخدم"
 
 msgid "Reset Home"
 msgstr "مسح مجلد المستخدم"
+
+msgid "Normal sleep"
+msgstr "سكون عادي"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "اتباع إعدادات السكون وإطفاء الشاشة الافتراضية للنظام"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "السكون على البطارية ومنع السكون على الكهرباء"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "يسمح بالسكون على البطارية ويبقي الشاشة نشطة عند توصيل الكهرباء"
+
+msgid "Never sleep"
+msgstr "منع السكون"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "إبقاء الشاشة نشطة دائماً للافتات ولوحات التحكم والأجهزة العامة"

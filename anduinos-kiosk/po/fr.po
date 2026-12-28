@@ -33,10 +33,6 @@ msgstr "Mode avancé"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Protection avancée du stockage et gestion d’énergie"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Autoriser la veille sur batterie"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -209,12 +205,6 @@ msgid ""
 msgstr ""
 "Saisissez ci-dessous votre mot de passe de sortie pour désactiver le mode kiosque et redémarrer proprement sur le bureau normal."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Essentiel pour simulateurs de vol/train, projecteurs, tableaux de bord et affichage"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Quitter & reconfigurer"
@@ -384,10 +374,6 @@ msgid ""
 msgstr ""
 "Monte l’instantané en lecture seule + tmpfs RAM pour / et /var/log ; résiste aux coupures brutales"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Ne jamais mettre en veille ou éteindre l’écran sur secteur"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Suivant"
@@ -457,10 +443,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Bloquer l’écriture sur le disque système (OverlayFS · 0 écriture SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Protège consoles portables et PC portables débranchés"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -704,3 +686,21 @@ msgstr "Garder Home"
 
 msgid "Reset Home"
 msgstr "Réinit. Home"
+
+msgid "Normal sleep"
+msgstr "Veille normale"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Suivre les paramètres standard de veille et d'extinction d'écran"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Veille sur batterie, jamais sur secteur"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Autorise la veille sur batterie tout en restant actif sur secteur"
+
+msgid "Never sleep"
+msgstr "Jamais de veille"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Garder l'écran toujours actif pour l'affichage, les tableaux de bord et les bornes"

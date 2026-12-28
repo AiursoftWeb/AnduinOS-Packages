@@ -32,10 +32,6 @@ msgstr "Napredni način"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Napredna zaštita pohrane i pravila napajanja"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Dopusti mirovanje na bateriji"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -208,12 +204,6 @@ msgid ""
 msgstr ""
 "Unesite svoju lozinku za izlaz iz kioska u nastavku kako biste onemogućili Kiosk način i čisto se pokrenuli u normalnu radnu površinu."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Neophodno za simulatore leta/vlaka, projektore, nadzorne ploče i zaslone"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Izađi i ponovno konfiguriraj"
@@ -384,10 +374,6 @@ msgid ""
 msgstr ""
 "Montira zlatnu snimku samo za čitanje + RAM tmpfs za / i /var/log; preživljava nagli prekid napajanja"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Nikada ne spavaj niti gasi zaslon na mrežnom napajanju"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Dalje"
@@ -457,10 +443,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Spriječi pisanje na sistemski disk (OverlayFS · 0 pisanja SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Štiti prijenosne igraće konzole i prijenosnike na bateriji"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -705,3 +687,21 @@ msgstr "Zadrži Home"
 
 msgid "Reset Home"
 msgstr "Reset Homea"
+
+msgid "Normal sleep"
+msgstr "Normalno spavanje"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Slijedi standardne postavke spavanja i gašenja zaslona"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Spavanje na bateriji, nikad na napajanju"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Dopušta spavanje na bateriji dok ostaje aktivan na vanjskom napajanju"
+
+msgid "Never sleep"
+msgstr "Nikad ne spavaj"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Drži zaslon stalno budnim za zaslone, nadzorne ploče i terminale"

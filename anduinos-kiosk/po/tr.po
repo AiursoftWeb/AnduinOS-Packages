@@ -32,10 +32,6 @@ msgstr "Gelişmiş Mod"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Gelişmiş Depolama Koruması ve Güç İlkesi"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Pil gücünde uykuya izin ver"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -208,12 +204,6 @@ msgid ""
 msgstr ""
 "Kiosk Modu'nu devre dışı bırakıp normal masaüstüne temiz bir şekilde yeniden başlatmak için Kiosk çıkış parolanızı aşağıya girin."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Uçuş/tren simülatörleri, projektörler, panolar ve tabelalar için gereklidir"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Çık ve Yeniden Yapılandır"
@@ -384,10 +374,6 @@ msgid ""
 msgstr ""
 "/ ve /var/log için salt okunur altın anlık görüntü + RAM tmpfs bağlar; ani güç kesintisine dayanıklıdır"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Şebeke gücünde asla uyuma veya ekranı karartma"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "İleri"
@@ -457,10 +443,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Sistem diskine yazmayı engelle (OverlayFS · 0 SSD yazma)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Fişten çekildiğinde el konsollarını ve dizüstü bilgisayarları korur"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -705,3 +687,21 @@ msgstr "Home koru"
 
 msgid "Reset Home"
 msgstr "Home sıfırla"
+
+msgid "Normal sleep"
+msgstr "Normal uyku"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Standart sistem uyku ve ekran karartma ayarlarını kullan"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Pilde uykuya izin ver, harici güçte asla uyuma"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Pildeyken uykuya izin verir, harici güçte ekranı açık tutar"
+
+msgid "Never sleep"
+msgstr "Asla uyuma"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Tabela, pano ve terminaller için ekranı her zaman açık tut"

@@ -31,6 +31,7 @@ from anduinos_kiosk.runtime import (
 from anduinos_kiosk.system_ops import (
     build_target_exec,
     find_kiosk_grubenv,
+    has_battery,
     is_btrfs_root,
     is_kiosk_boot,
     is_user_privileged,
@@ -292,6 +293,26 @@ class SystemOpsTests(unittest.TestCase):
             self.assertTrue(is_btrfs_root(mi))
             mi.write_text("25 1 8:1 / / rw - ext4 /dev/sda1 rw\n", encoding="utf-8")
             self.assertFalse(is_btrfs_root(mi))
+
+    def test_has_battery_detection_excludes_hid_peripherals(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ps = Path(tmp)
+            # Desktop: only AC mains
+            (ps / "AC").mkdir()
+            (ps / "AC" / "type").write_text("Mains\n", encoding="utf-8")
+            self.assertFalse(has_battery(ps))
+
+            # Desktop with wireless mouse battery (scope=Device) -> still False
+            (ps / "hidpp_battery_0").mkdir()
+            (ps / "hidpp_battery_0" / "type").write_text("Battery\n", encoding="utf-8")
+            (ps / "hidpp_battery_0" / "scope").write_text("Device\n", encoding="utf-8")
+            self.assertFalse(has_battery(ps))
+
+            # Laptop / handheld system battery -> True
+            (ps / "BAT0").mkdir()
+            (ps / "BAT0" / "type").write_text("Battery\n", encoding="utf-8")
+            (ps / "BAT0" / "scope").write_text("System\n", encoding="utf-8")
+            self.assertTrue(has_battery(ps))
 
     def test_username_validation_and_root_privileged(self) -> None:
         self.assertTrue(is_user_privileged("root"))

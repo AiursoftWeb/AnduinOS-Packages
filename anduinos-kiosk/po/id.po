@@ -32,10 +32,6 @@ msgstr "Mode Lanjutan"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Perlindungan Penyimpanan Lanjutan dan Kebijakan Daya"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Izinkan mode tidur saat menggunakan baterai"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -227,12 +223,6 @@ msgstr ""
 "Masukkan kata sandi keluar Kios Anda di bawah untuk menonaktifkan Mode Kios "
 "dan memulai ulang dengan bersih ke desktop normal."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Penting untuk simulator pesawat/kereta, proyektor, dasbor, dan papan informasi"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Keluar & Atur Ulang"
@@ -412,10 +402,6 @@ msgstr ""
 "Memasang snapshot emas baca-saja + RAM tmpfs untuk / dan /var/log; tahan "
 "terhadap pencabutan kabel daya"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Jangan pernah tidur atau matikan layar saat daya AC terhubung"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Berikutnya"
@@ -487,10 +473,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Cegah penulisan disk sistem (OverlayFS baca-saja · 0 tulis SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Melindungi konsol genggam dan laptop saat tidak terhubung ke listrik"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -739,3 +721,21 @@ msgstr "Simpan Home"
 
 msgid "Reset Home"
 msgstr "Reset Home"
+
+msgid "Normal sleep"
+msgstr "Tidur normal"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Ikuti pengaturan tidur dan mati layar standar sistem"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Tidur saat baterai, jangan tidur saat daya listrik"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Mengizinkan tidur saat baterai dan tetap menyala saat terhubung listrik"
+
+msgid "Never sleep"
+msgstr "Jangan pernah tidur"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Jaga layar tetap menyala untuk papan digital, dasbor, dan terminal"

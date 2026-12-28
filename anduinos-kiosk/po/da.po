@@ -32,10 +32,6 @@ msgstr "Avanceret tilstand"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Avanceret lagerbeskyttelse og strømpolitik"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Tillad slumring på batteristrøm"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -227,12 +223,6 @@ msgstr ""
 "Indtast din afslutningsadgangskode til kiosken nedenfor for at deaktivere "
 "Kiosktilstand og genstarte rent til det normale skrivebord."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Uundværlig til fly-/togsimulatorer, projektorer, dashboards og skiltning"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Afslut og omkonfigurer"
@@ -412,10 +402,6 @@ msgstr ""
 "Monterer skrivebeskyttet gyldent snapshot + RAM tmpfs til / og /var/log; "
 "tåler pludselig afbrydelse af strømmen"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Slumr eller sluk aldrig skærmen på netstrøm"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Næste"
@@ -487,10 +473,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Forhindr skrivning til systemdisk (OverlayFS skrivebeskyttet · 0 SSD-skrivning)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Beskytter håndholdte spillekonsoller og bærbare uden strømtilslutning"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -739,3 +721,21 @@ msgstr "Behold Home"
 
 msgid "Reset Home"
 msgstr "Nulstil Home"
+
+msgid "Normal sleep"
+msgstr "Normal dvale"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Følg systemets standardindstillinger for dvale og skærmslukning"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Dvale på batteri, aldrig på strømforsyning"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Tillader dvale uden strøm og holder skærmen vågen på ekstern strøm"
+
+msgid "Never sleep"
+msgstr "Aldrig dvale"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Hold skærmen altid vågen til skiltning, dashboards og terminaler"

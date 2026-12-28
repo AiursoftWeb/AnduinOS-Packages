@@ -32,10 +32,6 @@ msgstr "Edistynyt tila"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Edistynyt tallennussuojaus ja virrankäyttö"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Salli lepotila akkuvirralla"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -228,13 +224,6 @@ msgstr ""
 "Syötä kioskin poistumissalasanasi alle poistaaksesi Kioskitilan käytöstä ja "
 "käynnistääksesi puhtaasti normaaliin työpöytään."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Välttämätön lento-/junasimulaattoreille, projektoreille, paneeleille ja "
-"infonäytöille"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Poistu ja määritä uudelleen"
@@ -415,10 +404,6 @@ msgstr ""
 "Liittää vain luku -muotoisen kultatilannevedoksen + RAM tmpfs:n hakemistoille "
 "/ ja /var/log; kestää virtajohdon irrotuksen"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Älä koskaan mene lepotilaan tai sammuta näyttöä verkkovirralla"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Seuraava"
@@ -490,10 +475,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Estä kirjoitukset järjestelmälevylle (OverlayFS vain luku · 0 SSD-kirjoitusta)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Suojaa käsikonsolit ja kannettavat, kun virtajohto on irrotettu"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -743,3 +724,21 @@ msgstr "Säilytä Home"
 
 msgid "Reset Home"
 msgstr "Nollaa Home"
+
+msgid "Normal sleep"
+msgstr "Normaali lepotila"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Noudata järjestelmän tavallista lepotilaa ja näytön sammutusta"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Lepotila akulla, ei koskaan verkkovirralla"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Sallii lepotilan akkukäytössä ja pitää näytön hereillä verkkovirralla"
+
+msgid "Never sleep"
+msgstr "Ei koskaan lepotilaa"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Pidä näyttö aina hereillä opasteita, kojelautoja ja päätteitä varten"

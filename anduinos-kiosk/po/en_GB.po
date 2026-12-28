@@ -33,10 +33,6 @@ msgstr "Advanced Mode"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Advanced Storage Protection and Power Policy"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Allow sleep on battery power"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -208,12 +204,6 @@ msgid ""
 msgstr ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot cleanly into the normal desktop."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Exit & Reconfigure"
@@ -383,10 +373,6 @@ msgid ""
 msgstr ""
 "Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives power cut"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Never sleep or blank screen on AC power"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Next"
@@ -456,10 +442,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Protects gaming handhelds and laptops when unplugged"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -702,3 +684,21 @@ msgstr "Keep Home"
 
 msgid "Reset Home"
 msgstr "Reset Home"
+
+msgid "Normal sleep"
+msgstr "Normal sleep"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Follow standard system sleep and screen blanking"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Sleep on battery, never sleep on AC power"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Allows sleep when unplugged while staying awake on external power"
+
+msgid "Never sleep"
+msgstr "Never sleep"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Keep screen awake at all times for signage, dashboards, and terminals"

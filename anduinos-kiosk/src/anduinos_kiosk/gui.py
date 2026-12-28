@@ -29,6 +29,7 @@ from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated  # noqa: E402
 from .system_ops import (  # noqa: E402
     detect_browser_installed,
     detect_mpv_installed,
+    has_battery,
     is_btrfs_root,
     is_kiosk_active,
     is_kiosk_boot,
@@ -437,6 +438,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._bypass_payment = bypass_payment
         self._pro_ok = is_pro_activated(bypass_payment=bypass_payment)
         self._btrfs_ok = is_btrfs_root()
+        self._has_battery = has_battery()
         self._active = is_kiosk_active() if force_active_view is None else force_active_view
 
         self.cfg = apply_preset(KioskConfig(), "personal_dashboard")
@@ -997,7 +999,12 @@ class KioskWindow(Adw.ApplicationWindow):
                         valign=Gtk.Align.END,
                     )
                     for pill_text in pill_texts:
-                        tag = Gtk.Label(label=_(pill_text))
+                        effective_pill = (
+                            "Never Sleep"
+                            if (pill_text == "No AC Sleep" and not self._has_battery)
+                            else pill_text
+                        )
+                        tag = Gtk.Label(label=_(effective_pill))
                         tag.add_css_class("kiosk-behavior-tag")
                         pills_box.append(tag)
                     vbox.append(pills_box)
@@ -1125,19 +1132,36 @@ class KioskWindow(Adw.ApplicationWindow):
             self._home_rb_switch.set_sensitive(False)
         self._adv_expander.add_row(self._home_rb_switch)
 
-        self._ac_nosleep_switch = Adw.SwitchRow(
-            title=_("Never sleep or blank screen on AC power"),
-            subtitle=_("Essential for flight/train simulators, projectors, dashboards, and signage"),
+        self._sleep_radio_normal = Gtk.CheckButton()
+        row_sleep_normal = Adw.ActionRow(
+            title=_("Normal sleep"),
+            subtitle=_("Follow standard system sleep and screen blanking"),
             use_markup=False,
         )
-        self._adv_expander.add_row(self._ac_nosleep_switch)
+        row_sleep_normal.add_prefix(self._sleep_radio_normal)
+        row_sleep_normal.set_activatable_widget(self._sleep_radio_normal)
+        self._adv_expander.add_row(row_sleep_normal)
 
-        self._bat_sleep_switch = Adw.SwitchRow(
-            title=_("Allow sleep on battery power"),
-            subtitle=_("Protects gaming handhelds and laptops when unplugged"),
+        self._sleep_radio_ac_only = Gtk.CheckButton(group=self._sleep_radio_normal)
+        self._sleep_row_ac_only = Adw.ActionRow(
+            title=_("Sleep on battery, never sleep on AC power"),
+            subtitle=_("Allows sleep when unplugged while staying awake on external power"),
             use_markup=False,
         )
-        self._adv_expander.add_row(self._bat_sleep_switch)
+        self._sleep_row_ac_only.add_prefix(self._sleep_radio_ac_only)
+        self._sleep_row_ac_only.set_activatable_widget(self._sleep_radio_ac_only)
+        self._sleep_row_ac_only.set_visible(self._has_battery)
+        self._adv_expander.add_row(self._sleep_row_ac_only)
+
+        self._sleep_radio_never = Gtk.CheckButton(group=self._sleep_radio_normal)
+        row_sleep_never = Adw.ActionRow(
+            title=_("Never sleep"),
+            subtitle=_("Keep screen awake at all times for signage, dashboards, and terminals"),
+            use_markup=False,
+        )
+        row_sleep_never.add_prefix(self._sleep_radio_never)
+        row_sleep_never.set_activatable_widget(self._sleep_radio_never)
+        self._adv_expander.add_row(row_sleep_never)
 
         self._pause_upd_switch = Adw.SwitchRow(
             title=_("Pause automatic system updates and notifications"),
@@ -1737,8 +1761,12 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sys_radio_rb.set_active(sp == "btrfs_rollback")
         self._sys_radio_ovl.set_active(sp == "overlayfs")
         self._home_rb_switch.set_active(self.cfg.storage.rollback_home and self._btrfs_ok)
-        self._ac_nosleep_switch.set_active(self.cfg.power.inhibit_idle_ac)
-        self._bat_sleep_switch.set_active(self.cfg.power.allow_battery_sleep)
+        if not self.cfg.power.inhibit_idle_ac:
+            self._sleep_radio_normal.set_active(True)
+        elif self.cfg.power.allow_battery_sleep and self._has_battery:
+            self._sleep_radio_ac_only.set_active(True)
+        else:
+            self._sleep_radio_never.set_active(True)
         self._pause_upd_switch.set_active(self.cfg.behavior.updates_paused)
         self._hide_wm_btns_switch.set_active(self.cfg.behavior.hide_window_buttons)
         self._block_keys_switch.set_active(self.cfg.behavior.block_shortcuts)
@@ -1761,8 +1789,15 @@ class KioskWindow(Adw.ApplicationWindow):
         else:
             self.cfg.storage.system_protection = "none"
         self.cfg.storage.rollback_home = self._home_rb_switch.get_active()
-        self.cfg.power.inhibit_idle_ac = self._ac_nosleep_switch.get_active()
-        self.cfg.power.allow_battery_sleep = self._bat_sleep_switch.get_active()
+        if self._sleep_radio_normal.get_active():
+            self.cfg.power.inhibit_idle_ac = False
+            self.cfg.power.allow_battery_sleep = True
+        elif self._has_battery and self._sleep_radio_ac_only.get_active():
+            self.cfg.power.inhibit_idle_ac = True
+            self.cfg.power.allow_battery_sleep = True
+        else:
+            self.cfg.power.inhibit_idle_ac = True
+            self.cfg.power.allow_battery_sleep = False
         self.cfg.behavior.updates_paused = self._pause_upd_switch.get_active()
         self.cfg.behavior.hide_window_buttons = self._hide_wm_btns_switch.get_active()
         self.cfg.behavior.block_shortcuts = self._block_keys_switch.get_active()

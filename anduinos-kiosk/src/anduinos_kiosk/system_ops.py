@@ -252,6 +252,36 @@ def detect_gnome_kiosk_installed() -> bool:
     return bool(shutil.which("gnome-kiosk"))
 
 
+def has_battery(power_supply_dir: Path = Path("/sys/class/power_supply")) -> bool:
+    """Return True if the machine has a system battery (excluding wireless HID peripheral batteries)."""
+    if not power_supply_dir.is_dir():
+        return False
+    try:
+        entries = sorted(power_supply_dir.iterdir())
+    except OSError:
+        return False
+    for dev in entries:
+        type_file = dev / "type"
+        if not type_file.is_file():
+            continue
+        try:
+            dev_type = type_file.read_text(encoding="utf-8", errors="replace").strip().lower()
+        except OSError:
+            continue
+        if dev_type != "battery":
+            continue
+        scope_file = dev / "scope"
+        if scope_file.is_file():
+            try:
+                scope = scope_file.read_text(encoding="utf-8", errors="replace").strip().lower()
+                if scope == "device":
+                    continue
+            except OSError:
+                pass
+        return True
+    return False
+
+
 def _strip_field_codes(exec_line: str) -> list[str]:
     try:
         tokens = shlex.split(exec_line)

@@ -117,6 +117,33 @@ class KioskGuiTests(unittest.TestCase):
             self.assertFalse(win._prim_cmd_row.get_sensitive())
             win.close()
 
+    def test_sleep_policy_three_way_radio_hides_battery_option_on_desktops(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        # Desktop without battery -> option 2 hidden, gaming_console maps to Never sleep
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertFalse(win._sleep_row_ac_only.get_visible())
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertTrue(win._sleep_radio_never.get_active())
+            win._sleep_radio_normal.set_active(True)
+            cfg = win._collect_cfg_from_ui(require_pw=False)
+            self.assertFalse(cfg.power.inhibit_idle_ac)
+            self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
+        # Laptop / handheld with battery -> option 2 visible and selected for gaming_console
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_battery", return_value=True):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertTrue(win._sleep_row_ac_only.get_visible())
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertTrue(win._sleep_radio_ac_only.get_active())
+            cfg = win._collect_cfg_from_ui(require_pw=False)
+            self.assertTrue(cfg.power.inhibit_idle_ac)
+            self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
     def test_zero_css_graceful_degradation(self) -> None:
         # Instantiate KioskWindow directly without loading GLASS_CSS (pure stock Libadwaita)
         app = Adw.Application(

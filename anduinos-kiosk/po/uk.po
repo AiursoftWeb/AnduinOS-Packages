@@ -32,10 +32,6 @@ msgstr "Розширений режим"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Розширений захист сховища та політика живлення"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Дозволити сон при живленні від батареї"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -207,12 +203,6 @@ msgid ""
 msgstr ""
 "Введіть нижче пароль виходу з кіоску, щоб вимкнути режим кіоску та перезавантажитися у звичайну стільницю."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Необхідно для авіа- та залізничних симуляторів, проєкторів, панелей і вивісок"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Вийти й переналаштувати"
@@ -383,10 +373,6 @@ msgid ""
 msgstr ""
 "Монтує еталонний знімок лише для читання + tmpfs в ОЗП для / і /var/log; витримує висмикування живлення"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Не засинати й не вимикати екран від мережі"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Далі"
@@ -456,10 +442,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Заборонити запис на системний диск (OverlayFS · 0 запису SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Захищає портативні консолі та ноутбуки при роботі від батареї"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -704,3 +686,21 @@ msgstr "Home збережено"
 
 msgid "Reset Home"
 msgstr "Скидання Home"
+
+msgid "Normal sleep"
+msgstr "Звичайний сон"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Використовувати стандартний режим сну та вимкнення екрана"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Сон від батареї, без сну від мережі"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Дозволяє сон від батареї та залишається активним від зовнішнього живлення"
+
+msgid "Never sleep"
+msgstr "Заборонити сон"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Тримати екран завжди активним для вивісок, панелей і терміналів"

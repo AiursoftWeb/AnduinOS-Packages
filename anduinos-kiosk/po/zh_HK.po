@@ -32,10 +32,6 @@ msgstr "進階模式"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "進階儲存保護與電源政策"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "使用電池供電時允許睡眠"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -219,11 +215,6 @@ msgid ""
 "cleanly into the normal desktop."
 msgstr "在下方輸入你的 Kiosk 退出密碼以停用 Kiosk 模式，並乾淨重新啟動回到正常桌面。"
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr "飛行／鐵路模擬器、投影機、儀表板及電子看板必備"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "退出並重新設定"
@@ -396,10 +387,6 @@ msgid ""
 "power plug pull"
 msgstr "掛載唯讀黃金快照並為 / 及 /var/log 啟用記憶體 tmpfs；直接拔掣亦不受損"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "接駁交流電源時永不睡眠或關閉螢幕"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "下一步"
@@ -471,10 +458,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "防止系統磁碟寫入（OverlayFS 唯讀 · SSD 零寫入）"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "拔除電源時保護遊戲掌機及手提電腦"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -721,3 +704,21 @@ msgstr "保留用戶目錄"
 
 msgid "Reset Home"
 msgstr "還原用戶目錄"
+
+msgid "Normal sleep"
+msgstr "正常睡眠"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "跟隨系統預設休眠同熄屏設定"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "用電池時允許睡眠，外置電源禁止睡眠"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "拔電時可以休眠慳電，插電時長亮唔熄屏"
+
+msgid "Never sleep"
+msgstr "禁止睡眠"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "全天候長亮唔休眠，適合數碼看板、儀表板同公共終端"

@@ -32,10 +32,6 @@ msgstr "Προχωρημένη λειτουργία"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Προχωρημένη προστασία αποθήκευσης & πολιτική ενέργειας"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Να επιτρέπεται η αναστολή με μπαταρία"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -228,12 +224,6 @@ msgstr ""
 "Εισαγάγετε παρακάτω τον κωδικό εξόδου Kiosk για να απενεργοποιήσετε τη "
 "λειτουργία Kiosk και να επανεκκινήσετε καθαρά στην κανονική επιφάνεια εργασίας."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Απαραίτητο για προσομοιωτές πτήσης/τρένου, προβολείς, πίνακες και σήμανση"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Έξοδος & επαναρύθμιση"
@@ -413,10 +403,6 @@ msgstr ""
 "Προσαρτά χρυσό στιγμιότυπο μόνο για ανάγνωση + RAM tmpfs για / και /var/log· "
 "αντέχει σε απότομη διακοπή ρεύματος"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Ποτέ αναστολή ή σβήσιμο οθόνης με τροφοδοσία ρεύματος"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Επόμενο"
@@ -489,10 +475,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Αποτροπή εγγραφών στον δίσκο συστήματος (OverlayFS μόνο ανάγνωσης · 0 εγγραφές SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Προστατεύει φορητές κονσόλες και φορητούς υπολογιστές εκτός πρίζας"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -741,3 +723,21 @@ msgstr "Διατήρηση Home"
 
 msgid "Reset Home"
 msgstr "Επαναφορά Home"
+
+msgid "Normal sleep"
+msgstr "Κανονική αναστολή"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Ακολουθήστε τις τυπικές ρυθμίσεις αναστολής και οθόνης"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Αναστολή με μπαταρία, ποτέ με ρεύμα"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Επιτρέπει αναστολή στην μπαταρία και μένει ενεργό στο ρεύμα"
+
+msgid "Never sleep"
+msgstr "Ποτέ αναστολή"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Διατήρηση οθόνης πάντα ενεργής για σήμανση, πίνακες και τερματικά"

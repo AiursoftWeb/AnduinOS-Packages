@@ -32,10 +32,6 @@ msgstr "Avancerat läge"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Avancerat lagringsskydd och strömpolicy"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Tillåt viloläge på batteridrift"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -228,12 +224,6 @@ msgstr ""
 "Ange ditt avslutningslösenord för kiosken nedan för att inaktivera Kioskläge "
 "och starta om rent till det vanliga skrivbordet."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Nödvändigt för flyg-/tågsimulatorer, projektorer, paneler och skyltning"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Avsluta och konfigurera om"
@@ -414,10 +404,6 @@ msgstr ""
 "Monterar skrivskyddad gyllene ögonblicksbild + RAM tmpfs för / och /var/log; "
 "tål att strömkabeln dras ut"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Försätt aldrig i viloläge eller släck skärmen på nätström"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Nästa"
@@ -489,10 +475,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Förhindra skrivning till systemdisk (OverlayFS skrivskyddad · 0 SSD-skrivning)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Skyddar handhållna spelkonsoler och bärbara datorer utan strömsladd"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -741,3 +723,21 @@ msgstr "Behåll Home"
 
 msgid "Reset Home"
 msgstr "Återställ Home"
+
+msgid "Normal sleep"
+msgstr "Normal vila"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Följ systemets standardinställningar för vila och skärmsläckning"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Vila på batteri, aldrig på nätström"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Tillåter vila på batteri men håller vaken på extern ström"
+
+msgid "Never sleep"
+msgstr "Aldrig vila"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Håll skärmen alltid vaken för skyltning, instrumentpaneler och terminaler"

@@ -32,10 +32,6 @@ msgstr "Mod avansat"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Protecție avansată a stocării și politică de alimentare"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Permite repausul pe baterie"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -208,12 +204,6 @@ msgid ""
 msgstr ""
 "Introduceți mai jos parola de ieșire Kiosk pentru a dezactiva Modul Kiosk și a reporni curat în desktopul normal."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Esențial pentru simulatoare de zbor/tren, proiectoare, tablouri de bord și afișaje"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Ieșire și reconfigurare"
@@ -385,10 +375,6 @@ msgid ""
 msgstr ""
 "Montează snapshotul de referință doar-citire + tmpfs în RAM pentru / și /var/log; rezistă la scoaterea din priză"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Nu intra în repaus și nu stinge ecranul la priză"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Înainte"
@@ -458,10 +444,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Blochează scrierile pe discul de sistem (OverlayFS · 0 scrieri SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Protejează consolele portabile și laptopurile pe baterie"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -707,3 +689,21 @@ msgstr "Păstrează Home"
 
 msgid "Reset Home"
 msgstr "Resetare Home"
+
+msgid "Normal sleep"
+msgstr "Repaus normal"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Urmează setările standard de repaus și stingere a ecranului"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Repaus pe baterie, niciodată la priză"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Permite repausul pe baterie și rămâne activ la alimentare externă"
+
+msgid "Never sleep"
+msgstr "Fără repaus"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Menține ecranul mereu activ pentru afișaje, panouri și terminale"

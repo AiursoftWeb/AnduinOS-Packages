@@ -32,10 +32,6 @@ msgstr "โหมดขั้นสูง"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "การป้องกันพื้นที่จัดเก็บขั้นสูงและนโยบายพลังงาน"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "อนุญาตให้เข้าสู่โหมดพักเมื่อใช้พลังงานแบตเตอรี่"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -226,11 +222,6 @@ msgstr ""
 "ป้อนรหัสผ่านออกจาก Kiosk ของคุณด้านล่างเพื่อปิดโหมด Kiosk และรีบูตกลับสู่"
 "เดสก์ท็อปปกติอย่างเรียบร้อย"
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr "จำเป็นสำหรับเครื่องจำลองการบิน/รถไฟ โปรเจกเตอร์ แดชบอร์ด และป้ายดิจิทัล"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "ออกและตั้งค่าใหม่"
@@ -410,10 +401,6 @@ msgstr ""
 "เมานต์สแนปช็อตหลักแบบอ่านอย่างเดียว + RAM tmpfs สำหรับ / และ /var/log ทนทาน"
 "ต่อการถอดปลั๊กไฟกะทันหัน"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "ไม่พักเครื่องหรือดับหน้าจอเมื่อเสียบไฟ AC"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "ถัดไป"
@@ -485,10 +472,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "ป้องกันการเขียนลงดิสก์ระบบ (OverlayFS อ่านอย่างเดียว · ไม่เขียน SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "ปกป้องเครื่องเกมพกพาและโน้ตบุ๊กเมื่อถอดสายชาร์จ"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -737,3 +720,21 @@ msgstr "เก็บ Home"
 
 msgid "Reset Home"
 msgstr "รีเซ็ต Home"
+
+msgid "Normal sleep"
+msgstr "พักเครื่องตามปกติ"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "ใช้ค่าพักเครื่องและปิดหน้าจอมาตรฐานของระบบ"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "อนุญาตให้พักเมื่อใช้แบตเตอรี่ ห้ามพักเมื่อเสียบปลั๊ก"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "พักเครื่องได้เมื่อถอดปลั๊ก และเปิดจอตลอดเมื่อเสียบไฟภายนอก"
+
+msgid "Never sleep"
+msgstr "ห้ามพักเครื่อง"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "เปิดหน้าจอตลอดเวลาสำหรับป้ายดิจิทัล แดชบอร์ด และเครื่องสาธารณะ"

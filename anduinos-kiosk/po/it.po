@@ -33,10 +33,6 @@ msgstr "Modalità avanzata"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Protezione avanzata archiviazione ed energia"
 
-#: src/anduinos_kiosk/gui.py:1285
-msgid "Allow sleep on battery power"
-msgstr "Consenti sospensione a batteria"
-
 #: src/anduinos_kiosk/gui.py:511 src/anduinos_kiosk/gui.py:827
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
@@ -209,12 +205,6 @@ msgid ""
 msgstr ""
 "Inserisci sotto la password di uscita per disattivare la modalità Chiosco e riavviare in modo pulito nel desktop normale."
 
-#: src/anduinos_kiosk/gui.py:1280
-msgid ""
-"Essential for flight/train simulators, projectors, dashboards, and signage"
-msgstr ""
-"Essenziale per simulatori di volo/treno, proiettori, dashboard e segnaletica"
-
 #: src/anduinos_kiosk/gui.py:618
 msgid "Exit & Reconfigure"
 msgstr "Esci e riconfigura"
@@ -384,10 +374,6 @@ msgid ""
 msgstr ""
 "Monta snapshot in sola lettura + tmpfs RAM per / e /var/log; resiste allo scollegamento della spina"
 
-#: src/anduinos_kiosk/gui.py:1279
-msgid "Never sleep or blank screen on AC power"
-msgstr "Non sospendere né spegnere lo schermo a corrente"
-
 #: src/anduinos_kiosk/gui.py:794
 msgid "Next"
 msgstr "Avanti"
@@ -457,10 +443,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1243
 msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
 msgstr "Impedisci scritture sul disco di sistema (OverlayFS · 0 scritture SSD)"
-
-#: src/anduinos_kiosk/gui.py:1286
-msgid "Protects gaming handhelds and laptops when unplugged"
-msgstr "Protegge console portatili e laptop scollegati"
 
 #: src/anduinos_kiosk/gui.py:990
 msgid "Public Desktop"
@@ -703,3 +685,21 @@ msgstr "Mantieni Home"
 
 msgid "Reset Home"
 msgstr "Ripristina Home"
+
+msgid "Normal sleep"
+msgstr "Sospensione normale"
+
+msgid "Follow standard system sleep and screen blanking"
+msgstr "Segui la sospensione e lo spegnimento schermo standard di sistema"
+
+msgid "Sleep on battery, never sleep on AC power"
+msgstr "Sospendi a batteria, mai con alimentazione esterna"
+
+msgid "Allows sleep when unplugged while staying awake on external power"
+msgstr "Consente la sospensione a batteria mantenendo attivo lo schermo con corrente"
+
+msgid "Never sleep"
+msgstr "Mai sospendere"
+
+msgid "Keep screen awake at all times for signage, dashboards, and terminals"
+msgstr "Mantieni sempre acceso lo schermo per segnaletica, dashboard e terminali"
