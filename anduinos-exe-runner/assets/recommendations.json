@@ -129,7 +129,15 @@
         "target": "Windows Game Launchers",
         "template": "game_launcher",
         "app_name": "Lutris",
-        "app_id": "net.lutris.Lutris"
+        "app_id": "net.lutris.Lutris",
+        "store_aliases": [
+            "battle.net",
+            "battlenet",
+            "origin",
+            "ea app",
+            "ubisoft",
+            "ubisoft connect"
+        ]
     },
     {
         "pattern": "^.*distance.*windows_setup.*\\.exe$",
@@ -150,7 +158,16 @@
         "target": "Adobe Acrobat / PDF Readers",
         "template": "preinstalled",
         "app_name": "Papers (Document Viewer)",
-        "app_id": "org.gnome.Papers"
+        "app_id": "org.gnome.Papers",
+        "store_aliases": [
+            "adobe reader",
+            "acrobat reader",
+            "foxit",
+            "foxit reader",
+            "sumatra",
+            "sumatrapdf",
+            "nitro pdf"
+        ]
     },
     {
         "pattern": "^wireshark.*\\.(exe|msi)$",
@@ -219,7 +236,12 @@
         "target": "IDM / Xunlei / BitComet",
         "template": "vpn_network",
         "app_name": "Motrix",
-        "app_id": "net.agalwood.Motrix"
+        "app_id": "net.agalwood.Motrix",
+        "store_aliases": [
+            "internet download manager",
+            "free download manager",
+            "fdm"
+        ]
     },
     {
         "pattern": "^(plexmediaserver|plex.*media.*server.*installer).*\\.exe$",
@@ -421,7 +443,11 @@
         "target": "Visual Studio Code",
         "template": "native_alternative",
         "app_name": "VS Code (Native Linux)",
-        "app_id": "com.visualstudio.code"
+        "app_id": "com.visualstudio.code",
+        "store_aliases": [
+            "vscode",
+            "vs code"
+        ]
     },
     {
         "pattern": "^(vscodiumsetup|vscodiumusersetup).*\\.exe$",
@@ -595,7 +621,10 @@
         "target": "SQL Server Management Studio",
         "template": "native_alternative",
         "app_name": "DBeaver Community",
-        "app_id": "io.dbeaver.DBeaverCommunity"
+        "app_id": "io.dbeaver.DBeaverCommunity",
+        "store_aliases": [
+            "ssms"
+        ]
     },
     {
         "pattern": "^.*sql_server.*\\.exe$",
@@ -666,26 +695,62 @@
         "pattern": "^adobe.*photoshop.*installer.*\\.exe$",
         "target": "Adobe Photoshop",
         "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web"
+        "docs_url": "https://www.adobe.com/apps/all/web",
+        "store_aliases": [
+            "ps",
+            "photoshop cc"
+        ],
+        "store_alternatives": [
+            {
+                "app_id": "org.gimp.GIMP",
+                "app_name": "GIMP"
+            },
+            {
+                "app_id": "org.kde.krita",
+                "app_name": "Krita"
+            }
+        ]
     },
     {
         "pattern": "^adobe.*lightroom.*installer.*\\.exe$",
         "target": "Adobe Lightroom",
         "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web"
+        "docs_url": "https://www.adobe.com/apps/all/web",
+        "store_aliases": [
+            "lightroom classic"
+        ],
+        "store_alternatives": [
+            {
+                "app_id": "org.darktable.Darktable",
+                "app_name": "Darktable"
+            },
+            {
+                "app_id": "com.rawtherapee.RawTherapee",
+                "app_name": "RawTherapee"
+            }
+        ]
     },
     {
         "pattern": "^adobe.*illustrator.*installer.*\\.exe$",
         "target": "Adobe Illustrator",
         "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web"
+        "docs_url": "https://www.adobe.com/apps/all/web",
+        "store_alternatives": [
+            {
+                "app_id": "org.inkscape.Inkscape",
+                "app_name": "Inkscape"
+            }
+        ]
     },
     {
         "pattern": "^adobe.*premiere.*installer.*\\.exe$",
         "target": "Adobe Premiere",
         "template": "creative_drm",
         "app_name": "Kdenlive",
-        "app_id": "org.kde.kdenlive"
+        "app_id": "org.kde.kdenlive",
+        "store_aliases": [
+            "premiere pro"
+        ]
     },
     {
         "pattern": "^(photoshop|illustrator).*cs6.*\\.exe$",
@@ -705,7 +770,17 @@
         "pattern": "^capcut.*installer.*\\.exe$",
         "target": "CapCut",
         "template": "web_app",
-        "docs_url": "https://www.capcut.com/login"
+        "docs_url": "https://www.capcut.com/login",
+        "store_alternatives": [
+            {
+                "app_id": "org.kde.kdenlive",
+                "app_name": "Kdenlive"
+            },
+            {
+                "app_id": "org.shotcut.Shotcut",
+                "app_name": "Shotcut"
+            }
+        ]
     },
     {
         "pattern": "^lightworks_windows.*\\.exe$",
@@ -738,7 +813,25 @@
         "pattern": "^affinity.*\\.exe$",
         "target": "Affinity",
         "template": "linux_download",
-        "docs_url": "https://github.com/ryzendew/Linux-Affinity-Installer/releases"
+        "docs_url": "https://github.com/ryzendew/Linux-Affinity-Installer/releases",
+        "store_aliases": [
+            "affinity photo",
+            "affinity designer"
+        ],
+        "store_alternatives": [
+            {
+                "app_id": "org.gimp.GIMP",
+                "app_name": "GIMP"
+            },
+            {
+                "app_id": "org.kde.krita",
+                "app_name": "Krita"
+            },
+            {
+                "app_id": "org.inkscape.Inkscape",
+                "app_name": "Inkscape"
+            }
+        ]
     },
     {
         "pattern": "^figmasetup.*\\.exe$",
@@ -869,20 +962,62 @@
         "pattern": "^(office365_setup|visio|project|officesetup).*\\.(exe|msi)$",
         "target": "Microsoft Office",
         "template": "office_suite",
-        "docs_url": "https://www.office.com"
+        "docs_url": "https://www.office.com",
+        "store_aliases": [
+            "ms office",
+            "office",
+            "office 365",
+            "microsoft 365",
+            "microsoft word",
+            "microsoft excel",
+            "microsoft powerpoint",
+            "word",
+            "excel",
+            "powerpoint",
+            "ms word",
+            "ms excel",
+            "ms powerpoint",
+            "ms visio"
+        ],
+        "store_alternatives": [
+            {
+                "app_id": "org.libreoffice.LibreOffice",
+                "app_name": "LibreOffice"
+            },
+            {
+                "app_id": "org.onlyoffice.desktopeditors",
+                "app_name": "ONLYOFFICE Desktop Editors"
+            }
+        ]
     },
     {
         "pattern": "^microsoft.*365.*copilot.*installer.*\\.exe$",
         "target": "Microsoft 365 Copilot",
         "template": "office_suite",
-        "docs_url": "https://www.office.com"
+        "docs_url": "https://www.office.com",
+        "store_alternatives": [
+            {
+                "app_id": "org.libreoffice.LibreOffice",
+                "app_name": "LibreOffice"
+            },
+            {
+                "app_id": "org.onlyoffice.desktopeditors",
+                "app_name": "ONLYOFFICE Desktop Editors"
+            }
+        ]
     },
     {
         "pattern": "^abbyy_finereader_pdf.*\\.(exe|msi)$",
         "target": "ABBYY FineReader PDF",
         "template": "native_alternative",
         "docs_url": "https://www.naps2.com/download",
-        "app_name": "NAPS2"
+        "app_name": "NAPS2",
+        "store_alternatives": [
+            {
+                "app_id": "com.naps2.Naps2",
+                "app_name": "NAPS2"
+            }
+        ]
     },
     {
         "pattern": "^(finaldraftsetup|scrivener.*installer).*\\.(exe|msi)$",
@@ -1010,7 +1145,17 @@
         "pattern": "^kindleforpc.*\\.exe$",
         "target": "Amazon Kindle",
         "template": "web_app",
-        "docs_url": "https://read.amazon.com/"
+        "docs_url": "https://read.amazon.com/",
+        "store_alternatives": [
+            {
+                "app_id": "com.calibre_ebook.calibre",
+                "app_name": "Calibre"
+            },
+            {
+                "app_id": "com.github.johnfactotum.Foliate",
+                "app_name": "Foliate"
+            }
+        ]
     },
     {
         "pattern": "^(winrar|winzip|7z.*).*\\.(exe|msi)$",
@@ -1049,7 +1194,12 @@
         "target": "Screenshot Tools",
         "template": "native_alternative",
         "app_name": "Flameshot",
-        "app_id": "org.flameshot.Flameshot"
+        "app_id": "org.flameshot.Flameshot",
+        "store_aliases": [
+            "sharex",
+            "greenshot",
+            "snipaste"
+        ]
     },
     {
         "pattern": "^.*flash.*player.*\\.exe$",
@@ -1203,7 +1353,17 @@
         "target": "Notion",
         "template": "web_app",
         "app_name": "Notion",
-        "docs_url": "https://www.notion.so/login"
+        "docs_url": "https://www.notion.so/login",
+        "store_alternatives": [
+            {
+                "app_id": "md.obsidian.Obsidian",
+                "app_name": "Obsidian"
+            },
+            {
+                "app_id": "io.appflowy.AppFlowy",
+                "app_name": "AppFlowy"
+            }
+        ]
     },
     {
         "pattern": "^grammarlyinstaller.*\\.exe$",
@@ -1224,7 +1384,17 @@
         "target": "Evernote",
         "template": "web_app",
         "app_name": "Evernote",
-        "docs_url": "https://accounts.evernote.com/login"
+        "docs_url": "https://accounts.evernote.com/login",
+        "store_alternatives": [
+            {
+                "app_id": "net.cozic.joplin_desktop",
+                "app_name": "Joplin"
+            },
+            {
+                "app_id": "md.obsidian.Obsidian",
+                "app_name": "Obsidian"
+            }
+        ]
     },
     {
         "pattern": "^standard-notes.*\\.exe$",
@@ -1266,14 +1436,34 @@
         "target": "1Password",
         "template": "password_manager",
         "app_name": "1Password",
-        "docs_url": "https://1password.com/downloads/linux/"
+        "docs_url": "https://1password.com/downloads/linux/",
+        "store_alternatives": [
+            {
+                "app_id": "com.bitwarden.desktop",
+                "app_name": "Bitwarden"
+            },
+            {
+                "app_id": "org.keepassxc.KeePassXC",
+                "app_name": "KeePassXC"
+            }
+        ]
     },
     {
         "pattern": "^lastpassinstaller.*\\.exe$",
         "target": "LastPass",
         "template": "password_manager",
         "app_name": "LastPass",
-        "docs_url": "https://lastpass.com/lplinux.php"
+        "docs_url": "https://lastpass.com/lplinux.php",
+        "store_alternatives": [
+            {
+                "app_id": "com.bitwarden.desktop",
+                "app_name": "Bitwarden"
+            },
+            {
+                "app_id": "org.keepassxc.KeePassXC",
+                "app_name": "KeePassXC"
+            }
+        ]
     },
     {
         "pattern": "^kodi.*\\.exe$",
@@ -1315,7 +1505,17 @@
         "target": "TeamViewer",
         "template": "vpn_network",
         "app_name": "TeamViewer",
-        "docs_url": "https://www.teamviewer.com/download/linux/"
+        "docs_url": "https://www.teamviewer.com/download/linux/",
+        "store_alternatives": [
+            {
+                "app_id": "com.rustdesk.RustDesk",
+                "app_name": "RustDesk"
+            },
+            {
+                "app_id": "com.anydesk.Anydesk",
+                "app_name": "AnyDesk"
+            }
+        ]
     },
     {
         "pattern": "^anydesk.*\\.(exe|msi)$",
@@ -1854,7 +2054,12 @@
         "target": "Clip Studio Paint / PaintTool SAI",
         "template": "native_alternative",
         "app_name": "Krita",
-        "app_id": "org.kde.krita"
+        "app_id": "org.kde.krita",
+        "store_aliases": [
+            "sai",
+            "sai2",
+            "csp"
+        ]
     },
     {
         "pattern": "^aseprite.*\\.(exe|msi)$",

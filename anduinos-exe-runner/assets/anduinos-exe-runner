@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-import sys
-import subprocess
-import os
-import shutil
-import threading
-import tempfile
-
-import gi
-gi.require_version('Gtk', '4.0')
-gi.require_version('Adw', '1')
-from gi.repository import Gtk, Adw, GLib, Gio, Pango
-
-import math
-import time
-import re
 import gettext
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
 
 _LOCALE_DIR = '/usr/share/locale'
 _ = gettext.translation('anduinos-exe-runner', _LOCALE_DIR, fallback=True).gettext
@@ -76,12 +71,84 @@ RECOMMENDATION_REASON_TEMPLATES = {
     ),
 }
 
-import json
+APP_ID_RE = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+){2,}$")
+SEARCH_SCHEMA_VERSION = 1
+DEFAULT_SEARCH_LIMIT = 8
+MAX_SEARCH_LIMIT = 50
+MAX_QUERY_LENGTH = 128
+_VENDOR_PREFIXES = (
+    "adobe ",
+    "microsoft ",
+    "autodesk ",
+    "jetbrains ",
+    "apple ",
+    "google ",
+    "corel ",
+    "mozilla ",
+    "apache ",
+    "msi ",
+    "amazon ",
+)
+_WINDOWS_EXT_RE = re.compile(r"\.(exe|msi)$", re.IGNORECASE)
+_TRAILING_YEAR_RE = re.compile(r"\s+20\d{2}$")
+_SEARCH_SEP_RE = re.compile(r"[-_./\s]+", re.UNICODE)
+_PAREN_SUFFIX_RE = re.compile(r"\s*\([^)]*\)\s*")
+_GENERIC_SINGLE_TOKENS = frozenset({
+    "app",
+    "apps",
+    "browser",
+    "chat",
+    "client",
+    "cloud",
+    "desktop",
+    "download",
+    "drive",
+    "editor",
+    "editors",
+    "emulator",
+    "exe",
+    "free",
+    "game",
+    "games",
+    "install",
+    "installer",
+    "launcher",
+    "linux",
+    "mail",
+    "manager",
+    "media",
+    "music",
+    "native",
+    "network",
+    "pdf",
+    "photo",
+    "play",
+    "player",
+    "plus",
+    "pro",
+    "reader",
+    "readers",
+    "remote",
+    "server",
+    "setup",
+    "studio",
+    "suite",
+    "sync",
+    "tool",
+    "tools",
+    "video",
+    "viewer",
+    "vpn",
+    "web",
+    "win",
+    "windows",
+})
+
 
 def load_recommendations(path_override=None):
     paths = [path_override] if path_override else [
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "recommendations.json"),
         "/usr/share/anduinos-exe-runner/recommendations.json",
-        os.path.join(os.path.dirname(__file__), "recommendations.json")
     ]
     for path in paths:
         if path and os.path.isfile(path):
@@ -92,15 +159,25 @@ def load_recommendations(path_override=None):
                         r["pattern"] = re.compile(r["pattern"], re.IGNORECASE)
                     return recs
             except Exception as e:
-                print(f"Error loading recommendations from {path}: {e}")
+                print(f"Error loading recommendations from {path}: {e}", file=sys.stderr)
     return []
 
-SMART_RECOMMENDATIONS = load_recommendations()
+
+SMART_RECOMMENDATIONS = None
+
+
+def get_recommendations():
+    global SMART_RECOMMENDATIONS
+    if SMART_RECOMMENDATIONS is None:
+        SMART_RECOMMENDATIONS = load_recommendations()
+    return SMART_RECOMMENDATIONS
+
 
 def recommendation_text(recommendation, field, default=""):
     """Translate user-visible recommendation text loaded from JSON."""
     text = recommendation.get(field)
     return _(text) if text else default
+
 
 def format_recommendation(recommendation, translator=None):
     """Return localized (heading, body) for a recommendation entry."""
@@ -124,6 +201,253 @@ def format_recommendation(recommendation, translator=None):
         body = tr(template).format(target=target, app=app)
 
     return heading, body
+
+
+def _normalize_search_text(text):
+    """Lowercase and normalize separators while keeping +, # and word characters."""
+    cleaned = _SEARCH_SEP_RE.sub(" ", (text or "").lower().replace("_", " "))
+    return " ".join(cleaned.split())
+
+
+def _compact_search_text(text):
+    return _normalize_search_text(text).replace(" ", "")
+
+
+def _alnum_count(text):
+    return sum(1 for ch in text if ch.isalnum())
+
+
+def _strip_parentheticals(text):
+    return " ".join(_PAREN_SUFFIX_RE.sub(" ", text or "").split())
+
+
+def _extract_rule_aliases(recommendation):
+    """Extract normalized search alias phrases from target and store_aliases."""
+    raw_candidates = []
+    target = (recommendation.get("target") or "").strip()
+    if target:
+        raw_candidates.append(target)
+        for part in target.split("/"):
+            part = part.strip()
+            if part:
+                raw_candidates.append(part)
+                stripped = _strip_parentheticals(part)
+                if stripped and stripped != part:
+                    raw_candidates.append(stripped)
+
+    expanded = list(raw_candidates)
+    for phrase in raw_candidates:
+        lower = phrase.lower()
+        for prefix in _VENDOR_PREFIXES:
+            if lower.startswith(prefix):
+                suffix = phrase[len(prefix):].strip()
+                if _alnum_count(suffix) >= 4:
+                    expanded.append(suffix)
+
+    for alias in recommendation.get("store_aliases") or ():
+        if isinstance(alias, str) and alias.strip():
+            expanded.append(alias.strip())
+
+    seen = set()
+    aliases = []
+    for phrase in expanded:
+        norm = _normalize_search_text(phrase)
+        compact = norm.replace(" ", "")
+        if not compact or compact in seen:
+            continue
+        seen.add(compact)
+        aliases.append((norm, compact, norm.split()))
+    return aliases
+
+
+def _is_alternative_recommendation(recommendation, app_name, from_store_alternative=False):
+    """Return True when the suggested Flatpak is a different native alternative."""
+    if from_store_alternative:
+        return True
+    if recommendation.get("template") == "native_app":
+        return False
+    if "(native" in (app_name or "").lower():
+        return False
+
+    app_core = _compact_search_text(_strip_parentheticals(app_name))
+    if not app_core:
+        return False
+
+    target = recommendation.get("target") or ""
+    for part in target.split("/"):
+        part_core = _compact_search_text(_strip_parentheticals(part))
+        if part_core and (app_core == part_core or app_core in part_core or part_core in app_core):
+            return False
+    return True
+
+
+def _iter_store_candidates(recommendation):
+    """Yield (app_id, app_name, from_store_alternative) pairs with valid Flathub IDs."""
+    emitted = False
+    for alt in recommendation.get("store_alternatives") or ():
+        if not isinstance(alt, dict):
+            continue
+        app_id = (alt.get("app_id") or "").strip()
+        app_name = (alt.get("app_name") or "").strip()
+        if app_id and APP_ID_RE.match(app_id) and app_name:
+            emitted = True
+            yield app_id, app_name, True
+
+    app_id = (recommendation.get("app_id") or "").strip()
+    if app_id and APP_ID_RE.match(app_id):
+        app_name = (recommendation.get("app_name") or recommendation.get("target") or "").strip()
+        if app_name or not emitted:
+            yield app_id, app_name or DEFAULT_APP_NAME, False
+
+
+def _score_rule_match(raw_query, base_query, norm_q, compact_q, q_tokens, alnum_len, recommendation):
+    """Return (score, match_kind) for a recommendation rule, or (0, None) if no match."""
+    aliases = _extract_rule_aliases(recommendation)
+
+    # 1. Exact normalized match against target, slash-part, vendor-stripped form, or store_aliases
+    for _norm_alias, compact_alias, _alias_tokens in aliases:
+        if compact_q == compact_alias:
+            return 100, "exact"
+
+    # 2. Existing filename regex match against synthetic .exe/.msi variants
+    rx = recommendation.get("pattern")
+    if isinstance(rx, str):
+        rx = re.compile(rx, re.IGNORECASE)
+    if rx is not None:
+        pattern_candidates = []
+        if _WINDOWS_EXT_RE.search(raw_query):
+            pattern_candidates.append(raw_query)
+        if base_query:
+            pattern_candidates.append(f"{base_query}.exe")
+            pattern_candidates.append(f"{base_query}.msi")
+        if compact_q and compact_q != base_query.lower():
+            pattern_candidates.append(f"{compact_q}.exe")
+            pattern_candidates.append(f"{compact_q}.msi")
+        for cand in pattern_candidates:
+            if rx.match(cand):
+                return 95, "pattern"
+
+    # 3. Contiguous whole-token span match (prevents mid-word false positives like 'word' in '1Password'
+    #    and skips single generic category nouns like 'app', 'pro', 'studio', 'player')
+    is_generic_single = len(q_tokens) == 1 and q_tokens[0] in _GENERIC_SINGLE_TOKENS
+    if alnum_len >= 3 and q_tokens and not is_generic_single:
+        q_len = len(q_tokens)
+        for _norm_alias, _compact_alias, alias_tokens in aliases:
+            if len(alias_tokens) >= q_len:
+                for i in range(len(alias_tokens) - q_len + 1):
+                    if alias_tokens[i:i + q_len] == q_tokens:
+                        return 88, "token"
+
+    # 4. Prefix match for queries with >= 4 alphanumeric characters (e.g. 'photosho', 'notepad')
+    if alnum_len >= 4 and not is_generic_single:
+        for _norm_alias, compact_alias, alias_tokens in aliases:
+            if compact_alias.startswith(compact_q):
+                return 75, "prefix"
+            if len(q_tokens) == 1 and any(tok.startswith(q_tokens[0]) for tok in alias_tokens):
+                return 75, "prefix"
+
+    return 0, None
+
+
+def search_recommendations(
+    query,
+    recommendations=None,
+    limit=DEFAULT_SEARCH_LIMIT,
+    alternatives_only=False,
+    translator=None,
+):
+    """Search Windows software rules and return native Flathub candidates as JSON-ready dict."""
+    raw_query = (query or "").strip()
+    clamped_limit = max(1, min(int(limit), MAX_SEARCH_LIMIT))
+    if not raw_query or len(raw_query) > MAX_QUERY_LENGTH or any(ord(ch) < 32 for ch in raw_query):
+        return {
+            "schema_version": SEARCH_SCHEMA_VERSION,
+            "query": raw_query[:MAX_QUERY_LENGTH],
+            "results": [],
+        }
+    base_query = _WINDOWS_EXT_RE.sub("", raw_query).strip()
+    norm_q = _normalize_search_text(base_query)
+    if _TRAILING_YEAR_RE.search(norm_q):
+        stripped_year = _TRAILING_YEAR_RE.sub("", norm_q).strip()
+        if _alnum_count(stripped_year) >= 2:
+            norm_q = stripped_year
+            base_query = _TRAILING_YEAR_RE.sub("", base_query).strip()
+    compact_q = norm_q.replace(" ", "")
+    alnum_len = _alnum_count(compact_q)
+
+    if alnum_len < 2:
+        return {
+            "schema_version": SEARCH_SCHEMA_VERSION,
+            "query": raw_query,
+            "results": [],
+        }
+
+    q_tokens = norm_q.split()
+    recs = get_recommendations() if recommendations is None else recommendations
+    tr = translator or _
+
+    scored_rows = []
+    for rule_idx, rec in enumerate(recs):
+        candidates = list(_iter_store_candidates(rec))
+        if not candidates:
+            continue
+
+        score, match_kind = _score_rule_match(
+            raw_query, base_query, norm_q, compact_q, q_tokens, alnum_len, rec
+        )
+        if score <= 0:
+            continue
+
+        target = rec.get("target") or ""
+        for alt_idx, (app_id, app_name, from_store_alt) in enumerate(candidates):
+            is_alt = _is_alternative_recommendation(rec, app_name, from_store_alternative=from_store_alt)
+            if alternatives_only and not is_alt:
+                continue
+
+            if from_store_alt:
+                effective_rec = {
+                    "target": target or app_name,
+                    "app_name": app_name,
+                    "template": "native_alternative",
+                }
+                template_name = "native_alternative"
+            else:
+                effective_rec = rec
+                template_name = rec.get("template", "native_app")
+
+            heading, reason = format_recommendation(effective_rec, translator=tr)
+            scored_rows.append((
+                (-score, 0 if is_alt else 1, rule_idx, alt_idx),
+                {
+                    "app_id": app_id,
+                    "app_name": app_name,
+                    "target": target or app_name,
+                    "template": template_name,
+                    "is_alternative": is_alt,
+                    "heading": heading,
+                    "reason": reason,
+                    "match_kind": match_kind,
+                    "score": score,
+                },
+            ))
+
+    scored_rows.sort(key=lambda item: item[0])
+
+    deduped = []
+    seen_ids = set()
+    for _sort_key, row in scored_rows:
+        if row["app_id"] in seen_ids:
+            continue
+        seen_ids.add(row["app_id"])
+        deduped.append(row)
+        if len(deduped) >= clamped_limit:
+            break
+
+    return {
+        "schema_version": SEARCH_SCHEMA_VERSION,
+        "query": raw_query,
+        "results": deduped,
+    }
 
 DEFAULT_BOTTLE_NAME = "Default"
 BOTTLES_CONFIGURATOR_PATHS = (
@@ -168,7 +492,7 @@ def is_bottles_installed():
     user_path = os.path.expanduser("~/.local/share/flatpak/app/com.usebottles.bottles")
     if os.path.isdir(sys_path) or os.path.isdir(user_path):
         return True
-    
+
     # Fallback to checking via flatpak CLI if custom installation path is used
     try:
         return subprocess.run(
@@ -183,379 +507,450 @@ def has_default_bottle():
     bottle_path = os.path.expanduser("~/.var/app/com.usebottles.bottles/data/bottles/bottles/" + DEFAULT_BOTTLE_NAME)
     return os.path.isdir(bottle_path)
 
-class RunnerApp(Adw.Application):
-    def __init__(self, exe_path):
-        super().__init__(application_id='com.anduinos.ExeRunner', flags=Gio.ApplicationFlags.NON_UNIQUE)
-        self.exe_path = exe_path
-        self.window = None
-        self.progress_running = False
-        self.start_time = 0
+def _create_runner_app(exe_path):
+    """Lazily import GTK4/Adwaita and build RunnerApp so headless CLI modes stay fast."""
+    import gi
+    gi.require_version('Gtk', '4.0')
+    gi.require_version('Adw', '1')
+    from gi.repository import Gtk, Adw, GLib, Gio, Pango
 
-    def do_activate(self):
-        if not self.window:
-            self.window = Adw.ApplicationWindow(application=self)
-            self.window.set_title(_("Windows Application Runner"))
-            self.window.set_default_size(500, 210)
-            
-            # Use a box for main layout
-            main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            self.window.set_content(main_box)
+    class RunnerApp(Adw.Application):
+        def __init__(self, target_exe_path):
+            super().__init__(application_id='com.anduinos.ExeRunner', flags=Gio.ApplicationFlags.NON_UNIQUE)
+            self.exe_path = target_exe_path
+            self.window = None
+            self.progress_running = False
+            self.start_time = 0
 
-            # Add header bar
-            header = Adw.HeaderBar()
-            main_box.append(header)
-            
-            def _start_normal_flow():
-                box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-                box.set_margin_top(24)
-                box.set_margin_bottom(24)
-                box.set_margin_start(24)
-                box.set_margin_end(24)
-                
-                main_box.append(box)
+        def do_activate(self):
+            if not self.window:
+                self.window = Adw.ApplicationWindow(application=self)
+                self.window.set_title(_("Windows Application Runner"))
+                self.window.set_default_size(500, 210)
 
-                # Title
-                header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-                header_box.set_halign(Gtk.Align.CENTER)
-                
-                self.title_label = Gtk.Label(label=_("Preparing environment..."))
-                self.title_label.add_css_class("title-2")
-                
-                header_box.append(self.title_label)
-                box.append(header_box)
+                # Use a box for main layout
+                main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+                self.window.set_content(main_box)
 
-                # Status Label
-                self.status_label = Gtk.Label(label=_("Checking system compatibility layer..."))
-                self.status_label.set_halign(Gtk.Align.CENTER)
-                self.status_label.set_justify(Gtk.Justification.CENTER)
-                self.status_label.set_wrap(True)
-                self.status_label.add_css_class("dim-label")
-                box.append(self.status_label)
+                # Add header bar
+                header = Adw.HeaderBar()
+                main_box.append(header)
 
-                # Progress Bar
-                self.progress_bar = Gtk.ProgressBar()
-                self.progress_bar.set_visible(False)
-                self.progress_bar.set_show_text(True)
-                box.append(self.progress_bar)
+                def _start_normal_flow():
+                    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+                    box.set_margin_top(24)
+                    box.set_margin_bottom(24)
+                    box.set_margin_start(24)
+                    box.set_margin_end(24)
 
-                # Action Buttons Box (Hidden initially)
-                self.action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-                self.action_box.set_halign(Gtk.Align.CENTER)
-                self.action_box.set_visible(False)
-                
-                self.cancel_btn = Gtk.Button(label=_("Cancel"))
-                self.cancel_btn.connect("clicked", lambda x: self.quit())
-                
-                self.confirm_btn = Gtk.Button(label=_("Install and Configure"))
-                self.confirm_btn.add_css_class("suggested-action")
-                self.confirm_btn.connect("clicked", self.on_confirm_install)
-                
-                self.action_box.append(self.cancel_btn)
-                self.action_box.append(self.confirm_btn)
-                box.append(self.action_box)
+                    main_box.append(box)
 
-                # Expander for advanced logs
-                expander = Gtk.Expander(label=_("Advanced Status and Logs"))
-                expander.set_vexpand(True)
-                
-                def on_expander_changed(exp, param):
-                    if not exp.get_expanded():
-                        self.window.set_default_size(450, 200)
-                expander.connect("notify::expanded", on_expander_changed)
-                
-                scrolled = Gtk.ScrolledWindow()
-                scrolled.set_min_content_height(150)
-                scrolled.set_vexpand(True)
-                scrolled.add_css_class("card")
-                
-                self.log_view = Gtk.TextView()
-                self.log_view.set_editable(False)
-                self.log_view.set_cursor_visible(False)
-                self.log_view.set_monospace(True)
-                self.log_view.set_margin_start(8)
-                self.log_view.set_margin_end(8)
-                self.log_view.set_margin_top(8)
-                self.log_view.set_margin_bottom(8)
-                self.log_buffer = self.log_view.get_buffer()
-                
-                scrolled.set_child(self.log_view)
-                expander.set_child(scrolled)
-                
-                box.append(expander)
-                
-                threading.Thread(target=self.check_environment, daemon=True).start()
+                    # Title
+                    header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+                    header_box.set_halign(Gtk.Align.CENTER)
 
-            filename = os.path.basename(self.exe_path)
-            matched_rec = None
-            for rec in SMART_RECOMMENDATIONS:
-                if rec["pattern"].match(filename):
-                    matched_rec = rec
+                    self.title_label = Gtk.Label(label=_("Preparing environment..."))
+                    self.title_label.add_css_class("title-2")
+
+                    header_box.append(self.title_label)
+                    box.append(header_box)
+
+                    # Status Label
+                    self.status_label = Gtk.Label(label=_("Checking system compatibility layer..."))
+                    self.status_label.set_halign(Gtk.Align.CENTER)
+                    self.status_label.set_justify(Gtk.Justification.CENTER)
+                    self.status_label.set_wrap(True)
+                    self.status_label.add_css_class("dim-label")
+                    box.append(self.status_label)
+
+                    # Progress Bar
+                    self.progress_bar = Gtk.ProgressBar()
+                    self.progress_bar.set_visible(False)
+                    self.progress_bar.set_show_text(True)
+                    box.append(self.progress_bar)
+
+                    # Action Buttons Box (Hidden initially)
+                    self.action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+                    self.action_box.set_halign(Gtk.Align.CENTER)
+                    self.action_box.set_visible(False)
+
+                    self.cancel_btn = Gtk.Button(label=_("Cancel"))
+                    self.cancel_btn.connect("clicked", lambda x: self.quit())
+
+                    self.confirm_btn = Gtk.Button(label=_("Install and Configure"))
+                    self.confirm_btn.add_css_class("suggested-action")
+                    self.confirm_btn.connect("clicked", self.on_confirm_install)
+
+                    self.action_box.append(self.cancel_btn)
+                    self.action_box.append(self.confirm_btn)
+                    box.append(self.action_box)
+
+                    # Expander for advanced logs
+                    expander = Gtk.Expander(label=_("Advanced Status and Logs"))
+                    expander.set_vexpand(True)
+
+                    def on_expander_changed(exp, param):
+                        if not exp.get_expanded():
+                            self.window.set_default_size(450, 200)
+                    expander.connect("notify::expanded", on_expander_changed)
+
+                    scrolled = Gtk.ScrolledWindow()
+                    scrolled.set_min_content_height(150)
+                    scrolled.set_vexpand(True)
+                    scrolled.add_css_class("card")
+
+                    self.log_view = Gtk.TextView()
+                    self.log_view.set_editable(False)
+                    self.log_view.set_cursor_visible(False)
+                    self.log_view.set_monospace(True)
+                    self.log_view.set_margin_start(8)
+                    self.log_view.set_margin_end(8)
+                    self.log_view.set_margin_top(8)
+                    self.log_view.set_margin_bottom(8)
+                    self.log_buffer = self.log_view.get_buffer()
+
+                    scrolled.set_child(self.log_view)
+                    expander.set_child(scrolled)
+
+                    box.append(expander)
+
+                    threading.Thread(target=self.check_environment, daemon=True).start()
+
+                filename = os.path.basename(self.exe_path)
+                matched_rec = None
+                for rec in get_recommendations():
+                    if rec["pattern"].match(filename):
+                        matched_rec = rec
+                        break
+
+                if matched_rec:
+                    self.window.present()
+                    heading, body = format_recommendation(matched_rec)
+                    dialog = Adw.MessageDialog(
+                        transient_for=self.window,
+                        heading=heading,
+                        body=body
+                    )
+                    dialog.add_response("cancel", _("Cancel"))
+                    dialog.add_response("continue", _("Force Run Anyway"))
+
+                    if "app_id" in matched_rec:
+                        app_name = matched_rec.get("app_name") or DEFAULT_APP_NAME
+                        btn_label = _("Get {}").format(app_name)
+                        dialog.add_response("install", btn_label)
+                        dialog.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
+                    elif "docs_url" in matched_rec:
+                        if matched_rec.get("template") == "web_app":
+                            docs_label = _("Open in Browser")
+                        else:
+                            docs_label = _("View Download Page")
+                        dialog.add_response("docs", docs_label)
+                        dialog.set_response_appearance("docs", Adw.ResponseAppearance.SUGGESTED)
+
+                    dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DEFAULT)
+                    dialog.set_response_appearance("continue", Adw.ResponseAppearance.DESTRUCTIVE)
+
+                    def on_dialog_response(dlg, response):
+                        if response == "install":
+                            Gio.AppInfo.launch_default_for_uri(f"appstream://{matched_rec['app_id']}", None)
+                            self.quit()
+                        elif response == "docs":
+                            Gio.AppInfo.launch_default_for_uri(matched_rec["docs_url"], None)
+                            self.quit()
+                        elif response == "continue":
+                            _start_normal_flow()
+                        else:
+                            self.quit()
+
+                    dialog.connect("response", on_dialog_response)
+                    dialog.present()
+                else:
+                    _start_normal_flow()
+                    self.window.present()
+
+        def log(self, text):
+            def _append():
+                end_iter = self.log_buffer.get_end_iter()
+                self.log_buffer.insert(end_iter, text + "\n")
+                # scroll to bottom
+                mark = self.log_buffer.create_mark(None, self.log_buffer.get_end_iter(), False)
+                self.log_view.scroll_to_mark(mark, 0.0, False, 0.0, 1.0)
+            GLib.idle_add(_append)
+
+        def set_status(self, title, subtitle, show_progress=False, restart_progress=False):
+            def _update():
+                self.title_label.set_label(title)
+                self.status_label.set_label(subtitle)
+                if show_progress:
+                    self.progress_bar.set_visible(True)
+                    if restart_progress:
+                        self.start_fake_progress()
+                else:
+                    self.progress_bar.set_visible(False)
+                    self.stop_fake_progress()
+            GLib.idle_add(_update)
+
+        def start_fake_progress(self):
+            self.start_time = time.time()
+            if not self.progress_running:
+                self.progress_running = True
+                threading.Thread(target=self._fake_progress_thread, daemon=True).start()
+
+        def stop_fake_progress(self):
+            self.progress_running = False
+
+        def _fake_progress_thread(self):
+            while self.progress_running:
+                time.sleep(0.03)  # ~30fps smooth update
+                if not self.progress_running:
                     break
 
-            if matched_rec:
-                self.window.present()
-                heading, body = format_recommendation(matched_rec)
-                dialog = Adw.MessageDialog(
-                    transient_for=self.window,
-                    heading=heading,
-                    body=body
-                )
-                dialog.add_response("cancel", _("Cancel"))
-                dialog.add_response("continue", _("Force Run Anyway"))
+                x = time.time() - self.start_time
+                if x <= 0: continue
 
-                if "app_id" in matched_rec:
-                    app_name = matched_rec.get("app_name") or DEFAULT_APP_NAME
-                    btn_label = _("Get {}").format(app_name)
-                    dialog.add_response("install", btn_label)
-                    dialog.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED)
-                elif "docs_url" in matched_rec:
-                    if matched_rec.get("template") == "web_app":
-                        docs_label = _("Open in Browser")
-                    else:
-                        docs_label = _("View Download Page")
-                    dialog.add_response("docs", docs_label)
-                    dialog.set_response_appearance("docs", Adw.ResponseAppearance.SUGGESTED)
+                k = 5.0
+                denom = x - k * k
+                if abs(denom) < 0.001:
+                    denom = 0.001 if denom >= 0 else -0.001
 
-                dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DEFAULT)
-                dialog.set_response_appearance("continue", Adw.ResponseAppearance.DESTRUCTIVE)
+                y = 100.0 * (x - k * math.sqrt(x)) / denom
+                if y < 0: y = 0
+                if y > 99.99: y = 99.99
 
-                def on_dialog_response(dlg, response):
-                    if response == "install":
-                        Gio.AppInfo.launch_default_for_uri(f"appstream://{matched_rec['app_id']}", None)
-                        self.quit()
-                    elif response == "docs":
-                        Gio.AppInfo.launch_default_for_uri(matched_rec["docs_url"], None)
-                        self.quit()
-                    elif response == "continue":
-                        _start_normal_flow()
-                    else:
-                        self.quit()
-                
-                dialog.connect("response", on_dialog_response)
-                dialog.present()
-            else:
-                _start_normal_flow()
-                self.window.present()
+                GLib.idle_add(self._update_progress_ui, y)
 
-    def log(self, text):
-        def _append():
-            end_iter = self.log_buffer.get_end_iter()
-            self.log_buffer.insert(end_iter, text + "\n")
-            # scroll to bottom
-            mark = self.log_buffer.create_mark(None, self.log_buffer.get_end_iter(), False)
-            self.log_view.scroll_to_mark(mark, 0.0, False, 0.0, 1.0)
-        GLib.idle_add(_append)
+        def _update_progress_ui(self, y):
+            self.progress_bar.set_fraction(y / 100.0)
+            self.progress_bar.set_text(f"{y:.2f}%")
+            return False
 
-    def set_status(self, title, subtitle, show_progress=False, restart_progress=False):
-        def _update():
-            self.title_label.set_label(title)
-            self.status_label.set_label(subtitle)
-            if show_progress:
-                self.progress_bar.set_visible(True)
-                if restart_progress:
-                    self.start_fake_progress()
-            else:
-                self.progress_bar.set_visible(False)
-                self.stop_fake_progress()
-        GLib.idle_add(_update)
+        def prompt_install(self):
+            def _update():
+                self.action_box.set_visible(True)
+                self.set_status(_("Windows Compatibility Environment Required"), _("The system is not configured with the Bottles compatibility layer.") + "\n" + _("Would you like to automatically download and install it? This may take a few minutes."), show_progress=False)
+            GLib.idle_add(_update)
 
-    def start_fake_progress(self):
-        self.start_time = time.time()
-        if not self.progress_running:
-            self.progress_running = True
-            threading.Thread(target=self._fake_progress_thread, daemon=True).start()
+        def on_confirm_install(self, btn):
+            self.action_box.set_visible(False)
+            self.set_status(_("Preparing..."), _("About to start downloading Bottles..."), show_progress=True, restart_progress=True)
+            threading.Thread(target=self.do_install, daemon=True).start()
 
-    def stop_fake_progress(self):
-        self.progress_running = False
+        def run_subprocess(self, cmd_list):
+            self.log(_("==> Executing command: {}").format(' '.join(cmd_list)))
+            process = subprocess.Popen(cmd_list, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+            for line in process.stdout:
+                self.log(line.strip())
+            process.wait()
+            return process.returncode
 
-    def _fake_progress_thread(self):
-        while self.progress_running:
-            time.sleep(0.03)  # ~30fps smooth update
-            if not self.progress_running:
-                break
-            
-            x = time.time() - self.start_time
-            if x <= 0: continue
-            
-            k = 5.0
-            denom = x - k * k
-            if abs(denom) < 0.001:
-                denom = 0.001 if denom >= 0 else -0.001
-                
-            y = 100.0 * (x - k * math.sqrt(x)) / denom
-            if y < 0: y = 0
-            if y > 99.99: y = 99.99
-            
-            GLib.idle_add(self._update_progress_ui, y)
+        def check_environment(self):
+            self.log(_("Checking Bottles installation status via filesystem..."))
+            if not is_bottles_installed():
+                self.log(_("Bottles installation not found."))
+                self.prompt_install()
+                return
 
-    def _update_progress_ui(self, y):
-        self.progress_bar.set_fraction(y / 100.0)
-        self.progress_bar.set_text(f"{y:.2f}%")
-        return False
+            self.log(_("Checking if Default bottle exists via filesystem..."))
+            if not has_default_bottle():
+                self.log(_("Default bottle not found."))
+                self.prompt_install()
+                return
 
-    def prompt_install(self):
-        def _update():
-            self.action_box.set_visible(True)
-            self.set_status(_("Windows Compatibility Environment Required"), _("The system is not configured with the Bottles compatibility layer.") + "\n" + _("Would you like to automatically download and install it? This may take a few minutes."), show_progress=False)
-        GLib.idle_add(_update)
+            self.log(_("Compatibility layer is ready, preparing to start program..."))
+            self.set_status(_("Starting program..."), _("Configuring runtime environment, please wait..."), show_progress=True, restart_progress=True)
+            self.start_exe()
 
-    def on_confirm_install(self, btn):
-        self.action_box.set_visible(False)
-        self.set_status(_("Preparing..."), _("About to start downloading Bottles..."), show_progress=True, restart_progress=True)
-        threading.Thread(target=self.do_install, daemon=True).start()
+        def do_install(self):
+            self.set_status(_("Installing Environment"), _("Downloading and installing Bottles via Flatpak..."), show_progress=True)
 
-    def run_subprocess(self, cmd_list):
-        self.log(_("==> Executing command: {}").format(' '.join(cmd_list)))
-        process = subprocess.Popen(cmd_list, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-        for line in process.stdout:
-            self.log(line.strip())
-        process.wait()
-        return process.returncode
+            # Ensure Flathub remote exists before installing
+            self.run_subprocess(["flatpak", "remote-add", "--if-not-exists", "--system", "flathub", "https://dl.flathub.org/repo/flathub.flatpakrepo"])
 
-    def check_environment(self):
-        self.log(_("Checking Bottles installation status via filesystem..."))
-        if not is_bottles_installed():
-            self.log(_("Bottles installation not found."))
-            self.prompt_install()
-            return
-            
-        self.log(_("Checking if Default bottle exists via filesystem..."))
-        if not has_default_bottle():
-            self.log(_("Default bottle not found."))
-            self.prompt_install()
-            return
-            
-        self.log(_("Compatibility layer is ready, preparing to start program..."))
-        self.set_status(_("Starting program..."), _("Configuring runtime environment, please wait..."), show_progress=True, restart_progress=True)
-        self.start_exe()
+            code = self.run_subprocess(["flatpak", "install", "--system", "-y", "flathub", "com.usebottles.bottles"])
+            if code != 0:
+                self.set_status(_("Installation Failed"), _("An error occurred while installing Bottles. Please expand advanced status to view logs."), show_progress=False)
+                return
 
-    def do_install(self):
-        self.set_status(_("Installing Environment"), _("Downloading and installing Bottles via Flatpak..."), show_progress=True)
-        
-        # Ensure Flathub remote exists before installing
-        self.run_subprocess(["flatpak", "remote-add", "--if-not-exists", "--system", "flathub", "https://dl.flathub.org/repo/flathub.flatpakrepo"])
-        
-        code = self.run_subprocess(["flatpak", "install", "--system", "-y", "flathub", "com.usebottles.bottles"])
-        if code != 0:
-            self.set_status(_("Installation Failed"), _("An error occurred while installing Bottles. Please expand advanced status to view logs."), show_progress=False)
-            return
-            
-        self.set_status(_("Configuring Bottle"), _("Initializing Windows virtual bottle (Default)..."), show_progress=True)
-        code = self.run_subprocess(["flatpak", "run", "--branch=stable", "--command=bottles-cli", "com.usebottles.bottles", "new", "--bottle-name", DEFAULT_BOTTLE_NAME, "--environment", "application"])
-        
-        if code != 0:
-            self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
-            return
-            
-        self.set_status(_("Configuring Fonts"), _("Installing core fonts to prevent text rendering issues..."), show_progress=True)
-        configurator_path = find_bottles_configurator()
-        if configurator_path is None:
-            self.log("Bottles configurator helper was not found.")
-            self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
-            return
+            self.set_status(_("Configuring Bottle"), _("Initializing Windows virtual bottle (Default)..."), show_progress=True)
+            code = self.run_subprocess(["flatpak", "run", "--branch=stable", "--command=bottles-cli", "com.usebottles.bottles", "new", "--bottle-name", DEFAULT_BOTTLE_NAME, "--environment", "application"])
 
-        sandbox_dir = os.path.expanduser("~/.var/app/com.usebottles.bottles")
-        os.makedirs(sandbox_dir, exist_ok=True)
-        descriptor, sandbox_script = tempfile.mkstemp(
-            prefix="anduinos-configure-bottles-",
-            suffix=".py",
-            dir=sandbox_dir,
-        )
-        os.close(descriptor)
-        shutil.copyfile(configurator_path, sandbox_script)
+            if code != 0:
+                self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
+                return
 
-        try:
-            code = self.run_subprocess([
-                "flatpak", "run", "--command=python3", "com.usebottles.bottles",
-                sandbox_script, DEFAULT_BOTTLE_NAME,
-            ])
-        finally:
+            self.set_status(_("Configuring Fonts"), _("Installing core fonts to prevent text rendering issues..."), show_progress=True)
+            configurator_path = find_bottles_configurator()
+            if configurator_path is None:
+                self.log("Bottles configurator helper was not found.")
+                self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
+                return
+
+            sandbox_dir = os.path.expanduser("~/.var/app/com.usebottles.bottles")
+            os.makedirs(sandbox_dir, exist_ok=True)
+            descriptor, sandbox_script = tempfile.mkstemp(
+                prefix="anduinos-configure-bottles-",
+                suffix=".py",
+                dir=sandbox_dir,
+            )
+            os.close(descriptor)
+            shutil.copyfile(configurator_path, sandbox_script)
+
             try:
-                os.remove(sandbox_script)
-            except OSError:
-                pass
+                code = self.run_subprocess([
+                    "flatpak", "run", "--command=python3", "com.usebottles.bottles",
+                    sandbox_script, DEFAULT_BOTTLE_NAME,
+                ])
+            finally:
+                try:
+                    os.remove(sandbox_script)
+                except OSError:
+                    pass
 
-        if code != 0:
-            self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
-            return
+            if code != 0:
+                self.set_status(_("Configuration Failed"), _("An error occurred while initializing the bottle. Please expand advanced status to view logs."), show_progress=False)
+                return
 
-        self.log(_("Installation and configuration complete!"))
-        self.set_status(_("Starting program"), _("Bottle is ready, about to launch application..."), show_progress=True)
-        self.start_exe()
+            self.log(_("Installation and configuration complete!"))
+            self.set_status(_("Starting program"), _("Bottle is ready, about to launch application..."), show_progress=True)
+            self.start_exe()
 
-    def start_exe(self):
-        self.log(_("Preparing to launch EXE: {}").format(self.exe_path))
-        
-        cmd = [
-            "flatpak", "run", "--branch=stable", "--filesystem=host", "--command=bottles-cli", "com.usebottles.bottles",
-            "run", "-b", DEFAULT_BOTTLE_NAME, "-e", self.exe_path
-        ]
-        self.log("==> " + " ".join(cmd))
-        
-        log_dir = os.path.expanduser("~/.cache/anduinos/exe-runner/")
-        os.makedirs(log_dir, exist_ok=True)
-        self.log_file_path = os.path.join(log_dir, f"anduinos-exe-runner-{os.getpid()}.log")
-        self.log_file = open(self.log_file_path, "w")
+        def start_exe(self):
+            self.log(_("Preparing to launch EXE: {}").format(self.exe_path))
 
-        try:
-            self.run_process = subprocess.Popen(cmd, stdout=self.log_file, stderr=subprocess.STDOUT, start_new_session=True)
-            self.log(_("Process successfully started in the background, listening to logs..."))
-        except Exception as e:
-            self.log(_("Launch failed: {}").format(e))
-            self.set_status(_("Launch Failed"), _("Unable to start program, please check advanced logs."), show_progress=False)
-            return
+            cmd = [
+                "flatpak", "run", "--branch=stable", "--filesystem=host", "--command=bottles-cli", "com.usebottles.bottles",
+                "run", "-b", DEFAULT_BOTTLE_NAME, "-e", self.exe_path
+            ]
+            self.log("==> " + " ".join(cmd))
 
-        def _monitor():
-            with open(self.log_file_path, "r") as f:
-                elapsed_time = 0
-                while True:
-                    line = f.readline()
-                    if line:
-                        self.log(line.strip())
-                    else:
-                        ret = self.run_process.poll()
-                        if ret is not None:
-                            break
-                        time.sleep(0.1)
-                        elapsed_time += 0.1
-                        
-                        # 如果程序稳定运行超过 5 秒且没有闪退，我们认为启动成功，关闭启动器窗口
-                        if elapsed_time >= 5.0:
-                            self.log("=========================================")
-                            self.log(_("Launcher mission complete, program is running in the background."))
-                            self.log(_("Automatically hiding launcher window, enjoy!"))
-                            time.sleep(1.0)
-                            def _close():
-                                if self.window: self.window.close()
-                                self.quit()
-                                return False
-                            GLib.idle_add(_close)
-                            # 窗口虽然关闭，主进程依然会随着 bottles-cli 的结束而自然退出（如果想彻底脱离可以不做限制，但这里我们可以直接 return）
-                            return
+            log_dir = os.path.expanduser("~/.cache/anduinos/exe-runner/")
+            os.makedirs(log_dir, exist_ok=True)
+            self.log_file_path = os.path.join(log_dir, f"anduinos-exe-runner-{os.getpid()}.log")
+            self.log_file = open(self.log_file_path, "w")
 
-            ret = self.run_process.returncode
-            if ret != 0:
-                self.log("=========================================")
-                self.log(_("Process terminated abnormally (exit code {}).").format(ret))
-                self.set_status(_("Launch Exception"), _("Launch or configuration failed, please check advanced logs."), show_progress=False)
-            else:
-                self.log(_("Process finished normally."))
-                time.sleep(2)
-                def _close2():
-                    if self.window: self.window.close()
-                    self.quit()
-                    return False
-                GLib.idle_add(_close2)
+            try:
+                self.run_process = subprocess.Popen(cmd, stdout=self.log_file, stderr=subprocess.STDOUT, start_new_session=True)
+                self.log(_("Process successfully started in the background, listening to logs..."))
+            except Exception as e:
+                self.log(_("Launch failed: {}").format(e))
+                self.set_status(_("Launch Failed"), _("Unable to start program, please check advanced logs."), show_progress=False)
+                return
 
-        threading.Thread(target=_monitor, daemon=True).start()
+            def _monitor():
+                with open(self.log_file_path, "r") as f:
+                    elapsed_time = 0
+                    while True:
+                        line = f.readline()
+                        if line:
+                            self.log(line.strip())
+                        else:
+                            ret = self.run_process.poll()
+                            if ret is not None:
+                                break
+                            time.sleep(0.1)
+                            elapsed_time += 0.1
 
-def main():
-    if len(sys.argv) < 2:
+                            # 如果程序稳定运行超过 5 秒且没有闪退，我们认为启动成功，关闭启动器窗口
+                            if elapsed_time >= 5.0:
+                                self.log("=========================================")
+                                self.log(_("Launcher mission complete, program is running in the background."))
+                                self.log(_("Automatically hiding launcher window, enjoy!"))
+                                time.sleep(1.0)
+                                def _close():
+                                    if self.window: self.window.close()
+                                    self.quit()
+                                    return False
+                                GLib.idle_add(_close)
+                                # 窗口虽然关闭，主进程依然会随着 bottles-cli 的结束而自然退出（如果想彻底脱离可以不做限制，但这里我们可以直接 return）
+                                return
+
+                ret = self.run_process.returncode
+                if ret != 0:
+                    self.log("=========================================")
+                    self.log(_("Process terminated abnormally (exit code {}).").format(ret))
+                    self.set_status(_("Launch Exception"), _("Launch or configuration failed, please check advanced logs."), show_progress=False)
+                else:
+                    self.log(_("Process finished normally."))
+                    time.sleep(2)
+                    def _close2():
+                        if self.window: self.window.close()
+                        self.quit()
+                        return False
+                    GLib.idle_add(_close2)
+
+            threading.Thread(target=_monitor, daemon=True).start()
+
+    return RunnerApp(exe_path)
+
+
+def _parse_search_cli(argv):
+    """Parse --search-json mode flags; return (query, limit, alternatives_only) or None."""
+    if not any(arg == "--search-json" or arg.startswith("--search-json=") for arg in argv):
+        return None
+
+    query = None
+    limit = DEFAULT_SEARCH_LIMIT
+    alternatives_only = False
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--search-json":
+            if i + 1 >= len(argv):
+                print("Usage: anduinos-exe-runner --search-json <query> [--limit N] [--alternatives-only]", file=sys.stderr)
+                sys.exit(2)
+            query = argv[i + 1]
+            i += 2
+        elif arg.startswith("--search-json="):
+            query = arg.split("=", 1)[1]
+            i += 1
+        elif arg == "--limit":
+            if i + 1 >= len(argv):
+                print("Missing value for --limit", file=sys.stderr)
+                sys.exit(2)
+            try:
+                limit = int(argv[i + 1])
+            except ValueError:
+                print(f"Invalid --limit value: {argv[i + 1]}", file=sys.stderr)
+                sys.exit(2)
+            i += 2
+        elif arg.startswith("--limit="):
+            raw_limit = arg.split("=", 1)[1]
+            try:
+                limit = int(raw_limit)
+            except ValueError:
+                print(f"Invalid --limit value: {raw_limit}", file=sys.stderr)
+                sys.exit(2)
+            i += 1
+        elif arg == "--alternatives-only":
+            alternatives_only = True
+            i += 1
+        else:
+            print(f"Unknown option in --search-json mode: {arg}", file=sys.stderr)
+            sys.exit(2)
+
+    return query, limit, alternatives_only
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else list(argv)
+
+    search_req = _parse_search_cli(args)
+    if search_req is not None:
+        query, limit, alternatives_only = search_req
+        payload = search_recommendations(
+            query,
+            limit=limit,
+            alternatives_only=alternatives_only,
+        )
+        print(json.dumps(payload, ensure_ascii=False))
+        sys.exit(0)
+
+    if not args:
         if is_bottles_installed():
             subprocess.Popen(["flatpak", "run", "com.usebottles.bottles"])
         sys.exit(0)
-        
-    exe_path = os.path.abspath(sys.argv[1])
+
+    exe_path = os.path.abspath(args[0])
     if not os.path.isfile(exe_path):
         print(f"File not found: {exe_path}", file=sys.stderr)
         sys.exit(1)
@@ -568,8 +963,9 @@ def main():
         )
         sys.exit(2)
 
-    app = RunnerApp(exe_path)
+    app = _create_runner_app(exe_path)
     app.run(None)
+
 
 if __name__ == "__main__":
     main()
