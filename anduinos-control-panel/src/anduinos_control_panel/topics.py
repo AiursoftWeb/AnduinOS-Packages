@@ -331,7 +331,7 @@ def topics() -> tuple[ControlPanelTopic, ...]:
             N_("Review and remove installed applications"),
             ("uninstall", "remove", "application", "software", "卸载", "删除", "应用"),
             "org.gnome.Software",
-            command=("gnome-software", "--mode=installed"),
+            handler="uninstall-applications",
         ),
         _topic(
             "programs.permissions",

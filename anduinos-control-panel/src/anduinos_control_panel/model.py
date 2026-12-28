@@ -29,6 +29,8 @@ Runner = Callable[..., subprocess.CompletedProcess[str]]
 
 BOTTLES_APP_ID = "com.usebottles.bottles"
 DEJA_DUP_APP_ID = "org.gnome.DejaDup"
+GNOME_SOFTWARE_EXECUTABLE = "gnome-software"
+ANDUINOS_STORE_EXECUTABLE = "anduinos-store"
 SNAPSHOT_PACKAGE = "anduinos-btrfs-snapshots-manager"
 OFFLINE_UPDATER_PACKAGE = "anduinos-offline-updater"
 VOICE_TYPING_PACKAGE = "anduinos-whisper-gtk"
@@ -105,6 +107,37 @@ def command_available(command: str) -> bool:
     """Return whether *command* can be launched from PATH."""
 
     return shutil.which(command) is not None
+
+
+def store_installed_apps_command(
+    which: Callable[[str], str | None] | None = None,
+) -> list[str]:
+    """Return the command to open the installed applications view.
+
+    Prefer GNOME Software when present so existing 2.0/2.1 desktops see zero
+    behavior change; seamlessly fall back to anduinos-store when installed.
+    """
+
+    resolve = shutil.which if which is None else which
+    if resolve(GNOME_SOFTWARE_EXECUTABLE):
+        return [GNOME_SOFTWARE_EXECUTABLE, "--mode=installed"]
+    if resolve(ANDUINOS_STORE_EXECUTABLE):
+        return [ANDUINOS_STORE_EXECUTABLE, "--page=installed"]
+    return [GNOME_SOFTWARE_EXECUTABLE, "--mode=installed"]
+
+
+def store_details_command(
+    software_id: str,
+    which: Callable[[str], str | None] | None = None,
+) -> list[str]:
+    """Return the command to open *software_id* in the active app store."""
+
+    resolve = shutil.which if which is None else which
+    if resolve(GNOME_SOFTWARE_EXECUTABLE):
+        return [GNOME_SOFTWARE_EXECUTABLE, f"--details={software_id}"]
+    if resolve(ANDUINOS_STORE_EXECUTABLE):
+        return [ANDUINOS_STORE_EXECUTABLE, f"--details={software_id}"]
+    return [GNOME_SOFTWARE_EXECUTABLE, f"--details={software_id}"]
 
 
 def package_installed(package: str, runner: Runner = subprocess.run) -> bool:

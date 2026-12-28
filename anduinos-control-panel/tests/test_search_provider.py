@@ -175,6 +175,23 @@ class SearchProviderTests(unittest.TestCase):
                 _activation_arguments("hardware.scanners"), ["simple-scan"]
             )
 
+    def test_uninstall_applications_result_routes_to_active_store(self):
+        cases = [
+            ({"gnome-software"}, ["gnome-software", "--mode=installed"]),
+            ({"gnome-software", "anduinos-store"}, ["gnome-software", "--mode=installed"]),
+            ({"anduinos-store"}, ["anduinos-store", "--page=installed"]),
+            (set(), ["gnome-software", "--mode=installed"]),
+        ]
+        for available, expected in cases:
+            with self.subTest(available=sorted(available)):
+                with patch(
+                    "anduinos_control_panel.search_provider.shutil.which",
+                    side_effect=lambda cmd, av=available: f"/usr/bin/{cmd}" if cmd in av else None,
+                ):
+                    self.assertEqual(
+                        _activation_arguments("programs.uninstall"), expected
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

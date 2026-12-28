@@ -45,6 +45,8 @@ from .model import (
     read_boot_display_state,
     read_grub_display_mode,
     request_special_reboot,
+    store_details_command,
+    store_installed_apps_command,
 )
 from .topics import ControlPanelTopic, get_topic, topics
 from .software_sources import SoftwareSourceWindow
@@ -912,6 +914,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         handlers: dict[str, Callable[[], None]] = {
             "boot-settings": self._show_boot_settings,
             "software-source": self._open_software_source,
+            "uninstall-applications": self._open_uninstall_applications,
             "voice-typing": self._open_voice_typing,
             "flatseal": self._open_flatseal,
             "bash-predictions": self._open_bash_predictions,
@@ -951,6 +954,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
             self._software_source_window.connect("close-request", closed)
         self._software_source_window.present()
+
+    def _open_uninstall_applications(self) -> None:
+        self._launch(store_installed_apps_command())
 
     def _append_category(
         self,
@@ -2282,7 +2288,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         dialog.connect(
             "response",
             lambda _dialog, response: self._launch(
-                ["gnome-software", f"--details={software_id}"]
+                store_details_command(software_id)
             )
             if response == "store"
             else None,
