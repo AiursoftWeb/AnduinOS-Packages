@@ -39,9 +39,11 @@
     <Dependency Include="gir1.2-adw-1" />
     <Dependency Include="gnome-control-center" />
     <!-- Satisfied by either gnome-software (2.0/2.1 default) or anduinos-store.
-         Keep gnome-software first so 2.0/2.1 upgrades stay completely untouched
-         while allowing opt-in replacement without removing Control Panel. -->
+         Keep gnome-software first and explicitly recommended on 2.0/2.1 suites
+         so legacy ISO builds and upgrades stay untouched while allowing opt-in
+         replacement without removing Control Panel. -->
     <Dependency Include="gnome-software | anduinos-store" />
+    <Recommend Include="gnome-software" Condition="'$(Suite)' == 'resolute-addon' or '$(Suite)' == 'stonking-addon'" />
     <Dependency Include="flatpak" />
     <Dependency Include="pkexec" />
     <!-- Satisfied by BOTH Ubuntu upstream grub2-common AND anduinos-grub (via Provides).

@@ -132,6 +132,11 @@ class PackageTests(unittest.TestCase):
         }
         self.assertIn("gnome-software | anduinos-store", deps)
         self.assertNotIn("gnome-software", deps)
+        rec = package.find(".//Recommend[@Include='gnome-software']")
+        self.assertIsNotNone(rec)
+        condition = rec.attrib.get("Condition", "")
+        self.assertIn("resolute-addon", condition)
+        self.assertIn("stonking-addon", condition)
 
     def test_about_anduinos_depends_on_license_client_and_launches_aosver(self):
         package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
