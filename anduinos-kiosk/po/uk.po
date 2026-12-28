@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:53+0000\n"
+"POT-Creation-Date: 2026-12-28 21:51+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Ukrainian <anduin@aiursoft.com>\n"
@@ -22,48 +22,47 @@ msgstr ""
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · КІОСК"
 
-#: src/anduinos_kiosk/gui.py:301
+#: src/anduinos_kiosk/gui.py:308
 #, no-python-format
 msgid "Account & Launch"
 msgstr "Обліковий запис і запуск"
 
-#: src/anduinos_kiosk/gui.py:1519
+#: src/anduinos_kiosk/gui.py:1557
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Ізоляція облікового запису, пароль виходу та запуск"
 
-#: src/anduinos_kiosk/gui.py:647
+#: src/anduinos_kiosk/gui.py:655
 #, no-python-format
 msgid "Active Kiosk Session"
 msgstr "Активний сеанс кіоску"
 
-#: src/anduinos_kiosk/gui.py:388
+#: src/anduinos_kiosk/gui.py:395
 #, no-python-format
 msgid "Advanced Mode"
 msgstr "Розширений режим"
 
-#: src/anduinos_kiosk/gui.py:1120
+#: src/anduinos_kiosk/gui.py:1148
 #, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Розширений захист сховища та політика живлення"
 
-#: src/anduinos_kiosk/gui.py:1460
+#: src/anduinos_kiosk/gui.py:1495
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Додатково: примітиви виконання"
 
-#: src/anduinos_kiosk/gui.py:1209
+#: src/anduinos_kiosk/gui.py:978
 #, no-python-format
-msgid "Allows sleep when unplugged while staying awake on external power"
-msgstr ""
-"Дозволяє сон від батареї та залишається активним від зовнішнього живлення"
+msgid "All locks run in RAM; exit restores everything untouched"
+msgstr "Усі обмеження працюють в ОЗП; вихід повертає все без змін"
 
-#: src/anduinos_kiosk/gui.py:602 src/anduinos_kiosk/gui.py:935
+#: src/anduinos_kiosk/gui.py:610 src/anduinos_kiosk/gui.py:943
 #, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:606
+#: src/anduinos_kiosk/gui.py:614
 #, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "Потрібен AnduinOS 2 Pro"
@@ -77,53 +76,45 @@ msgstr ""
 "Для налаштування режиму кіоску потрібна активація AnduinOS 2 Pro. Відкрийте "
 "«Про AnduinOS» (aosver), щоб активувати."
 
-#: src/anduinos_kiosk/gui.py:844
+#: src/anduinos_kiosk/gui.py:852
 #, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Режим кіоску"
 
-#: src/anduinos_kiosk/gui.py:1427
+#: src/anduinos_kiosk/gui.py:1437
 #, no-python-format
 msgid "Application Settings"
 msgstr "Параметри застосунку"
 
-#: src/anduinos_kiosk/gui.py:1235
+#: src/anduinos_kiosk/gui.py:2088
 #, no-python-format
-msgid "Applied via non-mutating RAM DCONF_PROFILE overlay"
-msgstr "Застосовується через незмінне накладання DCONF_PROFILE в ОЗП"
+msgid "At least 4 characters required"
+msgstr "Потрібно щонайменше 4 символи"
 
-#: src/anduinos_kiosk/gui.py:1449
+#: src/anduinos_kiosk/gui.py:1479
 #, no-python-format
 msgid ""
-"Auto-logs into the dedicated non-sudo user. Reopen Kiosk Mode from the app "
-"menu anytime to exit."
+"Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
+"account"
 msgstr ""
-"Автоматичний вхід під окремим користувачем без sudo. Щоб вийти, будь-коли "
-"відкрийте «Режим кіоску» з меню програм."
+"Автовхід у чистий обмежений GNOME під окремим обліковим записом без sudo"
 
-#: src/anduinos_kiosk/gui.py:1121
+#: src/anduinos_kiosk/gui.py:1149
 #, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "Налаштовується автоматично обраним профілем — розгорніть для змін"
 
-#: src/anduinos_kiosk/gui.py:1138
-#, no-python-format
-msgid "Automatically snapshots /@root when enabling; resets cleanly every boot"
-msgstr ""
-"Автоматично створює знімок /@root при ввімкненні та чисто скидає систему "
-"щоразу при завантаженні"
-
-#: src/anduinos_kiosk/gui.py:889
+#: src/anduinos_kiosk/gui.py:897
 #, no-python-format
 msgid "Back"
 msgstr "Назад"
 
-#: src/anduinos_kiosk/gui.py:330
+#: src/anduinos_kiosk/gui.py:337
 #, no-python-format
 msgid "Background audio playback"
 msgstr "Фонове відтворення аудіо"
 
-#: src/anduinos_kiosk/gui.py:947
+#: src/anduinos_kiosk/gui.py:955
 #, no-python-format
 msgid ""
 "Boot directly into your chosen web dashboard, video signage, game console, "
@@ -136,12 +127,17 @@ msgstr ""
 "стільниці. Натисніть Ctrl+Shift+F9 (або відкрийте «Режим кіоску» з меню) "
 "будь-коли, щоб повернутися."
 
-#: src/anduinos_kiosk/gui.py:688
+#: src/anduinos_kiosk/gui.py:1413
+#, no-python-format
+msgid "Browse Folder…"
+msgstr "Вибрати теку…"
+
+#: src/anduinos_kiosk/gui.py:696
 #, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Відкат до еталонного знімка системи Btrfs"
 
-#: src/anduinos_kiosk/gui.py:2002
+#: src/anduinos_kiosk/gui.py:2128
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Відкат системного знімка Btrfs"
@@ -151,47 +147,47 @@ msgstr "Відкат системного знімка Btrfs"
 msgid "Cancel"
 msgstr "Скасувати"
 
-#: src/anduinos_kiosk/gui.py:1593
+#: src/anduinos_kiosk/gui.py:1631
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Вибрати аватар"
 
-#: src/anduinos_kiosk/gui.py:1012
+#: src/anduinos_kiosk/gui.py:1040
 #, no-python-format
 msgid "Choose Protection & Operating Mode"
 msgstr "Виберіть захист і режим роботи"
 
-#: src/anduinos_kiosk/gui.py:344
+#: src/anduinos_kiosk/gui.py:351
 #, no-python-format
 msgid "Clean restricted GNOME"
 msgstr "Чистий обмежений GNOME"
 
-#: src/anduinos_kiosk/gui.py:1483
+#: src/anduinos_kiosk/gui.py:1518
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Життєвий цикл команди"
 
-#: src/anduinos_kiosk/gui.py:1499
+#: src/anduinos_kiosk/gui.py:1534
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Команда для виконання"
 
-#: src/anduinos_kiosk/gui.py:2038
+#: src/anduinos_kiosk/gui.py:2164
 #, no-python-format
 msgid "Completed"
 msgstr "Завершено"
 
-#: src/anduinos_kiosk/gui.py:351
+#: src/anduinos_kiosk/gui.py:358
 #, no-python-format
 msgid "Configure desktop shell, command & lifecycle directly"
 msgstr "Пряме налаштування оболонки, команди та життєвого циклу"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1667
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Підтвердьте пароль виходу"
 
-#: src/anduinos_kiosk/gui.py:1904
+#: src/anduinos_kiosk/gui.py:1987
 #, no-python-format
 msgid "Could not create user."
 msgstr "Не вдалося створити користувача."
@@ -201,113 +197,87 @@ msgstr "Не вдалося створити користувача."
 msgid "Could not reach Kiosk exit service"
 msgstr "Не вдалося зв'язатися зі службою виходу з кіоску"
 
-#: src/anduinos_kiosk/gui.py:1606
+#: src/anduinos_kiosk/gui.py:1644
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Створити користувача без sudo"
 
-#: src/anduinos_kiosk/gui.py:1546
+#: src/anduinos_kiosk/gui.py:1584
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Створити нового користувача кіоску без пароля"
 
-#: src/anduinos_kiosk/gui.py:1900
+#: src/anduinos_kiosk/gui.py:1983
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Створено користувача без sudo «{u}»."
 
-#: src/anduinos_kiosk/gui.py:670
+#: src/anduinos_kiosk/gui.py:678
 #, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "Поточна конфігурація кіоску"
 
-#: src/anduinos_kiosk/gui.py:2044
+#: src/anduinos_kiosk/gui.py:2170
 #, no-python-format
 msgid "Current step"
 msgstr "Поточний крок"
 
-#: src/anduinos_kiosk/gui.py:350
+#: src/anduinos_kiosk/gui.py:357
 #, no-python-format
 msgid "Custom Command"
 msgstr "Власна команда"
 
-#: src/anduinos_kiosk/gui.py:1536
+#: src/anduinos_kiosk/gui.py:1574
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Окремий користувач кіоску без sudo"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:704
 #, no-python-format
 msgid "Dedicated User"
 msgstr "Окремий користувач"
 
-#: src/anduinos_kiosk/gui.py:1467
+#: src/anduinos_kiosk/gui.py:1502
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Середовище стільниці"
 
-#: src/anduinos_kiosk/gui.py:1491 src/anduinos_kiosk/gui.py:1642
+#: src/anduinos_kiosk/gui.py:1526 src/anduinos_kiosk/gui.py:1687
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Лише стільниця"
 
-#: src/anduinos_kiosk/gui.py:376 src/anduinos_kiosk/gui.py:968
+#: src/anduinos_kiosk/gui.py:383
 #, no-python-format
 msgid "Digital Signage"
 msgstr "Цифрові вивіски"
 
-#: src/anduinos_kiosk/gui.py:1241
-#, no-python-format
-msgid "Disable hot corners and overview shortcut"
-msgstr "Вимкнути активні кути та клавішу огляду"
-
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Вимкнено (входи збережено)"
 
-#: src/anduinos_kiosk/gui.py:1554
+#: src/anduinos_kiosk/gui.py:1592
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Відображуване ім'я (напр., Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1411
+#: src/anduinos_kiosk/gui.py:1421
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Тривалість показу кожного зображення в режимі слайд-шоу"
 
-#: src/anduinos_kiosk/gui.py:1127
-#, no-python-format
-msgid "Do not reset system disk (Writable)"
-msgstr "Не скидати системний диск (дозвіл на запис)"
-
-#: src/anduinos_kiosk/gui.py:903
+#: src/anduinos_kiosk/gui.py:911
 #, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "Увімкнути режим кіоску та перезавантажити"
 
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: src/anduinos_kiosk/gui.py:1185
-#, no-python-format
-msgid ""
-"Enabling this wipes browser cookies, login tokens, and game saves on every "
-"reboot. Services like Grafana, Home Assistant, and Steam will require "
-"logging in again after every power cut (modern OAuth refresh token rotation "
-"also invalidates rolled-back cookies). Only enable this for public library/"
-"exhibit terminals used by strangers."
-msgstr ""
-"Увімкнення цього параметра стирає файли cookie браузера, токени входу та "
-"збереження ігор під час кожного перезавантаження. Сервіси на кшталт Grafana, "
-"Home Assistant і Steam вимагатимуть повторного входу після кожного зникнення "
-"живлення (сучасна ротація refresh-токенів OAuth також робить відкочені "
-"cookie недійсними). Вмикайте це лише для публічних терміналів у бібліотеках "
-"чи на виставках."
-
-#: src/anduinos_kiosk/gui.py:706
+#: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "Введіть пароль виходу з кіоску"
@@ -321,7 +291,7 @@ msgstr ""
 "Введіть пароль виходу з кіоску, щоб вимкнути режим кіоску та "
 "перезавантажитися у звичайну стільницю."
 
-#: src/anduinos_kiosk/gui.py:662
+#: src/anduinos_kiosk/gui.py:670
 #, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
@@ -330,12 +300,12 @@ msgstr ""
 "Введіть нижче пароль виходу з кіоску, щоб вимкнути режим кіоску та "
 "перезавантажитися у звичайну стільницю."
 
-#: src/anduinos_kiosk/gui.py:695
+#: src/anduinos_kiosk/gui.py:703
 #, no-python-format
 msgid "Execution Mode"
 msgstr "Режим виконання"
 
-#: src/anduinos_kiosk/gui.py:720
+#: src/anduinos_kiosk/gui.py:728
 #, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "Вийти й переналаштувати"
@@ -344,6 +314,11 @@ msgstr "Вийти й переналаштувати"
 #, no-python-format
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "Вийти з режиму кіоску AnduinOS"
+
+#: src/anduinos_kiosk/gui.py:995
+#, no-python-format
+msgid "Exit Anytime"
+msgstr "Вихід будь-коли"
 
 #: src/anduinos_kiosk/exit_dialog.py:109
 #, no-python-format
@@ -355,37 +330,37 @@ msgstr "Вийти та перезавантажити"
 msgid "Exit Kiosk Mode"
 msgstr "Вийти з режиму кіоску"
 
-#: src/anduinos_kiosk/gui.py:716
+#: src/anduinos_kiosk/gui.py:724
 #, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Вийти з режиму кіоску та перезавантажити"
 
-#: src/anduinos_kiosk/gui.py:1622
+#: src/anduinos_kiosk/gui.py:1660
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Пароль виходу (щонайменше 4 символи)"
 
-#: src/anduinos_kiosk/gui.py:2016
+#: src/anduinos_kiosk/gui.py:2142
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Пароль виходу готовий"
 
-#: src/anduinos_kiosk/gui.py:1964
+#: src/anduinos_kiosk/gui.py:2060 src/anduinos_kiosk/gui.py:2103
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Паролі виходу не збігаються."
 
-#: src/anduinos_kiosk/gui.py:2099
+#: src/anduinos_kiosk/gui.py:2265
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Не вдалося ввімкнути режим кіоску."
 
-#: src/anduinos_kiosk/gui.py:742
+#: src/anduinos_kiosk/gui.py:750
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Не вдалося вийти з режиму кіоску."
 
-#: src/anduinos_kiosk/gui.py:1381
+#: src/anduinos_kiosk/gui.py:1383
 #, no-python-format
 msgid ""
 "Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
@@ -394,63 +369,52 @@ msgstr ""
 "Firefox вже попередньо встановлено; Chrome / Chromium за потреби "
 "встановлюються через системний Flatpak."
 
-#: src/anduinos_kiosk/gui.py:309
+#: src/anduinos_kiosk/gui.py:316
 #, no-python-format
 msgid "Firefox, Chrome or Chromium"
 msgstr "Firefox, Chrome або Chromium"
 
-#: src/anduinos_kiosk/gui.py:1199
-#, no-python-format
-msgid "Follow standard system sleep and screen blanking"
-msgstr "Використовувати стандартний режим сну та вимкнення екрана"
-
-#: src/anduinos_kiosk/gui.py:1168
-#, no-python-format
-msgid ""
-"Freezes your system into a read-only golden snapshot mounted directly as "
-"OverlayFS lowerdir, sending all runtime system and /var/log writes to RAM. "
-"Ideal for 24/7 signage and power-cut safety."
-msgstr ""
-"Фіксує систему в еталонному знімку лише для читання, підмонтованому як "
-"OverlayFS lowerdir, і спрямовує весь запис системи та /var/log в ОЗП. "
-"Ідеально для цілодобових дисплеїв і захисту від зникнення живлення."
-
-#: src/anduinos_kiosk/gui.py:391
+#: src/anduinos_kiosk/gui.py:398
 #, no-python-format
 msgid "Full Control"
 msgstr "Повний контроль"
 
-#: src/anduinos_kiosk/gui.py:1474 src/anduinos_kiosk/gui.py:1638
+#: src/anduinos_kiosk/gui.py:1509 src/anduinos_kiosk/gui.py:1683
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Повна стільниця"
 
-#: src/anduinos_kiosk/gui.py:389
+#: src/anduinos_kiosk/gui.py:396
 #, no-python-format
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Повний контроль над знімками, OverlayFS, живленням і командами"
 
-#: src/anduinos_kiosk/gui.py:316
+#: src/anduinos_kiosk/gui.py:323
 #, no-python-format
 msgid "Full-screen mpv playlist"
 msgstr "Повноекранний плейлист mpv"
 
-#: src/anduinos_kiosk/gui.py:364 src/anduinos_kiosk/gui.py:966
+#: src/anduinos_kiosk/gui.py:371
 #, no-python-format
 msgid "Gaming Device"
 msgstr "Ігровий пристрій"
 
-#: src/anduinos_kiosk/gui.py:1234
+#: src/anduinos_kiosk/gui.py:1249
 #, no-python-format
-msgid "Hide window minimize/maximize/close buttons (— □ ×)"
-msgstr "Приховати кнопки згортання/розгортання/закриття вікон (— □ ×)"
+msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
+msgstr "Приховати кнопки — □ ×, активні кути й огляд через ОЗП-оверлей"
 
-#: src/anduinos_kiosk/gui.py:371 src/anduinos_kiosk/gui.py:967
+#: src/anduinos_kiosk/gui.py:378
 #, no-python-format
 msgid "Home Assistant & Grafana"
 msgstr "Home Assistant і Grafana"
 
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:1189
+#, no-python-format
+msgid "Home Data Policy"
+msgstr "Політика особистих даних"
+
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Home Rollback"
 msgstr "Відкат домашньої теки"
@@ -460,85 +424,84 @@ msgstr "Відкат домашньої теки"
 msgid "Incorrect exit password."
 msgstr "Неправильний пароль виходу."
 
-#: src/anduinos_kiosk/gui.py:1461
+#: src/anduinos_kiosk/gui.py:1496
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Перегляд і налаштування оболонки сеансу, команди та життєвого циклу"
 
-#: src/anduinos_kiosk/gui.py:1826
+#: src/anduinos_kiosk/gui.py:1892
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Встановити потрібне ПЗ?"
 
-#: src/anduinos_kiosk/gui.py:1852
+#: src/anduinos_kiosk/gui.py:1918
 #, no-python-format
 msgid "Installation failed."
 msgstr "Помилка встановлення."
 
-#: src/anduinos_kiosk/gui.py:1429
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Installed Application"
 msgstr "Встановлений застосунок"
 
-#: src/anduinos_kiosk/gui.py:1843
+#: src/anduinos_kiosk/gui.py:1909
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Встановлення {name}…"
 
-#: src/anduinos_kiosk/gui.py:1489 src/anduinos_kiosk/gui.py:1640
+#: src/anduinos_kiosk/gui.py:989
+#, no-python-format
+msgid "Isolated Non-Sudo Account"
+msgstr "Ізольований запис без sudo"
+
+#: src/anduinos_kiosk/gui.py:1524 src/anduinos_kiosk/gui.py:1685
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Безперервна робота"
 
-#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
-#: src/anduinos_kiosk/gui.py:379
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
+#: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Keep Home"
-msgstr "Home збережено"
+msgid "Keep Data"
+msgstr "Зберегти дані"
 
-#: src/anduinos_kiosk/gui.py:1220
+#: src/anduinos_kiosk/gui.py:1194
 #, no-python-format
-msgid "Keep screen awake at all times for signage, dashboards, and terminals"
-msgstr "Тримати екран завжди активним для вивісок, панелей і терміналів"
+msgid "Keep personal files and logins (Recommended)"
+msgstr "Зберігати файли й входи (рекоменд.)"
 
-#: src/anduinos_kiosk/gui.py:1128
-#, no-python-format
-msgid "Keeps game installs, updates, and drivers across reboots"
-msgstr ""
-"Зберігає встановлені ігри, оновлення та драйвери між перезавантаженнями"
-
-#: src/anduinos_kiosk/gui.py:647
+#: src/anduinos_kiosk/gui.py:655
 #, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Кіоск увімкнено (обійдено)"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1655
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Пароль виходу з кіоску"
 
-#: src/anduinos_kiosk/gui.py:1473 src/anduinos_kiosk/gui.py:1638
+#: src/anduinos_kiosk/gui.py:1508 src/anduinos_kiosk/gui.py:1683
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Повноекранний кіоск"
 
-#: src/anduinos_kiosk/gui.py:490 src/anduinos_kiosk/gui.py:539
-#: src/anduinos_kiosk/gui.py:800
+#: src/anduinos_kiosk/gui.py:497 src/anduinos_kiosk/gui.py:547
+#: src/anduinos_kiosk/gui.py:808
 #, no-python-format
 msgid "Kiosk Mode"
 msgstr "Режим кіоску"
 
-#: src/anduinos_kiosk/gui.py:653
+#: src/anduinos_kiosk/gui.py:661
 #, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "Режим кіоску ввімкнено (тимчасовий вихід)"
 
-#: src/anduinos_kiosk/gui.py:653
+#: src/anduinos_kiosk/gui.py:661
 #, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "Режим кіоску активний"
 
-#: src/anduinos_kiosk/gui.py:1538
+#: src/anduinos_kiosk/gui.py:1576
 #, no-python-format
 msgid ""
 "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
@@ -547,12 +510,12 @@ msgstr ""
 "Режим кіоску завжди працює під ізольованим користувачем без sudo. "
 "Привілейовані облікові записи адміністратора суворо виключено."
 
-#: src/anduinos_kiosk/gui.py:738
+#: src/anduinos_kiosk/gui.py:746
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Режим кіоску вимкнено. Перезавантаження…"
 
-#: src/anduinos_kiosk/gui.py:2096
+#: src/anduinos_kiosk/gui.py:2262
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Режим кіоску ввімкнено! Перезавантаження…"
@@ -562,146 +525,181 @@ msgstr "Режим кіоску ввімкнено! Перезавантажен
 msgid "Kiosk exit password"
 msgstr "Пароль виходу з кіоску"
 
-#: src/anduinos_kiosk/gui.py:300
+#: src/anduinos_kiosk/gui.py:307
 #, no-python-format
 msgid "Launch Details"
 msgstr "Деталі запуску"
 
-#: src/anduinos_kiosk/gui.py:1435
+#: src/anduinos_kiosk/gui.py:1445
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Запускати Steam у режимі Big Picture (-tenfoot)"
 
-#: src/anduinos_kiosk/gui.py:299
+#: src/anduinos_kiosk/gui.py:306
 #, no-python-format
 msgid "Launch Type"
 msgstr "Тип запуску"
 
-#: src/anduinos_kiosk/gui.py:383 src/anduinos_kiosk/gui.py:969
+#: src/anduinos_kiosk/gui.py:390
 #, no-python-format
 msgid "Libraries & classrooms"
 msgstr "Бібліотеки й класи"
 
-#: src/anduinos_kiosk/gui.py:1404
+#: src/anduinos_kiosk/gui.py:1406
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "Шлях до локальної теки медіа (напр., /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:377 src/anduinos_kiosk/gui.py:968
+#: src/anduinos_kiosk/gui.py:1248
+#, no-python-format
+msgid "Lock Window Buttons and Desktop Gestures"
+msgstr "Блокувати кнопки вікон і жести стільниці"
+
+#: src/anduinos_kiosk/gui.py:384
 #, no-python-format
 msgid "Looping videos & menus"
 msgstr "Цикл відео та меню"
 
-#: src/anduinos_kiosk/gui.py:1403
+#: src/anduinos_kiosk/gui.py:1405
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Параметри відтворення медіа (mpv)"
 
-#: src/anduinos_kiosk/gui.py:1160
-#, no-python-format
-msgid ""
-"Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives "
-"power plug pull"
-msgstr ""
-"Монтує еталонний знімок лише для читання + tmpfs в ОЗП для / і /var/log; "
-"витримує висмикування живлення"
-
-#: src/anduinos_kiosk/gui.py:329
+#: src/anduinos_kiosk/gui.py:336
 #, no-python-format
 msgid "Music Loop"
 msgstr "Зациклена музика"
 
-#: src/anduinos_kiosk/gui.py:379 src/anduinos_kiosk/gui.py:385
+#: src/anduinos_kiosk/gui.py:977
+#, no-python-format
+msgid "Never Alters Your Desktop"
+msgstr "Не змінює вашу стільницю"
+
+#: src/anduinos_kiosk/gui.py:386 src/anduinos_kiosk/gui.py:392
 #, no-python-format
 msgid "Never Sleep"
 msgstr "Без сну"
 
-#: src/anduinos_kiosk/gui.py:1219
+#: src/anduinos_kiosk/gui.py:1221 src/anduinos_kiosk/gui.py:1226
 #, no-python-format
 msgid "Never sleep"
 msgstr "Заборонити сон"
 
-#: src/anduinos_kiosk/gui.py:897
+#: src/anduinos_kiosk/gui.py:905
 #, no-python-format
 msgid "Next"
 msgstr "Далі"
 
-#: src/anduinos_kiosk/gui.py:1831
+#: src/anduinos_kiosk/gui.py:1897
 #, no-python-format
 msgid "No"
 msgstr "Ні"
 
-#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
 #, no-python-format
 msgid "No AC Sleep"
 msgstr "Без сну від мережі"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1440
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Графічних застосунків не знайдено"
 
-#: src/anduinos_kiosk/gui.py:1887
+#: src/anduinos_kiosk/gui.py:1466
 #, no-python-format
-msgid "No non-sudo users yet — create one below"
-msgstr "Користувачів без sudo ще немає — створіть нижче"
+msgid ""
+"No extra settings needed — click Next to configure your account and exit "
+"password."
+msgstr ""
+"Додаткові налаштування не потрібні — натисніть «Далі», щоб налаштувати "
+"обліковий запис і пароль виходу."
 
-#: src/anduinos_kiosk/gui.py:2011
+#: src/anduinos_kiosk/gui.py:2137
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Знімки не потрібні"
 
-#: src/anduinos_kiosk/gui.py:1198
+#: src/anduinos_kiosk/gui.py:1219 src/anduinos_kiosk/gui.py:1225
 #, no-python-format
 msgid "Normal sleep"
 msgstr "Звичайний сон"
 
-#: src/anduinos_kiosk/gui.py:2021
+#: src/anduinos_kiosk/gui.py:2147
 #, no-python-format
 msgid "Not selected"
 msgstr "Не вибрано"
 
-#: src/anduinos_kiosk/gui.py:618
+#: src/anduinos_kiosk/gui.py:626
 #, no-python-format
 msgid "Open About AnduinOS"
 msgstr "Відкрити «Про AnduinOS»"
 
-#: src/anduinos_kiosk/gui.py:685
+#: src/anduinos_kiosk/gui.py:693
 #, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS лише читання (0 запису)"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2127
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS лише читання (0 запису SSD)"
 
-#: src/anduinos_kiosk/gui.py:297
+#: src/anduinos_kiosk/gui.py:1159 src/anduinos_kiosk/gui.py:1164
+#, no-python-format
+msgid "OverlayFS read-only (0 disk write)"
+msgstr "OverlayFS лише читання (0 запису)"
+
+#: src/anduinos_kiosk/gui.py:304
 #, no-python-format
 msgid "Overview & Welcome"
 msgstr "Огляд і привітання"
 
-#: src/anduinos_kiosk/gui.py:1228
+#: src/anduinos_kiosk/gui.py:2082
+#, no-python-format
+msgid "Password length OK"
+msgstr "Довжина пароля прийнятна"
+
+#: src/anduinos_kiosk/gui.py:2097
+#, no-python-format
+msgid "Passwords match"
+msgstr "Паролі збігаються"
+
+#: src/anduinos_kiosk/gui.py:1240
 #, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "Призупинити автооновлення системи та сповіщення"
 
-#: src/anduinos_kiosk/gui.py:370 src/anduinos_kiosk/gui.py:967
+#: src/anduinos_kiosk/gui.py:377
 #, no-python-format
 msgid "Personal Dashboard"
 msgstr "Особиста панель"
 
-#: src/anduinos_kiosk/gui.py:322
+#: src/anduinos_kiosk/gui.py:329
 #, no-python-format
 msgid "Photo Slideshow"
 msgstr "Слайд-шоу фото"
 
-#: src/anduinos_kiosk/gui.py:1547
+#: src/anduinos_kiosk/gui.py:1585
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Виберіть ім'я та аватар — пароль для входу не потрібен"
 
-#: src/anduinos_kiosk/gui.py:727
+#: src/anduinos_kiosk/gui.py:2223
+#, no-python-format
+msgid "Please choose a local media folder before continuing."
+msgstr "Виберіть локальну теку медіа перед продовженням."
+
+#: src/anduinos_kiosk/gui.py:2230 src/anduinos_kiosk/gui.py:2236
+#, no-python-format
+msgid "Please enter a command to execute before continuing."
+msgstr "Введіть команду для виконання перед продовженням."
+
+#: src/anduinos_kiosk/gui.py:2215
+#, no-python-format
+msgid "Please enter a web URL before continuing."
+msgstr "Введіть веб-URL перед продовженням."
+
+#: src/anduinos_kiosk/gui.py:735
 #, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "Будь ласка, введіть пароль виходу з кіоску."
@@ -711,7 +709,7 @@ msgstr "Будь ласка, введіть пароль виходу з кіо�
 msgid "Please enter the exit password."
 msgstr "Будь ласка, введіть пароль виходу."
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1657
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
@@ -720,166 +718,187 @@ msgstr ""
 "Натисніть Ctrl+Shift+F9 будь-де в режимі кіоску (або відкрийте «Режим "
 "кіоску» з меню програм) і введіть цей пароль для виходу."
 
-#: src/anduinos_kiosk/gui.py:1159
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
-msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
-msgstr "Заборонити запис на системний диск (OverlayFS · 0 запису SSD)"
+msgid ""
+"Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
+msgstr ""
+"Натисніть Ctrl+Shift+F9 або знову відкрийте «Режим кіоску» з меню програм "
+"будь-коли, щоб вийти"
 
-#: src/anduinos_kiosk/gui.py:298
+#: src/anduinos_kiosk/gui.py:996
+#, no-python-format
+msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
+msgstr ""
+"Натисніть Ctrl+Shift+F9, відкрийте «Режим кіоску» або скористайтеся GRUB"
+
+#: src/anduinos_kiosk/gui.py:305
 #, no-python-format
 msgid "Protection & Mode"
 msgstr "Захист і режим"
 
-#: src/anduinos_kiosk/gui.py:343
+#: src/anduinos_kiosk/gui.py:350
 #, no-python-format
 msgid "Public Desktop"
 msgstr "Публічна стільниця"
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:969
+#: src/anduinos_kiosk/gui.py:1462
+#, no-python-format
+msgid "Public Desktop Is Ready"
+msgstr "Публічна стільниця готова"
+
+#: src/anduinos_kiosk/gui.py:389
 #, no-python-format
 msgid "Public Terminal"
 msgstr "Публічний термінал"
 
-#: src/anduinos_kiosk/gui.py:379
+#: src/anduinos_kiosk/gui.py:1239
+#, no-python-format
+msgid "Quiet Mode"
+msgstr "Тихий режим"
+
+#: src/anduinos_kiosk/gui.py:386
 #, no-python-format
 msgid "Read-Only OS"
 msgstr "ОС лише читання"
 
-#: src/anduinos_kiosk/gui.py:1436
+#: src/anduinos_kiosk/gui.py:984
+#, no-python-format
+msgid "Read-only OverlayFS and boot snapshots protect your OS"
+msgstr "OverlayFS лише для читання та знімки завантаження захищають ОС"
+
+#: src/anduinos_kiosk/gui.py:1446
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Рекомендовано для портативних консолей і телевізорів у вітальні"
 
-#: src/anduinos_kiosk/gui.py:1154
+#: src/anduinos_kiosk/gui.py:1211
 #, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "Потрібна коренева файлова система Btrfs"
 
-#: src/anduinos_kiosk/gui.py:385
-#, no-python-format
-msgid "Reset Home"
-msgstr "Скидання Home"
-
-#: src/anduinos_kiosk/gui.py:373 src/anduinos_kiosk/gui.py:385
+#: src/anduinos_kiosk/gui.py:380 src/anduinos_kiosk/gui.py:392
 #, no-python-format
 msgid "Reset OS"
 msgstr "Скидання ОС"
 
-#: src/anduinos_kiosk/gui.py:1146
+#: src/anduinos_kiosk/gui.py:1158
 #, no-python-format
-msgid ""
-"Restores system files, drivers, and system configuration to your golden "
-"snapshot on every reboot or power recovery. Does NOT erase your web or app "
-"login sessions (Grafana, Home Assistant, Steam)."
-msgstr ""
-"Відновлює системні файли, драйвери та системні налаштування до еталонного "
-"знімка під час кожного перезавантаження чи відновлення живлення. НЕ видаляє "
-"сеанси входу у вебсервісах і програмах (Grafana, Home Assistant, Steam)."
+msgid "Roll back OS snapshot (Recommended)"
+msgstr "Відкат знімка ОС (рекоменд.)"
 
-#: src/anduinos_kiosk/gui.py:1445
-#, no-python-format
-msgid "Restricted Public Desktop"
-msgstr "Обмежена публічна стільниця"
-
-#: src/anduinos_kiosk/gui.py:1137
-#, no-python-format
-msgid "Roll back system golden snapshot on boot (Recommended)"
-msgstr "Відкочувати еталонний знімок системи при завантаженні (рекомендовано)"
-
-#: src/anduinos_kiosk/gui.py:1177
-#, no-python-format
-msgid "Roll back user home golden snapshot on boot (Not recommended)"
-msgstr ""
-"Відкочувати еталонний знімок домашньої теки при завантаженні (не "
-"рекомендовано)"
-
-#: src/anduinos_kiosk/gui.py:1490 src/anduinos_kiosk/gui.py:1641
+#: src/anduinos_kiosk/gui.py:1525 src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Run Once"
 msgstr "Одноразовий запуск"
 
-#: src/anduinos_kiosk/gui.py:694
+#: src/anduinos_kiosk/gui.py:990
+#, no-python-format
+msgid "Runs in a low-privilege account that cannot elevate"
+msgstr "Працює в обліковому записі без можливості підвищити права"
+
+#: src/anduinos_kiosk/gui.py:983
+#, no-python-format
+msgid "Safe to Unplug Anytime"
+msgstr "Безпечне вимкнення живлення"
+
+#: src/anduinos_kiosk/gui.py:702
 #, no-python-format
 msgid "Scenario"
 msgstr "Сценарій"
 
-#: src/anduinos_kiosk/gui.py:1410
+#: src/anduinos_kiosk/gui.py:1420
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Секунд на фото"
 
-#: src/anduinos_kiosk/gui.py:1541
+#: src/anduinos_kiosk/gui.py:1579
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Вибрати наявного користувача без sudo"
 
-#: src/anduinos_kiosk/gui.py:2016
+#: src/anduinos_kiosk/gui.py:1938
+#, no-python-format
+msgid "Select Media Folder"
+msgstr "Вибрати теку медіа"
+
+#: src/anduinos_kiosk/gui.py:2142
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Задайте пароль виходу нижче"
 
-#: src/anduinos_kiosk/gui.py:1417
+#: src/anduinos_kiosk/gui.py:1427
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Перемішати список відтворення"
 
-#: src/anduinos_kiosk/gui.py:336
+#: src/anduinos_kiosk/gui.py:343
 #, no-python-format
 msgid "Single Application"
 msgstr "Один застосунок"
 
-#: src/anduinos_kiosk/gui.py:1208
+#: src/anduinos_kiosk/gui.py:1231
 #, no-python-format
-msgid "Sleep on battery, never sleep on AC power"
-msgstr "Сон від батареї, без сну від мережі"
+msgid "Sleep Policy"
+msgstr "Політика сну"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:1220
+#, no-python-format
+msgid "Sleep on battery, never on AC"
+msgstr "Сон від батареї, не від мережі"
+
+#: src/anduinos_kiosk/gui.py:2135
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Знімки при ввімкненні: {s}"
 
-#: src/anduinos_kiosk/gui.py:1448
-#, no-python-format
-msgid "Standard Desktop Session"
-msgstr "Звичайний сеанс стільниці"
-
-#: src/anduinos_kiosk/gui.py:1421
+#: src/anduinos_kiosk/gui.py:1431
 #, no-python-format
 msgid "Start Muted"
 msgstr "Запускати без звуку"
 
-#: src/anduinos_kiosk/gui.py:337
+#: src/anduinos_kiosk/gui.py:344
 #, no-python-format
 msgid "Steam, Kodi or any app"
 msgstr "Steam, Kodi або будь-яка програма"
 
-#: src/anduinos_kiosk/gui.py:365 src/anduinos_kiosk/gui.py:966
+#: src/anduinos_kiosk/gui.py:372
 #, no-python-format
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, симулятори та Kodi"
 
-#: src/anduinos_kiosk/gui.py:697
+#: src/anduinos_kiosk/gui.py:1169
+#, no-python-format
+msgid "System Disk Policy"
+msgstr "Політика системного диска"
+
+#: src/anduinos_kiosk/gui.py:705
 #, no-python-format
 msgid "System Disk Protection"
 msgstr "Захист системного диска"
 
-#: src/anduinos_kiosk/gui.py:323
+#: src/anduinos_kiosk/gui.py:1174
+#, no-python-format
+msgid "System Disk Protection Modes"
+msgstr "Режими захисту системного диска"
+
+#: src/anduinos_kiosk/gui.py:330
 #, no-python-format
 msgid "Timed full-screen gallery"
 msgstr "Повноекранна галерея за таймером"
 
-#: src/anduinos_kiosk/gui.py:939
+#: src/anduinos_kiosk/gui.py:947
 #, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "Перетворіть цей ПК на спеціалізований пристрій"
 
-#: src/anduinos_kiosk/gui.py:678 src/anduinos_kiosk/gui.py:681
-#: src/anduinos_kiosk/gui.py:682
+#: src/anduinos_kiosk/gui.py:686 src/anduinos_kiosk/gui.py:689
+#: src/anduinos_kiosk/gui.py:690
 #, no-python-format
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/anduinos_kiosk/gui.py:1550
+#: src/anduinos_kiosk/gui.py:1588
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Ім'я користувача (малими літерами, напр., kiosk або chess)"
@@ -889,74 +908,109 @@ msgstr "Ім'я користувача (малими літерами, напр.
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Підтверджено. Перезавантаження у звичайну стільницю…"
 
-#: src/anduinos_kiosk/gui.py:315
+#: src/anduinos_kiosk/gui.py:322
 #, no-python-format
 msgid "Video Loop"
 msgstr "Зациклене відео"
 
-#: src/anduinos_kiosk/gui.py:1380
+#: src/anduinos_kiosk/gui.py:1480
+#, no-python-format
+msgid "Visitors can use installed apps freely without admin or sudo access"
+msgstr ""
+"Відвідувачі можуть вільно користуватися встановленими застосунками без прав "
+"адміністратора чи sudo"
+
+#: src/anduinos_kiosk/gui.py:1382
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "Рушій веббраузера"
 
-#: src/anduinos_kiosk/gui.py:1374
+#: src/anduinos_kiosk/gui.py:1376
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "Налаштування вебкіоску"
 
-#: src/anduinos_kiosk/gui.py:308
+#: src/anduinos_kiosk/gui.py:315
 #, no-python-format
 msgid "Web Page / Dashboard"
 msgstr "Вебсторінка / панель"
 
-#: src/anduinos_kiosk/gui.py:1375
+#: src/anduinos_kiosk/gui.py:1377
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Веб-URL (напр., https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1266
+#: src/anduinos_kiosk/gui.py:1268
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "Що має запускатися після завантаження?"
 
-#: src/anduinos_kiosk/gui.py:1144
+#: src/anduinos_kiosk/gui.py:1201
 #, no-python-format
-msgid "Why is System Golden Snapshot recommended?"
-msgstr "Чому рекомендовано еталонний знімок системи?"
+msgid "Why Keep Personal Files and Logins by Default?"
+msgstr "Чому за замовчуванням зберігати особисті файли й входи?"
 
-#: src/anduinos_kiosk/gui.py:1183
+#: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "Why is User Home Rollback not recommended by default?"
-msgstr "Чому відкат домашньої теки не рекомендовано за замовчуванням?"
+msgid "Wipe Data"
+msgstr "Стирати дані"
 
-#: src/anduinos_kiosk/gui.py:1178
+#: src/anduinos_kiosk/gui.py:1195
 #, no-python-format
-msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
+msgid "Wipe personal files on boot (Public)"
+msgstr "Стирати файли при запуску (публ.)"
+
+#: src/anduinos_kiosk/gui.py:1203
+#, no-python-format
+msgid ""
+"Wiping home data on boot erases browser cookies, login tokens, and game "
+"saves on every reboot. Services like Grafana, Home Assistant, and Steam will "
+"ask you to log in again after every power cut. Only choose Wipe for public "
+"library or classroom terminals used by strangers."
 msgstr ""
-"Стирає cookie браузера, збережені входи та завантаження під час кожного "
-"перезавантаження"
+"Очищення домашньої теки під час запуску видаляє файли cookie браузера, "
+"токени входу та збереження ігор після кожного перезавантаження. Сервіси на "
+"кшталт Grafana, Home Assistant і Steam вимагатимуть повторного входу після "
+"кожного зникнення живлення. Обирайте очищення лише для публічних терміналів "
+"у бібліотеках чи класах."
 
-#: src/anduinos_kiosk/gui.py:367
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:1157
+#: src/anduinos_kiosk/gui.py:1163
 #, no-python-format
 msgid "Writable OS"
 msgstr "ОС із записом"
 
-#: src/anduinos_kiosk/gui.py:690 src/anduinos_kiosk/gui.py:2003
+#: src/anduinos_kiosk/gui.py:1176
+#, no-python-format
+msgid ""
+"Writable OS keeps installs and updates across reboots (best for gaming).\n"
+"\n"
+"Roll back OS snapshot restores system files cleanly every reboot without "
+"erasing personal logins.\n"
+"\n"
+"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to "
+"unplug anytime."
+msgstr ""
+"«ОС із записом» зберігає встановлені програми й оновлення між "
+"перезавантаженнями (найкраще для ігор).\n"
+"\n"
+"«Відкат знімка ОС» чисто відновлює системні файли після кожного "
+"перезавантаження без видалення особистих входів.\n"
+"\n"
+"«OverlayFS лише читання» спрямовує весь запис ОС і /var/log в ОЗП, тож "
+"живлення можна безпечно вимикати будь-коли."
+
+#: src/anduinos_kiosk/gui.py:698 src/anduinos_kiosk/gui.py:2129
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Системний диск із записом"
 
-#: src/anduinos_kiosk/gui.py:1832
+#: src/anduinos_kiosk/gui.py:1898
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Так, встановити"
 
-#: src/anduinos_kiosk/gui.py:1166
-#, no-python-format
-msgid "Zero-Write OverlayFS Protection"
-msgstr "Захист OverlayFS із нульовим записом"
-
-#: src/anduinos_kiosk/gui.py:2019
+#: src/anduinos_kiosk/gui.py:2145
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -967,12 +1021,12 @@ msgstr ""
 "Користувач: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1850
+#: src/anduinos_kiosk/gui.py:1916
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} успішно встановлено."
 
-#: src/anduinos_kiosk/gui.py:1828
+#: src/anduinos_kiosk/gui.py:1894
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -980,3 +1034,9 @@ msgid ""
 msgstr ""
 "{name} ще не встановлено на цьому комп'ютері. Завантажити та встановити його "
 "зараз, щоб режим кіоску працював 100% offline (автономно)?"
+
+#, no-python-format
+
+#, no-python-format
+
+#, no-python-format

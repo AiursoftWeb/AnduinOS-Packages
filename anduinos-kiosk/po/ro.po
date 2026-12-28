@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:53+0000\n"
+"POT-Creation-Date: 2026-12-28 21:51+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Romanian <anduin@aiursoft.com>\n"
@@ -22,47 +22,47 @@ msgstr ""
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:301
+#: src/anduinos_kiosk/gui.py:308
 #, no-python-format
 msgid "Account & Launch"
 msgstr "Cont și lansare"
 
-#: src/anduinos_kiosk/gui.py:1519
+#: src/anduinos_kiosk/gui.py:1557
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Izolare cont, parolă de ieșire și lansare"
 
-#: src/anduinos_kiosk/gui.py:647
+#: src/anduinos_kiosk/gui.py:655
 #, no-python-format
 msgid "Active Kiosk Session"
 msgstr "Sesiune Kiosk activă"
 
-#: src/anduinos_kiosk/gui.py:388
+#: src/anduinos_kiosk/gui.py:395
 #, no-python-format
 msgid "Advanced Mode"
 msgstr "Mod avansat"
 
-#: src/anduinos_kiosk/gui.py:1120
+#: src/anduinos_kiosk/gui.py:1148
 #, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Protecție avansată a stocării și politică de alimentare"
 
-#: src/anduinos_kiosk/gui.py:1460
+#: src/anduinos_kiosk/gui.py:1495
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Avansat: primitive de execuție"
 
-#: src/anduinos_kiosk/gui.py:1209
+#: src/anduinos_kiosk/gui.py:978
 #, no-python-format
-msgid "Allows sleep when unplugged while staying awake on external power"
-msgstr "Permite repausul pe baterie și rămâne activ la alimentare externă"
+msgid "All locks run in RAM; exit restores everything untouched"
+msgstr "Toate blocările rulează în RAM; ieșirea restabilește totul intact"
 
-#: src/anduinos_kiosk/gui.py:602 src/anduinos_kiosk/gui.py:935
+#: src/anduinos_kiosk/gui.py:610 src/anduinos_kiosk/gui.py:943
 #, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:606
+#: src/anduinos_kiosk/gui.py:614
 #, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "Este necesar AnduinOS 2 Pro"
@@ -76,54 +76,47 @@ msgstr ""
 "Activarea AnduinOS 2 Pro este necesară pentru configurarea Modului Kiosk. "
 "Deschideți Despre AnduinOS (aosver) pentru activare."
 
-#: src/anduinos_kiosk/gui.py:844
+#: src/anduinos_kiosk/gui.py:852
 #, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Modul Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1427
+#: src/anduinos_kiosk/gui.py:1437
 #, no-python-format
 msgid "Application Settings"
 msgstr "Setări aplicație"
 
-#: src/anduinos_kiosk/gui.py:1235
+#: src/anduinos_kiosk/gui.py:2088
 #, no-python-format
-msgid "Applied via non-mutating RAM DCONF_PROFILE overlay"
-msgstr "Aplicat prin strat DCONF_PROFILE nemodificator în RAM"
+msgid "At least 4 characters required"
+msgstr "Sunt necesare cel puțin 4 caractere"
 
-#: src/anduinos_kiosk/gui.py:1449
+#: src/anduinos_kiosk/gui.py:1479
 #, no-python-format
 msgid ""
-"Auto-logs into the dedicated non-sudo user. Reopen Kiosk Mode from the app "
-"menu anytime to exit."
+"Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
+"account"
 msgstr ""
-"Autentificare automată în utilizatorul dedicat fără sudo. Redeschideți Modul "
-"Kiosk din meniul de aplicații oricând pentru a ieși."
+"Conectare automată într-un desktop GNOME curat și restricționat sub contul "
+"dedicat fără sudo"
 
-#: src/anduinos_kiosk/gui.py:1121
+#: src/anduinos_kiosk/gui.py:1149
 #, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr ""
 "Configurat automat de profilul selectat — extindeți pentru personalizare"
 
-#: src/anduinos_kiosk/gui.py:1138
-#, no-python-format
-msgid "Automatically snapshots /@root when enabling; resets cleanly every boot"
-msgstr ""
-"Creează automat snapshot pentru /@root la activare; resetează curat la "
-"fiecare pornire"
-
-#: src/anduinos_kiosk/gui.py:889
+#: src/anduinos_kiosk/gui.py:897
 #, no-python-format
 msgid "Back"
 msgstr "Înapoi"
 
-#: src/anduinos_kiosk/gui.py:330
+#: src/anduinos_kiosk/gui.py:337
 #, no-python-format
 msgid "Background audio playback"
 msgstr "Redare audio în fundal"
 
-#: src/anduinos_kiosk/gui.py:947
+#: src/anduinos_kiosk/gui.py:955
 #, no-python-format
 msgid ""
 "Boot directly into your chosen web dashboard, video signage, game console, "
@@ -136,12 +129,17 @@ msgstr ""
 "obișnuit. Apăsați Ctrl+Shift+F9 (sau redeschideți Modul Kiosk din meniu) "
 "oricând pentru a reveni."
 
-#: src/anduinos_kiosk/gui.py:688
+#: src/anduinos_kiosk/gui.py:1413
+#, no-python-format
+msgid "Browse Folder…"
+msgstr "Răsfoiește folder…"
+
+#: src/anduinos_kiosk/gui.py:696
 #, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Revenire la snapshotul de referință Btrfs al sistemului"
 
-#: src/anduinos_kiosk/gui.py:2002
+#: src/anduinos_kiosk/gui.py:2128
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Revenire la snapshotul Btrfs al sistemului"
@@ -151,47 +149,47 @@ msgstr "Revenire la snapshotul Btrfs al sistemului"
 msgid "Cancel"
 msgstr "Anulează"
 
-#: src/anduinos_kiosk/gui.py:1593
+#: src/anduinos_kiosk/gui.py:1631
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Alege avatarul"
 
-#: src/anduinos_kiosk/gui.py:1012
+#: src/anduinos_kiosk/gui.py:1040
 #, no-python-format
 msgid "Choose Protection & Operating Mode"
 msgstr "Alegeți protecția și modul de operare"
 
-#: src/anduinos_kiosk/gui.py:344
+#: src/anduinos_kiosk/gui.py:351
 #, no-python-format
 msgid "Clean restricted GNOME"
 msgstr "GNOME curat și restricționat"
 
-#: src/anduinos_kiosk/gui.py:1483
+#: src/anduinos_kiosk/gui.py:1518
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Ciclu de viață comandă"
 
-#: src/anduinos_kiosk/gui.py:1499
+#: src/anduinos_kiosk/gui.py:1534
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Comandă de executat"
 
-#: src/anduinos_kiosk/gui.py:2038
+#: src/anduinos_kiosk/gui.py:2164
 #, no-python-format
 msgid "Completed"
 msgstr "Finalizat"
 
-#: src/anduinos_kiosk/gui.py:351
+#: src/anduinos_kiosk/gui.py:358
 #, no-python-format
 msgid "Configure desktop shell, command & lifecycle directly"
 msgstr "Configurați direct mediul desktop, comanda și ciclul de viață"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1667
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Confirmă parola de ieșire"
 
-#: src/anduinos_kiosk/gui.py:1904
+#: src/anduinos_kiosk/gui.py:1987
 #, no-python-format
 msgid "Could not create user."
 msgstr "Nu s-a putut crea utilizatorul."
@@ -201,113 +199,87 @@ msgstr "Nu s-a putut crea utilizatorul."
 msgid "Could not reach Kiosk exit service"
 msgstr "Nu s-a putut contacta serviciul de ieșire Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1606
+#: src/anduinos_kiosk/gui.py:1644
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Creează utilizator fără sudo"
 
-#: src/anduinos_kiosk/gui.py:1546
+#: src/anduinos_kiosk/gui.py:1584
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Creează un utilizator Kiosk nou fără parolă"
 
-#: src/anduinos_kiosk/gui.py:1900
+#: src/anduinos_kiosk/gui.py:1983
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "S-a creat utilizatorul fără sudo „{u}”."
 
-#: src/anduinos_kiosk/gui.py:670
+#: src/anduinos_kiosk/gui.py:678
 #, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "Configurația Kiosk curentă"
 
-#: src/anduinos_kiosk/gui.py:2044
+#: src/anduinos_kiosk/gui.py:2170
 #, no-python-format
 msgid "Current step"
 msgstr "Pasul curent"
 
-#: src/anduinos_kiosk/gui.py:350
+#: src/anduinos_kiosk/gui.py:357
 #, no-python-format
 msgid "Custom Command"
 msgstr "Comandă personalizată"
 
-#: src/anduinos_kiosk/gui.py:1536
+#: src/anduinos_kiosk/gui.py:1574
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Utilizator Kiosk dedicat fără sudo"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:704
 #, no-python-format
 msgid "Dedicated User"
 msgstr "Utilizator dedicat"
 
-#: src/anduinos_kiosk/gui.py:1467
+#: src/anduinos_kiosk/gui.py:1502
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Mediu desktop"
 
-#: src/anduinos_kiosk/gui.py:1491 src/anduinos_kiosk/gui.py:1642
+#: src/anduinos_kiosk/gui.py:1526 src/anduinos_kiosk/gui.py:1687
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Doar desktop"
 
-#: src/anduinos_kiosk/gui.py:376 src/anduinos_kiosk/gui.py:968
+#: src/anduinos_kiosk/gui.py:383
 #, no-python-format
 msgid "Digital Signage"
 msgstr "Afișaj digital"
 
-#: src/anduinos_kiosk/gui.py:1241
-#, no-python-format
-msgid "Disable hot corners and overview shortcut"
-msgstr "Dezactivează colțurile active și comanda de prezentare"
-
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Dezactivat (autentificări păstrate)"
 
-#: src/anduinos_kiosk/gui.py:1554
+#: src/anduinos_kiosk/gui.py:1592
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Nume afișat (ex. Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1411
+#: src/anduinos_kiosk/gui.py:1421
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Durata de afișare pentru fiecare imagine în modul diaporamă"
 
-#: src/anduinos_kiosk/gui.py:1127
-#, no-python-format
-msgid "Do not reset system disk (Writable)"
-msgstr "Nu reseta discul de sistem (cu scriere)"
-
-#: src/anduinos_kiosk/gui.py:903
+#: src/anduinos_kiosk/gui.py:911
 #, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "Activează Modul Kiosk și repornește"
 
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Enabled"
 msgstr "Activat"
 
-#: src/anduinos_kiosk/gui.py:1185
-#, no-python-format
-msgid ""
-"Enabling this wipes browser cookies, login tokens, and game saves on every "
-"reboot. Services like Grafana, Home Assistant, and Steam will require "
-"logging in again after every power cut (modern OAuth refresh token rotation "
-"also invalidates rolled-back cookies). Only enable this for public library/"
-"exhibit terminals used by strangers."
-msgstr ""
-"Activarea acestei opțiuni șterge cookie-urile browserului, tokenurile de "
-"autentificare și salvările jocurilor la fiecare repornire. Servicii precum "
-"Grafana, Home Assistant și Steam vor necesita reconectarea după fiecare pană "
-"de curent (rotația modernă a tokenurilor de reîmprospătare OAuth invalidează "
-"și cookie-urile restaurate). Activați doar pentru terminale publice din "
-"biblioteci sau expoziții."
-
-#: src/anduinos_kiosk/gui.py:706
+#: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "Introduceți parola de ieșire Kiosk"
@@ -321,7 +293,7 @@ msgstr ""
 "Introduceți parola de ieșire Kiosk pentru a dezactiva Modul Kiosk și a "
 "reporni în desktopul normal."
 
-#: src/anduinos_kiosk/gui.py:662
+#: src/anduinos_kiosk/gui.py:670
 #, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
@@ -330,12 +302,12 @@ msgstr ""
 "Introduceți mai jos parola de ieșire Kiosk pentru a dezactiva Modul Kiosk și "
 "a reporni curat în desktopul normal."
 
-#: src/anduinos_kiosk/gui.py:695
+#: src/anduinos_kiosk/gui.py:703
 #, no-python-format
 msgid "Execution Mode"
 msgstr "Mod de execuție"
 
-#: src/anduinos_kiosk/gui.py:720
+#: src/anduinos_kiosk/gui.py:728
 #, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "Ieșire și reconfigurare"
@@ -344,6 +316,11 @@ msgstr "Ieșire și reconfigurare"
 #, no-python-format
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "Ieșire din Modul Kiosk AnduinOS"
+
+#: src/anduinos_kiosk/gui.py:995
+#, no-python-format
+msgid "Exit Anytime"
+msgstr "Ieșire oricând"
 
 #: src/anduinos_kiosk/exit_dialog.py:109
 #, no-python-format
@@ -355,37 +332,37 @@ msgstr "Ieși din Kiosk și repornește"
 msgid "Exit Kiosk Mode"
 msgstr "Ieșire din Modul Kiosk"
 
-#: src/anduinos_kiosk/gui.py:716
+#: src/anduinos_kiosk/gui.py:724
 #, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Ieși din Modul Kiosk și repornește"
 
-#: src/anduinos_kiosk/gui.py:1622
+#: src/anduinos_kiosk/gui.py:1660
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Parola de ieșire (cel puțin 4 caractere)"
 
-#: src/anduinos_kiosk/gui.py:2016
+#: src/anduinos_kiosk/gui.py:2142
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Parola de ieșire este pregătită"
 
-#: src/anduinos_kiosk/gui.py:1964
+#: src/anduinos_kiosk/gui.py:2060 src/anduinos_kiosk/gui.py:2103
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Parolele de ieșire nu se potrivesc."
 
-#: src/anduinos_kiosk/gui.py:2099
+#: src/anduinos_kiosk/gui.py:2265
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Nu s-a putut activa Modul Kiosk."
 
-#: src/anduinos_kiosk/gui.py:742
+#: src/anduinos_kiosk/gui.py:750
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Nu s-a putut ieși din Modul Kiosk."
 
-#: src/anduinos_kiosk/gui.py:1381
+#: src/anduinos_kiosk/gui.py:1383
 #, no-python-format
 msgid ""
 "Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
@@ -394,64 +371,54 @@ msgstr ""
 "Firefox este preinstalat; Chrome / Chromium se instalează prin Flatpak de "
 "sistem dacă este necesar."
 
-#: src/anduinos_kiosk/gui.py:309
+#: src/anduinos_kiosk/gui.py:316
 #, no-python-format
 msgid "Firefox, Chrome or Chromium"
 msgstr "Firefox, Chrome sau Chromium"
 
-#: src/anduinos_kiosk/gui.py:1199
-#, no-python-format
-msgid "Follow standard system sleep and screen blanking"
-msgstr "Urmează setările standard de repaus și stingere a ecranului"
-
-#: src/anduinos_kiosk/gui.py:1168
-#, no-python-format
-msgid ""
-"Freezes your system into a read-only golden snapshot mounted directly as "
-"OverlayFS lowerdir, sending all runtime system and /var/log writes to RAM. "
-"Ideal for 24/7 signage and power-cut safety."
-msgstr ""
-"Îngheață sistemul într-un snapshot de referință doar-citire montat direct ca "
-"OverlayFS lowerdir, redirecționând toate scrierile sistemului și /var/log în "
-"RAM. Ideal pentru afișaje 24/7 și protecție la pene de curent."
-
-#: src/anduinos_kiosk/gui.py:391
+#: src/anduinos_kiosk/gui.py:398
 #, no-python-format
 msgid "Full Control"
 msgstr "Control complet"
 
-#: src/anduinos_kiosk/gui.py:1474 src/anduinos_kiosk/gui.py:1638
+#: src/anduinos_kiosk/gui.py:1509 src/anduinos_kiosk/gui.py:1683
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Desktop complet"
 
-#: src/anduinos_kiosk/gui.py:389
+#: src/anduinos_kiosk/gui.py:396
 #, no-python-format
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr ""
 "Control complet asupra snapshoturilor, OverlayFS, alimentării și comenzilor"
 
-#: src/anduinos_kiosk/gui.py:316
+#: src/anduinos_kiosk/gui.py:323
 #, no-python-format
 msgid "Full-screen mpv playlist"
 msgstr "Listă mpv pe tot ecranul"
 
-#: src/anduinos_kiosk/gui.py:364 src/anduinos_kiosk/gui.py:966
+#: src/anduinos_kiosk/gui.py:371
 #, no-python-format
 msgid "Gaming Device"
 msgstr "Dispozitiv de gaming"
 
-#: src/anduinos_kiosk/gui.py:1234
+#: src/anduinos_kiosk/gui.py:1249
 #, no-python-format
-msgid "Hide window minimize/maximize/close buttons (— □ ×)"
-msgstr "Ascunde butoanele de minimizare/maximizare/închidere (— □ ×)"
+msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
+msgstr ""
+"Ascunde butoanele — □ ×, colțurile active și prezentarea prin strat RAM"
 
-#: src/anduinos_kiosk/gui.py:371 src/anduinos_kiosk/gui.py:967
+#: src/anduinos_kiosk/gui.py:378
 #, no-python-format
 msgid "Home Assistant & Grafana"
 msgstr "Home Assistant și Grafana"
 
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:1189
+#, no-python-format
+msgid "Home Data Policy"
+msgstr "Politică date personale"
+
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Home Rollback"
 msgstr "Revenire director personal"
@@ -461,86 +428,85 @@ msgstr "Revenire director personal"
 msgid "Incorrect exit password."
 msgstr "Parolă de ieșire incorectă."
 
-#: src/anduinos_kiosk/gui.py:1461
+#: src/anduinos_kiosk/gui.py:1496
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr ""
 "Inspectați sau personalizați mediul de sesiune, comanda și ciclul de viață"
 
-#: src/anduinos_kiosk/gui.py:1826
+#: src/anduinos_kiosk/gui.py:1892
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Instalați software-ul necesar?"
 
-#: src/anduinos_kiosk/gui.py:1852
+#: src/anduinos_kiosk/gui.py:1918
 #, no-python-format
 msgid "Installation failed."
 msgstr "Instalarea a eșuat."
 
-#: src/anduinos_kiosk/gui.py:1429
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Installed Application"
 msgstr "Aplicație instalată"
 
-#: src/anduinos_kiosk/gui.py:1843
+#: src/anduinos_kiosk/gui.py:1909
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Se instalează {name}…"
 
-#: src/anduinos_kiosk/gui.py:1489 src/anduinos_kiosk/gui.py:1640
+#: src/anduinos_kiosk/gui.py:989
+#, no-python-format
+msgid "Isolated Non-Sudo Account"
+msgstr "Cont izolat fără sudo"
+
+#: src/anduinos_kiosk/gui.py:1524 src/anduinos_kiosk/gui.py:1685
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Menține activ"
 
-#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
-#: src/anduinos_kiosk/gui.py:379
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
+#: src/anduinos_kiosk/gui.py:386
 #, no-python-format
-msgid "Keep Home"
-msgstr "Păstrează Home"
+msgid "Keep Data"
+msgstr "Păstrează date"
 
-#: src/anduinos_kiosk/gui.py:1220
+#: src/anduinos_kiosk/gui.py:1194
 #, no-python-format
-msgid "Keep screen awake at all times for signage, dashboards, and terminals"
-msgstr "Menține ecranul mereu activ pentru afișaje, panouri și terminale"
+msgid "Keep personal files and logins (Recommended)"
+msgstr "Păstrează fișiere și conturi (recomandat)"
 
-#: src/anduinos_kiosk/gui.py:1128
-#, no-python-format
-msgid "Keeps game installs, updates, and drivers across reboots"
-msgstr ""
-"Păstrează jocurile instalate, actualizările și driverele între reporniri"
-
-#: src/anduinos_kiosk/gui.py:647
+#: src/anduinos_kiosk/gui.py:655
 #, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk activat (ocolit)"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1655
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Parola de ieșire Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1473 src/anduinos_kiosk/gui.py:1638
+#: src/anduinos_kiosk/gui.py:1508 src/anduinos_kiosk/gui.py:1683
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk pe tot ecranul"
 
-#: src/anduinos_kiosk/gui.py:490 src/anduinos_kiosk/gui.py:539
-#: src/anduinos_kiosk/gui.py:800
+#: src/anduinos_kiosk/gui.py:497 src/anduinos_kiosk/gui.py:547
+#: src/anduinos_kiosk/gui.py:808
 #, no-python-format
 msgid "Kiosk Mode"
 msgstr "Modul Kiosk"
 
-#: src/anduinos_kiosk/gui.py:653
+#: src/anduinos_kiosk/gui.py:661
 #, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "Modul Kiosk activat (ieșire temporară)"
 
-#: src/anduinos_kiosk/gui.py:653
+#: src/anduinos_kiosk/gui.py:661
 #, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "Modul Kiosk este activ"
 
-#: src/anduinos_kiosk/gui.py:1538
+#: src/anduinos_kiosk/gui.py:1576
 #, no-python-format
 msgid ""
 "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
@@ -549,12 +515,12 @@ msgstr ""
 "Modul Kiosk rulează întotdeauna sub un utilizator izolat fără sudo. "
 "Conturile privilegiate de administrator sunt strict excluse."
 
-#: src/anduinos_kiosk/gui.py:738
+#: src/anduinos_kiosk/gui.py:746
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Modul Kiosk a fost dezactivat. Se repornește…"
 
-#: src/anduinos_kiosk/gui.py:2096
+#: src/anduinos_kiosk/gui.py:2262
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Modul Kiosk a fost activat! Se repornește…"
@@ -564,146 +530,181 @@ msgstr "Modul Kiosk a fost activat! Se repornește…"
 msgid "Kiosk exit password"
 msgstr "Parola de ieșire Kiosk"
 
-#: src/anduinos_kiosk/gui.py:300
+#: src/anduinos_kiosk/gui.py:307
 #, no-python-format
 msgid "Launch Details"
 msgstr "Detalii lansare"
 
-#: src/anduinos_kiosk/gui.py:1435
+#: src/anduinos_kiosk/gui.py:1445
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Lansează Steam în modul Big Picture (-tenfoot)"
 
-#: src/anduinos_kiosk/gui.py:299
+#: src/anduinos_kiosk/gui.py:306
 #, no-python-format
 msgid "Launch Type"
 msgstr "Tip de lansare"
 
-#: src/anduinos_kiosk/gui.py:383 src/anduinos_kiosk/gui.py:969
+#: src/anduinos_kiosk/gui.py:390
 #, no-python-format
 msgid "Libraries & classrooms"
 msgstr "Biblioteci și săli de clasă"
 
-#: src/anduinos_kiosk/gui.py:1404
+#: src/anduinos_kiosk/gui.py:1406
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "Calea folderului media local (ex. /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:377 src/anduinos_kiosk/gui.py:968
+#: src/anduinos_kiosk/gui.py:1248
+#, no-python-format
+msgid "Lock Window Buttons and Desktop Gestures"
+msgstr "Blochează butoanele ferestrei și gesturile desktop"
+
+#: src/anduinos_kiosk/gui.py:384
 #, no-python-format
 msgid "Looping videos & menus"
 msgstr "Video în buclă și meniuri"
 
-#: src/anduinos_kiosk/gui.py:1403
+#: src/anduinos_kiosk/gui.py:1405
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Setări redare media (mpv)"
 
-#: src/anduinos_kiosk/gui.py:1160
-#, no-python-format
-msgid ""
-"Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives "
-"power plug pull"
-msgstr ""
-"Montează snapshotul de referință doar-citire + tmpfs în RAM pentru / și /var/"
-"log; rezistă la scoaterea din priză"
-
-#: src/anduinos_kiosk/gui.py:329
+#: src/anduinos_kiosk/gui.py:336
 #, no-python-format
 msgid "Music Loop"
 msgstr "Buclă muzicală"
 
-#: src/anduinos_kiosk/gui.py:379 src/anduinos_kiosk/gui.py:385
+#: src/anduinos_kiosk/gui.py:977
+#, no-python-format
+msgid "Never Alters Your Desktop"
+msgstr "Nu modifică desktopul dvs."
+
+#: src/anduinos_kiosk/gui.py:386 src/anduinos_kiosk/gui.py:392
 #, no-python-format
 msgid "Never Sleep"
 msgstr "Fără repaus"
 
-#: src/anduinos_kiosk/gui.py:1219
+#: src/anduinos_kiosk/gui.py:1221 src/anduinos_kiosk/gui.py:1226
 #, no-python-format
 msgid "Never sleep"
 msgstr "Fără repaus"
 
-#: src/anduinos_kiosk/gui.py:897
+#: src/anduinos_kiosk/gui.py:905
 #, no-python-format
 msgid "Next"
 msgstr "Înainte"
 
-#: src/anduinos_kiosk/gui.py:1831
+#: src/anduinos_kiosk/gui.py:1897
 #, no-python-format
 msgid "No"
 msgstr "Nu"
 
-#: src/anduinos_kiosk/gui.py:367 src/anduinos_kiosk/gui.py:373
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
 #, no-python-format
 msgid "No AC Sleep"
 msgstr "Fără repaus AC"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1440
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Nu s-au găsit aplicații grafice"
 
-#: src/anduinos_kiosk/gui.py:1887
+#: src/anduinos_kiosk/gui.py:1466
 #, no-python-format
-msgid "No non-sudo users yet — create one below"
-msgstr "Nu există încă utilizatori fără sudo — creați unul mai jos"
+msgid ""
+"No extra settings needed — click Next to configure your account and exit "
+"password."
+msgstr ""
+"Nu sunt necesare setări suplimentare — faceți clic pe Înainte pentru a "
+"configura contul și parola de ieșire."
 
-#: src/anduinos_kiosk/gui.py:2011
+#: src/anduinos_kiosk/gui.py:2137
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Nu sunt necesare snapshoturi"
 
-#: src/anduinos_kiosk/gui.py:1198
+#: src/anduinos_kiosk/gui.py:1219 src/anduinos_kiosk/gui.py:1225
 #, no-python-format
 msgid "Normal sleep"
 msgstr "Repaus normal"
 
-#: src/anduinos_kiosk/gui.py:2021
+#: src/anduinos_kiosk/gui.py:2147
 #, no-python-format
 msgid "Not selected"
 msgstr "Neselectat"
 
-#: src/anduinos_kiosk/gui.py:618
+#: src/anduinos_kiosk/gui.py:626
 #, no-python-format
 msgid "Open About AnduinOS"
 msgstr "Deschide Despre AnduinOS"
 
-#: src/anduinos_kiosk/gui.py:685
+#: src/anduinos_kiosk/gui.py:693
 #, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS doar-citire (0 scrieri)"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2127
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS doar-citire (0 scrieri SSD)"
 
-#: src/anduinos_kiosk/gui.py:297
+#: src/anduinos_kiosk/gui.py:1159 src/anduinos_kiosk/gui.py:1164
+#, no-python-format
+msgid "OverlayFS read-only (0 disk write)"
+msgstr "OverlayFS doar-citire (0 scrieri)"
+
+#: src/anduinos_kiosk/gui.py:304
 #, no-python-format
 msgid "Overview & Welcome"
 msgstr "Prezentare și bun venit"
 
-#: src/anduinos_kiosk/gui.py:1228
+#: src/anduinos_kiosk/gui.py:2082
+#, no-python-format
+msgid "Password length OK"
+msgstr "Lungime parolă validă"
+
+#: src/anduinos_kiosk/gui.py:2097
+#, no-python-format
+msgid "Passwords match"
+msgstr "Parolele se potrivesc"
+
+#: src/anduinos_kiosk/gui.py:1240
 #, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "Suspendă actualizările automate și notificările"
 
-#: src/anduinos_kiosk/gui.py:370 src/anduinos_kiosk/gui.py:967
+#: src/anduinos_kiosk/gui.py:377
 #, no-python-format
 msgid "Personal Dashboard"
 msgstr "Tablou personal"
 
-#: src/anduinos_kiosk/gui.py:322
+#: src/anduinos_kiosk/gui.py:329
 #, no-python-format
 msgid "Photo Slideshow"
 msgstr "Prezentare foto"
 
-#: src/anduinos_kiosk/gui.py:1547
+#: src/anduinos_kiosk/gui.py:1585
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Alegeți un nume și un avatar — nu necesită parolă de conectare"
 
-#: src/anduinos_kiosk/gui.py:727
+#: src/anduinos_kiosk/gui.py:2223
+#, no-python-format
+msgid "Please choose a local media folder before continuing."
+msgstr "Alegeți un folder media local înainte de a continua."
+
+#: src/anduinos_kiosk/gui.py:2230 src/anduinos_kiosk/gui.py:2236
+#, no-python-format
+msgid "Please enter a command to execute before continuing."
+msgstr "Introduceți o comandă de executat înainte de a continua."
+
+#: src/anduinos_kiosk/gui.py:2215
+#, no-python-format
+msgid "Please enter a web URL before continuing."
+msgstr "Introduceți un URL web înainte de a continua."
+
+#: src/anduinos_kiosk/gui.py:735
 #, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "Introduceți parola de ieșire Kiosk."
@@ -713,7 +714,7 @@ msgstr "Introduceți parola de ieșire Kiosk."
 msgid "Please enter the exit password."
 msgstr "Introduceți parola de ieșire."
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1657
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
@@ -722,168 +723,186 @@ msgstr ""
 "Apăsați Ctrl+Shift+F9 oriunde în Modul Kiosk (sau deschideți Modul Kiosk din "
 "meniul de aplicații) și introduceți această parolă pentru a ieși."
 
-#: src/anduinos_kiosk/gui.py:1159
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
-msgid "Prevent system disk writes (OverlayFS read-only · 0 SSD write)"
-msgstr "Blochează scrierile pe discul de sistem (OverlayFS · 0 scrieri SSD)"
+msgid ""
+"Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
+msgstr ""
+"Apăsați Ctrl+Shift+F9 sau redeschideți Modul Kiosk din meniul de aplicații "
+"oricând pentru a ieși"
 
-#: src/anduinos_kiosk/gui.py:298
+#: src/anduinos_kiosk/gui.py:996
+#, no-python-format
+msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
+msgstr "Apăsați Ctrl+Shift+F9, redeschideți Modul Kiosk sau folosiți GRUB"
+
+#: src/anduinos_kiosk/gui.py:305
 #, no-python-format
 msgid "Protection & Mode"
 msgstr "Protecție și mod"
 
-#: src/anduinos_kiosk/gui.py:343
+#: src/anduinos_kiosk/gui.py:350
 #, no-python-format
 msgid "Public Desktop"
 msgstr "Desktop public"
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:969
+#: src/anduinos_kiosk/gui.py:1462
+#, no-python-format
+msgid "Public Desktop Is Ready"
+msgstr "Desktopul public este pregătit"
+
+#: src/anduinos_kiosk/gui.py:389
 #, no-python-format
 msgid "Public Terminal"
 msgstr "Terminal public"
 
-#: src/anduinos_kiosk/gui.py:379
+#: src/anduinos_kiosk/gui.py:1239
+#, no-python-format
+msgid "Quiet Mode"
+msgstr "Mod silențios"
+
+#: src/anduinos_kiosk/gui.py:386
 #, no-python-format
 msgid "Read-Only OS"
 msgstr "OS doar citire"
 
-#: src/anduinos_kiosk/gui.py:1436
+#: src/anduinos_kiosk/gui.py:984
+#, no-python-format
+msgid "Read-only OverlayFS and boot snapshots protect your OS"
+msgstr "OverlayFS doar-citire și snapshoturile de pornire protejează sistemul"
+
+#: src/anduinos_kiosk/gui.py:1446
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Recomandat pentru console portabile și televizoare din living"
 
-#: src/anduinos_kiosk/gui.py:1154
+#: src/anduinos_kiosk/gui.py:1211
 #, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "Necesită un sistem de fișiere rădăcină Btrfs"
 
-#: src/anduinos_kiosk/gui.py:385
-#, no-python-format
-msgid "Reset Home"
-msgstr "Resetare Home"
-
-#: src/anduinos_kiosk/gui.py:373 src/anduinos_kiosk/gui.py:385
+#: src/anduinos_kiosk/gui.py:380 src/anduinos_kiosk/gui.py:392
 #, no-python-format
 msgid "Reset OS"
 msgstr "Resetare OS"
 
-#: src/anduinos_kiosk/gui.py:1146
+#: src/anduinos_kiosk/gui.py:1158
 #, no-python-format
-msgid ""
-"Restores system files, drivers, and system configuration to your golden "
-"snapshot on every reboot or power recovery. Does NOT erase your web or app "
-"login sessions (Grafana, Home Assistant, Steam)."
-msgstr ""
-"Restabilește fișierele de sistem, driverele și configurația sistemului la "
-"snapshotul de referință la fiecare repornire sau revenire a curentului. NU "
-"șterge sesiunile de autentificare web sau din aplicații (Grafana, Home "
-"Assistant, Steam)."
+msgid "Roll back OS snapshot (Recommended)"
+msgstr "Revenire snapshot OS (recomandat)"
 
-#: src/anduinos_kiosk/gui.py:1445
-#, no-python-format
-msgid "Restricted Public Desktop"
-msgstr "Desktop public restricționat"
-
-#: src/anduinos_kiosk/gui.py:1137
-#, no-python-format
-msgid "Roll back system golden snapshot on boot (Recommended)"
-msgstr ""
-"Restaurează snapshotul de referință al sistemului la pornire (Recomandat)"
-
-#: src/anduinos_kiosk/gui.py:1177
-#, no-python-format
-msgid "Roll back user home golden snapshot on boot (Not recommended)"
-msgstr ""
-"Restaurează snapshotul de referință al directorului personal la pornire "
-"(Nerecomandat)"
-
-#: src/anduinos_kiosk/gui.py:1490 src/anduinos_kiosk/gui.py:1641
+#: src/anduinos_kiosk/gui.py:1525 src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Run Once"
 msgstr "Rulează o dată"
 
-#: src/anduinos_kiosk/gui.py:694
+#: src/anduinos_kiosk/gui.py:990
+#, no-python-format
+msgid "Runs in a low-privilege account that cannot elevate"
+msgstr "Rulează într-un cont cu privilegii reduse, fără escaladare"
+
+#: src/anduinos_kiosk/gui.py:983
+#, no-python-format
+msgid "Safe to Unplug Anytime"
+msgstr "Sigur de deconectat oricând"
+
+#: src/anduinos_kiosk/gui.py:702
 #, no-python-format
 msgid "Scenario"
 msgstr "Scenariu"
 
-#: src/anduinos_kiosk/gui.py:1410
+#: src/anduinos_kiosk/gui.py:1420
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Secunde per fotografie"
 
-#: src/anduinos_kiosk/gui.py:1541
+#: src/anduinos_kiosk/gui.py:1579
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Selectează utilizator existent fără sudo"
 
-#: src/anduinos_kiosk/gui.py:2016
+#: src/anduinos_kiosk/gui.py:1938
+#, no-python-format
+msgid "Select Media Folder"
+msgstr "Selectează folderul media"
+
+#: src/anduinos_kiosk/gui.py:2142
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Setați parola de ieșire mai jos"
 
-#: src/anduinos_kiosk/gui.py:1417
+#: src/anduinos_kiosk/gui.py:1427
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Amestecă lista de redare"
 
-#: src/anduinos_kiosk/gui.py:336
+#: src/anduinos_kiosk/gui.py:343
 #, no-python-format
 msgid "Single Application"
 msgstr "Aplicație unică"
 
-#: src/anduinos_kiosk/gui.py:1208
+#: src/anduinos_kiosk/gui.py:1231
 #, no-python-format
-msgid "Sleep on battery, never sleep on AC power"
-msgstr "Repaus pe baterie, niciodată la priză"
+msgid "Sleep Policy"
+msgstr "Politică de repaus"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:1220
+#, no-python-format
+msgid "Sleep on battery, never on AC"
+msgstr "Repaus pe baterie, nu pe AC"
+
+#: src/anduinos_kiosk/gui.py:2135
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Snapshoturi la activare: {s}"
 
-#: src/anduinos_kiosk/gui.py:1448
-#, no-python-format
-msgid "Standard Desktop Session"
-msgstr "Sesiune desktop standard"
-
-#: src/anduinos_kiosk/gui.py:1421
+#: src/anduinos_kiosk/gui.py:1431
 #, no-python-format
 msgid "Start Muted"
 msgstr "Pornește fără sunet"
 
-#: src/anduinos_kiosk/gui.py:337
+#: src/anduinos_kiosk/gui.py:344
 #, no-python-format
 msgid "Steam, Kodi or any app"
 msgstr "Steam, Kodi sau orice aplicație"
 
-#: src/anduinos_kiosk/gui.py:365 src/anduinos_kiosk/gui.py:966
+#: src/anduinos_kiosk/gui.py:372
 #, no-python-format
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, simulatoare și Kodi"
 
-#: src/anduinos_kiosk/gui.py:697
+#: src/anduinos_kiosk/gui.py:1169
+#, no-python-format
+msgid "System Disk Policy"
+msgstr "Politică disc sistem"
+
+#: src/anduinos_kiosk/gui.py:705
 #, no-python-format
 msgid "System Disk Protection"
 msgstr "Protecție disc sistem"
 
-#: src/anduinos_kiosk/gui.py:323
+#: src/anduinos_kiosk/gui.py:1174
+#, no-python-format
+msgid "System Disk Protection Modes"
+msgstr "Moduri de protecție a discului de sistem"
+
+#: src/anduinos_kiosk/gui.py:330
 #, no-python-format
 msgid "Timed full-screen gallery"
 msgstr "Galerie temporizată pe tot ecranul"
 
-#: src/anduinos_kiosk/gui.py:939
+#: src/anduinos_kiosk/gui.py:947
 #, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "Transformă acest PC într-un dispozitiv dedicat"
 
-#: src/anduinos_kiosk/gui.py:678 src/anduinos_kiosk/gui.py:681
-#: src/anduinos_kiosk/gui.py:682
+#: src/anduinos_kiosk/gui.py:686 src/anduinos_kiosk/gui.py:689
+#: src/anduinos_kiosk/gui.py:690
 #, no-python-format
 msgid "Unknown"
 msgstr "Necunoscut"
 
-#: src/anduinos_kiosk/gui.py:1550
+#: src/anduinos_kiosk/gui.py:1588
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Nume de utilizator (litere mici, ex. kiosk sau chess)"
@@ -893,74 +912,109 @@ msgstr "Nume de utilizator (litere mici, ex. kiosk sau chess)"
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Verificat. Se repornește în desktopul normal…"
 
-#: src/anduinos_kiosk/gui.py:315
+#: src/anduinos_kiosk/gui.py:322
 #, no-python-format
 msgid "Video Loop"
 msgstr "Buclă video"
 
-#: src/anduinos_kiosk/gui.py:1380
+#: src/anduinos_kiosk/gui.py:1480
+#, no-python-format
+msgid "Visitors can use installed apps freely without admin or sudo access"
+msgstr ""
+"Vizitatorii pot folosi liber aplicațiile instalate fără acces de "
+"administrator sau sudo"
+
+#: src/anduinos_kiosk/gui.py:1382
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "Motor browser web"
 
-#: src/anduinos_kiosk/gui.py:1374
+#: src/anduinos_kiosk/gui.py:1376
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "Setări Kiosk web"
 
-#: src/anduinos_kiosk/gui.py:308
+#: src/anduinos_kiosk/gui.py:315
 #, no-python-format
 msgid "Web Page / Dashboard"
 msgstr "Pagină web / Tablou de bord"
 
-#: src/anduinos_kiosk/gui.py:1375
+#: src/anduinos_kiosk/gui.py:1377
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "URL web (ex. https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1266
+#: src/anduinos_kiosk/gui.py:1268
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "Ce ar trebui să ruleze după pornire?"
 
-#: src/anduinos_kiosk/gui.py:1144
+#: src/anduinos_kiosk/gui.py:1201
 #, no-python-format
-msgid "Why is System Golden Snapshot recommended?"
-msgstr "De ce este recomandat snapshotul de referință al sistemului?"
+msgid "Why Keep Personal Files and Logins by Default?"
+msgstr "De ce păstrăm implicit fișierele personale și autentificările?"
 
-#: src/anduinos_kiosk/gui.py:1183
+#: src/anduinos_kiosk/gui.py:392
 #, no-python-format
-msgid "Why is User Home Rollback not recommended by default?"
-msgstr "De ce nu este recomandată implicit revenirea directorului personal?"
+msgid "Wipe Data"
+msgstr "Șterge date"
 
-#: src/anduinos_kiosk/gui.py:1178
+#: src/anduinos_kiosk/gui.py:1195
 #, no-python-format
-msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
+msgid "Wipe personal files on boot (Public)"
+msgstr "Șterge fișiere la pornire (public)"
+
+#: src/anduinos_kiosk/gui.py:1203
+#, no-python-format
+msgid ""
+"Wiping home data on boot erases browser cookies, login tokens, and game "
+"saves on every reboot. Services like Grafana, Home Assistant, and Steam will "
+"ask you to log in again after every power cut. Only choose Wipe for public "
+"library or classroom terminals used by strangers."
 msgstr ""
-"Șterge cookie-urile, autentificările salvate și descărcările la fiecare "
-"repornire"
+"Ștergerea datelor personale la pornire elimină cookie-urile browserului, "
+"tokenurile de autentificare și salvările jocurilor la fiecare repornire. "
+"Servicii precum Grafana, Home Assistant și Steam vor cere reconectarea după "
+"fiecare pană de curent. Alegeți ștergerea doar pentru terminalele publice "
+"din biblioteci sau săli de clasă folosite de necunoscuți."
 
-#: src/anduinos_kiosk/gui.py:367
+#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:1157
+#: src/anduinos_kiosk/gui.py:1163
 #, no-python-format
 msgid "Writable OS"
 msgstr "OS inscriptibil"
 
-#: src/anduinos_kiosk/gui.py:690 src/anduinos_kiosk/gui.py:2003
+#: src/anduinos_kiosk/gui.py:1176
+#, no-python-format
+msgid ""
+"Writable OS keeps installs and updates across reboots (best for gaming).\n"
+"\n"
+"Roll back OS snapshot restores system files cleanly every reboot without "
+"erasing personal logins.\n"
+"\n"
+"OverlayFS read-only sends all OS and /var/log writes to RAM so it is safe to "
+"unplug anytime."
+msgstr ""
+"OS inscriptibil păstrează instalările și actualizările între reporniri "
+"(ideal pentru gaming).\n"
+"\n"
+"Revenire snapshot OS restabilește curat fișierele de sistem la fiecare "
+"repornire fără a șterge autentificările personale.\n"
+"\n"
+"OverlayFS doar-citire trimite toate scrierile sistemului și /var/log în RAM, "
+"fiind sigur de scos din priză oricând."
+
+#: src/anduinos_kiosk/gui.py:698 src/anduinos_kiosk/gui.py:2129
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Disc de sistem cu scriere"
 
-#: src/anduinos_kiosk/gui.py:1832
+#: src/anduinos_kiosk/gui.py:1898
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Da, instalează acum"
 
-#: src/anduinos_kiosk/gui.py:1166
-#, no-python-format
-msgid "Zero-Write OverlayFS Protection"
-msgstr "Protecție OverlayFS fără scriere"
-
-#: src/anduinos_kiosk/gui.py:2019
+#: src/anduinos_kiosk/gui.py:2145
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -971,12 +1025,12 @@ msgstr ""
 "Utilizator: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1850
+#: src/anduinos_kiosk/gui.py:1916
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} a fost instalat cu succes."
 
-#: src/anduinos_kiosk/gui.py:1828
+#: src/anduinos_kiosk/gui.py:1894
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -984,3 +1038,9 @@ msgid ""
 msgstr ""
 "{name} nu este instalat încă pe acest computer. Îl descărcați și instalați "
 "acum pentru ca Modul Kiosk să poată rula 100% offline?"
+
+#, no-python-format
+
+#, no-python-format
+
+#, no-python-format

@@ -133,31 +133,67 @@ class KioskGuiTests(unittest.TestCase):
             self.assertFalse(win._prim_cmd_row.get_sensitive())
             win.close()
 
-    def test_sleep_policy_three_way_radio_hides_battery_option_on_desktops(self) -> None:
+    def test_sleep_policy_combo_hides_battery_option_on_desktops(self) -> None:
         app = self._make_app(bypass_payment=True)
-        # Desktop without battery -> option 2 hidden, gaming_console maps to Never sleep
+        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to never
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
              mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
-            self.assertFalse(win._sleep_row_ac_only.get_visible())
+            self.assertEqual(win._sleep_policy_keys, ["normal", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
-            self.assertTrue(win._sleep_radio_never.get_active())
-            win._sleep_radio_normal.set_active(True)
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "never")
+            win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("normal"))
             cfg = win._collect_cfg_from_ui(require_pw=False)
             self.assertFalse(cfg.power.inhibit_idle_ac)
             self.assertTrue(cfg.power.allow_battery_sleep)
             win.close()
 
-        # Laptop / handheld with battery -> option 2 visible and selected for gaming_console
+        # Laptop / handheld with battery -> 3 options including ac_only
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
              mock.patch("anduinos_kiosk.gui.has_battery", return_value=True):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
-            self.assertTrue(win._sleep_row_ac_only.get_visible())
+            self.assertEqual(win._sleep_policy_keys, ["normal", "ac_only", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
-            self.assertTrue(win._sleep_radio_ac_only.get_active())
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "ac_only")
             cfg = win._collect_cfg_from_ui(require_pw=False)
             self.assertTrue(cfg.power.inhibit_idle_ac)
             self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
+    def test_step4_inline_validation_auto_https_and_step5_ux_polish(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.list_non_sudo_users", return_value=[]):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+
+            # Step 5 hides greyed-out user dropdown when no non-sudo users exist
+            self.assertFalse(win._user_combo.get_visible())
+            self.assertTrue(win._create_user_expander.get_expanded())
+
+            # Step 4 blocks Next on empty URL, then auto-prepends https:// for bare hostname
+            win._on_select_launch_type(win._launch_buttons["web"], "web")
+            win._go_step(3)
+            win._url_row.set_text("")
+            win._on_next(win._next_btn)
+            self.assertEqual(win._step_index, 3)
+            self.assertTrue(win._url_row.has_css_class("error"))
+
+            win._url_row.set_text("grafana.local:3000")
+            self.assertFalse(win._url_row.has_css_class("error"))
+            win._on_next(win._next_btn)
+            self.assertEqual(win._step_index, 4)
+            self.assertEqual(win._url_row.get_text(), "https://grafana.local:3000")
+
+            # Live password length & match icons on Step 5
+            win._exit_pw_row.set_text("12")
+            self.assertTrue(win._pw_len_icon.get_visible())
+            self.assertTrue(win._pw_len_icon.has_css_class("kiosk-err-icon"))
+            win._exit_pw_row.set_text("123456")
+            self.assertTrue(win._pw_len_icon.has_css_class("kiosk-ok-icon"))
+            win._exit_pw_confirm_row.set_text("1234")
+            self.assertTrue(win._pw_match_icon.has_css_class("kiosk-err-icon"))
+            win._exit_pw_confirm_row.set_text("123456")
+            self.assertTrue(win._pw_match_icon.has_css_class("kiosk-ok-icon"))
             win.close()
 
     def test_steam_big_picture_switch_only_visible_for_steam_app(self) -> None:
