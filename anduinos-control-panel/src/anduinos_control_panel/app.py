@@ -21,7 +21,7 @@ gi.require_version("Pango", "1.0")
 from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango  # noqa: E402
 
 from . import __version__
-from .glass import apply_glass_window
+from .glass import apply_glass_window, set_window_tab_tint
 from .model import (
     BOOTLOADER_UPGRADE_DOCS_URL,
     BOTTLES_APP_ID,
@@ -137,6 +137,17 @@ _CATEGORY_SIDEBAR_ICONS: dict[str, str] = {
     "anduinos-appearance.svg": "preferences-desktop-wallpaper-symbolic",
 }
 
+_CATEGORY_TAB_TINTS: dict[str, str] = {
+    "preferences-system.svg": "security",
+    "preferences-system-network-connection.svg": "network",
+    "com.anduinos.DriverCenter.svg": "hardware",
+    "gnome-software.svg": "programs",
+    "anduinos-appearance.svg": "appearance",
+    "cs-user-accounts.svg": "accounts",
+    "applications-science.svg": "ai",
+    "preferences-system-backup.svg": "recovery",
+}
+
 
 def _read_system_summary() -> tuple[str, str]:
     """Read OS pretty name and compact host/kernel line without subprocesses."""
@@ -198,6 +209,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._category_children: list[Gtk.Widget] = []
         self._icon_children: list[Gtk.Widget] = []
         self._category_pages: dict[str, tuple[str, Gtk.Widget]] = {}
+        self._page_tints: dict[str, str] = {"home": "home"}
+        self._active_tab_tint: str = "home"
         self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
         self._syncing_nav_selection: bool = False
         self._all_item_records: list[dict[str, object]] = []
@@ -612,6 +625,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         return self._active_page
 
     @property
+    def active_tab_tint(self) -> str:
+        return self._active_tab_tint
+
+    def _apply_page_tint(self, key: str) -> None:
+        slug = self._page_tints.get(key, "home")
+        self._active_tab_tint = set_window_tab_tint(self, slug)
+
+    @property
     def view_mode(self) -> str:
         return self.view_stack.get_visible_child_name() or "category"
 
@@ -642,6 +663,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self.header_title_label.set_label(_("Control Panel Home"))
         else:
             self.header_title_label.set_label(self._category_pages[key][0])
+        self._apply_page_tint(key)
         target_row = self._nav_rows.get(key)
         if target_row is not None and self._nav_list.get_selected_row() is not target_row:
             self._syncing_nav_selection = True
@@ -693,6 +715,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         for _title, page_widget in self._category_pages.values():
             self.content_stack.remove(page_widget)
         self._category_pages.clear()
+        self._page_tints = {"home": "home"}
         self._nav_rows = {"home": self._sidebar_home_row}
         self._category_children.clear()
         self._icon_children.clear()
@@ -1141,6 +1164,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self.grid.attach(card, cat_index % 2, cat_index // 2, 1, 1)
 
         self._category_pages[cat_key] = (title, detail_scroll)
+        self._page_tints[cat_key] = _CATEGORY_TAB_TINTS.get(icon_name, "home")
         self.content_stack.add_named(detail_scroll, cat_key)
 
     def _action_button(
@@ -1347,6 +1371,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._active_page = "search"
         self.content_stack.set_visible_child_name("search")
         self.header_title_label.set_label(_("Search Results"))
+        self._apply_page_tint("home")
         self._syncing_nav_selection = True
         try:
             self._nav_list.unselect_all()
