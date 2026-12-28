@@ -306,6 +306,7 @@ def make_async_media_frame(
     min_width: int = -1,
     frameless: bool = False,
     smart_fit: bool = True,
+    content_fit: Gtk.ContentFit | None = None,
 ) -> Gtk.Widget:
     """Smart aspect-ratio screenshot frame with seamless dominant-color frosted fallback."""
     frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -334,7 +335,15 @@ def make_async_media_frame(
                     tw = max(1, tex.get_width())
                     th = max(1, tex.get_height())
                     aspect = tw / th
-                    if smart_fit and aspect < 1.28:
+                    if content_fit is not None:
+                        pic.set_content_fit(content_fit)
+                        if content_fit == Gtk.ContentFit.CONTAIN:
+                            pic.set_margin_top(6)
+                            pic.set_margin_bottom(6)
+                            pic.set_margin_start(10)
+                            pic.set_margin_end(10)
+                            frame.add_css_class("shot-stage-contain")
+                    elif smart_fit and aspect < 1.28:
                         pic.set_content_fit(Gtk.ContentFit.CONTAIN)
                         pic.set_margin_top(6)
                         pic.set_margin_bottom(6)

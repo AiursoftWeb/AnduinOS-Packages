@@ -4,6 +4,6 @@ from __future__ import annotations
 
 APP_ID = "com.anduinos.Store"
 APP_NAME = "App Center"
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = ["APP_ID", "APP_NAME", "__version__"]

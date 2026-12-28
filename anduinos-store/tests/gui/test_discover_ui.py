@@ -236,7 +236,7 @@ class AppCenterGuiTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         Adw.init()
         cls.app = StoreApplication()
-        cls.app.set_application_id(None)
+        cls.app.set_application_id("com.anduinos.Store.DiscoverGuiTest")
         cls.app.set_flags(Gio.ApplicationFlags.NON_UNIQUE)
         cls.app.register(None)
         cls._tmpdir = tempfile.TemporaryDirectory()

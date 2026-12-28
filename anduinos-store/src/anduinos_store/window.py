@@ -14,6 +14,7 @@ gi.require_version("GLib", "2.0")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
 from . import APP_ID, APP_NAME
+from .detail_drawer import DetailDrawerController
 from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
 from .i18n import _
@@ -22,9 +23,7 @@ from .theme import apply_store_theme, set_window_category_tint
 from .widgets import (
     CATEGORIES,
     ellipsize_label,
-    make_app_icon,
     make_brand_emblem,
-    make_verified_medal,
 )
 
 
@@ -54,7 +53,6 @@ class StoreWindow(Adw.ApplicationWindow):
         self._sync_theme = apply_store_theme(self)
 
         self.current_nav: str = initial_page
-        self.selected_app: AppEntry | None = None
         self.active_tint: str | None = None
         self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
         self._syncing_nav_selection: bool = False
@@ -95,6 +93,14 @@ class StoreWindow(Adw.ApplicationWindow):
         self.drawer_split.set_sidebar(self.drawer_box)
         self.left_split.set_content(self.drawer_split)
 
+        self.detail_drawer = DetailDrawerController(
+            self,
+            self.engine,
+            self.drawer_split,
+            self.drawer_box,
+            on_action=self._on_drawer_action,
+        )
+
         # Responsive narrow-window breakpoint collapses sidebar and exposes toggle button
         bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 840sp"))
         bp.add_setter(self.left_split, "collapsed", True)
@@ -115,6 +121,7 @@ class StoreWindow(Adw.ApplicationWindow):
 
     def _on_destroy(self, *_args: object) -> None:
         self._destroyed = True
+        self.detail_drawer.mark_destroyed()
         if self._search_timer:
             GLib.source_remove(self._search_timer)
             self._search_timer = 0
@@ -129,6 +136,9 @@ class StoreWindow(Adw.ApplicationWindow):
         state: Gdk.ModifierType,
     ) -> bool:
         if keyval == Gdk.KEY_Escape:
+            if self.detail_drawer.active_lightbox is not None:
+                self.detail_drawer.close_lightbox()
+                return True
             if self.drawer_split.get_show_sidebar():
                 self.close_app_detail()
                 return True
@@ -636,95 +646,30 @@ class StoreWindow(Adw.ApplicationWindow):
                 )
             )
 
-    # ── Lightweight Step 05 Detail Drawer Hook (Step 06 upgrades this pane) ──
-    def open_app_detail(self, app: AppEntry) -> None:
+    # ── 590px Glass Detail Drawer Delegation (Step 06) ─────────────────────
+    @property
+    def selected_app(self) -> AppEntry | None:
+        return self.detail_drawer.selected_app
+
+    def open_app_detail(self, app: AppEntry, *, fetch_live: bool = True) -> None:
         """Open the right-side 590px glass detail drawer for `app`."""
-        self.selected_app = app
-        while c := self.drawer_box.get_first_child():
-            self.drawer_box.remove(c)
-
-        hdr = Gtk.Box(spacing=8)
-        hdr.set_margin_top(12)
-        hdr.set_margin_bottom(8)
-        hdr.set_margin_start(18)
-        hdr.set_margin_end(12)
-        hdr.append(ellipsize_label(_("App Details"), css=["store-subtle"]))
-        hdr.append(Gtk.Box(hexpand=True))
-        close_btn = Gtk.Button(icon_name="window-close-symbolic")
-        close_btn.add_css_class("flat")
-        close_btn.set_tooltip_text(_("Close (Esc)"))
-        close_btn.connect("clicked", lambda _b: self.close_app_detail())
-        hdr.append(close_btn)
-        self.drawer_box.append(hdr)
-
-        scroll = Gtk.ScrolledWindow()
-        scroll.set_vexpand(True)
-        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
-        body.set_margin_top(4)
-        body.set_margin_bottom(24)
-        body.set_margin_start(18)
-        body.set_margin_end(18)
-
-        top_card = Gtk.Box()
-        top_card.add_css_class("glass-card")
-        t_in = Gtk.Box(spacing=14)
-        t_in.set_margin_top(16)
-        t_in.set_margin_bottom(16)
-        t_in.set_margin_start(16)
-        t_in.set_margin_end(16)
-        t_in.set_hexpand(True)
-        t_in.append(make_app_icon(app, 68))
-
-        info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        info.set_hexpand(True)
-        info.set_valign(Gtk.Align.CENTER)
-        info.append(ellipsize_label(app.name, css=["store-hero-title"]))
-
-        pub_row = Gtk.Box(spacing=6)
-        if app.verified:
-            pub = app.verified_by or app.developer or _("Official Publisher")
-            pub_row.append(make_verified_medal(16, _("Verified by %s") % pub))
-            pub_row.append(ellipsize_label(_("Verified by %s") % pub, css=["badge-verified"]))
-        else:
-            cp = Gtk.Label(label=_("Community packaged on Flathub"))
-            cp.add_css_class("badge-tag-pill")
-            pub_row.append(cp)
-        info.append(pub_row)
-        info.append(ellipsize_label(app.summary or app.app_id, lines=2, css=["store-card-summary"]))
-        t_in.append(info)
-        top_card.append(t_in)
-        body.append(top_card)
-
-        if app.description:
-            desc_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            desc_card.add_css_class("glass-card")
-            di = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            di.set_margin_top(14)
-            di.set_margin_bottom(14)
-            di.set_margin_start(16)
-            di.set_margin_end(16)
-            di.append(ellipsize_label(_("About"), css=["store-section-title"]))
-            dl = Gtk.Label(label=app.description, xalign=0, wrap=True, selectable=True)
-            dl.add_css_class("store-muted")
-            di.append(dl)
-            if app.homepage:
-                hl = Gtk.LinkButton.new_with_label(app.homepage, _("Visit Project Website →"))
-                hl.set_halign(Gtk.Align.START)
-                di.append(hl)
-            desc_card.append(di)
-            body.append(desc_card)
-
-        scroll.set_child(body)
-        self.drawer_box.append(scroll)
-        self.drawer_split.set_show_sidebar(True)
+        self.detail_drawer.open_app(app, push_history=False, fetch_live=fetch_live)
 
     def close_app_detail(self) -> None:
-        self.drawer_split.set_show_sidebar(False)
+        self.detail_drawer.close()
+
+    def _on_drawer_action(self, action: str, app: AppEntry) -> None:
+        # Step 07 connects real `flatpak install --system` / `uninstall` / `run` transactions.
+        labels = {
+            "install": _("Install queue for %s arrives in the next milestone") % app.name,
+            "open": _("Launching %s arrives in the next milestone") % app.name,
+            "uninstall": _("Uninstall queue for %s arrives in the next milestone") % app.name,
+            "cancel": _("Cancelled pending task for %s") % app.name,
+        }
+        self.toast_overlay.add_toast(Adw.Toast.new(labels.get(action, app.name)))
 
     def _on_quick_action(self, app: AppEntry) -> None:
-        # Step 07 wires real `flatpak install --system` / `flatpak run`; Step 05 opens detail preview cleanly.
+        # Step 07 wires real `flatpak install --system` / `flatpak run`; opens detail drawer cleanly until then.
         self.open_app_detail(app)
 
 
