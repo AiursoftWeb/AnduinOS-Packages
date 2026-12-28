@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import subprocess
 import threading
 
@@ -236,6 +237,21 @@ button.kiosk-choice-card.is-selected .kiosk-choice-check {
   background-color: var(--kiosk-gold-solid);
   color: var(--kiosk-gold-ink);
 }
+.kiosk-behavior-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--kiosk-well-bg);
+  border: 1px solid var(--kiosk-well-border);
+  opacity: 0.86;
+}
+button.kiosk-choice-card.is-selected .kiosk-behavior-tag {
+  background-color: var(--kiosk-gold-bg);
+  border-color: var(--kiosk-gold-border);
+  color: var(--kiosk-gold-fg);
+  opacity: 1.0;
+}
 
 /* Bottom Navigation Hairline & Pills */
 .kiosk-bottom-bar { border-top: 1px solid alpha(@window_fg_color, 0.08); }
@@ -274,10 +290,47 @@ HELPER_PATH = "/usr/libexec/anduinos-kiosk/kiosk-helper"
 
 WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
     ("intro", "Overview & Welcome", "go-home-symbolic"),
-    ("scenario", "Scenario & Target", "input-gaming-symbolic"),
+    ("scenario", "Scenario & Target", "view-grid-symbolic"),
     ("account", "Account & Exit Key", "system-users-symbolic"),
     ("protect", "Protection & Launch", "security-high-symbolic"),
 )
+
+# Concise card copy + colorful flat SVG icon + scannable behavior pill for Step 2 presets
+PRESET_CARDS: dict[str, tuple[str, str, str, str]] = {
+    "gaming_console": ("Gaming & Simulators", "Steam, flight & train rigs, Kodi", "preset-gaming.svg", "Writable Disk"),
+    "personal_dashboard": ("Personal Dashboard", "Home Assistant, Grafana, photos", "preset-dashboard.svg", "Keeps Logins"),
+    "digital_signage": ("Digital Signage", "Looping video, posters, menus", "preset-signage.svg", "0-Write SSD"),
+    "public_terminal": ("Public Terminal", "Libraries, exhibits, classrooms", "preset-public.svg", "Full Reset"),
+    "advanced": ("Advanced Mode", "Full control over snapshots, OverlayFS, power & custom commands", "preset-advanced.svg", "Full Control"),
+}
+
+
+def _find_icon_path(filename: str) -> Path | None:
+    installed = Path("/usr/share/anduinos-kiosk/icons") / filename
+    if installed.is_file():
+        return installed
+    local = Path(__file__).resolve().parents[2] / "data" / "icons" / filename
+    if local.is_file():
+        return local
+    return None
+
+
+def _load_svg_icon(filename: str, size: int, fallback_icon: str) -> Gtk.Image:
+    path = _find_icon_path(filename)
+    if path is not None:
+        try:
+            img = Gtk.Image.new_from_file(str(path))
+            img.set_pixel_size(size)
+            img.set_halign(Gtk.Align.CENTER)
+            img.set_valign(Gtk.Align.CENTER)
+            return img
+        except Exception:
+            pass
+    img = Gtk.Image.new_from_icon_name(fallback_icon)
+    img.set_pixel_size(size)
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_valign(Gtk.Align.CENTER)
+    return img
 
 
 def _centered_icon_box(
@@ -494,7 +547,7 @@ class KioskWindow(Adw.ApplicationWindow):
         pub = load_public_config()
         env = read_grubenv()
 
-        emblem = _centered_icon_box("video-display-symbolic", 32, 68, "kiosk-hero-emblem")
+        emblem = _load_svg_icon("kiosk-hero.svg", 74, "video-display-symbolic")
         box.append(emblem)
 
         status_pill = Gtk.Label(label=_("Active Kiosk Session") if kiosk_boot else _("Kiosk Enabled (Bypassed)"))
@@ -626,7 +679,7 @@ class KioskWindow(Adw.ApplicationWindow):
         brand_row.set_margin_bottom(8)
         brand_row.set_margin_start(4)
 
-        brand_icon = _centered_icon_box("video-display-symbolic", 20, 36, "kiosk-icon-well")
+        brand_icon = _load_svg_icon("anduinos-logo.svg", 32, "video-display-symbolic")
         brand_row.append(brand_icon)
 
         brand_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
@@ -765,7 +818,7 @@ class KioskWindow(Adw.ApplicationWindow):
         box.set_margin_start(28)
         box.set_margin_end(28)
 
-        emblem = _centered_icon_box("video-display-symbolic", 32, 68, "kiosk-hero-emblem")
+        emblem = _load_svg_icon("kiosk-hero.svg", 82, "video-display-symbolic")
         box.append(emblem)
 
         eyebrow = Gtk.Label(label=_("AnduinOS 2 Pro"))
@@ -799,15 +852,15 @@ class KioskWindow(Adw.ApplicationWindow):
         grid.set_column_spacing(12)
         grid.set_margin_top(8)
 
-        for icon, head, sub in (
-            ("input-gaming-symbolic", _("Gaming & Simulators"), _("Steam Big Picture, flight & train sim rigs, Kodi")),
-            ("video-display-symbolic", _("Dashboards & Fridge Screens"), _("Home Assistant, Grafana, always-on displays")),
-            ("applications-multimedia-symbolic", _("Digital Signage & Music"), _("Looping video folders, menus, zero-write SSD safety")),
-            ("computer-symbolic", _("Public & Classroom Terminals"), _("Dedicated non-sudo account, instant reset on reboot")),
+        for svg_name, fallback, head, sub in (
+            ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam Big Picture, flight & train sim rigs, Kodi")),
+            ("preset-dashboard.svg", "video-display-symbolic", _("Dashboards & Fridge Screens"), _("Home Assistant, Grafana, always-on displays")),
+            ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage & Music"), _("Looping video folders, menus, zero-write SSD safety")),
+            ("preset-public.svg", "computer-symbolic", _("Public & Classroom Terminals"), _("Dedicated non-sudo account, instant reset on reboot")),
         ):
             card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.START)
             card.add_css_class("kiosk-card")
-            card.append(_centered_icon_box(icon, 20, 38, "kiosk-icon-well"))
+            card.append(_load_svg_icon(svg_name, 38, fallback))
             tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
             hl = Gtk.Label(label=head, xalign=0)
             hl.add_css_class("heading")
@@ -838,35 +891,87 @@ class KioskWindow(Adw.ApplicationWindow):
 
         self._preset_buttons: dict[str, Gtk.Button] = {}
         self._preset_checks: dict[str, Gtk.Image] = {}
-        preset_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        for preset in PRESETS:
-            btn = Gtk.Button()
+
+        def _make_preset_card(preset, *, compact: bool) -> Gtk.Button:
+            short_title, short_sub, svg_name, pill_text = PRESET_CARDS.get(
+                preset.id, (preset.title, preset.subtitle, "preset-advanced.svg", "")
+            )
+            btn = Gtk.Button(hexpand=True)
             btn.add_css_class("flat")
             btn.add_css_class("kiosk-choice-card")
-            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.CENTER)
-            row.append(_centered_icon_box(preset.icon_name, 20, 38, "kiosk-icon-well"))
-            tb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
-            t1 = Gtk.Label(label=_(preset.title), xalign=0)
-            t1.add_css_class("heading")
-            t2 = Gtk.Label(label=_(preset.subtitle), xalign=0)
-            t2.set_wrap(True)
-            t2.add_css_class("dim-label")
-            tb.append(t1)
-            tb.append(t2)
-            row.append(tb)
 
-            check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
-            check_img = check_badge.get_center_widget()
-            assert isinstance(check_img, Gtk.Image)
-            check_img.set_opacity(0.0)
-            row.append(check_badge)
+            if compact:
+                vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+                top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
+                top.append(_load_svg_icon(svg_name, 36, preset.icon_name))
+                tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+                t1 = Gtk.Label(label=_(short_title), xalign=0)
+                t1.add_css_class("heading")
+                t2 = Gtk.Label(label=_(short_sub), xalign=0)
+                t2.set_wrap(True)
+                t2.add_css_class("dim-label")
+                tbox.append(t1)
+                tbox.append(t2)
+                top.append(tbox)
+                vbox.append(top)
 
-            btn.set_child(row)
+                foot = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
+                if pill_text:
+                    tag = Gtk.Label(label=_(pill_text))
+                    tag.add_css_class("kiosk-behavior-tag")
+                    foot.append(tag)
+                spacer = Gtk.Box(hexpand=True)
+                foot.append(spacer)
+                check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
+                check_img = check_badge.get_center_widget()
+                assert isinstance(check_img, Gtk.Image)
+                check_img.set_opacity(0.0)
+                foot.append(check_badge)
+                vbox.append(foot)
+                btn.set_child(vbox)
+            else:
+                row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.CENTER)
+                row.append(_load_svg_icon(svg_name, 34, preset.icon_name))
+                tb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
+                t1 = Gtk.Label(label=_(short_title), xalign=0)
+                t1.add_css_class("heading")
+                t2 = Gtk.Label(label=_(short_sub), xalign=0)
+                t2.set_wrap(True)
+                t2.add_css_class("dim-label")
+                tb.append(t1)
+                tb.append(t2)
+                row.append(tb)
+                if pill_text:
+                    tag = Gtk.Label(label=_(pill_text))
+                    tag.add_css_class("kiosk-behavior-tag")
+                    tag.set_valign(Gtk.Align.CENTER)
+                    row.append(tag)
+                check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
+                check_img = check_badge.get_center_widget()
+                assert isinstance(check_img, Gtk.Image)
+                check_img.set_opacity(0.0)
+                row.append(check_badge)
+                btn.set_child(row)
+
             btn.connect("clicked", self._on_select_preset, preset.id)
-            preset_box.append(btn)
             self._preset_buttons[preset.id] = btn
             self._preset_checks[preset.id] = check_img
-        box.append(preset_box)
+            return btn
+
+        preset_grid = Gtk.Grid()
+        preset_grid.set_column_homogeneous(True)
+        preset_grid.set_row_homogeneous(True)
+        preset_grid.set_column_spacing(10)
+        preset_grid.set_row_spacing(10)
+
+        primary_presets = [p for p in PRESETS if p.id != "advanced"]
+        for idx, preset in enumerate(primary_presets):
+            card = _make_preset_card(preset, compact=True)
+            preset_grid.attach(card, idx % 2, idx // 2, 1, 1)
+        box.append(preset_grid)
+
+        if "advanced" in PRESET_BY_ID:
+            box.append(_make_preset_card(PRESET_BY_ID["advanced"], compact=False))
 
         # Target Configuration Group
         target_grp = Adw.PreferencesGroup(title=_("What Should Launch Automatically?"))
