@@ -708,6 +708,37 @@ window.store-window.store-light .shot-stage-contain {
   min-width: 24px;
   border-radius: 999px;
 }
+
+/* ── 590px Glass Detail Drawer & Screenshot Lightbox ── */
+.drawer-app-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.drawer-section-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.drawer-stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--store-subtle);
+}
+button.drawer-back-btn {
+  background-color: var(--store-pill-bg);
+  border: 1px solid var(--store-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  min-height: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+button.drawer-back-btn:hover {
+  background-color: var(--store-pill-hover);
+  border-color: var(--store-border-hover);
+}
 """
 
 _INSTALLED_DISPLAYS: set[int] = set()
