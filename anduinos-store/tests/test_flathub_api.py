@@ -11,7 +11,7 @@ import unittest
 import urllib.error
 
 from anduinos_store.flathub_api import FlathubApiClient, parse_flathub_summary_permissions
-from anduinos_store.models import AppEntry
+from anduinos_store.models import AppEntry, format_bytes, format_license, truncate_text_clean
 
 
 def _make_app(app_id: str, name: str, developer: str = "Dev") -> AppEntry:
@@ -353,6 +353,72 @@ class FlathubApiClientTests(unittest.TestCase):
             client = FlathubApiClient(root / "api", root / "shots", http_get=lambda _u, _t: big_json)
             try:
                 self.assertIsNone(client.fetch_json("/huge"))
+            finally:
+                client.close()
+
+    def test_fetch_app_detail_does_not_poison_memory_cache_when_offline(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            app = _make_app("org.kde.kdenlive", "Kdenlive", "KDE")
+            catalog_apps = {app.app_id: app}
+            online = [False]
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                if not online[0]:
+                    raise OSError("temporary network outage")
+                if "/summary/" in url:
+                    return json.dumps({"download_size": 120_000_000, "installed_size": 280_000_000}).encode("utf-8")
+                if "/appstream/" in url:
+                    long_desc = "<p>" + ("word " * 140) + "</p>"
+                    return json.dumps(
+                        {"releases": [{"version": "26.12.0", "timestamp": "1796860800", "description": long_desc}]}
+                    ).encode("utf-8")
+                raise urllib.error.URLError("unused endpoint")
+
+            client = FlathubApiClient(root / "api", root / "shots", http_get=fake_get)
+            try:
+                # 1. Offline attempt must NOT cache an empty detail in memory
+                offline_detail = client.fetch_app_detail(app, catalog_apps)
+                self.assertEqual(offline_detail.download_bytes, 0)
+                self.assertIsNone(client.get_cached_detail(app.app_id))
+
+                # 2. Once online, a retry fetches live data, formats UTC date & clean ellipsis, and caches it
+                online[0] = True
+                live_detail = client.fetch_app_detail(app, catalog_apps)
+                self.assertEqual(live_detail.download_bytes, 120_000_000)
+                self.assertEqual(live_detail.whats_new_date, "2026-12-10")
+                self.assertTrue(live_detail.whats_new_text.endswith("…"))
+                self.assertLessEqual(len(live_detail.whats_new_text), 520)
+                self.assertIs(client.get_cached_detail(app.app_id), live_detail)
+            finally:
+                client.close()
+
+    def test_format_helpers_and_sync_cached_screenshot_lookup(self):
+        self.assertEqual(format_bytes(420), "1 KB")
+        self.assertEqual(
+            format_license("LicenseRef-proprietary=https://example.com/eula/very-long-url"),
+            "Proprietary",
+        )
+        self.assertEqual(format_license("LicenseRef-custom-free=https://example.com/lic"), "Custom Free")
+        self.assertEqual(format_license("GPL-3.0-or-later"), "GPL-3.0-or-later")
+
+        trimmed = truncate_text_clean("alpha beta gamma delta epsilon zeta", max_chars=24)
+        self.assertTrue(trimmed.endswith("…"))
+        self.assertNotIn("epsil", trimmed)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            url = "https://dl.flathub.org/media/instant.png"
+            client = FlathubApiClient(
+                root / "api",
+                root / "shots",
+                http_get=lambda _u, _t: b"\x89PNG\r\n\x1a\n" + b"a" * 400,
+            )
+            try:
+                self.assertIsNone(client.get_cached_screenshot_path(url))
+                saved = client.fetch_screenshot_sync(url)
+                self.assertIsNotNone(saved)
+                self.assertEqual(client.get_cached_screenshot_path(url), saved)
             finally:
                 client.close()
 

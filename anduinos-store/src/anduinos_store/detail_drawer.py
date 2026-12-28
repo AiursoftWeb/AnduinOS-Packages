@@ -14,7 +14,7 @@ from gi.repository import Adw, Gdk, GLib, Gtk, Pango
 
 from .engine import StoreEngine
 from .i18n import _
-from .models import AppEntry, AppLiveDetail, format_bytes, format_count
+from .models import AppEntry, AppLiveDetail, format_bytes, format_count, format_license
 from .widgets import (
     attach_card_activation,
     ellipsize_label,
@@ -238,8 +238,9 @@ class DetailDrawerController:
             body.append(self._build_sparkline_card(live))
             self.rendered_sections.append("sparkline")
 
-        # 4. Horizontal Multi-Screenshot Gallery w/ Click-to-Zoom Lightbox
-        gallery_urls = list(app.screenshots) if app.screenshots else ([app.thumb_url] if app.thumb_url else [])
+        # 4. Horizontal Multi-Screenshot Gallery w/ Click-to-Zoom Lightbox (deduplicated)
+        raw_gallery = list(app.screenshots) if app.screenshots else ([app.thumb_url] if app.thumb_url else [])
+        gallery_urls = list(dict.fromkeys(u.strip() for u in raw_gallery if u and u.strip()))
         if gallery_urls:
             body.append(self._build_gallery_card(app, gallery_urls[:6]))
             self.rendered_sections.append("gallery")
@@ -287,10 +288,13 @@ class DetailDrawerController:
         if app.verified:
             pub = app.verified_by or app.developer or _("Official Publisher")
             pub_row.append(make_verified_medal(16, _("Verified official publisher")))
-            pub_row.append(ellipsize_label(_("Verified by %s") % pub, css=["badge-verified"]))
+            vl = ellipsize_label(_("Verified by %s") % pub, css=["badge-verified"])
+            vl.set_tooltip_text(_("Verified by %s") % pub)
+            pub_row.append(vl)
         else:
-            cp = Gtk.Label(label=_("Community packaged on Flathub"))
-            cp.add_css_class("badge-tag-pill")
+            cp_text = _("Community packaged on Flathub")
+            cp = ellipsize_label(cp_text, css=["badge-tag-pill"])
+            cp.set_tooltip_text(cp_text)
             pub_row.append(cp)
         info.append(pub_row)
         info.append(ellipsize_label(app.summary or app.app_id, lines=2, css=["store-card-summary"]))
@@ -340,14 +344,13 @@ class DetailDrawerController:
             tot_str = _("%s total") % format_count(live.installs_total)
         else:
             tot_label = _("LICENSE")
-            tot_str = (app.license[:18] if app.license else _("Open Source"))
-        raw_ver = (
+            tot_str = format_license(app.license) or _("Open Source")
+        ver_str = (
             (live.whats_new_version if live and live.whats_new_version else "")
             or app.installed_version
             or app.version
             or _("Latest")
         )
-        ver_str = raw_ver[:18]
 
         stats = Gtk.Grid(column_homogeneous=True, column_spacing=8, row_spacing=8)
         items = (
@@ -365,7 +368,10 @@ class DetailDrawerController:
             ti.set_margin_start(11)
             ti.set_margin_end(11)
             ti.append(ellipsize_label(label, css=["drawer-stat-label"]))
-            ti.append(ellipsize_label(val, css=["store-card-title"]))
+            val_lbl = ellipsize_label(val, css=["store-card-title"])
+            if len(val) > 14:
+                val_lbl.set_tooltip_text(val)
+            ti.append(val_lbl)
             tile.append(ti)
             stats.attach(tile, idx % 2, idx // 2, 1, 1)
         return stats
@@ -479,14 +485,18 @@ class DetailDrawerController:
         meta_bits = [app.app_id]
         if app.remote_name:
             meta_bits.append(app.remote_name)
-        if app.license:
-            meta_bits.append(app.license)
-        meta_lbl = ellipsize_label(" · ".join(meta_bits), css=["store-subtle"])
+        clean_lic = format_license(app.license)
+        if clean_lic:
+            meta_bits.append(clean_lic)
+        meta_text = " · ".join(meta_bits)
+        meta_lbl = ellipsize_label(meta_text, css=["store-subtle"])
+        meta_lbl.set_tooltip_text(meta_text)
         meta_lbl.set_margin_top(2)
         di.append(meta_lbl)
 
-        if app.homepage and app.homepage.startswith(("https://", "http://")):
-            hl = Gtk.LinkButton.new_with_label(app.homepage, _("Visit Project Website →"))
+        homepage = (app.homepage or "").strip()
+        if homepage.startswith(("https://", "http://")):
+            hl = Gtk.LinkButton.new_with_label(homepage, _("Visit Project Website →"))
             hl.set_halign(Gtk.Align.START)
             di.append(hl)
 
@@ -505,8 +515,17 @@ class DetailDrawerController:
         ph = Gtk.Box(spacing=8)
         ph.append(ellipsize_label(_("Permissions & Safety"), css=["drawer-section-title"]))
         ph.append(Gtk.Box(hexpand=True))
-        if live is not None and live.real_permissions:
+        cached_live = self.engine.api.get_cached_detail(app.app_id)
+        has_verified_manifest = bool(
+            (live is not None and live.real_permissions)
+            or (cached_live is not None and cached_live.real_permissions)
+        )
+        if has_verified_manifest:
             rp = Gtk.Label(label=_("Verified Manifest"))
+            rp.add_css_class("badge-safe")
+            ph.append(rp)
+        elif self.engine.has_installed_manifest_permissions(app):
+            rp = Gtk.Label(label=_("Installed Manifest"))
             rp.add_css_class("badge-safe")
             ph.append(rp)
         pi.append(ph)
@@ -516,7 +535,7 @@ class DetailDrawerController:
             "standard": _("Standard"),
             "broad": _("Broad"),
         }
-        badges = self.engine.get_permission_badges(app)
+        badges = self.engine.get_permission_badges(app, live=live)
         for pb in badges:
             prow = Gtk.Box(spacing=10)
             ic = Gtk.Image.new_from_icon_name(pb.icon_name)
@@ -590,10 +609,14 @@ class DetailDrawerController:
         return mc
 
     # ── Interactive Multi-Image Screenshot Lightbox (Adw.Dialog) ────────────
-    def open_lightbox(self, app: AppEntry, urls: list[str], index: int = 0) -> Adw.Dialog:
+    def open_lightbox(self, app: AppEntry, urls: list[str], index: int = 0) -> Adw.Dialog | None:
         """Open a fullscreen-feel Adw.Dialog screenshot lightbox with Prev/Next navigation."""
+        clean_urls = list(dict.fromkeys(u.strip() for u in urls if u and u.strip()))
+        if not clean_urls:
+            return None
+
         self.close_lightbox()
-        self._lightbox_urls = list(urls)
+        self._lightbox_urls = clean_urls
         self._lightbox_index = max(0, min(index, len(self._lightbox_urls) - 1))
 
         dlg = Adw.Dialog()
@@ -650,22 +673,29 @@ class DetailDrawerController:
                 self._lightbox_urls[cur],
                 940,
                 550,
-                min_width=400,
+                min_width=280,
+                min_height=220,
                 content_fit=Gtk.ContentFit.CONTAIN,
             )
             frame.set_vexpand(True)
             stage.append(frame)
 
-        def _step(delta: int) -> None:
-            nxt = self._lightbox_index + delta
-            if 0 <= nxt < len(self._lightbox_urls):
-                self._lightbox_index = nxt
+        def _jump_to(target: int) -> None:
+            clamped = max(0, min(target, len(self._lightbox_urls) - 1))
+            if clamped != self._lightbox_index:
+                self._lightbox_index = clamped
                 _render_slide()
+
+        def _step(delta: int) -> None:
+            _jump_to(self._lightbox_index + delta)
 
         prev_btn.connect("clicked", lambda _b: _step(-1))
         next_btn.connect("clicked", lambda _b: _step(1))
 
+        # Use CAPTURE phase directly on the dialog so Left/Right/Home/End always switch
+        # slides cleanly regardless of which headerbar button currently holds keyboard focus.
         key_ctrl = Gtk.EventControllerKey.new()
+        key_ctrl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
 
         def _on_key(
             _ctrl: Gtk.EventControllerKey,
@@ -679,10 +709,16 @@ class DetailDrawerController:
             if keyval == Gdk.KEY_Right:
                 _step(1)
                 return True
+            if keyval == Gdk.KEY_Home:
+                _jump_to(0)
+                return True
+            if keyval == Gdk.KEY_End:
+                _jump_to(len(self._lightbox_urls) - 1)
+                return True
             return False
 
         key_ctrl.connect("key-pressed", _on_key)
-        tb.add_controller(key_ctrl)
+        dlg.add_controller(key_ctrl)
 
         def _on_closed(_d: Adw.Dialog) -> None:
             if self.active_lightbox is dlg:
@@ -690,6 +726,7 @@ class DetailDrawerController:
 
         dlg.connect("closed", _on_closed)
         dlg._step_slide = _step  # type: ignore[attr-defined]
+        dlg._on_key = _on_key  # type: ignore[attr-defined]
         dlg._counter_lbl = counter_lbl  # type: ignore[attr-defined]
 
         _render_slide()

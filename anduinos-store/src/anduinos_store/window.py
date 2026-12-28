@@ -145,6 +145,10 @@ class StoreWindow(Adw.ApplicationWindow):
             if self.search_entry.get_text():
                 self.search_entry.set_text("")
                 return True
+        elif (state & Gdk.ModifierType.ALT_MASK) and keyval == Gdk.KEY_Left:
+            if self.detail_drawer.is_open and self.detail_drawer.active_lightbox is None:
+                if self.detail_drawer.go_back():
+                    return True
         elif (state & Gdk.ModifierType.CONTROL_MASK) and keyval == Gdk.KEY_f:
             self.search_entry.grab_focus()
             return True
@@ -339,8 +343,8 @@ class StoreWindow(Adw.ApplicationWindow):
         clamp.set_tightening_threshold(760)
         clamp.set_margin_top(12)
         clamp.set_margin_bottom(36)
-        clamp.set_margin_start(24)
-        clamp.set_margin_end(24)
+        clamp.set_margin_start(20)
+        clamp.set_margin_end(20)
 
         self.content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26)
         self.content_box.append(Gtk.Spinner(spinning=True, margin_top=90))

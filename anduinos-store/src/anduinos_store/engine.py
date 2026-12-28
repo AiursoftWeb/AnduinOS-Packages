@@ -62,6 +62,7 @@ class StoreEngine:
         self.feeds = LiveDiscoverFeeds()
         self.category_live_order: dict[str, list[str]] = {}
         self._exe_search_cache: dict[str, list[ExerunnerMatch]] = {}
+        self._installed_perms_cache: dict[str, list[PermissionBadge]] = {}
 
     @property
     def apps(self) -> dict[str, AppEntry]:
@@ -85,6 +86,7 @@ class StoreEngine:
         """Refresh installed Flatpak applications across system + user scopes."""
         found = self.flatpak.list_installed_apps()
         self.installed_map = found
+        self._installed_perms_cache.clear()
         for aid, app in self.apps.items():
             inst = found.get(aid)
             if inst is not None:
@@ -206,13 +208,23 @@ class StoreEngine:
     def fetch_app_detail_async(self, app: AppEntry, on_ready: Callable[[AppLiveDetail], None]) -> None:
         self.api.fetch_app_detail_async(app, self.apps, on_ready)
 
-    def get_permission_badges(self, app: AppEntry) -> list[PermissionBadge]:
+    def get_permission_badges(
+        self,
+        app: AppEntry,
+        *,
+        live: AppLiveDetail | None = None,
+    ) -> list[PermissionBadge]:
         """Prefer Flathub Verified Manifest permissions; fall back to local `flatpak info` or sandbox summary."""
+        if live is not None and live.real_permissions:
+            return live.real_permissions
         cached = self.api.get_cached_detail(app.app_id)
         if cached and cached.real_permissions:
             return cached.real_permissions
         if app.installed:
-            local_badges = self.flatpak.get_installed_permissions(app.app_id)
+            local_badges = self._installed_perms_cache.get(app.app_id)
+            if local_badges is None:
+                local_badges = self.flatpak.get_installed_permissions(app.app_id)
+                self._installed_perms_cache[app.app_id] = local_badges
             if local_badges:
                 return local_badges
         return [
@@ -229,3 +241,13 @@ class StoreEngine:
                 "object-select-symbolic" if app.verified else "system-users-symbolic",
             ),
         ]
+
+    def has_installed_manifest_permissions(self, app: AppEntry) -> bool:
+        """True if local `flatpak info --show-permissions` returned real manifest permissions."""
+        if not app.installed:
+            return False
+        local_badges = self._installed_perms_cache.get(app.app_id)
+        if local_badges is None:
+            local_badges = self.flatpak.get_installed_permissions(app.app_id)
+            self._installed_perms_cache[app.app_id] = local_badges
+        return bool(local_badges)
