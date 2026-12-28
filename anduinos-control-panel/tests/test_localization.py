@@ -177,6 +177,22 @@ class LocalizationTests(unittest.TestCase):
                 if not locale.startswith("en_"):
                     self.assertNotEqual(translated, message)
 
+    def test_pro_encryption_and_recovery_entries_are_localized_in_every_non_english_catalog(self):
+        messages = (
+            "Disk Encryption",
+            "Manage LUKS encryption, recovery keys, and TPM unlock",
+            "Recovery Environment",
+            "Manage the independent offline recovery environment",
+        )
+        for locale, translations in self.catalogs.items():
+            if not locale.startswith("en_"):
+                for message in messages:
+                    self.assertNotEqual(
+                        translations.gettext(message),
+                        message,
+                        f"{locale}: {message}",
+                    )
+
     def test_template_is_reproducible_from_python_and_desktop_sources(self):
         with tempfile.TemporaryDirectory() as directory:
             extracted = Path(directory) / "messages.pot"

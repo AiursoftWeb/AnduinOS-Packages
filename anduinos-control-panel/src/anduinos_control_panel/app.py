@@ -48,7 +48,7 @@ from .model import (
     store_details_command,
     store_installed_apps_command,
 )
-from .topics import ControlPanelTopic, get_topic, topics
+from .topics import ControlPanelTopic, PRO_ONLY_TOPICS, get_topic, topics
 from .software_sources import SoftwareSourceWindow
 
 try:
@@ -710,7 +710,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         seahorse_installed = command_available("seahorse")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
-        pro_offline_available = is_system_licensed() and package_installed(
+        pro_licensed = is_system_licensed()
+        pro_offline_available = pro_licensed and package_installed(
             OFFLINE_UPDATER_PACKAGE
         )
         gamemode_installed = package_installed("gamemode") and package_installed(
@@ -738,9 +739,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         snap_topic = get_topic("recovery.snapshots")
         if snap_topic is not None:
             badges[snap_topic.title] = ("Btrfs", "cp-pill-accent")
-        offline_topic = get_topic("programs.offline-update")
-        if offline_topic is not None:
-            badges[offline_topic.title] = ("PRO", "cp-pill-pro")
+        for tid in ("programs.offline-update", *PRO_ONLY_TOPICS):
+            pro_topic = get_topic(tid)
+            if pro_topic is not None:
+                badges[pro_topic.title] = ("PRO", "cp-pill-pro")
         gaming_topic = get_topic("compatibility.gaming")
         if gaming_topic is not None and gamemode_installed:
             badges[gaming_topic.title] = (_("GameMode"), "cp-pill-installed")
@@ -759,14 +761,16 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 topic.keywords,
             )
 
-        # 8 balanced Windows 7-inspired categories paired by item count across 4 rows (5/4-5, 3/3, 3/3, 2/2)
+        # 8 balanced Windows 7-inspired categories paired by item count across 4 rows (5-6/4-5, 3/3, 3/3, 2/2)
         system_security_actions = [
             action("system.about"),
             action("system.settings"),
             action("system.startup-boot"),
             action("security.secure-boot"),
-            action("system.virtual-memory"),
         ]
+        if pro_licensed:
+            system_security_actions.append(action("security.disk-encryption"))
+        system_security_actions.append(action("system.virtual-memory"))
 
         programs_actions = [
             action("programs.software-source"),
@@ -851,7 +855,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             (_("Appearance"), "anduinos-appearance.svg", appearance_actions),
             (_("User Accounts"), "cs-user-accounts.svg", accounts_actions),
             (_("AI Stack"), "applications-science.svg", ai_actions),
-            (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed)),
+            (_("Backup and Recovery"), "preferences-system-backup.svg", self._backup_actions(deja_dup_installed, pro_licensed=pro_licensed)),
         ]
 
         for title, icon, actions in categories:
@@ -859,8 +863,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self._search_changed(self.search)
 
     def _backup_actions(
-        self, deja_dup_installed: bool
+        self, deja_dup_installed: bool, *, pro_licensed: bool | None = None
     ) -> list[ControlAction]:
+        if pro_licensed is None:
+            pro_licensed = is_system_licensed()
         actions: list[ControlAction] = []
         if package_installed(SNAPSHOT_PACKAGE):
             topic = get_topic("recovery.snapshots")
@@ -871,6 +877,17 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                         topic.description,
                         lambda: self._activate_topic("recovery.snapshots"),
                         topic.keywords,
+                    )
+                )
+        if pro_licensed:
+            recovery_env = get_topic("recovery.environment")
+            if recovery_env is not None:
+                actions.append(
+                    (
+                        recovery_env.title,
+                        recovery_env.description,
+                        lambda: self._activate_topic("recovery.environment"),
+                        recovery_env.keywords,
                     )
                 )
         factory_reset = get_topic("recovery.factory-reset")
@@ -908,6 +925,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         if identifier == "programs.offline-update" and not (
             is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
         ):
+            self._show_error(_("Setting not found"), topic.title)
+            return
+        if identifier in PRO_ONLY_TOPICS and not is_system_licensed():
             self._show_error(_("Setting not found"), topic.title)
             return
 

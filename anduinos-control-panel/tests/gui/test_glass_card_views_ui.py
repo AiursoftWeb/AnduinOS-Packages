@@ -144,6 +144,63 @@ class GlassCardViewsUiTests(unittest.TestCase):
             finally:
                 window.destroy()
 
+    def test_pro_encryption_and_recovery_visibility_matches_license_state(self):
+        app = self.app_module
+        for licensed in (False, True):
+            with (
+                self.subTest(licensed=licensed),
+                patch.object(app, "_", side_effect=lambda value: value),
+                patch.object(app, "is_system_licensed", return_value=licensed),
+                patch.object(app, "package_installed", return_value=True),
+                patch.object(app, "flatpak_installed", return_value=False),
+                patch.object(app, "command_available", return_value=True),
+            ):
+                window = self._build_window()
+                try:
+                    titles = [str(rec["title"]) for rec in window._all_item_records]
+                    security_titles = [
+                        str(rec["title"])
+                        for rec in window._all_item_records
+                        if rec["category_title"] == "System and Security"
+                    ]
+                    recovery_titles = [
+                        str(rec["title"])
+                        for rec in window._all_item_records
+                        if rec["category_title"] == "Backup and Recovery"
+                    ]
+                    if licensed:
+                        self.assertIn("Disk Encryption", security_titles)
+                        self.assertIn("Recovery Environment", recovery_titles)
+                        self.assertEqual(
+                            window._action_badges.get("Disk Encryption"),
+                            ("PRO", "cp-pill-pro"),
+                        )
+                        self.assertEqual(
+                            window._action_badges.get("Recovery Environment"),
+                            ("PRO", "cp-pill-pro"),
+                        )
+                        window.search.set_text("Disk Encryption")
+                        window._search_changed(window.search)
+                        self.assertEqual(
+                            len(self._children(window.search_results_box)), 1
+                        )
+                        window.search.set_text("Recovery Environment")
+                        window._search_changed(window.search)
+                        self.assertEqual(
+                            len(self._children(window.search_results_box)), 1
+                        )
+                    else:
+                        self.assertNotIn("Disk Encryption", titles)
+                        self.assertNotIn("Recovery Environment", titles)
+                        window.search.set_text("LUKS")
+                        window._search_changed(window.search)
+                        self.assertTrue(window.empty.get_visible())
+                        window.search.set_text("aos_recovery")
+                        window._search_changed(window.search)
+                        self.assertTrue(window.empty.get_visible())
+                finally:
+                    window.destroy()
+
     def test_sidebar_hosts_start_window_controls_when_buttons_are_on_left(self):
         app = self.app_module
         gtk_settings = app.Gtk.Settings.get_default()

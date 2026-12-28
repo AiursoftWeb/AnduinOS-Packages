@@ -18,7 +18,7 @@ from .model import (
     package_installed,
     store_installed_apps_command,
 )
-from .topics import ControlPanelTopic, get_topic, search_topics
+from .topics import ControlPanelTopic, PRO_ONLY_TOPICS, get_topic, search_topics
 
 try:
     from anduinos_license.state import is_system_licensed
@@ -74,6 +74,8 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
     if topic.identifier == "programs.offline-update" and not (
         is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
     ):
+        return False
+    if topic.identifier in PRO_ONLY_TOPICS and not is_system_licensed():
         return False
     if not topic.availability_command:
         return True
