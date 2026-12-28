@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "SSD 零写入"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -288,10 +284,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "完全控制"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "完全重置"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "全面控制快照、OverlayFS、电源策略与自定义命令"
@@ -332,10 +324,6 @@ msgstr "已安装的应用程序"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "正在安装 {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "保留登录状态"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -608,10 +596,6 @@ msgstr "为什么默认不推荐用户主目录回滚？"
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "每次重启都会清除浏览器 Cookie、已保存的登录信息和下载文件"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "磁盘可写"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "可写系统磁盘"
@@ -722,8 +706,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "插电不休眠"
 
-msgid "System Snapshot"
-msgstr "系统快照回滚"
-
 msgid "Never Sleep"
 msgstr "禁止休眠"
+
+msgid "Writable OS"
+msgstr "系统盘可写"
+
+msgid "Reset OS"
+msgstr "重启还原系统"
+
+msgid "Read-Only OS"
+msgstr "系统盘只读"
+
+msgid "Keep Home"
+msgstr "保留用户目录"
+
+msgid "Reset Home"
+msgstr "还原用户目录"

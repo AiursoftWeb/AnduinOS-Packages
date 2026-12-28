@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "SSD 書込ゼロ"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -297,10 +293,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "完全制御"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "完全リセット"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "スナップショット、OverlayFS、電源、カスタムコマンドを細かく制御"
@@ -341,10 +333,6 @@ msgstr "インストール済みアプリ"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} をインストール中…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "ログイン保持"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -622,10 +610,6 @@ msgstr "なぜデフォルトでユーザーホームの復元が推奨されな
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "再起動のたびにブラウザーの Cookie、保存済みログイン、ダウンロードを消去します"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "書込可能"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "書き込み可能なシステムディスク"
@@ -737,8 +721,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "AC時スリープなし"
 
-msgid "System Snapshot"
-msgstr "システムスナップショット"
-
 msgid "Never Sleep"
 msgstr "スリープ禁止"
+
+msgid "Writable OS"
+msgstr "OS書込可"
+
+msgid "Reset OS"
+msgstr "OS初期化"
+
+msgid "Read-Only OS"
+msgstr "OS読取専用"
+
+msgid "Keep Home"
+msgstr "ホーム保持"
+
+msgid "Reset Home"
+msgstr "ホーム初期化"

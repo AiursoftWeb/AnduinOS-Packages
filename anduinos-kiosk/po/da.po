@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "0-Skriv SSD"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -299,10 +295,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "Fuld kontrol"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "Fuld nulstilling"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Fuld kontrol over snapshots, OverlayFS, strøm og egne kommandoer"
@@ -343,10 +335,6 @@ msgstr "Installeret program"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "Installerer {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "Bevarer logins"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -624,10 +612,6 @@ msgstr "Hvorfor anbefales tilbagerulning af brugerens home ikke som standard?"
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "Sletter browsercookies, gemte logins og downloads ved hver genstart"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "Skrivbar disk"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "Skrivbar systemdisk"
@@ -739,8 +723,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "Ingen AC-dvale"
 
-msgid "System Snapshot"
-msgstr "System-snapshot"
-
 msgid "Never Sleep"
 msgstr "Aldrig dvale"
+
+msgid "Writable OS"
+msgstr "Skrivbar OS"
+
+msgid "Reset OS"
+msgstr "Nulstil OS"
+
+msgid "Read-Only OS"
+msgstr "Skrivebeskyttet OS"
+
+msgid "Keep Home"
+msgstr "Behold Home"
+
+msgid "Reset Home"
+msgstr "Nulstil Home"
