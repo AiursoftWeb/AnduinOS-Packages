@@ -29,6 +29,18 @@ def normalize_deb_path(raw: str) -> pathlib.Path:
     return pathlib.Path(os.path.expanduser(text)).resolve() if text else pathlib.Path("")
 
 
+def format_maintainer_name(raw: str) -> str:
+    """Extract a clean human/organization name from a Debian Maintainer field (strip `<email>`)."""
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    if "<" in text:
+        name = text.split("<", 1)[0].strip().strip('"').strip()
+        if name:
+            return name
+    return text
+
+
 def format_bytes(size: int) -> str:
     """Format byte counts into concise, human-readable units."""
     val = max(0, int(size))

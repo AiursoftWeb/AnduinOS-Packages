@@ -14,6 +14,7 @@ import apt
 
 from anduinos_deb_installer.inspector import (
     format_bytes,
+    format_maintainer_name,
     inspect_deb,
     normalize_deb_path,
     parse_debian_description,
@@ -60,6 +61,10 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(format_bytes(156 * 1024), "156 KB")
         self.assertEqual(format_bytes(5 * 1024 * 1024), "5.0 MB")
         self.assertEqual(format_bytes(2 * 1024 * 1024 * 1024), "2.00 GB")
+
+        self.assertEqual(format_maintainer_name("AnduinOS Team <anduin@aiursoft.com>"), "AnduinOS Team")
+        self.assertEqual(format_maintainer_name('"Ubuntu Developers" <dev@ubuntu.com>'), "Ubuntu Developers")
+        self.assertEqual(format_maintainer_name("Plain Maintainer"), "Plain Maintainer")
 
         p = normalize_deb_path("file:///tmp/my%20app_1.0_all.deb")
         self.assertEqual(str(p), "/tmp/my app_1.0_all.deb")

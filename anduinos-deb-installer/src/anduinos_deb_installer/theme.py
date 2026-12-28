@@ -89,13 +89,19 @@ window.deb-installer.deb-light {
   font-weight: 700;
 }
 .deb-installer .deb-hero-title {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: -0.35px;
+  letter-spacing: -0.4px;
 }
 .deb-installer .deb-hero-summary {
   font-size: 14px;
   opacity: 0.78;
+}
+.deb-installer .deb-spec-line {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.64;
+  letter-spacing: 0.01em;
 }
 
 /* Frosted Hero Emblem */
@@ -135,7 +141,7 @@ window.deb-installer.deb-light {
   border-radius: 14px;
 }
 .deb-installer .deb-version-card {
-  padding: 12px 14px;
+  padding: 10px 14px;
 }
 .deb-installer .deb-version-card.is-target {
   border-color: var(--deb-border-accent);

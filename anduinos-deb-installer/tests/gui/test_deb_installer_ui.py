@@ -1,4 +1,4 @@
-"""Headless GTK4/Libadwaita GUI tests for `anduinos-deb-installer` (Glass Card v1.3 focus tier)."""
+"""Headless GTK4/Libadwaita GUI tests for `anduinos-deb-installer` (GNOME minimalist Glass Card v1.3 focus tier)."""
 
 from __future__ import annotations
 
@@ -54,13 +54,12 @@ class DebInstallerGuiTests(unittest.TestCase):
     def tearDown(self) -> None:
         reload_translations(locale_tag="en_US", locale_dir=str(PKG_ROOT / "locale"))
 
-    def test_picker_and_all_review_states_dark_and_light(self) -> None:
+    def test_minimalist_layout_no_left_card_when_uninstalled_and_comparison_only_when_installed(self) -> None:
         clicked: list[str] = []
-        app = self.app
 
         for scheme in ("dark", "light"):
             win = DebInstallerWindow(
-                app,
+                self.app,
                 color_scheme=scheme,
                 on_install=lambda rep: clicked.append(rep.package_name),
             )
@@ -68,8 +67,11 @@ class DebInstallerGuiTests(unittest.TestCase):
             _pump()
             self.assertEqual(win.stack.get_visible_child_name(), "picker")
             self.assertTrue(win.has_css_class(f"deb-{scheme}"))
+            self.assertTrue(win._header_title.get_visible())
+            self.assertFalse(win.open_btn.get_visible())
+            self.assertFalse(win._bottom_dock.get_visible())
 
-            # 1. Clean install with extra dependencies
+            # 1. Clean new install: NO left "Not installed" card, NO redundant "Ready to Install" pill, clean maintainer
             rep_install = DebReport(
                 file_path="/tmp/visual-studio-code_1.96.0_amd64.deb",
                 file_name="visual-studio-code_1.96.0_amd64.deb",
@@ -89,19 +91,26 @@ class DebInstallerGuiTests(unittest.TestCase):
                 download_size_bytes=4 * 1024 * 1024,
                 to_install=(
                     PackageChange(name="libxss1", action="install", target_version="1:1.2.3-1", size_bytes=12000),
-                    PackageChange(name="libasound2t64", action="install", target_version="1.2.12", size_bytes=420000),
                 ),
             )
             win.load_report(rep_install)
             _pump()
             self.assertEqual(win.stack.get_visible_child_name(), "review")
+            self.assertFalse(win._header_title.get_visible())
+            self.assertTrue(win.open_btn.get_visible())
+            review_text = " ".join(_collect_labels(win.review_container))
+            self.assertNotIn("Not installed", review_text)
+            self.assertNotIn("This computer", review_text)
+            self.assertIn("Microsoft Corporation", review_text)
+            self.assertIsNotNone(win.primary_btn)
+            assert win.primary_btn is not None
             self.assertTrue(win.primary_btn.get_sensitive())
             self.assertTrue(win.primary_btn.has_css_class("suggested-action"))
             win.primary_btn.emit("clicked")
             _pump()
             self.assertIn("code", clicked)
 
-            # 2. Downgrade shows destructive/warning affordance and remains installable
+            # 2. Downgrade (already installed): shows Installed -> Older comparison & destructive verb CTA
             rep_down = DebReport(
                 file_path="/tmp/demo_1.0.deb",
                 file_name="demo_1.0.deb",
@@ -117,45 +126,33 @@ class DebInstallerGuiTests(unittest.TestCase):
             )
             win.load_report(rep_down)
             _pump()
-            self.assertTrue(win.primary_btn.get_sensitive())
+            down_text = " ".join(_collect_labels(win.review_container))
+            self.assertIn("2.0-1", down_text)
+            self.assertIn("1.0-1", down_text)
+            assert win.primary_btn is not None
             self.assertTrue(win.primary_btn.has_css_class("destructive-action"))
 
-            # 3. Incompatible arch disables primary button
-            rep_arch = DebReport(
-                file_path="/tmp/demo_arm64.deb",
-                file_name="demo_arm64.deb",
-                file_size_bytes=120 * 1024,
-                status="incompatible_arch",
-                package_name="demo-arm",
-                version="1.0-1",
-                architecture="arm64",
-                host_architecture="amd64",
-                error_message="This package is built for arm64, which is not compatible with this computer (amd64).",
-            )
-            win.load_report(rep_arch)
-            _pump()
-            self.assertFalse(win.primary_btn.get_sensitive())
-
-            # 4. Broken deps & Invalid corrupt file disable primary button
-            for bad_status in ("broken_deps", "invalid"):
+            # 3. Blocked states: NO dead disabled primary button, ONLY "Open Another File" & no trust caption
+            for bad_status in ("incompatible_arch", "broken_deps", "invalid"):
                 rep_bad = DebReport(
                     file_path="/tmp/bad.deb",
                     file_name="bad.deb",
                     file_size_bytes=1024,
                     status=bad_status,
-                    package_name="bad-pkg" if bad_status == "broken_deps" else "",
-                    version="1.0" if bad_status == "broken_deps" else "",
-                    architecture="all" if bad_status == "broken_deps" else "",
+                    package_name="bad-pkg" if bad_status != "invalid" else "",
+                    version="1.0" if bad_status != "invalid" else "",
+                    architecture="arm64" if bad_status == "incompatible_arch" else "all",
                     host_architecture="amd64",
                     missing_deps=("libmissing (>= 2.0)",) if bad_status == "broken_deps" else (),
                     error_message="Cannot install package.",
                 )
                 win.load_report(rep_bad)
                 _pump()
-                self.assertFalse(win.primary_btn.get_sensitive())
+                self.assertIsNone(win.primary_btn)
+                self.assertFalse(win._footer_note.get_visible())
 
-            # 5. Narrow compact window size stays well within bounds
-            win.set_default_size(480, 540)
+            # 4. Compact window width remains clean
+            win.set_default_size(480, 520)
             _pump()
             min_w, _nat_w, _mb, _nb = win.measure(Gtk.Orientation.HORIZONTAL, -1)
             self.assertLessEqual(min_w, 480)
@@ -178,15 +175,17 @@ class DebInstallerGuiTests(unittest.TestCase):
             version="1.0-1",
             architecture="all",
             host_architecture="amd64",
+            maintainer="AnduinOS Team <anduin@aiursoft.com>",
             summary="Sample Chinese test package",
         )
         win.load_report(rep)
         _pump()
         labels = " ".join(_collect_labels(win))
-        self.assertIn("软件包安装器", labels)
-        self.assertIn("准备就绪，可以安装", labels)
+        self.assertIn("已满足", labels)
+        self.assertIn("安装", labels)
+        self.assertNotIn("未安装", labels)
 
-        # Clicking primary button without Step 11 helper shows localized toast cleanly
+        assert win.primary_btn is not None
         win.primary_btn.emit("clicked")
         _pump()
         self.assertIsNotNone(win._active_toast)

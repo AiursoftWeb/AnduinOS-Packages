@@ -6,9 +6,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-deb-installer 0.1.0\n"
-"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 20:15+0000\n"
-"PO-Revision-Date: 2026-12-28 20:15+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.aiursoft.com/aiursoft/anduinos-"
+"packages/-/issues\n"
+"POT-Creation-Date: 2026-12-28 20:39+0000\n"
+"PO-Revision-Date: 2026-12-28 20:42+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: vi\n"
 "Language: vi\n"
@@ -17,29 +18,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_deb_installer/inspector.py:165
+#: src/anduinos_deb_installer/inspector.py:217
 msgid "The selected package file could not be found."
 msgstr "Không thể tìm thấy tệp gói đã chọn."
 
-#: src/anduinos_deb_installer/inspector.py:173
+#: src/anduinos_deb_installer/inspector.py:225
 msgid "The selected path is not a regular .deb package file."
 msgstr "Đường dẫn đã chọn không phải là tệp gói .deb thông thường."
 
-#: src/anduinos_deb_installer/inspector.py:186
+#: src/anduinos_deb_installer/inspector.py:238
 #, python-format
 msgid "Could not read package file: %s"
 msgstr "Không thể đọc tệp gói: %s"
 
-#: src/anduinos_deb_installer/inspector.py:195
+#: src/anduinos_deb_installer/inspector.py:247
 msgid "This file is not a valid Debian (.deb) package archive."
 msgstr "Tệp này không phải là tệp lưu trữ gói Debian (.deb) hợp lệ."
 
-#: src/anduinos_deb_installer/inspector.py:207
+#: src/anduinos_deb_installer/inspector.py:259
 #, python-format
 msgid "This .deb package appears to be corrupted or incomplete (%s)."
 msgstr "Gói .deb này có vẻ bị hỏng hoặc không đầy đủ (%s)."
 
-#: src/anduinos_deb_installer/inspector.py:222
+#: src/anduinos_deb_installer/inspector.py:274
 msgid ""
 "This package is missing required Debian metadata (Package, Version, or "
 "Architecture)."
@@ -47,7 +48,7 @@ msgstr ""
 "Gói này thiếu siêu dữ liệu Debian bắt buộc (Package, Version hoặc "
 "Architecture)."
 
-#: src/anduinos_deb_installer/inspector.py:254
+#: src/anduinos_deb_installer/inspector.py:306
 #, python-format
 msgid ""
 "This package is built for %(pkg_arch)s, which is not compatible with this "
@@ -56,24 +57,24 @@ msgstr ""
 "Gói này được biên dịch cho %(pkg_arch)s, không tương thích với máy tính này "
 "(%(host_arch)s)."
 
-#: src/anduinos_deb_installer/inspector.py:290
+#: src/anduinos_deb_installer/inspector.py:345
 #, python-format
 msgid "Required dependencies could not be satisfied: %s"
 msgstr "Không thể đáp ứng các phần phụ thuộc bắt buộc: %s"
 
-#: src/anduinos_deb_installer/inspector.py:292
+#: src/anduinos_deb_installer/inspector.py:347
 #, python-format
 msgid "Dependency check failed: %s"
 msgstr "Kiểm tra phần phụ thuộc thất bại: %s"
 
-#: src/anduinos_deb_installer/inspector.py:294
+#: src/anduinos_deb_installer/inspector.py:349
 msgid ""
 "This package cannot be installed because of unsatisfied dependencies or "
 "package conflicts."
 msgstr ""
 "Không thể cài đặt gói này do thiếu phần phụ thuộc hoặc xung đột giữa các gói."
 
-#: src/anduinos_deb_installer/inspector.py:377
+#: src/anduinos_deb_installer/inspector.py:432
 #, python-format
 msgid ""
 "Installing this package will remove %d existing package(s). Review the "
@@ -82,7 +83,7 @@ msgstr ""
 "Việc cài đặt gói này sẽ gỡ bỏ %d gói hiện có. Hãy xem lại các thay đổi gói "
 "trước khi tiếp tục."
 
-#: src/anduinos_deb_installer/inspector.py:380
+#: src/anduinos_deb_installer/inspector.py:435
 msgid ""
 "Installing an older version than the one currently installed may cause "
 "compatibility issues."
@@ -91,212 +92,170 @@ msgstr ""
 "tương thích."
 
 #: src/anduinos_deb_installer/window.py:80
-#: src/anduinos_deb_installer/window.py:113
+#: src/anduinos_deb_installer/window.py:114
 msgid "Package Installer"
 msgstr "Trình cài đặt gói"
 
-#: src/anduinos_deb_installer/window.py:119
+#: src/anduinos_deb_installer/window.py:120
 msgid "Open another .deb package"
 msgstr "Mở gói .deb khác"
 
-#: src/anduinos_deb_installer/window.py:148
-msgid "Install local packages only from sources you trust."
-msgstr "Chỉ cài đặt các gói cục bộ từ những nguồn bạn tin cậy."
+#: src/anduinos_deb_installer/window.py:165
+msgid "Only install packages from trusted sources."
+msgstr "Chỉ cài đặt gói từ các nguồn đáng tin cậy."
 
-#: src/anduinos_deb_installer/window.py:247
-msgid "Install a Debian Package"
-msgstr "Cài đặt gói Debian"
+#: src/anduinos_deb_installer/window.py:266
+msgid "Install a Package"
+msgstr "Cài đặt gói"
 
-#: src/anduinos_deb_installer/window.py:255
-msgid ""
-"Drop a .deb package anywhere in this window or choose a file to inspect "
-"dependencies before installing."
-msgstr ""
-"Thả gói .deb vào bất kỳ đâu trong cửa sổ này hoặc chọn một tệp để kiểm tra "
-"phần phụ thuộc trước khi cài đặt."
+#: src/anduinos_deb_installer/window.py:274
+msgid "Drop a .deb file here or choose one to inspect."
+msgstr "Thả tệp .deb vào đây hoặc chọn tệp để kiểm tra."
 
-#: src/anduinos_deb_installer/window.py:263
-#: src/anduinos_deb_installer/window.py:305
-msgid "Choose a .deb Package"
-msgstr "Chọn gói .deb"
+#: src/anduinos_deb_installer/window.py:282
+#: src/anduinos_deb_installer/window.py:316
+msgid "Open .deb File"
+msgstr "Mở tệp .deb"
 
-#: src/anduinos_deb_installer/window.py:288
+#: src/anduinos_deb_installer/window.py:307
 msgid "Inspecting package…"
 msgstr "Đang kiểm tra gói…"
 
-#: src/anduinos_deb_installer/window.py:296
-msgid "Reading package metadata and checking APT dependencies"
-msgstr "Đang đọc siêu dữ liệu gói và kiểm tra phần phụ thuộc APT"
-
-#: src/anduinos_deb_installer/window.py:307
+#: src/anduinos_deb_installer/window.py:318
 msgid "Debian Packages (*.deb)"
 msgstr "Gói Debian (*.deb)"
 
-#: src/anduinos_deb_installer/window.py:331
+#: src/anduinos_deb_installer/window.py:342
 #, python-format
 msgid "Inspecting %s…"
 msgstr "Đang kiểm tra %s…"
 
-#: src/anduinos_deb_installer/window.py:359
-msgid "Ready to Install"
-msgstr "Sẵn sàng cài đặt"
+#: src/anduinos_deb_installer/window.py:379
+msgid "Removes Packages"
+msgstr "Gỡ bỏ gói"
 
-#: src/anduinos_deb_installer/window.py:361
-msgid "Install Package"
-msgstr "Cài đặt gói"
+#: src/anduinos_deb_installer/window.py:381
+#: src/anduinos_deb_installer/window.py:532
+msgid "Install"
+msgstr "Cài đặt"
 
-#: src/anduinos_deb_installer/window.py:367
-msgid "Upgrade Available"
-msgstr "Có bản nâng cấp"
+#: src/anduinos_deb_installer/window.py:387
+#: src/anduinos_deb_installer/window.py:389
+#: src/anduinos_deb_installer/window.py:535
+msgid "Upgrade"
+msgstr "Nâng cấp"
 
-#: src/anduinos_deb_installer/window.py:369
-msgid "Upgrade Package"
-msgstr "Nâng cấp gói"
+#: src/anduinos_deb_installer/window.py:395
+msgid "Already Installed"
+msgstr "Đã cài đặt"
 
-#: src/anduinos_deb_installer/window.py:375
-msgid "Same Version Installed"
-msgstr "Đã cài đặt cùng phiên bản"
+#: src/anduinos_deb_installer/window.py:397
+msgid "Reinstall"
+msgstr "Cài đặt lại"
 
-#: src/anduinos_deb_installer/window.py:377
-msgid "Reinstall Package"
-msgstr "Cài đặt lại gói"
+#: src/anduinos_deb_installer/window.py:403
+#: src/anduinos_deb_installer/window.py:405
+msgid "Downgrade"
+msgstr "Hạ cấp"
 
-#: src/anduinos_deb_installer/window.py:383
-msgid "Older Version (Downgrade)"
-msgstr "Phiên bản cũ hơn (Hạ cấp)"
-
-#: src/anduinos_deb_installer/window.py:385
-msgid "Downgrade Package"
-msgstr "Hạ cấp gói"
-
-#: src/anduinos_deb_installer/window.py:391
+#: src/anduinos_deb_installer/window.py:411
 msgid "Incompatible Architecture"
 msgstr "Kiến trúc không tương thích"
 
-#: src/anduinos_deb_installer/window.py:393
-#: src/anduinos_deb_installer/window.py:401
-#: src/anduinos_deb_installer/window.py:408
-msgid "Cannot Install"
-msgstr "Không thể cài đặt"
-
-#: src/anduinos_deb_installer/window.py:399
+#: src/anduinos_deb_installer/window.py:419
 msgid "Missing Dependencies"
 msgstr "Thiếu phần phụ thuộc"
 
-#: src/anduinos_deb_installer/window.py:406
+#: src/anduinos_deb_installer/window.py:426
 msgid "Invalid Package"
 msgstr "Gói không hợp lệ"
 
-#: src/anduinos_deb_installer/window.py:420
-msgid "This computer"
-msgstr "Máy tính này"
+#: src/anduinos_deb_installer/window.py:440
+msgid "Installed"
+msgstr "Đã cài đặt"
 
-#: src/anduinos_deb_installer/window.py:425
-msgid "Not installed"
-msgstr "Chưa cài đặt"
+#: src/anduinos_deb_installer/window.py:475
+msgid "New"
+msgstr "Mới"
 
-#: src/anduinos_deb_installer/window.py:463
-msgid "Selected package"
-msgstr "Gói đã chọn"
+#: src/anduinos_deb_installer/window.py:477
+msgid "Older"
+msgstr "Cũ hơn"
 
 #: src/anduinos_deb_installer/window.py:479
-msgid "All architectures"
-msgstr "Tất cả kiến trúc"
+msgid "Package"
+msgstr "Gói"
 
-#: src/anduinos_deb_installer/window.py:504
+#: src/anduinos_deb_installer/window.py:510
 #, python-format
 msgid "%d missing"
 msgstr "Thiếu %d"
 
-#: src/anduinos_deb_installer/window.py:505
+#: src/anduinos_deb_installer/window.py:511
 msgid "Unsatisfied"
 msgstr "Chưa đáp ứng"
 
-#: src/anduinos_deb_installer/window.py:507
-msgid "Blocked"
-msgstr "Bị chặn"
-
-#: src/anduinos_deb_installer/window.py:511
+#: src/anduinos_deb_installer/window.py:515
 #, python-format
 msgid "+%d install"
 msgstr "+%d cài đặt"
 
-#: src/anduinos_deb_installer/window.py:513
+#: src/anduinos_deb_installer/window.py:517
 #, python-format
 msgid "%d upgrade"
 msgstr "%d nâng cấp"
 
-#: src/anduinos_deb_installer/window.py:515
+#: src/anduinos_deb_installer/window.py:519
 #, python-format
 msgid "%d remove"
 msgstr "%d gỡ bỏ"
 
-#: src/anduinos_deb_installer/window.py:517
-msgid "All satisfied"
-msgstr "Đã đáp ứng đủ"
+#: src/anduinos_deb_installer/window.py:521
+msgid "Satisfied"
+msgstr "Đã đáp ứng"
 
-#: src/anduinos_deb_installer/window.py:526
-msgid "Install"
-msgstr "Cài đặt"
-
-#: src/anduinos_deb_installer/window.py:529
-msgid "Upgrade"
-msgstr "Nâng cấp"
-
-#: src/anduinos_deb_installer/window.py:532
+#: src/anduinos_deb_installer/window.py:538
 msgid "Remove"
 msgstr "Gỡ bỏ"
 
-#: src/anduinos_deb_installer/window.py:630
+#: src/anduinos_deb_installer/window.py:549
+msgid "All architectures"
+msgstr "Tất cả kiến trúc"
+
+#: src/anduinos_deb_installer/window.py:646
+#: src/anduinos_deb_installer/window.py:693
 msgid "Maintainer"
 msgstr "Người bảo trì"
 
-#: src/anduinos_deb_installer/window.py:632
-msgid "Installed size"
-msgstr "Dung lượng cài đặt"
-
-#: src/anduinos_deb_installer/window.py:634
+#: src/anduinos_deb_installer/window.py:651
+#: src/anduinos_deb_installer/window.py:668
 msgid "Dependencies"
 msgstr "Phần phụ thuộc"
 
-#: src/anduinos_deb_installer/window.py:637
-msgid "Additional download"
-msgstr "Tải xuống bổ sung"
-
-#: src/anduinos_deb_installer/window.py:640
-msgid "Section"
-msgstr "Mục"
-
-#: src/anduinos_deb_installer/window.py:650
-msgid "Package changes"
-msgstr "Thay đổi gói"
-
-#: src/anduinos_deb_installer/window.py:651
-#, python-format
-msgid "%d additional package change(s)"
-msgstr "%d thay đổi gói bổ sung"
-
-#: src/anduinos_deb_installer/window.py:653
-#, python-format
-msgid "%d unsatisfied dependency(s)"
-msgstr "%d phần phụ thuộc chưa được đáp ứng"
-
-#: src/anduinos_deb_installer/window.py:664
+#: src/anduinos_deb_installer/window.py:662
 msgid "Missing"
 msgstr "Còn thiếu"
 
-#: src/anduinos_deb_installer/window.py:673
-msgid "Description & technical details"
-msgstr "Mô tả & chi tiết kỹ thuật"
+#: src/anduinos_deb_installer/window.py:672
+msgid "Details"
+msgstr "Chi tiết"
 
-#: src/anduinos_deb_installer/window.py:699
-msgid "SHA-256 checksum"
-msgstr "Mã kiểm tra SHA-256"
+#: src/anduinos_deb_installer/window.py:689
+msgid "Section"
+msgstr "Mục"
 
-#: src/anduinos_deb_installer/window.py:736
-msgid "Choose Another File"
-msgstr "Chọn tệp khác"
+#: src/anduinos_deb_installer/window.py:691
+msgid "File size"
+msgstr "Kích thước tệp"
+
+#: src/anduinos_deb_installer/window.py:713
+msgid "SHA-256"
+msgstr "SHA-256"
 
 #: src/anduinos_deb_installer/window.py:752
+msgid "Open Another File"
+msgstr "Mở tệp khác"
+
+#: src/anduinos_deb_installer/window.py:771
 msgid "Privileged installation helper is not installed yet."
 msgstr "Trình trợ giúp cài đặt đặc quyền chưa được cài đặt."
