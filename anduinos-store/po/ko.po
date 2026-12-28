@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ko Team <anduin@aiursoft.com>\n"
@@ -69,8 +69,8 @@ msgstr "Flathub 커뮤니티 패키징"
 msgid "Queued"
 msgstr "대기 중"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
-#: src/anduinos_store/window.py:1028
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
+#: src/anduinos_store/window.py:1049
 msgid "Cancel"
 msgstr "취소"
 
@@ -84,12 +84,12 @@ msgstr "업데이트"
 msgid "Open"
 msgstr "열기"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
 msgid "Uninstall"
 msgstr "제거"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1029
+#: src/anduinos_store/window.py:1050
 msgid "Install"
 msgstr "설치"
 
@@ -252,8 +252,12 @@ msgid "No apps available for this architecture"
 msgstr "이 아키텍처에서 사용할 수 있는 앱이 없습니다"
 
 #: src/anduinos_store/discover.py:312
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "이 큐레이션 컬렉션의 앱은 현재 사용 중인 플랫폼 또는 미러에 게시되지 않았습니다."
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"이 큐레이션 컬렉션의 앱은 현재 사용 중인 플랫폼 또는 미러에 게시되지 않았습니"
+"다."
 
 #: src/anduinos_store/discover.py:409
 msgid "APP OF THE DAY"
@@ -764,205 +768,223 @@ msgstr "비밀번호, 시스템 및 파일"
 msgid "Open %s"
 msgstr "%s 열기"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
-#: src/anduinos_store/window.py:699
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:712
 msgid "Installed"
 msgstr "설치됨"
 
-#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
+#: src/anduinos_store/window.py:709
 msgid "Discover"
 msgstr "탐색"
 
-#: src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:250
 msgid "Updates"
 msgstr "업데이트"
 
-#: src/anduinos_store/window.py:248
+#: src/anduinos_store/window.py:252
 msgid "System Apps"
 msgstr "시스템 앱"
 
-#: src/anduinos_store/window.py:255
+#: src/anduinos_store/window.py:259
 msgid "CATEGORIES"
 msgstr "카테고리"
 
-#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
 msgid "Working..."
 msgstr "작업 중…"
 
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
 msgid "Cancel active task"
 msgstr "진행 중인 작업 취소"
 
-#: src/anduinos_store/window.py:384
+#: src/anduinos_store/window.py:388
 msgid "Toggle Sidebar"
 msgstr "사이드바 전환"
 
-#: src/anduinos_store/window.py:401
+#: src/anduinos_store/window.py:405
 msgid "Search Flathub apps or Windows software..."
 msgstr "Flathub 앱 또는 Windows 소프트웨어 검색…"
 
-#: src/anduinos_store/window.py:403
+#: src/anduinos_store/window.py:407
 msgid "Search Flathub apps..."
 msgstr "Flathub 앱 검색…"
 
-#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s회 다운로드 · %(verified)s개 인증됨"
 
-#: src/anduinos_store/window.py:495
+#: src/anduinos_store/window.py:499
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · 앱 %s개"
 
-#: src/anduinos_store/window.py:589
+#: src/anduinos_store/window.py:602
 msgid "Search"
 msgstr "검색"
 
-#: src/anduinos_store/window.py:604
+#: src/anduinos_store/window.py:617
 msgid "No matching Flathub apps"
 msgstr "일치하는 Flathub 앱이 없습니다"
 
-#: src/anduinos_store/window.py:606
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "다른 이름으로 검색하거나 Photoshop, Notepad++, CPU-Z, IDM, 7-Zip 같은 Windows 앱을 검색해 보세요."
+#: src/anduinos_store/window.py:619
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"다른 이름으로 검색하거나 Photoshop, Notepad++, CPU-Z, IDM, 7-Zip 같은 "
+"Windows 앱을 검색해 보세요."
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:625
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "\"%(query)s\" 검색 결과 1개"
 
-#: src/anduinos_store/window.py:614
+#: src/anduinos_store/window.py:627
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "\"%(query)s\" 검색 결과 %(count)d개"
 
-#: src/anduinos_store/window.py:644
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "\"%s\"에 해당하는 Windows 앱을 찾고 계신가요?"
 
-#: src/anduinos_store/window.py:654
+#: src/anduinos_store/window.py:667
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Flathub 네이티브 Linux 대체 앱: %(app)s"
 
-#: src/anduinos_store/window.py:662
+#: src/anduinos_store/window.py:675
 msgid "Inspect"
 msgstr "살펴보기"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:730
 msgid "Ranked by Flathub Popularity"
 msgstr "Flathub 인기순"
 
-#: src/anduinos_store/window.py:719
+#: src/anduinos_store/window.py:732
 msgid "Top Picks"
 msgstr "추천 앱"
 
-#: src/anduinos_store/window.py:735
-msgid "Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:748
+msgid ""
+"Companion integration connects here once the companion service is active."
 msgstr "컴패니언 서비스가 활성화되면 여기에 연동 기능이 연결됩니다."
 
-#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
 #, python-format
 msgid "Cancelling %s..."
 msgstr "%s 취소 중…"
 
-#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s 앱은 이미 대기열에 있습니다"
 
-#: src/anduinos_store/window.py:796
+#: src/anduinos_store/window.py:809
 #, python-format
 msgid "Launching %s..."
 msgstr "%s 실행 중…"
 
-#: src/anduinos_store/window.py:798
+#: src/anduinos_store/window.py:811
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "%(app)s 실행 실패: %(err)s"
 
-#: src/anduinos_store/window.py:803
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Uninstall %s?"
 msgstr "%s 앱을 제거할까요?"
 
-#: src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:817
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "시스템에서 %(app)s 앱을 제거합니다. 개인 파일과 설정은 안전하게 보관됩니다."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"시스템에서 %(app)s 앱을 제거합니다. 개인 파일과 설정은 안전하게 보관됩니다."
 
-#: src/anduinos_store/window.py:845
+#: src/anduinos_store/window.py:858
 msgid "Could not check for updates — check your network"
 msgstr "업데이트를 확인할 수 없습니다 — 네트워크를 확인하세요"
 
-#: src/anduinos_store/window.py:853
+#: src/anduinos_store/window.py:866
 msgid "All Flatpak apps are up to date"
 msgstr "모든 Flatpak 앱이 최신 상태입니다"
 
-#: src/anduinos_store/window.py:855
+#: src/anduinos_store/window.py:868
 msgid "1 Flatpak update available"
 msgstr "Flatpak 업데이트 1개 사용 가능"
 
-#: src/anduinos_store/window.py:857
+#: src/anduinos_store/window.py:870
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Flatpak 업데이트 %d개 사용 가능"
 
-#: src/anduinos_store/window.py:864
+#: src/anduinos_store/window.py:877
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak 업데이트가 이미 진행 중입니다"
 
-#: src/anduinos_store/window.py:879
+#: src/anduinos_store/window.py:892
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · %(queued)d개 대기 중"
 
-#: src/anduinos_store/window.py:934
+#: src/anduinos_store/window.py:947
 #, python-format
 msgid "Cancelled %s"
 msgstr "%s 취소됨"
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:949
 msgid "Operation failed"
 msgstr "작업 실패"
 
-#: src/anduinos_store/window.py:938
+#: src/anduinos_store/window.py:951
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s 실패: %(err)s"
 
-#: src/anduinos_store/window.py:975
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "Installed %s"
 msgstr "%s 설치 완료"
 
-#: src/anduinos_store/window.py:977
+#: src/anduinos_store/window.py:990
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s 제거 완료"
 
-#: src/anduinos_store/window.py:979
+#: src/anduinos_store/window.py:992
 #, python-format
 msgid "Updated %s"
 msgstr "%s 업데이트 완료"
 
-#: src/anduinos_store/window.py:982
+#: src/anduinos_store/window.py:995
 msgid "All Flatpak apps updated"
 msgstr "모든 Flatpak 앱 업데이트 완료"
 
-#: src/anduinos_store/window.py:1025
+#: src/anduinos_store/window.py:1038
+msgid "This application"
+msgstr "이 앱"
+
+#: src/anduinos_store/window.py:1040
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s은(는) 시스템 앱입니다. 관리하려면 시스템 앱 관리자를 설치하세요."
+
+#: src/anduinos_store/window.py:1046
 #, python-format
 msgid "Install %s?"
 msgstr "%s 앱을 설치할까요?"
 
-#: src/anduinos_store/window.py:1026
+#: src/anduinos_store/window.py:1047
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "%s의 이 Flatpak 패키지를 시스템 Flatpak에 설치할까요?"

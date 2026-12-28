@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS en_GB Team <anduin@aiursoft.com>\n"
@@ -69,8 +69,8 @@ msgstr "Community packaged on Flathub"
 msgid "Queued"
 msgstr "Queued"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
-#: src/anduinos_store/window.py:1028
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
+#: src/anduinos_store/window.py:1049
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -84,12 +84,12 @@ msgstr "Update"
 msgid "Open"
 msgstr "Open"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
 msgid "Uninstall"
 msgstr "Uninstall"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1029
+#: src/anduinos_store/window.py:1050
 msgid "Install"
 msgstr "Install"
 
@@ -252,8 +252,12 @@ msgid "No apps available for this architecture"
 msgstr "No apps available for this architecture"
 
 #: src/anduinos_store/discover.py:312
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Apps in this curated collection are not currently published for your platform or mirror."
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
 
 #: src/anduinos_store/discover.py:409
 msgid "APP OF THE DAY"
@@ -764,205 +768,226 @@ msgstr "Passwords, System & Files"
 msgid "Open %s"
 msgstr "Open %s"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
-#: src/anduinos_store/window.py:699
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:712
 msgid "Installed"
 msgstr "Installed"
 
-#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
+#: src/anduinos_store/window.py:709
 msgid "Discover"
 msgstr "Discover"
 
-#: src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:250
 msgid "Updates"
 msgstr "Updates"
 
-#: src/anduinos_store/window.py:248
+#: src/anduinos_store/window.py:252
 msgid "System Apps"
 msgstr "System Apps"
 
-#: src/anduinos_store/window.py:255
+#: src/anduinos_store/window.py:259
 msgid "CATEGORIES"
 msgstr "CATEGORIES"
 
-#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
 msgid "Working..."
 msgstr "Working..."
 
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
 msgid "Cancel active task"
 msgstr "Cancel active task"
 
-#: src/anduinos_store/window.py:384
+#: src/anduinos_store/window.py:388
 msgid "Toggle Sidebar"
 msgstr "Toggle Sidebar"
 
-#: src/anduinos_store/window.py:401
+#: src/anduinos_store/window.py:405
 msgid "Search Flathub apps or Windows software..."
 msgstr "Search Flathub apps or Windows software..."
 
-#: src/anduinos_store/window.py:403
+#: src/anduinos_store/window.py:407
 msgid "Search Flathub apps..."
 msgstr "Search Flathub apps..."
 
-#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s downloads · %(verified)s verified"
 
-#: src/anduinos_store/window.py:495
+#: src/anduinos_store/window.py:499
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s apps"
 
-#: src/anduinos_store/window.py:589
+#: src/anduinos_store/window.py:602
 msgid "Search"
 msgstr "Search"
 
-#: src/anduinos_store/window.py:604
+#: src/anduinos_store/window.py:617
 msgid "No matching Flathub apps"
 msgstr "No matching Flathub apps"
 
-#: src/anduinos_store/window.py:606
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+#: src/anduinos_store/window.py:619
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:625
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 result for \"%(query)s\""
 
-#: src/anduinos_store/window.py:614
+#: src/anduinos_store/window.py:627
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d results for \"%(query)s\""
 
-#: src/anduinos_store/window.py:644
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Looking for a Windows app matching \"%s\"?"
 
-#: src/anduinos_store/window.py:654
+#: src/anduinos_store/window.py:667
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Native Linux app on Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:662
+#: src/anduinos_store/window.py:675
 msgid "Inspect"
 msgstr "Inspect"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:730
 msgid "Ranked by Flathub Popularity"
 msgstr "Ranked by Flathub Popularity"
 
-#: src/anduinos_store/window.py:719
+#: src/anduinos_store/window.py:732
 msgid "Top Picks"
 msgstr "Top Picks"
 
-#: src/anduinos_store/window.py:735
-msgid "Companion integration connects here once the companion service is active."
-msgstr "Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:748
+msgid ""
+"Companion integration connects here once the companion service is active."
+msgstr ""
+"Companion integration connects here once the companion service is active."
 
-#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Cancelling %s..."
 
-#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s is already in the queue"
 
-#: src/anduinos_store/window.py:796
+#: src/anduinos_store/window.py:809
 #, python-format
 msgid "Launching %s..."
 msgstr "Launching %s..."
 
-#: src/anduinos_store/window.py:798
+#: src/anduinos_store/window.py:811
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Could not launch %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:803
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Uninstall %s?"
 
-#: src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:817
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
 
-#: src/anduinos_store/window.py:845
+#: src/anduinos_store/window.py:858
 msgid "Could not check for updates — check your network"
 msgstr "Could not check for updates — check your network"
 
-#: src/anduinos_store/window.py:853
+#: src/anduinos_store/window.py:866
 msgid "All Flatpak apps are up to date"
 msgstr "All Flatpak apps are up to date"
 
-#: src/anduinos_store/window.py:855
+#: src/anduinos_store/window.py:868
 msgid "1 Flatpak update available"
 msgstr "1 Flatpak update available"
 
-#: src/anduinos_store/window.py:857
+#: src/anduinos_store/window.py:870
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d Flatpak updates available"
 
-#: src/anduinos_store/window.py:864
+#: src/anduinos_store/window.py:877
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak update is already in progress"
 
-#: src/anduinos_store/window.py:879
+#: src/anduinos_store/window.py:892
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · %(queued)d queued"
 
-#: src/anduinos_store/window.py:934
+#: src/anduinos_store/window.py:947
 #, python-format
 msgid "Cancelled %s"
 msgstr "Cancelled %s"
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:949
 msgid "Operation failed"
 msgstr "Operation failed"
 
-#: src/anduinos_store/window.py:938
+#: src/anduinos_store/window.py:951
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s failed: %(err)s"
 
-#: src/anduinos_store/window.py:975
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "Installed %s"
 msgstr "Installed %s"
 
-#: src/anduinos_store/window.py:977
+#: src/anduinos_store/window.py:990
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Uninstalled %s"
 
-#: src/anduinos_store/window.py:979
+#: src/anduinos_store/window.py:992
 #, python-format
 msgid "Updated %s"
 msgstr "Updated %s"
 
-#: src/anduinos_store/window.py:982
+#: src/anduinos_store/window.py:995
 msgid "All Flatpak apps updated"
 msgstr "All Flatpak apps updated"
 
-#: src/anduinos_store/window.py:1025
+#: src/anduinos_store/window.py:1038
+msgid "This application"
+msgstr "This application"
+
+#: src/anduinos_store/window.py:1040
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s is a system app. Install System Apps Manager to manage it."
+
+#: src/anduinos_store/window.py:1046
 #, python-format
 msgid "Install %s?"
 msgstr "Install %s?"
 
-#: src/anduinos_store/window.py:1026
+#: src/anduinos_store/window.py:1047
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "Install this Flatpak package from %s into the system Flatpak installation?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Install this Flatpak package from %s into the system Flatpak installation?"

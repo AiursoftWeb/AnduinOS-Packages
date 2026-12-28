@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS nl Team <anduin@aiursoft.com>\n"
@@ -69,8 +69,8 @@ msgstr "Door de gemeenschap verpakt op Flathub"
 msgid "Queued"
 msgstr "In wachtrij"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
-#: src/anduinos_store/window.py:1028
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
+#: src/anduinos_store/window.py:1049
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -84,12 +84,12 @@ msgstr "Bijwerken"
 msgid "Open"
 msgstr "Openen"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
 msgid "Uninstall"
 msgstr "Verwijderen"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1029
+#: src/anduinos_store/window.py:1050
 msgid "Install"
 msgstr "Installeren"
 
@@ -252,8 +252,12 @@ msgid "No apps available for this architecture"
 msgstr "Geen apps beschikbaar voor deze architectuur"
 
 #: src/anduinos_store/discover.py:312
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Apps in deze samengestelde collectie zijn momenteel niet beschikbaar voor jouw platform of spiegelserver."
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Apps in deze samengestelde collectie zijn momenteel niet beschikbaar voor "
+"jouw platform of spiegelserver."
 
 #: src/anduinos_store/discover.py:409
 msgid "APP OF THE DAY"
@@ -573,12 +577,14 @@ msgstr "Flathub controleren op beschikbare Flatpak-updates..."
 
 #: src/anduinos_store/installed_page.py:118
 msgid "1 installed Flatpak app has a newer version available"
-msgstr "Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app"
+msgstr ""
+"Er is een nieuwere versie beschikbaar voor 1 geïnstalleerde Flatpak-app"
 
 #: src/anduinos_store/installed_page.py:120
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available"
-msgstr "Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps"
+msgstr ""
+"Er zijn nieuwere versies beschikbaar voor %d geïnstalleerde Flatpak-apps"
 
 #: src/anduinos_store/installed_page.py:123
 msgid "All installed Flatpak apps are up to date"
@@ -586,7 +592,9 @@ msgstr "Alle geïnstalleerde Flatpak-apps zijn bijgewerkt"
 
 #: src/anduinos_store/installed_page.py:125
 msgid "Check for newer versions of your installed Flathub apps anytime"
-msgstr "Controleer op elk moment op nieuwere versies van je geïnstalleerde Flathub-apps"
+msgstr ""
+"Controleer op elk moment op nieuwere versies van je geïnstalleerde Flathub-"
+"apps"
 
 #: src/anduinos_store/installed_page.py:136
 msgid "Check Updates"
@@ -764,205 +772,227 @@ msgstr "Wachtwoorden, systeem & bestanden"
 msgid "Open %s"
 msgstr "%s openen"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
-#: src/anduinos_store/window.py:699
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:712
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
-#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
+#: src/anduinos_store/window.py:709
 msgid "Discover"
 msgstr "Ontdekken"
 
-#: src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:250
 msgid "Updates"
 msgstr "Bijwerken"
 
-#: src/anduinos_store/window.py:248
+#: src/anduinos_store/window.py:252
 msgid "System Apps"
 msgstr "Systeemapps"
 
-#: src/anduinos_store/window.py:255
+#: src/anduinos_store/window.py:259
 msgid "CATEGORIES"
 msgstr "CATEGORIEËN"
 
-#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
 msgid "Working..."
 msgstr "Bezig..."
 
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
 msgid "Cancel active task"
 msgstr "Actieve taak annuleren"
 
-#: src/anduinos_store/window.py:384
+#: src/anduinos_store/window.py:388
 msgid "Toggle Sidebar"
 msgstr "Zijbalk in-/uitschakelen"
 
-#: src/anduinos_store/window.py:401
+#: src/anduinos_store/window.py:405
 msgid "Search Flathub apps or Windows software..."
 msgstr "Zoek Flathub-apps of Windows-software..."
 
-#: src/anduinos_store/window.py:403
+#: src/anduinos_store/window.py:407
 msgid "Search Flathub apps..."
 msgstr "Zoek Flathub-apps..."
 
-#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s downloads · %(verified)s geverifieerd"
 
-#: src/anduinos_store/window.py:495
+#: src/anduinos_store/window.py:499
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s apps"
 
-#: src/anduinos_store/window.py:589
+#: src/anduinos_store/window.py:602
 msgid "Search"
 msgstr "Zoeken"
 
-#: src/anduinos_store/window.py:604
+#: src/anduinos_store/window.py:617
 msgid "No matching Flathub apps"
 msgstr "Geen overeenkomende Flathub-apps"
 
-#: src/anduinos_store/window.py:606
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Probeer een andere naam of zoek een Windows-app zoals Photoshop, Notepad++, CPU-Z, IDM of 7-Zip."
+#: src/anduinos_store/window.py:619
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Probeer een andere naam of zoek een Windows-app zoals Photoshop, Notepad++, "
+"CPU-Z, IDM of 7-Zip."
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:625
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 resultaat voor \"%(query)s\""
 
-#: src/anduinos_store/window.py:614
+#: src/anduinos_store/window.py:627
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d resultaten voor \"%(query)s\""
 
-#: src/anduinos_store/window.py:644
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Zoek je een Windows-app die overeenkomt met \"%s\"?"
 
-#: src/anduinos_store/window.py:654
+#: src/anduinos_store/window.py:667
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Native Linux-app op Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:662
+#: src/anduinos_store/window.py:675
 msgid "Inspect"
 msgstr "Bekijken"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:730
 msgid "Ranked by Flathub Popularity"
 msgstr "Gerangschikt op Flathub-populariteit"
 
-#: src/anduinos_store/window.py:719
+#: src/anduinos_store/window.py:732
 msgid "Top Picks"
 msgstr "Topkeuzes"
 
-#: src/anduinos_store/window.py:735
-msgid "Companion integration connects here once the companion service is active."
-msgstr "De companion-integratie maakt hier verbinding zodra de companion-service actief is."
+#: src/anduinos_store/window.py:748
+msgid ""
+"Companion integration connects here once the companion service is active."
+msgstr ""
+"De companion-integratie maakt hier verbinding zodra de companion-service "
+"actief is."
 
-#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
 #, python-format
 msgid "Cancelling %s..."
 msgstr "%s annuleren..."
 
-#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s staat al in de wachtrij"
 
-#: src/anduinos_store/window.py:796
+#: src/anduinos_store/window.py:809
 #, python-format
 msgid "Launching %s..."
 msgstr "%s starten..."
 
-#: src/anduinos_store/window.py:798
+#: src/anduinos_store/window.py:811
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Kan %(app)s niet starten: %(err)s"
 
-#: src/anduinos_store/window.py:803
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Uninstall %s?"
 msgstr "%s verwijderen?"
 
-#: src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:817
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "Hiermee wordt %(app)s van je systeem verwijderd. Je persoonlijke bestanden en instellingen blijven veilig bewaard."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"Hiermee wordt %(app)s van je systeem verwijderd. Je persoonlijke bestanden "
+"en instellingen blijven veilig bewaard."
 
-#: src/anduinos_store/window.py:845
+#: src/anduinos_store/window.py:858
 msgid "Could not check for updates — check your network"
 msgstr "Kan niet op updates controleren — controleer je netwerk"
 
-#: src/anduinos_store/window.py:853
+#: src/anduinos_store/window.py:866
 msgid "All Flatpak apps are up to date"
 msgstr "Alle Flatpak-apps zijn bijgewerkt"
 
-#: src/anduinos_store/window.py:855
+#: src/anduinos_store/window.py:868
 msgid "1 Flatpak update available"
 msgstr "1 Flatpak-update beschikbaar"
 
-#: src/anduinos_store/window.py:857
+#: src/anduinos_store/window.py:870
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d Flatpak-updates beschikbaar"
 
-#: src/anduinos_store/window.py:864
+#: src/anduinos_store/window.py:877
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak-update is al bezig"
 
-#: src/anduinos_store/window.py:879
+#: src/anduinos_store/window.py:892
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · %(queued)d in wachtrij"
 
-#: src/anduinos_store/window.py:934
+#: src/anduinos_store/window.py:947
 #, python-format
 msgid "Cancelled %s"
 msgstr "%s geannuleerd"
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:949
 msgid "Operation failed"
 msgstr "Bewerking mislukt"
 
-#: src/anduinos_store/window.py:938
+#: src/anduinos_store/window.py:951
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s mislukt: %(err)s"
 
-#: src/anduinos_store/window.py:975
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "Installed %s"
 msgstr "%s geïnstalleerd"
 
-#: src/anduinos_store/window.py:977
+#: src/anduinos_store/window.py:990
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s verwijderd"
 
-#: src/anduinos_store/window.py:979
+#: src/anduinos_store/window.py:992
 #, python-format
 msgid "Updated %s"
 msgstr "%s bijgewerkt"
 
-#: src/anduinos_store/window.py:982
+#: src/anduinos_store/window.py:995
 msgid "All Flatpak apps updated"
 msgstr "Alle Flatpak-apps bijgewerkt"
 
-#: src/anduinos_store/window.py:1025
+#: src/anduinos_store/window.py:1038
+msgid "This application"
+msgstr "Deze toepassing"
+
+#: src/anduinos_store/window.py:1040
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s is een systeem-app. Installeer Systeem-appsbeheer om deze te beheren."
+
+#: src/anduinos_store/window.py:1046
 #, python-format
 msgid "Install %s?"
 msgstr "%s installeren?"
 
-#: src/anduinos_store/window.py:1026
+#: src/anduinos_store/window.py:1047
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "Dit Flatpak-pakket van %s installeren in de systeemwijde Flatpak-installatie?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Dit Flatpak-pakket van %s installeren in de systeemwijde Flatpak-installatie?"
