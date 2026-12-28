@@ -61,6 +61,7 @@ class StoreEngine:
         self.available_updates: set[str] = set()
         self.feeds = LiveDiscoverFeeds()
         self.category_live_order: dict[str, list[str]] = {}
+        self._exe_search_cache: dict[str, list[ExerunnerMatch]] = {}
 
     @property
     def apps(self) -> dict[str, AppEntry]:
@@ -163,15 +164,22 @@ class StoreEngine:
 
         exe_matches: list[ExerunnerMatch] = []
         if include_windows_alternatives:
-            raw_matches = query_exe_runner(
-                q,
-                limit=5,
-                alternatives_only=True,
-                which=self._which,
-                runner=self._exe_runner_exec,
-            )
+            cache_key = q.lower()
+            cached_exe = self._exe_search_cache.get(cache_key)
+            if cached_exe is None:
+                raw_matches = query_exe_runner(
+                    q,
+                    limit=5,
+                    alternatives_only=True,
+                    which=self._which,
+                    runner=self._exe_runner_exec,
+                )
+                if len(self._exe_search_cache) >= 128:
+                    self._exe_search_cache.clear()
+                self._exe_search_cache[cache_key] = raw_matches
+                cached_exe = raw_matches
             # Intersect with local catalog (prevents recommending apps unavailable on local mirror)
-            exe_matches = [m for m in raw_matches if m.app_id in self.apps]
+            exe_matches = [m for m in cached_exe if m.app_id in self.apps]
 
         results = self.catalog.search(q, limit=limit)
         return exe_matches, results

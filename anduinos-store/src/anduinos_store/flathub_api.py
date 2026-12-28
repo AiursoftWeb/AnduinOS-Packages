@@ -30,17 +30,22 @@ DEFAULT_API_TTL_SECONDS = 43200  # 12 hours
 DEFAULT_API_TIMEOUT_SECONDS = 5.5
 DEFAULT_SHOT_TIMEOUT_SECONDS = 4.0
 DEFAULT_SHOT_CIRCUIT_THRESHOLD = 3
+MAX_JSON_BYTES = 5 * 1024 * 1024        # 5 MiB safety cap
+MAX_SCREENSHOT_BYTES = 15 * 1024 * 1024  # 15 MiB safety cap
 
 HttpGetter = Callable[[str, float], bytes]
 
 
-def _default_http_get(url: str, timeout: float) -> bytes:
+def _default_http_get(url: str, timeout: float, *, max_bytes: int = MAX_SCREENSHOT_BYTES) -> bytes:
     req = urllib.request.Request(
         url,
         headers={"User-Agent": f"AnduinOS-AppCenter/{__version__}"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        data = resp.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise ValueError(f"Response exceeded {max_bytes} byte limit")
+        return data
 
 
 def parse_flathub_summary_permissions(meta: Mapping[str, Any]) -> list[PermissionBadge]:
@@ -93,7 +98,7 @@ class FlathubApiClient:
         self._detail_lock = threading.Lock()
 
         self._shot_lock = threading.Lock()
-        self._shot_inflight: set[str] = set()
+        self._shot_waiters: dict[str, list[Callable[[str | None], None]]] = {}
         self._consecutive_shot_failures: int = 0
         self._shots_circuit_open: bool = False
 
@@ -136,7 +141,10 @@ class FlathubApiClient:
 
         url = f"{self.api_base}{path}"
         try:
-            raw = self._http_get(url, req_timeout).decode("utf-8")
+            raw_bytes = self._http_get(url, req_timeout)
+            if len(raw_bytes) > MAX_JSON_BYTES:
+                raise ValueError("JSON payload exceeds size cap")
+            raw = raw_bytes.decode("utf-8")
             data = json.loads(raw)
             tmp = cache_file.with_suffix(f".{threading.get_ident()}.tmp")
             tmp.write_text(raw, encoding="utf-8")
@@ -176,8 +184,6 @@ class FlathubApiClient:
         any_ok = False
 
         # Filter every API app_id against local mirror's catalog_apps to prevent mirror-sync-lag 404s!
-        yesterday = (self._today() - datetime.timedelta(days=1)).isoformat()
-
         day_payload = results.get("day")
         if isinstance(day_payload, dict):
             day_id = str(day_payload.get("app_id") or "").strip()
@@ -185,13 +191,6 @@ class FlathubApiClient:
                 any_ok = True
                 if day_id in catalog_apps:
                     feeds.app_of_day_id = day_id
-        # If today's pick is empty or not yet synced on a regional mirror, fall back to yesterday's pick
-        if not feeds.app_of_day_id and any_ok:
-            prev_day = self.fetch_json(f"/app-picks/app-of-the-day/{yesterday}")
-            if isinstance(prev_day, dict):
-                prev_id = str(prev_day.get("app_id") or "").strip()
-                if prev_id in catalog_apps:
-                    feeds.app_of_day_id = prev_id
 
         week_payload = results.get("week")
         if isinstance(week_payload, dict) and isinstance(week_payload.get("apps"), list):
@@ -201,16 +200,6 @@ class FlathubApiClient:
                 for a in week_payload["apps"]
                 if isinstance(a, dict) and a.get("app_id") in catalog_apps
             ]
-        # Flathub's weekly picks roll over on Monday UTC and can briefly return {"apps": []};
-        # automatically fall back to yesterday's active weekly picks so Discover is never empty.
-        if not feeds.apps_of_week_ids and any_ok:
-            prev_week = self.fetch_json(f"/app-picks/apps-of-the-week/{yesterday}")
-            if isinstance(prev_week, dict) and isinstance(prev_week.get("apps"), list):
-                feeds.apps_of_week_ids = [
-                    a["app_id"]
-                    for a in prev_week["apps"]
-                    if isinstance(a, dict) and a.get("app_id") in catalog_apps
-                ]
 
         def _extract_hits(key: str) -> list[str]:
             nonlocal any_ok
@@ -250,6 +239,25 @@ class FlathubApiClient:
             feeds.verified_apps = int(totals.get("verified_apps") or 0)
             feeds.total_apps = int(totals.get("number_of_apps") or 0)
             any_ok = True
+
+        # Fall back to yesterday's picks if today's rolled over empty (e.g. Monday UTC)
+        # or is not yet synced on a regional mirror, whenever the API itself is reachable.
+        if any_ok and (not feeds.app_of_day_id or not feeds.apps_of_week_ids):
+            yesterday = (self._today() - datetime.timedelta(days=1)).isoformat()
+            if not feeds.app_of_day_id:
+                prev_day = self.fetch_json(f"/app-picks/app-of-the-day/{yesterday}")
+                if isinstance(prev_day, dict):
+                    prev_id = str(prev_day.get("app_id") or "").strip()
+                    if prev_id in catalog_apps:
+                        feeds.app_of_day_id = prev_id
+            if not feeds.apps_of_week_ids:
+                prev_week = self.fetch_json(f"/app-picks/apps-of-the-week/{yesterday}")
+                if isinstance(prev_week, dict) and isinstance(prev_week.get("apps"), list):
+                    feeds.apps_of_week_ids = [
+                        a["app_id"]
+                        for a in prev_week["apps"]
+                        if isinstance(a, dict) and a.get("app_id") in catalog_apps
+                    ]
 
         feeds.loaded_from_api = any_ok
 
@@ -453,7 +461,7 @@ class FlathubApiClient:
 
         try:
             data = self._http_get(url, self.shot_timeout)
-            if len(data) > 200:
+            if 200 < len(data) <= MAX_SCREENSHOT_BYTES:
                 tmp = local.with_suffix(f".{threading.get_ident()}.tmp")
                 tmp.write_bytes(data)
                 tmp.replace(local)
@@ -470,20 +478,22 @@ class FlathubApiClient:
         return None
 
     def fetch_screenshot_async(self, url: str, callback: Callable[[str | None], None]) -> None:
+        """Fetch screenshot asynchronously, coalescing concurrent callers for the same URL."""
         if not url:
             callback(None)
             return
         with self._shot_lock:
-            if url in self._shot_inflight:
+            waiters = self._shot_waiters.get(url)
+            if waiters is not None:
+                waiters.append(callback)
                 return
-            self._shot_inflight.add(url)
+            self._shot_waiters[url] = [callback]
 
         def _worker() -> None:
-            try:
-                result = self.fetch_screenshot_sync(url)
-            finally:
-                with self._shot_lock:
-                    self._shot_inflight.discard(url)
-            callback(result)
+            result = self.fetch_screenshot_sync(url)
+            with self._shot_lock:
+                callbacks = self._shot_waiters.pop(url, [])
+            for cb in callbacks:
+                cb(result)
 
         self._shot_pool.submit(_worker)

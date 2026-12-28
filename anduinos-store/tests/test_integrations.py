@@ -155,6 +155,10 @@ class IntegrationsAndEngineTests(unittest.TestCase):
                 self.assertEqual([m.app_id for m in exe_matches], ["org.gimp.GIMP"])
                 self.assertEqual(apps, [])
 
+                # Repeated query uses in-memory cache without re-spawning exe-runner
+                exe_matches_cached, _ = engine.search_apps("Photoshop")
+                self.assertEqual([m.app_id for m in exe_matches_cached], ["org.gimp.GIMP"])
+
                 # Direct FTS5 search finds GIMP
                 _exe2, apps2 = engine.search_apps("gimp", include_windows_alternatives=False)
                 self.assertEqual([a.app_id for a in apps2], ["org.gimp.GIMP"])

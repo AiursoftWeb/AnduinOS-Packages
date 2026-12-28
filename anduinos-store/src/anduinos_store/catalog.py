@@ -16,8 +16,9 @@ from .i18n import detect_locale_tag, locale_preference_chain, rank_xml_lang
 from .models import AppEntry, CATEGORY_MAP, CURATED_CATEGORY_BOOST
 
 _XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
-_SCHEMA_VERSION = "3"
+_SCHEMA_VERSION = "4"
 _FTS_TOKEN_RE = re.compile(r"[^\w\u4e00-\u9fff]+", re.UNICODE)
+_KW_SPLIT_RE = re.compile(r"[;；,，]+")
 
 
 def _pick_localized_text(parent: ET.Element, tag: str, chain: Sequence[str]) -> str:
@@ -117,6 +118,37 @@ def _extract_screenshots(comp: ET.Element) -> tuple[str, list[str]]:
     return (thumbs[0] if thumbs else ""), thumbs
 
 
+def _extract_localized_keywords(comp: ET.Element, chain: Sequence[str]) -> list[str]:
+    """Extract keywords matching the active locale chain plus default English (ignoring other languages)."""
+    matched_by_rank: list[tuple[int, str]] = []
+    for kw_group in comp.findall("keywords"):
+        group_lang = kw_group.attrib.get(_XML_LANG, "")
+        for kw_elem in kw_group.findall("keyword"):
+            raw = (kw_elem.text or "").strip()
+            if not raw:
+                continue
+            lang = kw_elem.attrib.get(_XML_LANG, group_lang)
+            rank = rank_xml_lang(lang, chain)
+            if rank is None:
+                continue
+            for piece in _KW_SPLIT_RE.split(raw):
+                piece = piece.strip()
+                if piece:
+                    matched_by_rank.append((rank, piece))
+
+    matched_by_rank.sort(key=lambda item: item[0])
+    out: list[str] = []
+    seen: set[str] = set()
+    for _rank, kw in matched_by_rank:
+        key = kw.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(kw)
+            if len(out) >= 40:
+                break
+    return out
+
+
 def _compute_sources_signature(sources: Sequence[AppStreamSource], locale_tag: str) -> str:
     parts = [f"v={_SCHEMA_VERSION}", f"loc={locale_tag}"]
     for src in sources:
@@ -137,34 +169,59 @@ class AppStreamCatalog:
         self.locale_tag = locale_tag or detect_locale_tag()
         self.locale_chain = locale_preference_chain(self.locale_tag)
         self.apps: dict[str, AppEntry] = {}
+        self._keywords_by_id: dict[str, str] = {}
         self.last_rebuilt: bool = False
         self._lock = threading.Lock()
 
+    def _remove_db_files(self) -> None:
+        for suffix in ("", "-wal", "-shm"):
+            p = pathlib.Path(f"{self.db_path}{suffix}")
+            try:
+                p.unlink(missing_ok=True)
+            except OSError:
+                pass
+
     def ensure_loaded(self, sources: Sequence[AppStreamSource]) -> int:
-        """Load apps from SQLite cache, rebuilding incrementally only if AppStream or locale changed."""
+        """Load apps from SQLite cache, self-healing corrupted DBs and rebuilding only on change."""
         if not sources:
             with self._lock:
                 self.apps.clear()
+                self._keywords_by_id.clear()
                 self.last_rebuilt = False
             return 0
 
         sig = _compute_sources_signature(sources, self.locale_tag)
         with self._lock:
-            conn = sqlite3.connect(str(self.db_path))
-            try:
-                conn.execute("PRAGMA journal_mode=WAL;")
-                conn.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
-                row = conn.execute("SELECT v FROM meta WHERE k='sig'").fetchone()
-                if row and row[0] == sig:
+            for attempt in range(2):
+                conn: sqlite3.Connection | None = None
+                try:
+                    conn = sqlite3.connect(str(self.db_path))
+                    conn.execute("PRAGMA journal_mode=WAL;")
+                    conn.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)")
+                    row = conn.execute("SELECT v FROM meta WHERE k='sig'").fetchone()
+                    if row and row[0] == sig:
+                        self._load_from_db(conn)
+                        if self.apps:
+                            self.last_rebuilt = False
+                            return len(self.apps)
+                    self._rebuild_db(conn, sources, sig)
                     self._load_from_db(conn)
-                    if self.apps:
-                        self.last_rebuilt = False
-                        return len(self.apps)
-                self._rebuild_db(conn, sources, sig)
-                self._load_from_db(conn)
-                self.last_rebuilt = True
-            finally:
-                conn.close()
+                    self.last_rebuilt = True
+                    return len(self.apps)
+                except sqlite3.DatabaseError:
+                    if conn is not None:
+                        try:
+                            conn.close()
+                        except Exception:
+                            pass
+                        conn = None
+                    if attempt == 0:
+                        self._remove_db_files()
+                        continue
+                    raise
+                finally:
+                    if conn is not None:
+                        conn.close()
         return len(self.apps)
 
     def _rebuild_db(
@@ -274,11 +331,11 @@ class AppStreamCatalog:
                         )
 
                         cats = [c.text.strip() for c in elem.findall("./categories/category") if c.text]
-                        kws = [k.text.strip() for k in elem.findall("./keywords/keyword") if k.text]
+                        kws = _extract_localized_keywords(elem, self.locale_chain)
                         if en_name and en_name != name:
                             kws.append(en_name)
                         kws.append(app_id)
-                        kw_blob = " ".join(kws[:25])
+                        kw_blob = " ".join(kws)
 
                         icon_path = _resolve_icon(src.icons_dir, app_id, elem)
                         thumb_url, shots = _extract_screenshots(elem)
@@ -321,10 +378,11 @@ class AppStreamCatalog:
 
     def _load_from_db(self, conn: sqlite3.Connection) -> None:
         self.apps.clear()
+        self._keywords_by_id.clear()
         cur = conn.execute(
             "SELECT app_id, name, summary, description, developer, license, homepage, "
             "version, release_date, verified, verified_by, remote_name, categories, "
-            "icon_path, thumb_url, screenshots FROM apps"
+            "icon_path, thumb_url, screenshots, keywords FROM apps"
         )
         for r in cur:
             self.apps[r[0]] = AppEntry(
@@ -345,6 +403,7 @@ class AppStreamCatalog:
                 thumb_url=r[14] or "",
                 screenshots=json.loads(r[15] or "[]"),
             )
+            self._keywords_by_id[r[0]] = (r[16] or "").lower()
 
     def get_by_ids(self, app_ids: Sequence[str]) -> list[AppEntry]:
         """Return catalog AppEntries matching `app_ids` in order, filtering out missing IDs."""
@@ -416,7 +475,13 @@ class AppStreamCatalog:
             for app in self.apps.values():
                 if app.app_id in seen:
                     continue
-                if ql in app.name.lower() or ql in app.summary.lower() or ql in app.app_id.lower():
+                if (
+                    ql in app.name.lower()
+                    or ql in app.summary.lower()
+                    or ql in app.app_id.lower()
+                    or ql in self._keywords_by_id.get(app.app_id, "")
+                    or ql in app.developer.lower()
+                ):
                     results.append(app)
                     seen.add(app.app_id)
                     if len(results) >= limit:
