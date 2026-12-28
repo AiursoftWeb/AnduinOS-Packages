@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "0-skriv SSD"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -301,10 +297,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "Full kontroll"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "Full återställning"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Full kontroll över ögonblicksbilder, OverlayFS, ström och egna kommandon"
@@ -345,10 +337,6 @@ msgstr "Installerat program"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "Installerar {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "Behåller inloggningar"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -626,10 +614,6 @@ msgstr "Varför rekommenderas inte återställning av användarens home som stan
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "Raderar webbläsarcookies, sparade inloggningar och hämtningar vid varje omstart"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "Skrivbar disk"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "Skrivbar systemdisk"
@@ -741,8 +725,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "Ingen AC-vila"
 
-msgid "System Snapshot"
-msgstr "Systemsnapshot"
-
 msgid "Never Sleep"
 msgstr "Aldrig vila"
+
+msgid "Writable OS"
+msgstr "Skrivbart OS"
+
+msgid "Reset OS"
+msgstr "Återställ OS"
+
+msgid "Read-Only OS"
+msgstr "Skrivskyddat OS"
+
+msgid "Keep Home"
+msgstr "Behåll Home"
+
+msgid "Reset Home"
+msgstr "Återställ Home"

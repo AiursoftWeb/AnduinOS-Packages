@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "SSD 0-Tulis"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOS"
@@ -299,10 +295,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "Kontrol Penuh"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "Reset Penuh"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Kontrol penuh atas snapshot, OverlayFS, daya & perintah kustom"
@@ -343,10 +335,6 @@ msgstr "Aplikasi Terpasang"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "Memasang {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "Simpan Login"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -624,10 +612,6 @@ msgstr "Mengapa Pemulihan Home Pengguna tidak direkomendasikan secara baku?"
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "Menghapus cookie peramban, login tersimpan, dan unduhan setiap mulai ulang"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "Disk Dapat Ditulis"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "Disk Sistem Dapat Ditulis"
@@ -739,8 +723,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "Tanpa tidur AC"
 
-msgid "System Snapshot"
-msgstr "Snapshot sistem"
-
 msgid "Never Sleep"
 msgstr "Jangan tidur"
+
+msgid "Writable OS"
+msgstr "OS bisa tulis"
+
+msgid "Reset OS"
+msgstr "Reset OS"
+
+msgid "Read-Only OS"
+msgstr "OS baca-saja"
+
+msgid "Keep Home"
+msgstr "Simpan Home"
+
+msgid "Reset Home"
+msgstr "Reset Home"

@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "SSD 0 εγγραφών"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -300,10 +296,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "Πλήρης έλεγχος"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "Πλήρης επαναφορά"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Πλήρης έλεγχος σε στιγμιότυπα, OverlayFS, ενέργεια & προσαρμοσμένες εντολές"
@@ -344,10 +336,6 @@ msgstr "Εγκατεστημένη εφαρμογή"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "Εγκατάσταση {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "Διατηρεί συνδέσεις"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -626,10 +614,6 @@ msgstr "Γιατί δεν συνιστάται από προεπιλογή η ε
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "Διαγράφει cookies περιήγησης, αποθηκευμένες συνδέσεις και λήψεις σε κάθε επανεκκίνηση"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "Εγγράψιμος δίσκος"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "Εγγράψιμος δίσκος συστήματος"
@@ -741,8 +725,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "Χωρίς αναστολή AC"
 
-msgid "System Snapshot"
-msgstr "Στιγμιότυπο συστήματος"
-
 msgid "Never Sleep"
 msgstr "Ποτέ αναστολή"
+
+msgid "Writable OS"
+msgstr "Εγγράψιμο OS"
+
+msgid "Reset OS"
+msgstr "Επαναφορά OS"
+
+msgid "Read-Only OS"
+msgstr "OS μόνο ανάγνωση"
+
+msgid "Keep Home"
+msgstr "Διατήρηση Home"
+
+msgid "Reset Home"
+msgstr "Επαναφορά Home"

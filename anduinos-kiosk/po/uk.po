@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "0-запис SSD"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · КІОСК"
@@ -273,10 +269,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "Повний контроль"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "Повне скидання"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "Повний контроль над знімками, OverlayFS, живленням і командами"
@@ -317,10 +309,6 @@ msgstr "Встановлений застосунок"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "Встановлення {name}…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "Зберігає входи"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -591,10 +579,6 @@ msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr ""
 "Стирає cookie браузера, збережені входи та завантаження під час кожного перезавантаження"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "Диск із записом"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "Системний диск із записом"
@@ -704,8 +688,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "Без сну від мережі"
 
-msgid "System Snapshot"
-msgstr "Знімок системи"
-
 msgid "Never Sleep"
 msgstr "Без сну"
+
+msgid "Writable OS"
+msgstr "ОС із записом"
+
+msgid "Reset OS"
+msgstr "Скидання ОС"
+
+msgid "Read-Only OS"
+msgstr "ОС лише читання"
+
+msgid "Keep Home"
+msgstr "Home збережено"
+
+msgid "Reset Home"
+msgstr "Скидання Home"

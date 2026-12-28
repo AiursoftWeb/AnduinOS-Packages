@@ -16,10 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/anduinos_kiosk/gui.py:305
-msgid "0-Write SSD"
-msgstr "SSD 쓰기 0"
-
 #: src/anduinos_kiosk/exit_dialog.py:75
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
@@ -296,10 +292,6 @@ msgstr ""
 msgid "Full Control"
 msgstr "전체 제어"
 
-#: src/anduinos_kiosk/gui.py:306
-msgid "Full Reset"
-msgstr "전체 초기화"
-
 #: src/anduinos_kiosk/gui.py:307
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr "스냅샷, OverlayFS, 전원 및 사용자 지정 명령 전체 제어"
@@ -340,10 +332,6 @@ msgstr "설치된 애플리케이션"
 #, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} 설치 중…"
-
-#: src/anduinos_kiosk/gui.py:304
-msgid "Keeps Logins"
-msgstr "로그인 유지"
 
 #: src/anduinos_kiosk/gui.py:1214
 msgid "Keeps game installs, updates, and drivers across reboots"
@@ -621,10 +609,6 @@ msgstr "기본적으로 사용자 홈 롤백을 권장하지 않는 이유는 �
 msgid "Wipes browser cookies, saved logins, and downloads on every reboot"
 msgstr "재부팅할 때마다 브라우저 쿠키, 저장된 로그인 및 다운로드 항목을 삭제합니다"
 
-#: src/anduinos_kiosk/gui.py:303
-msgid "Writable Disk"
-msgstr "쓰기 가능 디스크"
-
 #: src/anduinos_kiosk/gui.py:589 src/anduinos_kiosk/gui.py:1538
 msgid "Writable System Disk"
 msgstr "쓰기 가능한 시스템 디스크"
@@ -736,8 +720,20 @@ msgstr ""
 msgid "No AC Sleep"
 msgstr "전원 시 절전 안 함"
 
-msgid "System Snapshot"
-msgstr "시스템 스냅샷"
-
 msgid "Never Sleep"
 msgstr "절전 금지"
+
+msgid "Writable OS"
+msgstr "OS 쓰기 가능"
+
+msgid "Reset OS"
+msgstr "OS 재설정"
+
+msgid "Read-Only OS"
+msgstr "OS 읽기 전용"
+
+msgid "Keep Home"
+msgstr "홈 유지"
+
+msgid "Reset Home"
+msgstr "홈 초기화"

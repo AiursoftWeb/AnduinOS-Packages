@@ -242,7 +242,7 @@ button.kiosk-choice-card.is-selected .kiosk-choice-check {
 .kiosk-behavior-tag {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
   background-color: var(--kiosk-well-bg);
   border: 1px solid var(--kiosk-well-border);
@@ -299,31 +299,31 @@ WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
     ("finish", N_("Account & Launch"), "system-users-symbolic"),
 )
 
-# Concise card copy + colorful flat SVG icon + scannable multi-pill summaries for Step 2 presets
+# Concise card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x User x Sleep)
 PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
     "gaming_console": (
         N_("Gaming & Simulators"),
         N_("Steam, simulators & Kodi"),
         "preset-gaming.svg",
-        (N_("Writable Disk"), N_("No AC Sleep")),
+        (N_("Writable OS"), N_("Keep Home"), N_("No AC Sleep")),
     ),
     "personal_dashboard": (
         N_("Personal Dashboard"),
         N_("Home Assistant & Grafana"),
         "preset-dashboard.svg",
-        (N_("System Snapshot"), N_("Keeps Logins")),
+        (N_("Reset OS"), N_("Keep Home"), N_("No AC Sleep")),
     ),
     "digital_signage": (
         N_("Digital Signage"),
         N_("Looping videos & menus"),
         "preset-signage.svg",
-        (N_("0-Write SSD"), N_("Never Sleep")),
+        (N_("Read-Only OS"), N_("Keep Home"), N_("Never Sleep")),
     ),
     "public_terminal": (
         N_("Public Terminal"),
         N_("Libraries & classrooms"),
         "preset-public.svg",
-        (N_("Full Reset"), N_("Never Sleep")),
+        (N_("Reset OS"), N_("Reset Home"), N_("Never Sleep")),
     ),
     "advanced": (
         N_("Advanced Mode"),
@@ -981,24 +981,26 @@ class KioskWindow(Adw.ApplicationWindow):
                 tbox.append(t1)
                 tbox.append(t2)
                 top.append(tbox)
+                check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
+                check_badge.set_valign(Gtk.Align.START)
+                check_img = check_badge.get_center_widget()
+                assert isinstance(check_img, Gtk.Image)
+                check_img.set_opacity(0.0)
+                top.append(check_badge)
                 vbox.append(top)
 
-                foot = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
                 if pill_texts:
-                    pills_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6, valign=Gtk.Align.CENTER)
+                    pills_box = Adw.WrapBox(
+                        child_spacing=5,
+                        line_spacing=5,
+                        hexpand=True,
+                        valign=Gtk.Align.END,
+                    )
                     for pill_text in pill_texts:
                         tag = Gtk.Label(label=_(pill_text))
                         tag.add_css_class("kiosk-behavior-tag")
                         pills_box.append(tag)
-                    foot.append(pills_box)
-                spacer = Gtk.Box(hexpand=True)
-                foot.append(spacer)
-                check_badge = _centered_icon_box("object-select-symbolic", 12, 22, "kiosk-choice-check")
-                check_img = check_badge.get_center_widget()
-                assert isinstance(check_img, Gtk.Image)
-                check_img.set_opacity(0.0)
-                foot.append(check_badge)
-                vbox.append(foot)
+                    vbox.append(pills_box)
                 btn.set_child(vbox)
             else:
                 row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.CENTER)
