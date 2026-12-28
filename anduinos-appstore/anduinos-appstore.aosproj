@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-appstore</PackageName>
-    <PackageVersion>2.1.0-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.1.0-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS app store metapackage — GNOME Software with Flatpak support. Install this if you want a graphical app store and Flatpak sandboxed applications.</PackageDescription>
     <Section>metapackages</Section>
@@ -16,13 +16,37 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Store metapackage policy:
+         - Legacy suites (noble / resolute / stonking):
+           Depends on "gnome-software | anduinos-store" (first alternative MUST
+           match each suite's default Recommend because APT 3.0 evaluates Depends
+           before Recommends) and Recommends gnome-software + plugins.
+           Single-clause Condition per legacy suite keeps compatibility across
+           all Apkg 10.0.x versions (<= 10.0.79 mis-evaluates 3+ chained clauses).
+         - Ubuntu 27.04 (Tenacious) and all future suites (27.10, 28.04...):
+           When adding any post-stonking suite to TargetSuites, add negated-suite
+           rules (supported by Apkg >= 10.0.80) so all future releases default to
+           anduinos-store without per-release edits:
+             Condition="'$(Suite)' != 'noble-addon' and '$(Suite)' != 'resolute-addon' and '$(Suite)' != 'stonking-addon'"
+             - <Dependency Include="anduinos-store | gnome-software" ... />
+             - <Recommend Include="anduinos-store" ... />
+             - <Recommend Include="anduinos-deb-installer" ... />
+             - <Recommend Include="anduinos-apt-apps-manager" ... />
+             - <Recommend Include="anduinos-system-updater" ... />
+           Enforced by tests/test_appstore_contract.py. -->
+    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'noble-addon'" />
+    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Dependency Include="gnome-software | anduinos-store" Condition="'$(Suite)' == 'stonking-addon'" />
+
     <Recommend Include="flatpak" />
-    <!-- Keep gnome-software first on legacy suites (noble/resolute/stonking) so
-         existing ISO builds and upgrades stay untouched while allowing opt-in
-         replacement by anduinos-store without breaking the metapackage. -->
-    <Recommend Include="gnome-software | anduinos-store" />
-    <Recommend Include="gnome-software-plugin-flatpak" />
-    <Recommend Include="gnome-software-plugin-fwupd" Condition="'$(Suite)' == 'resolute-addon' or '$(Suite)' == 'stonking-addon'" />
+    <Recommend Include="gnome-software" Condition="'$(Suite)' == 'noble-addon'" />
+    <Recommend Include="gnome-software" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="gnome-software" Condition="'$(Suite)' == 'stonking-addon'" />
+    <Recommend Include="gnome-software-plugin-flatpak" Condition="'$(Suite)' == 'noble-addon'" />
+    <Recommend Include="gnome-software-plugin-flatpak" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="gnome-software-plugin-flatpak" Condition="'$(Suite)' == 'stonking-addon'" />
+    <Recommend Include="gnome-software-plugin-fwupd" Condition="'$(Suite)' == 'resolute-addon'" />
+    <Recommend Include="gnome-software-plugin-fwupd" Condition="'$(Suite)' == 'stonking-addon'" />
     <!-- Don NOT preinstall flatseal because a lot of users don't need it and make them confused. Users can install it manually if they want to. -->
     <!-- <Recommend Include="flatseal" Condition="'$(Suite)' == 'resolute-addon'" /> -->
   </ItemGroup>
@@ -30,5 +54,10 @@
   <ItemGroup>
     <PostInstallScript Include="scripts/postinst.sh" />
     <IncludeFile Include="data/61anduinos-appstream-icons" Target="/etc/apt/apt.conf.d/61anduinos-appstream-icons" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="appstore-contract" Profile="anduinos-package-release-test"
+                 Run="PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v" TimeoutSeconds="60" />
   </ItemGroup>
 </Project>
