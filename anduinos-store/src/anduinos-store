@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""AnduinOS App Center (`anduinos-store`) CLI & application launcher."""
+"""AnduinOS App Center (`anduinos-store`) CLI & GTK4 application launcher."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 
 from anduinos_store import APP_ID, APP_NAME, __version__
@@ -15,7 +14,7 @@ from anduinos_store.engine import StoreEngine
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anduinos-store",
-        description="AnduinOS App Center — Flatpak application center and data engine.",
+        description="AnduinOS App Center — fast, zero-daemon GTK4 Flatpak application center.",
     )
     parser.add_argument("--version", action="store_true", help="Print version and exit")
     parser.add_argument(
@@ -34,12 +33,24 @@ def _build_parser() -> argparse.ArgumentParser:
         default=10,
         help="Max results for --search (default: 10)",
     )
+    parser.add_argument(
+        "--page",
+        default="discover",
+        help="Initial view to display (discover, installed, cat:<key>, col:<id>)",
+    )
+    parser.add_argument(
+        "--color-scheme",
+        choices=("dark", "light"),
+        default=None,
+        help="Override system dark/light preference for this session",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
-    args = parser.parse_args(argv)
+    # Allow desktop URI / GApplication flags to pass through without failing argparse
+    args, _extra = parser.parse_known_args(argv)
 
     if args.version:
         print(f"{APP_NAME} ({APP_ID}) {__version__}")
@@ -115,12 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         finally:
             engine.close()
 
-    print(
-        f"{APP_NAME} {__version__}: graphical GTK4 interface arrives in the next milestone; "
-        "use --diagnostics or --search <query> to inspect the data engine.",
-        file=sys.stderr,
-    )
-    return 0
+    # Lazy-import GTK4/Libadwaita only when launching the graphical UI so headless CLI stays instant
+    from anduinos_store.window import run_gui
+
+    return run_gui(color_scheme=args.color_scheme, initial_page=args.page)
 
 
 if __name__ == "__main__":
