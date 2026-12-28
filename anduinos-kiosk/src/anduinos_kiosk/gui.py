@@ -22,7 +22,7 @@ from .config import (  # noqa: E402
     hash_exit_password,
     load_public_config,
 )
-from .i18n import _  # noqa: E402
+from .i18n import N_, _  # noqa: E402
 from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated  # noqa: E402
 from .system_ops import (  # noqa: E402
     detect_browser_installed,
@@ -276,8 +276,10 @@ button.kiosk-btn-pro:hover { background-color: var(--kiosk-gold-solid-hover); }
 window.kiosk-window.kiosk-dark .suggested-action { color: #14120c; }
 
 .kiosk-avatar-btn {
+  min-width: 0;
+  min-height: 0;
   border-radius: 999px;
-  padding: 4px;
+  padding: 3px;
   border: 2px solid transparent;
 }
 .kiosk-avatar-btn.selected-avatar {
@@ -289,19 +291,19 @@ window.kiosk-window.kiosk-dark .suggested-action { color: #14120c; }
 HELPER_PATH = "/usr/libexec/anduinos-kiosk/kiosk-helper"
 
 WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
-    ("intro", "Overview & Welcome", "go-home-symbolic"),
-    ("scenario", "Scenario & Target", "view-grid-symbolic"),
-    ("account", "Account & Exit Key", "system-users-symbolic"),
-    ("protect", "Protection & Launch", "security-high-symbolic"),
+    ("intro", N_("Overview & Welcome"), "go-home-symbolic"),
+    ("scenario", N_("Scenario & Target"), "view-grid-symbolic"),
+    ("account", N_("Account & Exit Key"), "system-users-symbolic"),
+    ("protect", N_("Protection & Launch"), "security-high-symbolic"),
 )
 
 # Concise card copy + colorful flat SVG icon + scannable behavior pill for Step 2 presets
 PRESET_CARDS: dict[str, tuple[str, str, str, str]] = {
-    "gaming_console": ("Gaming & Simulators", "Steam, flight & train rigs, Kodi", "preset-gaming.svg", "Writable Disk"),
-    "personal_dashboard": ("Personal Dashboard", "Home Assistant, Grafana, photos", "preset-dashboard.svg", "Keeps Logins"),
-    "digital_signage": ("Digital Signage", "Looping video, posters, menus", "preset-signage.svg", "0-Write SSD"),
-    "public_terminal": ("Public Terminal", "Libraries, exhibits, classrooms", "preset-public.svg", "Full Reset"),
-    "advanced": ("Advanced Mode", "Full control over snapshots, OverlayFS, power & custom commands", "preset-advanced.svg", "Full Control"),
+    "gaming_console": (N_("Gaming & Simulators"), N_("Steam, simulators & Kodi"), "preset-gaming.svg", N_("Writable Disk")),
+    "personal_dashboard": (N_("Personal Dashboard"), N_("Home Assistant & Grafana"), "preset-dashboard.svg", N_("Keeps Logins")),
+    "digital_signage": (N_("Digital Signage"), N_("Looping videos & menus"), "preset-signage.svg", N_("0-Write SSD")),
+    "public_terminal": (N_("Public Terminal"), N_("Libraries & classrooms"), "preset-public.svg", N_("Full Reset")),
+    "advanced": (N_("Advanced Mode"), N_("Full control over snapshots, OverlayFS, power & custom commands"), "preset-advanced.svg", N_("Full Control")),
 }
 
 
@@ -371,19 +373,22 @@ def _make_info_button(title: str, body: str) -> Gtk.MenuButton:
     box.set_margin_bottom(12)
     box.set_margin_start(14)
     box.set_margin_end(14)
-    box.set_size_request(340, -1)
 
     hdr = Gtk.Label(label=title, xalign=0)
     hdr.add_css_class("heading")
     hdr.set_wrap(True)
+    hdr.set_max_width_chars(36)
     box.append(hdr)
 
     lbl = Gtk.Label(label=body, xalign=0)
     lbl.set_wrap(True)
+    lbl.set_max_width_chars(42)
     lbl.add_css_class("dim-label")
     box.append(lbl)
 
-    pop.set_child(box)
+    clamp = Adw.Clamp(maximum_size=340, tightening_threshold=340)
+    clamp.set_child(box)
+    pop.set_child(clamp)
     btn.set_popover(pop)
     return btn
 
@@ -592,7 +597,7 @@ class KioskWindow(Adw.ApplicationWindow):
             (_("System Disk Protection"), prot_label),
             (_("Home Rollback"), _("Enabled") if env.get("anduinos_kiosk_rollback_home") == "1" else _("Disabled (Logins Preserved)")),
         ):
-            row = Adw.ActionRow(title=title, subtitle=val)
+            row = Adw.ActionRow(title=title, subtitle=val, use_markup=False)
             group.add(row)
         box.append(group)
 
@@ -812,13 +817,13 @@ class KioskWindow(Adw.ApplicationWindow):
 
     def _build_step1_intro(self) -> Gtk.Widget:
         clamp = Adw.Clamp(maximum_size=640)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=11, valign=Gtk.Align.CENTER)
-        box.set_margin_top(4)
-        box.set_margin_bottom(12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        box.set_margin_top(6)
+        box.set_margin_bottom(10)
         box.set_margin_start(28)
         box.set_margin_end(28)
 
-        emblem = _load_svg_icon("kiosk-hero.svg", 82, "video-display-symbolic")
+        emblem = _load_svg_icon("kiosk-hero.svg", 72, "video-display-symbolic")
         box.append(emblem)
 
         eyebrow = Gtk.Label(label=_("AnduinOS 2 Pro"))
@@ -843,25 +848,38 @@ class KioskWindow(Adw.ApplicationWindow):
         desc.set_justify(Gtk.Justification.CENTER)
         box.append(desc)
 
-        grid = Gtk.FlowBox()
-        grid.set_max_children_per_line(2)
-        grid.set_min_children_per_line(2)
-        grid.set_homogeneous(True)
-        grid.set_selection_mode(Gtk.SelectionMode.NONE)
+        grid = Gtk.Grid()
+        grid.set_column_homogeneous(True)
+        grid.set_row_homogeneous(True)
         grid.set_row_spacing(12)
         grid.set_column_spacing(12)
-        grid.set_margin_top(8)
+        grid.set_margin_top(10)
 
-        for svg_name, fallback, head, sub in (
-            ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam Big Picture, flight & train sim rigs, Kodi")),
-            ("preset-dashboard.svg", "video-display-symbolic", _("Dashboards & Fridge Screens"), _("Home Assistant, Grafana, always-on displays")),
-            ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage & Music"), _("Looping video folders, menus, zero-write SSD safety")),
-            ("preset-public.svg", "computer-symbolic", _("Public & Classroom Terminals"), _("Dedicated non-sudo account, instant reset on reboot")),
+        for idx, (svg_name, fallback, head, sub) in enumerate(
+            (
+                ("preset-gaming.svg", "input-gaming-symbolic", _("Gaming & Simulators"), _("Steam, simulators & Kodi")),
+                ("preset-dashboard.svg", "video-display-symbolic", _("Personal Dashboard"), _("Home Assistant & Grafana")),
+                ("preset-signage.svg", "applications-multimedia-symbolic", _("Digital Signage"), _("Looping videos & menus")),
+                ("preset-public.svg", "computer-symbolic", _("Public Terminal"), _("Libraries & classrooms")),
+            )
         ):
-            card = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12, valign=Gtk.Align.START)
+            card = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL,
+                spacing=12,
+                hexpand=True,
+                halign=Gtk.Align.FILL,
+                valign=Gtk.Align.FILL,
+            )
             card.add_css_class("kiosk-card")
-            card.append(_load_svg_icon(svg_name, 38, fallback))
-            tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            icon = _load_svg_icon(svg_name, 38, fallback)
+            icon.set_valign(Gtk.Align.CENTER)
+            card.append(icon)
+            tbox = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL,
+                spacing=3,
+                hexpand=True,
+                valign=Gtk.Align.CENTER,
+            )
             hl = Gtk.Label(label=head, xalign=0)
             hl.add_css_class("heading")
             hl.set_wrap(True)
@@ -871,7 +889,7 @@ class KioskWindow(Adw.ApplicationWindow):
             tbox.append(hl)
             tbox.append(sl)
             card.append(tbox)
-            grid.append(card)
+            grid.attach(card, idx % 2, idx // 2, 1, 1)
         box.append(grid)
 
         clamp.set_child(box)
@@ -896,14 +914,21 @@ class KioskWindow(Adw.ApplicationWindow):
             short_title, short_sub, svg_name, pill_text = PRESET_CARDS.get(
                 preset.id, (preset.title, preset.subtitle, "preset-advanced.svg", "")
             )
-            btn = Gtk.Button(hexpand=True)
+            btn = Gtk.Button(hexpand=True, halign=Gtk.Align.FILL, valign=Gtk.Align.FILL)
             btn.add_css_class("flat")
             btn.add_css_class("kiosk-choice-card")
 
             if compact:
-                vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-                top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10, valign=Gtk.Align.CENTER)
-                top.append(_load_svg_icon(svg_name, 36, preset.icon_name))
+                vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, vexpand=True)
+                top = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL,
+                    spacing=10,
+                    valign=Gtk.Align.START,
+                    vexpand=True,
+                )
+                icon = _load_svg_icon(svg_name, 36, preset.icon_name)
+                icon.set_valign(Gtk.Align.CENTER)
+                top.append(icon)
                 tbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
                 t1 = Gtk.Label(label=_(short_title), xalign=0)
                 t1.add_css_class("heading")
@@ -975,17 +1000,17 @@ class KioskWindow(Adw.ApplicationWindow):
 
         # Target Configuration Group
         target_grp = Adw.PreferencesGroup(title=_("What Should Launch Automatically?"))
-        self._target_type_row = Adw.ComboRow(title=_("Launch Type"))
+        self._target_type_row = Adw.ComboRow(title=_("Launch Type"), use_markup=False)
         self._target_type_keys = ["web", "video", "music", "app", "desktop", "custom"]
         self._target_type_row.set_model(
             Gtk.StringList.new(
                 [
-                    _("Full-Screen Web Page / Dashboard"),
-                    _("Looping Video / Photo Folder (mpv)"),
-                    _("Looping Music Player (mpv)"),
-                    _("Single Application (e.g., GNOME Chess, Steam)"),
-                    _("Restricted Public Desktop"),
-                    _("Custom Command (Advanced)"),
+                    _("Web Page / Dashboard"),
+                    _("Video / Photo Loop (mpv)"),
+                    _("Music Player (mpv)"),
+                    _("Single Application"),
+                    _("Public Desktop"),
+                    _("Custom Command"),
                 ]
             )
         )
@@ -998,12 +1023,13 @@ class KioskWindow(Adw.ApplicationWindow):
 
         # Web page target
         web_grp = Adw.PreferencesGroup(title=_("Web Kiosk Settings"))
-        self._url_row = Adw.EntryRow(title=_("Web URL (e.g. https://grafana.local or http://homeassistant.local:8123)"))
+        self._url_row = Adw.EntryRow(title=_("Web URL (e.g. https://grafana.local)"), use_markup=False)
         web_grp.add(self._url_row)
 
         browser_row = Adw.ActionRow(
             title=_("Web Browser Engine"),
             subtitle=_("Firefox is preinstalled; Chrome / Chromium install via system Flatpak if needed."),
+            use_markup=False,
         )
         bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         bbox.set_valign(Gtk.Align.CENTER)
@@ -1025,24 +1051,25 @@ class KioskWindow(Adw.ApplicationWindow):
 
         # Media target (video / music)
         media_grp = Adw.PreferencesGroup(title=_("Media Playback Settings (mpv)"))
-        self._media_dir_row = Adw.EntryRow(title=_("Local Media Folder Path (e.g. /home/kiosk/Videos)"))
+        self._media_dir_row = Adw.EntryRow(title=_("Local Media Folder Path (e.g. /home/kiosk/Videos)"), use_markup=False)
         media_grp.add(self._media_dir_row)
-        self._media_shuffle_row = Adw.SwitchRow(title=_("Shuffle Playlist"))
+        self._media_shuffle_row = Adw.SwitchRow(title=_("Shuffle Playlist"), use_markup=False)
         media_grp.add(self._media_shuffle_row)
-        self._media_mute_row = Adw.SwitchRow(title=_("Start Muted"))
+        self._media_mute_row = Adw.SwitchRow(title=_("Start Muted"), use_markup=False)
         media_grp.add(self._media_mute_row)
         self._target_stack.add_named(media_grp, "media")
 
         # Single app target
         app_grp = Adw.PreferencesGroup(title=_("Application Settings"))
         self._installed_apps = list_installed_apps()
-        self._app_combo = Adw.ComboRow(title=_("Installed Application"))
+        self._app_combo = Adw.ComboRow(title=_("Installed Application"), use_markup=False)
         app_labels = [f"{a.name} ({a.desktop_id})" for a in self._installed_apps] or [_("No GUI apps found")]
         self._app_combo.set_model(Gtk.StringList.new(app_labels))
         app_grp.add(self._app_combo)
         self._steam_tenfoot_row = Adw.SwitchRow(
             title=_("Launch Steam in Big Picture Mode (-tenfoot)"),
             subtitle=_("Recommended for handhelds and living-room TVs"),
+            use_markup=False,
         )
         app_grp.add(self._steam_tenfoot_row)
         self._target_stack.add_named(app_grp, "app")
@@ -1053,13 +1080,14 @@ class KioskWindow(Adw.ApplicationWindow):
             Adw.ActionRow(
                 title=_("Standard Desktop Session"),
                 subtitle=_("Auto-logs into the dedicated non-sudo user. Reopen Kiosk Mode from the app menu anytime to exit."),
+                use_markup=False,
             )
         )
         self._target_stack.add_named(desk_grp, "desktop")
 
         # Custom target
         cust_grp = Adw.PreferencesGroup(title=_("Custom Command"))
-        self._custom_cmd_row = Adw.EntryRow(title=_("Command Line (e.g. /usr/games/gnome-chess)"))
+        self._custom_cmd_row = Adw.EntryRow(title=_("Command Line (e.g. /usr/games/gnome-chess)"), use_markup=False)
         cust_grp.add(self._custom_cmd_row)
         self._target_stack.add_named(cust_grp, "custom")
 
@@ -1087,46 +1115,64 @@ class KioskWindow(Adw.ApplicationWindow):
                 "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin accounts are strictly excluded."
             ),
         )
-        self._user_combo = Adw.ComboRow(title=_("Select Existing Non-Sudo User"))
+        self._user_combo = Adw.ComboRow(title=_("Select Existing Non-Sudo User"), use_markup=False)
         acct_grp.add(self._user_combo)
 
         self._create_user_expander = Adw.ExpanderRow(
             title=_("Create a New Passwordless Kiosk User"),
             subtitle=_("Pick a name and avatar — no login password required"),
+            use_markup=False,
         )
-        self._new_username_row = Adw.EntryRow(title=_("Username (lowercase, e.g. kiosk or chess)"))
+        self._new_username_row = Adw.EntryRow(title=_("Username (lowercase, e.g. kiosk or chess)"), use_markup=False)
         self._new_username_row.set_text("kiosk")
         self._create_user_expander.add_row(self._new_username_row)
 
-        self._new_display_row = Adw.EntryRow(title=_("Display Name (e.g. Kiosk Display)"))
+        self._new_display_row = Adw.EntryRow(title=_("Display Name (e.g. Kiosk Display)"), use_markup=False)
         self._new_display_row.set_text("Kiosk")
         self._create_user_expander.add_row(self._new_display_row)
 
-        avatar_flow = Gtk.FlowBox()
-        avatar_flow.set_max_children_per_line(6)
-        avatar_flow.set_selection_mode(Gtk.SelectionMode.NONE)
-        avatar_flow.set_margin_top(8)
-        avatar_flow.set_margin_bottom(8)
-        avatar_flow.set_margin_start(12)
-        avatar_flow.set_margin_end(12)
+        avatar_grid = Gtk.Grid()
+        avatar_grid.set_column_spacing(12)
+        avatar_grid.set_row_spacing(10)
+        avatar_grid.set_halign(Gtk.Align.CENTER)
+        avatar_grid.set_margin_top(10)
+        avatar_grid.set_margin_bottom(10)
+        avatar_grid.set_margin_start(12)
+        avatar_grid.set_margin_end(12)
         self._avatar_buttons: dict[str, Gtk.Button] = {}
         avatars = list_system_avatars()[:12]
         for idx, apath in enumerate(avatars):
-            abtn = Gtk.Button()
+            abtn = Gtk.Button(
+                halign=Gtk.Align.CENTER,
+                valign=Gtk.Align.CENTER,
+                hexpand=False,
+                vexpand=False,
+            )
             abtn.add_css_class("flat")
+            abtn.add_css_class("circular")
             abtn.add_css_class("kiosk-avatar-btn")
-            pic = Gtk.Picture.new_for_filename(str(apath))
-            pic.set_size_request(44, 44)
-            abtn.set_child(pic)
+            avatar_widget = Adw.Avatar(size=44, text=apath.stem, show_initials=False)
+            try:
+                avatar_widget.set_custom_image(Gdk.Texture.new_from_filename(str(apath)))
+            except Exception:
+                pass
+            abtn.set_child(avatar_widget)
             abtn.set_tooltip_text(apath.stem)
             abtn.connect("clicked", self._on_select_avatar, str(apath))
-            avatar_flow.append(abtn)
+            avatar_grid.attach(abtn, idx % 6, idx // 6, 1, 1)
             self._avatar_buttons[str(apath)] = abtn
             if idx == 0:
                 self._on_select_avatar(abtn, str(apath))
 
         if avatars:
-            self._create_user_expander.add_row(Adw.PreferencesRow(child=avatar_flow))
+            av_wrap = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            av_lbl = Gtk.Label(label=_("Choose Avatar"), xalign=0)
+            av_lbl.add_css_class("dim-label")
+            av_lbl.set_margin_top(8)
+            av_lbl.set_margin_start(14)
+            av_wrap.append(av_lbl)
+            av_wrap.append(avatar_grid)
+            self._create_user_expander.add_row(Adw.PreferencesRow(child=av_wrap))
 
         create_btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         create_btn_box.set_margin_top(8)
@@ -1149,9 +1195,9 @@ class KioskWindow(Adw.ApplicationWindow):
                 "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app menu) and enter this password to exit."
             ),
         )
-        self._exit_pw_row = Adw.PasswordEntryRow(title=_("Exit Password (at least 4 characters)"))
+        self._exit_pw_row = Adw.PasswordEntryRow(title=_("Exit Password (at least 4 characters)"), use_markup=False)
         pw_grp.add(self._exit_pw_row)
-        self._exit_pw_confirm_row = Adw.PasswordEntryRow(title=_("Confirm Exit Password"))
+        self._exit_pw_confirm_row = Adw.PasswordEntryRow(title=_("Confirm Exit Password"), use_markup=False)
         pw_grp.add(self._exit_pw_confirm_row)
         box.append(pw_grp)
 
@@ -1186,12 +1232,14 @@ class KioskWindow(Adw.ApplicationWindow):
         self._adv_expander = Adw.ExpanderRow(
             title=_("Advanced Storage Protection and Power Policy"),
             subtitle=_("Automatically configured by your selected preset — expand to customize"),
+            use_markup=False,
         )
 
         self._sys_radio_none = Gtk.CheckButton()
         row_none = Adw.ActionRow(
             title=_("Do not reset system disk (Writable)"),
             subtitle=_("Keeps game installs, updates, and drivers across reboots"),
+            use_markup=False,
         )
         row_none.add_prefix(self._sys_radio_none)
         row_none.set_activatable_widget(self._sys_radio_none)
@@ -1201,6 +1249,7 @@ class KioskWindow(Adw.ApplicationWindow):
         row_rb = Adw.ActionRow(
             title=_("Roll back system golden snapshot on boot (Recommended)"),
             subtitle=_("Automatically snapshots /@root when enabling; resets cleanly every boot"),
+            use_markup=False,
         )
         row_rb.add_prefix(self._sys_radio_rb)
         row_rb.add_suffix(
@@ -1222,6 +1271,7 @@ class KioskWindow(Adw.ApplicationWindow):
         row_ovl = Adw.ActionRow(
             title=_("Prevent system disk writes (OverlayFS read-only · 0 SSD write)"),
             subtitle=_("Mounts read-only golden snapshot + RAM tmpfs for / and /var/log; survives power plug pull"),
+            use_markup=False,
         )
         row_ovl.add_prefix(self._sys_radio_ovl)
         row_ovl.add_suffix(
@@ -1239,6 +1289,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._home_rb_switch = Adw.SwitchRow(
             title=_("Roll back user home golden snapshot on boot (Not recommended)"),
             subtitle=_("Wipes browser cookies, saved logins, and downloads on every reboot"),
+            use_markup=False,
         )
         self._home_rb_switch.add_suffix(
             _make_info_button(
@@ -1258,38 +1309,50 @@ class KioskWindow(Adw.ApplicationWindow):
         self._ac_nosleep_switch = Adw.SwitchRow(
             title=_("Never sleep or blank screen on AC power"),
             subtitle=_("Essential for flight/train simulators, projectors, dashboards, and signage"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._ac_nosleep_switch)
 
         self._bat_sleep_switch = Adw.SwitchRow(
             title=_("Allow sleep on battery power"),
             subtitle=_("Protects gaming handhelds and laptops when unplugged"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._bat_sleep_switch)
 
         self._pause_upd_switch = Adw.SwitchRow(
             title=_("Pause automatic system updates and notifications"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._pause_upd_switch)
 
         self._watchdog_switch = Adw.SwitchRow(
             title=_("Auto-relaunch application if closed or crashed (Watchdog)"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._watchdog_switch)
 
         self._hide_wm_btns_switch = Adw.SwitchRow(
             title=_("Hide window minimize/maximize/close buttons (— □ ×)"),
             subtitle=_("Applied via non-mutating RAM DCONF_PROFILE overlay"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._hide_wm_btns_switch)
 
         self._block_keys_switch = Adw.SwitchRow(
             title=_("Disable hot corners and overview shortcut"),
+            use_markup=False,
         )
         self._adv_expander.add_row(self._block_keys_switch)
 
         adv_grp.add(self._adv_expander)
         box.append(adv_grp)
+
+        # Keep Summary card live as protection / home rollback controls change
+        self._sys_radio_none.connect("toggled", lambda *_: self._on_step4_storage_changed())
+        self._sys_radio_rb.connect("toggled", lambda *_: self._on_step4_storage_changed())
+        self._sys_radio_ovl.connect("toggled", lambda *_: self._on_step4_storage_changed())
+        self._home_rb_switch.connect("notify::active", lambda *_: self._on_step4_storage_changed())
 
         self._sync_step4_controls_from_cfg()
         clamp.set_child(box)
@@ -1487,20 +1550,48 @@ class KioskWindow(Adw.ApplicationWindow):
             self.cfg.exit_password_hash = digest
         return self.cfg
 
+    def _on_step4_storage_changed(self) -> None:
+        if self._sys_radio_ovl.get_active():
+            self.cfg.storage.system_protection = "overlayfs"
+        elif self._sys_radio_rb.get_active():
+            self.cfg.storage.system_protection = "btrfs_rollback"
+        else:
+            self.cfg.storage.system_protection = "none"
+        self.cfg.storage.rollback_home = self._home_rb_switch.get_active()
+        self._refresh_summary()
+
     def _refresh_summary(self) -> None:
-        preset = PRESET_BY_ID.get(self.cfg.preset)
-        self._summary_title.set_text(_(preset.title) if preset else self.cfg.preset)
+        card_meta = PRESET_CARDS.get(self.cfg.preset)
+        if card_meta:
+            title_txt = _(card_meta[0])
+        else:
+            preset = PRESET_BY_ID.get(self.cfg.preset)
+            title_txt = _(preset.title) if preset else self.cfg.preset
+        self._summary_title.set_text(title_txt)
+
+        prot_labels = {
+            "overlayfs": _("OverlayFS Read-Only (0 SSD Write)"),
+            "btrfs_rollback": _("Btrfs System Snapshot Rollback"),
+            "none": _("Writable System Disk"),
+        }
+        prot_txt = prot_labels.get(self.cfg.storage.system_protection, self.cfg.storage.system_protection)
+
         snaps = self.cfg.planned_snapshots(btrfs_available=self._btrfs_ok)
         snap_note = (
-            _("Golden snapshots created on enable: {s}").format(s=", ".join(snaps))
+            _("Snapshots on enable: {s}").format(s=", ".join(snaps))
             if snaps
-            else _("No snapshots needed for this mode.")
+            else _("No snapshots needed")
         )
+        pw_ok = len(self._exit_pw_row.get_text()) >= 4 and (
+            self._exit_pw_row.get_text() == self._exit_pw_confirm_row.get_text()
+        )
+        pw_note = _("Exit password ready") if pw_ok else _("Exit password not set yet (Step 3)")
         self._summary_body.set_text(
-            _("User: {u} · Protection: {p} · {s}").format(
+            _("User: {u} · {p}\n{s} · {pw}").format(
                 u=self.cfg.user or _("Not selected"),
-                p=self.cfg.storage.system_protection,
+                p=prot_txt,
                 s=snap_note,
+                pw=pw_note,
             )
         )
 
