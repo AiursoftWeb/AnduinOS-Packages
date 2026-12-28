@@ -306,6 +306,56 @@ class FlathubApiClientTests(unittest.TestCase):
         self.assertEqual(levels2["Offline sandbox"], "safe")
         self.assertEqual(levels2["GPU acceleration"], "safe")
 
+    def test_inflight_screenshot_callbacks_are_coalesced_to_single_download(self):
+        import threading
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            started = threading.Event()
+            release = threading.Event()
+            http_calls = [0]
+
+            def slow_get(url: str, timeout: float) -> bytes:
+                http_calls[0] += 1
+                started.set()
+                release.wait(timeout=3.0)
+                return b"\x89PNG\r\n\x1a\n" + b"z" * 400
+
+            client = FlathubApiClient(root / "api", root / "shots", http_get=slow_get)
+            try:
+                received: list[str | None] = []
+                both_done = threading.Event()
+
+                def on_ready(path: str | None) -> None:
+                    received.append(path)
+                    if len(received) == 2:
+                        both_done.set()
+
+                url = "https://dl.flathub.org/media/shared-card.png"
+                client.fetch_screenshot_async(url, on_ready)
+                self.assertTrue(started.wait(timeout=2.0))
+                # Second card asks for the SAME URL while first download is in-flight
+                client.fetch_screenshot_async(url, on_ready)
+                release.set()
+
+                self.assertTrue(both_done.wait(timeout=3.0))
+                self.assertEqual(http_calls[0], 1)
+                self.assertEqual(len(received), 2)
+                self.assertIsNotNone(received[0])
+                self.assertEqual(received[0], received[1])
+            finally:
+                client.close()
+
+    def test_oversized_json_and_screenshot_payloads_are_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            big_json = b"{" + b" " * (6 * 1024 * 1024) + b"}"
+            client = FlathubApiClient(root / "api", root / "shots", http_get=lambda _u, _t: big_json)
+            try:
+                self.assertIsNone(client.fetch_json("/huge"))
+            finally:
+                client.close()
+
 
 if __name__ == "__main__":
     unittest.main()

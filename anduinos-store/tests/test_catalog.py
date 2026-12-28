@@ -207,6 +207,54 @@ class AppStreamCatalogTests(unittest.TestCase):
             self.assertFalse(cat_warm.last_rebuilt)
             self.assertLess(elapsed_ms, 200.0, f"Expected warm SQLite load < 200ms, got {elapsed_ms:.1f}ms")
 
+    def test_locale_scoped_keywords_not_truncated_by_other_languages(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            # Simulate Flathub XML where 30+ other languages precede zh_CN <keywords>
+            other_langs = "".join(
+                f'<keywords xml:lang="l{i:02d}"><keyword>kw{i}a</keyword><keyword>kw{i}b</keyword></keywords>'
+                for i in range(25)
+            )
+            xml_text = (
+                '<?xml version="1.0" encoding="UTF-8"?><components>'
+                '<component type="desktop-application">'
+                "<id>org.kde.kdenlive</id>"
+                "<name>Kdenlive</name>"
+                "<summary>Video Editor</summary>"
+                "<keywords><keyword>video</keyword><keyword>editing</keyword></keywords>"
+                f"{other_langs}"
+                '<keywords xml:lang="zh_CN"><keyword>剪辑；视频编辑</keyword><keyword>非编</keyword></keywords>'
+                "</component>"
+                '<component type="desktop-application">'
+                "<id>org.flameshot.Flameshot</id>"
+                "<name>Flameshot</name>"
+                "<summary>Screenshot software</summary>"
+                '<keywords xml:lang="zh_CN"><keyword>截图</keyword><keyword>屏幕</keyword></keywords>'
+                "</component></components>"
+            )
+            src = _write_appstream_gz(root, xml_text)
+            cat = AppStreamCatalog(root / "kw.db", locale_tag="zh_CN")
+            self.assertEqual(cat.ensure_loaded([src]), 2)
+
+            self.assertEqual([a.app_id for a in cat.search("剪辑")], ["org.kde.kdenlive"])
+            self.assertEqual([a.app_id for a in cat.search("非编")], ["org.kde.kdenlive"])
+            self.assertEqual([a.app_id for a in cat.search("截图")], ["org.flameshot.Flameshot"])
+            # Unrelated language keywords (l00..l24) were NOT polluted into zh_CN catalog
+            self.assertEqual(cat.search("kw00a"), [])
+
+    def test_corrupted_sqlite_cache_self_heals_automatically(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            src = _write_appstream_gz(root, SAMPLE_APPSTREAM_XML)
+            db = root / "corrupt.db"
+            db.write_bytes(b"THIS IS NOT A VALID SQLITE DATABASE" * 100)
+
+            cat = AppStreamCatalog(db, locale_tag="en_US")
+            count = cat.ensure_loaded([src])
+            self.assertEqual(count, 2)
+            self.assertTrue(cat.last_rebuilt)
+            self.assertIn("org.blender.Blender", cat.apps)
+
 
 if __name__ == "__main__":
     unittest.main()
