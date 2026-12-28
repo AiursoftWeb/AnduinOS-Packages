@@ -150,6 +150,30 @@ def is_arm64():
     return os.uname().machine == 'aarch64'
 
 
+# Recommended Flathub apps that currently publish x86_64 builds only (no aarch64).
+X86_ONLY_RECOMMENDED_APP_IDS = frozenset({
+    'com.valvesoftware.Steam',
+    'com.discordapp.Discord',
+    'com.spotify.Client',
+    'org.mozilla.thunderbird',
+    'org.blender.Blender',
+    'com.obsproject.Studio',
+    'com.wps.Office',
+})
+
+
+def _filter_recommended_apps(apps, installed_apps=(), arm64=None):
+    """Hide x86_64-only Flathub recommendations on ARM64 unless already installed."""
+    on_arm64 = is_arm64() if arm64 is None else bool(arm64)
+    if not on_arm64:
+        return list(apps)
+    installed = set(installed_apps)
+    return [
+        entry for entry in apps
+        if entry[1] not in X86_ONLY_RECOMMENDED_APP_IDS or entry[1] in installed
+    ]
+
+
 def has_second_disk():
     try:
         r = subprocess.run(['lsblk', '-ndo', 'NAME,TYPE'], capture_output=True, text=True, timeout=10)
@@ -1920,6 +1944,8 @@ def create_apps_page():
             installed_apps = set(proc.stdout.splitlines())
     except Exception:
         pass
+
+    apps = _filter_recommended_apps(apps, installed_apps)
 
     # App grid — wide 3-column layout preserving original brand icons
     flow = Gtk.FlowBox()
