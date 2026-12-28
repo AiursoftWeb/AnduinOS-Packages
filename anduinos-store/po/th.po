@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS th Team <anduin@aiursoft.com>\n"
@@ -69,8 +69,8 @@ msgstr "แพ็กเกจโดยชุมชนบน Flathub"
 msgid "Queued"
 msgstr "อยู่ในคิว"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
-#: src/anduinos_store/window.py:1028
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
+#: src/anduinos_store/window.py:1049
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -84,12 +84,12 @@ msgstr "อัปเดต"
 msgid "Open"
 msgstr "เปิด"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
 msgid "Uninstall"
 msgstr "ถอนการติดตั้ง"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1029
+#: src/anduinos_store/window.py:1050
 msgid "Install"
 msgstr "ติดตั้ง"
 
@@ -252,7 +252,9 @@ msgid "No apps available for this architecture"
 msgstr "ไม่มีแอปที่รองรับสถาปัตยกรรมนี้"
 
 #: src/anduinos_store/discover.py:312
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
 msgstr "แอปในคอลเลกชันคัดสรรนี้ยังไม่ได้เผยแพร่สำหรับแพลตฟอร์มหรือเซิร์ฟเวอร์มิร์เรอร์ของคุณ"
 
 #: src/anduinos_store/discover.py:409
@@ -764,205 +766,222 @@ msgstr "รหัสผ่าน ระบบ และไฟล์"
 msgid "Open %s"
 msgstr "เปิด %s"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
-#: src/anduinos_store/window.py:699
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:712
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
-#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
+#: src/anduinos_store/window.py:709
 msgid "Discover"
 msgstr "สำรวจ"
 
-#: src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:250
 msgid "Updates"
 msgstr "อัปเดต"
 
-#: src/anduinos_store/window.py:248
+#: src/anduinos_store/window.py:252
 msgid "System Apps"
 msgstr "แอประบบ"
 
-#: src/anduinos_store/window.py:255
+#: src/anduinos_store/window.py:259
 msgid "CATEGORIES"
 msgstr "หมวดหมู่"
 
-#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
 msgid "Working..."
 msgstr "กำลังดำเนินการ…"
 
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
 msgid "Cancel active task"
 msgstr "ยกเลิกงานที่กำลังทำ"
 
-#: src/anduinos_store/window.py:384
+#: src/anduinos_store/window.py:388
 msgid "Toggle Sidebar"
 msgstr "สลับแถบด้านข้าง"
 
-#: src/anduinos_store/window.py:401
+#: src/anduinos_store/window.py:405
 msgid "Search Flathub apps or Windows software..."
 msgstr "ค้นหาแอป Flathub หรือซอฟต์แวร์ Windows…"
 
-#: src/anduinos_store/window.py:403
+#: src/anduinos_store/window.py:407
 msgid "Search Flathub apps..."
 msgstr "ค้นหาแอป Flathub…"
 
-#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "ดาวน์โหลด %(downloads)s ครั้ง · ยืนยันแล้ว %(verified)s รายการ"
 
-#: src/anduinos_store/window.py:495
+#: src/anduinos_store/window.py:499
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s แอป"
 
-#: src/anduinos_store/window.py:589
+#: src/anduinos_store/window.py:602
 msgid "Search"
 msgstr "ค้นหา"
 
-#: src/anduinos_store/window.py:604
+#: src/anduinos_store/window.py:617
 msgid "No matching Flathub apps"
 msgstr "ไม่พบแอป Flathub ที่ตรงกัน"
 
-#: src/anduinos_store/window.py:606
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "ลองใช้ชื่ออื่น หรือค้นหาแอป Windows เช่น Photoshop, Notepad++, CPU-Z, IDM หรือ 7-Zip"
+#: src/anduinos_store/window.py:619
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"ลองใช้ชื่ออื่น หรือค้นหาแอป Windows เช่น Photoshop, Notepad++, CPU-Z, IDM หรือ 7-Zip"
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:625
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "พบ 1 ผลลัพธ์สำหรับ \"%(query)s\""
 
-#: src/anduinos_store/window.py:614
+#: src/anduinos_store/window.py:627
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "พบ %(count)d ผลลัพธ์สำหรับ \"%(query)s\""
 
-#: src/anduinos_store/window.py:644
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "กำลังมองหาแอป Windows ที่ตรงกับ \"%s\" อยู่ใช่ไหม?"
 
-#: src/anduinos_store/window.py:654
+#: src/anduinos_store/window.py:667
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → แอป Linux เนทีฟบน Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:662
+#: src/anduinos_store/window.py:675
 msgid "Inspect"
 msgstr "ดูข้อมูล"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:730
 msgid "Ranked by Flathub Popularity"
 msgstr "จัดอันดับตามความนิยมบน Flathub"
 
-#: src/anduinos_store/window.py:719
+#: src/anduinos_store/window.py:732
 msgid "Top Picks"
 msgstr "แอปแนะนำ"
 
-#: src/anduinos_store/window.py:735
-msgid "Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:748
+msgid ""
+"Companion integration connects here once the companion service is active."
 msgstr "การเชื่อมต่อเสริมจะแสดงที่นี่เมื่อบริการเสริมทำงานอยู่"
 
-#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
 #, python-format
 msgid "Cancelling %s..."
 msgstr "กำลังยกเลิก %s…"
 
-#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s อยู่ในคิวแล้ว"
 
-#: src/anduinos_store/window.py:796
+#: src/anduinos_store/window.py:809
 #, python-format
 msgid "Launching %s..."
 msgstr "กำลังเปิด %s…"
 
-#: src/anduinos_store/window.py:798
+#: src/anduinos_store/window.py:811
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "ไม่สามารถเปิด %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:803
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Uninstall %s?"
 msgstr "ถอนการติดตั้ง %s หรือไม่?"
 
-#: src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:817
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "การดำเนินการนี้จะลบ %(app)s ออกจากระบบของคุณ ไฟล์ส่วนตัวและการตั้งค่าของคุณจะยังคงปลอดภัย"
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"การดำเนินการนี้จะลบ %(app)s ออกจากระบบของคุณ ไฟล์ส่วนตัวและการตั้งค่าของคุณจะยังคงปลอดภัย"
 
-#: src/anduinos_store/window.py:845
+#: src/anduinos_store/window.py:858
 msgid "Could not check for updates — check your network"
 msgstr "ไม่สามารถตรวจสอบอัปเดตได้ — โปรดตรวจสอบเครือข่ายของคุณ"
 
-#: src/anduinos_store/window.py:853
+#: src/anduinos_store/window.py:866
 msgid "All Flatpak apps are up to date"
 msgstr "แอป Flatpak ทั้งหมดเป็นเวอร์ชันล่าสุดแล้ว"
 
-#: src/anduinos_store/window.py:855
+#: src/anduinos_store/window.py:868
 msgid "1 Flatpak update available"
 msgstr "มีอัปเดต Flatpak 1 รายการ"
 
-#: src/anduinos_store/window.py:857
+#: src/anduinos_store/window.py:870
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "มีอัปเดต Flatpak %d รายการ"
 
-#: src/anduinos_store/window.py:864
+#: src/anduinos_store/window.py:877
 msgid "Flatpak update is already in progress"
 msgstr "กำลังอัปเดต Flatpak อยู่แล้ว"
 
-#: src/anduinos_store/window.py:879
+#: src/anduinos_store/window.py:892
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · อยู่ในคิว %(queued)d รายการ"
 
-#: src/anduinos_store/window.py:934
+#: src/anduinos_store/window.py:947
 #, python-format
 msgid "Cancelled %s"
 msgstr "ยกเลิก %s แล้ว"
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:949
 msgid "Operation failed"
 msgstr "ดำเนินการไม่สำเร็จ"
 
-#: src/anduinos_store/window.py:938
+#: src/anduinos_store/window.py:951
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s ไม่สำเร็จ: %(err)s"
 
-#: src/anduinos_store/window.py:975
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "Installed %s"
 msgstr "ติดตั้ง %s แล้ว"
 
-#: src/anduinos_store/window.py:977
+#: src/anduinos_store/window.py:990
 #, python-format
 msgid "Uninstalled %s"
 msgstr "ถอนการติดตั้ง %s แล้ว"
 
-#: src/anduinos_store/window.py:979
+#: src/anduinos_store/window.py:992
 #, python-format
 msgid "Updated %s"
 msgstr "อัปเดต %s แล้ว"
 
-#: src/anduinos_store/window.py:982
+#: src/anduinos_store/window.py:995
 msgid "All Flatpak apps updated"
 msgstr "อัปเดตแอป Flatpak ทั้งหมดแล้ว"
 
-#: src/anduinos_store/window.py:1025
+#: src/anduinos_store/window.py:1038
+msgid "This application"
+msgstr "แอปพลิเคชันนี้"
+
+#: src/anduinos_store/window.py:1040
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s เป็นแอประบบ ติดตั้งตัวจัดการแอประบบเพื่อจัดการแอปนี้"
+
+#: src/anduinos_store/window.py:1046
 #, python-format
 msgid "Install %s?"
 msgstr "ติดตั้ง %s หรือไม่?"
 
-#: src/anduinos_store/window.py:1026
+#: src/anduinos_store/window.py:1047
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "ติดตั้งแพ็กเกจ Flatpak นี้จาก %s ลงในการติดตั้ง Flatpak ของระบบหรือไม่?"

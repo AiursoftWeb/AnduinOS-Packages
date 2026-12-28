@@ -44,6 +44,8 @@ class StoreWindow(Adw.ApplicationWindow):
         auto_load: bool = True,
         initial_page: str = "discover",
         initial_target: str | None = None,
+        initial_search: str | None = None,
+        initial_notice: str | None = None,
     ) -> None:
         super().__init__(
             application=app,
@@ -79,6 +81,8 @@ class StoreWindow(Adw.ApplicationWindow):
         self._checking_updates: bool = False
         self._updates_checked: bool = False
         self._pending_target: str | None = initial_target
+        self._pending_search: str | None = initial_search
+        self._pending_notice: str | None = initial_notice
         self._confirm_dialog: Adw.AlertDialog | None = None
         self._active_toast: Adw.Toast | None = None
         self._progress_pills: dict[str, list[Gtk.Label]] = {}
@@ -498,6 +502,15 @@ class StoreWindow(Adw.ApplicationWindow):
             pending = self._pending_target
             self._pending_target = None
             self.handle_incoming_target(pending)
+        if self._pending_search:
+            q = self._pending_search
+            self._pending_search = None
+            self.search_entry.set_text(q)
+            self.run_search_now()
+        if self._pending_notice:
+            notice = self._pending_notice
+            self._pending_notice = None
+            self.show_system_app_notice(notice)
         if fetch_live:
             self.engine.fetch_live_discover_async(
                 lambda feeds: GLib.idle_add(self._on_live_feeds_ready, feeds)
@@ -1020,6 +1033,15 @@ class StoreWindow(Adw.ApplicationWindow):
             return True
         return False
 
+    def show_system_app_notice(self, app_name: str) -> None:
+        """Inform the user cleanly when an APT system app is inspected without apt-apps-manager."""
+        self.close_app_detail()
+        label = (app_name or "").strip() or _("This application")
+        self.show_toast(
+            _("%s is a system app. Install System Apps Manager to manage it.") % label,
+            timeout=5,
+        )
+
     def _confirm_install_file(self, src: str, title: str, app_id: str) -> Adw.AlertDialog:
         dlg = Adw.AlertDialog.new(
             _("Install %s?") % title,
@@ -1053,6 +1075,9 @@ def _parse_gui_command_line(
     parser.add_argument("--page", default=None)
     parser.add_argument("--mode", default=None)
     parser.add_argument("--details", default=None)
+    parser.add_argument("--details-flatpak", default=None)
+    parser.add_argument("--search-gui", default=None)
+    parser.add_argument("--system-app-notice", default=None)
     parser.add_argument("--color-scheme", choices=("dark", "light"), default=None)
     args, extra = parser.parse_known_args(argv)
 
@@ -1060,8 +1085,8 @@ def _parse_gui_command_line(
     if page == "system-apps":
         page = "system_apps"
 
-    target = args.details
-    if not target:
+    target = args.details_flatpak or args.details
+    if not target and not args.system_app_notice and not args.search_gui:
         for token in extra:
             if token and not token.startswith("-"):
                 target = token
@@ -1075,6 +1100,15 @@ def _parse_gui_command_line(
     return page, target, args.color_scheme
 
 
+def _parse_gui_extras(argv: list[str]) -> tuple[str | None, str | None]:
+    """Parse secondary GUI directives (`--search-gui`, `--system-app-notice`)."""
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--search-gui", default=None)
+    parser.add_argument("--system-app-notice", default=None)
+    args, _extra = parser.parse_known_args(argv)
+    return args.search_gui, args.system_app_notice
+
+
 class StoreApplication(Adw.Application):
     """GTK4/Libadwaita single-instance application entry point for AnduinOS App Center."""
 
@@ -1084,6 +1118,8 @@ class StoreApplication(Adw.Application):
         color_scheme: str | None = None,
         initial_page: str = "discover",
         initial_target: str | None = None,
+        initial_search: str | None = None,
+        initial_notice: str | None = None,
         engine: StoreEngine | None = None,
     ) -> None:
         super().__init__(
@@ -1093,12 +1129,15 @@ class StoreApplication(Adw.Application):
         self._color_scheme = color_scheme
         self._initial_page = initial_page
         self._initial_target = initial_target
+        self._initial_search = initial_search
+        self._initial_notice = initial_notice
         self._engine = engine
         self.window: StoreWindow | None = None
 
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         argv = list(command_line.get_arguments())[1:]
         page, target, color_scheme = _parse_gui_command_line(argv, cwd=command_line.get_cwd())
+        search_q, sys_notice = _parse_gui_extras(argv)
         if color_scheme is not None:
             self._color_scheme = color_scheme
 
@@ -1107,6 +1146,10 @@ class StoreApplication(Adw.Application):
                 self._initial_page = page
             if target is not None:
                 self._initial_target = target
+            if search_q is not None:
+                self._initial_search = search_q
+            if sys_notice is not None:
+                self._initial_notice = sys_notice
             self.activate()
         else:
             if page is not None:
@@ -1116,6 +1159,17 @@ class StoreApplication(Adw.Application):
                     self.window.handle_incoming_target(target)
                 else:
                     self.window._pending_target = target
+            if search_q is not None:
+                if self.window._catalog_loaded:
+                    self.window.search_entry.set_text(search_q)
+                    self.window.run_search_now()
+                else:
+                    self.window._pending_search = search_q
+            if sys_notice is not None:
+                if self.window._catalog_loaded:
+                    self.window.show_system_app_notice(sys_notice)
+                else:
+                    self.window._pending_notice = sys_notice
             self.window.present()
         return 0
 
@@ -1131,14 +1185,32 @@ class StoreApplication(Adw.Application):
                 engine=self._engine,
                 initial_page=self._initial_page,
                 initial_target=self._initial_target,
+                initial_search=self._initial_search,
+                initial_notice=self._initial_notice,
             )
             self._initial_target = None
-        elif self._initial_target:
-            if self.window._catalog_loaded:
-                self.window.handle_incoming_target(self._initial_target)
-            else:
-                self.window._pending_target = self._initial_target
-            self._initial_target = None
+            self._initial_search = None
+            self._initial_notice = None
+        else:
+            if self._initial_target:
+                if self.window._catalog_loaded:
+                    self.window.handle_incoming_target(self._initial_target)
+                else:
+                    self.window._pending_target = self._initial_target
+                self._initial_target = None
+            if self._initial_search:
+                if self.window._catalog_loaded:
+                    self.window.search_entry.set_text(self._initial_search)
+                    self.window.run_search_now()
+                else:
+                    self.window._pending_search = self._initial_search
+                self._initial_search = None
+            if self._initial_notice:
+                if self.window._catalog_loaded:
+                    self.window.show_system_app_notice(self._initial_notice)
+                else:
+                    self.window._pending_notice = self._initial_notice
+                self._initial_notice = None
         self.window.present()
 
 
@@ -1147,6 +1219,8 @@ def run_gui(
     color_scheme: str | None = None,
     initial_page: str = "discover",
     initial_target: str | None = None,
+    initial_search: str | None = None,
+    initial_notice: str | None = None,
     raw_argv: list[str] | None = None,
 ) -> int:
     """Launch the graphical AnduinOS App Center application."""
@@ -1155,5 +1229,7 @@ def run_gui(
         color_scheme=color_scheme,
         initial_page=initial_page,
         initial_target=initial_target,
+        initial_search=initial_search,
+        initial_notice=initial_notice,
     )
     return int(app.run(["anduinos-store", *(raw_argv or [])]))

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 16:57+0000\n"
+"POT-Creation-Date: 2026-12-28 17:39+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS tr Team <anduin@aiursoft.com>\n"
@@ -69,8 +69,8 @@ msgstr "Flathub topluluğu tarafından paketlendi"
 msgid "Queued"
 msgstr "Sırada"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:807
-#: src/anduinos_store/window.py:1028
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
+#: src/anduinos_store/window.py:1049
 msgid "Cancel"
 msgstr "İptal"
 
@@ -84,12 +84,12 @@ msgstr "Güncelle"
 msgid "Open"
 msgstr "Aç"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:808
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
 msgid "Uninstall"
 msgstr "Kaldır"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1029
+#: src/anduinos_store/window.py:1050
 msgid "Install"
 msgstr "Yükle"
 
@@ -252,8 +252,12 @@ msgid "No apps available for this architecture"
 msgstr "Bu mimari için uygulama bulunmuyor"
 
 #: src/anduinos_store/discover.py:312
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Bu seçkideki uygulamalar şu anda platformunuz veya yansınız için yayımlanmamış."
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Bu seçkideki uygulamalar şu anda platformunuz veya yansınız için "
+"yayımlanmamış."
 
 #: src/anduinos_store/discover.py:409
 msgid "APP OF THE DAY"
@@ -516,7 +520,8 @@ msgstr "Donanım ve USB aygıtları"
 
 #: src/anduinos_store/flatpak_env.py:414
 msgid "Can access webcams, controllers, capture cards, or USB"
-msgstr "Web kameralarına, oyun kollarına, yakalama kartlarına veya USB'ye erişebilir"
+msgstr ""
+"Web kameralarına, oyun kollarına, yakalama kartlarına veya USB'ye erişebilir"
 
 #: src/anduinos_store/flatpak_env.py:422
 msgid "GPU acceleration"
@@ -548,7 +553,8 @@ msgstr "Henüz yüklü Flatpak uygulaması yok"
 
 #: src/anduinos_store/installed_page.py:59
 msgid "Browse Discover to explore verified apps on Flathub."
-msgstr "Flathub'daki doğrulanmış uygulamaları keşfetmek için Keşfet'e göz atın."
+msgstr ""
+"Flathub'daki doğrulanmış uygulamaları keşfetmek için Keşfet'e göz atın."
 
 #: src/anduinos_store/installed_page.py:99
 msgid "Flatpak App Updates"
@@ -586,7 +592,9 @@ msgstr "Tüm kurulu Flatpak uygulamaları güncel"
 
 #: src/anduinos_store/installed_page.py:125
 msgid "Check for newer versions of your installed Flathub apps anytime"
-msgstr "Kurulu Flathub uygulamalarınız için yeni sürümleri dilediğiniz zaman denetleyin"
+msgstr ""
+"Kurulu Flathub uygulamalarınız için yeni sürümleri dilediğiniz zaman "
+"denetleyin"
 
 #: src/anduinos_store/installed_page.py:136
 msgid "Check Updates"
@@ -764,205 +772,225 @@ msgstr "Parolalar, Sistem ve Dosyalar"
 msgid "Open %s"
 msgstr "%s uygulamasını aç"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:242
-#: src/anduinos_store/window.py:699
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:712
 msgid "Installed"
 msgstr "Yüklü"
 
-#: src/anduinos_store/window.py:224 src/anduinos_store/window.py:302
+#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:238 src/anduinos_store/window.py:394
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
+#: src/anduinos_store/window.py:709
 msgid "Discover"
 msgstr "Keşfet"
 
-#: src/anduinos_store/window.py:246
+#: src/anduinos_store/window.py:250
 msgid "Updates"
 msgstr "Güncellemeler"
 
-#: src/anduinos_store/window.py:248
+#: src/anduinos_store/window.py:252
 msgid "System Apps"
 msgstr "Sistem"
 
-#: src/anduinos_store/window.py:255
+#: src/anduinos_store/window.py:259
 msgid "CATEGORIES"
 msgstr "KATEGORİLER"
 
-#: src/anduinos_store/window.py:285 src/anduinos_store/window.py:445
+#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
 msgid "Working..."
 msgstr "İşleniyor..."
 
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:460
+#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
 msgid "Cancel active task"
 msgstr "Etkin görevi iptal et"
 
-#: src/anduinos_store/window.py:384
+#: src/anduinos_store/window.py:388
 msgid "Toggle Sidebar"
 msgstr "Kenar Çubuğunu Aç/Kapat"
 
-#: src/anduinos_store/window.py:401
+#: src/anduinos_store/window.py:405
 msgid "Search Flathub apps or Windows software..."
 msgstr "Flathub uygulamaları veya Windows yazılımları arayın..."
 
-#: src/anduinos_store/window.py:403
+#: src/anduinos_store/window.py:407
 msgid "Search Flathub apps..."
 msgstr "Flathub uygulamalarında ara..."
 
-#: src/anduinos_store/window.py:488 src/anduinos_store/window.py:511
+#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s indirme · %(verified)s doğrulanmış"
 
-#: src/anduinos_store/window.py:495
+#: src/anduinos_store/window.py:499
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s uygulama"
 
-#: src/anduinos_store/window.py:589
+#: src/anduinos_store/window.py:602
 msgid "Search"
 msgstr "Ara"
 
-#: src/anduinos_store/window.py:604
+#: src/anduinos_store/window.py:617
 msgid "No matching Flathub apps"
 msgstr "Eşleşen Flathub uygulaması bulunamadı"
 
-#: src/anduinos_store/window.py:606
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Başka bir ad deneyin veya Photoshop, Notepad++, CPU-Z, IDM ya da 7-Zip gibi bir Windows uygulaması arayın."
+#: src/anduinos_store/window.py:619
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Başka bir ad deneyin veya Photoshop, Notepad++, CPU-Z, IDM ya da 7-Zip gibi "
+"bir Windows uygulaması arayın."
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:625
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "\"%(query)s\" için 1 sonuç"
 
-#: src/anduinos_store/window.py:614
+#: src/anduinos_store/window.py:627
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "\"%(query)s\" için %(count)d sonuç"
 
-#: src/anduinos_store/window.py:644
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "\"%s\" ile eşleşen bir Windows uygulaması mı arıyorsunuz?"
 
-#: src/anduinos_store/window.py:654
+#: src/anduinos_store/window.py:667
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Flathub'da yerel Linux uygulaması: %(app)s"
 
-#: src/anduinos_store/window.py:662
+#: src/anduinos_store/window.py:675
 msgid "Inspect"
 msgstr "İncele"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:730
 msgid "Ranked by Flathub Popularity"
 msgstr "Flathub Popülerliğine Göre Sıralandı"
 
-#: src/anduinos_store/window.py:719
+#: src/anduinos_store/window.py:732
 msgid "Top Picks"
 msgstr "Öne Çıkanlar"
 
-#: src/anduinos_store/window.py:735
-msgid "Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:748
+msgid ""
+"Companion integration connects here once the companion service is active."
 msgstr "Yardımcı hizmet etkinleştiğinde eşlikçi entegrasyonu burada bağlanır."
 
-#: src/anduinos_store/window.py:775 src/anduinos_store/window.py:907
+#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
 #, python-format
 msgid "Cancelling %s..."
 msgstr "%s iptal ediliyor..."
 
-#: src/anduinos_store/window.py:786 src/anduinos_store/window.py:791
+#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s zaten sırada"
 
-#: src/anduinos_store/window.py:796
+#: src/anduinos_store/window.py:809
 #, python-format
 msgid "Launching %s..."
 msgstr "%s başlatılıyor..."
 
-#: src/anduinos_store/window.py:798
+#: src/anduinos_store/window.py:811
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "%(app)s başlatılamadı: %(err)s"
 
-#: src/anduinos_store/window.py:803
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Uninstall %s?"
 msgstr "%s kaldırılsın mı?"
 
-#: src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:817
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "%(app)s sisteminizden kaldırılacak. Kişisel dosyalarınız ve ayarlarınız güvende kalır."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"%(app)s sisteminizden kaldırılacak. Kişisel dosyalarınız ve ayarlarınız "
+"güvende kalır."
 
-#: src/anduinos_store/window.py:845
+#: src/anduinos_store/window.py:858
 msgid "Could not check for updates — check your network"
 msgstr "Güncellemeler denetlenemedi — ağ bağlantınızı kontrol edin"
 
-#: src/anduinos_store/window.py:853
+#: src/anduinos_store/window.py:866
 msgid "All Flatpak apps are up to date"
 msgstr "Tüm Flatpak uygulamaları güncel"
 
-#: src/anduinos_store/window.py:855
+#: src/anduinos_store/window.py:868
 msgid "1 Flatpak update available"
 msgstr "1 Flatpak güncellemesi mevcut"
 
-#: src/anduinos_store/window.py:857
+#: src/anduinos_store/window.py:870
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d Flatpak güncellemesi mevcut"
 
-#: src/anduinos_store/window.py:864
+#: src/anduinos_store/window.py:877
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak güncellemesi zaten sürüyor"
 
-#: src/anduinos_store/window.py:879
+#: src/anduinos_store/window.py:892
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · %(queued)d sırada"
 
-#: src/anduinos_store/window.py:934
+#: src/anduinos_store/window.py:947
 #, python-format
 msgid "Cancelled %s"
 msgstr "%s iptal edildi"
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:949
 msgid "Operation failed"
 msgstr "İşlem başarısız oldu"
 
-#: src/anduinos_store/window.py:938
+#: src/anduinos_store/window.py:951
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s başarısız: %(err)s"
 
-#: src/anduinos_store/window.py:975
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "Installed %s"
 msgstr "%s yüklendi"
 
-#: src/anduinos_store/window.py:977
+#: src/anduinos_store/window.py:990
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s kaldırıldı"
 
-#: src/anduinos_store/window.py:979
+#: src/anduinos_store/window.py:992
 #, python-format
 msgid "Updated %s"
 msgstr "%s güncellendi"
 
-#: src/anduinos_store/window.py:982
+#: src/anduinos_store/window.py:995
 msgid "All Flatpak apps updated"
 msgstr "Tüm Flatpak uygulamaları güncellendi"
 
-#: src/anduinos_store/window.py:1025
+#: src/anduinos_store/window.py:1038
+msgid "This application"
+msgstr "Bu uygulama"
+
+#: src/anduinos_store/window.py:1040
+#, python-format
+msgid "%s is a system app. Install System Apps Manager to manage it."
+msgstr "%s bir sistem uygulamasıdır. Yönetmek için Sistem Uygulamaları Yöneticisi'ni kurun."
+
+#: src/anduinos_store/window.py:1046
 #, python-format
 msgid "Install %s?"
 msgstr "%s yüklensin mi?"
 
-#: src/anduinos_store/window.py:1026
+#: src/anduinos_store/window.py:1047
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "%s kaynağındaki bu Flatpak paketi sistem Flatpak kurulumuna yüklensin mi?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"%s kaynağındaki bu Flatpak paketi sistem Flatpak kurulumuna yüklensin mi?"

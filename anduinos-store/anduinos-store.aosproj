@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.5.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.6.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -15,10 +15,12 @@
     <TargetArchitectures>all</TargetArchitectures>
     <Component>main</Component>
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
-    <!-- NOTE: Conflicts/Replaces: gnome-software and companion Recommends
-         (anduinos-deb-installer, anduinos-apt-apps-manager, anduinos-system-updater)
-         are added progressively once the D-Bus bridge (Step 09) and companion
-         packages (Steps 11/13/16) land in the repository. -->
+    <!-- Step 09: take over org.gnome.Software D-Bus bridge & desktop identity.
+         Companion Recommends (anduinos-deb-installer, anduinos-apt-apps-manager,
+         anduinos-system-updater) are added progressively in Steps 11/13/16 once
+         each companion package lands in the repository. -->
+    <Conflicts>gnome-software</Conflicts>
+    <Replaces>gnome-software</Replaces>
   </PropertyGroup>
 
   <ItemGroup>
@@ -37,6 +39,7 @@
 
   <ItemGroup>
     <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n scripts/prerm.sh" />
     <PrebuildCommand Run="bash compile-locales.sh" />
   </ItemGroup>
 
@@ -50,6 +53,7 @@
     <IncludeFile Include="src/anduinos_store/flathub_api.py" Target="/usr/lib/python3/dist-packages/anduinos_store/flathub_api.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/integrations.py" Target="/usr/lib/python3/dist-packages/anduinos_store/integrations.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/engine.py" Target="/usr/lib/python3/dist-packages/anduinos_store/engine.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/dbus_bridge.py" Target="/usr/lib/python3/dist-packages/anduinos_store/dbus_bridge.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/transactions.py" Target="/usr/lib/python3/dist-packages/anduinos_store/transactions.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_store/theme.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_store/widgets.py" Mode="644" />
@@ -58,8 +62,11 @@
     <IncludeFile Include="src/anduinos_store/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_store/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/window.py" Target="/usr/lib/python3/dist-packages/anduinos_store/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
+    <IncludeFile Include="data/org.gnome.Software.desktop" Target="/usr/share/applications/org.gnome.Software.desktop" Mode="644" />
+    <IncludeFile Include="data/org.gnome.Software.service" Target="/usr/share/dbus-1/services/org.gnome.Software.service" Mode="644" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <PostInstallScript Include="scripts/postinst.sh" />
+    <PreRemoveScript Include="scripts/prerm.sh" />
   </ItemGroup>
 
   <ItemGroup>

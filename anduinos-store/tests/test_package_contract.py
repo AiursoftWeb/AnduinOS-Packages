@@ -16,6 +16,8 @@ class PackageContractTests(unittest.TestCase):
         tree = ET.parse(PKG_ROOT / "anduinos-store.aosproj")
         self.assertEqual(tree.findtext(".//PackageName"), "anduinos-store")
         self.assertEqual(tree.findtext(".//TargetArchitectures"), "all")
+        self.assertIn("gnome-software", tree.findtext(".//Conflicts") or "")
+        self.assertIn("gnome-software", tree.findtext(".//Replaces") or "")
 
         deps = {elem.attrib.get("Include", "") for elem in tree.findall(".//Dependency")}
         for required in (
@@ -49,6 +51,17 @@ class PackageContractTests(unittest.TestCase):
         self.assertIn("application/vnd.flatpak.ref;", desktop)
         for kw in ("App Store", "Store", "Software", "Market"):
             self.assertIn(kw, desktop)
+
+    def test_org_gnome_software_bridge_desktop_and_dbus_service(self):
+        bridge_desktop = (PKG_ROOT / "data" / "org.gnome.Software.desktop").read_text(encoding="utf-8")
+        self.assertIn("NoDisplay=true\n", bridge_desktop)
+        self.assertIn("DBusActivatable=true\n", bridge_desktop)
+        self.assertIn("Exec=/usr/bin/anduinos-store %U\n", bridge_desktop)
+
+        service = (PKG_ROOT / "data" / "org.gnome.Software.service").read_text(encoding="utf-8")
+        self.assertIn("Name=org.gnome.Software\n", service)
+        self.assertIn("Exec=/usr/bin/anduinos-store --dbus-bridge\n", service)
+        self.assertNotIn("SystemdService=", service)
 
     def test_all_python_modules_are_packaged_with_mode_644(self):
         tree = ET.parse(PKG_ROOT / "anduinos-store.aosproj")
