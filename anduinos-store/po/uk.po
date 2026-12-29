@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 17:39+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 05:50+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS uk Team <anduin@aiursoft.com>\n"
@@ -39,7 +39,7 @@ msgstr "Закрити (Esc)"
 
 #: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
 #: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
-#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:187
+#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
 #: src/anduinos_store/widgets.py:747
 msgid "Official Publisher"
@@ -53,7 +53,7 @@ msgstr "Підтверджений офіційний видавець"
 #: src/anduinos_store/detail_drawer.py:344
 #: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
 #: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
-#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:188
+#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
 #: src/anduinos_store/widgets.py:748
 #, python-format
@@ -65,17 +65,17 @@ msgid "Community packaged on Flathub"
 msgstr "Зібрано спільнотою на Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
-#: src/anduinos_store/installed_page.py:201
+#: src/anduinos_store/installed_page.py:246
 msgid "Queued"
 msgstr "У черзі"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:820
-#: src/anduinos_store/window.py:1049
+#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:912
+#: src/anduinos_store/window.py:1142
 msgid "Cancel"
 msgstr "Скасувати"
 
 #: src/anduinos_store/detail_drawer.py:382
-#: src/anduinos_store/installed_page.py:206
+#: src/anduinos_store/installed_page.py:251
 msgid "Update"
 msgstr "Оновити"
 
@@ -84,12 +84,12 @@ msgstr "Оновити"
 msgid "Open"
 msgstr "Відкрити"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:821
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:913
 msgid "Uninstall"
 msgstr "Видалити"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1050
+#: src/anduinos_store/window.py:1143
 msgid "Install"
 msgstr "Встановити"
 
@@ -252,12 +252,8 @@ msgid "No apps available for this architecture"
 msgstr "Немає програм для цієї архітектури"
 
 #: src/anduinos_store/discover.py:312
-msgid ""
-"Apps in this curated collection are not currently published for your "
-"platform or mirror."
-msgstr ""
-"Програми з цієї добірки наразі не опубліковані для вашої платформи або "
-"дзеркала."
+msgid "Apps in this curated collection are not currently published for your platform or mirror."
+msgstr "Програми з цієї добірки наразі не опубліковані для вашої платформи або дзеркала."
 
 #: src/anduinos_store/discover.py:409
 msgid "APP OF THE DAY"
@@ -435,28 +431,28 @@ msgstr "Категорії"
 msgid "Ranked by live Flathub popularity"
 msgstr "За поточною популярністю на Flathub"
 
-#: src/anduinos_store/engine.py:131
+#: src/anduinos_store/engine.py:154
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Встановлений Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:240
+#: src/anduinos_store/engine.py:263
 msgid "Flatpak sandbox"
 msgstr "Пісочниця Flatpak"
 
-#: src/anduinos_store/engine.py:241
+#: src/anduinos_store/engine.py:264
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Ізольовано через Flathub; не змінює системні бібліотеки"
 
-#: src/anduinos_store/engine.py:246
+#: src/anduinos_store/engine.py:269
 msgid "Verified publisher"
 msgstr "Перевірений видавець"
 
-#: src/anduinos_store/engine.py:246
+#: src/anduinos_store/engine.py:269
 msgid "Community packaged"
 msgstr "Збірка спільноти"
 
-#: src/anduinos_store/engine.py:247
+#: src/anduinos_store/engine.py:270
 #, python-format
 msgid "Published by %s"
 msgstr "Видавець: %s"
@@ -546,83 +542,95 @@ msgstr "Застаріла віконна система X11"
 msgid "Uses XWayland compatibility layer"
 msgstr "Використовує шар сумісності XWayland"
 
-#: src/anduinos_store/installed_page.py:58
+#: src/anduinos_store/installed_page.py:62
 msgid "No Flatpak apps installed yet"
 msgstr "Програми Flatpak ще не встановлено"
 
-#: src/anduinos_store/installed_page.py:59
+#: src/anduinos_store/installed_page.py:63
 msgid "Browse Discover to explore verified apps on Flathub."
 msgstr "Відкрийте «Огляд», щоб знайти перевірені програми на Flathub."
 
-#: src/anduinos_store/installed_page.py:99
+#: src/anduinos_store/installed_page.py:101
+msgid "Looking for preinstalled system apps (APT)?"
+msgstr "Шукаєте попередньо встановлені системні програми (APT)?"
+
+#: src/anduinos_store/installed_page.py:104
+msgid "View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr "Переглядайте або безпечно вилучайте вбудовані настільні програми, як-от Firefox, у «Системних програмах»."
+
+#: src/anduinos_store/installed_page.py:111
+msgid "Browse System Apps"
+msgstr "Переглянути системні програми"
+
+#: src/anduinos_store/installed_page.py:144
 msgid "Flatpak App Updates"
 msgstr "Оновлення програм Flatpak"
 
-#: src/anduinos_store/installed_page.py:102
+#: src/anduinos_store/installed_page.py:147
 msgid "1 update"
 msgstr "1 оновлення"
 
-#: src/anduinos_store/installed_page.py:104
+#: src/anduinos_store/installed_page.py:149
 #, python-format
 msgid "%d updates"
 msgstr "Оновлень: %d"
 
-#: src/anduinos_store/installed_page.py:113
+#: src/anduinos_store/installed_page.py:158
 msgid "Updating installed Flatpak apps..."
 msgstr "Оновлення встановлених програм Flatpak..."
 
-#: src/anduinos_store/installed_page.py:115
+#: src/anduinos_store/installed_page.py:160
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Перевірка оновлень Flatpak на Flathub..."
 
-#: src/anduinos_store/installed_page.py:118
+#: src/anduinos_store/installed_page.py:163
 msgid "1 installed Flatpak app has a newer version available"
 msgstr "Для 1 встановленої програми Flatpak доступна новіша версія"
 
-#: src/anduinos_store/installed_page.py:120
+#: src/anduinos_store/installed_page.py:165
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available"
 msgstr "Доступні новіші версії для програм Flatpak: %d"
 
-#: src/anduinos_store/installed_page.py:123
+#: src/anduinos_store/installed_page.py:168
 msgid "All installed Flatpak apps are up to date"
 msgstr "Усі встановлені програми Flatpak актуальні"
 
-#: src/anduinos_store/installed_page.py:125
+#: src/anduinos_store/installed_page.py:170
 msgid "Check for newer versions of your installed Flathub apps anytime"
 msgstr "Перевіряйте наявність нових версій програм Flathub будь-коли"
 
-#: src/anduinos_store/installed_page.py:136
+#: src/anduinos_store/installed_page.py:181
 msgid "Check Updates"
 msgstr "Знайти оновлення"
 
-#: src/anduinos_store/installed_page.py:144
+#: src/anduinos_store/installed_page.py:189
 msgid "Updating..."
 msgstr "Оновлення..."
 
-#: src/anduinos_store/installed_page.py:146
+#: src/anduinos_store/installed_page.py:191
 msgid "Up to Date"
 msgstr "Актуально"
 
-#: src/anduinos_store/installed_page.py:148
+#: src/anduinos_store/installed_page.py:193
 #, python-format
 msgid "Update All (%d)"
 msgstr "Оновити всі (%d)"
 
-#: src/anduinos_store/installed_page.py:150
+#: src/anduinos_store/installed_page.py:195
 msgid "Update All Flatpaks"
 msgstr "Оновити всі Flatpak"
 
-#: src/anduinos_store/installed_page.py:164
+#: src/anduinos_store/installed_page.py:209
 #, python-format
 msgid "Updates Available (%d)"
 msgstr "Доступні оновлення (%d)"
 
-#: src/anduinos_store/installed_page.py:190
+#: src/anduinos_store/installed_page.py:235
 msgid "Update ready"
 msgstr "Готово до оновлення"
 
-#: src/anduinos_store/installed_page.py:220
+#: src/anduinos_store/installed_page.py:265
 #, python-format
 msgid "Installed Flatpak Apps (%d)"
 msgstr "Встановлені програми Flatpak (%d)"
@@ -663,13 +671,95 @@ msgstr "Набір для переходу з Windows"
 msgid "Fast, trusted native tools for work, notes & files"
 msgstr "Швидкі й надійні нативні інструменти для роботи, нотаток і файлів"
 
-#: src/anduinos_store/models.py:417
+#: src/anduinos_store/models.py:435
 msgid "Proprietary"
 msgstr "Пропрієтарна"
 
-#: src/anduinos_store/models.py:421
+#: src/anduinos_store/models.py:439
 msgid "Custom License"
 msgstr "Власна ліцензія"
+
+#: src/anduinos_store/system_apps_page.py:155
+msgid "Scanning installed system apps..."
+msgstr "Сканування встановлених системних програм..."
+
+#: src/anduinos_store/system_apps_page.py:162
+msgid "Could not load system apps"
+msgstr "Не вдалося завантажити системні програми"
+
+#: src/anduinos_store/system_apps_page.py:163
+msgid "Try refreshing or open System Apps directly to view installed APT applications."
+msgstr "Спробуйте оновити список або відкрийте «Системні програми» безпосередньо, щоб переглянути встановлені програми APT."
+
+#: src/anduinos_store/system_apps_page.py:166
+msgid "Retry"
+msgstr "Повторити"
+
+#: src/anduinos_store/system_apps_page.py:171
+#: src/anduinos_store/system_apps_page.py:247
+msgid "Open System Apps"
+msgstr "Відкрити «Системні програми»"
+
+#: src/anduinos_store/system_apps_page.py:184
+msgid "No system desktop apps found"
+msgstr "Системних настільних програм не знайдено"
+
+#: src/anduinos_store/system_apps_page.py:185
+msgid "Installed APT desktop applications will appear here."
+msgstr "Тут відображатимуться встановлені настільні програми APT."
+
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:274
+#: src/anduinos_store/window.py:772
+msgid "System Apps"
+msgstr "Системні"
+
+#: src/anduinos_store/system_apps_page.py:217
+#, python-format
+msgid "%d apps"
+msgstr "Програм: %d"
+
+#: src/anduinos_store/system_apps_page.py:225
+msgid "Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."
+msgstr "Попередньо встановлені настільні програми, якими керує APT. Натисніть будь-яку програму, щоб переглянути відомості або безпечно вилучити її."
+
+#: src/anduinos_store/system_apps_page.py:241
+msgid "Refresh system apps"
+msgstr "Оновити системні програми"
+
+#: src/anduinos_store/system_apps_page.py:267
+#, python-format
+msgid "All (%d)"
+msgstr "Усі (%d)"
+
+#: src/anduinos_store/system_apps_page.py:268
+#, python-format
+msgid "Removable (%d)"
+msgstr "Можна вилучити (%d)"
+
+#: src/anduinos_store/system_apps_page.py:269
+#, python-format
+msgid "Protected (%d)"
+msgstr "Захищені (%d)"
+
+#: src/anduinos_store/system_apps_page.py:279
+msgid "Filter system apps..."
+msgstr "Фільтр системних програм..."
+
+#: src/anduinos_store/system_apps_page.py:321
+msgid "No matching system apps"
+msgstr "Відповідних системних програм не знайдено"
+
+#: src/anduinos_store/system_apps_page.py:322
+msgid "Try a different filter or search keyword."
+msgstr "Спробуйте інший фільтр або ключове слово для пошуку."
+
+#: src/anduinos_store/system_apps_page.py:358
+msgid "Protected system component"
+msgstr "Захищений компонент системи"
+
+#: src/anduinos_store/system_apps_page.py:367
+msgid "Protected"
+msgstr "Захищено"
 
 #: src/anduinos_store/transactions.py:217
 #, python-format
@@ -768,224 +858,233 @@ msgstr "Паролі, система та файли"
 msgid "Open %s"
 msgstr "Відкрити %s"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:246
-#: src/anduinos_store/window.py:712
+#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:268
+#: src/anduinos_store/window.py:742
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/anduinos_store/window.py:228 src/anduinos_store/window.py:306
+#: src/anduinos_store/window.py:250 src/anduinos_store/window.py:328
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:242 src/anduinos_store/window.py:398
-#: src/anduinos_store/window.py:709
+#: src/anduinos_store/window.py:264 src/anduinos_store/window.py:420
+#: src/anduinos_store/window.py:739
 msgid "Discover"
 msgstr "Огляд"
 
-#: src/anduinos_store/window.py:250
+#: src/anduinos_store/window.py:272
 msgid "Updates"
 msgstr "Оновлення"
 
-#: src/anduinos_store/window.py:252
-msgid "System Apps"
-msgstr "Системні"
-
-#: src/anduinos_store/window.py:259
+#: src/anduinos_store/window.py:281
 msgid "CATEGORIES"
 msgstr "КАТЕГОРІЇ"
 
-#: src/anduinos_store/window.py:289 src/anduinos_store/window.py:449
+#: src/anduinos_store/window.py:311 src/anduinos_store/window.py:471
 msgid "Working..."
 msgstr "Виконується..."
 
-#: src/anduinos_store/window.py:295 src/anduinos_store/window.py:464
+#: src/anduinos_store/window.py:317 src/anduinos_store/window.py:486
 msgid "Cancel active task"
 msgstr "Скасувати активне завдання"
 
-#: src/anduinos_store/window.py:388
+#: src/anduinos_store/window.py:410
 msgid "Toggle Sidebar"
 msgstr "Показати або сховати бічну панель"
 
-#: src/anduinos_store/window.py:405
+#: src/anduinos_store/window.py:427
 msgid "Search Flathub apps or Windows software..."
 msgstr "Пошук програм Flathub або софту Windows..."
 
-#: src/anduinos_store/window.py:407
+#: src/anduinos_store/window.py:429
 msgid "Search Flathub apps..."
 msgstr "Пошук програм Flathub..."
 
-#: src/anduinos_store/window.py:492 src/anduinos_store/window.py:524
+#: src/anduinos_store/window.py:514 src/anduinos_store/window.py:546
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s завантажень · %(verified)s перевірено"
 
-#: src/anduinos_store/window.py:499
+#: src/anduinos_store/window.py:521
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s прогр."
 
-#: src/anduinos_store/window.py:602
+#: src/anduinos_store/window.py:566
+msgid "System Apps Manager is not installed."
+msgstr "Менеджер системних програм не встановлено."
+
+#: src/anduinos_store/window.py:632
 msgid "Search"
 msgstr "Пошук"
 
-#: src/anduinos_store/window.py:617
+#: src/anduinos_store/window.py:647
 msgid "No matching Flathub apps"
 msgstr "Відповідних програм Flathub не знайдено"
 
-#: src/anduinos_store/window.py:619
-msgid ""
-"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
-"IDM, or 7-Zip."
-msgstr ""
-"Спробуйте іншу назву або пошукайте програму Windows, як-от Photoshop, "
-"Notepad++, CPU-Z, IDM або 7-Zip."
+#: src/anduinos_store/window.py:649
+msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
+msgstr "Спробуйте іншу назву або пошукайте програму Windows, як-от Photoshop, Notepad++, CPU-Z, IDM або 7-Zip."
 
-#: src/anduinos_store/window.py:625
+#: src/anduinos_store/window.py:655
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 результат за запитом «%(query)s»"
 
-#: src/anduinos_store/window.py:627
+#: src/anduinos_store/window.py:657
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "Результатів за запитом «%(query)s»: %(count)d"
 
-#: src/anduinos_store/window.py:657
+#: src/anduinos_store/window.py:687
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Шукаєте аналог програми Windows «%s»?"
 
-#: src/anduinos_store/window.py:667
+#: src/anduinos_store/window.py:697
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Нативна Linux-програма на Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:675
+#: src/anduinos_store/window.py:705
 msgid "Inspect"
 msgstr "Переглянути"
 
-#: src/anduinos_store/window.py:730
+#: src/anduinos_store/window.py:760
 msgid "Ranked by Flathub Popularity"
 msgstr "За популярністю на Flathub"
 
-#: src/anduinos_store/window.py:732
+#: src/anduinos_store/window.py:762
 msgid "Top Picks"
 msgstr "Найкращий вибір"
 
-#: src/anduinos_store/window.py:748
-msgid ""
-"Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:783
+msgid "Companion integration connects here once the companion service is active."
 msgstr "Інтеграція зі службою-компаньйоном з'явиться тут після її запуску."
 
-#: src/anduinos_store/window.py:788 src/anduinos_store/window.py:920
+#: src/anduinos_store/window.py:830
+msgid "Could not refresh system apps."
+msgstr "Не вдалося оновити системні програми."
+
+#: src/anduinos_store/window.py:836
+#, python-format
+msgid "Could not open System Apps: %s"
+msgstr "Не вдалося відкрити «Системні програми»: %s"
+
+#: src/anduinos_store/window.py:841
+#, python-format
+msgid "Opening %s in System Apps..."
+msgstr "Відкриття %s у «Системних програмах»..."
+
+#: src/anduinos_store/window.py:843
+#, python-format
+msgid "Could not open %(app)s: %(err)s"
+msgstr "Не вдалося відкрити %(app)s: %(err)s"
+
+#: src/anduinos_store/window.py:880 src/anduinos_store/window.py:1012
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Скасування: %s..."
 
-#: src/anduinos_store/window.py:799 src/anduinos_store/window.py:804
+#: src/anduinos_store/window.py:891 src/anduinos_store/window.py:896
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s вже у черзі"
 
-#: src/anduinos_store/window.py:809
+#: src/anduinos_store/window.py:901
 #, python-format
 msgid "Launching %s..."
 msgstr "Запуск %s..."
 
-#: src/anduinos_store/window.py:811
+#: src/anduinos_store/window.py:903
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Не вдалося запустити %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:908
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Видалити %s?"
 
-#: src/anduinos_store/window.py:817
+#: src/anduinos_store/window.py:909
 #, python-format
-msgid ""
-"This will remove %(app)s from your system. Your personal files and "
-"configuration are kept safe."
-msgstr ""
-"Програму %(app)s буде видалено з вашої системи. Особисті файли та "
-"налаштування залишаться у безпеці."
+msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
+msgstr "Програму %(app)s буде видалено з вашої системи. Особисті файли та налаштування залишаться у безпеці."
 
-#: src/anduinos_store/window.py:858
+#: src/anduinos_store/window.py:950
 msgid "Could not check for updates — check your network"
 msgstr "Не вдалося перевірити оновлення — перевірте мережу"
 
-#: src/anduinos_store/window.py:866
+#: src/anduinos_store/window.py:958
 msgid "All Flatpak apps are up to date"
 msgstr "Усі програми Flatpak актуальні"
 
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:960
 msgid "1 Flatpak update available"
 msgstr "Доступне 1 оновлення Flatpak"
 
-#: src/anduinos_store/window.py:870
+#: src/anduinos_store/window.py:962
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Доступно оновлень Flatpak: %d"
 
-#: src/anduinos_store/window.py:877
+#: src/anduinos_store/window.py:969
 msgid "Flatpak update is already in progress"
 msgstr "Оновлення Flatpak уже триває"
 
-#: src/anduinos_store/window.py:892
+#: src/anduinos_store/window.py:984
 #, python-format
 msgid "%(pct)d%% · %(queued)d queued"
 msgstr "%(pct)d%% · у черзі: %(queued)d"
 
-#: src/anduinos_store/window.py:947
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Cancelled %s"
 msgstr "Скасовано: %s"
 
-#: src/anduinos_store/window.py:949
+#: src/anduinos_store/window.py:1041
 msgid "Operation failed"
 msgstr "Помилка операції"
 
-#: src/anduinos_store/window.py:951
+#: src/anduinos_store/window.py:1043
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "Помилка (%(action)s): %(err)s"
 
-#: src/anduinos_store/window.py:988
+#: src/anduinos_store/window.py:1080
 #, python-format
 msgid "Installed %s"
 msgstr "Встановлено: %s"
 
-#: src/anduinos_store/window.py:990
+#: src/anduinos_store/window.py:1082
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Видалено: %s"
 
-#: src/anduinos_store/window.py:992
+#: src/anduinos_store/window.py:1084
 #, python-format
 msgid "Updated %s"
 msgstr "Оновлено: %s"
 
-#: src/anduinos_store/window.py:995
+#: src/anduinos_store/window.py:1087
 msgid "All Flatpak apps updated"
 msgstr "Усі програми Flatpak оновлено"
 
-#: src/anduinos_store/window.py:1038
+#: src/anduinos_store/window.py:1131
 msgid "This application"
 msgstr "Ця програма"
 
-#: src/anduinos_store/window.py:1040
+#: src/anduinos_store/window.py:1133
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr "%s — системна програма. Установіть менеджер системних програм для керування нею."
 
-#: src/anduinos_store/window.py:1046
+#: src/anduinos_store/window.py:1139
 #, python-format
 msgid "Install %s?"
 msgstr "Встановити %s?"
 
-#: src/anduinos_store/window.py:1047
+#: src/anduinos_store/window.py:1140
 #, python-format
-msgid ""
-"Install this Flatpak package from %s into the system Flatpak installation?"
+msgid "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "Встановити цей пакунок Flatpak із %s у системне сховище Flatpak?"

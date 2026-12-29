@@ -365,6 +365,48 @@ class GlassCardViewsUiTests(unittest.TestCase):
                 finally:
                     window.destroy()
 
+    def test_system_apps_entry_tracks_command_availability_in_programs_and_search(self):
+        app = self.app_module
+        for installed in (False, True):
+            with (
+                self.subTest(installed=installed),
+                patch.object(app, "_", side_effect=lambda value: value),
+                patch.object(app, "is_system_licensed", return_value=False),
+                patch.object(app, "package_installed", return_value=False),
+                patch.object(app, "flatpak_installed", return_value=False),
+                patch.object(
+                    app,
+                    "command_available",
+                    side_effect=lambda cmd, ok=installed: ok and cmd == "anduinos-apt-apps-manager",
+                ),
+            ):
+                window = self._build_window()
+                try:
+                    records = [
+                        rec for rec in window._all_item_records
+                        if str(rec["title"]) == "System Apps"
+                    ]
+                    if installed:
+                        self.assertEqual(len(records), 1)
+                        self.assertEqual(str(records[0]["category_title"]), "Programs")
+                        window.search.set_text("System Apps")
+                        window._search_changed(window.search)
+                        self.assertEqual(window.active_page, "search")
+                        self.assertFalse(window.empty.get_visible())
+                        with patch.object(window, "_launch") as launch:
+                            window._activate_topic("programs.system-apps")
+                        launch.assert_called_once_with(["anduinos-apt-apps-manager"])
+                    else:
+                        self.assertEqual(records, [])
+                        window.search.set_text("System Apps")
+                        window._search_changed(window.search)
+                        self.assertTrue(window.empty.get_visible())
+                        with patch.object(window, "_show_error") as show_err:
+                            window._activate_topic("programs.system-apps")
+                        show_err.assert_called_once()
+                finally:
+                    window.destroy()
+
 
 if __name__ == "__main__":
     unittest.main()

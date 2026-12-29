@@ -257,6 +257,54 @@ class SearchProviderTests(unittest.TestCase):
             is_x86.return_value = True
             self.assertIn(identifier, _result_ids(["bottles"]))
 
+    def test_system_apps_is_dynamically_discovered_by_command_availability(self):
+        identifier = "programs.system-apps"
+        with patch(
+            "anduinos_control_panel.search_provider.shutil.which",
+            return_value=None,
+        ) as which_mock:
+            # Hidden completely when anduinos-apt-apps-manager is not installed (0 disturbance on 2.0/2.1).
+            for query in ("system apps", "系统应用", "预装应用", "apt"):
+                self.assertNotIn(identifier, _result_ids([query]))
+            self.assertEqual(_result_ids(["system apps"], [identifier]), [])
+            self.assertEqual(_result_metas([identifier]), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
+            # Visible immediately once anduinos-apt-apps-manager is installed without restarting provider.
+            which_mock.side_effect = (
+                lambda cmd: "/usr/bin/anduinos-apt-apps-manager"
+                if cmd == "anduinos-apt-apps-manager"
+                else None
+            )
+            results = _result_ids(["system apps"])
+            self.assertIn(identifier, results)
+            self.assertIn(identifier, _result_ids(["系统应用"]))
+            metas = _result_metas([identifier])
+            self.assertEqual(len(metas), 1)
+            self.assertEqual(metas[0]["name"].unpack(), "System Apps")
+            self.assertEqual(metas[0]["gicon"].unpack(), "com.anduinos.AptAppsManager")
+            self.assertEqual(
+                _activation_arguments(identifier),
+                ["anduinos-apt-apps-manager"],
+            )
+
+            # Disappears immediately upon removal.
+            which_mock.side_effect = None
+            which_mock.return_value = None
+            self.assertEqual(_result_ids(["system apps"], results), [])
+            self.assertEqual(_result_metas(results), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
+    def test_app_center_and_deb_installer_are_not_control_panel_topics(self):
+        # Strictly follow the Windows mental model:
+        # App Center stays in the app launcher (not Control Panel),
+        # and the .deb installer is triggered by double-clicking .deb files (not Control Panel).
+        from anduinos_control_panel.topics import topics as all_topics
+
+        commands = {t.command[0] for t in all_topics() if t.command}
+        self.assertNotIn("anduinos-store", commands)
+        self.assertNotIn("anduinos-deb-installer", commands)
+
 
 if __name__ == "__main__":
     unittest.main()

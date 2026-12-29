@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-control-panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 05:53+0000\n"
+"POT-Creation-Date: 2026-12-29 05:50+0000\n"
 "PO-Revision-Date: 2026-11-23 04:07+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian\n"
@@ -14,946 +14,861 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: src/anduinos_control_panel/app.py:195 src/anduinos_control_panel/app.py:296
-#: src/anduinos_control_panel/app.py:413
+#: src/anduinos_control_panel/app.py:207 src/anduinos_control_panel/app.py:310
+#: src/anduinos_control_panel/app.py:427
 #: data/com.anduinos.ControlPanel.desktop:3
 msgid "Control Panel"
 msgstr "Upravljačka ploča"
 
-#: src/anduinos_control_panel/app.py:293
+#: src/anduinos_control_panel/app.py:307
 msgid "AnduinOS"
 msgstr "AnduinOS"
 
-#: src/anduinos_control_panel/app.py:308
+#: src/anduinos_control_panel/app.py:322
 msgid "Search settings"
 msgstr "Pretraži postavke"
 
-#: src/anduinos_control_panel/app.py:309 src/anduinos_control_panel/app.py:3279
+#: src/anduinos_control_panel/app.py:323 src/anduinos_control_panel/app.py:3324
 msgid "Search Control Panel"
 msgstr "Pretraži upravljačku ploču"
 
-#: src/anduinos_control_panel/app.py:329 src/anduinos_control_panel/app.py:407
-#: src/anduinos_control_panel/app.py:642
+#: src/anduinos_control_panel/app.py:343 src/anduinos_control_panel/app.py:421
+#: src/anduinos_control_panel/app.py:664
 msgid "Control Panel Home"
 msgstr "Početna stranica Upravljačke ploče"
 
-#: src/anduinos_control_panel/app.py:345 src/anduinos_control_panel/app.py:431
-#: src/anduinos_control_panel/app.py:601
+#: src/anduinos_control_panel/app.py:359 src/anduinos_control_panel/app.py:445
+#: src/anduinos_control_panel/app.py:615
 #: src/anduinos_control_panel/topics.py:85
 msgid "About AnduinOS"
 msgstr "O sustavu AnduinOS"
 
-#: src/anduinos_control_panel/app.py:432
+#: src/anduinos_control_panel/app.py:446
 msgid "About Control Panel"
 msgstr "O upravljačkoj ploči"
 
-#: src/anduinos_control_panel/app.py:435
+#: src/anduinos_control_panel/app.py:449
 msgid "Main Menu"
 msgstr "Glavni izbornik"
 
-#: src/anduinos_control_panel/app.py:468
+#: src/anduinos_control_panel/app.py:482
 msgid "Adjust your computer's settings"
 msgstr "Prilagodite postavke računala"
 
-#: src/anduinos_control_panel/app.py:476
+#: src/anduinos_control_panel/app.py:490
 msgid "View by:"
 msgstr "Prikaži po:"
 
-#: src/anduinos_control_panel/app.py:482
+#: src/anduinos_control_panel/app.py:496
 msgid "Category"
 msgstr "Kategorija"
 
-#: src/anduinos_control_panel/app.py:485
+#: src/anduinos_control_panel/app.py:499
 msgid "Large Icons"
 msgstr "Velike ikone"
 
-#: src/anduinos_control_panel/app.py:547
+#: src/anduinos_control_panel/app.py:561
 msgid "No settings found"
 msgstr "Nema pronađenih postavki"
 
-#: src/anduinos_control_panel/app.py:548
+#: src/anduinos_control_panel/app.py:562
 msgid "Try a different search."
 msgstr "Pokušajte s drukčijim pojmom."
 
-#: src/anduinos_control_panel/app.py:735
-#: src/anduinos_control_panel/gaming.py:1209
+#: src/anduinos_control_panel/app.py:761
+#: src/anduinos_control_panel/gaming.py:1211
 msgid "Installed"
 msgstr "Instalirano"
 
-#: src/anduinos_control_panel/app.py:737
-#: src/anduinos_control_panel/gaming.py:1095
-#: src/anduinos_control_panel/gaming.py:1193
-#: src/anduinos_control_panel/gaming.py:1215
+#: src/anduinos_control_panel/app.py:763
+#: src/anduinos_control_panel/gaming.py:1097
+#: src/anduinos_control_panel/gaming.py:1195
+#: src/anduinos_control_panel/gaming.py:1217
 #: src/anduinos_control_panel/prediction_settings.py:46
 #: src/anduinos_control_panel/wireless_region.py:410
 #: src/anduinos_control_panel/wireless_region.py:629
 msgid "Not installed"
 msgstr "Nije instalirano"
 
-#: src/anduinos_control_panel/app.py:748
+#: src/anduinos_control_panel/app.py:774
 msgid "GameMode"
 msgstr "GameMode"
 
-#: src/anduinos_control_panel/app.py:781
-#: src/anduinos_control_panel/topics.py:372
+#: src/anduinos_control_panel/app.py:811
+#: src/anduinos_control_panel/topics.py:394
 msgid "Manage application permissions with Flatseal"
 msgstr "Upravljajte dopuštenjima aplikacija pomoću Flatseala"
 
-#: src/anduinos_control_panel/app.py:783
+#: src/anduinos_control_panel/app.py:813
 msgid "Install Flatseal to manage application permissions"
 msgstr "Instalirajte Flatseal za upravljanje dopuštenjima aplikacija"
 
-#: src/anduinos_control_panel/app.py:789
+#: src/anduinos_control_panel/app.py:822
 msgid "Open your Windows application environments"
 msgstr "Otvorite svoja okruženja za aplikacije sustava Windows"
 
-#: src/anduinos_control_panel/app.py:791
+#: src/anduinos_control_panel/app.py:824
 msgid "Install Bottles to run Windows applications"
 msgstr "Instalirajte Bottles za pokretanje aplikacija sustava Windows"
 
-#: src/anduinos_control_panel/app.py:805
+#: src/anduinos_control_panel/app.py:838
 msgid "Scan documents and select a scanner"
 msgstr "Skenirajte dokumente i odaberite skener"
 
-#: src/anduinos_control_panel/app.py:807
+#: src/anduinos_control_panel/app.py:840
 msgid "Install Document Scanner"
 msgstr "Instaliraj skener dokumenata"
 
-#: src/anduinos_control_panel/app.py:818
+#: src/anduinos_control_panel/app.py:851
 msgid "Configure microphone, language, shortcut, and training"
 msgstr "Konfigurirajte mikrofon, jezik, prečac i treniranje"
 
-#: src/anduinos_control_panel/app.py:820
+#: src/anduinos_control_panel/app.py:853
 msgid "Install private, offline speech-to-text"
 msgstr "Instalirajte privatno izvanmrežno pretvaranje govora u tekst"
 
-#: src/anduinos_control_panel/app.py:838
+#: src/anduinos_control_panel/app.py:871
 #: src/anduinos_control_panel/topics.py:241
 msgid "Configure NetworkManager connection profiles"
 msgstr "Konfigurirajte profile povezivanja u NetworkManageru"
 
-#: src/anduinos_control_panel/app.py:840
+#: src/anduinos_control_panel/app.py:873
 msgid "Install Advanced Network Configuration"
 msgstr "Instaliraj naprednu konfiguraciju mreže"
 
-#: src/anduinos_control_panel/app.py:851
+#: src/anduinos_control_panel/app.py:884
 msgid "System and Security"
 msgstr "Sustav i sigurnost"
 
-#: src/anduinos_control_panel/app.py:852
+#: src/anduinos_control_panel/app.py:885
 msgid "Network and Internet"
 msgstr "Mreža i internet"
 
-#: src/anduinos_control_panel/app.py:853
+#: src/anduinos_control_panel/app.py:886
 msgid "Hardware and Drivers"
 msgstr "Hardver i upravljački programi"
 
-#: src/anduinos_control_panel/app.py:854
+#: src/anduinos_control_panel/app.py:887
 msgid "Programs"
 msgstr "Programi"
 
-#: src/anduinos_control_panel/app.py:855
+#: src/anduinos_control_panel/app.py:888
 msgid "Appearance"
 msgstr "Izgled"
 
-#: src/anduinos_control_panel/app.py:856
+#: src/anduinos_control_panel/app.py:889
 msgid "User Accounts"
 msgstr "Korisnički računi"
 
-#: src/anduinos_control_panel/app.py:857
+#: src/anduinos_control_panel/app.py:890
 msgid "AI Stack"
 msgstr "Alati za umjetnu inteligenciju"
 
-#: src/anduinos_control_panel/app.py:858
+#: src/anduinos_control_panel/app.py:891
 msgid "Backup and Recovery"
 msgstr "Sigurnosno kopiranje i oporavak"
 
-#: src/anduinos_control_panel/app.py:910
+#: src/anduinos_control_panel/app.py:943
 msgid "Open Deja Dup backups"
 msgstr "Otvorite sigurnosne kopije u aplikaciji Deja Dup"
 
-#: src/anduinos_control_panel/app.py:912
+#: src/anduinos_control_panel/app.py:945
 msgid "Install Deja Dup from the app store"
 msgstr "Instalirajte Deja Dup iz trgovine aplikacija"
 
-#: src/anduinos_control_panel/app.py:923 src/anduinos_control_panel/app.py:928
-#: src/anduinos_control_panel/app.py:931 src/anduinos_control_panel/app.py:951
-#: src/anduinos_control_panel/app.py:965 src/anduinos_control_panel/app.py:3326
+#: src/anduinos_control_panel/app.py:956 src/anduinos_control_panel/app.py:961
+#: src/anduinos_control_panel/app.py:964 src/anduinos_control_panel/app.py:969
+#: src/anduinos_control_panel/app.py:974 src/anduinos_control_panel/app.py:994
+#: src/anduinos_control_panel/app.py:1008
+#: src/anduinos_control_panel/app.py:3371
 msgid "Setting not found"
 msgstr "Postavka nije pronađena"
 
-#: src/anduinos_control_panel/app.py:1349
+#: src/anduinos_control_panel/app.py:1393
 msgid "Search Results"
 msgstr "Rezultati pretraživanja"
 
-#: src/anduinos_control_panel/app.py:1364
-#: src/anduinos_control_panel/app.py:1375
-#: src/anduinos_control_panel/app.py:1384
+#: src/anduinos_control_panel/app.py:1409
+#: src/anduinos_control_panel/app.py:1420
+#: src/anduinos_control_panel/app.py:1429
 msgid "Could not open this setting"
 msgstr "Nije moguće otvoriti ovu postavku"
 
-#: src/anduinos_control_panel/app.py:1383
-#: src/anduinos_control_panel/app.py:1555
+#: src/anduinos_control_panel/app.py:1428
+#: src/anduinos_control_panel/app.py:1600
 msgid "The application exited before it could be opened."
 msgstr "Aplikacija se zatvorila prije otvaranja."
 
-#: src/anduinos_control_panel/app.py:1390
+#: src/anduinos_control_panel/app.py:1435
 msgid "OK"
 msgstr "U redu"
 
-#: src/anduinos_control_panel/app.py:1396
-#: src/anduinos_control_panel/app.py:1413
-#: src/anduinos_control_panel/app.py:2300
+#: src/anduinos_control_panel/app.py:1441
+#: src/anduinos_control_panel/app.py:1458
+#: src/anduinos_control_panel/app.py:2345
 #, python-format
 msgid "Install %s?"
 msgstr "Instalirati %s?"
 
-#: src/anduinos_control_panel/app.py:1398
+#: src/anduinos_control_panel/app.py:1443
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
-msgstr ""
-"%s je preporučena komponenta, ali nije instalirana. Možete je sada ponovno "
-"instalirati."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
+msgstr "%s je preporučena komponenta, ali nije instalirana. Možete je sada ponovno instalirati."
 
-#: src/anduinos_control_panel/app.py:1403
-#: src/anduinos_control_panel/app.py:1535
-#: src/anduinos_control_panel/app.py:2227
-#: src/anduinos_control_panel/app.py:2303
-#: src/anduinos_control_panel/app.py:2405
-#: src/anduinos_control_panel/app.py:2629
-#: src/anduinos_control_panel/app.py:2855
-#: src/anduinos_control_panel/app.py:3062
+#: src/anduinos_control_panel/app.py:1448
+#: src/anduinos_control_panel/app.py:1580
+#: src/anduinos_control_panel/app.py:2272
+#: src/anduinos_control_panel/app.py:2348
+#: src/anduinos_control_panel/app.py:2450
+#: src/anduinos_control_panel/app.py:2674
+#: src/anduinos_control_panel/app.py:2900
+#: src/anduinos_control_panel/app.py:3107
 #: src/anduinos_control_panel/prediction_settings.py:144
 msgid "Cancel"
 msgstr "Odustani"
 
-#: src/anduinos_control_panel/app.py:1404
-#: src/anduinos_control_panel/app.py:2857
-#: src/anduinos_control_panel/gaming.py:1216
+#: src/anduinos_control_panel/app.py:1449
+#: src/anduinos_control_panel/app.py:2902
+#: src/anduinos_control_panel/gaming.py:1218
 #: src/anduinos_control_panel/prediction_settings.py:48
 #: src/anduinos_control_panel/wireless_region.py:417
 msgid "Install"
 msgstr "Instaliraj"
 
-#: src/anduinos_control_panel/app.py:1424
+#: src/anduinos_control_panel/app.py:1469
 #, python-format
 msgid "Installing %s…"
 msgstr "Instaliranje komponente %s…"
 
-#: src/anduinos_control_panel/app.py:1432
-#: src/anduinos_control_panel/app.py:2373
-#: src/anduinos_control_panel/app.py:2597
-#: src/anduinos_control_panel/app.py:2825
-#: src/anduinos_control_panel/app.py:3030
+#: src/anduinos_control_panel/app.py:1477
+#: src/anduinos_control_panel/app.py:2418
+#: src/anduinos_control_panel/app.py:2642
+#: src/anduinos_control_panel/app.py:2870
+#: src/anduinos_control_panel/app.py:3075
 #: src/anduinos_control_panel/gaming.py:775
 #: src/anduinos_control_panel/prediction_settings.py:86
 #: src/anduinos_control_panel/wireless_region.py:517
 msgid "Advanced Output"
 msgstr "Detaljan ispis"
 
-#: src/anduinos_control_panel/app.py:1435
-#: src/anduinos_control_panel/app.py:1786
-#: src/anduinos_control_panel/app.py:2478
-#: src/anduinos_control_panel/app.py:2702
-#: src/anduinos_control_panel/app.py:2954
-#: src/anduinos_control_panel/app.py:3147
+#: src/anduinos_control_panel/app.py:1480
+#: src/anduinos_control_panel/app.py:1831
+#: src/anduinos_control_panel/app.py:2523
+#: src/anduinos_control_panel/app.py:2747
+#: src/anduinos_control_panel/app.py:2999
+#: src/anduinos_control_panel/app.py:3192
 #: src/anduinos_control_panel/gaming.py:810
 #: src/anduinos_control_panel/wireless_region.py:548
 msgid "Close"
 msgstr "Zatvori"
 
-#: src/anduinos_control_panel/app.py:1461
+#: src/anduinos_control_panel/app.py:1506
 msgid "Installation failed"
 msgstr "Instalacija nije uspjela"
 
-#: src/anduinos_control_panel/app.py:1465
-#: src/anduinos_control_panel/gaming.py:1288
+#: src/anduinos_control_panel/app.py:1510
+#: src/anduinos_control_panel/gaming.py:1290
 #, python-format
 msgid "%s installed"
 msgstr "%s je instaliran"
 
-#: src/anduinos_control_panel/app.py:1469
+#: src/anduinos_control_panel/app.py:1514
 msgid "The recommended component could not be installed."
 msgstr "Nije moguće instalirati preporučenu komponentu."
 
-#: src/anduinos_control_panel/app.py:1499
-#: src/anduinos_control_panel/app.py:1704
+#: src/anduinos_control_panel/app.py:1544
+#: src/anduinos_control_panel/app.py:1749
 #: src/anduinos_control_panel/software_sources.py:615
 #: src/anduinos_control_panel/software_sources.py:672
 msgid "Automatic"
 msgstr "Automatski"
 
-#: src/anduinos_control_panel/app.py:1502
-#: src/anduinos_control_panel/app.py:1859
+#: src/anduinos_control_panel/app.py:1547
+#: src/anduinos_control_panel/app.py:1904
 #, python-format
 msgid "%d seconds"
 msgstr "%d s"
 
-#: src/anduinos_control_panel/app.py:1504
-#: src/anduinos_control_panel/app.py:1857
+#: src/anduinos_control_panel/app.py:1549
+#: src/anduinos_control_panel/app.py:1902
 msgid "Wait indefinitely"
 msgstr "Čekaj neograničeno"
 
-#: src/anduinos_control_panel/app.py:1518
+#: src/anduinos_control_panel/app.py:1563
 msgid "Legacy setting (pending confirmation)"
 msgstr "Zastarjela postavka (čeka potvrdu)"
 
-#: src/anduinos_control_panel/app.py:1522
-#: src/anduinos_control_panel/app.py:2019
+#: src/anduinos_control_panel/app.py:1567
+#: src/anduinos_control_panel/app.py:2064
 msgid "Custom setting (unchanged)"
 msgstr "Prilagođena postavka (nepromijenjena)"
 
-#: src/anduinos_control_panel/app.py:1533
+#: src/anduinos_control_panel/app.py:1578
 msgid "Save or close any open work before restarting."
 msgstr "Spremite ili zatvorite otvoreni rad prije ponovnog pokretanja."
 
-#: src/anduinos_control_panel/app.py:1536
+#: src/anduinos_control_panel/app.py:1581
 msgid "Restart Now"
 msgstr "Ponovno pokreni sada"
 
-#: src/anduinos_control_panel/app.py:1549
-#: src/anduinos_control_panel/app.py:1557
+#: src/anduinos_control_panel/app.py:1594
+#: src/anduinos_control_panel/app.py:1602
 msgid "Could not schedule restart"
 msgstr "Nije moguće zakazati ponovno pokretanje"
 
-#: src/anduinos_control_panel/app.py:1585
+#: src/anduinos_control_panel/app.py:1630
 #: src/anduinos_control_panel/topics.py:118
 msgid "Startup and Boot"
 msgstr "Pokretanje sustava"
 
-#: src/anduinos_control_panel/app.py:1615
+#: src/anduinos_control_panel/app.py:1660
 msgid "Boot menu"
 msgstr "Izbornik pokretanja"
 
-#: src/anduinos_control_panel/app.py:1617
+#: src/anduinos_control_panel/app.py:1662
 msgid "Choose how long the boot menu waits before starting the default system."
 msgstr "Odaberite koliko dugo izbornik čeka prije pokretanja zadanog sustava."
 
-#: src/anduinos_control_panel/app.py:1622
+#: src/anduinos_control_panel/app.py:1667
 msgid "Default operating system"
 msgstr "Zadani operacijski sustav"
 
-#: src/anduinos_control_panel/app.py:1623
+#: src/anduinos_control_panel/app.py:1668
 msgid "Starts automatically when the boot menu wait time ends."
 msgstr "Automatski se pokreće nakon isteka vremena čekanja u izborniku."
 
-#: src/anduinos_control_panel/app.py:1625
-#: src/anduinos_control_panel/app.py:2022
+#: src/anduinos_control_panel/app.py:1670
+#: src/anduinos_control_panel/app.py:2067
 msgid "Current setting (unchanged)"
 msgstr "Trenutačna postavka (nepromijenjena)"
 
-#: src/anduinos_control_panel/app.py:1630
-#: src/anduinos_control_panel/app.py:2494
-#: src/anduinos_control_panel/app.py:2718
-#: src/anduinos_control_panel/app.py:2972
-#: src/anduinos_control_panel/app.py:3168
+#: src/anduinos_control_panel/app.py:1675
+#: src/anduinos_control_panel/app.py:2539
+#: src/anduinos_control_panel/app.py:2763
+#: src/anduinos_control_panel/app.py:3017
+#: src/anduinos_control_panel/app.py:3213
 msgid "Retry"
 msgstr "Pokušaj ponovno"
 
-#: src/anduinos_control_panel/app.py:1635
+#: src/anduinos_control_panel/app.py:1680
 msgid "Authentication is required to read the boot menu."
 msgstr "Za čitanje izbornika pokretanja potrebna je autentifikacija."
 
-#: src/anduinos_control_panel/app.py:1640
+#: src/anduinos_control_panel/app.py:1685
 msgid "Boot menu wait time"
 msgstr "Vrijeme čekanja izbornika pokretanja"
 
-#: src/anduinos_control_panel/app.py:1641
+#: src/anduinos_control_panel/app.py:1686
 msgid "Time before starting the default operating system."
 msgstr "Vrijeme prije pokretanja zadanog operacijskog sustava."
 
-#: src/anduinos_control_panel/app.py:1656
+#: src/anduinos_control_panel/app.py:1701
 msgid "System information"
 msgstr "Informacije o sustavu"
 
-#: src/anduinos_control_panel/app.py:1669
+#: src/anduinos_control_panel/app.py:1714
 msgid "Operating systems"
 msgstr "Operacijski sustavi"
 
-#: src/anduinos_control_panel/app.py:1670
+#: src/anduinos_control_panel/app.py:1715
 msgid "Boot failure detection"
 msgstr "Otkrivanje neuspjelog pokretanja"
 
-#: src/anduinos_control_panel/app.py:1672
+#: src/anduinos_control_panel/app.py:1717
 msgid "Effective boot menu timeout"
 msgstr "Stvarno vrijeme čekanja izbornika pokretanja"
 
-#: src/anduinos_control_panel/app.py:1674
+#: src/anduinos_control_panel/app.py:1719
 msgid "Menu visibility"
 msgstr "Vidljivost izbornika"
 
-#: src/anduinos_control_panel/app.py:1684
+#: src/anduinos_control_panel/app.py:1729
 msgid "Boot display"
 msgstr "Prikaz pri pokretanju"
 
-#: src/anduinos_control_panel/app.py:1686
+#: src/anduinos_control_panel/app.py:1731
 msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Odaberite veličinu GRUB izbornika i logotipa pri pokretanju."
 
-#: src/anduinos_control_panel/app.py:1690
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"Visoka razlučivost može smanjiti tekst izbornika na 4K zaslonima; izvorna "
-"razlučivost zaslona nije zajamčena pri pokretanju."
+#: src/anduinos_control_panel/app.py:1735
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "Visoka razlučivost može smanjiti tekst izbornika na 4K zaslonima; izvorna razlučivost zaslona nije zajamčena pri pokretanju."
 
-#: src/anduinos_control_panel/app.py:1694
+#: src/anduinos_control_panel/app.py:1739
 msgid "Display mode"
 msgstr "Način prikaza"
 
-#: src/anduinos_control_panel/app.py:1703
+#: src/anduinos_control_panel/app.py:1748
 msgid "High resolution (if available)"
 msgstr "Visoka razlučivost (ako je dostupna)"
 
-#: src/anduinos_control_panel/app.py:1705
+#: src/anduinos_control_panel/app.py:1750
 msgid "Large text mode"
 msgstr "Način s velikim tekstom"
 
-#: src/anduinos_control_panel/app.py:1706
+#: src/anduinos_control_panel/app.py:1751
 msgid "Text console (compatibility)"
 msgstr "Tekstualna konzola (kompatibilnost)"
 
-#: src/anduinos_control_panel/app.py:1718
+#: src/anduinos_control_panel/app.py:1763
 msgid "Next startup"
 msgstr "Sljedeće pokretanje"
 
-#: src/anduinos_control_panel/app.py:1720
-#: src/anduinos_control_panel/app.py:1732
+#: src/anduinos_control_panel/app.py:1765
+#: src/anduinos_control_panel/app.py:1777
 msgid "Restart to Boot Loader Menu"
 msgstr "Ponovno pokreni u izbornik pokretača sustava"
 
-#: src/anduinos_control_panel/app.py:1721
-#: src/anduinos_control_panel/app.py:1733
+#: src/anduinos_control_panel/app.py:1766
+#: src/anduinos_control_panel/app.py:1778
 msgid "Open the boot loader menu once on the next restart."
-msgstr ""
-"Jednokratno otvori izbornik pokretača sustava pri sljedećem ponovnom "
-"pokretanju."
+msgstr "Jednokratno otvori izbornik pokretača sustava pri sljedećem ponovnom pokretanju."
 
-#: src/anduinos_control_panel/app.py:1739
-#: src/anduinos_control_panel/app.py:1753
+#: src/anduinos_control_panel/app.py:1784
+#: src/anduinos_control_panel/app.py:1798
 msgid "Restart to UEFI Firmware Settings"
 msgstr "Ponovno pokreni u postavke UEFI firmvera"
 
-#: src/anduinos_control_panel/app.py:1741
-#: src/anduinos_control_panel/app.py:1755
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
-msgstr ""
-"Otvara UEFI postavke matične ploče pri sljedećem ponovnom pokretanju. Ne "
-"otvara GRUB izbornik oporavka."
+#: src/anduinos_control_panel/app.py:1786
+#: src/anduinos_control_panel/app.py:1800
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+msgstr "Otvara UEFI postavke matične ploče pri sljedećem ponovnom pokretanju. Ne otvara GRUB izbornik oporavka."
 
-#: src/anduinos_control_panel/app.py:1788
-#: src/anduinos_control_panel/app.py:3064
-#: src/anduinos_control_panel/app.py:3068
+#: src/anduinos_control_panel/app.py:1833
+#: src/anduinos_control_panel/app.py:3109
+#: src/anduinos_control_panel/app.py:3113
 #: src/anduinos_control_panel/wireless_region.py:552
 msgid "Apply"
 msgstr "Primijeni"
 
-#: src/anduinos_control_panel/app.py:1803
-#: src/anduinos_control_panel/app.py:1821
-#: src/anduinos_control_panel/app.py:1840
-#: src/anduinos_control_panel/app.py:1841
-#: src/anduinos_control_panel/app.py:1846
+#: src/anduinos_control_panel/app.py:1848
 #: src/anduinos_control_panel/app.py:1866
+#: src/anduinos_control_panel/app.py:1885
+#: src/anduinos_control_panel/app.py:1886
+#: src/anduinos_control_panel/app.py:1891
+#: src/anduinos_control_panel/app.py:1911
 #: src/anduinos_control_panel/wireless_region.py:272
 #: src/anduinos_control_panel/wireless_region.py:626
 msgid "Unknown"
 msgstr "Nepoznato"
 
-#: src/anduinos_control_panel/app.py:1805
+#: src/anduinos_control_panel/app.py:1850
 msgid "Multiple detected"
 msgstr "Otkriveno više sustava"
 
-#: src/anduinos_control_panel/app.py:1807
+#: src/anduinos_control_panel/app.py:1852
 msgid "Single system"
 msgstr "Jedan sustav"
 
-#: src/anduinos_control_panel/app.py:1811
+#: src/anduinos_control_panel/app.py:1856
 msgid "Available"
 msgstr "Dostupno"
 
-#: src/anduinos_control_panel/app.py:1814
-#: src/anduinos_control_panel/gaming.py:1213
+#: src/anduinos_control_panel/app.py:1859
+#: src/anduinos_control_panel/gaming.py:1215
 msgid "Unavailable"
 msgstr "Nedostupno"
 
-#: src/anduinos_control_panel/app.py:1817
+#: src/anduinos_control_panel/app.py:1862
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
-msgstr ""
-"Nije podržano kada je /boot/grub na Btrfs-u, šifriranom spremištu ili LVM-u."
+msgstr "Nije podržano kada je /boot/grub na Btrfs-u, šifriranom spremištu ili LVM-u."
 
-#: src/anduinos_control_panel/app.py:1837
-#: src/anduinos_control_panel/app.py:1838
+#: src/anduinos_control_panel/app.py:1882
+#: src/anduinos_control_panel/app.py:1883
 msgid "Externally managed"
 msgstr "Vanjski upravljano"
 
-#: src/anduinos_control_panel/app.py:1850
+#: src/anduinos_control_panel/app.py:1895
 msgid "Wait indefinitely (recovery)"
 msgstr "Čekaj neograničeno (oporavak)"
 
-#: src/anduinos_control_panel/app.py:1854
+#: src/anduinos_control_panel/app.py:1899
 #, python-format
 msgid "%d seconds (recovery)"
 msgstr "%d s (oporavak)"
 
-#: src/anduinos_control_panel/app.py:1862
+#: src/anduinos_control_panel/app.py:1907
 msgid "Visible"
 msgstr "Vidljivo"
 
-#: src/anduinos_control_panel/app.py:1864
+#: src/anduinos_control_panel/app.py:1909
 msgid "Hidden"
 msgstr "Skriveno"
 
-#: src/anduinos_control_panel/app.py:1881
+#: src/anduinos_control_panel/app.py:1926
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
-msgstr ""
-"Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se "
-"izbornik oporavka na %d s."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr "Otkriveno je prekinuto pokretanje. Pri sljedećem pokretanju prikazat će se izbornik oporavka na %d s."
 
-#: src/anduinos_control_panel/app.py:1893
+#: src/anduinos_control_panel/app.py:1938
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
-msgstr ""
-"Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik "
-"pokretanja najmanje %d s."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr "Aktivno sigurnosno pravilo upravljačkog programa zahtijeva vidljiv izbornik pokretanja najmanje %d s."
 
-#: src/anduinos_control_panel/app.py:1903
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"Vaše prethodno stvarno vrijeme čekanja zadržano je nakon nadogradnje. "
-"Odaberite Automatski ili određeno vrijeme za potvrdu."
+#: src/anduinos_control_panel/app.py:1948
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "Vaše prethodno stvarno vrijeme čekanja zadržano je nakon nadogradnje. Odaberite Automatski ili određeno vrijeme za potvrdu."
 
-#: src/anduinos_control_panel/app.py:1909
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"Vaš sustav koristi standardni pokretački učitavač GRUB. Prebacite se na "
-"pokretački učitavač sustava AnduinOS u odjeljku Stanje funkcije Secure Boot "
-"za objedinjenu automatsku politiku pokretanja."
+#: src/anduinos_control_panel/app.py:1954
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Vaš sustav koristi standardni pokretački učitavač GRUB. Prebacite se na pokretački učitavač sustava AnduinOS u odjeljku Stanje funkcije Secure Boot za objedinjenu automatsku politiku pokretanja."
 
-#: src/anduinos_control_panel/app.py:1915
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
-msgstr ""
-"Konfiguracijske datoteke pokretanja na disku su promijenjene i još nisu "
-"primijenjene na izbornik pokretanja."
+#: src/anduinos_control_panel/app.py:1960
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+msgstr "Konfiguracijske datoteke pokretanja na disku su promijenjene i još nisu primijenjene na izbornik pokretanja."
 
-#: src/anduinos_control_panel/app.py:1925
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"Uz 0 sekundi izbornik pokretanja preskače se pri normalnom pokretanju i "
-"drugi operacijski sustavi ne mogu se odabrati iz GRUB-a."
+#: src/anduinos_control_panel/app.py:1970
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "Uz 0 sekundi izbornik pokretanja preskače se pri normalnom pokretanju i drugi operacijski sustavi ne mogu se odabrati iz GRUB-a."
 
-#: src/anduinos_control_panel/app.py:1931
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"Uz 0 sekundi izbornik pokretanja preskače se pri normalnom pokretanju. "
-"Automatsko otkrivanje neuspjelog pokretanja nije dostupno na ovom rasporedu "
-"pohrane."
+#: src/anduinos_control_panel/app.py:1976
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "Uz 0 sekundi izbornik pokretanja preskače se pri normalnom pokretanju. Automatsko otkrivanje neuspjelog pokretanja nije dostupno na ovom rasporedu pohrane."
 
-#: src/anduinos_control_panel/app.py:1937
+#: src/anduinos_control_panel/app.py:1982
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
 msgstr "Uz 0 sekundi izbornik pokretanja preskače se pri normalnom pokretanju."
 
-#: src/anduinos_control_panel/app.py:2034
+#: src/anduinos_control_panel/app.py:2079
 msgid "Only operating systems already in the boot menu are listed."
-msgstr ""
-"Prikazani su samo operacijski sustavi koji se već nalaze u izborniku "
-"pokretanja."
+msgstr "Prikazani su samo operacijski sustavi koji se već nalaze u izborniku pokretanja."
 
-#: src/anduinos_control_panel/app.py:2037
+#: src/anduinos_control_panel/app.py:2082
 msgid "No supported operating systems were found in the boot menu."
 msgstr "U izborniku pokretanja nisu pronađeni podržani operacijski sustavi."
 
-#: src/anduinos_control_panel/app.py:2041
-#: src/anduinos_control_panel/app.py:2046
+#: src/anduinos_control_panel/app.py:2086
+#: src/anduinos_control_panel/app.py:2091
 msgid "The boot menu could not be read."
 msgstr "Nije moguće pročitati izbornik pokretanja."
 
-#: src/anduinos_control_panel/app.py:2044
-#: src/anduinos_control_panel/app.py:2161
-#: src/anduinos_control_panel/app.py:3241
-#: src/anduinos_control_panel/gaming.py:1386
+#: src/anduinos_control_panel/app.py:2089
+#: src/anduinos_control_panel/app.py:2206
+#: src/anduinos_control_panel/app.py:3286
+#: src/anduinos_control_panel/gaming.py:1388
 #: src/anduinos_control_panel/software_sources.py:1092
 #: src/anduinos_control_panel/wireless_region.py:690
 msgid "Authentication was cancelled."
 msgstr "Autentifikacija je otkazana."
 
-#: src/anduinos_control_panel/app.py:2057
+#: src/anduinos_control_panel/app.py:2102
 msgid "Reading the boot menu…"
 msgstr "Čitanje izbornika pokretanja…"
 
-#: src/anduinos_control_panel/app.py:2117
+#: src/anduinos_control_panel/app.py:2162
 msgid "Updating the boot menu…"
 msgstr "Ažuriranje izbornika pokretanja…"
 
-#: src/anduinos_control_panel/app.py:2153
+#: src/anduinos_control_panel/app.py:2198
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Postavke pokretanja ažurirane su. Promjena se primjenjuje pri sljedećem "
-"pokretanju."
+msgstr "Postavke pokretanja ažurirane su. Promjena se primjenjuje pri sljedećem pokretanju."
 
-#: src/anduinos_control_panel/app.py:2156
+#: src/anduinos_control_panel/app.py:2201
 msgid "Boot settings updated"
 msgstr "Postavke pokretanja ažurirane su"
 
-#: src/anduinos_control_panel/app.py:2163
+#: src/anduinos_control_panel/app.py:2208
 msgid "The boot setting could not be changed."
 msgstr "Nije moguće promijeniti postavku pokretanja."
 
-#: src/anduinos_control_panel/app.py:2211
+#: src/anduinos_control_panel/app.py:2256
 msgid "Bootloader Upgrade Recommended"
 msgstr "Preporučuje se nadogradnja pokretačkog programa"
 
-#: src/anduinos_control_panel/app.py:2213
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"Ovo računalo još uvijek koristi stari Ubuntu pokretački program koji se više "
-"ne preporučuje za AnduinOS. Ažuriranja izvornog Ubuntu pokretačkog programa "
-"imaju ograničenja, poput ukidanja podrške za Btrfs pokretanje u budućim "
-"izdanjima. Prebacite se na AnduinOS pokretački program u Centru za "
-"upravljačke programe kako bi vaš sustav ostao spreman za buduća ažuriranja."
+#: src/anduinos_control_panel/app.py:2258
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Ovo računalo još uvijek koristi stari Ubuntu pokretački program koji se više ne preporučuje za AnduinOS. Ažuriranja izvornog Ubuntu pokretačkog programa imaju ograničenja, poput ukidanja podrške za Btrfs pokretanje u budućim izdanjima. Prebacite se na AnduinOS pokretački program u Centru za upravljačke programe kako bi vaš sustav ostao spreman za buduća ažuriranja."
 
-#: src/anduinos_control_panel/app.py:2223
+#: src/anduinos_control_panel/app.py:2268
 msgid "Learn why this upgrade is recommended"
 msgstr "Saznajte zašto se ova nadogradnja preporučuje"
 
-#: src/anduinos_control_panel/app.py:2228
+#: src/anduinos_control_panel/app.py:2273
 msgid "Fix"
 msgstr "Popravi"
 
-#: src/anduinos_control_panel/app.py:2301
+#: src/anduinos_control_panel/app.py:2346
 msgid "This application is available from the app store."
 msgstr "Ova je aplikacija dostupna u trgovini aplikacija."
 
-#: src/anduinos_control_panel/app.py:2304
+#: src/anduinos_control_panel/app.py:2349
 msgid "Open App Store"
 msgstr "Otvori trgovinu aplikacija"
 
-#: src/anduinos_control_panel/app.py:2330
+#: src/anduinos_control_panel/app.py:2375
 msgid "Windows Compatibility"
 msgstr "Kompatibilnost sa sustavom Windows"
 
-#: src/anduinos_control_panel/app.py:2349
+#: src/anduinos_control_panel/app.py:2394
 #: src/anduinos_control_panel/gaming.py:595
-#: src/anduinos_control_panel/gaming.py:1311
+#: src/anduinos_control_panel/gaming.py:1313
 msgid "Bottles"
 msgstr "Bottles"
 
-#: src/anduinos_control_panel/app.py:2351
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Pokrećite aplikacije sustava Windows u izoliranim okruženjima za "
-"kompatibilnost pomoću Winea i Bottlesa."
+#: src/anduinos_control_panel/app.py:2396
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Pokrećite aplikacije sustava Windows u izoliranim okruženjima za kompatibilnost pomoću Winea i Bottlesa."
 
-#: src/anduinos_control_panel/app.py:2356
+#: src/anduinos_control_panel/app.py:2401
 msgid "Install Bottles"
 msgstr "Instaliraj Bottles"
 
-#: src/anduinos_control_panel/app.py:2357
+#: src/anduinos_control_panel/app.py:2402
 msgid "Downloads Bottles and its runtime from Flathub"
 msgstr "Preuzima Bottles i njegovo izvršno okruženje s Flathuba"
 
-#: src/anduinos_control_panel/app.py:2407
-#: src/anduinos_control_panel/app.py:2631
+#: src/anduinos_control_panel/app.py:2452
+#: src/anduinos_control_panel/app.py:2676
 msgid "Start"
 msgstr "Pokreni"
 
-#: src/anduinos_control_panel/app.py:2449
-#: src/anduinos_control_panel/app.py:2673
-#: src/anduinos_control_panel/app.py:2894
+#: src/anduinos_control_panel/app.py:2494
+#: src/anduinos_control_panel/app.py:2718
+#: src/anduinos_control_panel/app.py:2939
 msgid "Installing…"
 msgstr "Instaliranje…"
 
-#: src/anduinos_control_panel/app.py:2451
+#: src/anduinos_control_panel/app.py:2496
 msgid "Downloading and installing Bottles… This may take a few minutes."
-msgstr ""
-"Preuzimanje i instaliranje Bottlesa… To može potrajati nekoliko minuta."
+msgstr "Preuzimanje i instaliranje Bottlesa… To može potrajati nekoliko minuta."
 
-#: src/anduinos_control_panel/app.py:2456
+#: src/anduinos_control_panel/app.py:2501
 msgid "Preparing Flathub and Bottles installation…"
 msgstr "Priprema instalacije Flathuba i Bottlesa…"
 
-#: src/anduinos_control_panel/app.py:2470
+#: src/anduinos_control_panel/app.py:2515
 msgid "✓ Bottles is ready."
 msgstr "✓ Bottles je spreman."
 
-#: src/anduinos_control_panel/app.py:2474
-#: src/anduinos_control_panel/app.py:2698
-#: src/anduinos_control_panel/app.py:2921
-#: src/anduinos_control_panel/app.py:3143
+#: src/anduinos_control_panel/app.py:2519
+#: src/anduinos_control_panel/app.py:2743
+#: src/anduinos_control_panel/app.py:2966
+#: src/anduinos_control_panel/app.py:3188
 msgid "✓ Installation completed successfully."
 msgstr "✓ Instalacija je uspješno dovršena."
 
-#: src/anduinos_control_panel/app.py:2476
+#: src/anduinos_control_panel/app.py:2521
 msgid "Open Bottles"
 msgstr "Otvori Bottles"
 
-#: src/anduinos_control_panel/app.py:2481
+#: src/anduinos_control_panel/app.py:2526
 msgid "Bottles installed"
 msgstr "Bottles je instaliran"
 
-#: src/anduinos_control_panel/app.py:2487
-#: src/anduinos_control_panel/app.py:2711
-#: src/anduinos_control_panel/app.py:2965
+#: src/anduinos_control_panel/app.py:2532
+#: src/anduinos_control_panel/app.py:2756
+#: src/anduinos_control_panel/app.py:3010
 msgid "✗ Installation failed. Review Advanced Output."
 msgstr "✗ Instalacija nije uspjela. Provjerite detaljan ispis."
 
-#: src/anduinos_control_panel/app.py:2492
-#: src/anduinos_control_panel/app.py:2716
-#: src/anduinos_control_panel/app.py:2970
-#: src/anduinos_control_panel/app.py:3166
+#: src/anduinos_control_panel/app.py:2537
+#: src/anduinos_control_panel/app.py:2761
+#: src/anduinos_control_panel/app.py:3015
+#: src/anduinos_control_panel/app.py:3211
 #: src/anduinos_control_panel/software_sources.py:773
 msgid "✗ Operation failed: "
 msgstr "✗ Radnja nije uspjela: "
 
-#: src/anduinos_control_panel/app.py:2527
+#: src/anduinos_control_panel/app.py:2572
 msgid "Deja Dup Backups"
 msgstr "Sigurnosne kopije Deja Dup"
 
-#: src/anduinos_control_panel/app.py:2536
+#: src/anduinos_control_panel/app.py:2581
 msgid "Factory Reset Is Not Available"
 msgstr "Vraćanje na tvorničke postavke nije dostupno"
 
-#: src/anduinos_control_panel/app.py:2538
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Ovaj sustav ne podržava vraćanje na tvorničke postavke. Ponovno instalirajte "
-"AnduinOS i odaberite datotečni sustav Btrfs kako biste omogućili tu "
-"mogućnost."
+#: src/anduinos_control_panel/app.py:2583
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Ovaj sustav ne podržava vraćanje na tvorničke postavke. Ponovno instalirajte AnduinOS i odaberite datotečni sustav Btrfs kako biste omogućili tu mogućnost."
 
-#: src/anduinos_control_panel/app.py:2554
-#: src/anduinos_control_panel/topics.py:371
+#: src/anduinos_control_panel/app.py:2599
+#: src/anduinos_control_panel/topics.py:393
 msgid "Permission Settings"
 msgstr "Postavke dopuštenja"
 
-#: src/anduinos_control_panel/app.py:2573
+#: src/anduinos_control_panel/app.py:2618
 msgid "Flatseal"
 msgstr "Flatseal"
 
-#: src/anduinos_control_panel/app.py:2575
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Pregledajte i kontrolirajte kojim datotekama, uređajima, mrežnim vezama i "
-"uslugama aplikacije Flatpak mogu pristupiti."
+#: src/anduinos_control_panel/app.py:2620
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Pregledajte i kontrolirajte kojim datotekama, uređajima, mrežnim vezama i uslugama aplikacije Flatpak mogu pristupiti."
 
-#: src/anduinos_control_panel/app.py:2580
+#: src/anduinos_control_panel/app.py:2625
 msgid "Install Flatseal"
 msgstr "Instaliraj Flatseal"
 
-#: src/anduinos_control_panel/app.py:2582
+#: src/anduinos_control_panel/app.py:2627
 msgid "Administrator authentication is required when installation starts"
 msgstr "Pri početku instalacije potrebna je administratorska autentifikacija"
 
-#: src/anduinos_control_panel/app.py:2674
+#: src/anduinos_control_panel/app.py:2719
 msgid "Downloading and installing Flatseal…"
 msgstr "Preuzimanje i instaliranje Flatseala…"
 
-#: src/anduinos_control_panel/app.py:2679
+#: src/anduinos_control_panel/app.py:2724
 msgid "Preparing Flatseal installation…"
 msgstr "Priprema instalacije Flatseala…"
 
-#: src/anduinos_control_panel/app.py:2694
+#: src/anduinos_control_panel/app.py:2739
 msgid "✓ Flatseal is ready."
 msgstr "✓ Flatseal je spreman."
 
-#: src/anduinos_control_panel/app.py:2700
+#: src/anduinos_control_panel/app.py:2745
 msgid "Open Flatseal"
 msgstr "Otvori Flatseal"
 
-#: src/anduinos_control_panel/app.py:2705
+#: src/anduinos_control_panel/app.py:2750
 msgid "Flatseal installed"
 msgstr "Flatseal je instaliran"
 
-#: src/anduinos_control_panel/app.py:2771
+#: src/anduinos_control_panel/app.py:2816
 msgid "Install Voice Typing"
 msgstr "Instaliraj glasovno tipkanje"
 
-#: src/anduinos_control_panel/app.py:2790
+#: src/anduinos_control_panel/app.py:2835
 msgid "Offline Voice Typing"
 msgstr "Izvanmrežno glasovno tipkanje"
 
-#: src/anduinos_control_panel/app.py:2792
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Pritisnite Super + H za diktiranje u preglednicima, uređivačima, porukama, "
-"terminalima i drugim aplikacijama. Zvuk ostaje na ovom računalu."
+#: src/anduinos_control_panel/app.py:2837
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Pritisnite Super + H za diktiranje u preglednicima, uređivačima, porukama, terminalima i drugim aplikacijama. Zvuk ostaje na ovom računalu."
 
-#: src/anduinos_control_panel/app.py:2797
+#: src/anduinos_control_panel/app.py:2842
 msgid "Private by default"
 msgstr "Privatnost je uključena prema zadanim postavkama"
 
-#: src/anduinos_control_panel/app.py:2798
+#: src/anduinos_control_panel/app.py:2843
 msgid "Speech is recognized locally with whisper.cpp"
 msgstr "Govor se prepoznaje lokalno pomoću whisper.cpp-a"
 
-#: src/anduinos_control_panel/app.py:2803
+#: src/anduinos_control_panel/app.py:2848
 msgid "About 140 MB to download"
 msgstr "Približno 140 MB za preuzimanje"
 
-#: src/anduinos_control_panel/app.py:2805
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
+#: src/anduinos_control_panel/app.py:2850
+msgid "Includes the multilingual Base model; optional models are available later"
 msgstr "Uključuje višejezični model Base; dodatni modeli dostupni su naknadno"
 
-#: src/anduinos_control_panel/app.py:2814
+#: src/anduinos_control_panel/app.py:2859
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
 msgstr "Pri početku instalacije potrebna je administratorska autentifikacija."
 
-#: src/anduinos_control_panel/app.py:2899
+#: src/anduinos_control_panel/app.py:2944
 msgid "Downloading the local engine and multilingual speech model…"
 msgstr "Preuzimanje lokalnog mehanizma i višejezičnog modela za govor…"
 
-#: src/anduinos_control_panel/app.py:2905
+#: src/anduinos_control_panel/app.py:2950
 msgid "Preparing Voice Typing installation…"
 msgstr "Priprema instalacije glasovnog tipkanja…"
 
-#: src/anduinos_control_panel/app.py:2948
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Instalirano. Odjavite se i ponovno prijavite, a zatim pritisnite Super + H "
-"za pokretanje glasovnog tipkanja."
+#: src/anduinos_control_panel/app.py:2993
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Instalirano. Odjavite se i ponovno prijavite, a zatim pritisnite Super + H za pokretanje glasovnog tipkanja."
 
-#: src/anduinos_control_panel/app.py:2952
+#: src/anduinos_control_panel/app.py:2997
 msgid "Open Settings"
 msgstr "Otvori postavke"
 
-#: src/anduinos_control_panel/app.py:2958
+#: src/anduinos_control_panel/app.py:3003
 msgid "Voice Typing installed — sign out to finish"
 msgstr "Glasovno tipkanje je instalirano — odjavite se za dovršetak"
 
-#: src/anduinos_control_panel/app.py:2989
-#: src/anduinos_control_panel/topics.py:389
+#: src/anduinos_control_panel/app.py:3034
+#: src/anduinos_control_panel/topics.py:411
 msgid "On-device AI"
 msgstr "Umjetna inteligencija na uređaju"
 
-#: src/anduinos_control_panel/app.py:3008
+#: src/anduinos_control_panel/app.py:3053
 msgid "Why AI"
 msgstr "Why AI"
 
-#: src/anduinos_control_panel/app.py:3010
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"Pokrenite pomoćnika Why AI lokalno. Model i izvršno okruženje instaliraju se "
-"samo kada je ova mogućnost omogućena."
+#: src/anduinos_control_panel/app.py:3055
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "Pokrenite pomoćnika Why AI lokalno. Model i izvršno okruženje instaliraju se samo kada je ova mogućnost omogućena."
 
-#: src/anduinos_control_panel/app.py:3015
+#: src/anduinos_control_panel/app.py:3060
 msgid "Install on-device AI"
 msgstr "Instaliraj umjetnu inteligenciju na uređaju"
 
-#: src/anduinos_control_panel/app.py:3016
+#: src/anduinos_control_panel/app.py:3061
 msgid "Enable the local Why AI stack on this computer"
 msgstr "Omogućite lokalne alate Why AI na ovom računalu"
 
-#: src/anduinos_control_panel/app.py:3110
+#: src/anduinos_control_panel/app.py:3155
 msgid "Applying…"
 msgstr "Primjenjivanje…"
 
-#: src/anduinos_control_panel/app.py:3112
+#: src/anduinos_control_panel/app.py:3157
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
 msgstr "Preuzimanje i instaliranje Why AI-ja… To može potrajati oko 10 minuta."
 
-#: src/anduinos_control_panel/app.py:3114
+#: src/anduinos_control_panel/app.py:3159
 msgid "Disabling the local Why AI stack…"
 msgstr "Onemogućavanje lokalnih alata Why AI…"
 
-#: src/anduinos_control_panel/app.py:3121
+#: src/anduinos_control_panel/app.py:3166
 msgid "Preparing package operation…"
 msgstr "Priprema radnje nad paketom…"
 
-#: src/anduinos_control_panel/app.py:3135
+#: src/anduinos_control_panel/app.py:3180
 msgid "✓ On-device AI is ready."
 msgstr "✓ Umjetna inteligencija na uređaju spremna je."
 
-#: src/anduinos_control_panel/app.py:3137
+#: src/anduinos_control_panel/app.py:3182
 msgid "✓ On-device AI is disabled."
 msgstr "✓ Umjetna inteligencija na uređaju onemogućena je."
 
-#: src/anduinos_control_panel/app.py:3143
+#: src/anduinos_control_panel/app.py:3188
 msgid "✓ Change completed successfully."
 msgstr "✓ Promjena je uspješno dovršena."
 
-#: src/anduinos_control_panel/app.py:3152
+#: src/anduinos_control_panel/app.py:3197
 msgid "On-device AI enabled"
 msgstr "Umjetna inteligencija na uređaju omogućena je"
 
-#: src/anduinos_control_panel/app.py:3154
+#: src/anduinos_control_panel/app.py:3199
 msgid "On-device AI disabled"
 msgstr "Umjetna inteligencija na uređaju onemogućena je"
 
-#: src/anduinos_control_panel/app.py:3162
+#: src/anduinos_control_panel/app.py:3207
 msgid "✗ Package operation failed. Review Advanced Output."
 msgstr "✗ Radnja nad paketom nije uspjela. Provjerite detaljan ispis."
 
-#: src/anduinos_control_panel/app.py:3243
+#: src/anduinos_control_panel/app.py:3288
 #, python-brace-format
 msgid "{command} exited with status {status}"
 msgstr "Naredba {command} završila je sa statusom {status}"
 
-#: src/anduinos_control_panel/app.py:3271
+#: src/anduinos_control_panel/app.py:3316
 msgid "Open a Control Panel topic"
 msgstr "Otvori temu upravljačke ploče"
 
-#: src/anduinos_control_panel/app.py:3272
+#: src/anduinos_control_panel/app.py:3317
 msgid "TOPIC"
 msgstr "TEMA"
 
-#: src/anduinos_control_panel/app.py:3280
+#: src/anduinos_control_panel/app.py:3325
 msgid "TERMS"
 msgstr "POJMOVI"
 
-#: src/anduinos_control_panel/app.py:3347
+#: src/anduinos_control_panel/app.py:3392
 msgid "AnduinOS Control Panel"
 msgstr "Upravljačka ploča AnduinOS-a"
 
-#: src/anduinos_control_panel/app.py:3349
+#: src/anduinos_control_panel/app.py:3394
 msgid "AnduinOS Team"
 msgstr "Tim AnduinOS-a"
 
-#: src/anduinos_control_panel/app.py:3351
+#: src/anduinos_control_panel/app.py:3396
 msgid "Find and manage AnduinOS system settings."
 msgstr "Pronađite postavke sustava AnduinOS i upravljajte njima."
 
 #: src/anduinos_control_panel/gaming.py:393
-#: src/anduinos_control_panel/topics.py:407
+#: src/anduinos_control_panel/topics.py:429
 msgid "Gaming"
 msgstr "Igre"
 
@@ -980,7 +895,7 @@ msgid "Universal Controller Permissions"
 msgstr "Univerzalne dozvole za kontrolere"
 
 #: src/anduinos_control_panel/gaming.py:509
-#: src/anduinos_control_panel/gaming.py:917
+#: src/anduinos_control_panel/gaming.py:919
 msgid "Install Rules"
 msgstr "Instaliraj pravila"
 
@@ -997,45 +912,31 @@ msgid "Platforms & Tools"
 msgstr "Platforme i alati"
 
 #: src/anduinos_control_panel/gaming.py:569
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Izolirane aplikacije Flatpak uključuju vlastite 32-bitne grafičke biblioteke "
-"bez mijenjanja paketa sustava."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Izolirane aplikacije Flatpak uključuju vlastite 32-bitne grafičke biblioteke bez mijenjanja paketa sustava."
 
 #: src/anduinos_control_panel/gaming.py:575
-#: src/anduinos_control_panel/gaming.py:1299
-#: src/anduinos_control_panel/gaming.py:1305
+#: src/anduinos_control_panel/gaming.py:1301
+#: src/anduinos_control_panel/gaming.py:1307
 msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr ""
-"Službeni klijent Steam putem Flathuba s ugrađenim 32-bitnim Vulkan i GPU "
-"upravljačkim programima."
+msgid "Official Steam client via Flathub with built-in 32-bit Vulkan and GPU drivers."
+msgstr "Službeni klijent Steam putem Flathuba s ugrađenim 32-bitnim Vulkan i GPU upravljačkim programima."
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"Pokrećite samostalne Windows igre i pokretače u izoliranim okruženjima "
-"kompatibilnosti."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "Pokrećite samostalne Windows igre i pokretače u izoliranim okruženjima kompatibilnosti."
 
 #: src/anduinos_control_panel/gaming.py:615
-#: src/anduinos_control_panel/gaming.py:1317
+#: src/anduinos_control_panel/gaming.py:1319
 msgid "ProtonUp-Qt"
 msgstr "ProtonUp-Qt"
 
 #: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
-msgstr ""
-"Instalirajte i upravljajte izdanjima kompatibilnosti GE-Proton i Wine "
-"zajednice."
+msgstr "Instalirajte i upravljajte izdanjima kompatibilnosti GE-Proton i Wine zajednice."
 
 #: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
@@ -1047,14 +948,8 @@ msgid "Game Mode"
 msgstr "Način za igre"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode primjenjuje raspoređivanje CPU-a visokih performansi, I/O "
-"prioritet i sprječava čuvar zaslona dok je igra pokrenuta, bez ikakvog "
-"pozadinskog opterećenja u mirovanju."
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode primjenjuje raspoređivanje CPU-a visokih performansi, I/O prioritet i sprječava čuvar zaslona dok je igra pokrenuta, bez ikakvog pozadinskog opterećenja u mirovanju."
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1065,41 +960,25 @@ msgid "How games activate GameMode"
 msgstr "Kako igre aktiviraju GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Flatpak Steam automatski se povezuje putem radnog portala GameMode. Za "
-"ostale pokretače postavite opcije pokretanja na gamemoderun %command%."
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Flatpak Steam automatski se povezuje putem radnog portala GameMode. Za ostale pokretače postavite opcije pokretanja na gamemoderun %command%."
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
 msgstr "Podešavanje performansi"
 
 #: src/anduinos_control_panel/gaming.py:714
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
-msgstr ""
-"Neobavezne optimizacije na razini sustava kojima se upravlja putem "
-"reverzibilnih konfiguracijskih datoteka."
+msgid "Optional system-level optimizations managed via reversible configuration files."
+msgstr "Neobavezne optimizacije na razini sustava kojima se upravlja putem reverzibilnih konfiguracijskih datoteka."
 
 #: src/anduinos_control_panel/gaming.py:720
 msgid "Disable Intel split-lock throttling (Not recommended)"
 msgstr "Onemogući Intel split-lock ograničavanje (nije preporučeno)"
 
 #: src/anduinos_control_panel/gaming.py:723
-#: src/anduinos_control_panel/gaming.py:1158
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"Prednost: uklanja jako trzanje u nekim starijim Windows i Proton igrama na "
-"Intel procesorima. Nedostatak: uklanja ograničenje zaključavanja sabirnice u "
-"jezgri, pa neispravna ili nepouzdana aplikacija može nakratko usporiti "
-"cijeli sustav (kernel.split_lock_mitigate=0)."
+#: src/anduinos_control_panel/gaming.py:1160
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "Prednost: uklanja jako trzanje u nekim starijim Windows i Proton igrama na Intel procesorima. Nedostatak: uklanja ograničenje zaključavanja sabirnice u jezgri, pa neispravna ili nepouzdana aplikacija može nakratko usporiti cijeli sustav (kernel.split_lock_mitigate=0)."
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1110,270 +989,213 @@ msgstr "Zaštita resursa u prvom planu"
 msgid "Refresh"
 msgstr "Osvježi"
 
-#: src/anduinos_control_panel/gaming.py:896
+#: src/anduinos_control_panel/gaming.py:898
 msgid "Install NVIDIA Graphics Driver"
 msgstr "Instaliraj NVIDIA grafički upravljački program"
 
-#: src/anduinos_control_panel/gaming.py:899
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"Vaš NVIDIA GPU trenutačno koristi osnovni upravljački program otvorenog koda "
-"nouveau. Instalirajte preporučeni upravljački program u Centru za "
-"upravljačke programe za pune performanse u igrama."
+#: src/anduinos_control_panel/gaming.py:901
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "Vaš NVIDIA GPU trenutačno koristi osnovni upravljački program otvorenog koda nouveau. Instalirajte preporučeni upravljački program u Centru za upravljačke programe za pune performanse u igrama."
 
-#: src/anduinos_control_panel/gaming.py:902
+#: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
 msgstr "Otvori Centar za upravljačke programe"
 
-#: src/anduinos_control_panel/gaming.py:910
+#: src/anduinos_control_panel/gaming.py:912
 msgid "Controller Permissions Missing"
 msgstr "Nedostaju dozvole za kontroler"
 
-#: src/anduinos_control_panel/gaming.py:914
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"Paket udev pravila steam-devices je uklonjen. Ponovno ga instalirajte kako "
-"biste vratili plug-and-play pristup za kontrolere PlayStation, Nintendo i "
-"trećih strana."
+#: src/anduinos_control_panel/gaming.py:916
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "Paket udev pravila steam-devices je uklonjen. Ponovno ga instalirajte kako biste vratili plug-and-play pristup za kontrolere PlayStation, Nintendo i trećih strana."
 
-#: src/anduinos_control_panel/gaming.py:924
+#: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "Spremno za igre"
 
-#: src/anduinos_control_panel/gaming.py:927
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
-msgstr ""
-"Grafika, podrška za kontrolere i optimizacije performansi jezgre su aktivne."
+#: src/anduinos_control_panel/gaming.py:929
+msgid "Graphics, controller support, and kernel performance optimizations are active."
+msgstr "Grafika, podrška za kontrolere i optimizacije performansi jezgre su aktivne."
 
-#: src/anduinos_control_panel/gaming.py:931
+#: src/anduinos_control_panel/gaming.py:933
 msgid "Open Steam"
 msgstr "Otvori Steam"
 
-#: src/anduinos_control_panel/gaming.py:935
+#: src/anduinos_control_panel/gaming.py:937
 msgid "Install Steam"
 msgstr "Instaliraj Steam"
 
-#: src/anduinos_control_panel/gaming.py:948
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"Otkriven je NVIDIA GPU na upravljačkom programu otvorenog koda nouveau — "
-"instalirajte preporučeni upravljački program za pune Vulkan performanse."
+#: src/anduinos_control_panel/gaming.py:950
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "Otkriven je NVIDIA GPU na upravljačkom programu otvorenog koda nouveau — instalirajte preporučeni upravljački program za pune Vulkan performanse."
 
-#: src/anduinos_control_panel/gaming.py:961
+#: src/anduinos_control_panel/gaming.py:963
 #, python-format
 msgid "%s (hybrid GPU switching ready)"
 msgstr "%s (spremno za hibridno prebacivanje GPU-a)"
 
-#: src/anduinos_control_panel/gaming.py:972
+#: src/anduinos_control_panel/gaming.py:974
 msgid "Standard display graphics detected."
 msgstr "Otkrivena je standardna grafika zaslona."
 
-#: src/anduinos_control_panel/gaming.py:984
+#: src/anduinos_control_panel/gaming.py:986
 #, python-format
 msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "Kontroleri PlayStation, Nintendo Switch, 8BitDo, Valve i VR (%s)."
 
-#: src/anduinos_control_panel/gaming.py:997
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"steam-devices nije instaliran. Pristup sirovim HID kontrolerima i /dev/"
-"uinput bez root ovlasti možda neće biti dostupan."
+#: src/anduinos_control_panel/gaming.py:999
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "steam-devices nije instaliran. Pristup sirovim HID kontrolerima i /dev/uinput bez root ovlasti možda neće biti dostupan."
 
-#: src/anduinos_control_panel/gaming.py:1010
+#: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
-msgstr ""
-"Napredni upravljački program za Bluetooth i vibraciju (xpadneo) je "
-"instaliran."
+msgstr "Napredni upravljački program za Bluetooth i vibraciju (xpadneo) je instaliran."
 
-#: src/anduinos_control_panel/gaming.py:1024
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
-msgstr ""
-"Neobavezna napredna podrška za Bluetooth i vibraciju za bežične kontrolere "
-"Xbox."
+#: src/anduinos_control_panel/gaming.py:1026
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgstr "Neobavezna napredna podrška za Bluetooth i vibraciju za bežične kontrolere Xbox."
 
-#: src/anduinos_control_panel/gaming.py:1029
+#: src/anduinos_control_panel/gaming.py:1031
 msgid "Optional"
 msgstr "Neobavezno"
 
-#: src/anduinos_control_panel/gaming.py:1035
+#: src/anduinos_control_panel/gaming.py:1037
 msgid "ntsync active (/dev/ntsync)"
 msgstr "ntsync aktivan (/dev/ntsync)"
 
-#: src/anduinos_control_panel/gaming.py:1037
+#: src/anduinos_control_panel/gaming.py:1039
 msgid "ntsync present (restricted permissions)"
 msgstr "ntsync prisutan (ograničene dozvole)"
 
-#: src/anduinos_control_panel/gaming.py:1039
+#: src/anduinos_control_panel/gaming.py:1041
 msgid "ntsync unavailable on this kernel"
 msgstr "ntsync nije dostupan na ovoj jezgri"
 
-#: src/anduinos_control_panel/gaming.py:1042
+#: src/anduinos_control_panel/gaming.py:1044
 #, python-format
 msgid "vm.max_map_count = %s"
 msgstr "vm.max_map_count = %s"
 
-#: src/anduinos_control_panel/gaming.py:1061
+#: src/anduinos_control_panel/gaming.py:1063
 msgid "Partial"
 msgstr "Djelomično"
 
-#: src/anduinos_control_panel/gaming.py:1090
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"Instalira izvorni 64-bitni gamemode (bez i386) i dodaje vaš račun u grupu "
-"gamemode. Odjavite se jednom nakon instalacije kako biste aktivirali ovlasti "
-"upravljača CPU-a."
+#: src/anduinos_control_panel/gaming.py:1092
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Instalira izvorni 64-bitni gamemode (bez i386) i dodaje vaš račun u grupu gamemode. Odjavite se jednom nakon instalacije kako biste aktivirali ovlasti upravljača CPU-a."
 
-#: src/anduinos_control_panel/gaming.py:1097
+#: src/anduinos_control_panel/gaming.py:1099
 msgid "Install GameMode"
 msgstr "Instaliraj GameMode"
 
-#: src/anduinos_control_panel/gaming.py:1104
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"Instalirano, ali vaš korisnički račun još nije u grupi gamemode za "
-"automatski CPU upravljač i nice dozvole."
+#: src/anduinos_control_panel/gaming.py:1106
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "Instalirano, ali vaš korisnički račun još nije u grupi gamemode za automatski CPU upravljač i nice dozvole."
 
-#: src/anduinos_control_panel/gaming.py:1113
+#: src/anduinos_control_panel/gaming.py:1115
 msgid "Grant Permissions"
 msgstr "Dodijeli dozvole"
 
-#: src/anduinos_control_panel/gaming.py:1120
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"Instalirano i vaš je račun dodan u grupu gamemode. Ponovno pokretanje nije "
-"potrebno — odjavite se i ponovno prijavite jednom kako bi sesija preuzela "
-"CPU i nice ovlasti."
+#: src/anduinos_control_panel/gaming.py:1122
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "Instalirano i vaš je račun dodan u grupu gamemode. Ponovno pokretanje nije potrebno — odjavite se i ponovno prijavite jednom kako bi sesija preuzela CPU i nice ovlasti."
 
-#: src/anduinos_control_panel/gaming.py:1126
+#: src/anduinos_control_panel/gaming.py:1128
 msgid "Sign out to finish"
 msgstr "Odjavite se za dovršetak"
 
-#: src/anduinos_control_panel/gaming.py:1130
+#: src/anduinos_control_panel/gaming.py:1132
 msgid "Sign Out…"
 msgstr "Odjavi se…"
 
-#: src/anduinos_control_panel/gaming.py:1137
+#: src/anduinos_control_panel/gaming.py:1139
 msgid "Currently boosting an active game session."
 msgstr "Trenutačno ubrzava aktivnu sesiju igre."
 
-#: src/anduinos_control_panel/gaming.py:1140
+#: src/anduinos_control_panel/gaming.py:1142
 #: src/anduinos_control_panel/wireless_region.py:631
 msgid "Active"
 msgstr "Aktivno"
 
-#: src/anduinos_control_panel/gaming.py:1144
+#: src/anduinos_control_panel/gaming.py:1146
 msgid "Ready on demand — zero idle background usage."
 msgstr "Spremno na zahtjev — bez pozadinske potrošnje u mirovanju."
 
-#: src/anduinos_control_panel/gaming.py:1169
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
-msgstr ""
-"Nije primjenjivo na ovom procesoru ili jezgri (kernel.split_lock_mitigate "
-"nije dostupan)."
+#: src/anduinos_control_panel/gaming.py:1171
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+msgstr "Nije primjenjivo na ovom procesoru ili jezgri (kernel.split_lock_mitigate nije dostupan)."
 
-#: src/anduinos_control_panel/gaming.py:1179
+#: src/anduinos_control_panel/gaming.py:1181
 msgid "Prioritizes your active desktop and games over background services."
-msgstr ""
-"Daje prednost aktivnoj radnoj površini i igrama u odnosu na pozadinske "
-"usluge."
+msgstr "Daje prednost aktivnoj radnoj površini i igrama u odnosu na pozadinske usluge."
 
-#: src/anduinos_control_panel/gaming.py:1190
+#: src/anduinos_control_panel/gaming.py:1192
 msgid "anduinos-uresourced is not installed."
 msgstr "anduinos-uresourced nije instaliran."
 
-#: src/anduinos_control_panel/gaming.py:1210
+#: src/anduinos_control_panel/gaming.py:1212
 msgid "Open"
 msgstr "Otvori"
 
-#: src/anduinos_control_panel/gaming.py:1212
+#: src/anduinos_control_panel/gaming.py:1214
 msgid "x86_64 only"
 msgstr "Samo x86_64"
 
-#: src/anduinos_control_panel/gaming.py:1286
+#: src/anduinos_control_panel/gaming.py:1288
 #, python-format
 msgid "Downloading and installing %s from Flathub…"
 msgstr "Preuzimanje i instaliranje %s s Flathuba…"
 
-#: src/anduinos_control_panel/gaming.py:1287
+#: src/anduinos_control_panel/gaming.py:1289
 #, python-format
 msgid "%s is ready."
 msgstr "%s je spreman."
 
-#: src/anduinos_control_panel/gaming.py:1322
+#: src/anduinos_control_panel/gaming.py:1324
 msgid "Installing controller permission rules (steam-devices)…"
 msgstr "Instaliranje pravila dozvola za kontrolere (steam-devices)…"
 
-#: src/anduinos_control_panel/gaming.py:1323
+#: src/anduinos_control_panel/gaming.py:1325
 msgid "Controller permission rules installed."
 msgstr "Pravila dozvola za kontrolere su instalirana."
 
-#: src/anduinos_control_panel/gaming.py:1324
+#: src/anduinos_control_panel/gaming.py:1326
 msgid "Controller permissions restored"
 msgstr "Dozvole za kontroler vraćene"
 
-#: src/anduinos_control_panel/gaming.py:1331
+#: src/anduinos_control_panel/gaming.py:1333
 msgid "Installing Feral GameMode…"
 msgstr "Instaliranje Feral GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1333
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"GameMode je instaliran i vaš je račun dodan u grupu gamemode. Ponovno "
-"pokretanje nije potrebno — odjavite se i ponovno prijavite jednom za pune "
-"ovlasti."
-
 #: src/anduinos_control_panel/gaming.py:1335
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "GameMode je instaliran i vaš je račun dodan u grupu gamemode. Ponovno pokretanje nije potrebno — odjavite se i ponovno prijavite jednom za pune ovlasti."
+
+#: src/anduinos_control_panel/gaming.py:1337
 msgid "GameMode installed — sign out to finish"
 msgstr "GameMode instaliran — odjavite se za dovršetak"
 
-#: src/anduinos_control_panel/gaming.py:1340
+#: src/anduinos_control_panel/gaming.py:1342
 msgid "Updating GameMode group membership…"
 msgstr "Ažuriranje članstva u grupi GameMode…"
 
-#: src/anduinos_control_panel/gaming.py:1342
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"Vaš je račun dodan u grupu gamemode. Ponovno pokretanje nije potrebno — "
-"odjavite se i ponovno prijavite jednom za pune ovlasti."
+#: src/anduinos_control_panel/gaming.py:1344
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Vaš je račun dodan u grupu gamemode. Ponovno pokretanje nije potrebno — odjavite se i ponovno prijavite jednom za pune ovlasti."
 
-#: src/anduinos_control_panel/gaming.py:1355
+#: src/anduinos_control_panel/gaming.py:1357
 msgid "Updating split-lock kernel setting…"
 msgstr "Ažuriranje postavke jezgre za split-lock…"
 
-#: src/anduinos_control_panel/gaming.py:1357
+#: src/anduinos_control_panel/gaming.py:1359
 msgid "Split-lock throttling disabled for gaming."
 msgstr "Split-lock ograničavanje onemogućeno za igre."
 
-#: src/anduinos_control_panel/gaming.py:1359
+#: src/anduinos_control_panel/gaming.py:1361
 msgid "Default kernel split-lock mitigation restored."
 msgstr "Vraćeno je zadano ublažavanje split-locka jezgre."
 
-#: src/anduinos_control_panel/gaming.py:1389
+#: src/anduinos_control_panel/gaming.py:1391
 msgid "Could not apply gaming setting."
 msgstr "Nije moguće primijeniti postavku za igre."
 
@@ -1384,26 +1206,16 @@ msgid "Bash Command Predictions"
 msgstr "Predviđanje naredbi u Bashu"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Predviđajte naredbe lokalno na temelju povijesti i trenutačnog konteksta. "
-"Nije potrebno preuzimanje modela ni lokalni veliki jezični model."
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Predviđajte naredbe lokalno na temelju povijesti i trenutačnog konteksta. Nije potrebno preuzimanje modela ni lokalni veliki jezični model."
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
-msgstr ""
-"Prilagodite postavke u nastavku, a zatim instalirajte komponentu za upotrebu "
-"predviđanja."
+msgstr "Prilagodite postavke u nastavku, a zatim instalirajte komponentu za upotrebu predviđanja."
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Promjene se primjenjuju u novootvorenim terminalima Basha. Spremljene "
-"postavke imaju prednost pred starim varijablama okruženja."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Promjene se primjenjuju u novootvorenim terminalima Basha. Spremljene postavke imaju prednost pred starim varijablama okruženja."
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1418,37 +1230,24 @@ msgid "Learn from command history"
 msgstr "Učenje iz povijesti naredbi"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
-msgstr ""
-"Upotrijebi povijest Basha, učestalost, direktorije i nizove naredbi za "
-"prilagodbu prijedloga."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
+msgstr "Upotrijebi povijest Basha, učestalost, direktorije i nizove naredbi za prilagodbu prijedloga."
 
 #: src/anduinos_control_panel/prediction_settings.py:59
 msgid "Remember my usage habits"
 msgstr "Zapamti moje navike korištenja"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Spremi naučene navike korištenja na ovo računalo za predviđanja nakon "
-"zatvaranja terminala. Kada je isključeno, povijest naredbi Basha i dalje se "
-"koristi."
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Spremi naučene navike korištenja na ovo računalo za predviđanja nakon zatvaranja terminala. Kada je isključeno, povijest naredbi Basha i dalje se koristi."
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Obriši spremljene podatke učenja"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Zadržava povijest Basha i vaše postavke. Ponovno otvorite postojeće "
-"terminale kako biste odbacili njihove podatke učenja u memoriji."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Zadržava povijest Basha i vaše postavke. Ponovno otvorite postojeće terminale kako biste odbacili njihove podatke učenja u memoriji."
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1468,12 +1267,8 @@ msgid "Restore Defaults"
 msgstr "Vrati zadane postavke"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"Na kraju retka pritisnite strelicu udesno ili End za prihvaćanje prijedloga. "
-"Pritisnite Enter za izvršavanje naredbe."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "Na kraju retka pritisnite strelicu udesno ili End za prihvaćanje prijedloga. Pritisnite Enter za izvršavanje naredbe."
 
 #: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
@@ -1482,9 +1277,7 @@ msgstr "Nije moguće ažurirati postavke predviđanja: {error}"
 
 #: src/anduinos_control_panel/prediction_settings.py:136
 msgid "Default settings restored. Reopen Bash terminals to apply them."
-msgstr ""
-"Zadane postavke vraćene su. Ponovno otvorite terminale Basha kako biste ih "
-"primijenili."
+msgstr "Zadane postavke vraćene su. Ponovno otvorite terminale Basha kako biste ih primijenili."
 
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Clear saved learning?"
@@ -1492,23 +1285,15 @@ msgstr "Obrisati spremljene podatke učenja?"
 
 #: src/anduinos_control_panel/prediction_settings.py:143
 msgid "Only prediction learning is removed. Your Bash command history is kept."
-msgstr ""
-"Uklanjaju se samo podaci učenja za predviđanja. Povijest naredbi Basha "
-"ostaje sačuvana."
+msgstr "Uklanjaju se samo podaci učenja za predviđanja. Povijest naredbi Basha ostaje sačuvana."
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Spremljeni podaci učenja obrisani su. Stariji terminali ne mogu ih ponovno "
-"spremiti; ponovno ih otvorite kako biste nastavili sa spremanjem."
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Spremljeni podaci učenja obrisani su. Stariji terminali ne mogu ih ponovno spremiti; ponovno ih otvorite kako biste nastavili sa spremanjem."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
-msgstr ""
-"Instalacija je dovršena. Otvorite novi terminal Basha za upotrebu "
-"predviđanja."
+msgstr "Instalacija je dovršena. Otvorite novi terminal Basha za upotrebu predviđanja."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Package installation could not be confirmed. Please retry."
@@ -1542,8 +1327,7 @@ msgstr "Održavajte sustav ažurnim"
 #: src/anduinos_control_panel/software_sources.py:630
 #: src/anduinos_control_panel/topics.py:343
 msgid "Security patches and the latest features are just a click away."
-msgstr ""
-"Sigurnosni ispravci i najnovije mogućnosti udaljeni su samo jedan klik."
+msgstr "Sigurnosni ispravci i najnovije mogućnosti udaljeni su samo jedan klik."
 
 #: src/anduinos_control_panel/software_sources.py:632
 #: src/anduinos_control_panel/software_sources.py:1242
@@ -1821,8 +1605,7 @@ msgstr "Konfigurirajte prijavu, sudo, SSH ključeve i potpisivanje u Gitu"
 
 #: src/anduinos_control_panel/topics.py:279
 msgid "Predict commands locally from history and current context"
-msgstr ""
-"Predviđajte naredbe lokalno na temelju povijesti i trenutačnog konteksta"
+msgstr "Predviđajte naredbe lokalno na temelju povijesti i trenutačnog konteksta"
 
 #: src/anduinos_control_panel/topics.py:287
 msgid "Voice Typing"
@@ -1876,61 +1659,67 @@ msgstr "Deinstaliraj aplikacije"
 msgid "Review and remove installed applications"
 msgstr "Pregledajte i uklonite instalirane aplikacije"
 
-#: src/anduinos_control_panel/topics.py:380
+#: src/anduinos_control_panel/topics.py:371
+msgid "System Apps"
+msgstr "Aplikacije sustava"
+
+#: src/anduinos_control_panel/topics.py:372
+msgid "View and safely remove preinstalled APT applications"
+msgstr "Pregledajte i sigurno uklonite predinstalirane APT aplikacije"
+
+#: src/anduinos_control_panel/topics.py:402
 msgid "Offline Update"
 msgstr "Izvanmrežno ažuriranje"
 
-#: src/anduinos_control_panel/topics.py:381
+#: src/anduinos_control_panel/topics.py:403
 msgid "Open an offline update package"
 msgstr "Otvorite paket za izvanmrežno ažuriranje"
 
-#: src/anduinos_control_panel/topics.py:390
+#: src/anduinos_control_panel/topics.py:412
 msgid "Configure private AI features that run on this device"
-msgstr ""
-"Konfigurirajte privatne značajke umjetne inteligencije koje se izvode na "
-"ovom uređaju"
+msgstr "Konfigurirajte privatne značajke umjetne inteligencije koje se izvode na ovom uređaju"
 
-#: src/anduinos_control_panel/topics.py:398
+#: src/anduinos_control_panel/topics.py:420
 msgid "Configure Bottles"
 msgstr "Konfiguriraj Bottles"
 
-#: src/anduinos_control_panel/topics.py:399
+#: src/anduinos_control_panel/topics.py:421
 msgid "Run Windows applications in compatibility environments"
 msgstr "Pokrećite aplikacije sustava Windows u okruženjima za kompatibilnost"
 
-#: src/anduinos_control_panel/topics.py:408
+#: src/anduinos_control_panel/topics.py:430
 msgid "Check gaming readiness, optional tools, and Game Mode"
 msgstr "Provjerite spremnost za igre, neobavezne alate i Način za igre"
 
-#: src/anduinos_control_panel/topics.py:435
+#: src/anduinos_control_panel/topics.py:457
 msgid "System Snapshots"
 msgstr "Snimke sustava"
 
-#: src/anduinos_control_panel/topics.py:436
+#: src/anduinos_control_panel/topics.py:458
 msgid "Create, browse, and roll back system snapshots"
 msgstr "Stvarajte i pregledavajte snimke sustava te vraćajte sustav iz njih"
 
-#: src/anduinos_control_panel/topics.py:444
+#: src/anduinos_control_panel/topics.py:466
 msgid "Recovery Environment"
 msgstr "Okruženje za oporavak"
 
-#: src/anduinos_control_panel/topics.py:445
+#: src/anduinos_control_panel/topics.py:467
 msgid "Manage the independent offline recovery environment"
 msgstr "Upravljajte zasebnim izvanmrežnim okruženjem za oporavak"
 
-#: src/anduinos_control_panel/topics.py:464
+#: src/anduinos_control_panel/topics.py:486
 msgid "Factory Reset"
 msgstr "Vraćanje na tvorničke postavke"
 
-#: src/anduinos_control_panel/topics.py:465
+#: src/anduinos_control_panel/topics.py:487
 msgid "Return system files and applications to their initial state"
 msgstr "Vratite sistemske datoteke i aplikacije u početno stanje"
 
-#: src/anduinos_control_panel/topics.py:481
+#: src/anduinos_control_panel/topics.py:503
 msgid "Back Up Home Folder"
 msgstr "Sigurnosno kopiraj osobnu mapu"
 
-#: src/anduinos_control_panel/topics.py:482
+#: src/anduinos_control_panel/topics.py:504
 msgid "Protect personal files with Deja Dup backups"
 msgstr "Zaštitite osobne datoteke sigurnosnim kopijama u aplikaciji Deja Dup"
 
@@ -1939,12 +1728,8 @@ msgid "World (Default)"
 msgstr "Svijet (zadano)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"Instalirajte anduinos-network-tweaks za automatsko postavljanje Wi-Fi "
-"regulatorne domene pri pokretanju i promjeni vremenske zone."
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "Instalirajte anduinos-network-tweaks za automatsko postavljanje Wi-Fi regulatorne domene pri pokretanju i promjeni vremenske zone."
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -1971,24 +1756,16 @@ msgid "Wireless region"
 msgstr "Bežična regija"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"Odaberite prate li Wi-Fi kanali i snaga odašiljanja vremensku zonu sustava "
-"ili koriste fiksni kod države."
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "Odaberite prate li Wi-Fi kanali i snaga odašiljanja vremensku zonu sustava ili koriste fiksni kod države."
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "Postavi automatski prema vremenskoj zoni"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"Povezuje vremensku zonu sustava radi otključavanja dopuštenih 5 GHz i 6 GHz "
-"Wi-Fi kanala."
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "Povezuje vremensku zonu sustava radi otključavanja dopuštenih 5 GHz i 6 GHz Wi-Fi kanala."
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -2003,12 +1780,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "Wi-Fi adapter kojim upravlja firmver"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"Promjene stupaju na snagu odmah bez ponovnog pokretanja. Uklonite anduinos-"
-"network-tweaks putem APT-a ako regulatorne postavke želite ručno održavati."
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "Promjene stupaju na snagu odmah bez ponovnog pokretanja. Uklonite anduinos-network-tweaks putem APT-a ako regulatorne postavke želite ručno održavati."
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2036,14 +1809,8 @@ msgstr "Neaktivno"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"Vaš bežični adapter (%s) samostalno upravlja regulatornom domenom u firmveru "
-"(na primjer Intel LAR). Promjene ovdje ažuriraju globalnu domenu sustava, "
-"ali adapter može nastaviti primjenjivati regiju koju je otkrio hardver."
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "Vaš bežični adapter (%s) samostalno upravlja regulatornom domenom u firmveru (na primjer Intel LAR). Promjene ovdje ažuriraju globalnu domenu sustava, ali adapter može nastaviti primjenjivati regiju koju je otkrio hardver."
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2071,6 +1838,4 @@ msgstr "Pronađite postavke sustava AnduinOS i upravljajte njima"
 
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
-msgstr ""
-"postavke;upravljanje;sustav;hardver;upravljački programi;računi;sigurnosna "
-"kopija;"
+msgstr "postavke;upravljanje;sustav;hardver;upravljački programi;računi;sigurnosna kopija;"

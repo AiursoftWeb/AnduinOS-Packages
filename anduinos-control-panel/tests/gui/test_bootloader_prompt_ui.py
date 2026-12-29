@@ -191,7 +191,7 @@ class BootloaderPromptUiTests(unittest.TestCase):
             ):
                 application = app.ControlPanelApplication()
                 application.set_application_id(
-                    f"com.anduinos.ControlPanel.CliTest.{expected_rc}"
+                    f"com.anduinos.ControlPanel.CliTest.Code{expected_rc}"
                 )
                 application.register(None)
                 cmd = MagicMock()

@@ -183,6 +183,8 @@ class LocalizationTests(unittest.TestCase):
             "Manage LUKS encryption, recovery keys, and TPM unlock",
             "Recovery Environment",
             "Manage the independent offline recovery environment",
+            "System Apps",
+            "View and safely remove preinstalled APT applications",
         )
         for locale, translations in self.catalogs.items():
             if not locale.startswith("en_"):

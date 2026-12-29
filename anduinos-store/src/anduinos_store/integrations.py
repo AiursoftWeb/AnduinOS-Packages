@@ -6,12 +6,13 @@ from dataclasses import dataclass
 import json
 import shutil
 import subprocess
-from typing import Callable
+from typing import Any, Callable
 
-from .models import ExerunnerMatch
+from .models import ExerunnerMatch, SystemAppItem
 
 WhichFn = Callable[[str], str | None]
 RunFn = Callable[[list[str], float], subprocess.CompletedProcess[str]]
+SpawnFn = Callable[[list[str]], Any]
 
 
 def _default_run(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
@@ -21,6 +22,17 @@ def _default_run(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[
         text=True,
         timeout=timeout,
         check=False,
+    )
+
+
+def _default_spawn(cmd: list[str]) -> subprocess.Popen[bytes]:
+    return subprocess.Popen(
+        cmd,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+        close_fds=True,
     )
 
 
@@ -108,3 +120,92 @@ def query_exe_runner(
             )
         )
     return matches
+
+
+def query_system_apps(
+    *,
+    timeout: float = 10.0,
+    which: WhichFn | None = None,
+    runner: RunFn | None = None,
+) -> tuple[list[SystemAppItem], bool]:
+    """Query `anduinos-apt-apps-manager --list-json` (zero APT imports inside App Center)."""
+    resolve = shutil.which if which is None else which
+    apt_bin = resolve("anduinos-apt-apps-manager")
+    if not apt_bin:
+        return [], False
+
+    run_fn = _default_run if runner is None else runner
+    try:
+        proc = run_fn([apt_bin, "--list-json"], timeout)
+    except Exception:
+        return [], False
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return [], False
+
+    try:
+        payload = json.loads(proc.stdout)
+    except (ValueError, TypeError):
+        return [], False
+    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+        return [], False
+
+    raw_apps = payload.get("apps")
+    if not isinstance(raw_apps, list):
+        return [], False
+
+    items: list[SystemAppItem] = []
+    for raw in raw_apps:
+        if not isinstance(raw, dict):
+            continue
+        desktop_id = str(raw.get("desktop_id") or "").strip()
+        package_name = str(raw.get("package_name") or "").strip()
+        name = str(raw.get("name") or "").strip()
+        if not desktop_id or not name:
+            continue
+        try:
+            size_bytes = max(0, int(raw.get("installed_size_bytes") or 0))
+        except (ValueError, TypeError):
+            size_bytes = 0
+        items.append(
+            SystemAppItem(
+                desktop_id=desktop_id,
+                package_name=package_name,
+                name=name,
+                summary=str(raw.get("summary") or "").strip(),
+                icon_name=str(raw.get("icon_name") or "").strip(),
+                version=str(raw.get("version") or "").strip(),
+                installed_size_bytes=size_bytes,
+                is_protected=bool(raw.get("is_protected", False)),
+                protection_reason=str(raw.get("protection_reason") or "").strip(),
+                origin=str(raw.get("origin") or "").strip(),
+                section=str(raw.get("section") or "").strip(),
+                launchable=bool(raw.get("launchable", True)),
+            )
+        )
+    return items, True
+
+
+def launch_system_apps_manager(
+    *,
+    desktop_id: str | None = None,
+    which: WhichFn | None = None,
+    spawn: SpawnFn | None = None,
+) -> tuple[bool, str]:
+    """Launch `anduinos-apt-apps-manager` detached (optionally focused on one desktop ID)."""
+    resolve = shutil.which if which is None else which
+    apt_bin = resolve("anduinos-apt-apps-manager")
+    if not apt_bin:
+        return False, "System Apps Manager is not installed"
+
+    cmd = [apt_bin]
+    clean_id = (desktop_id or "").strip()
+    if clean_id:
+        # Use `--desktop-id=VALUE` so leading-dash desktop IDs can never be misparsed as flags.
+        cmd.append(f"--desktop-id={clean_id}")
+
+    spawn_fn = _default_spawn if spawn is None else spawn
+    try:
+        spawn_fn(cmd)
+        return True, ""
+    except OSError as exc:
+        return False, str(exc)

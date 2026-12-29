@@ -40,6 +40,10 @@ class PackageContractTests(unittest.TestCase):
         ):
             self.assertNotIn(optional, deps, f"Optional companion must not be a hard Dependency: {optional}")
 
+        recs = {elem.attrib.get("Include", "") for elem in tree.findall(".//Recommend")}
+        self.assertIn("anduinos-deb-installer", recs)
+        self.assertIn("anduinos-apt-apps-manager", recs)
+
     def test_desktop_entry_brand_and_keywords(self):
         desktop = (PKG_ROOT / "data" / "com.anduinos.Store.desktop").read_text(encoding="utf-8")
         self.assertIn("Name=App Center\n", desktop)

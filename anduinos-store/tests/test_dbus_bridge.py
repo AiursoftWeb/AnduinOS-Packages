@@ -251,6 +251,18 @@ class DesktopPreflightClassifierTests(unittest.TestCase):
         bridge.handle_action("set-mode", ["updates"])
         self.assertEqual(spawned[-1], ["/usr/bin/anduinos-store", "--page", "installed"])
 
+        # system-apps falls back to discover when apt-apps-manager is absent
+        bridge.handle_action("set-mode", ["system-apps"])
+        self.assertEqual(spawned[-1], ["/usr/bin/anduinos-store", "--page", "discover"])
+
+        bridge_with_apt = OrgGnomeSoftwareBridge(
+            which_fn=lambda c: "/usr/bin/anduinos-apt-apps-manager" if c == "anduinos-apt-apps-manager" else None,
+            spawn_fn=lambda cmd: spawned.append(cmd),
+            store_exe="/usr/bin/anduinos-store",
+        )
+        bridge_with_apt.handle_action("set-mode", ["system-apps"])
+        self.assertEqual(spawned[-1], ["/usr/bin/anduinos-store", "--page", "system_apps"])
+
         bridge.handle_action("search", ["photoshop"])
         self.assertEqual(spawned[-1], ["/usr/bin/anduinos-store", "--search-gui", "photoshop"])
 

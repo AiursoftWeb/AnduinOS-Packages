@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.6.0-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.7.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -17,8 +17,8 @@
     <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
     <!-- Step 09: take over org.gnome.Software D-Bus bridge & desktop identity.
          Companion Recommends are added progressively once each package lands in
-         the repository (Step 11: anduinos-deb-installer; Steps 13/16:
-         anduinos-apt-apps-manager, anduinos-system-updater). -->
+         the repository (Step 11: anduinos-deb-installer; Step 13:
+         anduinos-apt-apps-manager; Step 16: anduinos-system-updater). -->
     <Conflicts>gnome-software</Conflicts>
     <Replaces>gnome-software</Replaces>
   </PropertyGroup>
@@ -36,6 +36,7 @@
     <Dependency Include="gir1.2-adw-1" />
     <Dependency Include="flatpak" />
     <Recommend Include="anduinos-deb-installer" />
+    <Recommend Include="anduinos-apt-apps-manager" />
   </ItemGroup>
 
   <ItemGroup>
@@ -60,6 +61,7 @@
     <IncludeFile Include="src/anduinos_store/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_store/widgets.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/discover.py" Target="/usr/lib/python3/dist-packages/anduinos_store/discover.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/installed_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/installed_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/system_apps_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/system_apps_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_store/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/window.py" Target="/usr/lib/python3/dist-packages/anduinos_store/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
