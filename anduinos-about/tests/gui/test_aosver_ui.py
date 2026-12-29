@@ -120,7 +120,8 @@ class AosverGuiTests(unittest.TestCase):
                 self.assertIsNotNone(win.ok_button)
                 labels = _all_labels(win)
                 self.assertIn("AnduinOS 2", labels)
-                self.assertTrue(any("built on open-source software" in t for t in labels))
+                self.assertTrue(any("GPLv3 open source" in t for t in labels))
+                self.assertTrue(any("security updates" in t for t in labels))
 
                 # Clicking Upgrade opens the focused modal activation dialog
                 dialog = win.open_activation_dialog()
