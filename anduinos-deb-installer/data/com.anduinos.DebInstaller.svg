@@ -1,30 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4f8ef7"/>
-      <stop offset="55%" stop-color="#3568d4"/>
-      <stop offset="100%" stop-color="#2246a6"/>
-    </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#dce9ff" stop-opacity="0.90"/>
-    </linearGradient>
+    <clipPath id="deb-glass-v2">
+      <rect x="13" y="15" width="44" height="40" rx="8"/>
+    </clipPath>
+    <filter id="deb-blur-v2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
   </defs>
-  <rect x="10" y="16" width="108" height="102" rx="26" fill="#17327a"/>
-  <rect x="10" y="10" width="108" height="102" rx="26" fill="url(#bg)"/>
-  <rect x="10" y="10" width="108" height="102" rx="26" fill="url(#sheen)"/>
-  <rect x="11" y="11" width="106" height="100" rx="25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-  <!-- Stylized isometric package crate + downward install arrow -->
-  <path d="M64 28 L94 43 L64 58 L34 43 Z" fill="url(#boxTop)"/>
-  <path d="M34 46 L62 60 L62 92 L34 78 Z" fill="#ffffff" fill-opacity="0.72"/>
-  <path d="M94 46 L66 60 L66 92 L94 78 Z" fill="#c7ddff" fill-opacity="0.82"/>
-  <!-- Crisp install arrow accent badge -->
-  <circle cx="90" cy="86" r="18" fill="#1b3a8a" fill-opacity="0.92"/>
-  <circle cx="90" cy="86" r="16" fill="#34d399"/>
-  <path d="M90 77 v14 m-6 -5 l6 6 l6 -6" fill="none" stroke="#0b291e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm Amber-Orange parcel box back plate -->
+  <rect x="7" y="8" width="44" height="40" rx="8" fill="#f5821f"/>
+  <!-- Parcel top sealing tape tab -->
+  <rect x="23.5" y="8" width="11" height="9.5" rx="1.8" fill="#ffd08a" fill-opacity="0.92"/>
+  <!-- Subtle warm coral accent glow peek bottom-left -->
+  <circle cx="15" cy="46" r="8" fill="#ea580c" fill-opacity="0.7"/>
+  <!-- Frosted acrylic package card breaking out right & bottom -->
+  <rect x="13" y="15" width="44" height="40" rx="8" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped warm amber color bleed through frosted glass -->
+  <g clip-path="url(#deb-glass-v2)">
+    <rect x="7" y="8" width="44" height="40" rx="8" fill="#f5821f" fill-opacity="0.58" filter="url(#deb-blur-v2)"/>
+    <circle cx="15" cy="46" r="10" fill="#ea580c" fill-opacity="0.34" filter="url(#deb-blur-v2)"/>
+  </g>
+  <!-- Crisp 1.25px pure white inner bevel rim -->
+  <rect x="13.75" y="15.75" width="42.5" height="38.5" rx="7.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Bold centered isometric package cube emblem (local .deb package, no download badge!) -->
+  <path d="M35 23.2L45.5 29v12L35 46.8 24.5 41V29z" fill="#f5821f" fill-opacity="0.16"/>
+  <g fill="none" stroke="#d96b10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 23.2L45.5 29v12L35 46.8 24.5 41V29z"/>
+    <path d="M24.5 29L35 34.8 45.5 29"/>
+    <path d="M35 34.8v12"/>
+  </g>
 </svg>

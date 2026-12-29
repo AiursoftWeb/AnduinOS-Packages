@@ -1,0 +1,34 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="r3-glass">
+      <path d="M40.5 20.5l16 5.6v12.2c0 10.2-6.5 17.4-16 20.8-9.5-3.4-16-10.6-16-20.8V26.1l16-5.6z"/>
+    </clipPath>
+    <filter id="r3-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+    <linearGradient id="r3-fort" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <!-- Sculpted Fortress Battlement Wall (3 crisp merlons along top edge - unmistakable fortress/firewall silhouette!) -->
+  <path d="M9 10h9a2 2 0 0 1 2 2v5h5v-5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v5h5v-5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v30a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V12a2 2 0 0 1 2-2z" fill="url(#r3-fort)"/>
+  <!-- Subtle architectural gate arch + brick seams on the fortress wall -->
+  <path d="M16 48V35a5.5 5.5 0 0 1 11 0v13z" fill="#7f1d1d" fill-opacity="0.32"/>
+  <rect x="11" y="23" width="12" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.32"/>
+  <rect x="27" y="23" width="16" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.26"/>
+  <!-- Ambient shadow behind frosted shield -->
+  <path d="M41 21.8l16 5.6v12.2c0 10.2-6.5 17.4-16 20.8-9.5-3.4-16-10.6-16-20.8V27.4l16-5.6z" fill="#000000" fill-opacity="0.18" filter="url(#r3-blur)"/>
+  <!-- Breakout Frosted Acrylic Shield overlapping bottom-right -->
+  <path d="M40.5 20.5l16 5.6v12.2c0 10.2-6.5 17.4-16 20.8-9.5-3.4-16-10.6-16-20.8V26.1l16-5.6z" fill="#f9fafb" fill-opacity="0.93"/>
+  <!-- Clipped fortress crimson + subtle sapphire security bleed -->
+  <g clip-path="url(#r3-glass)">
+    <rect x="7" y="10" width="43" height="38" fill="url(#r3-fort)" fill-opacity="0.62" filter="url(#r3-blur)"/>
+  </g>
+  <!-- Crisp 1.25px pure white shield inner bevel rim -->
+  <path d="M40.5 21.6l14.9 5.2v11.5c0 9.4-5.9 16.1-14.9 19.3-9-3.2-14.9-9.9-14.9-19.3V26.8l14.9-5.2z" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.95"/>
+  <!-- Crisp geometric padlock / shield emblem inside frosted shield -->
+  <path d="M36.8 37.2v-2.4a3.7 3.7 0 1 1 7.4 0v2.4" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="34.5" y="37" width="12" height="9" rx="2.6" fill="#dc2626"/>
+  <circle cx="40.5" cy="41.5" r="1.4" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="swap-glass">
+      <rect x="11" y="18" width="47" height="30" rx="7"/>
+    </clipPath>
+    <filter id="swap-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+  </defs>
+  <!-- Iconic golden RAM edge-connector contact pins protruding below -->
+  <g fill="#f59e0b">
+    <rect x="16" y="45" width="4.5" height="9" rx="1.6"/>
+    <rect x="23" y="45" width="4.5" height="9" rx="1.6"/>
+    <rect x="36.5" y="45" width="4.5" height="9" rx="1.6"/>
+    <rect x="43.5" y="45" width="4.5" height="9" rx="1.6"/>
+    <rect x="50.5" y="45" width="4.5" height="9" rx="1.6"/>
+  </g>
+  <!-- Saturated Deep Azure-Cyan PCB back board shifted top-left -->
+  <rect x="6" y="11" width="47" height="30" rx="7" fill="#0284c7"/>
+  <!-- Vibrant Indigo accent chip peeking top-left -->
+  <rect x="10" y="14" width="12" height="10" rx="2.5" fill="#4f46e5" fill-opacity="0.8"/>
+  <!-- Frosted Acrylic horizontal RAM body breaking out right & bottom -->
+  <rect x="11" y="18" width="47" height="30" rx="7" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped azure + indigo + golden pin bleed -->
+  <g clip-path="url(#swap-glass)">
+    <rect x="6" y="11" width="47" height="30" rx="7" fill="#0284c7" fill-opacity="0.56" filter="url(#swap-blur)"/>
+    <rect x="16" y="43" width="38" height="8" fill="#f59e0b" fill-opacity="0.4" filter="url(#swap-blur)"/>
+  </g>
+  <!-- Crisp 1.25px pure white inner bevel rim -->
+  <rect x="11.75" y="18.75" width="45.5" height="28.5" rx="6.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Three sleek silicon DRAM bank blocks inside the frosted acrylic stick -->
+  <rect x="17.5" y="25" width="9" height="15.5" rx="2.6" fill="#0284c7"/>
+  <rect x="30" y="25" width="9" height="15.5" rx="2.6" fill="#0ea5e9"/>
+  <rect x="42.5" y="25" width="9" height="15.5" rx="2.6" fill="#14b8a6"/>
+  <!-- Tiny crisp horizontal swap/activity accents on DRAM banks -->
+  <rect x="19.5" y="28" width="5" height="2.2" rx="1.1" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="32" y="28" width="5" height="2.2" rx="1.1" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="44.5" y="28" width="5" height="2.2" rx="1.1" fill="#ffffff" fill-opacity="0.7"/>
+</svg>

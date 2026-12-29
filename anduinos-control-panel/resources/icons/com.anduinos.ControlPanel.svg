@@ -1,1 +1,34 @@
-<svg width="64" height="64" viewBox="0 0 16.933 16.933" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 -280.07)"><rect x="1.587" y="282.18" width="13.758" height="12.7" rx="2.116" ry="2.116" fill="#38a0d4" paint-order="stroke markers fill"/><g transform="rotate(90 .132 -.132)"><rect x="284.56" y="-11.112" width="8.467" height=".529" ry=".265" fill="#fff" opacity=".75" paint-order="stroke markers fill"/><circle cx="290.38" cy="-10.848" r="1.058" fill="#fff" paint-order="stroke markers fill"/><rect x="284.56" y="-6.879" width="8.467" height=".529" ry=".265" fill="#fff" opacity=".75" paint-order="stroke markers fill"/><circle cx="286.95" cy="-6.615" r="1.587" opacity=".25" paint-order="markers stroke fill"/><circle cx="286.95" cy="-6.615" r="1.058" fill="#fff" paint-order="markers stroke fill"/></g></g></svg>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="cp-glass">
+      <rect x="12" y="16" width="46" height="36" rx="8"/>
+    </clipPath>
+    <filter id="cp-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
+  </defs>
+  <!-- Saturated Ocean Blue landscape back plate shifted top-left -->
+  <rect x="6" y="10" width="45" height="36" rx="8" fill="#198ee6"/>
+  <!-- Teal accent orb peeking bottom-left behind glass -->
+  <circle cx="15" cy="44" r="8.5" fill="#14b8a6" fill-opacity="0.92"/>
+  <!-- Frosted acrylic landscape control panel breaking out right & bottom -->
+  <rect x="12" y="16" width="46" height="36" rx="8" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped ocean-blue + teal acrylic bleed -->
+  <g clip-path="url(#cp-glass)">
+    <rect x="6" y="10" width="45" height="36" rx="8" fill="#198ee6" fill-opacity="0.56" filter="url(#cp-blur)"/>
+    <circle cx="15" cy="44" r="11" fill="#14b8a6" fill-opacity="0.45" filter="url(#cp-blur)"/>
+    <circle cx="50" cy="43" r="10" fill="#6366f1" fill-opacity="0.22" filter="url(#cp-blur)"/>
+  </g>
+  <!-- Crisp 1.25px pure white inner bevel rim -->
+  <rect x="12.75" y="16.75" width="44.5" height="34.5" rx="7.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Top precision slider track (bright azure active bar + knob) -->
+  <rect x="20.5" y="25.5" width="29" height="4" rx="2" fill="#cbd5e1" fill-opacity="0.88"/>
+  <rect x="20.5" y="25.5" width="19" height="4" rx="2" fill="#198ee6"/>
+  <circle cx="40.5" cy="27.5" r="5.3" fill="#198ee6"/>
+  <circle cx="40.5" cy="27.5" r="2.2" fill="#ffffff"/>
+  <!-- Bottom precision slider track (vibrant teal active bar + knob) -->
+  <rect x="20.5" y="38.5" width="29" height="4" rx="2" fill="#cbd5e1" fill-opacity="0.88"/>
+  <rect x="20.5" y="38.5" width="9" height="4" rx="2" fill="#0d9488"/>
+  <circle cx="29.5" cy="40.5" r="5.3" fill="#0d9488"/>
+  <circle cx="29.5" cy="40.5" r="2.2" fill="#ffffff"/>
+</svg>

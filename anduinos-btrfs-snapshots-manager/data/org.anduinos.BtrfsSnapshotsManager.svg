@@ -1,34 +1,35 @@
-<?xml version="1.0"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 16.933 16.933">
-  <rect x="1.852" y="1.587" width="12.7" height="13.229" rx="2.117" ry="2.117" fill="#5494de" style="paint-order:stroke fill markers"/>
-  <rect x="1.852" y="10.319" width="12.7" height=".529" rx="0" ry="0" opacity=".15" style="paint-order:stroke fill markers"/>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="clock-shadow" x="-.3" y="-.3" width="1.6" height="1.7">
-      <feGaussianBlur in="SourceAlpha" stdDeviation=".28"/>
-      <feOffset dy=".3"/>
-      <feComponentTransfer>
-        <feFuncA type="linear" slope=".3"/>
-      </feComponentTransfer>
-      <feMerge>
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <clipPath id="bt1-glass">
+      <circle cx="38.5" cy="38.5" r="19"/>
+    </clipPath>
+    <filter id="bt1-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.2"/>
     </filter>
   </defs>
-  <circle cx="12.17" cy="12.17" r="4.15" fill="#397fc9" stroke="#fff" stroke-opacity=".2" stroke-width=".18" filter="url(#clock-shadow)"/>
-  <rect x="1.852" y="5.556" width="12.7" height=".529" rx="0" ry="0" opacity=".15" style="paint-order:stroke fill markers"/>
-  <circle cx="12.435" cy="3.969" r=".529" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <circle cx="10.319" cy="3.969" r=".529" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <rect x="3.439" y="3.704" width="5.027" height=".529" rx=".265" ry=".265" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <path transform="scale(.26458)" d="M38.951 29A2 2 0 0 0 37 31a2 2 0 0 0 .57 1.398 16 16 0 0 1 3.42-1.595A2 2 0 0 0 39 29a2 2 0 0 0-.049 0zm8 0a2 2 0 0 0-1.691 1.016 16 16 0 0 1 .738-.018 16 16 0 0 1 2.857.258A2 2 0 0 0 47 29a2 2 0 0 0-.049 0z" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <rect x="3.439" y="7.937" width="5.027" height=".529" rx=".265" ry=".265" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <path transform="scale(.26458)" d="M14 46c-.554 0-1 .446-1 1s.446 1 1 1h16.123a16 16 0 0 1-.125-2H14z" fill="#fff" opacity=".35" style="paint-order:stroke fill markers"/>
-  <g transform="translate(6.074 6.074) scale(.72)" fill="#fff">
-    <path d="m3.704 8.463a4.763 4.763 0 0 0 4.763 4.763c.158-.199.158-.41 0-.635a4.127 4.127 0 0 1-4.128-4.128z" opacity=".5"/>
-    <path d="m8.467 3.7a4.762 4.762 0 0 0-4.763 4.763h.635a4.127 4.127 0 0 1 8.255 0 4.127 4.127 0 0 1-4.127 4.128v.635a4.762 4.762 0 0 0 0-9.525z"/>
-    <path d="m3.882 7.193a4.762 4.762 0 0 0-.178 1.27 4.762 4.762 0 0 0 .291 1.63l1.932-2.9z"/>
-    <rect x="8.202" y="5.29" width=".529" height="3.175" ry=".265" opacity=".9"/>
-    <rect transform="matrix(.70711 -.70711 -.70711 -.70711 0 0)" x="-.1306" y="-15.281" width=".265" height="3.175" opacity=".55"/>
-    <circle cx="8.467" cy="8.46" r=".529"/>
+  <!-- Tri-color staggered CoW snapshot layers (Indigo -> Sky Azure -> Emerald = rich time progression!) -->
+  <rect x="6" y="7" width="38" height="14" rx="5" fill="#6366f1"/>
+  <rect x="10" y="23" width="38" height="14" rx="5" fill="#0ea5e9"/>
+  <rect x="6" y="39" width="36" height="14" rx="5" fill="#10b981"/>
+  <!-- Crisp pill highlights on each snapshot layer -->
+  <rect x="12" y="12.5" width="12" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="16" y="28.5" width="10" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="12" y="44.5" width="12" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <!-- Soft ambient shadow beneath circular frosted lens -->
+  <circle cx="39" cy="39.5" r="19.3" fill="#000000" fill-opacity="0.16" filter="url(#bt1-blur)"/>
+  <!-- Breakout Frosted Acrylic Circular Time-Rewind Lens -->
+  <circle cx="38.5" cy="38.5" r="19" fill="#f9fafb" fill-opacity="0.92"/>
+  <!-- Clipped tri-color prism bleed (indigo + sky + emerald glowing softly through glass!) -->
+  <g clip-path="url(#bt1-glass)">
+    <rect x="6" y="7" width="38" height="14" rx="5" fill="#6366f1" fill-opacity="0.62" filter="url(#bt1-blur)"/>
+    <rect x="10" y="23" width="38" height="14" rx="5" fill="#0ea5e9" fill-opacity="0.66" filter="url(#bt1-blur)"/>
+    <rect x="6" y="39" width="36" height="14" rx="5" fill="#10b981" fill-opacity="0.68" filter="url(#bt1-blur)"/>
   </g>
+  <!-- Crisp 1.25px pure white circular bevel rim -->
+  <circle cx="38.5" cy="38.5" r="18.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.95"/>
+  <!-- High-contrast dual-tone counter-clockwise rewind ring + warm amber clock hand -->
+  <path d="M28.6 35.2a10.4 10.4 0 1 1 1.5 9.8" fill="none" stroke="#4f46e5" stroke-width="2.9" stroke-linecap="round"/>
+  <path d="M27.3 30.6v5h5" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.5 32.5v6.2l4.4 2.5" fill="none" stroke="#0d9488" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38.5" cy="38.7" r="2" fill="#f59e0b"/>
 </svg>
