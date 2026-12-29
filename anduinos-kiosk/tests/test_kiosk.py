@@ -11,6 +11,9 @@ import unittest
 import xml.etree.ElementTree as ET
 import zipfile
 
+from unittest import mock
+
+from anduinos_kiosk.helper import _check_kiosk_user_can_read
 from anduinos_kiosk.ppt import patch_odp, patch_pptx, prepare_presentation_copy
 
 from anduinos_kiosk.config import (
@@ -513,6 +516,21 @@ class SystemOpsTests(unittest.TestCase):
 
             copied = prepare_presentation_copy(src, seconds=4, loop=True, work_dir=Path(tmp) / "work")
             self.assertTrue(copied.is_file())
+
+    def test_kiosk_helper_preflight_checks_target_file_existence_and_readability(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = str(Path(tmp) / "missing.pptx")
+            with self.assertRaises(RuntimeError):
+                _check_kiosk_user_can_read("kiosk", missing)
+
+            real_file = Path(tmp) / "private.pptx"
+            real_file.write_bytes(b"test")
+            with mock.patch("os.geteuid", return_value=0), \
+                 mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 1)):
+                with self.assertRaises(PermissionError) as ctx:
+                    _check_kiosk_user_can_read("kiosk", str(real_file))
+                self.assertIn("cannot read", str(ctx.exception))
+                self.assertIn("/home/kiosk/", str(ctx.exception))
 
 
 if __name__ == "__main__":

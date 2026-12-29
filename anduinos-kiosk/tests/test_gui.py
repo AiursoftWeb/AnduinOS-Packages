@@ -142,6 +142,16 @@ class KioskGuiTests(unittest.TestCase):
             win._ppt_loop_row.set_active(False)
             self.assertIn("--no-loop", win._prim_cmd_row.get_text())
 
+            # Declining missing LibreOffice prompt reverts Step 3 card back to previous selection
+            win._on_select_launch_type(win._launch_buttons["web"], "web")
+            self.assertEqual(win.cfg.recipe.kind, "web")
+            with mock.patch("anduinos_kiosk.gui.detect_libreoffice_installed", return_value=False), \
+                 mock.patch.object(win, "_prompt_install_dep") as mock_prompt:
+                win._on_select_launch_type(win._launch_buttons["ppt"], "ppt")
+                mock_prompt.assert_called_once_with(
+                    "libreoffice", "LibreOffice Impress", revert_kind="web"
+                )
+
             # Selecting Custom Command hides redundant recipe stack & auto-expands Execution Primitives
             win._on_select_launch_type(win._launch_buttons["custom"], "custom")
             self.assertFalse(win._target_stack.get_visible())
