@@ -16,6 +16,7 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 import anduinos_kiosk.i18n as kiosk_i18n  # noqa: E402
 from anduinos_kiosk.exit_dialog import EXIT_DIALOG_CSS, KioskExitDialogApp  # noqa: E402
 from anduinos_kiosk.gui import GLASS_CSS, WIZARD_STAGES, KioskApplication, KioskWindow  # noqa: E402
+from anduinos_kiosk.system_ops import InstalledApp  # noqa: E402
 
 BANNED_V13_SELECTORS = (
     "overlay-split-view > border",
@@ -70,7 +71,9 @@ class KioskGuiTests(unittest.TestCase):
             self.assertIsInstance(win._nav_list, Gtk.ListBox)
             self.assertTrue(win._nav_list.has_css_class("navigation-sidebar"))
             self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
+            self.assertEqual(len(WIZARD_STAGES), 5)
             self.assertEqual(len(win._preset_buttons), 5)
+            self.assertEqual(len(win._launch_buttons), 7)
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
@@ -94,15 +97,20 @@ class KioskGuiTests(unittest.TestCase):
             self.assertFalse(win._primitives_expander.get_expanded())
             self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
 
-            # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers
+            # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers & picks custom card
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
             self.assertTrue(win._adv_expander.get_expanded())
             self.assertTrue(win._primitives_expander.get_expanded())
+            self.assertTrue(win._launch_buttons["custom"].has_css_class("is-selected"))
+            self.assertFalse(win._target_stack.get_visible())
 
-            # Recipe -> primitive live compilation (Photo Slideshow)
+            # Step 3 -> Step 4: 7-card launch picker + details live compilation (Photo Slideshow)
             win._go_step(2)
-            photo_idx = win._target_type_keys.index("photo")
-            win._target_type_row.set_selected(photo_idx)
+            with mock.patch("anduinos_kiosk.gui.detect_mpv_installed", return_value=True):
+                win._on_select_launch_type(win._launch_buttons["photo"], "photo")
+            self.assertTrue(win._launch_buttons["photo"].has_css_class("is-selected"))
+            self.assertTrue(win._target_stack.get_visible())
+            win._go_step(3)
             win._media_dir_row.set_text("/home/kiosk/Photos")
             win._photo_seconds_row.set_value(10)
             self.assertEqual(win.cfg.session, "kiosk")
@@ -110,11 +118,116 @@ class KioskGuiTests(unittest.TestCase):
             self.assertIn("--image-display-duration=10", win.cfg.command)
             self.assertIn("/home/kiosk/Photos", win._prim_cmd_row.get_text())
 
+            # Selecting Custom Command hides redundant recipe stack & auto-expands Execution Primitives
+            win._on_select_launch_type(win._launch_buttons["custom"], "custom")
+            self.assertFalse(win._target_stack.get_visible())
+            self.assertTrue(win._primitives_expander.get_expanded())
+            win._prim_cmd_row.set_text("/usr/games/gnome-chess")
+            self.assertEqual(win.cfg.command, ["/usr/games/gnome-chess"])
+            self.assertEqual(win.cfg.recipe.custom_command, "/usr/games/gnome-chess")
+
             # Manual primitive override: selecting Desktop Only forces desktop session & disables command entry
             win._launch_mode_combo.set_selected(win._launch_mode_keys.index("none"))
             self.assertEqual(win.cfg.session, "desktop")
             self.assertEqual(win.cfg.launch_mode, "none")
             self.assertFalse(win._prim_cmd_row.get_sensitive())
+            win.close()
+
+    def test_sleep_policy_combo_hides_battery_option_on_desktops(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to never
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertEqual(win._sleep_policy_keys, ["normal", "never"])
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "never")
+            win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("normal"))
+            cfg = win._collect_cfg_from_ui(require_pw=False)
+            self.assertFalse(cfg.power.inhibit_idle_ac)
+            self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
+        # Laptop / handheld with battery -> 3 options including ac_only
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.has_battery", return_value=True):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            self.assertEqual(win._sleep_policy_keys, ["normal", "ac_only", "never"])
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "ac_only")
+            cfg = win._collect_cfg_from_ui(require_pw=False)
+            self.assertTrue(cfg.power.inhibit_idle_ac)
+            self.assertTrue(cfg.power.allow_battery_sleep)
+            win.close()
+
+    def test_step4_inline_validation_auto_https_and_step5_ux_polish(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.list_non_sudo_users", return_value=[]):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+
+            # Step 5 hides greyed-out user dropdown when no non-sudo users exist
+            self.assertFalse(win._user_combo.get_visible())
+            self.assertTrue(win._create_user_expander.get_expanded())
+
+            # Step 4 blocks Next on empty URL, then auto-prepends https:// for bare hostname
+            win._on_select_launch_type(win._launch_buttons["web"], "web")
+            win._go_step(3)
+            win._url_row.set_text("")
+            win._on_next(win._next_btn)
+            self.assertEqual(win._step_index, 3)
+            self.assertTrue(win._url_row.has_css_class("error"))
+
+            win._url_row.set_text("grafana.local:3000")
+            self.assertFalse(win._url_row.has_css_class("error"))
+            win._on_next(win._next_btn)
+            self.assertEqual(win._step_index, 4)
+            self.assertEqual(win._url_row.get_text(), "https://grafana.local:3000")
+
+            # Live password length & match icons on Step 5
+            win._exit_pw_row.set_text("12")
+            self.assertTrue(win._pw_len_icon.get_visible())
+            self.assertTrue(win._pw_len_icon.has_css_class("kiosk-err-icon"))
+            win._exit_pw_row.set_text("123456")
+            self.assertTrue(win._pw_len_icon.has_css_class("kiosk-ok-icon"))
+            win._exit_pw_confirm_row.set_text("1234")
+            self.assertTrue(win._pw_match_icon.has_css_class("kiosk-err-icon"))
+            win._exit_pw_confirm_row.set_text("123456")
+            self.assertTrue(win._pw_match_icon.has_css_class("kiosk-ok-icon"))
+            win.close()
+
+    def test_steam_big_picture_switch_only_visible_for_steam_app(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        fake_apps = [
+            InstalledApp("nm-connection-editor.desktop", "Advanced Network Configuration", ("nm-connection-editor",), ""),
+            InstalledApp("com.valvesoftware.Steam.desktop", "Steam", ("flatpak", "run", "com.valvesoftware.Steam"), "", True),
+            InstalledApp("org.gnome.Chess.desktop", "GNOME Chess", ("/usr/games/gnome-chess",), ""),
+        ]
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
+             mock.patch("anduinos_kiosk.gui.list_installed_apps", return_value=fake_apps):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            win._on_select_launch_type(win._launch_buttons["app"], "app")
+            win._go_step(3)
+
+            # Non-Steam app -> Steam Big Picture switch MUST be hidden
+            win._app_combo.set_selected(0)
+            self.assertFalse(win._steam_tenfoot_row.get_visible())
+            self.assertEqual(win.cfg.command, ["nm-connection-editor"])
+
+            # Steam app -> Steam Big Picture switch visible & appends -tenfoot
+            win._app_combo.set_selected(1)
+            self.assertTrue(win._steam_tenfoot_row.get_visible())
+            self.assertIn("-tenfoot", win.cfg.command)
+
+            # Switching back to GNOME Chess hides it again
+            win._app_combo.set_selected(2)
+            self.assertFalse(win._steam_tenfoot_row.get_visible())
+            self.assertEqual(win.cfg.command, ["/usr/games/gnome-chess"])
+
+            # Gaming Device preset auto-selects Steam when installed
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._app_combo.get_selected(), 1)
+            self.assertTrue(win._steam_tenfoot_row.get_visible())
             win.close()
 
     def test_zero_css_graceful_degradation(self) -> None:
@@ -131,7 +244,7 @@ class KioskGuiTests(unittest.TestCase):
             # Structural outer margins live on GTK widgets, never exclusively in CSS padding
             self.assertGreater(sidebar.get_margin_start(), 0)
             self.assertGreater(sidebar.get_margin_end(), 0)
-            win._go_step(3)
+            win._go_step(4)
             self.assertTrue(win._enable_btn.get_visible())
             win.close()
 
@@ -169,7 +282,7 @@ class KioskGuiTests(unittest.TestCase):
                 )
                 with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
                     win = KioskWindow(app, bypass_payment=True, force_active_view=False)
-                    for step_idx in (1, 2, 3):
+                    for step_idx in (1, 2, 3, 4):
                         win._go_step(step_idx)
                     win.close()
         finally:
