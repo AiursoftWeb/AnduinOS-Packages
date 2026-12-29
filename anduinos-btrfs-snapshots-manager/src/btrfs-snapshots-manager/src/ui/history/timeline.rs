@@ -180,12 +180,12 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     paned.set_shrink_end_child(false);
     paned.set_resize_start_child(false);
     paned.set_resize_end_child(true);
-    paned.set_position(450);
+    paned.set_position(380);
 
     // Left glass card: Version timeline list
     let left_card = gtk::Box::new(gtk::Orientation::Vertical, 0);
     left_card.add_css_class("bsm-card");
-    left_card.set_width_request(340);
+    left_card.set_width_request(310);
     left_card.set_margin_end(8);
     left_card.set_vexpand(true);
 
@@ -270,11 +270,9 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     open_temp_btn.add_css_class("bsm-btn-secondary");
     open_temp_btn.set_visible(target.kind == HistoryTargetKind::File);
     open_temp_btn.set_sensitive(false);
-    let browse_folder_btn = gtk::Button::with_label(&match target.kind {
-        HistoryTargetKind::File => tr("Browse Folder at This Time"),
-        HistoryTargetKind::Directory => tr("Browse Folder"),
-    });
+    let browse_folder_btn = gtk::Button::with_label(&tr("Browse Folder at This Time"));
     browse_folder_btn.add_css_class("bsm-btn-secondary");
+    browse_folder_btn.set_visible(target.kind == HistoryTargetKind::File);
     browse_folder_btn.set_sensitive(false);
     right_head.append(&preview_kicker);
     right_head.append(&open_temp_btn);
@@ -293,11 +291,11 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     let empty_preview = gtk::Box::new(gtk::Orientation::Vertical, 8);
     empty_preview.set_valign(gtk::Align::Center);
     empty_preview.set_halign(gtk::Align::Center);
-    let empty_preview_icon = gtk::Image::from_icon_name("document-open-recent-symbolic");
+    let empty_preview_icon = gtk::Image::from_icon_name("document-properties-symbolic");
     empty_preview_icon.set_pixel_size(36);
     empty_preview_icon.add_css_class("dim-label");
     let empty_preview_label = gtk::Label::new(Some(&tr(
-        "Choose a snapshot version on the left to inspect it.",
+        "Choose a snapshot version from the timeline to inspect it.",
     )));
     empty_preview_label.add_css_class("dim-label");
     empty_preview.append(&empty_preview_icon);
@@ -388,16 +386,19 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     detail_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     right_inner.append(&detail_title);
 
-    let meta_row = gtk::Box::new(gtk::Orientation::Horizontal, 18);
+    let meta_row = gtk::Box::new(gtk::Orientation::Horizontal, 14);
     let detail_size = gtk::Label::new(None);
     detail_size.add_css_class("caption");
     detail_size.add_css_class("dim-label");
+    detail_size.set_ellipsize(gtk::pango::EllipsizeMode::End);
     let detail_modified = gtk::Label::new(None);
     detail_modified.add_css_class("caption");
     detail_modified.add_css_class("dim-label");
+    detail_modified.set_ellipsize(gtk::pango::EllipsizeMode::End);
     let detail_snapshot_time = gtk::Label::new(None);
     detail_snapshot_time.add_css_class("caption");
     detail_snapshot_time.add_css_class("dim-label");
+    detail_snapshot_time.set_ellipsize(gtk::pango::EllipsizeMode::End);
     meta_row.append(&detail_size);
     meta_row.append(&detail_modified);
     meta_row.append(&detail_snapshot_time);
@@ -440,6 +441,7 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     let progress_label = gtk::Label::new(Some(&tr("Recovering files…")));
     progress_label.add_css_class("caption");
     progress_label.set_halign(gtk::Align::Start);
+    progress_label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
     let progress_bar = gtk::ProgressBar::new();
     progress_bar.set_hexpand(true);
     progress_box.append(&progress_label);
@@ -453,6 +455,7 @@ fn build_timeline_window(app: &adw::Application, target: HistoryTarget) -> (adw:
     let done_label = gtk::Label::new(None);
     done_label.add_css_class("caption");
     done_label.set_halign(gtk::Align::Start);
+    done_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
     let done_open_btn = gtk::Button::with_label(&tr("Open in Files"));
     done_open_btn.add_css_class("bsm-btn-secondary");
     done_box.append(&done_icon);
@@ -933,11 +936,7 @@ fn build_version_row(version: &TargetVersion) -> gtk::ListBoxRow {
         .format("%Y-%m-%d %H:%M")
         .to_string();
     let sub_text = if let Some(entry) = &version.entry {
-        let modified = format_timestamp(entry.modified_unix_seconds);
-        trf(
-            "{0} · modified {1} · snapshot {2}",
-            &[&format_human_size(entry.size), &modified, &created],
-        )
+        trf("{0} · {1}", &[&format_human_size(entry.size), &created])
     } else {
         trf("Snapshot {0} · Folder", &[&created])
     };
@@ -987,6 +986,7 @@ fn inspect_version(state: &TimelineState, version: Option<TargetVersion>) {
     let Some(entry) = version.entry else {
         state.detail_size.set_text(&tr("Folder"));
         state.detail_modified.set_text("");
+        state.detail_modified.set_visible(false);
         state.open_temp_btn.set_sensitive(false);
         state
             .unsupported_icon
@@ -999,6 +999,7 @@ fn inspect_version(state: &TimelineState, version: Option<TargetVersion>) {
     };
 
     state.open_temp_btn.set_sensitive(true);
+    state.detail_modified.set_visible(true);
     state
         .detail_size
         .set_text(&format_size_with_exact(entry.size));
@@ -1047,7 +1048,7 @@ fn inspect_version(state: &TimelineState, version: Option<TargetVersion>) {
                 match gdk::Texture::from_bytes(&gbytes) {
                     Ok(texture) => {
                         let dims = format!(
-                            "{} × {} · {}",
+                            "\u{2066}{} × {}\u{2069} · {}",
                             texture.width(),
                             texture.height(),
                             badge_hint

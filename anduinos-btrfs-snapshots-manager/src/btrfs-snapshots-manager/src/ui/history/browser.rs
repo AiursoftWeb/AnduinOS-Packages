@@ -47,6 +47,7 @@ struct InspectorWidgets {
     unsupported_icon: gtk::Image,
     unsupported_label: gtk::Label,
     name_label: gtk::Label,
+    meta_box: gtk::Box,
     size_value: gtk::Label,
     modified_value: gtk::Label,
     path_value: gtk::Label,
@@ -77,10 +78,13 @@ struct BrowserState {
     all_entries: Rc<RefCell<Vec<PersonalDirectoryEntry>>>,
     visible_entries: Rc<RefCell<Vec<PersonalDirectoryEntry>>>,
     selected_names: Rc<RefCell<HashSet<String>>>,
+    row_checks: Rc<RefCell<Vec<(String, gtk::CheckButton)>>>,
+    highlighted_name: Rc<RefCell<Option<String>>>,
     inspected_entry: Rc<RefCell<Option<PersonalDirectoryEntry>>>,
     query: Rc<RefCell<String>>,
     category: Rc<Cell<FileCategory>>,
     syncing_select_all: Rc<Cell<bool>>,
+    syncing_row_checks: Rc<Cell<bool>>,
     syncing_row_selection: Rc<Cell<bool>>,
     load_generation: Rc<Cell<u64>>,
     last_destination: Rc<RefCell<Option<PathBuf>>>,
@@ -342,10 +346,13 @@ fn build_browser_window(
         all_entries: Rc::new(RefCell::new(Vec::new())),
         visible_entries: Rc::new(RefCell::new(Vec::new())),
         selected_names: Rc::new(RefCell::new(HashSet::new())),
+        row_checks: Rc::new(RefCell::new(Vec::new())),
+        highlighted_name: Rc::new(RefCell::new(None)),
         inspected_entry: Rc::new(RefCell::new(None)),
         query: Rc::new(RefCell::new(String::new())),
         category: Rc::new(Cell::new(FileCategory::All)),
         syncing_select_all: Rc::new(Cell::new(false)),
+        syncing_row_checks: Rc::new(Cell::new(false)),
         syncing_row_selection: Rc::new(Cell::new(false)),
         load_generation: Rc::new(Cell::new(0)),
         last_destination: Rc::new(RefCell::new(None)),
@@ -429,7 +436,7 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     empty_box.set_halign(gtk::Align::Center);
     empty_box.set_margin_start(16);
     empty_box.set_margin_end(16);
-    let empty_icon = gtk::Image::from_icon_name("document-open-recent-symbolic");
+    let empty_icon = gtk::Image::from_icon_name("document-properties-symbolic");
     empty_icon.set_pixel_size(32);
     empty_icon.add_css_class("dim-label");
     let empty_label = gtk::Label::new(Some(&tr("Select a file to inspect and preview it.")));
@@ -534,6 +541,7 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     inner.append(&name_label);
 
     let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    meta_box.set_visible(false);
     let (size_row, size_value) = meta_kv_row(&tr("Size"), false);
     let (modified_row, modified_value) = meta_kv_row(&tr("Modified"), false);
     let (path_row, path_value) = meta_kv_row(&tr("Location"), true);
@@ -566,6 +574,7 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
         unsupported_icon,
         unsupported_label,
         name_label,
+        meta_box,
         size_value,
         modified_value,
         path_value,
@@ -763,7 +772,7 @@ fn wire_browser_events(
         render_filtered_list(&st, None);
     });
 
-    // Select all checkbox
+    // Select all checkbox (updates row checks in-place without rebuilding list or reloading preview)
     let st = state.clone();
     state.select_all_check.connect_toggled(move |check| {
         if st.syncing_select_all.get() {
@@ -782,12 +791,9 @@ fn wire_browser_events(
                 }
             }
         }
-        let current_name = st
-            .inspected_entry
-            .borrow()
-            .as_ref()
-            .map(|entry| entry.name.clone());
-        render_filtered_list(&st, current_name.as_deref());
+        sync_row_checkbuttons(&st);
+        update_selection_summary(&st);
+        update_footer_buttons(&st);
     });
 
     // Row single-click / arrow navigation updates Inspector
@@ -874,7 +880,7 @@ fn wire_browser_events(
         if st.is_restoring() {
             return;
         }
-        let items = selected_restore_items(&st);
+        let items = primary_action_restore_items(&st);
         if items.is_empty() {
             return;
         }
@@ -903,19 +909,28 @@ fn wire_browser_events(
         }
     });
 
-    // Footer: Secondary button (Home: Recover to…; System: Copy This Folder…)
+    // Footer: Secondary button (Home: Recover to… when checked, else Recover This Folder…; System: always Copy This Folder…)
     let st = state.clone();
     state.footer.secondary_btn.connect_clicked(move |_| {
         if st.is_restoring() {
             return;
         }
-        let mut items = selected_restore_items(&st);
+        let mut items = if st.scope.is_home() {
+            selected_restore_items(&st)
+        } else {
+            Vec::new()
+        };
         if items.is_empty() {
             let rel = st.current_path.borrow().clone();
+            let fallback = if st.scope.is_home() {
+                "Recovered Personal Files"
+            } else {
+                "Recovered System Files"
+            };
             let leaf = std::path::Path::new(&rel)
                 .file_name()
                 .and_then(|v| v.to_str())
-                .unwrap_or("Recovered Personal Files")
+                .unwrap_or(fallback)
                 .to_string();
             items.push(RestoreItem {
                 relative_path: rel,
@@ -926,15 +941,11 @@ fn wire_browser_events(
         choose_destination_folder(&st, items);
     });
 
-    // Keyboard shortcuts on window: Ctrl+F search, Backspace parent, Space toggle checkbox, Esc clear.
+    // Keyboard shortcuts on window: Ctrl+F search, Backspace parent, Space toggle checkbox (only on list rows), Esc clear.
     let key = gtk::EventControllerKey::new();
     let st = state.clone();
     key.connect_key_pressed(move |_, keyval, _, modifiers| {
-        let search_focused = st.search_entry.has_focus()
-            || st
-                .search_entry
-                .first_child()
-                .is_some_and(|child| child.has_focus());
+        let search_focused = is_search_focused(&st);
 
         if modifiers.contains(gdk::ModifierType::CONTROL_MASK)
             && matches!(keyval, gdk::Key::f | gdk::Key::F)
@@ -949,6 +960,7 @@ fn wire_browser_events(
         if keyval == gdk::Key::space
             && !search_focused
             && let Some(row) = st.list.selected_row()
+            && row.has_focus()
             && let Some(entry) = usize::try_from(row.index())
                 .ok()
                 .and_then(|idx| st.visible_entries.borrow().get(idx).cloned())
@@ -967,12 +979,9 @@ fn wire_browser_events(
             }
             if !st.selected_names.borrow().is_empty() {
                 st.selected_names.borrow_mut().clear();
-                let current_name = st
-                    .inspected_entry
-                    .borrow()
-                    .as_ref()
-                    .map(|e| e.name.clone());
-                render_filtered_list(&st, current_name.as_deref());
+                sync_row_checkbuttons(&st);
+                update_selection_summary(&st);
+                update_footer_buttons(&st);
                 return glib::Propagation::Stop;
             }
         }
@@ -1084,8 +1093,22 @@ fn apply_loaded_entries(
     entries: Vec<PersonalDirectoryEntry>,
     highlighted_name: Option<&str>,
 ) {
+    *state.highlighted_name.borrow_mut() = highlighted_name.map(ToOwned::to_owned);
     *state.all_entries.borrow_mut() = entries;
     render_filtered_list(state, highlighted_name);
+    if !is_search_focused(state)
+        && let Some(row) = state.list.selected_row()
+    {
+        row.grab_focus();
+    }
+}
+
+fn is_search_focused(state: &BrowserState) -> bool {
+    state.search_entry.has_focus()
+        || state
+            .search_entry
+            .first_child()
+            .is_some_and(|child| child.has_focus())
 }
 
 fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
@@ -1098,6 +1121,7 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
 
     *state.visible_entries.borrow_mut() = filtered.clone();
     state.syncing_row_selection.set(true);
+    state.row_checks.borrow_mut().clear();
     clear_list(&state.list);
 
     if total_all == 0 {
@@ -1117,11 +1141,14 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
         return;
     }
 
+    let highlighted = state.highlighted_name.borrow().clone();
     let mut select_index: Option<i32> = None;
     for (idx, entry) in filtered.iter().enumerate() {
         let row = build_file_row(state, entry);
-        if preferred_name == Some(entry.name.as_str()) {
+        if highlighted.as_deref() == Some(entry.name.as_str()) {
             row.add_css_class("file-history-target");
+        }
+        if preferred_name == Some(entry.name.as_str()) {
             select_index = i32::try_from(idx).ok();
         }
         state.list.append(&row);
@@ -1162,6 +1189,9 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
     let st = state.clone();
     let entry_name = entry.name.clone();
     check.connect_toggled(move |btn| {
+        if st.syncing_row_checks.get() {
+            return;
+        }
         {
             let mut selected = st.selected_names.borrow_mut();
             if btn.is_active() {
@@ -1173,6 +1203,10 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
         update_selection_summary(&st);
         update_footer_buttons(&st);
     });
+    state
+        .row_checks
+        .borrow_mut()
+        .push((entry.name.clone(), check.clone()));
     hbox.append(&check);
 
     let icon_tray = gtk::Box::new(gtk::Orientation::Horizontal, 0);
@@ -1246,6 +1280,18 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
     row
 }
 
+fn sync_row_checkbuttons(state: &BrowserState) {
+    let selected = state.selected_names.borrow();
+    state.syncing_row_checks.set(true);
+    for (name, check) in state.row_checks.borrow().iter() {
+        let active = selected.contains(name);
+        if check.is_active() != active {
+            check.set_active(active);
+        }
+    }
+    state.syncing_row_checks.set(false);
+}
+
 fn toggle_selection_for_name(state: &BrowserState, name: &str) {
     {
         let mut selected = state.selected_names.borrow_mut();
@@ -1255,12 +1301,9 @@ fn toggle_selection_for_name(state: &BrowserState, name: &str) {
             selected.insert(name.to_string());
         }
     }
-    let current = state
-        .inspected_entry
-        .borrow()
-        .as_ref()
-        .map(|entry| entry.name.clone());
-    render_filtered_list(state, current.as_deref());
+    sync_row_checkbuttons(state);
+    update_selection_summary(state);
+    update_footer_buttons(state);
 }
 
 fn update_selection_summary(state: &BrowserState) {
@@ -1294,6 +1337,7 @@ fn update_selection_summary(state: &BrowserState) {
 fn update_footer_buttons(state: &BrowserState) {
     let restoring = state.is_restoring();
     let selected_count = selected_restore_items(state).len();
+    let has_focused = state.inspected_entry.borrow().is_some();
     state.footer.stop_btn.set_visible(restoring);
     state.footer.secondary_btn.set_visible(!restoring);
     state.footer.primary_btn.set_visible(!restoring);
@@ -1311,7 +1355,7 @@ fn update_footer_buttons(state: &BrowserState) {
             state.footer.secondary_btn.set_label(&tr("Recover to…"));
         } else {
             state.footer.primary_btn.set_label(&tr("Restore Copy Here"));
-            state.footer.primary_btn.set_sensitive(false);
+            state.footer.primary_btn.set_sensitive(has_focused);
             state
                 .footer
                 .secondary_btn
@@ -1332,7 +1376,7 @@ fn update_footer_buttons(state: &BrowserState) {
             .footer
             .primary_btn
             .set_label(&tr("Copy Selected to…"));
-        state.footer.primary_btn.set_sensitive(false);
+        state.footer.primary_btn.set_sensitive(has_focused);
         state
             .footer
             .secondary_btn
@@ -1353,16 +1397,23 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
         state.inspector.badge.set_visible(false);
         state.inspector.preview_stack.set_visible_child_name("empty");
         state.inspector.name_label.set_text("");
+        state.inspector.meta_box.set_visible(false);
         state.inspector.size_value.set_text("");
         state.inspector.modified_value.set_text("");
         state.inspector.path_value.set_text("");
+        state
+            .inspector
+            .open_button
+            .set_label(&tr("Open Temporary Copy"));
         state.inspector.open_button.set_sensitive(false);
+        update_footer_buttons(state);
         return;
     };
 
     state.inspector.badge.set_text(&entry_type_badge(&entry));
     state.inspector.badge.set_visible(true);
     state.inspector.name_label.set_text(&entry.name);
+    state.inspector.meta_box.set_visible(true);
     state
         .inspector
         .modified_value
@@ -1372,6 +1423,7 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
         .path_value
         .set_text(&state.scope.browser_path(&state.current_path.borrow()));
     state.inspector.open_button.set_sensitive(true);
+    update_footer_buttons(state);
 
     if entry.kind == "directory" {
         state.inspector.size_value.set_text(&tr("Folder"));
@@ -1458,7 +1510,7 @@ fn apply_preview_result(
             let gbytes = glib::Bytes::from_owned(bytes);
             match gdk::Texture::from_bytes(&gbytes) {
                 Ok(texture) => {
-                    let dims = format!("{} × {}", texture.width(), texture.height());
+                    let dims = format!("\u{2066}{} × {}\u{2069}", texture.width(), texture.height());
                     inspector.picture.set_paintable(Some(&texture));
                     inspector.image_dimensions.set_text(&dims);
                     inspector.preview_stack.set_visible_child_name("image");
@@ -1566,6 +1618,22 @@ fn selected_restore_items(state: &BrowserState) -> Vec<RestoreItem> {
             is_directory: entry.kind == "directory",
         })
         .collect()
+}
+
+fn primary_action_restore_items(state: &BrowserState) -> Vec<RestoreItem> {
+    let checked = selected_restore_items(state);
+    if !checked.is_empty() {
+        return checked;
+    }
+    let Some(entry) = state.inspected_entry.borrow().clone() else {
+        return Vec::new();
+    };
+    let parent = state.current_path.borrow().clone();
+    vec![RestoreItem {
+        relative_path: join_relative(&parent, &entry.name),
+        name: entry.name,
+        is_directory: entry.kind == "directory",
+    }]
 }
 
 fn choose_destination_folder(state: &BrowserState, items: Vec<RestoreItem>) {
