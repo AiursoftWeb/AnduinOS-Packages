@@ -1,12 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
+    <clipPath id="iso-badge-clip">
+      <circle cx="44" cy="44" r="14.5"/>
+    </clipPath>
+    <filter id="iso-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
   </defs>
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#g)"/>
-  <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="11.25" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
-  <path d="M24 11l11 4.2v7.6c0 6.8-4.5 12-11 14.2-6.5-2.2-11-7.4-11-14.2v-7.6L24 11z" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M19.5 24l3.2 3.2 6.3-6.5" fill="none" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Saturated Fluent Indigo-Violet user card back plate -->
+  <rect x="6" y="7" width="42" height="44" rx="9" fill="#6366f1"/>
+  <!-- Clean white isolated user silhouette on back plate -->
+  <circle cx="25" cy="21" r="6.5" fill="#ffffff" fill-opacity="0.92"/>
+  <path d="M13.5 41.5c0-6.2 5.2-10.5 11.5-10.5s11.5 4.3 11.5 10.5a2 2 0 0 1-2 2h-19a2 2 0 0 1-2-2Z" fill="#ffffff" fill-opacity="0.88"/>
+  <!-- Subtle shadow under breakout frosted badge -->
+  <circle cx="44.5" cy="45.5" r="14.5" fill="#000000" fill-opacity="0.14" filter="url(#iso-blur)"/>
+  <!-- Breakout frosted acrylic white medallion -->
+  <circle cx="44" cy="44" r="14.5" fill="#f9f9f9" fill-opacity="0.92"/>
+  <!-- Clipped indigo acrylic color bleed -->
+  <g clip-path="url(#iso-badge-clip)">
+    <rect x="6" y="7" width="42" height="44" rx="9" fill="#6366f1" fill-opacity="0.62" filter="url(#iso-blur)"/>
+  </g>
+  <!-- 1px crisp white inner bevel rim -->
+  <circle cx="44" cy="44" r="13.75" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.92"/>
+  <!-- Crisp indigo padlock inside frosted medallion -->
+  <path d="M39.8 42.6v-2.2a4.2 4.2 0 1 1 8.4 0v2.2" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="37.2" y="42.4" width="13.6" height="9.8" rx="2.8" fill="#4f46e5"/>
+  <circle cx="44" cy="47.2" r="1.4" fill="#ffffff"/>
 </svg>
