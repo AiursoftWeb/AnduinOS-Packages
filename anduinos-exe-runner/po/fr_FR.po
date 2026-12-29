@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-exe-runner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: 2026-07-14 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: assets/anduinos-exe-runner:408
+#: assets/anduinos-exe-runner:853
 msgid "==> Executing command: {}"
 msgstr "Exécution de la commande : {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "About to start downloading Bottles..."
 msgstr "Prêt à télécharger Bottles..."
 
-#: assets/anduinos-exe-runner:258
+#: assets/anduinos-exe-runner:683
 msgid "Advanced Status and Logs"
 msgstr "Statut avancé et journaux"
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid ""
 "An error occurred while initializing the bottle. Please expand advanced "
 "status to view logs."
@@ -38,7 +38,7 @@ msgstr ""
 "Une erreur s’est produite pendant l’initialisation de la bouteille. "
 "Développez l’état avancé pour consulter les journaux."
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid ""
 "An error occurred while installing Bottles. Please expand advanced status to "
 "view logs."
@@ -46,7 +46,7 @@ msgstr ""
 "Une erreur s’est produite pendant l’installation de Bottles. Développez "
 "l’état avancé pour consulter les journaux."
 
-#: assets/anduinos-exe-runner:42
+#: assets/anduinos-exe-runner:37
 #, python-brace-format
 msgid ""
 "AnduinOS already includes {app} for this task, giving you native performance "
@@ -55,74 +55,75 @@ msgstr ""
 "AnduinOS inclut déjà {app} pour cette tâche, avec des performances natives "
 "et une intégration complète au système."
 
-#: assets/anduinos-exe-runner:25
+#: assets/anduinos-exe-runner:20
 msgid "App"
 msgstr "Application"
 
-#: assets/anduinos-exe-runner:526
+#: assets/anduinos-exe-runner:968
 msgid "Automatically hiding launcher window, enjoy!"
 msgstr "Masquage automatique de la fenêtre du lanceur, profitez-en !"
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Bottle is ready, about to launch application..."
 msgstr "La bouteille est prête, lancement de l’application..."
 
-#: assets/anduinos-exe-runner:418
+#: assets/anduinos-exe-runner:863
 msgid "Bottles installation not found."
 msgstr "Installation de Bottles introuvable."
 
-#: assets/anduinos-exe-runner:246 assets/anduinos-exe-runner:303
+#: assets/anduinos-exe-runner:671 assets/anduinos-exe-runner:728
+#: assets/anduinos-exe-runner:769
 msgid "Cancel"
 msgstr "Annuler"
 
-#: assets/anduinos-exe-runner:416
+#: assets/anduinos-exe-runner:861
 msgid "Checking Bottles installation status via filesystem..."
 msgstr ""
 "Vérification du statut d'installation de Bottles via le système de "
 "fichiers..."
 
-#: assets/anduinos-exe-runner:422
+#: assets/anduinos-exe-runner:867
 msgid "Checking if Default bottle exists via filesystem..."
 msgstr ""
 "Vérification de l’existence de la bouteille « Default » dans le système de "
 "fichiers..."
 
-#: assets/anduinos-exe-runner:228
+#: assets/anduinos-exe-runner:653
 msgid "Checking system compatibility layer..."
 msgstr "Vérification de la couche de compatibilité système..."
 
-#: assets/anduinos-exe-runner:428
+#: assets/anduinos-exe-runner:873
 msgid "Compatibility layer is ready, preparing to start program..."
 msgstr ""
 "La couche de compatibilité est prête, préparation au lancement du "
 "programme..."
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid "Configuration Failed"
 msgstr "Échec de la configuration"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Configuring Bottle"
 msgstr "Configuration de la bouteille"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Configuring Fonts"
 msgstr "Configuration des polices"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Configuring runtime environment, please wait..."
 msgstr "Configuration de l'environnement d'exécution, veuillez patienter..."
 
-#: assets/anduinos-exe-runner:424
+#: assets/anduinos-exe-runner:869
 msgid "Default bottle not found."
 msgstr "Bouteille « Default » introuvable."
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Downloading and installing Bottles via Flatpak..."
 msgstr "Téléchargement et installation de Bottles via Flatpak..."
 
-#: assets/anduinos-exe-runner:30
+#: assets/anduinos-exe-runner:25
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -131,7 +132,7 @@ msgstr ""
 "Pour une stabilité et une intégration système optimales sur AnduinOS, nous "
 "vous recommandons d'installer la version Linux native de {app}."
 
-#: assets/anduinos-exe-runner:33
+#: assets/anduinos-exe-runner:28
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -140,41 +141,41 @@ msgstr ""
 "Pour une stabilité et une intégration système optimales sur AnduinOS, nous "
 "vous recommandons d'utiliser {app} comme alternative Linux native à {target}."
 
-#: assets/anduinos-exe-runner:304
+#: assets/anduinos-exe-runner:729
 msgid "Force Run Anyway"
 msgstr "Forcer l’exécution"
 
-#: assets/anduinos-exe-runner:308
+#: assets/anduinos-exe-runner:733
 msgid "Get {}"
 msgstr "Obtenir {}"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Initializing Windows virtual bottle (Default)..."
 msgstr "Initialisation de la bouteille virtuelle Windows (« Default »)..."
 
-#: assets/anduinos-exe-runner:249
+#: assets/anduinos-exe-runner:674
 msgid "Install and Configure"
 msgstr "Installer et configurer"
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid "Installation Failed"
 msgstr "Échec de l'installation"
 
-#: assets/anduinos-exe-runner:482
+#: assets/anduinos-exe-runner:927
 msgid "Installation and configuration complete!"
 msgstr "Installation et configuration terminées !"
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Installing Environment"
 msgstr "Installation de l'environnement"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Installing core fonts to prevent text rendering issues..."
 msgstr ""
 "Installation des polices principales pour éviter les problèmes de rendu du "
 "texte..."
 
-#: assets/anduinos-exe-runner:48
+#: assets/anduinos-exe-runner:43
 #, python-brace-format
 msgid ""
 "Installing developer runtimes, servers, or container engines inside a "
@@ -185,34 +186,34 @@ msgstr ""
 "conteneurs dans un bac à sable Windows les isole de votre chaîne d'outils "
 "Linux. Installez {target} nativement sur AnduinOS."
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch Exception"
 msgstr "Exception de lancement"
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:947
 msgid "Launch Failed"
 msgstr "Échec du lancement"
 
-#: assets/anduinos-exe-runner:504
+#: assets/anduinos-exe-runner:946
 msgid "Launch failed: {}"
 msgstr "Lancement échoué : {}"
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch or configuration failed, please check advanced logs."
 msgstr ""
 "Le lancement ou la configuration a échoué, veuillez vérifier les journaux "
 "avancés."
 
-#: assets/anduinos-exe-runner:525
+#: assets/anduinos-exe-runner:967
 msgid "Launcher mission complete, program is running in the background."
 msgstr "Mission du lanceur terminée, le programme s'exécute en arrière-plan."
 
-#: assets/anduinos-exe-runner:27
+#: assets/anduinos-exe-runner:22
 #, python-brace-format
 msgid "Looking for {target}?"
 msgstr "Vous cherchez {target} ?"
 
-#: assets/anduinos-exe-runner:60
+#: assets/anduinos-exe-runner:55
 msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
@@ -228,7 +229,7 @@ msgstr ""
 "Vous pouvez utiliser Microsoft Office/365 sur le web, ou installer des "
 "suites bureautiques natives Linux comme ONLYOFFICE."
 
-#: assets/anduinos-exe-runner:69
+#: assets/anduinos-exe-runner:64
 #, python-brace-format
 msgid ""
 "Network and system tools like {target} cannot manage Linux network "
@@ -239,15 +240,15 @@ msgstr ""
 "correctement les interfaces réseau Linux depuis un bac à sable Windows. Nous "
 "recommandons d'utiliser {app} nativement sur AnduinOS."
 
-#: assets/anduinos-exe-runner:24
+#: assets/anduinos-exe-runner:19
 msgid "Notice"
 msgstr "Avis"
 
-#: assets/anduinos-exe-runner:313
+#: assets/anduinos-exe-runner:738
 msgid "Open in Browser"
 msgstr "Ouvrir dans le navigateur"
 
-#: assets/anduinos-exe-runner:75
+#: assets/anduinos-exe-runner:70
 #, python-brace-format
 msgid ""
 "Password managers need native clipboard, keyring, and browser integration "
@@ -258,31 +259,40 @@ msgstr ""
 "le presse-papiers, le trousseau et le navigateur, isolée dans un bac à sable "
 "Windows. Nous recommandons la version Linux native de {app}."
 
-#: assets/anduinos-exe-runner:221
+#: assets/anduinos-exe-runner:646
 msgid "Preparing environment..."
 msgstr "Préparation de l'environnement..."
 
-#: assets/anduinos-exe-runner:487
+#: assets/anduinos-exe-runner:932
 msgid "Preparing to launch EXE: {}"
 msgstr "Préparation au lancement de EXE : {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "Preparing..."
 msgstr "Préparation..."
 
-#: assets/anduinos-exe-runner:542
+#: assets/anduinos-exe-runner:984
 msgid "Process finished normally."
 msgstr "Processus terminé normalement."
 
-#: assets/anduinos-exe-runner:502
+#: assets/anduinos-exe-runner:944
 msgid "Process successfully started in the background, listening to logs..."
 msgstr "Processus démarré avec succès en arrière-plan, écoute des journaux..."
 
-#: assets/anduinos-exe-runner:539
+#: assets/anduinos-exe-runner:981
 msgid "Process terminated abnormally (exit code {})."
 msgstr "Processus terminé anormalement (code de sortie {})."
 
-#: assets/anduinos-exe-runner:72
+#: assets/anduinos-exe-runner:770
+msgid "Run Anyway"
+msgstr "Exécuter quand même"
+
+#: assets/anduinos-exe-runner:592
+#, python-brace-format
+msgid "Run “{filename}”?"
+msgstr "Exécuter « {filename} » ?"
+
+#: assets/anduinos-exe-runner:67
 #, python-brace-format
 msgid ""
 "Running emulators inside a Windows compatibility sandbox severely "
@@ -293,29 +303,33 @@ msgstr ""
 "fortement les performances GPU. Nous recommandons d'installer la version "
 "Linux native de {app}."
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Starting program"
 msgstr "Démarrage du programme"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Starting program..."
 msgstr "Démarrage du programme..."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "The system is not configured with the Bottles compatibility layer."
 msgstr ""
 "Le système n'est pas configuré avec la couche de compatibilité de Bottles."
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:593
+msgid "This program can access your personal files."
+msgstr "Ce programme peut accéder à vos fichiers personnels."
+
+#: assets/anduinos-exe-runner:947
 msgid "Unable to start program, please check advanced logs."
 msgstr ""
 "Impossible de démarrer le programme, veuillez vérifier les journaux avancés."
 
-#: assets/anduinos-exe-runner:315
+#: assets/anduinos-exe-runner:740
 msgid "View Download Page"
 msgstr "Voir la page de téléchargement"
 
-#: assets/anduinos-exe-runner:66
+#: assets/anduinos-exe-runner:61
 #, python-brace-format
 msgid ""
 "Virtualization tools require direct hardware virtualization access (KVM) "
@@ -326,25 +340,25 @@ msgstr ""
 "matérielle (KVM), indisponible dans un bac à sable Windows. Nous "
 "recommandons {app} sur AnduinOS."
 
-#: assets/anduinos-exe-runner:197
+#: assets/anduinos-exe-runner:622
 msgid "Windows Application Runner"
 msgstr "Exécuteur d'applications Windows"
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "Windows Compatibility Environment Required"
 msgstr "Environnement de compatibilité Windows requis"
 
-#: assets/anduinos-exe-runner:54
+#: assets/anduinos-exe-runner:49
 msgid ""
 "Windows antivirus software cannot protect a Linux system and will not "
-"function properly inside a compatibility sandbox. AnduinOS is already "
-"resistant to Windows malware."
+"function properly inside a compatibility sandbox. Only run Windows programs "
+"from trusted sources."
 msgstr ""
 "Les antivirus Windows ne peuvent pas protéger un système Linux et ne "
-"fonctionnent pas correctement dans un bac à sable de compatibilité. AnduinOS "
-"est déjà résistant aux logiciels malveillants Windows."
+"fonctionnent pas correctement dans un bac à sable de compatibilité. "
+"N’exécutez des programmes Windows que depuis des sources de confiance."
 
-#: assets/anduinos-exe-runner:51
+#: assets/anduinos-exe-runner:46
 #, python-brace-format
 msgid ""
 "Windows game launchers and titles run best on Linux through a dedicated "
@@ -353,7 +367,7 @@ msgstr ""
 "Les lanceurs et jeux Windows fonctionnent mieux sur Linux via un lanceur "
 "natif dédié. Nous recommandons {app} sur AnduinOS."
 
-#: assets/anduinos-exe-runner:45
+#: assets/anduinos-exe-runner:40
 #, python-brace-format
 msgid ""
 "Windows utilities like {target} need direct hardware or native filesystem "
@@ -364,7 +378,7 @@ msgstr ""
 "matériel ou au système de fichiers que le bac à sable de compatibilité ne "
 "peut pas fournir. Nous recommandons {app} sur AnduinOS."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid ""
 "Would you like to automatically download and install it? This may take a few "
 "minutes."
@@ -372,7 +386,7 @@ msgstr ""
 "Voulez-vous le télécharger et l’installer automatiquement ? Cela peut "
 "prendre quelques minutes."
 
-#: assets/anduinos-exe-runner:36
+#: assets/anduinos-exe-runner:31
 #, python-brace-format
 msgid ""
 "You can use {target} directly in your web browser on AnduinOS without "
@@ -381,7 +395,7 @@ msgstr ""
 "Vous pouvez utiliser {target} directement dans votre navigateur web sur "
 "AnduinOS sans programme d'installation Windows."
 
-#: assets/anduinos-exe-runner:39
+#: assets/anduinos-exe-runner:34
 #, python-brace-format
 msgid ""
 "{target} offers a native Linux version. Visit the official download page to "
@@ -390,7 +404,7 @@ msgstr ""
 "{target} propose une version Linux native. Consultez la page officielle de "
 "téléchargement pour l'installer sur AnduinOS."
 
-#: assets/anduinos-exe-runner:57
+#: assets/anduinos-exe-runner:52
 #, python-brace-format
 msgid ""
 "{target} relies on Windows-specific DRM and frameworks that do not work "
@@ -400,7 +414,7 @@ msgstr ""
 "fonctionnent pas de manière fiable dans une couche de compatibilité. Nous "
 "recommandons {app} sur AnduinOS."
 
-#: assets/anduinos-exe-runner:63
+#: assets/anduinos-exe-runner:58
 #, python-brace-format
 msgid ""
 "{target} relies on native camera, microphone, screen sharing, or GPU "
@@ -410,3 +424,49 @@ msgstr ""
 "{target} dépend de l'accès natif à la caméra, au microphone, au partage "
 "d'écran ou à l'accélération matérielle GPU, restreint dans un bac à sable de "
 "compatibilité. Nous recommandons la version Linux native de {app}."
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, and this file is mounted read-only. However, "
+#~ "this program can still read and modify files in your personal folders "
+#~ "(Desktop, Documents, Downloads, Pictures, Music, Videos).\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "Vous êtes sur le point d’exécuter « {filename} » ({location}) dans le bac "
+#~ "à sable de compatibilité Windows.\n"
+#~ "\n"
+#~ "Les fichiers système et les paramètres sensibles (tels que les clés SSH "
+#~ "et les profils de navigateur) restent isolés, et ce fichier est monté en "
+#~ "lecture seule. Toutefois, ce programme peut toujours lire et modifier des "
+#~ "fichiers dans vos dossiers personnels (Bureau, Documents, "
+#~ "Téléchargements, Images, Musique, Vidéos).\n"
+#~ "\n"
+#~ "N’exécutez des programmes Windows que depuis des sources de confiance."
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, but this program can read and modify files in "
+#~ "your personal folders (Desktop, Documents, Downloads, Pictures, Music, "
+#~ "Videos) and its own folder.\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "Vous êtes sur le point d’exécuter « {filename} » ({location}) dans le bac "
+#~ "à sable de compatibilité Windows.\n"
+#~ "\n"
+#~ "Les fichiers système et les paramètres sensibles (tels que les clés SSH "
+#~ "et les profils de navigateur) restent isolés, mais ce programme peut lire "
+#~ "et modifier des fichiers dans vos dossiers personnels (Bureau, Documents, "
+#~ "Téléchargements, Images, Musique, Vidéos) ainsi que dans son propre "
+#~ "dossier.\n"
+#~ "\n"
+#~ "N’exécutez des programmes Windows que depuis des sources de confiance."

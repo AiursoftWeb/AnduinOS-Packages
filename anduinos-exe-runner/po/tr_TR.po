@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-exe-runner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: 2026-07-14 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: assets/anduinos-exe-runner:408
+#: assets/anduinos-exe-runner:853
 msgid "==> Executing command: {}"
 msgstr "Komut yürütülüyor: {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "About to start downloading Bottles..."
 msgstr "Bottles indirmeye başlamak üzere..."
 
-#: assets/anduinos-exe-runner:258
+#: assets/anduinos-exe-runner:683
 msgid "Advanced Status and Logs"
 msgstr "Gelişmiş Durum ve Günlükler"
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid ""
 "An error occurred while initializing the bottle. Please expand advanced "
 "status to view logs."
@@ -38,7 +38,7 @@ msgstr ""
 "Şişe başlatılırken bir hata oluştu. Günlükleri görmek için gelişmiş durumu "
 "genişletin."
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid ""
 "An error occurred while installing Bottles. Please expand advanced status to "
 "view logs."
@@ -46,7 +46,7 @@ msgstr ""
 "Bottles kurulurken bir hata oluştu. Günlükleri görmek için gelişmiş durumu "
 "genişletin."
 
-#: assets/anduinos-exe-runner:42
+#: assets/anduinos-exe-runner:37
 #, python-brace-format
 msgid ""
 "AnduinOS already includes {app} for this task, giving you native performance "
@@ -55,70 +55,71 @@ msgstr ""
 "AnduinOS bu görev için halihazırda {app} içerir; yerel performans ve tam "
 "sistem entegrasyonu sunar."
 
-#: assets/anduinos-exe-runner:25
+#: assets/anduinos-exe-runner:20
 msgid "App"
 msgstr "Uygulama"
 
-#: assets/anduinos-exe-runner:526
+#: assets/anduinos-exe-runner:968
 msgid "Automatically hiding launcher window, enjoy!"
 msgstr "Başlatıcı penceresi otomatik olarak gizleniyor, keyfini çıkarın!"
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Bottle is ready, about to launch application..."
 msgstr "Şişe hazır, uygulama başlatılmak üzere..."
 
-#: assets/anduinos-exe-runner:418
+#: assets/anduinos-exe-runner:863
 msgid "Bottles installation not found."
 msgstr "Bottles kurulumu bulunamadı."
 
-#: assets/anduinos-exe-runner:246 assets/anduinos-exe-runner:303
+#: assets/anduinos-exe-runner:671 assets/anduinos-exe-runner:728
+#: assets/anduinos-exe-runner:769
 msgid "Cancel"
 msgstr "İptal"
 
-#: assets/anduinos-exe-runner:416
+#: assets/anduinos-exe-runner:861
 msgid "Checking Bottles installation status via filesystem..."
 msgstr "Bottles kurulum durumu dosya sistemi üzerinden kontrol ediliyor..."
 
-#: assets/anduinos-exe-runner:422
+#: assets/anduinos-exe-runner:867
 msgid "Checking if Default bottle exists via filesystem..."
 msgstr ""
 "Varsayılan şişenin dosya sistemi üzerinden var olup olmadığı kontrol "
 "ediliyor..."
 
-#: assets/anduinos-exe-runner:228
+#: assets/anduinos-exe-runner:653
 msgid "Checking system compatibility layer..."
 msgstr "Uyumluluk katmanı sistem uyumluluğu denetleniyor..."
 
-#: assets/anduinos-exe-runner:428
+#: assets/anduinos-exe-runner:873
 msgid "Compatibility layer is ready, preparing to start program..."
 msgstr "Uyumluluk katmanı hazır, program başlatılmak üzere hazırlanıyor..."
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid "Configuration Failed"
 msgstr "Yapılandırma Başarısız"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Configuring Bottle"
 msgstr "Şişe Yapılandırılıyor"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Configuring Fonts"
 msgstr "Yazı Tipleri Yapılandırılıyor"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Configuring runtime environment, please wait..."
 msgstr "Zamanlama ortamı yapılandırılıyor, lütfen bekleyin..."
 
-#: assets/anduinos-exe-runner:424
+#: assets/anduinos-exe-runner:869
 msgid "Default bottle not found."
 msgstr "Varsayılan şişe bulunamadı."
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Downloading and installing Bottles via Flatpak..."
 msgstr "Bottles Flatpak üzerinden indiriliyor ve kuruluyor..."
 
-#: assets/anduinos-exe-runner:30
+#: assets/anduinos-exe-runner:25
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -127,7 +128,7 @@ msgstr ""
 "AnduinOS üzerinde en iyi kararlılık ve sistem entegrasyonu için {app} "
 "uygulamasının yerel Linux sürümünü yüklemenizi öneririz."
 
-#: assets/anduinos-exe-runner:33
+#: assets/anduinos-exe-runner:28
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -136,39 +137,39 @@ msgstr ""
 "AnduinOS üzerinde en iyi kararlılık ve sistem entegrasyonu için {target} "
 "yerine yerel Linux alternatifi olarak {app} kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:304
+#: assets/anduinos-exe-runner:729
 msgid "Force Run Anyway"
 msgstr "Yine de Zorla Çalıştır"
 
-#: assets/anduinos-exe-runner:308
+#: assets/anduinos-exe-runner:733
 msgid "Get {}"
 msgstr "{} Al"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Initializing Windows virtual bottle (Default)..."
 msgstr "Penceres sanal şişesi başlatılıyor (Varsayılan)..."
 
-#: assets/anduinos-exe-runner:249
+#: assets/anduinos-exe-runner:674
 msgid "Install and Configure"
 msgstr "Yükle ve Yapılandır"
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid "Installation Failed"
 msgstr "Kurulum Başarısız"
 
-#: assets/anduinos-exe-runner:482
+#: assets/anduinos-exe-runner:927
 msgid "Installation and configuration complete!"
 msgstr "Kurulum ve yapılandırma tamamlandı!"
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Installing Environment"
 msgstr "Ortam Kuruluyor"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Installing core fonts to prevent text rendering issues..."
 msgstr "Metin işleme sorunlarını önlemek için temel yazı tipleri kuruluyor..."
 
-#: assets/anduinos-exe-runner:48
+#: assets/anduinos-exe-runner:43
 #, python-brace-format
 msgid ""
 "Installing developer runtimes, servers, or container engines inside a "
@@ -179,34 +180,34 @@ msgstr ""
 "Windows korumalı alanına kurmak bunları Linux araç zincirinizden izole eder. "
 "Lütfen {target} uygulamasını AnduinOS üzerinde yerel olarak kurun."
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch Exception"
 msgstr "Başlatma İstisnası"
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:947
 msgid "Launch Failed"
 msgstr "Başlatma Başarısız"
 
-#: assets/anduinos-exe-runner:504
+#: assets/anduinos-exe-runner:946
 msgid "Launch failed: {}"
 msgstr "Başlatma başarısız: {}"
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch or configuration failed, please check advanced logs."
 msgstr ""
 "Başlatma veya yapılandırma başarısız, lütfen gelişmiş günlükleri kontrol "
 "edin."
 
-#: assets/anduinos-exe-runner:525
+#: assets/anduinos-exe-runner:967
 msgid "Launcher mission complete, program is running in the background."
 msgstr "Başlatıcı görevi tamamlandı, program arka planda çalışıyor."
 
-#: assets/anduinos-exe-runner:27
+#: assets/anduinos-exe-runner:22
 #, python-brace-format
 msgid "Looking for {target}?"
 msgstr "{target} mı arıyorsunuz?"
 
-#: assets/anduinos-exe-runner:60
+#: assets/anduinos-exe-runner:55
 msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
@@ -222,7 +223,7 @@ msgstr ""
 "Web üzerinden Microsoft Office/365'i kullanabilir veya ONLYOFFICE gibi yerel "
 "Linux ofis paketlerini yükleyebilirsiniz."
 
-#: assets/anduinos-exe-runner:69
+#: assets/anduinos-exe-runner:64
 #, python-brace-format
 msgid ""
 "Network and system tools like {target} cannot manage Linux network "
@@ -233,15 +234,15 @@ msgstr ""
 "arayüzlerini düzgün yönetemez. AnduinOS üzerinde {app} uygulamasını yerel "
 "olarak kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:24
+#: assets/anduinos-exe-runner:19
 msgid "Notice"
 msgstr "Bildirim"
 
-#: assets/anduinos-exe-runner:313
+#: assets/anduinos-exe-runner:738
 msgid "Open in Browser"
 msgstr "Tarayıcıda Aç"
 
-#: assets/anduinos-exe-runner:75
+#: assets/anduinos-exe-runner:70
 #, python-brace-format
 msgid ""
 "Password managers need native clipboard, keyring, and browser integration "
@@ -252,31 +253,40 @@ msgstr ""
 "anahtarlık ve tarayıcı entegrasyonuna ihtiyaç duyar. {app} uygulamasının "
 "yerel Linux sürümünü kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:221
+#: assets/anduinos-exe-runner:646
 msgid "Preparing environment..."
 msgstr "Ortam hazırlanıyor..."
 
-#: assets/anduinos-exe-runner:487
+#: assets/anduinos-exe-runner:932
 msgid "Preparing to launch EXE: {}"
 msgstr "EXE başlatılmak üzere hazırlanıyor: {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "Preparing..."
 msgstr "Hazırlanıyor..."
 
-#: assets/anduinos-exe-runner:542
+#: assets/anduinos-exe-runner:984
 msgid "Process finished normally."
 msgstr "Süreç normal şekilde sonlandı."
 
-#: assets/anduinos-exe-runner:502
+#: assets/anduinos-exe-runner:944
 msgid "Process successfully started in the background, listening to logs..."
 msgstr "Süreç başarıyla arka planda başlatıldı, günlükler dinleniyor..."
 
-#: assets/anduinos-exe-runner:539
+#: assets/anduinos-exe-runner:981
 msgid "Process terminated abnormally (exit code {})."
 msgstr "Süreç anormal şekilde sonlandırıldı (çıkış kodu {})."
 
-#: assets/anduinos-exe-runner:72
+#: assets/anduinos-exe-runner:770
+msgid "Run Anyway"
+msgstr "Yine de Çalıştır"
+
+#: assets/anduinos-exe-runner:592
+#, python-brace-format
+msgid "Run “{filename}”?"
+msgstr "“{filename}” çalıştırılsın mı?"
+
+#: assets/anduinos-exe-runner:67
 #, python-brace-format
 msgid ""
 "Running emulators inside a Windows compatibility sandbox severely "
@@ -287,27 +297,31 @@ msgstr ""
 "performansını ciddi şekilde düşürür. {app} uygulamasının yerel Linux "
 "derlemesini yüklemenizi öneririz."
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Starting program"
 msgstr "Program Başlatılıyor"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Starting program..."
 msgstr "Program başlatılıyor..."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "The system is not configured with the Bottles compatibility layer."
 msgstr "Sistem, Bottles uyumluluk katmanı ile yapılandırılmamış."
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:593
+msgid "This program can access your personal files."
+msgstr "Bu program kişisel dosyalarınıza erişebilir."
+
+#: assets/anduinos-exe-runner:947
 msgid "Unable to start program, please check advanced logs."
 msgstr "Program başlatılamıyor, lütfen gelişmiş günlükleri kontrol edin."
 
-#: assets/anduinos-exe-runner:315
+#: assets/anduinos-exe-runner:740
 msgid "View Download Page"
 msgstr "İndirme Sayfasını Görüntüle"
 
-#: assets/anduinos-exe-runner:66
+#: assets/anduinos-exe-runner:61
 #, python-brace-format
 msgid ""
 "Virtualization tools require direct hardware virtualization access (KVM) "
@@ -318,25 +332,25 @@ msgstr ""
 "donanım sanallaştırma (KVM) erişimi gerektirir. AnduinOS üzerinde {app} "
 "kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:197
+#: assets/anduinos-exe-runner:622
 msgid "Windows Application Runner"
 msgstr "Penceres Uygulama Çalıştırıcısı"
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "Windows Compatibility Environment Required"
 msgstr "Penceres Uyumluluk Ortamı Gerekli"
 
-#: assets/anduinos-exe-runner:54
+#: assets/anduinos-exe-runner:49
 msgid ""
 "Windows antivirus software cannot protect a Linux system and will not "
-"function properly inside a compatibility sandbox. AnduinOS is already "
-"resistant to Windows malware."
+"function properly inside a compatibility sandbox. Only run Windows programs "
+"from trusted sources."
 msgstr ""
 "Windows antivirüs yazılımları Linux sistemini koruyamaz ve uyumluluk "
-"korumalı alanında düzgün çalışmaz. AnduinOS zaten Windows zararlı "
-"yazılımlarına karşı dirençlidir."
+"korumalı alanında düzgün çalışmaz. Yalnızca güvenilir kaynaklardan gelen "
+"Windows programlarını çalıştırın."
 
-#: assets/anduinos-exe-runner:51
+#: assets/anduinos-exe-runner:46
 #, python-brace-format
 msgid ""
 "Windows game launchers and titles run best on Linux through a dedicated "
@@ -346,7 +360,7 @@ msgstr ""
 "aracılığıyla en iyi şekilde çalışır. AnduinOS üzerinde {app} kullanmanızı "
 "öneririz."
 
-#: assets/anduinos-exe-runner:45
+#: assets/anduinos-exe-runner:40
 #, python-brace-format
 msgid ""
 "Windows utilities like {target} need direct hardware or native filesystem "
@@ -357,7 +371,7 @@ msgstr ""
 "doğrudan donanım veya dosya sistemi erişimi gerektirir. AnduinOS üzerinde "
 "{app} kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid ""
 "Would you like to automatically download and install it? This may take a few "
 "minutes."
@@ -365,7 +379,7 @@ msgstr ""
 "Otomatik olarak indirip kurmak ister misiniz? Bu işlem birkaç dakika "
 "sürebilir."
 
-#: assets/anduinos-exe-runner:36
+#: assets/anduinos-exe-runner:31
 #, python-brace-format
 msgid ""
 "You can use {target} directly in your web browser on AnduinOS without "
@@ -374,7 +388,7 @@ msgstr ""
 "Windows yükleyicisine gerek kalmadan {target} uygulamasını doğrudan AnduinOS "
 "web tarayıcınızda kullanabilirsiniz."
 
-#: assets/anduinos-exe-runner:39
+#: assets/anduinos-exe-runner:34
 #, python-brace-format
 msgid ""
 "{target} offers a native Linux version. Visit the official download page to "
@@ -383,7 +397,7 @@ msgstr ""
 "{target} yerel bir Linux sürümü sunar. AnduinOS üzerinde kurmak için resmi "
 "indirme sayfasını ziyaret edin."
 
-#: assets/anduinos-exe-runner:57
+#: assets/anduinos-exe-runner:52
 #, python-brace-format
 msgid ""
 "{target} relies on Windows-specific DRM and frameworks that do not work "
@@ -392,7 +406,7 @@ msgstr ""
 "{target}, uyumluluk katmanında güvenilir çalışmayan Windows'a özgü DRM ve "
 "çerçevelere dayanır. AnduinOS üzerinde {app} kullanmanızı öneririz."
 
-#: assets/anduinos-exe-runner:63
+#: assets/anduinos-exe-runner:58
 #, python-brace-format
 msgid ""
 "{target} relies on native camera, microphone, screen sharing, or GPU "
@@ -402,3 +416,48 @@ msgstr ""
 "{target}, uyumluluk korumalı alanında kısıtlanan yerel kamera, mikrofon, "
 "ekran paylaşımı veya GPU donanım hızlandırmasına dayanır. {app} "
 "uygulamasının yerel Linux sürümünü kullanmanızı öneririz."
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, and this file is mounted read-only. However, "
+#~ "this program can still read and modify files in your personal folders "
+#~ "(Desktop, Documents, Downloads, Pictures, Music, Videos).\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "“{filename}” ({location}) dosyasını Windows uyumluluk korumalı alanında "
+#~ "çalıştırmak üzeresiniz.\n"
+#~ "\n"
+#~ "Sistem dosyaları ve hassas ayarlar (SSH anahtarları ve tarayıcı "
+#~ "profilleri gibi) yalıtılmış olarak kalır ve bu dosya salt okunur olarak "
+#~ "bağlanır. Ancak program yine de kişisel klasörlerinizdeki (Masaüstü, "
+#~ "Belgeler, İndirilenler, Resimler, Müzik, Videolar) dosyaları okuyabilir "
+#~ "ve değiştirebilir.\n"
+#~ "\n"
+#~ "Yalnızca güvendiğiniz kaynaklardan gelen Windows programlarını çalıştırın."
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, but this program can read and modify files in "
+#~ "your personal folders (Desktop, Documents, Downloads, Pictures, Music, "
+#~ "Videos) and its own folder.\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "“{filename}” ({location}) dosyasını Windows uyumluluk korumalı alanında "
+#~ "çalıştırmak üzeresiniz.\n"
+#~ "\n"
+#~ "Sistem dosyaları ve hassas ayarlar (SSH anahtarları ve tarayıcı "
+#~ "profilleri gibi) yalıtılmış olarak kalır; ancak bu program kişisel "
+#~ "klasörlerinizdeki (Masaüstü, Belgeler, İndirilenler, Resimler, Müzik, "
+#~ "Videolar) ve kendi klasöründeki dosyaları okuyabilir ve değiştirebilir.\n"
+#~ "\n"
+#~ "Yalnızca güvendiğiniz kaynaklardan gelen Windows programlarını çalıştırın."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-exe-runner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-29 18:29+0000\n"
 "PO-Revision-Date: 2026-07-14 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,100 +17,101 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: assets/anduinos-exe-runner:408
+#: assets/anduinos-exe-runner:853
 msgid "==> Executing command: {}"
 msgstr "正在执行命令：{}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "About to start downloading Bottles..."
 msgstr "即将开始下载 Bottles..."
 
-#: assets/anduinos-exe-runner:258
+#: assets/anduinos-exe-runner:683
 msgid "Advanced Status and Logs"
 msgstr "高级状态和日志"
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid ""
 "An error occurred while initializing the bottle. Please expand advanced "
 "status to view logs."
 msgstr "初始化容器时发生错误。请展开高级状态以查看日志。"
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid ""
 "An error occurred while installing Bottles. Please expand advanced status to "
 "view logs."
 msgstr "安装 Bottles 时发生错误。请展开高级状态以查看日志。"
 
-#: assets/anduinos-exe-runner:42
+#: assets/anduinos-exe-runner:37
 #, python-brace-format
 msgid ""
 "AnduinOS already includes {app} for this task, giving you native performance "
 "and full system integration."
 msgstr "AnduinOS 已内置 {app} 来完成此类任务，可提供原生性能与完整的系统集成。"
 
-#: assets/anduinos-exe-runner:25
+#: assets/anduinos-exe-runner:20
 msgid "App"
 msgstr "应用程序"
 
-#: assets/anduinos-exe-runner:526
+#: assets/anduinos-exe-runner:968
 msgid "Automatically hiding launcher window, enjoy!"
 msgstr "自动隐藏启动器窗口，祝您使用愉快！"
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Bottle is ready, about to launch application..."
 msgstr "容器已就绪，即将启动应用程序..."
 
-#: assets/anduinos-exe-runner:418
+#: assets/anduinos-exe-runner:863
 msgid "Bottles installation not found."
 msgstr "未找到 Bottles 安装。"
 
-#: assets/anduinos-exe-runner:246 assets/anduinos-exe-runner:303
+#: assets/anduinos-exe-runner:671 assets/anduinos-exe-runner:728
+#: assets/anduinos-exe-runner:769
 msgid "Cancel"
 msgstr "取消"
 
-#: assets/anduinos-exe-runner:416
+#: assets/anduinos-exe-runner:861
 msgid "Checking Bottles installation status via filesystem..."
 msgstr "正在通过文件系统检查 Bottles 安装状态..."
 
-#: assets/anduinos-exe-runner:422
+#: assets/anduinos-exe-runner:867
 msgid "Checking if Default bottle exists via filesystem..."
 msgstr "正在通过文件系统检查默认容器是否存在..."
 
-#: assets/anduinos-exe-runner:228
+#: assets/anduinos-exe-runner:653
 msgid "Checking system compatibility layer..."
 msgstr "正在检查系统兼容层..."
 
-#: assets/anduinos-exe-runner:428
+#: assets/anduinos-exe-runner:873
 msgid "Compatibility layer is ready, preparing to start program..."
 msgstr "兼容层已就绪，准备启动程序..."
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:892 assets/anduinos-exe-runner:899
+#: assets/anduinos-exe-runner:924
 msgid "Configuration Failed"
 msgstr "配置失败"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Configuring Bottle"
 msgstr "正在配置容器"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Configuring Fonts"
 msgstr "正在配置字体"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Configuring runtime environment, please wait..."
 msgstr "正在配置运行时环境，请稍候..."
 
-#: assets/anduinos-exe-runner:424
+#: assets/anduinos-exe-runner:869
 msgid "Default bottle not found."
 msgstr "未找到默认容器。"
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Downloading and installing Bottles via Flatpak..."
 msgstr "正在通过 Flatpak 下载并安装 Bottles..."
 
-#: assets/anduinos-exe-runner:30
+#: assets/anduinos-exe-runner:25
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -119,7 +120,7 @@ msgstr ""
 "为了在 AnduinOS 上获得最佳稳定性与系统集成体验，建议安装 {app} 的原生 Linux "
 "版本。"
 
-#: assets/anduinos-exe-runner:33
+#: assets/anduinos-exe-runner:28
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -128,39 +129,39 @@ msgstr ""
 "为了在 AnduinOS 上获得最佳稳定性与系统集成体验，建议使用 {app} 作为 {target} "
 "的原生 Linux 替代方案。"
 
-#: assets/anduinos-exe-runner:304
+#: assets/anduinos-exe-runner:729
 msgid "Force Run Anyway"
 msgstr "仍要强制运行"
 
-#: assets/anduinos-exe-runner:308
+#: assets/anduinos-exe-runner:733
 msgid "Get {}"
 msgstr "获取 {}"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:888
 msgid "Initializing Windows virtual bottle (Default)..."
 msgstr "初始化 Windows 虚拟容器（默认）..."
 
-#: assets/anduinos-exe-runner:249
+#: assets/anduinos-exe-runner:674
 msgid "Install and Configure"
 msgstr "安装和配置"
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:885
 msgid "Installation Failed"
 msgstr "安装失败"
 
-#: assets/anduinos-exe-runner:482
+#: assets/anduinos-exe-runner:927
 msgid "Installation and configuration complete!"
 msgstr "安装和配置完成！"
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:878
 msgid "Installing Environment"
 msgstr "正在安装环境"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:895
 msgid "Installing core fonts to prevent text rendering issues..."
 msgstr "正在安装核心字体以防止文字渲染异常..."
 
-#: assets/anduinos-exe-runner:48
+#: assets/anduinos-exe-runner:43
 #, python-brace-format
 msgid ""
 "Installing developer runtimes, servers, or container engines inside a "
@@ -170,32 +171,32 @@ msgstr ""
 "在 Windows 沙盒中安装开发运行时、服务器或容器引擎会将其与您的 Linux 工具链隔"
 "离。请在 AnduinOS 上原生安装 {target}。"
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch Exception"
 msgstr "启动异常"
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:947
 msgid "Launch Failed"
 msgstr "启动失败"
 
-#: assets/anduinos-exe-runner:504
+#: assets/anduinos-exe-runner:946
 msgid "Launch failed: {}"
 msgstr "启动失败：{}"
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:982
 msgid "Launch or configuration failed, please check advanced logs."
 msgstr "启动或配置失败，请检查高级日志。"
 
-#: assets/anduinos-exe-runner:525
+#: assets/anduinos-exe-runner:967
 msgid "Launcher mission complete, program is running in the background."
 msgstr "启动器任务完成，程序已在后台运行。"
 
-#: assets/anduinos-exe-runner:27
+#: assets/anduinos-exe-runner:22
 #, python-brace-format
 msgid "Looking for {target}?"
 msgstr "正在寻找 {target}？"
 
-#: assets/anduinos-exe-runner:60
+#: assets/anduinos-exe-runner:55
 msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
@@ -209,7 +210,7 @@ msgstr ""
 "您可以在网上使用 Microsoft Office/365，或安装 ONLYOFFICE 等原生 Linux 办公套"
 "件。"
 
-#: assets/anduinos-exe-runner:69
+#: assets/anduinos-exe-runner:64
 #, python-brace-format
 msgid ""
 "Network and system tools like {target} cannot manage Linux network "
@@ -219,15 +220,15 @@ msgstr ""
 "像 {target} 这类网络与系统工具无法在 Windows 沙盒中正确管理 Linux 网络接口。"
 "建议在 AnduinOS 上原生使用 {app}。"
 
-#: assets/anduinos-exe-runner:24
+#: assets/anduinos-exe-runner:19
 msgid "Notice"
 msgstr "提示"
 
-#: assets/anduinos-exe-runner:313
+#: assets/anduinos-exe-runner:738
 msgid "Open in Browser"
 msgstr "在浏览器中打开"
 
-#: assets/anduinos-exe-runner:75
+#: assets/anduinos-exe-runner:70
 #, python-brace-format
 msgid ""
 "Password managers need native clipboard, keyring, and browser integration "
@@ -237,31 +238,40 @@ msgstr ""
 "密码管理器需要原生剪贴板、密钥环和浏览器集成，这些在 Windows 沙盒中会被隔离。"
 "建议安装 {app} 的原生 Linux 版本。"
 
-#: assets/anduinos-exe-runner:221
+#: assets/anduinos-exe-runner:646
 msgid "Preparing environment..."
 msgstr "正在准备环境..."
 
-#: assets/anduinos-exe-runner:487
+#: assets/anduinos-exe-runner:932
 msgid "Preparing to launch EXE: {}"
 msgstr "正在准备启动 EXE：{}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:849
 msgid "Preparing..."
 msgstr "正在准备..."
 
-#: assets/anduinos-exe-runner:542
+#: assets/anduinos-exe-runner:984
 msgid "Process finished normally."
 msgstr "进程正常结束。"
 
-#: assets/anduinos-exe-runner:502
+#: assets/anduinos-exe-runner:944
 msgid "Process successfully started in the background, listening to logs..."
 msgstr "进程已成功在后台启动，正在监听日志..."
 
-#: assets/anduinos-exe-runner:539
+#: assets/anduinos-exe-runner:981
 msgid "Process terminated abnormally (exit code {})."
 msgstr "进程异常终止（退出代码 {}）。"
 
-#: assets/anduinos-exe-runner:72
+#: assets/anduinos-exe-runner:770
+msgid "Run Anyway"
+msgstr "仍然运行"
+
+#: assets/anduinos-exe-runner:592
+#, python-brace-format
+msgid "Run “{filename}”?"
+msgstr "运行“{filename}”？"
+
+#: assets/anduinos-exe-runner:67
 #, python-brace-format
 msgid ""
 "Running emulators inside a Windows compatibility sandbox severely "
@@ -271,27 +281,31 @@ msgstr ""
 "在 Windows 兼容沙盒中运行模拟器会严重限制 GPU 性能。建议安装 {app} 的原生 "
 "Linux 版本。"
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:928
 msgid "Starting program"
 msgstr "正在启动程序"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:874
 msgid "Starting program..."
 msgstr "正在启动程序..."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "The system is not configured with the Bottles compatibility layer."
 msgstr "系统未配置 Bottles 兼容层。"
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:593
+msgid "This program can access your personal files."
+msgstr "该程序能访问您的个人文件。"
+
+#: assets/anduinos-exe-runner:947
 msgid "Unable to start program, please check advanced logs."
 msgstr "无法启动程序，请检查高级日志。"
 
-#: assets/anduinos-exe-runner:315
+#: assets/anduinos-exe-runner:740
 msgid "View Download Page"
 msgstr "查看下载页面"
 
-#: assets/anduinos-exe-runner:66
+#: assets/anduinos-exe-runner:61
 #, python-brace-format
 msgid ""
 "Virtualization tools require direct hardware virtualization access (KVM) "
@@ -301,24 +315,24 @@ msgstr ""
 "虚拟化工具需要直接访问硬件虚拟化（KVM），这在 Windows 沙盒中不可用。建议在 "
 "AnduinOS 上使用 {app}。"
 
-#: assets/anduinos-exe-runner:197
+#: assets/anduinos-exe-runner:622
 msgid "Windows Application Runner"
 msgstr "Windows 应用程序运行器"
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid "Windows Compatibility Environment Required"
 msgstr "需要 Windows 兼容环境"
 
-#: assets/anduinos-exe-runner:54
+#: assets/anduinos-exe-runner:49
 msgid ""
 "Windows antivirus software cannot protect a Linux system and will not "
-"function properly inside a compatibility sandbox. AnduinOS is already "
-"resistant to Windows malware."
+"function properly inside a compatibility sandbox. Only run Windows programs "
+"from trusted sources."
 msgstr ""
-"Windows 杀毒软件无法保护 Linux 系统，也无法在兼容沙盒中正常工作。AnduinOS 本"
-"身即可抵御 Windows 恶意软件。"
+"Windows 杀毒软件无法保护 Linux 系统，也无法在兼容沙盒中正常工作。请仅运行来自"
+"可信来源的 Windows 程序。"
 
-#: assets/anduinos-exe-runner:51
+#: assets/anduinos-exe-runner:46
 #, python-brace-format
 msgid ""
 "Windows game launchers and titles run best on Linux through a dedicated "
@@ -327,7 +341,7 @@ msgstr ""
 "Windows 游戏启动器和游戏在 Linux 上通过专用原生启动器运行效果最佳。建议在 "
 "AnduinOS 上使用 {app}。"
 
-#: assets/anduinos-exe-runner:45
+#: assets/anduinos-exe-runner:40
 #, python-brace-format
 msgid ""
 "Windows utilities like {target} need direct hardware or native filesystem "
@@ -337,13 +351,13 @@ msgstr ""
 "像 {target} 这类 Windows 工具需要直接访问硬件或原生文件系统，兼容沙盒无法提"
 "供。建议在 AnduinOS 上使用 {app}。"
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:844
 msgid ""
 "Would you like to automatically download and install it? This may take a few "
 "minutes."
 msgstr "您想要自动下载并安装它吗？这可能需要几分钟时间。"
 
-#: assets/anduinos-exe-runner:36
+#: assets/anduinos-exe-runner:31
 #, python-brace-format
 msgid ""
 "You can use {target} directly in your web browser on AnduinOS without "
@@ -351,14 +365,14 @@ msgid ""
 msgstr ""
 "您可以在 AnduinOS 的浏览器中直接使用 {target}，无需运行 Windows 安装程序。"
 
-#: assets/anduinos-exe-runner:39
+#: assets/anduinos-exe-runner:34
 #, python-brace-format
 msgid ""
 "{target} offers a native Linux version. Visit the official download page to "
 "install it on AnduinOS."
 msgstr "{target} 提供原生 Linux 版本。请访问官方下载页面在 AnduinOS 上安装。"
 
-#: assets/anduinos-exe-runner:57
+#: assets/anduinos-exe-runner:52
 #, python-brace-format
 msgid ""
 "{target} relies on Windows-specific DRM and frameworks that do not work "
@@ -367,7 +381,7 @@ msgstr ""
 "{target} 依赖 Windows 专属 DRM 与框架，在兼容层中无法稳定运行。建议在 "
 "AnduinOS 上使用 {app}。"
 
-#: assets/anduinos-exe-runner:63
+#: assets/anduinos-exe-runner:58
 #, python-brace-format
 msgid ""
 "{target} relies on native camera, microphone, screen sharing, or GPU "
@@ -376,3 +390,43 @@ msgid ""
 msgstr ""
 "{target} 依赖原生摄像头、麦克风、屏幕共享或 GPU 硬件加速，这些在兼容沙盒中会"
 "受到限制。建议安装 {app} 的原生 Linux 版本。"
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, and this file is mounted read-only. However, "
+#~ "this program can still read and modify files in your personal folders "
+#~ "(Desktop, Documents, Downloads, Pictures, Music, Videos).\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "您即将在 Windows 兼容沙盒中运行“{filename}”（{location}）。\n"
+#~ "\n"
+#~ "系统文件和敏感配置（如 SSH 密钥、浏览器配置）保持隔离，且此文件以只读方式"
+#~ "挂载。但该程序仍可读写您的个人文件夹（桌面、文档、下载、图片、音乐、视频）"
+#~ "中的文件。\n"
+#~ "\n"
+#~ "请仅运行来自可信来源的 Windows 程序。"
+
+#, python-brace-format
+#~ msgid ""
+#~ "You are about to run “{filename}” ({location}) inside the Windows "
+#~ "compatibility sandbox.\n"
+#~ "\n"
+#~ "System files and sensitive settings (such as SSH keys and browser "
+#~ "profiles) stay isolated, but this program can read and modify files in "
+#~ "your personal folders (Desktop, Documents, Downloads, Pictures, Music, "
+#~ "Videos) and its own folder.\n"
+#~ "\n"
+#~ "Only run Windows programs from sources you trust."
+#~ msgstr ""
+#~ "您即将在 Windows 兼容沙盒中运行“{filename}”（{location}）。\n"
+#~ "\n"
+#~ "系统文件和敏感配置（如 SSH 密钥、浏览器配置）保持隔离，但该程序可以读写您"
+#~ "的个人文件夹（桌面、文档、下载、图片、音乐、视频）以及自身所在目录中的文"
+#~ "件。\n"
+#~ "\n"
+#~ "请仅运行来自可信来源的 Windows 程序。"
