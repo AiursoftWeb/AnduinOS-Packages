@@ -3,7 +3,7 @@ Description=AnduinOS Kiosk Runtime Boot Preparation
 ConditionKernelCommandLine=anduinos.kiosk=1
 DefaultDependencies=no
 After=local-fs.target
-Before=gdm.service accounts-daemon.service
+Before=gdm.service accounts-daemon.service timers.target
 
 [Service]
 Type=oneshot

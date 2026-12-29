@@ -248,6 +248,12 @@ def detect_mpv_installed() -> bool:
     return bool(shutil.which("mpv"))
 
 
+def detect_libreoffice_installed() -> bool:
+    return bool(shutil.which("libreoffice") or shutil.which("soffice")) or has_system_flatpak(
+        "org.libreoffice.LibreOffice"
+    )
+
+
 def detect_gnome_kiosk_installed() -> bool:
     return bool(shutil.which("gnome-kiosk"))
 

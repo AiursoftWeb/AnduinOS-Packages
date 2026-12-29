@@ -47,6 +47,22 @@ AUTOSTART_MASK_LIST = (
     "user-dirs-update-gtk.desktop",
 )
 
+UPDATE_AUTOSTART_MASK_LIST = (
+    "org.gnome.Software.desktop",
+    "update-notifier.desktop",
+)
+
+PAUSED_UPDATE_UNITS = (
+    "unattended-upgrades.service",
+    "apt-daily.timer",
+    "apt-daily.service",
+    "apt-daily-upgrade.timer",
+    "apt-daily-upgrade.service",
+    "fwupd-refresh.timer",
+    "fwupd-refresh.service",
+    "packagekit.service",
+)
+
 FIREFOX_POLICIES_DIR = Path("/etc/firefox/policies")
 
 KIOSK_FIREFOX_POLICIES: dict[str, object] = {
@@ -147,7 +163,8 @@ def build_dconf_keyfile_and_locks(cfg: KioskConfig) -> tuple[str, list[str]]:
     if not cfg.power.allow_battery_sleep:
         add("org/gnome/settings-daemon/plugins/power", "sleep-inactive-battery-type", "'nothing'")
 
-    add("org/gnome/desktop/notifications", "show-banners", "false")
+    if cfg.behavior.updates_paused:
+        add("org/gnome/desktop/notifications", "show-banners", "false")
 
     if cfg.behavior.block_shortcuts:
         add("org/gnome/desktop/interface", "enable-hot-corners", "false")
@@ -260,7 +277,10 @@ def run_boot_prepare() -> int:
     # 4. Mask noisy XDG desktop autostart popups (OOBE, snapshot/disk/alarm notifiers) in RAM
     hidden_desktop = RUNTIME_DIR / "hidden-autostart.desktop"
     hidden_desktop.write_text("[Desktop Entry]\nType=Application\nHidden=true\n", encoding="utf-8")
-    for name in AUTOSTART_MASK_LIST:
+    autostart_masks = list(AUTOSTART_MASK_LIST)
+    if cfg.behavior.updates_paused:
+        autostart_masks.extend(UPDATE_AUTOSTART_MASK_LIST)
+    for name in autostart_masks:
         dst = Path("/etc/xdg/autostart") / name
         if dst.is_file():
             _bind_mount(hidden_desktop, dst)
@@ -272,15 +292,12 @@ def run_boot_prepare() -> int:
     if cfg.behavior.updates_paused:
         sys_run = Path("/run/systemd/system")
         sys_run.mkdir(parents=True, exist_ok=True)
-        for unit in (
-            "unattended-upgrades.service",
-            "apt-daily.timer",
-            "apt-daily-upgrade.timer",
-        ):
+        for unit in PAUSED_UPDATE_UNITS:
             link = sys_run / unit
             if not link.exists() and not link.is_symlink():
                 link.symlink_to("/dev/null")
         subprocess.run(["systemctl", "daemon-reload"], check=False)
+        subprocess.run(["systemctl", "stop", "--no-block", *PAUSED_UPDATE_UNITS], check=False)
 
     return 0
 

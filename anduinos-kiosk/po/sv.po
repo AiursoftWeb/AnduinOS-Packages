@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-28 21:51+0000\n"
+"POT-Creation-Date: 2026-12-29 03:07+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -21,47 +21,52 @@ msgstr ""
 msgid "ANDUINOS 2 PRO · KIOSK"
 msgstr "ANDUINOS 2 PRO · KIOSK"
 
-#: src/anduinos_kiosk/gui.py:308
+#: src/anduinos_kiosk/gui.py:309
 #, no-python-format
 msgid "Account & Launch"
 msgstr "Konto & start"
 
-#: src/anduinos_kiosk/gui.py:1557
+#: src/anduinos_kiosk/gui.py:1592
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Kontoisolering, avslutningslösenord och start"
 
-#: src/anduinos_kiosk/gui.py:655
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Active Kiosk Session"
 msgstr "Aktiv kiosksession"
 
-#: src/anduinos_kiosk/gui.py:395
+#: src/anduinos_kiosk/gui.py:403
 #, no-python-format
 msgid "Advanced Mode"
 msgstr "Avancerat läge"
 
-#: src/anduinos_kiosk/gui.py:1148
+#: src/anduinos_kiosk/gui.py:1156
 #, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Avancerat lagringsskydd och strömpolicy"
 
-#: src/anduinos_kiosk/gui.py:1495
+#: src/anduinos_kiosk/gui.py:1530
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Avancerat: körningsprimitiver"
 
-#: src/anduinos_kiosk/gui.py:978
+#: src/anduinos_kiosk/gui.py:2001
+#, no-python-format
+msgid "All Files"
+msgstr "Alla filer"
+
+#: src/anduinos_kiosk/gui.py:986
 #, no-python-format
 msgid "All locks run in RAM; exit restores everything untouched"
 msgstr "Alla lås körs i RAM; avslutning återställer allt orört"
 
-#: src/anduinos_kiosk/gui.py:610 src/anduinos_kiosk/gui.py:943
+#: src/anduinos_kiosk/gui.py:618 src/anduinos_kiosk/gui.py:951
 #, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:614
+#: src/anduinos_kiosk/gui.py:622
 #, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "AnduinOS 2 Pro krävs"
@@ -75,22 +80,27 @@ msgstr ""
 "Aktivering av AnduinOS 2 Pro krävs för att konfigurera Kioskläge. Öppna Om "
 "AnduinOS (aosver) för att aktivera."
 
-#: src/anduinos_kiosk/gui.py:852
+#: src/anduinos_kiosk/gui.py:860
 #, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kioskläge"
 
-#: src/anduinos_kiosk/gui.py:1437
+#: src/anduinos_kiosk/gui.py:1472
 #, no-python-format
 msgid "Application Settings"
 msgstr "Programinställningar"
 
-#: src/anduinos_kiosk/gui.py:2088
+#: src/anduinos_kiosk/gui.py:2157
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Minst 4 tecken krävs"
 
-#: src/anduinos_kiosk/gui.py:1479
+#: src/anduinos_kiosk/gui.py:1456
+#, no-python-format
+msgid "Auto-advance interval (0 keeps built-in timings)"
+msgstr "Automatiskt intervall (0 behåller inbyggda tider)"
+
+#: src/anduinos_kiosk/gui.py:1514
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -99,24 +109,29 @@ msgstr ""
 "Loggar in automatiskt på ett rent, begränsat GNOME-skrivbord under det "
 "dedikerade kontot utan sudo"
 
-#: src/anduinos_kiosk/gui.py:1149
+#: src/anduinos_kiosk/gui.py:345
+#, no-python-format
+msgid "Auto-looping PowerPoint / ODP"
+msgstr "Automatiskt loopande PowerPoint / ODP"
+
+#: src/anduinos_kiosk/gui.py:1157
 #, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr ""
 "Konfigureras automatiskt av din valda förinställning — expandera för att "
 "anpassa"
 
-#: src/anduinos_kiosk/gui.py:897
+#: src/anduinos_kiosk/gui.py:905
 #, no-python-format
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/anduinos_kiosk/gui.py:337
+#: src/anduinos_kiosk/gui.py:338
 #, no-python-format
 msgid "Background audio playback"
 msgstr "Ljuduppspelning i bakgrunden"
 
-#: src/anduinos_kiosk/gui.py:955
+#: src/anduinos_kiosk/gui.py:963
 #, no-python-format
 msgid ""
 "Boot directly into your chosen web dashboard, video signage, game console, "
@@ -129,17 +144,22 @@ msgstr ""
 "skrivbord. Tryck på Ctrl+Shift+F9 (eller öppna Kioskläge från menyn) när som "
 "helst för att återgå."
 
-#: src/anduinos_kiosk/gui.py:1413
+#: src/anduinos_kiosk/gui.py:1416
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "Bläddra efter mapp…"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:1448
+#, no-python-format
+msgid "Browse Presentation File…"
+msgstr "Bläddra efter presentationsfil…"
+
+#: src/anduinos_kiosk/gui.py:704
 #, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Återställning av Btrfs gyllene systemögonblicksbild"
 
-#: src/anduinos_kiosk/gui.py:2128
+#: src/anduinos_kiosk/gui.py:2197
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Återställning av Btrfs-systemögonblicksbild"
@@ -149,47 +169,42 @@ msgstr "Återställning av Btrfs-systemögonblicksbild"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: src/anduinos_kiosk/gui.py:1631
+#: src/anduinos_kiosk/gui.py:1666
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Välj avatar"
 
-#: src/anduinos_kiosk/gui.py:1040
+#: src/anduinos_kiosk/gui.py:1048
 #, no-python-format
 msgid "Choose Protection & Operating Mode"
 msgstr "Välj skydd och driftläge"
 
-#: src/anduinos_kiosk/gui.py:351
+#: src/anduinos_kiosk/gui.py:359
 #, no-python-format
 msgid "Clean restricted GNOME"
 msgstr "Rent, begränsat GNOME"
 
-#: src/anduinos_kiosk/gui.py:1518
+#: src/anduinos_kiosk/gui.py:1553
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Kommandots livscykel"
 
-#: src/anduinos_kiosk/gui.py:1534
+#: src/anduinos_kiosk/gui.py:1569
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Kommando att köra"
 
-#: src/anduinos_kiosk/gui.py:2164
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Completed"
 msgstr "Slutförd"
 
-#: src/anduinos_kiosk/gui.py:358
-#, no-python-format
-msgid "Configure desktop shell, command & lifecycle directly"
-msgstr "Konfigurera skrivbordsmiljö, kommando och livscykel direkt"
-
-#: src/anduinos_kiosk/gui.py:1667
+#: src/anduinos_kiosk/gui.py:1702
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Bekräfta avslutningslösenord"
 
-#: src/anduinos_kiosk/gui.py:1987
+#: src/anduinos_kiosk/gui.py:2056
 #, no-python-format
 msgid "Could not create user."
 msgstr "Kunde inte skapa användare."
@@ -199,87 +214,87 @@ msgstr "Kunde inte skapa användare."
 msgid "Could not reach Kiosk exit service"
 msgstr "Kunde inte nå kioskens avslutningstjänst"
 
-#: src/anduinos_kiosk/gui.py:1644
+#: src/anduinos_kiosk/gui.py:1679
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Skapa användare utan sudo"
 
-#: src/anduinos_kiosk/gui.py:1584
+#: src/anduinos_kiosk/gui.py:1619
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Skapa en ny lösenordslös kioskanvändare"
 
-#: src/anduinos_kiosk/gui.py:1983
+#: src/anduinos_kiosk/gui.py:2052
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Skapade användaren '{u}' utan sudo."
 
-#: src/anduinos_kiosk/gui.py:678
+#: src/anduinos_kiosk/gui.py:686
 #, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "Aktuell kioskkonfiguration"
 
-#: src/anduinos_kiosk/gui.py:2170
+#: src/anduinos_kiosk/gui.py:2239
 #, no-python-format
 msgid "Current step"
 msgstr "Aktuellt steg"
 
-#: src/anduinos_kiosk/gui.py:357
+#: src/anduinos_kiosk/gui.py:365
 #, no-python-format
 msgid "Custom Command"
 msgstr "Anpassat kommando"
 
-#: src/anduinos_kiosk/gui.py:1574
+#: src/anduinos_kiosk/gui.py:1609
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Dedikerad kioskanvändare utan sudo"
 
-#: src/anduinos_kiosk/gui.py:704
+#: src/anduinos_kiosk/gui.py:712
 #, no-python-format
 msgid "Dedicated User"
 msgstr "Dedikerad användare"
 
-#: src/anduinos_kiosk/gui.py:1502
+#: src/anduinos_kiosk/gui.py:1537
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Skrivbordsmiljö"
 
-#: src/anduinos_kiosk/gui.py:1526 src/anduinos_kiosk/gui.py:1687
+#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Endast skrivbord"
 
-#: src/anduinos_kiosk/gui.py:383
+#: src/anduinos_kiosk/gui.py:391
 #, no-python-format
 msgid "Digital Signage"
 msgstr "Digital skyltning"
 
-#: src/anduinos_kiosk/gui.py:706
+#: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Inaktiverad (inloggningar sparas)"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1627
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Visningsnamn (t.ex. Kioskskärm)"
 
-#: src/anduinos_kiosk/gui.py:1421
+#: src/anduinos_kiosk/gui.py:1424
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Visningstid för varje bild i bildspelsläge"
 
-#: src/anduinos_kiosk/gui.py:911
+#: src/anduinos_kiosk/gui.py:919
 #, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "Aktivera Kioskläge och starta om"
 
-#: src/anduinos_kiosk/gui.py:706
+#: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Enabled"
 msgstr "Aktiverad"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:722
 #, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "Ange kioskens avslutningslösenord"
@@ -293,7 +308,7 @@ msgstr ""
 "Ange kioskens avslutningslösenord för att inaktivera Kioskläge och starta om "
 "rent till det vanliga skrivbordet."
 
-#: src/anduinos_kiosk/gui.py:670
+#: src/anduinos_kiosk/gui.py:678
 #, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
@@ -302,12 +317,12 @@ msgstr ""
 "Ange ditt avslutningslösenord för kiosken nedan för att inaktivera Kioskläge "
 "och starta om rent till det vanliga skrivbordet."
 
-#: src/anduinos_kiosk/gui.py:703
+#: src/anduinos_kiosk/gui.py:711
 #, no-python-format
 msgid "Execution Mode"
 msgstr "Körningsläge"
 
-#: src/anduinos_kiosk/gui.py:728
+#: src/anduinos_kiosk/gui.py:736
 #, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "Avsluta och konfigurera om"
@@ -317,7 +332,7 @@ msgstr "Avsluta och konfigurera om"
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "Avsluta AnduinOS Kioskläge"
 
-#: src/anduinos_kiosk/gui.py:995
+#: src/anduinos_kiosk/gui.py:1003
 #, no-python-format
 msgid "Exit Anytime"
 msgstr "Avsluta när som helst"
@@ -332,37 +347,37 @@ msgstr "Avsluta kiosk och starta om"
 msgid "Exit Kiosk Mode"
 msgstr "Avsluta Kioskläge"
 
-#: src/anduinos_kiosk/gui.py:724
+#: src/anduinos_kiosk/gui.py:732
 #, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Avsluta Kioskläge och starta om"
 
-#: src/anduinos_kiosk/gui.py:1660
+#: src/anduinos_kiosk/gui.py:1695
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Avslutningslösenord (minst 4 tecken)"
 
-#: src/anduinos_kiosk/gui.py:2142
+#: src/anduinos_kiosk/gui.py:2211
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Avslutningslösenord klart"
 
-#: src/anduinos_kiosk/gui.py:2060 src/anduinos_kiosk/gui.py:2103
+#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Avslutningslösenorden matchar inte."
 
-#: src/anduinos_kiosk/gui.py:2265
+#: src/anduinos_kiosk/gui.py:2341
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Det gick inte att aktivera Kioskläge."
 
-#: src/anduinos_kiosk/gui.py:750
+#: src/anduinos_kiosk/gui.py:758
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Det gick inte att avsluta Kioskläge."
 
-#: src/anduinos_kiosk/gui.py:1383
+#: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
 msgid ""
 "Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
@@ -371,53 +386,53 @@ msgstr ""
 "Firefox är förinstallerat; Chrome / Chromium installeras via systemets "
 "Flatpak vid behov."
 
-#: src/anduinos_kiosk/gui.py:316
+#: src/anduinos_kiosk/gui.py:317
 #, no-python-format
 msgid "Firefox, Chrome or Chromium"
 msgstr "Firefox, Chrome eller Chromium"
 
-#: src/anduinos_kiosk/gui.py:398
+#: src/anduinos_kiosk/gui.py:406
 #, no-python-format
 msgid "Full Control"
 msgstr "Full kontroll"
 
-#: src/anduinos_kiosk/gui.py:1509 src/anduinos_kiosk/gui.py:1683
+#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Fullständigt skrivbord"
 
-#: src/anduinos_kiosk/gui.py:396
+#: src/anduinos_kiosk/gui.py:404
 #, no-python-format
 msgid "Full control over snapshots, OverlayFS, power & custom commands"
 msgstr ""
 "Full kontroll över ögonblicksbilder, OverlayFS, ström och egna kommandon"
 
-#: src/anduinos_kiosk/gui.py:323
+#: src/anduinos_kiosk/gui.py:324
 #, no-python-format
 msgid "Full-screen mpv playlist"
 msgstr "Helskärms-mpv-spellista"
 
-#: src/anduinos_kiosk/gui.py:371
+#: src/anduinos_kiosk/gui.py:379
 #, no-python-format
 msgid "Gaming Device"
 msgstr "Spelenhet"
 
-#: src/anduinos_kiosk/gui.py:1249
+#: src/anduinos_kiosk/gui.py:1257
 #, no-python-format
 msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
 msgstr "Dölj — □ ×-knappar, aktiva hörn och översikt via RAM-overlay"
 
-#: src/anduinos_kiosk/gui.py:378
+#: src/anduinos_kiosk/gui.py:386
 #, no-python-format
 msgid "Home Assistant & Grafana"
 msgstr "Home Assistant & Grafana"
 
-#: src/anduinos_kiosk/gui.py:1189
+#: src/anduinos_kiosk/gui.py:1197
 #, no-python-format
 msgid "Home Data Policy"
 msgstr "Policy för användardata"
 
-#: src/anduinos_kiosk/gui.py:706
+#: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Home Rollback"
 msgstr "Home-återställning"
@@ -427,84 +442,84 @@ msgstr "Home-återställning"
 msgid "Incorrect exit password."
 msgstr "Felaktigt avslutningslösenord."
 
-#: src/anduinos_kiosk/gui.py:1496
+#: src/anduinos_kiosk/gui.py:1531
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Granska eller anpassa exakt sessionsskal, kommando och livscykel"
 
-#: src/anduinos_kiosk/gui.py:1892
+#: src/anduinos_kiosk/gui.py:1933
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Installera nödvändig programvara?"
 
-#: src/anduinos_kiosk/gui.py:1918
+#: src/anduinos_kiosk/gui.py:1959
 #, no-python-format
 msgid "Installation failed."
 msgstr "Installationen misslyckades."
 
-#: src/anduinos_kiosk/gui.py:1439
+#: src/anduinos_kiosk/gui.py:1474
 #, no-python-format
 msgid "Installed Application"
 msgstr "Installerat program"
 
-#: src/anduinos_kiosk/gui.py:1909
+#: src/anduinos_kiosk/gui.py:1950
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Installerar {name}…"
 
-#: src/anduinos_kiosk/gui.py:989
+#: src/anduinos_kiosk/gui.py:997
 #, no-python-format
 msgid "Isolated Non-Sudo Account"
 msgstr "Isolerat konto utan sudo"
 
-#: src/anduinos_kiosk/gui.py:1524 src/anduinos_kiosk/gui.py:1685
+#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Håll igång"
 
-#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
-#: src/anduinos_kiosk/gui.py:386
+#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
+#: src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Keep Data"
 msgstr "Behåll data"
 
-#: src/anduinos_kiosk/gui.py:1194
+#: src/anduinos_kiosk/gui.py:1202
 #, no-python-format
 msgid "Keep personal files and logins (Recommended)"
 msgstr "Behåll filer och inloggning (Rekommenderas)"
 
-#: src/anduinos_kiosk/gui.py:655
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk aktiverad (kringgången)"
 
-#: src/anduinos_kiosk/gui.py:1655
+#: src/anduinos_kiosk/gui.py:1690
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kioskens avslutningslösenord"
 
-#: src/anduinos_kiosk/gui.py:1508 src/anduinos_kiosk/gui.py:1683
+#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk helskärm"
 
-#: src/anduinos_kiosk/gui.py:497 src/anduinos_kiosk/gui.py:547
-#: src/anduinos_kiosk/gui.py:808
+#: src/anduinos_kiosk/gui.py:505 src/anduinos_kiosk/gui.py:555
+#: src/anduinos_kiosk/gui.py:816
 #, no-python-format
 msgid "Kiosk Mode"
 msgstr "Kioskläge"
 
-#: src/anduinos_kiosk/gui.py:661
+#: src/anduinos_kiosk/gui.py:669
 #, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "Kioskläge aktiverat (kringgånget)"
 
-#: src/anduinos_kiosk/gui.py:661
+#: src/anduinos_kiosk/gui.py:669
 #, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "Kioskläge är aktivt"
 
-#: src/anduinos_kiosk/gui.py:1576
+#: src/anduinos_kiosk/gui.py:1611
 #, no-python-format
 msgid ""
 "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
@@ -513,12 +528,12 @@ msgstr ""
 "Kioskläge körs alltid under en isolerad användare utan sudo. Priviligierade "
 "administratörskonton är strikt uteslutna."
 
-#: src/anduinos_kiosk/gui.py:746
+#: src/anduinos_kiosk/gui.py:754
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kioskläge inaktiverat. Startar om…"
 
-#: src/anduinos_kiosk/gui.py:2262
+#: src/anduinos_kiosk/gui.py:2338
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kioskläge aktiverat! Startar om…"
@@ -528,87 +543,92 @@ msgstr "Kioskläge aktiverat! Startar om…"
 msgid "Kiosk exit password"
 msgstr "Kioskens avslutningslösenord"
 
-#: src/anduinos_kiosk/gui.py:307
+#: src/anduinos_kiosk/gui.py:308
 #, no-python-format
 msgid "Launch Details"
 msgstr "Startdetaljer"
 
-#: src/anduinos_kiosk/gui.py:1445
+#: src/anduinos_kiosk/gui.py:1480
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Starta Steam i Big Picture-läge (-tenfoot)"
 
-#: src/anduinos_kiosk/gui.py:306
+#: src/anduinos_kiosk/gui.py:307
 #, no-python-format
 msgid "Launch Type"
 msgstr "Starttyp"
 
-#: src/anduinos_kiosk/gui.py:390
+#: src/anduinos_kiosk/gui.py:398
 #, no-python-format
 msgid "Libraries & classrooms"
 msgstr "Bibliotek och klassrum"
 
-#: src/anduinos_kiosk/gui.py:1406
+#: src/anduinos_kiosk/gui.py:1409
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "Sökväg till lokal mediamapp (t.ex. /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:1248
+#: src/anduinos_kiosk/gui.py:1256
 #, no-python-format
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "Lås fönsterknappar och skrivbordsgester"
 
-#: src/anduinos_kiosk/gui.py:384
+#: src/anduinos_kiosk/gui.py:1463
+#, no-python-format
+msgid "Loop Continuously"
+msgstr "Loopa kontinuerligt"
+
+#: src/anduinos_kiosk/gui.py:392
 #, no-python-format
 msgid "Looping videos & menus"
 msgstr "Loopande videor & menyer"
 
-#: src/anduinos_kiosk/gui.py:1405
+#: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Inställningar för mediauppspelning (mpv)"
 
-#: src/anduinos_kiosk/gui.py:336
+#: src/anduinos_kiosk/gui.py:337
 #, no-python-format
 msgid "Music Loop"
 msgstr "Musikloop"
 
-#: src/anduinos_kiosk/gui.py:977
+#: src/anduinos_kiosk/gui.py:985
 #, no-python-format
 msgid "Never Alters Your Desktop"
 msgstr "Ändrar aldrig ditt skrivbord"
 
-#: src/anduinos_kiosk/gui.py:386 src/anduinos_kiosk/gui.py:392
+#: src/anduinos_kiosk/gui.py:394 src/anduinos_kiosk/gui.py:400
 #, no-python-format
 msgid "Never Sleep"
 msgstr "Aldrig vila"
 
-#: src/anduinos_kiosk/gui.py:1221 src/anduinos_kiosk/gui.py:1226
+#: src/anduinos_kiosk/gui.py:1229 src/anduinos_kiosk/gui.py:1234
 #, no-python-format
 msgid "Never sleep"
 msgstr "Aldrig vila"
 
-#: src/anduinos_kiosk/gui.py:905
+#: src/anduinos_kiosk/gui.py:913
 #, no-python-format
 msgid "Next"
 msgstr "Nästa"
 
-#: src/anduinos_kiosk/gui.py:1897
+#: src/anduinos_kiosk/gui.py:1938
 #, no-python-format
 msgid "No"
 msgstr "Nej"
 
-#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:380
+#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
 #, no-python-format
 msgid "No AC Sleep"
 msgstr "Ingen AC-vila"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1475
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Inga grafiska program hittades"
 
-#: src/anduinos_kiosk/gui.py:1466
+#: src/anduinos_kiosk/gui.py:1501
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -617,92 +637,97 @@ msgstr ""
 "Inga extra inställningar behövs — klicka på Nästa för att konfigurera konto "
 "och avslutningslösenord."
 
-#: src/anduinos_kiosk/gui.py:2137
+#: src/anduinos_kiosk/gui.py:2206
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Inga ögonblicksbilder behövs"
 
-#: src/anduinos_kiosk/gui.py:1219 src/anduinos_kiosk/gui.py:1225
+#: src/anduinos_kiosk/gui.py:1227 src/anduinos_kiosk/gui.py:1233
 #, no-python-format
 msgid "Normal sleep"
 msgstr "Normal vila"
 
-#: src/anduinos_kiosk/gui.py:2147
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format
 msgid "Not selected"
 msgstr "Ej vald"
 
-#: src/anduinos_kiosk/gui.py:626
+#: src/anduinos_kiosk/gui.py:634
 #, no-python-format
 msgid "Open About AnduinOS"
 msgstr "Öppna Om AnduinOS"
 
-#: src/anduinos_kiosk/gui.py:693
+#: src/anduinos_kiosk/gui.py:701
 #, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS skrivskyddad (0 diskskrivning)"
 
-#: src/anduinos_kiosk/gui.py:2127
+#: src/anduinos_kiosk/gui.py:2196
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS skrivskyddad (0 SSD-skrivning)"
 
-#: src/anduinos_kiosk/gui.py:1159 src/anduinos_kiosk/gui.py:1164
+#: src/anduinos_kiosk/gui.py:1167 src/anduinos_kiosk/gui.py:1172
 #, no-python-format
 msgid "OverlayFS read-only (0 disk write)"
 msgstr "OverlayFS skrivskyddad (0 diskskrivning)"
 
-#: src/anduinos_kiosk/gui.py:304
+#: src/anduinos_kiosk/gui.py:305
 #, no-python-format
 msgid "Overview & Welcome"
 msgstr "Översikt & välkommen"
 
-#: src/anduinos_kiosk/gui.py:2082
+#: src/anduinos_kiosk/gui.py:2151
 #, no-python-format
 msgid "Password length OK"
 msgstr "Lösenordslängd OK"
 
-#: src/anduinos_kiosk/gui.py:2097
+#: src/anduinos_kiosk/gui.py:2166
 #, no-python-format
 msgid "Passwords match"
 msgstr "Lösenorden matchar"
 
-#: src/anduinos_kiosk/gui.py:1240
+#: src/anduinos_kiosk/gui.py:1248
 #, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "Pausa automatiska systemuppdateringar och aviseringar"
 
-#: src/anduinos_kiosk/gui.py:377
+#: src/anduinos_kiosk/gui.py:385
 #, no-python-format
 msgid "Personal Dashboard"
 msgstr "Personlig panel"
 
-#: src/anduinos_kiosk/gui.py:329
+#: src/anduinos_kiosk/gui.py:330
 #, no-python-format
 msgid "Photo Slideshow"
 msgstr "Bildspel"
 
-#: src/anduinos_kiosk/gui.py:1585
+#: src/anduinos_kiosk/gui.py:1620
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Välj namn och avatar — inget inloggningslösenord krävs"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2293
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Välj en lokal mediamapp innan du fortsätter."
 
-#: src/anduinos_kiosk/gui.py:2230 src/anduinos_kiosk/gui.py:2236
+#: src/anduinos_kiosk/gui.py:2299
+#, no-python-format
+msgid "Please choose a presentation file before continuing."
+msgstr "Välj en presentationsfil innan du fortsätter."
+
+#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Ange ett kommando att köra innan du fortsätter."
 
-#: src/anduinos_kiosk/gui.py:2215
+#: src/anduinos_kiosk/gui.py:2285
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Ange en webb-URL innan du fortsätter."
 
-#: src/anduinos_kiosk/gui.py:735
+#: src/anduinos_kiosk/gui.py:743
 #, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "Ange kioskens avslutningslösenord."
@@ -712,7 +737,27 @@ msgstr "Ange kioskens avslutningslösenord."
 msgid "Please enter the exit password."
 msgstr "Ange avslutningslösenordet."
 
-#: src/anduinos_kiosk/gui.py:1657
+#: src/anduinos_kiosk/gui.py:344
+#, no-python-format
+msgid "Presentation (PPT)"
+msgstr "Presentation (PPT)"
+
+#: src/anduinos_kiosk/gui.py:1441
+#, no-python-format
+msgid "Presentation File (.pptx / .odp)"
+msgstr "Presentationsfil (.pptx / .odp)"
+
+#: src/anduinos_kiosk/gui.py:1440
+#, no-python-format
+msgid "Presentation Settings (LibreOffice)"
+msgstr "Presentationsinställningar (LibreOffice)"
+
+#: src/anduinos_kiosk/gui.py:1997
+#, no-python-format
+msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
+msgstr "Presentationer (.pptx, .ppsx, .odp, .ppt)"
+
+#: src/anduinos_kiosk/gui.py:1692
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
@@ -721,7 +766,7 @@ msgstr ""
 "Tryck på Ctrl+Shift+F9 var som helst i Kioskläge (eller öppna Kioskläge från "
 "programmenyn) och ange detta lösenord för att avsluta."
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1516
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -729,178 +774,198 @@ msgstr ""
 "Tryck på Ctrl+Shift+F9 eller öppna Kioskläge från programmenyn när som helst "
 "för att avsluta"
 
-#: src/anduinos_kiosk/gui.py:996
+#: src/anduinos_kiosk/gui.py:1004
 #, no-python-format
 msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
 msgstr "Tryck på Ctrl+Shift+F9, öppna Kioskläge eller använd GRUB"
 
-#: src/anduinos_kiosk/gui.py:305
+#: src/anduinos_kiosk/gui.py:306
 #, no-python-format
 msgid "Protection & Mode"
 msgstr "Skydd & läge"
 
-#: src/anduinos_kiosk/gui.py:350
+#: src/anduinos_kiosk/gui.py:358
 #, no-python-format
 msgid "Public Desktop"
 msgstr "Offentligt skrivbord"
 
-#: src/anduinos_kiosk/gui.py:1462
+#: src/anduinos_kiosk/gui.py:1497
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "Offentligt skrivbord är klart"
 
-#: src/anduinos_kiosk/gui.py:389
+#: src/anduinos_kiosk/gui.py:397
 #, no-python-format
 msgid "Public Terminal"
 msgstr "Offentlig terminal"
 
-#: src/anduinos_kiosk/gui.py:1239
+#: src/anduinos_kiosk/gui.py:1247
 #, no-python-format
 msgid "Quiet Mode"
 msgstr "Tyst läge"
 
-#: src/anduinos_kiosk/gui.py:386
+#: src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Read-Only OS"
 msgstr "Skrivskyddat OS"
 
-#: src/anduinos_kiosk/gui.py:984
+#: src/anduinos_kiosk/gui.py:992
 #, no-python-format
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "Skrivskyddad OverlayFS och startögonblicksbilder skyddar ditt OS"
 
-#: src/anduinos_kiosk/gui.py:1446
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Rekommenderas för handhållna enheter och vardagsrums-TV"
 
-#: src/anduinos_kiosk/gui.py:1211
+#: src/anduinos_kiosk/gui.py:1219
 #, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "Kräver ett Btrfs-rotfilsystem"
 
-#: src/anduinos_kiosk/gui.py:380 src/anduinos_kiosk/gui.py:392
+#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:400
 #, no-python-format
 msgid "Reset OS"
 msgstr "Återställ OS"
 
-#: src/anduinos_kiosk/gui.py:1158
+#: src/anduinos_kiosk/gui.py:1464
+#, no-python-format
+msgid "Restart automatically from slide 1 with zero pause"
+msgstr "Starta om automatiskt från bild 1 utan paus"
+
+#: src/anduinos_kiosk/gui.py:1166
 #, no-python-format
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "Återställ OS-ögonblicksbild (Rekommenderas)"
 
-#: src/anduinos_kiosk/gui.py:1525 src/anduinos_kiosk/gui.py:1686
+#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
 #, no-python-format
 msgid "Run Once"
 msgstr "Kör en gång"
 
-#: src/anduinos_kiosk/gui.py:990
+#: src/anduinos_kiosk/gui.py:998
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Körs i ett konto med låg behörighet som inte kan höjas"
 
-#: src/anduinos_kiosk/gui.py:983
+#: src/anduinos_kiosk/gui.py:991
 #, no-python-format
 msgid "Safe to Unplug Anytime"
 msgstr "Säker att dra ur när som helst"
 
-#: src/anduinos_kiosk/gui.py:702
+#: src/anduinos_kiosk/gui.py:710
 #, no-python-format
 msgid "Scenario"
 msgstr "Scenario"
 
-#: src/anduinos_kiosk/gui.py:1420
+#: src/anduinos_kiosk/gui.py:1423
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Sekunder per foto"
 
-#: src/anduinos_kiosk/gui.py:1579
+#: src/anduinos_kiosk/gui.py:1455
+#, no-python-format
+msgid "Seconds per Slide"
+msgstr "Sekunder per bild"
+
+#: src/anduinos_kiosk/gui.py:1614
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Välj befintlig användare utan sudo"
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1979
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Välj mediamapp"
 
-#: src/anduinos_kiosk/gui.py:2142
+#: src/anduinos_kiosk/gui.py:1995
+#, no-python-format
+msgid "Select Presentation File"
+msgstr "Välj presentationsfil"
+
+#: src/anduinos_kiosk/gui.py:2211
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Ange avslutningslösenord nedan"
 
-#: src/anduinos_kiosk/gui.py:1427
+#: src/anduinos_kiosk/gui.py:366
+#, no-python-format
+msgid "Shell, command and lifecycle"
+msgstr "Miljö, kommando och livscykel"
+
+#: src/anduinos_kiosk/gui.py:1430
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Blanda spellista"
 
-#: src/anduinos_kiosk/gui.py:343
+#: src/anduinos_kiosk/gui.py:351
 #, no-python-format
 msgid "Single Application"
 msgstr "Enskilt program"
 
-#: src/anduinos_kiosk/gui.py:1231
+#: src/anduinos_kiosk/gui.py:1239
 #, no-python-format
 msgid "Sleep Policy"
 msgstr "Vilopolicy"
 
-#: src/anduinos_kiosk/gui.py:1220
+#: src/anduinos_kiosk/gui.py:1228
 #, no-python-format
 msgid "Sleep on battery, never on AC"
 msgstr "Vila på batteri, aldrig på nätström"
 
-#: src/anduinos_kiosk/gui.py:2135
+#: src/anduinos_kiosk/gui.py:2204
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Ögonblicksbilder vid aktivering: {s}"
 
-#: src/anduinos_kiosk/gui.py:1431
+#: src/anduinos_kiosk/gui.py:1434
 #, no-python-format
 msgid "Start Muted"
 msgstr "Starta tyst"
 
-#: src/anduinos_kiosk/gui.py:344
+#: src/anduinos_kiosk/gui.py:352
 #, no-python-format
 msgid "Steam, Kodi or any app"
 msgstr "Steam, Kodi eller valfri app"
 
-#: src/anduinos_kiosk/gui.py:372
+#: src/anduinos_kiosk/gui.py:380
 #, no-python-format
 msgid "Steam, simulators & Kodi"
 msgstr "Steam, simulatorer & Kodi"
 
-#: src/anduinos_kiosk/gui.py:1169
+#: src/anduinos_kiosk/gui.py:1177
 #, no-python-format
 msgid "System Disk Policy"
 msgstr "Systemdiskpolicy"
 
-#: src/anduinos_kiosk/gui.py:705
+#: src/anduinos_kiosk/gui.py:713
 #, no-python-format
 msgid "System Disk Protection"
 msgstr "Systemdiskskydd"
 
-#: src/anduinos_kiosk/gui.py:1174
+#: src/anduinos_kiosk/gui.py:1182
 #, no-python-format
 msgid "System Disk Protection Modes"
 msgstr "Skyddslägen för systemdisk"
 
-#: src/anduinos_kiosk/gui.py:330
+#: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
 msgstr "Tidsstyrt helskärmsgalleri"
 
-#: src/anduinos_kiosk/gui.py:947
+#: src/anduinos_kiosk/gui.py:955
 #, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "Förvandla denna dator till en dedikerad enhet"
 
-#: src/anduinos_kiosk/gui.py:686 src/anduinos_kiosk/gui.py:689
-#: src/anduinos_kiosk/gui.py:690
+#: src/anduinos_kiosk/gui.py:694 src/anduinos_kiosk/gui.py:697
+#: src/anduinos_kiosk/gui.py:698
 #, no-python-format
 msgid "Unknown"
 msgstr "Okänd"
 
-#: src/anduinos_kiosk/gui.py:1588
+#: src/anduinos_kiosk/gui.py:1623
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Användarnamn (gemener, t.ex. kiosk eller chess)"
@@ -910,59 +975,59 @@ msgstr "Användarnamn (gemener, t.ex. kiosk eller chess)"
 msgid "Verified. Rebooting into normal desktop…"
 msgstr "Verifierad. Startar om till vanligt skrivbord…"
 
-#: src/anduinos_kiosk/gui.py:322
+#: src/anduinos_kiosk/gui.py:323
 #, no-python-format
 msgid "Video Loop"
 msgstr "Videoloop"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1515
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr ""
 "Besökare kan använda installerade program fritt utan admin- eller sudo-"
 "behörighet"
 
-#: src/anduinos_kiosk/gui.py:1382
+#: src/anduinos_kiosk/gui.py:1385
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "Webbläsarmotor"
 
-#: src/anduinos_kiosk/gui.py:1376
+#: src/anduinos_kiosk/gui.py:1379
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "Inställningar för webbkiosk"
 
-#: src/anduinos_kiosk/gui.py:315
+#: src/anduinos_kiosk/gui.py:316
 #, no-python-format
 msgid "Web Page / Dashboard"
 msgstr "Webbsida / panel"
 
-#: src/anduinos_kiosk/gui.py:1377
+#: src/anduinos_kiosk/gui.py:1380
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Webb-URL (t.ex. https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1268
+#: src/anduinos_kiosk/gui.py:1276
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "Vad ska köras efter start?"
 
-#: src/anduinos_kiosk/gui.py:1201
+#: src/anduinos_kiosk/gui.py:1209
 #, no-python-format
 msgid "Why Keep Personal Files and Logins by Default?"
 msgstr "Varför behålla personliga filer och inloggningar som standard?"
 
-#: src/anduinos_kiosk/gui.py:392
+#: src/anduinos_kiosk/gui.py:400
 #, no-python-format
 msgid "Wipe Data"
 msgstr "Rensa data"
 
-#: src/anduinos_kiosk/gui.py:1195
+#: src/anduinos_kiosk/gui.py:1203
 #, no-python-format
 msgid "Wipe personal files on boot (Public)"
 msgstr "Rensa filer vid start (Offentlig)"
 
-#: src/anduinos_kiosk/gui.py:1203
+#: src/anduinos_kiosk/gui.py:1211
 #, no-python-format
 msgid ""
 "Wiping home data on boot erases browser cookies, login tokens, and game "
@@ -976,13 +1041,13 @@ msgstr ""
 "strömavbrott. Välj endast rensning för offentliga biblioteks- eller "
 "klassrumsterminaler som används av främlingar."
 
-#: src/anduinos_kiosk/gui.py:374 src/anduinos_kiosk/gui.py:1157
-#: src/anduinos_kiosk/gui.py:1163
+#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:1165
+#: src/anduinos_kiosk/gui.py:1171
 #, no-python-format
 msgid "Writable OS"
 msgstr "Skrivbart OS"
 
-#: src/anduinos_kiosk/gui.py:1176
+#: src/anduinos_kiosk/gui.py:1184
 #, no-python-format
 msgid ""
 "Writable OS keeps installs and updates across reboots (best for gaming).\n"
@@ -1002,17 +1067,17 @@ msgstr ""
 "OverlayFS skrivskyddad skickar alla skrivningar till OS och /var/log till "
 "RAM så att strömmen säkert kan brytas när som helst."
 
-#: src/anduinos_kiosk/gui.py:698 src/anduinos_kiosk/gui.py:2129
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Skrivbar systemdisk"
 
-#: src/anduinos_kiosk/gui.py:1898
+#: src/anduinos_kiosk/gui.py:1939
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Ja, installera nu"
 
-#: src/anduinos_kiosk/gui.py:2145
+#: src/anduinos_kiosk/gui.py:2214
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1023,12 +1088,12 @@ msgstr ""
 "Användare: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1916
+#: src/anduinos_kiosk/gui.py:1957
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} har installerats."
 
-#: src/anduinos_kiosk/gui.py:1894
+#: src/anduinos_kiosk/gui.py:1935
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -1036,9 +1101,5 @@ msgid ""
 msgstr ""
 "{name} är inte installerat på den här datorn än. Vill du hämta och "
 "installera det nu så att Kioskläge kan köras 100 % offline?"
-
-#, no-python-format
-
-#, no-python-format
 
 #, no-python-format

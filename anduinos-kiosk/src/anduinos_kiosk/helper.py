@@ -22,6 +22,7 @@ from .config import (
 from .license_gate import LicenseError, require_pro_license_exact
 from .system_ops import (
     detect_gnome_kiosk_installed,
+    detect_libreoffice_installed,
     find_kiosk_grubenv,
     has_system_flatpak,
     is_btrfs_root,
@@ -86,6 +87,9 @@ def cmd_install_dep(dep: str) -> dict:
     elif dep == "mpv":
         subprocess.run(["apt-get", "update", "-qq"], check=True, env=env)
         subprocess.run(["apt-get", "install", "-y", "mpv"], check=True, env=env)
+    elif dep == "libreoffice":
+        subprocess.run(["apt-get", "update", "-qq"], check=True, env=env)
+        subprocess.run(["apt-get", "install", "-y", "libreoffice-impress", "libreoffice-gtk3"], check=True, env=env)
     elif dep == "chrome":
         subprocess.run(
             ["flatpak", "install", "--system", "-y", "--noninteractive", "flathub", "com.google.Chrome"],
@@ -124,6 +128,8 @@ def _preflight_dependencies(cfg: KioskConfig) -> None:
     bin0 = argv[0]
     if not Path(bin0).is_file() and not shutil.which(bin0):
         raise RuntimeError(f"Executable not found: {bin0}")
+    if Path(bin0).name == "anduinos-kiosk-ppt" and not detect_libreoffice_installed():
+        raise RuntimeError("LibreOffice Impress is not installed. Install libreoffice-impress first.")
     if Path(bin0).name == "flatpak" and len(argv) >= 3 and argv[1] == "run":
         app_id = next((tok for tok in argv[2:] if not tok.startswith("-")), "")
         if app_id and not has_system_flatpak(app_id):
@@ -218,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
     p_user.add_argument("--avatar", default="")
 
     p_dep = sub.add_parser("install-dep")
-    p_dep.add_argument("--dep", required=True, choices=("firefox", "chrome", "chromium", "mpv"))
+    p_dep.add_argument("--dep", required=True, choices=("firefox", "chrome", "chromium", "mpv", "libreoffice"))
 
     p_en = sub.add_parser("enable")
     p_en.add_argument("--bypass-payment", action="store_true")

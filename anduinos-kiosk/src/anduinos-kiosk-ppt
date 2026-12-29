@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""CLI launcher for looping fullscreen presentations (.pptx / .ppsx / .odp) in AnduinOS Kiosk Mode."""
+
+from anduinos_kiosk.ppt import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

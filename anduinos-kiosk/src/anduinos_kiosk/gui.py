@@ -29,6 +29,7 @@ from .i18n import N_, _  # noqa: E402
 from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated  # noqa: E402
 from .system_ops import (  # noqa: E402
     detect_browser_installed,
+    detect_libreoffice_installed,
     detect_mpv_installed,
     has_battery,
     is_btrfs_root,
@@ -308,7 +309,7 @@ WIZARD_STAGES: tuple[tuple[str, str, str], ...] = (
     ("finish", N_("Account & Launch"), "system-users-symbolic"),
 )
 
-# 7 launch branches: 6 primary cards in a 3x2 grid + slim Custom Command card at bottom
+# 8 launch branches arranged in a symmetrical 4x2 equal-height grid
 LAUNCH_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
     (
         "web",
@@ -339,6 +340,13 @@ LAUNCH_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
         "audio-x-generic-symbolic",
     ),
     (
+        "ppt",
+        N_("Presentation (PPT)"),
+        N_("Auto-looping PowerPoint / ODP"),
+        "launch-ppt.svg",
+        "x-office-presentation-symbolic",
+    ),
+    (
         "app",
         N_("Single Application"),
         N_("Steam, Kodi or any app"),
@@ -355,7 +363,7 @@ LAUNCH_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
     (
         "custom",
         N_("Custom Command"),
-        N_("Configure desktop shell, command & lifecycle directly"),
+        N_("Shell, command and lifecycle"),
         "launch-custom.svg",
         "utilities-terminal-symbolic",
     ),
@@ -1330,15 +1338,10 @@ class KioskWindow(Adw.ApplicationWindow):
         launch_grid.set_column_spacing(10)
         launch_grid.set_row_spacing(10)
 
-        primary_cards = [item for item in LAUNCH_CARDS if item[0] != "custom"]
-        for idx, (key, title, subtitle, svg_name, fallback_icon) in enumerate(primary_cards):
+        for idx, (key, title, subtitle, svg_name, fallback_icon) in enumerate(LAUNCH_CARDS):
             card = _make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=False)
             launch_grid.attach(card, idx % 2, idx // 2, 1, 1)
         box.append(launch_grid)
-
-        if "custom" in LAUNCH_CARD_BY_ID:
-            key, title, subtitle, svg_name, fallback_icon = LAUNCH_CARD_BY_ID["custom"]
-            box.append(_make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=True))
 
         clamp.set_child(box)
         return Gtk.ScrolledWindow(child=clamp)
@@ -1432,6 +1435,38 @@ class KioskWindow(Adw.ApplicationWindow):
         self._media_mute_row.connect("notify::active", lambda *_: self._on_recipe_field_changed())
         media_grp.add(self._media_mute_row)
         self._target_stack.add_named(media_grp, "media")
+
+        # Presentation (PPT / ODP) recipe (LibreOffice Impress via anduinos-kiosk-ppt)
+        ppt_grp = Adw.PreferencesGroup(title=_("Presentation Settings (LibreOffice)"))
+        self._ppt_file_row = Adw.EntryRow(use_markup=False, title=_("Presentation File (.pptx / .odp)"))
+        self._ppt_file_row.connect(
+            "notify::text",
+            lambda *_: (self._ppt_file_row.remove_css_class("error"), self._on_recipe_field_changed()),
+        )
+        self._ppt_browse_btn = Gtk.Button(icon_name="document-open-symbolic", valign=Gtk.Align.CENTER)
+        self._ppt_browse_btn.add_css_class("flat")
+        self._ppt_browse_btn.set_tooltip_text(_("Browse Presentation File…"))
+        self._ppt_browse_btn.connect("clicked", self._on_browse_ppt_file)
+        self._ppt_file_row.add_suffix(self._ppt_browse_btn)
+        ppt_grp.add(self._ppt_file_row)
+
+        self._ppt_seconds_row = Adw.SpinRow.new_with_range(0, 600, 1)
+        self._ppt_seconds_row.set_use_markup(False)
+        self._ppt_seconds_row.set_title(_("Seconds per Slide"))
+        self._ppt_seconds_row.set_subtitle(_("Auto-advance interval (0 keeps built-in timings)"))
+        self._ppt_seconds_row.set_value(8)
+        self._ppt_seconds_row.connect("notify::value", lambda *_: self._on_recipe_field_changed())
+        ppt_grp.add(self._ppt_seconds_row)
+
+        self._ppt_loop_row = Adw.SwitchRow(
+            use_markup=False,
+            title=_("Loop Continuously"),
+            subtitle=_("Restart automatically from slide 1 with zero pause"),
+        )
+        self._ppt_loop_row.set_active(True)
+        self._ppt_loop_row.connect("notify::active", lambda *_: self._on_recipe_field_changed())
+        ppt_grp.add(self._ppt_loop_row)
+        self._target_stack.add_named(ppt_grp, "ppt")
 
         # Single app recipe
         app_grp = Adw.PreferencesGroup(title=_("Application Settings"))
@@ -1743,6 +1778,8 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sync_primitives_from_recipe()
         if prompt_install and kind in ("video", "photo", "music") and not detect_mpv_installed():
             self._prompt_install_dep("mpv", "mpv")
+        elif prompt_install and kind == "ppt" and not detect_libreoffice_installed():
+            self._prompt_install_dep("libreoffice", "LibreOffice Impress")
 
     def _sync_launch_config_page(self) -> None:
         kind = self.cfg.recipe.kind
@@ -1790,6 +1827,10 @@ class KioskWindow(Adw.ApplicationWindow):
             self.cfg.recipe.media_shuffle = self._media_shuffle_row.get_active()
             self.cfg.recipe.media_mute = self._media_mute_row.get_active()
             self.cfg.recipe.image_seconds = int(self._photo_seconds_row.get_value())
+        elif kind == "ppt":
+            self.cfg.recipe.ppt_file = self._ppt_file_row.get_text().strip()
+            self.cfg.recipe.ppt_seconds = int(self._ppt_seconds_row.get_value())
+            self.cfg.recipe.ppt_loop = self._ppt_loop_row.get_active()
         elif kind == "app" and self._installed_apps:
             sel = self._app_combo.get_selected()
             if 0 <= sel < len(self._installed_apps):
@@ -1949,6 +1990,34 @@ class KioskWindow(Adw.ApplicationWindow):
                 self._media_dir_row.set_text(folder.get_path())
 
         dialog.select_folder(self, None, _on_selected)
+
+    def _on_browse_ppt_file(self, _btn: Gtk.Button) -> None:
+        dialog = Gtk.FileDialog(title=_("Select Presentation File"))
+        ppt_filter = Gtk.FileFilter()
+        ppt_filter.set_name(_("Presentations (.pptx, .ppsx, .odp, .ppt)"))
+        for pattern in ("*.pptx", "*.ppsx", "*.odp", "*.ppt", "*.PPTX", "*.PPSX", "*.ODP", "*.PPT"):
+            ppt_filter.add_pattern(pattern)
+        all_filter = Gtk.FileFilter()
+        all_filter.set_name(_("All Files"))
+        all_filter.add_pattern("*")
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(ppt_filter)
+        filters.append(all_filter)
+        dialog.set_filters(filters)
+        dialog.set_default_filter(ppt_filter)
+        current = self._ppt_file_row.get_text().strip()
+        if current and Path(current).parent.is_dir():
+            dialog.set_initial_folder(Gio.File.new_for_path(str(Path(current).parent)))
+
+        def _on_selected(dlg: Gtk.FileDialog, res) -> None:
+            try:
+                chosen = dlg.open_finish(res)
+            except GLib.Error:
+                return
+            if chosen is not None and chosen.get_path():
+                self._ppt_file_row.set_text(chosen.get_path())
+
+        dialog.open(self, None, _on_selected)
 
     def _refresh_non_sudo_users(self, select_username: str | None = None) -> None:
         self._users = list_non_sudo_users()
@@ -2203,6 +2272,7 @@ class KioskWindow(Adw.ApplicationWindow):
     def _validate_step4_launch_config(self) -> bool:
         self._url_row.remove_css_class("error")
         self._media_dir_row.remove_css_class("error")
+        self._ppt_file_row.remove_css_class("error")
         self._prim_cmd_row.remove_css_class("error")
 
         kind = self.cfg.recipe.kind
@@ -2221,6 +2291,12 @@ class KioskWindow(Adw.ApplicationWindow):
                     self._media_dir_row.add_css_class("error")
                     self._media_dir_row.grab_focus()
                     self._toast(_("Please choose a local media folder before continuing."))
+                    return False
+            elif kind == "ppt":
+                if not self._ppt_file_row.get_text().strip():
+                    self._ppt_file_row.add_css_class("error")
+                    self._ppt_file_row.grab_focus()
+                    self._toast(_("Please choose a presentation file before continuing."))
                     return False
             elif kind == "custom":
                 if not self._prim_cmd_row.get_text().strip():

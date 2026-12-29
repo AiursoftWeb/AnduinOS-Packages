@@ -24,7 +24,7 @@ PUBLIC_CONFIG_PATH = Path("/etc/anduinos/kiosk-public.json")
 SYSTEM_PROTECTION_MODES = ("none", "btrfs_rollback", "overlayfs")
 SESSION_TYPES = ("kiosk", "desktop")
 LAUNCH_MODES = ("keepalive", "once", "none")
-RECIPE_KINDS = ("web", "video", "photo", "music", "app", "desktop", "custom")
+RECIPE_KINDS = ("web", "video", "photo", "music", "ppt", "app", "desktop", "custom")
 WEB_BROWSERS = ("firefox", "chrome", "chromium")
 
 SCRYPT_N = 16384
@@ -41,7 +41,7 @@ class ConfigValidationError(ValueError):
 class RecipeConfig:
     """UI-only metadata describing the beginner recipe that compiled into (session, launch_mode, command)."""
 
-    kind: str = "web"  # "web" | "video" | "photo" | "music" | "app" | "desktop" | "custom"
+    kind: str = "web"  # "web" | "video" | "photo" | "music" | "ppt" | "app" | "desktop" | "custom"
     desktop_id: str = ""
     exec_argv: list[str] = field(default_factory=list)
     urls: list[str] = field(default_factory=list)
@@ -50,6 +50,9 @@ class RecipeConfig:
     media_shuffle: bool = False
     media_mute: bool = False
     image_seconds: int = 8
+    ppt_file: str = ""
+    ppt_seconds: int = 8
+    ppt_loop: bool = True
     steam_big_picture: bool = True
     custom_command: str = ""
 
@@ -164,6 +167,20 @@ def compile_recipe_to_primitives(
         if recipe.media_mute:
             args.append("--mute=yes")
         args.append(target)
+        return ("kiosk", "keepalive", args)
+
+    if kind == "ppt":
+        deck = recipe.ppt_file.strip()
+        if not deck:
+            return ("kiosk", "keepalive", [])
+        secs = max(0, int(recipe.ppt_seconds))
+        args = [
+            "anduinos-kiosk-ppt",
+            "--seconds",
+            str(secs),
+            "--loop" if recipe.ppt_loop else "--no-loop",
+            deck,
+        ]
         return ("kiosk", "keepalive", args)
 
     if kind == "app":

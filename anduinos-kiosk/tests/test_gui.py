@@ -73,7 +73,7 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
             self.assertEqual(len(WIZARD_STAGES), 5)
             self.assertEqual(len(win._preset_buttons), 5)
-            self.assertEqual(len(win._launch_buttons), 7)
+            self.assertEqual(len(win._launch_buttons), 8)
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
@@ -117,6 +117,30 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(win.cfg.launch_mode, "keepalive")
             self.assertIn("--image-display-duration=10", win.cfg.command)
             self.assertIn("/home/kiosk/Photos", win._prim_cmd_row.get_text())
+
+            # Step 3 -> Step 4: Presentation (PPT) compiles live copyable anduinos-kiosk-ppt CLI
+            win._go_step(2)
+            with mock.patch("anduinos_kiosk.gui.detect_libreoffice_installed", return_value=True):
+                win._on_select_launch_type(win._launch_buttons["ppt"], "ppt")
+            self.assertTrue(win._launch_buttons["ppt"].has_css_class("is-selected"))
+            win._go_step(3)
+            win._ppt_file_row.set_text("")
+            win._on_next(win._next_btn)
+            self.assertEqual(win._step_index, 3)
+            self.assertTrue(win._ppt_file_row.has_css_class("error"))
+
+            win._ppt_file_row.set_text("/home/kiosk/Slides/demo.pptx")
+            win._ppt_seconds_row.set_value(12)
+            self.assertEqual(
+                win.cfg.command,
+                ["anduinos-kiosk-ppt", "--seconds", "12", "--loop", "/home/kiosk/Slides/demo.pptx"],
+            )
+            self.assertEqual(
+                win._prim_cmd_row.get_text(),
+                "anduinos-kiosk-ppt --seconds 12 --loop /home/kiosk/Slides/demo.pptx",
+            )
+            win._ppt_loop_row.set_active(False)
+            self.assertIn("--no-loop", win._prim_cmd_row.get_text())
 
             # Selecting Custom Command hides redundant recipe stack & auto-expands Execution Primitives
             win._on_select_launch_type(win._launch_buttons["custom"], "custom")
