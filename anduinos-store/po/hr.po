@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:08+0000\n"
+"POT-Creation-Date: 2026-12-29 06:36+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS hr Team <anduin@aiursoft.com>\n"
@@ -42,24 +42,41 @@ msgid "No ranked apps available"
 msgstr "Nema dostupnih rangiranih aplikacija"
 
 #: src/anduinos_store/charts_page.py:145
-msgid "Connect to the internet to load live Flathub charts, or browse local categories."
-msgstr "Povežite se s internetom za učitavanje Flathub ljestvica uživo ili pregledavajte lokalne kategorije."
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
+msgstr ""
+"Povežite se s internetom za učitavanje Flathub ljestvica uživo ili "
+"pregledavajte lokalne kategorije."
 
 #: src/anduinos_store/charts_page.py:147
 #: src/anduinos_store/system_apps_page.py:166
 msgid "Retry"
 msgstr "Pokušaj ponovno"
 
-#: src/anduinos_store/charts_page.py:176
+#: src/anduinos_store/charts_page.py:164 src/anduinos_store/discover.py:410
+#: src/anduinos_store/discover.py:607 src/anduinos_store/discover.py:671
+#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:419
+#: src/anduinos_store/showcase_page.py:555 src/anduinos_store/widgets.py:629
+#: src/anduinos_store/widgets.py:764
+#, python-format
+msgid "%s/mo"
+msgstr "%s/mj."
+
+#: src/anduinos_store/charts_page.py:169 src/anduinos_store/discover.py:903
+msgid "NEW"
+msgstr "NOVO"
+
+#: src/anduinos_store/charts_page.py:210
 #, python-format
 msgid "Showing #1–#%(count)d"
 msgstr "Prikazano #1–#%(count)d"
 
-#: src/anduinos_store/charts_page.py:187
+#: src/anduinos_store/charts_page.py:221
 msgid "Loading more..."
 msgstr "Učitavanje više..."
 
-#: src/anduinos_store/charts_page.py:189
+#: src/anduinos_store/charts_page.py:223
 msgid "Load More"
 msgstr "Učitaj više"
 
@@ -80,11 +97,12 @@ msgstr "Flathub statistika uživo"
 msgid "Close (Esc)"
 msgstr "Zatvori (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
-#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
-#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
-#: src/anduinos_store/widgets.py:760
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:378
+#: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
+#: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/showcase_page.py:386 src/anduinos_store/widgets.py:623
+#: src/anduinos_store/widgets.py:703 src/anduinos_store/widgets.py:760
+#: src/anduinos_store/widgets.py:892
 msgid "Official Publisher"
 msgstr "Službeni izdavač"
 
@@ -94,11 +112,12 @@ msgid "Verified official publisher"
 msgstr "Provjereni službeni izdavač"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
-#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
-#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
-#: src/anduinos_store/widgets.py:761
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:379
+#: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
+#: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/showcase_page.py:387 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
+#: src/anduinos_store/widgets.py:893
 #, python-format
 msgid "Verified by %s"
 msgstr "Provjereno: %s"
@@ -113,8 +132,8 @@ msgid "Queued"
 msgstr "U redu"
 
 #: src/anduinos_store/detail_drawer.py:376
-#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
-#: src/anduinos_store/window.py:1286
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1048
+#: src/anduinos_store/window.py:1291
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -123,17 +142,17 @@ msgstr "Odustani"
 msgid "Update"
 msgstr "Ažuriraj"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:842
 #: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "Otvori"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1049
 msgid "Uninstall"
 msgstr "Ukloni"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
-#: src/anduinos_store/window.py:1287
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
+#: src/anduinos_store/window.py:1292
 msgid "Install"
 msgstr "Instaliraj"
 
@@ -175,7 +194,7 @@ msgstr "VERZIJA"
 msgid "Install Activity · Last 60 Days"
 msgstr "Aktivnost instalacija · Zadnjih 60 dana"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:834
 msgid "day"
 msgstr "dan"
 
@@ -246,229 +265,202 @@ msgstr "Prethodna slika zaslona (Lijevo)"
 msgid "Next Screenshot (Right)"
 msgstr "Sljedeća slika zaslona (Desno)"
 
-#: src/anduinos_store/discover.py:52
+#: src/anduinos_store/discover.py:51
 msgid "Developer Power Tools"
 msgstr "Napredni alati za programere"
 
-#: src/anduinos_store/discover.py:54
+#: src/anduinos_store/discover.py:53
 msgid "DEVELOPER PICKS"
 msgstr "ZA PROGRAMERE"
 
-#: src/anduinos_store/discover.py:64
+#: src/anduinos_store/discover.py:63
 msgid "Play & Games Highlights"
 msgstr "Istaknute igre"
 
-#: src/anduinos_store/discover.py:66
+#: src/anduinos_store/discover.py:65
 msgid "GAMING"
 msgstr "IGRE"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:156
 msgid "Apps of the Week"
 msgstr "Aplikacije tjedna"
 
-#: src/anduinos_store/discover.py:159
+#: src/anduinos_store/discover.py:158
 msgid "WEEKLY PICKS"
 msgstr "TJEDNI IZBOR"
 
-#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
+#: src/anduinos_store/discover.py:161 src/anduinos_store/discover.py:663
 msgid "Create & Media →"
 msgstr "Stvaranje i mediji →"
 
-#: src/anduinos_store/discover.py:175
+#: src/anduinos_store/discover.py:174
 msgid "Popular in Your Region"
 msgstr "Popularno u vašoj regiji"
 
-#: src/anduinos_store/discover.py:271
+#: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "Nastavite istraživati · Učitaj više istaknutih ↓"
 
-#: src/anduinos_store/discover.py:281
-msgid "← Back to Discover"
-msgstr "← Natrag na Otkrij"
-
-#: src/anduinos_store/discover.py:304
-#, python-format
-msgid "%d Handpicked Apps"
-msgstr "Odabrane aplikacije: %d"
-
-#: src/anduinos_store/discover.py:313
-msgid "No apps available for this architecture"
-msgstr "Nema dostupnih aplikacija za ovu arhitekturu"
-
-#: src/anduinos_store/discover.py:314
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Aplikacije u ovoj odabranoj zbirci trenutačno nisu objavljene za vašu platformu ili zrcalni poslužitelj."
-
-#: src/anduinos_store/discover.py:411
+#: src/anduinos_store/discover.py:370
 msgid "APP OF THE DAY"
 msgstr "APLIKACIJA DANA"
 
-#: src/anduinos_store/discover.py:414
+#: src/anduinos_store/discover.py:373
 msgid "APP OF THE WEEK"
 msgstr "APLIKACIJA TJEDNA"
 
-#: src/anduinos_store/discover.py:421
+#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:388
 msgid "Verified"
 msgstr "Provjereno"
 
-#: src/anduinos_store/discover.py:430
+#: src/anduinos_store/discover.py:389
 msgid "Discover on Flathub"
 msgstr "Otkrijte na Flathubu"
 
-#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
+#: src/anduinos_store/discover.py:404 src/anduinos_store/discover.py:847
+#: src/anduinos_store/showcase_page.py:413
 msgid "Details"
 msgstr "Detalji"
 
-#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
-#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
-#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
-#, python-format
-msgid "%s/mo"
-msgstr "%s/mj."
-
-#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
+#: src/anduinos_store/discover.py:448 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "U trendu"
 
-#: src/anduinos_store/discover.py:490
+#: src/anduinos_store/discover.py:449
 msgid "Collections"
 msgstr "Zbirke"
 
-#: src/anduinos_store/discover.py:491
+#: src/anduinos_store/discover.py:450
 msgid "Favorites"
 msgstr "Omiljeno"
 
-#: src/anduinos_store/discover.py:492
+#: src/anduinos_store/discover.py:451
 msgid "Fresh Arrivals"
 msgstr "Novo stiglo"
 
-#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
-#: src/anduinos_store/window.py:791
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:298
+#: src/anduinos_store/window.py:802
 msgid "Top Charts"
 msgstr "Top ljestvice"
 
-#: src/anduinos_store/discover.py:494
+#: src/anduinos_store/discover.py:453
 msgid "Play & Games →"
 msgstr "Igre i zabava →"
 
-#: src/anduinos_store/discover.py:495
+#: src/anduinos_store/discover.py:454
 msgid "Develop →"
 msgstr "Razvoj →"
 
-#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
+#: src/anduinos_store/discover.py:492 src/anduinos_store/discover.py:568
 msgid "See All →"
 msgstr "Vidi sve →"
 
-#: src/anduinos_store/discover.py:632
+#: src/anduinos_store/discover.py:591
 msgid "Trending Now"
 msgstr "Trenutačno u trendu"
 
-#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
+#: src/anduinos_store/discover.py:592 src/anduinos_store/discover.py:613
 msgid "RISING"
 msgstr "U USPONU"
 
-#: src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:597
 msgid "Fastest-growing on Flathub this week"
 msgstr "Najbrže rastuće na Flathubu ovog tjedna"
 
-#: src/anduinos_store/discover.py:698
+#: src/anduinos_store/discover.py:657
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "Urednički izbor · Stvaraj i streamaj"
 
-#: src/anduinos_store/discover.py:699
+#: src/anduinos_store/discover.py:658
 msgid "PRO PICKS"
 msgstr "PRO IZBOR"
 
-#: src/anduinos_store/discover.py:721
+#: src/anduinos_store/discover.py:680
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "UREDNIČKI IZBOR · OPEN SOURCE PRO"
 
-#: src/anduinos_store/discover.py:762
+#: src/anduinos_store/discover.py:721
 msgid "Curated Collections"
 msgstr "Odabrane zbirke"
 
-#: src/anduinos_store/discover.py:763
+#: src/anduinos_store/discover.py:722
 msgid "STORIES"
 msgstr "ZBIRKE"
 
-#: src/anduinos_store/discover.py:768
+#: src/anduinos_store/discover.py:727
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "Pažljivo odabrani početni paketi za AnduinOS"
 
-#: src/anduinos_store/discover.py:797
+#: src/anduinos_store/discover.py:756
 #, python-format
 msgid "%d curated apps"
 msgstr "Preporučene aplikacije: %d"
 
-#: src/anduinos_store/discover.py:799
+#: src/anduinos_store/discover.py:758
 msgid "Explore →"
 msgstr "Istraži →"
 
-#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
+#: src/anduinos_store/discover.py:773 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "Favoriti zajednice"
 
-#: src/anduinos_store/discover.py:815
+#: src/anduinos_store/discover.py:774
 msgid "MOST LOVED"
 msgstr "NAJOMILJENIJE"
 
-#: src/anduinos_store/discover.py:820
+#: src/anduinos_store/discover.py:779
 msgid "Highest hearted gems on Flathub"
 msgstr "Najomiljeniji dragulji na Flathubu"
 
-#: src/anduinos_store/discover.py:841
+#: src/anduinos_store/discover.py:800
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "#1 FAVORIT ZAJEDNICE"
 
-#: src/anduinos_store/discover.py:873
+#: src/anduinos_store/discover.py:832
 msgid "60-Day Install Pulse"
 msgstr "60-dnevni puls instalacija"
 
-#: src/anduinos_store/discover.py:928
+#: src/anduinos_store/discover.py:887
 msgid "New on Flathub"
 msgstr "Novo na Flathubu"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:888
 msgid "NEW ARRIVALS"
 msgstr "NOVO"
 
-#: src/anduinos_store/discover.py:934
+#: src/anduinos_store/discover.py:893
 msgid "Brand-new apps vetted this week"
 msgstr "Potpuno nove aplikacije provjerene ovog tjedna"
 
-#: src/anduinos_store/discover.py:944
-msgid "NEW"
-msgstr "NOVO"
-
-#: src/anduinos_store/discover.py:959
+#: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
 msgstr "Nova izdanja i velika ažuriranja"
 
-#: src/anduinos_store/discover.py:960
+#: src/anduinos_store/discover.py:919
 msgid "JUST UPDATED"
 msgstr "UPRAVO AŽURIRANO"
 
-#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
+#: src/anduinos_store/discover.py:949 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "Ažurirano"
 
-#: src/anduinos_store/discover.py:1020
+#: src/anduinos_store/discover.py:979
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "Top ljestvice · Najpopularnije u svijetu"
 
-#: src/anduinos_store/discover.py:1021
+#: src/anduinos_store/discover.py:980
 msgid "TOP 9"
 msgstr "TOP 9"
 
-#: src/anduinos_store/discover.py:1026
+#: src/anduinos_store/discover.py:985
 msgid "Full Charts →"
 msgstr "Sve ljestvice →"
 
-#: src/anduinos_store/discover.py:1065
+#: src/anduinos_store/discover.py:1024
 msgid "Explore by Category"
 msgstr "Istraži po kategorijama"
 
-#: src/anduinos_store/discover.py:1067
+#: src/anduinos_store/discover.py:1026
 msgid "Ranked by live Flathub popularity"
 msgstr "Poredano prema trenutačnoj popularnosti na Flathubu"
 
@@ -557,7 +549,9 @@ msgstr "Hardver i USB uređaji"
 
 #: src/anduinos_store/flatpak_env.py:414
 msgid "Can access webcams, controllers, capture cards, or USB"
-msgstr "Može pristupati web-kamerama, kontrolerima, karticama za snimanje ili USB uređajima"
+msgstr ""
+"Može pristupati web-kamerama, kontrolerima, karticama za snimanje ili USB "
+"uređajima"
 
 #: src/anduinos_store/flatpak_env.py:422
 msgid "GPU acceleration"
@@ -589,15 +583,19 @@ msgstr "Još nema instaliranih Flatpak aplikacija"
 
 #: src/anduinos_store/installed_page.py:63
 msgid "Browse Discover to explore verified apps on Flathub."
-msgstr "Pregledajte Otkrij kako biste istražili provjerene aplikacije na Flathubu."
+msgstr ""
+"Pregledajte Otkrij kako biste istražili provjerene aplikacije na Flathubu."
 
 #: src/anduinos_store/installed_page.py:101
 msgid "Looking for preinstalled system apps (APT)?"
 msgstr "Tražite predinstalirane aplikacije sustava (APT)?"
 
 #: src/anduinos_store/installed_page.py:104
-msgid "View or safely remove built-in desktop apps like Firefox in System Apps."
-msgstr "Pregledajte ili sigurno uklonite ugrađene aplikacije za radnu površinu poput aplikacije Firefox u Aplikacijama sustava."
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr ""
+"Pregledajte ili sigurno uklonite ugrađene aplikacije za radnu površinu poput "
+"aplikacije Firefox u Aplikacijama sustava."
 
 #: src/anduinos_store/installed_page.py:111
 msgid "Browse System Apps"
@@ -639,7 +637,9 @@ msgstr "Sve instalirane Flatpak aplikacije su ažurne"
 
 #: src/anduinos_store/installed_page.py:170
 msgid "Check for newer versions of your installed Flathub apps anytime"
-msgstr "Provjerite u bilo kojem trenutku postoje li novije verzije instaliranih Flathub aplikacija"
+msgstr ""
+"Provjerite u bilo kojem trenutku postoje li novije verzije instaliranih "
+"Flathub aplikacija"
 
 #: src/anduinos_store/installed_page.py:181
 msgid "Check Updates"
@@ -686,11 +686,14 @@ msgstr "Najviše instalirane Flatpak aplikacije u svijetu u proteklih 30 dana"
 
 #: src/anduinos_store/models.py:112
 msgid "Fastest-rising apps gaining momentum across Flathub right now"
-msgstr "Aplikacije koje trenutačno najbrže dobivaju na popularnosti na Flathubu"
+msgstr ""
+"Aplikacije koje trenutačno najbrže dobivaju na popularnosti na Flathubu"
 
 #: src/anduinos_store/models.py:118
 msgid "Beloved apps favored and starred by Linux users worldwide"
-msgstr "Omiljene aplikacije koje korisnici Linuxa diljem svijeta najviše vole i označavaju zvjezdicom"
+msgstr ""
+"Omiljene aplikacije koje korisnici Linuxa diljem svijeta najviše vole i "
+"označavaju zvjezdicom"
 
 #: src/anduinos_store/models.py:123
 msgid "New Arrivals"
@@ -771,8 +774,12 @@ msgid "No active downloads"
 msgstr "Nema aktivnih preuzimanja"
 
 #: src/anduinos_store/queue_dialog.py:141
-msgid "Apps you install or update will appear here with live speed and queue controls."
-msgstr "Aplikacije koje instalirate ili ažurirate pojavit će se ovdje s brzinom uživo i kontrolama reda."
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr ""
+"Aplikacije koje instalirate ili ažurirate pojavit će se ovdje s brzinom "
+"uživo i kontrolama reda."
 
 #: src/anduinos_store/queue_dialog.py:158
 msgid "In Progress"
@@ -813,7 +820,7 @@ msgid "Uninstalled"
 msgstr "Uklonjeno"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+#: src/anduinos_store/window.py:302 src/anduinos_store/window.py:811
 msgid "Installed"
 msgstr "Instalirano"
 
@@ -822,7 +829,7 @@ msgstr "Instalirano"
 msgid "Cancelled"
 msgstr "Otkazano"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1190
 msgid "Operation failed"
 msgstr "Operacija nije uspjela"
 
@@ -834,6 +841,101 @@ msgstr "Gotovo"
 msgid "Failed"
 msgstr "Neuspjelo"
 
+#: src/anduinos_store/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "← Natrag na Otkrij"
+
+#: src/anduinos_store/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "Odabrano: %(total)d · Instalirano: %(installed)d"
+
+#: src/anduinos_store/showcase_page.py:93
+#: src/anduinos_store/showcase_page.py:139
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "Odabrane aplikacije: %d"
+
+#: src/anduinos_store/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "Nema dostupnih aplikacija za ovu arhitekturu"
+
+#: src/anduinos_store/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Aplikacije u ovoj odabranoj zbirci trenutačno nisu objavljene za vašu "
+"platformu ili zrcalni poslužitelj."
+
+#: src/anduinos_store/showcase_page.py:130
+msgid "SHOWCASE"
+msgstr "ISTAKNUTO"
+
+#: src/anduinos_store/showcase_page.py:138
+msgid "Collection Showcase"
+msgstr "Istaknuta zbirka"
+
+#: src/anduinos_store/showcase_page.py:156
+#: src/anduinos_store/showcase_page.py:259
+msgid "Featured Highlights"
+msgstr "Istaknuti prijedlozi"
+
+#: src/anduinos_store/showcase_page.py:157
+msgid "EDITOR PICKS"
+msgstr "UREDNIČKI IZBOR"
+
+#: src/anduinos_store/showcase_page.py:175
+msgid "More in This Collection"
+msgstr "Više u ovoj zbirci"
+
+#: src/anduinos_store/showcase_page.py:176
+#, python-format
+msgid "%d Apps"
+msgstr "Aplikacije: %d"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Ranked by Flathub Popularity"
+msgstr "Poredano po popularnosti na Flathubu"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Top Picks"
+msgstr "Najbolji izbor"
+
+#: src/anduinos_store/showcase_page.py:235
+msgid "No apps in this category"
+msgstr "Nema aplikacija u ovoj kategoriji"
+
+#: src/anduinos_store/showcase_page.py:236
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr "Nijedna Flathub aplikacija u ovoj kategoriji ne odgovara vašoj trenutačnoj platformi."
+
+#: src/anduinos_store/showcase_page.py:248
+msgid "CATEGORY SPOTLIGHT"
+msgstr "ISTAKNUTO U KATEGORIJI"
+
+#: src/anduinos_store/showcase_page.py:260
+msgid "TOP PICKS"
+msgstr "NAJBOLJI IZBOR"
+
+#: src/anduinos_store/showcase_page.py:276
+msgid "Visual Highlights"
+msgstr "Vizualno istaknuto"
+
+#: src/anduinos_store/showcase_page.py:294
+#, python-format
+msgid "More in %s"
+msgstr "Više u kategoriji %s"
+
+#: src/anduinos_store/showcase_page.py:453
+msgid "Previous spotlight"
+msgstr "Prethodno istaknuto"
+
+#: src/anduinos_store/showcase_page.py:489
+msgid "Next spotlight"
+msgstr "Sljedeće istaknuto"
+
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
 msgstr "Skeniranje instaliranih aplikacija sustava..."
@@ -843,8 +945,12 @@ msgid "Could not load system apps"
 msgstr "Nije moguće učitati aplikacije sustava"
 
 #: src/anduinos_store/system_apps_page.py:163
-msgid "Try refreshing or open System Apps directly to view installed APT applications."
-msgstr "Pokušajte osvježiti ili izravno otvorite Aplikacije sustava za prikaz instaliranih APT aplikacija."
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
+msgstr ""
+"Pokušajte osvježiti ili izravno otvorite Aplikacije sustava za prikaz "
+"instaliranih APT aplikacija."
 
 #: src/anduinos_store/system_apps_page.py:171
 #: src/anduinos_store/system_apps_page.py:247
@@ -859,8 +965,8 @@ msgstr "Nisu pronađene aplikacije sustava za radnu površinu"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Instalirane APT aplikacije za radnu površinu pojavit će se ovdje."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:308
+#: src/anduinos_store/window.py:835
 msgid "System Apps"
 msgstr "Aplikacije sustava"
 
@@ -870,8 +976,12 @@ msgid "%d apps"
 msgstr "Aplikacije: %d"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid "Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."
-msgstr "Predinstalirane aplikacije za radnu površinu kojima upravlja APT. Kliknite bilo koju aplikaciju kako biste je pregledali ili sigurno deinstalirali."
+msgid ""
+"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
+"uninstall it."
+msgstr ""
+"Predinstalirane aplikacije za radnu površinu kojima upravlja APT. Kliknite "
+"bilo koju aplikaciju kako biste je pregledali ili sigurno deinstalirali."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1029,8 +1139,11 @@ msgid "Passwords, System & Files"
 msgstr "Lozinke, sustav i datoteke"
 
 #: src/anduinos_store/widgets.py:556
-msgid "Waiting in download queue — click the bottom-left progress card to manage"
-msgstr "Čeka u redu preuzimanja — kliknite karticu napretka dolje lijevo za upravljanje"
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
+msgstr ""
+"Čeka u redu preuzimanja — kliknite karticu napretka dolje lijevo za "
+"upravljanje"
 
 #: src/anduinos_store/widgets.py:569
 #, python-format
@@ -1041,241 +1154,247 @@ msgstr "Otvori %s"
 msgid "Get"
 msgstr "Preuzmi"
 
-#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
+#: src/anduinos_store/window.py:283 src/anduinos_store/window.py:375
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
-#: src/anduinos_store/window.py:788
+#: src/anduinos_store/window.py:297 src/anduinos_store/window.py:467
+#: src/anduinos_store/window.py:799
 msgid "Discover"
 msgstr "Otkrij"
 
-#: src/anduinos_store/window.py:295
+#: src/anduinos_store/window.py:306
 msgid "Updates"
 msgstr "Ažuriranja"
 
-#: src/anduinos_store/window.py:304
+#: src/anduinos_store/window.py:315
 msgid "CATEGORIES"
 msgstr "KATEGORIJE"
 
-#: src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:339
 msgid "Click to open Download Queue"
 msgstr "Kliknite za otvaranje reda preuzimanja"
 
-#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
+#: src/anduinos_store/window.py:349 src/anduinos_store/window.py:521
 msgid "Working..."
 msgstr "Obrađuje se..."
 
-#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+#: src/anduinos_store/window.py:356 src/anduinos_store/window.py:537
 msgid "Open Download Queue"
 msgstr "Otvori red preuzimanja"
 
-#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
+#: src/anduinos_store/window.py:361 src/anduinos_store/window.py:543
 msgid "Cancel active task"
 msgstr "Otkaži aktivni zadatak"
 
-#: src/anduinos_store/window.py:446
+#: src/anduinos_store/window.py:457
 msgid "Toggle Sidebar"
 msgstr "Prikaži/sakrij bočnu traku"
 
-#: src/anduinos_store/window.py:463
+#: src/anduinos_store/window.py:474
 msgid "Search Flathub apps or Windows software..."
 msgstr "Pretražite Flathub aplikacije ili Windows softver..."
 
-#: src/anduinos_store/window.py:465
+#: src/anduinos_store/window.py:476
 msgid "Search Flathub apps..."
 msgstr "Pretražite Flathub aplikacije..."
 
-#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
+#: src/anduinos_store/window.py:571 src/anduinos_store/window.py:603
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s preuzimanja · %(verified)s provjerenih"
 
-#: src/anduinos_store/window.py:567
+#: src/anduinos_store/window.py:578
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s aplikacija"
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:623
 msgid "System Apps Manager is not installed."
 msgstr "Upravitelj sistemskih aplikacija nije instaliran."
 
-#: src/anduinos_store/window.py:681
+#: src/anduinos_store/window.py:692
 msgid "Search"
 msgstr "Pretraži"
 
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:707
 msgid "No matching Flathub apps"
 msgstr "Nema odgovarajućih Flathub aplikacija"
 
-#: src/anduinos_store/window.py:698
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Pokušajte s drugim nazivom ili pretražite Windows aplikaciju poput Photoshop, Notepad++, CPU-Z, IDM ili 7-Zip."
+#: src/anduinos_store/window.py:709
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Pokušajte s drugim nazivom ili pretražite Windows aplikaciju poput "
+"Photoshop, Notepad++, CPU-Z, IDM ili 7-Zip."
 
-#: src/anduinos_store/window.py:704
+#: src/anduinos_store/window.py:715
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 rezultat za „%(query)s”"
 
-#: src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:717
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "Rezultati za „%(query)s”: %(count)d"
 
-#: src/anduinos_store/window.py:736
+#: src/anduinos_store/window.py:747
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Tražite Windows aplikaciju sličnu „%s”?"
 
-#: src/anduinos_store/window.py:746
+#: src/anduinos_store/window.py:757
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Izvorna Linux aplikacija na Flathubu: %(app)s"
 
-#: src/anduinos_store/window.py:754
+#: src/anduinos_store/window.py:765
 msgid "Inspect"
 msgstr "Pregledaj"
 
-#: src/anduinos_store/window.py:818
-msgid "Ranked by Flathub Popularity"
-msgstr "Poredano po popularnosti na Flathubu"
+#: src/anduinos_store/window.py:846
+msgid ""
+"Companion integration connects here once the companion service is active."
+msgstr ""
+"Integracija prateće usluge povezuje se ovdje čim je prateća usluga aktivna."
 
-#: src/anduinos_store/window.py:820
-msgid "Top Picks"
-msgstr "Najbolji izbor"
-
-#: src/anduinos_store/window.py:841
-msgid "Companion integration connects here once the companion service is active."
-msgstr "Integracija prateće usluge povezuje se ovdje čim je prateća usluga aktivna."
-
-#: src/anduinos_store/window.py:930
+#: src/anduinos_store/window.py:935
 msgid "Could not refresh system apps."
 msgstr "Nije moguće osvježiti aplikacije sustava."
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Nije moguće otvoriti Aplikacije sustava: %s"
 
-#: src/anduinos_store/window.py:941
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Otvaranje %s u Aplikacijama sustava..."
 
-#: src/anduinos_store/window.py:943
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Nije moguće otvoriti aplikaciju %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
-#: src/anduinos_store/window.py:1155
+#: src/anduinos_store/window.py:985 src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1160
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Otkazivanje: %s..."
 
-#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
+#: src/anduinos_store/window.py:997 src/anduinos_store/window.py:1005
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s je već u redu čekanja"
 
-#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#: src/anduinos_store/window.py:999 src/anduinos_store/window.py:1007
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s dodano u red — kliknite dolje lijevo za upravljanje redom"
 
-#: src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1037
 #, python-format
 msgid "Launching %s..."
 msgstr "Pokretanje: %s..."
 
-#: src/anduinos_store/window.py:1034
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Nije moguće pokrenuti aplikaciju %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1044
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Ukloniti %s?"
 
-#: src/anduinos_store/window.py:1040
+#: src/anduinos_store/window.py:1045
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "Ovime će se aplikacija %(app)s ukloniti sa sustava. Vaše osobne datoteke i postavke ostat će sigurne."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"Ovime će se aplikacija %(app)s ukloniti sa sustava. Vaše osobne datoteke i "
+"postavke ostat će sigurne."
 
-#: src/anduinos_store/window.py:1081
+#: src/anduinos_store/window.py:1086
 msgid "Could not check for updates — check your network"
 msgstr "Nije moguće provjeriti ažuriranja — provjerite mrežu"
 
-#: src/anduinos_store/window.py:1089
+#: src/anduinos_store/window.py:1094
 msgid "All Flatpak apps are up to date"
 msgstr "Sve Flatpak aplikacije su ažurne"
 
-#: src/anduinos_store/window.py:1091
+#: src/anduinos_store/window.py:1096
 msgid "1 Flatpak update available"
 msgstr "Dostupno je 1 Flatpak ažuriranje"
 
-#: src/anduinos_store/window.py:1093
+#: src/anduinos_store/window.py:1098
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Dostupna Flatpak ažuriranja: %d"
 
-#: src/anduinos_store/window.py:1100
+#: src/anduinos_store/window.py:1105
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak ažuriranje je već u tijeku"
 
-#: src/anduinos_store/window.py:1118
+#: src/anduinos_store/window.py:1123
 #, python-format
 msgid "%d queued"
 msgstr "%d u redu"
 
-#: src/anduinos_store/window.py:1183
+#: src/anduinos_store/window.py:1188
 #, python-format
 msgid "Cancelled %s"
 msgstr "Otkazano: %s"
 
-#: src/anduinos_store/window.py:1187
+#: src/anduinos_store/window.py:1192
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s nije uspjelo: %(err)s"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1229
 #, python-format
 msgid "Installed %s"
 msgstr "Instalirano: %s"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1231
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Uklonjeno: %s"
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1233
 #, python-format
 msgid "Updated %s"
 msgstr "Ažurirano: %s"
 
-#: src/anduinos_store/window.py:1231
+#: src/anduinos_store/window.py:1236
 msgid "All Flatpak apps updated"
 msgstr "Sve Flatpak aplikacije su ažurirane"
 
-#: src/anduinos_store/window.py:1275
+#: src/anduinos_store/window.py:1280
 msgid "This application"
 msgstr "Ova aplikacija"
 
-#: src/anduinos_store/window.py:1277
+#: src/anduinos_store/window.py:1282
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
-msgstr "%s je sistemska aplikacija. Instalirajte Upravitelj sistemskih aplikacija za upravljanje."
+msgstr ""
+"%s je sistemska aplikacija. Instalirajte Upravitelj sistemskih aplikacija za "
+"upravljanje."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1288
 #, python-format
 msgid "Install %s?"
 msgstr "Instalirati %s?"
 
-#: src/anduinos_store/window.py:1284
+#: src/anduinos_store/window.py:1289
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "Instalirati ovaj Flatpak paket iz izvora %s u sistemsku Flatpak instalaciju?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Instalirati ovaj Flatpak paket iz izvora %s u sistemsku Flatpak instalaciju?"
 
 #~ msgid "All Work & Office →"
 #~ msgstr "Sve iz Posao i ured →"

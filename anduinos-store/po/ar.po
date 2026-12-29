@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:08+0000\n"
+"POT-Creation-Date: 2026-12-29 06:36+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ar Team <anduin@aiursoft.com>\n"
@@ -42,7 +42,9 @@ msgid "No ranked apps available"
 msgstr "لا تتوفر تطبيقات مصنّفة"
 
 #: src/anduinos_store/charts_page.py:145
-msgid "Connect to the internet to load live Flathub charts, or browse local categories."
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
 msgstr "اتصل بالإنترنت لتحميل قوائم Flathub المباشرة، أو تصفّح الفئات المحلية."
 
 #: src/anduinos_store/charts_page.py:147
@@ -50,16 +52,29 @@ msgstr "اتصل بالإنترنت لتحميل قوائم Flathub المباش
 msgid "Retry"
 msgstr "إعادة المحاولة"
 
-#: src/anduinos_store/charts_page.py:176
+#: src/anduinos_store/charts_page.py:164 src/anduinos_store/discover.py:410
+#: src/anduinos_store/discover.py:607 src/anduinos_store/discover.py:671
+#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:419
+#: src/anduinos_store/showcase_page.py:555 src/anduinos_store/widgets.py:629
+#: src/anduinos_store/widgets.py:764
+#, python-format
+msgid "%s/mo"
+msgstr "%s/شهر"
+
+#: src/anduinos_store/charts_page.py:169 src/anduinos_store/discover.py:903
+msgid "NEW"
+msgstr "جديد"
+
+#: src/anduinos_store/charts_page.py:210
 #, python-format
 msgid "Showing #1–#%(count)d"
 msgstr "عرض #1–#%(count)d"
 
-#: src/anduinos_store/charts_page.py:187
+#: src/anduinos_store/charts_page.py:221
 msgid "Loading more..."
 msgstr "جارٍ تحميل المزيد..."
 
-#: src/anduinos_store/charts_page.py:189
+#: src/anduinos_store/charts_page.py:223
 msgid "Load More"
 msgstr "تحميل المزيد"
 
@@ -80,11 +95,12 @@ msgstr "إحصاءات Flathub المباشرة"
 msgid "Close (Esc)"
 msgstr "إغلاق (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
-#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
-#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
-#: src/anduinos_store/widgets.py:760
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:378
+#: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
+#: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/showcase_page.py:386 src/anduinos_store/widgets.py:623
+#: src/anduinos_store/widgets.py:703 src/anduinos_store/widgets.py:760
+#: src/anduinos_store/widgets.py:892
 msgid "Official Publisher"
 msgstr "ناشر رسمي"
 
@@ -94,11 +110,12 @@ msgid "Verified official publisher"
 msgstr "ناشر رسمي موثّق"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
-#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
-#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
-#: src/anduinos_store/widgets.py:761
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:379
+#: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
+#: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/showcase_page.py:387 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
+#: src/anduinos_store/widgets.py:893
 #, python-format
 msgid "Verified by %s"
 msgstr "موثّق بواسطة %s"
@@ -113,8 +130,8 @@ msgid "Queued"
 msgstr "في الانتظار"
 
 #: src/anduinos_store/detail_drawer.py:376
-#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
-#: src/anduinos_store/window.py:1286
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1048
+#: src/anduinos_store/window.py:1291
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -123,17 +140,17 @@ msgstr "إلغاء"
 msgid "Update"
 msgstr "تحديث"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:842
 #: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "فتح"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1049
 msgid "Uninstall"
 msgstr "إزالة"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
-#: src/anduinos_store/window.py:1287
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
+#: src/anduinos_store/window.py:1292
 msgid "Install"
 msgstr "تثبيت"
 
@@ -175,7 +192,7 @@ msgstr "الإصدار"
 msgid "Install Activity · Last 60 Days"
 msgstr "نشاط التثبيت · آخر 60 يوماً"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:834
 msgid "day"
 msgstr "يوم"
 
@@ -246,229 +263,202 @@ msgstr "اللقطة السابقة (سهم يسار)"
 msgid "Next Screenshot (Right)"
 msgstr "اللقطة التالية (سهم يمين)"
 
-#: src/anduinos_store/discover.py:52
+#: src/anduinos_store/discover.py:51
 msgid "Developer Power Tools"
 msgstr "أدوات احترافية للمطورين"
 
-#: src/anduinos_store/discover.py:54
+#: src/anduinos_store/discover.py:53
 msgid "DEVELOPER PICKS"
 msgstr "اختيارات المطورين"
 
-#: src/anduinos_store/discover.py:64
+#: src/anduinos_store/discover.py:63
 msgid "Play & Games Highlights"
 msgstr "أبرز الألعاب"
 
-#: src/anduinos_store/discover.py:66
+#: src/anduinos_store/discover.py:65
 msgid "GAMING"
 msgstr "الألعاب"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:156
 msgid "Apps of the Week"
 msgstr "تطبيقات الأسبوع"
 
-#: src/anduinos_store/discover.py:159
+#: src/anduinos_store/discover.py:158
 msgid "WEEKLY PICKS"
 msgstr "اختيارات الأسبوع"
 
-#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
+#: src/anduinos_store/discover.py:161 src/anduinos_store/discover.py:663
 msgid "Create & Media →"
 msgstr "الإبداع والوسائط ←"
 
-#: src/anduinos_store/discover.py:175
+#: src/anduinos_store/discover.py:174
 msgid "Popular in Your Region"
 msgstr "الأكثر رواجاً في منطقتك"
 
-#: src/anduinos_store/discover.py:271
+#: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "واصل الاستكشاف · تحميل المزيد من العروض ↓"
 
-#: src/anduinos_store/discover.py:281
-msgid "← Back to Discover"
-msgstr "→ العودة إلى الاستكشاف"
-
-#: src/anduinos_store/discover.py:304
-#, python-format
-msgid "%d Handpicked Apps"
-msgstr "تطبيقات مختارة بعناية: %d"
-
-#: src/anduinos_store/discover.py:313
-msgid "No apps available for this architecture"
-msgstr "لا تتوفر تطبيقات لهذه المعمارية"
-
-#: src/anduinos_store/discover.py:314
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "التطبيقات في هذه المجموعة المختارة غير منشورة حالياً لمنصتك أو خادمك البديل."
-
-#: src/anduinos_store/discover.py:411
+#: src/anduinos_store/discover.py:370
 msgid "APP OF THE DAY"
 msgstr "تطبيق اليوم"
 
-#: src/anduinos_store/discover.py:414
+#: src/anduinos_store/discover.py:373
 msgid "APP OF THE WEEK"
 msgstr "تطبيق الأسبوع"
 
-#: src/anduinos_store/discover.py:421
+#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:388
 msgid "Verified"
 msgstr "موثّق"
 
-#: src/anduinos_store/discover.py:430
+#: src/anduinos_store/discover.py:389
 msgid "Discover on Flathub"
 msgstr "استكشف على Flathub"
 
-#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
+#: src/anduinos_store/discover.py:404 src/anduinos_store/discover.py:847
+#: src/anduinos_store/showcase_page.py:413
 msgid "Details"
 msgstr "التفاصيل"
 
-#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
-#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
-#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
-#, python-format
-msgid "%s/mo"
-msgstr "%s/شهر"
-
-#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
+#: src/anduinos_store/discover.py:448 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "الرائج"
 
-#: src/anduinos_store/discover.py:490
+#: src/anduinos_store/discover.py:449
 msgid "Collections"
 msgstr "المجموعات"
 
-#: src/anduinos_store/discover.py:491
+#: src/anduinos_store/discover.py:450
 msgid "Favorites"
 msgstr "المفضلة"
 
-#: src/anduinos_store/discover.py:492
+#: src/anduinos_store/discover.py:451
 msgid "Fresh Arrivals"
 msgstr "وصل حديثاً"
 
-#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
-#: src/anduinos_store/window.py:791
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:298
+#: src/anduinos_store/window.py:802
 msgid "Top Charts"
 msgstr "الأكثر شهرة"
 
-#: src/anduinos_store/discover.py:494
+#: src/anduinos_store/discover.py:453
 msgid "Play & Games →"
 msgstr "الألعاب ←"
 
-#: src/anduinos_store/discover.py:495
+#: src/anduinos_store/discover.py:454
 msgid "Develop →"
 msgstr "التطوير ←"
 
-#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
+#: src/anduinos_store/discover.py:492 src/anduinos_store/discover.py:568
 msgid "See All →"
 msgstr "عرض الكل ←"
 
-#: src/anduinos_store/discover.py:632
+#: src/anduinos_store/discover.py:591
 msgid "Trending Now"
 msgstr "الرائج الآن"
 
-#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
+#: src/anduinos_store/discover.py:592 src/anduinos_store/discover.py:613
 msgid "RISING"
 msgstr "في صعود"
 
-#: src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:597
 msgid "Fastest-growing on Flathub this week"
 msgstr "الأسرع نمواً على Flathub هذا الأسبوع"
 
-#: src/anduinos_store/discover.py:698
+#: src/anduinos_store/discover.py:657
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "اختيار المحرر · الإبداع والبث"
 
-#: src/anduinos_store/discover.py:699
+#: src/anduinos_store/discover.py:658
 msgid "PRO PICKS"
 msgstr "اختيارات احترافية"
 
-#: src/anduinos_store/discover.py:721
+#: src/anduinos_store/discover.py:680
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "اختيار المحرر · احترافي مفتوح المصدر"
 
-#: src/anduinos_store/discover.py:762
+#: src/anduinos_store/discover.py:721
 msgid "Curated Collections"
 msgstr "مجموعات مختارة"
 
-#: src/anduinos_store/discover.py:763
+#: src/anduinos_store/discover.py:722
 msgid "STORIES"
 msgstr "قصص ومختارات"
 
-#: src/anduinos_store/discover.py:768
+#: src/anduinos_store/discover.py:727
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "باقات بداية منتقاة بعناية لنظام AnduinOS"
 
-#: src/anduinos_store/discover.py:797
+#: src/anduinos_store/discover.py:756
 #, python-format
 msgid "%d curated apps"
 msgstr "تطبيقات مختارة: %d"
 
-#: src/anduinos_store/discover.py:799
+#: src/anduinos_store/discover.py:758
 msgid "Explore →"
 msgstr "استكشاف ←"
 
-#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
+#: src/anduinos_store/discover.py:773 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "مفضلات المجتمع"
 
-#: src/anduinos_store/discover.py:815
+#: src/anduinos_store/discover.py:774
 msgid "MOST LOVED"
 msgstr "الأكثر إعجاباً"
 
-#: src/anduinos_store/discover.py:820
+#: src/anduinos_store/discover.py:779
 msgid "Highest hearted gems on Flathub"
 msgstr "أعلى التطبيقات تفضيلاً على Flathub"
 
-#: src/anduinos_store/discover.py:841
+#: src/anduinos_store/discover.py:800
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "المفضّل رقم 1 لدى المجتمع"
 
-#: src/anduinos_store/discover.py:873
+#: src/anduinos_store/discover.py:832
 msgid "60-Day Install Pulse"
 msgstr "نبض التثبيت خلال 60 يوماً"
 
-#: src/anduinos_store/discover.py:928
+#: src/anduinos_store/discover.py:887
 msgid "New on Flathub"
 msgstr "جديد على Flathub"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:888
 msgid "NEW ARRIVALS"
 msgstr "إضافات جديدة"
 
-#: src/anduinos_store/discover.py:934
+#: src/anduinos_store/discover.py:893
 msgid "Brand-new apps vetted this week"
 msgstr "تطبيقات جديدة تماماً تم التحقق منها هذا الأسبوع"
 
-#: src/anduinos_store/discover.py:944
-msgid "NEW"
-msgstr "جديد"
-
-#: src/anduinos_store/discover.py:959
+#: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
 msgstr "إصدارات حديثة وتحديثات رئيسية"
 
-#: src/anduinos_store/discover.py:960
+#: src/anduinos_store/discover.py:919
 msgid "JUST UPDATED"
 msgstr "محدّث للتو"
 
-#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
+#: src/anduinos_store/discover.py:949 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "محدّث"
 
-#: src/anduinos_store/discover.py:1020
+#: src/anduinos_store/discover.py:979
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "الأكثر شهرة · الأعلى شعبية عالمياً"
 
-#: src/anduinos_store/discover.py:1021
+#: src/anduinos_store/discover.py:980
 msgid "TOP 9"
 msgstr "أفضل 9"
 
-#: src/anduinos_store/discover.py:1026
+#: src/anduinos_store/discover.py:985
 msgid "Full Charts →"
 msgstr "القوائم الكاملة ←"
 
-#: src/anduinos_store/discover.py:1065
+#: src/anduinos_store/discover.py:1024
 msgid "Explore by Category"
 msgstr "استكشف حسب الفئة"
 
-#: src/anduinos_store/discover.py:1067
+#: src/anduinos_store/discover.py:1026
 msgid "Ranked by live Flathub popularity"
 msgstr "مرتبة حسب الشعبية المباشرة على Flathub"
 
@@ -596,8 +586,11 @@ msgid "Looking for preinstalled system apps (APT)?"
 msgstr "هل تبحث عن تطبيقات النظام المثبّتة مسبقًا (APT)؟"
 
 #: src/anduinos_store/installed_page.py:104
-msgid "View or safely remove built-in desktop apps like Firefox in System Apps."
-msgstr "استعرض تطبيقات سطح المكتب المدمجة مثل Firefox أو أزِلها بأمان من «تطبيقات النظام»."
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr ""
+"استعرض تطبيقات سطح المكتب المدمجة مثل Firefox أو أزِلها بأمان من «تطبيقات "
+"النظام»."
 
 #: src/anduinos_store/installed_page.py:111
 msgid "Browse System Apps"
@@ -771,8 +764,12 @@ msgid "No active downloads"
 msgstr "لا توجد تنزيلات نشطة"
 
 #: src/anduinos_store/queue_dialog.py:141
-msgid "Apps you install or update will appear here with live speed and queue controls."
-msgstr "ستظهر التطبيقات التي تثبّتها أو تحدّثها هنا مع السرعة المباشرة وأدوات التحكم في قائمة الانتظار."
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr ""
+"ستظهر التطبيقات التي تثبّتها أو تحدّثها هنا مع السرعة المباشرة وأدوات التحكم "
+"في قائمة الانتظار."
 
 #: src/anduinos_store/queue_dialog.py:158
 msgid "In Progress"
@@ -813,7 +810,7 @@ msgid "Uninstalled"
 msgstr "تمت الإزالة"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+#: src/anduinos_store/window.py:302 src/anduinos_store/window.py:811
 msgid "Installed"
 msgstr "مثبّت"
 
@@ -822,7 +819,7 @@ msgstr "مثبّت"
 msgid "Cancelled"
 msgstr "ملغى"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1190
 msgid "Operation failed"
 msgstr "فشلت العملية"
 
@@ -834,6 +831,100 @@ msgstr "تم"
 msgid "Failed"
 msgstr "فشل"
 
+#: src/anduinos_store/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "→ العودة إلى الاستكشاف"
+
+#: src/anduinos_store/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "مختارة: %(total)d · مثبّتة: %(installed)d"
+
+#: src/anduinos_store/showcase_page.py:93
+#: src/anduinos_store/showcase_page.py:139
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "تطبيقات مختارة بعناية: %d"
+
+#: src/anduinos_store/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "لا تتوفر تطبيقات لهذه المعمارية"
+
+#: src/anduinos_store/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"التطبيقات في هذه المجموعة المختارة غير منشورة حالياً لمنصتك أو خادمك البديل."
+
+#: src/anduinos_store/showcase_page.py:130
+msgid "SHOWCASE"
+msgstr "عرض مميز"
+
+#: src/anduinos_store/showcase_page.py:138
+msgid "Collection Showcase"
+msgstr "عرض المجموعة"
+
+#: src/anduinos_store/showcase_page.py:156
+#: src/anduinos_store/showcase_page.py:259
+msgid "Featured Highlights"
+msgstr "أبرز المختارات"
+
+#: src/anduinos_store/showcase_page.py:157
+msgid "EDITOR PICKS"
+msgstr "اختيارات المحرر"
+
+#: src/anduinos_store/showcase_page.py:175
+msgid "More in This Collection"
+msgstr "المزيد في هذه المجموعة"
+
+#: src/anduinos_store/showcase_page.py:176
+#, python-format
+msgid "%d Apps"
+msgstr "التطبيقات: %d"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Ranked by Flathub Popularity"
+msgstr "مرتبة حسب شعبية Flathub"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Top Picks"
+msgstr "أفضل الاختيارات"
+
+#: src/anduinos_store/showcase_page.py:235
+msgid "No apps in this category"
+msgstr "لا توجد تطبيقات في هذه الفئة"
+
+#: src/anduinos_store/showcase_page.py:236
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr "لم تتطابق أي تطبيقات من Flathub مع هذه الفئة لمنصتك الحالية."
+
+#: src/anduinos_store/showcase_page.py:248
+msgid "CATEGORY SPOTLIGHT"
+msgstr "عرض الفئة المميز"
+
+#: src/anduinos_store/showcase_page.py:260
+msgid "TOP PICKS"
+msgstr "أفضل الاختيارات"
+
+#: src/anduinos_store/showcase_page.py:276
+msgid "Visual Highlights"
+msgstr "أبرز العروض المرئية"
+
+#: src/anduinos_store/showcase_page.py:294
+#, python-format
+msgid "More in %s"
+msgstr "المزيد في %s"
+
+#: src/anduinos_store/showcase_page.py:453
+msgid "Previous spotlight"
+msgstr "العرض السابق"
+
+#: src/anduinos_store/showcase_page.py:489
+msgid "Next spotlight"
+msgstr "العرض التالي"
+
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
 msgstr "جارٍ فحص تطبيقات النظام المثبّتة..."
@@ -843,7 +934,9 @@ msgid "Could not load system apps"
 msgstr "تعذّر تحميل تطبيقات النظام"
 
 #: src/anduinos_store/system_apps_page.py:163
-msgid "Try refreshing or open System Apps directly to view installed APT applications."
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
 msgstr "جرّب التحديث أو افتح «تطبيقات النظام» مباشرةً لعرض تطبيقات APT المثبّتة."
 
 #: src/anduinos_store/system_apps_page.py:171
@@ -859,8 +952,8 @@ msgstr "لم يُعثر على تطبيقات سطح مكتب للنظام"
 msgid "Installed APT desktop applications will appear here."
 msgstr "ستظهر تطبيقات سطح المكتب المثبّتة عبر APT هنا."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:308
+#: src/anduinos_store/window.py:835
 msgid "System Apps"
 msgstr "تطبيقات النظام"
 
@@ -870,8 +963,12 @@ msgid "%d apps"
 msgstr "التطبيقات: %d"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid "Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."
-msgstr "تطبيقات سطح مكتب مثبّتة مسبقًا تُدار عبر APT. انقر على أي تطبيق لفحصه أو إلغاء تثبيته بأمان."
+msgid ""
+"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
+"uninstall it."
+msgstr ""
+"تطبيقات سطح مكتب مثبّتة مسبقًا تُدار عبر APT. انقر على أي تطبيق لفحصه أو إلغاء "
+"تثبيته بأمان."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1029,7 +1126,8 @@ msgid "Passwords, System & Files"
 msgstr "كلمات مرور ونظام وملفات"
 
 #: src/anduinos_store/widgets.py:556
-msgid "Waiting in download queue — click the bottom-left progress card to manage"
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
 msgstr "في قائمة انتظار التنزيل — انقر على بطاقة التقدم أسفل اليسار للإدارة"
 
 #: src/anduinos_store/widgets.py:569
@@ -1041,240 +1139,242 @@ msgstr "فتح %s"
 msgid "Get"
 msgstr "تنزيل"
 
-#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
+#: src/anduinos_store/window.py:283 src/anduinos_store/window.py:375
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
-#: src/anduinos_store/window.py:788
+#: src/anduinos_store/window.py:297 src/anduinos_store/window.py:467
+#: src/anduinos_store/window.py:799
 msgid "Discover"
 msgstr "استكشاف"
 
-#: src/anduinos_store/window.py:295
+#: src/anduinos_store/window.py:306
 msgid "Updates"
 msgstr "التحديثات"
 
-#: src/anduinos_store/window.py:304
+#: src/anduinos_store/window.py:315
 msgid "CATEGORIES"
 msgstr "الفئات"
 
-#: src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:339
 msgid "Click to open Download Queue"
 msgstr "انقر لفتح قائمة انتظار التنزيل"
 
-#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
+#: src/anduinos_store/window.py:349 src/anduinos_store/window.py:521
 msgid "Working..."
 msgstr "جارٍ العمل..."
 
-#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+#: src/anduinos_store/window.py:356 src/anduinos_store/window.py:537
 msgid "Open Download Queue"
 msgstr "فتح قائمة انتظار التنزيل"
 
-#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
+#: src/anduinos_store/window.py:361 src/anduinos_store/window.py:543
 msgid "Cancel active task"
 msgstr "إلغاء المهمة النشطة"
 
-#: src/anduinos_store/window.py:446
+#: src/anduinos_store/window.py:457
 msgid "Toggle Sidebar"
 msgstr "إظهار أو إخفاء الشريط الجانبي"
 
-#: src/anduinos_store/window.py:463
+#: src/anduinos_store/window.py:474
 msgid "Search Flathub apps or Windows software..."
 msgstr "ابحث في تطبيقات Flathub أو برامج Windows..."
 
-#: src/anduinos_store/window.py:465
+#: src/anduinos_store/window.py:476
 msgid "Search Flathub apps..."
 msgstr "ابحث في تطبيقات Flathub..."
 
-#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
+#: src/anduinos_store/window.py:571 src/anduinos_store/window.py:603
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s تنزيل · %(verified)s موثّق"
 
-#: src/anduinos_store/window.py:567
+#: src/anduinos_store/window.py:578
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s تطبيق"
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:623
 msgid "System Apps Manager is not installed."
 msgstr "مدير تطبيقات النظام غير مثبّت."
 
-#: src/anduinos_store/window.py:681
+#: src/anduinos_store/window.py:692
 msgid "Search"
 msgstr "بحث"
 
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:707
 msgid "No matching Flathub apps"
 msgstr "لا توجد تطبيقات Flathub مطابقة"
 
-#: src/anduinos_store/window.py:698
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "جرّب اسماً آخر أو ابحث عن برنامج Windows مثل Photoshop أو Notepad++ أو CPU-Z أو IDM أو 7-Zip."
+#: src/anduinos_store/window.py:709
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"جرّب اسماً آخر أو ابحث عن برنامج Windows مثل Photoshop أو Notepad++ أو CPU-Z "
+"أو IDM أو 7-Zip."
 
-#: src/anduinos_store/window.py:704
+#: src/anduinos_store/window.py:715
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "نتيجة واحدة عن «%(query)s»"
 
-#: src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:717
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "نتائج البحث عن «%(query)s»: %(count)d"
 
-#: src/anduinos_store/window.py:736
+#: src/anduinos_store/window.py:747
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "هل تبحث عن بديل لبرنامج Windows «%s»؟"
 
-#: src/anduinos_store/window.py:746
+#: src/anduinos_store/window.py:757
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s ← تطبيق Linux أصلي على Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:754
+#: src/anduinos_store/window.py:765
 msgid "Inspect"
 msgstr "معاينة"
 
-#: src/anduinos_store/window.py:818
-msgid "Ranked by Flathub Popularity"
-msgstr "مرتبة حسب شعبية Flathub"
-
-#: src/anduinos_store/window.py:820
-msgid "Top Picks"
-msgstr "أفضل الاختيارات"
-
-#: src/anduinos_store/window.py:841
-msgid "Companion integration connects here once the companion service is active."
+#: src/anduinos_store/window.py:846
+msgid ""
+"Companion integration connects here once the companion service is active."
 msgstr "يتصل التكامل المرافق هنا فور تنشيط الخدمة المرافقة."
 
-#: src/anduinos_store/window.py:930
+#: src/anduinos_store/window.py:935
 msgid "Could not refresh system apps."
 msgstr "تعذّر تحديث تطبيقات النظام."
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "تعذّر فتح تطبيقات النظام: %s"
 
-#: src/anduinos_store/window.py:941
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "جارٍ فتح %s في تطبيقات النظام..."
 
-#: src/anduinos_store/window.py:943
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "تعذّر فتح %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
-#: src/anduinos_store/window.py:1155
+#: src/anduinos_store/window.py:985 src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1160
 #, python-format
 msgid "Cancelling %s..."
 msgstr "جارٍ إلغاء %s..."
 
-#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
+#: src/anduinos_store/window.py:997 src/anduinos_store/window.py:1005
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s موجود بالفعل في قائمة الانتظار"
 
-#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#: src/anduinos_store/window.py:999 src/anduinos_store/window.py:1007
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "أُضيف %s إلى قائمة الانتظار — انقر أسفل اليسار لإدارة القائمة"
 
-#: src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1037
 #, python-format
 msgid "Launching %s..."
 msgstr "جارٍ تشغيل %s..."
 
-#: src/anduinos_store/window.py:1034
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "تعذّر تشغيل %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1044
 #, python-format
 msgid "Uninstall %s?"
 msgstr "إزالة %s؟"
 
-#: src/anduinos_store/window.py:1040
+#: src/anduinos_store/window.py:1045
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "سيؤدي هذا إلى إزالة %(app)s من نظامك، مع الحفاظ على ملفاتك الشخصية وإعداداتك بأمان."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"سيؤدي هذا إلى إزالة %(app)s من نظامك، مع الحفاظ على ملفاتك الشخصية وإعداداتك "
+"بأمان."
 
-#: src/anduinos_store/window.py:1081
+#: src/anduinos_store/window.py:1086
 msgid "Could not check for updates — check your network"
 msgstr "تعذّر فحص التحديثات — تحقّق من اتصالك بالشبكة"
 
-#: src/anduinos_store/window.py:1089
+#: src/anduinos_store/window.py:1094
 msgid "All Flatpak apps are up to date"
 msgstr "جميع تطبيقات Flatpak محدّثة"
 
-#: src/anduinos_store/window.py:1091
+#: src/anduinos_store/window.py:1096
 msgid "1 Flatpak update available"
 msgstr "يتوفر تحديث Flatpak واحد"
 
-#: src/anduinos_store/window.py:1093
+#: src/anduinos_store/window.py:1098
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "تحديثات Flatpak المتوفرة: %d"
 
-#: src/anduinos_store/window.py:1100
+#: src/anduinos_store/window.py:1105
 msgid "Flatpak update is already in progress"
 msgstr "تحديث Flatpak قيد التنفيذ بالفعل"
 
-#: src/anduinos_store/window.py:1118
+#: src/anduinos_store/window.py:1123
 #, python-format
 msgid "%d queued"
 msgstr "في الانتظار: %d"
 
-#: src/anduinos_store/window.py:1183
+#: src/anduinos_store/window.py:1188
 #, python-format
 msgid "Cancelled %s"
 msgstr "تم إلغاء %s"
 
-#: src/anduinos_store/window.py:1187
+#: src/anduinos_store/window.py:1192
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "فشل %(action)s: %(err)s"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1229
 #, python-format
 msgid "Installed %s"
 msgstr "تم تثبيت %s"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1231
 #, python-format
 msgid "Uninstalled %s"
 msgstr "تمت إزالة %s"
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1233
 #, python-format
 msgid "Updated %s"
 msgstr "تم تحديث %s"
 
-#: src/anduinos_store/window.py:1231
+#: src/anduinos_store/window.py:1236
 msgid "All Flatpak apps updated"
 msgstr "تم تحديث جميع تطبيقات Flatpak"
 
-#: src/anduinos_store/window.py:1275
+#: src/anduinos_store/window.py:1280
 msgid "This application"
 msgstr "هذا التطبيق"
 
-#: src/anduinos_store/window.py:1277
+#: src/anduinos_store/window.py:1282
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr "%s تطبيق نظام. ثبّت مدير تطبيقات النظام لإدارته."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1288
 #, python-format
 msgid "Install %s?"
 msgstr "تثبيت %s؟"
 
-#: src/anduinos_store/window.py:1284
+#: src/anduinos_store/window.py:1289
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "هل تريد تثبيت حزمة Flatpak هذه من %s ضمن تثبيت Flatpak للنظام؟"
 
 #~ msgid "All Work & Office →"
@@ -1283,3 +1383,4 @@ msgstr "هل تريد تثبيت حزمة Flatpak هذه من %s ضمن تثبي
 #, python-format
 #~ msgid "%(pct)d%% · %(queued)d queued"
 #~ msgstr "%(pct)d%% · في الانتظار: %(queued)d"
+

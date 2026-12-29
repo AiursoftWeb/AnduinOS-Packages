@@ -490,6 +490,148 @@ button.quick-chip:hover {
   font-weight: 800;
   letter-spacing: 0.03em;
 }
+.poster-badge-gold {
+  background-image: linear-gradient(90deg, rgba(217, 119, 6, 0.94), rgba(245, 158, 11, 0.92));
+  color: #ffffff;
+  border: 1px solid rgba(254, 243, 199, 0.45);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.poster-badge-silver {
+  background-image: linear-gradient(90deg, rgba(71, 85, 105, 0.92), rgba(100, 116, 139, 0.90));
+  color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.36);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.poster-badge-bronze {
+  background-image: linear-gradient(90deg, rgba(154, 52, 18, 0.92), rgba(194, 65, 12, 0.90));
+  color: #ffffff;
+  border: 1px solid rgba(254, 215, 170, 0.36);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+/* ── Showcase View Hero & Masthead Accents (Dark + Light) ── */
+.showcase-hero-create {
+  background-image:
+    linear-gradient(125deg, rgba(147, 51, 234, 0.28) 0%, rgba(217, 70, 239, 0.12) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+.showcase-hero-play {
+  background-image:
+    linear-gradient(125deg, rgba(16, 185, 129, 0.26) 0%, rgba(6, 182, 212, 0.12) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+.showcase-hero-chat {
+  background-image:
+    linear-gradient(125deg, rgba(37, 99, 235, 0.28) 0%, rgba(14, 165, 233, 0.12) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+.showcase-hero-develop {
+  background-image:
+    linear-gradient(125deg, rgba(8, 145, 178, 0.28) 0%, rgba(56, 189, 248, 0.12) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+.showcase-hero-work {
+  background-image:
+    linear-gradient(125deg, rgba(217, 119, 6, 0.26) 0%, rgba(245, 158, 11, 0.11) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+.showcase-hero-utilities {
+  background-image:
+    linear-gradient(125deg, rgba(100, 116, 139, 0.24) 0%, rgba(148, 163, 184, 0.10) 44%, var(--store-surface) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  border-radius: 20px;
+  box-shadow: var(--store-glint);
+}
+window.store-window.store-light .showcase-hero-create {
+  background-image:
+    linear-gradient(125deg, rgba(147, 51, 234, 0.16) 0%, rgba(217, 70, 239, 0.06) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+window.store-window.store-light .showcase-hero-play {
+  background-image:
+    linear-gradient(125deg, rgba(16, 185, 129, 0.16) 0%, rgba(6, 182, 212, 0.06) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+window.store-window.store-light .showcase-hero-chat {
+  background-image:
+    linear-gradient(125deg, rgba(37, 99, 235, 0.16) 0%, rgba(14, 165, 233, 0.06) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+window.store-window.store-light .showcase-hero-develop {
+  background-image:
+    linear-gradient(125deg, rgba(8, 145, 178, 0.16) 0%, rgba(56, 189, 248, 0.06) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+window.store-window.store-light .showcase-hero-work {
+  background-image:
+    linear-gradient(125deg, rgba(217, 119, 6, 0.15) 0%, rgba(245, 158, 11, 0.06) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+window.store-window.store-light .showcase-hero-utilities {
+  background-image:
+    linear-gradient(125deg, rgba(100, 116, 139, 0.14) 0%, rgba(148, 163, 184, 0.05) 46%, rgba(255, 255, 255, 0.90) 100%);
+}
+.showcase-masthead-icon {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 13px;
+}
+button.showcase-nav-btn {
+  background-color: var(--store-surface);
+  border: 1px solid var(--store-border);
+  border-radius: 999px;
+  padding: 0;
+  min-width: 30px;
+  min-height: 30px;
+  box-shadow: none;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+button.showcase-nav-btn:hover {
+  background-color: var(--store-surface-hover);
+  border-color: var(--store-border-hover);
+}
+button.showcase-slide-chip {
+  background-color: var(--store-surface);
+  border: 1px solid var(--store-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+button.showcase-slide-chip:hover {
+  background-color: var(--store-surface-hover);
+  border-color: var(--store-border-hover);
+}
+button.showcase-slide-chip-active {
+  background-color: var(--store-active-bg);
+  border: 1px solid var(--store-active-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+}
 
 /* ── Editorial Collection Gradient Story Cards ── */
 .collection-card-purple {
