@@ -32,7 +32,9 @@ struct AutomationWidgets {
     apt_before: adw::SwitchRow,
     apt_after: adw::SwitchRow,
     minimum_free_space: adw::SpinRow,
-    low_space_status: adw::ActionRow,
+    low_space_revealer: gtk::Revealer,
+    low_space_box: gtk::Box,
+    low_space_subtitle: gtk::Label,
     low_space_manage_btn: gtk::Button,
     low_space_scope: Rc<Cell<SnapshotScope>>,
     save: gtk::Button,
@@ -72,6 +74,79 @@ impl AutomationPage {
         scope_bar.append(&system_btn);
         scope_bar.append(&home_btn);
         container.append(&scope_bar);
+
+        // Above-the-fold low-space alert strip with quick jumps to Disk Info & Snapshots
+        let low_space_box = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        low_space_box.add_css_class("bsm-status-strip");
+        low_space_box.add_css_class("bsm-status-strip-warn");
+        let low_space_leading = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        low_space_leading.set_hexpand(true);
+        low_space_leading.set_valign(gtk::Align::Center);
+        let low_space_icon = gtk::Image::from_icon_name("dialog-warning-symbolic");
+        low_space_icon.set_pixel_size(18);
+        low_space_icon.add_css_class("bsm-status-warn");
+        low_space_icon.set_valign(gtk::Align::Center);
+        let low_space_text = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        low_space_text.set_valign(gtk::Align::Center);
+        let low_space_title = gtk::Label::new(Some(&tr("Automatic snapshots paused")));
+        low_space_title.add_css_class("heading");
+        low_space_title.set_halign(gtk::Align::Start);
+        low_space_title.set_wrap(true);
+        let low_space_subtitle = gtk::Label::new(None);
+        low_space_subtitle.add_css_class("caption");
+        low_space_subtitle.add_css_class("dim-label");
+        low_space_subtitle.set_halign(gtk::Align::Start);
+        low_space_subtitle.set_wrap(true);
+        low_space_text.append(&low_space_title);
+        low_space_text.append(&low_space_subtitle);
+        low_space_leading.append(&low_space_icon);
+        low_space_leading.append(&low_space_text);
+        low_space_box.append(&low_space_leading);
+
+        let low_space_actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        low_space_actions.set_valign(gtk::Align::Center);
+        let low_space_disk_btn = gtk::Button::with_label(&tr("Disk Info"));
+        low_space_disk_btn.add_css_class("bsm-btn-secondary");
+        low_space_disk_btn.add_css_class("bsm-row-action-btn");
+        let low_space_manage_btn = gtk::Button::with_label(&tr("System Snapshots"));
+        low_space_manage_btn.add_css_class("bsm-btn-secondary");
+        low_space_manage_btn.add_css_class("bsm-row-action-btn");
+        low_space_actions.append(&low_space_disk_btn);
+        low_space_actions.append(&low_space_manage_btn);
+        low_space_box.append(&low_space_actions);
+
+        let low_space_revealer = gtk::Revealer::new();
+        low_space_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
+        low_space_revealer.set_reveal_child(false);
+        low_space_revealer.set_child(Some(&low_space_box));
+        container.append(&low_space_revealer);
+
+        let weak_parent_for_disk = parent.downgrade();
+        low_space_disk_btn.connect_clicked(move |_| {
+            if let Some(window) = weak_parent_for_disk.upgrade() {
+                let _ = gtk::prelude::WidgetExt::activate_action(
+                    window.upcast_ref::<gtk::Widget>(),
+                    "win.open-disk",
+                    None,
+                );
+            }
+        });
+        let low_space_scope = Rc::new(Cell::new(SnapshotScope::System));
+        let weak_parent_for_snaps = parent.downgrade();
+        let scope_for_manage = low_space_scope.clone();
+        low_space_manage_btn.connect_clicked(move |_| {
+            if let Some(window) = weak_parent_for_snaps.upgrade() {
+                let target = match scope_for_manage.get() {
+                    SnapshotScope::System => "system",
+                    SnapshotScope::Home => "home",
+                };
+                let _ = gtk::prelude::WidgetExt::activate_action(
+                    window.upcast_ref::<gtk::Widget>(),
+                    "win.open-snapshots",
+                    Some(&target.to_variant()),
+                );
+            }
+        });
 
         let schedule_group = adw::PreferencesGroup::new();
         schedule_group.set_title(&tr("Automatic System Snapshots"));
@@ -138,52 +213,7 @@ impl AutomationPage {
         ));
         minimum_free_space.add_suffix(&gtk::Label::new(Some(&tr("GiB"))));
         disk_space.add(&minimum_free_space);
-        let low_space_status = adw::ActionRow::new();
-        low_space_status.set_title(&tr("Automatic snapshots paused"));
-        let low_space_icon = gtk::Image::from_icon_name("dialog-warning-symbolic");
-        low_space_icon.add_css_class("bsm-status-warn");
-        low_space_status.add_prefix(&low_space_icon);
-        let low_space_actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        low_space_actions.set_valign(gtk::Align::Center);
-        let low_space_disk_btn = gtk::Button::with_label(&tr("Disk Info"));
-        low_space_disk_btn.add_css_class("bsm-btn-secondary");
-        low_space_disk_btn.add_css_class("bsm-row-action-btn");
-        let low_space_manage_btn = gtk::Button::with_label(&tr("System Snapshots"));
-        low_space_manage_btn.add_css_class("bsm-btn-secondary");
-        low_space_manage_btn.add_css_class("bsm-row-action-btn");
-        low_space_actions.append(&low_space_disk_btn);
-        low_space_actions.append(&low_space_manage_btn);
-        low_space_status.add_suffix(&low_space_actions);
-        low_space_status.set_visible(false);
-        disk_space.add(&low_space_status);
         container.append(&disk_space);
-
-        let weak_parent_for_disk = parent.downgrade();
-        low_space_disk_btn.connect_clicked(move |_| {
-            if let Some(window) = weak_parent_for_disk.upgrade() {
-                let _ = gtk::prelude::WidgetExt::activate_action(
-                    window.upcast_ref::<gtk::Widget>(),
-                    "win.open-disk",
-                    None,
-                );
-            }
-        });
-        let low_space_scope = Rc::new(Cell::new(SnapshotScope::System));
-        let weak_parent_for_snaps = parent.downgrade();
-        let scope_for_manage = low_space_scope.clone();
-        low_space_manage_btn.connect_clicked(move |_| {
-            if let Some(window) = weak_parent_for_snaps.upgrade() {
-                let target = match scope_for_manage.get() {
-                    SnapshotScope::System => "system",
-                    SnapshotScope::Home => "home",
-                };
-                let _ = gtk::prelude::WidgetExt::activate_action(
-                    window.upcast_ref::<gtk::Widget>(),
-                    "win.open-snapshots",
-                    Some(&target.to_variant()),
-                );
-            }
-        });
 
         let save = gtk::Button::with_label(&tr("Save Settings"));
         save.add_css_class("suggested-action");
@@ -214,7 +244,9 @@ impl AutomationPage {
             apt_before,
             apt_after,
             minimum_free_space,
-            low_space_status,
+            low_space_revealer,
+            low_space_box,
+            low_space_subtitle,
             low_space_manage_btn,
             low_space_scope,
             save,
@@ -235,6 +267,14 @@ impl AutomationPage {
 
     pub fn widget(&self) -> &gtk::Widget {
         self.root.upcast_ref()
+    }
+
+    pub fn add_compact_setters(&self, breakpoint: &adw::Breakpoint) {
+        breakpoint.add_setter(
+            &self.widgets.low_space_box,
+            "orientation",
+            Some(&gtk::Orientation::Vertical.to_value()),
+        );
     }
 
     pub fn select_scope(&self, scope: SnapshotScope) {
@@ -297,10 +337,10 @@ impl AutomationPage {
                             SnapshotScope::System => tr("System Snapshots"),
                             SnapshotScope::Home => tr("User Data"),
                         });
-                        widgets.low_space_status.set_subtitle(&description);
-                        widgets.low_space_status.set_visible(true);
+                        widgets.low_space_subtitle.set_label(&description);
+                        widgets.low_space_revealer.set_reveal_child(true);
                     } else {
-                        widgets.low_space_status.set_visible(false);
+                        widgets.low_space_revealer.set_reveal_child(false);
                     }
                     set_controls_sensitive(&widgets, true);
                 }

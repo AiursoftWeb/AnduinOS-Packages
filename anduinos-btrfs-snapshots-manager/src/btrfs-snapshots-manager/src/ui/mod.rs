@@ -309,14 +309,24 @@ impl MainWindow {
         split_view.set_content(Some(&content_view));
         self.set_content(Some(&split_view));
 
+        let medium = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            1060.0,
+            adw::LengthUnit::Sp,
+        ));
+        system.add_toolbar_wrap_setter(&medium);
+        home.add_toolbar_wrap_setter(&medium);
+        self.add_breakpoint(medium);
+
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,
-            720.0,
+            880.0,
             adw::LengthUnit::Sp,
         ));
         narrow.add_setter(&split_view, "collapsed", Some(&true.to_value()));
         system.add_compact_setters(&narrow);
         home.add_compact_setters(&narrow);
+        automation.add_compact_setters(&narrow);
         self.add_breakpoint(narrow);
 
         *self.imp().split_view.borrow_mut() = Some(split_view);
@@ -395,7 +405,6 @@ impl MainWindow {
         brand_title.add_css_class("heading");
         brand_title.add_css_class("bsm-sidebar-title");
         brand_title.set_halign(gtk::Align::Start);
-        brand_title.set_xalign(0.0);
         brand_title.set_wrap(true);
         brand_title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         brand_title.set_lines(2);
@@ -404,7 +413,6 @@ impl MainWindow {
         brand_sub.add_css_class("caption");
         brand_sub.add_css_class("bsm-sidebar-subtitle");
         brand_sub.set_halign(gtk::Align::Start);
-        brand_sub.set_xalign(0.0);
         brand_sub.set_wrap(true);
         brand_sub.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         brand_sub.set_lines(2);
@@ -457,12 +465,14 @@ impl MainWindow {
             icon.set_valign(gtk::Align::Center);
             badge.append(&icon);
 
-            let label = gtk::Label::new(Some(&(spec.title)()));
+            let title_text = (spec.title)();
+            let label = gtk::Label::new(Some(&title_text));
             label.add_css_class("bsm-nav-label");
             label.set_halign(gtk::Align::Start);
-            label.set_xalign(0.0);
-            label.set_hexpand(true);
-            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            label.set_wrap(true);
+            label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+            label.set_lines(2);
+            lb_row.set_tooltip_text(Some(&title_text));
 
             row_box.append(&badge);
             row_box.append(&label);

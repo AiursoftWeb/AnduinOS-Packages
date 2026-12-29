@@ -221,7 +221,7 @@ impl SnapshotPage {
         );
     }
 
-    pub fn add_compact_setters(&self, breakpoint: &adw::Breakpoint) {
+    pub fn add_toolbar_wrap_setter(&self, breakpoint: &adw::Breakpoint) {
         if let Some(controls) = self.imp().controls.borrow().as_ref() {
             breakpoint.add_setter(
                 controls,
@@ -229,6 +229,10 @@ impl SnapshotPage {
                 Some(&gtk::Orientation::Vertical.to_value()),
             );
         }
+    }
+
+    pub fn add_compact_setters(&self, breakpoint: &adw::Breakpoint) {
+        self.add_toolbar_wrap_setter(breakpoint);
         if let Some(primary_actions) = self.imp().primary_actions.borrow().as_ref() {
             breakpoint.add_setter(
                 primary_actions,
@@ -313,6 +317,7 @@ impl SnapshotPage {
         search_actions.set_halign(gtk::Align::Fill);
         let search = gtk::SearchEntry::new();
         search.add_css_class("bsm-search");
+        search.set_width_chars(8);
         search.set_placeholder_text(Some(&match scope {
             SnapshotScope::Home => tr("Search personal snapshots…"),
             SnapshotScope::System => tr("Search by name, kernel, or reason…"),
@@ -347,9 +352,8 @@ impl SnapshotPage {
         let status_strip_label = gtk::Label::new(None);
         status_strip_label.add_css_class("caption");
         status_strip_label.set_halign(gtk::Align::Start);
-        status_strip_label.set_xalign(0.0);
         status_strip_label.set_wrap(true);
-        status_strip_label.set_hexpand(true);
+        status_strip_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         status_strip_leading.append(&status_strip_icon);
         status_strip_leading.append(&status_strip_label);
         status_strip_box.append(&status_strip_leading);
@@ -357,6 +361,7 @@ impl SnapshotPage {
         let status_strip_pill = gtk::Label::new(None);
         status_strip_pill.add_css_class("bsm-pill");
         status_strip_pill.add_css_class("bsm-badge-live");
+        status_strip_pill.set_halign(gtk::Align::Start);
         status_strip_pill.set_valign(gtk::Align::Center);
         status_strip_pill.set_visible(false);
         status_strip_box.append(&status_strip_pill);
@@ -897,7 +902,6 @@ impl SnapshotPage {
             let heading = gtk::Label::new(Some(&date_group_heading(group)));
             heading.add_css_class("bsm-group-heading");
             heading.set_halign(gtk::Align::Start);
-            heading.set_xalign(0.0);
             heading.set_margin_start(4);
             section.append(&heading);
 
@@ -978,7 +982,6 @@ impl SnapshotPage {
         let title_label = gtk::Label::new(Some(&item.title));
         title_label.add_css_class("bsm-snap-title");
         title_label.set_halign(gtk::Align::Start);
-        title_label.set_xalign(0.0);
         title_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
         title_label.set_tooltip_text(Some(&item.title));
         title_row.append(&title_label);
@@ -1058,7 +1061,6 @@ impl SnapshotPage {
         meta_label.add_css_class("caption");
         meta_label.add_css_class("dim-label");
         meta_label.set_halign(gtk::Align::Start);
-        meta_label.set_xalign(0.0);
         meta_label.set_wrap(true);
         meta_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         info.append(&meta_label);
