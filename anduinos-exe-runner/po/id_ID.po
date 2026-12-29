@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-exe-runner\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-29 18:23+0000\n"
 "PO-Revision-Date: 2026-07-14 12:02+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: assets/anduinos-exe-runner:408
+#: assets/anduinos-exe-runner:880
 msgid "==> Executing command: {}"
 msgstr "Menjalankan perintah: {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:876
 msgid "About to start downloading Bottles..."
 msgstr "Akan mulai mengunduh Bottles..."
 
-#: assets/anduinos-exe-runner:258
+#: assets/anduinos-exe-runner:710
 msgid "Advanced Status and Logs"
 msgstr "Status Lanjutan dan Log"
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:919 assets/anduinos-exe-runner:926
+#: assets/anduinos-exe-runner:951
 msgid ""
 "An error occurred while initializing the bottle. Please expand advanced "
 "status to view logs."
@@ -38,7 +38,7 @@ msgstr ""
 "Terjadi kesalahan saat menginisialisasi bottle. Buka status lanjutan untuk "
 "melihat log."
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:912
 msgid ""
 "An error occurred while installing Bottles. Please expand advanced status to "
 "view logs."
@@ -46,7 +46,7 @@ msgstr ""
 "Terjadi kesalahan saat memasang Bottles. Buka status lanjutan untuk melihat "
 "log."
 
-#: assets/anduinos-exe-runner:42
+#: assets/anduinos-exe-runner:37
 #, python-brace-format
 msgid ""
 "AnduinOS already includes {app} for this task, giving you native performance "
@@ -55,68 +55,69 @@ msgstr ""
 "AnduinOS sudah menyertakan {app} untuk tugas ini, memberikan kinerja asli "
 "dan integrasi sistem penuh."
 
-#: assets/anduinos-exe-runner:25
+#: assets/anduinos-exe-runner:20
 msgid "App"
 msgstr "Aplikasi"
 
-#: assets/anduinos-exe-runner:526
+#: assets/anduinos-exe-runner:995
 msgid "Automatically hiding launcher window, enjoy!"
 msgstr "Jendela peluncur disembunyikan secara otomatis, selamat menikmati!"
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:955
 msgid "Bottle is ready, about to launch application..."
 msgstr "Botol siap, akan meluncurkan aplikasi..."
 
-#: assets/anduinos-exe-runner:418
+#: assets/anduinos-exe-runner:890
 msgid "Bottles installation not found."
 msgstr "Pemasangan Bottles tidak ditemukan."
 
-#: assets/anduinos-exe-runner:246 assets/anduinos-exe-runner:303
+#: assets/anduinos-exe-runner:698 assets/anduinos-exe-runner:755
+#: assets/anduinos-exe-runner:796
 msgid "Cancel"
 msgstr "Batal"
 
-#: assets/anduinos-exe-runner:416
+#: assets/anduinos-exe-runner:888
 msgid "Checking Bottles installation status via filesystem..."
 msgstr "Memeriksa status pemasangan Bottles melalui sistem berkas..."
 
-#: assets/anduinos-exe-runner:422
+#: assets/anduinos-exe-runner:894
 msgid "Checking if Default bottle exists via filesystem..."
 msgstr "Memeriksa apakah botol Default ada melalui sistem berkas..."
 
-#: assets/anduinos-exe-runner:228
+#: assets/anduinos-exe-runner:680
 msgid "Checking system compatibility layer..."
 msgstr "Memeriksa lapisan kompatibilitas sistem..."
 
-#: assets/anduinos-exe-runner:428
+#: assets/anduinos-exe-runner:900
 msgid "Compatibility layer is ready, preparing to start program..."
 msgstr "Lapisan kompatibilitas siap, bersiap untuk memulai program..."
 
-#: assets/anduinos-exe-runner:447 assets/anduinos-exe-runner:454
-#: assets/anduinos-exe-runner:479
+#: assets/anduinos-exe-runner:919 assets/anduinos-exe-runner:926
+#: assets/anduinos-exe-runner:951
 msgid "Configuration Failed"
 msgstr "Konfigurasi Gagal"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:915
 msgid "Configuring Bottle"
 msgstr "Mengonfigurasi Botol"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:922
 msgid "Configuring Fonts"
 msgstr "Mengonfigurasi Font"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:901
 msgid "Configuring runtime environment, please wait..."
 msgstr "Mengonfigurasi lingkungan runtime, mohon tunggu..."
 
-#: assets/anduinos-exe-runner:424
+#: assets/anduinos-exe-runner:896
 msgid "Default bottle not found."
 msgstr "Botol Default tidak ditemukan."
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:905
 msgid "Downloading and installing Bottles via Flatpak..."
 msgstr "Mengunduh dan memasang Bottles melalui Flatpak..."
 
-#: assets/anduinos-exe-runner:30
+#: assets/anduinos-exe-runner:25
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -125,7 +126,7 @@ msgstr ""
 "Untuk stabilitas dan integrasi sistem terbaik di AnduinOS, kami menyarankan "
 "memasang versi Linux asli dari {app}."
 
-#: assets/anduinos-exe-runner:33
+#: assets/anduinos-exe-runner:28
 #, python-brace-format
 msgid ""
 "For the best stability and system integration on AnduinOS, we recommend "
@@ -134,39 +135,39 @@ msgstr ""
 "Untuk stabilitas dan integrasi sistem terbaik di AnduinOS, kami menyarankan "
 "menggunakan {app} sebagai alternatif Linux asli untuk {target}."
 
-#: assets/anduinos-exe-runner:304
+#: assets/anduinos-exe-runner:756
 msgid "Force Run Anyway"
 msgstr "Tetap Paksa Jalankan"
 
-#: assets/anduinos-exe-runner:308
+#: assets/anduinos-exe-runner:760
 msgid "Get {}"
 msgstr "Dapatkan {}"
 
-#: assets/anduinos-exe-runner:443
+#: assets/anduinos-exe-runner:915
 msgid "Initializing Windows virtual bottle (Default)..."
 msgstr "Menginisialisasi botol virtual Windows (Default)..."
 
-#: assets/anduinos-exe-runner:249
+#: assets/anduinos-exe-runner:701
 msgid "Install and Configure"
 msgstr "Pasang dan Konfigurasikan"
 
-#: assets/anduinos-exe-runner:440
+#: assets/anduinos-exe-runner:912
 msgid "Installation Failed"
 msgstr "Pemasangan Gagal"
 
-#: assets/anduinos-exe-runner:482
+#: assets/anduinos-exe-runner:954
 msgid "Installation and configuration complete!"
 msgstr "Pemasangan dan konfigurasi selesai!"
 
-#: assets/anduinos-exe-runner:433
+#: assets/anduinos-exe-runner:905
 msgid "Installing Environment"
 msgstr "Memasang lingkungan"
 
-#: assets/anduinos-exe-runner:450
+#: assets/anduinos-exe-runner:922
 msgid "Installing core fonts to prevent text rendering issues..."
 msgstr "Memasang font inti untuk mencegah masalah perenderan teks..."
 
-#: assets/anduinos-exe-runner:48
+#: assets/anduinos-exe-runner:43
 #, python-brace-format
 msgid ""
 "Installing developer runtimes, servers, or container engines inside a "
@@ -177,32 +178,32 @@ msgstr ""
 "Windows akan mengisolasinya dari toolchain Linux Anda. Pasang {target} "
 "secara asli di AnduinOS."
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:1009
 msgid "Launch Exception"
 msgstr "Pengecualian Peluncuran"
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:974
 msgid "Launch Failed"
 msgstr "Peluncuran Gagal"
 
-#: assets/anduinos-exe-runner:504
+#: assets/anduinos-exe-runner:973
 msgid "Launch failed: {}"
 msgstr "Peluncuran gagal: {}"
 
-#: assets/anduinos-exe-runner:540
+#: assets/anduinos-exe-runner:1009
 msgid "Launch or configuration failed, please check advanced logs."
 msgstr "Peluncuran atau konfigurasi gagal, silakan periksa log lanjutan."
 
-#: assets/anduinos-exe-runner:525
+#: assets/anduinos-exe-runner:994
 msgid "Launcher mission complete, program is running in the background."
 msgstr "Misi peluncur selesai, program berjalan di latar belakang."
 
-#: assets/anduinos-exe-runner:27
+#: assets/anduinos-exe-runner:22
 #, python-brace-format
 msgid "Looking for {target}?"
 msgstr "Mencari {target}?"
 
-#: assets/anduinos-exe-runner:60
+#: assets/anduinos-exe-runner:55
 msgid ""
 "Microsoft Office uses Windows-specific integrations and DRM that do not work "
 "reliably in a compatibility layer. You can use Microsoft 365 on the web, or "
@@ -217,7 +218,7 @@ msgstr ""
 "Anda dapat menggunakan Microsoft Office/365 di web, atau instal paket asli "
 "Linux seperti ONLYOFFICE."
 
-#: assets/anduinos-exe-runner:69
+#: assets/anduinos-exe-runner:64
 #, python-brace-format
 msgid ""
 "Network and system tools like {target} cannot manage Linux network "
@@ -228,15 +229,15 @@ msgstr ""
 "jaringan Linux dengan benar dari dalam sandbox Windows. Kami menyarankan "
 "menggunakan {app} secara asli di AnduinOS."
 
-#: assets/anduinos-exe-runner:24
+#: assets/anduinos-exe-runner:19
 msgid "Notice"
 msgstr "Pemberitahuan"
 
-#: assets/anduinos-exe-runner:313
+#: assets/anduinos-exe-runner:765
 msgid "Open in Browser"
 msgstr "Buka di Peramban"
 
-#: assets/anduinos-exe-runner:75
+#: assets/anduinos-exe-runner:70
 #, python-brace-format
 msgid ""
 "Password managers need native clipboard, keyring, and browser integration "
@@ -247,31 +248,39 @@ msgstr ""
 "asli yang terisolasi di dalam sandbox Windows. Kami menyarankan menggunakan "
 "versi Linux asli dari {app}."
 
-#: assets/anduinos-exe-runner:221
+#: assets/anduinos-exe-runner:673
 msgid "Preparing environment..."
 msgstr "Menyiapkan lingkungan..."
 
-#: assets/anduinos-exe-runner:487
+#: assets/anduinos-exe-runner:959
 msgid "Preparing to launch EXE: {}"
 msgstr "Bersiap untuk meluncurkan EXE: {}"
 
-#: assets/anduinos-exe-runner:404
+#: assets/anduinos-exe-runner:876
 msgid "Preparing..."
 msgstr "Menyiapkan..."
 
-#: assets/anduinos-exe-runner:542
+#: assets/anduinos-exe-runner:1011
 msgid "Process finished normally."
 msgstr "Proses selesai secara normal."
 
-#: assets/anduinos-exe-runner:502
+#: assets/anduinos-exe-runner:971
 msgid "Process successfully started in the background, listening to logs..."
 msgstr "Proses berhasil dimulai di latar belakang, mendengarkan log..."
 
-#: assets/anduinos-exe-runner:539
+#: assets/anduinos-exe-runner:1008
 msgid "Process terminated abnormally (exit code {})."
 msgstr "Proses terminasi secara tidak normal (kode keluar {})."
 
-#: assets/anduinos-exe-runner:72
+#: assets/anduinos-exe-runner:797
+msgid "Run Anyway"
+msgstr "Tetap Jalankan"
+
+#: assets/anduinos-exe-runner:603
+msgid "Run Windows Program?"
+msgstr "Jalankan Program Windows?"
+
+#: assets/anduinos-exe-runner:67
 #, python-brace-format
 msgid ""
 "Running emulators inside a Windows compatibility sandbox severely "
@@ -281,27 +290,27 @@ msgstr ""
 "Menjalankan emulator di dalam sandbox kompatibilitas Windows sangat "
 "membatasi kinerja GPU. Kami menyarankan memasang versi Linux asli dari {app}."
 
-#: assets/anduinos-exe-runner:483
+#: assets/anduinos-exe-runner:955
 msgid "Starting program"
 msgstr "Memulai program"
 
-#: assets/anduinos-exe-runner:429
+#: assets/anduinos-exe-runner:901
 msgid "Starting program..."
 msgstr "Memulai program..."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:871
 msgid "The system is not configured with the Bottles compatibility layer."
 msgstr "Sistem tidak dikonfigurasi dengan lapisan kompatibilitas Bottles."
 
-#: assets/anduinos-exe-runner:505
+#: assets/anduinos-exe-runner:974
 msgid "Unable to start program, please check advanced logs."
 msgstr "Tidak dapat memulai program. Silakan periksa log lanjutan."
 
-#: assets/anduinos-exe-runner:315
+#: assets/anduinos-exe-runner:767
 msgid "View Download Page"
 msgstr "Lihat Halaman Unduhan"
 
-#: assets/anduinos-exe-runner:66
+#: assets/anduinos-exe-runner:61
 #, python-brace-format
 msgid ""
 "Virtualization tools require direct hardware virtualization access (KVM) "
@@ -312,25 +321,22 @@ msgstr ""
 "(KVM) yang tidak tersedia di dalam sandbox Windows. Kami menyarankan "
 "menggunakan {app} di AnduinOS."
 
-#: assets/anduinos-exe-runner:197
+#: assets/anduinos-exe-runner:649
 msgid "Windows Application Runner"
 msgstr "Peluncur aplikasi Windows"
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:871
 msgid "Windows Compatibility Environment Required"
 msgstr "Lingkungan kompatibilitas Windows diperlukan"
 
-#: assets/anduinos-exe-runner:54
+#: assets/anduinos-exe-runner:49
 msgid ""
 "Windows antivirus software cannot protect a Linux system and will not "
-"function properly inside a compatibility sandbox. AnduinOS is already "
-"resistant to Windows malware."
-msgstr ""
-"Perangkat lunak antivirus Windows tidak dapat melindungi sistem Linux dan "
-"tidak akan berfungsi dengan benar di dalam sandbox kompatibilitas. AnduinOS "
-"sudah tahan terhadap malware Windows."
+"function properly inside a compatibility sandbox. Only run Windows programs "
+"from trusted sources."
+msgstr "Perangkat lunak antivirus Windows tidak dapat melindungi sistem Linux dan tidak akan berfungsi dengan benar di dalam sandbox kompatibilitas. Hanya jalankan program Windows dari sumber tepercaya."
 
-#: assets/anduinos-exe-runner:51
+#: assets/anduinos-exe-runner:46
 #, python-brace-format
 msgid ""
 "Windows game launchers and titles run best on Linux through a dedicated "
@@ -339,7 +345,7 @@ msgstr ""
 "Peluncur dan gim Windows berjalan paling baik di Linux melalui peluncur asli "
 "khusus. Kami menyarankan menggunakan {app} di AnduinOS."
 
-#: assets/anduinos-exe-runner:45
+#: assets/anduinos-exe-runner:40
 #, python-brace-format
 msgid ""
 "Windows utilities like {target} need direct hardware or native filesystem "
@@ -350,7 +356,7 @@ msgstr ""
 "sistem berkas langsung yang tidak dapat disediakan sandbox kompatibilitas. "
 "Kami menyarankan menggunakan {app} di AnduinOS."
 
-#: assets/anduinos-exe-runner:399
+#: assets/anduinos-exe-runner:871
 msgid ""
 "Would you like to automatically download and install it? This may take a few "
 "minutes."
@@ -358,7 +364,45 @@ msgstr ""
 "Apakah Anda ingin mengunduh dan memasangnya secara otomatis? Proses ini "
 "mungkin memerlukan beberapa menit."
 
-#: assets/anduinos-exe-runner:36
+#: assets/anduinos-exe-runner:612
+#, python-brace-format
+msgid ""
+"You are about to run “{filename}” ({location}) inside the Windows "
+"compatibility sandbox.\n"
+"\n"
+"System files and sensitive settings (such as SSH keys and browser profiles) "
+"stay isolated, and this file is mounted read-only. However, this program can "
+"still read and modify files in your personal folders (Desktop, Documents, "
+"Downloads, Pictures, Music, Videos).\n"
+"\n"
+"Only run Windows programs from sources you trust."
+msgstr ""
+"Anda akan menjalankan “{filename}” ({location}) di dalam sandbox kompatibilitas Windows.\n"
+"\n"
+"File sistem dan pengaturan sensitif (seperti kunci SSH dan profil peramban) tetap terisolasi, dan file ini dipasang hanya-baca. Namun, program ini tetap dapat membaca dan mengubah file di folder pribadi Anda (Desktop, Dokumen, Unduhan, Gambar, Musik, Video).\n"
+"\n"
+"Hanya jalankan program Windows dari sumber yang Anda percaya."
+
+#: assets/anduinos-exe-runner:605
+#, python-brace-format
+msgid ""
+"You are about to run “{filename}” ({location}) inside the Windows "
+"compatibility sandbox.\n"
+"\n"
+"System files and sensitive settings (such as SSH keys and browser profiles) "
+"stay isolated, but this program can read and modify files in your personal "
+"folders (Desktop, Documents, Downloads, Pictures, Music, Videos) and its own "
+"folder.\n"
+"\n"
+"Only run Windows programs from sources you trust."
+msgstr ""
+"Anda akan menjalankan “{filename}” ({location}) di dalam sandbox kompatibilitas Windows.\n"
+"\n"
+"File sistem dan pengaturan sensitif (seperti kunci SSH dan profil peramban) tetap terisolasi, tetapi program ini dapat membaca dan mengubah file di folder pribadi Anda (Desktop, Dokumen, Unduhan, Gambar, Musik, Video) serta foldernya sendiri.\n"
+"\n"
+"Hanya jalankan program Windows dari sumber yang Anda percaya."
+
+#: assets/anduinos-exe-runner:31
 #, python-brace-format
 msgid ""
 "You can use {target} directly in your web browser on AnduinOS without "
@@ -367,7 +411,7 @@ msgstr ""
 "Anda dapat menggunakan {target} langsung di peramban web pada AnduinOS tanpa "
 "memerlukan pemasang Windows."
 
-#: assets/anduinos-exe-runner:39
+#: assets/anduinos-exe-runner:34
 #, python-brace-format
 msgid ""
 "{target} offers a native Linux version. Visit the official download page to "
@@ -376,7 +420,7 @@ msgstr ""
 "{target} menyediakan versi Linux asli. Kunjungi halaman unduhan resmi untuk "
 "memasangnya di AnduinOS."
 
-#: assets/anduinos-exe-runner:57
+#: assets/anduinos-exe-runner:52
 #, python-brace-format
 msgid ""
 "{target} relies on Windows-specific DRM and frameworks that do not work "
@@ -386,7 +430,7 @@ msgstr ""
 "berjalan andal di lapisan kompatibilitas. Kami menyarankan menggunakan {app} "
 "di AnduinOS."
 
-#: assets/anduinos-exe-runner:63
+#: assets/anduinos-exe-runner:58
 #, python-brace-format
 msgid ""
 "{target} relies on native camera, microphone, screen sharing, or GPU "

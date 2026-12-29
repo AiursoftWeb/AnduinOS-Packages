@@ -714,5 +714,137 @@ class SearchJsonTests(unittest.TestCase):
             self.assertEqual(res_invalid.returncode, 2)
 
 
+class SandboxAndSecurityTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.runner = load_runner_module()
+
+    def test_scheme_a4_command_for_normal_app_folder(self):
+        with tempfile.TemporaryDirectory() as fake_home:
+            app_dir = os.path.join(fake_home, "Downloads", "MyApp")
+            os.makedirs(app_dir, exist_ok=True)
+            exe_path = os.path.join(app_dir, "setup.exe")
+            open(exe_path, "wb").close()
+
+            cmd = self.runner.build_bottles_run_command(exe_path, home_dir=fake_home)
+            self.assertNotIn("--filesystem=host", cmd)
+            self.assertNotIn("--filesystem=home", cmd)
+            for xdg in (
+                "--filesystem=xdg-desktop",
+                "--filesystem=xdg-documents",
+                "--filesystem=xdg-download",
+                "--filesystem=xdg-pictures",
+                "--filesystem=xdg-music",
+                "--filesystem=xdg-videos",
+            ):
+                self.assertIn(xdg, cmd)
+            self.assertIn(f"--filesystem={os.path.realpath(app_dir)}", cmd)
+            self.assertEqual(cmd[-5:], ["run", "-b", "Default", "-e", os.path.realpath(exe_path)])
+
+    def test_scheme_a4_falls_back_to_readonly_file_for_restricted_dirs(self):
+        with tempfile.TemporaryDirectory() as fake_home:
+            restricted_targets = [
+                os.path.join(fake_home, "direct_in_home.exe"),
+                os.path.join(fake_home, ".ssh", "stolen.exe"),
+                os.path.join(fake_home, ".config", "chrome", "evil.exe"),
+            ]
+            for target in restricted_targets:
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                open(target, "wb").close()
+                real_target = os.path.realpath(target)
+                fs_arg, is_ro = self.runner.resolve_target_filesystem_arg(target, home_dir=fake_home)
+                self.assertTrue(is_ro, f"Expected read-only fallback for {target}")
+                self.assertEqual(fs_arg, f"--filesystem={real_target}:ro")
+                cmd = self.runner.build_bottles_run_command(target, home_dir=fake_home)
+                self.assertNotIn(f"--filesystem={os.path.realpath(fake_home)}", cmd)
+                self.assertNotIn("--filesystem=host", cmd)
+                self.assertIn(f"--filesystem={real_target}:ro", cmd)
+
+            # System roots must also fall back to read-only single file
+            for sys_target in ("/tmp/drop.exe", "/etc/evil.exe", "/evil.exe"):
+                fs_arg, is_ro = self.runner.resolve_target_filesystem_arg(sys_target, home_dir=fake_home)
+                self.assertTrue(is_ro, f"Expected read-only fallback for {sys_target}")
+                self.assertTrue(fs_arg.endswith(":ro"), fs_arg)
+
+    def test_scheme_a4_resolves_symlinks(self):
+        with tempfile.TemporaryDirectory() as fake_home:
+            real_dir = os.path.join(fake_home, "Apps", "Tool")
+            os.makedirs(real_dir, exist_ok=True)
+            real_exe = os.path.join(real_dir, "tool.exe")
+            open(real_exe, "wb").close()
+
+            link_path = os.path.join(fake_home, "link.exe")
+            os.symlink(real_exe, link_path)
+
+            cmd = self.runner.build_bottles_run_command(link_path, home_dir=fake_home)
+            self.assertIn(f"--filesystem={os.path.realpath(real_dir)}", cmd)
+            self.assertEqual(cmd[-1], os.path.realpath(real_exe))
+
+    def test_no_filesystem_host_in_source(self):
+        with open(RUNNER_PATH, encoding="utf-8") as f:
+            src = f.read()
+        self.assertNotIn("--filesystem=host", src)
+
+    def test_antivirus_template_removes_malware_resistance_claim_and_keeps_sandbox_wording(self):
+        av = self.runner.RECOMMENDATION_REASON_TEMPLATES["antivirus"]
+        self.assertNotIn("resistant to windows malware", av.lower())
+        self.assertIn("compatibility sandbox", av.lower())
+        self.assertIn("trusted sources", av.lower())
+        # Confirm other sandbox templates still retain sandbox phrasing
+        for key in ("hardware_tool", "sdk_runtime", "media_comms", "virtualization", "vpn_network", "emulator", "password_manager"):
+            self.assertIn("sandbox", self.runner.RECOMMENDATION_REASON_TEMPLATES[key].lower())
+
+    def test_untrusted_warning_and_antivirus_translations_all_locales(self):
+        po_files = sorted(glob.glob(os.path.join(PO_DIR, "*.po")))
+        self.assertGreaterEqual(len(po_files), 28)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fake_home = os.path.join(tmpdir, "home")
+            normal_exe = os.path.join(fake_home, "Downloads", "MyTool", "demo.exe")
+            home_exe = os.path.join(fake_home, "demo.exe")
+            os.makedirs(os.path.dirname(normal_exe), exist_ok=True)
+            open(normal_exe, "wb").close()
+            open(home_exe, "wb").close()
+
+            for po_path in po_files:
+                locale = os.path.basename(po_path)[:-3]
+                mo_dir = os.path.join(tmpdir, "mo", locale, "LC_MESSAGES")
+                os.makedirs(mo_dir, exist_ok=True)
+                mo_path = os.path.join(mo_dir, "anduinos-exe-runner.mo")
+                res = subprocess.run(
+                    ["msgfmt", "--check", po_path, "-o", mo_path],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, f"msgfmt failed for {locale}: {res.stderr}")
+                trans = gettext.translation("anduinos-exe-runner", localedir=os.path.join(tmpdir, "mo"), languages=[locale])
+
+                # Check both normal-dir and read-only warning variants
+                for candidate in (normal_exe, home_exe):
+                    heading, body = self.runner.format_untrusted_exe_warning(
+                        candidate, home_dir=fake_home, translator=trans.gettext
+                    )
+                    self.assertTrue(heading.strip(), f"Empty heading for {locale}")
+                    self.assertTrue(body.strip(), f"Empty body for {locale}")
+                    self.assertIn("demo.exe", body, f"Missing filename in {locale}")
+                    self.assertNotIn("{filename}", body, f"Unexpanded filename in {locale}")
+                    self.assertNotIn("{location}", body, f"Unexpanded location in {locale}")
+
+                # Check Run Anyway and antivirus string actually exist in catalog
+                self.assertTrue(trans.gettext("Run Anyway").strip())
+                av_text = trans.gettext(self.runner.RECOMMENDATION_REASON_TEMPLATES["antivirus"])
+                self.assertTrue(av_text.strip())
+                self.assertNotIn("resistant to Windows malware", av_text)
+                self.assertNotIn("抵御 Windows 恶意软件", av_text)
+
+            # Verify default translator=None works without UnboundLocalError on global _
+            default_heading, default_body = self.runner.format_untrusted_exe_warning(
+                normal_exe, home_dir=fake_home
+            )
+            self.assertEqual(default_heading, "Run Windows Program?")
+            self.assertIn("demo.exe", default_body)
+            self.assertIn("~/Downloads/MyTool", default_body)
+
+
 if __name__ == "__main__":
     unittest.main()

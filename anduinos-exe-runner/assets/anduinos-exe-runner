@@ -46,7 +46,7 @@ RECOMMENDATION_REASON_TEMPLATES = {
         "Windows game launchers and titles run best on Linux through a dedicated native launcher. We recommend using {app} on AnduinOS."
     ),
     "antivirus": N_(
-        "Windows antivirus software cannot protect a Linux system and will not function properly inside a compatibility sandbox. AnduinOS is already resistant to Windows malware."
+        "Windows antivirus software cannot protect a Linux system and will not function properly inside a compatibility sandbox. Only run Windows programs from trusted sources."
     ),
     "creative_drm": N_(
         "{target} relies on Windows-specific DRM and frameworks that do not work reliably in a compatibility layer. We recommend using {app} on AnduinOS."
@@ -450,6 +450,28 @@ def search_recommendations(
     }
 
 DEFAULT_BOTTLE_NAME = "Default"
+SANDBOX_USER_FILESYSTEMS = (
+    "xdg-desktop",
+    "xdg-documents",
+    "xdg-download",
+    "xdg-pictures",
+    "xdg-music",
+    "xdg-videos",
+)
+_RESTRICTED_SYSTEM_PREFIXES = (
+    "/bin",
+    "/boot",
+    "/dev",
+    "/etc",
+    "/lib",
+    "/lib64",
+    "/proc",
+    "/root",
+    "/sbin",
+    "/sys",
+    "/usr",
+    "/var",
+)
 BOTTLES_CONFIGURATOR_PATHS = (
     "/usr/share/anduinos-exe-runner/configure-bottles.py",
     os.path.join(os.path.dirname(__file__), "configure-bottles.py"),
@@ -506,6 +528,105 @@ def is_bottles_installed():
 def has_default_bottle():
     bottle_path = os.path.expanduser("~/.var/app/com.usebottles.bottles/data/bottles/bottles/" + DEFAULT_BOTTLE_NAME)
     return os.path.isdir(bottle_path)
+
+
+def _is_restricted_directory(directory, home_dir):
+    """Return True if mounting directory rw would expose $HOME, sensitive dotfiles, or system roots."""
+    norm_dir = os.path.normpath(directory)
+    norm_home = os.path.normpath(home_dir)
+    home_parent = os.path.dirname(norm_home)
+
+    if norm_dir in ("/", "/tmp", norm_home, home_parent):
+        return True
+
+    for prefix in _RESTRICTED_SYSTEM_PREFIXES:
+        if norm_dir == prefix or norm_dir.startswith(prefix + os.sep):
+            return True
+
+    try:
+        rel_to_home = os.path.relpath(norm_dir, norm_home)
+    except ValueError:
+        rel_to_home = None
+
+    if rel_to_home is not None and not rel_to_home.startswith(".."):
+        first_component = rel_to_home.split(os.sep, 1)[0]
+        if first_component.startswith("."):
+            return True
+
+    return False
+
+
+def resolve_target_filesystem_arg(exe_path, home_dir=None):
+    """Compute a narrow Flatpak --filesystem argument for exe_path without exposing host/home."""
+    resolved_home = os.path.realpath(home_dir or os.path.expanduser("~"))
+    real_exe = os.path.realpath(exe_path)
+    exe_dir = os.path.dirname(real_exe)
+
+    if _is_restricted_directory(exe_dir, resolved_home):
+        return f"--filesystem={real_exe}:ro", True
+
+    return f"--filesystem={exe_dir}", False
+
+
+def build_bottles_run_command(exe_path, bottle_name=DEFAULT_BOTTLE_NAME, home_dir=None):
+    """Build the Flatpak Bottles launch command with Scheme A4 sandbox permissions."""
+    real_exe = os.path.realpath(exe_path)
+    target_fs_arg, _is_ro = resolve_target_filesystem_arg(real_exe, home_dir=home_dir)
+
+    cmd = ["flatpak", "run", "--branch=stable"]
+    for xdg_dir in SANDBOX_USER_FILESYSTEMS:
+        cmd.append(f"--filesystem={xdg_dir}")
+    cmd.append(target_fs_arg)
+    cmd.extend([
+        "--command=bottles-cli",
+        "com.usebottles.bottles",
+        "run",
+        "-b",
+        bottle_name,
+        "-e",
+        real_exe,
+    ])
+    return cmd
+
+
+def _format_display_directory(exe_path, home_dir=None):
+    """Format the executable's parent directory for UI display, shortening $HOME to ~."""
+    resolved_home = os.path.realpath(home_dir or os.path.expanduser("~"))
+    real_dir = os.path.dirname(os.path.realpath(exe_path))
+    if real_dir == resolved_home:
+        return "~"
+    if real_dir.startswith(resolved_home + os.sep):
+        return "~" + real_dir[len(resolved_home):]
+    return real_dir
+
+
+UNTRUSTED_EXE_WARNING_HEADING = N_("Run Windows Program?")
+UNTRUSTED_EXE_WARNING_BODY_DIR = N_(
+    "You are about to run “{filename}” ({location}) inside the Windows compatibility sandbox.\n\n"
+    "System files and sensitive settings (such as SSH keys and browser profiles) stay isolated, "
+    "but this program can read and modify files in your personal folders (Desktop, Documents, Downloads, Pictures, Music, Videos) "
+    "and its own folder.\n\n"
+    "Only run Windows programs from sources you trust."
+)
+UNTRUSTED_EXE_WARNING_BODY_RO = N_(
+    "You are about to run “{filename}” ({location}) inside the Windows compatibility sandbox.\n\n"
+    "System files and sensitive settings (such as SSH keys and browser profiles) stay isolated, "
+    "and this file is mounted read-only. However, this program can still read and modify files in your personal folders "
+    "(Desktop, Documents, Downloads, Pictures, Music, Videos).\n\n"
+    "Only run Windows programs from sources you trust."
+)
+
+
+def format_untrusted_exe_warning(exe_path, home_dir=None, translator=None):
+    """Return localized (heading, body) for the unknown .exe/.msi confirmation dialog."""
+    translate = translator or _
+    filename = os.path.basename(exe_path)
+    location = _format_display_directory(exe_path, home_dir=home_dir)
+    _target_fs_arg, is_ro = resolve_target_filesystem_arg(exe_path, home_dir=home_dir)
+    template = UNTRUSTED_EXE_WARNING_BODY_RO if is_ro else UNTRUSTED_EXE_WARNING_BODY_DIR
+    heading = translate(UNTRUSTED_EXE_WARNING_HEADING)
+    body = translate(template).format(filename=filename, location=location)
+    return heading, body
 
 def _create_runner_app(exe_path):
     """Lazily import GTK4/Adwaita and build RunnerApp so headless CLI modes stay fast."""
@@ -665,8 +786,28 @@ def _create_runner_app(exe_path):
                     dialog.connect("response", on_dialog_response)
                     dialog.present()
                 else:
-                    _start_normal_flow()
                     self.window.present()
+                    heading, body = format_untrusted_exe_warning(self.exe_path)
+                    dialog = Adw.MessageDialog(
+                        transient_for=self.window,
+                        heading=heading,
+                        body=body,
+                    )
+                    dialog.add_response("cancel", _("Cancel"))
+                    dialog.add_response("run", _("Run Anyway"))
+                    dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DEFAULT)
+                    dialog.set_response_appearance("run", Adw.ResponseAppearance.DESTRUCTIVE)
+                    dialog.set_default_response("cancel")
+                    dialog.set_close_response("cancel")
+
+                    def on_untrusted_response(dlg, response):
+                        if response == "run":
+                            _start_normal_flow()
+                        else:
+                            self.quit()
+
+                    dialog.connect("response", on_untrusted_response)
+                    dialog.present()
 
         def log(self, text):
             def _append():
@@ -817,10 +958,7 @@ def _create_runner_app(exe_path):
         def start_exe(self):
             self.log(_("Preparing to launch EXE: {}").format(self.exe_path))
 
-            cmd = [
-                "flatpak", "run", "--branch=stable", "--filesystem=host", "--command=bottles-cli", "com.usebottles.bottles",
-                "run", "-b", DEFAULT_BOTTLE_NAME, "-e", self.exe_path
-            ]
+            cmd = build_bottles_run_command(self.exe_path)
             self.log("==> " + " ".join(cmd))
 
             log_dir = os.path.expanduser("~/.cache/anduinos/exe-runner/")
