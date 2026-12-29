@@ -3,7 +3,7 @@ mod automation_dialog;
 mod btrfs_settings;
 pub(crate) mod factory_reset;
 mod glass;
-mod personal_history;
+pub(crate) mod history;
 mod snapshot_model;
 mod snapshot_page;
 pub(crate) use snapshot_page::rollback_confirmation;
@@ -32,7 +32,7 @@ pub fn install_css() {
 }
 
 pub fn show_personal_history_target(app: &SnapshotsManagerApplication, target: HistoryTarget) {
-    personal_history::show_target(app.upcast_ref(), target);
+    history::show_target(app.upcast_ref(), target);
 }
 
 #[derive(Clone, Copy)]

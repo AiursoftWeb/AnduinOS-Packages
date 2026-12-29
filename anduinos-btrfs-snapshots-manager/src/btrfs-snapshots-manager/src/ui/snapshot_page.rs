@@ -13,7 +13,7 @@ use crate::dbus_client::{
 };
 use crate::i18n::{tr, trf};
 
-use super::personal_history;
+use super::history;
 use super::snapshot_model::{PagePresentation, SnapshotCapabilities, SnapshotItem, SnapshotScope};
 
 const ROLLBACK_RESTART_COUNTDOWN_SECONDS: u32 = 60;
@@ -768,10 +768,10 @@ impl SnapshotPage {
         };
         match self.imp().scope.get() {
             SnapshotScope::System => {
-                personal_history::show_system_snapshot_browser(&parent, &item.id, &item.title)
+                history::show_system_snapshot_browser(&parent, &item.id, &item.title)
             }
             SnapshotScope::Home => {
-                personal_history::show_snapshot_browser(&parent, &item.id, &item.title)
+                history::show_snapshot_browser(&parent, &item.id, &item.title)
             }
         }
     }

@@ -287,8 +287,150 @@ button.bsm-pill-btn {
   padding: 6px 18px;
 }
 
+/* Time Machine browser & File Inspector (Glass Card v1.3 additive skin) */
+.bsm-hairline {
+  background-color: var(--bsm-hairline);
+  min-height: 1px;
+}
+
+list.bsm-file-list {
+  background-color: transparent;
+}
+
+list.bsm-file-list > row.bsm-file-row {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  margin: 2px 0;
+  background-color: transparent;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+window.bsm-window list.bsm-file-list > row.bsm-file-row:hover:not(:selected) {
+  background-color: var(--bsm-surface-hover);
+}
+
+window.bsm-window list.bsm-file-list > row.bsm-file-row:selected,
+window.bsm-window list.bsm-file-list > row.bsm-file-row:selected:hover {
+  background-color: var(--bsm-active-bg);
+  border-color: var(--bsm-active-border);
+  color: inherit;
+}
+
+.bsm-file-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bsm-file-icon {
+  border-radius: 8px;
+  background-color: var(--bsm-well-bg);
+  border: 1px solid var(--bsm-well-border);
+}
+
+.bsm-fi-folder {
+  background-color: rgb(245 158 11 / 16%);
+  color: #f59e0b;
+}
+
+.bsm-fi-image {
+  background-color: rgb(14 165 233 / 16%);
+  color: #38bdf8;
+}
+
+.bsm-fi-doc {
+  background-color: rgb(59 130 246 / 16%);
+  color: #60a5fa;
+}
+
+.bsm-fi-code {
+  background-color: rgb(16 185 129 / 16%);
+  color: #34d399;
+}
+
+.bsm-fi-archive {
+  background-color: rgb(168 85 247 / 16%);
+  color: #c084fc;
+}
+
+.bsm-fi-media {
+  background-color: rgb(236 72 153 / 16%);
+  color: #f472b6;
+}
+
+.bsm-fi-file {
+  color: alpha(@window_fg_color, 0.78);
+}
+
+window.bsm-window.bsm-light .bsm-fi-folder { color: #b45309; }
+window.bsm-window.bsm-light .bsm-fi-image { color: #0369a1; }
+window.bsm-window.bsm-light .bsm-fi-doc { color: #1d4ed8; }
+window.bsm-window.bsm-light .bsm-fi-code { color: #047857; }
+window.bsm-window.bsm-light .bsm-fi-archive { color: #7e22ce; }
+window.bsm-window.bsm-light .bsm-fi-media { color: #be185d; }
+
+button.bsm-crumb {
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background-color: var(--bsm-well-bg);
+  border: 1px solid var(--bsm-well-border);
+  box-shadow: none;
+}
+
+button.bsm-crumb:hover {
+  background-color: var(--bsm-surface-hover);
+}
+
+button.bsm-crumb.bsm-crumb-current {
+  background-color: var(--bsm-active-bg);
+  border-color: var(--bsm-active-border);
+}
+
+.bsm-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bsm-well-bg);
+  border: 1px solid var(--bsm-well-border);
+}
+
+.bsm-preview-well {
+  border-radius: 10px;
+  background-color: var(--bsm-well-bg);
+  border: 1px solid var(--bsm-well-border);
+}
+
+.bsm-mono {
+  font-family: monospace;
+}
+
+textview.bsm-text-preview,
+textview.bsm-text-preview text {
+  background-color: transparent;
+  font-size: 12px;
+}
+
+.bsm-footer-bar {
+  background-color: var(--bsm-surface);
+  border-top: 1px solid var(--bsm-hairline);
+  border-radius: 12px;
+  padding: 8px 14px;
+  box-shadow: var(--bsm-glint);
+}
+
+.bsm-status-ok {
+  color: #10b981;
+}
+
+.bsm-status-warn {
+  color: #f59e0b;
+}
+
 .file-history-target {
-  background-color: alpha(@accent_color, 0.12);
+  background-color: color-mix(in srgb, var(--accent-bg-color) 12%, transparent);
 }
 "#;
 
@@ -357,7 +499,10 @@ mod tests {
             "--bsm-glint: inset 0 1px 0 rgb(255 255 255 / 11%);",
             "--bsm-glint: 0 1px 3px rgb(15 23 42 / 9%), inset 0 1px 0 rgb(255 255 255 / 92%);",
             "list.bsm-nav-list > row:selected",
+            "window.bsm-window list.bsm-file-list > row.bsm-file-row:selected",
+            "color: inherit;",
             "list.boxed-list",
+            ".bsm-footer-bar",
             ".file-history-target",
         ] {
             assert!(
