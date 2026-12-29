@@ -65,6 +65,47 @@ except ModuleNotFoundError:
 APP_ID = "com.anduinos.ControlPanel"
 LOCALE_DIR = "/usr/share/locale"
 FLATHUB_REMOTE = "flathub"
+_BYPASS_PAYMENT_CHILD_BINARIES = frozenset(
+    {
+        "anduinos-driver-center",
+        "anduinos-kiosk",
+        "anduinos-offline-updater",
+        "anduinos-oobe",
+    }
+)
+
+
+def _window_pro_licensed(window: object) -> bool:
+    return (getattr(window, "_bypass_payment", False) is True) or is_system_licensed()
+
+
+def _bypass_payment_notice() -> str:
+    return _(
+        "Friend, using this option lets you skip payment and use AnduinOS's "
+        "paid features directly, and doing so is completely legal. AnduinOS "
+        "itself respects the GPL license. If you are going through hard times "
+        "or urgently need these features, you are welcome to do this. "
+        "However, it leaves our team without return for our development work. "
+        "So if things go better for you in the future, please come back and "
+        "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+        "thank you for choosing our system."
+    )
+
+
+def _emit_bypass_payment_notice(stream=None) -> None:
+    target = sys.stderr if stream is None else stream
+    notice = _bypass_payment_notice()
+    use_color = (
+        hasattr(target, "isatty")
+        and target.isatty()
+        and os.environ.get("NO_COLOR") is None
+        and os.environ.get("TERM") != "dumb"
+    )
+    if use_color:
+        target.write(f"\033[1;31m{notice}\033[0m\n")
+    else:
+        target.write(f"{notice}\n")
+    target.flush()
 FLATHUB_REPOSITORY = "https://dl.flathub.org/repo/flathub.flatpakrepo"
 BOOT_SETTINGS_HELPER = "/usr/libexec/anduinos-control-panel/boot-settings-helper"
 gettext.bindtextdomain("anduinos-control-panel", LOCALE_DIR)
@@ -204,8 +245,9 @@ def _status_pill(text: str, css_class: str) -> Gtk.Label:
 class ControlPanelWindow(Adw.ApplicationWindow):
     """Glass Card split-view Control Panel with Windows 7 Home and category drill-down."""
 
-    def __init__(self, app: Adw.Application):
+    def __init__(self, app: Adw.Application, *, bypass_payment: bool = False):
         super().__init__(application=app, title=_("Control Panel"))
+        self._bypass_payment = bool(bypass_payment)
         self.set_default_size(1080, 720)
         self.set_size_request(780, 560)
         self._category_children: list[Gtk.Widget] = []
@@ -349,7 +391,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         # Subtle OS version footer button (opens About AnduinOS)
         os_pretty, _os_meta = _read_system_summary()
-        footer_text = f"{os_pretty} Pro" if is_system_licensed() else os_pretty
+        footer_text = f"{os_pretty} Pro" if _window_pro_licensed(self) else os_pretty
         footer_btn = Gtk.Button(label=footer_text, margin_top=6)
         footer_btn.add_css_class("flat")
         footer_btn.add_css_class("dim-label")
@@ -596,7 +638,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         name_lbl = Gtk.Label(label=os_pretty, xalign=0)
         name_lbl.add_css_class("cp-system-name")
         title_row.append(name_lbl)
-        if is_system_licensed():
+        if _window_pro_licensed(self):
             title_row.append(_status_pill("PRO", "cp-pill-pro"))
         info_box.append(title_row)
 
@@ -740,7 +782,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             "anduinos-system-updater"
         ) and command_available("anduinos-store")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
-        pro_licensed = is_system_licensed()
+        pro_licensed = _window_pro_licensed(self)
         pro_offline_available = pro_licensed and package_installed(
             OFFLINE_UPDATER_PACKAGE
         )
@@ -908,7 +950,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         self, deja_dup_installed: bool, *, pro_licensed: bool | None = None
     ) -> list[ControlAction]:
         if pro_licensed is None:
-            pro_licensed = is_system_licensed()
+            pro_licensed = _window_pro_licensed(self)
         actions: list[ControlAction] = []
         if package_installed(SNAPSHOT_PACKAGE):
             topic = get_topic("recovery.snapshots")
@@ -965,16 +1007,16 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             self._show_error(_("Setting not found"), identifier)
             return
         if identifier == "programs.offline-update" and not (
-            is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
+            _window_pro_licensed(self) and package_installed(OFFLINE_UPDATER_PACKAGE)
         ):
             self._show_error(_("Setting not found"), topic.title)
             return
         if identifier == "system.kiosk" and not (
-            is_system_licensed() and package_installed(KIOSK_PACKAGE)
+            _window_pro_licensed(self) and package_installed(KIOSK_PACKAGE)
         ):
             self._show_error(_("Setting not found"), topic.title)
             return
-        if identifier in PRO_ONLY_TOPICS and not is_system_licensed():
+        if identifier in PRO_ONLY_TOPICS and not _window_pro_licensed(self):
             self._show_error(_("Setting not found"), topic.title)
             return
         if identifier == "compatibility.windows" and not (
@@ -1021,7 +1063,15 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                 return
 
         if topic.command:
-            self._launch(list(topic.command))
+            cmd = list(topic.command)
+            if (
+                getattr(self, "_bypass_payment", False) is True
+                and cmd
+                and Path(cmd[0]).name in _BYPASS_PAYMENT_CHILD_BINARIES
+                and "--bypass-payment" not in cmd
+            ):
+                cmd.append("--bypass-payment")
+            self._launch(cmd)
             return
 
         self._show_error(_("Setting not found"), topic.title)
@@ -3321,10 +3371,14 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
 
 class ControlPanelApplication(Adw.Application):
-    def __init__(self):
+    def __init__(self, *, bypass_payment: bool = False):
+        self._bypass_payment = bool(bypass_payment)
+        flags = Gio.ApplicationFlags.HANDLES_COMMAND_LINE
+        if self._bypass_payment:
+            flags |= Gio.ApplicationFlags.NON_UNIQUE
         super().__init__(
             application_id=APP_ID,
-            flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
+            flags=flags,
         )
         self._suppress_startup_prompt = False
         self.add_main_option(
@@ -3343,6 +3397,14 @@ class ControlPanelApplication(Adw.Application):
             _("Search Control Panel"),
             _("TERMS"),
         )
+        self.add_main_option(
+            "bypass-payment",
+            0,
+            GLib.OptionFlags.NONE,
+            GLib.OptionArg.NONE,
+            _("Skip offline Pro license gating (respects GPL)"),
+            None,
+        )
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
@@ -3355,7 +3417,7 @@ class ControlPanelApplication(Adw.Application):
 
     def do_activate(self) -> None:
         existing = self.get_active_window()
-        window = existing or ControlPanelWindow(self)
+        window = existing or ControlPanelWindow(self, bypass_payment=self._bypass_payment)
         window.present()
         if (
             existing is None
@@ -3422,6 +3484,11 @@ class ControlPanelApplication(Adw.Application):
         dialog.present(self.get_active_window())
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    raw_argv = list(sys.argv if argv is None else argv)
+    bypass_payment = "--bypass-payment" in raw_argv[1:]
+    if bypass_payment:
+        _emit_bypass_payment_notice()
+        raw_argv = [raw_argv[0], *[a for a in raw_argv[1:] if a != "--bypass-payment"]]
     Adw.init()
-    return ControlPanelApplication().run(sys.argv)
+    return ControlPanelApplication(bypass_payment=bypass_payment).run(raw_argv)

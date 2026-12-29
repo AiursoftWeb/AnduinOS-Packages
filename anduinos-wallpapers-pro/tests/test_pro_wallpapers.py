@@ -320,6 +320,34 @@ class ProWallpapersPackageTests(unittest.TestCase):
         self.assertIn("NOT licensed under the GNU GPL", copyright_text)
         self.assertIn("third-party commercial redistribution", copyright_text)
 
+    def test_sync_wallpapers_bypass_payment_emits_gpl_notice_and_publishes(self):
+        mod = _load_sync_module()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            staging = tmp / "staging"
+            (staging / "wallpapers").mkdir(parents=True)
+            (staging / "wallpapers" / "sample.jpg").write_bytes(b"fake-jpg-data")
+            (staging / "anduinos-pro.xml").write_text("<wallpapers/>\n", encoding="utf-8")
+            target = tmp / "target"
+            xml_target = tmp / "anduinos-pro.xml"
+            etc_dir = tmp / "empty-etc"
+            etc_dir.mkdir()
+
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rc = mod.main([
+                    "--staging-dir", str(staging),
+                    "--target-dir", str(target),
+                    "--xml-target", str(xml_target),
+                    "--etc-dir", str(etc_dir),
+                    "--bypass-payment",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertIn("https://www.anduinos.com/pro", err.getvalue())
+            self.assertIn("GPL", err.getvalue())
+            self.assertTrue((target / "sample.jpg").is_file())
+            self.assertTrue(xml_target.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

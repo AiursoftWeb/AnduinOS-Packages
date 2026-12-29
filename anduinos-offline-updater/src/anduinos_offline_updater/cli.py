@@ -9,7 +9,11 @@ from pathlib import Path
 
 from . import VERSION
 from .bundle import verify
-from .license_gate import PRO_REQUIRED_MESSAGE, is_pro_activated
+from .license_gate import (
+    PRO_REQUIRED_MESSAGE,
+    emit_bypass_payment_notice,
+    is_pro_activated,
+)
 from .native import BundleError, run
 from .planning import preview
 
@@ -49,8 +53,8 @@ def show_plan(plan):
         print(f'  {change["name"]}:{change["architecture"]}  {before} → {after}')
 
 
-def apply_update(file, assume_yes, *, allow_foreign_removals=False):
-    if not is_pro_activated():
+def apply_update(file, assume_yes, *, allow_foreign_removals=False, bypass_payment=False):
+    if not is_pro_activated(bypass_payment=bypass_payment):
         print(PRO_REQUIRED_MESSAGE, file=sys.stderr)
         return 2
     if os.geteuid() != 0:
@@ -63,6 +67,8 @@ def apply_update(file, assume_yes, *, allow_foreign_removals=False):
         arguments = ["prepare", str(file.absolute())]
         if allow_foreign_removals:
             arguments.append("--allow-foreign-removals")
+        if bypass_payment:
+            arguments.append("--bypass-payment")
         job = call_helper(*arguments)
         job_id = job["job_id"]
         print(f"Update job: {job_id}", flush=True)
@@ -92,7 +98,10 @@ def apply_update(file, assume_yes, *, allow_foreign_removals=False):
                     return 1
 
             print("Installing the update…", flush=True)
-            job = call_helper("start", job_id, job["plan_sha256"])
+            start_args = ["start", job_id, job["plan_sha256"]]
+            if bypass_payment:
+                start_args.append("--bypass-payment")
+            job = call_helper(*start_args)
             if job["state"] in {"complete", "already-installed"}:
                 print("Update complete.")
                 if job.get("reboot_required"):
@@ -114,10 +123,14 @@ def apply_update(file, assume_yes, *, allow_foreign_removals=False):
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+    argv = list(sys.argv[1:] if argv is None else argv)
+    bypass_payment = "--bypass-payment" in argv
+    if bypass_payment:
+        emit_bypass_payment_notice()
+        argv = [arg for arg in argv if arg != "--bypass-payment"]
     if not argv or argv == ["gui"]:
         from .gui import main as gui_main
-        return gui_main()
+        return gui_main(bypass_payment=bypass_payment)
     if argv == ["cleanup"]:
         from . import jobs
         try:
@@ -134,6 +147,11 @@ def main(argv=None):
     client_version = running_version()
     parser = argparse.ArgumentParser(description="Inspect or install a signed AnduinOS offline update.")
     parser.add_argument("--version", action="version", version=client_version)
+    parser.add_argument(
+        "--bypass-payment",
+        action="store_true",
+        help="Skip offline Pro license gating (respects GPL)",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
     command = sub.add_parser("apply", help="Review and install a signed update in the terminal")
     command.add_argument("file", type=Path)
@@ -162,14 +180,19 @@ def main(argv=None):
                                  help="Read captured system state from a different root; no files there are changed")
     args = parser.parse_args(argv)
     if args.command == "apply":
-        return apply_update(args.file, args.yes, allow_foreign_removals=args.allow_foreign_removals)
+        return apply_update(
+            args.file,
+            args.yes,
+            allow_foreign_removals=args.allow_foreign_removals,
+            bypass_payment=bypass_payment,
+        )
     if args.command in ("prepare", "install", "status", "discard"):
         from . import jobs
         try:
             if args.command == "status":
                 print(json.dumps(jobs.status(args.job, os.getuid()), indent=2))
                 return 0
-            if args.command in ("prepare", "install") and not is_pro_activated():
+            if args.command in ("prepare", "install") and not is_pro_activated(bypass_payment=bypass_payment):
                 print(json.dumps({"state": "blocked", "blockers": [PRO_REQUIRED_MESSAGE]}))
                 return 2
             prefix = [] if os.geteuid() == 0 else ["/usr/bin/pkexec"]
@@ -178,12 +201,14 @@ def main(argv=None):
             if action == "start": values.append(args.confirm_plan)
             if action == "prepare" and args.allow_foreign_removals:
                 values.append("--allow-foreign-removals")
+            if action in ("prepare", "start") and bypass_payment:
+                values.append("--bypass-payment")
             return subprocess.run(prefix + [jobs.HELPER, action, *values], check=False).returncode
         except (ValueError, OSError) as error:
             print(json.dumps({"state": "blocked", "blockers": [str(error)]}))
             return 2
     try:
-        if not is_pro_activated():
+        if not is_pro_activated(bypass_payment=bypass_payment):
             raise BundleError(PRO_REQUIRED_MESSAGE)
         with tempfile.TemporaryDirectory(prefix="offline-updater-", dir=args.work_directory) as name:
             result = verify(args.file, args.keyring, name)
