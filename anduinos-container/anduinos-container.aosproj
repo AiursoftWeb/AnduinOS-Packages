@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-container</PackageName>
-    <PackageVersion>2.0.3-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.0.3-2+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS container base — minimal shell, networking, and admin tools. This is the absolute minimum layer for AnduinOS container images.</PackageDescription>
     <Section>metapackages</Section>
@@ -39,8 +39,7 @@
     <!-- Locale -->
     <Dependency Include="locales" />
 
-    <!-- Editors -->
-    <Dependency Include="vim-tiny" />
+    <!-- Editors (keep nano required for minimal containers; vim-tiny via Recommend so desktop users can remove Vim safely) -->
     <Dependency Include="nano" />
 
     <!-- Process / introspection -->
@@ -48,6 +47,7 @@
     <Dependency Include="psmisc" />
 
     <!-- Essentials -->
+    <Recommend Include="vim-tiny" />
     <Recommend Include="sudo-rs" />
     <Recommend Include="wget" />
     <Recommend Include="file" />

@@ -166,16 +166,17 @@ class PrivilegedHelperUnitTests(unittest.TestCase):
             "dpkg",
             "apt",
             "anduinos-desktop",
-            "anduinos-control-panel",
             "anduinos-btrfs-snapshots-manager",
             "anduinos-deb-installer",
             "anduinos-store",
             "anduinos-appstore",
-            "anduinos-oobe",
         ):
             self.assertIn(core, PROTECTED_CORE_PACKAGES)
             with self.assertRaises(ValueError):
                 _guard_safe_removal(core)
+
+        for removable in ("anduinos-control-panel", "anduinos-oobe", "anduinos-rescue-center"):
+            self.assertNotIn(removable, PROTECTED_CORE_PACKAGES)
 
     def test_runner_command_builders_and_stream_handling(self) -> None:
         rep_down = DebReport(
