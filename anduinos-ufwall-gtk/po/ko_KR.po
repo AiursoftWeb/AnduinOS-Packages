@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "허용"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "미리 정의된 규칙을 사용하여 애플리케이션을 허용합니다."
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "프리셋을 활성화하면 모든 네트워크에서 해당 포트로 들어오는 인바운드 트래픽이 허용됩니다."
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -430,10 +430,6 @@ msgstr "공용 UNIX 인쇄 시스템 서버"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "지속적인 파일 동기화"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "Docker 컨테이너 런타임 API"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

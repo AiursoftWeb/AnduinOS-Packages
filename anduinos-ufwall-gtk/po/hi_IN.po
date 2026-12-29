@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "अनुमति दें"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "पूर्वनिर्धारित नियमों वाले अनुप्रयोगों की अनुमति दें।"
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "किसी प्रीसेट को सक्षम करने से सभी नेटवर्कों से उसके पोर्ट पर आने वाला ट्रैफ़िक अनुमति प्राप्त कर लेता है।"
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -431,10 +431,6 @@ msgstr "कॉमन यूनिक्स प्रिंटिंग सिस
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "निरंतर फ़ाइल सिंकनाइज़ेशन"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "डॉकर कंटेनर रनटाइम API"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

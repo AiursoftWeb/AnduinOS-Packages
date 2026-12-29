@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "許可"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "事前定義されたルールを持つアプリケーションを許可します。"
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "プリセットを有効にすると、すべてのネットワークから該当ポートへの受信通信が許可されます。"
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -430,10 +430,6 @@ msgstr "Common UNIX Printing Systemサーバー"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "継続的なファイル同期"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "DockerコンテナランタイムAPI"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

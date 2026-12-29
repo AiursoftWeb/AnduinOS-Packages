@@ -1033,6 +1033,40 @@ New profiles: skip
     }
 
     #[test]
+    fn test_bundled_app_profiles_exclude_unauthenticated_docker_api() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/app_profiles");
+        let entries: Vec<_> = std::fs::read_dir(&dir)
+            .expect("data/app_profiles must be readable")
+            .map(|e| e.expect("valid dir entry").path())
+            .filter(|p| p.is_file())
+            .collect();
+        assert!(!entries.is_empty(), "expected bundled application profiles");
+
+        for path in entries {
+            let fname = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+            assert_ne!(
+                fname.to_ascii_lowercase(),
+                "docker",
+                "unauthenticated Docker API profile must not be bundled"
+            );
+            let content = std::fs::read_to_string(&path).expect("profile readable");
+            let parsed = parse_app_profiles(&content);
+            assert!(
+                !parsed.is_empty(),
+                "bundled profile {} failed to parse",
+                fname
+            );
+            for p in parsed {
+                assert!(
+                    !p.ports.contains("2375"),
+                    "bundled profile {} must not open unauthenticated Docker port 2375",
+                    p.name
+                );
+            }
+        }
+    }
+
+    #[test]
     fn test_bundled_warpinator_profile_and_mdns_isolation() {
         let profiles = parse_app_profiles(include_str!("../../data/app_profiles/warpinator"));
         assert_eq!(profiles.len(), 1);
