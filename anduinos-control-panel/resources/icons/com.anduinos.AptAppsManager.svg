@@ -1,0 +1,32 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="apt-glass">
+      <rect x="26" y="25" width="31" height="31" rx="8"/>
+    </clipPath>
+    <filter id="apt-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.2"/>
+    </filter>
+  </defs>
+  <!-- Three floating vibrant Fluent app tiles (no enclosing box!) -->
+  <rect x="7" y="7" width="23" height="23" rx="6.5" fill="#5b5ce6"/>
+  <rect x="34" y="7" width="22" height="22" rx="6.5" fill="#1997f2"/>
+  <rect x="7" y="34" width="22" height="22" rx="6.5" fill="#14b8a6"/>
+  <!-- Subtle inner gloss detail on the 3 solid tiles -->
+  <rect x="13" y="13" width="11" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.45"/>
+  <rect x="13" y="18.5" width="7.5" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.32"/>
+  <circle cx="45" cy="18" r="5" fill="#ffffff" fill-opacity="0.38"/>
+  <rect x="13" y="42" width="10" height="6" rx="2.2" fill="#ffffff" fill-opacity="0.4"/>
+  <!-- Overlapping Frosted Acrylic 4th tile breaking out bottom-right -->
+  <rect x="26" y="25" width="31" height="31" rx="8" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped multi-tile color bleed through acrylic -->
+  <g clip-path="url(#apt-glass)">
+    <rect x="7" y="7" width="23" height="23" rx="6.5" fill="#5b5ce6" fill-opacity="0.72" filter="url(#apt-blur)"/>
+    <rect x="34" y="7" width="22" height="22" rx="6.5" fill="#1997f2" fill-opacity="0.68" filter="url(#apt-blur)"/>
+    <rect x="7" y="34" width="22" height="22" rx="6.5" fill="#14b8a6" fill-opacity="0.68" filter="url(#apt-blur)"/>
+  </g>
+  <!-- Crisp white bevel rim -->
+  <rect x="26.75" y="25.75" width="29.5" height="29.5" rx="7.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.94"/>
+  <!-- Crisp System Verified Shield inside the acrylic tile -->
+  <path d="M41.5 31.8l7.5 3.1v5.8c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5v-5.8l7.5-3.1z" fill="#198ee6"/>
+  <path d="M38.3 40.6l2.3 2.4 4.5-4.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
