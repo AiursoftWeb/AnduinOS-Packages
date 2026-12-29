@@ -10,7 +10,13 @@ from .catalog import AppStreamCatalog
 from .flathub_api import FlathubApiClient
 from .flatpak_env import FlatpakEnvironment
 from .i18n import _, detect_locale_tag, is_zh_locale
-from .integrations import CompanionAvailability, probe_companions, query_exe_runner
+from .integrations import (
+    CompanionAvailability,
+    launch_system_apps_manager,
+    probe_companions,
+    query_exe_runner,
+    query_system_apps,
+)
 from .models import (
     AppEntry,
     AppLiveDetail,
@@ -19,6 +25,7 @@ from .models import (
     InstalledFlatpak,
     LiveDiscoverFeeds,
     PermissionBadge,
+    SystemAppItem,
 )
 
 
@@ -40,6 +47,8 @@ class StoreEngine:
         api_client: FlathubApiClient | None = None,
         which_fn: Callable[[str], str | None] | None = None,
         exe_runner_exec: Callable | None = None,
+        system_apps_exec: Callable | None = None,
+        system_apps_spawn: Callable | None = None,
     ) -> None:
         self.cache_root = pathlib.Path(cache_root) if cache_root is not None else default_cache_root()
         self.cache_root.mkdir(parents=True, exist_ok=True)
@@ -55,6 +64,8 @@ class StoreEngine:
         )
         self._which = which_fn
         self._exe_runner_exec = exe_runner_exec
+        self._system_apps_exec = system_apps_exec
+        self._system_apps_spawn = system_apps_spawn
 
         self.remotes: list[FlatpakRemote] = []
         self.installed_map: dict[str, InstalledFlatpak] = {}
@@ -73,6 +84,18 @@ class StoreEngine:
 
     def probe_companions(self) -> CompanionAvailability:
         return probe_companions(which=self._which)
+
+    def fetch_system_apps(self) -> tuple[list[SystemAppItem], bool]:
+        """Fetch installed APT desktop apps via `anduinos-apt-apps-manager --list-json`."""
+        return query_system_apps(which=self._which, runner=self._system_apps_exec)
+
+    def open_system_apps_manager(self, *, desktop_id: str | None = None) -> tuple[bool, str]:
+        """Launch `anduinos-apt-apps-manager` (browse mode or focused on one desktop ID)."""
+        return launch_system_apps_manager(
+            desktop_id=desktop_id,
+            which=self._which,
+            spawn=self._system_apps_spawn,
+        )
 
     def ensure_catalog(self) -> int:
         """Enumerate remotes, load/rebuild local AppStream FTS5 catalog, and sync installed state."""

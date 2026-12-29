@@ -37,7 +37,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--page",
         default="discover",
-        help="Initial view to display (discover, installed, cat:<key>, col:<id>)",
+        help="Initial view to display (discover, installed, system-apps, cat:<key>, col:<id>)",
     )
     parser.add_argument(
         "--mode",

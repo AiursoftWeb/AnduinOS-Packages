@@ -928,6 +928,7 @@ anduinos-store:
   needs:
     - test-all
     - anduinos-deb-installer
+    - anduinos-apt-apps-manager
   variables:
     PACKAGE_DIR: anduinos-store
 

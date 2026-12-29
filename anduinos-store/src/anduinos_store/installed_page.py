@@ -34,6 +34,8 @@ class InstalledPageBuilder:
         is_checking_updates: Callable[[], bool],
         has_checked_updates: Callable[[], bool],
         show_flatpak_updates_card: bool = True,
+        show_system_apps_card: bool = False,
+        on_open_system_apps: Callable[[], None] | None = None,
     ) -> None:
         self.engine = engine
         self.on_open_app = on_open_app
@@ -47,6 +49,8 @@ class InstalledPageBuilder:
         self._is_checking = is_checking_updates
         self._has_checked = has_checked_updates
         self.show_flatpak_updates_card = show_flatpak_updates_card
+        self.show_system_apps_card = show_system_apps_card
+        self.on_open_system_apps = on_open_system_apps
 
     def populate(self, container: Gtk.Box) -> int:
         """Populate `container` with installed Flatpaks and return total installed count."""
@@ -59,6 +63,8 @@ class InstalledPageBuilder:
                     description=_("Browse Discover to explore verified apps on Flathub."),
                 )
             )
+            if self.show_system_apps_card and self.on_open_system_apps is not None:
+                container.append(self._build_system_apps_pointer_card())
             return 0
 
         updatable = [a for a in apps if a.update_available]
@@ -70,7 +76,46 @@ class InstalledPageBuilder:
                 container.append(self._build_updatable_section(updatable))
 
         container.append(self._build_installed_grid(apps))
+        if self.show_system_apps_card and self.on_open_system_apps is not None:
+            container.append(self._build_system_apps_pointer_card())
         return len(apps)
+
+    def _build_system_apps_pointer_card(self) -> Gtk.Widget:
+        card = Gtk.Box()
+        card.add_css_class("glass-card")
+        row = Gtk.Box(spacing=12)
+        row.set_margin_top(13)
+        row.set_margin_bottom(13)
+        row.set_margin_start(16)
+        row.set_margin_end(16)
+        row.set_hexpand(True)
+
+        ic = Gtk.Image.new_from_icon_name("applications-system-symbolic")
+        ic.set_pixel_size(22)
+        ic.set_valign(Gtk.Align.CENTER)
+        row.append(ic)
+
+        tc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        tc.set_hexpand(True)
+        tc.set_valign(Gtk.Align.CENTER)
+        tc.append(ellipsize_label(_("Looking for preinstalled system apps (APT)?"), css=["store-card-title"]))
+        tc.append(
+            ellipsize_label(
+                _("View or safely remove built-in desktop apps like Firefox in System Apps."),
+                lines=2,
+                css=["store-card-summary"],
+            )
+        )
+        row.append(tc)
+
+        btn = Gtk.Button(label=_("Browse System Apps"))
+        btn.add_css_class("btn-get-soft")
+        btn.set_valign(Gtk.Align.CENTER)
+        btn.connect("clicked", lambda _b: self.on_open_system_apps() if self.on_open_system_apps else None)
+        row.append(btn)
+
+        card.append(row)
+        return card
 
     def _build_updates_header_card(self, update_count: int) -> Gtk.Widget:
         checking = self._is_checking()

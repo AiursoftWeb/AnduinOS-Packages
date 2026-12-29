@@ -406,6 +406,23 @@ class LaunchTests(unittest.TestCase):
                     response_cb(dialog, "store")
                 self.window._launch.assert_called_once_with(expected)
 
+    def test_system_apps_topic_tracks_availability_command_with_zero_hard_deps(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        self.assertIsNone(package.find(".//Dependency[@Include='anduinos-apt-apps-manager']"))
+        self.assertIsNone(package.find(".//Recommend[@Include='anduinos-apt-apps-manager']"))
+
+        self.window.reset_mock()
+        with patch.object(app, "command_available", return_value=False):
+            app.ControlPanelWindow._activate_topic(self.window, "programs.system-apps")
+        self.window._launch.assert_not_called()
+        self.window._show_error.assert_called_once()
+
+        self.window.reset_mock()
+        with patch.object(app, "command_available", return_value=True):
+            app.ControlPanelWindow._activate_topic(self.window, "programs.system-apps")
+        self.window._launch.assert_called_once_with(["anduinos-apt-apps-manager"])
+        self.window._show_error.assert_not_called()
+
 
 class StreamingCommandTests(unittest.TestCase):
     def setUp(self):

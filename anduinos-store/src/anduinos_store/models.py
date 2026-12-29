@@ -345,6 +345,24 @@ class ExerunnerMatch:
 
 
 @dataclass(frozen=True)
+class SystemAppItem:
+    """Read-only summary of an installed APT desktop app returned by `anduinos-apt-apps-manager --list-json`."""
+
+    desktop_id: str
+    package_name: str
+    name: str
+    summary: str = ""
+    icon_name: str = ""
+    version: str = ""
+    installed_size_bytes: int = 0
+    is_protected: bool = False
+    protection_reason: str = ""
+    origin: str = ""
+    section: str = ""
+    launchable: bool = True
+
+
+@dataclass(frozen=True)
 class PermissionBadge:
     level: str  # "safe", "standard", "broad"
     title: str

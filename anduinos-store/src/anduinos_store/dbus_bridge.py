@@ -341,7 +341,10 @@ def dispatch_details_target(
     if target.kind == "apt":
         apt_mgr = which("anduinos-apt-apps-manager")
         if apt_mgr:
-            cmd = [apt_mgr, "--desktop-id", target.desktop_id]
+            if target.desktop_id.startswith("-"):
+                cmd = [apt_mgr, f"--desktop-id={target.desktop_id}"]
+            else:
+                cmd = [apt_mgr, "--desktop-id", target.desktop_id]
             spawn(cmd)
             return DispatchResult(route="apt_apps_manager", command=tuple(cmd), target=target)
         # Companion not yet installed: open App Center with a clear, honest system-app notice
@@ -391,7 +394,8 @@ def _map_gnome_software_mode(raw_mode: str, *, which_fn: WhichFn | None = None) 
         which = which_fn or shutil.which
         return "updates" if which("anduinos-system-updater") else "installed"
     if m in ("system-apps", "system_apps"):
-        return "system_apps"
+        which = which_fn or shutil.which
+        return "system_apps" if which("anduinos-apt-apps-manager") else "discover"
     return "discover"
 
 

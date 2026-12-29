@@ -734,6 +734,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             DEJA_DUP_APP_ID
         )
         seahorse_installed = command_available("seahorse")
+        apt_apps_manager_installed = command_available("anduinos-apt-apps-manager")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
         pro_licensed = is_system_licensed()
         pro_offline_available = pro_licensed and package_installed(
@@ -800,6 +801,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         programs_actions = [
             action("programs.software-source"),
             action("programs.uninstall"),
+        ]
+        if apt_apps_manager_installed:
+            programs_actions.append(action("programs.system-apps"))
+        programs_actions.append(
             action(
                 "programs.permissions",
                 (
@@ -807,8 +812,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
                     if flatseal_installed
                     else _("Install Flatseal to manage application permissions")
                 ),
-            ),
-        ]
+            )
+        )
         if bottles_available:
             programs_actions.append(
                 action(
@@ -960,6 +965,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             return
         if identifier == "compatibility.windows" and not (
             is_x86_64_host() or flatpak_installed(BOTTLES_APP_ID)
+        ):
+            self._show_error(_("Setting not found"), topic.title)
+            return
+        if topic.availability_command and not command_available(
+            topic.availability_command
         ):
             self._show_error(_("Setting not found"), topic.title)
             return

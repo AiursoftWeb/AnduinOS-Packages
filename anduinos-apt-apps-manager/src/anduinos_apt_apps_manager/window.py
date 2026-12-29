@@ -687,7 +687,7 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
             parts.append(_ltr(app.version))
         size = app.freed_bytes or app.installed_size_bytes
         if size > 0:
-            parts.append(_ltr(format_bytes(size)))
+            parts.append(_ltr(format_bytes(size).replace(" ", "\u00a0")))
         return " · ".join(parts)
 
     def _build_also_removes_row(self, ch: PackageChange) -> Adw.ActionRow:
@@ -710,7 +710,7 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
 
         # 1. Centered Hero spotlighting the application
         hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
-        hero.set_halign(Gtk.Align.CENTER)
+        hero.set_halign(Gtk.Align.FILL)
         hero.set_margin_top(6)
 
         icon_box = Gtk.Box(halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)

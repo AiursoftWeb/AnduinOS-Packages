@@ -6,6 +6,7 @@ import argparse
 import os
 import pathlib
 import threading
+import time
 
 import gi
 
@@ -22,7 +23,8 @@ from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
 from .i18n import _
 from .installed_page import InstalledPageBuilder
-from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, format_count
+from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, SystemAppItem, format_count
+from .system_apps_page import SystemAppsPageBuilder
 from .theme import apply_store_theme, set_window_category_tint
 from .transactions import FlatpakTask, FlatpakTransactionQueue, parse_incoming_target
 from .widgets import (
@@ -71,6 +73,8 @@ class StoreWindow(Adw.ApplicationWindow):
         self._sync_theme = apply_store_theme(self)
 
         self.current_nav: str = initial_page
+        if self.current_nav == "system_apps" and not self.companions.apt_apps_manager:
+            self.current_nav = "discover"
         self.active_tint: str | None = None
         self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
         self._row_keys: dict[Gtk.ListBoxRow, str] = {}
@@ -80,6 +84,10 @@ class StoreWindow(Adw.ApplicationWindow):
         self._catalog_loaded: bool = False
         self._checking_updates: bool = False
         self._updates_checked: bool = False
+        self._system_apps: list[SystemAppItem] | None = None
+        self._system_apps_loading: bool = False
+        self._system_apps_error: bool = False
+        self._system_apps_loaded_at: float = 0.0
         self._pending_target: str | None = initial_target
         self._pending_search: str | None = initial_search
         self._pending_notice: str | None = initial_notice
@@ -109,6 +117,17 @@ class StoreWindow(Adw.ApplicationWindow):
             is_checking_updates=lambda: self._checking_updates,
             has_checked_updates=lambda: self._updates_checked,
             show_flatpak_updates_card=not self.companions.system_updater,
+            show_system_apps_card=self.companions.apt_apps_manager,
+            on_open_system_apps=lambda: self.select_nav("system_apps"),
+        )
+
+        self.system_apps_builder = SystemAppsPageBuilder(
+            on_open_manager=self.open_system_apps_manager,
+            on_inspect_app=self.inspect_system_app,
+            on_refresh=lambda: self.load_system_apps_async(force=True),
+            get_apps=lambda: self._system_apps,
+            is_loading=lambda: self._system_apps_loading,
+            has_error=lambda: self._system_apps_error,
         )
 
         self.toast_overlay = Adw.ToastOverlay()
@@ -543,6 +562,9 @@ class StoreWindow(Adw.ApplicationWindow):
 
     # ── Navigation & Dynamic Category Tinting ───────────────────────────────
     def select_nav(self, key: str) -> None:
+        if key == "system_apps" and not self.companions.apt_apps_manager:
+            self.show_toast(_("System Apps Manager is not installed."))
+            key = "discover"
         self.current_nav = key
         if not key.startswith("col:"):
             self._sync_sidebar_selection(key)
@@ -556,6 +578,11 @@ class StoreWindow(Adw.ApplicationWindow):
             self.active_tint = set_window_category_tint(self, col["tint"] if col else None)
         else:
             self.active_tint = set_window_category_tint(self, cat_key)
+
+        if key == "system_apps":
+            stale = self._system_apps is None or (time.monotonic() - self._system_apps_loaded_at) > 5.0
+            if stale:
+                self.load_system_apps_async(force=True, rerender_now=False)
 
         self._render_current()
         self.scroll.get_vadjustment().set_value(0)
@@ -741,8 +768,13 @@ class StoreWindow(Adw.ApplicationWindow):
                     show_monthly=True,
                 )
             )
+        elif self.current_nav == "system_apps" and self.companions.apt_apps_manager:
+            self.page_title_lbl.set_text(_("System Apps"))
+            if self._system_apps is None and not self._system_apps_loading and not self._system_apps_error:
+                self.load_system_apps_async(force=True, rerender_now=False)
+            self.system_apps_builder.populate(self.content_box)
         else:
-            # Optional companion pages (Step 13 System Apps / Step 16 Updates)
+            # Optional companion pages (Step 16 Updates)
             self.page_title_lbl.set_text(_(self.current_nav.replace("_", " ").title()))
             self.content_box.append(
                 Adw.StatusPage(
@@ -752,6 +784,63 @@ class StoreWindow(Adw.ApplicationWindow):
                 )
             )
         self._index_progress_pills()
+
+    # ── System Apps Companion Integration (Step 13, zero APT imports) ──────
+    def load_system_apps_async(self, *, force: bool = False, rerender_now: bool = True) -> None:
+        if not self.companions.apt_apps_manager or self._system_apps_loading:
+            return
+        if not force and self._system_apps is not None:
+            return
+        self._system_apps_loading = True
+        self._system_apps_error = False
+        if rerender_now and self.current_nav == "system_apps" and not self.search_entry.get_text().strip():
+            if self.system_apps_builder._grid_host is not None:
+                self.system_apps_builder.set_loading_indicator(True)
+            else:
+                self._render_current()
+
+        def _worker() -> None:
+            items, ok = self.engine.fetch_system_apps()
+            GLib.idle_add(self._on_system_apps_loaded, items, ok)
+
+        threading.Thread(target=_worker, daemon=True, name="store-system-apps-load").start()
+
+    def _on_system_apps_loaded(self, items: list[SystemAppItem], ok: bool) -> bool:
+        if self._destroyed:
+            return False
+        self._system_apps_loading = False
+        if ok:
+            changed = items != self._system_apps
+            self._system_apps = items
+            self._system_apps_error = False
+            self._system_apps_loaded_at = time.monotonic()
+            if self.current_nav == "system_apps" and not self.search_entry.get_text().strip():
+                if changed or self.system_apps_builder._grid_host is None:
+                    self._render_current()
+                else:
+                    self.system_apps_builder.set_loading_indicator(False)
+        else:
+            self._system_apps_error = True
+            if self.current_nav == "system_apps" and not self.search_entry.get_text().strip():
+                if self.system_apps_builder._grid_host is not None:
+                    self.system_apps_builder.set_loading_indicator(False)
+                else:
+                    self._render_current()
+            if self._system_apps is not None:
+                self.show_toast(_("Could not refresh system apps."))
+        return False
+
+    def open_system_apps_manager(self) -> None:
+        ok, err = self.engine.open_system_apps_manager()
+        if not ok:
+            self.show_toast(_("Could not open System Apps: %s") % err, timeout=5)
+
+    def inspect_system_app(self, item: SystemAppItem) -> None:
+        ok, err = self.engine.open_system_apps_manager(desktop_id=item.desktop_id)
+        if ok:
+            self.show_toast(_("Opening %s in System Apps...") % item.name, timeout=2)
+        else:
+            self.show_toast(_("Could not open %(app)s: %(err)s") % {"app": item.name, "err": err}, timeout=5)
 
     # ── 590px Glass Detail Drawer & Flatpak Transaction Wiring (Step 07) ───
     @property

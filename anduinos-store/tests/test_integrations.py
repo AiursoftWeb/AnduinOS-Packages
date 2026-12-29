@@ -12,7 +12,12 @@ import unittest
 from anduinos_store.engine import StoreEngine
 from anduinos_store.flathub_api import FlathubApiClient
 from anduinos_store.flatpak_env import FlatpakEnvironment
-from anduinos_store.integrations import probe_companions, query_exe_runner
+from anduinos_store.integrations import (
+    launch_system_apps_manager,
+    probe_companions,
+    query_exe_runner,
+    query_system_apps,
+)
 
 
 class IntegrationsAndEngineTests(unittest.TestCase):
@@ -172,6 +177,97 @@ class IntegrationsAndEngineTests(unittest.TestCase):
                 self.assertEqual([a.app_id for a in apps2], ["org.gimp.GIMP"])
             finally:
                 engine.close()
+
+    def test_query_system_apps_and_launch_manager_zero_apt_imports(self):
+        # Absent binary -> clean empty + False
+        items, ok = query_system_apps(which=lambda _c: None)
+        self.assertEqual(items, [])
+        self.assertFalse(ok)
+
+        launched, err = launch_system_apps_manager(which=lambda _c: None)
+        self.assertFalse(launched)
+        self.assertTrue(err)
+
+        # Valid schema v1 JSON from `anduinos-apt-apps-manager --list-json`
+        seen_cmds: list[list[str]] = []
+
+        def fake_list(cmd: list[str], timeout: float) -> subprocess.CompletedProcess[str]:
+            seen_cmds.append(cmd)
+            payload = {
+                "schema_version": 1,
+                "count": 2,
+                "apps": [
+                    {
+                        "desktop_id": "firefox.desktop",
+                        "package_name": "firefox-anduinos",
+                        "name": "Firefox",
+                        "summary": "Browse the Web",
+                        "icon_name": "firefox",
+                        "version": "134.0",
+                        "installed_size_bytes": 265_000_000,
+                        "is_protected": False,
+                        "protection_reason": "",
+                        "launchable": True,
+                    },
+                    {
+                        "desktop_id": "com.anduinos.ControlPanel.desktop",
+                        "package_name": "anduinos-control-panel",
+                        "name": "Control Panel",
+                        "summary": "System settings",
+                        "icon_name": "com.anduinos.ControlPanel",
+                        "version": "2.1.2-2",
+                        "installed_size_bytes": 1_200_000,
+                        "is_protected": True,
+                        "protection_reason": "Built-in core system component.",
+                        "launchable": True,
+                    },
+                ],
+            }
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(payload), stderr="")
+
+        items, ok = query_system_apps(
+            which=lambda c: "/usr/bin/anduinos-apt-apps-manager" if c == "anduinos-apt-apps-manager" else None,
+            runner=fake_list,
+        )
+        self.assertTrue(ok)
+        self.assertEqual(seen_cmds[0], ["/usr/bin/anduinos-apt-apps-manager", "--list-json"])
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0].desktop_id, "firefox.desktop")
+        self.assertFalse(items[0].is_protected)
+        self.assertTrue(items[1].is_protected)
+
+        # Bad JSON / non-zero exit / timeout degrade gracefully
+        bad_items, bad_ok = query_system_apps(
+            which=lambda _c: "/usr/bin/anduinos-apt-apps-manager",
+            runner=lambda cmd, _t: subprocess.CompletedProcess(cmd, 1, stdout="", stderr="boom"),
+        )
+        self.assertEqual(bad_items, [])
+        self.assertFalse(bad_ok)
+
+        # Launch browse mode & focused mode (including leading-dash desktop ID safety)
+        spawned: list[list[str]] = []
+        ok_b, _ = launch_system_apps_manager(
+            which=lambda c: "/usr/bin/anduinos-apt-apps-manager" if c == "anduinos-apt-apps-manager" else None,
+            spawn=lambda cmd: spawned.append(cmd),
+        )
+        self.assertTrue(ok_b)
+        self.assertEqual(spawned[-1], ["/usr/bin/anduinos-apt-apps-manager"])
+
+        ok_f, _ = launch_system_apps_manager(
+            desktop_id="firefox.desktop",
+            which=lambda c: "/usr/bin/anduinos-apt-apps-manager" if c == "anduinos-apt-apps-manager" else None,
+            spawn=lambda cmd: spawned.append(cmd),
+        )
+        self.assertTrue(ok_f)
+        self.assertEqual(spawned[-1], ["/usr/bin/anduinos-apt-apps-manager", "--desktop-id=firefox.desktop"])
+
+        ok_dash, _ = launch_system_apps_manager(
+            desktop_id="-weird.desktop",
+            which=lambda c: "/usr/bin/anduinos-apt-apps-manager" if c == "anduinos-apt-apps-manager" else None,
+            spawn=lambda cmd: spawned.append(cmd),
+        )
+        self.assertTrue(ok_dash)
+        self.assertEqual(spawned[-1], ["/usr/bin/anduinos-apt-apps-manager", "--desktop-id=-weird.desktop"])
 
 
 if __name__ == "__main__":
