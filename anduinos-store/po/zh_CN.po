@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 05:50+0000\n"
+"POT-Creation-Date: 2026-12-29 06:08+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS zh_CN Team <anduin@aiursoft.com>\n"
@@ -19,6 +19,49 @@ msgstr ""
 #: src/anduinos_store/__init__.py:8
 msgid "App Center"
 msgstr "应用中心"
+
+#: src/anduinos_store/charts_page.py:92
+#, python-format
+msgid "Top %d"
+msgstr "前 %d 名"
+
+#: src/anduinos_store/charts_page.py:98
+msgid "Offline Picks"
+msgstr "离线精选"
+
+#: src/anduinos_store/charts_page.py:137
+msgid "Loading Flathub rankings..."
+msgstr "正在加载 Flathub 排行榜…"
+
+#: src/anduinos_store/charts_page.py:144
+msgid "Charts unavailable offline"
+msgstr "离线状态下无法查看排行榜"
+
+#: src/anduinos_store/charts_page.py:144
+msgid "No ranked apps available"
+msgstr "暂无排行应用"
+
+#: src/anduinos_store/charts_page.py:145
+msgid "Connect to the internet to load live Flathub charts, or browse local categories."
+msgstr "请连接互联网以加载 Flathub 实时排行榜，或浏览本地分类。"
+
+#: src/anduinos_store/charts_page.py:147
+#: src/anduinos_store/system_apps_page.py:166
+msgid "Retry"
+msgstr "重试"
+
+#: src/anduinos_store/charts_page.py:176
+#, python-format
+msgid "Showing #1–#%(count)d"
+msgstr "当前显示第 1–%(count)d 名"
+
+#: src/anduinos_store/charts_page.py:187
+msgid "Loading more..."
+msgstr "正在加载更多…"
+
+#: src/anduinos_store/charts_page.py:189
+msgid "Load More"
+msgstr "加载更多"
 
 #: src/anduinos_store/detail_drawer.py:245
 #, python-format
@@ -37,11 +80,11 @@ msgstr "Flathub 实时统计"
 msgid "Close (Esc)"
 msgstr "关闭 (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
-#: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
-#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
-#: src/anduinos_store/widgets.py:747
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
+#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
+#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
+#: src/anduinos_store/widgets.py:760
 msgid "Official Publisher"
 msgstr "官方发布者"
 
@@ -51,11 +94,11 @@ msgid "Verified official publisher"
 msgstr "已验证的官方发布者"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
-#: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
-#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
-#: src/anduinos_store/widgets.py:748
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
+#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
+#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
+#: src/anduinos_store/widgets.py:761
 #, python-format
 msgid "Verified by %s"
 msgstr "由 %s 验证"
@@ -65,12 +108,13 @@ msgid "Community packaged on Flathub"
 msgstr "由 Flathub 社区打包"
 
 #: src/anduinos_store/detail_drawer.py:373
-#: src/anduinos_store/installed_page.py:246
+#: src/anduinos_store/installed_page.py:246 src/anduinos_store/widgets.py:553
 msgid "Queued"
 msgstr "排队中"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:912
-#: src/anduinos_store/window.py:1142
+#: src/anduinos_store/detail_drawer.py:376
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
+#: src/anduinos_store/window.py:1286
 msgid "Cancel"
 msgstr "取消"
 
@@ -79,17 +123,17 @@ msgstr "取消"
 msgid "Update"
 msgstr "更新"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:432
-#: src/anduinos_store/discover.py:869 src/anduinos_store/widgets.py:559
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "打开"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:913
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
 msgid "Uninstall"
 msgstr "卸载"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1143
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
+#: src/anduinos_store/window.py:1287
 msgid "Install"
 msgstr "安装"
 
@@ -131,7 +175,7 @@ msgstr "版本"
 msgid "Install Activity · Last 60 Days"
 msgstr "安装趋势 · 近 60 天"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:861
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
 msgid "day"
 msgstr "天"
 
@@ -218,241 +262,238 @@ msgstr "游戏精选推荐"
 msgid "GAMING"
 msgstr "游戏"
 
-#: src/anduinos_store/discover.py:155
+#: src/anduinos_store/discover.py:157
 msgid "Apps of the Week"
 msgstr "本周精选应用"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:159
 msgid "WEEKLY PICKS"
 msgstr "每周精选"
 
-#: src/anduinos_store/discover.py:160 src/anduinos_store/discover.py:692
+#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
 msgid "Create & Media →"
 msgstr "创作与媒体 →"
 
-#: src/anduinos_store/discover.py:173
+#: src/anduinos_store/discover.py:175
 msgid "Popular in Your Region"
 msgstr "本地区热门"
 
-#: src/anduinos_store/discover.py:269
+#: src/anduinos_store/discover.py:271
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "继续探索 · 加载更多视觉专题 ↓"
 
-#: src/anduinos_store/discover.py:279
+#: src/anduinos_store/discover.py:281
 msgid "← Back to Discover"
 msgstr "← 返回探索"
 
-#: src/anduinos_store/discover.py:302
+#: src/anduinos_store/discover.py:304
 #, python-format
 msgid "%d Handpicked Apps"
 msgstr "%d 款精选应用"
 
-#: src/anduinos_store/discover.py:311
+#: src/anduinos_store/discover.py:313
 msgid "No apps available for this architecture"
 msgstr "当前架构暂无可用应用"
 
-#: src/anduinos_store/discover.py:312
+#: src/anduinos_store/discover.py:314
 msgid "Apps in this curated collection are not currently published for your platform or mirror."
 msgstr "此精选合集中的应用暂未针对您的平台或镜像源发布。"
 
-#: src/anduinos_store/discover.py:409
+#: src/anduinos_store/discover.py:411
 msgid "APP OF THE DAY"
 msgstr "今日应用"
 
-#: src/anduinos_store/discover.py:412
+#: src/anduinos_store/discover.py:414
 msgid "APP OF THE WEEK"
 msgstr "本周应用"
 
-#: src/anduinos_store/discover.py:419
+#: src/anduinos_store/discover.py:421
 msgid "Verified"
 msgstr "已验证"
 
-#: src/anduinos_store/discover.py:428
+#: src/anduinos_store/discover.py:430
 msgid "Discover on Flathub"
 msgstr "在 Flathub 上探索"
 
-#: src/anduinos_store/discover.py:432 src/anduinos_store/widgets.py:569
-msgid "Get"
-msgstr "获取"
-
-#: src/anduinos_store/discover.py:437 src/anduinos_store/discover.py:874
+#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
 msgid "Details"
 msgstr "详情"
 
-#: src/anduinos_store/discover.py:443 src/anduinos_store/discover.py:638
-#: src/anduinos_store/discover.py:700 src/anduinos_store/discover.py:832
-#: src/anduinos_store/widgets.py:620 src/anduinos_store/widgets.py:751
+#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
+#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
+#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
 #, python-format
 msgid "%s/mo"
 msgstr "%s/月"
 
-#: src/anduinos_store/discover.py:481
+#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "热门趋势"
 
-#: src/anduinos_store/discover.py:482
+#: src/anduinos_store/discover.py:490
 msgid "Collections"
 msgstr "精选合集"
 
-#: src/anduinos_store/discover.py:483
+#: src/anduinos_store/discover.py:491
 msgid "Favorites"
 msgstr "社区最爱"
 
-#: src/anduinos_store/discover.py:484
+#: src/anduinos_store/discover.py:492
 msgid "Fresh Arrivals"
 msgstr "新品上架"
 
-#: src/anduinos_store/discover.py:485
+#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
+#: src/anduinos_store/window.py:791
 msgid "Top Charts"
 msgstr "排行榜"
 
-#: src/anduinos_store/discover.py:486
+#: src/anduinos_store/discover.py:494
 msgid "Play & Games →"
 msgstr "游戏娱乐 →"
 
-#: src/anduinos_store/discover.py:487
+#: src/anduinos_store/discover.py:495
 msgid "Develop →"
 msgstr "开发工具 →"
 
-#: src/anduinos_store/discover.py:525 src/anduinos_store/discover.py:600
+#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
 msgid "See All →"
 msgstr "查看全部 →"
 
-#: src/anduinos_store/discover.py:622
+#: src/anduinos_store/discover.py:632
 msgid "Trending Now"
 msgstr "当下热门"
 
-#: src/anduinos_store/discover.py:623 src/anduinos_store/discover.py:644
+#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
 msgid "RISING"
 msgstr "人气飙升"
 
-#: src/anduinos_store/discover.py:628
+#: src/anduinos_store/discover.py:638
 msgid "Fastest-growing on Flathub this week"
 msgstr "本周 Flathub 增长最快"
 
-#: src/anduinos_store/discover.py:686
+#: src/anduinos_store/discover.py:698
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "编辑推荐 · 创作与直播"
 
-#: src/anduinos_store/discover.py:687
+#: src/anduinos_store/discover.py:699
 msgid "PRO PICKS"
 msgstr "专业精选"
 
-#: src/anduinos_store/discover.py:709
+#: src/anduinos_store/discover.py:721
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "编辑推荐 · 开源专业工具"
 
-#: src/anduinos_store/discover.py:748
+#: src/anduinos_store/discover.py:762
 msgid "Curated Collections"
 msgstr "精选合集"
 
-#: src/anduinos_store/discover.py:749
+#: src/anduinos_store/discover.py:763
 msgid "STORIES"
 msgstr "专题"
 
-#: src/anduinos_store/discover.py:754
+#: src/anduinos_store/discover.py:768
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "为 AnduinOS 精心挑选的装机必备"
 
-#: src/anduinos_store/discover.py:783
+#: src/anduinos_store/discover.py:797
 #, python-format
 msgid "%d curated apps"
 msgstr "%d 款精选应用"
 
-#: src/anduinos_store/discover.py:785
+#: src/anduinos_store/discover.py:799
 msgid "Explore →"
 msgstr "探索 →"
 
-#: src/anduinos_store/discover.py:800
+#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "社区最爱"
 
-#: src/anduinos_store/discover.py:801
+#: src/anduinos_store/discover.py:815
 msgid "MOST LOVED"
 msgstr "最受欢迎"
 
-#: src/anduinos_store/discover.py:806
+#: src/anduinos_store/discover.py:820
 msgid "Highest hearted gems on Flathub"
 msgstr "Flathub 上获赞最多的宝藏应用"
 
-#: src/anduinos_store/discover.py:827
+#: src/anduinos_store/discover.py:841
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "社区最爱第 1 名"
 
-#: src/anduinos_store/discover.py:859
+#: src/anduinos_store/discover.py:873
 msgid "60-Day Install Pulse"
 msgstr "60 天安装动态"
 
-#: src/anduinos_store/discover.py:913
+#: src/anduinos_store/discover.py:928
 msgid "New on Flathub"
 msgstr "Flathub 新上架"
 
-#: src/anduinos_store/discover.py:914
+#: src/anduinos_store/discover.py:929
 msgid "NEW ARRIVALS"
 msgstr "新品上架"
 
-#: src/anduinos_store/discover.py:919
+#: src/anduinos_store/discover.py:934
 msgid "Brand-new apps vetted this week"
 msgstr "本周通过审核的全新应用"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:944
 msgid "NEW"
 msgstr "新品"
 
-#: src/anduinos_store/discover.py:943
+#: src/anduinos_store/discover.py:959
 msgid "Fresh Releases & Major Updates"
 msgstr "全新发布与重磅更新"
 
-#: src/anduinos_store/discover.py:944
+#: src/anduinos_store/discover.py:960
 msgid "JUST UPDATED"
 msgstr "刚刚更新"
 
-#: src/anduinos_store/discover.py:974
+#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "已更新"
 
-#: src/anduinos_store/discover.py:1003
+#: src/anduinos_store/discover.py:1020
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "排行榜 · 全球最受欢迎"
 
-#: src/anduinos_store/discover.py:1004
+#: src/anduinos_store/discover.py:1021
 msgid "TOP 9"
 msgstr "热门前 9"
 
-#: src/anduinos_store/discover.py:1009
-msgid "All Work & Office →"
-msgstr "全部办公效率 →"
+#: src/anduinos_store/discover.py:1026
+msgid "Full Charts →"
+msgstr "完整排行榜 →"
 
-#: src/anduinos_store/discover.py:1047
+#: src/anduinos_store/discover.py:1065
 msgid "Explore by Category"
 msgstr "按分类探索"
 
-#: src/anduinos_store/discover.py:1049
+#: src/anduinos_store/discover.py:1067
 msgid "Ranked by live Flathub popularity"
 msgstr "按 Flathub 实时热度排序"
 
-#: src/anduinos_store/engine.py:154
+#: src/anduinos_store/engine.py:157
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "已安装的 Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:263
+#: src/anduinos_store/engine.py:307
 msgid "Flatpak sandbox"
 msgstr "Flatpak 沙盒"
 
-#: src/anduinos_store/engine.py:264
+#: src/anduinos_store/engine.py:308
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "通过 Flathub 隔离运行，绝不修改系统库"
 
-#: src/anduinos_store/engine.py:269
+#: src/anduinos_store/engine.py:313
 msgid "Verified publisher"
 msgstr "已验证发布者"
 
-#: src/anduinos_store/engine.py:269
+#: src/anduinos_store/engine.py:313
 msgid "Community packaged"
 msgstr "社区打包"
 
-#: src/anduinos_store/engine.py:270
+#: src/anduinos_store/engine.py:314
 #, python-format
 msgid "Published by %s"
 msgstr "由 %s 发布"
@@ -635,49 +676,163 @@ msgstr "可更新"
 msgid "Installed Flatpak Apps (%d)"
 msgstr "已安装的 Flatpak 应用 (%d)"
 
-#: src/anduinos_store/models.py:225
+#: src/anduinos_store/models.py:105
+msgid "Most Popular"
+msgstr "最受欢迎"
+
+#: src/anduinos_store/models.py:106
+msgid "Most installed Flatpak applications worldwide over the past 30 days"
+msgstr "过去 30 天内全球安装量最高的 Flatpak 应用"
+
+#: src/anduinos_store/models.py:112
+msgid "Fastest-rising apps gaining momentum across Flathub right now"
+msgstr "当前在 Flathub 上人气飙升最快的应用"
+
+#: src/anduinos_store/models.py:118
+msgid "Beloved apps favored and starred by Linux users worldwide"
+msgstr "深受全球 Linux 用户喜爱和收藏的精品应用"
+
+#: src/anduinos_store/models.py:123
+msgid "New Arrivals"
+msgstr "新品上架"
+
+#: src/anduinos_store/models.py:124
+msgid "Brand-new applications freshly published to Flathub"
+msgstr "最新上架 Flathub 的全新应用"
+
+#: src/anduinos_store/models.py:129
+msgid "Recently Updated"
+msgstr "近期更新"
+
+#: src/anduinos_store/models.py:130
+msgid "Apps with fresh releases and recent feature improvements"
+msgstr "近期推出新版本与功能改进的应用"
+
+#: src/anduinos_store/models.py:259
 msgid "CREATOR STUDIO"
 msgstr "创作者工作室"
 
-#: src/anduinos_store/models.py:226
+#: src/anduinos_store/models.py:260
 msgid "Everything You Need to Create"
 msgstr "创意所需，一应俱全"
 
-#: src/anduinos_store/models.py:227
+#: src/anduinos_store/models.py:261
 msgid "3D modeling, painting, video editing & live streaming"
 msgstr "3D 建模、数字绘画、视频剪辑与直播"
 
-#: src/anduinos_store/models.py:243
+#: src/anduinos_store/models.py:277
 msgid "PLAY ON LINUX"
 msgstr "畅玩 Linux 游戏"
 
-#: src/anduinos_store/models.py:244
+#: src/anduinos_store/models.py:278
 msgid "Gaming Powerhouse"
 msgstr "游戏全能中心"
 
-#: src/anduinos_store/models.py:245
+#: src/anduinos_store/models.py:279
 msgid "Steam, Epic, Minecraft, Proton & classic emulators"
 msgstr "Steam、Epic、Minecraft、Proton 与经典模拟器"
 
-#: src/anduinos_store/models.py:264
+#: src/anduinos_store/models.py:298
 msgid "NEW TO ANDUINOS"
 msgstr "AnduinOS 新手指南"
 
-#: src/anduinos_store/models.py:265
+#: src/anduinos_store/models.py:299
 msgid "Windows Switcher Essentials"
 msgstr "Windows 迁移必备"
 
-#: src/anduinos_store/models.py:266
+#: src/anduinos_store/models.py:300
 msgid "Fast, trusted native tools for work, notes & files"
 msgstr "快速可靠的办公、笔记与文件原生工具"
 
-#: src/anduinos_store/models.py:435
+#: src/anduinos_store/models.py:469
 msgid "Proprietary"
 msgstr "专有软件"
 
-#: src/anduinos_store/models.py:439
+#: src/anduinos_store/models.py:473
 msgid "Custom License"
 msgstr "自定义许可证"
+
+#: src/anduinos_store/queue_dialog.py:34
+msgid "Download Queue"
+msgstr "下载队列"
+
+#: src/anduinos_store/queue_dialog.py:53
+msgid "Clear Completed"
+msgstr "清除已完成"
+
+#: src/anduinos_store/queue_dialog.py:110
+#: src/anduinos_store/queue_dialog.py:163
+#, python-format
+msgid "Step %(cur)d/%(tot)d"
+msgstr "步骤 %(cur)d/%(tot)d"
+
+#: src/anduinos_store/queue_dialog.py:140
+msgid "No active downloads"
+msgstr "当前没有正在进行的下载"
+
+#: src/anduinos_store/queue_dialog.py:141
+msgid "Apps you install or update will appear here with live speed and queue controls."
+msgstr "您安装或更新的应用将在此处显示，并提供实时速度和队列控制功能。"
+
+#: src/anduinos_store/queue_dialog.py:158
+msgid "In Progress"
+msgstr "进行中"
+
+#: src/anduinos_store/queue_dialog.py:217
+#, python-format
+msgid "Up Next (%d)"
+msgstr "等待中 (%d)"
+
+#: src/anduinos_store/queue_dialog.py:220
+msgid "Clear Queue"
+msgstr "清空队列"
+
+#: src/anduinos_store/queue_dialog.py:259
+msgid "Prioritize (install next)"
+msgstr "优先处理 (下一个安装)"
+
+#: src/anduinos_store/queue_dialog.py:266
+msgid "Move up"
+msgstr "上移"
+
+#: src/anduinos_store/queue_dialog.py:273
+msgid "Move down"
+msgstr "下移"
+
+#: src/anduinos_store/queue_dialog.py:280
+msgid "Remove from queue"
+msgstr "从队列中移除"
+
+#: src/anduinos_store/queue_dialog.py:293
+#, python-format
+msgid "Recent Activity (%d)"
+msgstr "最近活动 (%d)"
+
+#: src/anduinos_store/queue_dialog.py:317
+msgid "Uninstalled"
+msgstr "已卸载"
+
+#: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
+#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+msgid "Installed"
+msgstr "已安装"
+
+#: src/anduinos_store/queue_dialog.py:323
+#: src/anduinos_store/queue_dialog.py:341
+msgid "Cancelled"
+msgstr "已取消"
+
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+msgid "Operation failed"
+msgstr "操作失败"
+
+#: src/anduinos_store/queue_dialog.py:339
+msgid "Done"
+msgstr "已完成"
+
+#: src/anduinos_store/queue_dialog.py:341
+msgid "Failed"
+msgstr "失败"
 
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
@@ -690,10 +845,6 @@ msgstr "无法加载系统应用"
 #: src/anduinos_store/system_apps_page.py:163
 msgid "Try refreshing or open System Apps directly to view installed APT applications."
 msgstr "请尝试刷新，或直接打开“系统应用”查看已安装的 APT 应用。"
-
-#: src/anduinos_store/system_apps_page.py:166
-msgid "Retry"
-msgstr "重试"
 
 #: src/anduinos_store/system_apps_page.py:171
 #: src/anduinos_store/system_apps_page.py:247
@@ -708,8 +859,8 @@ msgstr "未找到系统桌面应用"
 msgid "Installed APT desktop applications will appear here."
 msgstr "已安装的 APT 桌面应用将显示在此处。"
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:274
-#: src/anduinos_store/window.py:772
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
+#: src/anduinos_store/window.py:830
 msgid "System Apps"
 msgstr "系统应用"
 
@@ -761,47 +912,71 @@ msgstr "受保护的系统组件"
 msgid "Protected"
 msgstr "受保护"
 
-#: src/anduinos_store/transactions.py:217
+#: src/anduinos_store/transactions.py:154
+#, python-format
+msgid "%ds left"
+msgstr "剩余 %d 秒"
+
+#: src/anduinos_store/transactions.py:158
+#, python-format
+msgid "%dm left"
+msgstr "剩余 %d 分钟"
+
+#: src/anduinos_store/transactions.py:159
+#, python-format
+msgid "%(min)dm %(sec)ds left"
+msgstr "剩余 %(min)d 分 %(sec)d 秒"
+
+#: src/anduinos_store/transactions.py:161
+#, python-format
+msgid "%(hr)dh %(min)dm left"
+msgstr "剩余 %(hr)d 小时 %(min)d 分"
+
+#: src/anduinos_store/transactions.py:254
+msgid "Finishing..."
+msgstr "即将完成…"
+
+#: src/anduinos_store/transactions.py:295
 #, python-format
 msgid "Installing %s"
 msgstr "正在安装 %s"
 
-#: src/anduinos_store/transactions.py:219
+#: src/anduinos_store/transactions.py:297
 #, python-format
 msgid "Uninstalling %s"
 msgstr "正在卸载 %s"
 
-#: src/anduinos_store/transactions.py:221
+#: src/anduinos_store/transactions.py:299
 #, python-format
 msgid "Updating %s"
 msgstr "正在更新 %s"
 
-#: src/anduinos_store/transactions.py:223
+#: src/anduinos_store/transactions.py:301
 msgid "Updating Flatpak apps"
 msgstr "正在更新 Flatpak 应用"
 
-#: src/anduinos_store/transactions.py:292
+#: src/anduinos_store/transactions.py:370
 msgid "Administrator permission is required"
 msgstr "需要管理员权限"
 
-#: src/anduinos_store/transactions.py:300
+#: src/anduinos_store/transactions.py:378
 msgid "Could not reach Flathub — check your network"
 msgstr "无法连接 Flathub — 请检查网络连接"
 
-#: src/anduinos_store/transactions.py:403
+#: src/anduinos_store/transactions.py:484
 msgid "All Flatpak Apps"
 msgstr "全部 Flatpak 应用"
 
-#: src/anduinos_store/transactions.py:496
+#: src/anduinos_store/transactions.py:639
 msgid "Missing application ID"
 msgstr "缺少应用 ID"
 
-#: src/anduinos_store/transactions.py:648
+#: src/anduinos_store/transactions.py:813
 #, python-format
 msgid "flatpak exited with status %d"
 msgstr "flatpak 已退出，状态码 %d"
 
-#: src/anduinos_store/transactions.py:652
+#: src/anduinos_store/transactions.py:817
 msgid "flatpak command not found"
 msgstr "未找到 flatpak 命令"
 
@@ -853,238 +1028,258 @@ msgstr "实用工具"
 msgid "Passwords, System & Files"
 msgstr "密码、系统与文件"
 
-#: src/anduinos_store/widgets.py:561
+#: src/anduinos_store/widgets.py:556
+msgid "Waiting in download queue — click the bottom-left progress card to manage"
+msgstr "正在下载队列中等待 — 点击左下角进度卡片进行管理"
+
+#: src/anduinos_store/widgets.py:569
 #, python-format
 msgid "Open %s"
 msgstr "打开 %s"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:268
-#: src/anduinos_store/window.py:742
-msgid "Installed"
-msgstr "已安装"
+#: src/anduinos_store/widgets.py:577
+msgid "Get"
+msgstr "获取"
 
-#: src/anduinos_store/window.py:250 src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:264 src/anduinos_store/window.py:420
-#: src/anduinos_store/window.py:739
+#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
+#: src/anduinos_store/window.py:788
 msgid "Discover"
 msgstr "探索"
 
-#: src/anduinos_store/window.py:272
+#: src/anduinos_store/window.py:295
 msgid "Updates"
 msgstr "更新"
 
-#: src/anduinos_store/window.py:281
+#: src/anduinos_store/window.py:304
 msgid "CATEGORIES"
 msgstr "分类"
 
-#: src/anduinos_store/window.py:311 src/anduinos_store/window.py:471
+#: src/anduinos_store/window.py:328
+msgid "Click to open Download Queue"
+msgstr "点击打开下载队列"
+
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
 msgid "Working..."
 msgstr "处理中…"
 
-#: src/anduinos_store/window.py:317 src/anduinos_store/window.py:486
+#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+msgid "Open Download Queue"
+msgstr "打开下载队列"
+
+#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
 msgid "Cancel active task"
 msgstr "取消当前任务"
 
-#: src/anduinos_store/window.py:410
+#: src/anduinos_store/window.py:446
 msgid "Toggle Sidebar"
 msgstr "切换侧边栏"
 
-#: src/anduinos_store/window.py:427
+#: src/anduinos_store/window.py:463
 msgid "Search Flathub apps or Windows software..."
 msgstr "搜索 Flathub 应用或 Windows 软件…"
 
-#: src/anduinos_store/window.py:429
+#: src/anduinos_store/window.py:465
 msgid "Search Flathub apps..."
 msgstr "搜索 Flathub 应用…"
 
-#: src/anduinos_store/window.py:514 src/anduinos_store/window.py:546
+#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s 次下载 · %(verified)s 个已验证"
 
-#: src/anduinos_store/window.py:521
+#: src/anduinos_store/window.py:567
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s 款应用"
 
-#: src/anduinos_store/window.py:566
+#: src/anduinos_store/window.py:612
 msgid "System Apps Manager is not installed."
 msgstr "系统应用管理器尚未安装。"
 
-#: src/anduinos_store/window.py:632
+#: src/anduinos_store/window.py:681
 msgid "Search"
 msgstr "搜索"
 
-#: src/anduinos_store/window.py:647
+#: src/anduinos_store/window.py:696
 msgid "No matching Flathub apps"
 msgstr "未找到匹配的 Flathub 应用"
 
-#: src/anduinos_store/window.py:649
+#: src/anduinos_store/window.py:698
 msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
 msgstr "请尝试其他名称，或搜索 Photoshop、Notepad++、CPU-Z、IDM、7-Zip 等 Windows 软件。"
 
-#: src/anduinos_store/window.py:655
+#: src/anduinos_store/window.py:704
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "“%(query)s”有 1 条结果"
 
-#: src/anduinos_store/window.py:657
+#: src/anduinos_store/window.py:706
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "“%(query)s”有 %(count)d 条结果"
 
-#: src/anduinos_store/window.py:687
+#: src/anduinos_store/window.py:736
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "正在寻找与“%s”对应的 Windows 软件？"
 
-#: src/anduinos_store/window.py:697
+#: src/anduinos_store/window.py:746
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Flathub 原生 Linux 替代应用：%(app)s"
 
-#: src/anduinos_store/window.py:705
+#: src/anduinos_store/window.py:754
 msgid "Inspect"
 msgstr "查看"
 
-#: src/anduinos_store/window.py:760
+#: src/anduinos_store/window.py:818
 msgid "Ranked by Flathub Popularity"
 msgstr "按 Flathub 热度排序"
 
-#: src/anduinos_store/window.py:762
+#: src/anduinos_store/window.py:820
 msgid "Top Picks"
 msgstr "精选推荐"
 
-#: src/anduinos_store/window.py:783
+#: src/anduinos_store/window.py:841
 msgid "Companion integration connects here once the companion service is active."
 msgstr "配套服务启动后，此处将自动连接配套集成功能。"
 
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/window.py:930
 msgid "Could not refresh system apps."
 msgstr "无法刷新系统应用。"
 
-#: src/anduinos_store/window.py:836
+#: src/anduinos_store/window.py:936
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "无法打开系统应用：%s"
 
-#: src/anduinos_store/window.py:841
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "正在“系统应用”中打开 %s…"
 
-#: src/anduinos_store/window.py:843
+#: src/anduinos_store/window.py:943
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "无法打开 %(app)s：%(err)s"
 
-#: src/anduinos_store/window.py:880 src/anduinos_store/window.py:1012
+#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
+#: src/anduinos_store/window.py:1155
 #, python-format
 msgid "Cancelling %s..."
 msgstr "正在取消 %s…"
 
-#: src/anduinos_store/window.py:891 src/anduinos_store/window.py:896
+#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s 已在队列中"
 
-#: src/anduinos_store/window.py:901
+#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#, python-format
+msgid "Queued %s — click bottom-left to manage queue"
+msgstr "已将 %s 加入队列 — 点击左下角管理队列"
+
+#: src/anduinos_store/window.py:1032
 #, python-format
 msgid "Launching %s..."
 msgstr "正在启动 %s…"
 
-#: src/anduinos_store/window.py:903
+#: src/anduinos_store/window.py:1034
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "无法启动 %(app)s：%(err)s"
 
-#: src/anduinos_store/window.py:908
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Uninstall %s?"
 msgstr "确定卸载 %s 吗？"
 
-#: src/anduinos_store/window.py:909
+#: src/anduinos_store/window.py:1040
 #, python-format
 msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
 msgstr "此操作将从系统中移除 %(app)s。您的个人文件和配置将被安全保留。"
 
-#: src/anduinos_store/window.py:950
+#: src/anduinos_store/window.py:1081
 msgid "Could not check for updates — check your network"
 msgstr "无法检查更新 — 请检查网络连接"
 
-#: src/anduinos_store/window.py:958
+#: src/anduinos_store/window.py:1089
 msgid "All Flatpak apps are up to date"
 msgstr "所有 Flatpak 应用均为最新版本"
 
-#: src/anduinos_store/window.py:960
+#: src/anduinos_store/window.py:1091
 msgid "1 Flatpak update available"
 msgstr "有 1 个 Flatpak 更新可用"
 
-#: src/anduinos_store/window.py:962
+#: src/anduinos_store/window.py:1093
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "有 %d 个 Flatpak 更新可用"
 
-#: src/anduinos_store/window.py:969
+#: src/anduinos_store/window.py:1100
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak 更新已在进行中"
 
-#: src/anduinos_store/window.py:984
+#: src/anduinos_store/window.py:1118
 #, python-format
-msgid "%(pct)d%% · %(queued)d queued"
-msgstr "%(pct)d%% · %(queued)d 项排队中"
+msgid "%d queued"
+msgstr "%d 项排队中"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1183
 #, python-format
 msgid "Cancelled %s"
 msgstr "已取消 %s"
 
-#: src/anduinos_store/window.py:1041
-msgid "Operation failed"
-msgstr "操作失败"
-
-#: src/anduinos_store/window.py:1043
+#: src/anduinos_store/window.py:1187
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s失败：%(err)s"
 
-#: src/anduinos_store/window.py:1080
+#: src/anduinos_store/window.py:1224
 #, python-format
 msgid "Installed %s"
 msgstr "已安装 %s"
 
-#: src/anduinos_store/window.py:1082
+#: src/anduinos_store/window.py:1226
 #, python-format
 msgid "Uninstalled %s"
 msgstr "已卸载 %s"
 
-#: src/anduinos_store/window.py:1084
+#: src/anduinos_store/window.py:1228
 #, python-format
 msgid "Updated %s"
 msgstr "已更新 %s"
 
-#: src/anduinos_store/window.py:1087
+#: src/anduinos_store/window.py:1231
 msgid "All Flatpak apps updated"
 msgstr "所有 Flatpak 应用已更新"
 
-#: src/anduinos_store/window.py:1131
+#: src/anduinos_store/window.py:1275
 msgid "This application"
 msgstr "此应用"
 
-#: src/anduinos_store/window.py:1133
+#: src/anduinos_store/window.py:1277
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr "%s 是系统应用，请安装「系统应用管理器」进行管理。"
 
-#: src/anduinos_store/window.py:1139
+#: src/anduinos_store/window.py:1283
 #, python-format
 msgid "Install %s?"
 msgstr "确定安装 %s 吗？"
 
-#: src/anduinos_store/window.py:1140
+#: src/anduinos_store/window.py:1284
 #, python-format
 msgid "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "是否将来自 %s 的此 Flatpak 软件包安装到系统 Flatpak 环境中？"
+
+#~ msgid "All Work & Office →"
+#~ msgstr "全部办公效率 →"
+
+#, python-format
+#~ msgid "%(pct)d%% · %(queued)d queued"
+#~ msgstr "%(pct)d%% · %(queued)d 项排队中"

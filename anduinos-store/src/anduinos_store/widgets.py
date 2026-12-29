@@ -545,9 +545,17 @@ def make_status_or_action_widget(
     on_action: Callable[[AppEntry], None],
     primary: bool = False,
     active_progress: int | None = None,
+    task_status: str | None = None,
     installed_as_open: bool = False,
 ) -> Gtk.Widget:
-    """Render Installed badge / Open button, active progress pill, or soft/primary Get button."""
+    """Render Installed badge / Open button, queued/running progress pill, or Get button."""
+    if task_status == "queued":
+        pill = Gtk.Label(label=_("Queued"))
+        pill.set_name(f"tx-prog:{app.app_id}")
+        pill.add_css_class("badge-tag-pill")
+        pill.set_tooltip_text(_("Waiting in download queue — click the bottom-left progress card to manage"))
+        pill.set_valign(Gtk.Align.CENTER)
+        return pill
     if active_progress is not None:
         pill = Gtk.Label(label=f"{active_progress}%")
         pill.set_name(f"tx-prog:{app.app_id}")
@@ -581,6 +589,7 @@ def make_app_card(
     show_monthly: bool = False,
     rank_num: int | None = None,
     active_progress: int | None = None,
+    task_status: str | None = None,
     installed_as_open: bool = False,
 ) -> Gtk.Widget:
     """Breathing Glass Card row with non-nested card click area and clean action button."""
@@ -631,6 +640,7 @@ def make_app_card(
             on_action=on_action,
             primary=False,
             active_progress=active_progress,
+            task_status=task_status,
             installed_as_open=installed_as_open,
         )
     )
@@ -650,6 +660,7 @@ def make_cinema_poster_card(
     on_open: Callable[[AppEntry], None],
     on_action: Callable[[AppEntry], None],
     active_progress: int | None = None,
+    task_status: str | None = None,
 ) -> Gtk.Widget:
     """Large 16:9 cinema poster card with floating pill badge and frosted glass footer."""
     card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -706,6 +717,7 @@ def make_cinema_poster_card(
             on_action=on_action,
             primary=True,
             active_progress=active_progress,
+            task_status=task_status,
         )
     )
     footer.append(act_wrap)
@@ -720,6 +732,7 @@ def make_leaderboard_row(
     on_open: Callable[[AppEntry], None],
     on_action: Callable[[AppEntry], None],
     active_progress: int | None = None,
+    task_status: str | None = None,
 ) -> Gtk.Widget:
     """Single numbered row inside a Top Charts 3-column glass leaderboard."""
     row = Gtk.Box(spacing=8)
@@ -761,6 +774,7 @@ def make_leaderboard_row(
         on_action=on_action,
         primary=False,
         active_progress=active_progress,
+        task_status=task_status,
     )
     row.append(act)
     return row

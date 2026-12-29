@@ -98,6 +98,40 @@ FLATHUB_CATEGORY_API_MAP: dict[str, tuple[str, ...]] = {
     "utilities": ("Utility", "System"),
 }
 
+# (chart_key, translatable_title, translatable_subtitle, flathub_endpoint)
+CHART_TABS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "popular",
+        N_("Most Popular"),
+        N_("Most installed Flatpak applications worldwide over the past 30 days"),
+        "/collection/popular",
+    ),
+    (
+        "trending",
+        N_("Trending"),
+        N_("Fastest-rising apps gaining momentum across Flathub right now"),
+        "/collection/trending",
+    ),
+    (
+        "favorites",
+        N_("Community Favorites"),
+        N_("Beloved apps favored and starred by Linux users worldwide"),
+        "/collection/favorites",
+    ),
+    (
+        "recently-added",
+        N_("New Arrivals"),
+        N_("Brand-new applications freshly published to Flathub"),
+        "/collection/recently-added",
+    ),
+    (
+        "recently-updated",
+        N_("Recently Updated"),
+        N_("Apps with fresh releases and recent feature improvements"),
+        "/collection/recently-updated",
+    ),
+)
+
 CURATED_HERO_IDS: tuple[str, ...] = (
     "org.blender.Blender",
     "com.obsproject.Studio",

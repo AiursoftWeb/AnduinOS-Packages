@@ -11,13 +11,17 @@ from collections.abc import Callable
 import configparser
 from dataclasses import dataclass
 import errno
+import fcntl
 import os
 import pathlib
 import pty
 import re
 import signal
+import struct
 import subprocess
+import termios
 import threading
+import time
 import urllib.parse
 from typing import Any
 
@@ -26,8 +30,18 @@ from .models import AppEntry
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07")
 _PCT_RE = re.compile(r"(\d{1,3})\s*%")
-# Flatpak 1.16 prints e.g. "Installing 1/2… ████ 50%" (with U+2026 ellipsis or ASCII '?' right after N/M)
+# Flatpak 1.16 prints e.g. "Installing 1/2… ████ 50%  12.4 MB/s  00:08"
 _STEP_RE = re.compile(r"(?:^|\s)(\d{1,2})\s*/\s*(\d{1,2})(?=\s|[….\-:\?]|$)")
+_SPEED_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?[\s\u00a0]*(?:B|kB|KB|MB|GB|KiB|MiB|GiB)/s)\b",
+    re.IGNORECASE,
+)
+_TRANSFERRED_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?[\s\u00a0]*(?:B|kB|KB|MB|GB|KiB|MiB|GiB)\s*/\s*"
+    r"\d+(?:[.,]\d+)?[\s\u00a0]*(?:B|kB|KB|MB|GB|KiB|MiB|GiB))\b",
+    re.IGNORECASE,
+)
+_ETA_RE = re.compile(r"(?<!\d)(?:(\d{1,2}):)?(\d{2}):(\d{2})(?!\d)")
 _ERROR_RE = re.compile(r"\berror:\s*(.+)$", re.IGNORECASE)
 _FAILED_PREFIX_RE = re.compile(r"^Failed to (?:install|uninstall|update)\s+\S+:\s*", re.IGNORECASE)
 
@@ -131,14 +145,30 @@ def strip_ansi(text: str) -> str:
     return _ANSI_RE.sub("", text)
 
 
-def parse_flatpak_progress(
+def format_eta(seconds: int | None) -> str:
+    """Format remaining seconds cleanly for transfer queue UI."""
+    if seconds is None or seconds <= 0:
+        return ""
+    secs = int(seconds)
+    if secs < 60:
+        return _("%ds left") % secs
+    mins, rem_s = divmod(secs, 60)
+    if mins < 60:
+        if rem_s == 0 or mins >= 10:
+            return _("%dm left") % mins
+        return _("%(min)dm %(sec)ds left") % {"min": mins, "sec": rem_s}
+    hrs, rem_m = divmod(mins, 60)
+    return _("%(hr)dh %(min)dm left") % {"hr": hrs, "min": rem_m}
+
+
+def parse_flatpak_metrics(
     raw_line: str,
     prev_step: tuple[int, int] | None = None,
-) -> tuple[int | None, tuple[int, int] | None]:
-    """Extract smooth overall 0..100 progress from a Flatpak stdout/stderr progress chunk."""
+) -> tuple[int | None, tuple[int, int] | None, str, int | None, str]:
+    """Extract `(overall_pct, step, speed_text, eta_seconds, transferred_text)` from Flatpak PTY output."""
     clean = strip_ansi(raw_line).strip()
     if not clean:
-        return None, prev_step
+        return None, prev_step, "", None, ""
 
     step = prev_step
     sm = _STEP_RE.search(clean)
@@ -147,15 +177,44 @@ def parse_flatpak_progress(
         if 1 <= cur_i <= tot_i <= 64:
             step = (cur_i, tot_i)
 
+    speed_text = ""
+    spm = _SPEED_RE.search(clean)
+    if spm:
+        speed_text = re.sub(r"[\s\u00a0]+", " ", spm.group(1)).strip()
+
+    transferred_text = ""
+    trm = _TRANSFERRED_RE.search(clean)
+    if trm:
+        transferred_text = re.sub(r"[\s\u00a0]+", " ", trm.group(1)).strip()
+
+    eta_seconds: int | None = None
+    etm = _ETA_RE.search(clean)
+    if etm:
+        hrs = int(etm.group(1) or 0)
+        mins = int(etm.group(2))
+        secs = int(etm.group(3))
+        total_s = hrs * 3600 + mins * 60 + secs
+        if total_s > 0:
+            eta_seconds = total_s
+
     pm = _PCT_RE.search(clean)
     if not pm:
-        return None, step
+        return None, step, speed_text, eta_seconds, transferred_text
 
     pct = max(0, min(100, int(pm.group(1))))
     if step is not None and step[1] > 1:
         cur_i, tot_i = step
         overall = int(((cur_i - 1) * 100 + pct) / tot_i)
-        return max(0, min(100, overall)), step
+        return max(0, min(100, overall)), step, speed_text, eta_seconds, transferred_text
+    return pct, step, speed_text, eta_seconds, transferred_text
+
+
+def parse_flatpak_progress(
+    raw_line: str,
+    prev_step: tuple[int, int] | None = None,
+) -> tuple[int | None, tuple[int, int] | None]:
+    """Extract smooth overall 0..100 progress from a Flatpak stdout/stderr progress chunk."""
+    pct, step, _speed, _eta, _transferred = parse_flatpak_metrics(raw_line, prev_step)
     return pct, step
 
 
@@ -175,6 +234,25 @@ class FlatpakTask:
     progress: int = 0
     status_line: str = ""
     error: str = ""
+    speed_text: str = ""
+    eta_seconds: int | None = None
+    transferred_text: str = ""
+    step_current: int = 0
+    step_total: int = 0
+    started_at: float = 0.0
+    finished_at: float = 0.0
+
+    def format_live_metrics(self) -> str:
+        """Concise live transfer telemetry string (e.g. '86% · 12.4 MB/s · 8s left')."""
+        parts = [f"{self.progress}%"]
+        if self.speed_text:
+            parts.append(self.speed_text)
+        eta_lbl = format_eta(self.eta_seconds)
+        if eta_lbl:
+            parts.append(eta_lbl)
+        elif self.progress >= 95:
+            parts.append(_("Finishing..."))
+        return " · ".join(parts)
 
     @property
     def key(self) -> str:
@@ -309,12 +387,14 @@ class FlatpakTransactionQueue:
         *,
         on_progress: Callable[[FlatpakTask], None] | None = None,
         on_state_change: Callable[[FlatpakTask], None] | None = None,
+        on_queue_change: Callable[[], None] | None = None,
         process_factory: ProcessFactory | None = None,
         launch_runner: LaunchRunner | None = None,
         use_pty: bool = True,
     ) -> None:
         self._on_progress = on_progress
         self._on_state_change = on_state_change
+        self._on_queue_change = on_queue_change
         self._spawn = process_factory or _default_spawn
         self._launch = launch_runner or _default_launch
         self._use_pty = use_pty and (process_factory is None)
@@ -322,6 +402,7 @@ class FlatpakTransactionQueue:
         self._lock = threading.Lock()
         self._cond = threading.Condition(self._lock)
         self._queue: deque[FlatpakTask] = deque()
+        self._history: deque[FlatpakTask] = deque(maxlen=15)
         self._active: FlatpakTask | None = None
         self._active_proc: subprocess.Popen[bytes] | None = None
         self._cancelled_ids: set[int] = set()
@@ -450,9 +531,71 @@ class FlatpakTransactionQueue:
                 self._terminate_process(proc_to_kill)
             return True
         if cancelled_queued is not None:
+            with self._lock:
+                cancelled_queued.finished_at = time.monotonic()
+                self._history.appendleft(cancelled_queued)
             self._emit_state(cancelled_queued)
+            self._emit_queue_change()
             return True
         return False
+
+    def move_to_front(self, key_or_app_id: str) -> bool:
+        """Prioritize a queued task so it runs immediately after the active task finishes."""
+        with self._lock:
+            items = list(self._queue)
+            idx = next((i for i, t in enumerate(items) if t.key == key_or_app_id or t.app_id == key_or_app_id), -1)
+            if idx <= 0:
+                return False
+            task = items.pop(idx)
+            items.insert(0, task)
+            self._queue = deque(items)
+        self._emit_queue_change()
+        return True
+
+    def move_task(self, key_or_app_id: str, delta: int) -> bool:
+        """Move a queued task up (`delta < 0`) or down (`delta > 0`) in the waiting queue."""
+        if delta == 0:
+            return False
+        with self._lock:
+            items = list(self._queue)
+            idx = next((i for i, t in enumerate(items) if t.key == key_or_app_id or t.app_id == key_or_app_id), -1)
+            if idx < 0:
+                return False
+            new_idx = max(0, min(len(items) - 1, idx + delta))
+            if new_idx == idx:
+                return False
+            task = items.pop(idx)
+            items.insert(new_idx, task)
+            self._queue = deque(items)
+        self._emit_queue_change()
+        return True
+
+    def clear_queued(self) -> int:
+        """Remove all waiting tasks from the queue without interrupting the active task."""
+        removed: list[FlatpakTask] = []
+        now = time.monotonic()
+        with self._cond:
+            while self._queue:
+                t = self._queue.popleft()
+                t.status = "cancelled"
+                t.finished_at = now
+                self._history.appendleft(t)
+                removed.append(t)
+        for t in removed:
+            self._emit_state(t)
+        if removed:
+            self._emit_queue_change()
+        return len(removed)
+
+    def clear_history(self) -> None:
+        with self._lock:
+            self._history.clear()
+        self._emit_queue_change()
+
+    def snapshot(self) -> tuple[FlatpakTask | None, list[FlatpakTask], list[FlatpakTask]]:
+        """Return thread-safe `(active, queued_list, recent_history)` snapshot for the Queue UI."""
+        with self._lock:
+            return self._active, list(self._queue), list(self._history)
 
     def cancel_active(self) -> bool:
         with self._cond:
@@ -544,6 +687,13 @@ class FlatpakTransactionQueue:
             except Exception:
                 pass
 
+    def _emit_queue_change(self) -> None:
+        if self._on_queue_change is not None:
+            try:
+                self._on_queue_change()
+            except Exception:
+                pass
+
     @staticmethod
     def _terminate_process(proc: subprocess.Popen[bytes]) -> None:
         try:
@@ -578,18 +728,28 @@ class FlatpakTransactionQueue:
                 task = self._queue.popleft()
                 task.status = "running"
                 task.progress = 0
+                task.speed_text = ""
+                task.eta_seconds = None
+                task.transferred_text = ""
+                task.step_current = 0
+                task.step_total = 0
+                task.started_at = time.monotonic()
                 self._active = task
 
             self._emit_state(task)
+            self._emit_queue_change()
             self._run_task(task)
 
             with self._cond:
+                task.finished_at = time.monotonic()
+                self._history.appendleft(task)
                 self._active = None
                 self._active_proc = None
                 self._cancelled_ids.discard(task.task_id)
                 self._cond.notify_all()
 
             self._emit_state(task)
+            self._emit_queue_change()
 
     def _run_task(self, task: FlatpakTask) -> None:
         commands = task.build_commands()
@@ -616,6 +776,11 @@ class FlatpakTransactionQueue:
                 if self._use_pty:
                     try:
                         master_fd, slave_fd = pty.openpty()
+                        # Give Flatpak a wide 120-col PTY so it prints native speed (MB/s) & ETA!
+                        try:
+                            fcntl.ioctl(slave_fd, termios.TIOCSWINSZ, struct.pack("HHHH", 30, 120, 0, 0))
+                        except OSError:
+                            pass
                     except OSError:
                         master_fd, slave_fd = None, None
 
@@ -688,9 +853,10 @@ class FlatpakTransactionQueue:
         buf = ""
         step_state: tuple[int, int] | None = None
         last_emitted_pct = task.progress
+        last_emit_ts = 0.0
 
         def _consume_chunk(chunk_bytes: bytes) -> None:
-            nonlocal buf, step_state, last_emitted_pct
+            nonlocal buf, step_state, last_emitted_pct, last_emit_ts
             buf += chunk_bytes.decode("utf-8", errors="replace")
             parts = re.split(r"[\r\n]+", buf)
             buf = parts[-1]
@@ -700,14 +866,40 @@ class FlatpakTransactionQueue:
                     continue
                 last_lines.append(clean)
                 task.status_line = clean[:120]
-                pct, step_state = parse_flatpak_progress(clean, step_state)
+                pct, step_state, speed_text, native_eta, transferred = parse_flatpak_metrics(clean, step_state)
+                if step_state is not None:
+                    task.step_current, task.step_total = step_state
+                if speed_text:
+                    task.speed_text = speed_text
+                if transferred:
+                    task.transferred_text = transferred
+
+                changed = False
                 if pct is not None:
                     scaled = int(((cmd_idx * 100) + pct) / total_cmds)
                     scaled = max(last_emitted_pct, min(99, scaled))
                     if scaled != last_emitted_pct:
                         last_emitted_pct = scaled
                         task.progress = scaled
-                        self._emit_progress(task)
+                        changed = True
+
+                # Prefer Flatpak's native PTY ETA; fall back to honest smoothed elapsed-rate ETA
+                if native_eta is not None:
+                    if task.eta_seconds != native_eta:
+                        task.eta_seconds = native_eta
+                        changed = True
+                elif task.progress >= 3 and task.progress < 99 and task.started_at > 0:
+                    elapsed = time.monotonic() - task.started_at
+                    if elapsed >= 2.0:
+                        est = max(1, min(7200, int(round(elapsed * (100 - task.progress) / task.progress))))
+                        if task.eta_seconds is None or abs(task.eta_seconds - est) >= 2:
+                            task.eta_seconds = est
+                            changed = True
+
+                now = time.monotonic()
+                if changed and (task.progress != last_emitted_pct or (now - last_emit_ts) >= 0.2 or pct is not None):
+                    last_emit_ts = now
+                    self._emit_progress(task)
 
         if master_fd is not None:
             while True:

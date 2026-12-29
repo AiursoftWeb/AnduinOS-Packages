@@ -72,6 +72,9 @@ class StoreEngine:
         self.available_updates: set[str] = set()
         self.feeds = LiveDiscoverFeeds()
         self.category_live_order: dict[str, list[str]] = {}
+        self.chart_ids: dict[str, list[str]] = {}
+        self.chart_loaded_pages: dict[str, int] = {}
+        self.chart_total_pages: dict[str, int] = {}
         self._exe_search_cache: dict[str, list[ExerunnerMatch]] = {}
         self._installed_perms_cache: dict[str, list[PermissionBadge]] = {}
 
@@ -233,6 +236,47 @@ class StoreEngine:
                 on_ready(key, self.get_by_ids(ids)[:36])
 
         self.api.fetch_category_order_async(cat_key, self.apps, _done)
+
+    def fetch_chart_page_async(
+        self,
+        chart_key: str,
+        page: int,
+        on_ready: Callable[[str, int, bool], None],
+        *,
+        per_page: int = 50,
+    ) -> None:
+        """Fetch page `page` of a Flathub Top Chart and append unique app_ids in rank order."""
+        def _done(key: str, page_num: int, ids: list[str], total_pages: int, ok: bool) -> None:
+            if ok:
+                existing = self.chart_ids.get(key, []) if page_num > 1 else []
+                seen = set(existing)
+                merged = list(existing)
+                for aid in ids:
+                    if aid not in seen:
+                        seen.add(aid)
+                        merged.append(aid)
+                self.chart_ids[key] = merged
+                self.chart_loaded_pages[key] = max(self.chart_loaded_pages.get(key, 0), page_num)
+                self.chart_total_pages[key] = max(total_pages, page_num)
+            on_ready(key, page_num, ok)
+
+        self.api.fetch_chart_page_async(chart_key, page, self.apps, _done, per_page=per_page)
+
+    def get_chart_apps(self, chart_key: str) -> list[AppEntry]:
+        """Return loaded ranked apps for `chart_key` (falling back to Discover feeds / curated offline)."""
+        ids = self.chart_ids.get(chart_key)
+        if ids:
+            return self.get_by_ids(ids)
+        feed_fallback = {
+            "popular": self.feeds.popular_ids,
+            "trending": self.feeds.trending_ids,
+            "favorites": self.feeds.favorites_ids,
+            "recently-added": self.feeds.recently_added_ids,
+            "recently-updated": self.feeds.recently_updated_ids,
+        }.get(chart_key)
+        if feed_fallback:
+            return [a for a in self.get_by_ids(feed_fallback) if a.app_id != "org.mozilla.firefox"]
+        return []
 
     def fetch_app_detail_async(self, app: AppEntry, on_ready: Callable[[AppLiveDetail], None]) -> None:
         self.api.fetch_app_detail_async(app, self.apps, on_ready)

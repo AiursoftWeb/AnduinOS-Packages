@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.7.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.7.1-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -60,6 +60,8 @@
     <IncludeFile Include="src/anduinos_store/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_store/theme.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/widgets.py" Target="/usr/lib/python3/dist-packages/anduinos_store/widgets.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/discover.py" Target="/usr/lib/python3/dist-packages/anduinos_store/discover.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/charts_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/charts_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/queue_dialog.py" Target="/usr/lib/python3/dist-packages/anduinos_store/queue_dialog.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/installed_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/installed_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/system_apps_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/system_apps_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_store/detail_drawer.py" Mode="644" />

@@ -18,17 +18,20 @@ gi.require_version("GLib", "2.0")
 from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
 
 from . import APP_ID, APP_NAME
+from .charts_page import ChartsPageBuilder
 from .detail_drawer import DetailDrawerController
 from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
 from .i18n import _
 from .installed_page import InstalledPageBuilder
 from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, SystemAppItem, format_count
+from .queue_dialog import DownloadQueueDialog
 from .system_apps_page import SystemAppsPageBuilder
 from .theme import apply_store_theme, set_window_category_tint
 from .transactions import FlatpakTask, FlatpakTransactionQueue, parse_incoming_target
 from .widgets import (
     CATEGORIES,
+    attach_card_activation,
     ellipsize_label,
     make_brand_emblem,
 )
@@ -64,11 +67,13 @@ class StoreWindow(Adw.ApplicationWindow):
         self.tx_queue = tx_queue or FlatpakTransactionQueue(
             on_progress=lambda t: GLib.idle_add(self._on_tx_progress, t),
             on_state_change=lambda t: GLib.idle_add(self._on_tx_state_change, t),
+            on_queue_change=lambda: GLib.idle_add(self._on_tx_queue_change),
         )
         if tx_queue is not None:
             # Bind UI callbacks onto injected queue as well (e.g. deterministic GUI tests)
             tx_queue._on_progress = lambda t: GLib.idle_add(self._on_tx_progress, t)
             tx_queue._on_state_change = lambda t: GLib.idle_add(self._on_tx_state_change, t)
+            tx_queue._on_queue_change = lambda: GLib.idle_add(self._on_tx_queue_change)
 
         self._sync_theme = apply_store_theme(self)
 
@@ -92,8 +97,12 @@ class StoreWindow(Adw.ApplicationWindow):
         self._pending_search: str | None = initial_search
         self._pending_notice: str | None = initial_notice
         self._confirm_dialog: Adw.AlertDialog | None = None
+        self._queue_dialog: DownloadQueueDialog | None = None
         self._active_toast: Adw.Toast | None = None
         self._progress_pills: dict[str, list[Gtk.Label]] = {}
+        self._active_chart_key: str = "popular"
+        self._loading_charts: set[str] = set()
+        self._errored_charts: set[str] = set()
 
         self.discover_builder = DiscoverFeedBuilder(
             self.engine,
@@ -102,6 +111,19 @@ class StoreWindow(Adw.ApplicationWindow):
             on_select_nav=self.select_nav,
             on_scroll_to_widget=self._scroll_to_widget,
             get_active_progress=self.tx_queue.get_progress,
+            get_task_status=self.tx_queue.get_status,
+        )
+
+        self.charts_builder = ChartsPageBuilder(
+            self.engine,
+            on_open_app=self.open_app_detail,
+            on_quick_action=self._on_quick_action,
+            on_select_chart=self.select_chart,
+            on_load_more=self.load_more_chart,
+            get_active_progress=self.tx_queue.get_progress,
+            get_task_status=self.tx_queue.get_status,
+            is_chart_loading=lambda ck: ck in self._loading_charts,
+            has_chart_error=lambda ck: ck in self._errored_charts,
         )
 
         self.installed_builder = InstalledPageBuilder(
@@ -262,6 +284,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self.nav_list.connect("row-selected", self._on_nav_row_selected_guard)
 
         self._add_nav_row("discover", _("Discover"), "starred-symbolic")
+        self._add_nav_row("charts", _("Top Charts"), "view-list-symbolic")
 
         self.installed_badge = Gtk.Label(label="0")
         self.installed_badge.add_css_class("badge-tag-pill")
@@ -297,31 +320,44 @@ class StoreWindow(Adw.ApplicationWindow):
         scroller.set_child(self.nav_list)
         outer.append(scroller)
 
-        # Merged Bottom-Left Transaction Progress Pill
+        # Merged Bottom-Left Transaction Progress Pill (clickable to open Download Queue!)
         self.task_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        self.task_box.add_css_class("glass-card")
+        self.task_box.add_css_class("glass-card-interactive")
         self.task_box.set_margin_top(10)
         self.task_box.set_visible(False)
+        self.task_box.set_tooltip_text(_("Click to open Download Queue"))
         ti = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
         ti.set_margin_top(9)
         ti.set_margin_bottom(9)
         ti.set_margin_start(11)
         ti.set_margin_end(9)
         th = Gtk.Box(spacing=4)
+        task_info_click = Gtk.Box(spacing=4)
+        task_info_click.set_hexpand(True)
+        attach_card_activation(task_info_click, self.open_download_queue)
         self.task_label = ellipsize_label(_("Working..."), css=["store-card-title"])
         self.task_label.set_hexpand(True)
         self.task_label.set_valign(Gtk.Align.CENTER)
-        th.append(self.task_label)
+        task_info_click.append(self.task_label)
+        th.append(task_info_click)
+        self.task_queue_btn = Gtk.Button(icon_name="view-list-symbolic")
+        self.task_queue_btn.add_css_class("flat")
+        self.task_queue_btn.set_tooltip_text(_("Open Download Queue"))
+        self.task_queue_btn.connect("clicked", lambda _b: self.open_download_queue())
+        th.append(self.task_queue_btn)
         self.task_cancel_btn = Gtk.Button(icon_name="process-stop-symbolic")
         self.task_cancel_btn.add_css_class("flat")
         self.task_cancel_btn.set_tooltip_text(_("Cancel active task"))
         self.task_cancel_btn.connect("clicked", lambda _b: self._on_cancel_active_task())
         th.append(self.task_cancel_btn)
         ti.append(th)
+        bar_click = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
+        attach_card_activation(bar_click, self.open_download_queue)
         self.task_bar = Gtk.ProgressBar()
-        ti.append(self.task_bar)
+        bar_click.append(self.task_bar)
         self.task_sub_lbl = ellipsize_label("", css=["store-subtle"])
-        ti.append(self.task_sub_lbl)
+        bar_click.append(self.task_sub_lbl)
+        ti.append(bar_click)
         self.task_box.append(ti)
         outer.append(self.task_box)
 
@@ -455,7 +491,7 @@ class StoreWindow(Adw.ApplicationWindow):
         # Compact top progress strip shown ONLY when sidebar is collapsed (narrow window)
         # Placed under the HeaderBar so bottom Adw.Toasts never overlap progress or Cancel.
         self.narrow_task_box = Gtk.Box(spacing=10)
-        self.narrow_task_box.add_css_class("glass-card")
+        self.narrow_task_box.add_css_class("glass-card-interactive")
         self.narrow_task_box.set_margin_top(4)
         self.narrow_task_box.set_margin_bottom(4)
         self.narrow_task_box.set_margin_start(14)
@@ -468,18 +504,28 @@ class StoreWindow(Adw.ApplicationWindow):
         ni.set_margin_start(12)
         ni.set_margin_end(8)
         ni.set_hexpand(True)
+        narrow_click = Gtk.Box(spacing=10)
+        narrow_click.set_hexpand(True)
+        attach_card_activation(narrow_click, self.open_download_queue)
         self.narrow_task_label = ellipsize_label(_("Working..."), css=["store-card-title"], max_chars=24)
         self.narrow_task_label.set_valign(Gtk.Align.CENTER)
-        ni.append(self.narrow_task_label)
+        narrow_click.append(self.narrow_task_label)
 
         self.narrow_task_bar = Gtk.ProgressBar()
         self.narrow_task_bar.set_hexpand(True)
         self.narrow_task_bar.set_valign(Gtk.Align.CENTER)
-        ni.append(self.narrow_task_bar)
+        narrow_click.append(self.narrow_task_bar)
 
         self.narrow_task_sub_lbl = ellipsize_label("", css=["store-subtle"])
         self.narrow_task_sub_lbl.set_valign(Gtk.Align.CENTER)
-        ni.append(self.narrow_task_sub_lbl)
+        narrow_click.append(self.narrow_task_sub_lbl)
+        ni.append(narrow_click)
+
+        self.narrow_task_queue_btn = Gtk.Button(icon_name="view-list-symbolic")
+        self.narrow_task_queue_btn.add_css_class("flat")
+        self.narrow_task_queue_btn.set_tooltip_text(_("Open Download Queue"))
+        self.narrow_task_queue_btn.connect("clicked", lambda _b: self.open_download_queue())
+        ni.append(self.narrow_task_queue_btn)
 
         self.narrow_task_cancel_btn = Gtk.Button(icon_name="process-stop-symbolic")
         self.narrow_task_cancel_btn.add_css_class("flat")
@@ -583,6 +629,9 @@ class StoreWindow(Adw.ApplicationWindow):
             stale = self._system_apps is None or (time.monotonic() - self._system_apps_loaded_at) > 5.0
             if stale:
                 self.load_system_apps_async(force=True, rerender_now=False)
+        elif key == "charts":
+            if self.engine.chart_loaded_pages.get(self._active_chart_key, 0) == 0:
+                self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
 
         self._render_current()
         self.scroll.get_vadjustment().set_value(0)
@@ -738,6 +787,15 @@ class StoreWindow(Adw.ApplicationWindow):
         if self.current_nav == "discover":
             self.page_title_lbl.set_text(_("Discover"))
             self.discover_builder.populate_discover(self.content_box)
+        elif self.current_nav == "charts":
+            self.page_title_lbl.set_text(_("Top Charts"))
+            if (
+                self.engine.chart_loaded_pages.get(self._active_chart_key, 0) == 0
+                and self._active_chart_key not in self._loading_charts
+                and self._active_chart_key not in self._errored_charts
+            ):
+                self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
+            self.charts_builder.populate(self.content_box, self._active_chart_key)
         elif self.current_nav == "installed":
             self.page_title_lbl.set_text(_("Installed"))
             count = self.installed_builder.populate(self.content_box)
@@ -784,6 +842,48 @@ class StoreWindow(Adw.ApplicationWindow):
                 )
             )
         self._index_progress_pills()
+
+    # ── Top Charts Pagination (Step 13.5) ───────────────────────────────────
+    def select_chart(self, chart_key: str) -> None:
+        self._active_chart_key = chart_key
+        self._errored_charts.discard(chart_key)
+        if self.engine.chart_loaded_pages.get(chart_key, 0) == 0:
+            self._load_chart_page_async(chart_key, 1, rerender_now=False)
+        if self.current_nav == "charts" and not self.search_entry.get_text().strip():
+            self._render_current()
+            self.scroll.get_vadjustment().set_value(0)
+
+    def load_more_chart(self, chart_key: str) -> None:
+        next_page = self.engine.chart_loaded_pages.get(chart_key, 0) + 1
+        self._load_chart_page_async(chart_key, next_page, rerender_now=True)
+
+    def _load_chart_page_async(self, chart_key: str, page: int, *, rerender_now: bool = True) -> None:
+        if chart_key in self._loading_charts:
+            return
+        self._loading_charts.add(chart_key)
+        self._errored_charts.discard(chart_key)
+        if rerender_now and self.current_nav == "charts" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        self.engine.fetch_chart_page_async(
+            chart_key,
+            page,
+            lambda ck, pg, ok: GLib.idle_add(self._on_chart_page_ready, ck, pg, ok),
+        )
+
+    def _on_chart_page_ready(self, chart_key: str, _page: int, ok: bool) -> bool:
+        if self._destroyed:
+            return False
+        self._loading_charts.discard(chart_key)
+        if not ok:
+            self._errored_charts.add(chart_key)
+        if (
+            self.current_nav == "charts"
+            and self._active_chart_key == chart_key
+            and not self.search_entry.get_text().strip()
+        ):
+            self._rerender_preserving_scroll()
+        return False
 
     # ── System Apps Companion Integration (Step 13, zero APT imports) ──────
     def load_system_apps_async(self, *, force: bool = False, rerender_now: bool = True) -> None:
@@ -886,14 +986,45 @@ class StoreWindow(Adw.ApplicationWindow):
             self._enqueue_install_app(app)
 
     def _enqueue_install_app(self, app: AppEntry) -> None:
+        was_busy = self.tx_queue.active_task is not None
         _task, added = self.tx_queue.enqueue_install(app)
         if not added:
             self.show_toast(_("%s is already in the queue") % app.name)
+        elif was_busy:
+            self.show_toast(_("Queued %s — click bottom-left to manage queue") % app.name, timeout=2)
 
     def _enqueue_update_app(self, app: AppEntry) -> None:
+        was_busy = self.tx_queue.active_task is not None
         _task, added = self.tx_queue.enqueue_update(app)
         if not added:
             self.show_toast(_("%s is already in the queue") % app.name)
+        elif was_busy:
+            self.show_toast(_("Queued %s — click bottom-left to manage queue") % app.name, timeout=2)
+
+    def open_download_queue(self) -> DownloadQueueDialog:
+        """Present the interactive Glass Card Download Queue modal."""
+        if self._queue_dialog is not None:
+            self._queue_dialog.rebuild()
+            return self._queue_dialog
+
+        def _on_closed() -> None:
+            self._queue_dialog = None
+
+        dlg = DownloadQueueDialog(
+            self.engine,
+            self.tx_queue,
+            on_launch_app=self._launch_installed_app,
+            on_open_app=self.open_app_detail,
+            on_cancel_task=self._on_cancel_specific_task,
+            on_closed=_on_closed,
+        )
+        self._queue_dialog = dlg
+        dlg.present(self)
+        return dlg
+
+    def _on_cancel_specific_task(self, task: FlatpakTask) -> None:
+        if self.tx_queue.cancel(task.key):
+            self.show_toast(_("Cancelling %s...") % task.app_name)
 
     def _launch_installed_app(self, app: AppEntry) -> None:
         ok, err = self.tx_queue.launch_app(app.app_id, app.install_scope)
@@ -980,10 +1111,12 @@ class StoreWindow(Adw.ApplicationWindow):
         collapsed = bool(self.left_split.get_collapsed())
         title = active.describe_action()
         frac = max(0.0, min(1.0, active.progress / 100.0))
+        sub_parts = [f"{active.progress}%"]
+        if active.speed_text:
+            sub_parts.append(active.speed_text)
         if queued > 0:
-            sub = _("%(pct)d%% · %(queued)d queued") % {"pct": active.progress, "queued": queued}
-        else:
-            sub = f"{active.progress}%"
+            sub_parts.append(_("%d queued") % queued)
+        sub = " · ".join(sub_parts)
 
         self.task_box.set_visible(not collapsed)
         self.task_label.set_text(title)
@@ -995,11 +1128,21 @@ class StoreWindow(Adw.ApplicationWindow):
         self.narrow_task_bar.set_fraction(frac)
         self.narrow_task_sub_lbl.set_text(sub)
 
+    def _on_tx_queue_change(self) -> bool:
+        if self._destroyed:
+            return False
+        self._sync_task_pill()
+        if self._queue_dialog is not None:
+            self._queue_dialog.rebuild()
+        return False
+
     def _on_tx_progress(self, task: FlatpakTask) -> bool:
         if self._destroyed:
             return False
         # Zero-rebuild fast path: mutate only progress bars & indexed card pills in place!
         self._sync_task_pill()
+        if self._queue_dialog is not None:
+            self._queue_dialog.update_active_progress(task)
         if task.app_id:
             self.detail_drawer.update_task_progress(task.app_id, task.progress)
             for lbl in self._progress_pills.get(task.app_id, ()):
@@ -1023,12 +1166,13 @@ class StoreWindow(Adw.ApplicationWindow):
         if self._destroyed:
             return False
         self._sync_task_pill()
+        if self._queue_dialog is not None:
+            self._queue_dialog.rebuild()
 
         if task.status in ("queued", "running"):
             if task.app_id:
                 self.detail_drawer.refresh_actions_in_place(task.app_id)
-            if task.status == "running" or self.current_nav == "installed":
-                self._rerender_preserving_scroll()
+            self._rerender_preserving_scroll()
             return False
 
         if task.status == "succeeded":
