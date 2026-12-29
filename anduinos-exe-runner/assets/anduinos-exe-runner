@@ -589,43 +589,16 @@ def build_bottles_run_command(exe_path, bottle_name=DEFAULT_BOTTLE_NAME, home_di
     return cmd
 
 
-def _format_display_directory(exe_path, home_dir=None):
-    """Format the executable's parent directory for UI display, shortening $HOME to ~."""
-    resolved_home = os.path.realpath(home_dir or os.path.expanduser("~"))
-    real_dir = os.path.dirname(os.path.realpath(exe_path))
-    if real_dir == resolved_home:
-        return "~"
-    if real_dir.startswith(resolved_home + os.sep):
-        return "~" + real_dir[len(resolved_home):]
-    return real_dir
+UNTRUSTED_EXE_WARNING_HEADING = N_("Run “{filename}”?")
+UNTRUSTED_EXE_WARNING_BODY = N_("This program can access your personal files.")
 
 
-UNTRUSTED_EXE_WARNING_HEADING = N_("Run Windows Program?")
-UNTRUSTED_EXE_WARNING_BODY_DIR = N_(
-    "You are about to run “{filename}” ({location}) inside the Windows compatibility sandbox.\n\n"
-    "System files and sensitive settings (such as SSH keys and browser profiles) stay isolated, "
-    "but this program can read and modify files in your personal folders (Desktop, Documents, Downloads, Pictures, Music, Videos) "
-    "and its own folder.\n\n"
-    "Only run Windows programs from sources you trust."
-)
-UNTRUSTED_EXE_WARNING_BODY_RO = N_(
-    "You are about to run “{filename}” ({location}) inside the Windows compatibility sandbox.\n\n"
-    "System files and sensitive settings (such as SSH keys and browser profiles) stay isolated, "
-    "and this file is mounted read-only. However, this program can still read and modify files in your personal folders "
-    "(Desktop, Documents, Downloads, Pictures, Music, Videos).\n\n"
-    "Only run Windows programs from sources you trust."
-)
-
-
-def format_untrusted_exe_warning(exe_path, home_dir=None, translator=None):
+def format_untrusted_exe_warning(exe_path, translator=None):
     """Return localized (heading, body) for the unknown .exe/.msi confirmation dialog."""
     translate = translator or _
     filename = os.path.basename(exe_path)
-    location = _format_display_directory(exe_path, home_dir=home_dir)
-    _target_fs_arg, is_ro = resolve_target_filesystem_arg(exe_path, home_dir=home_dir)
-    template = UNTRUSTED_EXE_WARNING_BODY_RO if is_ro else UNTRUSTED_EXE_WARNING_BODY_DIR
-    heading = translate(UNTRUSTED_EXE_WARNING_HEADING)
-    body = translate(template).format(filename=filename, location=location)
+    heading = translate(UNTRUSTED_EXE_WARNING_HEADING).format(filename=filename)
+    body = translate(UNTRUSTED_EXE_WARNING_BODY)
     return heading, body
 
 def _create_runner_app(exe_path):

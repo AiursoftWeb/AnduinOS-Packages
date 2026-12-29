@@ -819,16 +819,14 @@ class SandboxAndSecurityTests(unittest.TestCase):
                 self.assertEqual(res.returncode, 0, f"msgfmt failed for {locale}: {res.stderr}")
                 trans = gettext.translation("anduinos-exe-runner", localedir=os.path.join(tmpdir, "mo"), languages=[locale])
 
-                # Check both normal-dir and read-only warning variants
-                for candidate in (normal_exe, home_exe):
-                    heading, body = self.runner.format_untrusted_exe_warning(
-                        candidate, home_dir=fake_home, translator=trans.gettext
-                    )
-                    self.assertTrue(heading.strip(), f"Empty heading for {locale}")
-                    self.assertTrue(body.strip(), f"Empty body for {locale}")
-                    self.assertIn("demo.exe", body, f"Missing filename in {locale}")
-                    self.assertNotIn("{filename}", body, f"Unexpanded filename in {locale}")
-                    self.assertNotIn("{location}", body, f"Unexpanded location in {locale}")
+                # Check untrusted warning in each locale
+                heading, body = self.runner.format_untrusted_exe_warning(
+                    normal_exe, translator=trans.gettext
+                )
+                self.assertTrue(heading.strip(), f"Empty heading for {locale}")
+                self.assertTrue(body.strip(), f"Empty body for {locale}")
+                self.assertIn("demo.exe", heading, f"Missing filename in heading for {locale}")
+                self.assertNotIn("{filename}", heading, f"Unexpanded filename in {locale}")
 
                 # Check Run Anyway and antivirus string actually exist in catalog
                 self.assertTrue(trans.gettext("Run Anyway").strip())
@@ -838,12 +836,9 @@ class SandboxAndSecurityTests(unittest.TestCase):
                 self.assertNotIn("抵御 Windows 恶意软件", av_text)
 
             # Verify default translator=None works without UnboundLocalError on global _
-            default_heading, default_body = self.runner.format_untrusted_exe_warning(
-                normal_exe, home_dir=fake_home
-            )
-            self.assertEqual(default_heading, "Run Windows Program?")
-            self.assertIn("demo.exe", default_body)
-            self.assertIn("~/Downloads/MyTool", default_body)
+            default_heading, default_body = self.runner.format_untrusted_exe_warning(normal_exe)
+            self.assertEqual(default_heading, "Run “demo.exe”?")
+            self.assertEqual(default_body, "This program can access your personal files.")
 
 
 if __name__ == "__main__":
