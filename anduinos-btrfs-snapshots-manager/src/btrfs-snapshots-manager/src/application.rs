@@ -219,6 +219,29 @@ impl SnapshotsManagerApplication {
         let weak = self.downgrade();
         glib::idle_add_local_once(move || {
             if let Some(app) = weak.upgrade() {
+                if surface == "time-machine-browser" || surface == "file-history" {
+                    let dialog = if surface == "time-machine-browser" {
+                        crate::ui::history::build_smoke_browser_window(
+                            app.ensure_main_window().upcast_ref(),
+                        )
+                    } else {
+                        crate::ui::history::build_smoke_timeline_window(app.upcast_ref())
+                    };
+                    dialog.present();
+                    glib::timeout_add_local_once(
+                        std::time::Duration::from_millis(400),
+                        move || {
+                            assert!(dialog.width() >= 900, "window width: {}", dialog.width());
+                            assert!(dialog.height() >= 600, "window height: {}", dialog.height());
+                            dialog.close();
+                            for window in app.windows() {
+                                window.close();
+                            }
+                            app.quit();
+                        },
+                    );
+                    return;
+                }
                 if surface == "home-rollback" || surface == "system-rollback" {
                     let scope = if surface == "home-rollback" {
                         crate::ui::SnapshotScope::Home

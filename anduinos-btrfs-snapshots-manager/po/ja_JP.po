@@ -1834,11 +1834,11 @@ msgstr "ローカルでアクティブなユーザーはホーム履歴スナッ
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:12
 msgid "Independent Home snapshots capture the @home subvolume on a separate schedule. Users can browse earlier versions and recover files or folders without rolling back the operating system."
-msgstr "個別のホームスナップショットは、別のスケジュールで @home サブボリュームのスナップショットを作成します。ユーザーは過去の版を参照し、オペレーティングシステム全体をロールバックせずにファイルやフォルダーを復元できます。"
+msgstr "個別のホームスナップショットは、別のスケジュールで @home サブボリュームのスナップショットを作成します。ユーザーは過去の版を参照し、オペレーティングシステム全体をロールバックせずにファイルやフォルダを復元できます。"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.metainfo.xml:13
 msgid "Nautilus provides File History actions for one selected home item and for a folder background, opening a focused Disk Snapshots Manager window for earlier versions and deleted files."
-msgstr "Nautilus は、ホーム内で選択した 1 つの項目とフォルダーの背景に「ファイル履歴」操作を提供し、以前のバージョンや削除されたファイルを参照するための専用の「ディスクスナップショットマネージャー」ウィンドウを開きます。"
+msgstr "Nautilus は、ホーム内で選択した 1 つの項目とフォルダの背景に「ファイル履歴」操作を提供し、以前のバージョンや削除されたファイルを参照するための専用の「ディスクスナップショットマネージャー」ウィンドウを開きます。"
 
 #: anduinos-btrfs-snapshots-manager/data/org.anduinos.BtrfsSnapshotsManager.policy:60
 msgid "Authentication is required to access historical Personal Files"
@@ -2372,3 +2372,231 @@ msgstr "サイドバーを切り替え"
 
 msgid "Auto Snapshot Settings"
 msgstr "自動スナップショット設定"
+
+msgid "Administrator read-only system snapshot — exported files are saved as copies."
+msgstr "管理者専用の読み取り専用システムスナップショット — エクスポートされたファイルはコピーとして保存されます。"
+
+msgid "All files"
+msgstr "すべてのファイル"
+
+msgid "Archives"
+msgstr "アーカイブ"
+
+msgid "Audio & Video"
+msgstr "オーディオとビデオ"
+
+msgid "Browse Folder"
+msgstr "フォルダを参照"
+
+msgid "Browse Folder at This Time"
+msgstr "この時点のフォルダを参照"
+
+msgid "Captured {0}"
+msgstr "取得日時 {0}"
+
+msgid "Choose Destination Folder"
+msgstr "保存先フォルダを選択"
+
+msgid "Choose a snapshot version from the timeline to inspect it."
+msgstr "タイムラインからスナップショットのバージョンを選択して確認します。"
+
+msgid "Clear filters"
+msgstr "フィルターをクリア"
+
+msgid "Code & Config"
+msgstr "コードと設定"
+
+msgid "Copy Selected to…"
+msgstr "選択項目をコピー…"
+
+msgid "Copy Selected to… ({0})"
+msgstr "選択項目をコピー… ({0})"
+
+msgid "Could Not Open Folder"
+msgstr "フォルダを開けませんでした"
+
+msgid "Could Not Open Temporary Copy"
+msgstr "一時コピーを開けませんでした"
+
+msgid "Could not load preview from the snapshot."
+msgstr "スナップショットからプレビューを読み込めませんでした。"
+
+msgid "Documents"
+msgstr "ドキュメント"
+
+msgid "Double-click or press Enter to browse this folder."
+msgstr "ダブルクリックまたは Enter キーでこのフォルダを開きます。"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "File Inspector"
+msgstr "ファイルインスペクター"
+
+msgid "File Time Machine"
+msgstr "ファイルタイムマシン"
+
+msgid "Filter by file type"
+msgstr "ファイル種類で絞り込み"
+
+msgid "Finishing recovery…"
+msgstr "復元を完了しています…"
+
+msgid "Folder"
+msgstr "フォルダ"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Images"
+msgstr "画像"
+
+msgid "Inline preview is unavailable for this file type. Use Open Temporary Copy to open it safely."
+msgstr "このファイル形式はインラインプレビューに対応していません。「一時コピーを開く」で安全に確認できます。"
+
+msgid "Live preview loads directly from the read-only snapshot."
+msgstr "ライブプレビューは読み取り専用スナップショットから直接読み込まれます。"
+
+msgid "Loading preview…"
+msgstr "プレビューを読み込み中…"
+
+msgid "Location"
+msgstr "場所"
+
+msgid "Modified"
+msgstr "更新日時"
+
+msgid "Modified {0}"
+msgstr "更新 {0}"
+
+msgid "No matching files"
+msgstr "一致するファイルがありません"
+
+msgid "No regular files or subfolders were recorded here in this snapshot."
+msgstr "このスナップショットには、この場所に通常のファイルやサブフォルダは記録されていません。"
+
+msgid "Open Folder"
+msgstr "フォルダを開く"
+
+msgid "Open Temporary Copy"
+msgstr "一時コピーを開く"
+
+msgid "Open in Files"
+msgstr "ファイルで開く"
+
+msgid "Open this snapshot in File Time Machine to browse, search, preview, and restore files from this folder."
+msgstr "このスナップショットをファイルタイムマシンで開くと、フォルダ内のファイルを閲覧・検索・プレビュー・復元できます。"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Protected snapshot"
+msgstr "保護されたスナップショット"
+
+msgid "Read-only snapshot — existing files are never overwritten automatically."
+msgstr "読み取り専用スナップショット — 既存のファイルが自動的に上書きされることはありません。"
+
+msgid "Recover Folder to…"
+msgstr "フォルダを別場所に復元…"
+
+msgid "Recover to…"
+msgstr "別場所に復元…"
+
+msgid "Recovery cancelled."
+msgstr "復元がキャンセルされました。"
+
+msgid "Recovery failed: {0}"
+msgstr "復元に失敗しました: {0}"
+
+msgid "Recovery stopped · {0} item(s) saved."
+msgstr "復元を停止しました · {0} 件を保存済み。"
+
+msgid "Refresh folder"
+msgstr "フォルダを更新"
+
+msgid "Restore Copy Here"
+msgstr "元の場所にコピーを復元"
+
+msgid "Restore Copy Here ({0})"
+msgstr "元の場所にコピーを復元 ({0})"
+
+msgid "Restore as Copy"
+msgstr "コピーとして復元"
+
+msgid "Restored {0} item(s) safely."
+msgstr "{0} 件を安全に復元しました。"
+
+msgid "Restoring 0 of {0}…"
+msgstr "復元中 0 / {0}…"
+
+msgid "Restoring {0} of {1} · {2}"
+msgstr "復元中 {0} / {1} · {2}"
+
+msgid "Save As…"
+msgstr "名前を付けて保存…"
+
+msgid "Saved {0} item(s) before error: {1}"
+msgstr "エラー発生前に {0} 件を保存しました: {1}"
+
+msgid "Search in folder…"
+msgstr "フォルダ内を検索…"
+
+msgid "Select a file to inspect and preview it."
+msgstr "ファイルを選択すると詳細とプレビューが表示されます。"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Select for recovery"
+msgstr "復元対象として選択"
+
+msgid "Showing preview excerpt"
+msgstr "プレビューの一部を表示中"
+
+msgid "Showing {0} items"
+msgstr "{0} 件を表示中"
+
+msgid "Showing {0} items · {1} selected"
+msgstr "{0} 件を表示中 · {1} 件選択済み"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Some snapshots could not be loaded ({0} damaged metadata entries were ignored)"
+msgstr "一部のスナップショットを読み込めませんでした（破損したメタデータ {0} 件を無視しました）"
+
+msgid "Stop Recovery"
+msgstr "復元を停止"
+
+msgid "Stopping recovery…"
+msgstr "復元を停止しています…"
+
+msgid "The file recovery stopped unexpectedly."
+msgstr "ファイルの復元が予期せず停止しました。"
+
+msgid "This image could not be previewed. Use Open Temporary Copy to view it."
+msgstr "この画像はプレビューできませんでした。「一時コピーを開く」で表示してください。"
+
+msgid "This image is larger than {0}. Use Open Temporary Copy to view it."
+msgstr "この画像は {0} を超えています。「一時コピーを開く」で表示してください。"
+
+msgid "Try a different filename or clear the active type filter."
+msgstr "別のファイル名で検索するか、種類フィルターを解除してください。"
+
+msgid "Version Preview"
+msgstr "バージョンプレビュー"
+
+msgid "Version Timeline"
+msgstr "バージョンタイムライン"
+
+msgid "Your Home directory could not be located."
+msgstr "ホームディレクトリが見つかりませんでした。"
+
+msgid "{0} snapshots"
+msgstr "{0} 件のスナップショット"
+
+msgid "{0} · {1} · {2}"
+msgstr "{0} · {1} · {2}"
+
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
