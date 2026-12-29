@@ -27,6 +27,9 @@ RECOMMENDATION_REASON_TEMPLATES = {
     "native_alternative": N_(
         "For the best stability and system integration on AnduinOS, we recommend using {app} as a native Linux alternative to {target}."
     ),
+    "community_compat": N_(
+        "{target} has no official Linux version. {app} is an unofficial community compatibility wrapper on Flathub."
+    ),
     "web_app": N_(
         "You can use {target} directly in your web browser on AnduinOS without needing a Windows installer."
     ),

@@ -753,11 +753,18 @@
         ]
     },
     {
-        "pattern": "^(photoshop|illustrator).*cs6.*\\.exe$",
-        "target": "Adobe CS6",
+        "pattern": "^photoshop.*cs6.*\\.exe$",
+        "target": "Adobe Photoshop CS6",
         "template": "creative_drm",
-        "app_name": "PlayOnLinux",
-        "app_id": "com.playonlinux.PlayOnLinux4"
+        "app_name": "GIMP",
+        "app_id": "org.gimp.GIMP"
+    },
+    {
+        "pattern": "^illustrator.*cs6.*\\.exe$",
+        "target": "Adobe Illustrator CS6",
+        "template": "creative_drm",
+        "app_name": "Inkscape",
+        "app_id": "org.inkscape.Inkscape"
     },
     {
         "pattern": "^vegas.*pro.*\\.exe$",
@@ -927,14 +934,14 @@
     {
         "pattern": "^robloxplayerlauncher.*\\.exe$",
         "target": "Roblox Player Launcher",
-        "template": "native_alternative",
+        "template": "community_compat",
         "app_name": "Sober",
         "app_id": "org.vinegarhq.Sober"
     },
     {
         "pattern": "^robloxstudiolauncher.*\\.exe$",
         "target": "Roblox Studio Launcher",
-        "template": "native_alternative",
+        "template": "community_compat",
         "app_name": "Vinegar",
         "app_id": "org.vinegarhq.Vinegar"
     },
