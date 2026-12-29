@@ -932,8 +932,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return self._split_view
 
     def _build_step1_intro(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=640)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        clamp = Adw.Clamp(maximum_size=640, tightening_threshold=640)
+        clamp.set_valign(Gtk.Align.CENTER)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER, vexpand=False)
         box.set_margin_top(6)
         box.set_margin_bottom(10)
         box.set_margin_start(28)
@@ -967,6 +968,8 @@ class KioskWindow(Adw.ApplicationWindow):
         grid = Gtk.Grid()
         grid.set_column_homogeneous(True)
         grid.set_row_homogeneous(True)
+        grid.set_vexpand(False)
+        grid.set_valign(Gtk.Align.START)
         grid.set_row_spacing(12)
         grid.set_column_spacing(12)
         grid.set_margin_top(10)
@@ -1032,8 +1035,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step2_mode(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(24)
         box.set_margin_start(28)
@@ -1134,6 +1138,9 @@ class KioskWindow(Adw.ApplicationWindow):
         preset_grid.set_row_homogeneous(True)
         preset_grid.set_column_spacing(10)
         preset_grid.set_row_spacing(10)
+        preset_grid.set_vexpand(False)
+        preset_grid.set_valign(Gtk.Align.START)
+        self._preset_grid = preset_grid
 
         for idx, preset in enumerate(PRESETS):
             card = _make_preset_card(preset, compact=True)
@@ -1256,8 +1263,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step3_launch_type(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(20)
         box.set_margin_start(28)
@@ -1327,6 +1335,9 @@ class KioskWindow(Adw.ApplicationWindow):
         launch_grid.set_row_homogeneous(True)
         launch_grid.set_column_spacing(10)
         launch_grid.set_row_spacing(10)
+        launch_grid.set_vexpand(False)
+        launch_grid.set_valign(Gtk.Align.START)
+        self._launch_grid = launch_grid
 
         for idx, (key, title, subtitle, svg_name, fallback_icon) in enumerate(LAUNCH_CARDS):
             card = _make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=False)
@@ -1337,8 +1348,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step4_launch_config(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(24)
         box.set_margin_start(28)
@@ -1587,8 +1599,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step5_finish(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(4)
         box.set_margin_bottom(16)
         box.set_margin_start(28)

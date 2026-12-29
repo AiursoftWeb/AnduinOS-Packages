@@ -75,6 +75,9 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(len(win._preset_buttons), 4)
             self.assertEqual(len(win._launch_buttons), 8)
             self.assertTrue(win._preset_buttons[win.cfg.preset].has_css_class("is-selected"))
+            # Card grids must never stretch vertically when window is maximized/fullscreened
+            self.assertFalse(win._preset_grid.get_vexpand())
+            self.assertFalse(win._launch_grid.get_vexpand())
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
