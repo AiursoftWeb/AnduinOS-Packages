@@ -313,14 +313,19 @@ class SoftwareSourceUiTests(unittest.TestCase):
                         self.assertFalse(window.mirror_button.get_sensitive())
                         thread_type.return_value.start.assert_called_once()
                         current.return_value = selected
-                        with patch.object(
-                            window, "_run_helper", return_value=(0, "")
-                        ) as helper:
+                        with (
+                            patch.object(
+                                window, "_run_helper", return_value=(0, "")
+                            ) as helper,
+                            patch.object(
+                                window, "_simulate_upgrade_count", return_value=0
+                            ),
+                        ):
                             window._switch_worker(selected)
                         helper.assert_called_once_with("switch-mirror", selected)
                         self.assertEqual(
                             window.status.get_label(),
-                            translate("✓ Mirror switched and system updated."),
+                            translate("✓ Mirror switched and package lists refreshed."),
                         )
                         self.assertEqual(
                             window.current_source.get_label(),
@@ -340,6 +345,7 @@ class SoftwareSourceUiTests(unittest.TestCase):
         with (
             patch.object(self.ui, "current_mirror", return_value=selected),
             patch.object(self.window, "_run_helper", return_value=(0, "")),
+            patch.object(self.window, "_simulate_upgrade_count", return_value=0),
             patch.object(
                 self.ui.GLib, "idle_add",
                 side_effect=lambda callback, *args: callback(*args),
@@ -420,6 +426,7 @@ class SoftwareSourceUiTests(unittest.TestCase):
         with (
             patch.object(self.ui, "current_mirror", return_value=selected),
             patch.object(self.window, "_run_helper", return_value=(0, "ok")),
+            patch.object(self.window, "_simulate_upgrade_count", return_value=0),
             patch.object(self.window, "_show_toast") as toast,
             patch.object(
                 self.ui.GLib, "idle_add",
@@ -440,7 +447,7 @@ class SoftwareSourceUiTests(unittest.TestCase):
         self.assertFalse(self.window.status_icon.get_visible())
         self.assertTrue(self.window.output_expander.get_visible())
         self.assertFalse(self.window.output_expander.get_expanded())
-        toast.assert_called_once_with(self.ui._("✓ Mirror switched and system updated."))
+        toast.assert_called_once_with(self.ui._("✓ Mirror switched and package lists refreshed."))
 
         # Same clear completion feedback for Flathub switch (adds checkmark icon)
         self.window.output_expander.set_visible(True)
@@ -551,6 +558,75 @@ class SoftwareSourceUiTests(unittest.TestCase):
         self.assertEqual(
             self.window.status.get_label(),
             self.ui._("✓ System is up to date."),
+        )
+
+    def test_mirror_switch_recomputes_available_updates_from_refreshed_cache(self):
+        selected = self.ui.MIRRORS[1]
+        with (
+            patch.object(self.ui, "current_mirror", return_value=selected),
+            patch.object(self.window, "_run_helper", return_value=(0, "")),
+            patch.object(
+                self.ui.subprocess,
+                "run",
+                return_value=subprocess.CompletedProcess(
+                    [],
+                    0,
+                    "4 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.\n",
+                    "",
+                ),
+            ) as run,
+            patch.object(self.window, "_show_toast") as toast,
+            patch.object(
+                self.ui.GLib,
+                "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._switch_worker(selected)
+
+        self.assertEqual(
+            run.call_args.args[0],
+            ["/usr/bin/apt-get", "--simulate", "dist-upgrade"],
+        )
+        self.assertTrue(self.window._updates_available)
+        self.assertEqual(
+            self.window.update_button.get_label().strip(),
+            self.ui._("  Install Updates  ").strip(),
+        )
+        self.assertEqual(
+            self.window.status.get_label(),
+            self.ui._("✓ Mirror switched and package lists refreshed."),
+        )
+        toast.assert_called_once_with(
+            self.ui._("✓ Mirror switched and package lists refreshed.")
+        )
+
+        # Simulation failure falls back safely without failing the mirror switch.
+        with (
+            patch.object(self.ui, "current_mirror", return_value=selected),
+            patch.object(self.window, "_run_helper", return_value=(0, "")),
+            patch.object(
+                self.ui.subprocess,
+                "run",
+                side_effect=OSError("apt unavailable"),
+            ),
+            patch.object(self.window, "_show_toast"),
+            patch.object(
+                self.ui.GLib,
+                "idle_add",
+                side_effect=lambda callback, *args: callback(*args),
+            ),
+        ):
+            self.window._switch_worker(selected)
+
+        self.assertFalse(self.window._updates_available)
+        self.assertEqual(
+            self.window.update_button.get_label().strip(),
+            self.ui._("  Check for Updates  ").strip(),
+        )
+        self.assertEqual(
+            self.window.status.get_label(),
+            self.ui._("✓ Mirror switched and package lists refreshed."),
         )
 
 
