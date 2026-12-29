@@ -954,12 +954,43 @@ textview.updates-log-view text {
   font-size: 11.5px;
 }
 .badge-updates-alert {
-  background-color: var(--store-accent);
-  color: #ffffff;
+  background-color: color-mix(in srgb, var(--store-accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--store-accent-text) 42%, transparent);
+  color: var(--store-accent-text);
   border-radius: 999px;
   padding: 1px 8px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
+}
+window.store-window.store-light .badge-updates-alert {
+  background-color: color-mix(in srgb, var(--store-accent) 14%, rgba(255, 255, 255, 0.72));
+  border-color: color-mix(in srgb, var(--store-accent) 36%, transparent);
+  color: var(--store-accent-text);
+}
+button.updates-reboot-btn {
+  background-color: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  border-radius: 999px;
+  padding: 4px 14px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+button.updates-reboot-btn:hover {
+  background-color: rgba(245, 158, 11, 0.26);
+  border-color: rgba(251, 191, 36, 0.62);
+}
+window.store-window.store-light button.updates-reboot-btn {
+  background-color: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.36);
+  color: #92400e;
+}
+window.store-window.store-light button.updates-reboot-btn:hover {
+  background-color: rgba(217, 119, 6, 0.20);
+  border-color: rgba(217, 119, 6, 0.54);
 }
 """
 

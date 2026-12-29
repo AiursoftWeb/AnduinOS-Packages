@@ -122,6 +122,24 @@ class UpdatesPageBuilder:
         sys_count = sys_status.update_count if sys_status is not None else 0
         fp_count = len(updatable_apps)
 
+        # GNOME HIG visual calm: at most ONE solid primary accent button on the entire Updates page.
+        # Priority: 1) Update System (APT) -> 2) Update Apps (Flatpak) -> 3) Restart Now (when updates done).
+        sys_actionable = (
+            sys_status is not None
+            and sys_count > 0
+            and not sys_prog.active
+            and not sys_status.apt_busy
+        )
+        fp_actionable = fp_count > 0 and not self._is_fp_updating_all()
+        if sys_actionable:
+            primary_cta = "system"
+        elif fp_actionable:
+            primary_cta = "apps"
+        elif sys_status is not None and sys_status.reboot_required and sys_count == 0 and fp_count == 0:
+            primary_cta = "reboot"
+        else:
+            primary_cta = ""
+
         # 1. Top Unified Summary Bar (ONLY one clear Check for Updates button)
         container.append(
             self._build_top_bar(
@@ -135,7 +153,7 @@ class UpdatesPageBuilder:
 
         # 2. Prominent Restart Required Banner (shown whenever /var/run/reboot-required exists)
         if sys_status is not None and sys_status.reboot_required:
-            container.append(self._build_reboot_banner(sys_status))
+            container.append(self._build_reboot_banner(sys_status, is_primary=(primary_cta == "reboot")))
 
         # 3. Section A: System Updates (APT) — dedicated Update System button + Btrfs + Auto Security toggle
         container.append(
@@ -144,6 +162,7 @@ class UpdatesPageBuilder:
                 loading=sys_loading,
                 has_error=sys_error,
                 progress=sys_prog,
+                is_primary=(primary_cta == "system"),
             )
         )
 
@@ -152,6 +171,7 @@ class UpdatesPageBuilder:
             self._build_flatpak_updates_card(
                 installed_count=len(installed_apps),
                 updatable_apps=updatable_apps,
+                is_primary=(primary_cta == "apps"),
             )
         )
 
@@ -281,7 +301,7 @@ class UpdatesPageBuilder:
         card.append(row)
         return card
 
-    def _build_reboot_banner(self, status: SystemUpdateSnapshot) -> Gtk.Widget:
+    def _build_reboot_banner(self, status: SystemUpdateSnapshot, *, is_primary: bool = False) -> Gtk.Widget:
         card = Gtk.Box()
         card.add_css_class("updates-reboot-banner")
         row = Gtk.Box(spacing=14)
@@ -311,7 +331,7 @@ class UpdatesPageBuilder:
         row.append(tc)
 
         rb_btn = Gtk.Button(label=_("Restart Now"))
-        rb_btn.add_css_class("btn-primary-pill")
+        rb_btn.add_css_class("btn-primary-pill" if is_primary else "updates-reboot-btn")
         rb_btn.set_valign(Gtk.Align.CENTER)
         rb_btn.connect("clicked", lambda _b: self.on_request_reboot())
         row.append(rb_btn)
@@ -326,6 +346,7 @@ class UpdatesPageBuilder:
         loading: bool,
         has_error: bool,
         progress: SystemUpgradeProgress,
+        is_primary: bool = True,
     ) -> Gtk.Widget:
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         card.add_css_class("glass-card")
@@ -391,7 +412,7 @@ class UpdatesPageBuilder:
             act_btn.set_tooltip_text(_("Another package operation is currently in progress."))
         elif sys_status is not None and sys_status.update_count > 0:
             act_btn = Gtk.Button(label=_("Update System"))
-            act_btn.add_css_class("btn-primary-pill")
+            act_btn.add_css_class("btn-primary-pill" if is_primary else "btn-get-soft")
             act_btn.set_sensitive(not loading)
             act_btn.connect("clicked", lambda _b: self.on_upgrade_system())
         else:
@@ -724,6 +745,7 @@ class UpdatesPageBuilder:
         *,
         installed_count: int,
         updatable_apps: list[AppEntry],
+        is_primary: bool = False,
     ) -> Gtk.Widget:
         checking = self._is_checking_fp()
         updating_all = self._is_fp_updating_all()
@@ -788,7 +810,7 @@ class UpdatesPageBuilder:
         else:
             btn_lbl = _("Update Apps")
         upd_btn = Gtk.Button(label=btn_lbl)
-        upd_btn.add_css_class("btn-primary-pill" if (update_count > 0 and not updating_all) else "btn-get-soft")
+        upd_btn.add_css_class("btn-primary-pill" if (is_primary and update_count > 0 and not updating_all) else "btn-get-soft")
         upd_btn.set_sensitive(not checking and not updating_all and not up_to_date)
         upd_btn.set_valign(Gtk.Align.CENTER)
         upd_btn.connect("clicked", lambda _b: self.on_update_all_flatpaks())
@@ -855,7 +877,7 @@ class UpdatesPageBuilder:
             act_wrap.append(pill)
         else:
             ub = Gtk.Button(label=_("Update"))
-            ub.add_css_class("btn-primary-pill")
+            ub.add_css_class("btn-get-soft")
             ub.set_sensitive(not updating_all)
             ub.connect("clicked", lambda _b, a=app: self.on_update_app(a))
             act_wrap.append(ub)

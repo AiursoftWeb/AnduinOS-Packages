@@ -276,6 +276,16 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
             self.assertIn("Show all 12 packages", buttons)
             # Never a combined "Update All" top button
             self.assertNotIn("Update All", buttons)
+            # GNOME HIG calm visual hierarchy: strictly at most ONE primary accent CTA per screen!
+            primary_buttons = [
+                b.get_label()
+                for b in _walk_widgets(win.content_box)
+                if isinstance(b, Gtk.Button) and b.has_css_class("btn-primary-pill")
+            ]
+            self.assertEqual(primary_buttons, ["Update System"])
+            self.assertTrue(buttons["Restart Now"].has_css_class("updates-reboot-btn"))
+            self.assertTrue(buttons["Update Apps (1)"].has_css_class("btn-get-soft"))
+            self.assertTrue(buttons["Update"].has_css_class("btn-get-soft"))
 
             labels = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
             self.assertIn("Restart Required to Complete Updates", labels)
@@ -377,6 +387,34 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
             self.assertEqual(win.updates_badge.get_text(), "!")
             labels = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
             self.assertIn("Restart Required to Complete Updates", labels)
+            # When 0 updates remain and reboot is required, Restart Now becomes the sole primary CTA
+            primary_after = [
+                b.get_label()
+                for b in _walk_widgets(win.content_box)
+                if isinstance(b, Gtk.Button) and b.has_css_class("btn-primary-pill")
+            ]
+            self.assertEqual(primary_after, ["Restart Now"])
+        finally:
+            win.close()
+            _pump()
+            engine.close()
+
+    def test_single_primary_cta_rotates_to_update_apps_when_system_up_to_date(self) -> None:
+        snap = _sample_snapshot(pkg_count=0, security_count=0, reboot_required=True)
+        engine = _StubUpdatesEngine(self.tmp_path / "fp-only", snapshot=snap, with_flatpak_update=True)
+        win = StoreWindow(self.app, engine=engine, auto_load=False, initial_page="updates")
+        try:
+            win._system_updates = snap
+            win._system_updates_loaded_at = 9e9
+            win._updates_checked = True
+            win._render_current()
+            _pump()
+            primary = [
+                b.get_label()
+                for b in _walk_widgets(win.content_box)
+                if isinstance(b, Gtk.Button) and b.has_css_class("btn-primary-pill")
+            ]
+            self.assertEqual(primary, ["Update Apps (1)"])
         finally:
             win.close()
             _pump()
