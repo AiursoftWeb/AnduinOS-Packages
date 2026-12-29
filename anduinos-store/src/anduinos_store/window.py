@@ -714,7 +714,7 @@ class StoreWindow(Adw.ApplicationWindow):
             )
             return False
 
-        self._appstream_sync_error = err or (_("No applications were returned by the configured remotes.") if ok else "")
+        self._appstream_sync_error = err if not ok else ""
         self.footer_lbl.set_text(_("Flathub · %s apps") % "0")
         self._flush_pending_requests()
         if not self.search_entry.get_text().strip() and (

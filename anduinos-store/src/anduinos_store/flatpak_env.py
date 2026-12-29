@@ -186,7 +186,34 @@ class FlatpakEnvironment:
                 last_err = str(exc)
                 continue
             if proc.returncode == 0:
-                any_ok = True
+                # `flatpak update --appstream` prints localized `...: Error updating appstream2: ...`
+                # to stderr while still exiting 0 when offline or unable to reach the remote.
+                stderr_lines = [ln.strip() for ln in (proc.stderr or "").splitlines() if ln.strip()]
+                stdout_err = [
+                    ln.strip()
+                    for ln in (proc.stdout or "").splitlines()
+                    if "error updating" in ln.lower() or ln.strip().lower().startswith("error:")
+                ]
+                soft_err = ""
+                for ln in reversed(stderr_lines + stdout_err):
+                    low = ln.lower()
+                    if "error updating appstream" in low:
+                        # Hide low-level half-English libostree ref jargon (`appstream2/x86_64`) behind clean localized copy
+                        soft_err = _("Could not download the Flathub catalog.")
+                        break
+                    if (
+                        "error updating" in low
+                        or low.startswith("error:")
+                        or "unable to" in low
+                        or "could not" in low
+                        or "failed" in low
+                    ):
+                        soft_err = ln[:180]
+                        break
+                if soft_err:
+                    last_err = soft_err
+                else:
+                    any_ok = True
             else:
                 raw = (proc.stderr or proc.stdout or "").strip()
                 lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
