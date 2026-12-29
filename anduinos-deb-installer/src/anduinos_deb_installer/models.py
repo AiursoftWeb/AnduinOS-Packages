@@ -31,6 +31,7 @@ class DebReport:
     host_architecture: str = ""
     supported_architectures: tuple[str, ...] = ()
     installed_version: str = ""
+    is_protected: bool = False
     summary: str = ""
     description: str = ""
     maintainer: str = ""

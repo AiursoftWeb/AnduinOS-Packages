@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+"""Authorized Polkit helper entry point for `anduinos-deb-installer`."""
+
+from anduinos_deb_installer.privileged import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

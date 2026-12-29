@@ -245,4 +245,20 @@ window.deb-installer.deb-light {
 .deb-installer .deb-footer-note {
   opacity: 0.65;
 }
+
+/* Live Progress Bar & Monospace APT Log */
+.deb-installer progressbar.deb-progress-bar trough {
+  min-height: 7px;
+  border-radius: 999px;
+  background-color: var(--deb-well-bg);
+}
+.deb-installer progressbar.deb-progress-bar progress {
+  min-height: 7px;
+  border-radius: 999px;
+}
+.deb-installer textview.deb-log-view,
+.deb-installer textview.deb-log-view text {
+  background-color: transparent;
+  font-size: 11.5px;
+}
 """

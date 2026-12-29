@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pathlib
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -16,6 +17,7 @@ from gi.repository import GLib, Gtk
 
 from anduinos_deb_installer.i18n import reload_translations
 from anduinos_deb_installer.models import DebReport, PackageChange
+from anduinos_deb_installer.runner import DebTransactionRunner, TransactionResult
 from anduinos_deb_installer.window import DebInstallerApplication, DebInstallerWindow
 
 PKG_ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -201,9 +203,33 @@ class DebInstallerGuiTests(unittest.TestCase):
             self.assertNotIn("未安装", labels)
 
             assert win.primary_btn is not None
-            win.primary_btn.emit("clicked")
+            # Verify Step 11 transaction progress -> success result flow (with snapshot badge & Open button)
+            win.show_progress(
+                "demo-pkg",
+                "正在安装 demo-pkg…",
+                fraction=0.68,
+                cancellable=False,
+                log_lines=("Unpacking demo-pkg (1.0-1) ...",),
+            )
             _pump()
-            self.assertIsNotNone(win._active_toast)
+            self.assertEqual(win.stack.get_visible_child_name(), "progress")
+            self.assertFalse(win.open_btn.get_visible())
+
+            win.show_result(
+                TransactionResult(
+                    ok=True,
+                    action="install",
+                    package_name="demo-pkg",
+                    snapshot_id="snap-test-1234",
+                    launch_desktop="demo.desktop",
+                    log_lines=("Setting up demo-pkg (1.0-1) ...",),
+                )
+            )
+            _pump()
+            self.assertEqual(win.stack.get_visible_child_name(), "result")
+            res_labels = " ".join(_collect_labels(win))
+            self.assertIn("已保存系统快照", res_labels)
+            self.assertIn("打开", res_labels)
 
             win.destroy()
             _pump()
@@ -287,6 +313,91 @@ class DebInstallerGuiTests(unittest.TestCase):
         w2 = self.app._ensure_window()
         self.assertIsNot(w1, w2)
         w2.destroy()
+        _pump()
+
+    def test_reinstall_uninstall_button_and_async_transaction_lifecycle(self) -> None:
+        # 1. Reinstall non-protected package shows Uninstall secondary button; protected package hides it
+        win = DebInstallerWindow(self.app, color_scheme="dark")
+        win.present()
+        _pump()
+
+        rep_reinst = DebReport(
+            file_path="/tmp/demo_1.0_all.deb",
+            file_name="demo_1.0_all.deb",
+            file_size_bytes=2048,
+            status="reinstall",
+            package_name="demo-app",
+            version="1.0-1",
+            installed_version="1.0-1",
+            is_protected=False,
+            architecture="all",
+            sha256="c" * 64,
+        )
+        win.load_report(rep_reinst)
+        _pump()
+        self.assertIsNotNone(win.uninstall_btn)
+
+        rep_prot = DebReport(
+            file_path="/tmp/bash_5.3_amd64.deb",
+            file_name="bash_5.3_amd64.deb",
+            file_size_bytes=2048,
+            status="reinstall",
+            package_name="bash",
+            version="5.3-1",
+            installed_version="5.3-1",
+            is_protected=True,
+            architecture="amd64",
+            sha256="d" * 64,
+        )
+        win.load_report(rep_prot)
+        _pump()
+        self.assertIsNone(win.uninstall_btn)
+        win.destroy()
+        _pump()
+
+        # 2. Live injected DebTransactionRunner: progress events -> result page; auth cancel (126) -> review page
+        ok_script = (
+            "import json; "
+            "print(json.dumps({'type':'snapshot','transaction_id':'tx-ok','percent':34,'cancellable':False}), flush=True); "
+            "print(json.dumps({'type':'progress','phase':'installing','package':'demo-app','percent':90,'cancellable':False}), flush=True); "
+            "print(json.dumps({'type':'done','ok':True,'returncode':0,'package':'demo-app','snapshot_id':'tx-ok','launch_desktop':''}), flush=True)"
+        )
+        runner_ok = DebTransactionRunner(command_override=lambda _a, _r: [sys.executable, "-c", ok_script])
+        win_tx = DebInstallerWindow(self.app, color_scheme="dark", runner=runner_ok)
+        win_tx.present()
+        win_tx.load_report(rep_reinst)
+        _pump()
+        assert win_tx.primary_btn is not None
+        win_tx.primary_btn.emit("clicked")
+        for _ in range(60):
+            _pump(20)
+            if win_tx.stack.get_visible_child_name() == "result":
+                break
+            time.sleep(0.02)
+        self.assertEqual(win_tx.stack.get_visible_child_name(), "result")
+        assert win_tx.last_result is not None
+        self.assertTrue(win_tx.last_result.ok)
+        self.assertEqual(win_tx.last_result.snapshot_id, "tx-ok")
+        win_tx.destroy()
+        _pump()
+
+        # Polkit dismissal (rc=126) cleanly returns to review page with zero error
+        runner_cancel = DebTransactionRunner(command_override=lambda _a, _r: [sys.executable, "-c", "import sys; sys.exit(126)"])
+        win_c = DebInstallerWindow(self.app, color_scheme="dark", runner=runner_cancel)
+        win_c.present()
+        win_c.load_report(rep_reinst)
+        _pump()
+        assert win_c.primary_btn is not None
+        win_c.primary_btn.emit("clicked")
+        for _ in range(60):
+            _pump(20)
+            if not win_c._tx_active and win_c.stack.get_visible_child_name() == "review":
+                break
+            time.sleep(0.02)
+        self.assertEqual(win_c.stack.get_visible_child_name(), "review")
+        assert win_c.last_result is not None
+        self.assertTrue(win_c.last_result.cancelled)
+        win_c.destroy()
         _pump()
 
 

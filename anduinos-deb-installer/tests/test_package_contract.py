@@ -28,9 +28,23 @@ class DebInstallerPackageContractTests(unittest.TestCase):
         for inc in root.findall(".//IncludeFile"):
             self.assertEqual(inc.get("Mode"), "644", f"Missing Mode=644 on {inc.get('Include')}")
 
-        # Both postinst and prerm must be wired
+        # Both postinst and prerm must be wired, plus Polkit helper & policy
         self.assertIsNotNone(root.find(".//PostInstallScript"))
         self.assertIsNotNone(root.find(".//PreRemoveScript"))
+        scripts = {el.get("Target", "") for el in root.findall(".//IncludeScript")}
+        self.assertIn("/usr/libexec/anduinos-deb-installer-helper", scripts)
+        files = {el.get("Target", "") for el in root.findall(".//IncludeFile")}
+        self.assertIn("/usr/share/polkit-1/actions/com.anduinos.DebInstaller.policy", files)
+
+        policy_xml = ET.parse(PKG_ROOT / "data" / "com.anduinos.DebInstaller.policy").getroot()
+        action = policy_xml.find(".//action")
+        self.assertIsNotNone(action)
+        assert action is not None
+        self.assertEqual(action.get("id"), "com.anduinos.DebInstaller.manage")
+        annot = action.find(".//annotate[@key='org.freedesktop.policykit.exec.path']")
+        self.assertIsNotNone(annot)
+        assert annot is not None
+        self.assertEqual(annot.text, "/usr/libexec/anduinos-deb-installer-helper")
 
     def test_desktop_entry_matches_mimeapps_and_validates(self) -> None:
         desktop = PKG_ROOT / "data" / "com.anduinos.DebInstaller.desktop"
