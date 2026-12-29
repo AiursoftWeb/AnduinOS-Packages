@@ -1,6 +1,9 @@
 (() => {
   const CLS = "anduinos-kiosk-fs-video";
+  const IDLE_CLS = "anduinos-kiosk-idle-cursor";
   const STYLE_ID = "anduinos-kiosk-fs-style";
+  const IDLE_STYLE_ID = "anduinos-kiosk-idle-cursor-style";
+  const IDLE_MS = 3000;
 
   const CSS = `
     html:has(.${CLS}),
@@ -101,4 +104,29 @@
   observer.observe(document.documentElement, { childList: true, subtree: true });
   setInterval(sync, 1000);
   sync();
+
+  // Auto-hide cursor in-place after 3s of pointer inactivity (zero OSD wake-up)
+  if (!document.getElementById(IDLE_STYLE_ID)) {
+    const idleStyle = document.createElement("style");
+    idleStyle.id = IDLE_STYLE_ID;
+    idleStyle.textContent = `
+      html.${IDLE_CLS},
+      html.${IDLE_CLS} * {
+        cursor: none !important;
+      }
+    `;
+    (document.head || document.documentElement).appendChild(idleStyle);
+  }
+  let idleTimer = null;
+  function resetIdleCursor() {
+    document.documentElement.classList.remove(IDLE_CLS);
+    if (idleTimer !== null) clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      document.documentElement.classList.add(IDLE_CLS);
+    }, IDLE_MS);
+  }
+  for (const ev of ["mousemove", "pointermove", "mousedown", "wheel"]) {
+    window.addEventListener(ev, resetIdleCursor, { passive: true, capture: true });
+  }
+  resetIdleCursor();
 })();

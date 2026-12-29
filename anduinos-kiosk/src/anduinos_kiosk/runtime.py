@@ -22,6 +22,7 @@ import subprocess
 import sys
 import threading
 import time
+from typing import Any, Callable
 
 from .config import (
     CONFIG_PATH,
@@ -495,15 +496,138 @@ def _serve_control_socket() -> None:
                 conn.sendall(json.dumps({"ok": False, "error": str(exc)}).encode())
 
 
+CURSOR_IDLE_TIMEOUT_SEC = 3.0
+CURSOR_PARK_DEVICE_NAME = "anduinos-kiosk-cursor-park"
+CURSOR_PARK_STEPS = 4
+CURSOR_PARK_STEP_DELTA = 2048
+
+
+class IdleCursorParker:
+    """Track pointer inactivity and park the Wayland cursor cleanly once per idle window."""
+
+    def __init__(
+        self,
+        *,
+        enabled: bool,
+        park_fn: Callable[[], None],
+        timeout_sec: float = CURSOR_IDLE_TIMEOUT_SEC,
+        now: float | None = None,
+    ) -> None:
+        self.enabled = enabled
+        self._park_fn = park_fn
+        self.timeout_sec = timeout_sec
+        self.last_activity = time.monotonic() if now is None else now
+        self.parked = False
+        self._session_marker: float | None = None
+
+    def note_activity(self, *, now: float | None = None) -> None:
+        self.last_activity = time.monotonic() if now is None else now
+        self.parked = False
+
+    def note_session_marker(self, marker: float | None, *, now: float | None = None) -> None:
+        """Reset idle timer when a new Wayland Kiosk session appears so its boot cursor parks."""
+        if marker is None or marker == self._session_marker:
+            return
+        self._session_marker = marker
+        self.last_activity = time.monotonic() if now is None else now
+        self.parked = False
+
+    def maybe_park(self, *, now: float | None = None) -> bool:
+        if not self.enabled or self.parked:
+            return False
+        cur = time.monotonic() if now is None else now
+        if cur - self.last_activity < self.timeout_sec:
+            return False
+        self._park_fn()
+        self.parked = True
+        return True
+
+
+def is_physical_pointer_device(name: str, caps: dict[int, Any]) -> bool:
+    """Return True if an evdev capability map describes a physical pointer (not our virtual mouse)."""
+    if name == CURSOR_PARK_DEVICE_NAME:
+        return False
+    # EV_REL = 2, REL_X = 0, REL_Y = 1; EV_ABS = 3, ABS_X = 0, ABS_Y = 1
+    rel_codes = caps.get(2, [])
+    if 0 in rel_codes and 1 in rel_codes:
+        return True
+    abs_entries = caps.get(3, [])
+    abs_codes = {item[0] if isinstance(item, tuple) else item for item in abs_entries}
+    if 0 in abs_codes and 1 in abs_codes:
+        return True
+    return False
+
+
+def _latest_session_env_mtime() -> float | None:
+    best: float | None = None
+    for p in glob.glob("/run/user/*/anduinos-kiosk-env.json"):
+        try:
+            mt = Path(p).stat().st_mtime
+            if best is None or mt > best:
+                best = mt
+        except OSError:
+            continue
+    return best
+
+
+def _create_cursor_park_uinput():
+    """Create a virtual relative pointer device for parking the Wayland cursor off-screen."""
+    import evdev
+    from evdev import ecodes
+
+    if not Path("/dev/uinput").exists():
+        subprocess.run(["modprobe", "uinput"], check=False)
+    try:
+        return evdev.UInput(
+            {
+                ecodes.EV_REL: [ecodes.REL_X, ecodes.REL_Y],
+                ecodes.EV_KEY: [ecodes.BTN_LEFT],
+            },
+            name=CURSOR_PARK_DEVICE_NAME,
+        )
+    except Exception as exc:
+        print(f"hotkeyd: unable to initialize uinput cursor parker: {exc}", file=sys.stderr, flush=True)
+        return None
+
+
+def _park_cursor_via_uinput(ui) -> None:
+    """Push the pointer smoothly to the bottom-right corner across any monitor resolution."""
+    if ui is None:
+        return
+    from evdev import ecodes
+
+    try:
+        for _ in range(CURSOR_PARK_STEPS):
+            ui.write(ecodes.EV_REL, ecodes.REL_X, CURSOR_PARK_STEP_DELTA)
+            ui.write(ecodes.EV_REL, ecodes.REL_Y, CURSOR_PARK_STEP_DELTA)
+            ui.syn()
+            time.sleep(0.005)
+    except Exception as exc:
+        print(f"hotkeyd: cursor park write failed: {exc}", file=sys.stderr, flush=True)
+
+
 def run_hotkeyd() -> int:
-    """Watch evdev keyboards for Ctrl+Shift+F9 and serve exit verification socket."""
+    """Watch evdev keyboards for Ctrl+Shift+F9, serve exit socket, and auto-hide idle cursor."""
     import evdev
     from evdev import ecodes
 
     threading.Thread(target=_serve_control_socket, daemon=True).start()
 
+    cfg = load_public_config()
+    hide_cursor_enabled = bool(cfg and cfg.behavior.hide_cursor)
+    park_uinput = _create_cursor_park_uinput() if hide_cursor_enabled else None
+    parker = IdleCursorParker(
+        enabled=hide_cursor_enabled and park_uinput is not None,
+        park_fn=lambda: _park_cursor_via_uinput(park_uinput),
+    )
+    if parker.enabled:
+        print(
+            f"Auto-hide mouse cursor enabled ({CURSOR_IDLE_TIMEOUT_SEC:.0f}s idle -> corner park)",
+            flush=True,
+        )
+
     sel = selectors.DefaultSelector()
-    devices: dict[str, evdev.InputDevice] = {}
+    devices: dict[str, tuple[evdev.InputDevice, bool, bool]] = {}
 
     def refresh_devices() -> None:
         for path in sorted(glob.glob("/dev/input/event*")):
@@ -512,41 +636,65 @@ def run_hotkeyd() -> int:
             try:
                 dev = evdev.InputDevice(path)
                 caps = dev.capabilities()
-                if ecodes.EV_KEY in caps and ecodes.KEY_F9 in caps[ecodes.EV_KEY]:
-                    devices[path] = dev
-                    sel.register(dev, selectors.EVENT_READ)
-                    print(f"Watching keyboard: {path} ({dev.name})", flush=True)
+                is_kbd = ecodes.EV_KEY in caps and ecodes.KEY_F9 in caps[ecodes.EV_KEY]
+                is_ptr = parker.enabled and is_physical_pointer_device(dev.name, caps)
+                if is_kbd or is_ptr:
+                    devices[path] = (dev, is_kbd, is_ptr)
+                    sel.register(dev, selectors.EVENT_READ, data=(is_kbd, is_ptr))
+                    roles = "+".join(r for r, flag in (("keyboard", is_kbd), ("pointer", is_ptr)) if flag)
+                    print(f"Watching {roles}: {path} ({dev.name})", flush=True)
+                else:
+                    dev.close()
             except Exception:
                 continue
 
     refresh_devices()
     pressed: set[int] = set()
     last_trigger = 0.0
+    last_refresh = time.monotonic()
+    pointer_btn_codes = {ecodes.BTN_LEFT, ecodes.BTN_RIGHT, ecodes.BTN_MIDDLE}
 
-    while True:
-        events = sel.select(timeout=2.0)
-        if not events:
-            refresh_devices()
-            continue
-        for key, _ in events:
-            dev = key.fileobj
+    try:
+        while True:
+            events = sel.select(timeout=0.5)
+            now = time.monotonic()
+            if parker.enabled:
+                parker.note_session_marker(_latest_session_env_mtime(), now=now)
+            if now - last_refresh >= 2.0:
+                refresh_devices()
+                last_refresh = now
+            for key, _ in events:
+                dev = key.fileobj
+                is_kbd, is_ptr = key.data
+                try:
+                    for ev in dev.read():
+                        if is_ptr and (
+                            ev.type in (ecodes.EV_REL, ecodes.EV_ABS)
+                            or (ev.type == ecodes.EV_KEY and ev.code in pointer_btn_codes)
+                        ):
+                            parker.note_activity(now=now)
+                        if is_kbd and ev.type == ecodes.EV_KEY:
+                            if ev.value in (1, 2):
+                                pressed.add(ev.code)
+                            elif ev.value == 0:
+                                pressed.discard(ev.code)
+                            ctrl = ecodes.KEY_LEFTCTRL in pressed or ecodes.KEY_RIGHTCTRL in pressed
+                            shift = ecodes.KEY_LEFTSHIFT in pressed or ecodes.KEY_RIGHTSHIFT in pressed
+                            if ctrl and shift and ecodes.KEY_F9 in pressed and (now - last_trigger > 2.0):
+                                last_trigger = now
+                                print("Ctrl+Shift+F9 triggered — spawning exit dialog", flush=True)
+                                _spawn_exit_dialog()
+                except OSError:
+                    sel.unregister(dev)
+                    devices.pop(dev.path, None)
+            if parker.maybe_park(now=time.monotonic()):
+                print("Pointer idle 3s — parked cursor off-screen", flush=True)
+    finally:
+        if park_uinput is not None:
             try:
-                for ev in dev.read():
-                    if ev.type != ecodes.EV_KEY:
-                        continue
-                    if ev.value in (1, 2):
-                        pressed.add(ev.code)
-                    elif ev.value == 0:
-                        pressed.discard(ev.code)
-                    ctrl = ecodes.KEY_LEFTCTRL in pressed or ecodes.KEY_RIGHTCTRL in pressed
-                    shift = ecodes.KEY_LEFTSHIFT in pressed or ecodes.KEY_RIGHTSHIFT in pressed
-                    if ctrl and shift and ecodes.KEY_F9 in pressed and (time.monotonic() - last_trigger > 2.0):
-                        last_trigger = time.monotonic()
-                        print("Ctrl+Shift+F9 triggered — spawning exit dialog", flush=True)
-                        _spawn_exit_dialog()
-            except OSError:
-                sel.unregister(dev)
-                devices.pop(dev.path, None)
+                park_uinput.close()
+            except Exception:
+                pass
 
 
 def main(argv: list[str] | None = None) -> int:

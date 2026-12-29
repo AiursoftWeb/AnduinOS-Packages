@@ -83,6 +83,7 @@ video:not([hidden]):not([style*="display: none"]):not([style*="display:none"]) {
   z-index: 2147483647 !important;
   visibility: visible !important;
   opacity: 1 !important;
+  cursor: none !important;
 }}
 {CSS_END}
 """

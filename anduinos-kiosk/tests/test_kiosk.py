@@ -678,6 +678,53 @@ class SystemOpsTests(unittest.TestCase):
                 self.assertIn("cannot read", str(ctx.exception))
                 self.assertIn("/home/kiosk/", str(ctx.exception))
 
+    def test_idle_cursor_parker_timeout_reset_and_device_filter(self) -> None:
+        from anduinos_kiosk.runtime import (
+            CURSOR_PARK_DEVICE_NAME,
+            IdleCursorParker,
+            is_physical_pointer_device,
+        )
+
+        # Device filter: accepts physical REL/ABS mice, rejects our own virtual UInput mouse and keyboards
+        self.assertTrue(is_physical_pointer_device("Logitech USB Mouse", {2: [0, 1, 8]}))
+        self.assertTrue(is_physical_pointer_device("QEMU USB Tablet", {3: [(0, None), (1, None)]}))
+        self.assertFalse(is_physical_pointer_device(CURSOR_PARK_DEVICE_NAME, {2: [0, 1]}))
+        self.assertFalse(is_physical_pointer_device("AT Translated Set 2 keyboard", {1: [1, 2, 67]}))
+
+        # Disabled parker never parks
+        parks: list[int] = []
+        disabled = IdleCursorParker(enabled=False, park_fn=lambda: parks.append(1), timeout_sec=3.0, now=100.0)
+        self.assertFalse(disabled.maybe_park(now=200.0))
+        self.assertEqual(parks, [])
+
+        # Enabled parker parks once after 3.0s idle, resets on physical activity and on new Wayland session
+        parker = IdleCursorParker(enabled=True, park_fn=lambda: parks.append(1), timeout_sec=3.0, now=10.0)
+        self.assertFalse(parker.maybe_park(now=12.9))
+        self.assertTrue(parker.maybe_park(now=13.0))
+        self.assertEqual(len(parks), 1)
+        # Does not double-park while still idle
+        self.assertFalse(parker.maybe_park(now=25.0))
+        self.assertEqual(len(parks), 1)
+        # Physical motion resets timer
+        parker.note_activity(now=30.0)
+        self.assertFalse(parker.maybe_park(now=32.5))
+        self.assertTrue(parker.maybe_park(now=33.1))
+        self.assertEqual(len(parks), 2)
+        # New Wayland session appearance resets timer so boot cursor gets parked 3s after session start
+        parker.note_session_marker(1700000001.0, now=40.0)
+        self.assertFalse(parker.maybe_park(now=42.0))
+        self.assertTrue(parker.maybe_park(now=43.0))
+        self.assertEqual(len(parks), 3)
+        # Same session marker does not re-reset
+        parker.note_session_marker(1700000001.0, now=50.0)
+        self.assertFalse(parker.maybe_park(now=55.0))
+
+        # mpv video & photo recipes explicitly pass --cursor-autohide=3000
+        _, _, v_argv = compile_recipe_to_primitives(RecipeConfig(kind="video", media_dir="/home/kiosk/Videos"))
+        self.assertIn("--cursor-autohide=3000", v_argv)
+        _, _, p_argv = compile_recipe_to_primitives(RecipeConfig(kind="photo", media_dir="/home/kiosk/Photos"))
+        self.assertIn("--cursor-autohide=3000", p_argv)
+
 
 if __name__ == "__main__":
     unittest.main()
