@@ -2672,7 +2672,7 @@ def create_support_page(is_pro=False):
     if not is_pro:
         links.append(
             (_('Buy AnduinOS 2 Pro'), 'https://www.anduinos.com/pro',
-             _('Unlock full-disk encryption, independent recovery environment, and Pro features'),
+             _('Unlock offline updates, independent recovery environment, official support, and Pro features'),
              'welcome-pro.svg')
         )
     links.append(
