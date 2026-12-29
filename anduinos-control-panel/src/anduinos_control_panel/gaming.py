@@ -92,6 +92,17 @@ class GamingState:
         return self.split_lock_override_disabled
 
     @property
+    def kernel_ready(self) -> bool:
+        return bool(
+            self.ntsync_available
+            and self.ntsync_world_rw
+            and (
+                self.max_map_count is None
+                or self.max_map_count >= RECOMMENDED_MAX_MAP_COUNT
+            )
+        )
+
+    @property
     def readiness_issue(self) -> str | None:
         """Return highest-priority foundational issue, or None when ready."""
         if self.nvidia_using_nouveau:
@@ -923,12 +934,34 @@ def create_gaming_window(owner):
                 else:
                     self.spotlight_box.add_css_class("cp-gaming-spotlight-ready")
                     self.spotlight_icon.set_from_icon_name("object-select-symbolic")
-                    self.spotlight_title.set_text(_("Ready for Gaming"))
-                    self.spotlight_subtitle.set_text(
-                        _(
-                            "Graphics, controller support, and kernel performance optimizations are active."
+                    if not state.is_x86_64:
+                        self.spotlight_title.set_text(_("Ready for Gaming (ARM64)"))
+                        if state.kernel_ready:
+                            self.spotlight_subtitle.set_text(
+                                _(
+                                    "Controller support and kernel optimizations are active. Steam, Bottles, and ProtonUp-Qt on Flathub require x86_64."
+                                )
+                            )
+                        else:
+                            self.spotlight_subtitle.set_text(
+                                _(
+                                    "Controller support is active. Steam, Bottles, and ProtonUp-Qt on Flathub require x86_64."
+                                )
+                            )
+                    elif state.kernel_ready:
+                        self.spotlight_title.set_text(_("Ready for Gaming"))
+                        self.spotlight_subtitle.set_text(
+                            _(
+                                "Graphics, controller support, and kernel performance optimizations are active."
+                            )
                         )
-                    )
+                    else:
+                        self.spotlight_title.set_text(_("Ready for Gaming"))
+                        self.spotlight_subtitle.set_text(
+                            _(
+                                "Graphics and controller support are active. Optional kernel sync optimization is not active on this kernel."
+                            )
+                        )
                     if state.steam_flatpak_installed:
                         self.spotlight_button.set_label(_("Open Steam"))
                         self.spotlight_button.set_visible(True)
@@ -955,6 +988,7 @@ def create_gaming_window(owner):
                         self.gpu_icon, "dialog-warning-symbolic", "warning"
                     )
                     self.gpu_icon.set_visible(True)
+                    self.gpu_button.add_css_class("suggested-action")
                     self.gpu_button.set_visible(True)
                 elif state.gpus:
                     gpu_names = " · ".join(g.name for g in state.gpus)
@@ -974,10 +1008,11 @@ def create_gaming_window(owner):
                         _esc(_("Standard display graphics detected."))
                     )
                     self._set_status_icon(
-                        self.gpu_icon, "object-select-symbolic", "success"
+                        self.gpu_icon, "info-outline-symbolic", "dim-label"
                     )
                     self.gpu_icon.set_visible(True)
-                    self.gpu_button.set_visible(False)
+                    self.gpu_button.remove_css_class("suggested-action")
+                    self.gpu_button.set_visible(True)
 
                 if state.controller_rules_installed:
                     self.controller_row.set_subtitle(
@@ -1044,15 +1079,7 @@ def create_gaming_window(owner):
                         _("vm.max_map_count = %s") % f"{state.max_map_count:,}"
                     )
                 self.kernel_row.set_subtitle(_esc(" · ".join(kernel_parts)))
-                kernel_ready = (
-                    state.ntsync_available
-                    and state.ntsync_world_rw
-                    and (
-                        state.max_map_count is None
-                        or state.max_map_count >= RECOMMENDED_MAX_MAP_COUNT
-                    )
-                )
-                if kernel_ready:
+                if state.kernel_ready:
                     self._set_status_icon(
                         self.kernel_icon, "object-select-symbolic", "success"
                     )
