@@ -124,17 +124,21 @@ def _check_kiosk_user_can_read(username: str, path_str: str) -> None:
         raise RuntimeError(f"Target file or folder does not exist: {path_str}")
     if os.geteuid() != 0 or not username:
         return
-    chk = subprocess.run(
-        ["su", "-s", "/bin/sh", username, "-c", 'test -r "$1"', "--", path_str],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=False,
-    )
-    if chk.returncode != 0:
-        raise PermissionError(
-            f"Kiosk user '{username}' cannot read '{path_str}'. "
-            f"Move it into '/home/{username}/' or a shared readable folder first."
+    checks = [["runuser", "-u", username, "--", "test", "-r", path_str]]
+    if target.is_dir():
+        checks.append(["runuser", "-u", username, "--", "test", "-x", path_str])
+    for cmd in checks:
+        chk = subprocess.run(
+            cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
         )
+        if chk.returncode != 0:
+            raise PermissionError(
+                f"Kiosk user '{username}' cannot read '{path_str}'. "
+                f"Move it into '/home/{username}/' or a shared readable folder first."
+            )
 
 
 def _preflight_dependencies(cfg: KioskConfig) -> None:

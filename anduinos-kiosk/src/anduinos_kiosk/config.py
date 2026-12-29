@@ -141,7 +141,17 @@ def compile_recipe_to_primitives(
         media = recipe.media_dir.strip()
         if not media:
             return ("kiosk", "keepalive", [])
-        args = ["mpv", "--fs", "--loop-playlist=inf", "--cursor-autohide=3000", "--no-osd-bar", "--really-quiet"]
+        args = [
+            "mpv",
+            "--gpu-context=wayland",
+            "--vo=gpu,wlshm",
+            "--fs",
+            "--loop-playlist=inf",
+            "--cursor-autohide=3000",
+            "--no-osc",
+            "--no-osd-bar",
+            "--really-quiet",
+        ]
         if recipe.media_shuffle:
             args.append("--shuffle")
         if recipe.media_mute:
@@ -156,10 +166,13 @@ def compile_recipe_to_primitives(
         secs = max(1, int(recipe.image_seconds or 8))
         args = [
             "mpv",
+            "--gpu-context=wayland",
+            "--vo=gpu,wlshm",
             "--fs",
             "--loop-playlist=inf",
             f"--image-display-duration={secs}",
             "--cursor-autohide=3000",
+            "--no-osc",
             "--no-osd-bar",
             "--really-quiet",
         ]
