@@ -533,7 +533,7 @@ def create_network_page(continue_offline, update_nav=None):
     center.append(title)
 
     subtitle = Gtk.Label(
-        label=_('Connect now so AnduinOS can safely check for updates, drivers, and apps.'))
+        label=_('Connect now to configure software sources and install optional apps.'))
     subtitle.add_css_class('dim-label')
     subtitle.set_halign(Gtk.Align.CENTER)
     subtitle.set_wrap(True)
@@ -593,7 +593,7 @@ def create_network_page(continue_offline, update_nav=None):
     offline_btn.set_halign(Gtk.Align.CENTER)
     offline_btn.add_css_class('flat')
     offline_btn.set_tooltip_text(
-        _('Skip updates, online drivers, apps, and account setup.'))
+        _('Skip software source setup and optional app installation.'))
     offline_btn.connect('clicked', lambda _button: continue_offline())
     center.append(offline_btn)
 
@@ -1626,7 +1626,7 @@ def create_shortcuts_page():
     # 1. Screenshot
     row1 = Adw.ActionRow()
     row1.set_title(_('Screenshot'))
-    row1.set_subtitle(_('Select, annotate, copy — all in one motion'))
+    row1.set_subtitle(_('Select, capture, copy — all in one motion'))
     kbd1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
     kbd1.set_valign(Gtk.Align.CENTER)
     for key_text, color in [('Super', '#3584e4'), ('Shift', '#9141ac'), ('S', '#e5a50a')]:
@@ -1645,7 +1645,7 @@ def create_shortcuts_page():
     # 2. Screen Recording
     row2 = Adw.ActionRow()
     row2.set_title(_('Screen Recording'))
-    row2.set_subtitle(_('Seamless start, instant capture'))
+    row2.set_subtitle(_('Open the built-in screen recorder'))
     kbd2 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
     kbd2.set_valign(Gtk.Align.CENTER)
     for key_text, color in [('Super', '#3584e4'), ('G', '#33d17a')]:
@@ -1686,7 +1686,7 @@ def create_shortcuts_page():
         ('Super + A', _('Action Center')),
         ('Super + N', _('Notification Center')),
         ('Super + U', _('Toggle Network Stats Display')),
-        ('Super + Tab', _('Switch Between Windows')),
+        ('Alt + Tab', _('Switch Between Windows')),
         ('Alt + F4', _('Close Current Window')),
         ('Super + ↑/↓/←/→', _('Snap Windows')),
         ('Ctrl + Super + ←/→', _('Switch Virtual Desktop')),
@@ -1711,7 +1711,7 @@ def create_shortcuts_page():
 
     # Tip
     tip = Gtk.Label(
-        label=_('You can view and customize all shortcuts anytime in Settings → Keyboard.')
+        label=_('You can view and customize most system shortcuts anytime in Settings → Keyboard.')
     )
     tip.add_css_class('dim-label')
     tip.add_css_class('caption')
@@ -1774,7 +1774,7 @@ def create_software_sources_page(update_nav=lambda: None):
     buttons = []
     for china, icon, message in (
         (False, 'globe.svg', _('Continue with global AnduinOS operated by AIURSOFT LIMITED, obtaining software from the global service network. (not compliant in mainland China)')),
-        (True, 'china-flag.svg', _('Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., obtaining software from software servers in China.')),
+        (True, 'china-flag.svg', _('Use mainland China AnduinOS operated by Suzhou Aiursoft Technology Co., Ltd., switching AnduinOS and Flathub sources to China mirrors (some upstream packages may still use default mirrors).')),
     ):
         button = Gtk.ToggleButton()
         if buttons:
@@ -1794,7 +1794,7 @@ def create_software_sources_page(update_nav=lambda: None):
         buttons.append(button)
         choices.append(button)
 
-    notice = Gtk.Label(label=_('This option changes how software is obtained. The mainland China version may not provide access to some software.'), wrap=True, xalign=0)
+    notice = Gtk.Label(label=_('This option changes AnduinOS and Flathub software sources. Some upstream packages may still use default mirrors, and the mainland China option may not provide access to some software.'), wrap=True, xalign=0)
     notice.add_css_class('dim-label')
     notice.add_css_class('caption')
     notice.set_margin_top(16)
@@ -2237,7 +2237,7 @@ def create_agents_page(update_navigation=lambda: None):
     page.set_margin_bottom(10)
     page.set_valign(Gtk.Align.CENTER)
 
-    title = Gtk.Label(label=_('Control Your Computer with Natural Language'))
+    title = Gtk.Label(label=_('Optional AI Coding Assistants'))
     title.add_css_class('title-1')
     title.set_wrap(True)
     title.set_justify(Gtk.Justification.CENTER)
@@ -2269,7 +2269,7 @@ def create_agents_page(update_navigation=lambda: None):
     card_scroll.set_child(cards)
     page.append(card_scroll)
     disclaimer = Gtk.Label(label=_(
-        'Independently provided third-party tools. Trademarks belong to their owners; no affiliation or endorsement.'),
+        'Independently provided third-party tools. Trademarks belong to their owners; no affiliation.'),
         wrap=True, justify=Gtk.Justification.CENTER)
     disclaimer.add_css_class('dim-label')
     disclaimer.add_css_class('caption')
@@ -2546,7 +2546,7 @@ def create_privacy_page():
 
     body = Gtk.Label(
         label=_('AnduinOS does not send usage statistics or diagnostic reports to any organization by default.') + '\n' + _('We do not collect your usage habits.') + '\n' + \
-                _('We do not upload your search history.') + '\n' + _('There are no pervasive advertisements.')
+                _('We do not upload your search history.') + '\n' + _('No built-in system advertisements.')
     )
     body.add_css_class('dim-label')
     body.set_halign(Gtk.Align.CENTER)
@@ -2699,7 +2699,7 @@ def create_support_page(is_pro=False):
     center.append(links_group)
 
     # Footer note (strip decorative bulb emoji at display time)
-    note_line_1 = _("💡 AnduinOS is compatible with Ubuntu's entire ecosystem.").lstrip('💡').strip()
+    note_line_1 = _("💡 AnduinOS is compatible with Ubuntu's APT and Flatpak ecosystem.").lstrip('💡').strip()
     note = Gtk.Label(
         label=note_line_1 + '\n' + _("You can rely on Ubuntu's vast documentation and expertise.")
     )
