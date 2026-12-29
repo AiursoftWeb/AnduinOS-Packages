@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 05:48+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Turkish <anduin@aiursoft.com>\n"
@@ -26,47 +26,47 @@ msgstr "ANDUINOS 2 PRO · KİOSK"
 msgid "Account & Launch"
 msgstr "Hesap ve Başlatma"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1597
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Hesap Yalıtımı, Çıkış Parolası ve Başlatma"
 
-#: src/anduinos_kiosk/gui.py:663
+#: src/anduinos_kiosk/gui.py:657
 #, no-python-format
 msgid "Active Kiosk Session"
 msgstr "Etkin Kiosk Oturumu"
 
-#: src/anduinos_kiosk/gui.py:403
+#: src/anduinos_kiosk/gui.py:397
 #, no-python-format
-msgid "Advanced Mode"
-msgstr "Gelişmiş Mod"
+msgid "Advanced Custom"
+msgstr "Gelişmiş Özel"
 
-#: src/anduinos_kiosk/gui.py:1156
+#: src/anduinos_kiosk/gui.py:1146
 #, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Gelişmiş Depolama Koruması ve Güç İlkesi"
 
-#: src/anduinos_kiosk/gui.py:1530
+#: src/anduinos_kiosk/gui.py:1535
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Gelişmiş: Yürütme Temelleri"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2021
 #, no-python-format
 msgid "All Files"
 msgstr "Tüm Dosyalar"
 
-#: src/anduinos_kiosk/gui.py:986
+#: src/anduinos_kiosk/gui.py:980
 #, no-python-format
 msgid "All locks run in RAM; exit restores everything untouched"
 msgstr "Tüm kilitler RAM'de çalışır; çıkış her şeyi dokunulmadan geri yükler"
 
-#: src/anduinos_kiosk/gui.py:618 src/anduinos_kiosk/gui.py:951
+#: src/anduinos_kiosk/gui.py:612 src/anduinos_kiosk/gui.py:945
 #, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:622
+#: src/anduinos_kiosk/gui.py:616
 #, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "AnduinOS 2 Pro Gerekli"
@@ -80,27 +80,32 @@ msgstr ""
 "Kiosk Modu'nu yapılandırmak için AnduinOS 2 Pro etkinleştirmesi gerekir. "
 "Etkinleştirmek için AnduinOS Hakkında'yı (aosver) açın."
 
-#: src/anduinos_kiosk/gui.py:860
+#: src/anduinos_kiosk/gui.py:854
 #, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kiosk Modu"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1477
 #, no-python-format
 msgid "Application Settings"
 msgstr "Uygulama Ayarları"
 
-#: src/anduinos_kiosk/gui.py:2157
+#: src/anduinos_kiosk/gui.py:2177
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "En az 4 karakter gerekli"
 
-#: src/anduinos_kiosk/gui.py:1456
+#: src/anduinos_kiosk/gui.py:1397
+#, no-python-format
+msgid "Auto-Maximize Webpage Video"
+msgstr "Web Videosunu Otomatik Tam Ekran Yap"
+
+#: src/anduinos_kiosk/gui.py:1461
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "Otomatik geçiş aralığı (0 yerleşik süreleri korur)"
 
-#: src/anduinos_kiosk/gui.py:1514
+#: src/anduinos_kiosk/gui.py:1519
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -114,13 +119,13 @@ msgstr ""
 msgid "Auto-looping PowerPoint / ODP"
 msgstr "Otomatik döngülü PowerPoint / ODP"
 
-#: src/anduinos_kiosk/gui.py:1157
+#: src/anduinos_kiosk/gui.py:1147
 #, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr ""
 "Seçilen ön ayarla otomatik yapılandırılır — özelleştirmek için genişletin"
 
-#: src/anduinos_kiosk/gui.py:905
+#: src/anduinos_kiosk/gui.py:899
 #, no-python-format
 msgid "Back"
 msgstr "Geri"
@@ -130,35 +135,34 @@ msgstr "Geri"
 msgid "Background audio playback"
 msgstr "Arka planda ses oynatma"
 
-#: src/anduinos_kiosk/gui.py:963
+#: src/anduinos_kiosk/gui.py:957
 #, no-python-format
 msgid ""
-"Boot directly into your chosen web dashboard, video signage, game console, "
-"simulator rig, or public terminal — without permanently altering your normal "
-"desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
-"return."
+"Boot directly into your chosen web dashboard, live TV, video signage, game "
+"console, simulator rig, or public terminal — without permanently altering "
+"your normal desktop. Press Ctrl+Shift+F9 anytime to return."
 msgstr ""
 "Normal masaüstünüzü kalıcı olarak değiştirmeden doğrudan seçtiğiniz web "
-"panosu, video ekranı, oyun konsolu, simülatör düzeneği veya genel terminalle "
-"açılış yapın. Geri dönmek için istediğiniz zaman Ctrl+Shift+F9 tuşlarına "
-"basın (veya menüden Kiosk Modu'nu yeniden açın)."
+"panosuna, canlı TV'ye, video ekranına, oyun konsoluna, simülatöre veya genel "
+"terminale açılın. Geri dönmek için istediğiniz zaman Ctrl+Shift+F9 tuşlarına "
+"basın."
 
-#: src/anduinos_kiosk/gui.py:1416
+#: src/anduinos_kiosk/gui.py:1421
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "Klasöre Göz At…"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1453
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "Sunum Dosyasına Göz At…"
 
-#: src/anduinos_kiosk/gui.py:704
+#: src/anduinos_kiosk/gui.py:698
 #, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs Sistem Altın Anlık Görüntü Geri Alma"
 
-#: src/anduinos_kiosk/gui.py:2197
+#: src/anduinos_kiosk/gui.py:2217
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs Sistem Anlık Görüntü Geri Alma"
@@ -168,12 +172,12 @@ msgstr "Btrfs Sistem Anlık Görüntü Geri Alma"
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/anduinos_kiosk/gui.py:1666
+#: src/anduinos_kiosk/gui.py:1669
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Avatar Seç"
 
-#: src/anduinos_kiosk/gui.py:1048
+#: src/anduinos_kiosk/gui.py:1042
 #, no-python-format
 msgid "Choose Protection & Operating Mode"
 msgstr "Koruma ve Çalışma Modunu Seçin"
@@ -183,27 +187,36 @@ msgstr "Koruma ve Çalışma Modunu Seçin"
 msgid "Clean restricted GNOME"
 msgstr "Sade ve kısıtlı GNOME"
 
-#: src/anduinos_kiosk/gui.py:1553
+#: src/anduinos_kiosk/gui.py:1558
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Komut Yaşam Döngüsü"
 
-#: src/anduinos_kiosk/gui.py:1569
+#: src/anduinos_kiosk/gui.py:1574
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Çalıştırılacak Komut"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2266
 #, no-python-format
 msgid "Completed"
 msgstr "Tamamlandı"
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1705
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Çıkış Parolasını Onayla"
 
-#: src/anduinos_kiosk/gui.py:2056
+#: src/anduinos_kiosk/gui.py:1695 src/anduinos_kiosk/gui.py:2252
+#, no-python-format
+msgid ""
+"Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
+"password to return to your normal desktop."
+msgstr ""
+"Çıkmak için klavye bağlayın — istediğiniz zaman Ctrl+Shift+F9'a basıp bu "
+"parolayı girerek masaüstüne dönün."
+
+#: src/anduinos_kiosk/gui.py:2076
 #, no-python-format
 msgid "Could not create user."
 msgstr "Kullanıcı oluşturulamadı."
@@ -213,27 +226,27 @@ msgstr "Kullanıcı oluşturulamadı."
 msgid "Could not reach Kiosk exit service"
 msgstr "Kiosk çıkış hizmetine ulaşılamadı"
 
-#: src/anduinos_kiosk/gui.py:1679
+#: src/anduinos_kiosk/gui.py:1682
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Sudo Yetkisiz Kullanıcı Oluştur"
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1622
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Parolasız Yeni Bir Kiosk Kullanıcısı Oluştur"
 
-#: src/anduinos_kiosk/gui.py:2052
+#: src/anduinos_kiosk/gui.py:2072
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "'{u}' adlı sudo yetkisiz kullanıcı oluşturuldu."
 
-#: src/anduinos_kiosk/gui.py:686
+#: src/anduinos_kiosk/gui.py:680
 #, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "Geçerli Kiosk Yapılandırması"
 
-#: src/anduinos_kiosk/gui.py:2239
+#: src/anduinos_kiosk/gui.py:2272
 #, no-python-format
 msgid "Current step"
 msgstr "Geçerli adım"
@@ -243,57 +256,66 @@ msgstr "Geçerli adım"
 msgid "Custom Command"
 msgstr "Özel Komut"
 
-#: src/anduinos_kiosk/gui.py:1609
+#: src/anduinos_kiosk/gui.py:1614
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Ayrılmış Sudo Yetkisiz Kiosk Kullanıcısı"
 
-#: src/anduinos_kiosk/gui.py:712
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Dedicated User"
 msgstr "Ayrılmış Kullanıcı"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:1542
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Masaüstü Ortamı"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
+#: src/anduinos_kiosk/gui.py:1566 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Yalnızca Masaüstü"
 
-#: src/anduinos_kiosk/gui.py:391
-#, no-python-format
-msgid "Digital Signage"
-msgstr "Dijital Tabela"
-
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Devre Dışı (Oturumlar Korunur)"
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:394
+#, no-python-format
+msgid "Discard Data"
+msgstr "Verileri Sil"
+
+#: src/anduinos_kiosk/gui.py:386
+#, no-python-format
+msgid ""
+"Disk locked (zero writes) while keeping user data & logins. Never sleeps; "
+"safe to unplug anytime."
+msgstr ""
+"Sistem diski kilitli (yazma yok), kullanıcı verileri ve oturumlar korunur. "
+"Asla uyumaz; fişi çekmek güvenlidir."
+
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Görünen Ad (örn. Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1424
+#: src/anduinos_kiosk/gui.py:1429
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Slayt gösterisi modunda her görselin gösterim süresi"
 
-#: src/anduinos_kiosk/gui.py:919
+#: src/anduinos_kiosk/gui.py:913
 #, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "Kiosk Modunu Etkinleştir ve Yeniden Başlat"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Enabled"
 msgstr "Etkin"
 
-#: src/anduinos_kiosk/gui.py:722
+#: src/anduinos_kiosk/gui.py:716
 #, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "Kiosk çıkış parolasını girin"
@@ -307,7 +329,7 @@ msgstr ""
 "Kiosk Modu'nu devre dışı bırakıp normal masaüstüne temiz bir şekilde yeniden "
 "başlatmak için Kiosk çıkış parolasını girin."
 
-#: src/anduinos_kiosk/gui.py:678
+#: src/anduinos_kiosk/gui.py:672
 #, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
@@ -316,12 +338,12 @@ msgstr ""
 "Kiosk Modu'nu devre dışı bırakıp normal masaüstüne temiz bir şekilde yeniden "
 "başlatmak için Kiosk çıkış parolanızı aşağıya girin."
 
-#: src/anduinos_kiosk/gui.py:711
+#: src/anduinos_kiosk/gui.py:705
 #, no-python-format
 msgid "Execution Mode"
 msgstr "Yürütme Modu"
 
-#: src/anduinos_kiosk/gui.py:736
+#: src/anduinos_kiosk/gui.py:730
 #, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "Çık ve Yeniden Yapılandır"
@@ -331,7 +353,7 @@ msgstr "Çık ve Yeniden Yapılandır"
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "AnduinOS Kiosk Modundan Çık"
 
-#: src/anduinos_kiosk/gui.py:1003
+#: src/anduinos_kiosk/gui.py:997
 #, no-python-format
 msgid "Exit Anytime"
 msgstr "İstediğiniz Zaman Çıkın"
@@ -346,64 +368,61 @@ msgstr "Kiosk'tan Çık ve Yeniden Başlat"
 msgid "Exit Kiosk Mode"
 msgstr "Kiosk Modundan Çık"
 
-#: src/anduinos_kiosk/gui.py:732
+#: src/anduinos_kiosk/gui.py:726
 #, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Kiosk Modundan Çık ve Yeniden Başlat"
 
-#: src/anduinos_kiosk/gui.py:1695
+#: src/anduinos_kiosk/gui.py:1698
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Çıkış Parolası (en az 4 karakter)"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2231
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Çıkış parolası hazır"
 
-#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
+#: src/anduinos_kiosk/gui.py:2149 src/anduinos_kiosk/gui.py:2192
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Çıkış parolaları eşleşmiyor."
 
-#: src/anduinos_kiosk/gui.py:2341
+#: src/anduinos_kiosk/gui.py:2374
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Kiosk Modu etkinleştirilemedi."
 
-#: src/anduinos_kiosk/gui.py:758
+#: src/anduinos_kiosk/gui.py:752
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Kiosk Modundan çıkılamadı."
 
-#: src/anduinos_kiosk/gui.py:1386
+#: src/anduinos_kiosk/gui.py:1399
 #, no-python-format
 msgid ""
-"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
-"needed."
-msgstr ""
-"Firefox önceden yüklüdür; gerekirse Chrome / Chromium sistem Flatpak "
-"üzerinden kurulur."
+"Fill the entire screen with the video player (ideal for live TV & streaming)"
+msgstr "Video oynatıcıyı tüm ekrana yay (canlı TV ve yayınlar için ideal)"
+
+#: src/anduinos_kiosk/gui.py:1376
+#, no-python-format
+msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
+msgstr "Firefox önceden kurulu; Chrome / Chromium Flatpak üzerinden"
 
 #: src/anduinos_kiosk/gui.py:317
 #, no-python-format
 msgid "Firefox, Chrome or Chromium"
 msgstr "Firefox, Chrome veya Chromium"
 
-#: src/anduinos_kiosk/gui.py:406
+#: src/anduinos_kiosk/gui.py:400
 #, no-python-format
 msgid "Full Control"
 msgstr "Tam Kontrol"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1549 src/anduinos_kiosk/gui.py:1721
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Tam Masaüstü"
-
-#: src/anduinos_kiosk/gui.py:404
-#, no-python-format
-msgid "Full control over snapshots, OverlayFS, power & custom commands"
-msgstr "Anlık görüntüler, OverlayFS, güç ve özel komutlar üzerinde tam kontrol"
 
 #: src/anduinos_kiosk/gui.py:324
 #, no-python-format
@@ -412,26 +431,21 @@ msgstr "Tam ekran mpv oynatma listesi"
 
 #: src/anduinos_kiosk/gui.py:379
 #, no-python-format
-msgid "Gaming Device"
-msgstr "Oyun Cihazı"
+msgid "Gaming, Media & App Console"
+msgstr "Oyun, Medya ve Uygulama Konsolu"
 
-#: src/anduinos_kiosk/gui.py:1257
+#: src/anduinos_kiosk/gui.py:1247
 #, no-python-format
 msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
 msgstr ""
 "RAM katmanı üzerinden — □ × düğmelerini, etkin köşeleri ve genel bakışı gizle"
 
-#: src/anduinos_kiosk/gui.py:386
-#, no-python-format
-msgid "Home Assistant & Grafana"
-msgstr "Home Assistant ve Grafana"
-
-#: src/anduinos_kiosk/gui.py:1197
+#: src/anduinos_kiosk/gui.py:1187
 #, no-python-format
 msgid "Home Data Policy"
 msgstr "Ev Dizini Veri İlkesi"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Home Rollback"
 msgstr "Ev Dizini Geri Alma"
@@ -441,98 +455,88 @@ msgstr "Ev Dizini Geri Alma"
 msgid "Incorrect exit password."
 msgstr "Hatalı çıkış parolası."
 
-#: src/anduinos_kiosk/gui.py:1531
+#: src/anduinos_kiosk/gui.py:1536
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Oturum kabuğunu, komutu ve yaşam döngüsünü inceleyin veya özelleştirin"
 
-#: src/anduinos_kiosk/gui.py:1933
+#: src/anduinos_kiosk/gui.py:1951
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Gerekli Yazılım Kurulsun mu?"
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format
 msgid "Installation failed."
 msgstr "Kurulum başarısız oldu."
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1479
 #, no-python-format
 msgid "Installed Application"
 msgstr "Yüklü Uygulama"
 
-#: src/anduinos_kiosk/gui.py:1950
+#: src/anduinos_kiosk/gui.py:1973
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} kuruluyor…"
 
-#: src/anduinos_kiosk/gui.py:997
+#: src/anduinos_kiosk/gui.py:991
 #, no-python-format
 msgid "Isolated Non-Sudo Account"
 msgstr "Yalıtılmış Sudo Yetkisiz Hesap"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1564 src/anduinos_kiosk/gui.py:1723
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Sürekli Çalıştır"
 
 #: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
-#: src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Keep Data"
 msgstr "Veriyi Koru"
 
-#: src/anduinos_kiosk/gui.py:1202
+#: src/anduinos_kiosk/gui.py:1192
 #, no-python-format
 msgid "Keep personal files and logins (Recommended)"
 msgstr "Dosya ve oturumları koru (Önerilen)"
 
-#: src/anduinos_kiosk/gui.py:663
+#: src/anduinos_kiosk/gui.py:657
 #, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk Etkin (Atlandı)"
 
-#: src/anduinos_kiosk/gui.py:1690
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kiosk Çıkış Parolası"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1548 src/anduinos_kiosk/gui.py:1721
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Tam Ekran Kiosk"
 
-#: src/anduinos_kiosk/gui.py:505 src/anduinos_kiosk/gui.py:555
-#: src/anduinos_kiosk/gui.py:816
+#: src/anduinos_kiosk/gui.py:499 src/anduinos_kiosk/gui.py:549
+#: src/anduinos_kiosk/gui.py:810
 #, no-python-format
 msgid "Kiosk Mode"
 msgstr "Kiosk Modu"
 
-#: src/anduinos_kiosk/gui.py:669
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "Kiosk Modu Etkin (Geçici Çıkış)"
 
-#: src/anduinos_kiosk/gui.py:669
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "Kiosk Modu Etkin"
 
-#: src/anduinos_kiosk/gui.py:1611
-#, no-python-format
-msgid ""
-"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
-"accounts are strictly excluded."
-msgstr ""
-"Kiosk Modu her zaman yalıtılmış, sudo yetkisiz bir kullanıcı altında "
-"çalışır. Ayrıcalıklı yönetici hesapları kesinlikle hariç tutulur."
-
-#: src/anduinos_kiosk/gui.py:754
+#: src/anduinos_kiosk/gui.py:748
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kiosk Modu devre dışı bırakıldı. Yeniden başlatılıyor…"
 
-#: src/anduinos_kiosk/gui.py:2338
+#: src/anduinos_kiosk/gui.py:2371
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kiosk Modu etkinleştirildi! Yeniden başlatılıyor…"
@@ -547,7 +551,7 @@ msgstr "Kiosk çıkış parolası"
 msgid "Launch Details"
 msgstr "Başlatma Ayrıntıları"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1485
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Steam'i Geniş Ekran Modunda başlat (-tenfoot)"
@@ -557,30 +561,28 @@ msgstr "Steam'i Geniş Ekran Modunda başlat (-tenfoot)"
 msgid "Launch Type"
 msgstr "Başlatma Türü"
 
-#: src/anduinos_kiosk/gui.py:398
+#: src/anduinos_kiosk/gui.py:1412
 #, no-python-format
-msgid "Libraries & classrooms"
-msgstr "Kütüphaneler ve sınıflar"
+msgid "Local Media Folder (recursive, e.g. /home/kiosk/Videos)"
+msgstr "Yerel Medya Klasörü (alt klasörler dahil, ör. /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:1409
-#, no-python-format
-msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
-msgstr "Yerel Medya Klasörü Yolu (örn. /home/kiosk/Videos)"
-
-#: src/anduinos_kiosk/gui.py:1256
+#: src/anduinos_kiosk/gui.py:1246
 #, no-python-format
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "Pencere Düğmelerini ve Masaüstü Hareketlerini Kilitle"
 
-#: src/anduinos_kiosk/gui.py:1463
+#: src/anduinos_kiosk/gui.py:1468
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Sürekli Döngü"
 
-#: src/anduinos_kiosk/gui.py:392
+#: src/anduinos_kiosk/gui.py:398
 #, no-python-format
-msgid "Looping videos & menus"
-msgstr "Döngülü videolar ve menüler"
+msgid ""
+"Manually tune snapshots, OverlayFS, sleep policy & custom launch commands."
+msgstr ""
+"Anlık görüntüleri, OverlayFS, uyku politikasını ve özel komutları elle "
+"ayarlayın."
 
 #: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
@@ -592,42 +594,46 @@ msgstr "Medya Oynatma Ayarları (mpv)"
 msgid "Music Loop"
 msgstr "Müzik Döngüsü"
 
-#: src/anduinos_kiosk/gui.py:985
+#: src/anduinos_kiosk/gui.py:979
 #, no-python-format
 msgid "Never Alters Your Desktop"
 msgstr "Masaüstünüzü Asla Değiştirmez"
 
-#: src/anduinos_kiosk/gui.py:394 src/anduinos_kiosk/gui.py:400
+#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Never Sleep"
 msgstr "Asla uyuma"
 
-#: src/anduinos_kiosk/gui.py:1229 src/anduinos_kiosk/gui.py:1234
+#: src/anduinos_kiosk/gui.py:1219 src/anduinos_kiosk/gui.py:1224
 #, no-python-format
 msgid "Never sleep"
 msgstr "Asla uyuma"
 
-#: src/anduinos_kiosk/gui.py:913
+#: src/anduinos_kiosk/gui.py:907
 #, no-python-format
 msgid "Next"
 msgstr "İleri"
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1956
 #, no-python-format
 msgid "No"
 msgstr "Hayır"
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
-#, no-python-format
-msgid "No AC Sleep"
-msgstr "AC uyku yok"
-
-#: src/anduinos_kiosk/gui.py:1475
+#: src/anduinos_kiosk/gui.py:1480
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Grafik arayüzlü uygulama bulunamadı"
 
-#: src/anduinos_kiosk/gui.py:1501
+#: src/anduinos_kiosk/gui.py:380
+#, no-python-format
+msgid ""
+"No disk locking. Auto-logs into a low-privilege user and launches your app; "
+"normal sleep works."
+msgstr ""
+"Disk kilidi yok. Kısıtlı kullanıcıyla otomatik oturum açıp uygulamanızı "
+"başlatır; normal uyku çalışmaya devam eder."
+
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -636,97 +642,99 @@ msgstr ""
 "Ek ayar gerekmez — hesabınızı ve çıkış parolanızı yapılandırmak için "
 "İleri'ye tıklayın."
 
-#: src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Anlık görüntü gerekmiyor"
 
-#: src/anduinos_kiosk/gui.py:1227 src/anduinos_kiosk/gui.py:1233
+#: src/anduinos_kiosk/gui.py:382
+#, no-python-format
+msgid "Normal Sleep"
+msgstr "Normal Uyku"
+
+#: src/anduinos_kiosk/gui.py:1217 src/anduinos_kiosk/gui.py:1223
 #, no-python-format
 msgid "Normal sleep"
 msgstr "Normal uyku"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format
 msgid "Not selected"
 msgstr "Seçilmedi"
 
-#: src/anduinos_kiosk/gui.py:634
+#: src/anduinos_kiosk/gui.py:628
 #, no-python-format
 msgid "Open About AnduinOS"
 msgstr "AnduinOS Hakkında'yı Aç"
 
-#: src/anduinos_kiosk/gui.py:701
+#: src/anduinos_kiosk/gui.py:695
 #, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS Salt Okunur (0 Disk Yazma)"
 
-#: src/anduinos_kiosk/gui.py:2196
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS Salt Okunur (0 SSD Yazma)"
-
-#: src/anduinos_kiosk/gui.py:1167 src/anduinos_kiosk/gui.py:1172
-#, no-python-format
-msgid "OverlayFS read-only (0 disk write)"
-msgstr "OverlayFS salt okunur (0 yazma)"
 
 #: src/anduinos_kiosk/gui.py:305
 #, no-python-format
 msgid "Overview & Welcome"
 msgstr "Genel Bakış ve Hoş Geldiniz"
 
-#: src/anduinos_kiosk/gui.py:2151
+#: src/anduinos_kiosk/gui.py:2171
 #, no-python-format
 msgid "Password length OK"
 msgstr "Parola uzunluğu uygun"
 
-#: src/anduinos_kiosk/gui.py:2166
+#: src/anduinos_kiosk/gui.py:2186
 #, no-python-format
 msgid "Passwords match"
 msgstr "Parolalar eşleşiyor"
 
-#: src/anduinos_kiosk/gui.py:1248
+#: src/anduinos_kiosk/gui.py:1238
 #, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "Otomatik sistem güncellemelerini ve bildirimleri duraklat"
-
-#: src/anduinos_kiosk/gui.py:385
-#, no-python-format
-msgid "Personal Dashboard"
-msgstr "Kişisel Pano"
 
 #: src/anduinos_kiosk/gui.py:330
 #, no-python-format
 msgid "Photo Slideshow"
 msgstr "Fotoğraf Slayt Gösterisi"
 
-#: src/anduinos_kiosk/gui.py:1620
+#: src/anduinos_kiosk/gui.py:1623
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Bir ad ve avatar seçin — giriş parolası gerekmez"
 
-#: src/anduinos_kiosk/gui.py:2293
+#: src/anduinos_kiosk/gui.py:1409
+#, no-python-format
+msgid "Plays all supported media files recursively, including all subfolders."
+msgstr ""
+"Tüm alt klasörler dahil desteklenen tüm medya dosyalarını özyinelemeli "
+"oynatır."
+
+#: src/anduinos_kiosk/gui.py:2326
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Devam etmeden önce lütfen yerel bir medya klasörü seçin."
 
-#: src/anduinos_kiosk/gui.py:2299
+#: src/anduinos_kiosk/gui.py:2332
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Devam etmeden önce lütfen bir sunum dosyası seçin."
 
-#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
+#: src/anduinos_kiosk/gui.py:2339 src/anduinos_kiosk/gui.py:2345
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Devam etmeden önce lütfen çalıştırılacak bir komut girin."
 
-#: src/anduinos_kiosk/gui.py:2285
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Devam etmeden önce lütfen bir web URL'si girin."
 
-#: src/anduinos_kiosk/gui.py:743
+#: src/anduinos_kiosk/gui.py:737
 #, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "Lütfen Kiosk çıkış parolasını girin."
@@ -741,31 +749,31 @@ msgstr "Lütfen çıkış parolasını girin."
 msgid "Presentation (PPT)"
 msgstr "Sunum (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1446
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "Sunum Dosyası (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1445
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Sunum Ayarları (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:1997
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Sunumlar (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:1692
+#: src/anduinos_kiosk/gui.py:2246
 #, no-python-format
 msgid ""
-"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
-"menu) and enter this password to exit."
+"Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
+"password to exit."
 msgstr ""
-"Çıkmak için Kiosk Modu'nda herhangi bir yerde Ctrl+Shift+F9 tuşlarına basın "
-"(veya uygulama menüsünden Kiosk Modu'nu açın) ve bu parolayı girin."
+"Ctrl+Shift+F9'a basın (veya uygulama menüsünden Kiosk Modunu açın) ve çıkmak "
+"için bu parolayı girin."
 
-#: src/anduinos_kiosk/gui.py:1516
+#: src/anduinos_kiosk/gui.py:1521
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -773,10 +781,10 @@ msgstr ""
 "Çıkmak için istediğiniz zaman Ctrl+Shift+F9 tuşlarına basın veya uygulama "
 "menüsünden Kiosk Modu'nu açın"
 
-#: src/anduinos_kiosk/gui.py:1004
+#: src/anduinos_kiosk/gui.py:998
 #, no-python-format
-msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
-msgstr "Ctrl+Shift+F9'a basın, Kiosk Modu'nu açın veya GRUB kullanın"
+msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
+msgstr "Ctrl+Shift+F9, GRUB çıkışı veya uygulama menüsü (Masaüstü modu)"
 
 #: src/anduinos_kiosk/gui.py:306
 #, no-python-format
@@ -788,102 +796,102 @@ msgstr "Koruma ve Mod"
 msgid "Public Desktop"
 msgstr "Genel Masaüstü"
 
-#: src/anduinos_kiosk/gui.py:1497
+#: src/anduinos_kiosk/gui.py:1502
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "Genel Masaüstü Hazır"
 
-#: src/anduinos_kiosk/gui.py:397
+#: src/anduinos_kiosk/gui.py:391
 #, no-python-format
-msgid "Public Terminal"
-msgstr "Genel Terminal"
+msgid "Public Terminal / Classroom"
+msgstr "Genel Terminal / Sınıf"
 
-#: src/anduinos_kiosk/gui.py:1247
+#: src/anduinos_kiosk/gui.py:1237
 #, no-python-format
 msgid "Quiet Mode"
 msgstr "Sessiz Mod"
 
-#: src/anduinos_kiosk/gui.py:394
-#, no-python-format
-msgid "Read-Only OS"
-msgstr "Salt okunur OS"
-
-#: src/anduinos_kiosk/gui.py:992
+#: src/anduinos_kiosk/gui.py:986
 #, no-python-format
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "Salt okunur OverlayFS ve önyükleme anlık görüntüleri sisteminizi korur"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1157 src/anduinos_kiosk/gui.py:1162
+#, no-python-format
+msgid "Read-only RAM (Safe to unplug)"
+msgstr "Salt okunur RAM (Elektrik güvenli)"
+
+#: src/anduinos_kiosk/gui.py:1486
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "El konsolları ve oturma odası TV'leri için önerilir"
 
-#: src/anduinos_kiosk/gui.py:1219
+#: src/anduinos_kiosk/gui.py:1209
 #, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "Btrfs kök dosya sistemi gerektirir"
 
-#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:400
+#: src/anduinos_kiosk/gui.py:1156
 #, no-python-format
-msgid "Reset OS"
-msgstr "OS sıfırla"
+msgid "Reset on reboot (Saves RAM)"
+msgstr "Başlangıçta sıfırla (RAM tasarrufu)"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1469
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "Duraklamadan 1. slayttan otomatik yeniden başlat"
 
-#: src/anduinos_kiosk/gui.py:1166
-#, no-python-format
-msgid "Roll back OS snapshot (Recommended)"
-msgstr "Anlık görüntüye dön (Önerilen)"
-
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
+#: src/anduinos_kiosk/gui.py:1565 src/anduinos_kiosk/gui.py:1724
 #, no-python-format
 msgid "Run Once"
 msgstr "Bir Kez Çalıştır"
 
-#: src/anduinos_kiosk/gui.py:998
+#: src/anduinos_kiosk/gui.py:992
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Yetki yükseltemeyen düşük ayrıcalıklı bir hesapta çalışır"
 
-#: src/anduinos_kiosk/gui.py:991
+#: src/anduinos_kiosk/gui.py:1615
+#, no-python-format
+msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
+msgstr "Yalıtılmış sudo yetkisiz kullanıcıyla çalışır (yöneticiler hariç)."
+
+#: src/anduinos_kiosk/gui.py:985
 #, no-python-format
 msgid "Safe to Unplug Anytime"
 msgstr "Fişi Çekmek Her Zaman Güvenli"
 
-#: src/anduinos_kiosk/gui.py:710
+#: src/anduinos_kiosk/gui.py:704
 #, no-python-format
 msgid "Scenario"
 msgstr "Senaryo"
 
-#: src/anduinos_kiosk/gui.py:1423
+#: src/anduinos_kiosk/gui.py:1428
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Fotoğraf Başına Saniye"
 
-#: src/anduinos_kiosk/gui.py:1455
+#: src/anduinos_kiosk/gui.py:1460
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "Slayt Başına Saniye"
 
-#: src/anduinos_kiosk/gui.py:1614
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Mevcut Sudo Yetkisiz Kullanıcıyı Seç"
 
-#: src/anduinos_kiosk/gui.py:1979
+#: src/anduinos_kiosk/gui.py:1999
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Medya Klasörü Seç"
 
-#: src/anduinos_kiosk/gui.py:1995
+#: src/anduinos_kiosk/gui.py:2015
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Sunum Dosyası Seç"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2231
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Aşağıdan çıkış parolasını belirleyin"
@@ -893,7 +901,7 @@ msgstr "Aşağıdan çıkış parolasını belirleyin"
 msgid "Shell, command and lifecycle"
 msgstr "Ortam, komut ve yaşam döngüsü"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1435
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Oynatma Listesini Karıştır"
@@ -903,22 +911,22 @@ msgstr "Oynatma Listesini Karıştır"
 msgid "Single Application"
 msgstr "Tek Uygulama"
 
-#: src/anduinos_kiosk/gui.py:1239
+#: src/anduinos_kiosk/gui.py:1229
 #, no-python-format
 msgid "Sleep Policy"
 msgstr "Uyku İlkesi"
 
-#: src/anduinos_kiosk/gui.py:1228
+#: src/anduinos_kiosk/gui.py:1218
 #, no-python-format
 msgid "Sleep on battery, never on AC"
 msgstr "Pilde uyu, prizde asla"
 
-#: src/anduinos_kiosk/gui.py:2204
+#: src/anduinos_kiosk/gui.py:2224
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Etkinleştirmedeki anlık görüntüler: {s}"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Start Muted"
 msgstr "Sessiz Başlat"
@@ -928,43 +936,57 @@ msgstr "Sessiz Başlat"
 msgid "Steam, Kodi or any app"
 msgstr "Steam, Kodi veya herhangi bir uygulama"
 
-#: src/anduinos_kiosk/gui.py:380
-#, no-python-format
-msgid "Steam, simulators & Kodi"
-msgstr "Steam, simülatörler ve Kodi"
-
-#: src/anduinos_kiosk/gui.py:1177
+#: src/anduinos_kiosk/gui.py:1167
 #, no-python-format
 msgid "System Disk Policy"
 msgstr "Sistem Diski İlkesi"
 
-#: src/anduinos_kiosk/gui.py:713
+#: src/anduinos_kiosk/gui.py:707
 #, no-python-format
 msgid "System Disk Protection"
 msgstr "Sistem Diski Koruması"
 
-#: src/anduinos_kiosk/gui.py:1182
+#: src/anduinos_kiosk/gui.py:1172
 #, no-python-format
 msgid "System Disk Protection Modes"
 msgstr "Sistem Diski Koruma Modları"
+
+#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
+#, no-python-format
+msgid "System Locked"
+msgstr "Sistem Kilitli"
+
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid ""
+"System locked and user data wiped on every reboot. Never sleeps; safe to "
+"unplug anytime."
+msgstr ""
+"Sistem kilitli ve her yeniden başlatmada kullanıcı verileri silinir. Asla "
+"uyumaz; fişi çekmek güvenlidir."
+
+#: src/anduinos_kiosk/gui.py:385
+#, no-python-format
+msgid "TV, Signage & Dashboard"
+msgstr "TV, Dijital Tabela ve Pano"
 
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
 msgstr "Zamanlı tam ekran galeri"
 
-#: src/anduinos_kiosk/gui.py:955
+#: src/anduinos_kiosk/gui.py:949
 #, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "Bu Bilgisayarı Özel Bir Cihaza Dönüştürün"
 
-#: src/anduinos_kiosk/gui.py:694 src/anduinos_kiosk/gui.py:697
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:688 src/anduinos_kiosk/gui.py:691
+#: src/anduinos_kiosk/gui.py:692
 #, no-python-format
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/anduinos_kiosk/gui.py:1623
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Kullanıcı adı (küçük harf, örn. kiosk veya chess)"
@@ -979,19 +1001,19 @@ msgstr "Doğrulandı. Normal masaüstüne yeniden başlatılıyor…"
 msgid "Video Loop"
 msgstr "Video Döngüsü"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1520
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr ""
 "Ziyaretçiler yönetici veya sudo erişimi olmadan yüklü uygulamaları özgürce "
 "kullanabilir"
 
-#: src/anduinos_kiosk/gui.py:1385
+#: src/anduinos_kiosk/gui.py:1375
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "Web Tarayıcı Motoru"
 
-#: src/anduinos_kiosk/gui.py:1379
+#: src/anduinos_kiosk/gui.py:1369
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "Web Kiosk Ayarları"
@@ -1001,32 +1023,27 @@ msgstr "Web Kiosk Ayarları"
 msgid "Web Page / Dashboard"
 msgstr "Web Sayfası / Pano"
 
-#: src/anduinos_kiosk/gui.py:1380
+#: src/anduinos_kiosk/gui.py:1370
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "Web URL (örn. https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1276
+#: src/anduinos_kiosk/gui.py:1266
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "Açılıştan Sonra Ne Çalıştırılmalı?"
 
-#: src/anduinos_kiosk/gui.py:1209
+#: src/anduinos_kiosk/gui.py:1199
 #, no-python-format
 msgid "Why Keep Personal Files and Logins by Default?"
 msgstr "Kişisel Dosyalar ve Oturumlar Neden Varsayılan Olarak Korunur?"
 
-#: src/anduinos_kiosk/gui.py:400
-#, no-python-format
-msgid "Wipe Data"
-msgstr "Veriyi Sil"
-
-#: src/anduinos_kiosk/gui.py:1203
+#: src/anduinos_kiosk/gui.py:1193
 #, no-python-format
 msgid "Wipe personal files on boot (Public)"
 msgstr "Açılışta dosyaları sil (Genel)"
 
-#: src/anduinos_kiosk/gui.py:1211
+#: src/anduinos_kiosk/gui.py:1201
 #, no-python-format
 msgid ""
 "Wiping home data on boot erases browser cookies, login tokens, and game "
@@ -1040,13 +1057,17 @@ msgstr ""
 "yeniden giriş yapmanızı ister. Silme seçeneğini yalnızca yabancıların "
 "kullandığı genel kütüphane veya sınıf terminalleri için seçin."
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:1165
-#: src/anduinos_kiosk/gui.py:1171
+#: src/anduinos_kiosk/gui.py:1155 src/anduinos_kiosk/gui.py:1161
+#, no-python-format
+msgid "Writable (Normal)"
+msgstr "Yazılabilir (Normal)"
+
+#: src/anduinos_kiosk/gui.py:382
 #, no-python-format
 msgid "Writable OS"
 msgstr "Yazılabilir OS"
 
-#: src/anduinos_kiosk/gui.py:1184
+#: src/anduinos_kiosk/gui.py:1174
 #, no-python-format
 msgid ""
 "Writable OS keeps installs and updates across reboots (best for gaming).\n"
@@ -1066,17 +1087,17 @@ msgstr ""
 "OverlayFS salt okunur modu, tüm OS ve /var/log yazma işlemlerini RAM'e "
 "yönlendirir; böylece fişi istediğiniz zaman güvenle çekebilirsiniz."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
+#: src/anduinos_kiosk/gui.py:700 src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Yazılabilir Sistem Diski"
 
-#: src/anduinos_kiosk/gui.py:1939
+#: src/anduinos_kiosk/gui.py:1957
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Evet, Şimdi Kur"
 
-#: src/anduinos_kiosk/gui.py:2214
+#: src/anduinos_kiosk/gui.py:2234
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1087,12 +1108,12 @@ msgstr ""
 "Kullanıcı: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1957
+#: src/anduinos_kiosk/gui.py:1980
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} başarıyla kuruldu."
 
-#: src/anduinos_kiosk/gui.py:1935
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -1100,5 +1121,3 @@ msgid ""
 msgstr ""
 "{name} henüz bu bilgisayarda kurulu değil. Kiosk Modu'nun 100% offline "
 "(çevrimdışı) çalışabilmesi için şimdi indirip kurulsun mu?"
-
-#, no-python-format

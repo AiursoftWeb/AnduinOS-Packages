@@ -373,35 +373,29 @@ LAUNCH_CARD_BY_ID: dict[str, tuple[str, str, str, str, str]] = {
     item[0]: item for item in LAUNCH_CARDS
 }
 
-# Concise card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x Data x Sleep)
+# Concise 2x2 card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x Data x Sleep)
 PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
     "gaming_console": (
-        N_("Gaming Device"),
-        N_("Steam, simulators & Kodi"),
+        N_("Gaming, Media & App Console"),
+        N_("No disk locking. Auto-logs into a low-privilege user and launches your app; normal sleep works."),
         "preset-gaming.svg",
-        (N_("Writable OS"), N_("Keep Data"), N_("No AC Sleep")),
-    ),
-    "personal_dashboard": (
-        N_("Personal Dashboard"),
-        N_("Home Assistant & Grafana"),
-        "preset-dashboard.svg",
-        (N_("Reset OS"), N_("Keep Data"), N_("No AC Sleep")),
+        (N_("Writable OS"), N_("Keep Data"), N_("Normal Sleep")),
     ),
     "digital_signage": (
-        N_("Digital Signage"),
-        N_("Looping videos & menus"),
+        N_("TV, Signage & Dashboard"),
+        N_("Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."),
         "preset-signage.svg",
-        (N_("Read-Only OS"), N_("Keep Data"), N_("Never Sleep")),
+        (N_("System Locked"), N_("Keep Data"), N_("Never Sleep")),
     ),
     "public_terminal": (
-        N_("Public Terminal"),
-        N_("Libraries & classrooms"),
+        N_("Public Terminal / Classroom"),
+        N_("System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."),
         "preset-public.svg",
-        (N_("Reset OS"), N_("Wipe Data"), N_("Never Sleep")),
+        (N_("System Locked"), N_("Discard Data"), N_("Never Sleep")),
     ),
     "advanced": (
-        N_("Advanced Mode"),
-        N_("Full control over snapshots, OverlayFS, power & custom commands"),
+        N_("Advanced Custom"),
+        N_("Manually tune snapshots, OverlayFS, sleep policy & custom launch commands."),
         "preset-advanced.svg",
         (N_("Full Control"),),
     ),
@@ -514,7 +508,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._has_battery = has_battery()
         self._active = is_kiosk_active() if force_active_view is None else force_active_view
 
-        self.cfg = apply_preset(KioskConfig(), "personal_dashboard")
+        self.cfg = apply_preset(KioskConfig(), "digital_signage")
         self._selected_avatar: str = ""
         self._selected_browser_guard = False
         self._mode_sync_guard = False
@@ -938,8 +932,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return self._split_view
 
     def _build_step1_intro(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=640)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        clamp = Adw.Clamp(maximum_size=640, tightening_threshold=640)
+        clamp.set_valign(Gtk.Align.CENTER)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER, vexpand=False)
         box.set_margin_top(6)
         box.set_margin_bottom(10)
         box.set_margin_start(28)
@@ -960,9 +955,9 @@ class KioskWindow(Adw.ApplicationWindow):
 
         desc = Gtk.Label(
             label=_(
-                "Boot directly into your chosen web dashboard, video signage, game console, "
+                "Boot directly into your chosen web dashboard, live TV, video signage, game console, "
                 "simulator rig, or public terminal — without permanently altering your normal desktop. "
-                "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to return."
+                "Press Ctrl+Shift+F9 anytime to return."
             )
         )
         desc.set_wrap(True)
@@ -973,6 +968,8 @@ class KioskWindow(Adw.ApplicationWindow):
         grid = Gtk.Grid()
         grid.set_column_homogeneous(True)
         grid.set_row_homogeneous(True)
+        grid.set_vexpand(False)
+        grid.set_valign(Gtk.Align.START)
         grid.set_row_spacing(12)
         grid.set_column_spacing(12)
         grid.set_margin_top(10)
@@ -1001,7 +998,7 @@ class KioskWindow(Adw.ApplicationWindow):
                     "promise-exit.svg",
                     "system-log-out-symbolic",
                     _("Exit Anytime"),
-                    _("Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"),
+                    _("Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"),
                 ),
             )
         ):
@@ -1038,8 +1035,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step2_mode(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(24)
         box.set_margin_start(28)
@@ -1140,15 +1138,14 @@ class KioskWindow(Adw.ApplicationWindow):
         preset_grid.set_row_homogeneous(True)
         preset_grid.set_column_spacing(10)
         preset_grid.set_row_spacing(10)
+        preset_grid.set_vexpand(False)
+        preset_grid.set_valign(Gtk.Align.START)
+        self._preset_grid = preset_grid
 
-        primary_presets = [p for p in PRESETS if p.id != "advanced"]
-        for idx, preset in enumerate(primary_presets):
+        for idx, preset in enumerate(PRESETS):
             card = _make_preset_card(preset, compact=True)
             preset_grid.attach(card, idx % 2, idx // 2, 1, 1)
         box.append(preset_grid)
-
-        if "advanced" in PRESET_BY_ID:
-            box.append(_make_preset_card(PRESET_BY_ID["advanced"], compact=False))
 
         # Collapsible Storage Protection & Power Policy drawer (5 compact orthogonal rows)
         adv_grp = Adw.PreferencesGroup()
@@ -1162,14 +1159,14 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sys_prot_keys = ["none", "btrfs_rollback", "overlayfs"] if self._btrfs_ok else ["none", "overlayfs"]
         sys_prot_labels = (
             [
-                _("Writable OS"),
-                _("Roll back OS snapshot (Recommended)"),
-                _("OverlayFS read-only (0 disk write)"),
+                _("Writable (Normal)"),
+                _("Reset on reboot (Saves RAM)"),
+                _("Read-only RAM (Safe to unplug)"),
             ]
             if self._btrfs_ok
             else [
-                _("Writable OS"),
-                _("OverlayFS read-only (0 disk write)"),
+                _("Writable (Normal)"),
+                _("Read-only RAM (Safe to unplug)"),
             ]
         )
         self._sys_prot_combo = Adw.ComboRow(
@@ -1261,13 +1258,14 @@ class KioskWindow(Adw.ApplicationWindow):
         adv_grp.add(self._adv_expander)
         box.append(adv_grp)
 
-        self._highlight_preset("personal_dashboard")
+        self._highlight_preset(self.cfg.preset)
         clamp.set_child(box)
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step3_launch_type(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(20)
         box.set_margin_start(28)
@@ -1337,6 +1335,9 @@ class KioskWindow(Adw.ApplicationWindow):
         launch_grid.set_row_homogeneous(True)
         launch_grid.set_column_spacing(10)
         launch_grid.set_row_spacing(10)
+        launch_grid.set_vexpand(False)
+        launch_grid.set_valign(Gtk.Align.START)
+        self._launch_grid = launch_grid
 
         for idx, (key, title, subtitle, svg_name, fallback_icon) in enumerate(LAUNCH_CARDS):
             card = _make_launch_card(key, title, subtitle, svg_name, fallback_icon, slim=False)
@@ -1347,8 +1348,9 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step4_launch_config(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.START, vexpand=False)
         box.set_margin_top(8)
         box.set_margin_bottom(24)
         box.set_margin_start(28)
@@ -1383,7 +1385,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
         browser_row = Adw.ActionRow(
             title=_("Web Browser Engine"),
-            subtitle=_("Firefox is preinstalled; Chrome / Chromium install via system Flatpak if needed."),
+            subtitle=_("Firefox preinstalled; Chrome / Chromium via Flatpak"),
             use_markup=False,
         )
         bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -1402,11 +1404,26 @@ class KioskWindow(Adw.ApplicationWindow):
             self._browser_btns[bkey] = tb
         browser_row.add_suffix(bbox)
         web_grp.add(browser_row)
+
+        self._web_fs_video_row = Adw.SwitchRow(use_markup=False)
+        self._web_fs_video_row.set_title(_("Auto-Maximize Webpage Video"))
+        self._web_fs_video_row.set_subtitle(
+            _("Fill the entire screen with the video player (ideal for live TV & streaming)")
+        )
+        self._web_fs_video_row.set_active(False)
+        self._web_fs_video_row.connect("notify::active", lambda *_: self._on_recipe_field_changed())
+        web_grp.add(self._web_fs_video_row)
         self._target_stack.add_named(web_grp, "web")
 
         # Video / Photo / Music recipe (mpv)
-        media_grp = Adw.PreferencesGroup(title=_("Media Playback Settings (mpv)"))
-        self._media_dir_row = Adw.EntryRow(title=_("Local Media Folder Path (e.g. /home/kiosk/Videos)"), use_markup=False)
+        media_grp = Adw.PreferencesGroup(
+            title=_("Media Playback Settings (mpv)"),
+            description=_("Plays all supported media files recursively, including all subfolders."),
+        )
+        self._media_dir_row = Adw.EntryRow(
+            title=_("Local Media Folder (recursive, e.g. /home/kiosk/Videos)"),
+            use_markup=False,
+        )
         self._media_dir_row.connect(
             "notify::text",
             lambda *_: (self._media_dir_row.remove_css_class("error"), self._on_recipe_field_changed()),
@@ -1582,10 +1599,11 @@ class KioskWindow(Adw.ApplicationWindow):
         return Gtk.ScrolledWindow(child=clamp)
 
     def _build_step5_finish(self) -> Gtk.Widget:
-        clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(8)
-        box.set_margin_bottom(24)
+        clamp = Adw.Clamp(maximum_size=680, tightening_threshold=680)
+        clamp.set_valign(Gtk.Align.START)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.START, vexpand=False)
+        box.set_margin_top(4)
+        box.set_margin_bottom(16)
         box.set_margin_start(28)
         box.set_margin_end(28)
 
@@ -1593,8 +1611,8 @@ class KioskWindow(Adw.ApplicationWindow):
         hdr.add_css_class("title-2")
         box.append(hdr)
 
-        # Live Summary Card right at the top of Step 4
-        self._summary_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        # Live Summary Card right at the top of Step 5
+        self._summary_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self._summary_card.add_css_class("kiosk-card")
         self._summary_title = Gtk.Label(label="", xalign=0)
         self._summary_title.add_css_class("title-3")
@@ -1607,9 +1625,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
         acct_grp = Adw.PreferencesGroup(
             title=_("Dedicated Non-Sudo Kiosk User"),
-            description=_(
-                "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin accounts are strictly excluded."
-            ),
+            description=_("Runs under an isolated non-sudo user (admin accounts are excluded)."),
         )
         self._user_combo = Adw.ComboRow(title=_("Select Existing Non-Sudo User"), use_markup=False)
         self._user_combo.connect("notify::selected", lambda *_: self._on_user_or_pw_changed())
@@ -1686,10 +1702,10 @@ class KioskWindow(Adw.ApplicationWindow):
         acct_grp.add(self._create_user_expander)
         box.append(acct_grp)
 
-        pw_grp = Adw.PreferencesGroup(
+        self._pw_grp = Adw.PreferencesGroup(
             title=_("Kiosk Exit Password"),
             description=_(
-                "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app menu) and enter this password to exit."
+                "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this password to return to your normal desktop."
             ),
         )
         self._exit_pw_row = Adw.PasswordEntryRow(title=_("Exit Password (at least 4 characters)"), use_markup=False)
@@ -1697,15 +1713,15 @@ class KioskWindow(Adw.ApplicationWindow):
         self._pw_len_icon.set_visible(False)
         self._exit_pw_row.add_suffix(self._pw_len_icon)
         self._exit_pw_row.connect("notify::text", lambda *_: self._on_user_or_pw_changed())
-        pw_grp.add(self._exit_pw_row)
+        self._pw_grp.add(self._exit_pw_row)
 
         self._exit_pw_confirm_row = Adw.PasswordEntryRow(title=_("Confirm Exit Password"), use_markup=False)
         self._pw_match_icon = Gtk.Image(pixel_size=16, valign=Gtk.Align.CENTER)
         self._pw_match_icon.set_visible(False)
         self._exit_pw_confirm_row.add_suffix(self._pw_match_icon)
         self._exit_pw_confirm_row.connect("notify::text", lambda *_: self._on_user_or_pw_changed())
-        pw_grp.add(self._exit_pw_confirm_row)
-        box.append(pw_grp)
+        self._pw_grp.add(self._exit_pw_confirm_row)
+        box.append(self._pw_grp)
 
         self._refresh_non_sudo_users()
         clamp.set_child(box)
@@ -1755,7 +1771,8 @@ class KioskWindow(Adw.ApplicationWindow):
         self._highlight_preset(preset_id)
         self._sync_mode_controls_from_cfg()
         expand = PRESET_BY_ID[preset_id].expand_advanced
-        self._adv_expander.set_expanded(expand)
+        if expand:
+            self._adv_expander.set_expanded(True)
 
         if preset_id == "gaming_console":
             for idx, app_info in enumerate(self._installed_apps):
@@ -1764,7 +1781,8 @@ class KioskWindow(Adw.ApplicationWindow):
                     break
 
         self._select_launch_type(self.cfg.recipe.kind, prompt_install=False)
-        self._primitives_expander.set_expanded(expand or self.cfg.recipe.kind == "custom")
+        if expand or self.cfg.recipe.kind == "custom":
+            self._primitives_expander.set_expanded(True)
         self._refresh_summary()
 
     def _on_select_launch_type(self, _btn: Gtk.Button, kind: str) -> None:
@@ -1827,6 +1845,7 @@ class KioskWindow(Adw.ApplicationWindow):
         kind = self.cfg.recipe.kind
         if kind == "web":
             self.cfg.recipe.urls = [self._url_row.get_text().strip()]
+            self.cfg.recipe.web_fullscreen_video = self._web_fs_video_row.get_active()
         elif kind in ("video", "photo", "music"):
             self.cfg.recipe.media_dir = self._media_dir_row.get_text().strip()
             self.cfg.recipe.media_shuffle = self._media_shuffle_row.get_active()
@@ -2233,6 +2252,19 @@ class KioskWindow(Adw.ApplicationWindow):
                 pw=pw_note,
             )
         )
+        if hasattr(self, "_pw_grp"):
+            if self.cfg.session == "desktop":
+                self._pw_grp.set_description(
+                    _(
+                        "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this password to exit."
+                    )
+                )
+            else:
+                self._pw_grp.set_description(
+                    _(
+                        "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this password to return to your normal desktop."
+                    )
+                )
 
     def _sync_sidebar_stage(self, active_idx: int) -> None:
         self._nav_sync_guard = True

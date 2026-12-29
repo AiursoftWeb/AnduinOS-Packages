@@ -46,6 +46,7 @@ class RecipeConfig:
     exec_argv: list[str] = field(default_factory=list)
     urls: list[str] = field(default_factory=list)
     browser: str = "firefox"
+    web_fullscreen_video: bool = False
     media_dir: str = ""
     media_shuffle: bool = False
     media_mute: bool = False
@@ -85,17 +86,19 @@ def resolve_browser_argv(browser: str, url: str) -> list[str]:
     if browser == "firefox":
         return ["firefox", "--kiosk", target_url]
     if browser == "chrome":
+        flags = ["--kiosk", "--no-first-run", "--disable-infobars", "--autoplay-policy=no-user-gesture-required"]
         if shutil.which("google-chrome"):
-            return ["google-chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["google-chrome", *flags, target_url]
         if shutil.which("google-chrome-stable"):
-            return ["google-chrome-stable", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
-        return ["flatpak", "run", "com.google.Chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["google-chrome-stable", *flags, target_url]
+        return ["flatpak", "run", "com.google.Chrome", *flags, target_url]
     if browser == "chromium":
+        flags = ["--kiosk", "--no-first-run", "--disable-infobars", "--autoplay-policy=no-user-gesture-required"]
         if shutil.which("chromium"):
-            return ["chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["chromium", *flags, target_url]
         if shutil.which("chromium-browser"):
-            return ["chromium-browser", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
-        return ["flatpak", "run", "org.chromium.Chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["chromium-browser", *flags, target_url]
+        return ["flatpak", "run", "org.chromium.Chromium", *flags, target_url]
     return ["firefox", "--kiosk", target_url]
 
 
@@ -125,6 +128,13 @@ def compile_recipe_to_primitives(
         urls = [u.strip() for u in recipe.urls if u.strip()]
         if not urls:
             return ("kiosk", "keepalive", [])
+        if recipe.web_fullscreen_video:
+            browser = recipe.browser if recipe.browser in WEB_BROWSERS else "firefox"
+            return (
+                "kiosk",
+                "keepalive",
+                ["anduinos-kiosk-web", "--fullscreen-video", "--browser", browser, urls[0]],
+            )
         return ("kiosk", "keepalive", resolve_browser_argv(recipe.browser, urls[0]))
 
     if kind == "video":
@@ -214,7 +224,7 @@ def compile_recipe_to_primitives(
 @dataclass
 class KioskConfig:
     version: int = 2
-    preset: str = "personal_dashboard"
+    preset: str = "digital_signage"
     user: str = ""
     session: str = "kiosk"  # "kiosk" | "desktop"
     launch_mode: str = "keepalive"  # "keepalive" | "once" | "none"
@@ -423,15 +433,15 @@ class PresetSpec:
 PRESETS: tuple[PresetSpec, ...] = (
     PresetSpec(
         id="gaming_console",
-        title="Gaming Handheld / Sim Cockpit / TV Console",
-        subtitle="Steam Big Picture, flight & train simulators, Kodi. Keeps game installs & saves writable; never blanks on AC power.",
+        title="Gaming, Media & App Console",
+        subtitle="No disk locking. Auto-logs into a low-privilege user and launches your app. Normal sleep still works. Great for gaming or media boxes.",
         icon_name="input-gaming-symbolic",
         default_recipe_kind="app",
         session="desktop",
         launch_mode="once",
         system_protection="none",
         rollback_home=False,
-        inhibit_idle_ac=True,
+        inhibit_idle_ac=False,
         allow_battery_sleep=True,
         updates_paused=False,
         hide_window_buttons=False,
@@ -440,29 +450,11 @@ PRESETS: tuple[PresetSpec, ...] = (
         expand_advanced=False,
     ),
     PresetSpec(
-        id="personal_dashboard",
-        title="Personal Dashboard / Fridge Display / Home Player",
-        subtitle="Home Assistant, Grafana, family photos, music player. Resets system cleanly on boot while preserving login cookies.",
-        icon_name="video-display-symbolic",
-        default_recipe_kind="web",
-        session="kiosk",
-        launch_mode="keepalive",
-        system_protection="btrfs_rollback",
-        rollback_home=False,
-        inhibit_idle_ac=True,
-        allow_battery_sleep=True,
-        updates_paused=True,
-        hide_window_buttons=True,
-        hide_cursor=True,
-        block_shortcuts=True,
-        expand_advanced=False,
-    ),
-    PresetSpec(
         id="digital_signage",
-        title="Digital Signage / Storefront Display",
-        subtitle="Looping videos, posters, digital menus. OverlayFS read-only protection prevents disk wear and survives sudden power cuts.",
+        title="TV, Signage & Dashboard",
+        subtitle="System disk locked (zero writes) while keeping user data & browser logins. Never sleeps; safe to unplug anytime. Ideal for live TV, dashboards, videos & photos.",
         icon_name="applications-multimedia-symbolic",
-        default_recipe_kind="video",
+        default_recipe_kind="web",
         session="kiosk",
         launch_mode="keepalive",
         system_protection="overlayfs",
@@ -477,13 +469,13 @@ PRESETS: tuple[PresetSpec, ...] = (
     ),
     PresetSpec(
         id="public_terminal",
-        title="Public Terminal / Library / Classroom",
-        subtitle="Unattended public access. Resets both system and visitor home directory on every reboot to wipe cookies and downloads.",
+        title="Public Terminal / Classroom",
+        subtitle="System disk locked and user data discarded on every reboot. Never sleeps; safe to unplug anytime. Ideal for libraries, lobbies, exhibits & classrooms.",
         icon_name="computer-symbolic",
         default_recipe_kind="desktop",
         session="desktop",
         launch_mode="none",
-        system_protection="btrfs_rollback",
+        system_protection="overlayfs",
         rollback_home=True,
         inhibit_idle_ac=True,
         allow_battery_sleep=False,
@@ -495,8 +487,8 @@ PRESETS: tuple[PresetSpec, ...] = (
     ),
     PresetSpec(
         id="advanced",
-        title="Advanced Mode (Full Control)",
-        subtitle="Expose all storage protection, snapshot, power, shortcut, and custom command options directly without hiding anything.",
+        title="Advanced Custom",
+        subtitle="Full manual control over snapshots, OverlayFS, sleep policy & custom launch commands.",
         icon_name="preferences-system-symbolic",
         default_recipe_kind="custom",
         session="kiosk",
@@ -504,7 +496,7 @@ PRESETS: tuple[PresetSpec, ...] = (
         system_protection="overlayfs",
         rollback_home=False,
         inhibit_idle_ac=True,
-        allow_battery_sleep=True,
+        allow_battery_sleep=False,
         updates_paused=True,
         hide_window_buttons=True,
         hide_cursor=False,
@@ -514,11 +506,13 @@ PRESETS: tuple[PresetSpec, ...] = (
 )
 
 PRESET_BY_ID: dict[str, PresetSpec] = {p.id: p for p in PRESETS}
+PRESET_ALIASES: dict[str, str] = {"personal_dashboard": "digital_signage"}
 
 
 def apply_preset(cfg: KioskConfig, preset_id: str) -> KioskConfig:
     """Apply a preset's declarative defaults onto a KioskConfig."""
-    preset = PRESET_BY_ID[preset_id]
+    canonical_id = PRESET_ALIASES.get(preset_id, preset_id)
+    preset = PRESET_BY_ID[canonical_id]
     cfg.version = 2
     cfg.preset = preset.id
     cfg.session = preset.session

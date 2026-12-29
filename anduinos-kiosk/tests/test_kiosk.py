@@ -15,6 +15,13 @@ from unittest import mock
 
 from anduinos_kiosk.helper import _check_kiosk_user_can_read
 from anduinos_kiosk.ppt import patch_odp, patch_pptx, prepare_presentation_copy
+from anduinos_kiosk.web import (
+    CSS_BEGIN,
+    CSS_END,
+    build_web_launch_argv,
+    resolve_firefox_profile_dir,
+    sync_firefox_fullscreen_css,
+)
 
 from anduinos_kiosk.config import (
     PRESET_BY_ID,
@@ -31,9 +38,11 @@ from anduinos_kiosk.config import (
     verify_exit_password,
 )
 from anduinos_kiosk.runtime import (
+    _command_needs_network,
     build_dconf_keyfile_and_locks,
     build_firefox_kiosk_policies,
     execute_session_primitives,
+    wait_for_network_online,
 )
 from anduinos_kiosk.system_ops import (
     build_target_exec,
@@ -49,24 +58,35 @@ PKG_ROOT = Path(__file__).resolve().parents[1]
 
 
 class KioskConfigTests(unittest.TestCase):
-    def test_five_presets_present_and_advanced_expands(self) -> None:
+    def test_four_presets_present_and_advanced_expands(self) -> None:
         ids = [p.id for p in PRESETS]
         self.assertEqual(
             ids,
-            ["gaming_console", "personal_dashboard", "digital_signage", "public_terminal", "advanced"],
+            ["gaming_console", "digital_signage", "public_terminal", "advanced"],
         )
         self.assertTrue(PRESET_BY_ID["advanced"].expand_advanced)
         self.assertFalse(PRESET_BY_ID["gaming_console"].expand_advanced)
+        # Legacy preset ID alias still works seamlessly
+        aliased = apply_preset(KioskConfig(), "personal_dashboard")
+        self.assertEqual(aliased.preset, "digital_signage")
+        self.assertEqual(aliased.storage.system_protection, "overlayfs")
+        self.assertFalse(aliased.storage.rollback_home)
 
-    def test_gaming_preset_uses_desktop_once_writable_and_battery_sleep(self) -> None:
+    def test_gaming_preset_uses_desktop_once_writable_and_normal_sleep(self) -> None:
         cfg = apply_preset(KioskConfig(), "gaming_console")
         self.assertEqual(cfg.session, "desktop")
         self.assertEqual(cfg.launch_mode, "once")
         self.assertEqual(cfg.storage.system_protection, "none")
         self.assertFalse(cfg.storage.rollback_home)
-        self.assertTrue(cfg.power.inhibit_idle_ac)
+        self.assertFalse(cfg.power.inhibit_idle_ac)
         self.assertTrue(cfg.power.allow_battery_sleep)
         self.assertEqual(cfg.planned_snapshots(btrfs_available=True), [])
+
+        pub = apply_preset(KioskConfig(), "public_terminal")
+        self.assertEqual(pub.storage.system_protection, "overlayfs")
+        self.assertTrue(pub.storage.rollback_home)
+        self.assertTrue(pub.power.inhibit_idle_ac)
+        self.assertFalse(pub.power.allow_battery_sleep)
 
     def test_3x2_snapshot_matrix(self) -> None:
         cases = [
@@ -405,6 +425,132 @@ class SystemOpsTests(unittest.TestCase):
         self.assertTrue(pol["UserMessaging"]["SkipOnboarding"])
         self.assertEqual(pol["Preferences"]["custom.pref"], {"Value": 1, "Status": "default"})
         self.assertEqual(pol["Preferences"]["termsofuse.bypassNotification"]["Value"], True)
+        self.assertEqual(pol["Autoplay"], {"Default": "allow-audio-video", "Locked": True})
+        self.assertEqual(pol["PictureInPicture"], {"Enabled": False, "Locked": True})
+        self.assertEqual(pol["Preferences"]["media.autoplay.default"]["Value"], 0)
+        self.assertEqual(pol["Preferences"]["media.autoplay.blocking_policy"]["Value"], 0)
+        self.assertEqual(
+            pol["Preferences"]["media.videocontrols.picture-in-picture.video-toggle.enabled"]["Value"],
+            False,
+        )
+        self.assertEqual(
+            pol["Preferences"]["toolkit.legacyUserProfileCustomizations.stylesheets"]["Value"],
+            True,
+        )
+
+    def test_web_fullscreen_video_recipe_firefox_css_and_chromium_extension(self) -> None:
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(
+                kind="web",
+                browser="firefox",
+                urls=["https://tv.cctv.com/live/cctv1"],
+                web_fullscreen_video=True,
+            )
+        )
+        self.assertEqual(
+            (sess, mode, argv),
+            (
+                "kiosk",
+                "keepalive",
+                ["anduinos-kiosk-web", "--fullscreen-video", "--browser", "firefox", "https://tv.cctv.com/live/cctv1"],
+            ),
+        )
+
+        # Firefox first-boot profile creation + idempotent fenced CSS write & clean removal
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp)
+            cmd = build_web_launch_argv(
+                "firefox",
+                "https://tv.cctv.com/live/cctv1",
+                fullscreen_video=True,
+                home=fake_home,
+                prepare_profile=True,
+            )
+            self.assertEqual(cmd[:3], ["firefox", "--kiosk", "--profile"])
+            prof = Path(cmd[3])
+            self.assertEqual(prof, resolve_firefox_profile_dir(home=fake_home, create=False))
+            css_file = prof / "chrome" / "userContent.css"
+            self.assertTrue(css_file.is_file())
+            css_txt = css_file.read_text(encoding="utf-8")
+            self.assertIn(CSS_BEGIN, css_txt)
+            self.assertIn("html:has(video)", css_txt)
+
+            # Preserves custom user CSS when stripping our fenced block
+            css_file.write_text("/* user custom */\n" + css_txt, encoding="utf-8")
+            sync_firefox_fullscreen_css(prof, enabled=False)
+            cleaned = css_file.read_text(encoding="utf-8")
+            self.assertIn("/* user custom */", cleaned)
+            self.assertNotIn(CSS_BEGIN, cleaned)
+            self.assertNotIn(CSS_END, cleaned)
+
+            # Chromium Flatpak passes read-only --filesystem grant + --load-extension
+            ext_dir = PKG_ROOT / "data" / "web-video-fs"
+            self.assertTrue((ext_dir / "manifest.json").is_file())
+            self.assertTrue((ext_dir / "content.js").is_file())
+            with mock.patch("shutil.which", return_value=None):
+                flatpak_cmd = build_web_launch_argv(
+                    "chromium",
+                    "https://tv.cctv.com/live/cctv1",
+                    fullscreen_video=True,
+                    ext_dir=ext_dir,
+                )
+            self.assertEqual(flatpak_cmd[:2], ["flatpak", "run"])
+            self.assertIn(f"--filesystem={ext_dir}:ro", flatpak_cmd)
+            self.assertIn(f"--load-extension={ext_dir}", flatpak_cmd)
+            self.assertIn("--autoplay-policy=no-user-gesture-required", flatpak_cmd)
+            self.assertEqual(flatpak_cmd[-1], "https://tv.cctv.com/live/cctv1")
+
+    def test_chromium_chrome_enable_autoplay_and_web_waits_for_network(self) -> None:
+        _s, _m, chrome_argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="web", browser="chrome", urls=["https://tv.cctv.com/live/cctv1"])
+        )
+        self.assertIn("--autoplay-policy=no-user-gesture-required", chrome_argv)
+        _s2, _m2, chromium_argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="web", browser="chromium", urls=["https://tv.cctv.com/live/cctv1"])
+        )
+        self.assertIn("--autoplay-policy=no-user-gesture-required", chromium_argv)
+
+        self.assertTrue(_command_needs_network(["firefox", "--kiosk", "https://tv.cctv.com/live/cctv1"]))
+        self.assertTrue(_command_needs_network(["mpv", "--fs", "http://192.168.1.2/live.m3u8"]))
+        self.assertFalse(_command_needs_network(["/usr/games/gnome-chess"]))
+
+        waited: list[bool] = []
+        web_cfg = KioskConfig(
+            user="kiosk",
+            session="kiosk",
+            launch_mode="once",
+            command=["firefox", "--kiosk", "https://tv.cctv.com/live/cctv1"],
+        )
+        execute_session_primitives(
+            web_cfg,
+            run_fn=lambda _a, check=False: None,
+            hold_fn=lambda: 0,
+            wait_online_fn=lambda: waited.append(True),
+        )
+        self.assertEqual(waited, [True])
+
+        waited.clear()
+        local_cfg = KioskConfig(
+            user="kiosk",
+            session="kiosk",
+            launch_mode="once",
+            command=["/usr/games/gnome-chess"],
+        )
+        execute_session_primitives(
+            local_cfg,
+            run_fn=lambda _a, check=False: None,
+            hold_fn=lambda: 0,
+            wait_online_fn=lambda: waited.append(True),
+        )
+        self.assertEqual(waited, [])
+
+        nm_calls: list[list[str]] = []
+        wait_for_network_online(
+            timeout_seconds=12,
+            which_fn=lambda name: "/usr/bin/nm-online" if name == "nm-online" else None,
+            run_fn=lambda argv, check=False: nm_calls.append(argv),
+        )
+        self.assertEqual(nm_calls, [["nm-online", "-q", "-t", "12"]])
 
     def test_pause_updates_toggles_dconf_notification_banners(self) -> None:
         cfg_quiet = apply_preset(KioskConfig(), "digital_signage")

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "AnduinOS Kiosk Fullscreen Video",
+  "version": "1.0.0",
+  "description": "Automatically maximizes the primary HTML5 video player to fill the Kiosk viewport.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

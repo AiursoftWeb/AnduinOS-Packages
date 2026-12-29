@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-kiosk</PackageName>
-    <PackageVersion>2.2.0-5+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.2.0-6+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Declarative dual-state Kiosk Mode for AnduinOS 2 Pro</PackageDescription>
     <Section>admin</Section>
@@ -33,6 +33,7 @@
   <ItemGroup>
     <IncludeScript Include="src/anduinos-kiosk" Target="/usr/bin/anduinos-kiosk" />
     <IncludeScript Include="src/anduinos-kiosk-ppt" Target="/usr/bin/anduinos-kiosk-ppt" />
+    <IncludeScript Include="src/anduinos-kiosk-web" Target="/usr/bin/anduinos-kiosk-web" />
     <IncludeScript Include="scripts/kiosk-helper" Target="/usr/libexec/anduinos-kiosk/kiosk-helper" />
     <IncludeScript Include="scripts/boot-prepare" Target="/usr/libexec/anduinos-kiosk/boot-prepare" />
     <IncludeScript Include="scripts/hotkeyd" Target="/usr/libexec/anduinos-kiosk/hotkeyd" />
@@ -42,6 +43,7 @@
     <IncludeScript Include="scripts/kiosk-session-launch" Target="/usr/libexec/anduinos-kiosk/kiosk-session-launch" />
     <IncludeFolder Include="src/anduinos_kiosk/" Target="/usr/lib/python3/dist-packages/anduinos_kiosk/" />
     <IncludeFolder Include="data/icons/" Target="/usr/share/anduinos-kiosk/icons/" />
+    <IncludeFolder Include="data/web-video-fs/" Target="/usr/share/anduinos-kiosk/web-video-fs/" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
     <IncludeFile Include="data/com.anduinos.Kiosk.policy" Target="/usr/share/polkit-1/actions/com.anduinos.Kiosk.policy" Mode="644" />
     <IncludeFile Include="data/autostart/anduinos-kiosk-desktop-launch.desktop" Target="/etc/xdg/autostart/anduinos-kiosk-desktop-launch.desktop" Mode="644" />

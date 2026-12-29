@@ -72,8 +72,12 @@ class KioskGuiTests(unittest.TestCase):
             self.assertTrue(win._nav_list.has_css_class("navigation-sidebar"))
             self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
             self.assertEqual(len(WIZARD_STAGES), 5)
-            self.assertEqual(len(win._preset_buttons), 5)
+            self.assertEqual(len(win._preset_buttons), 4)
             self.assertEqual(len(win._launch_buttons), 8)
+            self.assertTrue(win._preset_buttons[win.cfg.preset].has_css_class("is-selected"))
+            # Card grids must never stretch vertically when window is maximized/fullscreened
+            self.assertFalse(win._preset_grid.get_vexpand())
+            self.assertFalse(win._launch_grid.get_vexpand())
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
@@ -88,14 +92,24 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(win._step_index, 1)
             self.assertTrue(win._nav_icons[0].has_css_class("is-done"))
 
-            # Selecting Gaming Console keeps advanced drawers collapsed & configures desktop+once
+            # Selecting Gaming Console keeps collapsed drawers collapsed & configures desktop+once+normal sleep
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
             self.assertEqual(win.cfg.storage.system_protection, "none")
             self.assertEqual(win.cfg.session, "desktop")
             self.assertEqual(win.cfg.launch_mode, "once")
+            self.assertFalse(win.cfg.power.inhibit_idle_ac)
             self.assertFalse(win._adv_expander.get_expanded())
             self.assertFalse(win._primitives_expander.get_expanded())
             self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
+
+            # Manually expanding the advanced drawer MUST NOT auto-collapse when comparing presets
+            win._adv_expander.set_expanded(True)
+            win._on_select_preset(win._preset_buttons["digital_signage"], "digital_signage")
+            self.assertTrue(win._adv_expander.get_expanded())
+            win._on_select_preset(win._preset_buttons["public_terminal"], "public_terminal")
+            self.assertTrue(win._adv_expander.get_expanded())
+            self.assertEqual(win.cfg.storage.system_protection, "overlayfs")
+            self.assertTrue(win.cfg.storage.rollback_home)
 
             # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers & picks custom card
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
@@ -169,12 +183,14 @@ class KioskGuiTests(unittest.TestCase):
 
     def test_sleep_policy_combo_hides_battery_option_on_desktops(self) -> None:
         app = self._make_app(bypass_payment=True)
-        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to never
+        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to normal
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
              mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertEqual(win._sleep_policy_keys, ["normal", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "normal")
+            win._on_select_preset(win._preset_buttons["digital_signage"], "digital_signage")
             self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "never")
             win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("normal"))
             cfg = win._collect_cfg_from_ui(require_pw=False)
@@ -188,7 +204,8 @@ class KioskGuiTests(unittest.TestCase):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertEqual(win._sleep_policy_keys, ["normal", "ac_only", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
-            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "ac_only")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "normal")
+            win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("ac_only"))
             cfg = win._collect_cfg_from_ui(require_pw=False)
             self.assertTrue(cfg.power.inhibit_idle_ac)
             self.assertTrue(cfg.power.allow_battery_sleep)
@@ -214,9 +231,21 @@ class KioskGuiTests(unittest.TestCase):
 
             win._url_row.set_text("grafana.local:3000")
             self.assertFalse(win._url_row.has_css_class("error"))
+            # Toggling Auto-Maximize Webpage Video updates live CLI primitive to anduinos-kiosk-web
+            win._web_fs_video_row.set_active(True)
+            self.assertIn("anduinos-kiosk-web --fullscreen-video --browser firefox", win._prim_cmd_row.get_text())
+            win._web_fs_video_row.set_active(False)
+            self.assertIn("firefox --kiosk", win._prim_cmd_row.get_text())
             win._on_next(win._next_btn)
             self.assertEqual(win._step_index, 4)
             self.assertEqual(win._url_row.get_text(), "https://grafana.local:3000")
+
+            # Step 5 exit password hint switches accurately between fullscreen kiosk and desktop sessions
+            win._on_select_launch_type(win._launch_buttons["web"], "web")
+            self.assertIn("keyboard", win._pw_grp.get_description().lower())
+            self.assertNotIn("app menu", win._pw_grp.get_description().lower())
+            win._on_select_launch_type(win._launch_buttons["desktop"], "desktop")
+            self.assertIn("app menu", win._pw_grp.get_description().lower())
 
             # Live password length & match icons on Step 5
             win._exit_pw_row.set_text("12")
