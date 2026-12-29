@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+"""Privileged Polkit entry point for `anduinos-system-updater` (isolated Python mode `-I`)."""
+
+from anduinos_system_updater.privileged import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

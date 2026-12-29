@@ -1,9 +1,9 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-system-updater</PackageName>
-    <PackageVersion>0.1.0-1+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.2.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
-    <PackageDescription>AnduinOS System Updater — lightweight zero-daemon headless APT update checker, JSON IPC contract, and 29-language desktop notifier.</PackageDescription>
+    <PackageDescription>AnduinOS System Updater — lightweight zero-daemon headless APT update checker, Polkit online upgrader, JSON IPC contract, and 29-language desktop notifier.</PackageDescription>
     <Section>admin</Section>
     <PackageHomepage>https://www.anduinos.com</PackageHomepage>
     <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
@@ -27,6 +27,7 @@
     <Dependency Include="python3-gi" />
     <Dependency Include="apt" />
     <Dependency Include="systemd" />
+    <Dependency Include="pkexec" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,6 +39,7 @@
 
   <ItemGroup>
     <IncludeScript Include="src/anduinos-system-updater" Target="/usr/bin/anduinos-system-updater" />
+    <IncludeScript Include="scripts/anduinos-system-updater-helper" Target="/usr/libexec/anduinos-system-updater-helper" />
     <IncludeFile Include="src/anduinos_system_updater/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/__init__.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/i18n.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/models.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/models.py" Mode="644" />
@@ -45,7 +47,12 @@
     <IncludeFile Include="src/anduinos_system_updater/apt_probe.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/apt_probe.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/refresh.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/refresh.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/notifier.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/notifier.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/privileged.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/privileged.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/reboot.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/reboot.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/runner.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/runner.py" Mode="644" />
     <IncludeFile Include="src/anduinos_system_updater/cli.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/cli.py" Mode="644" />
+    <!-- 29-language PolicyKit policy for online upgrades and automatic update settings -->
+    <IncludeFile Include="data/com.anduinos.SystemUpdater.policy" Target="/usr/share/polkit-1/actions/com.anduinos.SystemUpdater.policy" Mode="644" />
     <!-- User-session oneshot notification timer (zero background daemon) -->
     <IncludeFile Include="data/anduinos-system-updater-notify.service" Target="/usr/lib/systemd/user/anduinos-system-updater-notify.service" Mode="644" />
     <IncludeFile Include="data/anduinos-system-updater-notify.timer" Target="/usr/lib/systemd/user/anduinos-system-updater-notify.timer" Mode="644" />

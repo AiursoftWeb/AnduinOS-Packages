@@ -21,15 +21,18 @@ class PackageContractTests(unittest.TestCase):
         conflicts = root.findtext("./PropertyGroup/Conflicts") or ""
         self.assertIn("gnome-software", conflicts)
 
-        # Every packaged .py and user systemd unit has explicit Mode="644"
+        # Every packaged .py, policy, and user systemd unit has explicit Mode="644"
         for elem in root.findall(".//IncludeFile"):
             inc = elem.attrib.get("Include", "")
-            if inc.endswith(".py") or inc.endswith(".service") or inc.endswith(".timer"):
+            if inc.endswith((".py", ".service", ".timer", ".policy")):
                 self.assertEqual(
                     elem.attrib.get("Mode"),
                     "644",
                     f"IncludeFile {inc} must specify explicit Mode='644'",
                 )
+
+        deps = {el.attrib.get("Include") for el in root.findall(".//Dependency")}
+        self.assertIn("pkexec", deps)
 
         # System refresh timer is AutoEnable=true while its oneshot service is AutoEnable=false
         units = {
@@ -38,6 +41,26 @@ class PackageContractTests(unittest.TestCase):
         }
         self.assertEqual(units.get("anduinos-system-updater-refresh.service"), "false")
         self.assertEqual(units.get("anduinos-system-updater-refresh.timer"), "true")
+
+    def test_polkit_policy_and_isolated_helper_contract(self) -> None:
+        helper_path = PKG_ROOT / "scripts" / "anduinos-system-updater-helper"
+        first_line = helper_path.read_text(encoding="utf-8").splitlines()[0]
+        self.assertEqual(first_line.strip(), "#!/usr/bin/python3 -I")
+
+        policy_path = DATA_DIR / "com.anduinos.SystemUpdater.policy"
+        tree = ET.parse(policy_path)
+        root = tree.getroot()
+        action = root.find("./action")
+        self.assertIsNotNone(action)
+        assert action is not None
+        self.assertEqual(action.attrib.get("id"), "com.anduinos.SystemUpdater.manage")
+        self.assertEqual(action.findtext("./defaults/allow_any"), "no")
+        self.assertEqual(action.findtext("./defaults/allow_inactive"), "no")
+        self.assertEqual(action.findtext("./defaults/allow_active"), "auth_admin_keep")
+        ann = action.find("./annotate[@key='org.freedesktop.policykit.exec.path']")
+        self.assertIsNotNone(ann)
+        assert ann is not None
+        self.assertEqual((ann.text or "").strip(), "/usr/libexec/anduinos-system-updater-helper")
 
     def test_systemd_units_are_oneshot_zero_daemon_and_valid_condition_syntax(self) -> None:
         refresh_svc = (DATA_DIR / "anduinos-system-updater-refresh.service").read_text(encoding="utf-8")

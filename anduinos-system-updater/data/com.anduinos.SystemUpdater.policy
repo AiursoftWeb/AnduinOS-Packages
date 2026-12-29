@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AnduinOS</vendor>
+  <vendor_url>https://www.anduinos.com</vendor_url>
+  <action id="com.anduinos.SystemUpdater.manage">
+    <description>Install system updates and configure automatic updates</description>
+    <description xml:lang="ar">تثبيت تحديثات النظام وتكوين التحديثات التلقائية</description>
+    <description xml:lang="da">Installer systemopdateringer og konfigurer automatiske opdateringer</description>
+    <description xml:lang="de">Systemupdates installieren und automatische Updates konfigurieren</description>
+    <description xml:lang="el">Εγκατάσταση ενημερώσεων συστήματος και ρύθμιση αυτόματων ενημερώσεων</description>
+    <description xml:lang="en_GB">Install system updates and configure automatic updates</description>
+    <description xml:lang="es">Instalar actualizaciones del sistema y configurar actualizaciones automáticas</description>
+    <description xml:lang="fi">Asenna järjestelmäpäivitykset ja määritä automaattiset päivitykset</description>
+    <description xml:lang="fr">Installer les mises à jour système et configurer les mises à jour automatiques</description>
+    <description xml:lang="hi">सिस्टम अपडेट इंस्टॉल करें और स्वचालित अपडेट कॉन्फ़िगर करें</description>
+    <description xml:lang="hr">Instaliraj ažuriranja sustava i konfiguriraj automatska ažuriranja</description>
+    <description xml:lang="id">Pasang pembaruan sistem dan atur pembaruan otomatis</description>
+    <description xml:lang="it">Installa gli aggiornamenti di sistema e configura gli aggiornamenti automatici</description>
+    <description xml:lang="ja">システムアップデートをインストールし自動更新を設定</description>
+    <description xml:lang="ko">시스템 업데이트 설치 및 자동 업데이트 설정</description>
+    <description xml:lang="nl">Systeemupdates installeren en automatische updates configureren</description>
+    <description xml:lang="pl">Zainstaluj aktualizacje systemu i skonfiguruj aktualizacje automatyczne</description>
+    <description xml:lang="pt">Instalar atualizações do sistema e configurar atualizações automáticas</description>
+    <description xml:lang="pt_BR">Instalar atualizações do sistema e configurar atualizações automáticas</description>
+    <description xml:lang="ro">Instalează actualizările de sistem și configurează actualizările automate</description>
+    <description xml:lang="ru">Установить системные обновления и настроить автоматические обновления</description>
+    <description xml:lang="sv">Installera systemuppdateringar och konfigurera automatiska uppdateringar</description>
+    <description xml:lang="th">ติดตั้งการอัปเดตระบบและตั้งค่าการอัปเดตอัตโนมัติ</description>
+    <description xml:lang="tr">Sistem güncellemelerini yükle ve otomatik güncellemeleri yapılandır</description>
+    <description xml:lang="uk">Установити оновлення системи та налаштувати автоматичні оновлення</description>
+    <description xml:lang="vi">Cài đặt cập nhật hệ thống và cấu hình cập nhật tự động</description>
+    <description xml:lang="zh_CN">安装系统更新并配置自动更新</description>
+    <description xml:lang="zh_HK">安裝系統更新並設定自動更新</description>
+    <description xml:lang="zh_TW">安裝系統更新並設定自動更新</description>
+    <message>Authentication is required to install system updates or change automatic update settings</message>
+    <message xml:lang="ar">المصادقة مطلوبة لتثبيت تحديثات النظام أو تغيير إعدادات التحديث التلقائي</message>
+    <message xml:lang="da">Godkendelse kræves for at installere systemopdateringer eller ændre indstillinger for automatiske opdateringer</message>
+    <message xml:lang="de">Zum Installieren von Systemupdates oder Ändern der Einstellungen für automatische Updates ist eine Legitimierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την εγκατάσταση ενημερώσεων συστήματος ή την αλλαγή ρυθμίσεων αυτόματων ενημερώσεων</message>
+    <message xml:lang="en_GB">Authentication is required to install system updates or change automatic update settings</message>
+    <message xml:lang="es">Se requiere autenticación para instalar actualizaciones del sistema o cambiar la configuración de actualizaciones automáticas</message>
+    <message xml:lang="fi">Järjestelmäpäivitysten asentaminen tai automaattisten päivitysasetusten muuttaminen vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour installer les mises à jour système ou modifier les paramètres de mise à jour automatique</message>
+    <message xml:lang="hi">सिस्टम अपडेट इंस्टॉल करने या स्वचालित अपडेट सेटिंग्स बदलने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za instalaciju ažuriranja sustava ili promjenu postavki automatskog ažuriranja potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk memasang pembaruan sistem atau mengubah pengaturan pembaruan otomatis</message>
+    <message xml:lang="it">È richiesta l'autenticazione per installare gli aggiornamenti di sistema o modificare le impostazioni di aggiornamento automatico</message>
+    <message xml:lang="ja">システムアップデートのインストールまたは自動更新設定の変更には認証が必要です</message>
+    <message xml:lang="ko">시스템 업데이트를 설치하거나 자동 업데이트 설정을 변경하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om systeemupdates te installeren of instellingen voor automatische updates te wijzigen</message>
+    <message xml:lang="pl">Do instalowania aktualizacji systemu lub zmiany ustawień aktualizacji automatycznych wymagane jest uwierzytelnienie</message>
+    <message xml:lang="pt">É necessária autenticação para instalar atualizações do sistema ou alterar as definições de atualizações automáticas</message>
+    <message xml:lang="pt_BR">É necessária autenticação para instalar atualizações do sistema ou alterar as configurações de atualizações automáticas</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a instala actualizările de sistem sau a modifica setările de actualizare automată</message>
+    <message xml:lang="ru">Для установки системных обновлений или изменения настроек автоматического обновления требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att installera systemuppdateringar eller ändra inställningar för automatiska uppdateringar</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อติดตั้งการอัปเดตระบบหรือเปลี่ยนการตั้งค่าการอัปเดตอัตโนมัติ</message>
+    <message xml:lang="tr">Sistem güncellemelerini yüklemek veya otomatik güncelleme ayarlarını değiştirmek için kimlik doğrulaması gerekir</message>
+    <message xml:lang="uk">Для встановлення оновлень системи або зміни налаштувань автоматичного оновлення потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để cài đặt cập nhật hệ thống hoặc thay đổi cài đặt cập nhật tự động</message>
+    <message xml:lang="zh_CN">安装系统更新或更改自动更新设置需要管理员身份验证</message>
+    <message xml:lang="zh_HK">安裝系統更新或更改自動更新設定需要管理員身份驗證</message>
+    <message xml:lang="zh_TW">安裝系統更新或變更自動更新設定需要管理員身分驗證</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-system-updater-helper</annotate>
+  </action>
+</policyconfig>

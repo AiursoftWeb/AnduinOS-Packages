@@ -10,4 +10,5 @@ if [ "${1:-}" = "remove" ] || [ "${1:-}" = "purge" ]; then
 fi
 if [ "${1:-}" = "purge" ]; then
     rm -rf /var/lib/anduinos-system-updater
+    rm -f /etc/apt/apt.conf.d/99anduinos-system-updater-unattended
 fi
