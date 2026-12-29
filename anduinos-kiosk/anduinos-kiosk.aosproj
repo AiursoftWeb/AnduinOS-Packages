@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-kiosk</PackageName>
-    <PackageVersion>2.2.0-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>2.2.0-4+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>Declarative dual-state Kiosk Mode for AnduinOS 2 Pro</PackageDescription>
     <Section>admin</Section>
@@ -32,6 +32,7 @@
   </ItemGroup>
   <ItemGroup>
     <IncludeScript Include="src/anduinos-kiosk" Target="/usr/bin/anduinos-kiosk" />
+    <IncludeScript Include="src/anduinos-kiosk-ppt" Target="/usr/bin/anduinos-kiosk-ppt" />
     <IncludeScript Include="scripts/kiosk-helper" Target="/usr/libexec/anduinos-kiosk/kiosk-helper" />
     <IncludeScript Include="scripts/boot-prepare" Target="/usr/libexec/anduinos-kiosk/boot-prepare" />
     <IncludeScript Include="scripts/hotkeyd" Target="/usr/libexec/anduinos-kiosk/hotkeyd" />

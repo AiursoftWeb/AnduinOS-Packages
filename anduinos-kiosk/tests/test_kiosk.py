@@ -8,6 +8,10 @@ import re
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
+import zipfile
+
+from anduinos_kiosk.ppt import patch_odp, patch_pptx, prepare_presentation_copy
 
 from anduinos_kiosk.config import (
     PRESET_BY_ID,
@@ -339,6 +343,7 @@ class SystemOpsTests(unittest.TestCase):
         boot_unit = (PKG_ROOT / "data/systemd/anduinos-kiosk-boot.service").read_text(encoding="utf-8")
         hotkey_unit = (PKG_ROOT / "data/systemd/anduinos-kiosk-hotkeyd.service").read_text(encoding="utf-8")
         self.assertIn("ConditionKernelCommandLine=anduinos.kiosk=1", boot_unit)
+        self.assertIn("timers.target", boot_unit)
         self.assertIn("ConditionKernelCommandLine=anduinos.kiosk=1", hotkey_unit)
 
         grub_cfg = (PKG_ROOT / "data/grub/95-anduinos-kiosk.cfg").read_text(encoding="utf-8")
@@ -397,6 +402,117 @@ class SystemOpsTests(unittest.TestCase):
         self.assertTrue(pol["UserMessaging"]["SkipOnboarding"])
         self.assertEqual(pol["Preferences"]["custom.pref"], {"Value": 1, "Status": "default"})
         self.assertEqual(pol["Preferences"]["termsofuse.bypassNotification"]["Value"], True)
+
+    def test_pause_updates_toggles_dconf_notification_banners(self) -> None:
+        cfg_quiet = apply_preset(KioskConfig(), "digital_signage")
+        text_q, _locks_q = build_dconf_keyfile_and_locks(cfg_quiet)
+        self.assertIn("show-banners=false", text_q)
+
+        cfg_gaming = apply_preset(KioskConfig(), "gaming_console")
+        self.assertFalse(cfg_gaming.behavior.updates_paused)
+        text_g, _locks_g = build_dconf_keyfile_and_locks(cfg_gaming)
+        self.assertNotIn("show-banners=false", text_g)
+
+    def test_ppt_recipe_compiles_live_cli_command(self) -> None:
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="ppt", ppt_file="/home/kiosk/Slides/demo.pptx", ppt_seconds=12, ppt_loop=True)
+        )
+        self.assertEqual((sess, mode), ("kiosk", "keepalive"))
+        self.assertEqual(argv, ["anduinos-kiosk-ppt", "--seconds", "12", "--loop", "/home/kiosk/Slides/demo.pptx"])
+
+        _s2, _m2, argv_noloop = compile_recipe_to_primitives(
+            RecipeConfig(kind="ppt", ppt_file="/home/kiosk/Slides/demo.odp", ppt_seconds=0, ppt_loop=False)
+        )
+        self.assertEqual(argv_noloop, ["anduinos-kiosk-ppt", "--seconds", "0", "--no-loop", "/home/kiosk/Slides/demo.odp"])
+
+    def test_ppt_patch_pptx_injects_loop_kiosk_and_slide_timings_non_mutating(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "deck.pptx"
+            dst = Path(tmp) / "out.pptx"
+            with zipfile.ZipFile(src, "w") as z:
+                z.writestr(
+                    "[Content_Types].xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                    '<Default Extension="xml" ContentType="application/xml"/>'
+                    "</Types>",
+                )
+                z.writestr(
+                    "ppt/_rels/presentation.xml.rels",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>'
+                    "</Relationships>",
+                )
+                z.writestr(
+                    "ppt/slides/slide1.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld/></p:sld>',
+                )
+                z.writestr(
+                    "ppt/slides/slide2.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld/></p:sld>',
+                )
+
+            orig_bytes = src.read_bytes()
+            patch_pptx(src, dst, seconds=5, loop=True)
+            self.assertEqual(src.read_bytes(), orig_bytes)
+
+            with zipfile.ZipFile(dst, "r") as z:
+                pres_props = ET.fromstring(z.read("ppt/presProps.xml"))
+                show_pr = pres_props.find("{http://schemas.openxmlformats.org/presentationml/2006/main}showPr")
+                self.assertIsNotNone(show_pr)
+                self.assertEqual(show_pr.get("loop"), "1")
+                self.assertEqual(show_pr.get("useTimings"), "1")
+                kiosk_el = show_pr.find("{http://schemas.openxmlformats.org/presentationml/2006/main}kiosk")
+                self.assertIsNotNone(kiosk_el)
+                self.assertEqual(kiosk_el.get("restart"), "0")
+
+                for sname in ("ppt/slides/slide1.xml", "ppt/slides/slide2.xml"):
+                    sld = ET.fromstring(z.read(sname))
+                    tr = sld.find("{http://schemas.openxmlformats.org/presentationml/2006/main}transition")
+                    self.assertIsNotNone(tr)
+                    self.assertEqual(tr.get("advClick"), "0")
+                    self.assertEqual(tr.get("advTm"), "5000")
+
+                self.assertIn("presProps.xml", z.read("ppt/_rels/presentation.xml.rels").decode("utf-8"))
+                self.assertIn("/ppt/presProps.xml", z.read("[Content_Types].xml").decode("utf-8"))
+
+    def test_ppt_patch_odp_injects_endless_and_duration_non_mutating(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "deck.odp"
+            dst = Path(tmp) / "out.odp"
+            with zipfile.ZipFile(src, "w") as z:
+                z.writestr("mimetype", "application/vnd.oasis.opendocument.presentation", compress_type=zipfile.ZIP_STORED)
+                z.writestr(
+                    "content.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"'
+                    ' xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"'
+                    ' xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"'
+                    ' xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0">'
+                    "<office:automatic-styles/>"
+                    "<office:body><office:presentation>"
+                    '<draw:page draw:name="page1"/>'
+                    "</office:presentation></office:body></office:document-content>",
+                )
+
+            orig_bytes = src.read_bytes()
+            patch_odp(src, dst, seconds=6, loop=True)
+            self.assertEqual(src.read_bytes(), orig_bytes)
+
+            with zipfile.ZipFile(dst, "r") as z:
+                self.assertEqual(z.getinfo("mimetype").compress_type, zipfile.ZIP_STORED)
+                content = z.read("content.xml").decode("utf-8")
+                self.assertIn('endless="true"', content)
+                self.assertIn('pause="PT0S"', content)
+                self.assertIn('transition-type="automatic"', content)
+                self.assertIn('duration="PT6S"', content)
+
+            copied = prepare_presentation_copy(src, seconds=4, loop=True, work_dir=Path(tmp) / "work")
+            self.assertTrue(copied.is_file())
 
 
 if __name__ == "__main__":
