@@ -225,11 +225,32 @@
         "docs_url": "https://www.blackmagicdesign.com/products/davinciresolve"
     },
     {
-        "pattern": "^(powershell|dotnet-sdk|dotnet-hosting|go[0-9]+\\.[0-9]+|node-v[0-9]+).*\\.(exe|msi)$",
-        "target": ".NET / Go / Node.js / PowerShell",
+        "pattern": "^(dotnet-sdk|dotnet-hosting).*\\.(exe|msi)$",
+        "target": ".NET SDK",
         "template": "sdk_runtime",
-        "app_name": ".NET & Linux SDKs",
+        "app_name": ".NET SDK",
         "docs_url": "https://learn.microsoft.com/en-us/dotnet/core/install/linux"
+    },
+    {
+        "pattern": "^go[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
+        "target": "Go",
+        "template": "sdk_runtime",
+        "app_name": "Go",
+        "docs_url": "https://go.dev/doc/install"
+    },
+    {
+        "pattern": "^node-v[0-9]+.*\\.(exe|msi)$",
+        "target": "Node.js",
+        "template": "sdk_runtime",
+        "app_name": "Node.js",
+        "docs_url": "https://nodejs.org/en/download"
+    },
+    {
+        "pattern": "^powershell.*\\.(exe|msi)$",
+        "target": "PowerShell",
+        "template": "sdk_runtime",
+        "app_name": "PowerShell",
+        "docs_url": "https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-linux"
     },
     {
         "pattern": "^(idman|idmsetup|thunder([0-9_-]|setup|mini|x)|xunlei|bitcomet|fdm_x64_setup).*\\.(exe|msi)$",
@@ -404,8 +425,15 @@
         "app_id": "fr.handbrake.ghb"
     },
     {
-        "pattern": "^(keepass|bitwarden).*\\.(exe|msi)$",
-        "target": "KeePass / Bitwarden",
+        "pattern": "^keepass.*\\.(exe|msi)$",
+        "target": "KeePass",
+        "template": "password_manager",
+        "app_name": "KeePassXC",
+        "app_id": "org.keepassxc.KeePassXC"
+    },
+    {
+        "pattern": "^bitwarden.*\\.(exe|msi)$",
+        "target": "Bitwarden",
         "template": "password_manager",
         "app_name": "Bitwarden",
         "app_id": "com.bitwarden.desktop"
@@ -425,7 +453,7 @@
         "app_id": "io.missioncenter.MissionCenter"
     },
     {
-        "pattern": "^(windirstat|fastcopy|treesize.*setup).*\\.(exe|msi)$",
+        "pattern": "^(windirstat|treesize.*setup).*\\.(exe|msi)$",
         "target": "WinDirStat / TreeSize",
         "template": "hardware_tool",
         "app_name": "Baobab (Disk Usage Analyzer)",
@@ -2548,11 +2576,18 @@
         "app_id": "org.octave.Octave"
     },
     {
-        "pattern": "^(rstudio|anaconda|miniconda).*\\.(exe|msi)$",
-        "target": "RStudio / Anaconda",
+        "pattern": "^rstudio.*\\.(exe|msi)$",
+        "target": "RStudio",
+        "template": "linux_download",
+        "app_name": "RStudio",
+        "docs_url": "https://posit.co/download/rstudio-desktop/"
+    },
+    {
+        "pattern": "^(anaconda|miniconda).*\\.(exe|msi)$",
+        "target": "Anaconda / Miniconda",
         "template": "linux_download",
         "app_name": "Anaconda",
-        "docs_url": "https://www.anaconda.com/download/success"
+        "docs_url": "https://www.anaconda.com/download"
     },
     {
         "pattern": "^python-[0-9]+\\.[0-9]+.*\\.(exe|msi)$",
@@ -2762,8 +2797,8 @@
         "app_id": "org.localsend.localsend_app"
     },
     {
-        "pattern": "^(teracopy|ultracopier|totalcmd|tcmd[0-9]|dopus|freecommander).*\\.(exe|msi)$",
-        "target": "Total Commander / TeraCopy",
+        "pattern": "^(teracopy|ultracopier|fastcopy|totalcmd|tcmd[0-9]|dopus|freecommander).*\\.(exe|msi)$",
+        "target": "Total Commander / TeraCopy / FastCopy",
         "template": "preinstalled",
         "app_name": "Files (Nautilus)"
     },
