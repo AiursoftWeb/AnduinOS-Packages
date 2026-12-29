@@ -254,15 +254,15 @@ msgstr "Current Kiosk Configuration"
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Read-Only (0 Disk Write)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "System Disk Locked (Safe to unplug)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs System Golden Snapshot Rollback"
+msgid "Reset System on Reboot"
+msgstr "Reset System on Reboot"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Safe to Unplug at Any Time"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Read-only OverlayFS and boot snapshots protect your OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Locked system disk and snapshots protect your OS"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -904,16 +904,6 @@ msgstr "At least 4 characters required"
 msgid "Passwords match"
 msgstr "Passwords match"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Read-Only (0 SSD Write)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs System Snapshot Rollback"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1049,3 +1039,21 @@ msgstr "Incorrect exit password."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Could not reach Kiosk exit service"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL licence. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro licence (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."

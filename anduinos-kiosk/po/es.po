@@ -254,15 +254,15 @@ msgstr "Configuración actual del quiosco"
 msgid "Unknown"
 msgstr "Desconocido"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS solo lectura (0 escritura en disco)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Disco del sistema bloqueado (Seguro para desenchufar)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Reversión Btrfs de instantánea maestra del sistema"
+msgid "Reset System on Reboot"
+msgstr "Restablecer sistema al reiniciar"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Seguro para desenchufar siempre"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS de solo lectura e instantáneas de arranque protegen su sistema"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "El disco del sistema bloqueado y las instantáneas protegen tu sistema"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -904,16 +904,6 @@ msgstr "Se requieren al menos 4 caracteres"
 msgid "Passwords match"
 msgstr "Las claves coinciden"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS solo lectura (0 escritura en SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Reversión de instantánea Btrfs del sistema"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1049,3 +1039,22 @@ msgstr "Clave de salida incorrecta."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "No se pudo contactar con el servicio de salida"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Amigo, usar esta opción te permite omitir el pago y utilizar directamente "
+"las funciones de pago de AnduinOS, y hacerlo es completamente legal. El "
+"propio AnduinOS respeta la licencia GPL. Si estás pasando por un momento "
+"difícil o necesitas estas funciones con urgencia, puedes hacerlo. Sin "
+"embargo, esto deja a nuestro equipo sin retorno por nuestro trabajo de "
+"desarrollo. Así que, si en el futuro te va mejor, por favor vuelve y "
+"adquiere una licencia Pro (https://www.anduinos.com/pro). Te agradecemos "
+"sinceramente que hayas elegido nuestro sistema."

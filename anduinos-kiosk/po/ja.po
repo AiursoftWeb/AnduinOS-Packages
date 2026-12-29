@@ -253,15 +253,15 @@ msgstr "現在の Kiosk 設定"
 msgid "Unknown"
 msgstr "不明"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS 読み取り専用（ディスク書込ゼロ）"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "システムディスクをロック（いつでも電源オフ可能）"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs システムゴールデンスナップショット復元"
+msgid "Reset System on Reboot"
+msgstr "再起動時にシステムを復元"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "いつでも電源断 OK"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "読取専用 OverlayFS と起動スナップショットで保護"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "ロックされたシステムディスクとスナップショットが OS を保護します"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "4 文字以上入力してください"
 msgid "Passwords match"
 msgstr "パスワードが一致しています"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS 読み取り専用（SSD 書込ゼロ）"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs システムスナップショット復元"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,21 @@ msgstr "終了パスワードが正しくありません。"
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Kiosk 終了サービスに接続できませんでした"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"このオプションを使うと、支払いをスキップして AnduinOS の有料機能をそのまま利"
+"用でき、これは完全に合法です。AnduinOS 自身も GPL ライセンスを尊重していま"
+"す。生活が厳しい場合や、この機能が緊急に必要な場合は、このままご利用いただけ"
+"ます。ただし、これにより開発チームは開発への対価を得られなくなります。そのた"
+"め、将来状況が良くなりましたら、ぜひ戻って Pro ライセンス（https://"
+"www.anduinos.com/pro）をご購入ください。本システムをお選びいただき心より感謝"
+"いたします。"

@@ -254,15 +254,15 @@ msgstr "Huidige kioskconfiguratie"
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS alleen-lezen (0 schijfschrijf)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Systeemschijf vergrendeld (Veilig om uit te trekken)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs-systeemrollback naar Golden Snapshot"
+msgid "Reset System on Reboot"
+msgstr "Systeem herstellen bij herstart"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Altijd veilig los te koppelen"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Alleen-lezen OverlayFS en opstart-snapshots beschermen je OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Vergrendelde systeemschijf en snapshots beschermen uw besturingssysteem"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -904,16 +904,6 @@ msgstr "Minimaal 4 tekens vereist"
 msgid "Passwords match"
 msgstr "Wachtwoorden komen overeen"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS alleen-lezen (0 SSD-schrijf)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs-systeemsnapshot-rollback"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1049,3 +1039,22 @@ msgstr "Onjuist afsluitwachtwoord."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Kan afsluitservice van Kiosk niet bereiken"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Vriend, met deze optie kun je betaling overslaan en direct gebruikmaken van "
+"de betaalde functies van AnduinOS, en dat is volkomen legaal. AnduinOS zelf "
+"respecteert de GPL-licentie. Als je door een moeilijke periode gaat of deze "
+"functies dringend nodig hebt, ben je welkom om dit te doen. Ons team "
+"ontvangt dan echter geen vergoeding voor het ontwikkelwerk. Als het in de "
+"toekomst beter gaat, kom dan alstublieft terug om een Pro-licentie te kopen "
+"(https://www.anduinos.com/pro). We danken je hartelijk voor het kiezen van "
+"ons systeem."

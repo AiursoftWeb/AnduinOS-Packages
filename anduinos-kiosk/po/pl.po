@@ -253,15 +253,15 @@ msgstr "Bieżąca konfiguracja kiosku"
 msgid "Unknown"
 msgstr "Nieznane"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS tylko do odczytu (0 zapisu)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Dysk systemowy zablokowany (Bezpieczne odłączenie zasilania)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Przywracanie wzorcowej migawki systemu Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Przywróć system po restarcie"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Bezpieczne odłączenie zasilania"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS tylko do odczytu i migawki rozruchowe chronią system"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Zablokowany dysk systemowy i migawki chronią Twój system"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Wymagane co najmniej 4 znaki"
 msgid "Passwords match"
 msgstr "Hasła są zgodne"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS tylko do odczytu (0 zapisu SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Przywracanie migawki systemu Btrfs"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,22 @@ msgstr "Nieprawidłowe hasło wyjścia."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Nie można połączyć się z usługą wyjścia z kiosku"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Przyjacielu, użycie tej opcji pozwala pominąć płatność i bezpośrednio "
+"korzystać z płatnych funkcji systemu AnduinOS — i jest to w pełni legalne. "
+"Sam AnduinOS szanuje licencję GPL. Jeśli masz trudną sytuację życiową lub "
+"pilnie potrzebujesz tych funkcji, możesz z tego skorzystać. Pozbawia to "
+"jednak nasz zespół wynagrodzenia za pracę rozwojową. Jeśli więc w "
+"przyszłości Twoja sytuacja się poprawi, wróć proszę i kup licencję Pro "
+"(https://www.anduinos.com/pro). Serdecznie dziękujemy za wybór naszego "
+"systemu."

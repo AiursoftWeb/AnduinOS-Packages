@@ -253,15 +253,15 @@ msgstr "Поточна конфігурація кіоску"
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS лише читання (0 запису)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Системний диск заблоковано (Безпечно вимикати живлення)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Відкат до еталонного знімка системи Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Скидання системи при перезавантаженні"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Безпечне вимкнення живлення"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS лише для читання та знімки завантаження захищають ОС"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Заблокований системний диск і знімки захищають вашу ОС"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Потрібно щонайменше 4 символи"
 msgid "Passwords match"
 msgstr "Паролі збігаються"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS лише читання (0 запису SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Відкат системного знімка Btrfs"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,21 @@ msgstr "Неправильний пароль виходу."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Не вдалося зв'язатися зі службою виходу з кіоску"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Друже, цей параметр дозволяє пропустити оплату й одразу користуватися "
+"платними функціями AnduinOS, і це цілком законно. Сам AnduinOS поважає "
+"ліцензію GPL. Якщо ви переживаєте скрутні часи або терміново потребуєте цих "
+"функцій, ви можете так зробити. Однак це залишає нашу команду без винагороди "
+"за розробку. Тож якщо в майбутньому ваші справи підуть краще, будь ласка, "
+"поверніться та придбайте ліцензію Pro (https://www.anduinos.com/pro). Щиро "
+"дякуємо, що обрали нашу систему."

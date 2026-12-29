@@ -253,15 +253,15 @@ msgstr "Aktuell kioskkonfiguration"
 msgid "Unknown"
 msgstr "Okänd"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS skrivskyddad (0 diskskrivning)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Systemdisk låst (Säker att dra ur sladden)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Återställning av Btrfs gyllene systemögonblicksbild"
+msgid "Reset System on Reboot"
+msgstr "Återställ systemet vid omstart"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Säker att dra ur när som helst"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Skrivskyddad OverlayFS och startögonblicksbilder skyddar ditt OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Låst systemdisk och ögonblicksbilder skyddar ditt operativsystem"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Minst 4 tecken krävs"
 msgid "Passwords match"
 msgstr "Lösenorden matchar"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS skrivskyddad (0 SSD-skrivning)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Återställning av Btrfs-systemögonblicksbild"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,21 @@ msgstr "Felaktigt avslutningslösenord."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Kunde inte nå kioskens avslutningstjänst"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Vän, med det här alternativet kan du hoppa över betalningen och använda "
+"AnduinOS betalningsfunktioner direkt, och det är helt lagligt. AnduinOS "
+"självt respekterar GPL-licensen. Om du går igenom svåra tider eller akut "
+"behöver dessa funktioner är du välkommen att göra så. Det lämnar dock vårt "
+"team utan ersättning för vårt utvecklingsarbete. Så om det går bättre för "
+"dig i framtiden, kom gärna tillbaka och köp en Pro-licens (https://"
+"www.anduinos.com/pro). Vi tackar dig varmt för att du valt vårt system."

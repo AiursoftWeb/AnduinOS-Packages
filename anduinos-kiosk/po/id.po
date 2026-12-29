@@ -253,15 +253,15 @@ msgstr "Konfigurasi Kios Saat Ini"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Baca-Saja (0 Penulisan Disk)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Disk Sistem Terkunci (Aman dicabut kapan saja)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Pemulihan Snapshot Emas Sistem Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Atur Ulang Sistem saat Mulai Ulang"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Aman Dicabut Kapan Saja"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS baca-saja dan snapshot boot melindungi OS Anda"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Disk sistem terkunci dan snapshot melindungi OS Anda"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Minimal 4 karakter diperlukan"
 msgid "Passwords match"
 msgstr "Kata sandi cocok"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Baca-Saja (0 Penulisan SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Pemulihan Snapshot Sistem Btrfs"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,22 @@ msgstr "Kata sandi keluar salah."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Tidak dapat menghubungi layanan keluar Kios"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Sahabat, menggunakan opsi ini memungkinkan Anda melewati pembayaran dan "
+"langsung menggunakan fitur berbayar AnduinOS, dan hal ini sepenuhnya legal. "
+"AnduinOS sendiri menghormati lisensi GPL. Jika Anda sedang mengalami "
+"kesulitan atau sangat membutuhkan fitur ini, Anda dipersilakan melakukannya. "
+"Namun, hal ini membuat tim kami tidak memperoleh imbalan atas pekerjaan "
+"pengembangan kami. Jadi jika keadaan Anda membaik di masa mendatang, silakan "
+"kembali dan beli lisensi Pro (https://www.anduinos.com/pro). Kami sangat "
+"berterima kasih Anda telah memilih sistem kami."

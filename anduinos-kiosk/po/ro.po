@@ -253,15 +253,15 @@ msgstr "Configurația Kiosk curentă"
 msgid "Unknown"
 msgstr "Necunoscut"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS doar-citire (0 scrieri)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Discul de sistem blocat (Sigur de scos din priză)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Revenire la snapshotul de referință Btrfs al sistemului"
+msgid "Reset System on Reboot"
+msgstr "Resetează sistemul la repornire"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Sigur de deconectat oricând"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS doar-citire și snapshoturile de pornire protejează sistemul"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Discul de sistem blocat și instantaneele îți protejează sistemul"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Sunt necesare cel puțin 4 caractere"
 msgid "Passwords match"
 msgstr "Parolele se potrivesc"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS doar-citire (0 scrieri SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Revenire la snapshotul Btrfs al sistemului"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,22 @@ msgstr "Parolă de ieșire incorectă."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Nu s-a putut contacta serviciul de ieșire Kiosk"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Prietene, folosirea acestei opțiuni îți permite să sari peste plată și să "
+"utilizezi direct funcțiile plătite ale AnduinOS, iar acest lucru este "
+"complet legal. AnduinOS însuși respectă licența GPL. Dacă treci printr-o "
+"perioadă grea sau ai nevoie urgentă de aceste funcții, poți face acest "
+"lucru. Totuși, echipa noastră rămâne astfel fără recompensă pentru munca de "
+"dezvoltare. Așadar, dacă pe viitor lucrurile vor merge mai bine, te rugăm să "
+"revii și să cumperi o licență Pro (https://www.anduinos.com/pro). Îți "
+"mulțumim sincer că ai ales sistemul nostru."

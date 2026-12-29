@@ -253,15 +253,15 @@ msgstr "Geçerli Kiosk Yapılandırması"
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Salt Okunur (0 Disk Yazma)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Sistem Diski Kilitli (Fişi çekmek güvenli)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs Sistem Altın Anlık Görüntü Geri Alma"
+msgid "Reset System on Reboot"
+msgstr "Yeniden Başlatmada Sistemi Sıfırla"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Fişi Çekmek Her Zaman Güvenli"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Salt okunur OverlayFS ve önyükleme anlık görüntüleri sisteminizi korur"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Kilitli sistem diski ve anlık görüntüler işletim sisteminizi korur"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "En az 4 karakter gerekli"
 msgid "Passwords match"
 msgstr "Parolalar eşleşiyor"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Salt Okunur (0 SSD Yazma)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs Sistem Anlık Görüntü Geri Alma"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,22 @@ msgstr "Hatalı çıkış parolası."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Kiosk çıkış hizmetine ulaşılamadı"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Dostum, bu seçeneği kullanmak ödemeyi atlayarak AnduinOS'un ücretli "
+"özelliklerini doğrudan kullanmanı sağlar ve bunu yapmak tamamen yasaldır. "
+"AnduinOS da GPL lisansına saygı duyar. Zor bir dönemden geçiyorsan veya bu "
+"özelliklere acilen ihtiyacın varsa bunu yapabilirsin. Ancak bu durum "
+"ekibimizi geliştirme emeğinin karşılığından mahrum bırakır. Bu yüzden "
+"gelecekte koşulların düzelirse lütfen geri dönüp bir Pro lisansı satın al "
+"(https://www.anduinos.com/pro). Sistemimizi seçtiğin için çok teşekkür "
+"ederiz."

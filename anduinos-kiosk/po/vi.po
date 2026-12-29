@@ -253,15 +253,15 @@ msgstr "Cấu hình Kiosk hiện tại"
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS chỉ đọc (Không ghi đĩa)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Khóa ổ hệ thống (An toàn khi rút điện)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Khôi phục bản chụp vàng hệ thống Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Khôi phục hệ thống khi khởi động lại"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "An toàn khi rút điện bất cứ lúc nào"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS chỉ đọc và bản chụp khởi động bảo vệ OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Ổ hệ thống được khóa và bản chụp bảo vệ hệ điều hành của bạn"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Cần ít nhất 4 ký tự"
 msgid "Passwords match"
 msgstr "Mật khẩu khớp"
 
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS chỉ đọc (Không ghi SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Khôi phục bản chụp hệ thống Btrfs"
-
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
@@ -1048,3 +1038,22 @@ msgstr "Mật khẩu thoát không đúng."
 #, no-python-format
 msgid "Could not reach Kiosk exit service"
 msgstr "Không thể kết nối tới dịch vụ thoát Kiosk"
+
+#: src/anduinos_kiosk/license_gate.py:19
+msgid ""
+"Friend, using this option lets you skip payment and use AnduinOS's paid "
+"features directly, and doing so is completely legal. AnduinOS itself "
+"respects the GPL license. If you are going through hard times or urgently "
+"need these features, you are welcome to do this. However, it leaves our team "
+"without return for our development work. So if things go better for you in "
+"the future, please come back and purchase a Pro license (https://"
+"www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr ""
+"Bạn thân mến, tùy chọn này cho phép bạn bỏ qua bước thanh toán để dùng trực "
+"tiếp các tính năng trả phí của AnduinOS, và điều này hoàn toàn hợp pháp. Bản "
+"thân AnduinOS cũng tôn trọng giấy phép GPL. Nếu bạn đang gặp khó khăn hoặc "
+"cần gấp các tính năng này, bạn cứ dùng theo cách này. Tuy nhiên, điều đó "
+"khiến đội ngũ chúng tôi không nhận được phần đền đáp cho công sức phát "
+"triển. Vì vậy, nếu sau này cuộc sống thuận lợi hơn, xin hãy quay lại mua một "
+"giấy phép Pro (https://www.anduinos.com/pro). Chúng tôi chân thành cảm ơn "
+"bạn đã chọn hệ điều hành của chúng tôi."
