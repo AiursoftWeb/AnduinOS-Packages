@@ -219,9 +219,16 @@ impl SnapshotsManagerApplication {
         let weak = self.downgrade();
         glib::idle_add_local_once(move || {
             if let Some(app) = weak.upgrade() {
-                if surface == "time-machine-browser" || surface == "file-history" {
+                if surface == "time-machine-browser"
+                    || surface == "time-machine-deleted"
+                    || surface == "file-history"
+                {
                     let dialog = if surface == "time-machine-browser" {
                         crate::ui::history::build_smoke_browser_window(
+                            app.ensure_main_window().upcast_ref(),
+                        )
+                    } else if surface == "time-machine-deleted" {
+                        crate::ui::history::build_smoke_deleted_browser_window(
                             app.ensure_main_window().upcast_ref(),
                         )
                     } else {

@@ -16,6 +16,9 @@ pub struct RestoreItem {
     pub relative_path: String,
     pub name: String,
     pub is_directory: bool,
+    /// Optional per-item snapshot override (used when batch-restoring deleted files
+    /// last seen across different snapshots).
+    pub snapshot_id: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -118,6 +121,7 @@ where
             current_name: item.name.clone(),
         });
 
+        let item_snapshot_id = item.snapshot_id.as_deref().unwrap_or(snapshot_id);
         let step_result = if item.is_directory {
             let destination = match target {
                 RestoreTarget::OriginalHomeFolder { home_dir, .. } => {
@@ -142,7 +146,7 @@ where
             restore_directory_cancellable(
                 &client,
                 &scope,
-                snapshot_id,
+                item_snapshot_id,
                 &item.relative_path,
                 &destination,
                 Arc::clone(&cancel),
@@ -176,7 +180,7 @@ where
             export_file(
                 &client,
                 &scope,
-                snapshot_id.to_string(),
+                item_snapshot_id.to_string(),
                 item.relative_path.clone(),
             )
             .and_then(|source| {
@@ -214,6 +218,26 @@ where
         restored_paths,
         cancelled: false,
         error: None,
+    }
+}
+
+/// Verify that an explicit in-place overwrite target (`Replace Current…`) is a regular
+/// personal file rather than a symlink or directory.
+pub fn ensure_safe_replace_target(destination: &Path) -> anyhow::Result<()> {
+    match std::fs::symlink_metadata(destination) {
+        Ok(meta) => {
+            anyhow::ensure!(
+                !meta.file_type().is_symlink(),
+                "Cannot replace a symbolic link in place. Use Save As or Restore as Copy instead."
+            );
+            anyhow::ensure!(
+                meta.is_file(),
+                "Only regular files can be replaced in place."
+            );
+            Ok(())
+        }
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error.into()),
     }
 }
 
@@ -473,6 +497,26 @@ mod tests {
 
         assert_eq!(std::fs::read(&destination).unwrap(), b"recovered");
         assert_eq!(std::fs::read_dir(&directory).unwrap().count(), 1);
+        std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn replace_target_guard_rejects_symlinks_and_directories() {
+        let directory = std::env::temp_dir().join(format!(
+            "btrfs-snapshots-manager-replace-guard-{}",
+            chrono::Utc::now().timestamp_nanos_opt().unwrap()
+        ));
+        std::fs::create_dir(&directory).unwrap();
+        let regular = directory.join("notes.md");
+        std::fs::write(&regular, b"live").unwrap();
+        let link = directory.join("link.md");
+        std::os::unix::fs::symlink(&regular, &link).unwrap();
+
+        assert!(ensure_safe_replace_target(&regular).is_ok());
+        assert!(ensure_safe_replace_target(&directory.join("missing.md")).is_ok());
+        assert!(ensure_safe_replace_target(&link).is_err());
+        assert!(ensure_safe_replace_target(&directory).is_err());
+
         std::fs::remove_dir_all(directory).unwrap();
     }
 }

@@ -1,4 +1,6 @@
 pub mod browser;
+pub mod compare;
+pub mod diff;
 pub mod model;
 pub mod preview;
 pub mod restore;
@@ -63,6 +65,10 @@ pub fn show_target(app: &adw::Application, target: HistoryTarget) {
 
 pub fn build_smoke_browser_window(parent: &adw::ApplicationWindow) -> adw::Window {
     browser::build_smoke_window(parent)
+}
+
+pub fn build_smoke_deleted_browser_window(parent: &adw::ApplicationWindow) -> adw::Window {
+    browser::build_smoke_deleted_window(parent)
 }
 
 pub fn build_smoke_timeline_window(app: &adw::Application) -> adw::Window {
