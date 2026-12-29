@@ -546,6 +546,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
     def _build_brand_header_title(self) -> Gtk.Widget:
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, valign=Gtk.Align.CENTER)
+        row.append(_load_svg_icon("kiosk-hero.svg", 22, "com.anduinos.Kiosk"))
         title = Gtk.Label(label=_("Kiosk Mode"))
         title.add_css_class("heading")
         row.append(title)
@@ -794,7 +795,7 @@ class KioskWindow(Adw.ApplicationWindow):
         brand_row.set_margin_bottom(8)
         brand_row.set_margin_start(4)
 
-        brand_icon = _load_svg_icon("anduinos-logo.svg", 32, "video-display-symbolic")
+        brand_icon = _load_svg_icon("kiosk-hero.svg", 34, "com.anduinos.Kiosk")
         brand_row.append(brand_icon)
 
         brand_text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
@@ -2396,13 +2397,18 @@ class KioskWindow(Adw.ApplicationWindow):
 class KioskApplication(Adw.Application):
     def __init__(self, *, bypass_payment: bool = False):
         super().__init__(
-            application_id=f"{APP_ID}.ProTest" if bypass_payment else APP_ID,
-            flags=Gio.ApplicationFlags.FLAGS_NONE,
+            application_id=APP_ID,
+            flags=(
+                Gio.ApplicationFlags.NON_UNIQUE
+                if bypass_payment
+                else Gio.ApplicationFlags.FLAGS_NONE
+            ),
         )
         self._bypass_payment = bypass_payment
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
+        Gtk.Window.set_default_icon_name(APP_ID)
         provider = Gtk.CssProvider()
         provider.load_from_string(GLASS_CSS)
         display = Gdk.Display.get_default()

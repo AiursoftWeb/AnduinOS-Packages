@@ -30,6 +30,7 @@ from .model import (
     GRUB_DISPLAY_HIGH_RESOLUTION,
     GRUB_DISPLAY_AUTOMATIC,
     GRUB_DISPLAY_TEXT_CONSOLE,
+    KIOSK_PACKAGE,
     OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
     VOICE_TYPING_PACKAGE,
@@ -740,6 +741,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         pro_offline_available = pro_licensed and package_installed(
             OFFLINE_UPDATER_PACKAGE
         )
+        pro_kiosk_available = pro_licensed and package_installed(KIOSK_PACKAGE)
         gamemode_installed = package_installed("gamemode") and package_installed(
             "gamemode-daemon"
         )
@@ -765,7 +767,7 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         snap_topic = get_topic("recovery.snapshots")
         if snap_topic is not None:
             badges[snap_topic.title] = ("Btrfs", "cp-pill-accent")
-        for tid in ("programs.offline-update", *PRO_ONLY_TOPICS):
+        for tid in ("programs.offline-update", "system.kiosk", *PRO_ONLY_TOPICS):
             pro_topic = get_topic(tid)
             if pro_topic is not None:
                 badges[pro_topic.title] = ("PRO", "cp-pill-pro")
@@ -797,6 +799,8 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         if pro_licensed:
             system_security_actions.append(action("security.disk-encryption"))
         system_security_actions.append(action("system.virtual-memory"))
+        if pro_kiosk_available:
+            system_security_actions.append(action("system.kiosk"))
 
         programs_actions = [
             action("programs.software-source"),
@@ -957,6 +961,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             return
         if identifier == "programs.offline-update" and not (
             is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
+        ):
+            self._show_error(_("Setting not found"), topic.title)
+            return
+        if identifier == "system.kiosk" and not (
+            is_system_licensed() and package_installed(KIOSK_PACKAGE)
         ):
             self._show_error(_("Setting not found"), topic.title)
             return

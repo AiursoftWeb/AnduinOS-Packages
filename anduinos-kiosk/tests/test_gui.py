@@ -323,6 +323,22 @@ class KioskGuiTests(unittest.TestCase):
         dialog_app = KioskExitDialogApp()
         self.assertEqual(dialog_app.get_application_id(), "com.anduinos.Kiosk.ExitDialog")
 
+    def test_application_id_and_desktop_entry_preserve_taskbar_icon_matching(self) -> None:
+        # Both normal and --bypass-payment launches MUST keep com.anduinos.Kiosk as
+        # application_id so Wayland/GNOME Shell matches com.anduinos.Kiosk.desktop
+        # and displays our Fluent Acrylic taskbar icon instead of a generic gear.
+        normal_app = KioskApplication(bypass_payment=False)
+        self.assertEqual(normal_app.get_application_id(), "com.anduinos.Kiosk")
+        bypass_app = KioskApplication(bypass_payment=True)
+        self.assertEqual(bypass_app.get_application_id(), "com.anduinos.Kiosk")
+        self.assertTrue(bool(bypass_app.get_flags() & Gio.ApplicationFlags.NON_UNIQUE))
+
+        desktop_text = (
+            Path(__file__).resolve().parents[1] / "data" / "com.anduinos.Kiosk.desktop"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Icon=com.anduinos.Kiosk\n", desktop_text)
+        self.assertIn("StartupWMClass=com.anduinos.Kiosk\n", desktop_text)
+
     def test_all_compiled_locales_render_without_pango_markup_warnings(self) -> None:
         locale_root = Path(__file__).resolve().parents[1] / "locale"
         if not locale_root.is_dir():

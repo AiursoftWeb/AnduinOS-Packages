@@ -14,6 +14,7 @@ from gi.repository import Gio, GLib  # noqa: E402
 
 from .model import (
     BOTTLES_APP_ID,
+    KIOSK_PACKAGE,
     OFFLINE_UPDATER_PACKAGE,
     SNAPSHOT_PACKAGE,
     flatpak_installed,
@@ -76,6 +77,10 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
         return False
     if topic.identifier == "programs.offline-update" and not (
         is_system_licensed() and package_installed(OFFLINE_UPDATER_PACKAGE)
+    ):
+        return False
+    if topic.identifier == "system.kiosk" and not (
+        is_system_licensed() and package_installed(KIOSK_PACKAGE)
     ):
         return False
     if topic.identifier in PRO_ONLY_TOPICS and not is_system_licensed():
