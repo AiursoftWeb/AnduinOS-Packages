@@ -58,12 +58,10 @@ PROTECTED_CORE_PACKAGES: frozenset[str] = frozenset(
         "systemd-sysv",
         "anduinos-appstore",
         "anduinos-btrfs-snapshots-manager",
-        "anduinos-control-panel",
         "anduinos-core-system",
         "anduinos-deb-installer",
         "anduinos-desktop",
         "anduinos-desktop-core",
-        "anduinos-oobe",
         "anduinos-session",
         "anduinos-store",
     }

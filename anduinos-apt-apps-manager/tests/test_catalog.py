@@ -69,7 +69,6 @@ class CatalogAndGuardUnitTests(unittest.TestCase):
                 "bash",
                 "dpkg",
                 "apt",
-                "anduinos-control-panel",
                 "anduinos-driver-center",
                 "anduinos-desktop-core",
                 "anduinos-apt-apps-manager",
@@ -78,6 +77,10 @@ class CatalogAndGuardUnitTests(unittest.TestCase):
                 imp = simulate_removal(core, cache=cache)
                 self.assertTrue(imp.is_protected, f"Core package {core!r} MUST be protected")
                 self.assertTrue(imp.protection_reason)
+
+            # Optional AnduinOS apps must remain removable when not pulled by a protected dependency
+            for opt in ("anduinos-control-panel", "anduinos-oobe", "anduinos-rescue-center"):
+                self.assertNotIn(opt, PROTECTED_CORE_PACKAGES)
 
             # 3. Non-essential transitive hard dependency of `bash`/`dpkg`/`apt` MUST be protected!
             trans_dep = ""

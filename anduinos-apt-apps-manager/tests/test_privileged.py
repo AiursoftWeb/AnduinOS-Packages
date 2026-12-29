@@ -43,17 +43,18 @@ class PrivilegedRemovalUnitTests(unittest.TestCase):
             "gnome-control-center",
             "anduinos-desktop",
             "anduinos-desktop-core",
-            "anduinos-control-panel",
             "anduinos-driver-center",
             "anduinos-btrfs-snapshots-manager",
             "anduinos-apt-apps-manager",
             "anduinos-store",
             "anduinos-deb-installer",
-            "anduinos-oobe",
         ):
             self.assertIn(core, PROTECTED_CORE_PACKAGES)
             with self.assertRaises(ValueError):
                 _guard_safe_removal(core)
+
+        for removable in ("anduinos-control-panel", "anduinos-oobe", "anduinos-rescue-center"):
+            self.assertNotIn(removable, PROTECTED_CORE_PACKAGES)
 
     def test_apt_status_fd_parser_normalizes_sentinels_and_phases(self) -> None:
         rem = parse_apt_status_line("pmstatus:celluloid:50.0000:Removing celluloid")
