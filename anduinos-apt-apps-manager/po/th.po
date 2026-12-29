@@ -1,0 +1,281 @@
+# Thai translations for anduinos-apt-apps-manager.
+# Copyright (C) 2026 AnduinOS contributors
+# This file is distributed under the same license as the anduinos-apt-apps-manager package.
+# AnduinOS Team <anduin@aiursoft.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-apt-apps-manager 0.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 04:36+0000\n"
+"PO-Revision-Date: 2026-12-29 04:36+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: th\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/anduinos_apt_apps_manager/catalog.py:55
+#, python-format
+msgid "Required by %s. Removing it would break core desktop components."
+msgstr "จำเป็นสำหรับ %s การลบจะทำให้องค์ประกอบหลักของเดสก์ท็อปเสียหาย"
+
+#: src/anduinos_apt_apps_manager/catalog.py:56
+#: src/anduinos_apt_apps_manager/window.py:765
+#: src/anduinos_apt_apps_manager/window.py:874
+msgid ""
+"Built-in core system component. Protected to keep your desktop working "
+"safely."
+msgstr ""
+"องค์ประกอบระบบหลักที่มีมาในตัว "
+"ได้รับการปกป้องเพื่อให้เดสก์ท็อปของคุณทำงานได้อย่างปลอดภัย"
+
+#: src/anduinos_apt_apps_manager/catalog.py:389
+msgid "Invalid package name."
+msgstr "ชื่อแพ็กเกจไม่ถูกต้อง"
+
+#: src/anduinos_apt_apps_manager/catalog.py:413
+#, python-format
+msgid "Package '%s' is not currently installed."
+msgstr "แพ็กเกจ '%s' ยังไม่ได้ติดตั้งในขณะนี้"
+
+#: src/anduinos_apt_apps_manager/window.py:117
+#: src/anduinos_apt_apps_manager/window.py:168
+#: src/anduinos_apt_apps_manager/window.py:1138
+msgid "System Apps"
+msgstr "แอประบบ"
+
+#: src/anduinos_apt_apps_manager/window.py:174
+msgid "Back to System Apps"
+msgstr "กลับไปยังแอประบบ"
+
+#: src/anduinos_apt_apps_manager/window.py:182
+#: src/anduinos_apt_apps_manager/window.py:413
+#: src/anduinos_apt_apps_manager/window.py:1224
+msgid "All System Apps"
+msgstr "แอประบบทั้งหมด"
+
+#: src/anduinos_apt_apps_manager/window.py:233
+msgid "A system snapshot is saved automatically before uninstalling."
+msgstr "ระบบจะบันทึกสแนปช็อตระบบโดยอัตโนมัติก่อนถอนการติดตั้ง"
+
+#: src/anduinos_apt_apps_manager/window.py:272
+#: src/anduinos_apt_apps_manager/window.py:319
+#: src/anduinos_apt_apps_manager/window.py:1310
+#: src/anduinos_apt_apps_manager/window.py:1352
+msgid "Please wait until the removal finishes."
+msgstr "โปรดรอจนกว่าการลบจะเสร็จสิ้น"
+
+#: src/anduinos_apt_apps_manager/window.py:364
+#: src/anduinos_apt_apps_manager/window.py:509
+msgid "Loading system apps…"
+msgstr "กำลังโหลดแอประบบ…"
+
+#: src/anduinos_apt_apps_manager/window.py:375
+msgid "Search system apps…"
+msgstr "ค้นหาแอประบบ…"
+
+#: src/anduinos_apt_apps_manager/window.py:383
+msgid "All"
+msgstr "ทั้งหมด"
+
+#: src/anduinos_apt_apps_manager/window.py:388
+msgid "Removable"
+msgstr "ลบได้"
+
+#: src/anduinos_apt_apps_manager/window.py:393
+#: src/anduinos_apt_apps_manager/window.py:596
+msgid "Protected"
+msgstr "ได้รับการปกป้อง"
+
+#: src/anduinos_apt_apps_manager/window.py:410
+msgid "Application Not Found"
+msgstr "ไม่พบแอปพลิเคชัน"
+
+#: src/anduinos_apt_apps_manager/window.py:411
+msgid "This system application is not installed or is not managed by APT."
+msgstr "แอปพลิเคชันระบบนี้ไม่ได้ติดตั้งไว้หรือไม่ได้จัดการโดย APT"
+
+#: src/anduinos_apt_apps_manager/window.py:465
+#: src/anduinos_apt_apps_manager/window.py:805
+#: src/anduinos_apt_apps_manager/window.py:1179
+msgid "Details"
+msgstr "รายละเอียด"
+
+#: src/anduinos_apt_apps_manager/window.py:537
+#, python-format
+msgid "All (%d)"
+msgstr "ทั้งหมด (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:538
+#, python-format
+msgid "Removable (%d)"
+msgstr "ลบได้ (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:539
+#, python-format
+msgid "Protected (%d)"
+msgstr "ได้รับการปกป้อง (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:572
+msgid "No Matching Apps"
+msgstr "ไม่พบแอปที่ตรงกัน"
+
+#: src/anduinos_apt_apps_manager/window.py:573
+msgid "Try a different search term or filter."
+msgstr "ลองใช้คำค้นหาหรือตัวกรองอื่น"
+
+#: src/anduinos_apt_apps_manager/window.py:624
+msgid "Inspecting application…"
+msgstr "กำลังตรวจสอบแอปพลิเคชัน…"
+
+#: src/anduinos_apt_apps_manager/window.py:700
+msgid "Remove"
+msgstr "ลบ"
+
+#: src/anduinos_apt_apps_manager/window.py:750
+msgid "Protected System Component"
+msgstr "องค์ประกอบระบบที่ได้รับการปกป้อง"
+
+#: src/anduinos_apt_apps_manager/window.py:778
+#, python-format
+msgid "Uninstalling this application will also remove %d dependent package(s)."
+msgstr "การถอนการติดตั้งแอปพลิเคชันนี้จะลบแพ็กเกจที่พึ่งพาอีก %d รายการด้วย"
+
+#: src/anduinos_apt_apps_manager/window.py:789
+msgid "Package"
+msgstr "แพ็กเกจ"
+
+#: src/anduinos_apt_apps_manager/window.py:793
+#: src/anduinos_apt_apps_manager/window.py:827
+msgid "Maintainer"
+msgstr "ผู้ดูแล"
+
+#: src/anduinos_apt_apps_manager/window.py:797
+msgid "Also Removes"
+msgstr "ที่จะถูกลบด้วย"
+
+#: src/anduinos_apt_apps_manager/window.py:798
+#, python-format
+msgid "%d packages"
+msgstr "%d แพ็กเกจ"
+
+#: src/anduinos_apt_apps_manager/window.py:821
+msgid "Section"
+msgstr "หมวดหมู่"
+
+#: src/anduinos_apt_apps_manager/window.py:823
+msgid "Architecture"
+msgstr "สถาปัตยกรรม"
+
+#: src/anduinos_apt_apps_manager/window.py:825
+msgid "Installed size"
+msgstr "ขนาดที่ติดตั้ง"
+
+#: src/anduinos_apt_apps_manager/window.py:856
+msgid "Open"
+msgstr "เปิด"
+
+#: src/anduinos_apt_apps_manager/window.py:864
+#: src/anduinos_apt_apps_manager/window.py:915
+msgid "Uninstall"
+msgstr "ถอนการติดตั้ง"
+
+#: src/anduinos_apt_apps_manager/window.py:894
+msgid "Could not launch application."
+msgstr "ไม่สามารถเปิดใช้งานแอปพลิเคชันได้"
+
+#: src/anduinos_apt_apps_manager/window.py:902
+#, python-format
+msgid ""
+"Uninstalling %(app)s will also remove %(count)d dependent package(s). A "
+"system snapshot will be saved automatically beforehand."
+msgstr ""
+"การถอนการติดตั้ง %(app)s จะลบแพ็กเกจที่พึ่งพาอีก %(count)d รายการด้วย "
+"โดยระบบจะบันทึกสแนปช็อตระบบโดยอัตโนมัติก่อนดำเนินการ"
+
+#: src/anduinos_apt_apps_manager/window.py:907
+#, python-format
+msgid ""
+"%s will be removed from this computer. A system snapshot will be saved "
+"automatically beforehand."
+msgstr ""
+"%s จะถูกลบออกจากคอมพิวเตอร์เครื่องนี้ "
+"โดยระบบจะบันทึกสแนปช็อตระบบโดยอัตโนมัติก่อนดำเนินการ"
+
+#: src/anduinos_apt_apps_manager/window.py:911
+#, python-format
+msgid "Uninstall %s?"
+msgstr "ถอนการติดตั้ง %s หรือไม่"
+
+#: src/anduinos_apt_apps_manager/window.py:914
+#: src/anduinos_apt_apps_manager/window.py:981
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/anduinos_apt_apps_manager/window.py:926
+msgid "Privileged removal helper is not installed yet."
+msgstr "ยังไม่ได้ติดตั้งตัวช่วยการลบที่มีสิทธิ์ระดับสูง"
+
+#: src/anduinos_apt_apps_manager/window.py:1009
+msgid "Cancelling…"
+msgstr "กำลังยกเลิก…"
+
+#: src/anduinos_apt_apps_manager/window.py:1025
+msgid "Waiting for authentication…"
+msgstr "กำลังรอการยืนยันตัวตน…"
+
+#: src/anduinos_apt_apps_manager/window.py:1064
+msgid "Waiting for another package operation…"
+msgstr "กำลังรอการดำเนินการแพ็กเกจอื่น…"
+
+#: src/anduinos_apt_apps_manager/window.py:1074
+msgid "Saving system snapshot…"
+msgstr "กำลังบันทึกสแนปช็อตระบบ…"
+
+#: src/anduinos_apt_apps_manager/window.py:1081
+msgid "Checking system dependencies…"
+msgstr "กำลังตรวจสอบแพ็กเกจที่ต้องพึ่งพาของระบบ…"
+
+#: src/anduinos_apt_apps_manager/window.py:1084
+msgid "Finishing up…"
+msgstr "กำลังดำเนินการขั้นสุดท้าย…"
+
+#: src/anduinos_apt_apps_manager/window.py:1087
+#, python-format
+msgid "Removing %s…"
+msgstr "กำลังลบ %s…"
+
+#: src/anduinos_apt_apps_manager/window.py:1148
+msgid "Uninstalled"
+msgstr "ถอนการติดตั้งแล้ว"
+
+#: src/anduinos_apt_apps_manager/window.py:1150
+msgid "System snapshot saved"
+msgstr "บันทึกสแนปช็อตระบบแล้ว"
+
+#: src/anduinos_apt_apps_manager/window.py:1154
+msgid "Removal Failed"
+msgstr "การลบล้มเหลว"
+
+#: src/anduinos_apt_apps_manager/window.py:1162
+msgid "Administrator authentication failed."
+msgstr "การยืนยันตัวตนผู้ดูแลระบบล้มเหลว"
+
+#: src/anduinos_apt_apps_manager/window.py:1164
+msgid "The application could not be uninstalled."
+msgstr "ไม่สามารถถอนการติดตั้งแอปพลิเคชันได้"
+
+#: src/anduinos_apt_apps_manager/window.py:1217
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+#: src/anduinos_apt_apps_manager/window.py:1230
+msgid "Try Again"
+msgstr "ลองอีกครั้ง"
+
+#: src/anduinos_apt_apps_manager/window.py:1237
+msgid "Close"
+msgstr "ปิด"

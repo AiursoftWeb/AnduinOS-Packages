@@ -1,0 +1,281 @@
+# Turkish translations for anduinos-apt-apps-manager.
+# Copyright (C) 2026 AnduinOS contributors
+# This file is distributed under the same license as the anduinos-apt-apps-manager package.
+# AnduinOS Team <anduin@aiursoft.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-apt-apps-manager 0.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 04:36+0000\n"
+"PO-Revision-Date: 2026-12-29 04:36+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: Turkish <anduin@aiursoft.com>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/anduinos_apt_apps_manager/catalog.py:55
+#, python-format
+msgid "Required by %s. Removing it would break core desktop components."
+msgstr "%s için gereklidir. Kaldırılması temel masaüstü bileşenlerini bozar."
+
+#: src/anduinos_apt_apps_manager/catalog.py:56
+#: src/anduinos_apt_apps_manager/window.py:765
+#: src/anduinos_apt_apps_manager/window.py:874
+msgid ""
+"Built-in core system component. Protected to keep your desktop working "
+"safely."
+msgstr ""
+"Yerleşik temel sistem bileşeni. Masaüstünüzün güvenle çalışması için "
+"korunmaktadır."
+
+#: src/anduinos_apt_apps_manager/catalog.py:389
+msgid "Invalid package name."
+msgstr "Geçersiz paket adı."
+
+#: src/anduinos_apt_apps_manager/catalog.py:413
+#, python-format
+msgid "Package '%s' is not currently installed."
+msgstr "'%s' paketi şu anda yüklü değil."
+
+#: src/anduinos_apt_apps_manager/window.py:117
+#: src/anduinos_apt_apps_manager/window.py:168
+#: src/anduinos_apt_apps_manager/window.py:1138
+msgid "System Apps"
+msgstr "Sistem Uygulamaları"
+
+#: src/anduinos_apt_apps_manager/window.py:174
+msgid "Back to System Apps"
+msgstr "Sistem Uygulamalarına Dön"
+
+#: src/anduinos_apt_apps_manager/window.py:182
+#: src/anduinos_apt_apps_manager/window.py:413
+#: src/anduinos_apt_apps_manager/window.py:1224
+msgid "All System Apps"
+msgstr "Tüm Sistem Uygulamaları"
+
+#: src/anduinos_apt_apps_manager/window.py:233
+msgid "A system snapshot is saved automatically before uninstalling."
+msgstr "Kaldırma işleminden önce otomatik olarak bir sistem anlık görüntüsü kaydedilir."
+
+#: src/anduinos_apt_apps_manager/window.py:272
+#: src/anduinos_apt_apps_manager/window.py:319
+#: src/anduinos_apt_apps_manager/window.py:1310
+#: src/anduinos_apt_apps_manager/window.py:1352
+msgid "Please wait until the removal finishes."
+msgstr "Lütfen kaldırma işlemi bitene kadar bekleyin."
+
+#: src/anduinos_apt_apps_manager/window.py:364
+#: src/anduinos_apt_apps_manager/window.py:509
+msgid "Loading system apps…"
+msgstr "Sistem uygulamaları yükleniyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:375
+msgid "Search system apps…"
+msgstr "Sistem uygulamalarında ara…"
+
+#: src/anduinos_apt_apps_manager/window.py:383
+msgid "All"
+msgstr "Tümü"
+
+#: src/anduinos_apt_apps_manager/window.py:388
+msgid "Removable"
+msgstr "Kaldırılabilir"
+
+#: src/anduinos_apt_apps_manager/window.py:393
+#: src/anduinos_apt_apps_manager/window.py:596
+msgid "Protected"
+msgstr "Korumalı"
+
+#: src/anduinos_apt_apps_manager/window.py:410
+msgid "Application Not Found"
+msgstr "Uygulama Bulunamadı"
+
+#: src/anduinos_apt_apps_manager/window.py:411
+msgid "This system application is not installed or is not managed by APT."
+msgstr "Bu sistem uygulaması yüklü değil veya APT tarafından yönetilmiyor."
+
+#: src/anduinos_apt_apps_manager/window.py:465
+#: src/anduinos_apt_apps_manager/window.py:805
+#: src/anduinos_apt_apps_manager/window.py:1179
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: src/anduinos_apt_apps_manager/window.py:537
+#, python-format
+msgid "All (%d)"
+msgstr "Tümü (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:538
+#, python-format
+msgid "Removable (%d)"
+msgstr "Kaldırılabilir (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:539
+#, python-format
+msgid "Protected (%d)"
+msgstr "Korumalı (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:572
+msgid "No Matching Apps"
+msgstr "Eşleşen Uygulama Yok"
+
+#: src/anduinos_apt_apps_manager/window.py:573
+msgid "Try a different search term or filter."
+msgstr "Farklı bir arama terimi veya filtre deneyin."
+
+#: src/anduinos_apt_apps_manager/window.py:624
+msgid "Inspecting application…"
+msgstr "Uygulama inceleniyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:700
+msgid "Remove"
+msgstr "Kaldır"
+
+#: src/anduinos_apt_apps_manager/window.py:750
+msgid "Protected System Component"
+msgstr "Korumalı Sistem Bileşeni"
+
+#: src/anduinos_apt_apps_manager/window.py:778
+#, python-format
+msgid "Uninstalling this application will also remove %d dependent package(s)."
+msgstr "Bu uygulamayı kaldırmak %d bağımlı paketi de kaldıracaktır."
+
+#: src/anduinos_apt_apps_manager/window.py:789
+msgid "Package"
+msgstr "Paket"
+
+#: src/anduinos_apt_apps_manager/window.py:793
+#: src/anduinos_apt_apps_manager/window.py:827
+msgid "Maintainer"
+msgstr "Bakımcı"
+
+#: src/anduinos_apt_apps_manager/window.py:797
+msgid "Also Removes"
+msgstr "Ayrıca Kaldırılacaklar"
+
+#: src/anduinos_apt_apps_manager/window.py:798
+#, python-format
+msgid "%d packages"
+msgstr "%d paket"
+
+#: src/anduinos_apt_apps_manager/window.py:821
+msgid "Section"
+msgstr "Bölüm"
+
+#: src/anduinos_apt_apps_manager/window.py:823
+msgid "Architecture"
+msgstr "Mimari"
+
+#: src/anduinos_apt_apps_manager/window.py:825
+msgid "Installed size"
+msgstr "Kurulu boyut"
+
+#: src/anduinos_apt_apps_manager/window.py:856
+msgid "Open"
+msgstr "Aç"
+
+#: src/anduinos_apt_apps_manager/window.py:864
+#: src/anduinos_apt_apps_manager/window.py:915
+msgid "Uninstall"
+msgstr "Kaldır"
+
+#: src/anduinos_apt_apps_manager/window.py:894
+msgid "Could not launch application."
+msgstr "Uygulama başlatılamadı."
+
+#: src/anduinos_apt_apps_manager/window.py:902
+#, python-format
+msgid ""
+"Uninstalling %(app)s will also remove %(count)d dependent package(s). A "
+"system snapshot will be saved automatically beforehand."
+msgstr ""
+"%(app)s uygulamasını kaldırmak %(count)d bağımlı paketi de kaldıracaktır. "
+"Öncesinde otomatik olarak bir sistem anlık görüntüsü kaydedilecektir."
+
+#: src/anduinos_apt_apps_manager/window.py:907
+#, python-format
+msgid ""
+"%s will be removed from this computer. A system snapshot will be saved "
+"automatically beforehand."
+msgstr ""
+"%s bu bilgisayardan kaldırılacaktır. Öncesinde otomatik olarak bir sistem "
+"anlık görüntüsü kaydedilecektir."
+
+#: src/anduinos_apt_apps_manager/window.py:911
+#, python-format
+msgid "Uninstall %s?"
+msgstr "%s kaldırılsın mı?"
+
+#: src/anduinos_apt_apps_manager/window.py:914
+#: src/anduinos_apt_apps_manager/window.py:981
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/anduinos_apt_apps_manager/window.py:926
+msgid "Privileged removal helper is not installed yet."
+msgstr "Yetkili kaldırma yardımcısı henüz yüklü değil."
+
+#: src/anduinos_apt_apps_manager/window.py:1009
+msgid "Cancelling…"
+msgstr "İptal ediliyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1025
+msgid "Waiting for authentication…"
+msgstr "Kimlik doğrulaması bekleniyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1064
+msgid "Waiting for another package operation…"
+msgstr "Başka bir paket işlemi bekleniyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1074
+msgid "Saving system snapshot…"
+msgstr "Sistem anlık görüntüsü kaydediliyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1081
+msgid "Checking system dependencies…"
+msgstr "Sistem bağımlılıkları denetleniyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1084
+msgid "Finishing up…"
+msgstr "Tamamlanıyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1087
+#, python-format
+msgid "Removing %s…"
+msgstr "%s kaldırılıyor…"
+
+#: src/anduinos_apt_apps_manager/window.py:1148
+msgid "Uninstalled"
+msgstr "Kaldırıldı"
+
+#: src/anduinos_apt_apps_manager/window.py:1150
+msgid "System snapshot saved"
+msgstr "Sistem anlık görüntüsü kaydedildi"
+
+#: src/anduinos_apt_apps_manager/window.py:1154
+msgid "Removal Failed"
+msgstr "Kaldırma Başarısız"
+
+#: src/anduinos_apt_apps_manager/window.py:1162
+msgid "Administrator authentication failed."
+msgstr "Yönetici kimlik doğrulaması başarısız oldu."
+
+#: src/anduinos_apt_apps_manager/window.py:1164
+msgid "The application could not be uninstalled."
+msgstr "Uygulama kaldırılamadı."
+
+#: src/anduinos_apt_apps_manager/window.py:1217
+msgid "Done"
+msgstr "Bitti"
+
+#: src/anduinos_apt_apps_manager/window.py:1230
+msgid "Try Again"
+msgstr "Yeniden Dene"
+
+#: src/anduinos_apt_apps_manager/window.py:1237
+msgid "Close"
+msgstr "Kapat"

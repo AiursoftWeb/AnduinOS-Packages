@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AnduinOS</vendor>
+  <vendor_url>https://www.anduinos.com</vendor_url>
+  <action id="com.anduinos.AptAppsManager.remove">
+    <description>Remove an installed APT application</description>
+    <description xml:lang="ar">إزالة تطبيق APT مثبّت</description>
+    <description xml:lang="da">Fjern et installeret APT-program</description>
+    <description xml:lang="de">Eine installierte APT-Anwendung entfernen</description>
+    <description xml:lang="el">Κατάργηση εγκατεστημένης εφαρμογής APT</description>
+    <description xml:lang="en_GB">Remove an installed APT application</description>
+    <description xml:lang="es">Quitar una aplicación APT instalada</description>
+    <description xml:lang="fi">Poista asennettu APT-sovellus</description>
+    <description xml:lang="fr">Supprimer une application APT installée</description>
+    <description xml:lang="hi">इंस्टॉल किया गया APT एप्लिकेशन हटाएँ</description>
+    <description xml:lang="hr">Ukloni instaliranu APT aplikaciju</description>
+    <description xml:lang="id">Hapus aplikasi APT yang terpasang</description>
+    <description xml:lang="it">Rimuovi un'applicazione APT installata</description>
+    <description xml:lang="ja">インストール済みの APT アプリケーションを削除</description>
+    <description xml:lang="ko">설치된 APT 애플리케이션 제거</description>
+    <description xml:lang="nl">Een geïnstalleerde APT-toepassing verwijderen</description>
+    <description xml:lang="pl">Usuń zainstalowaną aplikację APT</description>
+    <description xml:lang="pt">Remover uma aplicação APT instalada</description>
+    <description xml:lang="pt_BR">Remover um aplicativo APT instalado</description>
+    <description xml:lang="ro">Elimină o aplicație APT instalată</description>
+    <description xml:lang="ru">Удалить установленное приложение APT</description>
+    <description xml:lang="sv">Ta bort ett installerat APT-program</description>
+    <description xml:lang="th">ลบแอปพลิเคชัน APT ที่ติดตั้งไว้</description>
+    <description xml:lang="tr">Yüklü bir APT uygulamasını kaldır</description>
+    <description xml:lang="uk">Вилучити встановлену програму APT</description>
+    <description xml:lang="vi">Gỡ bỏ một ứng dụng APT đã cài đặt</description>
+    <description xml:lang="zh_CN">卸载已安装的 APT 应用</description>
+    <description xml:lang="zh_HK">移除已安裝的 APT 應用程式</description>
+    <description xml:lang="zh_TW">移除已安裝的 APT 應用程式</description>
+    <message>Authentication is required to remove system applications</message>
+    <message xml:lang="ar">المصادقة مطلوبة لإزالة تطبيقات النظام</message>
+    <message xml:lang="da">Godkendelse kræves for at fjerne systemprogrammer</message>
+    <message xml:lang="de">Zum Entfernen von Systemanwendungen ist eine Legitimierung erforderlich</message>
+    <message xml:lang="el">Απαιτείται πιστοποίηση για την κατάργηση εφαρμογών συστήματος</message>
+    <message xml:lang="en_GB">Authentication is required to remove system applications</message>
+    <message xml:lang="es">Se requiere autenticación para quitar aplicaciones del sistema</message>
+    <message xml:lang="fi">Järjestelmäsovellusten poistaminen vaatii tunnistautumisen</message>
+    <message xml:lang="fr">Une authentification est requise pour supprimer des applications système</message>
+    <message xml:lang="hi">सिस्टम एप्लिकेशन हटाने के लिए प्रमाणीकरण आवश्यक है</message>
+    <message xml:lang="hr">Za uklanjanje aplikacija sustava potrebna je autentifikacija</message>
+    <message xml:lang="id">Autentikasi diperlukan untuk menghapus aplikasi sistem</message>
+    <message xml:lang="it">È richiesta l'autenticazione per rimuovere applicazioni di sistema</message>
+    <message xml:lang="ja">システムアプリケーションを削除するには認証が必要です</message>
+    <message xml:lang="ko">시스템 애플리케이션을 제거하려면 인증이 필요합니다</message>
+    <message xml:lang="nl">Authenticatie is vereist om systeemtoepassingen te verwijderen</message>
+    <message xml:lang="pl">Do usuwania aplikacji systemowych wymagane jest uwierzytelnienie</message>
+    <message xml:lang="pt">É necessária autenticação para remover aplicações do sistema</message>
+    <message xml:lang="pt_BR">É necessária autenticação para remover aplicativos do sistema</message>
+    <message xml:lang="ro">Este necesară autentificarea pentru a elimina aplicații de sistem</message>
+    <message xml:lang="ru">Для удаления системных приложений требуется аутентификация</message>
+    <message xml:lang="sv">Autentisering krävs för att ta bort systemprogram</message>
+    <message xml:lang="th">จำเป็นต้องยืนยันตัวตนเพื่อลบแอปพลิเคชันของระบบ</message>
+    <message xml:lang="tr">Sistem uygulamalarını kaldırmak için kimlik doğrulaması gerekir</message>
+    <message xml:lang="uk">Для вилучення системних програм потрібна автентифікація</message>
+    <message xml:lang="vi">Cần xác thực để gỡ bỏ ứng dụng hệ thống</message>
+    <message xml:lang="zh_CN">卸载系统应用需要管理员身份验证</message>
+    <message xml:lang="zh_HK">移除系統應用程式需要管理員身份驗證</message>
+    <message xml:lang="zh_TW">移除系統應用程式需要管理員身分驗證</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/anduinos-apt-apps-manager-helper</annotate>
+  </action>
+</policyconfig>
