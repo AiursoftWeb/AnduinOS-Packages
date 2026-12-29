@@ -718,6 +718,14 @@ class SystemOpsTests(unittest.TestCase):
         # Same session marker does not re-reset
         parker.note_session_marker(1700000001.0, now=50.0)
         self.assertFalse(parker.maybe_park(now=55.0))
+        # /dev/input topology change (hot-plugged USB/wireless mouse) re-arms parking after 3s
+        self.assertFalse(parker.note_input_topology_change(1000, now=56.0))
+        self.assertFalse(parker.note_input_topology_change(1000, now=57.0))
+        self.assertFalse(parker.maybe_park(now=60.0))
+        self.assertTrue(parker.note_input_topology_change(2000, now=61.0))
+        self.assertFalse(parker.maybe_park(now=63.5))
+        self.assertTrue(parker.maybe_park(now=64.1))
+        self.assertEqual(len(parks), 4)
 
         # mpv video & photo recipes explicitly pass --cursor-autohide=3000
         _, _, v_argv = compile_recipe_to_primitives(RecipeConfig(kind="video", media_dir="/home/kiosk/Videos"))
