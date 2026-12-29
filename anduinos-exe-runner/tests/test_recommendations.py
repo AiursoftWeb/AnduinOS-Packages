@@ -268,6 +268,10 @@ class RecommendationsAuditTest(unittest.TestCase):
             ("sai2-setup.exe", "org.kde.krita"),
             ("AffinityPhoto-2.5.exe", "org.gimp.GIMP"),
             ("AffinityDesigner-2.5.exe", "org.gimp.GIMP"),
+            ("Photoshop_CS6_Setup.exe", "org.gimp.GIMP"),
+            ("Illustrator_CS6_Setup.exe", "org.inkscape.Inkscape"),
+            ("RobloxPlayerLauncher.exe", "org.vinegarhq.Sober"),
+            ("RobloxStudioLauncher.exe", "org.vinegarhq.Vinegar"),
             ("LyX-2.4.2-Installer.exe", "org.lyx.LyX"),
             ("Zed-0.165-x86_64.exe", "dev.zed.Zed"),
         ]
@@ -326,6 +330,20 @@ class RecommendationsAuditTest(unittest.TestCase):
             self.assertIn("Affinity", aff_heading)
             self.assertIn("GIMP", aff_body)
             self.assertIn("原生 Linux", aff_body)
+
+            # Verify PlayOnLinux is removed and Roblox wrappers use community_compat (not native_alternative)
+            for rec in self.recs:
+                self.assertNotEqual(rec.get("app_id"), "com.playonlinux.PlayOnLinux4")
+            for target_name, app_name in (
+                ("Roblox Player Launcher", "Sober"),
+                ("Roblox Studio Launcher", "Vinegar"),
+            ):
+                rb_rec = next(r for r in self.recs if r["target"] == target_name)
+                self.assertEqual(rb_rec["template"], "community_compat")
+                rb_heading, rb_body = self.runner.format_recommendation(rb_rec, translator=zh.gettext)
+                self.assertIn(target_name, rb_heading)
+                self.assertIn(app_name, rb_body)
+                self.assertIn("非官方社区兼容层", rb_body)
 
     def test_is_supported_windows_file(self):
         with tempfile.TemporaryDirectory() as tmpdir:
