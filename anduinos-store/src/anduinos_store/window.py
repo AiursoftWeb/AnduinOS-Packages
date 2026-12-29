@@ -168,6 +168,9 @@ class StoreWindow(Adw.ApplicationWindow):
 
     def _on_destroy(self, *_args: object) -> None:
         self._destroyed = True
+        app = self.get_application()
+        if app is not None and getattr(app, "window", None) is self:
+            app.window = None
         self.detail_drawer.mark_destroyed()
         if self._search_timer:
             GLib.source_remove(self._search_timer)
@@ -1134,6 +1137,13 @@ class StoreApplication(Adw.Application):
         self._engine = engine
         self.window: StoreWindow | None = None
 
+    def _has_live_window(self) -> bool:
+        return (
+            self.window is not None
+            and not self.window._destroyed
+            and self.window.get_application() is not None
+        )
+
     def do_command_line(self, command_line: Gio.ApplicationCommandLine) -> int:
         argv = list(command_line.get_arguments())[1:]
         page, target, color_scheme = _parse_gui_command_line(argv, cwd=command_line.get_cwd())
@@ -1141,7 +1151,8 @@ class StoreApplication(Adw.Application):
         if color_scheme is not None:
             self._color_scheme = color_scheme
 
-        if self.window is None:
+        if not self._has_live_window():
+            self.window = None
             if page is not None:
                 self._initial_page = page
             if target is not None:
@@ -1152,6 +1163,7 @@ class StoreApplication(Adw.Application):
                 self._initial_notice = sys_notice
             self.activate()
         else:
+            assert self.window is not None
             if page is not None:
                 self.window.select_nav(page)
             if target is not None:
@@ -1179,7 +1191,7 @@ class StoreApplication(Adw.Application):
         elif self._color_scheme == "light":
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_LIGHT)
 
-        if self.window is None:
+        if not self._has_live_window():
             self.window = StoreWindow(
                 self,
                 engine=self._engine,
@@ -1192,6 +1204,7 @@ class StoreApplication(Adw.Application):
             self._initial_search = None
             self._initial_notice = None
         else:
+            assert self.window is not None
             if self._initial_target:
                 if self.window._catalog_loaded:
                     self.window.handle_incoming_target(self._initial_target)

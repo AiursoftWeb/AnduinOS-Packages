@@ -63,7 +63,8 @@ def query_exe_runner(
         return []
 
     run_fn = _default_run if runner is None else runner
-    cmd = [exe_bin, "--search-json", q, "--limit", str(max(1, int(limit)))]
+    # Use `--flag=value` so leading-dash Spotlight queries (e.g. `-test` / `--help`) are never misparsed as flags.
+    cmd = [exe_bin, f"--search-json={q}", "--limit", str(max(1, int(limit)))]
     if alternatives_only:
         cmd.append("--alternatives-only")
 

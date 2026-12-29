@@ -140,7 +140,7 @@ class DesktopPreflightClassifierTests(unittest.TestCase):
             self.assertEqual(r4.route, "store_system_notice")
             self.assertEqual(len(spawned), before_count)
 
-            # E. Local `.deb` package routes to `anduinos-deb-installer` when present
+            # E. Local `.deb` package routes to `anduinos-deb-installer` with `--` separator (leading-dash safe!)
             r5 = dispatch_details_target(
                 "file:///tmp/demo.deb",
                 app_dirs=dirs,
@@ -149,7 +149,17 @@ class DesktopPreflightClassifierTests(unittest.TestCase):
                 store_exe="/usr/bin/anduinos-store",
             )
             self.assertEqual(r5.route, "deb_installer")
-            self.assertEqual(spawned[-1], ["/usr/bin/anduinos-deb-installer", "file:///tmp/demo.deb"])
+            self.assertEqual(spawned[-1], ["/usr/bin/anduinos-deb-installer", "--", "file:///tmp/demo.deb"])
+
+            r6 = dispatch_details_target(
+                "-evil.deb",
+                app_dirs=dirs,
+                which_fn=lambda cmd: "/usr/bin/anduinos-deb-installer" if cmd == "anduinos-deb-installer" else None,
+                spawn_fn=lambda cmd: spawned.append(cmd),
+                store_exe="/usr/bin/anduinos-store",
+            )
+            self.assertEqual(r6.route, "deb_installer")
+            self.assertEqual(spawned[-1], ["/usr/bin/anduinos-deb-installer", "--", "-evil.deb"])
 
     def test_cli_details_preflight_handoff_is_zero_gtk_and_fast(self) -> None:
         """Invoking `anduinos-store --details firefox.desktop` hands off without importing GTK4."""
@@ -205,6 +215,22 @@ class DesktopPreflightClassifierTests(unittest.TestCase):
                 time.sleep(0.02)
             self.assertTrue(log_file.is_file(), "Mock anduinos-apt-apps-manager was not invoked")
             self.assertEqual(json.loads(log_file.read_text(encoding="utf-8")), ["--desktop-id", "demo-apt-browser.desktop"])
+
+            # Invoking graphical Store without DISPLAY/WAYLAND_DISPLAY MUST fail fast cleanly (exit 1, zero Gtk-CRITICAL)
+            t1 = time.monotonic()
+            no_disp = subprocess.run(
+                [sys.executable, str(cli)],
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=5.0,
+                check=False,
+            )
+            self.assertEqual(no_disp.returncode, 1)
+            self.assertLess(time.monotonic() - t1, 2.0)
+            self.assertIn("--diagnostics", no_disp.stderr)
+            self.assertNotIn("Gtk-CRITICAL", no_disp.stderr)
+            self.assertNotIn("Traceback", no_disp.stderr)
 
     def test_extract_action_string_handles_gnome_shell_tuple_and_bare_string(self) -> None:
         self.assertEqual(extract_action_string([("org.videolan.VLC.desktop", "")]), "org.videolan.VLC.desktop")

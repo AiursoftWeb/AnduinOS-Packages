@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 
@@ -197,6 +198,15 @@ def main(argv: list[str] | None = None) -> int:
         elif classified.kind == "flatpak" and classified.app_id:
             target = classified.app_id
             raw_argv = ["--details-flatpak", target]
+
+    # Fail fast cleanly if invoked graphically without X11/Wayland
+    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        print(
+            "Error: No graphical display found (DISPLAY/WAYLAND_DISPLAY not set). "
+            "Use --diagnostics or --search for headless operation.",
+            file=sys.stderr,
+        )
+        return 1
 
     # Lazy-import GTK4/Libadwaita only when launching the graphical UI so headless CLI stays instant
     from anduinos_store.window import run_gui

@@ -478,6 +478,72 @@ class DebInspectorTests(unittest.TestCase):
             self.assertEqual(inspect_deb(weird_deb).status, "install")
             self.assertEqual(inspect_deb(weird_deb.as_uri()).status, "install")
 
+            # 7. Leading-dash filename via CLI `--` separator must inspect cleanly
+            dash_deb = _build_real_deb(
+                root,
+                "-leading-dash.deb",
+                {
+                    "Package": "anduinos-dash-name-demo",
+                    "Version": "1.0-1",
+                    "Architecture": "all",
+                    "Maintainer": "AnduinOS Team <anduin@aiursoft.com>",
+                    "Description": "Leading-dash filename check",
+                },
+            )
+            pkg_src = pathlib.Path(__file__).resolve().parents[1] / "src"
+            cli = pkg_src / "anduinos-deb-installer"
+            env = dict(os.environ)
+            env["PYTHONPATH"] = str(pkg_src)
+            env.pop("DISPLAY", None)
+            env.pop("WAYLAND_DISPLAY", None)
+            dash_res = subprocess.run(
+                [sys.executable, str(cli), "--inspect", "--json", "--", "-leading-dash.deb"],
+                cwd=str(root),
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            self.assertEqual(dash_res.returncode, 0, f"STDERR:\n{dash_res.stderr}")
+            self.assertEqual(json.loads(dash_res.stdout)["package_name"], "anduinos-dash-name-demo")
+
+            # 8. Transitive protected-package detection matches `_guard_safe_removal`:
+            #    leaf package -> is_protected=False; direct/transitive dependency of Essential -> is_protected=True
+            from anduinos_deb_installer.inspector import _is_installed_protected
+
+            cache = apt.Cache()
+            try:
+                self.assertFalse(_is_installed_protected(cache, pkg_name, inst_arch, inst_arch))
+                self.assertTrue(_is_installed_protected(cache, "bash", inst_arch, inst_arch))
+                # Pick a real non-essential library that essential `bash` or `dpkg` directly depends on
+                trans_dep = ""
+                for core in ("bash", "dpkg", "apt"):
+                    if core not in cache or cache[core].installed is None:
+                        continue
+                    for grp in cache[core].installed.dependencies:
+                        if len(grp) != 1:
+                            continue
+                        cand_name = grp[0].name
+                        if (
+                            cand_name in cache
+                            and cache[cand_name].installed is not None
+                            and not cache[cand_name].essential
+                            and not getattr(cache[cand_name], "is_important", False)
+                            and cand_name != "libc6"
+                        ):
+                            trans_dep = cand_name
+                            break
+                    if trans_dep:
+                        break
+                self.assertTrue(trans_dep, "Expected at least one non-essential transitive dep of bash/dpkg/apt")
+                self.assertTrue(
+                    _is_installed_protected(cache, trans_dep, inst_arch, inst_arch),
+                    f"Transitive core dep {trans_dep!r} should be marked protected",
+                )
+            finally:
+                cache.close()
+
 
 if __name__ == "__main__":
     unittest.main()

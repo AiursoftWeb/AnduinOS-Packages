@@ -101,15 +101,34 @@ def _parse_installed_size_bytes(raw_value: str) -> int:
 
 
 def _is_installed_protected(cache: Any, pkg_name: str, deb_arch: str, native_arch: str) -> bool:
-    """Return True if removing the installed package would be unsafe (Essential/Core)."""
+    """Return True if removing the installed package would remove Essential/Core packages."""
     if pkg_name in PROTECTED_CORE_PACKAGES:
         return True
     keys = [f"{pkg_name}:{deb_arch}"] if (deb_arch and deb_arch != "all" and deb_arch != native_arch) else [pkg_name]
+    target_pkg = None
     for key in keys:
-        if key in cache:
-            p = cache[key]
-            if p.installed is not None and (p.essential or getattr(p, "is_important", False)):
+        if key in cache and cache[key].installed is not None:
+            target_pkg = cache[key]
+            break
+    if target_pkg is None:
+        return False
+    if target_pkg.essential or getattr(target_pkg, "is_important", False):
+        return True
+
+    # Mirror `_guard_safe_removal()` in memory so the UI hides Uninstall up front for
+    # reverse-dependencies of Essential/Important/PROTECTED_CORE_PACKAGES (e.g. gnome-shell).
+    try:
+        target_pkg.mark_delete(auto_fix=True, purge=False)
+        for ch in cache.get_changes():
+            if not ch.marked_delete:
+                continue
+            base_name = ch.name.split(":", 1)[0]
+            if base_name in PROTECTED_CORE_PACKAGES or ch.essential or getattr(ch, "is_important", False):
                 return True
+    except Exception:
+        return True
+    finally:
+        cache.clear()
     return False
 
 
@@ -444,6 +463,7 @@ def inspect_deb(
                 host_architecture=native_arch,
                 supported_architectures=supported,
                 installed_version=installed_version,
+                is_protected=is_protected,
                 summary=summary,
                 description=description,
                 maintainer=maintainer,
@@ -480,6 +500,7 @@ def inspect_deb(
                     host_architecture=native_arch,
                     supported_architectures=supported,
                     installed_version=installed_version,
+                    is_protected=is_protected,
                     summary=summary,
                     description=description,
                     maintainer=maintainer,

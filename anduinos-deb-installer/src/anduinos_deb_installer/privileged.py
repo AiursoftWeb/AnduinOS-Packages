@@ -56,10 +56,16 @@ PROTECTED_CORE_PACKAGES: frozenset[str] = frozenset(
         "libc6",
         "systemd",
         "systemd-sysv",
+        "anduinos-appstore",
+        "anduinos-btrfs-snapshots-manager",
+        "anduinos-control-panel",
         "anduinos-core-system",
+        "anduinos-deb-installer",
         "anduinos-desktop",
         "anduinos-desktop-core",
+        "anduinos-oobe",
         "anduinos-session",
+        "anduinos-store",
     }
 )
 
@@ -111,17 +117,21 @@ def stage_verified_deb(deb_path: pathlib.Path, expected_sha256: str) -> tuple[pa
     """Copy a regular `.deb` file into a root-owned `_apt`-readable dir while verifying SHA-256."""
     expected = validate_sha256(expected_sha256)
     resolved = deb_path.resolve()
-    flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0)
+    # O_NONBLOCK prevents indefinite hangs if a caller supplies a FIFO/named pipe.
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0)
     fd = os.open(str(resolved), flags)
-    stage_dir = pathlib.Path(tempfile.mkdtemp(prefix="anduinos-deb-installer-"))
-    os.chmod(stage_dir, 0o755)
-    staged_file = stage_dir / "package.deb"
+    stage_dir: pathlib.Path | None = None
     try:
         st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode):
             raise ValueError("Target path is not a regular .deb file.")
         if st.st_size <= 0:
             raise ValueError("Target .deb file is empty.")
+        os.set_blocking(fd, True)
+
+        stage_dir = pathlib.Path(tempfile.mkdtemp(prefix="anduinos-deb-installer-"))
+        os.chmod(stage_dir, 0o755)
+        staged_file = stage_dir / "package.deb"
 
         hasher = hashlib.sha256()
         with os.fdopen(fd, "rb") as src, staged_file.open("wb") as dst:
@@ -144,7 +154,8 @@ def stage_verified_deb(deb_path: pathlib.Path, expected_sha256: str) -> tuple[pa
     except Exception:
         if fd >= 0:
             os.close(fd)
-        shutil.rmtree(stage_dir, ignore_errors=True)
+        if stage_dir is not None:
+            shutil.rmtree(stage_dir, ignore_errors=True)
         raise
 
 
@@ -371,28 +382,35 @@ def _guard_safe_removal(pkg_name: str) -> None:
         pkg = cache[pkg_name]
         if pkg.essential or getattr(pkg, "is_important", False):
             raise ValueError(f"Refusing to remove essential system package '{pkg_name}'.")
+
+        sim = subprocess.run(
+            ["/usr/bin/apt-get", "-s", "remove", pkg_name],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+        if sim.returncode != 0:
+            err_lines = [ln.strip() for ln in (sim.stderr or sim.stdout).splitlines() if ln.strip().startswith("E:")]
+            raise ValueError(" ".join(err_lines[:3]) or f"APT refused to remove '{pkg_name}'.")
+
+        for line in sim.stdout.splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and parts[0] == "Remv":
+                raw_name = parts[1]
+                rem_name = raw_name.split(":", 1)[0]
+                is_core = rem_name in PROTECTED_CORE_PACKAGES
+                if not is_core:
+                    for key in (raw_name, rem_name):
+                        if key in cache and (cache[key].essential or getattr(cache[key], "is_important", False)):
+                            is_core = True
+                            break
+                if is_core:
+                    raise ValueError(
+                        f"Cannot remove '{pkg_name}' because it would also remove protected system package '{rem_name}'."
+                    )
     finally:
         cache.close()
-
-    sim = subprocess.run(
-        ["/usr/bin/apt-get", "-s", "remove", pkg_name],
-        capture_output=True,
-        text=True,
-        timeout=20,
-        check=False,
-    )
-    if sim.returncode != 0:
-        err_lines = [ln.strip() for ln in (sim.stderr or sim.stdout).splitlines() if ln.strip().startswith("E:")]
-        raise ValueError(" ".join(err_lines[:3]) or f"APT refused to remove '{pkg_name}'.")
-
-    for line in sim.stdout.splitlines():
-        parts = line.split()
-        if len(parts) >= 2 and parts[0] == "Remv":
-            rem_name = parts[1].split(":", 1)[0]
-            if rem_name in PROTECTED_CORE_PACKAGES:
-                raise ValueError(
-                    f"Cannot remove '{pkg_name}' because it would also remove protected system package '{rem_name}'."
-                )
 
 
 def _extract_deb_package_name(deb_file: pathlib.Path) -> str:
