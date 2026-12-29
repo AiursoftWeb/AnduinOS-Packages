@@ -1,0 +1,10 @@
+[Unit]
+Description=AnduinOS System Updater — Check Updates & Notify Desktop Session
+After=graphical-session.target
+ConditionEnvironment=|DISPLAY
+ConditionEnvironment=|WAYLAND_DISPLAY
+
+[Service]
+Type=oneshot
+Nice=10
+ExecStart=/usr/bin/anduinos-system-updater --check-and-notify

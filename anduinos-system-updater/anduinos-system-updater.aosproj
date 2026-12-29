@@ -1,0 +1,67 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-system-updater</PackageName>
+    <PackageVersion>0.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS System Updater — lightweight zero-daemon headless APT update checker, JSON IPC contract, and 29-language desktop notifier.</PackageDescription>
+    <Section>admin</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+    <!-- Prevent duplicate background APT update checkers alongside legacy gnome-software. -->
+    <Conflicts>gnome-software</Conflicts>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-apt" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="apt" />
+    <Dependency Include="systemd" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n scripts/prerm.sh" />
+    <PrebuildCommand Run="sh -n scripts/postrm.sh" />
+    <PrebuildCommand Run="bash compile-locales.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-system-updater" Target="/usr/bin/anduinos-system-updater" />
+    <IncludeFile Include="src/anduinos_system_updater/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/__init__.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/i18n.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/models.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/models.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/environment.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/environment.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/apt_probe.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/apt_probe.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/refresh.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/refresh.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/notifier.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/notifier.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_system_updater/cli.py" Target="/usr/lib/python3/dist-packages/anduinos_system_updater/cli.py" Mode="644" />
+    <!-- User-session oneshot notification timer (zero background daemon) -->
+    <IncludeFile Include="data/anduinos-system-updater-notify.service" Target="/usr/lib/systemd/user/anduinos-system-updater-notify.service" Mode="644" />
+    <IncludeFile Include="data/anduinos-system-updater-notify.timer" Target="/usr/lib/systemd/user/anduinos-system-updater-notify.timer" Mode="644" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Root-level periodic APT index refresh timer (respects metered network, low battery, and busy locks) -->
+    <SystemdUnit Include="data/anduinos-system-updater-refresh.service" AutoEnable="false" />
+    <SystemdUnit Include="data/anduinos-system-updater-refresh.timer" AutoEnable="true" />
+    <PostInstallScript Include="scripts/postinst.sh" />
+    <PreRemoveScript Include="scripts/prerm.sh" />
+    <PostRemoveScript Include="scripts/postrm.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>

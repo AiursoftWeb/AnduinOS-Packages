@@ -1,0 +1,103 @@
+# Turkish translations for anduinos-system-updater package.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-system-updater package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-system-updater 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:41+0000\n"
+"PO-Revision-Date: 2026-12-29 07:45+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS tr Team <anduin@aiursoft.com>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/anduinos_system_updater/__init__.py:7
+#: src/anduinos_system_updater/notifier.py:239
+msgid "System Updates"
+msgstr "Sistem Güncellemeleri"
+
+#: src/anduinos_system_updater/notifier.py:62
+msgid "Restart Required to Complete Updates"
+msgstr "Güncellemeleri Tamamlamak İçin Yeniden Başlatma Gerekli"
+
+#: src/anduinos_system_updater/notifier.py:63
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Sistem güncellemeleri yüklendi. Uygulamak için bilgisayarınızı yeniden "
+"başlatın."
+
+#: src/anduinos_system_updater/notifier.py:69
+msgid "System Updates Available"
+msgstr "Sistem Güncellemeleri Mevcut"
+
+#: src/anduinos_system_updater/notifier.py:74
+#, python-format
+msgid "1 security update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 güvenlik güncellemesi hazır (%(size)s). Uygulama Merkezi'nde incelemek "
+"için tıklayın."
+
+#: src/anduinos_system_updater/notifier.py:79
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security · %(size)s). Click "
+"to review in App Center."
+msgstr ""
+"%(count)d sistem güncellemesi hazır (%(security)d güvenlik · %(size)s). "
+"Uygulama Merkezi'nde incelemek için tıklayın."
+
+#: src/anduinos_system_updater/notifier.py:84
+#, python-format
+msgid "1 system update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 sistem güncellemesi hazır (%(size)s). Uygulama Merkezi'nde incelemek için "
+"tıklayın."
+
+#: src/anduinos_system_updater/notifier.py:89
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(size)s). Click to review in App Center."
+msgstr ""
+"%(count)d sistem güncellemesi hazır (%(size)s). Uygulama Merkezi'nde "
+"incelemek için tıklayın."
+
+#: src/anduinos_system_updater/notifier.py:94
+msgid ""
+"1 security update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 güvenlik güncellemesi hazır. Yüklemek için Terminal'de 'sudo apt upgrade' "
+"komutunu çalıştırın."
+
+#: src/anduinos_system_updater/notifier.py:97
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security). Run 'sudo apt "
+"upgrade' in Terminal to install."
+msgstr ""
+"%(count)d sistem güncellemesi hazır (%(security)d güvenlik). Yüklemek için "
+"Terminal'de 'sudo apt upgrade' komutunu çalıştırın."
+
+#: src/anduinos_system_updater/notifier.py:101
+msgid ""
+"1 system update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 sistem güncellemesi hazır. Yüklemek için Terminal'de 'sudo apt upgrade' "
+"komutunu çalıştırın."
+
+#: src/anduinos_system_updater/notifier.py:104
+#, python-format
+msgid ""
+"%(count)d system updates are ready. Run 'sudo apt upgrade' in Terminal to "
+"install."
+msgstr ""
+"%(count)d sistem güncellemesi hazır. Yüklemek için Terminal'de 'sudo apt "
+"upgrade' komutunu çalıştırın."
+
+#: src/anduinos_system_updater/notifier.py:172
+msgid "View Updates"
+msgstr "Güncellemeleri Görüntüle"
