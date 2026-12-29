@@ -706,7 +706,7 @@ class KioskWindow(Adw.ApplicationWindow):
             (_("Execution Mode"), exec_summary),
             (_("Dedicated User"), user_name),
             (_("System Disk Protection"), prot_label),
-            (_("Home Rollback"), _("Enabled") if env.get("anduinos_kiosk_rollback_home") == "1" else _("Disabled (Logins Preserved)")),
+            (_("User Data Rollback"), _("Enabled") if env.get("anduinos_kiosk_rollback_home") == "1" else _("Disabled (Logins Preserved)")),
         ):
             row = Adw.ActionRow(title=title, subtitle=val, use_markup=False)
             group.add(row)
@@ -1188,11 +1188,11 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sys_prot_combo.connect("notify::selected", lambda *_: self._on_storage_controls_changed())
         self._adv_expander.add_row(self._sys_prot_combo)
 
-        # Row 2: Home Data Policy (2-way: Keep personal files & logins vs Wipe on boot)
+        # Row 2: User Data Policy (2-way: Keep personal files & logins vs Wipe on boot)
         self._home_data_keys = ["keep", "wipe"]
         self._home_data_combo = Adw.ComboRow(
             use_markup=False,
-            title=_("Home Data Policy"),
+            title=_("User Data Policy"),
         )
         self._home_data_combo.set_model(
             Gtk.StringList.new(
@@ -1206,7 +1206,7 @@ class KioskWindow(Adw.ApplicationWindow):
             _make_info_button(
                 _("Why Keep Personal Files and Logins by Default?"),
                 _(
-                    "Wiping home data on boot erases browser cookies, login tokens, and game saves on every reboot. "
+                    "Wiping user data on boot erases browser cookies, login tokens, and game saves on every reboot. "
                     "Services like Grafana, Home Assistant, and Steam will ask you to log in again after every power cut. "
                     "Only choose Wipe for public library or classroom terminals used by strangers."
                 ),
