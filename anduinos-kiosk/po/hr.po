@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 05:11+0000\n"
+"POT-Creation-Date: 2026-12-29 05:27+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Croatian <anduin@aiursoft.com>\n"
@@ -27,7 +27,7 @@ msgstr "ANDUINOS 2 PRO · KIOSK"
 msgid "Account & Launch"
 msgstr "Račun i pokretanje"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1601
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Izolacija računa, lozinka za izlaz i pokretanje"
@@ -47,12 +47,12 @@ msgstr "Napredni način"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Napredna zaštita pohrane i pravila napajanja"
 
-#: src/anduinos_kiosk/gui.py:1530
+#: src/anduinos_kiosk/gui.py:1539
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Napredno: primitivi izvršavanja"
 
-#: src/anduinos_kiosk/gui.py:2013
+#: src/anduinos_kiosk/gui.py:2023
 #, no-python-format
 msgid "All Files"
 msgstr "Sve datoteke"
@@ -86,22 +86,27 @@ msgstr ""
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kiosk način"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Application Settings"
 msgstr "Postavke aplikacije"
 
-#: src/anduinos_kiosk/gui.py:2169
+#: src/anduinos_kiosk/gui.py:2179
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Potrebna su najmanje 4 znaka"
 
-#: src/anduinos_kiosk/gui.py:1456
+#: src/anduinos_kiosk/gui.py:1407
+#, no-python-format
+msgid "Auto-Maximize Webpage Video"
+msgstr "Automatski maksimiziraj web-video"
+
+#: src/anduinos_kiosk/gui.py:1465
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "Interval automatskog prelaska (0 zadržava ugrađena vremena)"
 
-#: src/anduinos_kiosk/gui.py:1514
+#: src/anduinos_kiosk/gui.py:1523
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -143,12 +148,12 @@ msgstr ""
 "uobičajene radne površine. Pritisnite Ctrl+Shift+F9 u bilo kojem trenutku za "
 "povratak."
 
-#: src/anduinos_kiosk/gui.py:1416
+#: src/anduinos_kiosk/gui.py:1425
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "Odaberi mapu…"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1457
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "Pregledaj datoteku prezentacije…"
@@ -158,7 +163,7 @@ msgstr "Pregledaj datoteku prezentacije…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Vraćanje zlatne Btrfs snimke sustava"
 
-#: src/anduinos_kiosk/gui.py:2209
+#: src/anduinos_kiosk/gui.py:2219
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Vraćanje Btrfs snimke sustava"
@@ -168,7 +173,7 @@ msgstr "Vraćanje Btrfs snimke sustava"
 msgid "Cancel"
 msgstr "Odustani"
 
-#: src/anduinos_kiosk/gui.py:1664
+#: src/anduinos_kiosk/gui.py:1673
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Odaberi avatar"
@@ -183,27 +188,27 @@ msgstr "Odaberite zaštitu i način rada"
 msgid "Clean restricted GNOME"
 msgstr "Čisto ograničeno GNOME okruženje"
 
-#: src/anduinos_kiosk/gui.py:1553
+#: src/anduinos_kiosk/gui.py:1562
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Životni ciklus naredbe"
 
-#: src/anduinos_kiosk/gui.py:1569
+#: src/anduinos_kiosk/gui.py:1578
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Naredba za izvršavanje"
 
-#: src/anduinos_kiosk/gui.py:2258
+#: src/anduinos_kiosk/gui.py:2268
 #, no-python-format
 msgid "Completed"
 msgstr "Dovršeno"
 
-#: src/anduinos_kiosk/gui.py:1700
+#: src/anduinos_kiosk/gui.py:1709
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Potvrdi lozinku za izlaz"
 
-#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#: src/anduinos_kiosk/gui.py:1699 src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid ""
 "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
@@ -212,7 +217,7 @@ msgstr ""
 "Za izlaz spojite tipkovnicu — pritisnite Ctrl+Shift+F9 i unesite ovu lozinku "
 "za povratak na radnu površinu."
 
-#: src/anduinos_kiosk/gui.py:2068
+#: src/anduinos_kiosk/gui.py:2078
 #, no-python-format
 msgid "Could not create user."
 msgstr "Nije moguće stvoriti korisnika."
@@ -222,17 +227,17 @@ msgstr "Nije moguće stvoriti korisnika."
 msgid "Could not reach Kiosk exit service"
 msgstr "Nije moguće kontaktirati uslugu za izlaz iz kioska"
 
-#: src/anduinos_kiosk/gui.py:1677
+#: src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Stvori korisnika bez sudo"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Stvori novog kiosk korisnika bez lozinke"
 
-#: src/anduinos_kiosk/gui.py:2064
+#: src/anduinos_kiosk/gui.py:2074
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Stvoren korisnik bez sudo ovlasti '{u}'."
@@ -242,7 +247,7 @@ msgstr "Stvoren korisnik bez sudo ovlasti '{u}'."
 msgid "Current Kiosk Configuration"
 msgstr "Trenutna kiosk konfiguracija"
 
-#: src/anduinos_kiosk/gui.py:2264
+#: src/anduinos_kiosk/gui.py:2274
 #, no-python-format
 msgid "Current step"
 msgstr "Trenutni korak"
@@ -252,7 +257,7 @@ msgstr "Trenutni korak"
 msgid "Custom Command"
 msgstr "Prilagođena naredba"
 
-#: src/anduinos_kiosk/gui.py:1609
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Namjenski kiosk korisnik bez sudo"
@@ -262,12 +267,12 @@ msgstr "Namjenski kiosk korisnik bez sudo"
 msgid "Dedicated User"
 msgstr "Namjenski korisnik"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:1546
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Okruženje radne površine"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1570 src/anduinos_kiosk/gui.py:1729
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Samo radna površina"
@@ -277,12 +282,12 @@ msgstr "Samo radna površina"
 msgid "Disabled (Logins Preserved)"
 msgstr "Onemogućeno (prijave sačuvane)"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1634
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Prikazani naziv (npr. Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1424
+#: src/anduinos_kiosk/gui.py:1433
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Trajanje prikaza svake slike u dijaprojekciji"
@@ -355,22 +360,22 @@ msgstr "Izađi iz Kiosk načina"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Izađi iz Kiosk načina i ponovno pokreni"
 
-#: src/anduinos_kiosk/gui.py:1693
+#: src/anduinos_kiosk/gui.py:1702
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Lozinka za izlaz (najmanje 4 znaka)"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Lozinka za izlaz je spremna"
 
-#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
+#: src/anduinos_kiosk/gui.py:2151 src/anduinos_kiosk/gui.py:2194
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Lozinke za izlaz se ne podudaraju."
 
-#: src/anduinos_kiosk/gui.py:2366
+#: src/anduinos_kiosk/gui.py:2376
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Omogućavanje Kiosk načina nije uspjelo."
@@ -379,6 +384,13 @@ msgstr "Omogućavanje Kiosk načina nije uspjelo."
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Izlazak iz Kiosk načina nije uspio."
+
+#: src/anduinos_kiosk/gui.py:1408
+#, no-python-format
+msgid ""
+"Fill the entire screen with the video player (ideal for live TV & streaming)"
+msgstr ""
+"Ispuni cijeli zaslon video reproduktorom (idealno za TV uživo i streaming)"
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
@@ -395,7 +407,7 @@ msgstr "Firefox, Chrome ili Chromium"
 msgid "Full Control"
 msgstr "Potpuna kontrola"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1553 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Potpuna radna površina"
@@ -440,27 +452,27 @@ msgstr "Vraćanje korisničke mape"
 msgid "Incorrect exit password."
 msgstr "Neispravna lozinka za izlaz."
 
-#: src/anduinos_kiosk/gui.py:1531
+#: src/anduinos_kiosk/gui.py:1540
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Pregledajte ili prilagodite ljusku sesije, naredbu i životni ciklus"
 
-#: src/anduinos_kiosk/gui.py:1943
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Instalirati potreban softver?"
 
-#: src/anduinos_kiosk/gui.py:1974
+#: src/anduinos_kiosk/gui.py:1984
 #, no-python-format
 msgid "Installation failed."
 msgstr "Instalacija nije uspjela."
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1483
 #, no-python-format
 msgid "Installed Application"
 msgstr "Instalirana aplikacija"
 
-#: src/anduinos_kiosk/gui.py:1965
+#: src/anduinos_kiosk/gui.py:1975
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Instaliranje {name}…"
@@ -470,7 +482,7 @@ msgstr "Instaliranje {name}…"
 msgid "Isolated Non-Sudo Account"
 msgstr "Izolirani račun bez sudo"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1727
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Održavaj aktivnim"
@@ -491,12 +503,12 @@ msgstr "Čuvaj datoteke i prijave (preporučeno)"
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk omogućen (zaobiđen)"
 
-#: src/anduinos_kiosk/gui.py:1688
+#: src/anduinos_kiosk/gui.py:1697
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Lozinka za izlaz iz kioska"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1552 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk preko cijelog zaslona"
@@ -522,7 +534,7 @@ msgstr "Kiosk način je aktivan"
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kiosk način onemogućen. Ponovno pokretanje…"
 
-#: src/anduinos_kiosk/gui.py:2363
+#: src/anduinos_kiosk/gui.py:2373
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kiosk način omogućen! Ponovno pokretanje…"
@@ -537,7 +549,7 @@ msgstr "Lozinka za izlaz iz kioska"
 msgid "Launch Details"
 msgstr "Pojedinosti pokretanja"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1489
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Pokreni Steam u Big Picture načinu (-tenfoot)"
@@ -557,7 +569,7 @@ msgstr "Knjižnice i učionice"
 msgid "Live TV, looping videos & menus"
 msgstr "TV uživo, videozapisi u petlji i jelovnici"
 
-#: src/anduinos_kiosk/gui.py:1409
+#: src/anduinos_kiosk/gui.py:1418
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "Putanja lokalne medijske mape (npr. /home/kiosk/Videos)"
@@ -567,12 +579,12 @@ msgstr "Putanja lokalne medijske mape (npr. /home/kiosk/Videos)"
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "Zaključaj gumbe prozora i geste radne površine"
 
-#: src/anduinos_kiosk/gui.py:1463
+#: src/anduinos_kiosk/gui.py:1472
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Neprekidno ponavljaj"
 
-#: src/anduinos_kiosk/gui.py:1408
+#: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Postavke reprodukcije medija (mpv)"
@@ -602,7 +614,7 @@ msgstr "Nikad ne spavaj"
 msgid "Next"
 msgstr "Dalje"
 
-#: src/anduinos_kiosk/gui.py:1948
+#: src/anduinos_kiosk/gui.py:1958
 #, no-python-format
 msgid "No"
 msgstr "Ne"
@@ -612,12 +624,12 @@ msgstr "Ne"
 msgid "No AC Sleep"
 msgstr "Bez AC spavanja"
 
-#: src/anduinos_kiosk/gui.py:1475
+#: src/anduinos_kiosk/gui.py:1484
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Nema pronađenih GUI aplikacija"
 
-#: src/anduinos_kiosk/gui.py:1501
+#: src/anduinos_kiosk/gui.py:1510
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -626,7 +638,7 @@ msgstr ""
 "Dodatne postavke nisu potrebne — kliknite Dalje za postavljanje računa i "
 "lozinke za izlaz."
 
-#: src/anduinos_kiosk/gui.py:2218
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Snimke nisu potrebne"
@@ -636,7 +648,7 @@ msgstr "Snimke nisu potrebne"
 msgid "Normal sleep"
 msgstr "Normalno spavanje"
 
-#: src/anduinos_kiosk/gui.py:2228
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid "Not selected"
 msgstr "Nije odabrano"
@@ -651,7 +663,7 @@ msgstr "Otvori O sustavu AnduinOS"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS samo za čitanje (0 pisanja)"
 
-#: src/anduinos_kiosk/gui.py:2208
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS samo za čitanje (0 pisanja SSD)"
@@ -666,12 +678,12 @@ msgstr "OverlayFS samo čitanje (0 pisanja)"
 msgid "Overview & Welcome"
 msgstr "Pregled i dobrodošlica"
 
-#: src/anduinos_kiosk/gui.py:2163
+#: src/anduinos_kiosk/gui.py:2173
 #, no-python-format
 msgid "Password length OK"
 msgstr "Duljina lozinke je u redu"
 
-#: src/anduinos_kiosk/gui.py:2178
+#: src/anduinos_kiosk/gui.py:2188
 #, no-python-format
 msgid "Passwords match"
 msgstr "Lozinke se podudaraju"
@@ -691,27 +703,27 @@ msgstr "Osobna ploča"
 msgid "Photo Slideshow"
 msgstr "Dijaprojekcija fotografija"
 
-#: src/anduinos_kiosk/gui.py:1618
+#: src/anduinos_kiosk/gui.py:1627
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Odaberite ime i avatar — lozinka za prijavu nije potrebna"
 
-#: src/anduinos_kiosk/gui.py:2318
+#: src/anduinos_kiosk/gui.py:2328
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Odaberite lokalnu medijsku mapu prije nastavka."
 
-#: src/anduinos_kiosk/gui.py:2324
+#: src/anduinos_kiosk/gui.py:2334
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Odaberite datoteku prezentacije prije nastavka."
 
-#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
+#: src/anduinos_kiosk/gui.py:2341 src/anduinos_kiosk/gui.py:2347
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Unesite naredbu za izvršavanje prije nastavka."
 
-#: src/anduinos_kiosk/gui.py:2310
+#: src/anduinos_kiosk/gui.py:2320
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Unesite web URL prije nastavka."
@@ -731,22 +743,22 @@ msgstr "Unesite lozinku za izlaz."
 msgid "Presentation (PPT)"
 msgstr "Prezentacija (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1450
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "Datoteka prezentacije (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1449
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Postavke prezentacije (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:2019
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Prezentacije (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2248
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
@@ -755,7 +767,7 @@ msgstr ""
 "Pritisnite Ctrl+Shift+F9 (ili ponovno otvorite Kiosk način iz izbornika "
 "aplikacija) i unesite lozinku za izlaz."
 
-#: src/anduinos_kiosk/gui.py:1516
+#: src/anduinos_kiosk/gui.py:1525
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -779,7 +791,7 @@ msgstr "Zaštita i način rada"
 msgid "Public Desktop"
 msgstr "Javna radna površina"
 
-#: src/anduinos_kiosk/gui.py:1497
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "Javna radna površina je spremna"
@@ -804,7 +816,7 @@ msgstr "OS samo čitanje"
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "OverlayFS samo za čitanje i snimke pokretanja štite vaš OS"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1490
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Preporučeno za prijenosne konzole i televizore u dnevnom boravku"
@@ -819,7 +831,7 @@ msgstr "Zahtijeva Btrfs korijenski datotečni sustav"
 msgid "Reset OS"
 msgstr "Reset OS-a"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1473
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "Automatski ponovno pokreni od 1. slajda bez pauze"
@@ -829,7 +841,7 @@ msgstr "Automatski ponovno pokreni od 1. slajda bez pauze"
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "Vrati snimku OS-a (preporučeno)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
+#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1728
 #, no-python-format
 msgid "Run Once"
 msgstr "Pokreni jednom"
@@ -839,7 +851,7 @@ msgstr "Pokreni jednom"
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Radi u računu s niskim ovlastima bez mogućnosti eskalacije"
 
-#: src/anduinos_kiosk/gui.py:1610
+#: src/anduinos_kiosk/gui.py:1619
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr ""
@@ -855,32 +867,32 @@ msgstr "Sigurno isključenje iz struje"
 msgid "Scenario"
 msgstr "Scenarij"
 
-#: src/anduinos_kiosk/gui.py:1423
+#: src/anduinos_kiosk/gui.py:1432
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Sekundi po fotografiji"
 
-#: src/anduinos_kiosk/gui.py:1455
+#: src/anduinos_kiosk/gui.py:1464
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "Sekundi po slajdu"
 
-#: src/anduinos_kiosk/gui.py:1612
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Odaberi postojećeg korisnika bez sudo"
 
-#: src/anduinos_kiosk/gui.py:1991
+#: src/anduinos_kiosk/gui.py:2001
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Odaberi medijsku mapu"
 
-#: src/anduinos_kiosk/gui.py:2007
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Odaberi datoteku prezentacije"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Postavite lozinku za izlaz ispod"
@@ -890,7 +902,7 @@ msgstr "Postavite lozinku za izlaz ispod"
 msgid "Shell, command and lifecycle"
 msgstr "Okruženje, naredba i ciklus"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Izmiješaj popis"
@@ -910,12 +922,12 @@ msgstr "Pravila spavanja"
 msgid "Sleep on battery, never on AC"
 msgstr "Spavaj na bateriji, nikad na AC"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Snimke pri uključivanju: {s}"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1443
 #, no-python-format
 msgid "Start Muted"
 msgstr "Pokreni utišano"
@@ -966,7 +978,7 @@ msgstr "Pretvorite ovo računalo u namjenski uređaj"
 msgid "Unknown"
 msgstr "Nepoznato"
 
-#: src/anduinos_kiosk/gui.py:1621
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Korisničko ime (mala slova, npr. kiosk ili chess)"
@@ -981,7 +993,7 @@ msgstr "Potvrđeno. Ponovno pokretanje u normalnu radnu površinu…"
 msgid "Video Loop"
 msgstr "Ponavljanje videa"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1524
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr ""
@@ -1068,17 +1080,17 @@ msgstr ""
 "OverlayFS samo za čitanje preusmjerava sve zapise OS-a i /var/log u RAM pa "
 "je uređaj sigurno isključiti iz struje u bilo kojem trenutku."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2220
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Sistemski disk s dopuštenim pisanjem"
 
-#: src/anduinos_kiosk/gui.py:1949
+#: src/anduinos_kiosk/gui.py:1959
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Da, instaliraj sada"
 
-#: src/anduinos_kiosk/gui.py:2226
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1089,12 +1101,12 @@ msgstr ""
 "Korisnik: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1972
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} je uspješno instaliran."
 
-#: src/anduinos_kiosk/gui.py:1945
+#: src/anduinos_kiosk/gui.py:1955
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "

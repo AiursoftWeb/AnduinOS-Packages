@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 05:11+0000\n"
+"POT-Creation-Date: 2026-12-29 05:27+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Finnish <fi@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "ANDUINOS 2 PRO · KIOSKI"
 msgid "Account & Launch"
 msgstr "Tili ja käynnistys"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1601
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Tilin eristys, poistumissalasana ja käynnistys"
@@ -46,12 +46,12 @@ msgstr "Edistynyt tila"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "Edistynyt tallennussuojaus ja virrankäyttö"
 
-#: src/anduinos_kiosk/gui.py:1530
+#: src/anduinos_kiosk/gui.py:1539
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Edistynyt: suoritusprimitiivit"
 
-#: src/anduinos_kiosk/gui.py:2013
+#: src/anduinos_kiosk/gui.py:2023
 #, no-python-format
 msgid "All Files"
 msgstr "Kaikki tiedostot"
@@ -87,22 +87,27 @@ msgstr ""
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kioskitila"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Application Settings"
 msgstr "Sovellusasetukset"
 
-#: src/anduinos_kiosk/gui.py:2169
+#: src/anduinos_kiosk/gui.py:2179
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Vähintään 4 merkkiä vaaditaan"
 
-#: src/anduinos_kiosk/gui.py:1456
+#: src/anduinos_kiosk/gui.py:1407
+#, no-python-format
+msgid "Auto-Maximize Webpage Video"
+msgstr "Suurenna verkkovideo automaattisesti"
+
+#: src/anduinos_kiosk/gui.py:1465
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "Automaattinen vaihtoväli (0 säilyttää omat ajastukset)"
 
-#: src/anduinos_kiosk/gui.py:1514
+#: src/anduinos_kiosk/gui.py:1523
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -145,12 +150,12 @@ msgstr ""
 "tavallista työpöytää pysyvästi. Palaa milloin tahansa painamalla "
 "Ctrl+Shift+F9."
 
-#: src/anduinos_kiosk/gui.py:1416
+#: src/anduinos_kiosk/gui.py:1425
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "Selaa kansiota…"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1457
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "Selaa esitystiedostoa…"
@@ -160,7 +165,7 @@ msgstr "Selaa esitystiedostoa…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs-järjestelmän kultatilannevedoksen palautus"
 
-#: src/anduinos_kiosk/gui.py:2209
+#: src/anduinos_kiosk/gui.py:2219
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs-järjestelmävedoksen palautus"
@@ -170,7 +175,7 @@ msgstr "Btrfs-järjestelmävedoksen palautus"
 msgid "Cancel"
 msgstr "Peruuta"
 
-#: src/anduinos_kiosk/gui.py:1664
+#: src/anduinos_kiosk/gui.py:1673
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Valitse avatar"
@@ -185,27 +190,27 @@ msgstr "Valitse suojaus ja toimintatila"
 msgid "Clean restricted GNOME"
 msgstr "Selkeä rajoitettu GNOME"
 
-#: src/anduinos_kiosk/gui.py:1553
+#: src/anduinos_kiosk/gui.py:1562
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Komennon elinkaari"
 
-#: src/anduinos_kiosk/gui.py:1569
+#: src/anduinos_kiosk/gui.py:1578
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Suoritettava komento"
 
-#: src/anduinos_kiosk/gui.py:2258
+#: src/anduinos_kiosk/gui.py:2268
 #, no-python-format
 msgid "Completed"
 msgstr "Valmis"
 
-#: src/anduinos_kiosk/gui.py:1700
+#: src/anduinos_kiosk/gui.py:1709
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Vahvista poistumissalasana"
 
-#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#: src/anduinos_kiosk/gui.py:1699 src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid ""
 "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
@@ -214,7 +219,7 @@ msgstr ""
 "Liitä näppäimistö poistuaksesi — paina Ctrl+Shift+F9 ja syötä tämä salasana "
 "palataksesi työpöydälle."
 
-#: src/anduinos_kiosk/gui.py:2068
+#: src/anduinos_kiosk/gui.py:2078
 #, no-python-format
 msgid "Could not create user."
 msgstr "Käyttäjää ei voitu luoda."
@@ -224,17 +229,17 @@ msgstr "Käyttäjää ei voitu luoda."
 msgid "Could not reach Kiosk exit service"
 msgstr "Kioskin poistumispalveluun ei saatu yhteyttä"
 
-#: src/anduinos_kiosk/gui.py:1677
+#: src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Luo käyttäjä ilman sudo-oikeuksia"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Luo uusi salasanaton kioskikäyttäjä"
 
-#: src/anduinos_kiosk/gui.py:2064
+#: src/anduinos_kiosk/gui.py:2074
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Luotiin sudo-oikeudeton käyttäjä '{u}'."
@@ -244,7 +249,7 @@ msgstr "Luotiin sudo-oikeudeton käyttäjä '{u}'."
 msgid "Current Kiosk Configuration"
 msgstr "Nykyiset kioskiasetukset"
 
-#: src/anduinos_kiosk/gui.py:2264
+#: src/anduinos_kiosk/gui.py:2274
 #, no-python-format
 msgid "Current step"
 msgstr "Nykyinen vaihe"
@@ -254,7 +259,7 @@ msgstr "Nykyinen vaihe"
 msgid "Custom Command"
 msgstr "Mukautettu komento"
 
-#: src/anduinos_kiosk/gui.py:1609
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Erillinen kioskikäyttäjä ilman sudo-oikeuksia"
@@ -264,12 +269,12 @@ msgstr "Erillinen kioskikäyttäjä ilman sudo-oikeuksia"
 msgid "Dedicated User"
 msgstr "Erillinen käyttäjä"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:1546
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Työpöytäympäristö"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1570 src/anduinos_kiosk/gui.py:1729
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Vain työpöytä"
@@ -279,12 +284,12 @@ msgstr "Vain työpöytä"
 msgid "Disabled (Logins Preserved)"
 msgstr "Pois käytöstä (kirjautumiset säilyvät)"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1634
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Näyttönimi (esim. Kioskinäyttö)"
 
-#: src/anduinos_kiosk/gui.py:1424
+#: src/anduinos_kiosk/gui.py:1433
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Kunkin kuvan näyttöaika diaesitystilassa"
@@ -357,22 +362,22 @@ msgstr "Poistu Kioskitilasta"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Poistu Kioskitilasta ja käynnistä uudelleen"
 
-#: src/anduinos_kiosk/gui.py:1693
+#: src/anduinos_kiosk/gui.py:1702
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Poistumissalasana (vähintään 4 merkkiä)"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Poistumissalasana valmis"
 
-#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
+#: src/anduinos_kiosk/gui.py:2151 src/anduinos_kiosk/gui.py:2194
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Poistumissalasanat eivät täsmää."
 
-#: src/anduinos_kiosk/gui.py:2366
+#: src/anduinos_kiosk/gui.py:2376
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Kioskitilan käyttöönotto epäonnistui."
@@ -381,6 +386,14 @@ msgstr "Kioskitilan käyttöönotto epäonnistui."
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Kioskitilasta poistuminen epäonnistui."
+
+#: src/anduinos_kiosk/gui.py:1408
+#, no-python-format
+msgid ""
+"Fill the entire screen with the video player (ideal for live TV & streaming)"
+msgstr ""
+"Täytä koko näyttö videosoittimella (ihanteellinen suoralle TV:lle ja "
+"suoratoistolle)"
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
@@ -397,7 +410,7 @@ msgstr "Firefox, Chrome tai Chromium"
 msgid "Full Control"
 msgstr "Täysi hallinta"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1553 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Täysi työpöytä"
@@ -444,28 +457,28 @@ msgstr "Kotikansion palautus"
 msgid "Incorrect exit password."
 msgstr "Virheellinen poistumissalasana."
 
-#: src/anduinos_kiosk/gui.py:1531
+#: src/anduinos_kiosk/gui.py:1540
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr ""
 "Tarkastele tai mukauta tarkkaa istuntokomentotulkkia, komentoa ja elinkaarta"
 
-#: src/anduinos_kiosk/gui.py:1943
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Asennetaanko vaadittu ohjelmisto?"
 
-#: src/anduinos_kiosk/gui.py:1974
+#: src/anduinos_kiosk/gui.py:1984
 #, no-python-format
 msgid "Installation failed."
 msgstr "Asennus epäonnistui."
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1483
 #, no-python-format
 msgid "Installed Application"
 msgstr "Asennettu sovellus"
 
-#: src/anduinos_kiosk/gui.py:1965
+#: src/anduinos_kiosk/gui.py:1975
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Asennetaan {name}…"
@@ -475,7 +488,7 @@ msgstr "Asennetaan {name}…"
 msgid "Isolated Non-Sudo Account"
 msgstr "Eristetty sudo-oikeudeton tili"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1727
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Pidä käynnissä"
@@ -496,12 +509,12 @@ msgstr "Säilytä tiedostot ja tunnukset (Suositus)"
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kioski käytössä (ohitettu)"
 
-#: src/anduinos_kiosk/gui.py:1688
+#: src/anduinos_kiosk/gui.py:1697
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kioskin poistumissalasana"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1552 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kioski koko näytössä"
@@ -527,7 +540,7 @@ msgstr "Kioskitila on aktiivinen"
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kioskitila poistettu käytöstä. Käynnistetään uudelleen…"
 
-#: src/anduinos_kiosk/gui.py:2363
+#: src/anduinos_kiosk/gui.py:2373
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kioskitila otettu käyttöön! Käynnistetään uudelleen…"
@@ -542,7 +555,7 @@ msgstr "Kioskin poistumissalasana"
 msgid "Launch Details"
 msgstr "Käynnistystiedot"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1489
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Käynnistä Steam Big Picture -tilassa (-tenfoot)"
@@ -562,7 +575,7 @@ msgstr "Kirjastot ja luokkahuoneet"
 msgid "Live TV, looping videos & menus"
 msgstr "Suora TV, silmukkavideot ja ruokalistat"
 
-#: src/anduinos_kiosk/gui.py:1409
+#: src/anduinos_kiosk/gui.py:1418
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "Paikallisen mediakansion polku (esim. /home/kiosk/Videos)"
@@ -572,12 +585,12 @@ msgstr "Paikallisen mediakansion polku (esim. /home/kiosk/Videos)"
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "Lukitse ikkunapainikkeet ja työpöytäeleet"
 
-#: src/anduinos_kiosk/gui.py:1463
+#: src/anduinos_kiosk/gui.py:1472
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Toista jatkuvasti"
 
-#: src/anduinos_kiosk/gui.py:1408
+#: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Mediatoiston asetukset (mpv)"
@@ -607,7 +620,7 @@ msgstr "Ei koskaan lepotilaa"
 msgid "Next"
 msgstr "Seuraava"
 
-#: src/anduinos_kiosk/gui.py:1948
+#: src/anduinos_kiosk/gui.py:1958
 #, no-python-format
 msgid "No"
 msgstr "Ei"
@@ -617,12 +630,12 @@ msgstr "Ei"
 msgid "No AC Sleep"
 msgstr "Ei virta-unta"
 
-#: src/anduinos_kiosk/gui.py:1475
+#: src/anduinos_kiosk/gui.py:1484
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Graafisia sovelluksia ei löytynyt"
 
-#: src/anduinos_kiosk/gui.py:1501
+#: src/anduinos_kiosk/gui.py:1510
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -631,7 +644,7 @@ msgstr ""
 "Lisäasetuksia ei tarvita — napsauta Seuraava määrittääksesi tilin ja "
 "poistumissalasanan."
 
-#: src/anduinos_kiosk/gui.py:2218
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Tilannevedoksia ei tarvita"
@@ -641,7 +654,7 @@ msgstr "Tilannevedoksia ei tarvita"
 msgid "Normal sleep"
 msgstr "Normaali lepotila"
 
-#: src/anduinos_kiosk/gui.py:2228
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid "Not selected"
 msgstr "Ei valittu"
@@ -656,7 +669,7 @@ msgstr "Avaa Tietoja AnduinOS:stä"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS vain luku (0 levykirjoitusta)"
 
-#: src/anduinos_kiosk/gui.py:2208
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS vain luku (0 SSD-kirjoitusta)"
@@ -671,12 +684,12 @@ msgstr "OverlayFS vain luku (0 levykirjoitusta)"
 msgid "Overview & Welcome"
 msgstr "Yleiskatsaus ja tervetuloa"
 
-#: src/anduinos_kiosk/gui.py:2163
+#: src/anduinos_kiosk/gui.py:2173
 #, no-python-format
 msgid "Password length OK"
 msgstr "Salasanan pituus OK"
 
-#: src/anduinos_kiosk/gui.py:2178
+#: src/anduinos_kiosk/gui.py:2188
 #, no-python-format
 msgid "Passwords match"
 msgstr "Salasanat täsmäävät"
@@ -696,27 +709,27 @@ msgstr "Henkilökohtainen koontinäyttö"
 msgid "Photo Slideshow"
 msgstr "Kuvaesitys"
 
-#: src/anduinos_kiosk/gui.py:1618
+#: src/anduinos_kiosk/gui.py:1627
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Valitse nimi ja avatar — kirjautumissalasanaa ei tarvita"
 
-#: src/anduinos_kiosk/gui.py:2318
+#: src/anduinos_kiosk/gui.py:2328
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Valitse paikallinen mediakansio ennen jatkamista."
 
-#: src/anduinos_kiosk/gui.py:2324
+#: src/anduinos_kiosk/gui.py:2334
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Valitse esitystiedosto ennen jatkamista."
 
-#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
+#: src/anduinos_kiosk/gui.py:2341 src/anduinos_kiosk/gui.py:2347
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Syötä suoritettava komento ennen jatkamista."
 
-#: src/anduinos_kiosk/gui.py:2310
+#: src/anduinos_kiosk/gui.py:2320
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Syötä verkko-osoite ennen jatkamista."
@@ -736,22 +749,22 @@ msgstr "Syötä poistumissalasana."
 msgid "Presentation (PPT)"
 msgstr "Esitys (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1450
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "Esitystiedosto (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1449
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Esityksen asetukset (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:2019
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Esitykset (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2248
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
@@ -760,7 +773,7 @@ msgstr ""
 "Paina Ctrl+Shift+F9 (tai avaa Kioskitila sovellusvalikosta) ja syötä tämä "
 "salasana poistuaksesi."
 
-#: src/anduinos_kiosk/gui.py:1516
+#: src/anduinos_kiosk/gui.py:1525
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -783,7 +796,7 @@ msgstr "Suojaus ja tila"
 msgid "Public Desktop"
 msgstr "Julkinen työpöytä"
 
-#: src/anduinos_kiosk/gui.py:1497
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "Julkinen työpöytä on valmis"
@@ -808,7 +821,7 @@ msgstr "Vain luku -OS"
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "Vain luku -OverlayFS ja käynnistysvedokset suojaavat järjestelmääsi"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1490
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Suositellaan käsikonsolilaitteille ja olohuoneen televisioille"
@@ -823,7 +836,7 @@ msgstr "Vaatii Btrfs-juuritiedostojärjestelmän"
 msgid "Reset OS"
 msgstr "Nollaa OS"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1473
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "Aloita automaattisesti diasta 1 ilman taukoa"
@@ -833,7 +846,7 @@ msgstr "Aloita automaattisesti diasta 1 ilman taukoa"
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "Palauta OS-tilannevedos (Suositus)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
+#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1728
 #, no-python-format
 msgid "Run Once"
 msgstr "Suorita kerran"
@@ -843,7 +856,7 @@ msgstr "Suorita kerran"
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Toimii vähäoikeuksisella tilillä ilman oikeuksien korotusta"
 
-#: src/anduinos_kiosk/gui.py:1610
+#: src/anduinos_kiosk/gui.py:1619
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr ""
@@ -859,32 +872,32 @@ msgstr "Turvallinen irrottaa milloin vain"
 msgid "Scenario"
 msgstr "Käyttötilanne"
 
-#: src/anduinos_kiosk/gui.py:1423
+#: src/anduinos_kiosk/gui.py:1432
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Sekuntia kuvaa kohden"
 
-#: src/anduinos_kiosk/gui.py:1455
+#: src/anduinos_kiosk/gui.py:1464
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "Sekuntia per dia"
 
-#: src/anduinos_kiosk/gui.py:1612
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Valitse olemassa oleva sudo-oikeudeton käyttäjä"
 
-#: src/anduinos_kiosk/gui.py:1991
+#: src/anduinos_kiosk/gui.py:2001
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Valitse mediakansio"
 
-#: src/anduinos_kiosk/gui.py:2007
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Valitse esitystiedosto"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Aseta poistumissalasana alla"
@@ -894,7 +907,7 @@ msgstr "Aseta poistumissalasana alla"
 msgid "Shell, command and lifecycle"
 msgstr "Työpöytä, komento ja elinkaari"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Sekoita soittolista"
@@ -914,12 +927,12 @@ msgstr "Lepotilakäytäntö"
 msgid "Sleep on battery, never on AC"
 msgstr "Lepotila akulla, ei verkkovirralla"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Tilannevedokset käyttöönotossa: {s}"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1443
 #, no-python-format
 msgid "Start Muted"
 msgstr "Käynnistä mykistettynä"
@@ -970,7 +983,7 @@ msgstr "Muuta tämä tietokone erikoislaitteeksi"
 msgid "Unknown"
 msgstr "Tuntematon"
 
-#: src/anduinos_kiosk/gui.py:1621
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Käyttäjänimi (pienillä kirjaimilla, esim. kiosk tai chess)"
@@ -985,7 +998,7 @@ msgstr "Vahvistettu. Käynnistetään normaaliin työpöytään…"
 msgid "Video Loop"
 msgstr "Videosilmukka"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1524
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr ""
@@ -1072,17 +1085,17 @@ msgstr ""
 "OverlayFS vain luku ohjaa kaikki OS- ja /var/log-kirjoitukset RAM-muistiin, "
 "joten virran voi katkaista turvallisesti milloin tahansa."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2220
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Kirjoitettava järjestelmälevy"
 
-#: src/anduinos_kiosk/gui.py:1949
+#: src/anduinos_kiosk/gui.py:1959
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Kyllä, asenna nyt"
 
-#: src/anduinos_kiosk/gui.py:2226
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1093,12 +1106,12 @@ msgstr ""
 "Käyttäjä: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1972
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} asennettiin onnistuneesti."
 
-#: src/anduinos_kiosk/gui.py:1945
+#: src/anduinos_kiosk/gui.py:1955
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "

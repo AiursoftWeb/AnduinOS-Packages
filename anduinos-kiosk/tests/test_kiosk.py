@@ -15,6 +15,13 @@ from unittest import mock
 
 from anduinos_kiosk.helper import _check_kiosk_user_can_read
 from anduinos_kiosk.ppt import patch_odp, patch_pptx, prepare_presentation_copy
+from anduinos_kiosk.web import (
+    CSS_BEGIN,
+    CSS_END,
+    build_web_launch_argv,
+    resolve_firefox_profile_dir,
+    sync_firefox_fullscreen_css,
+)
 
 from anduinos_kiosk.config import (
     PRESET_BY_ID,
@@ -415,6 +422,72 @@ class SystemOpsTests(unittest.TestCase):
             pol["Preferences"]["media.videocontrols.picture-in-picture.video-toggle.enabled"]["Value"],
             False,
         )
+        self.assertEqual(
+            pol["Preferences"]["toolkit.legacyUserProfileCustomizations.stylesheets"]["Value"],
+            True,
+        )
+
+    def test_web_fullscreen_video_recipe_firefox_css_and_chromium_extension(self) -> None:
+        sess, mode, argv = compile_recipe_to_primitives(
+            RecipeConfig(
+                kind="web",
+                browser="firefox",
+                urls=["https://tv.cctv.com/live/cctv1"],
+                web_fullscreen_video=True,
+            )
+        )
+        self.assertEqual(
+            (sess, mode, argv),
+            (
+                "kiosk",
+                "keepalive",
+                ["anduinos-kiosk-web", "--fullscreen-video", "--browser", "firefox", "https://tv.cctv.com/live/cctv1"],
+            ),
+        )
+
+        # Firefox first-boot profile creation + idempotent fenced CSS write & clean removal
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_home = Path(tmp)
+            cmd = build_web_launch_argv(
+                "firefox",
+                "https://tv.cctv.com/live/cctv1",
+                fullscreen_video=True,
+                home=fake_home,
+                prepare_profile=True,
+            )
+            self.assertEqual(cmd[:3], ["firefox", "--kiosk", "--profile"])
+            prof = Path(cmd[3])
+            self.assertEqual(prof, resolve_firefox_profile_dir(home=fake_home, create=False))
+            css_file = prof / "chrome" / "userContent.css"
+            self.assertTrue(css_file.is_file())
+            css_txt = css_file.read_text(encoding="utf-8")
+            self.assertIn(CSS_BEGIN, css_txt)
+            self.assertIn("html:has(video)", css_txt)
+
+            # Preserves custom user CSS when stripping our fenced block
+            css_file.write_text("/* user custom */\n" + css_txt, encoding="utf-8")
+            sync_firefox_fullscreen_css(prof, enabled=False)
+            cleaned = css_file.read_text(encoding="utf-8")
+            self.assertIn("/* user custom */", cleaned)
+            self.assertNotIn(CSS_BEGIN, cleaned)
+            self.assertNotIn(CSS_END, cleaned)
+
+            # Chromium Flatpak passes read-only --filesystem grant + --load-extension
+            ext_dir = PKG_ROOT / "data" / "web-video-fs"
+            self.assertTrue((ext_dir / "manifest.json").is_file())
+            self.assertTrue((ext_dir / "content.js").is_file())
+            with mock.patch("shutil.which", return_value=None):
+                flatpak_cmd = build_web_launch_argv(
+                    "chromium",
+                    "https://tv.cctv.com/live/cctv1",
+                    fullscreen_video=True,
+                    ext_dir=ext_dir,
+                )
+            self.assertEqual(flatpak_cmd[:2], ["flatpak", "run"])
+            self.assertIn(f"--filesystem={ext_dir}:ro", flatpak_cmd)
+            self.assertIn(f"--load-extension={ext_dir}", flatpak_cmd)
+            self.assertIn("--autoplay-policy=no-user-gesture-required", flatpak_cmd)
+            self.assertEqual(flatpak_cmd[-1], "https://tv.cctv.com/live/cctv1")
 
     def test_chromium_chrome_enable_autoplay_and_web_waits_for_network(self) -> None:
         _s, _m, chrome_argv = compile_recipe_to_primitives(

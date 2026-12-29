@@ -93,6 +93,7 @@ KIOSK_FIREFOX_POLICIES: dict[str, object] = {
         "media.autoplay.default": {"Value": 0, "Status": "locked"},
         "media.autoplay.blocking_policy": {"Value": 0, "Status": "locked"},
         "media.videocontrols.picture-in-picture.video-toggle.enabled": {"Value": False, "Status": "locked"},
+        "toolkit.legacyUserProfileCustomizations.stylesheets": {"Value": True, "Status": "locked"},
     },
 }
 

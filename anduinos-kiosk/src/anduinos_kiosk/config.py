@@ -46,6 +46,7 @@ class RecipeConfig:
     exec_argv: list[str] = field(default_factory=list)
     urls: list[str] = field(default_factory=list)
     browser: str = "firefox"
+    web_fullscreen_video: bool = False
     media_dir: str = ""
     media_shuffle: bool = False
     media_mute: bool = False
@@ -127,6 +128,13 @@ def compile_recipe_to_primitives(
         urls = [u.strip() for u in recipe.urls if u.strip()]
         if not urls:
             return ("kiosk", "keepalive", [])
+        if recipe.web_fullscreen_video:
+            browser = recipe.browser if recipe.browser in WEB_BROWSERS else "firefox"
+            return (
+                "kiosk",
+                "keepalive",
+                ["anduinos-kiosk-web", "--fullscreen-video", "--browser", browser, urls[0]],
+            )
         return ("kiosk", "keepalive", resolve_browser_argv(recipe.browser, urls[0]))
 
     if kind == "video":

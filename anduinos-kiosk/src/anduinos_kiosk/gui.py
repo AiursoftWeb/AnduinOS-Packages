@@ -1402,6 +1402,15 @@ class KioskWindow(Adw.ApplicationWindow):
             self._browser_btns[bkey] = tb
         browser_row.add_suffix(bbox)
         web_grp.add(browser_row)
+
+        self._web_fs_video_row = Adw.SwitchRow(use_markup=False)
+        self._web_fs_video_row.set_title(_("Auto-Maximize Webpage Video"))
+        self._web_fs_video_row.set_subtitle(
+            _("Fill the entire screen with the video player (ideal for live TV & streaming)")
+        )
+        self._web_fs_video_row.set_active(False)
+        self._web_fs_video_row.connect("notify::active", lambda *_: self._on_recipe_field_changed())
+        web_grp.add(self._web_fs_video_row)
         self._target_stack.add_named(web_grp, "web")
 
         # Video / Photo / Music recipe (mpv)
@@ -1825,6 +1834,7 @@ class KioskWindow(Adw.ApplicationWindow):
         kind = self.cfg.recipe.kind
         if kind == "web":
             self.cfg.recipe.urls = [self._url_row.get_text().strip()]
+            self.cfg.recipe.web_fullscreen_video = self._web_fs_video_row.get_active()
         elif kind in ("video", "photo", "music"):
             self.cfg.recipe.media_dir = self._media_dir_row.get_text().strip()
             self.cfg.recipe.media_shuffle = self._media_shuffle_row.get_active()

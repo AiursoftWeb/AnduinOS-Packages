@@ -21,6 +21,7 @@ from .config import (
 )
 from .license_gate import LicenseError, require_pro_license_exact
 from .system_ops import (
+    detect_browser_installed,
     detect_gnome_kiosk_installed,
     detect_libreoffice_installed,
     find_kiosk_grubenv,
@@ -154,6 +155,14 @@ def _preflight_dependencies(cfg: KioskConfig) -> None:
         target_arg = next((tok for tok in reversed(argv[1:]) if not tok.startswith("-")), "")
         if target_arg:
             _check_kiosk_user_can_read(cfg.user, target_arg)
+    elif bin_name == "anduinos-kiosk-web":
+        browser = "firefox"
+        for idx, tok in enumerate(argv[1:], start=1):
+            if tok == "--browser" and idx + 1 < len(argv):
+                browser = argv[idx + 1]
+                break
+        if not detect_browser_installed(browser):
+            raise RuntimeError(f"Selected Kiosk browser is not installed: {browser}")
     elif bin_name == "mpv":
         target_arg = next((tok for tok in reversed(argv[1:]) if not tok.startswith("-")), "")
         if target_arg and target_arg.startswith("/"):

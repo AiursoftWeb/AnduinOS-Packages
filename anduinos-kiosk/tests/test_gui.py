@@ -214,6 +214,11 @@ class KioskGuiTests(unittest.TestCase):
 
             win._url_row.set_text("grafana.local:3000")
             self.assertFalse(win._url_row.has_css_class("error"))
+            # Toggling Auto-Maximize Webpage Video updates live CLI primitive to anduinos-kiosk-web
+            win._web_fs_video_row.set_active(True)
+            self.assertIn("anduinos-kiosk-web --fullscreen-video --browser firefox", win._prim_cmd_row.get_text())
+            win._web_fs_video_row.set_active(False)
+            self.assertIn("firefox --kiosk", win._prim_cmd_row.get_text())
             win._on_next(win._next_btn)
             self.assertEqual(win._step_index, 4)
             self.assertEqual(win._url_row.get_text(), "https://grafana.local:3000")

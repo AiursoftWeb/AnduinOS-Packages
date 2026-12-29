@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 05:11+0000\n"
+"POT-Creation-Date: 2026-12-29 05:27+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Hindi <hi@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "ANDUINOS 2 PRO · कियोस्क"
 msgid "Account & Launch"
 msgstr "खाता व लॉन्च"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1601
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "खाता अलगाव, निकास पासवर्ड व लॉन्च"
@@ -46,12 +46,12 @@ msgstr "उन्नत मोड"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "उन्नत स्टोरेज सुरक्षा और पावर नीति"
 
-#: src/anduinos_kiosk/gui.py:1530
+#: src/anduinos_kiosk/gui.py:1539
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "उन्नत: निष्पादन प्रिमिटिव"
 
-#: src/anduinos_kiosk/gui.py:2013
+#: src/anduinos_kiosk/gui.py:2023
 #, no-python-format
 msgid "All Files"
 msgstr "सभी फ़ाइलें"
@@ -85,22 +85,27 @@ msgstr ""
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · कियोस्क मोड"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Application Settings"
 msgstr "एप्लिकेशन सेटिंग्स"
 
-#: src/anduinos_kiosk/gui.py:2169
+#: src/anduinos_kiosk/gui.py:2179
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "कम से कम 4 अक्षर आवश्यक हैं"
 
-#: src/anduinos_kiosk/gui.py:1456
+#: src/anduinos_kiosk/gui.py:1407
+#, no-python-format
+msgid "Auto-Maximize Webpage Video"
+msgstr "वेब वीडियो स्वतः फ़ुलस्क्रीन करें"
+
+#: src/anduinos_kiosk/gui.py:1465
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "स्वतः आगे बढ़ने का अंतराल (0 मूल समय रखता है)"
 
-#: src/anduinos_kiosk/gui.py:1514
+#: src/anduinos_kiosk/gui.py:1523
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -139,12 +144,12 @@ msgstr ""
 "वीडियो साइनेज, गेम कंसोल, सिम्युलेटर या पब्लिक टर्मिनल में बूट करें। वापस लौटने के लिए कभी "
 "भी Ctrl+Shift+F9 दबाएँ।"
 
-#: src/anduinos_kiosk/gui.py:1416
+#: src/anduinos_kiosk/gui.py:1425
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "फ़ोल्डर चुनें…"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1457
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "प्रस्तुति फ़ाइल ब्राउज़ करें…"
@@ -154,7 +159,7 @@ msgstr "प्रस्तुति फ़ाइल ब्राउज़ कर
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs सिस्टम गोल्डन स्नैपशॉट रोलबैक"
 
-#: src/anduinos_kiosk/gui.py:2209
+#: src/anduinos_kiosk/gui.py:2219
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs सिस्टम स्नैपशॉट रोलबैक"
@@ -164,7 +169,7 @@ msgstr "Btrfs सिस्टम स्नैपशॉट रोलबैक"
 msgid "Cancel"
 msgstr "रद्द करें"
 
-#: src/anduinos_kiosk/gui.py:1664
+#: src/anduinos_kiosk/gui.py:1673
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "अवतार चुनें"
@@ -179,27 +184,27 @@ msgstr "सुरक्षा व संचालन मोड चुनें"
 msgid "Clean restricted GNOME"
 msgstr "स्वच्छ व सीमित GNOME"
 
-#: src/anduinos_kiosk/gui.py:1553
+#: src/anduinos_kiosk/gui.py:1562
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "कमांड जीवनचक्र"
 
-#: src/anduinos_kiosk/gui.py:1569
+#: src/anduinos_kiosk/gui.py:1578
 #, no-python-format
 msgid "Command to Execute"
 msgstr "निष्पादित करने के लिए कमांड"
 
-#: src/anduinos_kiosk/gui.py:2258
+#: src/anduinos_kiosk/gui.py:2268
 #, no-python-format
 msgid "Completed"
 msgstr "पूर्ण"
 
-#: src/anduinos_kiosk/gui.py:1700
+#: src/anduinos_kiosk/gui.py:1709
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "निकास पासवर्ड की पुष्टि करें"
 
-#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#: src/anduinos_kiosk/gui.py:1699 src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid ""
 "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
@@ -208,7 +213,7 @@ msgstr ""
 "बाहर निकलने के लिए कीबोर्ड जोड़ें — कभी भी Ctrl+Shift+F9 दबाएँ और सामान्य डेस्कटॉप पर "
 "लौटने के लिए यह पासवर्ड दर्ज करें।"
 
-#: src/anduinos_kiosk/gui.py:2068
+#: src/anduinos_kiosk/gui.py:2078
 #, no-python-format
 msgid "Could not create user."
 msgstr "उपयोगकर्ता नहीं बनाया जा सका।"
@@ -218,17 +223,17 @@ msgstr "उपयोगकर्ता नहीं बनाया जा स�
 msgid "Could not reach Kiosk exit service"
 msgstr "कियोस्क निकास सेवा तक नहीं पहुँच सका"
 
-#: src/anduinos_kiosk/gui.py:1677
+#: src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "बिना-Sudo उपयोगकर्ता बनाएँ"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "नया पासवर्ड-रहित कियोस्क उपयोगकर्ता बनाएँ"
 
-#: src/anduinos_kiosk/gui.py:2064
+#: src/anduinos_kiosk/gui.py:2074
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "बिना-sudo उपयोगकर्ता '{u}' बनाया गया।"
@@ -238,7 +243,7 @@ msgstr "बिना-sudo उपयोगकर्ता '{u}' बनाया �
 msgid "Current Kiosk Configuration"
 msgstr "वर्तमान कियोस्क कॉन्फ़िगरेशन"
 
-#: src/anduinos_kiosk/gui.py:2264
+#: src/anduinos_kiosk/gui.py:2274
 #, no-python-format
 msgid "Current step"
 msgstr "वर्तमान चरण"
@@ -248,7 +253,7 @@ msgstr "वर्तमान चरण"
 msgid "Custom Command"
 msgstr "कस्टम कमांड"
 
-#: src/anduinos_kiosk/gui.py:1609
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "समर्पित बिना-Sudo कियोस्क उपयोगकर्ता"
@@ -258,12 +263,12 @@ msgstr "समर्पित बिना-Sudo कियोस्क उपय�
 msgid "Dedicated User"
 msgstr "समर्पित उपयोगकर्ता"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:1546
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "डेस्कटॉप वातावरण"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1570 src/anduinos_kiosk/gui.py:1729
 #, no-python-format
 msgid "Desktop Only"
 msgstr "केवल डेस्कटॉप"
@@ -273,12 +278,12 @@ msgstr "केवल डेस्कटॉप"
 msgid "Disabled (Logins Preserved)"
 msgstr "अक्षम (लॉगिन सुरक्षित)"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1634
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "प्रदर्शित नाम (जैसे Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1424
+#: src/anduinos_kiosk/gui.py:1433
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "स्लाइडशो मोड में प्रत्येक छवि के लिए प्रदर्शन अवधि"
@@ -351,22 +356,22 @@ msgstr "कियोस्क मोड से बाहर निकलें"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "कियोस्क मोड से निकलें और रीबूट करें"
 
-#: src/anduinos_kiosk/gui.py:1693
+#: src/anduinos_kiosk/gui.py:1702
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "निकास पासवर्ड (कम से कम 4 अक्षर)"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Exit password ready"
 msgstr "निकास पासवर्ड तैयार है"
 
-#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
+#: src/anduinos_kiosk/gui.py:2151 src/anduinos_kiosk/gui.py:2194
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "निकास पासवर्ड मेल नहीं खाते।"
 
-#: src/anduinos_kiosk/gui.py:2366
+#: src/anduinos_kiosk/gui.py:2376
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "कियोस्क मोड सक्षम करने में विफल।"
@@ -375,6 +380,12 @@ msgstr "कियोस्क मोड सक्षम करने में �
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "कियोस्क मोड से बाहर निकलने में विफल।"
+
+#: src/anduinos_kiosk/gui.py:1408
+#, no-python-format
+msgid ""
+"Fill the entire screen with the video player (ideal for live TV & streaming)"
+msgstr "वीडियो प्लेयर को पूरी स्क्रीन पर फैलाएँ (लाइव टीवी और स्ट्रीमिंग के लिए आदर्श)"
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
@@ -391,7 +402,7 @@ msgstr "Firefox, Chrome या Chromium"
 msgid "Full Control"
 msgstr "पूर्ण नियंत्रण"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1553 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Full Desktop"
 msgstr "पूर्ण डेस्कटॉप"
@@ -436,27 +447,27 @@ msgstr "होम रोलबैक"
 msgid "Incorrect exit password."
 msgstr "गलत निकास पासवर्ड।"
 
-#: src/anduinos_kiosk/gui.py:1531
+#: src/anduinos_kiosk/gui.py:1540
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "सटीक सत्र शेल, कमांड और जीवनचक्र की जाँच या अनुकूलन करें"
 
-#: src/anduinos_kiosk/gui.py:1943
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "आवश्यक सॉफ़्टवेयर इंस्टॉल करें?"
 
-#: src/anduinos_kiosk/gui.py:1974
+#: src/anduinos_kiosk/gui.py:1984
 #, no-python-format
 msgid "Installation failed."
 msgstr "इंस्टॉलेशन विफल रहा।"
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1483
 #, no-python-format
 msgid "Installed Application"
 msgstr "इंस्टॉल किया गया एप्लिकेशन"
 
-#: src/anduinos_kiosk/gui.py:1965
+#: src/anduinos_kiosk/gui.py:1975
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} इंस्टॉल हो रहा है…"
@@ -466,7 +477,7 @@ msgstr "{name} इंस्टॉल हो रहा है…"
 msgid "Isolated Non-Sudo Account"
 msgstr "अलग बिना-Sudo खाता"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1727
 #, no-python-format
 msgid "Keep Alive"
 msgstr "सक्रिय रखें"
@@ -487,12 +498,12 @@ msgstr "फ़ाइलें और लॉगिन रखें (अनुश�
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "कियोस्क सक्षम (बायपास)"
 
-#: src/anduinos_kiosk/gui.py:1688
+#: src/anduinos_kiosk/gui.py:1697
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "कियोस्क निकास पासवर्ड"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1552 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "कियोस्क फ़ुलस्क्रीन"
@@ -518,7 +529,7 @@ msgstr "कियोस्क मोड सक्रिय है"
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "कियोस्क मोड अक्षम किया गया। रीबूट हो रहा है…"
 
-#: src/anduinos_kiosk/gui.py:2363
+#: src/anduinos_kiosk/gui.py:2373
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "कियोस्क मोड सक्षम हुआ! रीबूट हो रहा है…"
@@ -533,7 +544,7 @@ msgstr "कियोस्क निकास पासवर्ड"
 msgid "Launch Details"
 msgstr "लॉन्च विवरण"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1489
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Steam को Big Picture मोड में लॉन्च करें (-tenfoot)"
@@ -553,7 +564,7 @@ msgstr "पुस्तकालय और कक्षाएँ"
 msgid "Live TV, looping videos & menus"
 msgstr "लाइव टीवी, लूप वीडियो और मेनू"
 
-#: src/anduinos_kiosk/gui.py:1409
+#: src/anduinos_kiosk/gui.py:1418
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "स्थानीय मीडिया फ़ोल्डर पथ (जैसे /home/kiosk/Videos)"
@@ -563,12 +574,12 @@ msgstr "स्थानीय मीडिया फ़ोल्डर पथ (�
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "विंडो बटन और डेस्कटॉप जेस्चर लॉक करें"
 
-#: src/anduinos_kiosk/gui.py:1463
+#: src/anduinos_kiosk/gui.py:1472
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "लगातार दोहराएँ"
 
-#: src/anduinos_kiosk/gui.py:1408
+#: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "मीडिया प्लेबैक सेटिंग्स (mpv)"
@@ -598,7 +609,7 @@ msgstr "कभी स्लीप न करें"
 msgid "Next"
 msgstr "आगे"
 
-#: src/anduinos_kiosk/gui.py:1948
+#: src/anduinos_kiosk/gui.py:1958
 #, no-python-format
 msgid "No"
 msgstr "नहीं"
@@ -608,12 +619,12 @@ msgstr "नहीं"
 msgid "No AC Sleep"
 msgstr "AC पर स्लीप नहीं"
 
-#: src/anduinos_kiosk/gui.py:1475
+#: src/anduinos_kiosk/gui.py:1484
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "कोई GUI ऐप नहीं मिला"
 
-#: src/anduinos_kiosk/gui.py:1501
+#: src/anduinos_kiosk/gui.py:1510
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -621,7 +632,7 @@ msgid ""
 msgstr ""
 "अतिरिक्त सेटिंग्स आवश्यक नहीं — खाता और निकास पासवर्ड सेट करने के लिए आगे क्लिक करें।"
 
-#: src/anduinos_kiosk/gui.py:2218
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "किसी स्नैपशॉट की आवश्यकता नहीं"
@@ -631,7 +642,7 @@ msgstr "किसी स्नैपशॉट की आवश्यकता �
 msgid "Normal sleep"
 msgstr "सामान्य स्लीप"
 
-#: src/anduinos_kiosk/gui.py:2228
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid "Not selected"
 msgstr "चयनित नहीं"
@@ -646,7 +657,7 @@ msgstr "About AnduinOS खोलें"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS रीड-ओनली (0 डिस्क लेखन)"
 
-#: src/anduinos_kiosk/gui.py:2208
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS रीड-ओनली (0 SSD लेखन)"
@@ -661,12 +672,12 @@ msgstr "OverlayFS रीड-ओनली (0 डिस्क लेखन)"
 msgid "Overview & Welcome"
 msgstr "सारांश व स्वागत"
 
-#: src/anduinos_kiosk/gui.py:2163
+#: src/anduinos_kiosk/gui.py:2173
 #, no-python-format
 msgid "Password length OK"
 msgstr "पासवर्ड की लंबाई ठीक है"
 
-#: src/anduinos_kiosk/gui.py:2178
+#: src/anduinos_kiosk/gui.py:2188
 #, no-python-format
 msgid "Passwords match"
 msgstr "पासवर्ड मेल खाते हैं"
@@ -686,27 +697,27 @@ msgstr "व्यक्तिगत डैशबोर्ड"
 msgid "Photo Slideshow"
 msgstr "फ़ोटो स्लाइडशो"
 
-#: src/anduinos_kiosk/gui.py:1618
+#: src/anduinos_kiosk/gui.py:1627
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "नाम और अवतार चुनें — लॉगिन पासवर्ड आवश्यक नहीं"
 
-#: src/anduinos_kiosk/gui.py:2318
+#: src/anduinos_kiosk/gui.py:2328
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "जारी रखने से पहले कृपया एक स्थानीय मीडिया फ़ोल्डर चुनें।"
 
-#: src/anduinos_kiosk/gui.py:2324
+#: src/anduinos_kiosk/gui.py:2334
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "जारी रखने से पहले कृपया एक प्रस्तुति फ़ाइल चुनें।"
 
-#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
+#: src/anduinos_kiosk/gui.py:2341 src/anduinos_kiosk/gui.py:2347
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "जारी रखने से पहले कृपया निष्पादित करने के लिए एक कमांड दर्ज करें।"
 
-#: src/anduinos_kiosk/gui.py:2310
+#: src/anduinos_kiosk/gui.py:2320
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "जारी रखने से पहले कृपया एक वेब URL दर्ज करें।"
@@ -726,22 +737,22 @@ msgstr "कृपया निकास पासवर्ड दर्ज क�
 msgid "Presentation (PPT)"
 msgstr "प्रस्तुति (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1450
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "प्रस्तुति फ़ाइल (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1449
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "प्रस्तुति सेटिंग्स (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:2019
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "प्रस्तुतियाँ (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2248
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
@@ -750,7 +761,7 @@ msgstr ""
 "बाहर निकलने के लिए Ctrl+Shift+F9 दबाएँ (या ऐप मेनू से Kiosk मोड खोलें) और यह पासवर्ड "
 "दर्ज करें।"
 
-#: src/anduinos_kiosk/gui.py:1516
+#: src/anduinos_kiosk/gui.py:1525
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -772,7 +783,7 @@ msgstr "सुरक्षा व मोड"
 msgid "Public Desktop"
 msgstr "सार्वजनिक डेस्कटॉप"
 
-#: src/anduinos_kiosk/gui.py:1497
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "सार्वजनिक डेस्कटॉप तैयार है"
@@ -797,7 +808,7 @@ msgstr "OS केवल-पठन"
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "रीड-ओनली OverlayFS और बूट स्नैपशॉट आपके OS की सुरक्षा करते हैं"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1490
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "हैंडहेल्ड और लिविंग-रूम टीवी के लिए अनुशंसित"
@@ -812,7 +823,7 @@ msgstr "Btrfs रूट फ़ाइल सिस्टम आवश्यक �
 msgid "Reset OS"
 msgstr "OS रीसेट"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1473
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "बिना किसी विराम के स्लाइड 1 से स्वतः पुनः प्रारंभ करें"
@@ -822,7 +833,7 @@ msgstr "बिना किसी विराम के स्लाइड 1 �
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "OS स्नैपशॉट रोलबैक (अनुशंसित)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
+#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1728
 #, no-python-format
 msgid "Run Once"
 msgstr "एक बार चलाएँ"
@@ -832,7 +843,7 @@ msgstr "एक बार चलाएँ"
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "कम-अधिकार वाले खाते में चलता है जो अधिकार नहीं बढ़ा सकता"
 
-#: src/anduinos_kiosk/gui.py:1610
+#: src/anduinos_kiosk/gui.py:1619
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr "अलग गैर-sudo उपयोगकर्ता में चलता है (एडमिन खाते बाहर रखे गए हैं)।"
@@ -847,32 +858,32 @@ msgstr "कभी भी प्लग निकालने के लिए स
 msgid "Scenario"
 msgstr "परिदृश्य"
 
-#: src/anduinos_kiosk/gui.py:1423
+#: src/anduinos_kiosk/gui.py:1432
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "प्रति फ़ोटो सेकंड"
 
-#: src/anduinos_kiosk/gui.py:1455
+#: src/anduinos_kiosk/gui.py:1464
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "प्रति स्लाइड सेकंड"
 
-#: src/anduinos_kiosk/gui.py:1612
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "मौजूदा बिना-Sudo उपयोगकर्ता चुनें"
 
-#: src/anduinos_kiosk/gui.py:1991
+#: src/anduinos_kiosk/gui.py:2001
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "मीडिया फ़ोल्डर चुनें"
 
-#: src/anduinos_kiosk/gui.py:2007
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "प्रस्तुति फ़ाइल चुनें"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Set exit password below"
 msgstr "नीचे निकास पासवर्ड सेट करें"
@@ -882,7 +893,7 @@ msgstr "नीचे निकास पासवर्ड सेट करे�
 msgid "Shell, command and lifecycle"
 msgstr "शेल, कमांड और जीवनचक्र"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "प्लेलिस्ट शफ़ल करें"
@@ -902,12 +913,12 @@ msgstr "स्लीप नीति"
 msgid "Sleep on battery, never on AC"
 msgstr "बैटरी पर स्लीप, AC पर नहीं"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "सक्षम करने पर स्नैपशॉट: {s}"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1443
 #, no-python-format
 msgid "Start Muted"
 msgstr "म्यूट में शुरू करें"
@@ -958,7 +969,7 @@ msgstr "इस पीसी को एक समर्पित उपकरण 
 msgid "Unknown"
 msgstr "अज्ञात"
 
-#: src/anduinos_kiosk/gui.py:1621
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "उपयोगकर्ता नाम (छोटे अक्षर, जैसे kiosk या chess)"
@@ -973,7 +984,7 @@ msgstr "सत्यापित। सामान्य डेस्कटॉ�
 msgid "Video Loop"
 msgstr "वीडियो लूप"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1524
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr ""
@@ -1058,17 +1069,17 @@ msgstr ""
 "OverlayFS रीड-ओनली सभी OS और /var/log लेखन को RAM में भेजता है, इसलिए कभी भी प्लग "
 "निकालना सुरक्षित है।"
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2220
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "लेखन योग्य सिस्टम डिस्क"
 
-#: src/anduinos_kiosk/gui.py:1949
+#: src/anduinos_kiosk/gui.py:1959
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "हाँ, अभी इंस्टॉल करें"
 
-#: src/anduinos_kiosk/gui.py:2226
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1079,12 +1090,12 @@ msgstr ""
 "उपयोगकर्ता: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1972
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} सफलतापूर्वक इंस्टॉल हो गया।"
 
-#: src/anduinos_kiosk/gui.py:1945
+#: src/anduinos_kiosk/gui.py:1955
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "

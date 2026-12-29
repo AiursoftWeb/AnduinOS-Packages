@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 05:11+0000\n"
+"POT-Creation-Date: 2026-12-29 05:27+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Japanese <ja@li.org>\n"
@@ -26,7 +26,7 @@ msgstr "ANDUINOS 2 PRO · KIOSK"
 msgid "Account & Launch"
 msgstr "アカウントと起動"
 
-#: src/anduinos_kiosk/gui.py:1592
+#: src/anduinos_kiosk/gui.py:1601
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "アカウント分離・終了パスワード・起動"
@@ -46,12 +46,12 @@ msgstr "詳細モード"
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "高度なストレージ保護と電源ポリシー"
 
-#: src/anduinos_kiosk/gui.py:1530
+#: src/anduinos_kiosk/gui.py:1539
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "詳細: 実行プリミティブ"
 
-#: src/anduinos_kiosk/gui.py:2013
+#: src/anduinos_kiosk/gui.py:2023
 #, no-python-format
 msgid "All Files"
 msgstr "すべてのファイル"
@@ -85,22 +85,27 @@ msgstr ""
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kiosk モード"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Application Settings"
 msgstr "アプリケーション設定"
 
-#: src/anduinos_kiosk/gui.py:2169
+#: src/anduinos_kiosk/gui.py:2179
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "4 文字以上入力してください"
 
-#: src/anduinos_kiosk/gui.py:1456
+#: src/anduinos_kiosk/gui.py:1407
+#, no-python-format
+msgid "Auto-Maximize Webpage Video"
+msgstr "Web 動画を自動で全画面表示"
+
+#: src/anduinos_kiosk/gui.py:1465
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "自動送り間隔（0 はファイル内蔵のタイミングを維持）"
 
-#: src/anduinos_kiosk/gui.py:1514
+#: src/anduinos_kiosk/gui.py:1523
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -140,12 +145,12 @@ msgstr ""
 "動画サイネージ、ゲーム機、シミュレーター、公共端末へ直接入れます。いつでも "
 "Ctrl+Shift+F9 で元に戻れます。"
 
-#: src/anduinos_kiosk/gui.py:1416
+#: src/anduinos_kiosk/gui.py:1425
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "フォルダーを参照…"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1457
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "プレゼンファイルを参照…"
@@ -155,7 +160,7 @@ msgstr "プレゼンファイルを参照…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs システムゴールデンスナップショット復元"
 
-#: src/anduinos_kiosk/gui.py:2209
+#: src/anduinos_kiosk/gui.py:2219
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs システムスナップショット復元"
@@ -165,7 +170,7 @@ msgstr "Btrfs システムスナップショット復元"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/anduinos_kiosk/gui.py:1664
+#: src/anduinos_kiosk/gui.py:1673
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "アバターを選択"
@@ -180,27 +185,27 @@ msgstr "保護と動作モードを選択"
 msgid "Clean restricted GNOME"
 msgstr "制限付きクリーン GNOME"
 
-#: src/anduinos_kiosk/gui.py:1553
+#: src/anduinos_kiosk/gui.py:1562
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "コマンドのライフサイクル"
 
-#: src/anduinos_kiosk/gui.py:1569
+#: src/anduinos_kiosk/gui.py:1578
 #, no-python-format
 msgid "Command to Execute"
 msgstr "実行するコマンド"
 
-#: src/anduinos_kiosk/gui.py:2258
+#: src/anduinos_kiosk/gui.py:2268
 #, no-python-format
 msgid "Completed"
 msgstr "完了"
 
-#: src/anduinos_kiosk/gui.py:1700
+#: src/anduinos_kiosk/gui.py:1709
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "終了パスワードの確認"
 
-#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#: src/anduinos_kiosk/gui.py:1699 src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid ""
 "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
@@ -209,7 +214,7 @@ msgstr ""
 "終了にはキーボード接続が必要です — いつでも Ctrl+Shift+F9 を押し、このパス"
 "ワードで通常デスクトップへ戻ります。"
 
-#: src/anduinos_kiosk/gui.py:2068
+#: src/anduinos_kiosk/gui.py:2078
 #, no-python-format
 msgid "Could not create user."
 msgstr "ユーザーを作成できませんでした。"
@@ -219,17 +224,17 @@ msgstr "ユーザーを作成できませんでした。"
 msgid "Could not reach Kiosk exit service"
 msgstr "Kiosk 終了サービスに接続できませんでした"
 
-#: src/anduinos_kiosk/gui.py:1677
+#: src/anduinos_kiosk/gui.py:1686
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "非 sudo ユーザーを作成"
 
-#: src/anduinos_kiosk/gui.py:1617
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "パスワードなしの新しい Kiosk ユーザーを作成"
 
-#: src/anduinos_kiosk/gui.py:2064
+#: src/anduinos_kiosk/gui.py:2074
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "非 sudo ユーザー '{u}' を作成しました。"
@@ -239,7 +244,7 @@ msgstr "非 sudo ユーザー '{u}' を作成しました。"
 msgid "Current Kiosk Configuration"
 msgstr "現在の Kiosk 設定"
 
-#: src/anduinos_kiosk/gui.py:2264
+#: src/anduinos_kiosk/gui.py:2274
 #, no-python-format
 msgid "Current step"
 msgstr "現在のステップ"
@@ -249,7 +254,7 @@ msgstr "現在のステップ"
 msgid "Custom Command"
 msgstr "カスタムコマンド"
 
-#: src/anduinos_kiosk/gui.py:1609
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "専用の非 sudo Kiosk ユーザー"
@@ -259,12 +264,12 @@ msgstr "専用の非 sudo Kiosk ユーザー"
 msgid "Dedicated User"
 msgstr "専用ユーザー"
 
-#: src/anduinos_kiosk/gui.py:1537
+#: src/anduinos_kiosk/gui.py:1546
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "デスクトップ環境"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1570 src/anduinos_kiosk/gui.py:1729
 #, no-python-format
 msgid "Desktop Only"
 msgstr "デスクトップのみ"
@@ -274,12 +279,12 @@ msgstr "デスクトップのみ"
 msgid "Disabled (Logins Preserved)"
 msgstr "無効（ログイン状態を保持）"
 
-#: src/anduinos_kiosk/gui.py:1625
+#: src/anduinos_kiosk/gui.py:1634
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "表示名（例: Kiosk Display）"
 
-#: src/anduinos_kiosk/gui.py:1424
+#: src/anduinos_kiosk/gui.py:1433
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "スライドショーモードでの各画像の表示時間"
@@ -352,22 +357,22 @@ msgstr "Kiosk モードを終了"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Kiosk モードを終了して再起動"
 
-#: src/anduinos_kiosk/gui.py:1693
+#: src/anduinos_kiosk/gui.py:1702
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "終了パスワード（4文字以上）"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Exit password ready"
 msgstr "終了パスワード設定済み"
 
-#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
+#: src/anduinos_kiosk/gui.py:2151 src/anduinos_kiosk/gui.py:2194
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "終了パスワードが一致しません。"
 
-#: src/anduinos_kiosk/gui.py:2366
+#: src/anduinos_kiosk/gui.py:2376
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Kiosk モードの有効化に失敗しました。"
@@ -376,6 +381,12 @@ msgstr "Kiosk モードの有効化に失敗しました。"
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "Kiosk モードの終了に失敗しました。"
+
+#: src/anduinos_kiosk/gui.py:1408
+#, no-python-format
+msgid ""
+"Fill the entire screen with the video player (ideal for live TV & streaming)"
+msgstr "動画プレーヤーを画面いっぱいに拡大します（ライブ TV や配信に最適）"
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
@@ -392,7 +403,7 @@ msgstr "Firefox・Chrome・Chromium"
 msgid "Full Control"
 msgstr "完全制御"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1553 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Full Desktop"
 msgstr "フルデスクトップ"
@@ -437,27 +448,27 @@ msgstr "ホーム復元"
 msgid "Incorrect exit password."
 msgstr "終了パスワードが正しくありません。"
 
-#: src/anduinos_kiosk/gui.py:1531
+#: src/anduinos_kiosk/gui.py:1540
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "セッションシェル、コマンド、ライフサイクルの詳細を確認・カスタマイズ"
 
-#: src/anduinos_kiosk/gui.py:1943
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "必要なソフトウェアをインストールしますか？"
 
-#: src/anduinos_kiosk/gui.py:1974
+#: src/anduinos_kiosk/gui.py:1984
 #, no-python-format
 msgid "Installation failed."
 msgstr "インストールに失敗しました。"
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1483
 #, no-python-format
 msgid "Installed Application"
 msgstr "インストール済みアプリ"
 
-#: src/anduinos_kiosk/gui.py:1965
+#: src/anduinos_kiosk/gui.py:1975
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} をインストール中…"
@@ -467,7 +478,7 @@ msgstr "{name} をインストール中…"
 msgid "Isolated Non-Sudo Account"
 msgstr "独立した非 sudo アカウント"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1727
 #, no-python-format
 msgid "Keep Alive"
 msgstr "常時維持"
@@ -488,12 +499,12 @@ msgstr "個人ファイルとログインを保持（推奨）"
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk 有効（一時バイパス中）"
 
-#: src/anduinos_kiosk/gui.py:1688
+#: src/anduinos_kiosk/gui.py:1697
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kiosk 終了パスワード"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
+#: src/anduinos_kiosk/gui.py:1552 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk 全画面"
@@ -519,7 +530,7 @@ msgstr "Kiosk モードが有効です"
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kiosk モードを無効化しました。再起動しています…"
 
-#: src/anduinos_kiosk/gui.py:2363
+#: src/anduinos_kiosk/gui.py:2373
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kiosk モードを有効化しました！再起動しています…"
@@ -534,7 +545,7 @@ msgstr "Kiosk 終了パスワード"
 msgid "Launch Details"
 msgstr "起動の詳細"
 
-#: src/anduinos_kiosk/gui.py:1480
+#: src/anduinos_kiosk/gui.py:1489
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Steam を Big Picture モードで起動 (-tenfoot)"
@@ -554,7 +565,7 @@ msgstr "図書館・教室"
 msgid "Live TV, looping videos & menus"
 msgstr "ライブTV・ループ動画・電子メニュー"
 
-#: src/anduinos_kiosk/gui.py:1409
+#: src/anduinos_kiosk/gui.py:1418
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
 msgstr "ローカルメディアフォルダーパス（例: /home/kiosk/Videos）"
@@ -564,12 +575,12 @@ msgstr "ローカルメディアフォルダーパス（例: /home/kiosk/Videos�
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "ウィンドウボタンとデスクトップジェスチャーをロック"
 
-#: src/anduinos_kiosk/gui.py:1463
+#: src/anduinos_kiosk/gui.py:1472
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "連続ループ再生"
 
-#: src/anduinos_kiosk/gui.py:1408
+#: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "メディア再生設定 (mpv)"
@@ -599,7 +610,7 @@ msgstr "スリープ禁止"
 msgid "Next"
 msgstr "次へ"
 
-#: src/anduinos_kiosk/gui.py:1948
+#: src/anduinos_kiosk/gui.py:1958
 #, no-python-format
 msgid "No"
 msgstr "いいえ"
@@ -609,12 +620,12 @@ msgstr "いいえ"
 msgid "No AC Sleep"
 msgstr "AC時スリープなし"
 
-#: src/anduinos_kiosk/gui.py:1475
+#: src/anduinos_kiosk/gui.py:1484
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "GUI アプリが見つかりません"
 
-#: src/anduinos_kiosk/gui.py:1501
+#: src/anduinos_kiosk/gui.py:1510
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
@@ -623,7 +634,7 @@ msgstr ""
 "追加設定は不要です。「次へ」をクリックしてアカウントと終了パスワードを設定し"
 "てください。"
 
-#: src/anduinos_kiosk/gui.py:2218
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "スナップショット不要"
@@ -633,7 +644,7 @@ msgstr "スナップショット不要"
 msgid "Normal sleep"
 msgstr "通常のスリープ"
 
-#: src/anduinos_kiosk/gui.py:2228
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid "Not selected"
 msgstr "未選択"
@@ -648,7 +659,7 @@ msgstr "AnduinOS についてを開く"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS 読み取り専用（ディスク書込ゼロ）"
 
-#: src/anduinos_kiosk/gui.py:2208
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS 読み取り専用（SSD 書込ゼロ）"
@@ -663,12 +674,12 @@ msgstr "OverlayFS 読取専用（書込ゼロ）"
 msgid "Overview & Welcome"
 msgstr "概要とようこそ"
 
-#: src/anduinos_kiosk/gui.py:2163
+#: src/anduinos_kiosk/gui.py:2173
 #, no-python-format
 msgid "Password length OK"
 msgstr "パスワードの長さは適切です"
 
-#: src/anduinos_kiosk/gui.py:2178
+#: src/anduinos_kiosk/gui.py:2188
 #, no-python-format
 msgid "Passwords match"
 msgstr "パスワードが一致しています"
@@ -688,27 +699,27 @@ msgstr "パーソナルダッシュボード"
 msgid "Photo Slideshow"
 msgstr "写真スライドショー"
 
-#: src/anduinos_kiosk/gui.py:1618
+#: src/anduinos_kiosk/gui.py:1627
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "名前とアバターを選択 — ログインパスワードは不要です"
 
-#: src/anduinos_kiosk/gui.py:2318
+#: src/anduinos_kiosk/gui.py:2328
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "続行する前にローカルメディアフォルダーを選択してください。"
 
-#: src/anduinos_kiosk/gui.py:2324
+#: src/anduinos_kiosk/gui.py:2334
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "続行する前にプレゼンテーションファイルを選択してください。"
 
-#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
+#: src/anduinos_kiosk/gui.py:2341 src/anduinos_kiosk/gui.py:2347
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "続行する前に実行するコマンドを入力してください。"
 
-#: src/anduinos_kiosk/gui.py:2310
+#: src/anduinos_kiosk/gui.py:2320
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "続行する前に Web URL を入力してください。"
@@ -728,22 +739,22 @@ msgstr "終了パスワードを入力してください。"
 msgid "Presentation (PPT)"
 msgstr "プレゼンテーション (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1450
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "プレゼンファイル (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1440
+#: src/anduinos_kiosk/gui.py:1449
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "プレゼン設定 (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:2009
+#: src/anduinos_kiosk/gui.py:2019
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "プレゼンテーション (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2248
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
@@ -752,7 +763,7 @@ msgstr ""
 "いつでも Ctrl+Shift+F9 を押すか、アプリメニューから Kiosk モードを開き、この"
 "パスワードで終了します。"
 
-#: src/anduinos_kiosk/gui.py:1516
+#: src/anduinos_kiosk/gui.py:1525
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
@@ -775,7 +786,7 @@ msgstr "保護とモード"
 msgid "Public Desktop"
 msgstr "パブリックデスクトップ"
 
-#: src/anduinos_kiosk/gui.py:1497
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "パブリックデスクトップの準備完了"
@@ -800,7 +811,7 @@ msgstr "OS読取専用"
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "読取専用 OverlayFS と起動スナップショットで保護"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1490
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "携帯型ゲーミング PC やリビングのテレビに推奨"
@@ -815,7 +826,7 @@ msgstr "Btrfs ルートファイルシステムが必要です"
 msgid "Reset OS"
 msgstr "OS初期化"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1473
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "待ち時間なしでスライド 1 から自動再開"
@@ -825,7 +836,7 @@ msgstr "待ち時間なしでスライド 1 から自動再開"
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "OS スナップショット復元（推奨）"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
+#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1728
 #, no-python-format
 msgid "Run Once"
 msgstr "1回のみ実行"
@@ -835,7 +846,7 @@ msgstr "1回のみ実行"
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "権限昇格できない低権限アカウントで動作"
 
-#: src/anduinos_kiosk/gui.py:1610
+#: src/anduinos_kiosk/gui.py:1619
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr "隔離された非 sudo ユーザーで実行されます（管理者アカウントは除外）。"
@@ -850,32 +861,32 @@ msgstr "いつでも電源断 OK"
 msgid "Scenario"
 msgstr "シナリオ"
 
-#: src/anduinos_kiosk/gui.py:1423
+#: src/anduinos_kiosk/gui.py:1432
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "写真あたりの秒数"
 
-#: src/anduinos_kiosk/gui.py:1455
+#: src/anduinos_kiosk/gui.py:1464
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "1 スライドあたりの秒数"
 
-#: src/anduinos_kiosk/gui.py:1612
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "既存の非 sudo ユーザーを選択"
 
-#: src/anduinos_kiosk/gui.py:1991
+#: src/anduinos_kiosk/gui.py:2001
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "メディアフォルダーを選択"
 
-#: src/anduinos_kiosk/gui.py:2007
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "プレゼンファイルを選択"
 
-#: src/anduinos_kiosk/gui.py:2223
+#: src/anduinos_kiosk/gui.py:2233
 #, no-python-format
 msgid "Set exit password below"
 msgstr "以下で終了パスワードを設定"
@@ -885,7 +896,7 @@ msgstr "以下で終了パスワードを設定"
 msgid "Shell, command and lifecycle"
 msgstr "環境・コマンド・ライフサイクル"
 
-#: src/anduinos_kiosk/gui.py:1430
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "プレイリストをシャッフル"
@@ -905,12 +916,12 @@ msgstr "スリープポリシー"
 msgid "Sleep on battery, never on AC"
 msgstr "バッテリー時のみスリープ"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "有効化時のスナップショット: {s}"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1443
 #, no-python-format
 msgid "Start Muted"
 msgstr "ミュートで開始"
@@ -961,7 +972,7 @@ msgstr "この PC を専用アプライアンスに変える"
 msgid "Unknown"
 msgstr "不明"
 
-#: src/anduinos_kiosk/gui.py:1621
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "ユーザー名（小文字、例: kiosk や chess）"
@@ -976,7 +987,7 @@ msgstr "認証されました。通常のデスクトップへ再起動してい
 msgid "Video Loop"
 msgstr "動画ループ再生"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1524
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr "利用者は管理者権限や sudo なしでインストール済みアプリを自由に使用可能"
@@ -1060,17 +1071,17 @@ msgstr ""
 "OverlayFS 読取専用はすべての OS と /var/log への書き込みを RAM に送るため、い"
 "つでも安全に電源を切れます。"
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2220
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "書き込み可能なシステムディスク"
 
-#: src/anduinos_kiosk/gui.py:1949
+#: src/anduinos_kiosk/gui.py:1959
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "はい、今すぐインストール"
 
-#: src/anduinos_kiosk/gui.py:2226
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1081,12 +1092,12 @@ msgstr ""
 "ユーザー: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1972
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} のインストールが完了しました。"
 
-#: src/anduinos_kiosk/gui.py:1945
+#: src/anduinos_kiosk/gui.py:1955
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
