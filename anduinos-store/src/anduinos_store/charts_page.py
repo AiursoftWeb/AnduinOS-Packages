@@ -12,8 +12,8 @@ from gi.repository import Adw, Gtk
 
 from .engine import StoreEngine
 from .i18n import _
-from .models import CHART_TABS, CURATED_GLOBAL_ESSENTIALS, AppEntry
-from .widgets import ellipsize_label, make_app_card
+from .models import CHART_TABS, CURATED_GLOBAL_ESSENTIALS, AppEntry, format_count
+from .widgets import ellipsize_label, make_app_card, make_showcase_card
 
 
 class ChartsPageBuilder:
@@ -152,21 +152,55 @@ class ChartsPageBuilder:
             container.append(status)
             return 0
 
-        # 3. 2-Column Ranked Glass Card Grid (#1 .. #N)
+        # 3. Top 3 Visual AppStream Podium + 2-Column Ranked Glass Card Grid (#4 .. #N)
         show_monthly = key in ("popular", "trending", "favorites")
-        grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=12)
-        for idx, app in enumerate(apps):
-            card = make_app_card(
-                app,
-                on_open=self.on_open_app,
-                on_action=self.on_quick_action,
-                show_monthly=show_monthly,
-                rank_num=idx + 1,
-                active_progress=self._get_progress(app.app_id),
-                task_status=self._get_status(app.app_id),
-            )
-            grid.attach(card, idx % 2, idx // 2, 1, 1)
-        container.append(grid)
+        podium_count = 3 if len(apps) >= 3 else 0
+        if podium_count:
+            podium_styles = ("poster-badge-gold", "poster-badge-silver", "poster-badge-bronze")
+            podium_grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=14)
+            for idx, app in enumerate(apps[:3]):
+                sec_badge = ""
+                if show_monthly and app.monthly_installs >= 100:
+                    sec_badge = _("%s/mo") % format_count(app.monthly_installs)
+                elif key == "recently-updated" and app.version:
+                    ver = app.version.strip()
+                    sec_badge = ver if ver.startswith("v") else f"v{ver}"
+                elif key == "recently-added":
+                    sec_badge = _("NEW")
+                card = make_showcase_card(
+                    self.engine,
+                    app,
+                    shot_w=300,
+                    shot_h=162,
+                    floating_badge=f"#{idx + 1}",
+                    floating_css=podium_styles[idx],
+                    secondary_badge=sec_badge,
+                    summary_lines=2,
+                    show_meta_line=True,
+                    primary_action=(idx == 0),
+                    on_open=self.on_open_app,
+                    on_action=self.on_quick_action,
+                    active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
+                )
+                podium_grid.attach(card, idx, 0, 1, 1)
+            container.append(podium_grid)
+
+        rest_apps = apps[podium_count:]
+        if rest_apps:
+            grid = Gtk.Grid(column_homogeneous=True, column_spacing=14, row_spacing=12)
+            for idx, app in enumerate(rest_apps):
+                card = make_app_card(
+                    app,
+                    on_open=self.on_open_app,
+                    on_action=self.on_quick_action,
+                    show_monthly=show_monthly,
+                    rank_num=podium_count + idx + 1,
+                    active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
+                )
+                grid.attach(card, idx % 2, idx // 2, 1, 1)
+            container.append(grid)
 
         # 4. Pagination Footer ("Showing #1–#50" + "Load More")
         footer = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)

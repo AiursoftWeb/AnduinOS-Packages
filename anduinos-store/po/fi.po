@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:08+0000\n"
+"POT-Creation-Date: 2026-12-29 06:36+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS fi Team <anduin@aiursoft.com>\n"
@@ -42,24 +42,41 @@ msgid "No ranked apps available"
 msgstr "Listattuja sovelluksia ei ole saatavilla"
 
 #: src/anduinos_store/charts_page.py:145
-msgid "Connect to the internet to load live Flathub charts, or browse local categories."
-msgstr "Yhdistä internetiin ladataksesi reaaliaikaiset Flathub-listat, tai selaa paikallisia luokkia."
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
+msgstr ""
+"Yhdistä internetiin ladataksesi reaaliaikaiset Flathub-listat, tai selaa "
+"paikallisia luokkia."
 
 #: src/anduinos_store/charts_page.py:147
 #: src/anduinos_store/system_apps_page.py:166
 msgid "Retry"
 msgstr "Yritä uudelleen"
 
-#: src/anduinos_store/charts_page.py:176
+#: src/anduinos_store/charts_page.py:164 src/anduinos_store/discover.py:410
+#: src/anduinos_store/discover.py:607 src/anduinos_store/discover.py:671
+#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:419
+#: src/anduinos_store/showcase_page.py:555 src/anduinos_store/widgets.py:629
+#: src/anduinos_store/widgets.py:764
+#, python-format
+msgid "%s/mo"
+msgstr "%s/kk"
+
+#: src/anduinos_store/charts_page.py:169 src/anduinos_store/discover.py:903
+msgid "NEW"
+msgstr "UUSI"
+
+#: src/anduinos_store/charts_page.py:210
 #, python-format
 msgid "Showing #1–#%(count)d"
 msgstr "Näytetään #1–#%(count)d"
 
-#: src/anduinos_store/charts_page.py:187
+#: src/anduinos_store/charts_page.py:221
 msgid "Loading more..."
 msgstr "Ladataan lisää..."
 
-#: src/anduinos_store/charts_page.py:189
+#: src/anduinos_store/charts_page.py:223
 msgid "Load More"
 msgstr "Lataa lisää"
 
@@ -80,11 +97,12 @@ msgstr "Reaaliaikaiset Flathub-tilastot"
 msgid "Close (Esc)"
 msgstr "Sulje (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
-#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
-#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
-#: src/anduinos_store/widgets.py:760
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:378
+#: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
+#: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/showcase_page.py:386 src/anduinos_store/widgets.py:623
+#: src/anduinos_store/widgets.py:703 src/anduinos_store/widgets.py:760
+#: src/anduinos_store/widgets.py:892
 msgid "Official Publisher"
 msgstr "Virallinen julkaisija"
 
@@ -94,11 +112,12 @@ msgid "Verified official publisher"
 msgstr "Vahvistettu virallinen julkaisija"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
-#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
-#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
-#: src/anduinos_store/widgets.py:761
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:379
+#: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
+#: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/showcase_page.py:387 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
+#: src/anduinos_store/widgets.py:893
 #, python-format
 msgid "Verified by %s"
 msgstr "Vahvistanut %s"
@@ -113,8 +132,8 @@ msgid "Queued"
 msgstr "Jonossa"
 
 #: src/anduinos_store/detail_drawer.py:376
-#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
-#: src/anduinos_store/window.py:1286
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1048
+#: src/anduinos_store/window.py:1291
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -123,17 +142,17 @@ msgstr "Peruuta"
 msgid "Update"
 msgstr "Päivitä"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:842
 #: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "Avaa"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1049
 msgid "Uninstall"
 msgstr "Poista"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
-#: src/anduinos_store/window.py:1287
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
+#: src/anduinos_store/window.py:1292
 msgid "Install"
 msgstr "Asenna"
 
@@ -175,7 +194,7 @@ msgstr "VERSIO"
 msgid "Install Activity · Last 60 Days"
 msgstr "Asennusaktiivisuus · Viimeiset 60 päivää"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:834
 msgid "day"
 msgstr "päivä"
 
@@ -246,229 +265,202 @@ msgstr "Edellinen kuvakaappaus (Vasen)"
 msgid "Next Screenshot (Right)"
 msgstr "Seuraava kuvakaappaus (Oikea)"
 
-#: src/anduinos_store/discover.py:52
+#: src/anduinos_store/discover.py:51
 msgid "Developer Power Tools"
 msgstr "Kehittäjän tehokkaat työkalut"
 
-#: src/anduinos_store/discover.py:54
+#: src/anduinos_store/discover.py:53
 msgid "DEVELOPER PICKS"
 msgstr "KEHITTÄJÄVALINNAT"
 
-#: src/anduinos_store/discover.py:64
+#: src/anduinos_store/discover.py:63
 msgid "Play & Games Highlights"
 msgstr "Pelien kohokohdat"
 
-#: src/anduinos_store/discover.py:66
+#: src/anduinos_store/discover.py:65
 msgid "GAMING"
 msgstr "PELIT"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:156
 msgid "Apps of the Week"
 msgstr "Viikon sovellukset"
 
-#: src/anduinos_store/discover.py:159
+#: src/anduinos_store/discover.py:158
 msgid "WEEKLY PICKS"
 msgstr "VIIKON VALINNAT"
 
-#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
+#: src/anduinos_store/discover.py:161 src/anduinos_store/discover.py:663
 msgid "Create & Media →"
 msgstr "Luovuus & Media →"
 
-#: src/anduinos_store/discover.py:175
+#: src/anduinos_store/discover.py:174
 msgid "Popular in Your Region"
 msgstr "Suosittua alueellasi"
 
-#: src/anduinos_store/discover.py:271
+#: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "Jatka tutkimista · Lataa lisää nostoja ↓"
 
-#: src/anduinos_store/discover.py:281
-msgid "← Back to Discover"
-msgstr "← Takaisin: Löydä"
-
-#: src/anduinos_store/discover.py:304
-#, python-format
-msgid "%d Handpicked Apps"
-msgstr "%d käsin poimittua sovellusta"
-
-#: src/anduinos_store/discover.py:313
-msgid "No apps available for this architecture"
-msgstr "Ei sovelluksia saatavilla tälle arkkitehtuurille"
-
-#: src/anduinos_store/discover.py:314
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Tämän kokoelman sovelluksia ei ole tällä hetkellä julkaistu alustallesi tai peilipalvelimellesi."
-
-#: src/anduinos_store/discover.py:411
+#: src/anduinos_store/discover.py:370
 msgid "APP OF THE DAY"
 msgstr "PÄIVÄN SOVELLUS"
 
-#: src/anduinos_store/discover.py:414
+#: src/anduinos_store/discover.py:373
 msgid "APP OF THE WEEK"
 msgstr "VIIKON SOVELLUS"
 
-#: src/anduinos_store/discover.py:421
+#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:388
 msgid "Verified"
 msgstr "Vahvistettu"
 
-#: src/anduinos_store/discover.py:430
+#: src/anduinos_store/discover.py:389
 msgid "Discover on Flathub"
 msgstr "Löydä Flathubista"
 
-#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
+#: src/anduinos_store/discover.py:404 src/anduinos_store/discover.py:847
+#: src/anduinos_store/showcase_page.py:413
 msgid "Details"
 msgstr "Tiedot"
 
-#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
-#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
-#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
-#, python-format
-msgid "%s/mo"
-msgstr "%s/kk"
-
-#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
+#: src/anduinos_store/discover.py:448 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "Nousussa"
 
-#: src/anduinos_store/discover.py:490
+#: src/anduinos_store/discover.py:449
 msgid "Collections"
 msgstr "Kokoelmat"
 
-#: src/anduinos_store/discover.py:491
+#: src/anduinos_store/discover.py:450
 msgid "Favorites"
 msgstr "Suosikit"
 
-#: src/anduinos_store/discover.py:492
+#: src/anduinos_store/discover.py:451
 msgid "Fresh Arrivals"
 msgstr "Uutuudet"
 
-#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
-#: src/anduinos_store/window.py:791
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:298
+#: src/anduinos_store/window.py:802
 msgid "Top Charts"
 msgstr "Listakärki"
 
-#: src/anduinos_store/discover.py:494
+#: src/anduinos_store/discover.py:453
 msgid "Play & Games →"
 msgstr "Pelit & Viihde →"
 
-#: src/anduinos_store/discover.py:495
+#: src/anduinos_store/discover.py:454
 msgid "Develop →"
 msgstr "Kehitys →"
 
-#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
+#: src/anduinos_store/discover.py:492 src/anduinos_store/discover.py:568
 msgid "See All →"
 msgstr "Näytä kaikki →"
 
-#: src/anduinos_store/discover.py:632
+#: src/anduinos_store/discover.py:591
 msgid "Trending Now"
 msgstr "Nousussa nyt"
 
-#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
+#: src/anduinos_store/discover.py:592 src/anduinos_store/discover.py:613
 msgid "RISING"
 msgstr "NOUSUSSA"
 
-#: src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:597
 msgid "Fastest-growing on Flathub this week"
 msgstr "Nopeimmin kasvavat Flathubissa tällä viikolla"
 
-#: src/anduinos_store/discover.py:698
+#: src/anduinos_store/discover.py:657
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "Toimituksen valinta · Luo & Striimaa"
 
-#: src/anduinos_store/discover.py:699
+#: src/anduinos_store/discover.py:658
 msgid "PRO PICKS"
 msgstr "PRO-VALINNAT"
 
-#: src/anduinos_store/discover.py:721
+#: src/anduinos_store/discover.py:680
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "TOIMITUKSEN VALINTA · AVOIN PRO"
 
-#: src/anduinos_store/discover.py:762
+#: src/anduinos_store/discover.py:721
 msgid "Curated Collections"
 msgstr "Kuratoidut kokoelmat"
 
-#: src/anduinos_store/discover.py:763
+#: src/anduinos_store/discover.py:722
 msgid "STORIES"
 msgstr "TEEMAT"
 
-#: src/anduinos_store/discover.py:768
+#: src/anduinos_store/discover.py:727
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "Käsin poimitut aloituspaketit AnduinOS:lle"
 
-#: src/anduinos_store/discover.py:797
+#: src/anduinos_store/discover.py:756
 #, python-format
 msgid "%d curated apps"
 msgstr "%d kuratoitua sovellusta"
 
-#: src/anduinos_store/discover.py:799
+#: src/anduinos_store/discover.py:758
 msgid "Explore →"
 msgstr "Tutustu →"
 
-#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
+#: src/anduinos_store/discover.py:773 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "Yhteisön suosikit"
 
-#: src/anduinos_store/discover.py:815
+#: src/anduinos_store/discover.py:774
 msgid "MOST LOVED"
 msgstr "RAKASTETUIMMAT"
 
-#: src/anduinos_store/discover.py:820
+#: src/anduinos_store/discover.py:779
 msgid "Highest hearted gems on Flathub"
 msgstr "Flathubin rakastetuimmat helmet"
 
-#: src/anduinos_store/discover.py:841
+#: src/anduinos_store/discover.py:800
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "#1 YHTEISÖN SUOSIKKI"
 
-#: src/anduinos_store/discover.py:873
+#: src/anduinos_store/discover.py:832
 msgid "60-Day Install Pulse"
 msgstr "60 päivän asennuspulssi"
 
-#: src/anduinos_store/discover.py:928
+#: src/anduinos_store/discover.py:887
 msgid "New on Flathub"
 msgstr "Uutta Flathubissa"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:888
 msgid "NEW ARRIVALS"
 msgstr "UUTUUDET"
 
-#: src/anduinos_store/discover.py:934
+#: src/anduinos_store/discover.py:893
 msgid "Brand-new apps vetted this week"
 msgstr "Tällä viikolla tarkistetut uudet sovellukset"
 
-#: src/anduinos_store/discover.py:944
-msgid "NEW"
-msgstr "UUSI"
-
-#: src/anduinos_store/discover.py:959
+#: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
 msgstr "Uudet julkaisut ja suuret päivitykset"
 
-#: src/anduinos_store/discover.py:960
+#: src/anduinos_store/discover.py:919
 msgid "JUST UPDATED"
 msgstr "JUURI PÄIVITETTY"
 
-#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
+#: src/anduinos_store/discover.py:949 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "Päivitetty"
 
-#: src/anduinos_store/discover.py:1020
+#: src/anduinos_store/discover.py:979
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "Listakärki · Maailman suosituimmat"
 
-#: src/anduinos_store/discover.py:1021
+#: src/anduinos_store/discover.py:980
 msgid "TOP 9"
 msgstr "TOP 9"
 
-#: src/anduinos_store/discover.py:1026
+#: src/anduinos_store/discover.py:985
 msgid "Full Charts →"
 msgstr "Kaikki listat →"
 
-#: src/anduinos_store/discover.py:1065
+#: src/anduinos_store/discover.py:1024
 msgid "Explore by Category"
 msgstr "Selaa luokittain"
 
-#: src/anduinos_store/discover.py:1067
+#: src/anduinos_store/discover.py:1026
 msgid "Ranked by live Flathub popularity"
 msgstr "Järjestetty Flathubin reaaliaikaisen suosion mukaan"
 
@@ -557,7 +549,8 @@ msgstr "Laitteisto ja USB-laitteet"
 
 #: src/anduinos_store/flatpak_env.py:414
 msgid "Can access webcams, controllers, capture cards, or USB"
-msgstr "Voi käyttää verkkokameroita, ohjaimia, kaappauskortteja tai USB-laitteita"
+msgstr ""
+"Voi käyttää verkkokameroita, ohjaimia, kaappauskortteja tai USB-laitteita"
 
 #: src/anduinos_store/flatpak_env.py:422
 msgid "GPU acceleration"
@@ -589,15 +582,19 @@ msgstr "Flatpak-sovelluksia ei ole vielä asennettu"
 
 #: src/anduinos_store/installed_page.py:63
 msgid "Browse Discover to explore verified apps on Flathub."
-msgstr "Selaa Löydä-näkymää tutustuaksesi vahvistettuihin Flathub-sovelluksiin."
+msgstr ""
+"Selaa Löydä-näkymää tutustuaksesi vahvistettuihin Flathub-sovelluksiin."
 
 #: src/anduinos_store/installed_page.py:101
 msgid "Looking for preinstalled system apps (APT)?"
 msgstr "Etsitkö esiasennettuja järjestelmäsovelluksia (APT)?"
 
 #: src/anduinos_store/installed_page.py:104
-msgid "View or safely remove built-in desktop apps like Firefox in System Apps."
-msgstr "Tarkastele tai poista turvallisesti sisäänrakennettuja työpöytäsovelluksia, kuten Firefox, Järjestelmäsovelluksissa."
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr ""
+"Tarkastele tai poista turvallisesti sisäänrakennettuja työpöytäsovelluksia, "
+"kuten Firefox, Järjestelmäsovelluksissa."
 
 #: src/anduinos_store/installed_page.py:111
 msgid "Browse System Apps"
@@ -639,7 +636,8 @@ msgstr "Kaikki asennetut Flatpak-sovellukset ovat ajan tasalla"
 
 #: src/anduinos_store/installed_page.py:170
 msgid "Check for newer versions of your installed Flathub apps anytime"
-msgstr "Tarkista asennettujen Flathub-sovellusten uudemmat versiot milloin tahansa"
+msgstr ""
+"Tarkista asennettujen Flathub-sovellusten uudemmat versiot milloin tahansa"
 
 #: src/anduinos_store/installed_page.py:181
 msgid "Check Updates"
@@ -771,8 +769,12 @@ msgid "No active downloads"
 msgstr "Ei aktiivisia latauksia"
 
 #: src/anduinos_store/queue_dialog.py:141
-msgid "Apps you install or update will appear here with live speed and queue controls."
-msgstr "Asentamasi ja päivittämäsi sovellukset näkyvät täällä reaaliaikaisen nopeuden ja jonon hallinnan kera."
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr ""
+"Asentamasi ja päivittämäsi sovellukset näkyvät täällä reaaliaikaisen "
+"nopeuden ja jonon hallinnan kera."
 
 #: src/anduinos_store/queue_dialog.py:158
 msgid "In Progress"
@@ -813,7 +815,7 @@ msgid "Uninstalled"
 msgstr "Poistettu"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+#: src/anduinos_store/window.py:302 src/anduinos_store/window.py:811
 msgid "Installed"
 msgstr "Asennettu"
 
@@ -822,7 +824,7 @@ msgstr "Asennettu"
 msgid "Cancelled"
 msgstr "Peruutettu"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1190
 msgid "Operation failed"
 msgstr "Toiminto epäonnistui"
 
@@ -834,6 +836,101 @@ msgstr "Valmis"
 msgid "Failed"
 msgstr "Epäonnistui"
 
+#: src/anduinos_store/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "← Takaisin: Löydä"
+
+#: src/anduinos_store/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "%(total)d käsin poimittua · %(installed)d asennettua"
+
+#: src/anduinos_store/showcase_page.py:93
+#: src/anduinos_store/showcase_page.py:139
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d käsin poimittua sovellusta"
+
+#: src/anduinos_store/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "Ei sovelluksia saatavilla tälle arkkitehtuurille"
+
+#: src/anduinos_store/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Tämän kokoelman sovelluksia ei ole tällä hetkellä julkaistu alustallesi tai "
+"peilipalvelimellesi."
+
+#: src/anduinos_store/showcase_page.py:130
+msgid "SHOWCASE"
+msgstr "ESITTELY"
+
+#: src/anduinos_store/showcase_page.py:138
+msgid "Collection Showcase"
+msgstr "Kokoelman esittely"
+
+#: src/anduinos_store/showcase_page.py:156
+#: src/anduinos_store/showcase_page.py:259
+msgid "Featured Highlights"
+msgstr "Esitellyt kohokohdat"
+
+#: src/anduinos_store/showcase_page.py:157
+msgid "EDITOR PICKS"
+msgstr "TOIMITUKSEN VALINNAT"
+
+#: src/anduinos_store/showcase_page.py:175
+msgid "More in This Collection"
+msgstr "Lisää tässä kokoelmassa"
+
+#: src/anduinos_store/showcase_page.py:176
+#, python-format
+msgid "%d Apps"
+msgstr "%d sovellusta"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Ranked by Flathub Popularity"
+msgstr "Järjestetty Flathub-suosion mukaan"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Top Picks"
+msgstr "Huippuvalinnat"
+
+#: src/anduinos_store/showcase_page.py:235
+msgid "No apps in this category"
+msgstr "Ei sovelluksia tässä luokassa"
+
+#: src/anduinos_store/showcase_page.py:236
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr "Tästä luokasta ei löytynyt nykyiselle alustallesi sopivia Flathub-sovelluksia."
+
+#: src/anduinos_store/showcase_page.py:248
+msgid "CATEGORY SPOTLIGHT"
+msgstr "LUOKAN NOSTO"
+
+#: src/anduinos_store/showcase_page.py:260
+msgid "TOP PICKS"
+msgstr "HUIPPUVALINNAT"
+
+#: src/anduinos_store/showcase_page.py:276
+msgid "Visual Highlights"
+msgstr "Visuaaliset kohokohdat"
+
+#: src/anduinos_store/showcase_page.py:294
+#, python-format
+msgid "More in %s"
+msgstr "Lisää luokassa %s"
+
+#: src/anduinos_store/showcase_page.py:453
+msgid "Previous spotlight"
+msgstr "Edellinen nosto"
+
+#: src/anduinos_store/showcase_page.py:489
+msgid "Next spotlight"
+msgstr "Seuraava nosto"
+
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
 msgstr "Etsitään asennettuja järjestelmäsovelluksia..."
@@ -843,8 +940,12 @@ msgid "Could not load system apps"
 msgstr "Järjestelmäsovelluksia ei voitu ladata"
 
 #: src/anduinos_store/system_apps_page.py:163
-msgid "Try refreshing or open System Apps directly to view installed APT applications."
-msgstr "Kokeile päivittää näkymä tai avaa Järjestelmäsovellukset suoraan nähdäksesi asennetut APT-sovellukset."
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
+msgstr ""
+"Kokeile päivittää näkymä tai avaa Järjestelmäsovellukset suoraan nähdäksesi "
+"asennetut APT-sovellukset."
 
 #: src/anduinos_store/system_apps_page.py:171
 #: src/anduinos_store/system_apps_page.py:247
@@ -859,8 +960,8 @@ msgstr "Työpöydän järjestelmäsovelluksia ei löytynyt"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Asennetut APT-työpöytäsovellukset näkyvät täällä."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:308
+#: src/anduinos_store/window.py:835
 msgid "System Apps"
 msgstr "Järjestelmäsovellukset"
 
@@ -870,8 +971,13 @@ msgid "%d apps"
 msgstr "%d sovellusta"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid "Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."
-msgstr "Esiasennetut APT:n hallinnoimat työpöytäsovellukset. Napsauta mitä tahansa sovellusta tarkastellaksesi sitä tai poistaaksesi sen asennuksen turvallisesti."
+msgid ""
+"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
+"uninstall it."
+msgstr ""
+"Esiasennetut APT:n hallinnoimat työpöytäsovellukset. Napsauta mitä tahansa "
+"sovellusta tarkastellaksesi sitä tai poistaaksesi sen asennuksen "
+"turvallisesti."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1029,8 +1135,11 @@ msgid "Passwords, System & Files"
 msgstr "Salasanat, järjestelmä & tiedostot"
 
 #: src/anduinos_store/widgets.py:556
-msgid "Waiting in download queue — click the bottom-left progress card to manage"
-msgstr "Odottaa latausjonossa — hallitse napsauttamalla vasemman alakulman edistymiskorttia"
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
+msgstr ""
+"Odottaa latausjonossa — hallitse napsauttamalla vasemman alakulman "
+"edistymiskorttia"
 
 #: src/anduinos_store/widgets.py:569
 #, python-format
@@ -1041,241 +1150,248 @@ msgstr "Avaa %s"
 msgid "Get"
 msgstr "Hae"
 
-#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
+#: src/anduinos_store/window.py:283 src/anduinos_store/window.py:375
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
-#: src/anduinos_store/window.py:788
+#: src/anduinos_store/window.py:297 src/anduinos_store/window.py:467
+#: src/anduinos_store/window.py:799
 msgid "Discover"
 msgstr "Löydä"
 
-#: src/anduinos_store/window.py:295
+#: src/anduinos_store/window.py:306
 msgid "Updates"
 msgstr "Päivitykset"
 
-#: src/anduinos_store/window.py:304
+#: src/anduinos_store/window.py:315
 msgid "CATEGORIES"
 msgstr "LUOKAT"
 
-#: src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:339
 msgid "Click to open Download Queue"
 msgstr "Avaa latausjono napsauttamalla"
 
-#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
+#: src/anduinos_store/window.py:349 src/anduinos_store/window.py:521
 msgid "Working..."
 msgstr "Käsitellään..."
 
-#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+#: src/anduinos_store/window.py:356 src/anduinos_store/window.py:537
 msgid "Open Download Queue"
 msgstr "Avaa latausjono"
 
-#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
+#: src/anduinos_store/window.py:361 src/anduinos_store/window.py:543
 msgid "Cancel active task"
 msgstr "Peruuta aktiivinen tehtävä"
 
-#: src/anduinos_store/window.py:446
+#: src/anduinos_store/window.py:457
 msgid "Toggle Sidebar"
 msgstr "Näytä/piilota sivupalkki"
 
-#: src/anduinos_store/window.py:463
+#: src/anduinos_store/window.py:474
 msgid "Search Flathub apps or Windows software..."
 msgstr "Hae Flathub-sovelluksia tai Windows-ohjelmia..."
 
-#: src/anduinos_store/window.py:465
+#: src/anduinos_store/window.py:476
 msgid "Search Flathub apps..."
 msgstr "Hae Flathub-sovelluksia..."
 
-#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
+#: src/anduinos_store/window.py:571 src/anduinos_store/window.py:603
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s latausta · %(verified)s vahvistettua"
 
-#: src/anduinos_store/window.py:567
+#: src/anduinos_store/window.py:578
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s sovellusta"
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:623
 msgid "System Apps Manager is not installed."
 msgstr "Järjestelmäsovellusten hallintaa ei ole asennettu."
 
-#: src/anduinos_store/window.py:681
+#: src/anduinos_store/window.py:692
 msgid "Search"
 msgstr "Haku"
 
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:707
 msgid "No matching Flathub apps"
 msgstr "Vastaavia Flathub-sovelluksia ei löytynyt"
 
-#: src/anduinos_store/window.py:698
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Kokeile toista nimeä tai hae Windows-sovellusta, kuten Photoshop, Notepad++, CPU-Z, IDM tai 7-Zip."
+#: src/anduinos_store/window.py:709
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Kokeile toista nimeä tai hae Windows-sovellusta, kuten Photoshop, Notepad++, "
+"CPU-Z, IDM tai 7-Zip."
 
-#: src/anduinos_store/window.py:704
+#: src/anduinos_store/window.py:715
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 tulos haulle \"%(query)s\""
 
-#: src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:717
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d tulosta haulle \"%(query)s\""
 
-#: src/anduinos_store/window.py:736
+#: src/anduinos_store/window.py:747
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Etsitkö Windows-sovellusta nimeltä \"%s\"?"
 
-#: src/anduinos_store/window.py:746
+#: src/anduinos_store/window.py:757
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Natiivi Linux-sovellus Flathubissa: %(app)s"
 
-#: src/anduinos_store/window.py:754
+#: src/anduinos_store/window.py:765
 msgid "Inspect"
 msgstr "Tutki"
 
-#: src/anduinos_store/window.py:818
-msgid "Ranked by Flathub Popularity"
-msgstr "Järjestetty Flathub-suosion mukaan"
+#: src/anduinos_store/window.py:846
+msgid ""
+"Companion integration connects here once the companion service is active."
+msgstr ""
+"Companion-integraatio yhdistyy tähän, kun companion-palvelu on aktiivinen."
 
-#: src/anduinos_store/window.py:820
-msgid "Top Picks"
-msgstr "Huippuvalinnat"
-
-#: src/anduinos_store/window.py:841
-msgid "Companion integration connects here once the companion service is active."
-msgstr "Companion-integraatio yhdistyy tähän, kun companion-palvelu on aktiivinen."
-
-#: src/anduinos_store/window.py:930
+#: src/anduinos_store/window.py:935
 msgid "Could not refresh system apps."
 msgstr "Järjestelmäsovellusluetteloa ei voitu päivittää."
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Järjestelmäsovelluksia ei voitu avata: %s"
 
-#: src/anduinos_store/window.py:941
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Avataan %s Järjestelmäsovelluksissa..."
 
-#: src/anduinos_store/window.py:943
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Sovellusta %(app)s ei voitu avata: %(err)s"
 
-#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
-#: src/anduinos_store/window.py:1155
+#: src/anduinos_store/window.py:985 src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1160
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Peruutetaan: %s..."
 
-#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
+#: src/anduinos_store/window.py:997 src/anduinos_store/window.py:1005
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s on jo jonossa"
 
-#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#: src/anduinos_store/window.py:999 src/anduinos_store/window.py:1007
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s lisätty jonoon — hallitse jonoa napsauttamalla vasenta alakulmaa"
 
-#: src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1037
 #, python-format
 msgid "Launching %s..."
 msgstr "Käynnistetään: %s..."
 
-#: src/anduinos_store/window.py:1034
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Sovellusta %(app)s ei voitu käynnistää: %(err)s"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1044
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Poistetaanko %s?"
 
-#: src/anduinos_store/window.py:1040
+#: src/anduinos_store/window.py:1045
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "Tämä poistaa sovelluksen %(app)s järjestelmästäsi. Henkilökohtaiset tiedostosi ja asetuksesi säilyvät turvassa."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"Tämä poistaa sovelluksen %(app)s järjestelmästäsi. Henkilökohtaiset "
+"tiedostosi ja asetuksesi säilyvät turvassa."
 
-#: src/anduinos_store/window.py:1081
+#: src/anduinos_store/window.py:1086
 msgid "Could not check for updates — check your network"
 msgstr "Päivityksiä ei voitu tarkistaa — tarkista verkkoyhteytesi"
 
-#: src/anduinos_store/window.py:1089
+#: src/anduinos_store/window.py:1094
 msgid "All Flatpak apps are up to date"
 msgstr "Kaikki Flatpak-sovellukset ovat ajan tasalla"
 
-#: src/anduinos_store/window.py:1091
+#: src/anduinos_store/window.py:1096
 msgid "1 Flatpak update available"
 msgstr "1 Flatpak-päivitys saatavilla"
 
-#: src/anduinos_store/window.py:1093
+#: src/anduinos_store/window.py:1098
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d Flatpak-päivitystä saatavilla"
 
-#: src/anduinos_store/window.py:1100
+#: src/anduinos_store/window.py:1105
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak-päivitys on jo käynnissä"
 
-#: src/anduinos_store/window.py:1118
+#: src/anduinos_store/window.py:1123
 #, python-format
 msgid "%d queued"
 msgstr "%d jonossa"
 
-#: src/anduinos_store/window.py:1183
+#: src/anduinos_store/window.py:1188
 #, python-format
 msgid "Cancelled %s"
 msgstr "Peruutettu: %s"
 
-#: src/anduinos_store/window.py:1187
+#: src/anduinos_store/window.py:1192
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "Toiminto epäonnistui (%(action)s): %(err)s"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1229
 #, python-format
 msgid "Installed %s"
 msgstr "Asennettu: %s"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1231
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Poistettu: %s"
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1233
 #, python-format
 msgid "Updated %s"
 msgstr "Päivitetty: %s"
 
-#: src/anduinos_store/window.py:1231
+#: src/anduinos_store/window.py:1236
 msgid "All Flatpak apps updated"
 msgstr "Kaikki Flatpak-sovellukset päivitetty"
 
-#: src/anduinos_store/window.py:1275
+#: src/anduinos_store/window.py:1280
 msgid "This application"
 msgstr "Tämä sovellus"
 
-#: src/anduinos_store/window.py:1277
+#: src/anduinos_store/window.py:1282
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
-msgstr "%s on järjestelmäsovellus. Hallitse sitä asentamalla järjestelmäsovellusten hallinta."
+msgstr ""
+"%s on järjestelmäsovellus. Hallitse sitä asentamalla järjestelmäsovellusten "
+"hallinta."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1288
 #, python-format
 msgid "Install %s?"
 msgstr "Asennetaanko %s?"
 
-#: src/anduinos_store/window.py:1284
+#: src/anduinos_store/window.py:1289
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "Asennetaanko tämä Flatpak-paketti lähteestä %s järjestelmän Flatpak-asennukseen?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Asennetaanko tämä Flatpak-paketti lähteestä %s järjestelmän Flatpak-"
+"asennukseen?"
 
 #~ msgid "All Work & Office →"
 #~ msgstr "Kaikki Työ & Toimisto →"

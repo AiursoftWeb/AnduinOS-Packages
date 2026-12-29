@@ -11,8 +11,7 @@ from typing import Any
 import gi
 
 gi.require_version("Gtk", "4.0")
-gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk
+from gi.repository import Gtk
 
 from .engine import StoreEngine
 from .i18n import N_, _
@@ -274,46 +273,6 @@ class DiscoverFeedBuilder:
         self.load_more_btn.set_visible(has_extra)
         self.load_more_btn.connect("clicked", lambda _b: self.load_next_spotlight())
         container.append(self.load_more_btn)
-
-    def populate_collection_page(self, container: Gtk.Box, col: dict[str, Any]) -> None:
-        """Render an interactive Curated Collection subpage with back navigation and themed hero."""
-        top_row = Gtk.Box(spacing=10)
-        back_btn = Gtk.Button(label=_("← Back to Discover"))
-        back_btn.add_css_class("quick-chip")
-        back_btn.connect("clicked", lambda _b: self.on_select_nav("discover"))
-        top_row.append(back_btn)
-        container.append(top_row)
-
-        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        hero.add_css_class(col["css"])
-        hi = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        hi.set_margin_top(22)
-        hi.set_margin_bottom(22)
-        hi.set_margin_start(24)
-        hi.set_margin_end(24)
-        hi.append(ellipsize_label(_(col["eyebrow"]), css=["collection-eyebrow"]))
-        hi.append(ellipsize_label(_(col["title"]), css=["store-hero-title"]))
-        hi.append(ellipsize_label(_(col["subtitle"]), lines=2, css=["store-muted"]))
-        hero.append(hi)
-        container.append(hero)
-
-        apps = self.engine.get_by_ids(col["apps"])
-        if apps:
-            container.append(
-                self.build_3col_section(
-                    _("%d Handpicked Apps") % len(apps),
-                    apps,
-                    show_monthly=True,
-                )
-            )
-        else:
-            container.append(
-                Adw.StatusPage(
-                    icon_name="view-grid-symbolic",
-                    title=_("No apps available for this architecture"),
-                    description=_("Apps in this curated collection are not currently published for your platform or mirror."),
-                )
-            )
 
     def load_next_spotlight(self) -> bool:
         """Lazily append the next visual spotlight row; returns True if one was appended."""

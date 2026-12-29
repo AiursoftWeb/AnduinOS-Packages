@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:08+0000\n"
+"POT-Creation-Date: 2026-12-29 06:36+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ro Team <anduin@aiursoft.com>\n"
@@ -42,24 +42,41 @@ msgid "No ranked apps available"
 msgstr "Nu există aplicații clasate disponibile"
 
 #: src/anduinos_store/charts_page.py:145
-msgid "Connect to the internet to load live Flathub charts, or browse local categories."
-msgstr "Conectează-te la internet pentru a încărca topurile Flathub în timp real sau răsfoiește categoriile locale."
+msgid ""
+"Connect to the internet to load live Flathub charts, or browse local "
+"categories."
+msgstr ""
+"Conectează-te la internet pentru a încărca topurile Flathub în timp real sau "
+"răsfoiește categoriile locale."
 
 #: src/anduinos_store/charts_page.py:147
 #: src/anduinos_store/system_apps_page.py:166
 msgid "Retry"
 msgstr "Reîncearcă"
 
-#: src/anduinos_store/charts_page.py:176
+#: src/anduinos_store/charts_page.py:164 src/anduinos_store/discover.py:410
+#: src/anduinos_store/discover.py:607 src/anduinos_store/discover.py:671
+#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:419
+#: src/anduinos_store/showcase_page.py:555 src/anduinos_store/widgets.py:629
+#: src/anduinos_store/widgets.py:764
+#, python-format
+msgid "%s/mo"
+msgstr "%s/lună"
+
+#: src/anduinos_store/charts_page.py:169 src/anduinos_store/discover.py:903
+msgid "NEW"
+msgstr "NOU"
+
+#: src/anduinos_store/charts_page.py:210
 #, python-format
 msgid "Showing #1–#%(count)d"
 msgstr "Se afișează #1–#%(count)d"
 
-#: src/anduinos_store/charts_page.py:187
+#: src/anduinos_store/charts_page.py:221
 msgid "Loading more..."
 msgstr "Se încarcă mai multe..."
 
-#: src/anduinos_store/charts_page.py:189
+#: src/anduinos_store/charts_page.py:223
 msgid "Load More"
 msgstr "Încarcă mai multe"
 
@@ -80,11 +97,12 @@ msgstr "Statistici Flathub în timp real"
 msgid "Close (Esc)"
 msgstr "Închide (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
-#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
-#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
-#: src/anduinos_store/widgets.py:760
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:378
+#: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
+#: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/showcase_page.py:386 src/anduinos_store/widgets.py:623
+#: src/anduinos_store/widgets.py:703 src/anduinos_store/widgets.py:760
+#: src/anduinos_store/widgets.py:892
 msgid "Official Publisher"
 msgstr "Editor oficial"
 
@@ -94,11 +112,12 @@ msgid "Verified official publisher"
 msgstr "Editor oficial verificat"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
-#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
-#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
-#: src/anduinos_store/widgets.py:761
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:379
+#: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
+#: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/showcase_page.py:387 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
+#: src/anduinos_store/widgets.py:893
 #, python-format
 msgid "Verified by %s"
 msgstr "Verificat de %s"
@@ -113,8 +132,8 @@ msgid "Queued"
 msgstr "În coadă"
 
 #: src/anduinos_store/detail_drawer.py:376
-#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
-#: src/anduinos_store/window.py:1286
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1048
+#: src/anduinos_store/window.py:1291
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -123,17 +142,17 @@ msgstr "Anulează"
 msgid "Update"
 msgstr "Actualizează"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:842
 #: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "Deschide"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1049
 msgid "Uninstall"
 msgstr "Dezinstalează"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
-#: src/anduinos_store/window.py:1287
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
+#: src/anduinos_store/window.py:1292
 msgid "Install"
 msgstr "Instalează"
 
@@ -175,7 +194,7 @@ msgstr "VERSIUNE"
 msgid "Install Activity · Last 60 Days"
 msgstr "Activitate instalări · Ultimele 60 de zile"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:834
 msgid "day"
 msgstr "zi"
 
@@ -246,229 +265,202 @@ msgstr "Captura anterioară (Stânga)"
 msgid "Next Screenshot (Right)"
 msgstr "Captura următoare (Dreapta)"
 
-#: src/anduinos_store/discover.py:52
+#: src/anduinos_store/discover.py:51
 msgid "Developer Power Tools"
 msgstr "Unelte avansate pentru dezvoltatori"
 
-#: src/anduinos_store/discover.py:54
+#: src/anduinos_store/discover.py:53
 msgid "DEVELOPER PICKS"
 msgstr "PENTRU DEZVOLTATORI"
 
-#: src/anduinos_store/discover.py:64
+#: src/anduinos_store/discover.py:63
 msgid "Play & Games Highlights"
 msgstr "Recomandări de jocuri"
 
-#: src/anduinos_store/discover.py:66
+#: src/anduinos_store/discover.py:65
 msgid "GAMING"
 msgstr "JOCURI"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:156
 msgid "Apps of the Week"
 msgstr "Aplicațiile săptămânii"
 
-#: src/anduinos_store/discover.py:159
+#: src/anduinos_store/discover.py:158
 msgid "WEEKLY PICKS"
 msgstr "SELECȚIA SĂPTĂMÂNII"
 
-#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
+#: src/anduinos_store/discover.py:161 src/anduinos_store/discover.py:663
 msgid "Create & Media →"
 msgstr "Creație și media →"
 
-#: src/anduinos_store/discover.py:175
+#: src/anduinos_store/discover.py:174
 msgid "Popular in Your Region"
 msgstr "Popular în regiunea ta"
 
-#: src/anduinos_store/discover.py:271
+#: src/anduinos_store/discover.py:270
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "Continuă explorarea · Încarcă mai multe recomandări ↓"
 
-#: src/anduinos_store/discover.py:281
-msgid "← Back to Discover"
-msgstr "← Înapoi la Descoperă"
-
-#: src/anduinos_store/discover.py:304
-#, python-format
-msgid "%d Handpicked Apps"
-msgstr "%d aplicații alese"
-
-#: src/anduinos_store/discover.py:313
-msgid "No apps available for this architecture"
-msgstr "Nicio aplicație disponibilă pentru această arhitectură"
-
-#: src/anduinos_store/discover.py:314
-msgid "Apps in this curated collection are not currently published for your platform or mirror."
-msgstr "Aplicațiile din această colecție nu sunt publicate momentan pentru platforma sau oglinda ta."
-
-#: src/anduinos_store/discover.py:411
+#: src/anduinos_store/discover.py:370
 msgid "APP OF THE DAY"
 msgstr "APLICAȚIA ZILEI"
 
-#: src/anduinos_store/discover.py:414
+#: src/anduinos_store/discover.py:373
 msgid "APP OF THE WEEK"
 msgstr "APLICAȚIA SĂPTĂMÂNII"
 
-#: src/anduinos_store/discover.py:421
+#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:388
 msgid "Verified"
 msgstr "Verificat"
 
-#: src/anduinos_store/discover.py:430
+#: src/anduinos_store/discover.py:389
 msgid "Discover on Flathub"
 msgstr "Descoperă pe Flathub"
 
-#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
+#: src/anduinos_store/discover.py:404 src/anduinos_store/discover.py:847
+#: src/anduinos_store/showcase_page.py:413
 msgid "Details"
 msgstr "Detalii"
 
-#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
-#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
-#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
-#, python-format
-msgid "%s/mo"
-msgstr "%s/lună"
-
-#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
+#: src/anduinos_store/discover.py:448 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "Tendințe"
 
-#: src/anduinos_store/discover.py:490
+#: src/anduinos_store/discover.py:449
 msgid "Collections"
 msgstr "Colecții"
 
-#: src/anduinos_store/discover.py:491
+#: src/anduinos_store/discover.py:450
 msgid "Favorites"
 msgstr "Favorite"
 
-#: src/anduinos_store/discover.py:492
+#: src/anduinos_store/discover.py:451
 msgid "Fresh Arrivals"
 msgstr "Noutăți"
 
-#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
-#: src/anduinos_store/window.py:791
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:298
+#: src/anduinos_store/window.py:802
 msgid "Top Charts"
 msgstr "Topuri"
 
-#: src/anduinos_store/discover.py:494
+#: src/anduinos_store/discover.py:453
 msgid "Play & Games →"
 msgstr "Jocuri și divertisment →"
 
-#: src/anduinos_store/discover.py:495
+#: src/anduinos_store/discover.py:454
 msgid "Develop →"
 msgstr "Dezvoltare →"
 
-#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
+#: src/anduinos_store/discover.py:492 src/anduinos_store/discover.py:568
 msgid "See All →"
 msgstr "Vezi toate →"
 
-#: src/anduinos_store/discover.py:632
+#: src/anduinos_store/discover.py:591
 msgid "Trending Now"
 msgstr "În tendințe acum"
 
-#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
+#: src/anduinos_store/discover.py:592 src/anduinos_store/discover.py:613
 msgid "RISING"
 msgstr "ÎN CREȘTERE"
 
-#: src/anduinos_store/discover.py:638
+#: src/anduinos_store/discover.py:597
 msgid "Fastest-growing on Flathub this week"
 msgstr "Cu cea mai rapidă creștere pe Flathub săptămâna aceasta"
 
-#: src/anduinos_store/discover.py:698
+#: src/anduinos_store/discover.py:657
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "Recomandarea redacției · Creează și transmite"
 
-#: src/anduinos_store/discover.py:699
+#: src/anduinos_store/discover.py:658
 msgid "PRO PICKS"
 msgstr "SELECȚIE PRO"
 
-#: src/anduinos_store/discover.py:721
+#: src/anduinos_store/discover.py:680
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "RECOMANDAREA REDACȚIEI · OPEN SOURCE PRO"
 
-#: src/anduinos_store/discover.py:762
+#: src/anduinos_store/discover.py:721
 msgid "Curated Collections"
 msgstr "Colecții selecționate"
 
-#: src/anduinos_store/discover.py:763
+#: src/anduinos_store/discover.py:722
 msgid "STORIES"
 msgstr "COLECȚII"
 
-#: src/anduinos_store/discover.py:768
+#: src/anduinos_store/discover.py:727
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "Pachete de pornire alese pentru AnduinOS"
 
-#: src/anduinos_store/discover.py:797
+#: src/anduinos_store/discover.py:756
 #, python-format
 msgid "%d curated apps"
 msgstr "%d aplicații recomandate"
 
-#: src/anduinos_store/discover.py:799
+#: src/anduinos_store/discover.py:758
 msgid "Explore →"
 msgstr "Explorează →"
 
-#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
+#: src/anduinos_store/discover.py:773 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "Favoritele comunității"
 
-#: src/anduinos_store/discover.py:815
+#: src/anduinos_store/discover.py:774
 msgid "MOST LOVED"
 msgstr "CELE MAI APRECIATE"
 
-#: src/anduinos_store/discover.py:820
+#: src/anduinos_store/discover.py:779
 msgid "Highest hearted gems on Flathub"
 msgstr "Cele mai apreciate aplicații de pe Flathub"
 
-#: src/anduinos_store/discover.py:841
+#: src/anduinos_store/discover.py:800
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "#1 FAVORITA COMUNITĂȚII"
 
-#: src/anduinos_store/discover.py:873
+#: src/anduinos_store/discover.py:832
 msgid "60-Day Install Pulse"
 msgstr "Pulsul instalărilor pe 60 de zile"
 
-#: src/anduinos_store/discover.py:928
+#: src/anduinos_store/discover.py:887
 msgid "New on Flathub"
 msgstr "Nou pe Flathub"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:888
 msgid "NEW ARRIVALS"
 msgstr "NOUTĂȚI"
 
-#: src/anduinos_store/discover.py:934
+#: src/anduinos_store/discover.py:893
 msgid "Brand-new apps vetted this week"
 msgstr "Aplicații noi verificate săptămâna aceasta"
 
-#: src/anduinos_store/discover.py:944
-msgid "NEW"
-msgstr "NOU"
-
-#: src/anduinos_store/discover.py:959
+#: src/anduinos_store/discover.py:918
 msgid "Fresh Releases & Major Updates"
 msgstr "Lansări noi și actualizări majore"
 
-#: src/anduinos_store/discover.py:960
+#: src/anduinos_store/discover.py:919
 msgid "JUST UPDATED"
 msgstr "PROASPĂT ACTUALIZAT"
 
-#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
+#: src/anduinos_store/discover.py:949 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "Actualizat"
 
-#: src/anduinos_store/discover.py:1020
+#: src/anduinos_store/discover.py:979
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "Topuri · Cele mai populare din lume"
 
-#: src/anduinos_store/discover.py:1021
+#: src/anduinos_store/discover.py:980
 msgid "TOP 9"
 msgstr "TOP 9"
 
-#: src/anduinos_store/discover.py:1026
+#: src/anduinos_store/discover.py:985
 msgid "Full Charts →"
 msgstr "Topuri complete →"
 
-#: src/anduinos_store/discover.py:1065
+#: src/anduinos_store/discover.py:1024
 msgid "Explore by Category"
 msgstr "Explorează pe categorii"
 
-#: src/anduinos_store/discover.py:1067
+#: src/anduinos_store/discover.py:1026
 msgid "Ranked by live Flathub popularity"
 msgstr "Clasate după popularitatea Flathub în timp real"
 
@@ -528,7 +520,8 @@ msgstr "Stocare izolată"
 
 #: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
 msgid "Only sees files you explicitly open via file picker"
-msgstr "Vede doar fișierele pe care le deschizi explicit din selectorul de fișiere"
+msgstr ""
+"Vede doar fișierele pe care le deschizi explicit din selectorul de fișiere"
 
 #: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
 msgid "Network access"
@@ -596,8 +589,11 @@ msgid "Looking for preinstalled system apps (APT)?"
 msgstr "Cauți aplicațiile de sistem preinstalate (APT)?"
 
 #: src/anduinos_store/installed_page.py:104
-msgid "View or safely remove built-in desktop apps like Firefox in System Apps."
-msgstr "Vezi sau elimină în siguranță aplicații desktop integrate precum Firefox în Aplicații de sistem."
+msgid ""
+"View or safely remove built-in desktop apps like Firefox in System Apps."
+msgstr ""
+"Vezi sau elimină în siguranță aplicații desktop integrate precum Firefox în "
+"Aplicații de sistem."
 
 #: src/anduinos_store/installed_page.py:111
 msgid "Browse System Apps"
@@ -639,7 +635,9 @@ msgstr "Toate aplicațiile Flatpak instalate sunt la zi"
 
 #: src/anduinos_store/installed_page.py:170
 msgid "Check for newer versions of your installed Flathub apps anytime"
-msgstr "Verifică oricând dacă există versiuni mai noi pentru aplicațiile tale Flathub instalate"
+msgstr ""
+"Verifică oricând dacă există versiuni mai noi pentru aplicațiile tale "
+"Flathub instalate"
 
 #: src/anduinos_store/installed_page.py:181
 msgid "Check Updates"
@@ -690,7 +688,9 @@ msgstr "Aplicațiile cu cea mai rapidă ascensiune pe Flathub chiar acum"
 
 #: src/anduinos_store/models.py:118
 msgid "Beloved apps favored and starred by Linux users worldwide"
-msgstr "Aplicații îndrăgite, preferate și apreciate de utilizatorii Linux din întreaga lume"
+msgstr ""
+"Aplicații îndrăgite, preferate și apreciate de utilizatorii Linux din "
+"întreaga lume"
 
 #: src/anduinos_store/models.py:123
 msgid "New Arrivals"
@@ -771,8 +771,12 @@ msgid "No active downloads"
 msgstr "Nicio descărcare activă"
 
 #: src/anduinos_store/queue_dialog.py:141
-msgid "Apps you install or update will appear here with live speed and queue controls."
-msgstr "Aplicațiile pe care le instalezi sau actualizezi vor apărea aici cu viteză în timp real și comenzi pentru coadă."
+msgid ""
+"Apps you install or update will appear here with live speed and queue "
+"controls."
+msgstr ""
+"Aplicațiile pe care le instalezi sau actualizezi vor apărea aici cu viteză "
+"în timp real și comenzi pentru coadă."
 
 #: src/anduinos_store/queue_dialog.py:158
 msgid "In Progress"
@@ -813,7 +817,7 @@ msgid "Uninstalled"
 msgstr "Dezinstalat"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
-#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+#: src/anduinos_store/window.py:302 src/anduinos_store/window.py:811
 msgid "Installed"
 msgstr "Instalat"
 
@@ -822,7 +826,7 @@ msgstr "Instalat"
 msgid "Cancelled"
 msgstr "Anulat"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1190
 msgid "Operation failed"
 msgstr "Operațiunea a eșuat"
 
@@ -834,6 +838,101 @@ msgstr "Finalizat"
 msgid "Failed"
 msgstr "Eșuat"
 
+#: src/anduinos_store/showcase_page.py:80
+msgid "← Back to Discover"
+msgstr "← Înapoi la Descoperă"
+
+#: src/anduinos_store/showcase_page.py:88
+#, python-format
+msgid "%(total)d Handpicked · %(installed)d Installed"
+msgstr "%(total)d alese · %(installed)d instalate"
+
+#: src/anduinos_store/showcase_page.py:93
+#: src/anduinos_store/showcase_page.py:139
+#, python-format
+msgid "%d Handpicked Apps"
+msgstr "%d aplicații alese"
+
+#: src/anduinos_store/showcase_page.py:112
+msgid "No apps available for this architecture"
+msgstr "Nicio aplicație disponibilă pentru această arhitectură"
+
+#: src/anduinos_store/showcase_page.py:114
+msgid ""
+"Apps in this curated collection are not currently published for your "
+"platform or mirror."
+msgstr ""
+"Aplicațiile din această colecție nu sunt publicate momentan pentru platforma "
+"sau oglinda ta."
+
+#: src/anduinos_store/showcase_page.py:130
+msgid "SHOWCASE"
+msgstr "PREZENTARE"
+
+#: src/anduinos_store/showcase_page.py:138
+msgid "Collection Showcase"
+msgstr "Prezentarea colecției"
+
+#: src/anduinos_store/showcase_page.py:156
+#: src/anduinos_store/showcase_page.py:259
+msgid "Featured Highlights"
+msgstr "Recomandări principale"
+
+#: src/anduinos_store/showcase_page.py:157
+msgid "EDITOR PICKS"
+msgstr "ALEGERILE REDACȚIEI"
+
+#: src/anduinos_store/showcase_page.py:175
+msgid "More in This Collection"
+msgstr "Mai multe în această colecție"
+
+#: src/anduinos_store/showcase_page.py:176
+#, python-format
+msgid "%d Apps"
+msgstr "%d aplicații"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Ranked by Flathub Popularity"
+msgstr "Clasate după popularitatea pe Flathub"
+
+#: src/anduinos_store/showcase_page.py:224
+msgid "Top Picks"
+msgstr "Recomandări de top"
+
+#: src/anduinos_store/showcase_page.py:235
+msgid "No apps in this category"
+msgstr "Nicio aplicație în această categorie"
+
+#: src/anduinos_store/showcase_page.py:236
+msgid ""
+"No Flathub applications matched this category for your current platform."
+msgstr "Nicio aplicație Flathub nu corespunde acestei categorii pentru platforma ta curentă."
+
+#: src/anduinos_store/showcase_page.py:248
+msgid "CATEGORY SPOTLIGHT"
+msgstr "ÎN PRIM-PLAN ÎN CATEGORIE"
+
+#: src/anduinos_store/showcase_page.py:260
+msgid "TOP PICKS"
+msgstr "RECOMANDĂRI DE TOP"
+
+#: src/anduinos_store/showcase_page.py:276
+msgid "Visual Highlights"
+msgstr "Selecții vizuale"
+
+#: src/anduinos_store/showcase_page.py:294
+#, python-format
+msgid "More in %s"
+msgstr "Mai multe în %s"
+
+#: src/anduinos_store/showcase_page.py:453
+msgid "Previous spotlight"
+msgstr "Recomandarea anterioară"
+
+#: src/anduinos_store/showcase_page.py:489
+msgid "Next spotlight"
+msgstr "Recomandarea următoare"
+
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
 msgstr "Se scanează aplicațiile de sistem instalate..."
@@ -843,8 +942,12 @@ msgid "Could not load system apps"
 msgstr "Nu s-au putut încărca aplicațiile de sistem"
 
 #: src/anduinos_store/system_apps_page.py:163
-msgid "Try refreshing or open System Apps directly to view installed APT applications."
-msgstr "Încearcă să reîmprospătezi sau deschide direct Aplicații de sistem pentru a vedea aplicațiile APT instalate."
+msgid ""
+"Try refreshing or open System Apps directly to view installed APT "
+"applications."
+msgstr ""
+"Încearcă să reîmprospătezi sau deschide direct Aplicații de sistem pentru a "
+"vedea aplicațiile APT instalate."
 
 #: src/anduinos_store/system_apps_page.py:171
 #: src/anduinos_store/system_apps_page.py:247
@@ -859,8 +962,8 @@ msgstr "Nu s-au găsit aplicații desktop de sistem"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Aplicațiile desktop APT instalate vor apărea aici."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:308
+#: src/anduinos_store/window.py:835
 msgid "System Apps"
 msgstr "Aplicații de sistem"
 
@@ -870,8 +973,12 @@ msgid "%d apps"
 msgstr "%d aplicații"
 
 #: src/anduinos_store/system_apps_page.py:225
-msgid "Preinstalled desktop apps managed by APT. Click any app to inspect or safely uninstall it."
-msgstr "Aplicații desktop preinstalate gestionate de APT. Fă clic pe orice aplicație pentru a o inspecta sau dezinstala în siguranță."
+msgid ""
+"Preinstalled desktop apps managed by APT. Click any app to inspect or safely "
+"uninstall it."
+msgstr ""
+"Aplicații desktop preinstalate gestionate de APT. Fă clic pe orice aplicație "
+"pentru a o inspecta sau dezinstala în siguranță."
 
 #: src/anduinos_store/system_apps_page.py:241
 msgid "Refresh system apps"
@@ -1029,8 +1136,11 @@ msgid "Passwords, System & Files"
 msgstr "Parole, sistem și fișiere"
 
 #: src/anduinos_store/widgets.py:556
-msgid "Waiting in download queue — click the bottom-left progress card to manage"
-msgstr "În așteptare în coada de descărcare — fă clic pe cardul de progres din stânga jos pentru gestionare"
+msgid ""
+"Waiting in download queue — click the bottom-left progress card to manage"
+msgstr ""
+"În așteptare în coada de descărcare — fă clic pe cardul de progres din "
+"stânga jos pentru gestionare"
 
 #: src/anduinos_store/widgets.py:569
 #, python-format
@@ -1041,241 +1151,248 @@ msgstr "Deschide %s"
 msgid "Get"
 msgstr "Obține"
 
-#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
+#: src/anduinos_store/window.py:283 src/anduinos_store/window.py:375
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
-#: src/anduinos_store/window.py:788
+#: src/anduinos_store/window.py:297 src/anduinos_store/window.py:467
+#: src/anduinos_store/window.py:799
 msgid "Discover"
 msgstr "Descoperă"
 
-#: src/anduinos_store/window.py:295
+#: src/anduinos_store/window.py:306
 msgid "Updates"
 msgstr "Actualizări"
 
-#: src/anduinos_store/window.py:304
+#: src/anduinos_store/window.py:315
 msgid "CATEGORIES"
 msgstr "CATEGORII"
 
-#: src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:339
 msgid "Click to open Download Queue"
 msgstr "Fă clic pentru a deschide coada de descărcare"
 
-#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
+#: src/anduinos_store/window.py:349 src/anduinos_store/window.py:521
 msgid "Working..."
 msgstr "Se lucrează..."
 
-#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+#: src/anduinos_store/window.py:356 src/anduinos_store/window.py:537
 msgid "Open Download Queue"
 msgstr "Deschide coada de descărcare"
 
-#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
+#: src/anduinos_store/window.py:361 src/anduinos_store/window.py:543
 msgid "Cancel active task"
 msgstr "Anulează sarcina activă"
 
-#: src/anduinos_store/window.py:446
+#: src/anduinos_store/window.py:457
 msgid "Toggle Sidebar"
 msgstr "Comută bara laterală"
 
-#: src/anduinos_store/window.py:463
+#: src/anduinos_store/window.py:474
 msgid "Search Flathub apps or Windows software..."
 msgstr "Caută aplicații Flathub sau programe Windows..."
 
-#: src/anduinos_store/window.py:465
+#: src/anduinos_store/window.py:476
 msgid "Search Flathub apps..."
 msgstr "Caută aplicații Flathub..."
 
-#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
+#: src/anduinos_store/window.py:571 src/anduinos_store/window.py:603
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s descărcări · %(verified)s verificate"
 
-#: src/anduinos_store/window.py:567
+#: src/anduinos_store/window.py:578
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s aplicații"
 
-#: src/anduinos_store/window.py:612
+#: src/anduinos_store/window.py:623
 msgid "System Apps Manager is not installed."
 msgstr "Managerul de aplicații de sistem nu este instalat."
 
-#: src/anduinos_store/window.py:681
+#: src/anduinos_store/window.py:692
 msgid "Search"
 msgstr "Căutare"
 
-#: src/anduinos_store/window.py:696
+#: src/anduinos_store/window.py:707
 msgid "No matching Flathub apps"
 msgstr "Nicio aplicație Flathub potrivită"
 
-#: src/anduinos_store/window.py:698
-msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
-msgstr "Încearcă un alt nume sau caută o aplicație Windows precum Photoshop, Notepad++, CPU-Z, IDM sau 7-Zip."
+#: src/anduinos_store/window.py:709
+msgid ""
+"Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
+"IDM, or 7-Zip."
+msgstr ""
+"Încearcă un alt nume sau caută o aplicație Windows precum Photoshop, Notepad+"
+"+, CPU-Z, IDM sau 7-Zip."
 
-#: src/anduinos_store/window.py:704
+#: src/anduinos_store/window.py:715
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 rezultat pentru „%(query)s”"
 
-#: src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:717
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d rezultate pentru „%(query)s”"
 
-#: src/anduinos_store/window.py:736
+#: src/anduinos_store/window.py:747
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Cauți o aplicație Windows similară cu „%s”?"
 
-#: src/anduinos_store/window.py:746
+#: src/anduinos_store/window.py:757
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Aplicație Linux nativă pe Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:754
+#: src/anduinos_store/window.py:765
 msgid "Inspect"
 msgstr "Verifică"
 
-#: src/anduinos_store/window.py:818
-msgid "Ranked by Flathub Popularity"
-msgstr "Clasate după popularitatea pe Flathub"
+#: src/anduinos_store/window.py:846
+msgid ""
+"Companion integration connects here once the companion service is active."
+msgstr ""
+"Integrarea cu serviciul companion se conectează aici odată ce serviciul este "
+"activ."
 
-#: src/anduinos_store/window.py:820
-msgid "Top Picks"
-msgstr "Recomandări de top"
-
-#: src/anduinos_store/window.py:841
-msgid "Companion integration connects here once the companion service is active."
-msgstr "Integrarea cu serviciul companion se conectează aici odată ce serviciul este activ."
-
-#: src/anduinos_store/window.py:930
+#: src/anduinos_store/window.py:935
 msgid "Could not refresh system apps."
 msgstr "Nu s-au putut reîmprospăta aplicațiile de sistem."
 
-#: src/anduinos_store/window.py:936
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Nu s-a putut deschide Aplicații de sistem: %s"
 
-#: src/anduinos_store/window.py:941
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Se deschide %s în Aplicații de sistem..."
 
-#: src/anduinos_store/window.py:943
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Nu s-a putut deschide %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
-#: src/anduinos_store/window.py:1155
+#: src/anduinos_store/window.py:985 src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1160
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Se anulează %s..."
 
-#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
+#: src/anduinos_store/window.py:997 src/anduinos_store/window.py:1005
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s este deja în coadă"
 
-#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#: src/anduinos_store/window.py:999 src/anduinos_store/window.py:1007
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s adăugat în coadă — fă clic în stânga jos pentru a gestiona coada"
 
-#: src/anduinos_store/window.py:1032
+#: src/anduinos_store/window.py:1037
 #, python-format
 msgid "Launching %s..."
 msgstr "Se lansează %s..."
 
-#: src/anduinos_store/window.py:1034
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Nu s-a putut lansa %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1044
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Dezinstalezi %s?"
 
-#: src/anduinos_store/window.py:1040
+#: src/anduinos_store/window.py:1045
 #, python-format
-msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
-msgstr "Aceasta va elimina %(app)s din sistem. Fișierele și configurările tale personale rămân în siguranță."
+msgid ""
+"This will remove %(app)s from your system. Your personal files and "
+"configuration are kept safe."
+msgstr ""
+"Aceasta va elimina %(app)s din sistem. Fișierele și configurările tale "
+"personale rămân în siguranță."
 
-#: src/anduinos_store/window.py:1081
+#: src/anduinos_store/window.py:1086
 msgid "Could not check for updates — check your network"
 msgstr "Nu s-au putut verifica actualizările — verifică rețeaua"
 
-#: src/anduinos_store/window.py:1089
+#: src/anduinos_store/window.py:1094
 msgid "All Flatpak apps are up to date"
 msgstr "Toate aplicațiile Flatpak sunt la zi"
 
-#: src/anduinos_store/window.py:1091
+#: src/anduinos_store/window.py:1096
 msgid "1 Flatpak update available"
 msgstr "1 actualizare Flatpak disponibilă"
 
-#: src/anduinos_store/window.py:1093
+#: src/anduinos_store/window.py:1098
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d actualizări Flatpak disponibile"
 
-#: src/anduinos_store/window.py:1100
+#: src/anduinos_store/window.py:1105
 msgid "Flatpak update is already in progress"
 msgstr "O actualizare Flatpak este deja în desfășurare"
 
-#: src/anduinos_store/window.py:1118
+#: src/anduinos_store/window.py:1123
 #, python-format
 msgid "%d queued"
 msgstr "%d în coadă"
 
-#: src/anduinos_store/window.py:1183
+#: src/anduinos_store/window.py:1188
 #, python-format
 msgid "Cancelled %s"
 msgstr "Anulat: %s"
 
-#: src/anduinos_store/window.py:1187
+#: src/anduinos_store/window.py:1192
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s a eșuat: %(err)s"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1229
 #, python-format
 msgid "Installed %s"
 msgstr "Instalat: %s"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1231
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Dezinstalat: %s"
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1233
 #, python-format
 msgid "Updated %s"
 msgstr "Actualizat: %s"
 
-#: src/anduinos_store/window.py:1231
+#: src/anduinos_store/window.py:1236
 msgid "All Flatpak apps updated"
 msgstr "Toate aplicațiile Flatpak au fost actualizate"
 
-#: src/anduinos_store/window.py:1275
+#: src/anduinos_store/window.py:1280
 msgid "This application"
 msgstr "Această aplicație"
 
-#: src/anduinos_store/window.py:1277
+#: src/anduinos_store/window.py:1282
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
-msgstr "%s este o aplicație de sistem. Instalați Managerul de aplicații de sistem pentru a o gestiona."
+msgstr ""
+"%s este o aplicație de sistem. Instalați Managerul de aplicații de sistem "
+"pentru a o gestiona."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1288
 #, python-format
 msgid "Install %s?"
 msgstr "Instalezi %s?"
 
-#: src/anduinos_store/window.py:1284
+#: src/anduinos_store/window.py:1289
 #, python-format
-msgid "Install this Flatpak package from %s into the system Flatpak installation?"
-msgstr "Instalezi acest pachet Flatpak din %s în instalarea Flatpak a sistemului?"
+msgid ""
+"Install this Flatpak package from %s into the system Flatpak installation?"
+msgstr ""
+"Instalezi acest pachet Flatpak din %s în instalarea Flatpak a sistemului?"
 
 #~ msgid "All Work & Office →"
 #~ msgstr "Toate din Muncă și birou →"

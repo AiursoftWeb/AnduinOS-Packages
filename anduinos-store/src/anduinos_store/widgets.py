@@ -19,7 +19,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, GLib, Gtk, Pango
 
 from .engine import StoreEngine
 from .i18n import N_, _
-from .models import AppEntry, format_count
+from .models import AppEntry, format_count, format_license
 
 # (cat_key, translatable_label, symbolic_icon, translatable_portal_subtitle)
 CATEGORIES: tuple[tuple[str, str, str, str], ...] = (
@@ -778,3 +778,148 @@ def make_leaderboard_row(
     )
     row.append(act)
     return row
+
+
+def extract_appstream_blurb(app: AppEntry, *, prefer_rich: bool = True) -> str:
+    """Build a crisp AppStream summary/description blurb without leaving short summaries sparse."""
+    summary = " ".join((app.summary or "").split())
+    if not prefer_rich or len(summary) >= 34:
+        return summary or app.app_id
+    desc = (app.description or "").strip()
+    if desc:
+        first_para = ""
+        for raw_line in desc.splitlines():
+            cleaned = " ".join(raw_line.lstrip("•-* ").split())
+            if len(cleaned) >= 18:
+                first_para = cleaned
+                break
+        if first_para and summary and first_para.lower() != summary.lower():
+            if first_para.lower().startswith(summary.lower()):
+                return first_para
+            return f"{summary} — {first_para}"
+        if first_para and not summary:
+            return first_para
+    return summary or app.app_id
+
+
+def build_appstream_meta_line(app: AppEntry) -> str:
+    """Format concise AppStream developer / license / version metadata for showcase cards."""
+    parts: list[str] = []
+    dev = (app.developer or "").strip()
+    if dev:
+        parts.append(dev)
+    lic = format_license(app.license)
+    if lic and len(lic) <= 24:
+        parts.append(lic)
+    if len(parts) < 2 and app.version:
+        ver = app.version.strip()
+        parts.append(ver if ver.startswith("v") else f"v{ver}")
+    return " · ".join(parts[:2])
+
+
+def make_showcase_card(
+    engine: StoreEngine,
+    app: AppEntry,
+    *,
+    shot_w: int = 420,
+    shot_h: int = 196,
+    floating_badge: str = "",
+    floating_css: str = "poster-badge-floating",
+    secondary_badge: str = "",
+    summary_lines: int = 2,
+    show_meta_line: bool = True,
+    primary_action: bool = False,
+    on_open: Callable[[AppEntry], None],
+    on_action: Callable[[AppEntry], None],
+    active_progress: int | None = None,
+    task_status: str | None = None,
+) -> Gtk.Widget:
+    """Rich AppStream visual showcase card with 16:9 screenshot, multi-line blurb, and metadata."""
+    card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+    card.add_css_class("cinema-poster-card")
+    card.set_overflow(Gtk.Overflow.HIDDEN)
+    card.set_hexpand(True)
+
+    overlay = Gtk.Overlay()
+    overlay.set_child(
+        make_async_media_frame(engine, app, app.thumb_url, shot_w, shot_h, frameless=True)
+    )
+    attach_card_activation(overlay, lambda a=app: on_open(a))
+
+    if floating_badge:
+        badge = Gtk.Label(label=floating_badge)
+        badge.add_css_class(floating_css)
+        badge.set_halign(Gtk.Align.START)
+        badge.set_valign(Gtk.Align.START)
+        badge.set_margin_top(10)
+        badge.set_margin_start(10)
+        overlay.add_overlay(badge)
+
+    if secondary_badge:
+        sec_badge = Gtk.Label(label=secondary_badge)
+        sec_badge.add_css_class("poster-badge-floating")
+        sec_badge.set_halign(Gtk.Align.END)
+        sec_badge.set_valign(Gtk.Align.START)
+        sec_badge.set_margin_top(10)
+        sec_badge.set_margin_end(10)
+        overlay.add_overlay(sec_badge)
+
+    card.append(overlay)
+
+    footer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+    footer.add_css_class("poster-footer")
+    footer.set_vexpand(True)
+
+    inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
+    inner.set_margin_top(11)
+    inner.set_margin_bottom(12)
+    inner.set_margin_start(13)
+    inner.set_margin_end(13)
+
+    top_row = Gtk.Box(spacing=10)
+    info_click = Gtk.Box(spacing=10)
+    info_click.set_hexpand(True)
+    attach_card_activation(info_click, lambda a=app: on_open(a))
+    info_click.append(make_app_icon(app, 40))
+
+    title_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    title_col.set_hexpand(True)
+    title_col.set_valign(Gtk.Align.CENTER)
+
+    name_row = Gtk.Box(spacing=5)
+    name_row.append(ellipsize_label(app.name, css=["store-card-title"]))
+    if app.verified:
+        pub = app.verified_by or app.developer or _("Official Publisher")
+        name_row.append(make_verified_medal(14, _("Verified by %s") % pub))
+    title_col.append(name_row)
+
+    if show_meta_line:
+        meta_txt = build_appstream_meta_line(app)
+        if meta_txt:
+            title_col.append(ellipsize_label(meta_txt, css=["store-subtle"]))
+    info_click.append(title_col)
+    top_row.append(info_click)
+
+    top_row.append(
+        make_status_or_action_widget(
+            app,
+            on_action=on_action,
+            primary=primary_action,
+            active_progress=active_progress,
+            task_status=task_status,
+        )
+    )
+    inner.append(top_row)
+
+    blurb_box = Gtk.Box()
+    blurb_box.set_hexpand(True)
+    attach_card_activation(blurb_box, lambda a=app: on_open(a))
+    blurb = extract_appstream_blurb(app, prefer_rich=True)
+    blurb_lbl = ellipsize_label(blurb, lines=summary_lines, css=["store-card-summary"])
+    blurb_lbl.set_hexpand(True)
+    blurb_box.append(blurb_lbl)
+    inner.append(blurb_box)
+
+    footer.append(inner)
+    card.append(footer)
+    return card

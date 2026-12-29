@@ -26,6 +26,7 @@ from .i18n import _
 from .installed_page import InstalledPageBuilder
 from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, SystemAppItem, format_count
 from .queue_dialog import DownloadQueueDialog
+from .showcase_page import ShowcasePageBuilder
 from .system_apps_page import SystemAppsPageBuilder
 from .theme import apply_store_theme, set_window_category_tint
 from .transactions import FlatpakTask, FlatpakTransactionQueue, parse_incoming_target
@@ -112,6 +113,16 @@ class StoreWindow(Adw.ApplicationWindow):
             on_scroll_to_widget=self._scroll_to_widget,
             get_active_progress=self.tx_queue.get_progress,
             get_task_status=self.tx_queue.get_status,
+        )
+
+        self.showcase_builder = ShowcasePageBuilder(
+            self.engine,
+            on_open_app=self.open_app_detail,
+            on_quick_action=self._on_quick_action,
+            on_select_nav=self.select_nav,
+            get_active_progress=self.tx_queue.get_progress,
+            get_task_status=self.tx_queue.get_status,
+            on_slide_changed=self._index_progress_pills,
         )
 
         self.charts_builder = ChartsPageBuilder(
@@ -805,7 +816,7 @@ class StoreWindow(Adw.ApplicationWindow):
             col = next((c for c in CURATED_COLLECTIONS if c["id"] == cid), None)
             if col is not None:
                 self.page_title_lbl.set_text(_(col["title"]))
-                self.discover_builder.populate_collection_page(self.content_box, col)
+                self.showcase_builder.populate_collection(self.content_box, col)
             else:
                 self.select_nav("discover")
         elif self.current_nav.startswith("cat:"):
@@ -814,17 +825,11 @@ class StoreWindow(Adw.ApplicationWindow):
             label = label_map.get(ck, ck.title())
             self.page_title_lbl.set_text(label)
             apps = self.engine.get_category_apps(ck, limit=36)
-            live_tag = (
-                _("Ranked by Flathub Popularity")
-                if ck in self.engine.category_live_order
-                else _("Top Picks")
-            )
-            self.content_box.append(
-                self.discover_builder.build_3col_section(
-                    f"{label} · {live_tag}",
-                    apps,
-                    show_monthly=True,
-                )
+            self.showcase_builder.populate_category(
+                self.content_box,
+                ck,
+                apps,
+                is_live_ranked=(ck in self.engine.category_live_order),
             )
         elif self.current_nav == "system_apps" and self.companions.apt_apps_manager:
             self.page_title_lbl.set_text(_("System Apps"))
