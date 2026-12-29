@@ -178,7 +178,9 @@ impl ProfilesView {
         // 3. Profiles list
         let profiles_group = adw::PreferencesGroup::builder()
             .title(i18n("Application Profiles"))
-            .description(i18n("Allow applications with predefined rules."))
+            .description(i18n(
+                "Enabling a preset allows inbound traffic on its ports from all networks.",
+            ))
             .build();
         page.add(&profiles_group);
 

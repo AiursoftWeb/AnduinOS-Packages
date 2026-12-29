@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "Salli"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "Salli sovellukset, joilla on ennalta määritellyt säännöt."
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "Esiasetuksen ottaminen käyttöön sallii saapuvan liikenteen sen portteihin kaikista verkoista."
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -432,10 +432,6 @@ msgstr "Unixin yleinen tulostusjärjestelmän palvelin"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "Jatkuva tiedostojen synkronointi"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "Docker-säiliön ajoajan API"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

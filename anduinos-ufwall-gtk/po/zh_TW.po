@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "允許"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "允許具有預先定義規則的應用程式。"
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "開啟預設將面向所有網路放行對應的連入連接埠。"
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -430,10 +430,6 @@ msgstr "Common UNIX Printing System 伺服器"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "持續檔案同步"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "Docker 容器執行階段 API"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "Consenti"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "Consenti le applicazioni con regole predefinite."
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "L’attivazione di un profilo predefinito consente il traffico in ingresso sulle sue porte da tutte le reti."
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -438,10 +438,6 @@ msgstr "Server del Common UNIX Printing System"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "Sincronizzazione continua dei file"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "API runtime dei container Docker"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"

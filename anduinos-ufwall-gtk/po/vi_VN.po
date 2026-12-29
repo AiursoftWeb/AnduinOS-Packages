@@ -47,8 +47,8 @@ msgid "Allow"
 msgstr "Cho phép"
 
 #: src/views/profiles_view.rs:77
-msgid "Allow applications with predefined rules."
-msgstr "Cho phép các ứng dụng với các quy tắc được xác định trước."
+msgid "Enabling a preset allows inbound traffic on its ports from all networks."
+msgstr "Bật cấu hình sẵn sẽ cho phép lưu lượng đến trên các cổng tương ứng từ mọi mạng."
 
 #: src/views/profiles_view.rs:76
 msgid "Application Profiles"
@@ -432,10 +432,6 @@ msgstr "Máy chủ Common UNIX Printing System"
 #: data/app_profiles/syncthing:3
 msgid "Continuous file synchronization"
 msgstr "Đồng bộ hóa tệp liên tục"
-
-#: data/app_profiles/docker:3
-msgid "Docker container runtime API"
-msgstr "Giao diện lập trình ứng dụng thời gian chạy container Docker"
 
 #: data/app_profiles/dns:3
 msgid "Domain Name System server"
