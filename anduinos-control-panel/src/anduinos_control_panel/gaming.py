@@ -707,7 +707,7 @@ def create_gaming_window(owner):
             gm_group.add(self.gm_tip_row)
             page2.append(gm_group)
 
-            tuning_group = Adw.PreferencesGroup(
+            self.tuning_group = Adw.PreferencesGroup(
                 title=_esc(_("Performance Tuning")),
                 description=_esc(
                     _(
@@ -730,7 +730,7 @@ def create_gaming_window(owner):
             self.split_lock_switch.connect(
                 "notify::active", self._on_split_lock_toggled
             )
-            tuning_group.add(self.split_lock_switch)
+            self.tuning_group.add(self.split_lock_switch)
 
             self.uresourced_row = Adw.ActionRow(
                 title=_esc(_("Foreground Resource Protection")),
@@ -744,8 +744,8 @@ def create_gaming_window(owner):
             self.uresourced_row.add_suffix(self.uresourced_icon)
             self.uresourced_pill = self._make_pill()
             self.uresourced_row.add_suffix(self.uresourced_pill)
-            tuning_group.add(self.uresourced_row)
-            page2.append(tuning_group)
+            self.tuning_group.add(self.uresourced_row)
+            page2.append(self.tuning_group)
 
             self.view_stack.add_titled_with_icon(
                 page2_scroll,
@@ -1188,9 +1188,24 @@ def create_gaming_window(owner):
                     )
 
                 # 5. Split-lock & uresourced
-                self.split_lock_switch.set_visible(
-                    state.is_x86_64 or state.split_lock_supported
-                )
+                show_split_lock = state.is_x86_64 or state.split_lock_supported
+                self.split_lock_switch.set_visible(show_split_lock)
+                if show_split_lock:
+                    self.tuning_group.set_description(
+                        _esc(
+                            _(
+                                "Optional system-level optimizations managed via reversible configuration files."
+                            )
+                        )
+                    )
+                else:
+                    self.tuning_group.set_description(
+                        _esc(
+                            _(
+                                "System-level resource prioritization for active games and desktop sessions."
+                            )
+                        )
+                    )
                 if state.split_lock_supported:
                     self.split_lock_switch.set_subtitle(
                         _esc(
