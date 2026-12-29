@@ -216,12 +216,8 @@ msgstr "Asennetaanko %s?"
 
 #: src/anduinos_control_panel/app.py:1462
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
-msgstr ""
-"Suositeltua komponenttia ei ole asennettu: %s. Voit asentaa sen nyt "
-"uudelleen."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
+msgstr "Suositeltua komponenttia ei ole asennettu: %s. Voit asentaa sen nyt uudelleen."
 
 #: src/anduinos_control_panel/app.py:1467
 #: src/anduinos_control_panel/app.py:1599
@@ -335,9 +331,7 @@ msgstr "Käynnistysvalikko"
 
 #: src/anduinos_control_panel/app.py:1681
 msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"Valitse, kuinka kauan käynnistysvalikko odottaa ennen oletusjärjestelmän "
-"käynnistämistä."
+msgstr "Valitse, kuinka kauan käynnistysvalikko odottaa ennen oletusjärjestelmän käynnistämistä."
 
 #: src/anduinos_control_panel/app.py:1686
 msgid "Default operating system"
@@ -401,12 +395,8 @@ msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Valitse GRUB-valikon ja käynnistyslogon koko."
 
 #: src/anduinos_control_panel/app.py:1754
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"Suuri tarkkuus voi tehdä valikon tekstistä pientä 4K-näytöillä; näytön "
-"alkuperäinen tarkkuus ei välttämättä ole käytettävissä käynnistettäessä."
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "Suuri tarkkuus voi tehdä valikon tekstistä pientä 4K-näytöillä; näytön alkuperäinen tarkkuus ei välttämättä ole käytettävissä käynnistettäessä."
 
 #: src/anduinos_control_panel/app.py:1758
 msgid "Display mode"
@@ -436,8 +426,7 @@ msgstr "Käynnistä uudelleen käynnistyslataimen valikkoon"
 #: src/anduinos_control_panel/app.py:1785
 #: src/anduinos_control_panel/app.py:1797
 msgid "Open the boot loader menu once on the next restart."
-msgstr ""
-"Avaa käynnistyslataimen valikko kerran seuraavassa uudelleenkäynnistyksessä."
+msgstr "Avaa käynnistyslataimen valikko kerran seuraavassa uudelleenkäynnistyksessä."
 
 #: src/anduinos_control_panel/app.py:1803
 #: src/anduinos_control_panel/app.py:1817
@@ -446,12 +435,8 @@ msgstr "Käynnistä uudelleen UEFI-laiteohjelmiston asetuksiin"
 
 #: src/anduinos_control_panel/app.py:1805
 #: src/anduinos_control_panel/app.py:1819
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
-msgstr ""
-"Avaa emolevyn UEFI-asetukset seuraavassa uudelleenkäynnistyksessä. Ei avaa "
-"GRUB-palautusvalikkoa."
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+msgstr "Avaa emolevyn UEFI-asetukset seuraavassa uudelleenkäynnistyksessä. Ei avaa GRUB-palautusvalikkoa."
 
 #: src/anduinos_control_panel/app.py:1852
 #: src/anduinos_control_panel/app.py:3128
@@ -490,9 +475,7 @@ msgstr "Ei käytettävissä"
 
 #: src/anduinos_control_panel/app.py:1881
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
-msgstr ""
-"Ei tueta, kun /boot/grub sijaitsee Btrfs-, salatulla tai LVM-"
-"tallennustilalla."
+msgstr "Ei tueta, kun /boot/grub sijaitsee Btrfs-, salatulla tai LVM-tallennustilalla."
 
 #: src/anduinos_control_panel/app.py:1901
 #: src/anduinos_control_panel/app.py:1902
@@ -518,74 +501,41 @@ msgstr "Piilotettu"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
-msgstr ""
-"Keskeytynyt käynnistys havaittiin. Seuraavalla käynnistyksellä näytetään "
-"palautusvalikko %d sekunnin ajan."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr "Keskeytynyt käynnistys havaittiin. Seuraavalla käynnistyksellä näytetään palautusvalikko %d sekunnin ajan."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
-msgstr ""
-"Aktiivinen ajurin turvallisuuskäytäntö edellyttää näkyvää käynnistysvalikkoa "
-"vähintään %d sekunnin ajan."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr "Aktiivinen ajurin turvallisuuskäytäntö edellyttää näkyvää käynnistysvalikkoa vähintään %d sekunnin ajan."
 
 #: src/anduinos_control_panel/app.py:1967
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"Aiempi todellinen odotusaikasi säilytettiin päivityksen jälkeen. Vahvista "
-"valintasi valitsemalla Automaattinen tai tietty odotusaika."
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "Aiempi todellinen odotusaikasi säilytettiin päivityksen jälkeen. Vahvista valintasi valitsemalla Automaattinen tai tietty odotusaika."
 
 #: src/anduinos_control_panel/app.py:1973
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"Järjestelmäsi käyttää vakio-GRUB-käynnistyslatainta. Vaihda AnduinOS-"
-"käynnistyslataimeen kohdassa Turvallisesti käynnistetty -tila käyttääksesi "
-"yhtenäistä automaattista käynnistyskäytäntöä."
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Järjestelmäsi käyttää vakio-GRUB-käynnistyslatainta. Vaihda AnduinOS-käynnistyslataimeen kohdassa Turvallisesti käynnistetty -tila käyttääksesi yhtenäistä automaattista käynnistyskäytäntöä."
 
 #: src/anduinos_control_panel/app.py:1979
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
-msgstr ""
-"Levyllä olevat käynnistysasetustiedostot ovat muuttuneet, eikä niitä ole "
-"vielä otettu käyttöön käynnistysvalikossa."
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+msgstr "Levyllä olevat käynnistysasetustiedostot ovat muuttuneet, eikä niitä ole vielä otettu käyttöön käynnistysvalikossa."
 
 #: src/anduinos_control_panel/app.py:1989
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa "
-"käynnistyksessä eikä muita käyttöjärjestelmiä voi valita GRUBista."
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa käynnistyksessä eikä muita käyttöjärjestelmiä voi valita GRUBista."
 
 #: src/anduinos_control_panel/app.py:1995
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa "
-"käynnistyksessä. Automaattinen käynnistysvirheen tunnistus ei ole "
-"käytettävissä tällä tallennusasettelulla."
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa käynnistyksessä. Automaattinen käynnistysvirheen tunnistus ei ole käytettävissä tällä tallennusasettelulla."
 
 #: src/anduinos_control_panel/app.py:2001
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
-msgstr ""
-"0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa "
-"käynnistyksessä."
+msgstr "0 sekunnin asetuksella käynnistysvalikko ohitetaan normaalissa käynnistyksessä."
 
 #: src/anduinos_control_panel/app.py:2098
 msgid "Only operating systems already in the boot menu are listed."
-msgstr ""
-"Luettelossa näytetään vain käynnistysvalikossa jo olevat käyttöjärjestelmät."
+msgstr "Luettelossa näytetään vain käynnistysvalikossa jo olevat käyttöjärjestelmät."
 
 #: src/anduinos_control_panel/app.py:2101
 msgid "No supported operating systems were found in the boot menu."
@@ -615,9 +565,7 @@ msgstr "Päivitetään käynnistysvalikkoa…"
 
 #: src/anduinos_control_panel/app.py:2217
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Käynnistysasetukset päivitetty. Muutos tulee voimaan seuraavassa "
-"käynnistyksessä."
+msgstr "Käynnistysasetukset päivitetty. Muutos tulee voimaan seuraavassa käynnistyksessä."
 
 #: src/anduinos_control_panel/app.py:2220
 msgid "Boot settings updated"
@@ -632,18 +580,8 @@ msgid "Bootloader Upgrade Recommended"
 msgstr "Käynnistyslataimen päivitystä suositellaan"
 
 #: src/anduinos_control_panel/app.py:2277
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"Tämä tietokone käyttää yhä vanhaa Ubuntu-käynnistyslataajaa, jota ei enää "
-"suositella AnduinOS:lle. Alkuperäisen Ubuntu-käynnistyslataimen "
-"päivityksissä on rajoituksia, kuten Btrfs-käynnistystuen poistuminen "
-"tulevissa julkaisuissa. Vaihda AnduinOS-käynnistyslataimeen Ajurikeskuksessa "
-"pitääksesi järjestelmäsi valmiina tulevia päivityksiä varten."
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Tämä tietokone käyttää yhä vanhaa Ubuntu-käynnistyslataajaa, jota ei enää suositella AnduinOS:lle. Alkuperäisen Ubuntu-käynnistyslataimen päivityksissä on rajoituksia, kuten Btrfs-käynnistystuen poistuminen tulevissa julkaisuissa. Vaihda AnduinOS-käynnistyslataimeen Ajurikeskuksessa pitääksesi järjestelmäsi valmiina tulevia päivityksiä varten."
 
 #: src/anduinos_control_panel/app.py:2287
 msgid "Learn why this upgrade is recommended"
@@ -672,12 +610,8 @@ msgid "Bottles"
 msgstr "Bottles"
 
 #: src/anduinos_control_panel/app.py:2415
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Suorita Windows-sovelluksia Wineen ja Bottlesiin perustuvissa eristetyissä "
-"yhteensopivuusympäristöissä."
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Suorita Windows-sovelluksia Wineen ja Bottlesiin perustuvissa eristetyissä yhteensopivuusympäristöissä."
 
 #: src/anduinos_control_panel/app.py:2420
 msgid "Install Bottles"
@@ -748,12 +682,8 @@ msgid "Factory Reset Is Not Available"
 msgstr "Tehdasasetusten palautus ei ole käytettävissä"
 
 #: src/anduinos_control_panel/app.py:2602
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Tämä järjestelmä ei tue tehdasasetusten palautusta. Asenna AnduinOS "
-"uudelleen ja ota toiminto käyttöön valitsemalla Btrfs-tiedostojärjestelmä."
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Tämä järjestelmä ei tue tehdasasetusten palautusta. Asenna AnduinOS uudelleen ja ota toiminto käyttöön valitsemalla Btrfs-tiedostojärjestelmä."
 
 #: src/anduinos_control_panel/app.py:2618
 #: src/anduinos_control_panel/topics.py:439
@@ -765,12 +695,8 @@ msgid "Flatseal"
 msgstr "Flatseal"
 
 #: src/anduinos_control_panel/app.py:2639
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Tarkista ja hallitse, mihin tiedostoihin, laitteisiin, verkkoyhteyksiin ja "
-"palveluihin Flatpak-sovellukset voivat päästä käsiksi."
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Tarkista ja hallitse, mihin tiedostoihin, laitteisiin, verkkoyhteyksiin ja palveluihin Flatpak-sovellukset voivat päästä käsiksi."
 
 #: src/anduinos_control_panel/app.py:2644
 msgid "Install Flatseal"
@@ -809,13 +735,8 @@ msgid "Offline Voice Typing"
 msgstr "Äänikirjoitus ilman verkkoyhteyttä"
 
 #: src/anduinos_control_panel/app.py:2856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Paina Super + H ja sanele tekstiä selaimiin, muokkaimiin, "
-"viestisovelluksiin, päätteisiin ja muihin sovelluksiin. Äänitiedot pysyvät "
-"tällä tietokoneella."
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Paina Super + H ja sanele tekstiä selaimiin, muokkaimiin, viestisovelluksiin, päätteisiin ja muihin sovelluksiin. Äänitiedot pysyvät tällä tietokoneella."
 
 #: src/anduinos_control_panel/app.py:2861
 msgid "Private by default"
@@ -830,11 +751,8 @@ msgid "About 140 MB to download"
 msgstr "Noin 140 Mt latausta"
 
 #: src/anduinos_control_panel/app.py:2869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
-msgstr ""
-"Sisältää monikielisen Base-mallin; valinnaisia malleja on saatavilla "
-"myöhemmin"
+msgid "Includes the multilingual Base model; optional models are available later"
+msgstr "Sisältää monikielisen Base-mallin; valinnaisia malleja on saatavilla myöhemmin"
 
 #: src/anduinos_control_panel/app.py:2878
 #: src/anduinos_control_panel/prediction_settings.py:179
@@ -850,12 +768,8 @@ msgid "Preparing Voice Typing installation…"
 msgstr "Valmistellaan äänikirjoituksen asennusta…"
 
 #: src/anduinos_control_panel/app.py:3012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Asennettu. Kirjaudu kerran ulos ja takaisin sisään ja aloita sitten "
-"äänikirjoitus painamalla Super + H."
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Asennettu. Kirjaudu kerran ulos ja takaisin sisään ja aloita sitten äänikirjoitus painamalla Super + H."
 
 #: src/anduinos_control_panel/app.py:3016
 msgid "Open Settings"
@@ -875,12 +789,8 @@ msgid "Why AI"
 msgstr "Why AI"
 
 #: src/anduinos_control_panel/app.py:3074
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"Suorita Why AI -avustaja tällä tietokoneella. Malli ja suoritusympäristö "
-"asennetaan vain, kun tämä vaihtoehto on käytössä."
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "Suorita Why AI -avustaja tällä tietokoneella. Malli ja suoritusympäristö asennetaan vain, kun tämä vaihtoehto on käytössä."
 
 #: src/anduinos_control_panel/app.py:3079
 msgid "Install on-device AI"
@@ -970,8 +880,7 @@ msgstr "Järjestelmän valmius"
 
 #: src/anduinos_control_panel/gaming.py:472
 msgid "Core graphics, controller permissions, and kernel features for gaming."
-msgstr ""
-"Ydinalgrafiikka, ohjainten käyttöoikeudet ja ytimen ominaisuudet pelaamiseen."
+msgstr "Ydinalgrafiikka, ohjainten käyttöoikeudet ja ytimen ominaisuudet pelaamiseen."
 
 #: src/anduinos_control_panel/gaming.py:478
 msgid "Graphics & GPU"
@@ -1006,12 +915,8 @@ msgstr "Alustat ja työkalut"
 
 #: src/anduinos_control_panel/gaming.py:569
 #: src/anduinos_control_panel/gaming.py:1071
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Eristetyt Flatpak-sovellukset sisältävät omat 32-bittiset "
-"grafiikkakirjastonsa muuttamatta järjestelmäpaketteja."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Eristetyt Flatpak-sovellukset sisältävät omat 32-bittiset grafiikkakirjastonsa muuttamatta järjestelmäpaketteja."
 
 #: src/anduinos_control_panel/gaming.py:575
 #: src/anduinos_control_panel/gaming.py:1354
@@ -1020,20 +925,12 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr ""
-"Virallinen Steam-asiakasohjelma Flathubin kautta sisäänrakennetuilla 32-"
-"bittisillä Vulkan- ja GPU-ajureilla."
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "Steam-asiakas Flathubin kautta sisäänrakennetuilla 32-bittisillä Vulkan- ja grafiikkakirjastoilla."
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"Suorita erillisiä Windows-pelejä ja käynnistimiä eristetyissä "
-"yhteensopivuusympäristöissä."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "Suorita erillisiä Windows-pelejä ja käynnistimiä eristetyissä yhteensopivuusympäristöissä."
 
 #: src/anduinos_control_panel/gaming.py:615
 #: src/anduinos_control_panel/gaming.py:1372
@@ -1042,8 +939,7 @@ msgstr "ProtonUp-Qt"
 
 #: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
-msgstr ""
-"Asenna ja hallitse yhteisön GE-Proton- ja Wine-yhteensopivuusversioita."
+msgstr "Asenna ja hallitse yhteisön GE-Proton- ja Wine-yhteensopivuusversioita."
 
 #: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
@@ -1055,14 +951,8 @@ msgid "Game Mode"
 msgstr "Pelitila"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode käyttää korkean suorituskyvyn suoritinajoitusta, I/O-"
-"prioriteettia ja näytönsäästäjän estoa pelin ollessa käynnissä ilman "
-"taustakuormaa lepotilassa."
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode käyttää korkean suorituskyvyn suoritinajoitusta, I/O-prioriteettia ja näytönsäästäjän estoa pelin ollessa käynnissä ilman taustakuormaa lepotilassa."
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1074,12 +964,8 @@ msgstr "Miten pelit aktivoivat GameModen"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Flatpak-Steam yhdistää automaattisesti työpöydän GameMode-portaalin kautta. "
-"Aseta muissa käynnistimissä käynnistysasetukseksi gamemoderun %command%."
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Flatpak-Steam yhdistää automaattisesti työpöydän GameMode-portaalin kautta. Aseta muissa käynnistimissä käynnistysasetukseksi gamemoderun %command%."
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1087,12 +973,8 @@ msgstr "Suorituskyvyn säätö"
 
 #: src/anduinos_control_panel/gaming.py:714
 #: src/anduinos_control_panel/gaming.py:1197
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
-msgstr ""
-"Valinnaiset järjestelmätason optimoinnit, joita hallitaan palautettavilla "
-"asetustiedostoilla."
+msgid "Optional system-level optimizations managed via reversible configuration files."
+msgstr "Valinnaiset järjestelmätason optimoinnit, joita hallitaan palautettavilla asetustiedostoilla."
 
 #: src/anduinos_control_panel/gaming.py:720
 msgid "Disable Intel split-lock throttling (Not recommended)"
@@ -1100,16 +982,8 @@ msgstr "Poista Intel split-lock -rajoitus käytöstä (ei suositella)"
 
 #: src/anduinos_control_panel/gaming.py:723
 #: src/anduinos_control_panel/gaming.py:1213
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"Hyöty: korjaa voimakkaan nykimisen joissakin vanhemmissa Windows- ja Proton-"
-"peleissä Intel-suorittimilla. Haitta: poistaa ytimen väylälukituksen "
-"rajoituksen, jolloin viallinen tai epäluotettava sovellus voi hetkellisesti "
-"hidastaa koko järjestelmää (kernel.split_lock_mitigate=0)."
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "Hyöty: korjaa voimakkaan nykimisen joissakin vanhemmissa Windows- ja Proton-peleissä Intel-suorittimilla. Haitta: poistaa ytimen väylälukituksen rajoituksen, jolloin viallinen tai epäluotettava sovellus voi hetkellisesti hidastaa koko järjestelmää (kernel.split_lock_mitigate=0)."
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1125,13 +999,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "Asenna NVIDIA-näytönohjainajuri"
 
 #: src/anduinos_control_panel/gaming.py:901
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"NVIDIA GPU käyttää tällä hetkellä avoimen lähdekoodin nouveau-perusajuria. "
-"Asenna suositeltu ajuri Ajurikeskuksessa täyden pelisuorituskyvyn "
-"saavuttamiseksi."
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "NVIDIA GPU käyttää tällä hetkellä avoimen lähdekoodin nouveau-perusajuria. Asenna suositeltu ajuri Ajurikeskuksessa täyden pelisuorituskyvyn saavuttamiseksi."
 
 #: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
@@ -1142,22 +1011,15 @@ msgid "Controller Permissions Missing"
 msgstr "Ohjaimen käyttöoikeudet puuttuvat"
 
 #: src/anduinos_control_panel/gaming.py:916
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"steam-devices-udev-sääntöpaketti poistettiin. Asenna se uudelleen "
-"palauttaaksesi plug-and-play-käytön PlayStation-, Nintendo- ja kolmannen "
-"osapuolen ohjaimille."
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "steam-devices-udev-sääntöpaketti poistettiin. Asenna se uudelleen palauttaaksesi plug-and-play-käytön PlayStation-, Nintendo- ja kolmannen osapuolen ohjaimille."
 
 #: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "Valmis pelaamiseen"
 
 #: src/anduinos_control_panel/gaming.py:929
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
 msgstr "Grafiikka, ohjaintuki ja ytimen suorituskykyoptimoinnit ovat käytössä."
 
 #: src/anduinos_control_panel/gaming.py:933
@@ -1169,12 +1031,8 @@ msgid "Install Steam"
 msgstr "Asenna Steam"
 
 #: src/anduinos_control_panel/gaming.py:950
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"NVIDIA GPU havaittu avoimen lähdekoodin nouveau-ajurilla — asenna suositeltu "
-"ajuri täyden Vulkan-suorituskyvyn saavuttamiseksi."
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "NVIDIA GPU havaittu avoimen lähdekoodin nouveau-ajurilla — asenna suositeltu ajuri täyden Vulkan-suorituskyvyn saavuttamiseksi."
 
 #: src/anduinos_control_panel/gaming.py:963
 #, python-format
@@ -1191,23 +1049,16 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "PlayStation-, Nintendo Switch-, 8BitDo-, Valve- ja VR-ohjaimet (%s)."
 
 #: src/anduinos_control_panel/gaming.py:999
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"steam-devices ei ole asennettuna. Pääkäyttäjätön pääsy raakoihin HID-"
-"ohjaimiin ja kohteeseen /dev/uinput ei välttämättä ole käytettävissä."
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "steam-devices ei ole asennettuna. Pääkäyttäjätön pääsy raakoihin HID-ohjaimiin ja kohteeseen /dev/uinput ei välttämättä ole käytettävissä."
 
 #: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "Parannettu Bluetooth- ja tärinäajuri (xpadneo) on asennettu."
 
 #: src/anduinos_control_panel/gaming.py:1026
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
-msgstr ""
-"Valinnainen parannettu Bluetooth- ja tärinätuki langattomille Xbox-"
-"ohjaimille."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgstr "Valinnainen parannettu Bluetooth- ja tärinätuki langattomille Xbox-ohjaimille."
 
 #: src/anduinos_control_panel/gaming.py:1031
 msgid "Optional"
@@ -1235,56 +1086,32 @@ msgid "Partial"
 msgstr "Osittainen"
 
 #: src/anduinos_control_panel/gaming.py:1079
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
-msgstr ""
-"Steam, Bottles ja ProtonUp-Qt on tällä hetkellä julkaistu Flathubissa vain "
-"x86_64-arkkitehtuurille."
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr "Steam, Bottles ja ProtonUp-Qt on tällä hetkellä julkaistu Flathubissa vain x86_64-arkkitehtuurille."
 
 #: src/anduinos_control_panel/gaming.py:1107
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"Asentaa natiivin 64-bittisen gamemoden (ei i386) ja lisää tilisi gamemode-"
-"ryhmään. Kirjaudu kerran ulos asennuksen jälkeen suorittimen "
-"taajuusohjauksen oikeuksien aktivoimiseksi."
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Asentaa natiivin 64-bittisen gamemoden (ei i386) ja lisää tilisi gamemode-ryhmään. Kirjaudu kerran ulos asennuksen jälkeen suorittimen taajuusohjauksen oikeuksien aktivoimiseksi."
 
 #: src/anduinos_control_panel/gaming.py:1111
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"Asentaa GameModen ja lisää tilisi gamemode-ryhmään. Kirjaudu ulos kerran "
-"asennuksen jälkeen ottaaksesi suorittimen tehonhallintaoikeudet käyttöön."
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Asentaa GameModen ja lisää tilisi gamemode-ryhmään. Kirjaudu ulos kerran asennuksen jälkeen ottaaksesi suorittimen tehonhallintaoikeudet käyttöön."
 
 #: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr "Asenna GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1124
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"Asennettu, mutta käyttäjätilisi ei ole vielä gamemode-ryhmässä automaattisia "
-"suoritinsäätimen ja nice-oikeuksia varten."
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "Asennettu, mutta käyttäjätilisi ei ole vielä gamemode-ryhmässä automaattisia suoritinsäätimen ja nice-oikeuksia varten."
 
 #: src/anduinos_control_panel/gaming.py:1133
 msgid "Grant Permissions"
 msgstr "Myönnä käyttöoikeudet"
 
 #: src/anduinos_control_panel/gaming.py:1140
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"Asennettu ja tilisi on lisätty gamemode-ryhmään. Uudelleenkäynnistystä ei "
-"tarvita — kirjaudu kerran ulos ja takaisin sisään, jotta istunto saa CPU- ja "
-"nice-oikeudet."
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "Asennettu ja tilisi on lisätty gamemode-ryhmään. Uudelleenkäynnistystä ei tarvita — kirjaudu kerran ulos ja takaisin sisään, jotta istunto saa CPU- ja nice-oikeudet."
 
 #: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
@@ -1308,27 +1135,16 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "Valmiina tarvittaessa — ei taustakuormaa lepotilassa."
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid ""
-"Launch a game with gamemoderun <command> (or set launcher options to "
-"gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode "
-"portal."
-msgstr ""
-"Käynnistä peli komennolla gamemoderun <command> (tai aseta "
-"käynnistysasetukseksi gamemoderun %command%), tai anna Flatpak-sovellusten "
-"yhdistää työpöydän GameMode-portaalin kautta."
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr "Käynnistä peli komennolla gamemoderun <command> (tai aseta käynnistysasetukseksi gamemoderun %command%), tai anna Flatpak-sovellusten yhdistää työpöydän GameMode-portaalin kautta."
 
 #: src/anduinos_control_panel/gaming.py:1205
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
+msgid "System-level resource prioritization for active games and desktop sessions."
 msgstr "Järjestelmätason resurssien priorisointi aktiivisille peleille ja työpöytäistunnoille."
 
 #: src/anduinos_control_panel/gaming.py:1224
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
-msgstr ""
-"Ei koske tätä suoritinta tai ydintä (kernel.split_lock_mitigate ei ole "
-"käytettävissä)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+msgstr "Ei koske tätä suoritinta tai ydintä (kernel.split_lock_mitigate ei ole käytettävissä)."
 
 #: src/anduinos_control_panel/gaming.py:1234
 msgid "Prioritizes your active desktop and games over background services."
@@ -1373,13 +1189,8 @@ msgid "Installing Feral GameMode…"
 msgstr "Asennetaan Feral GameModea…"
 
 #: src/anduinos_control_panel/gaming.py:1388
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"GameMode asennettu ja tilisi lisätty gamemode-ryhmään. Uudelleenkäynnistystä "
-"ei tarvita — kirjaudu kerran ulos ja takaisin sisään täysien oikeuksien "
-"aktivoimiseksi."
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "GameMode asennettu ja tilisi lisätty gamemode-ryhmään. Uudelleenkäynnistystä ei tarvita — kirjaudu kerran ulos ja takaisin sisään täysien oikeuksien aktivoimiseksi."
 
 #: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
@@ -1390,12 +1201,8 @@ msgid "Updating GameMode group membership…"
 msgstr "Päivitetään GameMode-ryhmän jäsenyyttä…"
 
 #: src/anduinos_control_panel/gaming.py:1397
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"Tilisi lisätty gamemode-ryhmään. Uudelleenkäynnistystä ei tarvita — kirjaudu "
-"kerran ulos ja takaisin sisään täysien oikeuksien aktivoimiseksi."
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Tilisi lisätty gamemode-ryhmään. Uudelleenkäynnistystä ei tarvita — kirjaudu kerran ulos ja takaisin sisään täysien oikeuksien aktivoimiseksi."
 
 #: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
@@ -1420,24 +1227,16 @@ msgid "Bash Command Predictions"
 msgstr "Bash-komentoennusteet"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Ennustaa komentoja paikallisesti historiastasi ja nykyisestä asiayhteydestä. "
-"Ei vaadi mallin lataamista tai paikallista LLM:ää."
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Ennustaa komentoja paikallisesti historiastasi ja nykyisestä asiayhteydestä. Ei vaadi mallin lataamista tai paikallista LLM:ää."
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
 msgstr "Määritä asetukset alla ja asenna sitten ennusteiden käyttämiseksi."
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Muutokset koskevat uusia Bash-päätteitä. Tallennetut asetukset ohittavat "
-"aiemmat ympäristömuuttujat."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Muutokset koskevat uusia Bash-päätteitä. Tallennetut asetukset ohittavat aiemmat ympäristömuuttujat."
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1452,37 +1251,24 @@ msgid "Learn from command history"
 msgstr "Opi komentohistoriasta"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
-msgstr ""
-"Mukauta ehdotuksia Bash-historian, käyttötiheyden, hakemistojen ja "
-"komentojonojen avulla."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
+msgstr "Mukauta ehdotuksia Bash-historian, käyttötiheyden, hakemistojen ja komentojonojen avulla."
 
 #: src/anduinos_control_panel/prediction_settings.py:59
 msgid "Remember my usage habits"
 msgstr "Muista käyttötapani"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Tallenna opitut käyttötavat tälle tietokoneelle ennustuksia varten myös "
-"päätteen sulkemisen jälkeen. Bashin komentohistoriaa käytetään edelleen, kun "
-"asetus on pois käytöstä."
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Tallenna opitut käyttötavat tälle tietokoneelle ennustuksia varten myös päätteen sulkemisen jälkeen. Bashin komentohistoriaa käytetään edelleen, kun asetus on pois käytöstä."
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Tyhjennä tallennetut oppimistiedot"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Säilyttää Bash-historian ja asetukset. Avaa nykyiset päätteet uudelleen "
-"poistaaksesi niiden muistissa olevat oppimistiedot."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Säilyttää Bash-historian ja asetukset. Avaa nykyiset päätteet uudelleen poistaaksesi niiden muistissa olevat oppimistiedot."
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1502,12 +1288,8 @@ msgid "Restore Defaults"
 msgstr "Palauta oletukset"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"Hyväksy ehdotus rivin lopussa oikealla nuolella tai End-näppäimellä. Suorita "
-"komento Enterillä."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "Hyväksy ehdotus rivin lopussa oikealla nuolella tai End-näppäimellä. Suorita komento Enterillä."
 
 #: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
@@ -1516,9 +1298,7 @@ msgstr "Ennusteasetuksia ei voitu päivittää: {error}"
 
 #: src/anduinos_control_panel/prediction_settings.py:136
 msgid "Default settings restored. Reopen Bash terminals to apply them."
-msgstr ""
-"Oletusasetukset palautettu. Ota ne käyttöön avaamalla Bash-päätteet "
-"uudelleen."
+msgstr "Oletusasetukset palautettu. Ota ne käyttöön avaamalla Bash-päätteet uudelleen."
 
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Clear saved learning?"
@@ -1526,17 +1306,11 @@ msgstr "Tyhjennetäänkö tallennetut oppimistiedot?"
 
 #: src/anduinos_control_panel/prediction_settings.py:143
 msgid "Only prediction learning is removed. Your Bash command history is kept."
-msgstr ""
-"Vain ennusteiden oppimistiedot poistetaan. Bash-komentohistoriasi "
-"säilytetään."
+msgstr "Vain ennusteiden oppimistiedot poistetaan. Bash-komentohistoriasi säilytetään."
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Tallennetut oppimistiedot tyhjennetty. Vanhat päätteet eivät voi tallentaa "
-"niitä uudelleen; avaa ne uudelleen jatkaaksesi tallennusta."
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Tallennetut oppimistiedot tyhjennetty. Vanhat päätteet eivät voi tallentaa niitä uudelleen; avaa ne uudelleen jatkaaksesi tallennusta."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
@@ -1574,8 +1348,7 @@ msgstr "Pidä järjestelmäsi ajan tasalla"
 #: src/anduinos_control_panel/software_sources.py:630
 #: src/anduinos_control_panel/topics.py:367
 msgid "Security patches and the latest features are just a click away."
-msgstr ""
-"Turvapäivitykset ja uusimmat ominaisuudet ovat vain klikkauksen päässä."
+msgstr "Turvapäivitykset ja uusimmat ominaisuudet ovat vain klikkauksen päässä."
 
 #: src/anduinos_control_panel/software_sources.py:632
 #: src/anduinos_control_panel/software_sources.py:1242
@@ -1699,8 +1472,7 @@ msgstr "Flathub-lähde vaihdettu."
 
 #: src/anduinos_control_panel/software_sources.py:1094
 msgid "The original source was restored, but refreshing it failed."
-msgstr ""
-"Alkuperäinen ohjelmistolähde palautettiin, mutta sen päivitys epäonnistui."
+msgstr "Alkuperäinen ohjelmistolähde palautettiin, mutta sen päivitys epäonnistui."
 
 #: src/anduinos_control_panel/software_sources.py:1096
 msgid "The original source was restored."
@@ -1797,9 +1569,7 @@ msgstr "Kioskitila"
 
 #: src/anduinos_control_panel/topics.py:163
 msgid "Turn this PC into a dedicated TV, signage, or appliance"
-msgstr ""
-"Muuta tämä tietokone omistetuksi televisioksi, infonäytöksi tai "
-"erikoislaitteeksi"
+msgstr "Muuta tämä tietokone omistetuksi televisioksi, infonäytöksi tai erikoislaitteeksi"
 
 #: src/anduinos_control_panel/topics.py:186
 msgid "Secure Boot Status"
@@ -1864,8 +1634,7 @@ msgstr "Määritä kirjautuminen, sudo, SSH-avaimet ja Git-allekirjoitus"
 
 #: src/anduinos_control_panel/topics.py:303
 msgid "Predict commands locally from history and current context"
-msgstr ""
-"Ennusta komentoja paikallisesti historiasta ja nykyisestä asiayhteydestä"
+msgstr "Ennusta komentoja paikallisesti historiasta ja nykyisestä asiayhteydestä"
 
 #: src/anduinos_control_panel/topics.py:311
 msgid "Voice Typing"
@@ -1945,8 +1714,7 @@ msgstr "Avaa offline-päivityspaketti"
 
 #: src/anduinos_control_panel/topics.py:458
 msgid "Configure private AI features that run on this device"
-msgstr ""
-"Määritä yksityisiä tekoälyominaisuuksia, jotka ajetaan tässä laitteessa"
+msgstr "Määritä yksityisiä tekoälyominaisuuksia, jotka ajetaan tässä laitteessa"
 
 #: src/anduinos_control_panel/topics.py:466
 msgid "Configure Bottles"
@@ -1997,12 +1765,8 @@ msgid "World (Default)"
 msgstr "Maailma (oletus)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"Asenna anduinos-network-tweaks asettaaksesi Wi-Fi-sääntelyalueen "
-"automaattisesti käynnistyksessä ja aikavyöhykkeen vaihtuessa."
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "Asenna anduinos-network-tweaks asettaaksesi Wi-Fi-sääntelyalueen automaattisesti käynnistyksessä ja aikavyöhykkeen vaihtuessa."
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -2029,24 +1793,16 @@ msgid "Wireless region"
 msgstr "Langaton alue"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"Valitse, seuraavatko Wi-Fi-kanavat ja lähetysteho järjestelmän "
-"aikavyöhykettä vai kiinteää maakoodia."
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "Valitse, seuraavatko Wi-Fi-kanavat ja lähetysteho järjestelmän aikavyöhykettä vai kiinteää maakoodia."
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "Aseta automaattisesti aikavyöhykkeestä"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"Yhdistää järjestelmän aikavyöhykkeen salliakseen määräysten mukaiset 5 GHz:n "
-"ja 6 GHz:n Wi-Fi-kanavat."
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "Yhdistää järjestelmän aikavyöhykkeen salliakseen määräysten mukaiset 5 GHz:n ja 6 GHz:n Wi-Fi-kanavat."
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -2061,12 +1817,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "Laiteohjelmiston hallitsema Wi-Fi-sovitin"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"Muutokset tulevat voimaan heti ilman uudelleenkäynnistystä. Poista anduinos-"
-"network-tweaks APT:n kautta, jos haluat hallita sääntelyasetuksia käsin."
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "Muutokset tulevat voimaan heti ilman uudelleenkäynnistystä. Poista anduinos-network-tweaks APT:n kautta, jos haluat hallita sääntelyasetuksia käsin."
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2094,15 +1846,8 @@ msgstr "Ei aktiivinen"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"Langaton sovittimesi (%s) hallitsee omaa sääntelyaluettaan "
-"laiteohjelmistossa (esimerkiksi Intel LAR). Tässä tehdyt muutokset "
-"päivittävät järjestelmän yleisen alueen, mutta sovitin voi silti käyttää "
-"laitteiston havaitsemaa aluetta."
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "Langaton sovittimesi (%s) hallitsee omaa sääntelyaluettaan laiteohjelmistossa (esimerkiksi Intel LAR). Tässä tehdyt muutokset päivittävät järjestelmän yleisen alueen, mutta sovitin voi silti käyttää laitteiston havaitsemaa aluetta."
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2133,22 +1878,8 @@ msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "asetukset;ohjaus;järjestelmä;laitteisto;ohjaimet;tilit;varmuuskopiointi;"
 
 #: src/anduinos_control_panel/app.py:80
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Ystävä, tämän valinnan avulla voit ohittaa maksun ja käyttää AnduinOS:n "
-"maksullisia ominaisuuksia suoraan, ja se on täysin laillista. AnduinOS itse "
-"kunnioittaa GPL-lisenssiä. Jos sinulla on vaikea tilanne tai tarvitset näitä "
-"ominaisuuksia kiireellisesti, voit tehdä näin. Tämä jättää kuitenkin "
-"tiimimme ilman korvausta kehitystyöstämme. Jos tilanteesi paranee "
-"tulevaisuudessa, palaathan ostamaan Pro-lisenssin (https://www.anduinos.com/"
-"pro). Kiitämme lämpimästi järjestelmämme valinnasta."
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Ystävä, tämän valinnan avulla voit ohittaa maksun ja käyttää AnduinOS:n maksullisia ominaisuuksia suoraan, ja se on täysin laillista. AnduinOS itse kunnioittaa GPL-lisenssiä. Jos sinulla on vaikea tilanne tai tarvitset näitä ominaisuuksia kiireellisesti, voit tehdä näin. Tämä jättää kuitenkin tiimimme ilman korvausta kehitystyöstämme. Jos tilanteesi paranee tulevaisuudessa, palaathan ostamaan Pro-lisenssin (https://www.anduinos.com/pro). Kiitämme lämpimästi järjestelmämme valinnasta."
 
 #: src/anduinos_control_panel/app.py:3385
 msgid "Skip offline Pro license gating (respects GPL)"

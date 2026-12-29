@@ -216,9 +216,7 @@ msgstr "要安裝 %s 嗎？"
 
 #: src/anduinos_control_panel/app.py:1462
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
 msgstr "建議的元件尚未安裝：%s。您現在可以重新安裝。"
 
 #: src/anduinos_control_panel/app.py:1467
@@ -397,12 +395,8 @@ msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "選擇 GRUB 選單與開機標誌的大小。"
 
 #: src/anduinos_control_panel/app.py:1754
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"高解析度可能讓 4K 螢幕上的選單文字顯得很小；開機時也不保證能使用螢幕的原生解"
-"析度。"
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "高解析度可能讓 4K 螢幕上的選單文字顯得很小；開機時也不保證能使用螢幕的原生解析度。"
 
 #: src/anduinos_control_panel/app.py:1758
 msgid "Display mode"
@@ -441,9 +435,7 @@ msgstr "重新啟動至 UEFI 韌體設定"
 
 #: src/anduinos_control_panel/app.py:1805
 #: src/anduinos_control_panel/app.py:1819
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
 msgstr "在下次重新啟動時開啟主機板 UEFI 設定。不會開啟 GRUB 復原選單。"
 
 #: src/anduinos_control_panel/app.py:1852
@@ -509,53 +501,33 @@ msgstr "隱藏"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
 msgstr "偵測到上次啟動異常中斷。下次開機將顯示復原選單並等待 %d 秒。"
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
 msgstr "目前啟用的驅動程式安全原則強制顯示開機選單並至少等待 %d 秒。"
 
 #: src/anduinos_control_panel/app.py:1967
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"系統升級後已保留先前的實際等待時間。請選擇「自動」或指定等待時間以確認您的偏"
-"好。"
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "系統升級後已保留先前的實際等待時間。請選擇「自動」或指定等待時間以確認您的偏好。"
 
 #: src/anduinos_control_panel/app.py:1973
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"您的系統正在使用標準 GRUB 開機載入程式。如需統一的自動開機原則，請在「安全啟"
-"動狀態」中切換為 AnduinOS 開機載入程式。"
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "您的系統正在使用標準 GRUB 開機載入程式。如需統一的自動開機原則，請在「安全啟動狀態」中切換為 AnduinOS 開機載入程式。"
 
 #: src/anduinos_control_panel/app.py:1979
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
 msgstr "磁碟上的開機設定檔已變更，但尚未套用至開機選單。"
 
 #: src/anduinos_control_panel/app.py:1989
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
 msgstr "設為 0 秒時，正常啟動將略過開機選單，且無法從 GRUB 選擇其他作業系統。"
 
 #: src/anduinos_control_panel/app.py:1995
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"設為 0 秒時，正常啟動將略過開機選單。目前的儲存空間配置不支援自動開機失敗偵"
-"測。"
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "設為 0 秒時，正常啟動將略過開機選單。目前的儲存空間配置不支援自動開機失敗偵測。"
 
 #: src/anduinos_control_panel/app.py:2001
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
@@ -608,16 +580,8 @@ msgid "Bootloader Upgrade Recommended"
 msgstr "建議升級開機載入程式"
 
 #: src/anduinos_control_panel/app.py:2277
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"此電腦仍在使用舊版 Ubuntu 開機載入程式，該程式已不再建議用於 AnduinOS。上游 "
-"Ubuntu 開機載入程式存在限制，例如未來版本將不再支援從 Btrfs 開機。請在驅動程"
-"式中心切換至 AnduinOS 開機載入程式，以確保系統準備好接收未來更新。"
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "此電腦仍在使用舊版 Ubuntu 開機載入程式，該程式已不再建議用於 AnduinOS。上游 Ubuntu 開機載入程式存在限制，例如未來版本將不再支援從 Btrfs 開機。請在驅動程式中心切換至 AnduinOS 開機載入程式，以確保系統準備好接收未來更新。"
 
 #: src/anduinos_control_panel/app.py:2287
 msgid "Learn why this upgrade is recommended"
@@ -646,9 +610,7 @@ msgid "Bottles"
 msgstr "Bottles"
 
 #: src/anduinos_control_panel/app.py:2415
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
 msgstr "在以 Wine 和 Bottles 為基礎的隔離相容性環境中執行 Windows 應用程式。"
 
 #: src/anduinos_control_panel/app.py:2420
@@ -720,12 +682,8 @@ msgid "Factory Reset Is Not Available"
 msgstr "無法還原原廠設定"
 
 #: src/anduinos_control_panel/app.py:2602
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"此系統不支援還原原廠設定。請重新安裝 AnduinOS，並選擇 Btrfs 檔案系統以啟用此"
-"功能。"
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "此系統不支援還原原廠設定。請重新安裝 AnduinOS，並選擇 Btrfs 檔案系統以啟用此功能。"
 
 #: src/anduinos_control_panel/app.py:2618
 #: src/anduinos_control_panel/topics.py:439
@@ -737,9 +695,7 @@ msgid "Flatseal"
 msgstr "Flatseal"
 
 #: src/anduinos_control_panel/app.py:2639
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
 msgstr "檢視並控制 Flatpak 應用程式可存取的檔案、裝置、網路連線與服務。"
 
 #: src/anduinos_control_panel/app.py:2644
@@ -779,12 +735,8 @@ msgid "Offline Voice Typing"
 msgstr "離線語音輸入"
 
 #: src/anduinos_control_panel/app.py:2856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"按下 Super + H 即可在瀏覽器、編輯器、訊息、終端機及其他應用程式中進行語音輸"
-"入。音訊會保留在此電腦上。"
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "按下 Super + H 即可在瀏覽器、編輯器、訊息、終端機及其他應用程式中進行語音輸入。音訊會保留在此電腦上。"
 
 #: src/anduinos_control_panel/app.py:2861
 msgid "Private by default"
@@ -799,8 +751,7 @@ msgid "About 140 MB to download"
 msgstr "約需下載 140 MB"
 
 #: src/anduinos_control_panel/app.py:2869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
+msgid "Includes the multilingual Base model; optional models are available later"
 msgstr "包含多語言 Base 模型；選用模型稍後可取得"
 
 #: src/anduinos_control_panel/app.py:2878
@@ -817,9 +768,7 @@ msgid "Preparing Voice Typing installation…"
 msgstr "正在準備安裝語音輸入功能…"
 
 #: src/anduinos_control_panel/app.py:3012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
 msgstr "✓ 已安裝。請登出並重新登入一次，然後按 Super + H 開始語音輸入。"
 
 #: src/anduinos_control_panel/app.py:3016
@@ -840,9 +789,7 @@ msgid "Why AI"
 msgstr "Why AI"
 
 #: src/anduinos_control_panel/app.py:3074
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
 msgstr "在本機執行 Why AI 助理。模型與執行環境僅在此選項啟用時才會安裝。"
 
 #: src/anduinos_control_panel/app.py:3079
@@ -968,11 +915,8 @@ msgstr "遊戲平台與工具"
 
 #: src/anduinos_control_panel/gaming.py:569
 #: src/anduinos_control_panel/gaming.py:1071
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Flatpak 沙盒應用程式內建 32 位元圖形執行庫，無需修改系統套件或引入 i386。"
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Flatpak 沙盒應用程式內建 32 位元圖形執行庫，無需修改系統套件或引入 i386。"
 
 #: src/anduinos_control_panel/gaming.py:575
 #: src/anduinos_control_panel/gaming.py:1354
@@ -981,15 +925,11 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr "來自 Flathub 的官方 Steam 用戶端，內建 32 位元 Vulkan 與顯示卡執行庫。"
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "透過 Flathub 安裝 Steam 用戶端，內建 32 位元 Vulkan 與圖形執行庫。"
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
 msgstr "在獨立相容環境中執行獨立 Windows 遊戲與第三方啟動器。"
 
 #: src/anduinos_control_panel/gaming.py:615
@@ -1011,13 +951,8 @@ msgid "Game Mode"
 msgstr "遊戲模式"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode 在遊戲執行時自動切換高效能 CPU 排程、提升 I/O 優先順序並暫停螢"
-"幕保護程式，閒置時零背景開銷。"
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode 在遊戲執行時自動切換高效能 CPU 排程、提升 I/O 優先順序並暫停螢幕保護程式，閒置時零背景開銷。"
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1029,12 +964,8 @@ msgstr "遊戲如何啟用 GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Flatpak 版 Steam 會透過桌面 GameMode Portal 自動連接；其他啟動器可將啟動選項"
-"設為 gamemoderun %command%。"
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Flatpak 版 Steam 會透過桌面 GameMode Portal 自動連接；其他啟動器可將啟動選項設為 gamemoderun %command%。"
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1042,9 +973,7 @@ msgstr "效能微調"
 
 #: src/anduinos_control_panel/gaming.py:714
 #: src/anduinos_control_panel/gaming.py:1197
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
+msgid "Optional system-level optimizations managed via reversible configuration files."
 msgstr "透過可還原設定檔管理的選用系統級遊戲微調。"
 
 #: src/anduinos_control_panel/gaming.py:720
@@ -1053,15 +982,8 @@ msgstr "停用 Intel Split-Lock 降頻限制（不建議）"
 
 #: src/anduinos_control_panel/gaming.py:723
 #: src/anduinos_control_panel/gaming.py:1213
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"收益：修復部分舊款 Windows/Proton 遊戲在 Intel 處理器上的嚴重卡頓掉幀。代價："
-"取消核心匯流排鎖限速，異常或不可信程式可能短暫拖慢整台電腦的回應"
-"（kernel.split_lock_mitigate=0）。"
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "收益：修復部分舊款 Windows/Proton 遊戲在 Intel 處理器上的嚴重卡頓掉幀。代價：取消核心匯流排鎖限速，異常或不可信程式可能短暫拖慢整台電腦的回應（kernel.split_lock_mitigate=0）。"
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1077,12 +999,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "建議安裝 NVIDIA 顯示卡驅動"
 
 #: src/anduinos_control_panel/gaming.py:901
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"您的 NVIDIA 顯示卡目前正使用基礎開源 nouveau 驅動，建議在驅動程式中心安裝推薦"
-"驅動以發揮完整遊戲效能。"
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "您的 NVIDIA 顯示卡目前正使用基礎開源 nouveau 驅動，建議在驅動程式中心安裝推薦驅動以發揮完整遊戲效能。"
 
 #: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
@@ -1093,21 +1011,15 @@ msgid "Controller Permissions Missing"
 msgstr "缺少通用控制器權限規則"
 
 #: src/anduinos_control_panel/gaming.py:916
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"steam-devices 規則套件已被移除，重新安裝即可還原 PlayStation、Nintendo 及第三"
-"方控制器的隨插即用權限。"
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "steam-devices 規則套件已被移除，重新安裝即可還原 PlayStation、Nintendo 及第三方控制器的隨插即用權限。"
 
 #: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "遊戲環境已就緒"
 
 #: src/anduinos_control_panel/gaming.py:929
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
 msgstr "顯示卡驅動、控制器權限與核心遊戲最佳化均已就緒。"
 
 #: src/anduinos_control_panel/gaming.py:933
@@ -1119,12 +1031,8 @@ msgid "Install Steam"
 msgstr "安裝 Steam"
 
 #: src/anduinos_control_panel/gaming.py:950
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"偵測到 NVIDIA 顯示卡正使用開源 nouveau 驅動，建議安裝推薦驅動以獲得完整 "
-"Vulkan 效能。"
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "偵測到 NVIDIA 顯示卡正使用開源 nouveau 驅動，建議安裝推薦驅動以獲得完整 Vulkan 效能。"
 
 #: src/anduinos_control_panel/gaming.py:963
 #, python-format
@@ -1141,20 +1049,15 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "支援 PlayStation、Nintendo Switch、8BitDo、Valve 及 VR 控制器（%s）。"
 
 #: src/anduinos_control_panel/gaming.py:999
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"未安裝 steam-devices，非 root 使用者可能無法直接存取原始 HID 控制器或 /dev/"
-"uinput。"
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "未安裝 steam-devices，非 root 使用者可能無法直接存取原始 HID 控制器或 /dev/uinput。"
 
 #: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "已安裝 Xbox 無線控制器增強驅動（xpadneo，支援藍牙與震動）。"
 
 #: src/anduinos_control_panel/gaming.py:1026
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
 msgstr "選用的 Xbox 無線控制器藍牙連接與震動增強支援。"
 
 #: src/anduinos_control_panel/gaming.py:1031
@@ -1183,36 +1086,23 @@ msgid "Partial"
 msgstr "部分就緒"
 
 #: src/anduinos_control_panel/gaming.py:1079
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
 msgstr "Steam、Bottles 與 ProtonUp-Qt 目前在 Flathub 上僅提供 x86_64 版本。"
 
 #: src/anduinos_control_panel/gaming.py:1107
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"將安裝純 64 位元 gamemode（不引入 i386）並自動將目前帳戶加入 gamemode 群組；"
-"安裝後需登出並重新登入一次以啟用 CPU 調頻權限。"
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "將安裝純 64 位元 gamemode（不引入 i386）並自動將目前帳戶加入 gamemode 群組；安裝後需登出並重新登入一次以啟用 CPU 調頻權限。"
 
 #: src/anduinos_control_panel/gaming.py:1111
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"將安裝 GameMode 並自動將目前帳戶加入 gamemode 群組；安裝後需登出並重新登入一"
-"次以啟用 CPU 調頻權限。"
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "將安裝 GameMode 並自動將目前帳戶加入 gamemode 群組；安裝後需登出並重新登入一次以啟用 CPU 調頻權限。"
 
 #: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr "安裝 GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1124
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
 msgstr "已安裝，但目前帳戶尚未加入 gamemode 群組，無法自動調頻與提升優先權。"
 
 #: src/anduinos_control_panel/gaming.py:1133
@@ -1220,13 +1110,8 @@ msgid "Grant Permissions"
 msgstr "授予權限"
 
 #: src/anduinos_control_panel/gaming.py:1140
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"已安裝並將目前帳戶加入 gamemode 群組。無須重新開機，登出並重新登入一次即可讓"
-"目前工作階段取得 CPU 調頻與提權權限。"
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "已安裝並將目前帳戶加入 gamemode 群組。無須重新開機，登出並重新登入一次即可讓目前工作階段取得 CPU 調頻與提權權限。"
 
 #: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
@@ -1250,23 +1135,15 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "按需自動啟動，閒置時零背景佔用。"
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid ""
-"Launch a game with gamemoderun <command> (or set launcher options to "
-"gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode "
-"portal."
-msgstr ""
-"可使用 gamemoderun <command> 啟動遊戲（或在啟動器選項中設為 gamemoderun "
-"%command%），Flatpak 應用程式亦可透過桌面 GameMode Portal 自動接入。"
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr "可使用 gamemoderun <command> 啟動遊戲（或在啟動器選項中設為 gamemoderun %command%），Flatpak 應用程式亦可透過桌面 GameMode Portal 自動接入。"
 
 #: src/anduinos_control_panel/gaming.py:1205
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
+msgid "System-level resource prioritization for active games and desktop sessions."
 msgstr "為執行中的遊戲與桌面工作階段提供系統級資源優先保障。"
 
 #: src/anduinos_control_panel/gaming.py:1224
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
 msgstr "此處理器或核心不適用（缺少 kernel.split_lock_mitigate）。"
 
 #: src/anduinos_control_panel/gaming.py:1234
@@ -1312,12 +1189,8 @@ msgid "Installing Feral GameMode…"
 msgstr "正在安裝 Feral GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1388
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"已安裝 GameMode 並設定好 gamemode 群組。無須重新開機，登出並重新登入一次即可"
-"啟用完整權限。"
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "已安裝 GameMode 並設定好 gamemode 群組。無須重新開機，登出並重新登入一次即可啟用完整權限。"
 
 #: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
@@ -1328,12 +1201,8 @@ msgid "Updating GameMode group membership…"
 msgstr "正在更新 gamemode 群組成員…"
 
 #: src/anduinos_control_panel/gaming.py:1397
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"已將目前帳戶加入 gamemode 群組。無須重新開機，登出並重新登入一次即可啟用完整"
-"權限。"
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "已將目前帳戶加入 gamemode 群組。無須重新開機，登出並重新登入一次即可啟用完整權限。"
 
 #: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
@@ -1358,21 +1227,15 @@ msgid "Bash Command Predictions"
 msgstr "Bash 命令預測"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"根據命令歷史和目前情境，在本機預測後續輸入。無需下載模型，也不依賴裝置端 "
-"LLM。"
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "根據命令歷史和目前情境，在本機預測後續輸入。無需下載模型，也不依賴裝置端 LLM。"
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
 msgstr "先在下方設定偏好，再安裝以使用命令預測。"
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
 msgstr "設定對新開啟的 Bash 終端機生效。已儲存的設定優先於舊環境變數。"
 
 #: src/anduinos_control_panel/prediction_settings.py:57
@@ -1388,9 +1251,7 @@ msgid "Learn from command history"
 msgstr "根據命令歷史學習"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
 msgstr "結合 Bash 歷史、頻率、目錄和命令順序提供個人化建議。"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
@@ -1398,21 +1259,15 @@ msgid "Remember my usage habits"
 msgstr "記住使用習慣"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"將學到的使用習慣儲存在本機，關閉終端機後仍可用於預測。關閉後仍會參考 Bash 命"
-"令歷史。"
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "將學到的使用習慣儲存在本機，關閉終端機後仍可用於預測。關閉後仍會參考 Bash 命令歷史。"
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "清除已儲存的學習資料"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
 msgstr "保留 Bash 歷史和設定。重新開啟現有終端機以捨棄記憶體中的學習資料。"
 
 #: src/anduinos_control_panel/prediction_settings.py:71
@@ -1433,9 +1288,7 @@ msgid "Restore Defaults"
 msgstr "還原預設值"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
 msgstr "在行尾按右方向鍵或 End 接受建議，按 Enter 執行命令。"
 
 #: src/anduinos_control_panel/prediction_settings.py:121
@@ -1456,11 +1309,8 @@ msgid "Only prediction learning is removed. Your Bash command history is kept."
 msgstr "僅刪除預測器的學習資料，保留 Bash 命令歷史。"
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"已清除學習資料。舊終端機無法將其重新儲存；重新開啟終端機可恢復學習資料儲存。"
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "已清除學習資料。舊終端機無法將其重新儲存；重新開啟終端機可恢復學習資料儲存。"
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
@@ -1915,12 +1765,8 @@ msgid "World (Default)"
 msgstr "全球通用（預設）"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"安裝 anduinos-network-tweaks 後，可在開機與切換時區時自動設定 Wi-Fi 無線電監"
-"管域。"
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "安裝 anduinos-network-tweaks 後，可在開機與切換時區時自動設定 Wi-Fi 無線電監管域。"
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -1947,22 +1793,16 @@ msgid "Wireless region"
 msgstr "無線區域"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"選擇 Wi-Fi 頻道與發射功率是自動跟隨系統時區，還是固定使用指定國家/地區代碼。"
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "選擇 Wi-Fi 頻道與發射功率是自動跟隨系統時區，還是固定使用指定國家/地區代碼。"
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "根據系統時區自動設定"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"根據系統時區自動對應國家代碼，解鎖當地合規的 5 GHz 與 6 GHz Wi-Fi 頻道。"
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "根據系統時區自動對應國家代碼，解鎖當地合規的 5 GHz 與 6 GHz Wi-Fi 頻道。"
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -1977,12 +1817,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "韌體自管 Wi-Fi 網路卡"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"變更會立即生效，無需重新啟動。若希望完全手動管理無線電監管設定，可透過 APT 移"
-"除 anduinos-network-tweaks。"
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "變更會立即生效，無需重新啟動。若希望完全手動管理無線電監管設定，可透過 APT 移除 anduinos-network-tweaks。"
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2010,13 +1846,8 @@ msgstr "未執行"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"您的無線網路卡（%s）由韌體自主管理無線電監管區域（例如 Intel LAR）。此處的變"
-"更會更新系統全域監管區域，但網路卡仍可能優先套用硬體偵測到的地區。"
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "您的無線網路卡（%s）由韌體自主管理無線電監管區域（例如 Intel LAR）。此處的變更會更新系統全域監管區域，但網路卡仍可能優先套用硬體偵測到的地區。"
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2047,20 +1878,8 @@ msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "設定;控制;系統;硬體;驅動程式;帳戶;備份;"
 
 #: src/anduinos_control_panel/app.py:80
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"朋友，使用這個參數可以跳過付費，直接使用 AnduinOS 的付費功能，而且完全合法。"
-"AnduinOS 本身也尊重 GPL 授權條款。如果你的生活有困難，或急需這項功能，你可以"
-"這麼做。但這會讓我們團隊無法獲得開發回報。所以，如果將來你的生活順利了，請回"
-"來補買一份 Pro 版本的授權（https://www.anduinos.com/pro）。我們非常感謝你選擇"
-"我們的系統。"
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "朋友，使用這個參數可以跳過付費，直接使用 AnduinOS 的付費功能，而且完全合法。AnduinOS 本身也尊重 GPL 授權條款。如果你的生活有困難，或急需這項功能，你可以這麼做。但這會讓我們團隊無法獲得開發回報。所以，如果將來你的生活順利了，請回來補買一份 Pro 版本的授權（https://www.anduinos.com/pro）。我們非常感謝你選擇我們的系統。"
 
 #: src/anduinos_control_panel/app.py:3385
 msgid "Skip offline Pro license gating (respects GPL)"
