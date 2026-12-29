@@ -19,6 +19,7 @@ from .flatpak_env import build_permission_badges
 from .models import (
     AppEntry,
     AppLiveDetail,
+    CHART_TABS,
     FLATHUB_API_BASE,
     FLATHUB_CATEGORY_API_MAP,
     LiveDiscoverFeeds,
@@ -370,6 +371,69 @@ class FlathubApiClient:
             on_ready(cat_key, ids)
 
         threading.Thread(target=_worker, daemon=True, name=f"store-cat-{cat_key}").start()
+
+    def fetch_chart_page(
+        self,
+        chart_key: str,
+        page: int,
+        catalog_apps: Mapping[str, AppEntry],
+        *,
+        per_page: int = 50,
+    ) -> tuple[list[str], int, bool]:
+        """Fetch one paginated page of a Flathub Top Chart (12h cached, intersected with local catalog)."""
+        endpoint_map = {k: ep for k, _t, _s, ep in CHART_TABS}
+        endpoint = endpoint_map.get(chart_key)
+        if not endpoint:
+            return [], 0, False
+
+        page_num = max(1, int(page))
+        size = max(1, min(100, int(per_page)))
+        data = self.fetch_json(f"{endpoint}?page={page_num}&per_page={size}")
+        if not isinstance(data, dict) or not isinstance(data.get("hits"), list):
+            return [], 0, False
+
+        out: list[str] = []
+        seen: set[str] = set()
+        for h in data["hits"]:
+            if not isinstance(h, dict):
+                continue
+            aid = h.get("app_id")
+            if not aid or aid not in catalog_apps or aid in seen:
+                continue
+            # Firefox ships natively via APT on AnduinOS; omit duplicate Flatpak from Top Charts
+            if aid == "org.mozilla.firefox":
+                continue
+            seen.add(aid)
+            out.append(aid)
+            try:
+                monthly = int(h.get("installs_last_month") or 0)
+            except (TypeError, ValueError):
+                monthly = 0
+            if monthly > 0:
+                catalog_apps[aid].monthly_installs = monthly
+
+        try:
+            total_pages = max(page_num, int(data.get("totalPages") or page_num))
+        except (TypeError, ValueError):
+            total_pages = page_num
+        return out, total_pages, True
+
+    def fetch_chart_page_async(
+        self,
+        chart_key: str,
+        page: int,
+        catalog_apps: Mapping[str, AppEntry],
+        on_ready: Callable[[str, int, list[str], int, bool], None],
+        *,
+        per_page: int = 50,
+    ) -> None:
+        def _worker() -> None:
+            ids, total_pages, ok = self.fetch_chart_page(
+                chart_key, page, catalog_apps, per_page=per_page
+            )
+            on_ready(chart_key, max(1, int(page)), ids, total_pages, ok)
+
+        threading.Thread(target=_worker, daemon=True, name=f"store-chart-{chart_key}-p{page}").start()
 
     def get_cached_detail(self, app_id: str) -> AppLiveDetail | None:
         with self._detail_lock:

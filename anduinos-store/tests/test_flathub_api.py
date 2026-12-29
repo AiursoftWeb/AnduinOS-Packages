@@ -422,6 +422,57 @@ class FlathubApiClientTests(unittest.TestCase):
             finally:
                 client.close()
 
+    def test_fetch_chart_page_paginates_intersects_and_filters_native_firefox(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            apps = {
+                "org.videolan.VLC": _make_app("org.videolan.VLC", "VLC"),
+                "org.mozilla.firefox": _make_app("org.mozilla.firefox", "Firefox"),
+                "org.blender.Blender": _make_app("org.blender.Blender", "Blender"),
+                "org.kde.krita": _make_app("org.kde.krita", "Krita"),
+            }
+            seen_urls: list[str] = []
+
+            def fake_get(url: str, timeout: float) -> bytes:
+                seen_urls.append(url)
+                if "page=1" in url:
+                    return json.dumps(
+                        {
+                            "hits": [
+                                {"app_id": "org.mozilla.firefox", "installs_last_month": 300000},
+                                {"app_id": "org.videolan.VLC", "installs_last_month": 180000},
+                                {"app_id": "com.not.OnLocalMirror", "installs_last_month": 170000},
+                                {"app_id": "org.blender.Blender", "installs_last_month": 150000},
+                            ],
+                            "totalPages": 3,
+                        }
+                    ).encode("utf-8")
+                return json.dumps(
+                    {
+                        "hits": [
+                            {"app_id": "org.kde.krita", "installs_last_month": 90000},
+                        ],
+                        "totalPages": 3,
+                    }
+                ).encode("utf-8")
+
+            client = FlathubApiClient(root / "api", root / "shots", http_get=fake_get)
+            try:
+                ids1, tp1, ok1 = client.fetch_chart_page("popular", 1, apps, per_page=50)
+                self.assertTrue(ok1)
+                self.assertEqual(tp1, 3)
+                # Firefox & missing mirror app are excluded; VLC & Blender kept in rank order
+                self.assertEqual(ids1, ["org.videolan.VLC", "org.blender.Blender"])
+                self.assertEqual(apps["org.videolan.VLC"].monthly_installs, 180000)
+
+                ids2, tp2, ok2 = client.fetch_chart_page("popular", 2, apps, per_page=50)
+                self.assertTrue(ok2)
+                self.assertEqual(tp2, 3)
+                self.assertEqual(ids2, ["org.kde.krita"])
+                self.assertEqual(apps["org.kde.krita"].monthly_installs, 90000)
+            finally:
+                client.close()
+
 
 if __name__ == "__main__":
     unittest.main()

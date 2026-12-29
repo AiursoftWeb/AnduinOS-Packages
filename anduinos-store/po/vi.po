@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 05:50+0000\n"
+"POT-Creation-Date: 2026-12-29 06:08+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS vi Team <anduin@aiursoft.com>\n"
@@ -19,6 +19,49 @@ msgstr ""
 #: src/anduinos_store/__init__.py:8
 msgid "App Center"
 msgstr "Trung tâm Ứng dụng"
+
+#: src/anduinos_store/charts_page.py:92
+#, python-format
+msgid "Top %d"
+msgstr "Top %d"
+
+#: src/anduinos_store/charts_page.py:98
+msgid "Offline Picks"
+msgstr "Tuyển chọn ngoại tuyến"
+
+#: src/anduinos_store/charts_page.py:137
+msgid "Loading Flathub rankings..."
+msgstr "Đang tải bảng xếp hạng Flathub…"
+
+#: src/anduinos_store/charts_page.py:144
+msgid "Charts unavailable offline"
+msgstr "Không thể xem bảng xếp hạng khi ngoại tuyến"
+
+#: src/anduinos_store/charts_page.py:144
+msgid "No ranked apps available"
+msgstr "Không có ứng dụng xếp hạng nào"
+
+#: src/anduinos_store/charts_page.py:145
+msgid "Connect to the internet to load live Flathub charts, or browse local categories."
+msgstr "Kết nối internet để tải bảng xếp hạng trực tiếp từ Flathub hoặc duyệt các danh mục cục bộ."
+
+#: src/anduinos_store/charts_page.py:147
+#: src/anduinos_store/system_apps_page.py:166
+msgid "Retry"
+msgstr "Thử lại"
+
+#: src/anduinos_store/charts_page.py:176
+#, python-format
+msgid "Showing #1–#%(count)d"
+msgstr "Đang hiển thị #1–#%(count)d"
+
+#: src/anduinos_store/charts_page.py:187
+msgid "Loading more..."
+msgstr "Đang tải thêm…"
+
+#: src/anduinos_store/charts_page.py:189
+msgid "Load More"
+msgstr "Tải thêm"
 
 #: src/anduinos_store/detail_drawer.py:245
 #, python-format
@@ -37,11 +80,11 @@ msgstr "Thống kê trực tiếp Flathub"
 msgid "Close (Esc)"
 msgstr "Đóng (Esc)"
 
-#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:417
-#: src/anduinos_store/discover.py:559 src/anduinos_store/discover.py:850
-#: src/anduinos_store/discover.py:971 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/widgets.py:614 src/anduinos_store/widgets.py:692
-#: src/anduinos_store/widgets.py:747
+#: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:419
+#: src/anduinos_store/discover.py:567 src/anduinos_store/discover.py:864
+#: src/anduinos_store/discover.py:987 src/anduinos_store/installed_page.py:232
+#: src/anduinos_store/widgets.py:623 src/anduinos_store/widgets.py:703
+#: src/anduinos_store/widgets.py:760
 msgid "Official Publisher"
 msgstr "Nhà phát hành chính thức"
 
@@ -51,11 +94,11 @@ msgid "Verified official publisher"
 msgstr "Nhà phát hành chính thức đã xác minh"
 
 #: src/anduinos_store/detail_drawer.py:344
-#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:418
-#: src/anduinos_store/discover.py:560 src/anduinos_store/discover.py:851
-#: src/anduinos_store/discover.py:972 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/widgets.py:615 src/anduinos_store/widgets.py:693
-#: src/anduinos_store/widgets.py:748
+#: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:420
+#: src/anduinos_store/discover.py:568 src/anduinos_store/discover.py:865
+#: src/anduinos_store/discover.py:988 src/anduinos_store/installed_page.py:233
+#: src/anduinos_store/widgets.py:624 src/anduinos_store/widgets.py:704
+#: src/anduinos_store/widgets.py:761
 #, python-format
 msgid "Verified by %s"
 msgstr "Xác minh bởi %s"
@@ -65,12 +108,13 @@ msgid "Community packaged on Flathub"
 msgstr "Do cộng đồng đóng gói trên Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
-#: src/anduinos_store/installed_page.py:246
+#: src/anduinos_store/installed_page.py:246 src/anduinos_store/widgets.py:553
 msgid "Queued"
 msgstr "Đang chờ"
 
-#: src/anduinos_store/detail_drawer.py:376 src/anduinos_store/window.py:912
-#: src/anduinos_store/window.py:1142
+#: src/anduinos_store/detail_drawer.py:376
+#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1043
+#: src/anduinos_store/window.py:1286
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -79,17 +123,17 @@ msgstr "Hủy"
 msgid "Update"
 msgstr "Cập nhật"
 
-#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:432
-#: src/anduinos_store/discover.py:869 src/anduinos_store/widgets.py:559
+#: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:883
+#: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
 msgid "Open"
 msgstr "Mở"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:913
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1044
 msgid "Uninstall"
 msgstr "Gỡ cài đặt"
 
-#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:869
-#: src/anduinos_store/window.py:1143
+#: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:883
+#: src/anduinos_store/window.py:1287
 msgid "Install"
 msgstr "Cài đặt"
 
@@ -131,7 +175,7 @@ msgstr "PHIÊN BẢN"
 msgid "Install Activity · Last 60 Days"
 msgstr "Lượt cài đặt · 60 ngày qua"
 
-#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:861
+#: src/anduinos_store/detail_drawer.py:456 src/anduinos_store/discover.py:875
 msgid "day"
 msgstr "ngày"
 
@@ -218,241 +262,238 @@ msgstr "Trò chơi nổi bật"
 msgid "GAMING"
 msgstr "TRÒ CHƠI"
 
-#: src/anduinos_store/discover.py:155
+#: src/anduinos_store/discover.py:157
 msgid "Apps of the Week"
 msgstr "Ứng dụng của tuần"
 
-#: src/anduinos_store/discover.py:157
+#: src/anduinos_store/discover.py:159
 msgid "WEEKLY PICKS"
 msgstr "TUYỂN CHỌN TUẦN"
 
-#: src/anduinos_store/discover.py:160 src/anduinos_store/discover.py:692
+#: src/anduinos_store/discover.py:162 src/anduinos_store/discover.py:704
 msgid "Create & Media →"
 msgstr "Sáng tạo & Đa phương tiện →"
 
-#: src/anduinos_store/discover.py:173
+#: src/anduinos_store/discover.py:175
 msgid "Popular in Your Region"
 msgstr "Phổ biến tại khu vực của bạn"
 
-#: src/anduinos_store/discover.py:269
+#: src/anduinos_store/discover.py:271
 msgid "Keep Exploring · Load More Visual Spotlights ↓"
 msgstr "Tiếp tục khám phá · Tải thêm mục nổi bật ↓"
 
-#: src/anduinos_store/discover.py:279
+#: src/anduinos_store/discover.py:281
 msgid "← Back to Discover"
 msgstr "← Quay lại Khám phá"
 
-#: src/anduinos_store/discover.py:302
+#: src/anduinos_store/discover.py:304
 #, python-format
 msgid "%d Handpicked Apps"
 msgstr "%d ứng dụng tuyển chọn"
 
-#: src/anduinos_store/discover.py:311
+#: src/anduinos_store/discover.py:313
 msgid "No apps available for this architecture"
 msgstr "Không có ứng dụng nào cho kiến trúc này"
 
-#: src/anduinos_store/discover.py:312
+#: src/anduinos_store/discover.py:314
 msgid "Apps in this curated collection are not currently published for your platform or mirror."
 msgstr "Các ứng dụng trong bộ sưu tập tuyển chọn này hiện chưa được phát hành cho nền tảng hoặc máy chủ gương của bạn."
 
-#: src/anduinos_store/discover.py:409
+#: src/anduinos_store/discover.py:411
 msgid "APP OF THE DAY"
 msgstr "ỨNG DỤNG CỦA NGÀY"
 
-#: src/anduinos_store/discover.py:412
+#: src/anduinos_store/discover.py:414
 msgid "APP OF THE WEEK"
 msgstr "ỨNG DỤNG CỦA TUẦN"
 
-#: src/anduinos_store/discover.py:419
+#: src/anduinos_store/discover.py:421
 msgid "Verified"
 msgstr "Đã xác minh"
 
-#: src/anduinos_store/discover.py:428
+#: src/anduinos_store/discover.py:430
 msgid "Discover on Flathub"
 msgstr "Khám phá trên Flathub"
 
-#: src/anduinos_store/discover.py:432 src/anduinos_store/widgets.py:569
-msgid "Get"
-msgstr "Nhận"
-
-#: src/anduinos_store/discover.py:437 src/anduinos_store/discover.py:874
+#: src/anduinos_store/discover.py:445 src/anduinos_store/discover.py:888
 msgid "Details"
 msgstr "Chi tiết"
 
-#: src/anduinos_store/discover.py:443 src/anduinos_store/discover.py:638
-#: src/anduinos_store/discover.py:700 src/anduinos_store/discover.py:832
-#: src/anduinos_store/widgets.py:620 src/anduinos_store/widgets.py:751
+#: src/anduinos_store/discover.py:451 src/anduinos_store/discover.py:648
+#: src/anduinos_store/discover.py:712 src/anduinos_store/discover.py:846
+#: src/anduinos_store/widgets.py:629 src/anduinos_store/widgets.py:764
 #, python-format
 msgid "%s/mo"
 msgstr "%s/tháng"
 
-#: src/anduinos_store/discover.py:481
+#: src/anduinos_store/discover.py:489 src/anduinos_store/models.py:111
 msgid "Trending"
 msgstr "Thịnh hành"
 
-#: src/anduinos_store/discover.py:482
+#: src/anduinos_store/discover.py:490
 msgid "Collections"
 msgstr "Bộ sưu tập"
 
-#: src/anduinos_store/discover.py:483
+#: src/anduinos_store/discover.py:491
 msgid "Favorites"
 msgstr "Yêu thích"
 
-#: src/anduinos_store/discover.py:484
+#: src/anduinos_store/discover.py:492
 msgid "Fresh Arrivals"
 msgstr "Mới ra mắt"
 
-#: src/anduinos_store/discover.py:485
+#: src/anduinos_store/discover.py:493 src/anduinos_store/window.py:287
+#: src/anduinos_store/window.py:791
 msgid "Top Charts"
 msgstr "Bảng xếp hạng"
 
-#: src/anduinos_store/discover.py:486
+#: src/anduinos_store/discover.py:494
 msgid "Play & Games →"
 msgstr "Trò chơi & Giải trí →"
 
-#: src/anduinos_store/discover.py:487
+#: src/anduinos_store/discover.py:495
 msgid "Develop →"
 msgstr "Lập trình →"
 
-#: src/anduinos_store/discover.py:525 src/anduinos_store/discover.py:600
+#: src/anduinos_store/discover.py:533 src/anduinos_store/discover.py:609
 msgid "See All →"
 msgstr "Xem tất cả →"
 
-#: src/anduinos_store/discover.py:622
+#: src/anduinos_store/discover.py:632
 msgid "Trending Now"
 msgstr "Đang thịnh hành"
 
-#: src/anduinos_store/discover.py:623 src/anduinos_store/discover.py:644
+#: src/anduinos_store/discover.py:633 src/anduinos_store/discover.py:654
 msgid "RISING"
 msgstr "ĐANG LÊN"
 
-#: src/anduinos_store/discover.py:628
+#: src/anduinos_store/discover.py:638
 msgid "Fastest-growing on Flathub this week"
 msgstr "Tăng trưởng nhanh nhất trên Flathub tuần này"
 
-#: src/anduinos_store/discover.py:686
+#: src/anduinos_store/discover.py:698
 msgid "Editor's Spotlight · Create & Stream"
 msgstr "Biên tập viên chọn · Sáng tạo & Phát trực tiếp"
 
-#: src/anduinos_store/discover.py:687
+#: src/anduinos_store/discover.py:699
 msgid "PRO PICKS"
 msgstr "CHUYÊN NGHIỆP"
 
-#: src/anduinos_store/discover.py:709
+#: src/anduinos_store/discover.py:721
 msgid "EDITOR SPOTLIGHT · OPEN SOURCE PRO"
 msgstr "BIÊN TẬP VIÊN CHỌN · MÃ NGUỒN MỞ CHUYÊN NGHIỆP"
 
-#: src/anduinos_store/discover.py:748
+#: src/anduinos_store/discover.py:762
 msgid "Curated Collections"
 msgstr "Bộ sưu tập tuyển chọn"
 
-#: src/anduinos_store/discover.py:749
+#: src/anduinos_store/discover.py:763
 msgid "STORIES"
 msgstr "CHUYÊN ĐỀ"
 
-#: src/anduinos_store/discover.py:754
+#: src/anduinos_store/discover.py:768
 msgid "Handpicked starter kits for AnduinOS"
 msgstr "Bộ ứng dụng khởi đầu tuyển chọn cho AnduinOS"
 
-#: src/anduinos_store/discover.py:783
+#: src/anduinos_store/discover.py:797
 #, python-format
 msgid "%d curated apps"
 msgstr "%d ứng dụng tuyển chọn"
 
-#: src/anduinos_store/discover.py:785
+#: src/anduinos_store/discover.py:799
 msgid "Explore →"
 msgstr "Khám phá →"
 
-#: src/anduinos_store/discover.py:800
+#: src/anduinos_store/discover.py:814 src/anduinos_store/models.py:117
 msgid "Community Favorites"
 msgstr "Cộng đồng yêu thích"
 
-#: src/anduinos_store/discover.py:801
+#: src/anduinos_store/discover.py:815
 msgid "MOST LOVED"
 msgstr "ĐƯỢC YÊU THÍCH NHẤT"
 
-#: src/anduinos_store/discover.py:806
+#: src/anduinos_store/discover.py:820
 msgid "Highest hearted gems on Flathub"
 msgstr "Những ứng dụng được yêu thích nhất trên Flathub"
 
-#: src/anduinos_store/discover.py:827
+#: src/anduinos_store/discover.py:841
 msgid "#1 COMMUNITY FAVORITE"
 msgstr "SỐ 1 CỘNG ĐỒNG YÊU THÍCH"
 
-#: src/anduinos_store/discover.py:859
+#: src/anduinos_store/discover.py:873
 msgid "60-Day Install Pulse"
 msgstr "Nhịp cài đặt 60 ngày"
 
-#: src/anduinos_store/discover.py:913
+#: src/anduinos_store/discover.py:928
 msgid "New on Flathub"
 msgstr "Mới trên Flathub"
 
-#: src/anduinos_store/discover.py:914
+#: src/anduinos_store/discover.py:929
 msgid "NEW ARRIVALS"
 msgstr "MỚI RA MẮT"
 
-#: src/anduinos_store/discover.py:919
+#: src/anduinos_store/discover.py:934
 msgid "Brand-new apps vetted this week"
 msgstr "Ứng dụng hoàn toàn mới được duyệt tuần này"
 
-#: src/anduinos_store/discover.py:929
+#: src/anduinos_store/discover.py:944
 msgid "NEW"
 msgstr "MỚI"
 
-#: src/anduinos_store/discover.py:943
+#: src/anduinos_store/discover.py:959
 msgid "Fresh Releases & Major Updates"
 msgstr "Bản phát hành mới & Cập nhật lớn"
 
-#: src/anduinos_store/discover.py:944
+#: src/anduinos_store/discover.py:960
 msgid "JUST UPDATED"
 msgstr "VỪA CẬP NHẬT"
 
-#: src/anduinos_store/discover.py:974
+#: src/anduinos_store/discover.py:990 src/anduinos_store/queue_dialog.py:319
 msgid "Updated"
 msgstr "Đã cập nhật"
 
-#: src/anduinos_store/discover.py:1003
+#: src/anduinos_store/discover.py:1020
 msgid "Top Charts · Most Popular Worldwide"
 msgstr "Bảng xếp hạng · Phổ biến nhất toàn cầu"
 
-#: src/anduinos_store/discover.py:1004
+#: src/anduinos_store/discover.py:1021
 msgid "TOP 9"
 msgstr "TOP 9"
 
-#: src/anduinos_store/discover.py:1009
-msgid "All Work & Office →"
-msgstr "Tất cả Công việc & Văn phòng →"
+#: src/anduinos_store/discover.py:1026
+msgid "Full Charts →"
+msgstr "Bảng xếp hạng đầy đủ →"
 
-#: src/anduinos_store/discover.py:1047
+#: src/anduinos_store/discover.py:1065
 msgid "Explore by Category"
 msgstr "Khám phá theo danh mục"
 
-#: src/anduinos_store/discover.py:1049
+#: src/anduinos_store/discover.py:1067
 msgid "Ranked by live Flathub popularity"
 msgstr "Xếp hạng theo độ phổ biến trực tiếp trên Flathub"
 
-#: src/anduinos_store/engine.py:154
+#: src/anduinos_store/engine.py:157
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Flatpak đã cài (%s)"
 
-#: src/anduinos_store/engine.py:263
+#: src/anduinos_store/engine.py:307
 msgid "Flatpak sandbox"
 msgstr "Hộp cát Flatpak"
 
-#: src/anduinos_store/engine.py:264
+#: src/anduinos_store/engine.py:308
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Chạy cô lập qua Flathub; không bao giờ sửa đổi thư viện hệ thống"
 
-#: src/anduinos_store/engine.py:269
+#: src/anduinos_store/engine.py:313
 msgid "Verified publisher"
 msgstr "Nhà phát hành đã xác minh"
 
-#: src/anduinos_store/engine.py:269
+#: src/anduinos_store/engine.py:313
 msgid "Community packaged"
 msgstr "Cộng đồng đóng gói"
 
-#: src/anduinos_store/engine.py:270
+#: src/anduinos_store/engine.py:314
 #, python-format
 msgid "Published by %s"
 msgstr "Phát hành bởi %s"
@@ -635,49 +676,163 @@ msgstr "Sẵn sàng cập nhật"
 msgid "Installed Flatpak Apps (%d)"
 msgstr "Ứng dụng Flatpak đã cài (%d)"
 
-#: src/anduinos_store/models.py:225
+#: src/anduinos_store/models.py:105
+msgid "Most Popular"
+msgstr "Phổ biến nhất"
+
+#: src/anduinos_store/models.py:106
+msgid "Most installed Flatpak applications worldwide over the past 30 days"
+msgstr "Các ứng dụng Flatpak được cài đặt nhiều nhất trên toàn cầu trong 30 ngày qua"
+
+#: src/anduinos_store/models.py:112
+msgid "Fastest-rising apps gaining momentum across Flathub right now"
+msgstr "Những ứng dụng tăng trưởng nhanh nhất đang thu hút sự chú ý trên Flathub lúc này"
+
+#: src/anduinos_store/models.py:118
+msgid "Beloved apps favored and starred by Linux users worldwide"
+msgstr "Những ứng dụng được người dùng Linux toàn cầu yêu thích và đánh dấu sao"
+
+#: src/anduinos_store/models.py:123
+msgid "New Arrivals"
+msgstr "Mới ra mắt"
+
+#: src/anduinos_store/models.py:124
+msgid "Brand-new applications freshly published to Flathub"
+msgstr "Các ứng dụng hoàn toàn mới vừa được phát hành trên Flathub"
+
+#: src/anduinos_store/models.py:129
+msgid "Recently Updated"
+msgstr "Cập nhật gần đây"
+
+#: src/anduinos_store/models.py:130
+msgid "Apps with fresh releases and recent feature improvements"
+msgstr "Các ứng dụng có bản phát hành mới và cải tiến tính năng gần đây"
+
+#: src/anduinos_store/models.py:259
 msgid "CREATOR STUDIO"
 msgstr "PHÒNG SÁNG TẠO"
 
-#: src/anduinos_store/models.py:226
+#: src/anduinos_store/models.py:260
 msgid "Everything You Need to Create"
 msgstr "Mọi thứ bạn cần để sáng tạo"
 
-#: src/anduinos_store/models.py:227
+#: src/anduinos_store/models.py:261
 msgid "3D modeling, painting, video editing & live streaming"
 msgstr "Dựng hình 3D, vẽ kỹ thuật số, dựng phim & phát trực tiếp"
 
-#: src/anduinos_store/models.py:243
+#: src/anduinos_store/models.py:277
 msgid "PLAY ON LINUX"
 msgstr "CHƠI GAME TRÊN LINUX"
 
-#: src/anduinos_store/models.py:244
+#: src/anduinos_store/models.py:278
 msgid "Gaming Powerhouse"
 msgstr "Thế giới game mạnh mẽ"
 
-#: src/anduinos_store/models.py:245
+#: src/anduinos_store/models.py:279
 msgid "Steam, Epic, Minecraft, Proton & classic emulators"
 msgstr "Steam, Epic, Minecraft, Proton & trình giả lập cổ điển"
 
-#: src/anduinos_store/models.py:264
+#: src/anduinos_store/models.py:298
 msgid "NEW TO ANDUINOS"
 msgstr "MỚI DÙNG ANDUINOS"
 
-#: src/anduinos_store/models.py:265
+#: src/anduinos_store/models.py:299
 msgid "Windows Switcher Essentials"
 msgstr "Thiết yếu cho người chuyển từ Windows"
 
-#: src/anduinos_store/models.py:266
+#: src/anduinos_store/models.py:300
 msgid "Fast, trusted native tools for work, notes & files"
 msgstr "Công cụ gốc nhanh, đáng tin cậy cho công việc, ghi chú & tệp"
 
-#: src/anduinos_store/models.py:435
+#: src/anduinos_store/models.py:469
 msgid "Proprietary"
 msgstr "Độc quyền"
 
-#: src/anduinos_store/models.py:439
+#: src/anduinos_store/models.py:473
 msgid "Custom License"
 msgstr "Giấy phép tùy chỉnh"
+
+#: src/anduinos_store/queue_dialog.py:34
+msgid "Download Queue"
+msgstr "Hàng đợi tải xuống"
+
+#: src/anduinos_store/queue_dialog.py:53
+msgid "Clear Completed"
+msgstr "Xóa mục đã xong"
+
+#: src/anduinos_store/queue_dialog.py:110
+#: src/anduinos_store/queue_dialog.py:163
+#, python-format
+msgid "Step %(cur)d/%(tot)d"
+msgstr "Bước %(cur)d/%(tot)d"
+
+#: src/anduinos_store/queue_dialog.py:140
+msgid "No active downloads"
+msgstr "Không có lượt tải nào đang hoạt động"
+
+#: src/anduinos_store/queue_dialog.py:141
+msgid "Apps you install or update will appear here with live speed and queue controls."
+msgstr "Các ứng dụng bạn cài đặt hoặc cập nhật sẽ xuất hiện tại đây kèm tốc độ trực tiếp và điều khiển hàng đợi."
+
+#: src/anduinos_store/queue_dialog.py:158
+msgid "In Progress"
+msgstr "Đang tiến hành"
+
+#: src/anduinos_store/queue_dialog.py:217
+#, python-format
+msgid "Up Next (%d)"
+msgstr "Tiếp theo (%d)"
+
+#: src/anduinos_store/queue_dialog.py:220
+msgid "Clear Queue"
+msgstr "Xóa hàng đợi"
+
+#: src/anduinos_store/queue_dialog.py:259
+msgid "Prioritize (install next)"
+msgstr "Ưu tiên (cài tiếp theo)"
+
+#: src/anduinos_store/queue_dialog.py:266
+msgid "Move up"
+msgstr "Di chuyển lên"
+
+#: src/anduinos_store/queue_dialog.py:273
+msgid "Move down"
+msgstr "Di chuyển xuống"
+
+#: src/anduinos_store/queue_dialog.py:280
+msgid "Remove from queue"
+msgstr "Xóa khỏi hàng đợi"
+
+#: src/anduinos_store/queue_dialog.py:293
+#, python-format
+msgid "Recent Activity (%d)"
+msgstr "Hoạt động gần đây (%d)"
+
+#: src/anduinos_store/queue_dialog.py:317
+msgid "Uninstalled"
+msgstr "Đã gỡ cài đặt"
+
+#: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
+#: src/anduinos_store/window.py:291 src/anduinos_store/window.py:800
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+#: src/anduinos_store/queue_dialog.py:323
+#: src/anduinos_store/queue_dialog.py:341
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1185
+msgid "Operation failed"
+msgstr "Thao tác thất bại"
+
+#: src/anduinos_store/queue_dialog.py:339
+msgid "Done"
+msgstr "Hoàn tất"
+
+#: src/anduinos_store/queue_dialog.py:341
+msgid "Failed"
+msgstr "Thất bại"
 
 #: src/anduinos_store/system_apps_page.py:155
 msgid "Scanning installed system apps..."
@@ -690,10 +845,6 @@ msgstr "Không thể tải ứng dụng hệ thống"
 #: src/anduinos_store/system_apps_page.py:163
 msgid "Try refreshing or open System Apps directly to view installed APT applications."
 msgstr "Hãy thử làm mới hoặc mở trực tiếp Ứng dụng hệ thống để xem các ứng dụng APT đã cài đặt."
-
-#: src/anduinos_store/system_apps_page.py:166
-msgid "Retry"
-msgstr "Thử lại"
 
 #: src/anduinos_store/system_apps_page.py:171
 #: src/anduinos_store/system_apps_page.py:247
@@ -708,8 +859,8 @@ msgstr "Không tìm thấy ứng dụng máy tính hệ thống nào"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Các ứng dụng máy tính APT đã cài đặt sẽ xuất hiện tại đây."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:274
-#: src/anduinos_store/window.py:772
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:297
+#: src/anduinos_store/window.py:830
 msgid "System Apps"
 msgstr "Ứng dụng hệ thống"
 
@@ -761,47 +912,71 @@ msgstr "Thành phần hệ thống được bảo vệ"
 msgid "Protected"
 msgstr "Được bảo vệ"
 
-#: src/anduinos_store/transactions.py:217
+#: src/anduinos_store/transactions.py:154
+#, python-format
+msgid "%ds left"
+msgstr "còn %d giây"
+
+#: src/anduinos_store/transactions.py:158
+#, python-format
+msgid "%dm left"
+msgstr "còn %d phút"
+
+#: src/anduinos_store/transactions.py:159
+#, python-format
+msgid "%(min)dm %(sec)ds left"
+msgstr "còn %(min)d phút %(sec)d giây"
+
+#: src/anduinos_store/transactions.py:161
+#, python-format
+msgid "%(hr)dh %(min)dm left"
+msgstr "còn %(hr)d giờ %(min)d phút"
+
+#: src/anduinos_store/transactions.py:254
+msgid "Finishing..."
+msgstr "Đang hoàn tất…"
+
+#: src/anduinos_store/transactions.py:295
 #, python-format
 msgid "Installing %s"
 msgstr "Đang cài đặt %s"
 
-#: src/anduinos_store/transactions.py:219
+#: src/anduinos_store/transactions.py:297
 #, python-format
 msgid "Uninstalling %s"
 msgstr "Đang gỡ cài đặt %s"
 
-#: src/anduinos_store/transactions.py:221
+#: src/anduinos_store/transactions.py:299
 #, python-format
 msgid "Updating %s"
 msgstr "Đang cập nhật %s"
 
-#: src/anduinos_store/transactions.py:223
+#: src/anduinos_store/transactions.py:301
 msgid "Updating Flatpak apps"
 msgstr "Đang cập nhật ứng dụng Flatpak"
 
-#: src/anduinos_store/transactions.py:292
+#: src/anduinos_store/transactions.py:370
 msgid "Administrator permission is required"
 msgstr "Yêu cầu quyền quản trị viên"
 
-#: src/anduinos_store/transactions.py:300
+#: src/anduinos_store/transactions.py:378
 msgid "Could not reach Flathub — check your network"
 msgstr "Không thể kết nối Flathub — hãy kiểm tra mạng của bạn"
 
-#: src/anduinos_store/transactions.py:403
+#: src/anduinos_store/transactions.py:484
 msgid "All Flatpak Apps"
 msgstr "Tất cả ứng dụng Flatpak"
 
-#: src/anduinos_store/transactions.py:496
+#: src/anduinos_store/transactions.py:639
 msgid "Missing application ID"
 msgstr "Thiếu ID ứng dụng"
 
-#: src/anduinos_store/transactions.py:648
+#: src/anduinos_store/transactions.py:813
 #, python-format
 msgid "flatpak exited with status %d"
 msgstr "flatpak đã thoát với mã trạng thái %d"
 
-#: src/anduinos_store/transactions.py:652
+#: src/anduinos_store/transactions.py:817
 msgid "flatpak command not found"
 msgstr "Không tìm thấy lệnh flatpak"
 
@@ -853,238 +1028,258 @@ msgstr "Tiện ích"
 msgid "Passwords, System & Files"
 msgstr "Mật khẩu, Hệ thống & Tệp"
 
-#: src/anduinos_store/widgets.py:561
+#: src/anduinos_store/widgets.py:556
+msgid "Waiting in download queue — click the bottom-left progress card to manage"
+msgstr "Đang chờ trong hàng đợi tải xuống — nhấp vào thẻ tiến trình ở góc dưới bên trái để quản lý"
+
+#: src/anduinos_store/widgets.py:569
 #, python-format
 msgid "Open %s"
 msgstr "Mở %s"
 
-#: src/anduinos_store/widgets.py:565 src/anduinos_store/window.py:268
-#: src/anduinos_store/window.py:742
-msgid "Installed"
-msgstr "Đã cài đặt"
+#: src/anduinos_store/widgets.py:577
+msgid "Get"
+msgstr "Nhận"
 
-#: src/anduinos_store/window.py:250 src/anduinos_store/window.py:328
+#: src/anduinos_store/window.py:272 src/anduinos_store/window.py:364
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:264 src/anduinos_store/window.py:420
-#: src/anduinos_store/window.py:739
+#: src/anduinos_store/window.py:286 src/anduinos_store/window.py:456
+#: src/anduinos_store/window.py:788
 msgid "Discover"
 msgstr "Khám phá"
 
-#: src/anduinos_store/window.py:272
+#: src/anduinos_store/window.py:295
 msgid "Updates"
 msgstr "Cập nhật"
 
-#: src/anduinos_store/window.py:281
+#: src/anduinos_store/window.py:304
 msgid "CATEGORIES"
 msgstr "DANH MỤC"
 
-#: src/anduinos_store/window.py:311 src/anduinos_store/window.py:471
+#: src/anduinos_store/window.py:328
+msgid "Click to open Download Queue"
+msgstr "Nhấp để mở Hàng đợi tải xuống"
+
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:510
 msgid "Working..."
 msgstr "Đang xử lý…"
 
-#: src/anduinos_store/window.py:317 src/anduinos_store/window.py:486
+#: src/anduinos_store/window.py:345 src/anduinos_store/window.py:526
+msgid "Open Download Queue"
+msgstr "Mở Hàng đợi tải xuống"
+
+#: src/anduinos_store/window.py:350 src/anduinos_store/window.py:532
 msgid "Cancel active task"
 msgstr "Hủy tác vụ đang chạy"
 
-#: src/anduinos_store/window.py:410
+#: src/anduinos_store/window.py:446
 msgid "Toggle Sidebar"
 msgstr "Ẩn/hiện thanh bên"
 
-#: src/anduinos_store/window.py:427
+#: src/anduinos_store/window.py:463
 msgid "Search Flathub apps or Windows software..."
 msgstr "Tìm ứng dụng Flathub hoặc phần mềm Windows…"
 
-#: src/anduinos_store/window.py:429
+#: src/anduinos_store/window.py:465
 msgid "Search Flathub apps..."
 msgstr "Tìm ứng dụng Flathub…"
 
-#: src/anduinos_store/window.py:514 src/anduinos_store/window.py:546
+#: src/anduinos_store/window.py:560 src/anduinos_store/window.py:592
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s lượt tải · %(verified)s đã xác minh"
 
-#: src/anduinos_store/window.py:521
+#: src/anduinos_store/window.py:567
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s ứng dụng"
 
-#: src/anduinos_store/window.py:566
+#: src/anduinos_store/window.py:612
 msgid "System Apps Manager is not installed."
 msgstr "Trình quản lý ứng dụng hệ thống chưa được cài đặt."
 
-#: src/anduinos_store/window.py:632
+#: src/anduinos_store/window.py:681
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: src/anduinos_store/window.py:647
+#: src/anduinos_store/window.py:696
 msgid "No matching Flathub apps"
 msgstr "Không có ứng dụng Flathub nào phù hợp"
 
-#: src/anduinos_store/window.py:649
+#: src/anduinos_store/window.py:698
 msgid "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, IDM, or 7-Zip."
 msgstr "Hãy thử tên khác hoặc tìm ứng dụng Windows như Photoshop, Notepad++, CPU-Z, IDM hay 7-Zip."
 
-#: src/anduinos_store/window.py:655
+#: src/anduinos_store/window.py:704
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 kết quả cho \"%(query)s\""
 
-#: src/anduinos_store/window.py:657
+#: src/anduinos_store/window.py:706
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d kết quả cho \"%(query)s\""
 
-#: src/anduinos_store/window.py:687
+#: src/anduinos_store/window.py:736
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Đang tìm ứng dụng Windows tương đương \"%s\"?"
 
-#: src/anduinos_store/window.py:697
+#: src/anduinos_store/window.py:746
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Ứng dụng Linux gốc trên Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:705
+#: src/anduinos_store/window.py:754
 msgid "Inspect"
 msgstr "Xem"
 
-#: src/anduinos_store/window.py:760
+#: src/anduinos_store/window.py:818
 msgid "Ranked by Flathub Popularity"
 msgstr "Xếp hạng theo độ phổ biến Flathub"
 
-#: src/anduinos_store/window.py:762
+#: src/anduinos_store/window.py:820
 msgid "Top Picks"
 msgstr "Nổi bật"
 
-#: src/anduinos_store/window.py:783
+#: src/anduinos_store/window.py:841
 msgid "Companion integration connects here once the companion service is active."
 msgstr "Tích hợp bổ trợ sẽ kết nối tại đây khi dịch vụ bổ trợ hoạt động."
 
-#: src/anduinos_store/window.py:830
+#: src/anduinos_store/window.py:930
 msgid "Could not refresh system apps."
 msgstr "Không thể làm mới ứng dụng hệ thống."
 
-#: src/anduinos_store/window.py:836
+#: src/anduinos_store/window.py:936
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Không thể mở Ứng dụng hệ thống: %s"
 
-#: src/anduinos_store/window.py:841
+#: src/anduinos_store/window.py:941
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Đang mở %s trong Ứng dụng hệ thống…"
 
-#: src/anduinos_store/window.py:843
+#: src/anduinos_store/window.py:943
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Không thể mở %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:880 src/anduinos_store/window.py:1012
+#: src/anduinos_store/window.py:980 src/anduinos_store/window.py:1027
+#: src/anduinos_store/window.py:1155
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Đang hủy %s…"
 
-#: src/anduinos_store/window.py:891 src/anduinos_store/window.py:896
+#: src/anduinos_store/window.py:992 src/anduinos_store/window.py:1000
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s đã nằm trong hàng đợi"
 
-#: src/anduinos_store/window.py:901
+#: src/anduinos_store/window.py:994 src/anduinos_store/window.py:1002
+#, python-format
+msgid "Queued %s — click bottom-left to manage queue"
+msgstr "Đã đưa %s vào hàng đợi — nhấp góc dưới bên trái để quản lý hàng đợi"
+
+#: src/anduinos_store/window.py:1032
 #, python-format
 msgid "Launching %s..."
 msgstr "Đang khởi chạy %s…"
 
-#: src/anduinos_store/window.py:903
+#: src/anduinos_store/window.py:1034
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Không thể khởi chạy %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:908
+#: src/anduinos_store/window.py:1039
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Gỡ cài đặt %s?"
 
-#: src/anduinos_store/window.py:909
+#: src/anduinos_store/window.py:1040
 #, python-format
 msgid "This will remove %(app)s from your system. Your personal files and configuration are kept safe."
 msgstr "Thao tác này sẽ gỡ bỏ %(app)s khỏi hệ thống của bạn. Các tệp cá nhân và cấu hình của bạn vẫn được giữ an toàn."
 
-#: src/anduinos_store/window.py:950
+#: src/anduinos_store/window.py:1081
 msgid "Could not check for updates — check your network"
 msgstr "Không thể kiểm tra cập nhật — hãy kiểm tra mạng của bạn"
 
-#: src/anduinos_store/window.py:958
+#: src/anduinos_store/window.py:1089
 msgid "All Flatpak apps are up to date"
 msgstr "Tất cả ứng dụng Flatpak đều ở phiên bản mới nhất"
 
-#: src/anduinos_store/window.py:960
+#: src/anduinos_store/window.py:1091
 msgid "1 Flatpak update available"
 msgstr "Có 1 bản cập nhật Flatpak"
 
-#: src/anduinos_store/window.py:962
+#: src/anduinos_store/window.py:1093
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Có %d bản cập nhật Flatpak"
 
-#: src/anduinos_store/window.py:969
+#: src/anduinos_store/window.py:1100
 msgid "Flatpak update is already in progress"
 msgstr "Đang tiến hành cập nhật Flatpak"
 
-#: src/anduinos_store/window.py:984
+#: src/anduinos_store/window.py:1118
 #, python-format
-msgid "%(pct)d%% · %(queued)d queued"
-msgstr "%(pct)d%% · %(queued)d đang chờ"
+msgid "%d queued"
+msgstr "%d đang chờ"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1183
 #, python-format
 msgid "Cancelled %s"
 msgstr "Đã hủy %s"
 
-#: src/anduinos_store/window.py:1041
-msgid "Operation failed"
-msgstr "Thao tác thất bại"
-
-#: src/anduinos_store/window.py:1043
+#: src/anduinos_store/window.py:1187
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s thất bại: %(err)s"
 
-#: src/anduinos_store/window.py:1080
+#: src/anduinos_store/window.py:1224
 #, python-format
 msgid "Installed %s"
 msgstr "Đã cài đặt %s"
 
-#: src/anduinos_store/window.py:1082
+#: src/anduinos_store/window.py:1226
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Đã gỡ cài đặt %s"
 
-#: src/anduinos_store/window.py:1084
+#: src/anduinos_store/window.py:1228
 #, python-format
 msgid "Updated %s"
 msgstr "Đã cập nhật %s"
 
-#: src/anduinos_store/window.py:1087
+#: src/anduinos_store/window.py:1231
 msgid "All Flatpak apps updated"
 msgstr "Đã cập nhật tất cả ứng dụng Flatpak"
 
-#: src/anduinos_store/window.py:1131
+#: src/anduinos_store/window.py:1275
 msgid "This application"
 msgstr "Ứng dụng này"
 
-#: src/anduinos_store/window.py:1133
+#: src/anduinos_store/window.py:1277
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr "%s là ứng dụng hệ thống. Hãy cài Trình quản lý ứng dụng hệ thống để quản lý."
 
-#: src/anduinos_store/window.py:1139
+#: src/anduinos_store/window.py:1283
 #, python-format
 msgid "Install %s?"
 msgstr "Cài đặt %s?"
 
-#: src/anduinos_store/window.py:1140
+#: src/anduinos_store/window.py:1284
 #, python-format
 msgid "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "Cài đặt gói Flatpak này từ %s vào môi trường Flatpak hệ thống?"
+
+#~ msgid "All Work & Office →"
+#~ msgstr "Tất cả Công việc & Văn phòng →"
+
+#, python-format
+#~ msgid "%(pct)d%% · %(queued)d queued"
+#~ msgstr "%(pct)d%% · %(queued)d đang chờ"

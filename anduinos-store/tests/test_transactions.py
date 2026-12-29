@@ -385,6 +385,93 @@ class TransactionQueueTests(unittest.TestCase):
         finally:
             q.shutdown()
 
+    def test_parse_flatpak_metrics_and_eta_formatting(self) -> None:
+        from anduinos_store.transactions import format_eta, parse_flatpak_metrics
+
+        pct, step, speed, eta, xfer = parse_flatpak_metrics(
+            "Installing 1/2… ████████████░░░░ 50%  12.4\u00a0MB/s  00:18  14.2 MB / 48.0 MB"
+        )
+        self.assertEqual(pct, 25)
+        self.assertEqual(step, (1, 2))
+        self.assertEqual(speed, "12.4 MB/s")
+        self.assertEqual(eta, 18)
+        self.assertEqual(xfer, "14.2 MB / 48.0 MB")
+
+        pct2, step2, speed2, eta2, _xfer2 = parse_flatpak_metrics(
+            "Downloading… 80% 850.2 kB/s 1:02:15", (2, 2)
+        )
+        self.assertEqual(pct2, 90)
+        self.assertEqual(step2, (2, 2))
+        self.assertEqual(speed2, "850.2 kB/s")
+        self.assertEqual(eta2, 3735)
+
+        self.assertEqual(format_eta(None), "")
+        self.assertEqual(format_eta(0), "")
+        self.assertEqual(format_eta(12), "12s left")
+        self.assertEqual(format_eta(125), "2m 5s left")
+        self.assertEqual(format_eta(900), "15m left")
+        self.assertEqual(format_eta(3720), "1h 2m left")
+
+    def test_queue_reordering_prioritize_move_and_clear_queued(self) -> None:
+        started_a = threading.Event()
+        release_a = threading.Event()
+        run_order: list[str] = []
+
+        def _script(cmd: list[str]) -> str:
+            aid = cmd[-1]
+            if aid == "org.app.A":
+                return "import sys, time\nprint('1/1 20% 5.0 MB/s 00:05', flush=True)\ntime.sleep(0.5)\n"
+            return "print('1/1 100%', flush=True)\n"
+
+        factory, recorded, _procs = _python_script_factory(_script)
+
+        def _on_prog(t: FlatpakTask) -> None:
+            if t.app_id == "org.app.A" and t.progress >= 20:
+                started_a.set()
+
+        def _on_state(t: FlatpakTask) -> None:
+            if t.status == "running":
+                run_order.append(t.app_id)
+
+        q = FlatpakTransactionQueue(
+            on_progress=_on_prog,
+            on_state_change=_on_state,
+            process_factory=factory,
+            use_pty=False,
+        )
+        try:
+            a = _make_app("org.app.A", "App A")
+            b = _make_app("org.app.B", "App B")
+            c = _make_app("org.app.C", "App C")
+            d = _make_app("org.app.D", "App D")
+
+            q.enqueue_install(a)
+            self.assertTrue(started_a.wait(timeout=4.0))
+            q.enqueue_install(b)
+            q.enqueue_install(c)
+            q.enqueue_install(d)
+
+            # Move D to front -> queue order becomes [D, B, C]
+            self.assertTrue(q.move_to_front("org.app.D"))
+            self.assertFalse(q.move_to_front("org.app.D"))  # already at front
+            # Move C up 1 -> queue order becomes [D, C, B]
+            self.assertTrue(q.move_task("org.app.C", -1))
+            _act, queued, _hist = q.snapshot()
+            self.assertEqual([t.app_id for t in queued], ["org.app.D", "org.app.C", "org.app.B"])
+
+            # Wait for all 4 to finish in the exact reordered sequence!
+            self.assertTrue(q.wait_idle(timeout=8.0))
+            self.assertEqual(run_order, ["org.app.A", "org.app.D", "org.app.C", "org.app.B"])
+            _act2, queued2, hist2 = q.snapshot()
+            self.assertIsNone(_act2)
+            self.assertEqual(queued2, [])
+            self.assertEqual(len(hist2), 4)
+            q.clear_history()
+            self.assertEqual(q.snapshot()[2], [])
+        finally:
+            release_a.set()
+            q.shutdown()
+
 
 if __name__ == "__main__":
     unittest.main()

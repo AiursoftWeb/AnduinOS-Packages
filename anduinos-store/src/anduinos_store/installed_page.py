@@ -272,6 +272,7 @@ class InstalledPageBuilder:
                 on_open=self.on_open_app,
                 on_action=self.on_quick_action,
                 active_progress=self._get_progress(app.app_id),
+                task_status=self._get_status(app.app_id),
                 installed_as_open=True,
             )
             grid.attach(card, idx % 3, idx // 3, 1, 1)

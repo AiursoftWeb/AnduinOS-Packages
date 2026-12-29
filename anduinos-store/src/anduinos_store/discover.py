@@ -111,6 +111,7 @@ class DiscoverFeedBuilder:
         on_select_nav: Callable[[str], None],
         on_scroll_to_widget: Callable[[Gtk.Widget], None],
         get_active_progress: Callable[[str], int | None] | None = None,
+        get_task_status: Callable[[str], str | None] | None = None,
     ) -> None:
         self.engine = engine
         self.on_open_app = on_open_app
@@ -118,6 +119,7 @@ class DiscoverFeedBuilder:
         self.on_select_nav = on_select_nav
         self.on_scroll_to_widget = on_scroll_to_widget
         self._get_progress = get_active_progress or (lambda _aid: None)
+        self._get_status = get_task_status or (lambda _aid: None)
 
         self.hero_index: int = 0
         self.extra_spotlights_loaded: int = 0
@@ -429,10 +431,16 @@ class DiscoverFeedBuilder:
 
         btn_row = Gtk.Box(spacing=10)
         btn_row.set_margin_top(4)
-        act_btn = Gtk.Button(label=_("Open") if app.installed else _("Get"))
-        act_btn.add_css_class("btn-primary-pill")
-        act_btn.connect("clicked", lambda _b, a=app: self.on_quick_action(a))
-        btn_row.append(act_btn)
+        btn_row.append(
+            make_status_or_action_widget(
+                app,
+                on_action=self.on_quick_action,
+                primary=True,
+                active_progress=self._get_progress(app.app_id),
+                task_status=self._get_status(app.app_id),
+                installed_as_open=True,
+            )
+        )
 
         info_btn = Gtk.Button(label=_("Details"))
         info_btn.add_css_class("btn-get-soft")
@@ -482,7 +490,7 @@ class DiscoverFeedBuilder:
             ("view-grid-symbolic", _("Collections"), lambda: self.scroll_to_anchor("collections")),
             ("emote-love-symbolic", _("Favorites"), lambda: self.scroll_to_anchor("favorites")),
             ("software-update-available-symbolic", _("Fresh Arrivals"), lambda: self.scroll_to_anchor("fresh")),
-            ("view-list-symbolic", _("Top Charts"), lambda: self.scroll_to_anchor("charts")),
+            ("view-list-symbolic", _("Top Charts"), lambda: self.on_select_nav("charts")),
             ("input-gaming-symbolic", _("Play & Games →"), lambda: self.on_select_nav("cat:play")),
             ("applications-engineering-symbolic", _("Develop →"), lambda: self.on_select_nav("cat:develop")),
         ]
@@ -569,6 +577,7 @@ class DiscoverFeedBuilder:
                     on_action=self.on_quick_action,
                     primary=False,
                     active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
                 )
             )
             inner.append(meta)
@@ -611,6 +620,7 @@ class DiscoverFeedBuilder:
                 on_action=self.on_quick_action,
                 show_monthly=show_monthly,
                 active_progress=self._get_progress(app.app_id),
+                task_status=self._get_status(app.app_id),
             )
             grid.attach(card, idx % 3, idx // 3, 1, 1)
         sec.append(grid)
@@ -646,6 +656,7 @@ class DiscoverFeedBuilder:
                 on_open=self.on_open_app,
                 on_action=self.on_quick_action,
                 active_progress=self._get_progress(app.app_id),
+                task_status=self._get_status(app.app_id),
             )
             poster_grid.attach(poster, idx, 0, 1, 1)
         sec.append(poster_grid)
@@ -660,6 +671,7 @@ class DiscoverFeedBuilder:
                     show_monthly=True,
                     rank_num=idx + 3,
                     active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
                 )
                 strip.attach(card, idx % 2, idx // 2, 1, 1)
             sec.append(strip)
@@ -712,6 +724,7 @@ class DiscoverFeedBuilder:
             on_open=self.on_open_app,
             on_action=self.on_quick_action,
             active_progress=self._get_progress(hero_pick.app_id),
+            task_status=self._get_status(hero_pick.app_id),
         )
         left_poster.set_hexpand(True)
         row.append(left_poster)
@@ -726,6 +739,7 @@ class DiscoverFeedBuilder:
                     on_action=self.on_quick_action,
                     show_monthly=True,
                     active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
                 )
                 c.set_vexpand(True)
                 right_col.append(c)
@@ -892,6 +906,7 @@ class DiscoverFeedBuilder:
                     show_monthly=True,
                     rank_num=idx + 2,
                     active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
                 )
                 c.set_vexpand(True)
                 right.append(c)
@@ -931,6 +946,7 @@ class DiscoverFeedBuilder:
                 on_open=self.on_open_app,
                 on_action=self.on_quick_action,
                 active_progress=self._get_progress(app.app_id),
+                task_status=self._get_status(app.app_id),
             )
             grid.attach(card, idx, 0, 1, 1)
         inner.append(grid)
@@ -990,6 +1006,7 @@ class DiscoverFeedBuilder:
                     on_action=self.on_quick_action,
                     primary=False,
                     active_progress=self._get_progress(app.app_id),
+                    task_status=self._get_status(app.app_id),
                 )
             )
             outer.append(act_wrap)
@@ -1006,9 +1023,9 @@ class DiscoverFeedBuilder:
         pb.set_valign(Gtk.Align.CENTER)
         hdr.append(pb)
         hdr.append(Gtk.Box(hexpand=True))
-        sa = Gtk.Button(label=_("All Work & Office →"))
+        sa = Gtk.Button(label=_("Full Charts →"))
         sa.add_css_class("flat")
-        sa.connect("clicked", lambda _b: self.on_select_nav("cat:work"))
+        sa.connect("clicked", lambda _b: self.on_select_nav("charts"))
         hdr.append(sa)
         sec.append(hdr)
 
@@ -1034,6 +1051,7 @@ class DiscoverFeedBuilder:
                         on_open=self.on_open_app,
                         on_action=self.on_quick_action,
                         active_progress=self._get_progress(app.app_id),
+                        task_status=self._get_status(app.app_id),
                     )
                 )
             col_card.append(ci)
