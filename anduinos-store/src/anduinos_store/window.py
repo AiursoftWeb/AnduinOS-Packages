@@ -24,10 +24,21 @@ from .discover import DiscoverFeedBuilder
 from .engine import StoreEngine
 from .i18n import _
 from .installed_page import InstalledPageBuilder
-from .models import CURATED_COLLECTIONS, AppEntry, ExerunnerMatch, LiveDiscoverFeeds, SystemAppItem, format_count
+from .models import (
+    CURATED_COLLECTIONS,
+    AppEntry,
+    ExerunnerMatch,
+    LiveDiscoverFeeds,
+    SystemAppItem,
+    SystemUpdateSnapshot,
+    SystemUpgradeProgress,
+    format_count,
+)
+from .integrations import SystemUpgradeClient
 from .queue_dialog import DownloadQueueDialog
 from .showcase_page import ShowcasePageBuilder
 from .system_apps_page import SystemAppsPageBuilder
+from .updates_page import UpdatesPageBuilder
 from .theme import apply_store_theme, set_window_category_tint
 from .transactions import FlatpakTask, FlatpakTransactionQueue, parse_incoming_target
 from .widgets import (
@@ -81,6 +92,8 @@ class StoreWindow(Adw.ApplicationWindow):
         self.current_nav: str = initial_page
         if self.current_nav == "system_apps" and not self.companions.apt_apps_manager:
             self.current_nav = "discover"
+        if self.current_nav == "updates" and not self.companions.system_updater:
+            self.current_nav = "installed"
         self.active_tint: str | None = None
         self._nav_rows: dict[str, Gtk.ListBoxRow] = {}
         self._row_keys: dict[Gtk.ListBoxRow, str] = {}
@@ -90,6 +103,13 @@ class StoreWindow(Adw.ApplicationWindow):
         self._catalog_loaded: bool = False
         self._checking_updates: bool = False
         self._updates_checked: bool = False
+        self._system_updates: SystemUpdateSnapshot | None = None
+        self._system_updates_loading: bool = False
+        self._system_updates_error: bool = False
+        self._system_updates_loaded_at: float = 0.0
+        self._system_upgrade_progress: SystemUpgradeProgress = SystemUpgradeProgress()
+        self._active_sys_client: SystemUpgradeClient | None = None
+        self._toggling_unattended: bool = False
         self._system_apps: list[SystemAppItem] | None = None
         self._system_apps_loading: bool = False
         self._system_apps_error: bool = False
@@ -163,6 +183,28 @@ class StoreWindow(Adw.ApplicationWindow):
             has_error=lambda: self._system_apps_error,
         )
 
+        self.updates_builder = UpdatesPageBuilder(
+            self.engine,
+            on_check_all=self.check_all_updates_async,
+            on_upgrade_system=self.start_system_upgrade,
+            on_cancel_system_upgrade=self.cancel_system_upgrade,
+            on_toggle_unattended=self.toggle_unattended_updates_async,
+            on_request_reboot=self.confirm_and_reboot,
+            on_open_app=self.open_app_detail,
+            on_update_app=self._enqueue_update_app,
+            on_update_all_flatpaks=self.enqueue_update_all_flatpaks,
+            get_system_status=lambda: self._system_updates,
+            is_system_loading=lambda: self._system_updates_loading,
+            has_system_error=lambda: self._system_updates_error,
+            get_system_progress=lambda: self._system_upgrade_progress,
+            is_toggling_unattended=lambda: self._toggling_unattended,
+            get_active_flatpak_progress=self.tx_queue.get_progress,
+            get_flatpak_task_status=self.tx_queue.get_status,
+            is_flatpak_update_all_active=lambda: self.tx_queue.is_update_all_active,
+            is_checking_flatpaks=lambda: self._checking_updates,
+            has_checked_flatpaks=lambda: self._updates_checked,
+        )
+
         self.toast_overlay = Adw.ToastOverlay()
         self.set_content(self.toast_overlay)
 
@@ -211,12 +253,21 @@ class StoreWindow(Adw.ApplicationWindow):
         key_ctrl.connect("key-pressed", self._on_key_pressed)
         self.add_controller(key_ctrl)
 
+        self.connect("close-request", self._on_close_request)
         self.connect("destroy", self._on_destroy)
 
         if auto_load:
             self._load_catalog_async()
         else:
             self.refresh_from_loaded_catalog(fetch_live=False)
+
+    def _on_close_request(self, *_args: object) -> bool:
+        if self._system_upgrade_progress.active and not self._system_upgrade_progress.cancellable:
+            self.show_toast(_("Please wait until the system upgrade finishes."), timeout=4)
+            return True
+        if self._system_upgrade_progress.active and self._active_sys_client is not None:
+            self._active_sys_client.cancel()
+        return False
 
     def _on_destroy(self, *_args: object) -> None:
         self._destroyed = True
@@ -302,8 +353,17 @@ class StoreWindow(Adw.ApplicationWindow):
         self._add_nav_row("installed", _("Installed"), "folder-download-symbolic", badge=self.installed_badge)
 
         # Runtime-probed optional companion tabs (hidden completely when companions are not installed)
+        self.updates_badge: Gtk.Label | None = None
         if self.companions.system_updater:
-            self._add_nav_row("updates", _("Updates"), "software-update-available-symbolic")
+            self.updates_badge = Gtk.Label(label="")
+            self.updates_badge.add_css_class("badge-updates-alert")
+            self.updates_badge.set_visible(False)
+            self._add_nav_row(
+                "updates",
+                _("Updates"),
+                "software-update-available-symbolic",
+                badge=self.updates_badge,
+            )
         if self.companions.apt_apps_manager:
             self._add_nav_row("system_apps", _("System Apps"), "applications-system-symbolic")
 
@@ -566,6 +626,7 @@ class StoreWindow(Adw.ApplicationWindow):
         self._catalog_loaded = True
         count = len(self.engine.apps)
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
+        self._sync_updates_badge()
         if self.engine.feeds.total_downloads > 0:
             self.footer_lbl.set_text(
                 _("%(downloads)s downloads · %(verified)s verified")
@@ -594,6 +655,8 @@ class StoreWindow(Adw.ApplicationWindow):
             self.engine.fetch_live_discover_async(
                 lambda feeds: GLib.idle_add(self._on_live_feeds_ready, feeds)
             )
+            if self.companions.system_updater and self._system_updates is None:
+                self.load_system_updates_async(force=True, rerender_now=(self.current_nav == "updates"))
 
     def _on_live_feeds_ready(self, feeds: LiveDiscoverFeeds) -> bool:
         if self._destroyed:
@@ -622,6 +685,8 @@ class StoreWindow(Adw.ApplicationWindow):
         if key == "system_apps" and not self.companions.apt_apps_manager:
             self.show_toast(_("System Apps Manager is not installed."))
             key = "discover"
+        elif key == "updates" and not self.companions.system_updater:
+            key = "installed"
         self.current_nav = key
         if not key.startswith("col:"):
             self._sync_sidebar_selection(key)
@@ -640,6 +705,10 @@ class StoreWindow(Adw.ApplicationWindow):
             stale = self._system_apps is None or (time.monotonic() - self._system_apps_loaded_at) > 5.0
             if stale:
                 self.load_system_apps_async(force=True, rerender_now=False)
+        elif key == "updates":
+            stale = self._system_updates is None or (time.monotonic() - self._system_updates_loaded_at) > 5.0
+            if stale and not self._system_upgrade_progress.active:
+                self.load_system_updates_async(force=True, rerender_now=False)
         elif key == "charts":
             if self.engine.chart_loaded_pages.get(self._active_chart_key, 0) == 0:
                 self._load_chart_page_async(self._active_chart_key, 1, rerender_now=False)
@@ -831,21 +900,25 @@ class StoreWindow(Adw.ApplicationWindow):
                 apps,
                 is_live_ranked=(ck in self.engine.category_live_order),
             )
+        elif self.current_nav == "updates" and self.companions.system_updater:
+            self.page_title_lbl.set_text(_("Updates"))
+            if (
+                self._system_updates is None
+                and not self._system_updates_loading
+                and not self._system_updates_error
+                and not self._system_upgrade_progress.active
+            ):
+                self.load_system_updates_async(force=True, rerender_now=False)
+            self.updates_builder.populate(self.content_box)
+            self._sync_updates_badge()
         elif self.current_nav == "system_apps" and self.companions.apt_apps_manager:
             self.page_title_lbl.set_text(_("System Apps"))
             if self._system_apps is None and not self._system_apps_loading and not self._system_apps_error:
                 self.load_system_apps_async(force=True, rerender_now=False)
             self.system_apps_builder.populate(self.content_box)
         else:
-            # Optional companion pages (Step 16 Updates)
-            self.page_title_lbl.set_text(_(self.current_nav.replace("_", " ").title()))
-            self.content_box.append(
-                Adw.StatusPage(
-                    icon_name="applications-system-symbolic",
-                    title=self.page_title_lbl.get_text(),
-                    description=_("Companion integration connects here once the companion service is active."),
-                )
-            )
+            self.select_nav("discover")
+            return
         self._index_progress_pills()
 
     # ── Top Charts Pagination (Step 13.5) ───────────────────────────────────
@@ -946,6 +1019,296 @@ class StoreWindow(Adw.ApplicationWindow):
             self.show_toast(_("Opening %s in System Apps...") % item.name, timeout=2)
         else:
             self.show_toast(_("Could not open %(app)s: %(err)s") % {"app": item.name, "err": err}, timeout=5)
+
+    # ── Unified System + App Updates Integration (Step 16, zero APT imports) ──
+    def _sync_updates_badge(self) -> None:
+        badge = self.updates_badge
+        if badge is None:
+            return
+        sys_count = self._system_updates.update_count if self._system_updates is not None else 0
+        fp_count = sum(1 for a in self.engine.get_installed_apps() if a.update_available)
+        total = sys_count + fp_count
+        reboot_req = bool(self._system_updates is not None and self._system_updates.reboot_required)
+        if total > 0:
+            badge.set_text(str(total))
+            badge.set_visible(True)
+        elif reboot_req:
+            badge.set_text("!")
+            badge.set_visible(True)
+        else:
+            badge.set_visible(False)
+
+    def load_system_updates_async(self, *, force: bool = False, rerender_now: bool = True) -> None:
+        """Read current APT update status without Polkit prompts (`--status-json`)."""
+        if not self.companions.system_updater or self._system_updates_loading:
+            return
+        if not force and self._system_updates is not None:
+            return
+        self._system_updates_loading = True
+        self._system_updates_error = False
+        if rerender_now and self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        def _worker() -> None:
+            snap, ok = self.engine.fetch_system_updates()
+            GLib.idle_add(self._on_system_updates_loaded, snap, ok)
+
+        threading.Thread(target=_worker, daemon=True, name="store-sys-updates-load").start()
+
+    def _on_system_updates_loaded(self, snap: SystemUpdateSnapshot | None, ok: bool) -> bool:
+        if self._destroyed:
+            return False
+        self._system_updates_loading = False
+        if ok and snap is not None:
+            self._system_updates = snap
+            self._system_updates_error = False
+            self._system_updates_loaded_at = time.monotonic()
+            if snap.update_count == 0 and not snap.reboot_required:
+                threading.Thread(
+                    target=self.engine.withdraw_update_notification,
+                    daemon=True,
+                    name="store-withdraw-notif",
+                ).start()
+        else:
+            self._system_updates_error = True
+        self._sync_updates_badge()
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+        return False
+
+    def check_all_updates_async(self) -> None:
+        """Refresh both APT package indexes (via Polkit) and Flatpak updates on user click."""
+        if self._system_upgrade_progress.active:
+            return
+        self.check_flatpak_updates_async(quiet=True)
+        if not self.companions.system_updater or self._system_updates_loading:
+            return
+        self._system_updates_loading = True
+        self._system_updates_error = False
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        def _worker() -> None:
+            client = self.engine.create_system_upgrade_client()
+            res = client.run_refresh()
+            # Whether refresh succeeded or Polkit was cancelled, re-read fresh local status cleanly
+            snap, ok = self.engine.fetch_system_updates()
+            GLib.idle_add(self._on_admin_refresh_done, res, snap, ok)
+
+        threading.Thread(target=_worker, daemon=True, name="store-sys-admin-refresh").start()
+
+    def _on_admin_refresh_done(
+        self,
+        res: dict[str, object],
+        snap: SystemUpdateSnapshot | None,
+        ok: bool,
+    ) -> bool:
+        if self._destroyed:
+            return False
+        self._system_updates_loading = False
+        if ok and snap is not None:
+            self._system_updates = snap
+            self._system_updates_error = False
+            self._system_updates_loaded_at = time.monotonic()
+        else:
+            self._system_updates_error = True
+        self._sync_updates_badge()
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        if res.get("ok"):
+            if snap is not None and snap.update_count > 0:
+                msg = (
+                    _("1 system update available")
+                    if snap.update_count == 1
+                    else _("%d system updates available") % snap.update_count
+                )
+                self.show_toast(msg)
+            else:
+                self.show_toast(_("Update check complete"))
+        elif not res.get("cancelled"):
+            err = str(res.get("error") or _("Could not refresh APT package lists"))
+            self.show_toast(err, timeout=5)
+        return False
+
+    def start_system_upgrade(self) -> None:
+        """Execute Polkit-authorized online APT system upgrade with live JSONL progress."""
+        if not self.companions.system_updater or self._system_upgrade_progress.active:
+            return
+        self._system_upgrade_progress = SystemUpgradeProgress(
+            active=True,
+            phase="downloading",
+            percent=4.0,
+            cancellable=True,
+            log_lines=[],
+        )
+        client = self.engine.create_system_upgrade_client()
+        self._active_sys_client = client
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        def _on_event(ev: dict[str, object]) -> None:
+            GLib.idle_add(self._on_system_upgrade_event, ev)
+
+        def _worker() -> None:
+            res = client.run_upgrade(on_event=_on_event)
+            snap, ok = self.engine.fetch_system_updates()
+            if res.get("ok"):
+                self.engine.withdraw_update_notification()
+            GLib.idle_add(self._on_system_upgrade_done, res, snap, ok)
+
+        threading.Thread(target=_worker, daemon=True, name="store-sys-upgrade").start()
+
+    def cancel_system_upgrade(self) -> None:
+        if self._active_sys_client is not None and self._active_sys_client.cancel():
+            self.show_toast(_("Cancelling system upgrade..."))
+
+    def _on_system_upgrade_event(self, ev: dict[str, object]) -> bool:
+        if self._destroyed or not self._system_upgrade_progress.active:
+            return False
+        prog = self._system_upgrade_progress
+        kind = str(ev.get("type") or "")
+        if "cancellable" in ev:
+            prog.cancellable = bool(ev["cancellable"])
+        if kind == "log":
+            line = str(ev.get("line") or "")
+            if line:
+                prog.log_lines.append(line)
+                if len(prog.log_lines) > 300:
+                    del prog.log_lines[:100]
+        elif kind == "lock_wait":
+            prog.phase = "lock_wait"
+            prog.holder = str(ev.get("holder") or "")
+            prog.elapsed = int(ev.get("elapsed") or 0)
+            prog.cancellable = True
+        elif kind == "snapshot":
+            prog.phase = "snapshot"
+            prog.snapshot_id = str(ev.get("transaction_id") or "") or prog.snapshot_id
+            prog.percent = float(ev.get("percent") or 34.0)
+            prog.cancellable = False
+        elif kind in ("phase", "progress"):
+            prog.phase = str(ev.get("phase") or prog.phase)
+            prog.package = str(ev.get("package") or "")
+            prog.detail = str(ev.get("detail") or "")
+            prog.percent = float(ev.get("percent") or prog.percent)
+
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            if not self.updates_builder.update_system_progress_in_place(prog):
+                self._rerender_preserving_scroll()
+        return False
+
+    def _on_system_upgrade_done(
+        self,
+        res: dict[str, object],
+        snap: SystemUpdateSnapshot | None,
+        ok: bool,
+    ) -> bool:
+        if self._destroyed:
+            return False
+        self._active_sys_client = None
+        self._system_upgrade_progress = SystemUpgradeProgress(active=False)
+        if ok and snap is not None:
+            self._system_updates = snap
+            self._system_updates_error = False
+            self._system_updates_loaded_at = time.monotonic()
+        self._sync_updates_badge()
+        if self.current_nav == "updates" and not self.search_entry.get_text().strip():
+            self._rerender_preserving_scroll()
+
+        if res.get("ok"):
+            if res.get("reboot_required"):
+                self.show_toast(_("System updates installed. Restart required to finish."), timeout=6)
+            else:
+                self.show_toast(_("System updates installed"), timeout=4)
+        elif res.get("cancelled"):
+            self.show_toast(_("System upgrade cancelled"), timeout=3)
+        elif res.get("auth_failed"):
+            self.show_toast(_("Administrator authentication failed."), timeout=5)
+        else:
+            err = str(res.get("error") or _("System upgrade failed"))
+            self.show_toast(_("System upgrade failed: %s") % err, timeout=6)
+        return False
+
+    def toggle_unattended_updates_async(self, desired: bool) -> None:
+        if not self.companions.system_updater or self._toggling_unattended:
+            return
+        self._toggling_unattended = True
+        self.updates_builder.sync_unattended_switch(desired, sensitive=False)
+
+        def _worker() -> None:
+            ok, eff, cancelled, err = self.engine.toggle_unattended_updates(desired)
+            snap, snap_ok = self.engine.fetch_system_updates()
+            GLib.idle_add(self._on_unattended_toggled, desired, ok, eff, cancelled, err, snap, snap_ok)
+
+        threading.Thread(target=_worker, daemon=True, name="store-unattended-toggle").start()
+
+    def _on_unattended_toggled(
+        self,
+        desired: bool,
+        ok: bool,
+        eff: bool | None,
+        cancelled: bool,
+        err: str,
+        snap: SystemUpdateSnapshot | None,
+        snap_ok: bool,
+    ) -> bool:
+        if self._destroyed:
+            return False
+        self._toggling_unattended = False
+        if snap_ok and snap is not None:
+            self._system_updates = snap
+            actual = snap.unattended_enabled
+        elif eff is not None:
+            actual = eff
+        else:
+            actual = not desired
+
+        self.updates_builder.sync_unattended_switch(actual, sensitive=not self._system_upgrade_progress.active)
+        if ok:
+            self.show_toast(
+                _("Automatic security updates enabled")
+                if actual
+                else _("Automatic security updates disabled")
+            )
+        elif not cancelled:
+            self.show_toast(err or _("Could not update automatic security update setting."), timeout=5)
+        return False
+
+    def confirm_and_reboot(self) -> Adw.AlertDialog:
+        """Ask for explicit confirmation before calling `login1.Manager.Reboot`."""
+        dlg = Adw.AlertDialog.new(
+            _("Restart Computer Now?"),
+            _("Save any open work before restarting. Your computer will restart to finish applying system updates."),
+        )
+        dlg.add_response("cancel", _("Later"))
+        dlg.add_response("restart", _("Restart Now"))
+        dlg.set_response_appearance("restart", Adw.ResponseAppearance.SUGGESTED)
+        dlg.set_default_response("cancel")
+        dlg.set_close_response("cancel")
+
+        def _on_response(_d: Adw.AlertDialog, response: str) -> None:
+            if self._confirm_dialog is dlg:
+                self._confirm_dialog = None
+            if response == "restart":
+                self._trigger_reboot_async()
+
+        dlg.connect("response", _on_response)
+        self._confirm_dialog = dlg
+        dlg.present(self)
+        return dlg
+
+    def _trigger_reboot_async(self) -> None:
+        def _worker() -> None:
+            ok, err = self.engine.trigger_system_reboot()
+            if not ok:
+                GLib.idle_add(self._on_reboot_failed, err)
+
+        threading.Thread(target=_worker, daemon=True, name="store-system-reboot").start()
+
+    def _on_reboot_failed(self, err: str) -> bool:
+        if not self._destroyed:
+            self.show_toast(_("Could not restart computer: %s") % (err or _("Permission denied")), timeout=5)
+        return False
 
     # ── 590px Glass Detail Drawer & Flatpak Transaction Wiring (Step 07) ───
     @property
@@ -1062,40 +1425,43 @@ class StoreWindow(Adw.ApplicationWindow):
         dlg.present(self)
         return dlg
 
-    def check_flatpak_updates_async(self) -> None:
+    def check_flatpak_updates_async(self, *, quiet: bool = False) -> None:
         """Run on-demand Flatpak update check on a worker thread (0 background daemon)."""
         if self._checking_updates or self.tx_queue.is_update_all_active:
             return
         self._checking_updates = True
-        if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+        if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():
             self._render_current()
 
         def _worker() -> None:
             updates, ok = self.engine.refresh_updates_with_status()
-            GLib.idle_add(self._on_updates_checked, len(updates), ok)
+            GLib.idle_add(self._on_updates_checked, len(updates), ok, quiet)
 
         threading.Thread(target=_worker, daemon=True, name="store-check-updates").start()
 
-    def _on_updates_checked(self, count: int, ok: bool = True) -> bool:
+    def _on_updates_checked(self, count: int, ok: bool = True, quiet: bool = False) -> bool:
         if self._destroyed:
             return False
         self._checking_updates = False
         if not ok:
-            if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+            if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():
                 self._render_current()
-            self.show_toast(_("Could not check for updates — check your network"), timeout=5)
+            if not quiet:
+                self.show_toast(_("Could not check for updates — check your network"), timeout=5)
             return False
         self._updates_checked = True
-        if self.current_nav == "installed" and not self.search_entry.get_text().strip():
+        self._sync_updates_badge()
+        if self.current_nav in ("installed", "updates") and not self.search_entry.get_text().strip():
             self._render_current()
         if self.detail_drawer.is_open and self.selected_app is not None:
             self.detail_drawer.refresh_actions_in_place(self.selected_app.app_id)
-        if count == 0:
-            self.show_toast(_("All Flatpak apps are up to date"))
-        elif count == 1:
-            self.show_toast(_("1 Flatpak update available"))
-        else:
-            self.show_toast(_("%d Flatpak updates available") % count)
+        if not quiet:
+            if count == 0:
+                self.show_toast(_("All Flatpak apps are up to date"))
+            elif count == 1:
+                self.show_toast(_("1 Flatpak update available"))
+            else:
+                self.show_toast(_("%d Flatpak updates available") % count)
         return False
 
     def enqueue_update_all_flatpaks(self) -> None:
@@ -1215,6 +1581,7 @@ class StoreWindow(Adw.ApplicationWindow):
         if self._destroyed:
             return False
         self.installed_badge.set_text(str(len(self.engine.installed_map)))
+        self._sync_updates_badge()
         if self.selected_app is not None and self.selected_app.app_id:
             inst = self.engine.installed_map.get(self.selected_app.app_id)
             self.selected_app.installed = inst is not None
@@ -1375,6 +1742,24 @@ class StoreApplication(Adw.Application):
         self._engine = engine
         self.window: StoreWindow | None = None
 
+    def do_startup(self) -> None:
+        Adw.Application.do_startup(self)
+        open_updates_act = Gio.SimpleAction.new("open-updates", None)
+        open_updates_act.connect("activate", self._on_action_open_updates)
+        self.add_action(open_updates_act)
+
+    def _on_action_open_updates(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
+        """Handle GNOME persistent `org.gtk.Notifications` click (`app.open-updates`)."""
+        if not self._has_live_window():
+            self.window = None
+            self._initial_page = "updates"
+            self.activate()
+        else:
+            assert self.window is not None
+            self.window.close_app_detail()
+            self.window.select_nav("updates")
+            self.window.present()
+
     def _has_live_window(self) -> bool:
         return (
             self.window is not None
@@ -1403,6 +1788,7 @@ class StoreApplication(Adw.Application):
         else:
             assert self.window is not None
             if page is not None:
+                self.window.close_app_detail()
                 self.window.select_nav(page)
             if target is not None:
                 if self.window._catalog_loaded:

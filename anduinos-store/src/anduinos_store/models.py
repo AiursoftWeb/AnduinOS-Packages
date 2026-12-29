@@ -397,6 +397,57 @@ class SystemAppItem:
 
 
 @dataclass(frozen=True)
+class SystemUpdatePackage:
+    """One pending APT package upgrade reported by `anduinos-system-updater --status-json`."""
+
+    name: str
+    current_version: str
+    candidate_version: str
+    download_bytes: int = 0
+    is_security: bool = False
+    summary: str = ""
+    origin: str = ""
+    section: str = ""
+
+
+@dataclass(frozen=True)
+class SystemUpdateSnapshot:
+    """Schema-v1 read-only status snapshot from `anduinos-system-updater --status-json`."""
+
+    checked_at: int = 0
+    update_count: int = 0
+    security_count: int = 0
+    total_download_bytes: int = 0
+    upgradable: tuple[SystemUpdatePackage, ...] = ()
+    kept_back: tuple[str, ...] = ()
+    reboot_required: bool = False
+    reboot_packages: tuple[str, ...] = ()
+    btrfs_snapshots_active: bool = False
+    unattended_enabled: bool = False
+    apt_busy: bool = False
+    last_refresh_timestamp: int = 0
+    on_metered_network: bool = False
+    low_battery: bool = False
+    battery_percent: int | None = None
+
+
+@dataclass
+class SystemUpgradeProgress:
+    """Live progress state for an active `anduinos-system-updater` Polkit upgrade transaction."""
+
+    active: bool = False
+    phase: str = ""  # "refreshing", "lock_wait", "downloading", "snapshot", "upgrading", "configuring"
+    percent: float = 0.0
+    detail: str = ""
+    package: str = ""
+    holder: str = ""
+    elapsed: int = 0
+    cancellable: bool = True
+    snapshot_id: str = ""
+    log_lines: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class PermissionBadge:
     level: str  # "safe", "standard", "broad"
     title: str

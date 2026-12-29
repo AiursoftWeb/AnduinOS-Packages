@@ -736,6 +736,9 @@ class ControlPanelWindow(Adw.ApplicationWindow):
         )
         seahorse_installed = command_available("seahorse")
         apt_apps_manager_installed = command_available("anduinos-apt-apps-manager")
+        system_updates_available = command_available(
+            "anduinos-system-updater"
+        ) and command_available("anduinos-store")
         voice_typing_installed = package_installed(VOICE_TYPING_PACKAGE)
         pro_licensed = is_system_licensed()
         pro_offline_available = pro_licensed and package_installed(
@@ -804,8 +807,10 @@ class ControlPanelWindow(Adw.ApplicationWindow):
 
         programs_actions = [
             action("programs.software-source"),
-            action("programs.uninstall"),
         ]
+        if system_updates_available:
+            programs_actions.append(action("programs.system-updates"))
+        programs_actions.append(action("programs.uninstall"))
         if apt_apps_manager_installed:
             programs_actions.append(action("programs.system-apps"))
         programs_actions.append(
@@ -979,6 +984,11 @@ class ControlPanelWindow(Adw.ApplicationWindow):
             return
         if topic.availability_command and not command_available(
             topic.availability_command
+        ):
+            self._show_error(_("Setting not found"), topic.title)
+            return
+        if identifier == "programs.system-updates" and not command_available(
+            "anduinos-store"
         ):
             self._show_error(_("Setting not found"), topic.title)
             return

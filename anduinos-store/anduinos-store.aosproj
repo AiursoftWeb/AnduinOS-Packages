@@ -1,7 +1,7 @@
 <Project Sdk="Aiursoft.Apkg.Sdk">
   <PropertyGroup>
     <PackageName>anduinos-store</PackageName>
-    <PackageVersion>0.7.2-3+$(SuiteShortName)</PackageVersion>
+    <PackageVersion>0.8.0-1+$(SuiteShortName)</PackageVersion>
     <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
     <PackageDescription>AnduinOS App Center — a fast, zero-daemon GTK4/Libadwaita graphical Flatpak application center built for AnduinOS.</PackageDescription>
     <Section>utils</Section>
@@ -37,6 +37,7 @@
     <Dependency Include="flatpak" />
     <Recommend Include="anduinos-deb-installer" />
     <Recommend Include="anduinos-apt-apps-manager" />
+    <Recommend Include="anduinos-system-updater" />
   </ItemGroup>
 
   <ItemGroup>
@@ -64,10 +65,12 @@
     <IncludeFile Include="src/anduinos_store/charts_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/charts_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/queue_dialog.py" Target="/usr/lib/python3/dist-packages/anduinos_store/queue_dialog.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/installed_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/installed_page.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_store/updates_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/updates_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/system_apps_page.py" Target="/usr/lib/python3/dist-packages/anduinos_store/system_apps_page.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/detail_drawer.py" Target="/usr/lib/python3/dist-packages/anduinos_store/detail_drawer.py" Mode="644" />
     <IncludeFile Include="src/anduinos_store/window.py" Target="/usr/lib/python3/dist-packages/anduinos_store/window.py" Mode="644" />
     <IncludeFile Include="data/com.anduinos.Store.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.Store.svg" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.Store.service" Target="/usr/share/dbus-1/services/com.anduinos.Store.service" Mode="644" />
     <IncludeFile Include="data/org.gnome.Software.desktop" Target="/usr/share/applications/org.gnome.Software.desktop" Mode="644" />
     <IncludeFile Include="data/org.gnome.Software.service" Target="/usr/share/dbus-1/services/org.gnome.Software.service" Mode="644" />
     <IncludeFolder Include="locale" Target="/usr/share/locale" />
