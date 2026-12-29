@@ -672,11 +672,28 @@ class SystemOpsTests(unittest.TestCase):
             real_file = Path(tmp) / "private.pptx"
             real_file.write_bytes(b"test")
             with mock.patch("os.geteuid", return_value=0), \
-                 mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 1)):
+                 mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 1)) as m_run:
                 with self.assertRaises(PermissionError) as ctx:
                     _check_kiosk_user_can_read("kiosk", str(real_file))
                 self.assertIn("cannot read", str(ctx.exception))
                 self.assertIn("/home/kiosk/", str(ctx.exception))
+                self.assertEqual(
+                    m_run.call_args[0][0],
+                    ["runuser", "-u", "kiosk", "--", "test", "-r", str(real_file)],
+                )
+
+            real_dir = Path(tmp) / "media_dir"
+            real_dir.mkdir()
+            with mock.patch("os.geteuid", return_value=0), \
+                 mock.patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0)) as m_dir:
+                _check_kiosk_user_can_read("kiosk", str(real_dir))
+                self.assertEqual(
+                    [c[0][0] for c in m_dir.call_args_list],
+                    [
+                        ["runuser", "-u", "kiosk", "--", "test", "-r", str(real_dir)],
+                        ["runuser", "-u", "kiosk", "--", "test", "-x", str(real_dir)],
+                    ],
+                )
 
     def test_idle_cursor_parker_timeout_reset_and_device_filter(self) -> None:
         from anduinos_kiosk.runtime import (
@@ -727,10 +744,16 @@ class SystemOpsTests(unittest.TestCase):
         self.assertTrue(parker.maybe_park(now=64.1))
         self.assertEqual(len(parks), 4)
 
-        # mpv video & photo recipes explicitly pass --cursor-autohide=3000
+        # mpv video & photo recipes explicitly pass Wayland GPU fallback, --no-osc, and --cursor-autohide=3000
         _, _, v_argv = compile_recipe_to_primitives(RecipeConfig(kind="video", media_dir="/home/kiosk/Videos"))
+        self.assertIn("--gpu-context=wayland", v_argv)
+        self.assertIn("--vo=gpu,wlshm", v_argv)
+        self.assertIn("--no-osc", v_argv)
         self.assertIn("--cursor-autohide=3000", v_argv)
         _, _, p_argv = compile_recipe_to_primitives(RecipeConfig(kind="photo", media_dir="/home/kiosk/Photos"))
+        self.assertIn("--gpu-context=wayland", p_argv)
+        self.assertIn("--vo=gpu,wlshm", p_argv)
+        self.assertIn("--no-osc", p_argv)
         self.assertIn("--cursor-autohide=3000", p_argv)
 
 
