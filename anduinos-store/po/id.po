@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 11:10+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS id Team <anduin@aiursoft.com>\n"
@@ -101,7 +101,7 @@ msgstr "Tutup (Esc)"
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/showcase_page.py:403
-#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/updates_page.py:926 src/anduinos_store/widgets.py:624
 #: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
 #: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
@@ -117,7 +117,7 @@ msgstr "Penerbit resmi terverifikasi"
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/showcase_page.py:404
-#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/updates_page.py:927 src/anduinos_store/widgets.py:625
 #: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
 #: src/anduinos_store/widgets.py:923
 #, python-format
@@ -130,20 +130,20 @@ msgstr "Dikemas komunitas di Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
 #: src/anduinos_store/installed_page.py:246
-#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
+#: src/anduinos_store/updates_page.py:939 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "Antre"
 
 #: src/anduinos_store/detail_drawer.py:376
 #: src/anduinos_store/queue_dialog.py:197
-#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
-#: src/anduinos_store/window.py:1658
+#: src/anduinos_store/updates_page.py:672 src/anduinos_store/window.py:1583
+#: src/anduinos_store/window.py:1830
 msgid "Cancel"
 msgstr "Batal"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
-#: src/anduinos_store/updates_page.py:857
+#: src/anduinos_store/updates_page.py:944
 msgid "Update"
 msgstr "Perbarui"
 
@@ -152,12 +152,12 @@ msgstr "Perbarui"
 msgid "Open"
 msgstr "Buka"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1584
 msgid "Uninstall"
 msgstr "Copot"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1659
+#: src/anduinos_store/window.py:1831
 msgid "Install"
 msgstr "Pasang"
 
@@ -343,8 +343,8 @@ msgstr "Favorit"
 msgid "Fresh Arrivals"
 msgstr "Pendatang Baru"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
-#: src/anduinos_store/window.py:871
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:353
+#: src/anduinos_store/window.py:1037
 msgid "Top Charts"
 msgstr "Terpopuler"
 
@@ -469,114 +469,131 @@ msgstr "Jelajahi Berdasarkan Kategori"
 msgid "Ranked by live Flathub popularity"
 msgstr "Diurutkan berdasarkan popularitas langsung Flathub"
 
-#: src/anduinos_store/engine.py:190
+#: src/anduinos_store/engine.py:196
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Flatpak Terpasang (%s)"
 
-#: src/anduinos_store/engine.py:340
+#: src/anduinos_store/engine.py:346
 msgid "Flatpak sandbox"
 msgstr "Sandbox Flatpak"
 
-#: src/anduinos_store/engine.py:341
+#: src/anduinos_store/engine.py:347
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Terisolasi lewat Flathub; tidak mengubah pustaka sistem"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
 msgstr "Penerbit terverifikasi"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Community packaged"
 msgstr "Dikemas komunitas"
 
-#: src/anduinos_store/engine.py:347
+#: src/anduinos_store/engine.py:353
 #, python-format
 msgid "Published by %s"
 msgstr "Diterbitkan oleh %s"
 
-#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+#: src/anduinos_store/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "Tidak ada remote Flatpak yang dikonfigurasi."
+
+#: src/anduinos_store/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "Waktu habis saat mengunduh katalog Flathub."
+
+#: src/anduinos_store/flatpak_env.py:196
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Sinkronisasi katalog Flatpak gagal (kode keluar %d)."
+
+#: src/anduinos_store/flatpak_env.py:200
+msgid "Could not download the Flathub catalog."
+msgstr "Tidak dapat mengunduh katalog Flathub."
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
 msgid "Full system files"
 msgstr "Akses penuh berkas sistem"
 
-#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
 msgid "Can read or write files across your computer"
 msgstr "Dapat membaca atau menulis berkas di seluruh komputer Anda"
 
-#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
 msgid "Home folder access"
 msgstr "Akses folder beranda"
 
-#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
 msgid "Can access files inside your personal home directory"
 msgstr "Dapat mengakses berkas di dalam direktori beranda pribadi Anda"
 
-#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
 msgid "Scoped folder access"
 msgstr "Akses folder terbatas"
 
-#: src/anduinos_store/flatpak_env.py:296
+#: src/anduinos_store/flatpak_env.py:333
 msgid "Limited to specific user folders only"
 msgstr "Hanya terbatas pada folder pengguna tertentu"
 
-#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
 msgid "Sandboxed storage"
 msgstr "Penyimpanan terisolasi"
 
-#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
 msgid "Only sees files you explicitly open via file picker"
 msgstr "Hanya melihat berkas yang Anda buka melalui pemilih berkas"
 
-#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
 msgid "Network access"
 msgstr "Akses jaringan"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
 msgid "Can connect to the internet"
 msgstr "Dapat terhubung ke internet"
 
-#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
 msgid "Offline sandbox"
 msgstr "Sandbox luring"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
 msgid "No internet access requested"
 msgstr "Tidak meminta akses internet"
 
-#: src/anduinos_store/flatpak_env.py:376
+#: src/anduinos_store/flatpak_env.py:413
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "Terbatas pada folder tertentu (%s)"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:450
 msgid "Hardware & USB devices"
 msgstr "Perangkat keras & USB"
 
-#: src/anduinos_store/flatpak_env.py:414
+#: src/anduinos_store/flatpak_env.py:451
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "Dapat mengakses kamera web, pengontrol, kartu tangkap, atau USB"
 
-#: src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:459
 msgid "GPU acceleration"
 msgstr "Akselerasi GPU"
 
-#: src/anduinos_store/flatpak_env.py:423
+#: src/anduinos_store/flatpak_env.py:460
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "Menggunakan perangkat keras grafis untuk tampilan mulus"
 
-#: src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:469
 msgid "Wayland display"
 msgstr "Tampilan Wayland"
 
-#: src/anduinos_store/flatpak_env.py:433
+#: src/anduinos_store/flatpak_env.py:470
 msgid "Native isolated display protocol"
 msgstr "Protokol tampilan asli yang terisolasi"
 
-#: src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:478
 msgid "Legacy X11 windowing"
 msgstr "Jendela X11 lawas"
 
-#: src/anduinos_store/flatpak_env.py:442
+#: src/anduinos_store/flatpak_env.py:479
 msgid "Uses XWayland compatibility layer"
 msgstr "Menggunakan lapisan kompatibilitas XWayland"
 
@@ -608,25 +625,25 @@ msgid "Flatpak App Updates"
 msgstr "Pembaruan Aplikasi Flatpak"
 
 #: src/anduinos_store/installed_page.py:147
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 msgid "1 update"
 msgstr "1 pembaruan"
 
 #: src/anduinos_store/installed_page.py:149
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 #, python-format
 msgid "%d updates"
 msgstr "%d pembaruan"
 
 #: src/anduinos_store/installed_page.py:158
-#: src/anduinos_store/updates_page.py:763
+#: src/anduinos_store/updates_page.py:850
 msgid "Updating installed Flatpak apps..."
 msgstr "Memperbarui aplikasi Flatpak terpasang..."
 
 #: src/anduinos_store/installed_page.py:160
-#: src/anduinos_store/updates_page.py:765
+#: src/anduinos_store/updates_page.py:852
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Memeriksa Flathub untuk pembaruan Flatpak..."
 
@@ -652,14 +669,14 @@ msgid "Check Updates"
 msgstr "Cek Pembaruan"
 
 #: src/anduinos_store/installed_page.py:189
-#: src/anduinos_store/updates_page.py:384
-#: src/anduinos_store/updates_page.py:783
+#: src/anduinos_store/updates_page.py:460
+#: src/anduinos_store/updates_page.py:870
 msgid "Updating..."
 msgstr "Memperbarui..."
 
 #: src/anduinos_store/installed_page.py:191
-#: src/anduinos_store/updates_page.py:398
-#: src/anduinos_store/updates_page.py:785
+#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:872
 msgid "Up to Date"
 msgstr "Terkini"
 
@@ -678,7 +695,7 @@ msgid "Updates Available (%d)"
 msgstr "Pembaruan Tersedia (%d)"
 
 #: src/anduinos_store/installed_page.py:235
-#: src/anduinos_store/updates_page.py:842
+#: src/anduinos_store/updates_page.py:929
 msgid "Update ready"
 msgstr "Pembaruan siap"
 
@@ -833,7 +850,7 @@ msgid "Uninstalled"
 msgstr "Dicopot"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
-#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
+#: src/anduinos_store/window.py:357 src/anduinos_store/window.py:1049
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -842,7 +859,7 @@ msgstr "Terpasang"
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1728
 msgid "Operation failed"
 msgstr "Operasi gagal"
 
@@ -980,8 +997,8 @@ msgstr "Tidak ada aplikasi desktop sistem yang ditemukan"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Aplikasi desktop APT yang terpasang akan muncul di sini."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
-#: src/anduinos_store/window.py:915
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:372
+#: src/anduinos_store/window.py:1087
 msgid "System Apps"
 msgstr "Aplikasi Sistem"
 
@@ -1105,267 +1122,274 @@ msgstr "flatpak keluar dengan status %d"
 msgid "flatpak command not found"
 msgstr "Perintah flatpak tidak ditemukan"
 
-#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
-#: src/anduinos_store/window.py:904
-msgid "Updates"
-msgstr "Pembaruan"
+#: src/anduinos_store/updates_page.py:223
+#: src/anduinos_store/updates_page.py:304
+#: src/anduinos_store/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "Menunggu autentikasi administrator..."
 
-#: src/anduinos_store/updates_page.py:236
-#: src/anduinos_store/updates_page.py:566
+#: src/anduinos_store/updates_page.py:225
+#: src/anduinos_store/updates_page.py:306
+#: src/anduinos_store/updates_page.py:644
 msgid "Installing system updates..."
 msgstr "Memasang pembaruan sistem..."
 
-#: src/anduinos_store/updates_page.py:238
+#: src/anduinos_store/updates_page.py:293 src/anduinos_store/window.py:367
+#: src/anduinos_store/window.py:1076
+msgid "Updates"
+msgstr "Pembaruan"
+
+#: src/anduinos_store/updates_page.py:309
 msgid "Checking for system and app updates..."
 msgstr "Memeriksa pembaruan sistem dan aplikasi..."
 
-#: src/anduinos_store/updates_page.py:241
+#: src/anduinos_store/updates_page.py:312
 #, python-format
 msgid "%(sys)d system and %(apps)d app updates are ready to install."
 msgstr ""
 "%(sys)d pembaruan sistem dan %(apps)d pembaruan aplikasi siap dipasang."
 
-#: src/anduinos_store/updates_page.py:247
+#: src/anduinos_store/updates_page.py:318
 msgid "1 system update is ready to install."
 msgstr "1 pembaruan sistem siap dipasang."
 
-#: src/anduinos_store/updates_page.py:249
+#: src/anduinos_store/updates_page.py:320
 #, python-format
 msgid "%d system updates are ready to install."
 msgstr "%d pembaruan sistem siap dipasang."
 
-#: src/anduinos_store/updates_page.py:253
+#: src/anduinos_store/updates_page.py:324
 msgid "1 app update is ready to install."
 msgstr "1 pembaruan aplikasi siap dipasang."
 
-#: src/anduinos_store/updates_page.py:255
+#: src/anduinos_store/updates_page.py:326
 #, python-format
 msgid "%d app updates are ready to install."
 msgstr "%d pembaruan aplikasi siap dipasang."
 
-#: src/anduinos_store/updates_page.py:258
+#: src/anduinos_store/updates_page.py:329
 msgid "Your system and apps are up to date."
 msgstr "Sistem dan aplikasi Anda sudah terkini."
 
-#: src/anduinos_store/updates_page.py:261
+#: src/anduinos_store/updates_page.py:332
 #, python-format
 msgid "%(msg)s · Last checked %(time)s"
 msgstr "%(msg)s · Terakhir diperiksa %(time)s"
 
-#: src/anduinos_store/updates_page.py:263
+#: src/anduinos_store/updates_page.py:334
 msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
 msgstr "Jaga sistem AnduinOS dan aplikasi Flatpak Anda tetap aman dan terkini."
 
-#: src/anduinos_store/updates_page.py:274
+#: src/anduinos_store/updates_page.py:347
 msgid "Check for Updates"
 msgstr "Periksa Pembaruan"
 
-#: src/anduinos_store/updates_page.py:302
+#: src/anduinos_store/updates_page.py:375
 msgid "Restart Required to Complete Updates"
 msgstr "Perlu Mulai Ulang untuk Menyelesaikan Pembaruan"
 
-#: src/anduinos_store/updates_page.py:307
+#: src/anduinos_store/updates_page.py:380
 #, python-format
 msgid ""
 "Core system components were updated (%s). Restart your computer to apply "
 "them."
 msgstr ""
-"Komponen inti sistem telah diperbarui (%s). Mulai ulang komputer Anda "
-"untuk menerapkannya."
+"Komponen inti sistem telah diperbarui (%s). Mulai ulang komputer Anda untuk "
+"menerapkannya."
 
-#: src/anduinos_store/updates_page.py:309
+#: src/anduinos_store/updates_page.py:382
 msgid "System updates were installed. Restart your computer to apply them."
 msgstr ""
 "Pembaruan sistem telah dipasang. Mulai ulang komputer Anda untuk "
 "menerapkannya."
 
-#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+#: src/anduinos_store/updates_page.py:386 src/anduinos_store/window.py:1456
 msgid "Restart Now"
 msgstr "Mulai Ulang Sekarang"
 
-#: src/anduinos_store/updates_page.py:351
+#: src/anduinos_store/updates_page.py:425
 msgid "System Updates"
 msgstr "Pembaruan Sistem"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 msgid "1 package"
 msgstr "1 paket"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 #, python-format
 msgid "%d packages"
 msgstr "%d paket"
 
-#: src/anduinos_store/updates_page.py:361
+#: src/anduinos_store/updates_page.py:435
 #, python-format
 msgid "%d security"
 msgstr "%d keamanan"
 
-#: src/anduinos_store/updates_page.py:371
+#: src/anduinos_store/updates_page.py:445
 msgid "Checking installed APT packages..."
 msgstr "Memeriksa paket APT terpasang..."
 
-#: src/anduinos_store/updates_page.py:373
+#: src/anduinos_store/updates_page.py:447
 msgid "Could not query system update status."
 msgstr "Tidak dapat memeriksa status pembaruan sistem."
 
-#: src/anduinos_store/updates_page.py:376
+#: src/anduinos_store/updates_page.py:450
 #, python-format
 msgid "Download size: %s · Administrator password required"
 msgstr "Ukuran unduhan: %s · Kata sandi administrator diperlukan"
 
-#: src/anduinos_store/updates_page.py:378
+#: src/anduinos_store/updates_page.py:452
 msgid "Operating system packages and security patches (APT)"
 msgstr "Paket sistem operasi dan patch keamanan (APT)"
 
-#: src/anduinos_store/updates_page.py:388
+#: src/anduinos_store/updates_page.py:464
 msgid "APT Busy"
 msgstr "APT Sibuk"
 
-#: src/anduinos_store/updates_page.py:391
+#: src/anduinos_store/updates_page.py:467
 msgid "Another package operation is currently in progress."
 msgstr "Operasi paket lain sedang berlangsung saat ini."
 
-#: src/anduinos_store/updates_page.py:393
+#: src/anduinos_store/updates_page.py:469
 msgid "Update System"
 msgstr "Perbarui Sistem"
 
-#: src/anduinos_store/updates_page.py:420
+#: src/anduinos_store/updates_page.py:496
 msgid "Reading system package status..."
 msgstr "Membaca status paket sistem..."
 
-#: src/anduinos_store/updates_page.py:425
+#: src/anduinos_store/updates_page.py:501
 msgid "Unable to read system updates. Click Check for Updates to retry."
 msgstr ""
 "Tidak dapat membaca pembaruan sistem. Klik Periksa Pembaruan untuk mencoba "
 "lagi."
 
-#: src/anduinos_store/updates_page.py:433
+#: src/anduinos_store/updates_page.py:509
 msgid "Metered network detected"
 msgstr "Jaringan terukur terdeteksi"
 
-#: src/anduinos_store/updates_page.py:435
+#: src/anduinos_store/updates_page.py:511
 msgid "Low battery — consider plugging in power before upgrading"
 msgstr "Baterai lemah — sebaiknya sambungkan daya sebelum meningkatkan sistem"
 
-#: src/anduinos_store/updates_page.py:451
+#: src/anduinos_store/updates_page.py:527
 msgid "Show fewer packages"
 msgstr "Tampilkan lebih sedikit paket"
 
-#: src/anduinos_store/updates_page.py:453
+#: src/anduinos_store/updates_page.py:529
 #, python-format
 msgid "Show all %d packages"
 msgstr "Tampilkan semua %d paket"
 
-#: src/anduinos_store/updates_page.py:463
+#: src/anduinos_store/updates_page.py:539
 msgid "1 package held back to preserve installed software."
 msgstr "1 paket ditahan untuk menjaga perangkat lunak yang terpasang."
 
-#: src/anduinos_store/updates_page.py:465
+#: src/anduinos_store/updates_page.py:541
 #, python-format
 msgid "%d packages held back to preserve installed software."
 msgstr "%d paket ditahan untuk menjaga perangkat lunak yang terpasang."
 
-#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:550
 msgid "System packages are up to date."
 msgstr "Paket sistem sudah terkini."
 
-#: src/anduinos_store/updates_page.py:518
+#: src/anduinos_store/updates_page.py:594
 msgid "Security"
 msgstr "Keamanan"
 
-#: src/anduinos_store/updates_page.py:549
+#: src/anduinos_store/updates_page.py:627
 #, python-format
 msgid "Waiting for %(holder)s (%(sec)ds)..."
 msgstr "Menunggu %(holder)s (%(sec)d dtk)..."
 
-#: src/anduinos_store/updates_page.py:553
+#: src/anduinos_store/updates_page.py:631
 msgid "Waiting for another package operation..."
 msgstr "Menunggu operasi paket lain..."
 
-#: src/anduinos_store/updates_page.py:555
+#: src/anduinos_store/updates_page.py:633
 msgid "Refreshing package lists..."
 msgstr "Menyegarkan daftar paket..."
 
-#: src/anduinos_store/updates_page.py:557
+#: src/anduinos_store/updates_page.py:635
 msgid "Downloading system updates..."
 msgstr "Mengunduh pembaruan sistem..."
 
-#: src/anduinos_store/updates_page.py:559
+#: src/anduinos_store/updates_page.py:637
 msgid "Saving automatic Btrfs system snapshot..."
 msgstr "Menyimpan snapshot sistem Btrfs otomatis..."
 
-#: src/anduinos_store/updates_page.py:562
+#: src/anduinos_store/updates_page.py:640
 #, python-format
 msgid "Configuring %s..."
 msgstr "Mengonfigurasi %s..."
 
-#: src/anduinos_store/updates_page.py:563
+#: src/anduinos_store/updates_page.py:641
 msgid "Finishing system configuration..."
 msgstr "Menyelesaikan konfigurasi sistem..."
 
-#: src/anduinos_store/updates_page.py:565
+#: src/anduinos_store/updates_page.py:643
 #, python-format
 msgid "Updating %s..."
 msgstr "Memperbarui %s..."
 
-#: src/anduinos_store/updates_page.py:611
+#: src/anduinos_store/updates_page.py:697
 msgid "System snapshot saved"
 msgstr "Snapshot sistem tersimpan"
 
-#: src/anduinos_store/updates_page.py:618
+#: src/anduinos_store/updates_page.py:704
 msgid "Show Details"
 msgstr "Tampilkan Detail"
 
-#: src/anduinos_store/updates_page.py:673
+#: src/anduinos_store/updates_page.py:759
 msgid "Automatic Btrfs Snapshots Active"
 msgstr "Snapshot Btrfs Otomatis Aktif"
 
-#: src/anduinos_store/updates_page.py:676
+#: src/anduinos_store/updates_page.py:762
 msgid "A system snapshot is saved automatically before every system upgrade."
 msgstr ""
 "Snapshot sistem disimpan secara otomatis sebelum setiap peningkatan sistem."
 
-#: src/anduinos_store/updates_page.py:693
+#: src/anduinos_store/updates_page.py:779
 msgid "Automatic Security Updates"
 msgstr "Pembaruan Keamanan Otomatis"
 
-#: src/anduinos_store/updates_page.py:696
+#: src/anduinos_store/updates_page.py:782
 msgid "Install important security patches automatically in the background."
 msgstr "Pasang patch keamanan penting secara otomatis di latar belakang."
 
-#: src/anduinos_store/updates_page.py:753
+#: src/anduinos_store/updates_page.py:840
 msgid "App Updates"
 msgstr "Pembaruan Aplikasi"
 
-#: src/anduinos_store/updates_page.py:768
+#: src/anduinos_store/updates_page.py:855
 msgid "1 installed Flatpak app has a newer version available."
 msgstr "1 aplikasi Flatpak terpasang memiliki versi lebih baru."
 
-#: src/anduinos_store/updates_page.py:770
+#: src/anduinos_store/updates_page.py:857
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available."
 msgstr "%d aplikasi Flatpak terpasang memiliki versi lebih baru."
 
-#: src/anduinos_store/updates_page.py:773
+#: src/anduinos_store/updates_page.py:860
 msgid "No Flatpak apps installed yet."
 msgstr "Belum ada aplikasi Flatpak terpasang."
 
-#: src/anduinos_store/updates_page.py:775
-#: src/anduinos_store/updates_page.py:815
+#: src/anduinos_store/updates_page.py:862
+#: src/anduinos_store/updates_page.py:902
 msgid "All installed Flatpak apps are up to date."
 msgstr "Semua aplikasi Flatpak terpasang sudah terkini."
 
-#: src/anduinos_store/updates_page.py:777
+#: src/anduinos_store/updates_page.py:864
 msgid "Flatpak applications installed from Flathub."
 msgstr "Aplikasi Flatpak yang dipasang dari Flathub."
 
-#: src/anduinos_store/updates_page.py:787
+#: src/anduinos_store/updates_page.py:874
 #, python-format
 msgid "Update Apps (%d)"
 msgstr "Perbarui Aplikasi (%d)"
 
-#: src/anduinos_store/updates_page.py:789
+#: src/anduinos_store/updates_page.py:876
 msgid "Update Apps"
 msgstr "Perbarui Aplikasi"
 
@@ -1433,74 +1457,121 @@ msgstr "Buka %s"
 msgid "Get"
 msgstr "Dapatkan"
 
-#: src/anduinos_store/window.py:266
+#: src/anduinos_store/window.py:269
 msgid "Please wait until the system upgrade finishes."
 msgstr "Harap tunggu hingga peningkatan sistem selesai."
 
-#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:439
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:352 src/anduinos_store/window.py:531
+#: src/anduinos_store/window.py:1031
 msgid "Discover"
 msgstr "Jelajahi"
 
-#: src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:379
 msgid "CATEGORIES"
 msgstr "KATEGORI"
 
-#: src/anduinos_store/window.py:399
+#: src/anduinos_store/window.py:403
 msgid "Click to open Download Queue"
 msgstr "Klik untuk membuka Antrean Unduhan"
 
-#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
+#: src/anduinos_store/window.py:413 src/anduinos_store/window.py:585
 msgid "Working..."
 msgstr "Memproses..."
 
-#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
+#: src/anduinos_store/window.py:420 src/anduinos_store/window.py:601
 msgid "Open Download Queue"
 msgstr "Buka Antrean Unduhan"
 
-#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:425 src/anduinos_store/window.py:607
 msgid "Cancel active task"
 msgstr "Batalkan tugas aktif"
 
-#: src/anduinos_store/window.py:517
+#: src/anduinos_store/window.py:521
 msgid "Toggle Sidebar"
 msgstr "Buka/Tutup Bilah Samping"
 
-#: src/anduinos_store/window.py:534
+#: src/anduinos_store/window.py:538
 msgid "Search Flathub apps or Windows software..."
 msgstr "Cari aplikasi Flathub atau perangkat lunak Windows..."
 
-#: src/anduinos_store/window.py:536
+#: src/anduinos_store/window.py:540
 msgid "Search Flathub apps..."
 msgstr "Cari aplikasi Flathub..."
 
-#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
+#: src/anduinos_store/window.py:645 src/anduinos_store/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "Menyinkronkan katalog Flathub..."
+
+#: src/anduinos_store/window.py:648 src/anduinos_store/window.py:828
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s unduhan · %(verified)s terverifikasi"
 
-#: src/anduinos_store/window.py:639
+#: src/anduinos_store/window.py:655 src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:718
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s aplikasi"
 
-#: src/anduinos_store/window.py:686
+#: src/anduinos_store/window.py:717
+msgid "No applications were returned by the configured remotes."
+msgstr "Tidak ada aplikasi yang dikembalikan oleh remote yang dikonfigurasi."
+
+#: src/anduinos_store/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "Menyiapkan katalog Flathub..."
+
+#: src/anduinos_store/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr ""
+"Mengunduh katalog aplikasi untuk pertama kalinya. Ini hanya terjadi sekali."
+
+#: src/anduinos_store/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "Katalog Aplikasi Belum Diunduh"
+
+#: src/anduinos_store/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr ""
+"Hubungkan ke internet dan sinkronkan katalog untuk menjelajahi dan memasang "
+"aplikasi Flathub."
+
+#: src/anduinos_store/window.py:791
+msgid "Sync App Catalog"
+msgstr "Sinkronkan Katalog Aplikasi"
+
+#: src/anduinos_store/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "Tidak Ada Remote Flatpak yang Dikonfigurasi"
+
+#: src/anduinos_store/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr ""
+"Tambahkan remote Flatpak seperti Flathub untuk menjelajahi dan memasang "
+"aplikasi."
+
+#: src/anduinos_store/window.py:848
 msgid "System Apps Manager is not installed."
 msgstr "Manajer Aplikasi Sistem tidak terpasang."
 
-#: src/anduinos_store/window.py:761
+#: src/anduinos_store/window.py:923
 msgid "Search"
 msgstr "Cari"
 
-#: src/anduinos_store/window.py:776
+#: src/anduinos_store/window.py:938
 msgid "No matching Flathub apps"
 msgstr "Tidak ada aplikasi Flathub yang cocok"
 
-#: src/anduinos_store/window.py:778
+#: src/anduinos_store/window.py:940
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1508,112 +1579,112 @@ msgstr ""
 "Coba nama lain atau cari aplikasi Windows seperti Photoshop, Notepad++, CPU-"
 "Z, IDM, atau 7-Zip."
 
-#: src/anduinos_store/window.py:784
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 hasil untuk \"%(query)s\""
 
-#: src/anduinos_store/window.py:786
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d hasil untuk \"%(query)s\""
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:978
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Mencari aplikasi Windows yang cocok dengan \"%s\"?"
 
-#: src/anduinos_store/window.py:826
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Aplikasi Linux asli di Flathub: %(app)s"
 
-#: src/anduinos_store/window.py:834
+#: src/anduinos_store/window.py:996
 msgid "Inspect"
 msgstr "Lihat"
 
-#: src/anduinos_store/window.py:1008
+#: src/anduinos_store/window.py:1180
 msgid "Could not refresh system apps."
 msgstr "Tidak dapat menyegarkan aplikasi sistem."
 
-#: src/anduinos_store/window.py:1014
+#: src/anduinos_store/window.py:1186
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Tidak dapat membuka Aplikasi Sistem: %s"
 
-#: src/anduinos_store/window.py:1019
+#: src/anduinos_store/window.py:1191
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Membuka %s di Aplikasi Sistem..."
 
-#: src/anduinos_store/window.py:1021
+#: src/anduinos_store/window.py:1193
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Tidak dapat membuka %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1122
+#: src/anduinos_store/window.py:1294
 msgid "1 system update available"
 msgstr "1 pembaruan sistem tersedia"
 
-#: src/anduinos_store/window.py:1124
+#: src/anduinos_store/window.py:1296
 #, python-format
 msgid "%d system updates available"
 msgstr "%d pembaruan sistem tersedia"
 
-#: src/anduinos_store/window.py:1128
+#: src/anduinos_store/window.py:1300
 msgid "Update check complete"
 msgstr "Pemeriksaan pembaruan selesai"
 
-#: src/anduinos_store/window.py:1130
+#: src/anduinos_store/window.py:1302
 msgid "Could not refresh APT package lists"
 msgstr "Tidak dapat menyegarkan daftar paket APT"
 
-#: src/anduinos_store/window.py:1164
+#: src/anduinos_store/window.py:1336
 msgid "Cancelling system upgrade..."
 msgstr "Membatalkan peningkatan sistem..."
 
-#: src/anduinos_store/window.py:1220
+#: src/anduinos_store/window.py:1392
 msgid "System updates installed. Restart required to finish."
 msgstr "Pembaruan sistem terpasang. Perlu mulai ulang untuk menyelesaikan."
 
-#: src/anduinos_store/window.py:1222
+#: src/anduinos_store/window.py:1394
 msgid "System updates installed"
 msgstr "Pembaruan sistem terpasang"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1396
 msgid "System upgrade cancelled"
 msgstr "Peningkatan sistem dibatalkan"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1398
 msgid "Administrator authentication failed."
 msgstr "Autentikasi administrator gagal."
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1400
 msgid "System upgrade failed"
 msgstr "Peningkatan sistem gagal"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1401
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "Peningkatan sistem gagal: %s"
 
-#: src/anduinos_store/window.py:1269
+#: src/anduinos_store/window.py:1441
 msgid "Automatic security updates enabled"
 msgstr "Pembaruan keamanan otomatis diaktifkan"
 
-#: src/anduinos_store/window.py:1271
+#: src/anduinos_store/window.py:1443
 msgid "Automatic security updates disabled"
 msgstr "Pembaruan keamanan otomatis dinonaktifkan"
 
-#: src/anduinos_store/window.py:1274
+#: src/anduinos_store/window.py:1446
 msgid "Could not update automatic security update setting."
 msgstr "Tidak dapat memperbarui pengaturan pembaruan keamanan otomatis."
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1452
 msgid "Restart Computer Now?"
 msgstr "Mulai Ulang Komputer Sekarang?"
 
-#: src/anduinos_store/window.py:1281
+#: src/anduinos_store/window.py:1453
 msgid ""
 "Save any open work before restarting. Your computer will restart to finish "
 "applying system updates."
@@ -1621,51 +1692,51 @@ msgstr ""
 "Simpan pekerjaan yang terbuka sebelum memulai ulang. Komputer Anda akan "
 "dimulai ulang untuk menyelesaikan penerapan pembaruan sistem."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1455
 msgid "Later"
 msgstr "Nanti"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 #, python-format
 msgid "Could not restart computer: %s"
 msgstr "Tidak dapat memulai ulang komputer: %s"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 msgid "Permission denied"
 msgstr "Izin ditolak"
 
-#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
-#: src/anduinos_store/window.py:1526
+#: src/anduinos_store/window.py:1520 src/anduinos_store/window.py:1567
+#: src/anduinos_store/window.py:1698
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Membatalkan %s..."
 
-#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
+#: src/anduinos_store/window.py:1532 src/anduinos_store/window.py:1540
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s sudah ada dalam antrean"
 
-#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
+#: src/anduinos_store/window.py:1534 src/anduinos_store/window.py:1542
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s masuk antrean — klik kiri bawah untuk mengelola antrean"
 
-#: src/anduinos_store/window.py:1400
+#: src/anduinos_store/window.py:1572
 #, python-format
 msgid "Launching %s..."
 msgstr "Membuka %s..."
 
-#: src/anduinos_store/window.py:1402
+#: src/anduinos_store/window.py:1574
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Tidak dapat membuka %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1407
+#: src/anduinos_store/window.py:1579
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Copot %s?"
 
-#: src/anduinos_store/window.py:1408
+#: src/anduinos_store/window.py:1580
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
@@ -1674,77 +1745,77 @@ msgstr ""
 "Tindakan ini akan menghapus %(app)s dari sistem Anda. Berkas pribadi dan "
 "pengaturan Anda tetap aman."
 
-#: src/anduinos_store/window.py:1450
+#: src/anduinos_store/window.py:1622
 msgid "Could not check for updates — check your network"
 msgstr "Tidak dapat memeriksa pembaruan — periksa jaringan Anda"
 
-#: src/anduinos_store/window.py:1460
+#: src/anduinos_store/window.py:1632
 msgid "All Flatpak apps are up to date"
 msgstr "Semua aplikasi Flatpak sudah terkini"
 
-#: src/anduinos_store/window.py:1462
+#: src/anduinos_store/window.py:1634
 msgid "1 Flatpak update available"
 msgstr "1 pembaruan Flatpak tersedia"
 
-#: src/anduinos_store/window.py:1464
+#: src/anduinos_store/window.py:1636
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d pembaruan Flatpak tersedia"
 
-#: src/anduinos_store/window.py:1471
+#: src/anduinos_store/window.py:1643
 msgid "Flatpak update is already in progress"
 msgstr "Pembaruan Flatpak sedang berlangsung"
 
-#: src/anduinos_store/window.py:1489
+#: src/anduinos_store/window.py:1661
 #, python-format
 msgid "%d queued"
 msgstr "%d antre"
 
-#: src/anduinos_store/window.py:1554
+#: src/anduinos_store/window.py:1726
 #, python-format
 msgid "Cancelled %s"
 msgstr "%s dibatalkan"
 
-#: src/anduinos_store/window.py:1558
+#: src/anduinos_store/window.py:1730
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s gagal: %(err)s"
 
-#: src/anduinos_store/window.py:1596
+#: src/anduinos_store/window.py:1768
 #, python-format
 msgid "Installed %s"
 msgstr "%s terpasang"
 
-#: src/anduinos_store/window.py:1598
+#: src/anduinos_store/window.py:1770
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s dicopot"
 
-#: src/anduinos_store/window.py:1600
+#: src/anduinos_store/window.py:1772
 #, python-format
 msgid "Updated %s"
 msgstr "%s diperbarui"
 
-#: src/anduinos_store/window.py:1603
+#: src/anduinos_store/window.py:1775
 msgid "All Flatpak apps updated"
 msgstr "Semua aplikasi Flatpak diperbarui"
 
-#: src/anduinos_store/window.py:1647
+#: src/anduinos_store/window.py:1819
 msgid "This application"
 msgstr "Aplikasi ini"
 
-#: src/anduinos_store/window.py:1649
+#: src/anduinos_store/window.py:1821
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr ""
 "%s adalah aplikasi sistem. Instal Manajer Aplikasi Sistem untuk mengelolanya."
 
-#: src/anduinos_store/window.py:1655
+#: src/anduinos_store/window.py:1827
 #, python-format
 msgid "Install %s?"
 msgstr "Pasang %s?"
 
-#: src/anduinos_store/window.py:1656
+#: src/anduinos_store/window.py:1828
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"

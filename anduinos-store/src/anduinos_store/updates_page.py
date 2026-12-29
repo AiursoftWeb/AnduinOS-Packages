@@ -14,7 +14,8 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk, Pango
+gi.require_version("GLib", "2.0")
+from gi.repository import Adw, GLib, Gtk, Pango
 
 from .engine import StoreEngine
 from .i18n import _
@@ -93,17 +94,48 @@ class UpdatesPageBuilder:
         self._last_container: Gtk.Box | None = None
         self._unattended_switch: Gtk.Switch | None = None
         self._syncing_switch: bool = False
+        self._top_bar_subtitle: Gtk.Label | None = None
+        self._sys_card_subtitle: Gtk.Label | None = None
         self._sys_progress_bar: Gtk.ProgressBar | None = None
         self._sys_progress_label: Gtk.Label | None = None
         self._sys_progress_pct: Gtk.Label | None = None
         self._sys_cancel_btn: Gtk.Button | None = None
         self._sys_log_buf: Gtk.TextBuffer | None = None
         self._sys_snapshot_pill: Gtk.Box | None = None
+        self._pulse_timer: int = 0
+
+    def stop_timers(self) -> None:
+        """Cancel any active indeterminate progress bar pulse timer."""
+        if self._pulse_timer:
+            GLib.source_remove(self._pulse_timer)
+            self._pulse_timer = 0
+
+    def _ensure_pulse_timer(self) -> None:
+        if self._pulse_timer:
+            return
+        self._pulse_timer = GLib.timeout_add(140, self._on_pulse_tick)
+
+    def _on_pulse_tick(self) -> bool:
+        bar = self._sys_progress_bar
+        prog = self._get_sys_progress()
+        if (
+            bar is None
+            or bar.get_root() is None
+            or not prog.active
+            or prog.phase not in ("authenticating", "lock_wait")
+        ):
+            self._pulse_timer = 0
+            return False
+        bar.pulse()
+        return True
 
     def populate(self, container: Gtk.Box) -> int:
         """Render the complete unified Updates page and return combined pending update count."""
+        self.stop_timers()
         self._last_container = container
         self._unattended_switch = None
+        self._top_bar_subtitle = None
+        self._sys_card_subtitle = None
         self._sys_progress_bar = None
         self._sys_progress_label = None
         self._sys_progress_pct = None
@@ -148,6 +180,7 @@ class UpdatesPageBuilder:
                 fp_count=fp_count,
                 checking=sys_loading or self._is_checking_fp(),
                 upgrading_sys=sys_prog.active,
+                sys_phase=sys_prog.phase,
             )
         )
 
@@ -178,23 +211,36 @@ class UpdatesPageBuilder:
         return sys_count + fp_count
 
     def update_system_progress_in_place(self, progress: SystemUpgradeProgress) -> bool:
-        """Update the live APT progress bar, phase copy, snapshot shield, and log without rebuilding."""
+        """Update the live APT progress bar, phase copy, card header, snapshot shield, and log without rebuilding."""
         if self._sys_progress_bar is None or self._sys_progress_label is None:
             return False
-        self._sys_progress_label.set_text(self._phase_status_text(progress))
-        if progress.phase == "lock_wait":
+        phase_txt = self._phase_status_text(progress)
+        self._sys_progress_label.set_text(phase_txt)
+        if self._sys_card_subtitle is not None:
+            self._sys_card_subtitle.set_text(phase_txt)
+        if self._top_bar_subtitle is not None:
+            self._top_bar_subtitle.set_text(
+                _("Waiting for administrator authentication...")
+                if progress.phase == "authenticating"
+                else _("Installing system updates...")
+            )
+        indeterminate = progress.phase in ("authenticating", "lock_wait")
+        if indeterminate:
             self._sys_progress_bar.pulse()
             if self._sys_progress_pct is not None:
                 self._sys_progress_pct.set_visible(False)
+            self._ensure_pulse_timer()
         else:
+            self.stop_timers()
             frac = max(0.0, min(1.0, progress.percent / 100.0))
             self._sys_progress_bar.set_fraction(frac)
             if self._sys_progress_pct is not None:
                 self._sys_progress_pct.set_text(f"{int(round(frac * 100))}%")
                 self._sys_progress_pct.set_visible(True)
         if self._sys_cancel_btn is not None:
-            self._sys_cancel_btn.set_visible(progress.cancellable)
-            self._sys_cancel_btn.set_sensitive(progress.cancellable)
+            show_cancel = progress.cancellable and progress.phase != "authenticating"
+            self._sys_cancel_btn.set_visible(show_cancel)
+            self._sys_cancel_btn.set_sensitive(show_cancel)
         if self._sys_snapshot_pill is not None and progress.snapshot_id:
             self._sys_snapshot_pill.set_visible(True)
             self._sys_snapshot_pill.set_tooltip_text(progress.snapshot_id)
@@ -222,6 +268,7 @@ class UpdatesPageBuilder:
         fp_count: int,
         checking: bool,
         upgrading_sys: bool,
+        sys_phase: str = "",
     ) -> Gtk.Widget:
         card = Gtk.Box()
         card.add_css_class("glass-card")
@@ -253,7 +300,11 @@ class UpdatesPageBuilder:
         tc.append(title_row)
 
         if upgrading_sys:
-            sub = _("Installing system updates...")
+            sub = (
+                _("Waiting for administrator authentication...")
+                if sys_phase == "authenticating"
+                else _("Installing system updates...")
+            )
         elif checking:
             sub = _("Checking for system and app updates...")
         elif total > 0:
@@ -282,7 +333,9 @@ class UpdatesPageBuilder:
         else:
             sub = _("Keep your AnduinOS system and Flatpak apps safe and up to date.")
 
-        tc.append(ellipsize_label(sub, lines=2, css=["store-card-summary"]))
+        top_sub_lbl = ellipsize_label(sub, lines=2, css=["store-card-summary"])
+        self._top_bar_subtitle = top_sub_lbl
+        tc.append(top_sub_lbl)
         row.append(tc)
 
         btn_box = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
@@ -397,7 +450,9 @@ class UpdatesPageBuilder:
             sub_txt = _("Download size: %s · Administrator password required") % _ltr(dl_str)
         else:
             sub_txt = _("Operating system packages and security patches (APT)")
-        tc.append(ellipsize_label(sub_txt, lines=2, css=["store-card-summary"]))
+        sys_sub_lbl = ellipsize_label(sub_txt, lines=2, css=["store-card-summary"])
+        self._sys_card_subtitle = sys_sub_lbl
+        tc.append(sys_sub_lbl)
         hdr.append(tc)
 
         # Dedicated "Update System" Action Button
@@ -565,6 +620,8 @@ class UpdatesPageBuilder:
         return row
 
     def _phase_status_text(self, progress: SystemUpgradeProgress) -> str:
+        if progress.phase == "authenticating":
+            return _("Waiting for administrator authentication...")
         if progress.phase == "lock_wait":
             if progress.holder:
                 return _("Waiting for %(holder)s (%(sec)ds)...") % {
@@ -603,25 +660,33 @@ class UpdatesPageBuilder:
         self._sys_progress_label = status_lbl
         top.append(status_lbl)
 
+        indeterminate = progress.phase in ("authenticating", "lock_wait")
         pct_lbl = Gtk.Label(label=f"{int(round(max(0.0, min(100.0, progress.percent))))}%")
         pct_lbl.add_css_class("store-subtle")
         pct_lbl.set_valign(Gtk.Align.CENTER)
-        pct_lbl.set_visible(progress.phase != "lock_wait")
+        pct_lbl.set_visible(not indeterminate)
         self._sys_progress_pct = pct_lbl
         top.append(pct_lbl)
 
+        show_cancel = progress.cancellable and progress.phase != "authenticating"
         cancel_btn = Gtk.Button(label=_("Cancel"))
         cancel_btn.add_css_class("btn-get-soft")
-        cancel_btn.set_visible(progress.cancellable)
-        cancel_btn.set_sensitive(progress.cancellable)
+        cancel_btn.set_visible(show_cancel)
+        cancel_btn.set_sensitive(show_cancel)
         cancel_btn.connect("clicked", lambda _b: self.on_cancel_system_upgrade())
         self._sys_cancel_btn = cancel_btn
         top.append(cancel_btn)
         inner.append(top)
 
         bar = Gtk.ProgressBar(hexpand=True)
-        bar.set_fraction(max(0.0, min(1.0, progress.percent / 100.0)))
+        bar.set_pulse_step(0.18)
+        if indeterminate:
+            bar.pulse()
+        else:
+            bar.set_fraction(max(0.0, min(1.0, progress.percent / 100.0)))
         self._sys_progress_bar = bar
+        if indeterminate:
+            self._ensure_pulse_timer()
         inner.append(bar)
 
         snap_pill = Gtk.Box(spacing=6, halign=Gtk.Align.START)

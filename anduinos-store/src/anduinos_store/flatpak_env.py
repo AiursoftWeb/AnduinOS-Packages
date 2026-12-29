@@ -162,6 +162,43 @@ class FlatpakEnvironment:
 
         return sources
 
+    def sync_appstream(self, *, timeout: float = 120.0) -> tuple[bool, str]:
+        """Download/refresh Flatpak AppStream metadata for enabled remotes (passwordless on active desktop)."""
+        remotes = self.list_remotes(include_user=True, include_disabled=False)
+        if not remotes:
+            return False, _("No Flatpak remotes configured.")
+
+        scopes: list[str] = []
+        for scope in ("system", "user"):
+            if any(r.scope == scope for r in remotes):
+                scopes.append(scope)
+
+        any_ok = False
+        last_err = ""
+        for scope in scopes:
+            cmd = ["flatpak", "update", "--appstream", f"--{scope}", "--noninteractive"]
+            try:
+                proc = self._run(cmd, timeout)
+            except subprocess.TimeoutExpired:
+                last_err = _("Timed out while downloading the Flatpak catalog.")
+                continue
+            except Exception as exc:
+                last_err = str(exc)
+                continue
+            if proc.returncode == 0:
+                any_ok = True
+            else:
+                raw = (proc.stderr or proc.stdout or "").strip()
+                lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+                if lines:
+                    last_err = lines[-1][:180]
+                elif not last_err:
+                    last_err = _("Flatpak catalog sync failed (exit %d).") % proc.returncode
+
+        if any_ok:
+            return True, ""
+        return False, last_err or _("Could not download the Flathub catalog.")
+
     def list_installed_apps(self) -> dict[str, InstalledFlatpak]:
         """Return installed Flatpak apps across system + user, deduplicated (system wins ties)."""
         found: dict[str, InstalledFlatpak] = {}

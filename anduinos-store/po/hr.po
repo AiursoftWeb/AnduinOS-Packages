@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:13+0000\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 11:10+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS hr Team <anduin@aiursoft.com>\n"
@@ -101,7 +101,7 @@ msgstr "Zatvori (Esc)"
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
 #: src/anduinos_store/showcase_page.py:403
-#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/updates_page.py:926 src/anduinos_store/widgets.py:624
 #: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
 #: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
@@ -117,7 +117,7 @@ msgstr "Provjereni službeni izdavač"
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
 #: src/anduinos_store/showcase_page.py:404
-#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/updates_page.py:927 src/anduinos_store/widgets.py:625
 #: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
 #: src/anduinos_store/widgets.py:923
 #, python-format
@@ -130,20 +130,20 @@ msgstr "Zapakirala zajednica na Flathubu"
 
 #: src/anduinos_store/detail_drawer.py:373
 #: src/anduinos_store/installed_page.py:246
-#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
+#: src/anduinos_store/updates_page.py:939 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "U redu"
 
 #: src/anduinos_store/detail_drawer.py:376
 #: src/anduinos_store/queue_dialog.py:197
-#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
-#: src/anduinos_store/window.py:1658
+#: src/anduinos_store/updates_page.py:672 src/anduinos_store/window.py:1583
+#: src/anduinos_store/window.py:1830
 msgid "Cancel"
 msgstr "Odustani"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
-#: src/anduinos_store/updates_page.py:857
+#: src/anduinos_store/updates_page.py:944
 msgid "Update"
 msgstr "Ažuriraj"
 
@@ -152,12 +152,12 @@ msgstr "Ažuriraj"
 msgid "Open"
 msgstr "Otvori"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1584
 msgid "Uninstall"
 msgstr "Ukloni"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1659
+#: src/anduinos_store/window.py:1831
 msgid "Install"
 msgstr "Instaliraj"
 
@@ -343,8 +343,8 @@ msgstr "Omiljeno"
 msgid "Fresh Arrivals"
 msgstr "Novo stiglo"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
-#: src/anduinos_store/window.py:871
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:353
+#: src/anduinos_store/window.py:1037
 msgid "Top Charts"
 msgstr "Top ljestvice"
 
@@ -469,116 +469,133 @@ msgstr "Istraži po kategorijama"
 msgid "Ranked by live Flathub popularity"
 msgstr "Poredano prema trenutačnoj popularnosti na Flathubu"
 
-#: src/anduinos_store/engine.py:190
+#: src/anduinos_store/engine.py:196
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Instalirani Flatpak (%s)"
 
-#: src/anduinos_store/engine.py:340
+#: src/anduinos_store/engine.py:346
 msgid "Flatpak sandbox"
 msgstr "Flatpak izolirano okruženje"
 
-#: src/anduinos_store/engine.py:341
+#: src/anduinos_store/engine.py:347
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Izolirano putem Flathuba; nikada ne mijenja biblioteke sustava"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Verified publisher"
 msgstr "Provjereni izdavač"
 
-#: src/anduinos_store/engine.py:346
+#: src/anduinos_store/engine.py:352
 msgid "Community packaged"
 msgstr "Zapakirala zajednica"
 
-#: src/anduinos_store/engine.py:347
+#: src/anduinos_store/engine.py:353
 #, python-format
 msgid "Published by %s"
 msgstr "Izdavač: %s"
 
-#: src/anduinos_store/flatpak_env.py:277 src/anduinos_store/flatpak_env.py:356
+#: src/anduinos_store/flatpak_env.py:169
+msgid "No Flatpak remotes configured."
+msgstr "Nema konfiguriranih udaljenih Flatpak izvora."
+
+#: src/anduinos_store/flatpak_env.py:183
+msgid "Timed out while downloading the Flatpak catalog."
+msgstr "Isteklo je vrijeme čekanja prilikom preuzimanja Flatpak kataloga."
+
+#: src/anduinos_store/flatpak_env.py:196
+#, python-format
+msgid "Flatpak catalog sync failed (exit %d)."
+msgstr "Sinkronizacija Flatpak kataloga nije uspjela (izlazni kod %d)."
+
+#: src/anduinos_store/flatpak_env.py:200
+msgid "Could not download the Flathub catalog."
+msgstr "Nije moguće preuzeti Flathub katalog."
+
+#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
 msgid "Full system files"
 msgstr "Sve datoteke sustava"
 
-#: src/anduinos_store/flatpak_env.py:278 src/anduinos_store/flatpak_env.py:357
+#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
 msgid "Can read or write files across your computer"
 msgstr "Može čitati ili pisati datoteke na cijelom računalu"
 
-#: src/anduinos_store/flatpak_env.py:286 src/anduinos_store/flatpak_env.py:365
+#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
 msgid "Home folder access"
 msgstr "Pristup osobnoj mapi"
 
-#: src/anduinos_store/flatpak_env.py:287 src/anduinos_store/flatpak_env.py:366
+#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
 msgid "Can access files inside your personal home directory"
 msgstr "Može pristupati datotekama u vašoj osobnoj mapi"
 
-#: src/anduinos_store/flatpak_env.py:295 src/anduinos_store/flatpak_env.py:375
+#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
 msgid "Scoped folder access"
 msgstr "Ograničen pristup mapama"
 
-#: src/anduinos_store/flatpak_env.py:296
+#: src/anduinos_store/flatpak_env.py:333
 msgid "Limited to specific user folders only"
 msgstr "Ograničeno samo na određene korisničke mape"
 
-#: src/anduinos_store/flatpak_env.py:304 src/anduinos_store/flatpak_env.py:384
+#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
 msgid "Sandboxed storage"
 msgstr "Izolirana pohrana"
 
-#: src/anduinos_store/flatpak_env.py:305 src/anduinos_store/flatpak_env.py:385
+#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
 msgid "Only sees files you explicitly open via file picker"
 msgstr "Vidi samo datoteke koje izričito otvorite putem birača datoteka"
 
-#: src/anduinos_store/flatpak_env.py:313 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
 msgid "Network access"
 msgstr "Pristup mreži"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:395
+#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
 msgid "Can connect to the internet"
 msgstr "Može se povezati s internetom"
 
-#: src/anduinos_store/flatpak_env.py:322 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
 msgid "Offline sandbox"
 msgstr "Izvanmrežno okruženje"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:404
+#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
 msgid "No internet access requested"
 msgstr "Ne traži pristup internetu"
 
-#: src/anduinos_store/flatpak_env.py:376
+#: src/anduinos_store/flatpak_env.py:413
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "Ograničeno na određene mape (%s)"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:450
 msgid "Hardware & USB devices"
 msgstr "Hardver i USB uređaji"
 
-#: src/anduinos_store/flatpak_env.py:414
+#: src/anduinos_store/flatpak_env.py:451
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr ""
 "Može pristupati web-kamerama, kontrolerima, karticama za snimanje ili USB "
 "uređajima"
 
-#: src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:459
 msgid "GPU acceleration"
 msgstr "GPU ubrzanje"
 
-#: src/anduinos_store/flatpak_env.py:423
+#: src/anduinos_store/flatpak_env.py:460
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "Koristi grafički hardver za glatki prikaz"
 
-#: src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:469
 msgid "Wayland display"
 msgstr "Wayland prikaz"
 
-#: src/anduinos_store/flatpak_env.py:433
+#: src/anduinos_store/flatpak_env.py:470
 msgid "Native isolated display protocol"
 msgstr "Izvorni izolirani protokol prikaza"
 
-#: src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:478
 msgid "Legacy X11 windowing"
 msgstr "Naslijeđeni X11 prozori"
 
-#: src/anduinos_store/flatpak_env.py:442
+#: src/anduinos_store/flatpak_env.py:479
 msgid "Uses XWayland compatibility layer"
 msgstr "Koristi XWayland sloj kompatibilnosti"
 
@@ -611,25 +628,25 @@ msgid "Flatpak App Updates"
 msgstr "Ažuriranja Flatpak aplikacija"
 
 #: src/anduinos_store/installed_page.py:147
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 msgid "1 update"
 msgstr "1 ažuriranje"
 
 #: src/anduinos_store/installed_page.py:149
-#: src/anduinos_store/updates_page.py:228
-#: src/anduinos_store/updates_page.py:755
+#: src/anduinos_store/updates_page.py:295
+#: src/anduinos_store/updates_page.py:842
 #, python-format
 msgid "%d updates"
 msgstr "Ažuriranja: %d"
 
 #: src/anduinos_store/installed_page.py:158
-#: src/anduinos_store/updates_page.py:763
+#: src/anduinos_store/updates_page.py:850
 msgid "Updating installed Flatpak apps..."
 msgstr "Ažuriranje instaliranih Flatpak aplikacija..."
 
 #: src/anduinos_store/installed_page.py:160
-#: src/anduinos_store/updates_page.py:765
+#: src/anduinos_store/updates_page.py:852
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Provjera dostupnih Flatpak ažuriranja na Flathubu..."
 
@@ -657,14 +674,14 @@ msgid "Check Updates"
 msgstr "Provjeri ažuriranja"
 
 #: src/anduinos_store/installed_page.py:189
-#: src/anduinos_store/updates_page.py:384
-#: src/anduinos_store/updates_page.py:783
+#: src/anduinos_store/updates_page.py:460
+#: src/anduinos_store/updates_page.py:870
 msgid "Updating..."
 msgstr "Ažuriranje..."
 
 #: src/anduinos_store/installed_page.py:191
-#: src/anduinos_store/updates_page.py:398
-#: src/anduinos_store/updates_page.py:785
+#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:872
 msgid "Up to Date"
 msgstr "Ažurno"
 
@@ -683,7 +700,7 @@ msgid "Updates Available (%d)"
 msgstr "Dostupna ažuriranja (%d)"
 
 #: src/anduinos_store/installed_page.py:235
-#: src/anduinos_store/updates_page.py:842
+#: src/anduinos_store/updates_page.py:929
 msgid "Update ready"
 msgstr "Ažuriranje spremno"
 
@@ -836,7 +853,7 @@ msgid "Uninstalled"
 msgstr "Uklonjeno"
 
 #: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
-#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
+#: src/anduinos_store/window.py:357 src/anduinos_store/window.py:1049
 msgid "Installed"
 msgstr "Instalirano"
 
@@ -845,7 +862,7 @@ msgstr "Instalirano"
 msgid "Cancelled"
 msgstr "Otkazano"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1728
 msgid "Operation failed"
 msgstr "Operacija nije uspjela"
 
@@ -983,8 +1000,8 @@ msgstr "Nisu pronađene aplikacije sustava za radnu površinu"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Instalirane APT aplikacije za radnu površinu pojavit će se ovdje."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
-#: src/anduinos_store/window.py:915
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:372
+#: src/anduinos_store/window.py:1087
 msgid "System Apps"
 msgstr "Aplikacije sustava"
 
@@ -1108,259 +1125,276 @@ msgstr "flatpak je završio sa statusom %d"
 msgid "flatpak command not found"
 msgstr "Naredba flatpak nije pronađena"
 
-#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
-#: src/anduinos_store/window.py:904
-msgid "Updates"
-msgstr "Ažuriranja"
+#: src/anduinos_store/updates_page.py:223
+#: src/anduinos_store/updates_page.py:304
+#: src/anduinos_store/updates_page.py:624
+msgid "Waiting for administrator authentication..."
+msgstr "Čekanje na administratorsku autentifikaciju..."
 
-#: src/anduinos_store/updates_page.py:236
-#: src/anduinos_store/updates_page.py:566
+#: src/anduinos_store/updates_page.py:225
+#: src/anduinos_store/updates_page.py:306
+#: src/anduinos_store/updates_page.py:644
 msgid "Installing system updates..."
 msgstr "Instaliranje ažuriranja sustava..."
 
-#: src/anduinos_store/updates_page.py:238
+#: src/anduinos_store/updates_page.py:293 src/anduinos_store/window.py:367
+#: src/anduinos_store/window.py:1076
+msgid "Updates"
+msgstr "Ažuriranja"
+
+#: src/anduinos_store/updates_page.py:309
 msgid "Checking for system and app updates..."
 msgstr "Provjera ažuriranja sustava i aplikacija..."
 
-#: src/anduinos_store/updates_page.py:241
+#: src/anduinos_store/updates_page.py:312
 #, python-format
 msgid "%(sys)d system and %(apps)d app updates are ready to install."
-msgstr "Za instalaciju su spremna ažuriranja sustava (%(sys)d) i aplikacija (%(apps)d)."
+msgstr ""
+"Za instalaciju su spremna ažuriranja sustava (%(sys)d) i aplikacija "
+"(%(apps)d)."
 
-#: src/anduinos_store/updates_page.py:247
+#: src/anduinos_store/updates_page.py:318
 msgid "1 system update is ready to install."
 msgstr "1 ažuriranje sustava je spremno za instalaciju."
 
-#: src/anduinos_store/updates_page.py:249
+#: src/anduinos_store/updates_page.py:320
 #, python-format
 msgid "%d system updates are ready to install."
 msgstr "Za instalaciju su spremna ažuriranja sustava (%d)."
 
-#: src/anduinos_store/updates_page.py:253
+#: src/anduinos_store/updates_page.py:324
 msgid "1 app update is ready to install."
 msgstr "1 ažuriranje aplikacije je spremno za instalaciju."
 
-#: src/anduinos_store/updates_page.py:255
+#: src/anduinos_store/updates_page.py:326
 #, python-format
 msgid "%d app updates are ready to install."
 msgstr "Za instalaciju su spremna ažuriranja aplikacija (%d)."
 
-#: src/anduinos_store/updates_page.py:258
+#: src/anduinos_store/updates_page.py:329
 msgid "Your system and apps are up to date."
 msgstr "Vaš sustav i aplikacije su ažurni."
 
-#: src/anduinos_store/updates_page.py:261
+#: src/anduinos_store/updates_page.py:332
 #, python-format
 msgid "%(msg)s · Last checked %(time)s"
 msgstr "%(msg)s · Zadnja provjera %(time)s"
 
-#: src/anduinos_store/updates_page.py:263
+#: src/anduinos_store/updates_page.py:334
 msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
 msgstr "Održavajte sustav AnduinOS i Flatpak aplikacije sigurnima i ažurnima."
 
-#: src/anduinos_store/updates_page.py:274
+#: src/anduinos_store/updates_page.py:347
 msgid "Check for Updates"
 msgstr "Provjeri ažuriranja"
 
-#: src/anduinos_store/updates_page.py:302
+#: src/anduinos_store/updates_page.py:375
 msgid "Restart Required to Complete Updates"
 msgstr "Potrebno je ponovno pokretanje za dovršetak ažuriranja"
 
-#: src/anduinos_store/updates_page.py:307
+#: src/anduinos_store/updates_page.py:380
 #, python-format
 msgid ""
 "Core system components were updated (%s). Restart your computer to apply "
 "them."
-msgstr "Osnovne komponente sustava su ažurirane (%s). Ponovno pokrenite računalo kako biste ih primijenili."
+msgstr ""
+"Osnovne komponente sustava su ažurirane (%s). Ponovno pokrenite računalo "
+"kako biste ih primijenili."
 
-#: src/anduinos_store/updates_page.py:309
+#: src/anduinos_store/updates_page.py:382
 msgid "System updates were installed. Restart your computer to apply them."
-msgstr "Ažuriranja sustava su instalirana. Ponovno pokrenite računalo kako biste ih primijenili."
+msgstr ""
+"Ažuriranja sustava su instalirana. Ponovno pokrenite računalo kako biste ih "
+"primijenili."
 
-#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+#: src/anduinos_store/updates_page.py:386 src/anduinos_store/window.py:1456
 msgid "Restart Now"
 msgstr "Ponovno pokreni sada"
 
-#: src/anduinos_store/updates_page.py:351
+#: src/anduinos_store/updates_page.py:425
 msgid "System Updates"
 msgstr "Ažuriranja sustava"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 msgid "1 package"
 msgstr "1 paket"
 
-#: src/anduinos_store/updates_page.py:354
+#: src/anduinos_store/updates_page.py:428
 #, python-format
 msgid "%d packages"
 msgstr "Paketi: %d"
 
-#: src/anduinos_store/updates_page.py:361
+#: src/anduinos_store/updates_page.py:435
 #, python-format
 msgid "%d security"
 msgstr "Sigurnosna: %d"
 
-#: src/anduinos_store/updates_page.py:371
+#: src/anduinos_store/updates_page.py:445
 msgid "Checking installed APT packages..."
 msgstr "Provjera instaliranih APT paketa..."
 
-#: src/anduinos_store/updates_page.py:373
+#: src/anduinos_store/updates_page.py:447
 msgid "Could not query system update status."
 msgstr "Nije moguće dohvatiti status ažuriranja sustava."
 
-#: src/anduinos_store/updates_page.py:376
+#: src/anduinos_store/updates_page.py:450
 #, python-format
 msgid "Download size: %s · Administrator password required"
 msgstr "Veličina preuzimanja: %s · Potrebna je lozinka administratora"
 
-#: src/anduinos_store/updates_page.py:378
+#: src/anduinos_store/updates_page.py:452
 msgid "Operating system packages and security patches (APT)"
 msgstr "Paketi operacijskog sustava i sigurnosne zakrpe (APT)"
 
-#: src/anduinos_store/updates_page.py:388
+#: src/anduinos_store/updates_page.py:464
 msgid "APT Busy"
 msgstr "APT zauzet"
 
-#: src/anduinos_store/updates_page.py:391
+#: src/anduinos_store/updates_page.py:467
 msgid "Another package operation is currently in progress."
 msgstr "Trenutačno je u tijeku druga operacija s paketima."
 
-#: src/anduinos_store/updates_page.py:393
+#: src/anduinos_store/updates_page.py:469
 msgid "Update System"
 msgstr "Ažuriraj sustav"
 
-#: src/anduinos_store/updates_page.py:420
+#: src/anduinos_store/updates_page.py:496
 msgid "Reading system package status..."
 msgstr "Čitanje statusa paketa sustava..."
 
-#: src/anduinos_store/updates_page.py:425
+#: src/anduinos_store/updates_page.py:501
 msgid "Unable to read system updates. Click Check for Updates to retry."
-msgstr "Nije moguće pročitati ažuriranja sustava. Kliknite Provjeri ažuriranja za ponovni pokušaj."
+msgstr ""
+"Nije moguće pročitati ažuriranja sustava. Kliknite Provjeri ažuriranja za "
+"ponovni pokušaj."
 
-#: src/anduinos_store/updates_page.py:433
+#: src/anduinos_store/updates_page.py:509
 msgid "Metered network detected"
 msgstr "Otkrivena je mreža s ograničenim prometom"
 
-#: src/anduinos_store/updates_page.py:435
+#: src/anduinos_store/updates_page.py:511
 msgid "Low battery — consider plugging in power before upgrading"
-msgstr "Baterija je pri kraju — razmislite o priključivanju napajanja prije nadogradnje"
+msgstr ""
+"Baterija je pri kraju — razmislite o priključivanju napajanja prije "
+"nadogradnje"
 
-#: src/anduinos_store/updates_page.py:451
+#: src/anduinos_store/updates_page.py:527
 msgid "Show fewer packages"
 msgstr "Prikaži manje paketa"
 
-#: src/anduinos_store/updates_page.py:453
+#: src/anduinos_store/updates_page.py:529
 #, python-format
 msgid "Show all %d packages"
 msgstr "Prikaži sve pakete (%d)"
 
-#: src/anduinos_store/updates_page.py:463
+#: src/anduinos_store/updates_page.py:539
 msgid "1 package held back to preserve installed software."
 msgstr "1 paket je zadržan radi očuvanja instaliranog softvera."
 
-#: src/anduinos_store/updates_page.py:465
+#: src/anduinos_store/updates_page.py:541
 #, python-format
 msgid "%d packages held back to preserve installed software."
 msgstr "Zadržani paketi radi očuvanja instaliranog softvera: %d."
 
-#: src/anduinos_store/updates_page.py:474
+#: src/anduinos_store/updates_page.py:550
 msgid "System packages are up to date."
 msgstr "Paketi sustava su ažurni."
 
-#: src/anduinos_store/updates_page.py:518
+#: src/anduinos_store/updates_page.py:594
 msgid "Security"
 msgstr "Sigurnost"
 
-#: src/anduinos_store/updates_page.py:549
+#: src/anduinos_store/updates_page.py:627
 #, python-format
 msgid "Waiting for %(holder)s (%(sec)ds)..."
 msgstr "Čekanje na %(holder)s (%(sec)d s)..."
 
-#: src/anduinos_store/updates_page.py:553
+#: src/anduinos_store/updates_page.py:631
 msgid "Waiting for another package operation..."
 msgstr "Čekanje na drugu operaciju s paketima..."
 
-#: src/anduinos_store/updates_page.py:555
+#: src/anduinos_store/updates_page.py:633
 msgid "Refreshing package lists..."
 msgstr "Osvježavanje popisa paketa..."
 
-#: src/anduinos_store/updates_page.py:557
+#: src/anduinos_store/updates_page.py:635
 msgid "Downloading system updates..."
 msgstr "Preuzimanje ažuriranja sustava..."
 
-#: src/anduinos_store/updates_page.py:559
+#: src/anduinos_store/updates_page.py:637
 msgid "Saving automatic Btrfs system snapshot..."
 msgstr "Spremanje automatske Btrfs snimke sustava..."
 
-#: src/anduinos_store/updates_page.py:562
+#: src/anduinos_store/updates_page.py:640
 #, python-format
 msgid "Configuring %s..."
 msgstr "Konfiguriranje paketa %s..."
 
-#: src/anduinos_store/updates_page.py:563
+#: src/anduinos_store/updates_page.py:641
 msgid "Finishing system configuration..."
 msgstr "Dovršavanje konfiguracije sustava..."
 
-#: src/anduinos_store/updates_page.py:565
+#: src/anduinos_store/updates_page.py:643
 #, python-format
 msgid "Updating %s..."
 msgstr "Ažuriranje paketa %s..."
 
-#: src/anduinos_store/updates_page.py:611
+#: src/anduinos_store/updates_page.py:697
 msgid "System snapshot saved"
 msgstr "Snimka sustava spremljena"
 
-#: src/anduinos_store/updates_page.py:618
+#: src/anduinos_store/updates_page.py:704
 msgid "Show Details"
 msgstr "Prikaži detalje"
 
-#: src/anduinos_store/updates_page.py:673
+#: src/anduinos_store/updates_page.py:759
 msgid "Automatic Btrfs Snapshots Active"
 msgstr "Automatske Btrfs snimke aktivne"
 
-#: src/anduinos_store/updates_page.py:676
+#: src/anduinos_store/updates_page.py:762
 msgid "A system snapshot is saved automatically before every system upgrade."
 msgstr "Snimka sustava automatski se sprema prije svake nadogradnje sustava."
 
-#: src/anduinos_store/updates_page.py:693
+#: src/anduinos_store/updates_page.py:779
 msgid "Automatic Security Updates"
 msgstr "Automatska sigurnosna ažuriranja"
 
-#: src/anduinos_store/updates_page.py:696
+#: src/anduinos_store/updates_page.py:782
 msgid "Install important security patches automatically in the background."
 msgstr "Automatski instalirajte važne sigurnosne zakrpe u pozadini."
 
-#: src/anduinos_store/updates_page.py:753
+#: src/anduinos_store/updates_page.py:840
 msgid "App Updates"
 msgstr "Ažuriranja aplikacija"
 
-#: src/anduinos_store/updates_page.py:768
+#: src/anduinos_store/updates_page.py:855
 msgid "1 installed Flatpak app has a newer version available."
 msgstr "Za 1 instaliranu Flatpak aplikaciju dostupna je novija verzija."
 
-#: src/anduinos_store/updates_page.py:770
+#: src/anduinos_store/updates_page.py:857
 #, python-format
 msgid "%d installed Flatpak apps have newer versions available."
 msgstr "Novije verzije dostupne su za instalirane Flatpak aplikacije (%d)."
 
-#: src/anduinos_store/updates_page.py:773
+#: src/anduinos_store/updates_page.py:860
 msgid "No Flatpak apps installed yet."
 msgstr "Još nema instaliranih Flatpak aplikacija."
 
-#: src/anduinos_store/updates_page.py:775
-#: src/anduinos_store/updates_page.py:815
+#: src/anduinos_store/updates_page.py:862
+#: src/anduinos_store/updates_page.py:902
 msgid "All installed Flatpak apps are up to date."
 msgstr "Sve instalirane Flatpak aplikacije su ažurne."
 
-#: src/anduinos_store/updates_page.py:777
+#: src/anduinos_store/updates_page.py:864
 msgid "Flatpak applications installed from Flathub."
 msgstr "Flatpak aplikacije instalirane s Flathuba."
 
-#: src/anduinos_store/updates_page.py:787
+#: src/anduinos_store/updates_page.py:874
 #, python-format
 msgid "Update Apps (%d)"
 msgstr "Ažuriraj aplikacije (%d)"
 
-#: src/anduinos_store/updates_page.py:789
+#: src/anduinos_store/updates_page.py:876
 msgid "Update Apps"
 msgstr "Ažuriraj aplikacije"
 
@@ -1428,74 +1462,120 @@ msgstr "Otvori %s"
 msgid "Get"
 msgstr "Preuzmi"
 
-#: src/anduinos_store/window.py:266
+#: src/anduinos_store/window.py:269
 msgid "Please wait until the system upgrade finishes."
 msgstr "Pričekajte dok se nadogradnja sustava ne dovrši."
 
-#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
+#: src/anduinos_store/window.py:338 src/anduinos_store/window.py:439
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
-#: src/anduinos_store/window.py:868
+#: src/anduinos_store/window.py:352 src/anduinos_store/window.py:531
+#: src/anduinos_store/window.py:1031
 msgid "Discover"
 msgstr "Otkrij"
 
-#: src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:379
 msgid "CATEGORIES"
 msgstr "KATEGORIJE"
 
-#: src/anduinos_store/window.py:399
+#: src/anduinos_store/window.py:403
 msgid "Click to open Download Queue"
 msgstr "Kliknite za otvaranje reda preuzimanja"
 
-#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
+#: src/anduinos_store/window.py:413 src/anduinos_store/window.py:585
 msgid "Working..."
 msgstr "Obrađuje se..."
 
-#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
+#: src/anduinos_store/window.py:420 src/anduinos_store/window.py:601
 msgid "Open Download Queue"
 msgstr "Otvori red preuzimanja"
 
-#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:425 src/anduinos_store/window.py:607
 msgid "Cancel active task"
 msgstr "Otkaži aktivni zadatak"
 
-#: src/anduinos_store/window.py:517
+#: src/anduinos_store/window.py:521
 msgid "Toggle Sidebar"
 msgstr "Prikaži/sakrij bočnu traku"
 
-#: src/anduinos_store/window.py:534
+#: src/anduinos_store/window.py:538
 msgid "Search Flathub apps or Windows software..."
 msgstr "Pretražite Flathub aplikacije ili Windows softver..."
 
-#: src/anduinos_store/window.py:536
+#: src/anduinos_store/window.py:540
 msgid "Search Flathub apps..."
 msgstr "Pretražite Flathub aplikacije..."
 
-#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
+#: src/anduinos_store/window.py:645 src/anduinos_store/window.py:688
+msgid "Syncing Flathub catalog..."
+msgstr "Sinkroniziranje Flathub kataloga..."
+
+#: src/anduinos_store/window.py:648 src/anduinos_store/window.py:828
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s preuzimanja · %(verified)s provjerenih"
 
-#: src/anduinos_store/window.py:639
+#: src/anduinos_store/window.py:655 src/anduinos_store/window.py:706
+#: src/anduinos_store/window.py:718
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s aplikacija"
 
-#: src/anduinos_store/window.py:686
+#: src/anduinos_store/window.py:717
+msgid "No applications were returned by the configured remotes."
+msgstr "Konfigurirani udaljeni izvori nisu vratili nijednu aplikaciju."
+
+#: src/anduinos_store/window.py:747
+msgid "Setting up Flathub catalog..."
+msgstr "Postavljanje Flathub kataloga..."
+
+#: src/anduinos_store/window.py:754
+msgid ""
+"Downloading the application catalog for the first time. This only happens "
+"once."
+msgstr "Prvo preuzimanje kataloga aplikacija. To se događa samo jednom."
+
+#: src/anduinos_store/window.py:768
+msgid "App Catalog Not Downloaded Yet"
+msgstr "Katalog aplikacija još nije preuzet"
+
+#: src/anduinos_store/window.py:775
+msgid ""
+"Connect to the internet and sync the catalog to browse and install Flathub "
+"apps."
+msgstr ""
+"Povežite se s internetom i sinkronizirajte katalog za pregledavanje i "
+"instaliranje Flathub aplikacija."
+
+#: src/anduinos_store/window.py:791
+msgid "Sync App Catalog"
+msgstr "Sinkroniziraj katalog"
+
+#: src/anduinos_store/window.py:804
+msgid "No Flatpak Remotes Configured"
+msgstr "Nema konfiguriranih udaljenih Flatpak izvora"
+
+#: src/anduinos_store/window.py:811
+msgid ""
+"Add a Flatpak remote such as Flathub to browse and install applications."
+msgstr ""
+"Dodajte udaljeni Flatpak izvor kao što je Flathub za pregledavanje i "
+"instaliranje aplikacija."
+
+#: src/anduinos_store/window.py:848
 msgid "System Apps Manager is not installed."
 msgstr "Upravitelj sistemskih aplikacija nije instaliran."
 
-#: src/anduinos_store/window.py:761
+#: src/anduinos_store/window.py:923
 msgid "Search"
 msgstr "Pretraži"
 
-#: src/anduinos_store/window.py:776
+#: src/anduinos_store/window.py:938
 msgid "No matching Flathub apps"
 msgstr "Nema odgovarajućih Flathub aplikacija"
 
-#: src/anduinos_store/window.py:778
+#: src/anduinos_store/window.py:940
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1503,162 +1583,166 @@ msgstr ""
 "Pokušajte s drugim nazivom ili pretražite Windows aplikaciju poput "
 "Photoshop, Notepad++, CPU-Z, IDM ili 7-Zip."
 
-#: src/anduinos_store/window.py:784
+#: src/anduinos_store/window.py:946
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 rezultat za „%(query)s”"
 
-#: src/anduinos_store/window.py:786
+#: src/anduinos_store/window.py:948
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "Rezultati za „%(query)s”: %(count)d"
 
-#: src/anduinos_store/window.py:816
+#: src/anduinos_store/window.py:978
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Tražite Windows aplikaciju sličnu „%s”?"
 
-#: src/anduinos_store/window.py:826
+#: src/anduinos_store/window.py:988
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Izvorna Linux aplikacija na Flathubu: %(app)s"
 
-#: src/anduinos_store/window.py:834
+#: src/anduinos_store/window.py:996
 msgid "Inspect"
 msgstr "Pregledaj"
 
-#: src/anduinos_store/window.py:1008
+#: src/anduinos_store/window.py:1180
 msgid "Could not refresh system apps."
 msgstr "Nije moguće osvježiti aplikacije sustava."
 
-#: src/anduinos_store/window.py:1014
+#: src/anduinos_store/window.py:1186
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Nije moguće otvoriti Aplikacije sustava: %s"
 
-#: src/anduinos_store/window.py:1019
+#: src/anduinos_store/window.py:1191
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Otvaranje %s u Aplikacijama sustava..."
 
-#: src/anduinos_store/window.py:1021
+#: src/anduinos_store/window.py:1193
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Nije moguće otvoriti aplikaciju %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1122
+#: src/anduinos_store/window.py:1294
 msgid "1 system update available"
 msgstr "Dostupno je 1 ažuriranje sustava"
 
-#: src/anduinos_store/window.py:1124
+#: src/anduinos_store/window.py:1296
 #, python-format
 msgid "%d system updates available"
 msgstr "Dostupna ažuriranja sustava: %d"
 
-#: src/anduinos_store/window.py:1128
+#: src/anduinos_store/window.py:1300
 msgid "Update check complete"
 msgstr "Provjera ažuriranja je dovršena"
 
-#: src/anduinos_store/window.py:1130
+#: src/anduinos_store/window.py:1302
 msgid "Could not refresh APT package lists"
 msgstr "Nije moguće osvježiti popise APT paketa"
 
-#: src/anduinos_store/window.py:1164
+#: src/anduinos_store/window.py:1336
 msgid "Cancelling system upgrade..."
 msgstr "Otkazivanje nadogradnje sustava..."
 
-#: src/anduinos_store/window.py:1220
+#: src/anduinos_store/window.py:1392
 msgid "System updates installed. Restart required to finish."
-msgstr "Ažuriranja sustava su instalirana. Za dovršetak je potrebno ponovno pokretanje."
+msgstr ""
+"Ažuriranja sustava su instalirana. Za dovršetak je potrebno ponovno "
+"pokretanje."
 
-#: src/anduinos_store/window.py:1222
+#: src/anduinos_store/window.py:1394
 msgid "System updates installed"
 msgstr "Ažuriranja sustava instalirana"
 
-#: src/anduinos_store/window.py:1224
+#: src/anduinos_store/window.py:1396
 msgid "System upgrade cancelled"
 msgstr "Nadogradnja sustava otkazana"
 
-#: src/anduinos_store/window.py:1226
+#: src/anduinos_store/window.py:1398
 msgid "Administrator authentication failed."
 msgstr "Administratorska autentifikacija nije uspjela."
 
-#: src/anduinos_store/window.py:1228
+#: src/anduinos_store/window.py:1400
 msgid "System upgrade failed"
 msgstr "Nadogradnja sustava nije uspjela"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1401
 #, python-format
 msgid "System upgrade failed: %s"
 msgstr "Nadogradnja sustava nije uspjela: %s"
 
-#: src/anduinos_store/window.py:1269
+#: src/anduinos_store/window.py:1441
 msgid "Automatic security updates enabled"
 msgstr "Automatska sigurnosna ažuriranja omogućena"
 
-#: src/anduinos_store/window.py:1271
+#: src/anduinos_store/window.py:1443
 msgid "Automatic security updates disabled"
 msgstr "Automatska sigurnosna ažuriranja onemogućena"
 
-#: src/anduinos_store/window.py:1274
+#: src/anduinos_store/window.py:1446
 msgid "Could not update automatic security update setting."
 msgstr "Nije moguće ažurirati postavku automatskih sigurnosnih ažuriranja."
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1452
 msgid "Restart Computer Now?"
 msgstr "Ponovno pokrenuti računalo sada?"
 
-#: src/anduinos_store/window.py:1281
+#: src/anduinos_store/window.py:1453
 msgid ""
 "Save any open work before restarting. Your computer will restart to finish "
 "applying system updates."
-msgstr "Spremite sav otvoreni rad prije ponovnog pokretanja. Vaše će se računalo ponovno pokrenuti kako bi dovršilo primjenu ažuriranja sustava."
+msgstr ""
+"Spremite sav otvoreni rad prije ponovnog pokretanja. Vaše će se računalo "
+"ponovno pokrenuti kako bi dovršilo primjenu ažuriranja sustava."
 
-#: src/anduinos_store/window.py:1283
+#: src/anduinos_store/window.py:1455
 msgid "Later"
 msgstr "Kasnije"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 #, python-format
 msgid "Could not restart computer: %s"
 msgstr "Nije moguće ponovno pokrenuti računalo: %s"
 
-#: src/anduinos_store/window.py:1310
+#: src/anduinos_store/window.py:1482
 msgid "Permission denied"
 msgstr "Pristup odbijen"
 
-#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
-#: src/anduinos_store/window.py:1526
+#: src/anduinos_store/window.py:1520 src/anduinos_store/window.py:1567
+#: src/anduinos_store/window.py:1698
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Otkazivanje: %s..."
 
-#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
+#: src/anduinos_store/window.py:1532 src/anduinos_store/window.py:1540
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s je već u redu čekanja"
 
-#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
+#: src/anduinos_store/window.py:1534 src/anduinos_store/window.py:1542
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s dodano u red — kliknite dolje lijevo za upravljanje redom"
 
-#: src/anduinos_store/window.py:1400
+#: src/anduinos_store/window.py:1572
 #, python-format
 msgid "Launching %s..."
 msgstr "Pokretanje: %s..."
 
-#: src/anduinos_store/window.py:1402
+#: src/anduinos_store/window.py:1574
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Nije moguće pokrenuti aplikaciju %(app)s: %(err)s"
 
-#: src/anduinos_store/window.py:1407
+#: src/anduinos_store/window.py:1579
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Ukloniti %s?"
 
-#: src/anduinos_store/window.py:1408
+#: src/anduinos_store/window.py:1580
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
@@ -1667,78 +1751,78 @@ msgstr ""
 "Ovime će se aplikacija %(app)s ukloniti sa sustava. Vaše osobne datoteke i "
 "postavke ostat će sigurne."
 
-#: src/anduinos_store/window.py:1450
+#: src/anduinos_store/window.py:1622
 msgid "Could not check for updates — check your network"
 msgstr "Nije moguće provjeriti ažuriranja — provjerite mrežu"
 
-#: src/anduinos_store/window.py:1460
+#: src/anduinos_store/window.py:1632
 msgid "All Flatpak apps are up to date"
 msgstr "Sve Flatpak aplikacije su ažurne"
 
-#: src/anduinos_store/window.py:1462
+#: src/anduinos_store/window.py:1634
 msgid "1 Flatpak update available"
 msgstr "Dostupno je 1 Flatpak ažuriranje"
 
-#: src/anduinos_store/window.py:1464
+#: src/anduinos_store/window.py:1636
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "Dostupna Flatpak ažuriranja: %d"
 
-#: src/anduinos_store/window.py:1471
+#: src/anduinos_store/window.py:1643
 msgid "Flatpak update is already in progress"
 msgstr "Flatpak ažuriranje je već u tijeku"
 
-#: src/anduinos_store/window.py:1489
+#: src/anduinos_store/window.py:1661
 #, python-format
 msgid "%d queued"
 msgstr "%d u redu"
 
-#: src/anduinos_store/window.py:1554
+#: src/anduinos_store/window.py:1726
 #, python-format
 msgid "Cancelled %s"
 msgstr "Otkazano: %s"
 
-#: src/anduinos_store/window.py:1558
+#: src/anduinos_store/window.py:1730
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s nije uspjelo: %(err)s"
 
-#: src/anduinos_store/window.py:1596
+#: src/anduinos_store/window.py:1768
 #, python-format
 msgid "Installed %s"
 msgstr "Instalirano: %s"
 
-#: src/anduinos_store/window.py:1598
+#: src/anduinos_store/window.py:1770
 #, python-format
 msgid "Uninstalled %s"
 msgstr "Uklonjeno: %s"
 
-#: src/anduinos_store/window.py:1600
+#: src/anduinos_store/window.py:1772
 #, python-format
 msgid "Updated %s"
 msgstr "Ažurirano: %s"
 
-#: src/anduinos_store/window.py:1603
+#: src/anduinos_store/window.py:1775
 msgid "All Flatpak apps updated"
 msgstr "Sve Flatpak aplikacije su ažurirane"
 
-#: src/anduinos_store/window.py:1647
+#: src/anduinos_store/window.py:1819
 msgid "This application"
 msgstr "Ova aplikacija"
 
-#: src/anduinos_store/window.py:1649
+#: src/anduinos_store/window.py:1821
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr ""
 "%s je sistemska aplikacija. Instalirajte Upravitelj sistemskih aplikacija za "
 "upravljanje."
 
-#: src/anduinos_store/window.py:1655
+#: src/anduinos_store/window.py:1827
 #, python-format
 msgid "Install %s?"
 msgstr "Instalirati %s?"
 
-#: src/anduinos_store/window.py:1656
+#: src/anduinos_store/window.py:1828
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"

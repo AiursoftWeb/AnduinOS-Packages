@@ -23,6 +23,7 @@ from anduinos_store.flatpak_env import FlatpakEnvironment
 from anduinos_store.i18n import reload_translations
 from anduinos_store.models import (
     AppEntry,
+    FlatpakRemote,
     InstalledFlatpak,
     SystemUpdatePackage,
     SystemUpdateSnapshot,
@@ -150,7 +151,7 @@ class _StubUpdatesEngine(StoreEngine):
             installed_version="3.0.21",
             update_available=with_flatpak_update,
         )
-        self.catalog._apps = {vlc.app_id: vlc}
+        self.catalog.apps = {vlc.app_id: vlc}
         self.installed_map = {
             vlc.app_id: InstalledFlatpak(
                 app_id=vlc.app_id,
@@ -371,6 +372,52 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
             engine.stub_snapshot = after_snap
             win.start_system_upgrade()
             self.assertTrue(win._system_upgrade_progress.active)
+            # Step 17 fix: starts honestly in `authenticating` phase (0%, no fake 4% downloading, no card Cancel)
+            self.assertEqual(win._system_upgrade_progress.phase, "authenticating")
+            self.assertEqual(win._system_upgrade_progress.percent, 0.0)
+            assert win.updates_builder._sys_progress_label is not None
+            assert win.updates_builder._sys_card_subtitle is not None
+            assert win.updates_builder._top_bar_subtitle is not None
+            assert win.updates_builder._sys_progress_pct is not None
+            assert win.updates_builder._sys_cancel_btn is not None
+            self.assertEqual(
+                win.updates_builder._sys_progress_label.get_text(),
+                "Waiting for administrator authentication...",
+            )
+            self.assertEqual(
+                win.updates_builder._sys_card_subtitle.get_text(),
+                "Waiting for administrator authentication...",
+            )
+            self.assertEqual(
+                win.updates_builder._top_bar_subtitle.get_text(),
+                "Waiting for administrator authentication...",
+            )
+            self.assertFalse(win.updates_builder._sys_progress_pct.get_visible())
+            self.assertFalse(win.updates_builder._sys_cancel_btn.get_visible())
+
+            # Step 17 fix: in-place progress transitions keep outer card subtitle synced with inner label
+            win._on_system_upgrade_event(
+                {"type": "phase", "phase": "downloading", "percent": 10.0, "cancellable": True}
+            )
+            self.assertEqual(win.updates_builder._sys_progress_label.get_text(), "Downloading system updates...")
+            self.assertEqual(win.updates_builder._sys_card_subtitle.get_text(), "Downloading system updates...")
+            self.assertEqual(win.updates_builder._top_bar_subtitle.get_text(), "Installing system updates...")
+            self.assertTrue(win.updates_builder._sys_progress_pct.get_visible())
+            self.assertEqual(win.updates_builder._sys_progress_pct.get_text(), "10%")
+            self.assertTrue(win.updates_builder._sys_cancel_btn.get_visible())
+
+            win._on_system_upgrade_event(
+                {"type": "snapshot", "transaction_id": "snap-inline", "percent": 35.0, "cancellable": False}
+            )
+            self.assertEqual(
+                win.updates_builder._sys_card_subtitle.get_text(),
+                "Saving automatic Btrfs system snapshot...",
+            )
+            self.assertEqual(
+                win.updates_builder._sys_progress_label.get_text(),
+                "Saving automatic Btrfs system snapshot...",
+            )
+            self.assertFalse(win.updates_builder._sys_cancel_btn.get_visible())
 
             # While non-cancellable, close-request must block closing
             win._system_upgrade_progress.cancellable = False
@@ -477,6 +524,100 @@ class UnifiedUpdatesGuiTests(unittest.TestCase):
                         engine.close()
             finally:
                 reload_translations("C", loc_root)
+
+    def test_empty_appstream_cold_start_auto_syncs_and_handles_offline_retry(self) -> None:
+        import threading
+
+        gate = threading.Event()
+        sync_outcome: list[tuple[int, bool, str]] = [(0, False, "Could not resolve dl.flathub.org")]
+        populated_app = AppEntry(
+            app_id="org.blender.Blender",
+            name="Blender",
+            summary="3D creation suite",
+            description="Open-source 3D modeling and rendering.",
+            developer="Blender Foundation",
+            license="GPL-3.0",
+            homepage="https://www.blender.org",
+            version="4.4.0",
+            release_date="2026-11-01",
+            verified=True,
+            verified_by="blender.org",
+            categories=["Graphics"],
+        )
+
+        class _ColdStartEngine(_StubUpdatesEngine):
+            def __init__(self, cache_root: pathlib.Path) -> None:
+                super().__init__(cache_root, with_system_updater=False, with_apt_manager=False)
+                self.catalog.apps = {}
+                self.installed_map = {}
+                self.available_updates = set()
+                self.remotes = [FlatpakRemote(name="flathub", url="https://dl.flathub.org/repo/", scope="system")]
+                self.sync_calls = 0
+
+            def sync_appstream_and_reload(self, *, timeout: float = 120.0) -> tuple[int, bool, str]:
+                self.sync_calls += 1
+                gate.wait(timeout=3.0)
+                count, ok, err = sync_outcome[0]
+                if count > 0:
+                    self.catalog.apps = {populated_app.app_id: populated_app}
+                return count, ok, err
+
+        engine = _ColdStartEngine(self.tmp_path / "cold-start")
+        win = StoreWindow(self.app, engine=engine, auto_load=False, initial_page="discover")
+        try:
+            # 1. Auto-load with empty catalog + enabled Flathub remote immediately enters syncing state
+            win.refresh_from_loaded_catalog(fetch_live=True)
+            _pump()
+            self.assertTrue(win._syncing_appstream)
+            self.assertEqual(win.footer_lbl.get_text(), "Syncing Flathub catalog...")
+            labels = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
+            self.assertIn("Setting up Flathub catalog...", labels)
+            self.assertTrue(any(isinstance(w, Gtk.Spinner) for w in _walk_widgets(win.content_box)))
+
+            # 2. First attempt fails offline -> clean retry Glass Card with primary CTA
+            gate.set()
+            deadline = time.monotonic() + 3.0
+            while win._syncing_appstream and time.monotonic() < deadline:
+                _pump(6)
+                time.sleep(0.01)
+            self.assertEqual(engine.sync_calls, 1)
+            labels_off = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
+            self.assertIn("App Catalog Not Downloaded Yet", labels_off)
+            self.assertIn("Could not resolve dl.flathub.org", labels_off)
+            buttons = {
+                b.get_label(): b
+                for b in _walk_widgets(win.content_box)
+                if isinstance(b, Gtk.Button) and b.get_label()
+            }
+            self.assertIn("Sync App Catalog", buttons)
+            self.assertTrue(buttons["Sync App Catalog"].has_css_class("btn-primary-pill"))
+
+            # 3. User clicks "Sync App Catalog" when back online -> Discover auto-populates
+            sync_outcome[0] = (1, True, "")
+            buttons["Sync App Catalog"].emit("clicked")
+            deadline = time.monotonic() + 3.0
+            while (win._syncing_appstream or not engine.apps) and time.monotonic() < deadline:
+                _pump(6)
+                time.sleep(0.01)
+            _pump(10)
+            self.assertEqual(engine.sync_calls, 2)
+            self.assertEqual(win.footer_lbl.get_text(), "Flathub · 1 apps")
+            labels_ok = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
+            self.assertNotIn("App Catalog Not Downloaded Yet", labels_ok)
+            self.assertIn("Blender", labels_ok)
+
+            # 4. Zero remotes configured renders calm no-remote state
+            engine.catalog.apps = {}
+            engine.remotes = []
+            win._render_current()
+            _pump()
+            labels_nr = [w.get_text() for w in _walk_widgets(win.content_box) if isinstance(w, Gtk.Label)]
+            self.assertIn("No Flatpak Remotes Configured", labels_nr)
+        finally:
+            gate.set()
+            win.close()
+            _pump()
+            engine.close()
 
 
 if __name__ == "__main__":
