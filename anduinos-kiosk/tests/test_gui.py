@@ -339,6 +339,23 @@ class KioskGuiTests(unittest.TestCase):
         self.assertIn("Icon=com.anduinos.Kiosk\n", desktop_text)
         self.assertIn("StartupWMClass=com.anduinos.Kiosk\n", desktop_text)
 
+    def test_hide_cursor_switch_syncs_with_presets_and_config(self) -> None:
+        app = self._make_app(bypass_payment=True)
+        with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False):
+            win = KioskWindow(app, bypass_payment=True, force_active_view=False)
+            # Default digital_signage preset enables auto-hide mouse cursor
+            self.assertTrue(win._hide_cursor_switch.get_active())
+            self.assertTrue(win.cfg.behavior.hide_cursor)
+            # Gaming console disables it
+            win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertFalse(win._hide_cursor_switch.get_active())
+            self.assertFalse(win.cfg.behavior.hide_cursor)
+            # Manual override in advanced drawer updates cfg cleanly
+            win._hide_cursor_switch.set_active(True)
+            win._read_mode_controls_into_cfg()
+            self.assertTrue(win.cfg.behavior.hide_cursor)
+            win.close()
+
     def test_all_compiled_locales_render_without_pango_markup_warnings(self) -> None:
         locale_root = Path(__file__).resolve().parents[1] / "locale"
         if not locale_root.is_dir():

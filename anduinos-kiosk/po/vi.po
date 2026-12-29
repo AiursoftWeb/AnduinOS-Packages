@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 07:40+0000\n"
+"POT-Creation-Date: 2026-12-29 08:09+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Vietnamese <vi@li.org>\n"
@@ -263,7 +263,7 @@ msgstr "OverlayFS chỉ đọc (Không ghi đĩa)"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Khôi phục bản chụp vàng hệ thống Btrfs"
 
-#: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2232
+#: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Đĩa hệ thống có thể ghi"
@@ -528,402 +528,412 @@ msgstr "Khóa nút cửa sổ và cử chỉ desktop"
 msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
 msgstr "Ẩn nút — □ ×, góc nóng và tổng quan qua lớp phủ RAM"
 
-#: src/anduinos_kiosk/gui.py:1275
+#: src/anduinos_kiosk/gui.py:1261
+#, no-python-format
+msgid "Auto-Hide Mouse Cursor"
+msgstr "Tự động ẩn con trỏ chuột"
+
+#: src/anduinos_kiosk/gui.py:1262
+#, no-python-format
+msgid "Hide the pointer after 3 seconds of inactivity"
+msgstr "Ẩn con trỏ sau 3 giây không di chuyển"
+
+#: src/anduinos_kiosk/gui.py:1282
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "Chạy gì sau khi khởi động?"
 
-#: src/anduinos_kiosk/gui.py:1382
+#: src/anduinos_kiosk/gui.py:1389
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "Cài đặt Kiosk Web"
 
-#: src/anduinos_kiosk/gui.py:1383
+#: src/anduinos_kiosk/gui.py:1390
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "URL trang web (ví dụ: https://grafana.local)"
 
-#: src/anduinos_kiosk/gui.py:1388
+#: src/anduinos_kiosk/gui.py:1395
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "Công cụ trình duyệt web"
 
-#: src/anduinos_kiosk/gui.py:1389
+#: src/anduinos_kiosk/gui.py:1396
 #, no-python-format
 msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
 msgstr "Đã cài sẵn Firefox; Chrome / Chromium qua Flatpak"
 
-#: src/anduinos_kiosk/gui.py:1410
+#: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
 msgid "Auto-Maximize Webpage Video"
 msgstr "Tự động phóng to video trên web"
 
-#: src/anduinos_kiosk/gui.py:1412
+#: src/anduinos_kiosk/gui.py:1419
 #, no-python-format
 msgid "Fill the entire screen with the video player (ideal for live TV & streaming)"
 msgstr "Phủ kín toàn màn hình bằng trình phát video (lý tưởng cho TV trực tiếp & phát trực tuyến)"
 
-#: src/anduinos_kiosk/gui.py:1421
+#: src/anduinos_kiosk/gui.py:1428
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "Cài đặt phát đa phương tiện (mpv)"
 
-#: src/anduinos_kiosk/gui.py:1422
+#: src/anduinos_kiosk/gui.py:1429
 #, no-python-format
 msgid "Plays all supported media files recursively, including all subfolders."
 msgstr "Tự động phát đệ quy mọi tệp phương tiện được hỗ trợ, bao gồm tất cả thư mục con."
 
-#: src/anduinos_kiosk/gui.py:1425
+#: src/anduinos_kiosk/gui.py:1432
 #, no-python-format
 msgid "Local Media Folder (recursive, e.g. /home/kiosk/Videos)"
 msgstr "Thư mục phương tiện cục bộ (đệ quy thư mục con, vd. /home/kiosk/Videos)"
 
-#: src/anduinos_kiosk/gui.py:1434
+#: src/anduinos_kiosk/gui.py:1441
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "Duyệt thư mục…"
 
-#: src/anduinos_kiosk/gui.py:1441
+#: src/anduinos_kiosk/gui.py:1448
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "Số giây mỗi ảnh"
 
-#: src/anduinos_kiosk/gui.py:1442
+#: src/anduinos_kiosk/gui.py:1449
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "Thời gian hiển thị mỗi ảnh ở chế độ trình chiếu"
 
-#: src/anduinos_kiosk/gui.py:1448
+#: src/anduinos_kiosk/gui.py:1455
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "Phát ngẫu nhiên danh sách"
 
-#: src/anduinos_kiosk/gui.py:1452
+#: src/anduinos_kiosk/gui.py:1459
 #, no-python-format
 msgid "Start Muted"
 msgstr "Bắt đầu ở chế độ tắt tiếng"
 
-#: src/anduinos_kiosk/gui.py:1458
+#: src/anduinos_kiosk/gui.py:1465
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Cài đặt trình chiếu (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:1459
+#: src/anduinos_kiosk/gui.py:1466
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "Tệp trình chiếu (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1466
+#: src/anduinos_kiosk/gui.py:1473
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "Chọn tệp trình chiếu…"
 
-#: src/anduinos_kiosk/gui.py:1473
+#: src/anduinos_kiosk/gui.py:1480
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "Số giây mỗi trang"
 
-#: src/anduinos_kiosk/gui.py:1474
+#: src/anduinos_kiosk/gui.py:1481
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "Khoảng thời gian tự chuyển (0 giữ nguyên hẹn giờ gốc)"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1488
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Lặp lại liên tục"
 
-#: src/anduinos_kiosk/gui.py:1482
+#: src/anduinos_kiosk/gui.py:1489
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "Tự động phát lại từ trang 1 không tạm dừng"
 
-#: src/anduinos_kiosk/gui.py:1490
+#: src/anduinos_kiosk/gui.py:1497
 #, no-python-format
 msgid "Application Settings"
 msgstr "Cài đặt ứng dụng"
 
-#: src/anduinos_kiosk/gui.py:1492
+#: src/anduinos_kiosk/gui.py:1499
 #, no-python-format
 msgid "Installed Application"
 msgstr "Ứng dụng đã cài đặt"
 
-#: src/anduinos_kiosk/gui.py:1493
+#: src/anduinos_kiosk/gui.py:1500
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "Không tìm thấy ứng dụng GUI nào"
 
-#: src/anduinos_kiosk/gui.py:1498
+#: src/anduinos_kiosk/gui.py:1505
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "Mở Steam ở chế độ Big Picture (-tenfoot)"
 
-#: src/anduinos_kiosk/gui.py:1499
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "Khuyên dùng cho máy cầm tay và TV phòng khách"
 
-#: src/anduinos_kiosk/gui.py:1515
+#: src/anduinos_kiosk/gui.py:1522
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "Màn hình nền công cộng đã sẵn sàng"
 
-#: src/anduinos_kiosk/gui.py:1519
+#: src/anduinos_kiosk/gui.py:1526
 #, no-python-format
 msgid "No extra settings needed — click Next to configure your account and exit password."
 msgstr "Không cần thiết lập thêm — nhấn Tiếp theo để cấu hình tài khoản và mật khẩu thoát."
 
-#: src/anduinos_kiosk/gui.py:1532
+#: src/anduinos_kiosk/gui.py:1539
 #, no-python-format
 msgid "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo account"
 msgstr "Tự động đăng nhập vào màn hình GNOME sạch và bị giới hạn bằng tài khoản riêng không có sudo"
 
-#: src/anduinos_kiosk/gui.py:1533
+#: src/anduinos_kiosk/gui.py:1540
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr "Khách có thể thoải mái dùng các ứng dụng đã cài mà không có quyền quản trị hay sudo"
 
-#: src/anduinos_kiosk/gui.py:1534
+#: src/anduinos_kiosk/gui.py:1541
 #, no-python-format
 msgid "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
 msgstr "Nhấn Ctrl+Shift+F9 hoặc mở lại Chế độ Kiosk từ menu ứng dụng bất cứ lúc nào để thoát"
 
-#: src/anduinos_kiosk/gui.py:1548
+#: src/anduinos_kiosk/gui.py:1555
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "Nâng cao: Thành phần thực thi"
 
-#: src/anduinos_kiosk/gui.py:1549
+#: src/anduinos_kiosk/gui.py:1556
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Kiểm tra hoặc tùy chỉnh chính xác shell phiên, lệnh và vòng đời"
 
-#: src/anduinos_kiosk/gui.py:1555
+#: src/anduinos_kiosk/gui.py:1562
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "Môi trường màn hình nền"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1735
+#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1742
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk toàn màn hình"
 
-#: src/anduinos_kiosk/gui.py:1562 src/anduinos_kiosk/gui.py:1735
+#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1742
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Màn hình nền đầy đủ"
 
-#: src/anduinos_kiosk/gui.py:1571
+#: src/anduinos_kiosk/gui.py:1578
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "Vòng đời lệnh"
 
-#: src/anduinos_kiosk/gui.py:1577 src/anduinos_kiosk/gui.py:1737
+#: src/anduinos_kiosk/gui.py:1584 src/anduinos_kiosk/gui.py:1744
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Giữ chạy liên tục"
 
-#: src/anduinos_kiosk/gui.py:1578 src/anduinos_kiosk/gui.py:1738
+#: src/anduinos_kiosk/gui.py:1585 src/anduinos_kiosk/gui.py:1745
 #, no-python-format
 msgid "Run Once"
 msgstr "Chạy một lần"
 
-#: src/anduinos_kiosk/gui.py:1579 src/anduinos_kiosk/gui.py:1739
+#: src/anduinos_kiosk/gui.py:1586 src/anduinos_kiosk/gui.py:1746
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Chỉ màn hình nền"
 
-#: src/anduinos_kiosk/gui.py:1587
+#: src/anduinos_kiosk/gui.py:1594
 #, no-python-format
 msgid "Command to Execute"
 msgstr "Lệnh thực thi"
 
-#: src/anduinos_kiosk/gui.py:1611
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "Cách ly tài khoản, Mật khẩu thoát & Khởi chạy"
 
-#: src/anduinos_kiosk/gui.py:1628
+#: src/anduinos_kiosk/gui.py:1635
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "Người dùng Kiosk không có sudo chuyên biệt"
 
-#: src/anduinos_kiosk/gui.py:1629
+#: src/anduinos_kiosk/gui.py:1636
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr "Chạy dưới tài khoản tách biệt không có sudo (loại trừ tài khoản quản trị)."
 
-#: src/anduinos_kiosk/gui.py:1631
+#: src/anduinos_kiosk/gui.py:1638
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Chọn người dùng không có sudo hiện có"
 
-#: src/anduinos_kiosk/gui.py:1636
+#: src/anduinos_kiosk/gui.py:1643
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Tạo người dùng Kiosk mới không cần mật khẩu"
 
-#: src/anduinos_kiosk/gui.py:1637
+#: src/anduinos_kiosk/gui.py:1644
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Chọn tên và ảnh đại diện — không cần mật khẩu đăng nhập"
 
-#: src/anduinos_kiosk/gui.py:1640
+#: src/anduinos_kiosk/gui.py:1647
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Tên người dùng (chữ thường, ví dụ: kiosk hoặc chess)"
 
-#: src/anduinos_kiosk/gui.py:1644
+#: src/anduinos_kiosk/gui.py:1651
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Tên hiển thị (ví dụ: Kiosk Display)"
 
-#: src/anduinos_kiosk/gui.py:1683
+#: src/anduinos_kiosk/gui.py:1690
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Chọn ảnh đại diện"
 
-#: src/anduinos_kiosk/gui.py:1696
+#: src/anduinos_kiosk/gui.py:1703
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Tạo người dùng không có sudo"
 
-#: src/anduinos_kiosk/gui.py:1707
+#: src/anduinos_kiosk/gui.py:1714
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Mật khẩu thoát Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1709 src/anduinos_kiosk/gui.py:2266
+#: src/anduinos_kiosk/gui.py:1716 src/anduinos_kiosk/gui.py:2275
 #, no-python-format
 msgid "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this password to return to your normal desktop."
 msgstr "Cần kết nối bàn phím để thoát — nhấn Ctrl+Shift+F9 bất cứ lúc nào và nhập mật khẩu này để quay lại màn hình thường."
 
-#: src/anduinos_kiosk/gui.py:1712
+#: src/anduinos_kiosk/gui.py:1719
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Mật khẩu thoát (ít nhất 4 ký tự)"
 
-#: src/anduinos_kiosk/gui.py:1719
+#: src/anduinos_kiosk/gui.py:1726
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Xác nhận mật khẩu thoát"
 
-#: src/anduinos_kiosk/gui.py:1965
+#: src/anduinos_kiosk/gui.py:1972
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Cài đặt phần mềm cần thiết?"
 
-#: src/anduinos_kiosk/gui.py:1967
+#: src/anduinos_kiosk/gui.py:1974
 #, no-python-format, python-brace-format
 msgid "{name} is not installed on this computer yet. Download and install it now so Kiosk Mode can run 100% offline?"
 msgstr "{name} chưa được cài đặt trên máy tính này. Tải xuống và cài đặt ngay để Chế độ Kiosk có thể chạy ngoại tuyến 100% chứ?"
 
-#: src/anduinos_kiosk/gui.py:1970
+#: src/anduinos_kiosk/gui.py:1977
 #, no-python-format
 msgid "No"
 msgstr "Không"
 
-#: src/anduinos_kiosk/gui.py:1971
+#: src/anduinos_kiosk/gui.py:1978
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Có, cài đặt ngay"
 
-#: src/anduinos_kiosk/gui.py:1987
+#: src/anduinos_kiosk/gui.py:1994
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Đang cài đặt {name}…"
 
-#: src/anduinos_kiosk/gui.py:1994
+#: src/anduinos_kiosk/gui.py:2001
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "Đã cài đặt {name} thành công."
 
-#: src/anduinos_kiosk/gui.py:1996
+#: src/anduinos_kiosk/gui.py:2003
 #, no-python-format
 msgid "Installation failed."
 msgstr "Cài đặt thất bại."
 
-#: src/anduinos_kiosk/gui.py:2013
+#: src/anduinos_kiosk/gui.py:2020
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Chọn thư mục phương tiện"
 
-#: src/anduinos_kiosk/gui.py:2029
+#: src/anduinos_kiosk/gui.py:2036
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Chọn tệp trình chiếu"
 
-#: src/anduinos_kiosk/gui.py:2031
+#: src/anduinos_kiosk/gui.py:2038
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Bản trình chiếu (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2035
+#: src/anduinos_kiosk/gui.py:2042
 #, no-python-format
 msgid "All Files"
 msgstr "Tất cả tệp"
 
-#: src/anduinos_kiosk/gui.py:2086
+#: src/anduinos_kiosk/gui.py:2093
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Đã tạo người dùng không có sudo '{u}'."
 
-#: src/anduinos_kiosk/gui.py:2090
+#: src/anduinos_kiosk/gui.py:2097
 #, no-python-format
 msgid "Could not create user."
 msgstr "Không thể tạo người dùng."
 
-#: src/anduinos_kiosk/gui.py:2163 src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2172 src/anduinos_kiosk/gui.py:2215
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Mật khẩu thoát không khớp."
 
-#: src/anduinos_kiosk/gui.py:2185
+#: src/anduinos_kiosk/gui.py:2194
 #, no-python-format
 msgid "Password length OK"
 msgstr "Độ dài mật khẩu hợp lệ"
 
-#: src/anduinos_kiosk/gui.py:2191
+#: src/anduinos_kiosk/gui.py:2200
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Cần ít nhất 4 ký tự"
 
-#: src/anduinos_kiosk/gui.py:2200
+#: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Passwords match"
 msgstr "Mật khẩu khớp"
 
-#: src/anduinos_kiosk/gui.py:2230
+#: src/anduinos_kiosk/gui.py:2239
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS chỉ đọc (Không ghi SSD)"
 
-#: src/anduinos_kiosk/gui.py:2231
+#: src/anduinos_kiosk/gui.py:2240
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Khôi phục bản chụp hệ thống Btrfs"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Bản chụp khi bật: {s}"
 
-#: src/anduinos_kiosk/gui.py:2240
+#: src/anduinos_kiosk/gui.py:2249
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Không cần bản chụp"
 
-#: src/anduinos_kiosk/gui.py:2245
+#: src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Mật khẩu thoát đã sẵn sàng"
 
-#: src/anduinos_kiosk/gui.py:2245
+#: src/anduinos_kiosk/gui.py:2254
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Đặt mật khẩu thoát bên dưới"
 
-#: src/anduinos_kiosk/gui.py:2248
+#: src/anduinos_kiosk/gui.py:2257
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -934,52 +944,52 @@ msgstr ""
 "Người dùng: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:2250
+#: src/anduinos_kiosk/gui.py:2259
 #, no-python-format
 msgid "Not selected"
 msgstr "Chưa chọn"
 
-#: src/anduinos_kiosk/gui.py:2260
+#: src/anduinos_kiosk/gui.py:2269
 #, no-python-format
 msgid "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this password to exit."
 msgstr "Nhấn Ctrl+Shift+F9 (hoặc mở lại Chế độ Kiosk từ menu ứng dụng) và nhập mật khẩu này để thoát."
 
-#: src/anduinos_kiosk/gui.py:2280
+#: src/anduinos_kiosk/gui.py:2289
 #, no-python-format
 msgid "Completed"
 msgstr "Hoàn tất"
 
-#: src/anduinos_kiosk/gui.py:2286
+#: src/anduinos_kiosk/gui.py:2295
 #, no-python-format
 msgid "Current step"
 msgstr "Bước hiện tại"
 
-#: src/anduinos_kiosk/gui.py:2332
+#: src/anduinos_kiosk/gui.py:2341
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Vui lòng nhập URL trang web trước khi tiếp tục."
 
-#: src/anduinos_kiosk/gui.py:2340
+#: src/anduinos_kiosk/gui.py:2349
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Vui lòng chọn thư mục phương tiện cục bộ trước khi tiếp tục."
 
-#: src/anduinos_kiosk/gui.py:2346
+#: src/anduinos_kiosk/gui.py:2355
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Vui lòng chọn một tệp trình chiếu trước khi tiếp tục."
 
-#: src/anduinos_kiosk/gui.py:2353 src/anduinos_kiosk/gui.py:2359
+#: src/anduinos_kiosk/gui.py:2362 src/anduinos_kiosk/gui.py:2368
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Vui lòng nhập lệnh cần thực thi trước khi tiếp tục."
 
-#: src/anduinos_kiosk/gui.py:2385
+#: src/anduinos_kiosk/gui.py:2394
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Đã bật Chế độ Kiosk! Đang khởi động lại…"
 
-#: src/anduinos_kiosk/gui.py:2388
+#: src/anduinos_kiosk/gui.py:2397
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Không thể bật Chế độ Kiosk."

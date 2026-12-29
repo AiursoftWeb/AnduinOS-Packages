@@ -1256,6 +1256,13 @@ class KioskWindow(Adw.ApplicationWindow):
         )
         self._adv_expander.add_row(self._lock_ui_switch)
 
+        # Row 6: Auto-Hide Mouse Cursor After 3s Idle
+        self._hide_cursor_switch = Adw.SwitchRow(use_markup=False)
+        self._hide_cursor_switch.set_title(_("Auto-Hide Mouse Cursor"))
+        self._hide_cursor_switch.set_subtitle(_("Hide the pointer after 3 seconds of inactivity"))
+        self._hide_cursor_switch.connect("notify::active", lambda *_: self._on_storage_controls_changed())
+        self._adv_expander.add_row(self._hide_cursor_switch)
+
         adv_grp.add(self._adv_expander)
         box.append(adv_grp)
 
@@ -2117,6 +2124,7 @@ class KioskWindow(Adw.ApplicationWindow):
             self._lock_ui_switch.set_active(
                 self.cfg.behavior.hide_window_buttons or self.cfg.behavior.block_shortcuts
             )
+            self._hide_cursor_switch.set_active(self.cfg.behavior.hide_cursor)
         finally:
             self._mode_sync_guard = False
 
@@ -2142,6 +2150,7 @@ class KioskWindow(Adw.ApplicationWindow):
         lock_ui = self._lock_ui_switch.get_active()
         self.cfg.behavior.hide_window_buttons = lock_ui
         self.cfg.behavior.block_shortcuts = lock_ui
+        self.cfg.behavior.hide_cursor = self._hide_cursor_switch.get_active()
 
     def _collect_cfg_from_ui(self, *, require_pw: bool = True) -> KioskConfig:
         if not self._manual_primitives:
