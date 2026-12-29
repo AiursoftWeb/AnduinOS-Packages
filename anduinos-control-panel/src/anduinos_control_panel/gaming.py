@@ -561,8 +561,8 @@ def create_gaming_window(owner):
 
             page1.append(readiness_group)
 
-            # Platforms & Tools group (Flatpak, zero host i386)
-            tools_group = Adw.PreferencesGroup(
+            # Platforms & Tools group (Flatpak, zero host i386 on x86_64)
+            self.tools_group = Adw.PreferencesGroup(
                 title=_esc(_("Platforms & Tools")),
                 description=_esc(
                     _(
@@ -589,7 +589,7 @@ def create_gaming_window(owner):
             self.steam_button = Gtk.Button(valign=Gtk.Align.CENTER)
             self.steam_button.connect("clicked", self._on_steam_clicked)
             self.steam_row.add_suffix(self.steam_button)
-            tools_group.add(self.steam_row)
+            self.tools_group.add(self.steam_row)
 
             self.bottles_row = Adw.ActionRow(
                 title=_esc(_("Bottles")),
@@ -609,7 +609,7 @@ def create_gaming_window(owner):
             self.bottles_button = Gtk.Button(valign=Gtk.Align.CENTER)
             self.bottles_button.connect("clicked", self._on_bottles_clicked)
             self.bottles_row.add_suffix(self.bottles_button)
-            tools_group.add(self.bottles_row)
+            self.tools_group.add(self.bottles_row)
 
             self.protonup_row = Adw.ActionRow(
                 title=_esc(_("ProtonUp-Qt")),
@@ -629,7 +629,7 @@ def create_gaming_window(owner):
             self.protonup_button = Gtk.Button(valign=Gtk.Align.CENTER)
             self.protonup_button.connect("clicked", self._on_protonup_clicked)
             self.protonup_row.add_suffix(self.protonup_button)
-            tools_group.add(self.protonup_row)
+            self.tools_group.add(self.protonup_row)
 
             self._tools_button_size_group = Gtk.SizeGroup(
                 mode=Gtk.SizeGroupMode.HORIZONTAL
@@ -637,7 +637,7 @@ def create_gaming_window(owner):
             for btn in (self.steam_button, self.bottles_button, self.protonup_button):
                 self._tools_button_size_group.add_widget(btn)
 
-            page1.append(tools_group)
+            page1.append(self.tools_group)
 
             readiness_page = self.view_stack.add_titled_with_icon(
                 page1_scroll,
@@ -691,7 +691,7 @@ def create_gaming_window(owner):
             self.gamemode_row.add_suffix(self.gamemode_primary_button)
             gm_group.add(self.gamemode_row)
 
-            gm_tip_row = Adw.ActionRow(
+            self.gm_tip_row = Adw.ActionRow(
                 title=_esc(_("How games activate GameMode")),
                 subtitle=_esc(
                     _(
@@ -700,11 +700,11 @@ def create_gaming_window(owner):
                 ),
                 activatable=False,
             )
-            gm_tip_row.set_focusable(False)
-            gm_tip_row.add_prefix(
+            self.gm_tip_row.set_focusable(False)
+            self.gm_tip_row.add_prefix(
                 Gtk.Image.new_from_icon_name("dialog-information-symbolic")
             )
-            gm_group.add(gm_tip_row)
+            gm_group.add(self.gm_tip_row)
             page2.append(gm_group)
 
             tuning_group = Adw.PreferencesGroup(
@@ -1064,6 +1064,22 @@ def create_gaming_window(owner):
                     self.kernel_pill.set_visible(True)
 
                 # 3. Platforms & Tools (Flatpak)
+                if state.is_x86_64:
+                    self.tools_group.set_description(
+                        _esc(
+                            _(
+                                "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+                            )
+                        )
+                    )
+                else:
+                    self.tools_group.set_description(
+                        _esc(
+                            _(
+                                "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+                            )
+                        )
+                    )
                 self._refresh_flatpak_row(
                     installed=state.steam_flatpak_installed,
                     supported=state.is_x86_64,
@@ -1086,13 +1102,15 @@ def create_gaming_window(owner):
                 # 4. Page 2: GameMode
                 self.gamemode_primary_button.remove_css_class("suggested-action")
                 if not state.gamemode_installed:
-                    self.gamemode_row.set_subtitle(
-                        _esc(
-                            _(
-                                "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
-                            )
+                    if state.is_x86_64:
+                        gamemode_install_subtitle = _(
+                            "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
                         )
-                    )
+                    else:
+                        gamemode_install_subtitle = _(
+                            "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+                        )
+                    self.gamemode_row.set_subtitle(_esc(gamemode_install_subtitle))
                     self.gamemode_icon.set_visible(False)
                     self._set_pill(self.gamemode_pill, _("Not installed"), "muted")
                     self.gamemode_pill.set_visible(True)
@@ -1152,7 +1170,27 @@ def create_gaming_window(owner):
                         self.gamemode_pill.set_visible(False)
                     self.gamemode_primary_button.set_visible(False)
 
+                if state.is_x86_64:
+                    self.gm_tip_row.set_subtitle(
+                        _esc(
+                            _(
+                                "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+                            )
+                        )
+                    )
+                else:
+                    self.gm_tip_row.set_subtitle(
+                        _esc(
+                            _(
+                                "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+                            )
+                        )
+                    )
+
                 # 5. Split-lock & uresourced
+                self.split_lock_switch.set_visible(
+                    state.is_x86_64 or state.split_lock_supported
+                )
                 if state.split_lock_supported:
                     self.split_lock_switch.set_subtitle(
                         _esc(
