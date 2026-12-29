@@ -31,9 +31,11 @@ from anduinos_kiosk.config import (
     verify_exit_password,
 )
 from anduinos_kiosk.runtime import (
+    _command_needs_network,
     build_dconf_keyfile_and_locks,
     build_firefox_kiosk_policies,
     execute_session_primitives,
+    wait_for_network_online,
 )
 from anduinos_kiosk.system_ops import (
     build_target_exec,
@@ -405,6 +407,66 @@ class SystemOpsTests(unittest.TestCase):
         self.assertTrue(pol["UserMessaging"]["SkipOnboarding"])
         self.assertEqual(pol["Preferences"]["custom.pref"], {"Value": 1, "Status": "default"})
         self.assertEqual(pol["Preferences"]["termsofuse.bypassNotification"]["Value"], True)
+        self.assertEqual(pol["Autoplay"], {"Default": "allow-audio-video", "Locked": True})
+        self.assertEqual(pol["PictureInPicture"], {"Enabled": False, "Locked": True})
+        self.assertEqual(pol["Preferences"]["media.autoplay.default"]["Value"], 0)
+        self.assertEqual(pol["Preferences"]["media.autoplay.blocking_policy"]["Value"], 0)
+        self.assertEqual(
+            pol["Preferences"]["media.videocontrols.picture-in-picture.video-toggle.enabled"]["Value"],
+            False,
+        )
+
+    def test_chromium_chrome_enable_autoplay_and_web_waits_for_network(self) -> None:
+        _s, _m, chrome_argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="web", browser="chrome", urls=["https://tv.cctv.com/live/cctv1"])
+        )
+        self.assertIn("--autoplay-policy=no-user-gesture-required", chrome_argv)
+        _s2, _m2, chromium_argv = compile_recipe_to_primitives(
+            RecipeConfig(kind="web", browser="chromium", urls=["https://tv.cctv.com/live/cctv1"])
+        )
+        self.assertIn("--autoplay-policy=no-user-gesture-required", chromium_argv)
+
+        self.assertTrue(_command_needs_network(["firefox", "--kiosk", "https://tv.cctv.com/live/cctv1"]))
+        self.assertTrue(_command_needs_network(["mpv", "--fs", "http://192.168.1.2/live.m3u8"]))
+        self.assertFalse(_command_needs_network(["/usr/games/gnome-chess"]))
+
+        waited: list[bool] = []
+        web_cfg = KioskConfig(
+            user="kiosk",
+            session="kiosk",
+            launch_mode="once",
+            command=["firefox", "--kiosk", "https://tv.cctv.com/live/cctv1"],
+        )
+        execute_session_primitives(
+            web_cfg,
+            run_fn=lambda _a, check=False: None,
+            hold_fn=lambda: 0,
+            wait_online_fn=lambda: waited.append(True),
+        )
+        self.assertEqual(waited, [True])
+
+        waited.clear()
+        local_cfg = KioskConfig(
+            user="kiosk",
+            session="kiosk",
+            launch_mode="once",
+            command=["/usr/games/gnome-chess"],
+        )
+        execute_session_primitives(
+            local_cfg,
+            run_fn=lambda _a, check=False: None,
+            hold_fn=lambda: 0,
+            wait_online_fn=lambda: waited.append(True),
+        )
+        self.assertEqual(waited, [])
+
+        nm_calls: list[list[str]] = []
+        wait_for_network_online(
+            timeout_seconds=12,
+            which_fn=lambda name: "/usr/bin/nm-online" if name == "nm-online" else None,
+            run_fn=lambda argv, check=False: nm_calls.append(argv),
+        )
+        self.assertEqual(nm_calls, [["nm-online", "-q", "-t", "12"]])
 
     def test_pause_updates_toggles_dconf_notification_banners(self) -> None:
         cfg_quiet = apply_preset(KioskConfig(), "digital_signage")

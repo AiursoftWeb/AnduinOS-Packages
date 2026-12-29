@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: anduinos-kiosk 2.2.0\n"
+"Project-Id-Version: anduinos-kiosk 2.2.0-6\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 05:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,7 +52,7 @@ msgstr ""
 msgid "Advanced: Execution Primitives"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2013
 #, no-python-format
 msgid "All Files"
 msgstr ""
@@ -89,7 +89,7 @@ msgstr ""
 msgid "Application Settings"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2157
+#: src/anduinos_kiosk/gui.py:2169
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr ""
@@ -129,10 +129,9 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:963
 #, no-python-format
 msgid ""
-"Boot directly into your chosen web dashboard, video signage, game console, "
-"simulator rig, or public terminal — without permanently altering your normal "
-"desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
-"return."
+"Boot directly into your chosen web dashboard, live TV, video signage, game "
+"console, simulator rig, or public terminal — without permanently altering "
+"your normal desktop. Press Ctrl+Shift+F9 anytime to return."
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1416
@@ -150,7 +149,7 @@ msgstr ""
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2197
+#: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr ""
@@ -160,7 +159,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1666
+#: src/anduinos_kiosk/gui.py:1664
 #, no-python-format
 msgid "Choose Avatar"
 msgstr ""
@@ -185,17 +184,24 @@ msgstr ""
 msgid "Command to Execute"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2258
 #, no-python-format
 msgid "Completed"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1700
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2056
+#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#, no-python-format
+msgid ""
+"Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
+"password to return to your normal desktop."
+msgstr ""
+
+#: src/anduinos_kiosk/gui.py:2068
 #, no-python-format
 msgid "Could not create user."
 msgstr ""
@@ -205,17 +211,17 @@ msgstr ""
 msgid "Could not reach Kiosk exit service"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1679
+#: src/anduinos_kiosk/gui.py:1677
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2052
+#: src/anduinos_kiosk/gui.py:2064
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr ""
@@ -225,7 +231,7 @@ msgstr ""
 msgid "Current Kiosk Configuration"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2239
+#: src/anduinos_kiosk/gui.py:2264
 #, no-python-format
 msgid "Current step"
 msgstr ""
@@ -250,14 +256,9 @@ msgstr ""
 msgid "Desktop Environment"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
+#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
 #, no-python-format
 msgid "Desktop Only"
-msgstr ""
-
-#: src/anduinos_kiosk/gui.py:391
-#, no-python-format
-msgid "Digital Signage"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:714
@@ -265,7 +266,7 @@ msgstr ""
 msgid "Disabled (Logins Preserved)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:1625
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr ""
@@ -339,22 +340,22 @@ msgstr ""
 msgid "Exit Kiosk Mode & Reboot"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1695
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Exit password ready"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
+#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2341
+#: src/anduinos_kiosk/gui.py:2366
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr ""
@@ -366,9 +367,7 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
-msgid ""
-"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
-"needed."
+msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:317
@@ -381,7 +380,7 @@ msgstr ""
 msgid "Full Control"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Full Desktop"
 msgstr ""
@@ -431,12 +430,12 @@ msgstr ""
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1933
+#: src/anduinos_kiosk/gui.py:1943
 #, no-python-format
 msgid "Install Required Software?"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1974
 #, no-python-format
 msgid "Installation failed."
 msgstr ""
@@ -446,7 +445,7 @@ msgstr ""
 msgid "Installed Application"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1950
+#: src/anduinos_kiosk/gui.py:1965
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr ""
@@ -456,7 +455,7 @@ msgstr ""
 msgid "Isolated Non-Sudo Account"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Keep Alive"
 msgstr ""
@@ -477,12 +476,12 @@ msgstr ""
 msgid "Kiosk Enabled (Bypassed)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1690
+#: src/anduinos_kiosk/gui.py:1688
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr ""
@@ -503,19 +502,12 @@ msgstr ""
 msgid "Kiosk Mode Is Active"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1611
-#, no-python-format
-msgid ""
-"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
-"accounts are strictly excluded."
-msgstr ""
-
 #: src/anduinos_kiosk/gui.py:754
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2338
+#: src/anduinos_kiosk/gui.py:2363
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr ""
@@ -545,6 +537,11 @@ msgstr ""
 msgid "Libraries & classrooms"
 msgstr ""
 
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid "Live TV, looping videos & menus"
+msgstr ""
+
 #: src/anduinos_kiosk/gui.py:1409
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
@@ -558,11 +555,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:1463
 #, no-python-format
 msgid "Loop Continuously"
-msgstr ""
-
-#: src/anduinos_kiosk/gui.py:392
-#, no-python-format
-msgid "Looping videos & menus"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1408
@@ -595,7 +587,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1948
 #, no-python-format
 msgid "No"
 msgstr ""
@@ -617,7 +609,7 @@ msgid ""
 "password."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "No snapshots needed"
 msgstr ""
@@ -627,7 +619,7 @@ msgstr ""
 msgid "Normal sleep"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "Not selected"
 msgstr ""
@@ -642,7 +634,7 @@ msgstr ""
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2196
+#: src/anduinos_kiosk/gui.py:2208
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr ""
@@ -657,12 +649,12 @@ msgstr ""
 msgid "Overview & Welcome"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2151
+#: src/anduinos_kiosk/gui.py:2163
 #, no-python-format
 msgid "Password length OK"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2166
+#: src/anduinos_kiosk/gui.py:2178
 #, no-python-format
 msgid "Passwords match"
 msgstr ""
@@ -682,27 +674,27 @@ msgstr ""
 msgid "Photo Slideshow"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1620
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2293
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2299
+#: src/anduinos_kiosk/gui.py:2324
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
+#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2285
+#: src/anduinos_kiosk/gui.py:2310
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr ""
@@ -732,16 +724,16 @@ msgstr ""
 msgid "Presentation Settings (LibreOffice)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1997
+#: src/anduinos_kiosk/gui.py:2009
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1692
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid ""
-"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
-"menu) and enter this password to exit."
+"Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
+"password to exit."
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1516
@@ -752,7 +744,7 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1004
 #, no-python-format
-msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
+msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:306
@@ -815,7 +807,7 @@ msgstr ""
 msgid "Roll back OS snapshot (Recommended)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
+#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
 #, no-python-format
 msgid "Run Once"
 msgstr ""
@@ -823,6 +815,11 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:998
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
+msgstr ""
+
+#: src/anduinos_kiosk/gui.py:1610
+#, no-python-format
+msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:991
@@ -845,22 +842,22 @@ msgstr ""
 msgid "Seconds per Slide"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1614
+#: src/anduinos_kiosk/gui.py:1612
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1979
+#: src/anduinos_kiosk/gui.py:1991
 #, no-python-format
 msgid "Select Media Folder"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1995
+#: src/anduinos_kiosk/gui.py:2007
 #, no-python-format
 msgid "Select Presentation File"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Set exit password below"
 msgstr ""
@@ -890,7 +887,7 @@ msgstr ""
 msgid "Sleep on battery, never on AC"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2204
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr ""
@@ -925,6 +922,11 @@ msgstr ""
 msgid "System Disk Protection Modes"
 msgstr ""
 
+#: src/anduinos_kiosk/gui.py:391
+#, no-python-format
+msgid "TV & Digital Signage"
+msgstr ""
+
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
@@ -941,7 +943,7 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1623
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr ""
@@ -1028,17 +1030,17 @@ msgid ""
 "unplug anytime."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
 #, no-python-format
 msgid "Writable System Disk"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1939
+#: src/anduinos_kiosk/gui.py:1949
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:2214
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1046,12 +1048,12 @@ msgid ""
 "{s} · {pw}"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1957
+#: src/anduinos_kiosk/gui.py:1972
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:1935
+#: src/anduinos_kiosk/gui.py:1945
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "

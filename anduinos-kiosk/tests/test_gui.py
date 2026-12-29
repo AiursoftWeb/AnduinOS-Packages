@@ -218,6 +218,13 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(win._step_index, 4)
             self.assertEqual(win._url_row.get_text(), "https://grafana.local:3000")
 
+            # Step 5 exit password hint switches accurately between fullscreen kiosk and desktop sessions
+            win._on_select_launch_type(win._launch_buttons["web"], "web")
+            self.assertIn("keyboard", win._pw_grp.get_description().lower())
+            self.assertNotIn("app menu", win._pw_grp.get_description().lower())
+            win._on_select_launch_type(win._launch_buttons["desktop"], "desktop")
+            self.assertIn("app menu", win._pw_grp.get_description().lower())
+
             # Live password length & match icons on Step 5
             win._exit_pw_row.set_text("12")
             self.assertTrue(win._pw_len_icon.get_visible())

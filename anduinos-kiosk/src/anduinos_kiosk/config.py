@@ -85,17 +85,19 @@ def resolve_browser_argv(browser: str, url: str) -> list[str]:
     if browser == "firefox":
         return ["firefox", "--kiosk", target_url]
     if browser == "chrome":
+        flags = ["--kiosk", "--no-first-run", "--disable-infobars", "--autoplay-policy=no-user-gesture-required"]
         if shutil.which("google-chrome"):
-            return ["google-chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["google-chrome", *flags, target_url]
         if shutil.which("google-chrome-stable"):
-            return ["google-chrome-stable", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
-        return ["flatpak", "run", "com.google.Chrome", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["google-chrome-stable", *flags, target_url]
+        return ["flatpak", "run", "com.google.Chrome", *flags, target_url]
     if browser == "chromium":
+        flags = ["--kiosk", "--no-first-run", "--disable-infobars", "--autoplay-policy=no-user-gesture-required"]
         if shutil.which("chromium"):
-            return ["chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["chromium", *flags, target_url]
         if shutil.which("chromium-browser"):
-            return ["chromium-browser", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
-        return ["flatpak", "run", "org.chromium.Chromium", "--kiosk", "--no-first-run", "--disable-infobars", target_url]
+            return ["chromium-browser", *flags, target_url]
+        return ["flatpak", "run", "org.chromium.Chromium", *flags, target_url]
     return ["firefox", "--kiosk", target_url]
 
 
@@ -459,8 +461,8 @@ PRESETS: tuple[PresetSpec, ...] = (
     ),
     PresetSpec(
         id="digital_signage",
-        title="Digital Signage / Storefront Display",
-        subtitle="Looping videos, posters, digital menus. OverlayFS read-only protection prevents disk wear and survives sudden power cuts.",
+        title="TV & Digital Signage",
+        subtitle="Live TV set-top boxes, looping videos, posters, digital menus. OverlayFS read-only protection prevents disk wear and survives sudden power cuts.",
         icon_name="applications-multimedia-symbolic",
         default_recipe_kind="video",
         session="kiosk",

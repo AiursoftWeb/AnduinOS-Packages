@@ -74,6 +74,8 @@ KIOSK_FIREFOX_POLICIES: dict[str, object] = {
     "NoDefaultBookmarks": True,
     "DisableAppUpdate": True,
     "DisablePocket": True,
+    "Autoplay": {"Default": "allow-audio-video", "Locked": True},
+    "PictureInPicture": {"Enabled": False, "Locked": True},
     "UserMessaging": {
         "WhatsNew": False,
         "ExtensionRecommendations": False,
@@ -88,6 +90,9 @@ KIOSK_FIREFOX_POLICIES: dict[str, object] = {
         "browser.aboutwelcome.enabled": {"Value": False, "Status": "locked"},
         "browser.shell.checkDefaultBrowser": {"Value": False, "Status": "locked"},
         "datareporting.policy.firstRunURL": {"Value": "", "Status": "locked"},
+        "media.autoplay.default": {"Value": 0, "Status": "locked"},
+        "media.autoplay.blocking_policy": {"Value": 0, "Status": "locked"},
+        "media.videocontrols.picture-in-picture.video-toggle.enabled": {"Value": False, "Status": "locked"},
     },
 }
 
@@ -354,6 +359,26 @@ def _hold_kiosk_session() -> int:
     return 0
 
 
+def _command_needs_network(argv: list[str]) -> bool:
+    """Return True when the launch command targets an HTTP(S) URL."""
+    return any(tok.lower().startswith(("http://", "https://")) for tok in argv)
+
+
+def wait_for_network_online(
+    timeout_seconds: int = 15,
+    *,
+    which_fn=shutil.which,
+    run_fn=subprocess.run,
+) -> None:
+    """Wait briefly for NetworkManager connectivity before opening web Kiosk targets."""
+    if not which_fn("nm-online"):
+        return
+    try:
+        run_fn(["nm-online", "-q", "-t", str(max(1, int(timeout_seconds)))], check=False)
+    except OSError:
+        pass
+
+
 def execute_session_primitives(
     cfg: KioskConfig,
     *,
@@ -362,6 +387,7 @@ def execute_session_primitives(
     popen_fn=subprocess.Popen,
     hold_fn=_hold_kiosk_session,
     sleep_fn=time.sleep,
+    wait_online_fn=wait_for_network_online,
 ) -> int:
     """Pure 3-primitive execution engine: (session, launch_mode, command)."""
     mode = cfg.launch_mode
@@ -371,6 +397,9 @@ def execute_session_primitives(
         if desktop_autostart or cfg.session == "desktop":
             return 0
         return hold_fn()
+
+    if wait_online_fn is not None and _command_needs_network(argv):
+        wait_online_fn()
 
     if mode == "once":
         if desktop_autostart or cfg.session == "desktop":

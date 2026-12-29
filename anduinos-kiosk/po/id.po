@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 05:11+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Indonesian <id@li.org>\n"
@@ -51,7 +51,7 @@ msgstr "Perlindungan Penyimpanan Lanjutan dan Kebijakan Daya"
 msgid "Advanced: Execution Primitives"
 msgstr "Lanjutan: Primitif Eksekusi"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2013
 #, no-python-format
 msgid "All Files"
 msgstr "Semua Berkas"
@@ -91,7 +91,7 @@ msgstr "AnduinOS 2 Pro · Mode Kios"
 msgid "Application Settings"
 msgstr "Pengaturan Aplikasi"
 
-#: src/anduinos_kiosk/gui.py:2157
+#: src/anduinos_kiosk/gui.py:2169
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Minimal 4 karakter diperlukan"
@@ -135,15 +135,13 @@ msgstr "Pemutaran audio latar belakang"
 #: src/anduinos_kiosk/gui.py:963
 #, no-python-format
 msgid ""
-"Boot directly into your chosen web dashboard, video signage, game console, "
-"simulator rig, or public terminal — without permanently altering your normal "
-"desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
-"return."
+"Boot directly into your chosen web dashboard, live TV, video signage, game "
+"console, simulator rig, or public terminal — without permanently altering "
+"your normal desktop. Press Ctrl+Shift+F9 anytime to return."
 msgstr ""
-"Boot langsung ke dasbor web, papan informasi video, konsol game, rig "
-"simulator, atau terminal publik pilihan Anda — tanpa mengubah desktop normal "
-"secara permanen. Tekan Ctrl+Shift+F9 (atau buka kembali Mode Kios dari menu) "
-"kapan saja untuk kembali."
+"Boot langsung ke dasbor web pilihan, TV langsung, layar video, konsol gim, "
+"simulator, atau terminal publik — tanpa mengubah desktop normal Anda secara "
+"permanen. Tekan Ctrl+Shift+F9 kapan saja untuk kembali."
 
 #: src/anduinos_kiosk/gui.py:1416
 #, no-python-format
@@ -160,7 +158,7 @@ msgstr "Telusuri Berkas Presentasi…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Pemulihan Snapshot Emas Sistem Btrfs"
 
-#: src/anduinos_kiosk/gui.py:2197
+#: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Pemulihan Snapshot Sistem Btrfs"
@@ -170,7 +168,7 @@ msgstr "Pemulihan Snapshot Sistem Btrfs"
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/anduinos_kiosk/gui.py:1666
+#: src/anduinos_kiosk/gui.py:1664
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Pilih Avatar"
@@ -195,17 +193,26 @@ msgstr "Siklus Hidup Perintah"
 msgid "Command to Execute"
 msgstr "Perintah untuk Dijalankan"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2258
 #, no-python-format
 msgid "Completed"
 msgstr "Selesai"
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1700
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Konfirmasi Kata Sandi Keluar"
 
-#: src/anduinos_kiosk/gui.py:2056
+#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#, no-python-format
+msgid ""
+"Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
+"password to return to your normal desktop."
+msgstr ""
+"Sambungkan papan ketik untuk keluar — tekan Ctrl+Shift+F9 kapan saja dan "
+"masukkan kata sandi ini."
+
+#: src/anduinos_kiosk/gui.py:2068
 #, no-python-format
 msgid "Could not create user."
 msgstr "Tidak dapat membuat pengguna."
@@ -215,17 +222,17 @@ msgstr "Tidak dapat membuat pengguna."
 msgid "Could not reach Kiosk exit service"
 msgstr "Tidak dapat menghubungi layanan keluar Kios"
 
-#: src/anduinos_kiosk/gui.py:1679
+#: src/anduinos_kiosk/gui.py:1677
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Buat Pengguna Non-Sudo"
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Buat Pengguna Kios Baru Tanpa Kata Sandi"
 
-#: src/anduinos_kiosk/gui.py:2052
+#: src/anduinos_kiosk/gui.py:2064
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Pengguna non-sudo '{u}' telah dibuat."
@@ -235,7 +242,7 @@ msgstr "Pengguna non-sudo '{u}' telah dibuat."
 msgid "Current Kiosk Configuration"
 msgstr "Konfigurasi Kios Saat Ini"
 
-#: src/anduinos_kiosk/gui.py:2239
+#: src/anduinos_kiosk/gui.py:2264
 #, no-python-format
 msgid "Current step"
 msgstr "Langkah saat ini"
@@ -260,22 +267,17 @@ msgstr "Pengguna Khusus"
 msgid "Desktop Environment"
 msgstr "Lingkungan Desktop"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
+#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Hanya Desktop"
-
-#: src/anduinos_kiosk/gui.py:391
-#, no-python-format
-msgid "Digital Signage"
-msgstr "Papan Informasi Digital"
 
 #: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Dinonaktifkan (Login Dipertahankan)"
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:1625
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Nama Tampilan (mis. Layar Kios)"
@@ -353,22 +355,22 @@ msgstr "Keluar dari Mode Kios"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Keluar Mode Kios & Mulai Ulang"
 
-#: src/anduinos_kiosk/gui.py:1695
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Kata Sandi Keluar (minimal 4 karakter)"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Kata sandi keluar siap"
 
-#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
+#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Kata sandi keluar tidak cocok."
 
-#: src/anduinos_kiosk/gui.py:2341
+#: src/anduinos_kiosk/gui.py:2366
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Gagal mengaktifkan Mode Kios."
@@ -380,12 +382,8 @@ msgstr "Gagal keluar dari Mode Kios."
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
-msgid ""
-"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
-"needed."
-msgstr ""
-"Firefox sudah terpasang; Chrome / Chromium dipasang melalui Flatpak sistem "
-"jika diperlukan."
+msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
+msgstr "Firefox sudah terpasang; Chrome / Chromium lewat Flatpak"
 
 #: src/anduinos_kiosk/gui.py:317
 #, no-python-format
@@ -397,7 +395,7 @@ msgstr "Firefox, Chrome, atau Chromium"
 msgid "Full Control"
 msgstr "Kontrol Penuh"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Desktop Penuh"
@@ -448,12 +446,12 @@ msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr ""
 "Periksa atau sesuaikan shell sesi, perintah, dan siklus hidup secara persis"
 
-#: src/anduinos_kiosk/gui.py:1933
+#: src/anduinos_kiosk/gui.py:1943
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Pasang Perangkat Lunak yang Diperlukan?"
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1974
 #, no-python-format
 msgid "Installation failed."
 msgstr "Pemasangan gagal."
@@ -463,7 +461,7 @@ msgstr "Pemasangan gagal."
 msgid "Installed Application"
 msgstr "Aplikasi Terpasang"
 
-#: src/anduinos_kiosk/gui.py:1950
+#: src/anduinos_kiosk/gui.py:1965
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Memasang {name}…"
@@ -473,7 +471,7 @@ msgstr "Memasang {name}…"
 msgid "Isolated Non-Sudo Account"
 msgstr "Akun Non-Sudo Terisolasi"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Tetap Aktif"
@@ -494,12 +492,12 @@ msgstr "Simpan berkas dan login (Disarankan)"
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kios Aktif (Dilewati)"
 
-#: src/anduinos_kiosk/gui.py:1690
+#: src/anduinos_kiosk/gui.py:1688
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kata Sandi Keluar Kios"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kios Layar Penuh"
@@ -520,21 +518,12 @@ msgstr "Mode Kios Aktif (Dilewati)"
 msgid "Kiosk Mode Is Active"
 msgstr "Mode Kios Sedang Aktif"
 
-#: src/anduinos_kiosk/gui.py:1611
-#, no-python-format
-msgid ""
-"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
-"accounts are strictly excluded."
-msgstr ""
-"Mode Kios selalu berjalan di bawah pengguna terisolasi non-sudo. Akun admin "
-"berhak istimewa dikecualikan secara ketat."
-
 #: src/anduinos_kiosk/gui.py:754
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Mode Kios dinonaktifkan. Memulai ulang…"
 
-#: src/anduinos_kiosk/gui.py:2338
+#: src/anduinos_kiosk/gui.py:2363
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Mode Kios diaktifkan! Memulai ulang…"
@@ -564,6 +553,11 @@ msgstr "Jenis Peluncuran"
 msgid "Libraries & classrooms"
 msgstr "Perpustakaan & ruang kelas"
 
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid "Live TV, looping videos & menus"
+msgstr "TV langsung, video berulang & menu"
+
 #: src/anduinos_kiosk/gui.py:1409
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
@@ -578,11 +572,6 @@ msgstr "Kunci Tombol Jendela dan Gestur Desktop"
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Ulangi Terus-Menerus"
-
-#: src/anduinos_kiosk/gui.py:392
-#, no-python-format
-msgid "Looping videos & menus"
-msgstr "Video berulang & menu"
 
 #: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
@@ -614,7 +603,7 @@ msgstr "Jangan pernah tidur"
 msgid "Next"
 msgstr "Berikutnya"
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1948
 #, no-python-format
 msgid "No"
 msgstr "Tidak"
@@ -638,7 +627,7 @@ msgstr ""
 "Tidak perlu pengaturan tambahan — klik Berikutnya untuk mengatur akun dan "
 "kata sandi keluar."
 
-#: src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Tidak perlu snapshot"
@@ -648,7 +637,7 @@ msgstr "Tidak perlu snapshot"
 msgid "Normal sleep"
 msgstr "Tidur normal"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "Not selected"
 msgstr "Belum dipilih"
@@ -663,7 +652,7 @@ msgstr "Buka Tentang AnduinOS"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS Baca-Saja (0 Penulisan Disk)"
 
-#: src/anduinos_kiosk/gui.py:2196
+#: src/anduinos_kiosk/gui.py:2208
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS Baca-Saja (0 Penulisan SSD)"
@@ -678,12 +667,12 @@ msgstr "OverlayFS baca-saja (0 tulis disk)"
 msgid "Overview & Welcome"
 msgstr "Ringkasan & Selamat Datang"
 
-#: src/anduinos_kiosk/gui.py:2151
+#: src/anduinos_kiosk/gui.py:2163
 #, no-python-format
 msgid "Password length OK"
 msgstr "Panjang kata sandi sesuai"
 
-#: src/anduinos_kiosk/gui.py:2166
+#: src/anduinos_kiosk/gui.py:2178
 #, no-python-format
 msgid "Passwords match"
 msgstr "Kata sandi cocok"
@@ -703,27 +692,27 @@ msgstr "Dasbor Pribadi"
 msgid "Photo Slideshow"
 msgstr "Tayangan Slide Foto"
 
-#: src/anduinos_kiosk/gui.py:1620
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Pilih nama dan avatar — tanpa perlu kata sandi masuk"
 
-#: src/anduinos_kiosk/gui.py:2293
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Silakan pilih folder media lokal sebelum melanjutkan."
 
-#: src/anduinos_kiosk/gui.py:2299
+#: src/anduinos_kiosk/gui.py:2324
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Pilih berkas presentasi sebelum melanjutkan."
 
-#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
+#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Silakan masukkan perintah untuk dijalankan sebelum melanjutkan."
 
-#: src/anduinos_kiosk/gui.py:2285
+#: src/anduinos_kiosk/gui.py:2310
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Silakan masukkan URL web sebelum melanjutkan."
@@ -753,19 +742,19 @@ msgstr "Berkas Presentasi (.pptx / .odp)"
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Pengaturan Presentasi (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:1997
+#: src/anduinos_kiosk/gui.py:2009
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Presentasi (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:1692
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid ""
-"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
-"menu) and enter this password to exit."
+"Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
+"password to exit."
 msgstr ""
-"Tekan Ctrl+Shift+F9 di mana saja dalam Mode Kios (atau buka Mode Kios dari "
-"menu aplikasi) dan masukkan kata sandi ini untuk keluar."
+"Tekan Ctrl+Shift+F9 (atau buka Mode Kiosk dari menu aplikasi) dan masukkan "
+"kata sandi ini untuk keluar."
 
 #: src/anduinos_kiosk/gui.py:1516
 #, no-python-format
@@ -777,8 +766,8 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1004
 #, no-python-format
-msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
-msgstr "Tekan Ctrl+Shift+F9, buka kembali Mode Kios, atau gunakan GRUB"
+msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
+msgstr "Ctrl+Shift+F9, keluar lewat GRUB, atau menu aplikasi (mode Desktop)"
 
 #: src/anduinos_kiosk/gui.py:306
 #, no-python-format
@@ -840,7 +829,7 @@ msgstr "Mulai ulang otomatis dari slide 1 tanpa jeda"
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "Pulihkan snapshot OS (Disarankan)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
+#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
 #, no-python-format
 msgid "Run Once"
 msgstr "Jalankan Sekali"
@@ -849,6 +838,12 @@ msgstr "Jalankan Sekali"
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Berjalan di akun hak rendah yang tidak dapat menaikkan hak akses"
+
+#: src/anduinos_kiosk/gui.py:1610
+#, no-python-format
+msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
+msgstr ""
+"Berjalan dengan pengguna terisolasi non-sudo (akun admin dikecualikan)."
 
 #: src/anduinos_kiosk/gui.py:991
 #, no-python-format
@@ -870,22 +865,22 @@ msgstr "Detik per Foto"
 msgid "Seconds per Slide"
 msgstr "Detik per Slide"
 
-#: src/anduinos_kiosk/gui.py:1614
+#: src/anduinos_kiosk/gui.py:1612
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Pilih Pengguna Non-Sudo yang Ada"
 
-#: src/anduinos_kiosk/gui.py:1979
+#: src/anduinos_kiosk/gui.py:1991
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Pilih Folder Media"
 
-#: src/anduinos_kiosk/gui.py:1995
+#: src/anduinos_kiosk/gui.py:2007
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Pilih Berkas Presentasi"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Atur kata sandi keluar di bawah"
@@ -915,7 +910,7 @@ msgstr "Kebijakan Tidur"
 msgid "Sleep on battery, never on AC"
 msgstr "Tidur di baterai, tidak di daya AC"
 
-#: src/anduinos_kiosk/gui.py:2204
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Snapshot saat diaktifkan: {s}"
@@ -950,6 +945,11 @@ msgstr "Perlindungan Disk Sistem"
 msgid "System Disk Protection Modes"
 msgstr "Mode Perlindungan Disk Sistem"
 
+#: src/anduinos_kiosk/gui.py:391
+#, no-python-format
+msgid "TV & Digital Signage"
+msgstr "TV & Papan Digital"
+
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
@@ -966,7 +966,7 @@ msgstr "Ubah PC Ini Menjadi Perangkat Khusus"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/anduinos_kiosk/gui.py:1623
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Nama pengguna (huruf kecil, mis. kiosk atau chess)"
@@ -1068,17 +1068,17 @@ msgstr ""
 "OverlayFS baca-saja mengarahkan semua penulisan OS dan /var/log ke RAM "
 "sehingga aman dicabut kapan saja."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Disk Sistem Dapat Ditulis"
 
-#: src/anduinos_kiosk/gui.py:1939
+#: src/anduinos_kiosk/gui.py:1949
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Ya, Pasang Sekarang"
 
-#: src/anduinos_kiosk/gui.py:2214
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1089,12 +1089,12 @@ msgstr ""
 "Pengguna: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1957
+#: src/anduinos_kiosk/gui.py:1972
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} berhasil dipasang."
 
-#: src/anduinos_kiosk/gui.py:1935
+#: src/anduinos_kiosk/gui.py:1945
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -1102,5 +1102,3 @@ msgid ""
 msgstr ""
 "{name} belum terpasang di komputer ini. Unduh dan pasang sekarang agar Mode "
 "Kios dapat berjalan 100% luring?"
-
-#, no-python-format

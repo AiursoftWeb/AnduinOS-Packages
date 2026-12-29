@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 05:11+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Greek <el@li.org>\n"
@@ -51,7 +51,7 @@ msgstr "Προχωρημένη προστασία αποθήκευσης και 
 msgid "Advanced: Execution Primitives"
 msgstr "Προχωρημένα: πρωτογενή εκτέλεσης"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2013
 #, no-python-format
 msgid "All Files"
 msgstr "Όλα τα αρχεία"
@@ -91,7 +91,7 @@ msgstr "AnduinOS 2 Pro · Λειτουργία Kiosk"
 msgid "Application Settings"
 msgstr "Ρυθμίσεις εφαρμογής"
 
-#: src/anduinos_kiosk/gui.py:2157
+#: src/anduinos_kiosk/gui.py:2169
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Απαιτούνται τουλάχιστον 4 χαρακτήρες"
@@ -134,15 +134,14 @@ msgstr "Αναπαραγωγή ήχου στο παρασκήνιο"
 #: src/anduinos_kiosk/gui.py:963
 #, no-python-format
 msgid ""
-"Boot directly into your chosen web dashboard, video signage, game console, "
-"simulator rig, or public terminal — without permanently altering your normal "
-"desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
-"return."
+"Boot directly into your chosen web dashboard, live TV, video signage, game "
+"console, simulator rig, or public terminal — without permanently altering "
+"your normal desktop. Press Ctrl+Shift+F9 anytime to return."
 msgstr ""
-"Εκκινήστε απευθείας στον επιλεγμένο πίνακα ιστού, ψηφιακή σήμανση βίντεο, "
-"κονσόλα παιχνιδιών, προσομοιωτή ή δημόσιο τερματικό — χωρίς μόνιμη αλλαγή "
-"της κανονικής επιφάνειας εργασίας σας. Πατήστε Ctrl+Shift+F9 (ή ανοίξτε ξανά "
-"τη λειτουργία Kiosk από το μενού) ανά πάσα στιγμή για επιστροφή."
+"Εκκινήστε απευθείας στον επιλεγμένο πίνακα ιστού, ζωντανή TV, οθόνη βίντεο, "
+"κονσόλα παιχνιδιών, προσομοιωτή ή δημόσιο τερματικό — χωρίς μόνιμες αλλαγές "
+"στην κανονική επιφάνεια εργασίας. Πατήστε Ctrl+Shift+F9 ανά πάσα στιγμή για "
+"επιστροφή."
 
 #: src/anduinos_kiosk/gui.py:1416
 #, no-python-format
@@ -159,7 +158,7 @@ msgstr "Αναζήτηση αρχείου παρουσίασης…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Επαναφορά χρυσού στιγμιότυπου συστήματος Btrfs"
 
-#: src/anduinos_kiosk/gui.py:2197
+#: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Επαναφορά στιγμιότυπου συστήματος Btrfs"
@@ -169,7 +168,7 @@ msgstr "Επαναφορά στιγμιότυπου συστήματος Btrfs"
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: src/anduinos_kiosk/gui.py:1666
+#: src/anduinos_kiosk/gui.py:1664
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Επιλογή avatar"
@@ -194,17 +193,26 @@ msgstr "Κύκλος ζωής εντολής"
 msgid "Command to Execute"
 msgstr "Εντολή προς εκτέλεση"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2258
 #, no-python-format
 msgid "Completed"
 msgstr "Ολοκληρώθηκε"
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1700
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Επιβεβαίωση κωδικού εξόδου"
 
-#: src/anduinos_kiosk/gui.py:2056
+#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#, no-python-format
+msgid ""
+"Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
+"password to return to your normal desktop."
+msgstr ""
+"Συνδέστε πληκτρολόγιο για έξοδο — πατήστε Ctrl+Shift+F9 και εισαγάγετε αυτόν "
+"τον κωδικό για επιστροφή."
+
+#: src/anduinos_kiosk/gui.py:2068
 #, no-python-format
 msgid "Could not create user."
 msgstr "Αδυναμία δημιουργίας χρήστη."
@@ -214,17 +222,17 @@ msgstr "Αδυναμία δημιουργίας χρήστη."
 msgid "Could not reach Kiosk exit service"
 msgstr "Αδυναμία επικοινωνίας με την υπηρεσία εξόδου Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1679
+#: src/anduinos_kiosk/gui.py:1677
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Δημιουργία χρήστη χωρίς sudo"
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Δημιουργία νέου χρήστη Kiosk χωρίς κωδικό"
 
-#: src/anduinos_kiosk/gui.py:2052
+#: src/anduinos_kiosk/gui.py:2064
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Δημιουργήθηκε ο χρήστης '{u}' χωρίς sudo."
@@ -234,7 +242,7 @@ msgstr "Δημιουργήθηκε ο χρήστης '{u}' χωρίς sudo."
 msgid "Current Kiosk Configuration"
 msgstr "Τρέχουσα ρύθμιση Kiosk"
 
-#: src/anduinos_kiosk/gui.py:2239
+#: src/anduinos_kiosk/gui.py:2264
 #, no-python-format
 msgid "Current step"
 msgstr "Τρέχον βήμα"
@@ -259,22 +267,17 @@ msgstr "Αποκλειστικός χρήστης"
 msgid "Desktop Environment"
 msgstr "Περιβάλλον επιφάνειας εργασίας"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
+#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Μόνο επιφάνεια εργασίας"
-
-#: src/anduinos_kiosk/gui.py:391
-#, no-python-format
-msgid "Digital Signage"
-msgstr "Ψηφιακή σήμανση"
 
 #: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Ανενεργό (διατήρηση συνδέσεων)"
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:1625
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Εμφανιζόμενο όνομα (π.χ. Οθόνη Kiosk)"
@@ -353,22 +356,22 @@ msgstr "Έξοδος από λειτουργία Kiosk"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Έξοδος από λειτουργία Kiosk & επανεκκίνηση"
 
-#: src/anduinos_kiosk/gui.py:1695
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Κωδικός εξόδου (τουλάχιστον 4 χαρακτήρες)"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Ο κωδικός εξόδου είναι έτοιμος"
 
-#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
+#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Οι κωδικοί εξόδου δεν ταιριάζουν."
 
-#: src/anduinos_kiosk/gui.py:2341
+#: src/anduinos_kiosk/gui.py:2366
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Αποτυχία ενεργοποίησης της λειτουργίας Kiosk."
@@ -380,12 +383,8 @@ msgstr "Αποτυχία εξόδου από τη λειτουργία Kiosk."
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
-msgid ""
-"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
-"needed."
-msgstr ""
-"Το Firefox είναι προεγκατεστημένο· τα Chrome / Chromium εγκαθίστανται μέσω "
-"Flatpak συστήματος εάν χρειαστεί."
+msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
+msgstr "Ο Firefox είναι προεγκατεστημένος· Chrome / Chromium μέσω Flatpak"
 
 #: src/anduinos_kiosk/gui.py:317
 #, no-python-format
@@ -397,7 +396,7 @@ msgstr "Firefox, Chrome ή Chromium"
 msgid "Full Control"
 msgstr "Πλήρης έλεγχος"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Πλήρης επιφάνεια εργασίας"
@@ -451,12 +450,12 @@ msgstr ""
 "Επιθεωρήστε ή προσαρμόστε το ακριβές κέλυφος συνεδρίας, την εντολή και τον "
 "κύκλο ζωής"
 
-#: src/anduinos_kiosk/gui.py:1933
+#: src/anduinos_kiosk/gui.py:1943
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Εγκατάσταση απαιτούμενου λογισμικού;"
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1974
 #, no-python-format
 msgid "Installation failed."
 msgstr "Η εγκατάσταση απέτυχε."
@@ -466,7 +465,7 @@ msgstr "Η εγκατάσταση απέτυχε."
 msgid "Installed Application"
 msgstr "Εγκατεστημένη εφαρμογή"
 
-#: src/anduinos_kiosk/gui.py:1950
+#: src/anduinos_kiosk/gui.py:1965
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "Εγκατάσταση {name}…"
@@ -476,7 +475,7 @@ msgstr "Εγκατάσταση {name}…"
 msgid "Isolated Non-Sudo Account"
 msgstr "Απομονωμένος λογαριασμός χωρίς sudo"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Διατήρηση ενεργής"
@@ -497,12 +496,12 @@ msgstr "Διατήρηση αρχείων και συνδέσεων (Συνισ�
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk ενεργό (παρακάμφθηκε)"
 
-#: src/anduinos_kiosk/gui.py:1690
+#: src/anduinos_kiosk/gui.py:1688
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Κωδικός εξόδου Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk πλήρους οθόνης"
@@ -523,21 +522,12 @@ msgstr "Λειτουργία Kiosk ενεργή (παρακάμφθηκε)"
 msgid "Kiosk Mode Is Active"
 msgstr "Η λειτουργία Kiosk είναι ενεργή"
 
-#: src/anduinos_kiosk/gui.py:1611
-#, no-python-format
-msgid ""
-"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
-"accounts are strictly excluded."
-msgstr ""
-"Η λειτουργία Kiosk εκτελείται πάντα υπό έναν απομονωμένο χρήστη χωρίς sudo. "
-"Οι προνομιούχοι λογαριασμοί διαχειριστή αποκλείονται αυστηρά."
-
 #: src/anduinos_kiosk/gui.py:754
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Η λειτουργία Kiosk απενεργοποιήθηκε. Επανεκκίνηση…"
 
-#: src/anduinos_kiosk/gui.py:2338
+#: src/anduinos_kiosk/gui.py:2363
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Η λειτουργία Kiosk ενεργοποιήθηκε! Επανεκκίνηση…"
@@ -567,6 +557,11 @@ msgstr "Τύπος εκκίνησης"
 msgid "Libraries & classrooms"
 msgstr "Βιβλιοθήκες & αίθουσες"
 
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid "Live TV, looping videos & menus"
+msgstr "Ζωντανή TV, επαναλαμβανόμενα βίντεο & μενού"
+
 #: src/anduinos_kiosk/gui.py:1409
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
@@ -581,11 +576,6 @@ msgstr "Κλείδωμα κουμπιών παραθύρου και χειρον
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Συνεχής επανάληψη"
-
-#: src/anduinos_kiosk/gui.py:392
-#, no-python-format
-msgid "Looping videos & menus"
-msgstr "Βρόχος βίντεο & μενού"
 
 #: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
@@ -617,7 +607,7 @@ msgstr "Ποτέ αναστολή"
 msgid "Next"
 msgstr "Επόμενο"
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1948
 #, no-python-format
 msgid "No"
 msgstr "Όχι"
@@ -641,7 +631,7 @@ msgstr ""
 "Δεν απαιτούνται επιπλέον ρυθμίσεις — πατήστε Επόμενο για ρύθμιση λογαριασμού "
 "και κωδικού εξόδου."
 
-#: src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Δεν απαιτούνται στιγμιότυπα"
@@ -651,7 +641,7 @@ msgstr "Δεν απαιτούνται στιγμιότυπα"
 msgid "Normal sleep"
 msgstr "Κανονική αναστολή"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "Not selected"
 msgstr "Δεν επιλέχθηκε"
@@ -666,7 +656,7 @@ msgstr "Άνοιγμα Σχετικά με το AnduinOS"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS μόνο για ανάγνωση (0 εγγραφές δίσκου)"
 
-#: src/anduinos_kiosk/gui.py:2196
+#: src/anduinos_kiosk/gui.py:2208
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS μόνο για ανάγνωση (0 εγγραφές SSD)"
@@ -681,12 +671,12 @@ msgstr "OverlayFS μόνο ανάγνωση (0 εγγραφές)"
 msgid "Overview & Welcome"
 msgstr "Επισκόπηση & καλωσόρισμα"
 
-#: src/anduinos_kiosk/gui.py:2151
+#: src/anduinos_kiosk/gui.py:2163
 #, no-python-format
 msgid "Password length OK"
 msgstr "Μήκος κωδικού εντάξει"
 
-#: src/anduinos_kiosk/gui.py:2166
+#: src/anduinos_kiosk/gui.py:2178
 #, no-python-format
 msgid "Passwords match"
 msgstr "Οι κωδικοί ταιριάζουν"
@@ -706,27 +696,27 @@ msgstr "Προσωπικός πίνακας"
 msgid "Photo Slideshow"
 msgstr "Προβολή φωτογραφιών"
 
-#: src/anduinos_kiosk/gui.py:1620
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Επιλέξτε όνομα και avatar — δεν απαιτείται κωδικός σύνδεσης"
 
-#: src/anduinos_kiosk/gui.py:2293
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Επιλέξτε έναν τοπικό φάκελο πολυμέσων πριν συνεχίσετε."
 
-#: src/anduinos_kiosk/gui.py:2299
+#: src/anduinos_kiosk/gui.py:2324
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Επιλέξτε ένα αρχείο παρουσίασης πριν συνεχίσετε."
 
-#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
+#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Εισαγάγετε μια εντολή προς εκτέλεση πριν συνεχίσετε."
 
-#: src/anduinos_kiosk/gui.py:2285
+#: src/anduinos_kiosk/gui.py:2310
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Εισαγάγετε μια διεύθυνση URL πριν συνεχίσετε."
@@ -756,20 +746,19 @@ msgstr "Αρχείο παρουσίασης (.pptx / .odp)"
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Ρυθμίσεις παρουσίασης (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:1997
+#: src/anduinos_kiosk/gui.py:2009
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Παρουσιάσεις (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:1692
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid ""
-"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
-"menu) and enter this password to exit."
+"Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
+"password to exit."
 msgstr ""
-"Πατήστε Ctrl+Shift+F9 οπουδήποτε στη λειτουργία Kiosk (ή ανοίξτε τη "
-"λειτουργία Kiosk από το μενού εφαρμογών) και εισαγάγετε αυτόν τον κωδικό για "
-"έξοδο."
+"Πατήστε Ctrl+Shift+F9 (ή ανοίξτε ξανά τη Λειτουργία Kiosk από το μενού "
+"εφαρμογών) και εισαγάγετε τον κωδικό."
 
 #: src/anduinos_kiosk/gui.py:1516
 #, no-python-format
@@ -781,9 +770,8 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1004
 #, no-python-format
-msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
-msgstr ""
-"Πατήστε Ctrl+Shift+F9, ανοίξτε τη λειτουργία Kiosk ή χρησιμοποιήστε το GRUB"
+msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
+msgstr "Ctrl+Shift+F9, έξοδος GRUB ή μενού εφαρμογών (λειτουργία Επιφάνειας)"
 
 #: src/anduinos_kiosk/gui.py:306
 #, no-python-format
@@ -846,7 +834,7 @@ msgstr "Αυτόματη επανεκκίνηση από τη διαφάνεια
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "Επαναφορά στιγμιότυπου OS (Συνιστάται)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
+#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
 #, no-python-format
 msgid "Run Once"
 msgstr "Εκτέλεση μία φορά"
@@ -855,6 +843,12 @@ msgstr "Εκτέλεση μία φορά"
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Εκτελείται σε λογαριασμό χαμηλών δικαιωμάτων χωρίς κλιμάκωση"
+
+#: src/anduinos_kiosk/gui.py:1610
+#, no-python-format
+msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
+msgstr ""
+"Εκτελείται σε απομονωμένο χρήστη χωρίς sudo (αποκλείονται διαχειριστές)."
 
 #: src/anduinos_kiosk/gui.py:991
 #, no-python-format
@@ -876,22 +870,22 @@ msgstr "Δευτερόλεπτα ανά φωτογραφία"
 msgid "Seconds per Slide"
 msgstr "Δευτερόλεπτα ανά διαφάνεια"
 
-#: src/anduinos_kiosk/gui.py:1614
+#: src/anduinos_kiosk/gui.py:1612
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Επιλογή υπάρχοντος χρήστη χωρίς sudo"
 
-#: src/anduinos_kiosk/gui.py:1979
+#: src/anduinos_kiosk/gui.py:1991
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Επιλογή φακέλου πολυμέσων"
 
-#: src/anduinos_kiosk/gui.py:1995
+#: src/anduinos_kiosk/gui.py:2007
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Επιλογή αρχείου παρουσίασης"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Ορίστε κωδικό εξόδου παρακάτω"
@@ -921,7 +915,7 @@ msgstr "Πολιτική αναστολής"
 msgid "Sleep on battery, never on AC"
 msgstr "Αναστολή με μπαταρία, ποτέ σε ρεύμα"
 
-#: src/anduinos_kiosk/gui.py:2204
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Στιγμιότυπα κατά την ενεργοποίηση: {s}"
@@ -956,6 +950,11 @@ msgstr "Προστασία δίσκου συστήματος"
 msgid "System Disk Protection Modes"
 msgstr "Λειτουργίες προστασίας δίσκου συστήματος"
 
+#: src/anduinos_kiosk/gui.py:391
+#, no-python-format
+msgid "TV & Digital Signage"
+msgstr "Τηλεόραση & Ψηφιακή Σήμανση"
+
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
@@ -972,7 +971,7 @@ msgstr "Μετατρέψτε αυτόν τον υπολογιστή σε απο�
 msgid "Unknown"
 msgstr "Άγνωστο"
 
-#: src/anduinos_kiosk/gui.py:1623
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Όνομα χρήστη (πεζά, π.χ. kiosk ή chess)"
@@ -1074,17 +1073,17 @@ msgstr ""
 "Το OverlayFS μόνο ανάγνωσης στέλνει όλες τις εγγραφές του OS και του /var/"
 "log στη RAM, ώστε να αποσυνδέεται με ασφάλεια ανά πάσα στιγμή."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Εγγράψιμος δίσκος συστήματος"
 
-#: src/anduinos_kiosk/gui.py:1939
+#: src/anduinos_kiosk/gui.py:1949
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Ναι, εγκατάσταση τώρα"
 
-#: src/anduinos_kiosk/gui.py:2214
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1095,12 +1094,12 @@ msgstr ""
 "Χρήστης: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1957
+#: src/anduinos_kiosk/gui.py:1972
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "Το {name} εγκαταστάθηκε με επιτυχία."
 
-#: src/anduinos_kiosk/gui.py:1935
+#: src/anduinos_kiosk/gui.py:1945
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -1109,5 +1108,3 @@ msgstr ""
 "Το {name} δεν είναι ακόμη εγκατεστημένο σε αυτόν τον υπολογιστή. Να γίνει "
 "λήψη και εγκατάσταση τώρα ώστε η λειτουργία Kiosk να εκτελείται 100% εκτός "
 "σύνδεσης;"
-
-#, no-python-format

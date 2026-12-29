@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 03:07+0000\n"
+"POT-Creation-Date: 2026-12-29 05:11+0000\n"
 "PO-Revision-Date: 2026-12-28 16:31+0000\n"
 "Last-Translator: AnduinOS Translation Team <anduin@aiursoft.com>\n"
 "Language-Team: Dutch <anduin@aiursoft.com>\n"
@@ -52,7 +52,7 @@ msgstr "Geavanceerde opslagbescherming en energiebeleid"
 msgid "Advanced: Execution Primitives"
 msgstr "Geavanceerd: uitvoeringsprimitieven"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:2013
 #, no-python-format
 msgid "All Files"
 msgstr "Alle bestanden"
@@ -92,7 +92,7 @@ msgstr "AnduinOS 2 Pro · Kioskmodus"
 msgid "Application Settings"
 msgstr "App-instellingen"
 
-#: src/anduinos_kiosk/gui.py:2157
+#: src/anduinos_kiosk/gui.py:2169
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "Minimaal 4 tekens vereist"
@@ -135,15 +135,13 @@ msgstr "Audioweergave op de achtergrond"
 #: src/anduinos_kiosk/gui.py:963
 #, no-python-format
 msgid ""
-"Boot directly into your chosen web dashboard, video signage, game console, "
-"simulator rig, or public terminal — without permanently altering your normal "
-"desktop. Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to "
-"return."
+"Boot directly into your chosen web dashboard, live TV, video signage, game "
+"console, simulator rig, or public terminal — without permanently altering "
+"your normal desktop. Press Ctrl+Shift+F9 anytime to return."
 msgstr ""
-"Start direct op in je gekozen webdashboard, videoscherm, spelconsole, "
-"simulator of openbare terminal — zonder je normale bureaublad blijvend te "
-"wijzigen. Druk op Ctrl+Shift+F9 (of open Kioskmodus vanuit het menu) om "
-"terug te keren."
+"Start direct op in uw gekozen webdashboard, live-tv, videodisplay, "
+"spelconsole, simulator of openbare terminal — zonder uw gewone bureaublad "
+"blijvend te wijzigen. Druk op elk moment op Ctrl+Shift+F9 om terug te keren."
 
 #: src/anduinos_kiosk/gui.py:1416
 #, no-python-format
@@ -160,7 +158,7 @@ msgstr "Presentatiebestand kiezen…"
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs-systeemrollback naar Golden Snapshot"
 
-#: src/anduinos_kiosk/gui.py:2197
+#: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs-systeemsnapshot-rollback"
@@ -170,7 +168,7 @@ msgstr "Btrfs-systeemsnapshot-rollback"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: src/anduinos_kiosk/gui.py:1666
+#: src/anduinos_kiosk/gui.py:1664
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "Kies avatar"
@@ -195,17 +193,26 @@ msgstr "Levenscyclus van opdracht"
 msgid "Command to Execute"
 msgstr "Uit te voeren opdracht"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2258
 #, no-python-format
 msgid "Completed"
 msgstr "Voltooid"
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1700
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "Bevestig afsluitwachtwoord"
 
-#: src/anduinos_kiosk/gui.py:2056
+#: src/anduinos_kiosk/gui.py:1690 src/anduinos_kiosk/gui.py:2244
+#, no-python-format
+msgid ""
+"Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
+"password to return to your normal desktop."
+msgstr ""
+"Sluit een toetsenbord aan om af te sluiten — druk op Ctrl+Shift+F9 en voer "
+"dit wachtwoord in."
+
+#: src/anduinos_kiosk/gui.py:2068
 #, no-python-format
 msgid "Could not create user."
 msgstr "Kan gebruiker niet aanmaken."
@@ -215,17 +222,17 @@ msgstr "Kan gebruiker niet aanmaken."
 msgid "Could not reach Kiosk exit service"
 msgstr "Kan afsluitservice van Kiosk niet bereiken"
 
-#: src/anduinos_kiosk/gui.py:1679
+#: src/anduinos_kiosk/gui.py:1677
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "Gebruiker zonder sudo aanmaken"
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "Nieuwe wachtwoordloze kioskgebruiker aanmaken"
 
-#: src/anduinos_kiosk/gui.py:2052
+#: src/anduinos_kiosk/gui.py:2064
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "Gebruiker zonder sudo '{u}' aangemaakt."
@@ -235,7 +242,7 @@ msgstr "Gebruiker zonder sudo '{u}' aangemaakt."
 msgid "Current Kiosk Configuration"
 msgstr "Huidige kioskconfiguratie"
 
-#: src/anduinos_kiosk/gui.py:2239
+#: src/anduinos_kiosk/gui.py:2264
 #, no-python-format
 msgid "Current step"
 msgstr "Huidige stap"
@@ -260,22 +267,17 @@ msgstr "Toegewezen gebruiker"
 msgid "Desktop Environment"
 msgstr "Bureaubladomgeving"
 
-#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1722
+#: src/anduinos_kiosk/gui.py:1561 src/anduinos_kiosk/gui.py:1720
 #, no-python-format
 msgid "Desktop Only"
 msgstr "Alleen bureaublad"
-
-#: src/anduinos_kiosk/gui.py:391
-#, no-python-format
-msgid "Digital Signage"
-msgstr "Digital Signage"
 
 #: src/anduinos_kiosk/gui.py:714
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "Uitgeschakeld (logins behouden)"
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:1625
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "Weergavenaam (bijv. Kioskscherm)"
@@ -353,22 +355,22 @@ msgstr "Kioskmodus afsluiten"
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "Kioskmodus sluiten & herstarten"
 
-#: src/anduinos_kiosk/gui.py:1695
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "Afsluitwachtwoord (min. 4 tekens)"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Exit password ready"
 msgstr "Afsluitwachtwoord gereed"
 
-#: src/anduinos_kiosk/gui.py:2129 src/anduinos_kiosk/gui.py:2172
+#: src/anduinos_kiosk/gui.py:2141 src/anduinos_kiosk/gui.py:2184
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "Afsluitwachtwoorden komen niet overeen."
 
-#: src/anduinos_kiosk/gui.py:2341
+#: src/anduinos_kiosk/gui.py:2366
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "Inschakelen van Kioskmodus mislukt."
@@ -380,12 +382,8 @@ msgstr "Afsluiten van Kioskmodus mislukt."
 
 #: src/anduinos_kiosk/gui.py:1386
 #, no-python-format
-msgid ""
-"Firefox is preinstalled; Chrome / Chromium install via system Flatpak if "
-"needed."
-msgstr ""
-"Firefox is vooraf geïnstalleerd; Chrome / Chromium worden indien nodig via "
-"systeem-Flatpak geïnstalleerd."
+msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
+msgstr "Firefox vooraf geïnstalleerd; Chrome / Chromium via Flatpak"
 
 #: src/anduinos_kiosk/gui.py:317
 #, no-python-format
@@ -397,7 +395,7 @@ msgstr "Firefox, Chrome of Chromium"
 msgid "Full Control"
 msgstr "Volledig beheer"
 
-#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1544 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Full Desktop"
 msgstr "Volledig bureaublad"
@@ -447,12 +445,12 @@ msgstr "Onjuist afsluitwachtwoord."
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "Bekijk of pas de exacte sessie-shell, opdracht en levenscyclus aan"
 
-#: src/anduinos_kiosk/gui.py:1933
+#: src/anduinos_kiosk/gui.py:1943
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "Vereiste software installeren?"
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1974
 #, no-python-format
 msgid "Installation failed."
 msgstr "Installatie mislukt."
@@ -462,7 +460,7 @@ msgstr "Installatie mislukt."
 msgid "Installed Application"
 msgstr "Geïnstalleerde applicatie"
 
-#: src/anduinos_kiosk/gui.py:1950
+#: src/anduinos_kiosk/gui.py:1965
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "{name} installeren…"
@@ -472,7 +470,7 @@ msgstr "{name} installeren…"
 msgid "Isolated Non-Sudo Account"
 msgstr "Geïsoleerd account zonder sudo"
 
-#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1720
+#: src/anduinos_kiosk/gui.py:1559 src/anduinos_kiosk/gui.py:1718
 #, no-python-format
 msgid "Keep Alive"
 msgstr "Actief houden"
@@ -493,12 +491,12 @@ msgstr "Bestanden en logins behouden (Aanbevolen)"
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk actief (omzeild)"
 
-#: src/anduinos_kiosk/gui.py:1690
+#: src/anduinos_kiosk/gui.py:1688
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Afsluitwachtwoord Kiosk"
 
-#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1718
+#: src/anduinos_kiosk/gui.py:1543 src/anduinos_kiosk/gui.py:1716
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk volledig scherm"
@@ -519,21 +517,12 @@ msgstr "Kioskmodus actief (omzeild)"
 msgid "Kiosk Mode Is Active"
 msgstr "Kioskmodus is actief"
 
-#: src/anduinos_kiosk/gui.py:1611
-#, no-python-format
-msgid ""
-"Kiosk Mode always runs under an isolated non-sudo user. Privileged admin "
-"accounts are strictly excluded."
-msgstr ""
-"Kioskmodus draait altijd onder een geïsoleerde gebruiker zonder sudo. "
-"Beheerdersaccounts met rechten zijn strikt uitgesloten."
-
 #: src/anduinos_kiosk/gui.py:754
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "Kioskmodus uitgeschakeld. Herstarten…"
 
-#: src/anduinos_kiosk/gui.py:2338
+#: src/anduinos_kiosk/gui.py:2363
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "Kioskmodus ingeschakeld! Herstarten…"
@@ -563,6 +552,11 @@ msgstr "Starttype"
 msgid "Libraries & classrooms"
 msgstr "Bibliotheken & klaslokalen"
 
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid "Live TV, looping videos & menus"
+msgstr "Live-tv, herhalende video's & menu's"
+
 #: src/anduinos_kiosk/gui.py:1409
 #, no-python-format
 msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
@@ -577,11 +571,6 @@ msgstr "Vensterknoppen en bureaubladgebaren vergrendelen"
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "Continu herhalen"
-
-#: src/anduinos_kiosk/gui.py:392
-#, no-python-format
-msgid "Looping videos & menus"
-msgstr "Herhalende video's & menu's"
 
 #: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
@@ -613,7 +602,7 @@ msgstr "Nooit slapen"
 msgid "Next"
 msgstr "Volgende"
 
-#: src/anduinos_kiosk/gui.py:1938
+#: src/anduinos_kiosk/gui.py:1948
 #, no-python-format
 msgid "No"
 msgstr "Nee"
@@ -637,7 +626,7 @@ msgstr ""
 "Geen extra instellingen nodig — klik op Volgende om je account en "
 "afsluitwachtwoord in te stellen."
 
-#: src/anduinos_kiosk/gui.py:2206
+#: src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "Geen snapshots nodig"
@@ -647,7 +636,7 @@ msgstr "Geen snapshots nodig"
 msgid "Normal sleep"
 msgstr "Normale slaapstand"
 
-#: src/anduinos_kiosk/gui.py:2216
+#: src/anduinos_kiosk/gui.py:2228
 #, no-python-format
 msgid "Not selected"
 msgstr "Niet geselecteerd"
@@ -662,7 +651,7 @@ msgstr "Open Over AnduinOS"
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS alleen-lezen (0 schijfschrijf)"
 
-#: src/anduinos_kiosk/gui.py:2196
+#: src/anduinos_kiosk/gui.py:2208
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS alleen-lezen (0 SSD-schrijf)"
@@ -677,12 +666,12 @@ msgstr "OverlayFS alleen-lezen (0 schrijven)"
 msgid "Overview & Welcome"
 msgstr "Overzicht & welkom"
 
-#: src/anduinos_kiosk/gui.py:2151
+#: src/anduinos_kiosk/gui.py:2163
 #, no-python-format
 msgid "Password length OK"
 msgstr "Wachtwoordlengte OK"
 
-#: src/anduinos_kiosk/gui.py:2166
+#: src/anduinos_kiosk/gui.py:2178
 #, no-python-format
 msgid "Passwords match"
 msgstr "Wachtwoorden komen overeen"
@@ -702,27 +691,27 @@ msgstr "Persoonlijk dashboard"
 msgid "Photo Slideshow"
 msgstr "Fotodiavoorstelling"
 
-#: src/anduinos_kiosk/gui.py:1620
+#: src/anduinos_kiosk/gui.py:1618
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "Kies een naam en avatar — geen inlogwachtwoord nodig"
 
-#: src/anduinos_kiosk/gui.py:2293
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "Kies eerst een lokale mediamap voordat je doorgaat."
 
-#: src/anduinos_kiosk/gui.py:2299
+#: src/anduinos_kiosk/gui.py:2324
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "Kies eerst een presentatiebestand om door te gaan."
 
-#: src/anduinos_kiosk/gui.py:2306 src/anduinos_kiosk/gui.py:2312
+#: src/anduinos_kiosk/gui.py:2331 src/anduinos_kiosk/gui.py:2337
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "Voer eerst een uit te voeren opdracht in voordat je doorgaat."
 
-#: src/anduinos_kiosk/gui.py:2285
+#: src/anduinos_kiosk/gui.py:2310
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "Voer eerst een web-URL in voordat je doorgaat."
@@ -752,19 +741,19 @@ msgstr "Presentatiebestand (.pptx / .odp)"
 msgid "Presentation Settings (LibreOffice)"
 msgstr "Presentatie-instellingen (LibreOffice)"
 
-#: src/anduinos_kiosk/gui.py:1997
+#: src/anduinos_kiosk/gui.py:2009
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "Presentaties (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:1692
+#: src/anduinos_kiosk/gui.py:2238
 #, no-python-format
 msgid ""
-"Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app "
-"menu) and enter this password to exit."
+"Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
+"password to exit."
 msgstr ""
-"Druk overal in Kioskmodus op Ctrl+Shift+F9 (of open Kioskmodus via het app-"
-"menu) en voer dit wachtwoord in om af te sluiten."
+"Druk op Ctrl+Shift+F9 (of open Kioskmodus via het appmenu) en voer dit "
+"wachtwoord in om af te sluiten."
 
 #: src/anduinos_kiosk/gui.py:1516
 #, no-python-format
@@ -776,8 +765,8 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:1004
 #, no-python-format
-msgid "Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"
-msgstr "Druk op Ctrl+Shift+F9, open Kioskmodus opnieuw of gebruik GRUB"
+msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
+msgstr "Ctrl+Shift+F9, GRUB-nooduitgang of appmenu (Bureaubladmodus)"
 
 #: src/anduinos_kiosk/gui.py:306
 #, no-python-format
@@ -839,7 +828,7 @@ msgstr "Automatisch herstarten vanaf dia 1 zonder pauze"
 msgid "Roll back OS snapshot (Recommended)"
 msgstr "OS-snapshot terugzetten (Aanbevolen)"
 
-#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1721
+#: src/anduinos_kiosk/gui.py:1560 src/anduinos_kiosk/gui.py:1719
 #, no-python-format
 msgid "Run Once"
 msgstr "Eenmalig uitvoeren"
@@ -848,6 +837,12 @@ msgstr "Eenmalig uitvoeren"
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "Draait in een account met beperkte rechten dat niet kan verhogen"
+
+#: src/anduinos_kiosk/gui.py:1610
+#, no-python-format
+msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
+msgstr ""
+"Draait onder een geïsoleerde gebruiker zonder sudo (beheerders uitgesloten)."
 
 #: src/anduinos_kiosk/gui.py:991
 #, no-python-format
@@ -869,22 +864,22 @@ msgstr "Seconden per foto"
 msgid "Seconds per Slide"
 msgstr "Seconden per dia"
 
-#: src/anduinos_kiosk/gui.py:1614
+#: src/anduinos_kiosk/gui.py:1612
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "Bestaande gebruiker zonder sudo kiezen"
 
-#: src/anduinos_kiosk/gui.py:1979
+#: src/anduinos_kiosk/gui.py:1991
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "Mediamap selecteren"
 
-#: src/anduinos_kiosk/gui.py:1995
+#: src/anduinos_kiosk/gui.py:2007
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "Presentatiebestand selecteren"
 
-#: src/anduinos_kiosk/gui.py:2211
+#: src/anduinos_kiosk/gui.py:2223
 #, no-python-format
 msgid "Set exit password below"
 msgstr "Stel hieronder het afsluitwachtwoord in"
@@ -914,7 +909,7 @@ msgstr "Slaapstandbeleid"
 msgid "Sleep on battery, never on AC"
 msgstr "Slaapstand op accu, nooit op netstroom"
 
-#: src/anduinos_kiosk/gui.py:2204
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "Snapshots bij inschakelen: {s}"
@@ -949,6 +944,11 @@ msgstr "Systeemschijfbescherming"
 msgid "System Disk Protection Modes"
 msgstr "Modi voor systeemschijfbescherming"
 
+#: src/anduinos_kiosk/gui.py:391
+#, no-python-format
+msgid "TV & Digital Signage"
+msgstr "TV & Digital Signage"
+
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
@@ -965,7 +965,7 @@ msgstr "Maak van deze pc een toegewijd apparaat"
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: src/anduinos_kiosk/gui.py:1623
+#: src/anduinos_kiosk/gui.py:1621
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "Gebruikersnaam (kleine letters, bijv. kiosk of chess)"
@@ -1067,17 +1067,17 @@ msgstr ""
 "OverlayFS alleen-lezen stuurt alle OS- en /var/log-schrijfacties naar RAM "
 "zodat je altijd veilig de stroom kunt loskoppelen."
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2198
+#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2210
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "Schrijfbare systeemschijf"
 
-#: src/anduinos_kiosk/gui.py:1939
+#: src/anduinos_kiosk/gui.py:1949
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "Ja, nu installeren"
 
-#: src/anduinos_kiosk/gui.py:2214
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1088,12 +1088,12 @@ msgstr ""
 "Gebruiker: {u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1957
+#: src/anduinos_kiosk/gui.py:1972
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} succesvol geïnstalleerd."
 
-#: src/anduinos_kiosk/gui.py:1935
+#: src/anduinos_kiosk/gui.py:1945
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "
@@ -1101,5 +1101,3 @@ msgid ""
 msgstr ""
 "{name} is nog niet op deze computer geïnstalleerd. Nu downloaden en "
 "installeren zodat de Kioskmodus 100% offline kan draaien?"
-
-#, no-python-format

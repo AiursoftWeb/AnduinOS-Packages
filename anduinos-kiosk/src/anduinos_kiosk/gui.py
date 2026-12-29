@@ -388,8 +388,8 @@ PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
         (N_("Reset OS"), N_("Keep Data"), N_("No AC Sleep")),
     ),
     "digital_signage": (
-        N_("Digital Signage"),
-        N_("Looping videos & menus"),
+        N_("TV & Digital Signage"),
+        N_("Live TV, looping videos & menus"),
         "preset-signage.svg",
         (N_("Read-Only OS"), N_("Keep Data"), N_("Never Sleep")),
     ),
@@ -960,9 +960,9 @@ class KioskWindow(Adw.ApplicationWindow):
 
         desc = Gtk.Label(
             label=_(
-                "Boot directly into your chosen web dashboard, video signage, game console, "
+                "Boot directly into your chosen web dashboard, live TV, video signage, game console, "
                 "simulator rig, or public terminal — without permanently altering your normal desktop. "
-                "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the menu) anytime to return."
+                "Press Ctrl+Shift+F9 anytime to return."
             )
         )
         desc.set_wrap(True)
@@ -1001,7 +1001,7 @@ class KioskWindow(Adw.ApplicationWindow):
                     "promise-exit.svg",
                     "system-log-out-symbolic",
                     _("Exit Anytime"),
-                    _("Press Ctrl+Shift+F9, reopen Kiosk Mode, or use GRUB"),
+                    _("Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"),
                 ),
             )
         ):
@@ -1383,7 +1383,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
         browser_row = Adw.ActionRow(
             title=_("Web Browser Engine"),
-            subtitle=_("Firefox is preinstalled; Chrome / Chromium install via system Flatpak if needed."),
+            subtitle=_("Firefox preinstalled; Chrome / Chromium via Flatpak"),
             use_markup=False,
         )
         bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -1583,9 +1583,9 @@ class KioskWindow(Adw.ApplicationWindow):
 
     def _build_step5_finish(self) -> Gtk.Widget:
         clamp = Adw.Clamp(maximum_size=680)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        box.set_margin_top(8)
-        box.set_margin_bottom(24)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.set_margin_top(4)
+        box.set_margin_bottom(16)
         box.set_margin_start(28)
         box.set_margin_end(28)
 
@@ -1593,8 +1593,8 @@ class KioskWindow(Adw.ApplicationWindow):
         hdr.add_css_class("title-2")
         box.append(hdr)
 
-        # Live Summary Card right at the top of Step 4
-        self._summary_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        # Live Summary Card right at the top of Step 5
+        self._summary_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         self._summary_card.add_css_class("kiosk-card")
         self._summary_title = Gtk.Label(label="", xalign=0)
         self._summary_title.add_css_class("title-3")
@@ -1607,9 +1607,7 @@ class KioskWindow(Adw.ApplicationWindow):
 
         acct_grp = Adw.PreferencesGroup(
             title=_("Dedicated Non-Sudo Kiosk User"),
-            description=_(
-                "Kiosk Mode always runs under an isolated non-sudo user. Privileged admin accounts are strictly excluded."
-            ),
+            description=_("Runs under an isolated non-sudo user (admin accounts are excluded)."),
         )
         self._user_combo = Adw.ComboRow(title=_("Select Existing Non-Sudo User"), use_markup=False)
         self._user_combo.connect("notify::selected", lambda *_: self._on_user_or_pw_changed())
@@ -1686,10 +1684,10 @@ class KioskWindow(Adw.ApplicationWindow):
         acct_grp.add(self._create_user_expander)
         box.append(acct_grp)
 
-        pw_grp = Adw.PreferencesGroup(
+        self._pw_grp = Adw.PreferencesGroup(
             title=_("Kiosk Exit Password"),
             description=_(
-                "Press Ctrl+Shift+F9 anywhere in Kiosk Mode (or open Kiosk Mode from the app menu) and enter this password to exit."
+                "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this password to return to your normal desktop."
             ),
         )
         self._exit_pw_row = Adw.PasswordEntryRow(title=_("Exit Password (at least 4 characters)"), use_markup=False)
@@ -1697,15 +1695,15 @@ class KioskWindow(Adw.ApplicationWindow):
         self._pw_len_icon.set_visible(False)
         self._exit_pw_row.add_suffix(self._pw_len_icon)
         self._exit_pw_row.connect("notify::text", lambda *_: self._on_user_or_pw_changed())
-        pw_grp.add(self._exit_pw_row)
+        self._pw_grp.add(self._exit_pw_row)
 
         self._exit_pw_confirm_row = Adw.PasswordEntryRow(title=_("Confirm Exit Password"), use_markup=False)
         self._pw_match_icon = Gtk.Image(pixel_size=16, valign=Gtk.Align.CENTER)
         self._pw_match_icon.set_visible(False)
         self._exit_pw_confirm_row.add_suffix(self._pw_match_icon)
         self._exit_pw_confirm_row.connect("notify::text", lambda *_: self._on_user_or_pw_changed())
-        pw_grp.add(self._exit_pw_confirm_row)
-        box.append(pw_grp)
+        self._pw_grp.add(self._exit_pw_confirm_row)
+        box.append(self._pw_grp)
 
         self._refresh_non_sudo_users()
         clamp.set_child(box)
@@ -2233,6 +2231,19 @@ class KioskWindow(Adw.ApplicationWindow):
                 pw=pw_note,
             )
         )
+        if hasattr(self, "_pw_grp"):
+            if self.cfg.session == "desktop":
+                self._pw_grp.set_description(
+                    _(
+                        "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this password to exit."
+                    )
+                )
+            else:
+                self._pw_grp.set_description(
+                    _(
+                        "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this password to return to your normal desktop."
+                    )
+                )
 
     def _sync_sidebar_stage(self, active_idx: int) -> None:
         self._nav_sync_guard = True
