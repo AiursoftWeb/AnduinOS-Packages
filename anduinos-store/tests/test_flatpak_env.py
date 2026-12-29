@@ -180,6 +180,24 @@ filesystems=home;xdg-download;
         self.assertFalse(ok2)
         self.assertIn("Unable to load summary", err2)
 
+        # 2b. Flatpak CLI quirk: exits 0 while printing localized `Error updating appstream2: ...` to stderr when offline
+        def soft_zero_offline(cmd: list[str], _timeout: float) -> subprocess.CompletedProcess[str]:
+            if "remotes" in cmd and "--system" in cmd:
+                return _cp("flathub\thttps://dl.flathub.org/repo/\tFlathub\tsystem\n")
+            if "remotes" in cmd:
+                return _cp("")
+            return subprocess.CompletedProcess(
+                cmd,
+                0,
+                "正在为远程仓库 flathub 更新 appstream 数据\n",
+                "更新时出错: Error updating appstream2: 在远程仓库 flathub 中没有引用“appstream2/x86_64”\n",
+            )
+
+        env2b = FlatpakEnvironment(runner=soft_zero_offline)
+        ok2b, err2b = env2b.sync_appstream()
+        self.assertFalse(ok2b)
+        self.assertEqual(err2b, "Could not download the Flathub catalog.")
+
         # 3. Timeout -> clean translatable error
         def timeout_run(cmd: list[str], _timeout: float) -> subprocess.CompletedProcess[str]:
             if "remotes" in cmd and "--system" in cmd:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 11:10+0000\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS hi Team <anduin@aiursoft.com>\n"
@@ -501,97 +501,97 @@ msgstr "कोई Flatpak रिमोट कॉन्फ़िगर नही�
 msgid "Timed out while downloading the Flatpak catalog."
 msgstr "Flatpak कैटलॉग डाउनलोड करते समय समय समाप्त हो गया।"
 
-#: src/anduinos_store/flatpak_env.py:196
+#: src/anduinos_store/flatpak_env.py:217
 #, python-format
 msgid "Flatpak catalog sync failed (exit %d)."
 msgstr "Flatpak कैटलॉग सिंक विफल रहा (निकास कोड %d)।"
 
-#: src/anduinos_store/flatpak_env.py:200
+#: src/anduinos_store/flatpak_env.py:221
 msgid "Could not download the Flathub catalog."
 msgstr "Flathub कैटलॉग डाउनलोड नहीं किया जा सका।"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
+#: src/anduinos_store/flatpak_env.py:335 src/anduinos_store/flatpak_env.py:414
 msgid "Full system files"
 msgstr "पूर्ण सिस्टम फ़ाइलें"
 
-#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:336 src/anduinos_store/flatpak_env.py:415
 msgid "Can read or write files across your computer"
 msgstr "आपके पूरे कंप्यूटर की फ़ाइलें पढ़ या लिख सकता है"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
+#: src/anduinos_store/flatpak_env.py:344 src/anduinos_store/flatpak_env.py:423
 msgid "Home folder access"
 msgstr "होम फ़ोल्डर एक्सेस"
 
-#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:345 src/anduinos_store/flatpak_env.py:424
 msgid "Can access files inside your personal home directory"
 msgstr "आपकी व्यक्तिगत होम डायरेक्टरी की फ़ाइलों तक पहुंच सकता है"
 
-#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
+#: src/anduinos_store/flatpak_env.py:353 src/anduinos_store/flatpak_env.py:433
 msgid "Scoped folder access"
 msgstr "सीमित फ़ोल्डर एक्सेस"
 
-#: src/anduinos_store/flatpak_env.py:333
+#: src/anduinos_store/flatpak_env.py:354
 msgid "Limited to specific user folders only"
 msgstr "केवल चुनिंदा उपयोगकर्ता फ़ोल्डरों तक सीमित"
 
-#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
+#: src/anduinos_store/flatpak_env.py:362 src/anduinos_store/flatpak_env.py:442
 msgid "Sandboxed storage"
 msgstr "सैंडबॉक्स स्टोरेज"
 
-#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:363 src/anduinos_store/flatpak_env.py:443
 msgid "Only sees files you explicitly open via file picker"
 msgstr "केवल वही फ़ाइलें देखता है जिन्हें आप फ़ाइल पिकर से खोलते हैं"
 
-#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
+#: src/anduinos_store/flatpak_env.py:371 src/anduinos_store/flatpak_env.py:452
 msgid "Network access"
 msgstr "नेटवर्क एक्सेस"
 
-#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:372 src/anduinos_store/flatpak_env.py:453
 msgid "Can connect to the internet"
 msgstr "इंटरनेट से जुड़ सकता है"
 
-#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
+#: src/anduinos_store/flatpak_env.py:380 src/anduinos_store/flatpak_env.py:461
 msgid "Offline sandbox"
 msgstr "ऑफ़लाइन सैंडबॉक्स"
 
-#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:381 src/anduinos_store/flatpak_env.py:462
 msgid "No internet access requested"
 msgstr "इंटरनेट एक्सेस की मांग नहीं"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:434
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "केवल विशिष्ट फ़ोल्डरों तक सीमित (%s)"
 
-#: src/anduinos_store/flatpak_env.py:450
+#: src/anduinos_store/flatpak_env.py:471
 msgid "Hardware & USB devices"
 msgstr "हार्डवेयर और USB डिवाइस"
 
-#: src/anduinos_store/flatpak_env.py:451
+#: src/anduinos_store/flatpak_env.py:472
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "वेबकैम, कंट्रोलर, कैप्चर कार्ड या USB का उपयोग कर सकता है"
 
-#: src/anduinos_store/flatpak_env.py:459
+#: src/anduinos_store/flatpak_env.py:480
 msgid "GPU acceleration"
 msgstr "GPU त्वरण"
 
-#: src/anduinos_store/flatpak_env.py:460
+#: src/anduinos_store/flatpak_env.py:481
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "स्मूथ रेंडरिंग के लिए ग्राफिक्स हार्डवेयर का उपयोग करता है"
 
-#: src/anduinos_store/flatpak_env.py:469
+#: src/anduinos_store/flatpak_env.py:490
 msgid "Wayland display"
 msgstr "Wayland डिस्प्ले"
 
-#: src/anduinos_store/flatpak_env.py:470
+#: src/anduinos_store/flatpak_env.py:491
 msgid "Native isolated display protocol"
 msgstr "नेटिव पृथक डिस्प्ले प्रोटोकॉल"
 
-#: src/anduinos_store/flatpak_env.py:478
+#: src/anduinos_store/flatpak_env.py:499
 msgid "Legacy X11 windowing"
 msgstr "लीगेसी X11 विंडोइंग"
 
-#: src/anduinos_store/flatpak_env.py:479
+#: src/anduinos_store/flatpak_env.py:500
 msgid "Uses XWayland compatibility layer"
 msgstr "XWayland संगतता परत का उपयोग करता है"
 
@@ -1496,10 +1496,6 @@ msgstr "%(downloads)s डाउनलोड · %(verified)s सत्याप�
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s ऐप"
 
-#: src/anduinos_store/window.py:717
-msgid "No applications were returned by the configured remotes."
-msgstr "कॉन्फ़िगर किए गए रिमोट से कोई एप्लिकेशन प्राप्त नहीं हुआ।"
-
 #: src/anduinos_store/window.py:747
 msgid "Setting up Flathub catalog..."
 msgstr "Flathub कैटलॉग सेट अप किया जा रहा है..."
@@ -1793,14 +1789,3 @@ msgstr "%s इंस्टॉल करें?"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "क्या %s से यह Flatpak पैकेज सिस्टम Flatpak इंस्टॉलेशन में इंस्टॉल करें?"
-
-#~ msgid ""
-#~ "Companion integration connects here once the companion service is active."
-#~ msgstr "कम्पैनियन सेवा सक्रिय होते ही एकीकरण यहां जुड़ जाएगा।"
-
-#~ msgid "All Work & Office →"
-#~ msgstr "सभी कार्य और ऑफिस →"
-
-#, python-format
-#~ msgid "%(pct)d%% · %(queued)d queued"
-#~ msgstr "%(pct)d%% · %(queued)d कतार में"

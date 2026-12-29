@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 11:10+0000\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ro Team <anduin@aiursoft.com>\n"
@@ -503,98 +503,98 @@ msgstr "Nicio sursă la distanță Flatpak configurată."
 msgid "Timed out while downloading the Flatpak catalog."
 msgstr "Timpul de așteptare a expirat la descărcarea catalogului Flatpak."
 
-#: src/anduinos_store/flatpak_env.py:196
+#: src/anduinos_store/flatpak_env.py:217
 #, python-format
 msgid "Flatpak catalog sync failed (exit %d)."
 msgstr "Sincronizarea catalogului Flatpak a eșuat (cod de ieșire %d)."
 
-#: src/anduinos_store/flatpak_env.py:200
+#: src/anduinos_store/flatpak_env.py:221
 msgid "Could not download the Flathub catalog."
 msgstr "Nu s-a putut descărca catalogul Flathub."
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
+#: src/anduinos_store/flatpak_env.py:335 src/anduinos_store/flatpak_env.py:414
 msgid "Full system files"
 msgstr "Toate fișierele sistemului"
 
-#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:336 src/anduinos_store/flatpak_env.py:415
 msgid "Can read or write files across your computer"
 msgstr "Poate citi sau scrie fișiere de pe întregul calculator"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
+#: src/anduinos_store/flatpak_env.py:344 src/anduinos_store/flatpak_env.py:423
 msgid "Home folder access"
 msgstr "Acces la folderul personal"
 
-#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:345 src/anduinos_store/flatpak_env.py:424
 msgid "Can access files inside your personal home directory"
 msgstr "Poate accesa fișiere din directorul tău personal"
 
-#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
+#: src/anduinos_store/flatpak_env.py:353 src/anduinos_store/flatpak_env.py:433
 msgid "Scoped folder access"
 msgstr "Acces limitat la foldere"
 
-#: src/anduinos_store/flatpak_env.py:333
+#: src/anduinos_store/flatpak_env.py:354
 msgid "Limited to specific user folders only"
 msgstr "Limitat doar la anumite foldere ale utilizatorului"
 
-#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
+#: src/anduinos_store/flatpak_env.py:362 src/anduinos_store/flatpak_env.py:442
 msgid "Sandboxed storage"
 msgstr "Stocare izolată"
 
-#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:363 src/anduinos_store/flatpak_env.py:443
 msgid "Only sees files you explicitly open via file picker"
 msgstr ""
 "Vede doar fișierele pe care le deschizi explicit din selectorul de fișiere"
 
-#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
+#: src/anduinos_store/flatpak_env.py:371 src/anduinos_store/flatpak_env.py:452
 msgid "Network access"
 msgstr "Acces la rețea"
 
-#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:372 src/anduinos_store/flatpak_env.py:453
 msgid "Can connect to the internet"
 msgstr "Se poate conecta la internet"
 
-#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
+#: src/anduinos_store/flatpak_env.py:380 src/anduinos_store/flatpak_env.py:461
 msgid "Offline sandbox"
 msgstr "Mediu izolat offline"
 
-#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:381 src/anduinos_store/flatpak_env.py:462
 msgid "No internet access requested"
 msgstr "Nu solicită acces la internet"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:434
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "Limitat la anumite foldere (%s)"
 
-#: src/anduinos_store/flatpak_env.py:450
+#: src/anduinos_store/flatpak_env.py:471
 msgid "Hardware & USB devices"
 msgstr "Hardware și dispozitive USB"
 
-#: src/anduinos_store/flatpak_env.py:451
+#: src/anduinos_store/flatpak_env.py:472
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "Poate accesa camere web, controllere, plăci de captură sau USB"
 
-#: src/anduinos_store/flatpak_env.py:459
+#: src/anduinos_store/flatpak_env.py:480
 msgid "GPU acceleration"
 msgstr "Accelerare GPU"
 
-#: src/anduinos_store/flatpak_env.py:460
+#: src/anduinos_store/flatpak_env.py:481
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "Folosește placa grafică pentru redare fluidă"
 
-#: src/anduinos_store/flatpak_env.py:469
+#: src/anduinos_store/flatpak_env.py:490
 msgid "Wayland display"
 msgstr "Afișare Wayland"
 
-#: src/anduinos_store/flatpak_env.py:470
+#: src/anduinos_store/flatpak_env.py:491
 msgid "Native isolated display protocol"
 msgstr "Protocol nativ izolat de afișare"
 
-#: src/anduinos_store/flatpak_env.py:478
+#: src/anduinos_store/flatpak_env.py:499
 msgid "Legacy X11 windowing"
 msgstr "Ferestre X11 vechi"
 
-#: src/anduinos_store/flatpak_env.py:479
+#: src/anduinos_store/flatpak_env.py:500
 msgid "Uses XWayland compatibility layer"
 msgstr "Folosește stratul de compatibilitate XWayland"
 
@@ -1519,10 +1519,6 @@ msgstr "%(downloads)s descărcări · %(verified)s verificate"
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s aplicații"
 
-#: src/anduinos_store/window.py:717
-msgid "No applications were returned by the configured remotes."
-msgstr "Sursele la distanță configurate nu au returnat nicio aplicație."
-
 #: src/anduinos_store/window.py:747
 msgid "Setting up Flathub catalog..."
 msgstr "Se configurează catalogul Flathub..."
@@ -1828,16 +1824,3 @@ msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr ""
 "Instalezi acest pachet Flatpak din %s în instalarea Flatpak a sistemului?"
-
-#~ msgid ""
-#~ "Companion integration connects here once the companion service is active."
-#~ msgstr ""
-#~ "Integrarea cu serviciul companion se conectează aici odată ce serviciul "
-#~ "este activ."
-
-#~ msgid "All Work & Office →"
-#~ msgstr "Toate din Muncă și birou →"
-
-#, python-format
-#~ msgid "%(pct)d%% · %(queued)d queued"
-#~ msgstr "%(pct)d%% · %(queued)d în coadă"

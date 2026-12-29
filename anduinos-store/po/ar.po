@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 11:10+0000\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS ar Team <anduin@aiursoft.com>\n"
@@ -501,97 +501,97 @@ msgstr "لم تتم تهيئة أي مستودعات Flatpak."
 msgid "Timed out while downloading the Flatpak catalog."
 msgstr "انتهت مهلة تنزيل دليل Flatpak."
 
-#: src/anduinos_store/flatpak_env.py:196
+#: src/anduinos_store/flatpak_env.py:217
 #, python-format
 msgid "Flatpak catalog sync failed (exit %d)."
 msgstr "فشلت مزامنة دليل Flatpak (رمز الخروج %d)."
 
-#: src/anduinos_store/flatpak_env.py:200
+#: src/anduinos_store/flatpak_env.py:221
 msgid "Could not download the Flathub catalog."
 msgstr "تعذّر تنزيل دليل Flathub."
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
+#: src/anduinos_store/flatpak_env.py:335 src/anduinos_store/flatpak_env.py:414
 msgid "Full system files"
 msgstr "كامل ملفات النظام"
 
-#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:336 src/anduinos_store/flatpak_env.py:415
 msgid "Can read or write files across your computer"
 msgstr "يمكنه قراءة الملفات وكتابتها في أنحاء حاسوبك"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
+#: src/anduinos_store/flatpak_env.py:344 src/anduinos_store/flatpak_env.py:423
 msgid "Home folder access"
 msgstr "الوصول إلى المجلد الرئيسي"
 
-#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:345 src/anduinos_store/flatpak_env.py:424
 msgid "Can access files inside your personal home directory"
 msgstr "يمكنه الوصول إلى الملفات داخل مجلدك الشخصي"
 
-#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
+#: src/anduinos_store/flatpak_env.py:353 src/anduinos_store/flatpak_env.py:433
 msgid "Scoped folder access"
 msgstr "وصول محدود للمجلدات"
 
-#: src/anduinos_store/flatpak_env.py:333
+#: src/anduinos_store/flatpak_env.py:354
 msgid "Limited to specific user folders only"
 msgstr "مقتصر على مجلدات مستخدم محددة فقط"
 
-#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
+#: src/anduinos_store/flatpak_env.py:362 src/anduinos_store/flatpak_env.py:442
 msgid "Sandboxed storage"
 msgstr "تخزين معزول"
 
-#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:363 src/anduinos_store/flatpak_env.py:443
 msgid "Only sees files you explicitly open via file picker"
 msgstr "يرى فقط الملفات التي تفتحها صراحةً عبر منتقي الملفات"
 
-#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
+#: src/anduinos_store/flatpak_env.py:371 src/anduinos_store/flatpak_env.py:452
 msgid "Network access"
 msgstr "الوصول إلى الشبكة"
 
-#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:372 src/anduinos_store/flatpak_env.py:453
 msgid "Can connect to the internet"
 msgstr "يمكنه الاتصال بالإنترنت"
 
-#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
+#: src/anduinos_store/flatpak_env.py:380 src/anduinos_store/flatpak_env.py:461
 msgid "Offline sandbox"
 msgstr "عزل دون اتصال"
 
-#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:381 src/anduinos_store/flatpak_env.py:462
 msgid "No internet access requested"
 msgstr "لا يطلب الاتصال بالإنترنت"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:434
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "مقتصر على مجلدات محددة (%s)"
 
-#: src/anduinos_store/flatpak_env.py:450
+#: src/anduinos_store/flatpak_env.py:471
 msgid "Hardware & USB devices"
 msgstr "العتاد وأجهزة USB"
 
-#: src/anduinos_store/flatpak_env.py:451
+#: src/anduinos_store/flatpak_env.py:472
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "يمكنه الوصول إلى الكاميرات ووحدات التحكم وبطاقات الالتقاط أو USB"
 
-#: src/anduinos_store/flatpak_env.py:459
+#: src/anduinos_store/flatpak_env.py:480
 msgid "GPU acceleration"
 msgstr "تسريع GPU"
 
-#: src/anduinos_store/flatpak_env.py:460
+#: src/anduinos_store/flatpak_env.py:481
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "يستخدم عتاد الرسوميات لعرض سلس"
 
-#: src/anduinos_store/flatpak_env.py:469
+#: src/anduinos_store/flatpak_env.py:490
 msgid "Wayland display"
 msgstr "عرض Wayland"
 
-#: src/anduinos_store/flatpak_env.py:470
+#: src/anduinos_store/flatpak_env.py:491
 msgid "Native isolated display protocol"
 msgstr "بروتوكول عرض أصلي معزول"
 
-#: src/anduinos_store/flatpak_env.py:478
+#: src/anduinos_store/flatpak_env.py:499
 msgid "Legacy X11 windowing"
 msgstr "نوافذ X11 التقليدية"
 
-#: src/anduinos_store/flatpak_env.py:479
+#: src/anduinos_store/flatpak_env.py:500
 msgid "Uses XWayland compatibility layer"
 msgstr "يستخدم طبقة التوافق XWayland"
 
@@ -1495,10 +1495,6 @@ msgstr "%(downloads)s تنزيل · %(verified)s موثّق"
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s تطبيق"
 
-#: src/anduinos_store/window.py:717
-msgid "No applications were returned by the configured remotes."
-msgstr "لم تُرجع المستودعات المهيّأة أي تطبيقات."
-
 #: src/anduinos_store/window.py:747
 msgid "Setting up Flathub catalog..."
 msgstr "جارٍ إعداد دليل Flathub..."
@@ -1792,14 +1788,3 @@ msgstr "تثبيت %s؟"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "هل تريد تثبيت حزمة Flatpak هذه من %s ضمن تثبيت Flatpak للنظام؟"
-
-#~ msgid ""
-#~ "Companion integration connects here once the companion service is active."
-#~ msgstr "يتصل التكامل المرافق هنا فور تنشيط الخدمة المرافقة."
-
-#~ msgid "All Work & Office →"
-#~ msgstr "كل العمل والمكتب ←"
-
-#, python-format
-#~ msgid "%(pct)d%% · %(queued)d queued"
-#~ msgstr "%(pct)d%% · في الانتظار: %(queued)d"

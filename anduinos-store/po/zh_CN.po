@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 11:10+0000\n"
+"POT-Creation-Date: 2026-12-29 12:29+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS zh_CN Team <anduin@aiursoft.com>\n"
@@ -501,97 +501,97 @@ msgstr "未配置 Flatpak 远程仓库。"
 msgid "Timed out while downloading the Flatpak catalog."
 msgstr "下载 Flatpak 目录超时。"
 
-#: src/anduinos_store/flatpak_env.py:196
+#: src/anduinos_store/flatpak_env.py:217
 #, python-format
 msgid "Flatpak catalog sync failed (exit %d)."
 msgstr "Flatpak 目录同步失败 (退出码 %d)。"
 
-#: src/anduinos_store/flatpak_env.py:200
+#: src/anduinos_store/flatpak_env.py:221
 msgid "Could not download the Flathub catalog."
 msgstr "无法下载 Flathub 目录。"
 
-#: src/anduinos_store/flatpak_env.py:314 src/anduinos_store/flatpak_env.py:393
+#: src/anduinos_store/flatpak_env.py:335 src/anduinos_store/flatpak_env.py:414
 msgid "Full system files"
 msgstr "全部系统文件"
 
-#: src/anduinos_store/flatpak_env.py:315 src/anduinos_store/flatpak_env.py:394
+#: src/anduinos_store/flatpak_env.py:336 src/anduinos_store/flatpak_env.py:415
 msgid "Can read or write files across your computer"
 msgstr "可读写计算机上的任意文件"
 
-#: src/anduinos_store/flatpak_env.py:323 src/anduinos_store/flatpak_env.py:402
+#: src/anduinos_store/flatpak_env.py:344 src/anduinos_store/flatpak_env.py:423
 msgid "Home folder access"
 msgstr "主目录访问权限"
 
-#: src/anduinos_store/flatpak_env.py:324 src/anduinos_store/flatpak_env.py:403
+#: src/anduinos_store/flatpak_env.py:345 src/anduinos_store/flatpak_env.py:424
 msgid "Can access files inside your personal home directory"
 msgstr "可访问个人主目录中的文件"
 
-#: src/anduinos_store/flatpak_env.py:332 src/anduinos_store/flatpak_env.py:412
+#: src/anduinos_store/flatpak_env.py:353 src/anduinos_store/flatpak_env.py:433
 msgid "Scoped folder access"
 msgstr "受限文件夹访问"
 
-#: src/anduinos_store/flatpak_env.py:333
+#: src/anduinos_store/flatpak_env.py:354
 msgid "Limited to specific user folders only"
 msgstr "仅限访问指定的用户文件夹"
 
-#: src/anduinos_store/flatpak_env.py:341 src/anduinos_store/flatpak_env.py:421
+#: src/anduinos_store/flatpak_env.py:362 src/anduinos_store/flatpak_env.py:442
 msgid "Sandboxed storage"
 msgstr "沙盒存储"
 
-#: src/anduinos_store/flatpak_env.py:342 src/anduinos_store/flatpak_env.py:422
+#: src/anduinos_store/flatpak_env.py:363 src/anduinos_store/flatpak_env.py:443
 msgid "Only sees files you explicitly open via file picker"
 msgstr "仅可见通过文件选择器明确打开的文件"
 
-#: src/anduinos_store/flatpak_env.py:350 src/anduinos_store/flatpak_env.py:431
+#: src/anduinos_store/flatpak_env.py:371 src/anduinos_store/flatpak_env.py:452
 msgid "Network access"
 msgstr "网络访问"
 
-#: src/anduinos_store/flatpak_env.py:351 src/anduinos_store/flatpak_env.py:432
+#: src/anduinos_store/flatpak_env.py:372 src/anduinos_store/flatpak_env.py:453
 msgid "Can connect to the internet"
 msgstr "可连接到互联网"
 
-#: src/anduinos_store/flatpak_env.py:359 src/anduinos_store/flatpak_env.py:440
+#: src/anduinos_store/flatpak_env.py:380 src/anduinos_store/flatpak_env.py:461
 msgid "Offline sandbox"
 msgstr "离线沙盒"
 
-#: src/anduinos_store/flatpak_env.py:360 src/anduinos_store/flatpak_env.py:441
+#: src/anduinos_store/flatpak_env.py:381 src/anduinos_store/flatpak_env.py:462
 msgid "No internet access requested"
 msgstr "未请求互联网访问权限"
 
-#: src/anduinos_store/flatpak_env.py:413
+#: src/anduinos_store/flatpak_env.py:434
 #, python-format
 msgid "Limited to specific folders (%s)"
 msgstr "仅限特定文件夹 (%s)"
 
-#: src/anduinos_store/flatpak_env.py:450
+#: src/anduinos_store/flatpak_env.py:471
 msgid "Hardware & USB devices"
 msgstr "硬件与 USB 设备"
 
-#: src/anduinos_store/flatpak_env.py:451
+#: src/anduinos_store/flatpak_env.py:472
 msgid "Can access webcams, controllers, capture cards, or USB"
 msgstr "可访问摄像头、游戏手柄、采集卡或 USB 设备"
 
-#: src/anduinos_store/flatpak_env.py:459
+#: src/anduinos_store/flatpak_env.py:480
 msgid "GPU acceleration"
 msgstr "显卡加速"
 
-#: src/anduinos_store/flatpak_env.py:460
+#: src/anduinos_store/flatpak_env.py:481
 msgid "Uses graphics hardware for smooth rendering"
 msgstr "使用图形硬件实现流畅渲染"
 
-#: src/anduinos_store/flatpak_env.py:469
+#: src/anduinos_store/flatpak_env.py:490
 msgid "Wayland display"
 msgstr "Wayland 显示"
 
-#: src/anduinos_store/flatpak_env.py:470
+#: src/anduinos_store/flatpak_env.py:491
 msgid "Native isolated display protocol"
 msgstr "原生隔离显示协议"
 
-#: src/anduinos_store/flatpak_env.py:478
+#: src/anduinos_store/flatpak_env.py:499
 msgid "Legacy X11 windowing"
 msgstr "传统 X11 窗口"
 
-#: src/anduinos_store/flatpak_env.py:479
+#: src/anduinos_store/flatpak_env.py:500
 msgid "Uses XWayland compatibility layer"
 msgstr "使用 XWayland 兼容层"
 
@@ -1488,10 +1488,6 @@ msgstr "%(downloads)s 次下载 · %(verified)s 个已验证"
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s 款应用"
 
-#: src/anduinos_store/window.py:717
-msgid "No applications were returned by the configured remotes."
-msgstr "已配置的远程仓库未返回任何应用。"
-
 #: src/anduinos_store/window.py:747
 msgid "Setting up Flathub catalog..."
 msgstr "正在设置 Flathub 目录…"
@@ -1781,14 +1777,3 @@ msgstr "确定安装 %s 吗？"
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr "是否将来自 %s 的此 Flatpak 软件包安装到系统 Flatpak 环境中？"
-
-#~ msgid ""
-#~ "Companion integration connects here once the companion service is active."
-#~ msgstr "配套服务启动后，此处将自动连接配套集成功能。"
-
-#~ msgid "All Work & Office →"
-#~ msgstr "全部办公效率 →"
-
-#, python-format
-#~ msgid "%(pct)d%% · %(queued)d queued"
-#~ msgstr "%(pct)d%% · %(queued)d 项排队中"
