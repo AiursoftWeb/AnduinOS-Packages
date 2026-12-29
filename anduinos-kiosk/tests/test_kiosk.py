@@ -905,6 +905,58 @@ class SystemOpsTests(unittest.TestCase):
         parsed = json.loads(out_buf.getvalue())
         self.assertTrue(parsed["pro_activated"])
 
+    def test_all_gettext_strings_present_in_pot_and_zh_cn(self) -> None:
+        import ast
+
+        pkg_root = Path(__file__).resolve().parents[1]
+        pot_text = (pkg_root / "po" / "anduinos-kiosk.pot").read_text(encoding="utf-8")
+        zh_text = (pkg_root / "po" / "zh_CN.po").read_text(encoding="utf-8")
+
+        entries: dict[str, str] = {}
+        cur_id: str | None = None
+        cur_str = ""
+        mode: str | None = None
+        for line in zh_text.splitlines():
+            if line.startswith('msgid "'):
+                if cur_id is not None:
+                    entries[cur_id] = cur_str
+                cur_id = ast.literal_eval(line[6:])
+                cur_str = ""
+                mode = "id"
+            elif line.startswith('msgstr "'):
+                cur_str = ast.literal_eval(line[7:])
+                mode = "str"
+            elif line.startswith('"') and mode == "id":
+                cur_id = (cur_id or "") + ast.literal_eval(line)
+            elif line.startswith('"') and mode == "str":
+                cur_str += ast.literal_eval(line)
+            elif not line.strip():
+                if cur_id is not None:
+                    entries[cur_id] = cur_str
+                cur_id = None
+                cur_str = ""
+                mode = None
+        if cur_id is not None:
+            entries[cur_id] = cur_str
+
+        missing = []
+        for py_path in sorted((pkg_root / "src").rglob("*.py")):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Name)
+                    and node.func.id in ("_", "N_")
+                    and node.args
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[0].value, str)
+                ):
+                    msg = node.args[0].value
+                    if not entries.get(msg, "").strip():
+                        missing.append(f"{py_path.name}:{node.lineno}: {msg!r}")
+        self.assertEqual(missing, [])
+        self.assertIn("activation is required to configure Kiosk Mode", pot_text)
+
 
 if __name__ == "__main__":
     unittest.main()
