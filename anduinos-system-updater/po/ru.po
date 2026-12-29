@@ -1,0 +1,103 @@
+# Russian translations for anduinos-system-updater package.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-system-updater package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-system-updater 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:41+0000\n"
+"PO-Revision-Date: 2026-12-29 07:45+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS ru Team <anduin@aiursoft.com>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/anduinos_system_updater/__init__.py:7
+#: src/anduinos_system_updater/notifier.py:239
+msgid "System Updates"
+msgstr "Обновления системы"
+
+#: src/anduinos_system_updater/notifier.py:62
+msgid "Restart Required to Complete Updates"
+msgstr "Для завершения обновлений требуется перезагрузка"
+
+#: src/anduinos_system_updater/notifier.py:63
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Обновления системы установлены. Перезагрузите компьютер, чтобы применить их."
+
+#: src/anduinos_system_updater/notifier.py:69
+msgid "System Updates Available"
+msgstr "Доступны обновления системы"
+
+#: src/anduinos_system_updater/notifier.py:74
+#, python-format
+msgid "1 security update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"Готово 1 обновление безопасности (%(size)s). Нажмите, чтобы просмотреть в "
+"Центре приложений."
+
+#: src/anduinos_system_updater/notifier.py:79
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security · %(size)s). Click "
+"to review in App Center."
+msgstr ""
+"Готово обновлений системы: %(count)d (безопасности: %(security)d · "
+"%(size)s). Нажмите, чтобы просмотреть в Центре приложений."
+
+#: src/anduinos_system_updater/notifier.py:84
+#, python-format
+msgid "1 system update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"Готово 1 обновление системы (%(size)s). Нажмите, чтобы просмотреть в Центре "
+"приложений."
+
+#: src/anduinos_system_updater/notifier.py:89
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(size)s). Click to review in App Center."
+msgstr ""
+"Готово обновлений системы: %(count)d (%(size)s). Нажмите, чтобы просмотреть "
+"в Центре приложений."
+
+#: src/anduinos_system_updater/notifier.py:94
+msgid ""
+"1 security update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"Готово 1 обновление безопасности. Выполните 'sudo apt upgrade' в Терминале "
+"для установки."
+
+#: src/anduinos_system_updater/notifier.py:97
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security). Run 'sudo apt "
+"upgrade' in Terminal to install."
+msgstr ""
+"Готово обновлений системы: %(count)d (безопасности: %(security)d). Выполните "
+"'sudo apt upgrade' в Терминале для установки."
+
+#: src/anduinos_system_updater/notifier.py:101
+msgid ""
+"1 system update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"Готово 1 обновление системы. Выполните 'sudo apt upgrade' в Терминале для "
+"установки."
+
+#: src/anduinos_system_updater/notifier.py:104
+#, python-format
+msgid ""
+"%(count)d system updates are ready. Run 'sudo apt upgrade' in Terminal to "
+"install."
+msgstr ""
+"Готово обновлений системы: %(count)d. Выполните 'sudo apt upgrade' в "
+"Терминале для установки."
+
+#: src/anduinos_system_updater/notifier.py:172
+msgid "View Updates"
+msgstr "Посмотреть обновления"

@@ -1,0 +1,104 @@
+# Portuguese translations for anduinos-system-updater package.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-system-updater package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-system-updater 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:41+0000\n"
+"PO-Revision-Date: 2026-12-29 07:41+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/anduinos_system_updater/__init__.py:7
+#: src/anduinos_system_updater/notifier.py:239
+msgid "System Updates"
+msgstr "Atualizações do sistema"
+
+#: src/anduinos_system_updater/notifier.py:62
+msgid "Restart Required to Complete Updates"
+msgstr "É necessário reiniciar para concluir as atualizações"
+
+#: src/anduinos_system_updater/notifier.py:63
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Foram instaladas atualizações do sistema. Reinicie o computador para as "
+"aplicar."
+
+#: src/anduinos_system_updater/notifier.py:69
+msgid "System Updates Available"
+msgstr "Atualizações do sistema disponíveis"
+
+#: src/anduinos_system_updater/notifier.py:74
+#, python-format
+msgid "1 security update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 atualização de segurança está pronta (%(size)s). Clique para rever no "
+"Centro de Aplicações."
+
+#: src/anduinos_system_updater/notifier.py:79
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security · %(size)s). Click "
+"to review in App Center."
+msgstr ""
+"%(count)d atualizações do sistema estão prontas (%(security)d de segurança · "
+"%(size)s). Clique para rever no Centro de Aplicações."
+
+#: src/anduinos_system_updater/notifier.py:84
+#, python-format
+msgid "1 system update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 atualização do sistema está pronta (%(size)s). Clique para rever no Centro "
+"de Aplicações."
+
+#: src/anduinos_system_updater/notifier.py:89
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(size)s). Click to review in App Center."
+msgstr ""
+"%(count)d atualizações do sistema estão prontas (%(size)s). Clique para rever "
+"no Centro de Aplicações."
+
+#: src/anduinos_system_updater/notifier.py:94
+msgid ""
+"1 security update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 atualização de segurança está pronta. Execute 'sudo apt upgrade' no "
+"Terminal para instalar."
+
+#: src/anduinos_system_updater/notifier.py:97
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security). Run 'sudo apt "
+"upgrade' in Terminal to install."
+msgstr ""
+"%(count)d atualizações do sistema estão prontas (%(security)d de segurança). "
+"Execute 'sudo apt upgrade' no Terminal para instalar."
+
+#: src/anduinos_system_updater/notifier.py:101
+msgid ""
+"1 system update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 atualização do sistema está pronta. Execute 'sudo apt upgrade' no Terminal "
+"para instalar."
+
+#: src/anduinos_system_updater/notifier.py:104
+#, python-format
+msgid ""
+"%(count)d system updates are ready. Run 'sudo apt upgrade' in Terminal to "
+"install."
+msgstr ""
+"%(count)d atualizações do sistema estão prontas. Execute 'sudo apt upgrade' "
+"no Terminal para instalar."
+
+#: src/anduinos_system_updater/notifier.py:172
+msgid "View Updates"
+msgstr "Ver atualizações"

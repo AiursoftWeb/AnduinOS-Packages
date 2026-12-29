@@ -1,0 +1,11 @@
+[Unit]
+Description=AnduinOS System Updater — Refresh APT Package Lists
+Documentation=https://www.anduinos.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/usr/bin/anduinos-system-updater --refresh-cache

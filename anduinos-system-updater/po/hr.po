@@ -1,0 +1,104 @@
+# Croatian translations for anduinos-system-updater package.
+# Copyright (C) 2026 AnduinOS Team
+# This file is distributed under the same license as the anduinos-system-updater package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-system-updater 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 07:41+0000\n"
+"PO-Revision-Date: 2026-12-29 07:45+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: AnduinOS hr Team <anduin@aiursoft.com>\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/anduinos_system_updater/__init__.py:7
+#: src/anduinos_system_updater/notifier.py:239
+msgid "System Updates"
+msgstr "Ažuriranja sustava"
+
+#: src/anduinos_system_updater/notifier.py:62
+msgid "Restart Required to Complete Updates"
+msgstr "Potrebno je ponovno pokretanje za dovršetak ažuriranja"
+
+#: src/anduinos_system_updater/notifier.py:63
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Ažuriranja sustava su instalirana. Ponovno pokrenite računalo kako biste ih "
+"primijenili."
+
+#: src/anduinos_system_updater/notifier.py:69
+msgid "System Updates Available"
+msgstr "Dostupna su ažuriranja sustava"
+
+#: src/anduinos_system_updater/notifier.py:74
+#, python-format
+msgid "1 security update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 sigurnosno ažuriranje je spremno (%(size)s). Kliknite za pregled u Centru "
+"aplikacija."
+
+#: src/anduinos_system_updater/notifier.py:79
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security · %(size)s). Click "
+"to review in App Center."
+msgstr ""
+"Spremna ažuriranja sustava: %(count)d (sigurnosna: %(security)d · %(size)s). "
+"Kliknite za pregled u Centru aplikacija."
+
+#: src/anduinos_system_updater/notifier.py:84
+#, python-format
+msgid "1 system update is ready (%(size)s). Click to review in App Center."
+msgstr ""
+"1 ažuriranje sustava je spremno (%(size)s). Kliknite za pregled u Centru "
+"aplikacija."
+
+#: src/anduinos_system_updater/notifier.py:89
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(size)s). Click to review in App Center."
+msgstr ""
+"Spremna ažuriranja sustava: %(count)d (%(size)s). Kliknite za pregled u "
+"Centru aplikacija."
+
+#: src/anduinos_system_updater/notifier.py:94
+msgid ""
+"1 security update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 sigurnosno ažuriranje je spremno. Pokrenite 'sudo apt upgrade' u "
+"Terminalu za instalaciju."
+
+#: src/anduinos_system_updater/notifier.py:97
+#, python-format
+msgid ""
+"%(count)d system updates are ready (%(security)d security). Run 'sudo apt "
+"upgrade' in Terminal to install."
+msgstr ""
+"Spremna ažuriranja sustava: %(count)d (sigurnosna: %(security)d). Pokrenite "
+"'sudo apt upgrade' u Terminalu za instalaciju."
+
+#: src/anduinos_system_updater/notifier.py:101
+msgid ""
+"1 system update is ready. Run 'sudo apt upgrade' in Terminal to install."
+msgstr ""
+"1 ažuriranje sustava je spremno. Pokrenite 'sudo apt upgrade' u Terminalu za "
+"instalaciju."
+
+#: src/anduinos_system_updater/notifier.py:104
+#, python-format
+msgid ""
+"%(count)d system updates are ready. Run 'sudo apt upgrade' in Terminal to "
+"install."
+msgstr ""
+"Spremna ažuriranja sustava: %(count)d. Pokrenite 'sudo apt upgrade' u "
+"Terminalu za instalaciju."
+
+#: src/anduinos_system_updater/notifier.py:172
+msgid "View Updates"
+msgstr "Prikaži ažuriranja"

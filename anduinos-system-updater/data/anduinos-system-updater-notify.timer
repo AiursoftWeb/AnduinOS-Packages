@@ -1,0 +1,11 @@
+[Unit]
+Description=AnduinOS System Updater — Desktop Session Update Notification Timer
+After=graphical-session.target
+
+[Timer]
+OnStartupSec=4min
+OnUnitActiveSec=6h
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

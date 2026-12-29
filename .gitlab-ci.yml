@@ -945,3 +945,10 @@ anduinos-apt-apps-manager:
     - test-all
   variables:
     PACKAGE_DIR: anduinos-apt-apps-manager
+
+anduinos-system-updater:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-system-updater
