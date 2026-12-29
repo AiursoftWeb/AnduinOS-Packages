@@ -1,0 +1,283 @@
+# Korean translations for anduinos-apt-apps-manager.
+# Copyright (C) 2026 AnduinOS contributors
+# This file is distributed under the same license as the anduinos-apt-apps-manager package.
+# AnduinOS Team <anduin@aiursoft.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-apt-apps-manager 0.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 04:36+0000\n"
+"PO-Revision-Date: 2026-12-29 04:36+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/anduinos_apt_apps_manager/catalog.py:55
+#, python-format
+msgid "Required by %s. Removing it would break core desktop components."
+msgstr "%s에서 필요합니다. 제거하면 핵심 데스크톱 구성 요소가 손상됩니다."
+
+#: src/anduinos_apt_apps_manager/catalog.py:56
+#: src/anduinos_apt_apps_manager/window.py:765
+#: src/anduinos_apt_apps_manager/window.py:874
+msgid ""
+"Built-in core system component. Protected to keep your desktop working "
+"safely."
+msgstr ""
+"기본 제공 핵심 시스템 구성 요소입니다. 데스크톱을 안전하게 유지하기 위해 보호"
+"됩니다."
+
+#: src/anduinos_apt_apps_manager/catalog.py:389
+msgid "Invalid package name."
+msgstr "올바르지 않은 패키지 이름입니다."
+
+#: src/anduinos_apt_apps_manager/catalog.py:413
+#, python-format
+msgid "Package '%s' is not currently installed."
+msgstr "'%s' 패키지가 현재 설치되어 있지 않습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:117
+#: src/anduinos_apt_apps_manager/window.py:168
+#: src/anduinos_apt_apps_manager/window.py:1138
+msgid "System Apps"
+msgstr "시스템 앱"
+
+#: src/anduinos_apt_apps_manager/window.py:174
+msgid "Back to System Apps"
+msgstr "시스템 앱으로 돌아가기"
+
+#: src/anduinos_apt_apps_manager/window.py:182
+#: src/anduinos_apt_apps_manager/window.py:413
+#: src/anduinos_apt_apps_manager/window.py:1224
+msgid "All System Apps"
+msgstr "모든 시스템 앱"
+
+#: src/anduinos_apt_apps_manager/window.py:233
+msgid "A system snapshot is saved automatically before uninstalling."
+msgstr "설치를 제거하기 전에 시스템 스냅샷이 자동으로 저장됩니다."
+
+#: src/anduinos_apt_apps_manager/window.py:272
+#: src/anduinos_apt_apps_manager/window.py:319
+#: src/anduinos_apt_apps_manager/window.py:1310
+#: src/anduinos_apt_apps_manager/window.py:1352
+msgid "Please wait until the removal finishes."
+msgstr "제거가 완료될 때까지 기다려 주세요."
+
+#: src/anduinos_apt_apps_manager/window.py:364
+#: src/anduinos_apt_apps_manager/window.py:509
+msgid "Loading system apps…"
+msgstr "시스템 앱 불러오는 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:375
+msgid "Search system apps…"
+msgstr "시스템 앱 검색…"
+
+#: src/anduinos_apt_apps_manager/window.py:383
+msgid "All"
+msgstr "전체"
+
+#: src/anduinos_apt_apps_manager/window.py:388
+msgid "Removable"
+msgstr "제거 가능"
+
+#: src/anduinos_apt_apps_manager/window.py:393
+#: src/anduinos_apt_apps_manager/window.py:596
+msgid "Protected"
+msgstr "보호됨"
+
+#: src/anduinos_apt_apps_manager/window.py:410
+msgid "Application Not Found"
+msgstr "애플리케이션을 찾을 수 없음"
+
+#: src/anduinos_apt_apps_manager/window.py:411
+msgid "This system application is not installed or is not managed by APT."
+msgstr ""
+"이 시스템 애플리케이션은 설치되어 있지 않거나 APT에서 관리되지 않습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:465
+#: src/anduinos_apt_apps_manager/window.py:805
+#: src/anduinos_apt_apps_manager/window.py:1179
+msgid "Details"
+msgstr "세부 정보"
+
+#: src/anduinos_apt_apps_manager/window.py:537
+#, python-format
+msgid "All (%d)"
+msgstr "전체 (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:538
+#, python-format
+msgid "Removable (%d)"
+msgstr "제거 가능 (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:539
+#, python-format
+msgid "Protected (%d)"
+msgstr "보호됨 (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:572
+msgid "No Matching Apps"
+msgstr "일치하는 앱 없음"
+
+#: src/anduinos_apt_apps_manager/window.py:573
+msgid "Try a different search term or filter."
+msgstr "다른 검색어나 필터를 사용해 보세요."
+
+#: src/anduinos_apt_apps_manager/window.py:624
+msgid "Inspecting application…"
+msgstr "애플리케이션 검사 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:700
+msgid "Remove"
+msgstr "제거"
+
+#: src/anduinos_apt_apps_manager/window.py:750
+msgid "Protected System Component"
+msgstr "보호된 시스템 구성 요소"
+
+#: src/anduinos_apt_apps_manager/window.py:778
+#, python-format
+msgid "Uninstalling this application will also remove %d dependent package(s)."
+msgstr ""
+"이 애플리케이션의 설치를 제거하면 의존 패키지 %d개도 함께 제거됩니다."
+
+#: src/anduinos_apt_apps_manager/window.py:789
+msgid "Package"
+msgstr "패키지"
+
+#: src/anduinos_apt_apps_manager/window.py:793
+#: src/anduinos_apt_apps_manager/window.py:827
+msgid "Maintainer"
+msgstr "메인테이너"
+
+#: src/anduinos_apt_apps_manager/window.py:797
+msgid "Also Removes"
+msgstr "함께 제거됨"
+
+#: src/anduinos_apt_apps_manager/window.py:798
+#, python-format
+msgid "%d packages"
+msgstr "패키지 %d개"
+
+#: src/anduinos_apt_apps_manager/window.py:821
+msgid "Section"
+msgstr "섹션"
+
+#: src/anduinos_apt_apps_manager/window.py:823
+msgid "Architecture"
+msgstr "아키텍처"
+
+#: src/anduinos_apt_apps_manager/window.py:825
+msgid "Installed size"
+msgstr "설치 크기"
+
+#: src/anduinos_apt_apps_manager/window.py:856
+msgid "Open"
+msgstr "열기"
+
+#: src/anduinos_apt_apps_manager/window.py:864
+#: src/anduinos_apt_apps_manager/window.py:915
+msgid "Uninstall"
+msgstr "설치 제거"
+
+#: src/anduinos_apt_apps_manager/window.py:894
+msgid "Could not launch application."
+msgstr "애플리케이션을 실행할 수 없습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:902
+#, python-format
+msgid ""
+"Uninstalling %(app)s will also remove %(count)d dependent package(s). A "
+"system snapshot will be saved automatically beforehand."
+msgstr ""
+"%(app)s 설치를 제거하면 의존 패키지 %(count)d개도 함께 제거됩니다. 그 전에 시"
+"스템 스냅샷이 자동으로 저장됩니다."
+
+#: src/anduinos_apt_apps_manager/window.py:907
+#, python-format
+msgid ""
+"%s will be removed from this computer. A system snapshot will be saved "
+"automatically beforehand."
+msgstr ""
+"이 컴퓨터에서 %s 설치가 제거됩니다. 그 전에 시스템 스냅샷이 자동으로 저장됩니"
+"다."
+
+#: src/anduinos_apt_apps_manager/window.py:911
+#, python-format
+msgid "Uninstall %s?"
+msgstr "%s 설치를 제거하시겠습니까?"
+
+#: src/anduinos_apt_apps_manager/window.py:914
+#: src/anduinos_apt_apps_manager/window.py:981
+msgid "Cancel"
+msgstr "취소"
+
+#: src/anduinos_apt_apps_manager/window.py:926
+msgid "Privileged removal helper is not installed yet."
+msgstr "권한 상승 제거 도우미가 아직 설치되지 않았습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:1009
+msgid "Cancelling…"
+msgstr "취소 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1025
+msgid "Waiting for authentication…"
+msgstr "인증 대기 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1064
+msgid "Waiting for another package operation…"
+msgstr "다른 패키지 작업 대기 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1074
+msgid "Saving system snapshot…"
+msgstr "시스템 스냅샷 저장 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1081
+msgid "Checking system dependencies…"
+msgstr "시스템 의존성 확인 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1084
+msgid "Finishing up…"
+msgstr "마무리 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1087
+#, python-format
+msgid "Removing %s…"
+msgstr "%s 제거 중…"
+
+#: src/anduinos_apt_apps_manager/window.py:1148
+msgid "Uninstalled"
+msgstr "설치 제거됨"
+
+#: src/anduinos_apt_apps_manager/window.py:1150
+msgid "System snapshot saved"
+msgstr "시스템 스냅샷 저장됨"
+
+#: src/anduinos_apt_apps_manager/window.py:1154
+msgid "Removal Failed"
+msgstr "제거 실패"
+
+#: src/anduinos_apt_apps_manager/window.py:1162
+msgid "Administrator authentication failed."
+msgstr "관리자 인증에 실패했습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:1164
+msgid "The application could not be uninstalled."
+msgstr "애플리케이션의 설치를 제거할 수 없습니다."
+
+#: src/anduinos_apt_apps_manager/window.py:1217
+msgid "Done"
+msgstr "완료"
+
+#: src/anduinos_apt_apps_manager/window.py:1230
+msgid "Try Again"
+msgstr "다시 시도"
+
+#: src/anduinos_apt_apps_manager/window.py:1237
+msgid "Close"
+msgstr "닫기"

@@ -937,3 +937,10 @@ anduinos-deb-installer:
     - test-all
   variables:
     PACKAGE_DIR: anduinos-deb-installer
+
+anduinos-apt-apps-manager:
+  extends: .publish
+  needs:
+    - test-all
+  variables:
+    PACKAGE_DIR: anduinos-apt-apps-manager

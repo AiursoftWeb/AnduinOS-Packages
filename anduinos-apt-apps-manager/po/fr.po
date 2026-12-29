@@ -1,0 +1,288 @@
+# French translations for anduinos-apt-apps-manager.
+# Copyright (C) 2026 AnduinOS contributors
+# This file is distributed under the same license as the anduinos-apt-apps-manager package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: anduinos-apt-apps-manager 0.1.0\n"
+"Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
+"POT-Creation-Date: 2026-12-29 04:36+0000\n"
+"PO-Revision-Date: 2026-12-29 04:36+0000\n"
+"Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
+"Language-Team: French <anduin@aiursoft.com>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/anduinos_apt_apps_manager/catalog.py:55
+#, python-format
+msgid "Required by %s. Removing it would break core desktop components."
+msgstr ""
+"Requis par %s. Sa suppression endommagerait des composants essentiels du "
+"bureau."
+
+#: src/anduinos_apt_apps_manager/catalog.py:56
+#: src/anduinos_apt_apps_manager/window.py:765
+#: src/anduinos_apt_apps_manager/window.py:874
+msgid ""
+"Built-in core system component. Protected to keep your desktop working "
+"safely."
+msgstr ""
+"Composant système essentiel intégré. Protégé pour garantir le bon "
+"fonctionnement de votre bureau."
+
+#: src/anduinos_apt_apps_manager/catalog.py:389
+msgid "Invalid package name."
+msgstr "Nom de paquet non valide."
+
+#: src/anduinos_apt_apps_manager/catalog.py:413
+#, python-format
+msgid "Package '%s' is not currently installed."
+msgstr "Le paquet « %s » n’est actuellement pas installé."
+
+#: src/anduinos_apt_apps_manager/window.py:117
+#: src/anduinos_apt_apps_manager/window.py:168
+#: src/anduinos_apt_apps_manager/window.py:1138
+msgid "System Apps"
+msgstr "Applications système"
+
+#: src/anduinos_apt_apps_manager/window.py:174
+msgid "Back to System Apps"
+msgstr "Retour aux applications système"
+
+#: src/anduinos_apt_apps_manager/window.py:182
+#: src/anduinos_apt_apps_manager/window.py:413
+#: src/anduinos_apt_apps_manager/window.py:1224
+msgid "All System Apps"
+msgstr "Toutes les applications système"
+
+#: src/anduinos_apt_apps_manager/window.py:233
+msgid "A system snapshot is saved automatically before uninstalling."
+msgstr ""
+"Un instantané du système est enregistré automatiquement avant la "
+"désinstallation."
+
+#: src/anduinos_apt_apps_manager/window.py:272
+#: src/anduinos_apt_apps_manager/window.py:319
+#: src/anduinos_apt_apps_manager/window.py:1310
+#: src/anduinos_apt_apps_manager/window.py:1352
+msgid "Please wait until the removal finishes."
+msgstr "Veuillez patienter jusqu’à la fin de la suppression."
+
+#: src/anduinos_apt_apps_manager/window.py:364
+#: src/anduinos_apt_apps_manager/window.py:509
+msgid "Loading system apps…"
+msgstr "Chargement des applications système…"
+
+#: src/anduinos_apt_apps_manager/window.py:375
+msgid "Search system apps…"
+msgstr "Rechercher des applications système…"
+
+#: src/anduinos_apt_apps_manager/window.py:383
+msgid "All"
+msgstr "Toutes"
+
+#: src/anduinos_apt_apps_manager/window.py:388
+msgid "Removable"
+msgstr "Supprimables"
+
+#: src/anduinos_apt_apps_manager/window.py:393
+#: src/anduinos_apt_apps_manager/window.py:596
+msgid "Protected"
+msgstr "Protégée"
+
+#: src/anduinos_apt_apps_manager/window.py:410
+msgid "Application Not Found"
+msgstr "Application introuvable"
+
+#: src/anduinos_apt_apps_manager/window.py:411
+msgid "This system application is not installed or is not managed by APT."
+msgstr ""
+"Cette application système n’est pas installée ou n’est pas gérée par APT."
+
+#: src/anduinos_apt_apps_manager/window.py:465
+#: src/anduinos_apt_apps_manager/window.py:805
+#: src/anduinos_apt_apps_manager/window.py:1179
+msgid "Details"
+msgstr "Détails"
+
+#: src/anduinos_apt_apps_manager/window.py:537
+#, python-format
+msgid "All (%d)"
+msgstr "Toutes (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:538
+#, python-format
+msgid "Removable (%d)"
+msgstr "Supprimables (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:539
+#, python-format
+msgid "Protected (%d)"
+msgstr "Protégées (%d)"
+
+#: src/anduinos_apt_apps_manager/window.py:572
+msgid "No Matching Apps"
+msgstr "Aucune application correspondante"
+
+#: src/anduinos_apt_apps_manager/window.py:573
+msgid "Try a different search term or filter."
+msgstr "Essayez un autre terme de recherche ou un autre filtre."
+
+#: src/anduinos_apt_apps_manager/window.py:624
+msgid "Inspecting application…"
+msgstr "Analyse de l’application…"
+
+#: src/anduinos_apt_apps_manager/window.py:700
+msgid "Remove"
+msgstr "Supprimer"
+
+#: src/anduinos_apt_apps_manager/window.py:750
+msgid "Protected System Component"
+msgstr "Composant système protégé"
+
+#: src/anduinos_apt_apps_manager/window.py:778
+#, python-format
+msgid "Uninstalling this application will also remove %d dependent package(s)."
+msgstr ""
+"La désinstallation de cette application supprimera également %d paquet(s) "
+"dépendant(s)."
+
+#: src/anduinos_apt_apps_manager/window.py:789
+msgid "Package"
+msgstr "Paquet"
+
+#: src/anduinos_apt_apps_manager/window.py:793
+#: src/anduinos_apt_apps_manager/window.py:827
+msgid "Maintainer"
+msgstr "Responsable"
+
+#: src/anduinos_apt_apps_manager/window.py:797
+msgid "Also Removes"
+msgstr "Supprime également"
+
+#: src/anduinos_apt_apps_manager/window.py:798
+#, python-format
+msgid "%d packages"
+msgstr "%d paquets"
+
+#: src/anduinos_apt_apps_manager/window.py:821
+msgid "Section"
+msgstr "Section"
+
+#: src/anduinos_apt_apps_manager/window.py:823
+msgid "Architecture"
+msgstr "Architecture"
+
+#: src/anduinos_apt_apps_manager/window.py:825
+msgid "Installed size"
+msgstr "Taille installée"
+
+#: src/anduinos_apt_apps_manager/window.py:856
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/anduinos_apt_apps_manager/window.py:864
+#: src/anduinos_apt_apps_manager/window.py:915
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+#: src/anduinos_apt_apps_manager/window.py:894
+msgid "Could not launch application."
+msgstr "Impossible de lancer l’application."
+
+#: src/anduinos_apt_apps_manager/window.py:902
+#, python-format
+msgid ""
+"Uninstalling %(app)s will also remove %(count)d dependent package(s). A "
+"system snapshot will be saved automatically beforehand."
+msgstr ""
+"La désinstallation de %(app)s supprimera également %(count)d paquet(s) "
+"dépendant(s). Un instantané du système sera enregistré automatiquement au "
+"préalable."
+
+#: src/anduinos_apt_apps_manager/window.py:907
+#, python-format
+msgid ""
+"%s will be removed from this computer. A system snapshot will be saved "
+"automatically beforehand."
+msgstr ""
+"L’application %s sera supprimée de cet ordinateur. Un instantané du système "
+"sera enregistré automatiquement au préalable."
+
+#: src/anduinos_apt_apps_manager/window.py:911
+#, python-format
+msgid "Uninstall %s?"
+msgstr "Désinstaller %s ?"
+
+#: src/anduinos_apt_apps_manager/window.py:914
+#: src/anduinos_apt_apps_manager/window.py:981
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/anduinos_apt_apps_manager/window.py:926
+msgid "Privileged removal helper is not installed yet."
+msgstr "L’assistant de suppression privilégiée n’est pas encore installé."
+
+#: src/anduinos_apt_apps_manager/window.py:1009
+msgid "Cancelling…"
+msgstr "Annulation…"
+
+#: src/anduinos_apt_apps_manager/window.py:1025
+msgid "Waiting for authentication…"
+msgstr "En attente d’authentification…"
+
+#: src/anduinos_apt_apps_manager/window.py:1064
+msgid "Waiting for another package operation…"
+msgstr "En attente d’une autre opération sur les paquets…"
+
+#: src/anduinos_apt_apps_manager/window.py:1074
+msgid "Saving system snapshot…"
+msgstr "Enregistrement de l’instantané du système…"
+
+#: src/anduinos_apt_apps_manager/window.py:1081
+msgid "Checking system dependencies…"
+msgstr "Vérification des dépendances du système…"
+
+#: src/anduinos_apt_apps_manager/window.py:1084
+msgid "Finishing up…"
+msgstr "Finalisation…"
+
+#: src/anduinos_apt_apps_manager/window.py:1087
+#, python-format
+msgid "Removing %s…"
+msgstr "Suppression de %s…"
+
+#: src/anduinos_apt_apps_manager/window.py:1148
+msgid "Uninstalled"
+msgstr "Désinstallée"
+
+#: src/anduinos_apt_apps_manager/window.py:1150
+msgid "System snapshot saved"
+msgstr "Instantané du système enregistré"
+
+#: src/anduinos_apt_apps_manager/window.py:1154
+msgid "Removal Failed"
+msgstr "Échec de la suppression"
+
+#: src/anduinos_apt_apps_manager/window.py:1162
+msgid "Administrator authentication failed."
+msgstr "L’authentification administrateur a échoué."
+
+#: src/anduinos_apt_apps_manager/window.py:1164
+msgid "The application could not be uninstalled."
+msgstr "L’application n’a pas pu être désinstallée."
+
+#: src/anduinos_apt_apps_manager/window.py:1217
+msgid "Done"
+msgstr "Terminé"
+
+#: src/anduinos_apt_apps_manager/window.py:1230
+msgid "Try Again"
+msgstr "Réessayer"
+
+#: src/anduinos_apt_apps_manager/window.py:1237
+msgid "Close"
+msgstr "Fermer"

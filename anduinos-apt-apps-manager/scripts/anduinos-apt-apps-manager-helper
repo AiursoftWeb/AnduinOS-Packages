@@ -1,0 +1,7 @@
+#!/usr/bin/python3 -I
+"""Privileged Polkit entry point for `anduinos-apt-apps-manager` (isolated Python mode `-I`)."""
+
+from anduinos_apt_apps_manager.privileged import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

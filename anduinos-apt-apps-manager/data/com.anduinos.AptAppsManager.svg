@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b7cfa"/>
+      <stop offset="55%" stop-color="#3b5bdb"/>
+      <stop offset="100%" stop-color="#273e9e"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#dce7ff" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="16" width="108" height="102" rx="26" fill="#1a2c70"/>
+  <rect x="10" y="10" width="108" height="102" rx="26" fill="url(#bg)"/>
+  <rect x="10" y="10" width="108" height="102" rx="26" fill="url(#sheen)"/>
+  <rect x="11" y="11" width="106" height="100" rx="25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- 2x2 Frosted System App Tiles -->
+  <rect x="30" y="30" width="28" height="28" rx="8" fill="url(#tile)"/>
+  <rect x="66" y="30" width="28" height="28" rx="8" fill="#ffffff" fill-opacity="0.72"/>
+  <rect x="30" y="66" width="28" height="28" rx="8" fill="#ffffff" fill-opacity="0.72"/>
+  <rect x="66" y="66" width="28" height="28" rx="8" fill="#c7d8ff" fill-opacity="0.45"/>
+  <!-- Protective System Shield Accent Badge -->
+  <circle cx="90" cy="86" r="18" fill="#1a2c70" fill-opacity="0.92"/>
+  <circle cx="90" cy="86" r="16" fill="#38bdf8"/>
+  <path d="M90 75 L99 79 V86 C99 91.5 95 95.3 90 97 C85 95.3 81 91.5 81 86 V79 Z" fill="#0c2b44"/>
+  <path d="M86.2 86.2 L89 89 L94.2 83.2" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

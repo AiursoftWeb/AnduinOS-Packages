@@ -1,0 +1,64 @@
+<Project Sdk="Aiursoft.Apkg.Sdk">
+  <PropertyGroup>
+    <PackageName>anduinos-apt-apps-manager</PackageName>
+    <PackageVersion>0.1.0-1+$(SuiteShortName)</PackageVersion>
+    <Maintainer>AnduinOS Team &lt;anduin@aiursoft.com&gt;</Maintainer>
+    <PackageDescription>AnduinOS System Apps Manager — a fast, zero-daemon GTK4/Libadwaita manager for viewing and safely uninstalling installed APT desktop applications with core-system protection guards.</PackageDescription>
+    <Section>utils</Section>
+    <PackageHomepage>https://www.anduinos.com</PackageHomepage>
+    <RepositoryUrl>https://github.com/AiursoftWeb/AnduinOS-Packages</RepositoryUrl>
+    <LicenseType>GPL-3.0</LicenseType>
+    <AppStreamDeveloperName>AnduinOS Team</AppStreamDeveloperName>
+    <AppStreamMetadataLicense>CC0-1.0</AppStreamMetadataLicense>
+    <TargetDistro>anduinos</TargetDistro>
+    <TargetSuites>resolute-addon stonking-addon</TargetSuites>
+    <TargetArchitectures>all</TargetArchitectures>
+    <Component>main</Component>
+    <SuiteShortNameMap>resolute-addon=resolute stonking-addon=stonking</SuiteShortNameMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DependencyCheckSource Url="https://mirror.aiursoft.com/ubuntu" SuiteMap="resolute-addon=resolute stonking-addon=stonking" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Dependency Include="python3" />
+    <Dependency Include="python3-apt" />
+    <Dependency Include="python3-gi" />
+    <Dependency Include="gir1.2-gtk-4.0" />
+    <Dependency Include="gir1.2-adw-1" />
+    <Dependency Include="apt" />
+    <Dependency Include="dpkg" />
+    <Dependency Include="pkexec" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrebuildCommand Run="sh -n scripts/postinst.sh" />
+    <PrebuildCommand Run="sh -n scripts/prerm.sh" />
+    <PrebuildCommand Run="bash compile-locales.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <IncludeScript Include="src/anduinos-apt-apps-manager" Target="/usr/bin/anduinos-apt-apps-manager" />
+    <IncludeScript Include="scripts/anduinos-apt-apps-manager-helper" Target="/usr/libexec/anduinos-apt-apps-manager-helper" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/__init__.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/__init__.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/i18n.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/i18n.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/models.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/models.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/catalog.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/catalog.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/privileged.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/privileged.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/runner.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/runner.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/theme.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/theme.py" Mode="644" />
+    <IncludeFile Include="src/anduinos_apt_apps_manager/window.py" Target="/usr/lib/python3/dist-packages/anduinos_apt_apps_manager/window.py" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AptAppsManager.svg" Target="/usr/share/icons/hicolor/scalable/apps/com.anduinos.AptAppsManager.svg" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AptAppsManager.desktop" Target="/usr/share/applications/com.anduinos.AptAppsManager.desktop" Mode="644" />
+    <IncludeFile Include="data/com.anduinos.AptAppsManager.policy" Target="/usr/share/polkit-1/actions/com.anduinos.AptAppsManager.policy" Mode="644" />
+    <IncludeFolder Include="locale" Target="/usr/share/locale" />
+    <PostInstallScript Include="scripts/postinst.sh" />
+    <PreRemoveScript Include="scripts/prerm.sh" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TestCommand Name="source" Profile="anduinos-package-release-test" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C python3 -m unittest discover -s tests -p 'test_*.py' -v" TimeoutSeconds="300" />
+    <TestCommand Name="gui" Profile="gui" Run="PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src LANGUAGE=C GSETTINGS_BACKEND=memory GDK_BACKEND=x11 GTK_A11Y=none dbus-run-session -- xvfb-run -a python3 -m unittest discover -s tests/gui -p 'test_*.py' -v" TimeoutSeconds="300" />
+  </ItemGroup>
+</Project>

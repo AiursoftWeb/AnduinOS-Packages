@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""AnduinOS System Apps Manager (`anduinos-apt-apps-manager`) CLI & GTK4 launcher."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+from anduinos_apt_apps_manager import APP_ID, APP_NAME, __version__
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="anduinos-apt-apps-manager",
+        description="AnduinOS System Apps Manager — browse and safely uninstall installed APT desktop apps.",
+    )
+    parser.add_argument("--version", action="store_true", help="Print version and exit")
+    parser.add_argument(
+        "--list-json",
+        action="store_true",
+        help="List installed APT desktop applications as JSON without importing GTK4",
+    )
+    parser.add_argument(
+        "--inspect-json",
+        action="store_true",
+        help="Inspect one APT application (with exact removal impact simulation) as JSON without importing GTK4",
+    )
+    parser.add_argument(
+        "--desktop-id",
+        metavar="ID",
+        default=None,
+        help="Focus directly on the APT application owning this .desktop ID (e.g. firefox.desktop)",
+    )
+    parser.add_argument(
+        "--package",
+        metavar="PKG",
+        default=None,
+        help="Focus directly on this installed APT package name (e.g. firefox-anduinos)",
+    )
+    parser.add_argument(
+        "--color-scheme",
+        choices=("dark", "light"),
+        default=None,
+        help="Override system dark/light preference for this session",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    if args.version:
+        print(f"{APP_NAME} ({APP_ID}) {__version__}")
+        return 0
+
+    if args.list_json:
+        from anduinos_apt_apps_manager.catalog import scan_system_apps
+
+        apps = scan_system_apps()
+        payload = {
+            "schema_version": 1,
+            "count": len(apps),
+            "apps": [a.to_dict() for a in apps],
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.inspect_json:
+        from anduinos_apt_apps_manager.catalog import inspect_system_app
+
+        if not args.desktop_id and not args.package:
+            print("Error: --inspect-json requires --desktop-id or --package.", file=sys.stderr)
+            return 2
+        entry = inspect_system_app(desktop_id=args.desktop_id, package_name=args.package)
+        if entry is None:
+            print(json.dumps({"schema_version": 1, "found": False}, ensure_ascii=False, indent=2))
+            return 1
+        print(json.dumps({"schema_version": 1, "found": True, "app": entry.to_dict()}, ensure_ascii=False, indent=2))
+        return 0
+
+    # Fail fast cleanly if invoked graphically without X11/Wayland
+    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        print(
+            "Error: No graphical display found (DISPLAY/WAYLAND_DISPLAY not set). "
+            "Use --list-json or --inspect-json for headless operation.",
+            file=sys.stderr,
+        )
+        return 1
+
+    # Lazy-import GTK4/Libadwaita only when opening the graphical window
+    from anduinos_apt_apps_manager.window import run_gui
+
+    raw_argv: list[str] = []
+    if args.desktop_id:
+        raw_argv.append(f"--desktop-id={args.desktop_id}")
+    if args.package:
+        raw_argv.append(f"--package={args.package}")
+    if args.color_scheme:
+        raw_argv.extend(["--color-scheme", args.color_scheme])
+    return run_gui(
+        initial_desktop_id=args.desktop_id,
+        initial_package=args.package,
+        color_scheme=args.color_scheme,
+        raw_argv=raw_argv,
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
