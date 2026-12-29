@@ -338,6 +338,7 @@ class KioskGuiTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("Icon=com.anduinos.Kiosk\n", desktop_text)
         self.assertIn("StartupWMClass=com.anduinos.Kiosk\n", desktop_text)
+        self.assertIn("NoDisplay=true\n", desktop_text)
 
     def test_hide_cursor_switch_syncs_with_presets_and_config(self) -> None:
         app = self._make_app(bypass_payment=True)
