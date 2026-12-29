@@ -868,8 +868,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Полный доступ root — вы действительно владеете своей машиной"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ По умолчанию нет открытых портов — встроенный брандмауэр UFW готов к включению в любой момент"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Серверы удалённого входа по умолчанию отключены — встроенный брандмауэр UFW готов при необходимости"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1193,5 +1193,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Почему брандмауэр отключён по умолчанию?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Как и в Ubuntu, в AnduinOS по умолчанию не запущены сетевые службы, прослушивающие открытые порты. Поэтому отключённый брандмауэр не подвергает ПК риску, а сетевые принтеры, обмен файлами и обнаружение устройств в локальной сети работают без сбоев. Включите его в любой момент при подключении к ненадёжным публичным сетям Wi-Fi или запуске локальных сетевых служб."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Как и в Ubuntu, в AnduinOS по умолчанию не включены службы удалённого входа и публичные серверы (например, SSH или файловые серверы). Из коробки работает только обнаружение в локальной сети (например, mDNS для принтеров и локальных устройств), поэтому выключенный по умолчанию брандмауэр не мешает сетевой печати и поиску устройств в LAN. Вы можете включить его в любой момент при подключении к ненадёжному общественному Wi-Fi или при запуске сетевых служб."

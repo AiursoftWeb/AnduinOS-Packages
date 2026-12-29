@@ -871,8 +871,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Vollständiger Root-Zugang — Sie besitzen Ihre Maschine wirklich"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Standardmäßig keine offenen Ports — integrierte UFW-Firewall jederzeit sofort aktivierbar"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Standardmäßig keine Fernzugriffs-Server aktiv — integrierte UFW-Firewall jederzeit bei Bedarf aktivierbar"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1205,5 +1205,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Warum ist die Firewall standardmäßig deaktiviert?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Wie das vorgelagerte Ubuntu führt AnduinOS standardmäßig keine Netzwerkdienste aus, die auf offenen Ports lauschen. Daher wird Ihr PC nicht gefährdet, während Netzwerkdrucker, Dateifreigaben und lokale Geräteerkennung reibungslos funktionieren. Aktivieren Sie die Firewall jederzeit in nicht vertrauenswürdigen öffentlichen WLANs oder wenn Sie lokale Netzwerkdienste betreiben."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Wie im Upstream-Ubuntu aktiviert AnduinOS standardmäßig keine Fernzugriffs- oder öffentlichen Serverdienste (wie SSH oder Dateiserver). Nur die Erkennung im lokalen Netzwerk (z. B. mDNS für Drucker und lokale Geräte) läuft ab Werk, sodass die deaktivierte Firewall LAN-Druck und Geräteerkennung nicht beeinträchtigt. Schalte sie jederzeit ein, wenn du dich mit einem nicht vertrauenswürdigen öffentlichen WLAN verbindest oder Netzwerkdienste betreibst."

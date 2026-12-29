@@ -820,8 +820,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ 完整 root 存取權 — 您真正擁有您的機器"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ 預設零開放連接埠 — 內建 UFW 防火牆，隨時可一鍵開啟"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ 預設不開啟遠端登入服務 — 內建 UFW 防火牆，隨時按需開啟"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1135,5 +1135,5 @@ msgid "Why is the firewall off by default?"
 msgstr "為什麼預設不開啟防火牆？"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "與上游 Ubuntu 相同，AnduinOS 預設不會執行任何對外開放連接埠的網路服務，因此預設關閉不會暴露系統，同時讓區域網路印表機、檔案共享與裝置探索順暢運作。若您連線至不信任的公共 Wi-Fi 或計畫在本機架設網路服務，隨時可在此開啟。"
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "與上游 Ubuntu 一致，AnduinOS 預設不會啟用 SSH、檔案共享等遠端登入或對外伺服器服務，僅保留區域網路印表機與本地裝置探索（如 mDNS）等本地探索服務；預設關閉防火牆可避免影響區域網路列印與裝置探索。當您連接不可信的公共 Wi-Fi，或計畫執行網路服務時，可隨時在此開啟。"

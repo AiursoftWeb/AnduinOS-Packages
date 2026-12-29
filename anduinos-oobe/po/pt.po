@@ -857,8 +857,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Acesso root total — você realmente possui sua máquina"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Zero portas abertas por predefinição — firewall UFW integrada pronta sempre que precisar"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Sem servidores de início de sessão remoto ativados por predefinição — firewall UFW integrada pronta quando precisar"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1186,5 +1186,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Porque é que a firewall está desativada por predefinição?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Tal como o Ubuntu de base, o AnduinOS não executa por predefinição serviços de rede à escuta em portas abertas, pelo que manter a firewall desativada não expõe o PC e garante o bom funcionamento de impressoras de rede, partilha de ficheiros e deteção local. Ative-a a qualquer momento em redes Wi-Fi públicas não confiáveis ou se alojar serviços de rede locais."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Tal como o Ubuntu, o AnduinOS não ativa por predefinição serviços de início de sessão remoto nem servidores públicos (como SSH ou servidores de ficheiros). De origem, apenas é executada a descoberta na rede local (como mDNS para impressoras e dispositivos locais), pelo que manter a firewall desativada evita interromper a impressão e a descoberta de dispositivos na rede local. Ative-a a qualquer momento se se ligar a uma rede Wi-Fi pública não fidedigna ou planear alojar serviços de rede."

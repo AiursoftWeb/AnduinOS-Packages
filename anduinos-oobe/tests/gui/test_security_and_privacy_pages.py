@@ -86,7 +86,8 @@ class SecurityAndPrivacyPageGuiTests(unittest.TestCase):
 
         tooltip = info_btn.get_tooltip_text() or ""
         self.assertIn(oobe._("Why is the firewall off by default?"), tooltip)
-        self.assertIn("open ports by default", tooltip)
+        self.assertIn("remote-login or public server services", tooltip)
+        self.assertNotIn("open ports by default", tooltip)
 
         popover = info_btn.get_popover()
         self.assertIsNotNone(popover)
@@ -98,6 +99,9 @@ class SecurityAndPrivacyPageGuiTests(unittest.TestCase):
             any("Why is the firewall off by default?" in lbl for lbl in popover_labels)
         )
         self.assertTrue(
+            any("remote-login or public server services" in lbl for lbl in popover_labels)
+        )
+        self.assertFalse(
             any("open ports by default" in lbl for lbl in popover_labels)
         )
 
@@ -110,15 +114,19 @@ class SecurityAndPrivacyPageGuiTests(unittest.TestCase):
             child = child.get_next_sibling()
         self.assertLess(siblings.index("MenuButton"), siblings.index("Switch"))
 
-    def test_privacy_page_uses_truthful_zero_open_ports_pledge(self):
+    def test_privacy_page_uses_truthful_firewall_pledge(self):
         page = oobe.create_privacy_page()
         labels = [
             w.get_label() for w in _walk(page)
             if isinstance(w, oobe.Gtk.Label)
         ]
         self.assertTrue(
-            any("Zero open ports by default" in lbl for lbl in labels),
+            any("No remote-login servers enabled by default" in lbl for lbl in labels),
             f"Expected truthful pledge in labels: {labels}",
+        )
+        self.assertFalse(
+            any("Zero open ports" in lbl for lbl in labels),
+            f"Stale Zero open ports claim still present in labels: {labels}",
         )
         self.assertFalse(
             any("defended" in lbl for lbl in labels),

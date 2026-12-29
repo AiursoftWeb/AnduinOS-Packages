@@ -850,8 +850,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Fullt root-tillgång — du äger verkligen din maskin"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Inga öppna portar som standard — inbyggd UFW-brandvägg redo när du behöver den"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Inga fjärrinloggningsservrar aktiverade som standard — inbyggd UFW-brandvägg redo när du behöver den"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1172,5 +1172,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Varför är brandväggen avstängd som standard?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Precis som Ubuntu kör AnduinOS inga nätverkstjänster som lyssnar på öppna portar som standard, så att lämna brandväggen avstängd exponerar inte datorn och låter nätverksskrivare, fildelning och lokal enhetsupptäckt fungera smidigt. Slå på den när som helst på opålitligt publikt Wi-Fi eller om du tänker köra lokala nätverkstjänster."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Precis som uppströms Ubuntu aktiverar AnduinOS inte tjänster för fjärrinloggning eller publika servrar (som SSH eller filservrar) som standard. Endast lokal nätverksupptäckt (som mDNS för skrivare och lokala enheter) körs från start, så att lämna brandväggen avstängd undviker att störa utskrifter och enhetsupptäckt i det lokala nätverket. Slå på den när som helst om du ansluter till ett opålitligt offentligt Wi-Fi eller planerar att köra nätverkstjänster."

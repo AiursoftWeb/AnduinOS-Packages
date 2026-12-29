@@ -859,8 +859,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Tam root erişimi — makinenizi gerçekten siz sahiplenirsiniz"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Varsayılan olarak sıfır açık port — ihtiyacınız olduğunda hazır yerleşik UFW güvenlik duvarı"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Varsayılan olarak etkin uzak oturum açma sunucusu yok — gerektiğinde hazır yerleşik UFW güvenlik duvarı"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1185,5 +1185,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Güvenlik duvarı neden varsayılan olarak kapalı?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Ubuntu ile aynı şekilde AnduinOS, varsayılan olarak açık portları dinleyen hiçbir ağ hizmeti çalıştırmaz; bu nedenle kapalı olması bilgisayarınızı riske atmaz ve yerel ağ yazıcılarının, dosya paylaşımının ve cihaz keşfinin sorunsuz çalışmasını sağlar. Güvenilmeyen herkese açık Wi-Fi ağlarına bağlandığınızda veya yerel ağ hizmetleri barındıracağınızda istediğiniz zaman açabilirsiniz."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Ubuntu ile aynı şekilde AnduinOS, varsayılan olarak uzak oturum açma veya genel sunucu hizmetlerini (SSH veya dosya sunucuları gibi) etkinleştirmez. Yalnızca yerel ağ keşfi (yazıcılar ve yerel aygıtlar için mDNS gibi) kutudan çıktığı gibi çalışır; bu nedenle güvenlik duvarını kapalı tutmak yerel ağda yazdırma ve aygıt keşfinin aksamasını önler. Güvenilmeyen herkese açık bir Wi-Fi ağına bağlandığınızda veya ağ hizmetleri barındıracağınızda istediğiniz zaman açabilirsiniz."
