@@ -812,8 +812,9 @@
     {
         "pattern": "^affinity.*\\.exe$",
         "target": "Affinity",
-        "template": "linux_download",
-        "docs_url": "https://github.com/ryzendew/Linux-Affinity-Installer/releases",
+        "template": "native_alternative",
+        "app_name": "GIMP",
+        "app_id": "org.gimp.GIMP",
         "store_aliases": [
             "affinity photo",
             "affinity designer"
