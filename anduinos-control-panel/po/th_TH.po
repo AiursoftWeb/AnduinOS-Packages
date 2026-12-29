@@ -216,9 +216,7 @@ msgstr "ติดตั้ง %s?"
 
 #: src/anduinos_control_panel/app.py:1462
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
 msgstr "ยังไม่ได้ติดตั้งส่วนประกอบที่แนะนำ: %s คุณสามารถติดตั้งใหม่ได้ตอนนี้"
 
 #: src/anduinos_control_panel/app.py:1467
@@ -397,12 +395,8 @@ msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "เลือกขนาดของเมนู GRUB และโลโก้การเริ่มต้นระบบ"
 
 #: src/anduinos_control_panel/app.py:1754
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"ความละเอียดสูงอาจทำให้ข้อความในเมนูเล็กบนจอ 4K "
-"และไม่รับประกันว่าจะใช้ความละเอียดดั้งเดิมของจอได้ขณะเริ่มระบบ"
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "ความละเอียดสูงอาจทำให้ข้อความในเมนูเล็กบนจอ 4K และไม่รับประกันว่าจะใช้ความละเอียดดั้งเดิมของจอได้ขณะเริ่มระบบ"
 
 #: src/anduinos_control_panel/app.py:1758
 msgid "Display mode"
@@ -441,9 +435,7 @@ msgstr "รีสตาร์ทไปยังการตั้งค่าเ
 
 #: src/anduinos_control_panel/app.py:1805
 #: src/anduinos_control_panel/app.py:1819
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
 msgstr "เปิดการตั้งค่า UEFI ของเมนบอร์ดในการรีสตาร์ทครั้งถัดไป ไม่ได้เปิดเมนูกู้คืนของ GRUB"
 
 #: src/anduinos_control_panel/app.py:1852
@@ -509,55 +501,33 @@ msgstr "ซ่อน"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
 msgstr "ตรวจพบการเริ่มต้นระบบที่ถูกขัดจังหวะ การบูตครั้งถัดไปจะแสดงเมนูกู้คืนเป็นเวลา %d วินาที"
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
 msgstr "นโยบายความปลอดภัยของไดรเวอร์ที่ใช้งานอยู่บังคับให้แสดงเมนูการบูตอย่างน้อย %d วินาที"
 
 #: src/anduinos_control_panel/app.py:1967
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"เวลารอที่มีผลเดิมของคุณถูกเก็บรักษาไว้หลังการอัปเกรด โปรดเลือก อัตโนมัติ "
-"หรือเวลารอที่ต้องการเพื่อยืนยัน"
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "เวลารอที่มีผลเดิมของคุณถูกเก็บรักษาไว้หลังการอัปเกรด โปรดเลือก อัตโนมัติ หรือเวลารอที่ต้องการเพื่อยืนยัน"
 
 #: src/anduinos_control_panel/app.py:1973
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"ระบบของคุณใช้บูตโหลดเดอร์ GRUB มาตรฐาน เปลี่ยนไปใช้บูตโหลดเดอร์ของ AnduinOS ในสถานะ "
-"Secure Boot เพื่อใช้นโยบายการบูตอัตโนมัติแบบรวมศูนย์"
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "ระบบของคุณใช้บูตโหลดเดอร์ GRUB มาตรฐาน เปลี่ยนไปใช้บูตโหลดเดอร์ของ AnduinOS ในสถานะ Secure Boot เพื่อใช้นโยบายการบูตอัตโนมัติแบบรวมศูนย์"
 
 #: src/anduinos_control_panel/app.py:1979
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
 msgstr "ไฟล์กำหนดค่าการบูตบนดิสก์มีการเปลี่ยนแปลงและยังไม่ได้นำไปใช้กับเมนูการบูต"
 
 #: src/anduinos_control_panel/app.py:1989
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"เมื่อตั้งค่าเป็น 0 วินาที ระบบจะข้ามเมนูการบูตในการเริ่มต้นปกติ "
-"และไม่สามารถเลือกระบบปฏิบัติการอื่นจาก GRUB ได้"
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "เมื่อตั้งค่าเป็น 0 วินาที ระบบจะข้ามเมนูการบูตในการเริ่มต้นปกติ และไม่สามารถเลือกระบบปฏิบัติการอื่นจาก GRUB ได้"
 
 #: src/anduinos_control_panel/app.py:1995
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"เมื่อตั้งค่าเป็น 0 วินาที ระบบจะข้ามเมนูการบูตในการเริ่มต้นปกติ "
-"การตรวจจับการบูตล้มเหลวอัตโนมัติไม่พร้อมใช้งานบนรูปแบบพื้นที่จัดเก็บนี้"
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "เมื่อตั้งค่าเป็น 0 วินาที ระบบจะข้ามเมนูการบูตในการเริ่มต้นปกติ การตรวจจับการบูตล้มเหลวอัตโนมัติไม่พร้อมใช้งานบนรูปแบบพื้นที่จัดเก็บนี้"
 
 #: src/anduinos_control_panel/app.py:2001
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
@@ -610,17 +580,8 @@ msgid "Bootloader Upgrade Recommended"
 msgstr "แนะนำให้อัปเกรดบูตโหลดเดอร์"
 
 #: src/anduinos_control_panel/app.py:2277
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"คอมพิวเตอร์เครื่องนี้ยังคงใช้บูตโหลดเดอร์รุ่นเก่าของ Ubuntu ซึ่งไม่แนะนำสำหรับ AnduinOS "
-"อีกต่อไป การอัปเดตบูตโหลดเดอร์ต้นน้ำของ Ubuntu มีข้อจำกัด เช่น การยกเลิกการรองรับการบูตจาก "
-"Btrfs ในรุ่นถัดไป โปรดเปลี่ยนไปใช้บูตโหลดเดอร์ของ AnduinOS "
-"ในศูนย์ไดรเวอร์เพื่อให้ระบบพร้อมสำหรับการอัปเดตในอนาคต"
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "คอมพิวเตอร์เครื่องนี้ยังคงใช้บูตโหลดเดอร์รุ่นเก่าของ Ubuntu ซึ่งไม่แนะนำสำหรับ AnduinOS อีกต่อไป การอัปเดตบูตโหลดเดอร์ต้นน้ำของ Ubuntu มีข้อจำกัด เช่น การยกเลิกการรองรับการบูตจาก Btrfs ในรุ่นถัดไป โปรดเปลี่ยนไปใช้บูตโหลดเดอร์ของ AnduinOS ในศูนย์ไดรเวอร์เพื่อให้ระบบพร้อมสำหรับการอัปเดตในอนาคต"
 
 #: src/anduinos_control_panel/app.py:2287
 msgid "Learn why this upgrade is recommended"
@@ -649,12 +610,8 @@ msgid "Bottles"
 msgstr "Bottles"
 
 #: src/anduinos_control_panel/app.py:2415
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"เรียกใช้แอปพลิเคชัน Windows ในสภาพแวดล้อมความเข้ากันได้ที่แยกจากกัน ซึ่งขับเคลื่อนด้วย Wine "
-"และ Bottles"
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "เรียกใช้แอปพลิเคชัน Windows ในสภาพแวดล้อมความเข้ากันได้ที่แยกจากกัน ซึ่งขับเคลื่อนด้วย Wine และ Bottles"
 
 #: src/anduinos_control_panel/app.py:2420
 msgid "Install Bottles"
@@ -725,12 +682,8 @@ msgid "Factory Reset Is Not Available"
 msgstr "ไม่สามารถรีเซ็ตเป็นค่าเริ่มต้นจากโรงงานได้"
 
 #: src/anduinos_control_panel/app.py:2602
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"ระบบนี้ไม่รองรับการรีเซ็ตเป็นค่าเริ่มต้นจากโรงงาน โปรดติดตั้ง AnduinOS ใหม่และเลือกระบบไฟล์ "
-"Btrfs เพื่อเปิดใช้คุณสมบัตินี้"
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "ระบบนี้ไม่รองรับการรีเซ็ตเป็นค่าเริ่มต้นจากโรงงาน โปรดติดตั้ง AnduinOS ใหม่และเลือกระบบไฟล์ Btrfs เพื่อเปิดใช้คุณสมบัตินี้"
 
 #: src/anduinos_control_panel/app.py:2618
 #: src/anduinos_control_panel/topics.py:439
@@ -742,12 +695,8 @@ msgid "Flatseal"
 msgstr "Flatseal"
 
 #: src/anduinos_control_panel/app.py:2639
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"ตรวจสอบและควบคุมว่าแอปพลิเคชัน Flatpak สามารถเข้าถึงไฟล์ อุปกรณ์ การเชื่อมต่อเครือข่าย "
-"และบริการใดได้บ้าง"
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "ตรวจสอบและควบคุมว่าแอปพลิเคชัน Flatpak สามารถเข้าถึงไฟล์ อุปกรณ์ การเชื่อมต่อเครือข่าย และบริการใดได้บ้าง"
 
 #: src/anduinos_control_panel/app.py:2644
 msgid "Install Flatseal"
@@ -786,12 +735,8 @@ msgid "Offline Voice Typing"
 msgstr "การพิมพ์ด้วยเสียงแบบออฟไลน์"
 
 #: src/anduinos_control_panel/app.py:2856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"กด Super + H เพื่อพิมพ์ด้วยเสียงในเบราว์เซอร์ โปรแกรมแก้ไข ข้อความ เทอร์มินัล "
-"และแอปพลิเคชันอื่น ๆ ข้อมูลเสียงจะประมวลผลบนคอมพิวเตอร์เครื่องนี้และจะไม่ถูกส่งออกไปภายนอก"
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "กด Super + H เพื่อพิมพ์ด้วยเสียงในเบราว์เซอร์ โปรแกรมแก้ไข ข้อความ เทอร์มินัล และแอปพลิเคชันอื่น ๆ ข้อมูลเสียงจะประมวลผลบนคอมพิวเตอร์เครื่องนี้และจะไม่ถูกส่งออกไปภายนอก"
 
 #: src/anduinos_control_panel/app.py:2861
 msgid "Private by default"
@@ -806,8 +751,7 @@ msgid "About 140 MB to download"
 msgstr "ต้องดาวน์โหลดประมาณ 140 MB"
 
 #: src/anduinos_control_panel/app.py:2869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
+msgid "Includes the multilingual Base model; optional models are available later"
 msgstr "รวมโมเดล Base ที่รองรับหลายภาษา; โมเดลทางเลือกจะพร้อมใช้งานในภายหลัง"
 
 #: src/anduinos_control_panel/app.py:2878
@@ -824,12 +768,8 @@ msgid "Preparing Voice Typing installation…"
 msgstr "กำลังเตรียมการติดตั้งการพิมพ์ด้วยเสียง…"
 
 #: src/anduinos_control_panel/app.py:3012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ ติดตั้งแล้ว กรุณาออกจากระบบและเข้าสู่ระบบอีกครั้งหนึ่ง จากนั้นกด Super + H "
-"เพื่อเริ่มการพิมพ์ด้วยเสียง"
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ ติดตั้งแล้ว กรุณาออกจากระบบและเข้าสู่ระบบอีกครั้งหนึ่ง จากนั้นกด Super + H เพื่อเริ่มการพิมพ์ด้วยเสียง"
 
 #: src/anduinos_control_panel/app.py:3016
 msgid "Open Settings"
@@ -849,12 +789,8 @@ msgid "Why AI"
 msgstr "Why AI"
 
 #: src/anduinos_control_panel/app.py:3074
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"เรียกใช้ผู้ช่วย Why AI บนคอมพิวเตอร์เครื่องนี้ "
-"โมเดลและรันไทม์จะได้รับการติดตั้งเฉพาะเมื่อเปิดใช้งานตัวเลือกนี้เท่านั้น"
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "เรียกใช้ผู้ช่วย Why AI บนคอมพิวเตอร์เครื่องนี้ โมเดลและรันไทม์จะได้รับการติดตั้งเฉพาะเมื่อเปิดใช้งานตัวเลือกนี้เท่านั้น"
 
 #: src/anduinos_control_panel/app.py:3079
 msgid "Install on-device AI"
@@ -979,9 +915,7 @@ msgstr "แพลตฟอร์มและเครื่องมือ"
 
 #: src/anduinos_control_panel/gaming.py:569
 #: src/anduinos_control_panel/gaming.py:1071
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
 msgstr "แอป Flatpak แบบแซนด์บ็อกซ์มีไลบรารีกราฟิก 32 บิตของตัวเองโดยไม่แก้ไขแพ็กเกจระบบ"
 
 #: src/anduinos_control_panel/gaming.py:575
@@ -991,18 +925,12 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr ""
-"ไคลเอนต์ Steam อย่างเป็นทางการผ่าน Flathub พร้อมไดรเวอร์ Vulkan 32 บิตและ GPU ในตัว"
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "ไคลเอนต์ Steam ผ่าน Flathub พร้อมไลบรารีกราฟิกและ Vulkan แบบ 32 บิตในตัว"
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"เรียกใช้เกม Windows แบบสแตนด์อโลนและตัวเปิดเกมในสภาพแวดล้อมความเข้ากันได้ที่แยกส่วน"
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "เรียกใช้เกม Windows แบบสแตนด์อโลนและตัวเปิดเกมในสภาพแวดล้อมความเข้ากันได้ที่แยกส่วน"
 
 #: src/anduinos_control_panel/gaming.py:615
 #: src/anduinos_control_panel/gaming.py:1372
@@ -1023,13 +951,8 @@ msgid "Game Mode"
 msgstr "โหมดเกม"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode จะใช้การจัดตาราง CPU ประสิทธิภาพสูง ลำดับความสำคัญ I/O "
-"และการระงับโปรแกรมรักษาหน้าจอขณะเกมทำงาน โดยไม่ใช้ทรัพยากรเบื้องหลังเมื่อไม่ได้ใช้งาน"
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode จะใช้การจัดตาราง CPU ประสิทธิภาพสูง ลำดับความสำคัญ I/O และการระงับโปรแกรมรักษาหน้าจอขณะเกมทำงาน โดยไม่ใช้ทรัพยากรเบื้องหลังเมื่อไม่ได้ใช้งาน"
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1041,12 +964,8 @@ msgstr "วิธีที่เกมเปิดใช้งาน GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Flatpak Steam จะเชื่อมต่อผ่านพอร์ทัล GameMode ของเดสก์ท็อปโดยอัตโนมัติ สำหรับตัวเปิดเกมอื่น "
-"ให้ตั้งค่าตัวเลือกการเปิดเกมเป็น gamemoderun %command%"
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Flatpak Steam จะเชื่อมต่อผ่านพอร์ทัล GameMode ของเดสก์ท็อปโดยอัตโนมัติ สำหรับตัวเปิดเกมอื่น ให้ตั้งค่าตัวเลือกการเปิดเกมเป็น gamemoderun %command%"
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1054,9 +973,7 @@ msgstr "การปรับแต่งประสิทธิภาพ"
 
 #: src/anduinos_control_panel/gaming.py:714
 #: src/anduinos_control_panel/gaming.py:1197
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
+msgid "Optional system-level optimizations managed via reversible configuration files."
 msgstr "การปรับแต่งระดับระบบแบบเลือกได้ที่จัดการผ่านไฟล์กำหนดค่าซึ่งสามารถย้อนกลับได้"
 
 #: src/anduinos_control_panel/gaming.py:720
@@ -1065,15 +982,8 @@ msgstr "ปิดการลดความเร็ว split-lock ของ In
 
 #: src/anduinos_control_panel/gaming.py:723
 #: src/anduinos_control_panel/gaming.py:1213
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"ประโยชน์: แก้อาการกระตุกรุนแรงในเกม Windows และ Proton รุ่นเก่าบางเกมบนซีพียู Intel "
-"ข้อแลกเปลี่ยน: ยกเลิกการจำกัด bus-lock ของเคอร์เนล "
-"ทำให้แอปที่มีบั๊กหรือไม่น่าเชื่อถืออาจหน่วงทั้งระบบชั่วขณะได้ (kernel.split_lock_mitigate=0)"
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "ประโยชน์: แก้อาการกระตุกรุนแรงในเกม Windows และ Proton รุ่นเก่าบางเกมบนซีพียู Intel ข้อแลกเปลี่ยน: ยกเลิกการจำกัด bus-lock ของเคอร์เนล ทำให้แอปที่มีบั๊กหรือไม่น่าเชื่อถืออาจหน่วงทั้งระบบชั่วขณะได้ (kernel.split_lock_mitigate=0)"
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1089,12 +999,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "ติดตั้งไดรเวอร์กราฟิก NVIDIA"
 
 #: src/anduinos_control_panel/gaming.py:901
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"GPU NVIDIA ของคุณกำลังใช้ไดรเวอร์โอเพนซอร์สพื้นฐาน nouveau อยู่ "
-"ติดตั้งไดรเวอร์ที่แนะนำในศูนย์ไดรเวอร์เพื่อประสิทธิภาพการเล่นเกมเต็มรูปแบบ"
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "GPU NVIDIA ของคุณกำลังใช้ไดรเวอร์โอเพนซอร์สพื้นฐาน nouveau อยู่ ติดตั้งไดรเวอร์ที่แนะนำในศูนย์ไดรเวอร์เพื่อประสิทธิภาพการเล่นเกมเต็มรูปแบบ"
 
 #: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
@@ -1105,22 +1011,15 @@ msgid "Controller Permissions Missing"
 msgstr "ไม่มีสิทธิ์เข้าถึงคอนโทรลเลอร์"
 
 #: src/anduinos_control_panel/gaming.py:916
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"แพ็กเกจกฎ udev ของ steam-devices ถูกลบออกแล้ว "
-"ติดตั้งใหม่เพื่อกู้คืนการเข้าถึงแบบเสียบแล้วใช้ได้ทันทีสำหรับคอนโทรลเลอร์ PlayStation, Nintendo "
-"และผู้ผลิตรายอื่น"
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "แพ็กเกจกฎ udev ของ steam-devices ถูกลบออกแล้ว ติดตั้งใหม่เพื่อกู้คืนการเข้าถึงแบบเสียบแล้วใช้ได้ทันทีสำหรับคอนโทรลเลอร์ PlayStation, Nintendo และผู้ผลิตรายอื่น"
 
 #: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "พร้อมสำหรับการเล่นเกม"
 
 #: src/anduinos_control_panel/gaming.py:929
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
 msgstr "กราฟิก การรองรับคอนโทรลเลอร์ และการปรับแต่งประสิทธิภาพเคอร์เนลทำงานอยู่"
 
 #: src/anduinos_control_panel/gaming.py:933
@@ -1132,12 +1031,8 @@ msgid "Install Steam"
 msgstr "ติดตั้ง Steam"
 
 #: src/anduinos_control_panel/gaming.py:950
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"ตรวจพบ GPU NVIDIA บนไดรเวอร์โอเพนซอร์ส nouveau — ติดตั้งไดรเวอร์ที่แนะนำเพื่อประสิทธิภาพ "
-"Vulkan เต็มรูปแบบ"
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "ตรวจพบ GPU NVIDIA บนไดรเวอร์โอเพนซอร์ส nouveau — ติดตั้งไดรเวอร์ที่แนะนำเพื่อประสิทธิภาพ Vulkan เต็มรูปแบบ"
 
 #: src/anduinos_control_panel/gaming.py:963
 #, python-format
@@ -1154,20 +1049,15 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "คอนโทรลเลอร์ PlayStation, Nintendo Switch, 8BitDo, Valve และ VR (%s)"
 
 #: src/anduinos_control_panel/gaming.py:999
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"ไม่ได้ติดตั้ง steam-devices การเข้าถึงแบบไม่ใช่ root ไปยังคอนโทรลเลอร์ HID ดิบและ /dev/"
-"uinput อาจไม่สามารถใช้งานได้"
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "ไม่ได้ติดตั้ง steam-devices การเข้าถึงแบบไม่ใช่ root ไปยังคอนโทรลเลอร์ HID ดิบและ /dev/uinput อาจไม่สามารถใช้งานได้"
 
 #: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "ติดตั้งไดรเวอร์ Bluetooth และระบบสั่นขั้นสูง (xpadneo) แล้ว"
 
 #: src/anduinos_control_panel/gaming.py:1026
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
 msgstr "การรองรับ Bluetooth และระบบสั่นขั้นสูงแบบเลือกได้สำหรับคอนโทรลเลอร์ไร้สาย Xbox"
 
 #: src/anduinos_control_panel/gaming.py:1031
@@ -1196,54 +1086,32 @@ msgid "Partial"
 msgstr "บางส่วน"
 
 #: src/anduinos_control_panel/gaming.py:1079
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
-msgstr ""
-"ปัจจุบัน Steam, Bottles และ ProtonUp-Qt บน Flathub เผยแพร่เฉพาะสถาปัตยกรรม x86_64 "
-"เท่านั้น"
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr "ปัจจุบัน Steam, Bottles และ ProtonUp-Qt บน Flathub เผยแพร่เฉพาะสถาปัตยกรรม x86_64 เท่านั้น"
 
 #: src/anduinos_control_panel/gaming.py:1107
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"ติดตั้ง gamemode แบบ 64 บิตแท้ (ไม่เพิ่ม i386) และเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode "
-"กรุณาออกจากระบบหนึ่งครั้งหลังติดตั้งเพื่อเปิดใช้สิทธิ์ปรับโหมดซีพียู"
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "ติดตั้ง gamemode แบบ 64 บิตแท้ (ไม่เพิ่ม i386) และเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode กรุณาออกจากระบบหนึ่งครั้งหลังติดตั้งเพื่อเปิดใช้สิทธิ์ปรับโหมดซีพียู"
 
 #: src/anduinos_control_panel/gaming.py:1111
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"ติดตั้ง GameMode และเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode "
-"โปรดออกจากระบบแล้วเข้าสู่ระบบใหม่หนึ่งครั้งหลังติดตั้งเพื่อเปิดใช้งานสิทธิ์การปรับความถี่ CPU"
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "ติดตั้ง GameMode และเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode โปรดออกจากระบบแล้วเข้าสู่ระบบใหม่หนึ่งครั้งหลังติดตั้งเพื่อเปิดใช้งานสิทธิ์การปรับความถี่ CPU"
 
 #: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr "ติดตั้ง GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1124
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"ติดตั้งแล้ว แต่บัญชีผู้ใช้ของคุณยังไม่ได้อยู่ในกลุ่ม gamemode สำหรับสิทธิ์ CPU governor และ nice "
-"อัตโนมัติ"
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "ติดตั้งแล้ว แต่บัญชีผู้ใช้ของคุณยังไม่ได้อยู่ในกลุ่ม gamemode สำหรับสิทธิ์ CPU governor และ nice อัตโนมัติ"
 
 #: src/anduinos_control_panel/gaming.py:1133
 msgid "Grant Permissions"
 msgstr "ให้สิทธิ์"
 
 #: src/anduinos_control_panel/gaming.py:1140
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"ติดตั้งและเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — "
-"เพียงออกจากระบบแล้วเข้าสู่ระบบใหม่หนึ่งครั้งเพื่อให้เซสชันได้รับสิทธิ์ปรับโหมดซีพียูและลำดับความสำคัญ"
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "ติดตั้งและเพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — เพียงออกจากระบบแล้วเข้าสู่ระบบใหม่หนึ่งครั้งเพื่อให้เซสชันได้รับสิทธิ์ปรับโหมดซีพียูและลำดับความสำคัญ"
 
 #: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
@@ -1267,23 +1135,15 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "พร้อมเมื่อเรียกใช้ — ไม่มีการใช้งานเบื้องหลังเมื่อพักการทำงาน"
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid ""
-"Launch a game with gamemoderun <command> (or set launcher options to "
-"gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode "
-"portal."
-msgstr ""
-"เปิดเกมด้วยคำสั่ง gamemoderun <command> (หรือตั้งตัวเลือกการเปิดเกมเป็น gamemoderun "
-"%command%) หรือให้แอป Flatpak เชื่อมต่อผ่าน GameMode portal ของเดสก์ท็อป"
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr "เปิดเกมด้วยคำสั่ง gamemoderun <command> (หรือตั้งตัวเลือกการเปิดเกมเป็น gamemoderun %command%) หรือให้แอป Flatpak เชื่อมต่อผ่าน GameMode portal ของเดสก์ท็อป"
 
 #: src/anduinos_control_panel/gaming.py:1205
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
+msgid "System-level resource prioritization for active games and desktop sessions."
 msgstr "การจัดลำดับความสำคัญทรัพยากรระดับระบบสำหรับเกมและเซสชันเดสก์ท็อปที่กำลังใช้งาน"
 
 #: src/anduinos_control_panel/gaming.py:1224
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
 msgstr "ไม่สามารถใช้ได้กับโปรเซสเซอร์หรือเคอร์เนลนี้ (ไม่มี kernel.split_lock_mitigate)"
 
 #: src/anduinos_control_panel/gaming.py:1234
@@ -1329,12 +1189,8 @@ msgid "Installing Feral GameMode…"
 msgstr "กำลังติดตั้ง Feral GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1388
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"ติดตั้ง GameMode และเพิ่มบัญชีเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — "
-"ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "ติดตั้ง GameMode และเพิ่มบัญชีเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
 
 #: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
@@ -1345,12 +1201,8 @@ msgid "Updating GameMode group membership…"
 msgstr "กำลังอัปเดตสมาชิกกลุ่ม GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1397
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"เพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — "
-"ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "เพิ่มบัญชีของคุณเข้ากลุ่ม gamemode แล้ว ไม่ต้องรีสตาร์ตเครื่อง — ออกจากระบบแล้วเข้าใหม่หนึ่งครั้งเพื่อเปิดใช้สิทธิ์เต็มรูปแบบ"
 
 #: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
@@ -1375,23 +1227,16 @@ msgid "Bash Command Predictions"
 msgstr "การคาดเดาคำสั่ง Bash"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"คาดเดาคำสั่งในเครื่องจากประวัติและบริบทปัจจุบัน ไม่ต้องดาวน์โหลดโมเดลหรือใช้ LLM บนอุปกรณ์"
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "คาดเดาคำสั่งในเครื่องจากประวัติและบริบทปัจจุบัน ไม่ต้องดาวน์โหลดโมเดลหรือใช้ LLM บนอุปกรณ์"
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
 msgstr "ตั้งค่าด้านล่าง แล้วติดตั้งเพื่อใช้การคาดเดา"
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"การเปลี่ยนแปลงมีผลกับเทอร์มินัล Bash ที่เปิดใหม่ "
-"การตั้งค่าที่บันทึกไว้มีลำดับความสำคัญเหนือตัวแปรสภาพแวดล้อมเดิม"
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "การเปลี่ยนแปลงมีผลกับเทอร์มินัล Bash ที่เปิดใหม่ การตั้งค่าที่บันทึกไว้มีลำดับความสำคัญเหนือตัวแปรสภาพแวดล้อมเดิม"
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1406,9 +1251,7 @@ msgid "Learn from command history"
 msgstr "เรียนรู้จากประวัติคำสั่ง"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
 msgstr "ปรับคำแนะนำตามประวัติ Bash ความถี่ ไดเรกทอรี และลำดับคำสั่ง"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
@@ -1416,23 +1259,16 @@ msgid "Remember my usage habits"
 msgstr "จดจำพฤติกรรมการใช้งานของฉัน"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"บันทึกพฤติกรรมที่เรียนรู้ไว้ในคอมพิวเตอร์เครื่องนี้เพื่อคาดเดาหลังปิดเทอร์มินัล "
-"เมื่อปิดตัวเลือกนี้จะยังใช้ประวัติคำสั่ง Bash"
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "บันทึกพฤติกรรมที่เรียนรู้ไว้ในคอมพิวเตอร์เครื่องนี้เพื่อคาดเดาหลังปิดเทอร์มินัล เมื่อปิดตัวเลือกนี้จะยังใช้ประวัติคำสั่ง Bash"
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "ล้างข้อมูลการเรียนรู้ที่บันทึกไว้"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"เก็บประวัติ Bash และการตั้งค่าไว้ เปิดเทอร์มินัลเดิมใหม่เพื่อละทิ้งข้อมูลการเรียนรู้ในหน่วยความจำ"
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "เก็บประวัติ Bash และการตั้งค่าไว้ เปิดเทอร์มินัลเดิมใหม่เพื่อละทิ้งข้อมูลการเรียนรู้ในหน่วยความจำ"
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1452,9 +1288,7 @@ msgid "Restore Defaults"
 msgstr "คืนค่าเริ่มต้น"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
 msgstr "ที่ท้ายบรรทัด กดลูกศรขวาหรือ End เพื่อยอมรับคำแนะนำ กด Enter เพื่อเรียกใช้คำสั่ง"
 
 #: src/anduinos_control_panel/prediction_settings.py:121
@@ -1475,12 +1309,8 @@ msgid "Only prediction learning is removed. Your Bash command history is kept."
 msgstr "ลบเฉพาะข้อมูลการเรียนรู้ของการคาดเดา ประวัติคำสั่ง Bash จะยังคงอยู่"
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"ล้างข้อมูลการเรียนรู้แล้ว เทอร์มินัลเก่าไม่สามารถบันทึกข้อมูลเดิมกลับมาได้ "
-"เปิดใหม่เพื่อบันทึกการเรียนรู้ต่อ"
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "ล้างข้อมูลการเรียนรู้แล้ว เทอร์มินัลเก่าไม่สามารถบันทึกข้อมูลเดิมกลับมาได้ เปิดใหม่เพื่อบันทึกการเรียนรู้ต่อ"
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
@@ -1935,12 +1765,8 @@ msgid "World (Default)"
 msgstr "ทั่วโลก (ค่าเริ่มต้น)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"ติดตั้ง anduinos-network-tweaks เพื่อตั้งค่าโดเมนควบคุม Wi-Fi "
-"โดยอัตโนมัติเมื่อเปิดเครื่องและเมื่อเปลี่ยนเขตเวลา"
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "ติดตั้ง anduinos-network-tweaks เพื่อตั้งค่าโดเมนควบคุม Wi-Fi โดยอัตโนมัติเมื่อเปิดเครื่องและเมื่อเปลี่ยนเขตเวลา"
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -1967,23 +1793,16 @@ msgid "Wireless region"
 msgstr "ภูมิภาคไร้สาย"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"เลือกว่าจะให้ช่องสัญญาณ Wi-Fi และกำลังส่งปรับตามเขตเวลาของระบบ "
-"หรือใช้รหัสประเทศที่กำหนดเอง"
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "เลือกว่าจะให้ช่องสัญญาณ Wi-Fi และกำลังส่งปรับตามเขตเวลาของระบบ หรือใช้รหัสประเทศที่กำหนดเอง"
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "ตั้งค่าอัตโนมัติตามเขตเวลา"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"ใช้เขตเวลาของระบบเพื่อปลดล็อกช่องสัญญาณ Wi-Fi 5 GHz และ 6 GHz ที่ถูกต้องตามข้อกำหนด"
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "ใช้เขตเวลาของระบบเพื่อปลดล็อกช่องสัญญาณ Wi-Fi 5 GHz และ 6 GHz ที่ถูกต้องตามข้อกำหนด"
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -1998,12 +1817,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "อะแดปเตอร์ Wi-Fi ที่จัดการโดยเฟิร์มแวร์"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"การเปลี่ยนแปลงจะมีผลทันทีโดยไม่ต้องรีสตาร์ท หากต้องการจัดการการตั้งค่าการควบคุมเอง "
-"สามารถถอนการติดตั้ง anduinos-network-tweaks ผ่าน APT ได้"
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "การเปลี่ยนแปลงจะมีผลทันทีโดยไม่ต้องรีสตาร์ท หากต้องการจัดการการตั้งค่าการควบคุมเอง สามารถถอนการติดตั้ง anduinos-network-tweaks ผ่าน APT ได้"
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2031,14 +1846,8 @@ msgstr "ไม่ทำงาน"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"อะแดปเตอร์ไร้สายของคุณ (%s) จัดการโดเมนกำกับดูแลด้วยตนเองในเฟิร์มแวร์ (เช่น Intel LAR) "
-"การเปลี่ยนแปลงที่นี่จะอัปเดตโดเมนส่วนกลางของระบบ "
-"แต่อะแดปเตอร์อาจยังคงใช้ภูมิภาคที่ฮาร์ดแวร์ตรวจพบต่อไป"
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "อะแดปเตอร์ไร้สายของคุณ (%s) จัดการโดเมนกำกับดูแลด้วยตนเองในเฟิร์มแวร์ (เช่น Intel LAR) การเปลี่ยนแปลงที่นี่จะอัปเดตโดเมนส่วนกลางของระบบ แต่อะแดปเตอร์อาจยังคงใช้ภูมิภาคที่ฮาร์ดแวร์ตรวจพบต่อไป"
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2069,21 +1878,8 @@ msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "การตั้งค่า;ควบคุม;ระบบ;ฮาร์ดแวร์;ไดรเวอร์;บัญชี;การสำรองข้อมูล;"
 
 #: src/anduinos_control_panel/app.py:80
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"เพื่อน การใช้ตัวเลือกนี้ช่วยให้คุณข้ามการชำระเงินและใช้งานฟีเจอร์แบบชำระเงินของ AnduinOS "
-"ได้โดยตรง ซึ่งถูกต้องตามกฎหมายโดยสมบูรณ์ ตัวระบบ AnduinOS เองก็เคารพ สัญญาอนุญาต GPL "
-"หากคุณกำลังเผชิญช่วงเวลาที่ยากลำบากหรือจำเป็นต้องใช้ฟีเจอร์เหล่านี้อย่างเร่งด่วน "
-"คุณสามารถทำเช่นนี้ได้ อย่างไรก็ตาม สิ่งนี้ทำให้ทีมของเราไม่ได้รับผลตอบแทนจากการพัฒนา "
-"ดังนั้นหากในอนาคตชีวิตคุณราบรื่นขึ้นแล้ว โปรดกลับมาซื้อใบอนุญาต Pro (https://"
-"www.anduinos.com/pro) เราขอขอบคุณอย่างยิ่งที่คุณเลือกใช้ระบบของเรา"
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "เพื่อน การใช้ตัวเลือกนี้ช่วยให้คุณข้ามการชำระเงินและใช้งานฟีเจอร์แบบชำระเงินของ AnduinOS ได้โดยตรง ซึ่งถูกต้องตามกฎหมายโดยสมบูรณ์ ตัวระบบ AnduinOS เองก็เคารพ สัญญาอนุญาต GPL หากคุณกำลังเผชิญช่วงเวลาที่ยากลำบากหรือจำเป็นต้องใช้ฟีเจอร์เหล่านี้อย่างเร่งด่วน คุณสามารถทำเช่นนี้ได้ อย่างไรก็ตาม สิ่งนี้ทำให้ทีมของเราไม่ได้รับผลตอบแทนจากการพัฒนา ดังนั้นหากในอนาคตชีวิตคุณราบรื่นขึ้นแล้ว โปรดกลับมาซื้อใบอนุญาต Pro (https://www.anduinos.com/pro) เราขอขอบคุณอย่างยิ่งที่คุณเลือกใช้ระบบของเรา"
 
 #: src/anduinos_control_panel/app.py:3385
 msgid "Skip offline Pro license gating (respects GPL)"

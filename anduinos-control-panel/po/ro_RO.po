@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
-"20)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 
 #: src/anduinos_control_panel/app.py:208 src/anduinos_control_panel/app.py:311
 #: src/anduinos_control_panel/app.py:428
@@ -129,9 +128,7 @@ msgstr "Configurează microfonul, limba, scurtătura și calibrarea"
 
 #: src/anduinos_control_panel/app.py:862
 msgid "Install private, offline speech-to-text"
-msgstr ""
-"Instalează conversia offline a vorbirii în text, cu protejarea "
-"confidențialității"
+msgstr "Instalează conversia offline a vorbirii în text, cu protejarea confidențialității"
 
 #: src/anduinos_control_panel/app.py:880
 #: src/anduinos_control_panel/topics.py:265
@@ -219,9 +216,7 @@ msgstr "Instalați %s?"
 
 #: src/anduinos_control_panel/app.py:1462
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
 msgstr "Componenta recomandată nu este instalată: %s. O puteți reinstala acum."
 
 #: src/anduinos_control_panel/app.py:1467
@@ -336,9 +331,7 @@ msgstr "Meniul de pornire"
 
 #: src/anduinos_control_panel/app.py:1681
 msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"Alegeți cât timp așteaptă meniul de pornire înainte de a porni sistemul "
-"implicit."
+msgstr "Alegeți cât timp așteaptă meniul de pornire înainte de a porni sistemul implicit."
 
 #: src/anduinos_control_panel/app.py:1686
 msgid "Default operating system"
@@ -346,8 +339,7 @@ msgstr "Sistemul de operare implicit"
 
 #: src/anduinos_control_panel/app.py:1687
 msgid "Starts automatically when the boot menu wait time ends."
-msgstr ""
-"Pornește automat când timpul de așteptare al meniului de pornire se încheie."
+msgstr "Pornește automat când timpul de așteptare al meniului de pornire se încheie."
 
 #: src/anduinos_control_panel/app.py:1689
 #: src/anduinos_control_panel/app.py:2086
@@ -403,12 +395,8 @@ msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Alegeți dimensiunea meniului GRUB și a logo-ului de pornire."
 
 #: src/anduinos_control_panel/app.py:1754
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"O rezoluție înaltă poate face ca textul meniului să pară mic pe ecrane 4K; "
-"rezoluția nativă a ecranului nu este garantată la pornire."
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "O rezoluție înaltă poate face ca textul meniului să pară mic pe ecrane 4K; rezoluția nativă a ecranului nu este garantată la pornire."
 
 #: src/anduinos_control_panel/app.py:1758
 msgid "Display mode"
@@ -438,9 +426,7 @@ msgstr "Repornire în meniul încărcătorului de sistem"
 #: src/anduinos_control_panel/app.py:1785
 #: src/anduinos_control_panel/app.py:1797
 msgid "Open the boot loader menu once on the next restart."
-msgstr ""
-"Deschide meniul încărcătorului de sistem o singură dată la următoarea "
-"repornire."
+msgstr "Deschide meniul încărcătorului de sistem o singură dată la următoarea repornire."
 
 #: src/anduinos_control_panel/app.py:1803
 #: src/anduinos_control_panel/app.py:1817
@@ -449,12 +435,8 @@ msgstr "Repornire în setările firmware UEFI"
 
 #: src/anduinos_control_panel/app.py:1805
 #: src/anduinos_control_panel/app.py:1819
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
-msgstr ""
-"Deschide setările UEFI ale plăcii de bază la următoarea repornire. Nu "
-"deschide meniul de recuperare GRUB."
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+msgstr "Deschide setările UEFI ale plăcii de bază la următoarea repornire. Nu deschide meniul de recuperare GRUB."
 
 #: src/anduinos_control_panel/app.py:1852
 #: src/anduinos_control_panel/app.py:3128
@@ -519,63 +501,33 @@ msgstr "Ascuns"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
-msgstr ""
-"A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat "
-"meniul de recuperare timp de %d secunde."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr "A fost detectată o pornire întreruptă. La următoarea pornire va fi afișat meniul de recuperare timp de %d secunde."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
-msgstr ""
-"O politică activă de siguranță a driverului impune afișarea meniului de "
-"pornire timp de cel puțin %d secunde."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr "O politică activă de siguranță a driverului impune afișarea meniului de pornire timp de cel puțin %d secunde."
 
 #: src/anduinos_control_panel/app.py:1967
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"Timpul efectiv de așteptare anterior a fost păstrat după actualizare. "
-"Alegeți Automat sau un timp specific pentru confirmare."
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "Timpul efectiv de așteptare anterior a fost păstrat după actualizare. Alegeți Automat sau un timp specific pentru confirmare."
 
 #: src/anduinos_control_panel/app.py:1973
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"Sistemul dvs. utilizează încărcătorul de pornire GRUB standard. Comutați la "
-"încărcătorul de pornire AnduinOS în Starea Secure Boot pentru o politică de "
-"pornire automată unificată."
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Sistemul dvs. utilizează încărcătorul de pornire GRUB standard. Comutați la încărcătorul de pornire AnduinOS în Starea Secure Boot pentru o politică de pornire automată unificată."
 
 #: src/anduinos_control_panel/app.py:1979
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
-msgstr ""
-"Fișierele de configurare a pornirii de pe disc s-au modificat și nu au fost "
-"încă aplicate meniului de pornire."
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+msgstr "Fișierele de configurare a pornirii de pe disc s-au modificat și nu au fost încă aplicate meniului de pornire."
 
 #: src/anduinos_control_panel/app.py:1989
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"Cu 0 secunde, meniul de pornire este omis la pornirea normală și alte "
-"sisteme de operare nu pot fi alese din GRUB."
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "Cu 0 secunde, meniul de pornire este omis la pornirea normală și alte sisteme de operare nu pot fi alese din GRUB."
 
 #: src/anduinos_control_panel/app.py:1995
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"Cu 0 secunde, meniul de pornire este omis la pornirea normală. Detectarea "
-"automată a eșecului la pornire nu este disponibilă pe această configurație "
-"de stocare."
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "Cu 0 secunde, meniul de pornire este omis la pornirea normală. Detectarea automată a eșecului la pornire nu este disponibilă pe această configurație de stocare."
 
 #: src/anduinos_control_panel/app.py:2001
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
@@ -583,8 +535,7 @@ msgstr "Cu 0 secunde, meniul de pornire este omis la pornirea normală."
 
 #: src/anduinos_control_panel/app.py:2098
 msgid "Only operating systems already in the boot menu are listed."
-msgstr ""
-"Doar sistemele de operare deja prezente în meniul de pornire sunt listate."
+msgstr "Doar sistemele de operare deja prezente în meniul de pornire sunt listate."
 
 #: src/anduinos_control_panel/app.py:2101
 msgid "No supported operating systems were found in the boot menu."
@@ -614,9 +565,7 @@ msgstr "Se actualizează meniul de pornire…"
 
 #: src/anduinos_control_panel/app.py:2217
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Setările de pornire au fost actualizate. Modificarea se aplică la următoarea "
-"pornire."
+msgstr "Setările de pornire au fost actualizate. Modificarea se aplică la următoarea pornire."
 
 #: src/anduinos_control_panel/app.py:2220
 msgid "Boot settings updated"
@@ -631,19 +580,8 @@ msgid "Bootloader Upgrade Recommended"
 msgstr "Se recomandă actualizarea încărcătorului de pornire"
 
 #: src/anduinos_control_panel/app.py:2277
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"Acest computer folosește încă vechiul încărcător de pornire Ubuntu, care nu "
-"mai este recomandat pentru AnduinOS. Actualizările încărcătorului de pornire "
-"Ubuntu din amonte au limitări, precum eliminarea suportului pentru pornirea "
-"de pe Btrfs în versiunile viitoare. Treceți la încărcătorul de pornire "
-"AnduinOS din Centru de drivere pentru a vă menține sistemul pregătit pentru "
-"actualizările viitoare."
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Acest computer folosește încă vechiul încărcător de pornire Ubuntu, care nu mai este recomandat pentru AnduinOS. Actualizările încărcătorului de pornire Ubuntu din amonte au limitări, precum eliminarea suportului pentru pornirea de pe Btrfs în versiunile viitoare. Treceți la încărcătorul de pornire AnduinOS din Centru de drivere pentru a vă menține sistemul pregătit pentru actualizările viitoare."
 
 #: src/anduinos_control_panel/app.py:2287
 msgid "Learn why this upgrade is recommended"
@@ -672,12 +610,8 @@ msgid "Bottles"
 msgstr "Bottles"
 
 #: src/anduinos_control_panel/app.py:2415
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Rulează aplicații Windows în medii de compatibilitate izolate, bazate pe "
-"Wine și Bottles."
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Rulează aplicații Windows în medii de compatibilitate izolate, bazate pe Wine și Bottles."
 
 #: src/anduinos_control_panel/app.py:2420
 msgid "Install Bottles"
@@ -700,8 +634,7 @@ msgstr "Se instalează…"
 
 #: src/anduinos_control_panel/app.py:2515
 msgid "Downloading and installing Bottles… This may take a few minutes."
-msgstr ""
-"Se descarcă și se instalează Bottles… Acest lucru poate dura câteva minute."
+msgstr "Se descarcă și se instalează Bottles… Acest lucru poate dura câteva minute."
 
 #: src/anduinos_control_panel/app.py:2520
 msgid "Preparing Flathub and Bottles installation…"
@@ -749,12 +682,8 @@ msgid "Factory Reset Is Not Available"
 msgstr "Resetarea la setările din fabrică nu este disponibilă"
 
 #: src/anduinos_control_panel/app.py:2602
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Acest sistem nu acceptă resetarea la setările din fabrică. Reinstalați "
-"AnduinOS și alegeți sistemul de fișiere Btrfs pentru a o activa."
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Acest sistem nu acceptă resetarea la setările din fabrică. Reinstalați AnduinOS și alegeți sistemul de fișiere Btrfs pentru a o activa."
 
 #: src/anduinos_control_panel/app.py:2618
 #: src/anduinos_control_panel/topics.py:439
@@ -766,12 +695,8 @@ msgid "Flatseal"
 msgstr "Flatseal"
 
 #: src/anduinos_control_panel/app.py:2639
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Verificați și controlați ce fișiere, dispozitive, conexiuni de rețea și "
-"servicii pot accesa aplicațiile Flatpak."
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Verificați și controlați ce fișiere, dispozitive, conexiuni de rețea și servicii pot accesa aplicațiile Flatpak."
 
 #: src/anduinos_control_panel/app.py:2644
 msgid "Install Flatseal"
@@ -779,8 +704,7 @@ msgstr "Instalează Flatseal"
 
 #: src/anduinos_control_panel/app.py:2646
 msgid "Administrator authentication is required when installation starts"
-msgstr ""
-"Autentificarea administratorului este necesară la începerea instalării."
+msgstr "Autentificarea administratorului este necesară la începerea instalării."
 
 #: src/anduinos_control_panel/app.py:2738
 msgid "Downloading and installing Flatseal…"
@@ -811,12 +735,8 @@ msgid "Offline Voice Typing"
 msgstr "Tastare vocală offline"
 
 #: src/anduinos_control_panel/app.py:2856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Apăsați Super + H pentru a dicta în browsere, editoare, mesaje, terminale și "
-"alte aplicații. Datele audio rămân pe acest computer."
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Apăsați Super + H pentru a dicta în browsere, editoare, mesaje, terminale și alte aplicații. Datele audio rămân pe acest computer."
 
 #: src/anduinos_control_panel/app.py:2861
 msgid "Private by default"
@@ -831,34 +751,25 @@ msgid "About 140 MB to download"
 msgstr "Aproximativ 140 MB de descărcat"
 
 #: src/anduinos_control_panel/app.py:2869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
-msgstr ""
-"Include modelul Base multilingv; modelele opționale vor fi disponibile "
-"ulterior"
+msgid "Includes the multilingual Base model; optional models are available later"
+msgstr "Include modelul Base multilingv; modelele opționale vor fi disponibile ulterior"
 
 #: src/anduinos_control_panel/app.py:2878
 #: src/anduinos_control_panel/prediction_settings.py:179
 msgid "Administrator authentication is required when installation starts."
-msgstr ""
-"Autentificarea administratorului este necesară la începerea instalării."
+msgstr "Autentificarea administratorului este necesară la începerea instalării."
 
 #: src/anduinos_control_panel/app.py:2963
 msgid "Downloading the local engine and multilingual speech model…"
-msgstr ""
-"Se descarcă motorul local și modelul multilingv de recunoaștere a vorbirii…"
+msgstr "Se descarcă motorul local și modelul multilingv de recunoaștere a vorbirii…"
 
 #: src/anduinos_control_panel/app.py:2969
 msgid "Preparing Voice Typing installation…"
 msgstr "Se pregătește instalarea tastării vocale…"
 
 #: src/anduinos_control_panel/app.py:3012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Instalată. Deconectați-vă și reconectați-vă o dată, apoi apăsați Super + H "
-"pentru a porni tastarea vocală."
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Instalată. Deconectați-vă și reconectați-vă o dată, apoi apăsați Super + H pentru a porni tastarea vocală."
 
 #: src/anduinos_control_panel/app.py:3016
 msgid "Open Settings"
@@ -878,12 +789,8 @@ msgid "Why AI"
 msgstr "Why AI"
 
 #: src/anduinos_control_panel/app.py:3074
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"Rulează asistentul Why AI pe acest computer. Modelul și mediul de execuție "
-"sunt instalate doar când această opțiune este activată."
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "Rulează asistentul Why AI pe acest computer. Modelul și mediul de execuție sunt instalate doar când această opțiune este activată."
 
 #: src/anduinos_control_panel/app.py:3079
 msgid "Install on-device AI"
@@ -899,9 +806,7 @@ msgstr "Se aplică…"
 
 #: src/anduinos_control_panel/app.py:3176
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
-msgstr ""
-"Se descarcă și se instalează Why AI… Acest lucru poate dura aproximativ 10 "
-"minute."
+msgstr "Se descarcă și se instalează Why AI… Acest lucru poate dura aproximativ 10 minute."
 
 #: src/anduinos_control_panel/app.py:3178
 msgid "Disabling the local Why AI stack…"
@@ -975,9 +880,7 @@ msgstr "Pregătirea sistemului"
 
 #: src/anduinos_control_panel/gaming.py:472
 msgid "Core graphics, controller permissions, and kernel features for gaming."
-msgstr ""
-"Grafica de bază, permisiunile pentru controlere și funcțiile de kernel "
-"pentru jocuri."
+msgstr "Grafica de bază, permisiunile pentru controlere și funcțiile de kernel pentru jocuri."
 
 #: src/anduinos_control_panel/gaming.py:478
 msgid "Graphics & GPU"
@@ -1012,12 +915,8 @@ msgstr "Platforme și instrumente"
 
 #: src/anduinos_control_panel/gaming.py:569
 #: src/anduinos_control_panel/gaming.py:1071
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Aplicațiile Flatpak izolate includ propriile biblioteci grafice pe 32 de "
-"biți fără a modifica pachetele de sistem."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Aplicațiile Flatpak izolate includ propriile biblioteci grafice pe 32 de biți fără a modifica pachetele de sistem."
 
 #: src/anduinos_control_panel/gaming.py:575
 #: src/anduinos_control_panel/gaming.py:1354
@@ -1026,20 +925,12 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr ""
-"Client oficial Steam prin Flathub cu drivere Vulkan pe 32 de biți și GPU "
-"integrate."
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "Client Steam prin Flathub cu biblioteci grafice și Vulkan pe 32 de biți integrate."
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"Rulați jocuri și lansatoare Windows independente în medii de compatibilitate "
-"izolate."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "Rulați jocuri și lansatoare Windows independente în medii de compatibilitate izolate."
 
 #: src/anduinos_control_panel/gaming.py:615
 #: src/anduinos_control_panel/gaming.py:1372
@@ -1048,9 +939,7 @@ msgstr "ProtonUp-Qt"
 
 #: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
-msgstr ""
-"Instalați și gestionați versiunile comunitare de compatibilitate GE-Proton "
-"și Wine."
+msgstr "Instalați și gestionați versiunile comunitare de compatibilitate GE-Proton și Wine."
 
 #: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
@@ -1062,14 +951,8 @@ msgid "Game Mode"
 msgstr "Mod Joc"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode aplică planificare CPU de înaltă performanță, prioritate I/O "
-"și inhibarea economizorului de ecran în timp ce rulează un joc, cu consum "
-"zero în fundal în repaus."
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode aplică planificare CPU de înaltă performanță, prioritate I/O și inhibarea economizorului de ecran în timp ce rulează un joc, cu consum zero în fundal în repaus."
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1081,12 +964,8 @@ msgstr "Cum activează jocurile GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Steam prin Flatpak se conectează automat prin portalul desktop GameMode. "
-"Pentru alte lansatoare, setați opțiunile de lansare la gamemoderun %command%."
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Steam prin Flatpak se conectează automat prin portalul desktop GameMode. Pentru alte lansatoare, setați opțiunile de lansare la gamemoderun %command%."
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1094,12 +973,8 @@ msgstr "Reglare a performanței"
 
 #: src/anduinos_control_panel/gaming.py:714
 #: src/anduinos_control_panel/gaming.py:1197
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
-msgstr ""
-"Optimizări opționale la nivel de sistem gestionate prin fișiere de "
-"configurare reversibile."
+msgid "Optional system-level optimizations managed via reversible configuration files."
+msgstr "Optimizări opționale la nivel de sistem gestionate prin fișiere de configurare reversibile."
 
 #: src/anduinos_control_panel/gaming.py:720
 msgid "Disable Intel split-lock throttling (Not recommended)"
@@ -1107,16 +982,8 @@ msgstr "Dezactivați limitarea split-lock Intel (nerecomandat)"
 
 #: src/anduinos_control_panel/gaming.py:723
 #: src/anduinos_control_panel/gaming.py:1213
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"Beneficiu: elimină sacadările severe în unele jocuri Windows și Proton mai "
-"vechi pe procesoare Intel. Cost: elimină limitarea blocărilor de magistrală "
-"din nucleu, astfel încât o aplicație defectă sau nesigură poate încetini "
-"scurt întregul sistem (kernel.split_lock_mitigate=0)."
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "Beneficiu: elimină sacadările severe în unele jocuri Windows și Proton mai vechi pe procesoare Intel. Cost: elimină limitarea blocărilor de magistrală din nucleu, astfel încât o aplicație defectă sau nesigură poate încetini scurt întregul sistem (kernel.split_lock_mitigate=0)."
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1132,13 +999,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "Instalează driverul grafic NVIDIA"
 
 #: src/anduinos_control_panel/gaming.py:901
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"GPU-ul dvs. NVIDIA utilizează în prezent driverul de bază open-source "
-"nouveau. Instalați driverul recomandat în Centrul de drivere pentru "
-"performanță completă în jocuri."
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "GPU-ul dvs. NVIDIA utilizează în prezent driverul de bază open-source nouveau. Instalați driverul recomandat în Centrul de drivere pentru performanță completă în jocuri."
 
 #: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
@@ -1149,25 +1011,16 @@ msgid "Controller Permissions Missing"
 msgstr "Lipsesc permisiunile pentru controlere"
 
 #: src/anduinos_control_panel/gaming.py:916
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"Pachetul de reguli udev steam-devices a fost eliminat. Reinstalați-l pentru "
-"a restabili accesul plug-and-play pentru controlerele PlayStation, Nintendo "
-"și ale terților."
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "Pachetul de reguli udev steam-devices a fost eliminat. Reinstalați-l pentru a restabili accesul plug-and-play pentru controlerele PlayStation, Nintendo și ale terților."
 
 #: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "Pregătit pentru jocuri"
 
 #: src/anduinos_control_panel/gaming.py:929
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
-msgstr ""
-"Grafica, suportul pentru controlere și optimizările de performanță ale "
-"kernelului sunt active."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
+msgstr "Grafica, suportul pentru controlere și optimizările de performanță ale kernelului sunt active."
 
 #: src/anduinos_control_panel/gaming.py:933
 msgid "Open Steam"
@@ -1178,12 +1031,8 @@ msgid "Install Steam"
 msgstr "Instalează Steam"
 
 #: src/anduinos_control_panel/gaming.py:950
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"GPU NVIDIA detectat cu driverul open-source nouveau — instalați driverul "
-"recomandat pentru performanță Vulkan completă."
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "GPU NVIDIA detectat cu driverul open-source nouveau — instalați driverul recomandat pentru performanță Vulkan completă."
 
 #: src/anduinos_control_panel/gaming.py:963
 #, python-format
@@ -1200,24 +1049,16 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "Controlere PlayStation, Nintendo Switch, 8BitDo, Valve și VR (%s)."
 
 #: src/anduinos_control_panel/gaming.py:999
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"steam-devices nu este instalat. Accesul fără root la controlerele HID brute "
-"și /dev/uinput poate fi indisponibil."
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "steam-devices nu este instalat. Accesul fără root la controlerele HID brute și /dev/uinput poate fi indisponibil."
 
 #: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
-msgstr ""
-"Driverul îmbunătățit pentru Bluetooth și vibrații (xpadneo) este instalat."
+msgstr "Driverul îmbunătățit pentru Bluetooth și vibrații (xpadneo) este instalat."
 
 #: src/anduinos_control_panel/gaming.py:1026
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
-msgstr ""
-"Suport opțional îmbunătățit pentru Bluetooth și vibrații pentru controlerele "
-"wireless Xbox."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgstr "Suport opțional îmbunătățit pentru Bluetooth și vibrații pentru controlerele wireless Xbox."
 
 #: src/anduinos_control_panel/gaming.py:1031
 msgid "Optional"
@@ -1245,56 +1086,32 @@ msgid "Partial"
 msgstr "Parțial"
 
 #: src/anduinos_control_panel/gaming.py:1079
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
-msgstr ""
-"Steam, Bottles și ProtonUp-Qt sunt publicate în prezent pe Flathub doar "
-"pentru x86_64."
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr "Steam, Bottles și ProtonUp-Qt sunt publicate în prezent pe Flathub doar pentru x86_64."
 
 #: src/anduinos_control_panel/gaming.py:1107
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"Instalează gamemode nativ pe 64 de biți (fără i386) și adaugă contul tău în "
-"grupul gamemode. Deconectează-te o dată după instalare pentru a activa "
-"permisiunile guvernatorului CPU."
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Instalează gamemode nativ pe 64 de biți (fără i386) și adaugă contul tău în grupul gamemode. Deconectează-te o dată după instalare pentru a activa permisiunile guvernatorului CPU."
 
 #: src/anduinos_control_panel/gaming.py:1111
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"Instalează GameMode și adaugă contul tău în grupul gamemode. Deconectează-te "
-"o dată după instalare pentru a activa permisiunile pentru regulatorul CPU."
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Instalează GameMode și adaugă contul tău în grupul gamemode. Deconectează-te o dată după instalare pentru a activa permisiunile pentru regulatorul CPU."
 
 #: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr "Instalează GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1124
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"Instalat, dar contul dvs. de utilizator nu este încă în grupul gamemode "
-"pentru permisiunile automate ale guvernatorului CPU și nice."
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "Instalat, dar contul dvs. de utilizator nu este încă în grupul gamemode pentru permisiunile automate ale guvernatorului CPU și nice."
 
 #: src/anduinos_control_panel/gaming.py:1133
 msgid "Grant Permissions"
 msgstr "Acordă permisiuni"
 
 #: src/anduinos_control_panel/gaming.py:1140
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"Instalat și contul tău a fost adăugat în grupul gamemode. Nu necesită "
-"repornire — deconectează-te și reconectează-te o dată pentru ca sesiunea să "
-"preia permisiunile CPU și nice."
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "Instalat și contul tău a fost adăugat în grupul gamemode. Nu necesită repornire — deconectează-te și reconectează-te o dată pentru ca sesiunea să preia permisiunile CPU și nice."
 
 #: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
@@ -1318,32 +1135,20 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "Pregătit la cerere — consum zero în fundal în repaus."
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid ""
-"Launch a game with gamemoderun <command> (or set launcher options to "
-"gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode "
-"portal."
-msgstr ""
-"Lansează un joc cu gamemoderun <command> (sau setează opțiunile de lansare "
-"la gamemoderun %command%), ori lasă aplicațiile Flatpak să se conecteze prin "
-"portalul desktop GameMode."
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr "Lansează un joc cu gamemoderun <command> (sau setează opțiunile de lansare la gamemoderun %command%), ori lasă aplicațiile Flatpak să se conecteze prin portalul desktop GameMode."
 
 #: src/anduinos_control_panel/gaming.py:1205
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
+msgid "System-level resource prioritization for active games and desktop sessions."
 msgstr "Prioritizarea resurselor la nivel de sistem pentru jocurile active și sesiunile de desktop."
 
 #: src/anduinos_control_panel/gaming.py:1224
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
-msgstr ""
-"Nu se aplică acestui procesor sau kernel (kernel.split_lock_mitigate nu este "
-"disponibil)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+msgstr "Nu se aplică acestui procesor sau kernel (kernel.split_lock_mitigate nu este disponibil)."
 
 #: src/anduinos_control_panel/gaming.py:1234
 msgid "Prioritizes your active desktop and games over background services."
-msgstr ""
-"Prioritizează desktopul activ și jocurile față de serviciile din fundal."
+msgstr "Prioritizează desktopul activ și jocurile față de serviciile din fundal."
 
 #: src/anduinos_control_panel/gaming.py:1245
 msgid "anduinos-uresourced is not installed."
@@ -1369,8 +1174,7 @@ msgstr "%s este gata."
 
 #: src/anduinos_control_panel/gaming.py:1377
 msgid "Installing controller permission rules (steam-devices)…"
-msgstr ""
-"Se instalează regulile de permisiune pentru controlere (steam-devices)…"
+msgstr "Se instalează regulile de permisiune pentru controlere (steam-devices)…"
 
 #: src/anduinos_control_panel/gaming.py:1378
 msgid "Controller permission rules installed."
@@ -1385,13 +1189,8 @@ msgid "Installing Feral GameMode…"
 msgstr "Se instalează Feral GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1388
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"GameMode a fost instalat și contul tău a fost adăugat în grupul gamemode. Nu "
-"necesită repornire — deconectează-te și reconectează-te o dată pentru "
-"permisiuni complete."
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "GameMode a fost instalat și contul tău a fost adăugat în grupul gamemode. Nu necesită repornire — deconectează-te și reconectează-te o dată pentru permisiuni complete."
 
 #: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
@@ -1402,12 +1201,8 @@ msgid "Updating GameMode group membership…"
 msgstr "Se actualizează apartenența la grupul GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1397
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"Contul tău a fost adăugat în grupul gamemode. Nu necesită repornire — "
-"deconectează-te și reconectează-te o dată pentru permisiuni complete."
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Contul tău a fost adăugat în grupul gamemode. Nu necesită repornire — deconectează-te și reconectează-te o dată pentru permisiuni complete."
 
 #: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
@@ -1432,26 +1227,16 @@ msgid "Bash Command Predictions"
 msgstr "Predicții de comenzi Bash"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Prezice comenzi local din istoric și contextul actual. Nu necesită "
-"descărcarea unui model sau un LLM local."
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Prezice comenzi local din istoric și contextul actual. Nu necesită descărcarea unui model sau un LLM local."
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
-msgstr ""
-"Configurați preferințele mai jos, apoi instalați pentru a utiliza "
-"predicțiile."
+msgstr "Configurați preferințele mai jos, apoi instalați pentru a utiliza predicțiile."
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Modificările se aplică terminalelor Bash nou deschise. Setările salvate au "
-"prioritate față de variabilele de mediu anterioare."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Modificările se aplică terminalelor Bash nou deschise. Setările salvate au prioritate față de variabilele de mediu anterioare."
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1466,37 +1251,24 @@ msgid "Learn from command history"
 msgstr "Învață din istoricul comenzilor"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
-msgstr ""
-"Personalizează sugestiile folosind istoricul Bash, frecvența, directoarele "
-"și secvențele de comenzi."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
+msgstr "Personalizează sugestiile folosind istoricul Bash, frecvența, directoarele și secvențele de comenzi."
 
 #: src/anduinos_control_panel/prediction_settings.py:59
 msgid "Remember my usage habits"
 msgstr "Reține obiceiurile mele de utilizare"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Salvează obiceiurile învățate pe acest computer pentru predicții după "
-"închiderea terminalului. Când opțiunea este dezactivată, istoricul "
-"comenzilor Bash este folosit în continuare."
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Salvează obiceiurile învățate pe acest computer pentru predicții după închiderea terminalului. Când opțiunea este dezactivată, istoricul comenzilor Bash este folosit în continuare."
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Șterge datele de învățare salvate"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Păstrează istoricul Bash și setările. Redeschideți terminalele existente "
-"pentru a elimina datele de învățare din memoria lor."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Păstrează istoricul Bash și setările. Redeschideți terminalele existente pentru a elimina datele de învățare din memoria lor."
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1516,12 +1288,8 @@ msgid "Restore Defaults"
 msgstr "Restabilește valorile implicite"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"La sfârșitul liniei, apăsați Săgeată dreapta sau End pentru a accepta o "
-"sugestie. Apăsați Enter pentru a executa comanda."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "La sfârșitul liniei, apăsați Săgeată dreapta sau End pentru a accepta o sugestie. Apăsați Enter pentru a executa comanda."
 
 #: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
@@ -1530,9 +1298,7 @@ msgstr "Setările predicțiilor nu au putut fi actualizate: {error}"
 
 #: src/anduinos_control_panel/prediction_settings.py:136
 msgid "Default settings restored. Reopen Bash terminals to apply them."
-msgstr ""
-"Setările implicite au fost restabilite. Redeschideți terminalele Bash pentru "
-"a le aplica."
+msgstr "Setările implicite au fost restabilite. Redeschideți terminalele Bash pentru a le aplica."
 
 #: src/anduinos_control_panel/prediction_settings.py:142
 msgid "Clear saved learning?"
@@ -1540,23 +1306,15 @@ msgstr "Ștergeți datele de învățare salvate?"
 
 #: src/anduinos_control_panel/prediction_settings.py:143
 msgid "Only prediction learning is removed. Your Bash command history is kept."
-msgstr ""
-"Sunt eliminate doar datele de învățare ale predicțiilor. Istoricul "
-"comenzilor Bash este păstrat."
+msgstr "Sunt eliminate doar datele de învățare ale predicțiilor. Istoricul comenzilor Bash este păstrat."
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Datele de învățare au fost șterse. Terminalele vechi nu le pot salva din "
-"nou; redeschideți-le pentru a relua salvarea."
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Datele de învățare au fost șterse. Terminalele vechi nu le pot salva din nou; redeschideți-le pentru a relua salvarea."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
-msgstr ""
-"Instalare finalizată. Deschideți un terminal Bash nou pentru a utiliza "
-"predicțiile."
+msgstr "Instalare finalizată. Deschideți un terminal Bash nou pentru a utiliza predicțiile."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Package installation could not be confirmed. Please retry."
@@ -1590,9 +1348,7 @@ msgstr "Mțineți sistemul la zi"
 #: src/anduinos_control_panel/software_sources.py:630
 #: src/anduinos_control_panel/topics.py:367
 msgid "Security patches and the latest features are just a click away."
-msgstr ""
-"Patch-urile de securitate și cele mai recente funcții sunt la un clic "
-"distanță."
+msgstr "Patch-urile de securitate și cele mai recente funcții sunt la un clic distanță."
 
 #: src/anduinos_control_panel/software_sources.py:632
 #: src/anduinos_control_panel/software_sources.py:1242
@@ -1716,8 +1472,7 @@ msgstr "Sursa Flathub a fost schimbată."
 
 #: src/anduinos_control_panel/software_sources.py:1094
 msgid "The original source was restored, but refreshing it failed."
-msgstr ""
-"Sursa software originală a fost restaurată, dar reîmprospătarea ei a eșuat."
+msgstr "Sursa software originală a fost restaurată, dar reîmprospătarea ei a eșuat."
 
 #: src/anduinos_control_panel/software_sources.py:1096
 msgid "The original source was restored."
@@ -1814,9 +1569,7 @@ msgstr "Mod Chioșc"
 
 #: src/anduinos_control_panel/topics.py:163
 msgid "Turn this PC into a dedicated TV, signage, or appliance"
-msgstr ""
-"Transformă acest PC într-un televizor, ecran informativ sau dispozitiv "
-"dedicat"
+msgstr "Transformă acest PC într-un televizor, ecran informativ sau dispozitiv dedicat"
 
 #: src/anduinos_control_panel/topics.py:186
 msgid "Secure Boot Status"
@@ -1857,8 +1610,7 @@ msgstr "Regiune wireless"
 
 #: src/anduinos_control_panel/topics.py:239
 msgid "View and configure Wi-Fi regulatory domain and channels"
-msgstr ""
-"Vizualizează și configurează domeniul de reglementare și canalele Wi-Fi"
+msgstr "Vizualizează și configurează domeniul de reglementare și canalele Wi-Fi"
 
 #: src/anduinos_control_panel/topics.py:264
 msgid "Advanced Network Configuration"
@@ -1974,8 +1726,7 @@ msgstr "Rulați aplicații Windows în medii de compatibilitate"
 
 #: src/anduinos_control_panel/topics.py:476
 msgid "Check gaming readiness, optional tools, and Game Mode"
-msgstr ""
-"Verificați pregătirea pentru jocuri, instrumentele opționale și Modul Joc"
+msgstr "Verificați pregătirea pentru jocuri, instrumentele opționale și Modul Joc"
 
 #: src/anduinos_control_panel/topics.py:503
 msgid "System Snapshots"
@@ -2014,12 +1765,8 @@ msgid "World (Default)"
 msgstr "Global (implicit)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"Instalează anduinos-network-tweaks pentru a seta automat domeniul de "
-"reglementare Wi-Fi la pornire și la schimbarea fusului orar."
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "Instalează anduinos-network-tweaks pentru a seta automat domeniul de reglementare Wi-Fi la pornire și la schimbarea fusului orar."
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -2046,24 +1793,16 @@ msgid "Wireless region"
 msgstr "Regiune wireless"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"Alege dacă canalele Wi-Fi și puterea de emisie urmează fusul orar al "
-"sistemului sau folosesc un cod de țară fix."
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "Alege dacă canalele Wi-Fi și puterea de emisie urmează fusul orar al sistemului sau folosesc un cod de țară fix."
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "Setează automat din fusul orar"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"Folosește fusul orar al sistemului pentru a debloca canalele Wi-Fi de 5 GHz "
-"și 6 GHz conforme."
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "Folosește fusul orar al sistemului pentru a debloca canalele Wi-Fi de 5 GHz și 6 GHz conforme."
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -2078,13 +1817,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "Adaptor Wi-Fi gestionat prin firmware"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"Modificările intră în vigoare imediat fără repornire. Elimină anduinos-"
-"network-tweaks prin APT dacă preferi să gestionezi manual setările de "
-"reglementare."
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "Modificările intră în vigoare imediat fără repornire. Elimină anduinos-network-tweaks prin APT dacă preferi să gestionezi manual setările de reglementare."
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2112,15 +1846,8 @@ msgstr "Inactiv"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"Adaptorul wireless (%s) își gestionează propriul domeniu de reglementare în "
-"firmware (de exemplu, Intel LAR). Modificările de aici actualizează domeniul "
-"global al sistemului, dar adaptorul poate continua să impună regiunea "
-"detectată de hardware."
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "Adaptorul wireless (%s) își gestionează propriul domeniu de reglementare în firmware (de exemplu, Intel LAR). Modificările de aici actualizează domeniul global al sistemului, dar adaptorul poate continua să impună regiunea detectată de hardware."
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2151,23 +1878,8 @@ msgid "settings;control;system;hardware;drivers;accounts;backup;"
 msgstr "setări;control;sistem;hardware;drivere;conturi;copie de rezervă;"
 
 #: src/anduinos_control_panel/app.py:80
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Prietene, folosirea acestei opțiuni îți permite să sari peste plată și să "
-"utilizezi direct funcțiile plătite ale AnduinOS, iar acest lucru este "
-"complet legal. AnduinOS însuși respectă licența GPL. Dacă treci printr-o "
-"perioadă grea sau ai nevoie urgentă de aceste funcții, poți face acest "
-"lucru. Totuși, echipa noastră rămâne astfel fără recompensă pentru munca de "
-"dezvoltare. Așadar, dacă pe viitor lucrurile vor merge mai bine, te rugăm să "
-"revii și să cumperi o licență Pro (https://www.anduinos.com/pro). Îți "
-"mulțumim sincer că ai ales sistemul nostru."
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Prietene, folosirea acestei opțiuni îți permite să sari peste plată și să utilizezi direct funcțiile plătite ale AnduinOS, iar acest lucru este complet legal. AnduinOS însuși respectă licența GPL. Dacă treci printr-o perioadă grea sau ai nevoie urgentă de aceste funcții, poți face acest lucru. Totuși, echipa noastră rămâne astfel fără recompensă pentru munca de dezvoltare. Așadar, dacă pe viitor lucrurile vor merge mai bine, te rugăm să revii și să cumperi o licență Pro (https://www.anduinos.com/pro). Îți mulțumim sincer că ai ales sistemul nostru."
 
 #: src/anduinos_control_panel/app.py:3385
 msgid "Skip offline Pro license gating (respects GPL)"

@@ -129,9 +129,7 @@ msgstr "Cấu hình micrô, ngôn ngữ, phím tắt và hiệu chỉnh"
 
 #: src/anduinos_control_panel/app.py:862
 msgid "Install private, offline speech-to-text"
-msgstr ""
-"Cài đặt tính năng chuyển giọng nói thành văn bản ngoại tuyến, bảo vệ quyền "
-"riêng tư"
+msgstr "Cài đặt tính năng chuyển giọng nói thành văn bản ngoại tuyến, bảo vệ quyền riêng tư"
 
 #: src/anduinos_control_panel/app.py:880
 #: src/anduinos_control_panel/topics.py:265
@@ -219,12 +217,8 @@ msgstr "Cài đặt %s?"
 
 #: src/anduinos_control_panel/app.py:1462
 #, python-format
-msgid ""
-"%s is a recommended component, but it is not installed. You can reinstall it "
-"now."
-msgstr ""
-"Thành phần được đề xuất chưa được cài đặt: %s. Bạn có thể cài đặt lại ngay "
-"bây giờ."
+msgid "%s is a recommended component, but it is not installed. You can reinstall it now."
+msgstr "Thành phần được đề xuất chưa được cài đặt: %s. Bạn có thể cài đặt lại ngay bây giờ."
 
 #: src/anduinos_control_panel/app.py:1467
 #: src/anduinos_control_panel/app.py:1599
@@ -338,8 +332,7 @@ msgstr "Menu khởi động"
 
 #: src/anduinos_control_panel/app.py:1681
 msgid "Choose how long the boot menu waits before starting the default system."
-msgstr ""
-"Chọn thời gian chờ của menu khởi động trước khi khởi động hệ thống mặc định."
+msgstr "Chọn thời gian chờ của menu khởi động trước khi khởi động hệ thống mặc định."
 
 #: src/anduinos_control_panel/app.py:1686
 msgid "Default operating system"
@@ -403,12 +396,8 @@ msgid "Choose the size of the GRUB menu and startup logo."
 msgstr "Chọn kích thước của menu GRUB và logo khởi động."
 
 #: src/anduinos_control_panel/app.py:1754
-msgid ""
-"High resolution can make menu text small on 4K displays; the screen's native "
-"resolution is not guaranteed at boot."
-msgstr ""
-"Độ phân giải cao có thể khiến chữ trong menu nhỏ trên màn hình 4K; không đảm "
-"bảo dùng được độ phân giải gốc của màn hình khi khởi động."
+msgid "High resolution can make menu text small on 4K displays; the screen's native resolution is not guaranteed at boot."
+msgstr "Độ phân giải cao có thể khiến chữ trong menu nhỏ trên màn hình 4K; không đảm bảo dùng được độ phân giải gốc của màn hình khi khởi động."
 
 #: src/anduinos_control_panel/app.py:1758
 msgid "Display mode"
@@ -447,12 +436,8 @@ msgstr "Khởi động lại vào cài đặt vi chương trình UEFI"
 
 #: src/anduinos_control_panel/app.py:1805
 #: src/anduinos_control_panel/app.py:1819
-msgid ""
-"Open motherboard UEFI settings on the next restart. Does not open the GRUB "
-"recovery menu."
-msgstr ""
-"Mở cài đặt UEFI của bo mạch chủ ở lần khởi động lại tiếp theo. Không mở menu "
-"khôi phục GRUB."
+msgid "Open motherboard UEFI settings on the next restart. Does not open the GRUB recovery menu."
+msgstr "Mở cài đặt UEFI của bo mạch chủ ở lần khởi động lại tiếp theo. Không mở menu khôi phục GRUB."
 
 #: src/anduinos_control_panel/app.py:1852
 #: src/anduinos_control_panel/app.py:3128
@@ -491,8 +476,7 @@ msgstr "Không khả dụng"
 
 #: src/anduinos_control_panel/app.py:1881
 msgid "Not supported when /boot/grub is on Btrfs, encrypted storage, or LVM."
-msgstr ""
-"Không được hỗ trợ khi /boot/grub nằm trên Btrfs, bộ nhớ mã hóa hoặc LVM."
+msgstr "Không được hỗ trợ khi /boot/grub nằm trên Btrfs, bộ nhớ mã hóa hoặc LVM."
 
 #: src/anduinos_control_panel/app.py:1901
 #: src/anduinos_control_panel/app.py:1902
@@ -518,62 +502,33 @@ msgstr "Ẩn"
 
 #: src/anduinos_control_panel/app.py:1945
 #, python-format
-msgid ""
-"An interrupted startup was detected. The next boot will show the recovery "
-"menu for %d seconds."
-msgstr ""
-"Đã phát hiện lần khởi động bị gián đoạn. Lần khởi động tiếp theo sẽ hiển thị "
-"menu khôi phục trong %d giây."
+msgid "An interrupted startup was detected. The next boot will show the recovery menu for %d seconds."
+msgstr "Đã phát hiện lần khởi động bị gián đoạn. Lần khởi động tiếp theo sẽ hiển thị menu khôi phục trong %d giây."
 
 #: src/anduinos_control_panel/app.py:1957
 #, python-format
-msgid ""
-"An active driver safety policy enforces a visible boot menu for at least %d "
-"seconds."
-msgstr ""
-"Chính sách an toàn trình điều khiển đang bật yêu cầu hiển thị menu khởi động "
-"ít nhất %d giây."
+msgid "An active driver safety policy enforces a visible boot menu for at least %d seconds."
+msgstr "Chính sách an toàn trình điều khiển đang bật yêu cầu hiển thị menu khởi động ít nhất %d giây."
 
 #: src/anduinos_control_panel/app.py:1967
-msgid ""
-"Your previous effective wait time was preserved after upgrading. Choose "
-"Automatic or a specific wait time to confirm your preference."
-msgstr ""
-"Thời gian chờ thực tế trước đó đã được giữ nguyên sau khi nâng cấp. Hãy chọn "
-"Tự động hoặc một thời gian cụ thể để xác nhận."
+msgid "Your previous effective wait time was preserved after upgrading. Choose Automatic or a specific wait time to confirm your preference."
+msgstr "Thời gian chờ thực tế trước đó đã được giữ nguyên sau khi nâng cấp. Hãy chọn Tự động hoặc một thời gian cụ thể để xác nhận."
 
 #: src/anduinos_control_panel/app.py:1973
-msgid ""
-"Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot "
-"loader in Secure Boot Status for unified automatic boot policy."
-msgstr ""
-"Hệ thống của bạn đang sử dụng trình nạp khởi động GRUB tiêu chuẩn. Hãy "
-"chuyển sang trình nạp khởi động AnduinOS trong Trạng thái Khởi động an toàn "
-"để sử dụng chính sách khởi động tự động thống nhất."
+msgid "Your system uses the standard GRUB boot loader. Switch to the AnduinOS boot loader in Secure Boot Status for unified automatic boot policy."
+msgstr "Hệ thống của bạn đang sử dụng trình nạp khởi động GRUB tiêu chuẩn. Hãy chuyển sang trình nạp khởi động AnduinOS trong Trạng thái Khởi động an toàn để sử dụng chính sách khởi động tự động thống nhất."
 
 #: src/anduinos_control_panel/app.py:1979
-msgid ""
-"Boot configuration files changed on disk and have not been applied to the "
-"boot menu yet."
-msgstr ""
-"Các tệp cấu hình khởi động trên đĩa đã thay đổi nhưng chưa được áp dụng cho "
-"menu khởi động."
+msgid "Boot configuration files changed on disk and have not been applied to the boot menu yet."
+msgstr "Các tệp cấu hình khởi động trên đĩa đã thay đổi nhưng chưa được áp dụng cho menu khởi động."
 
 #: src/anduinos_control_panel/app.py:1989
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup and other "
-"operating systems cannot be chosen from GRUB."
-msgstr ""
-"Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường và không "
-"thể chọn hệ điều hành khác từ GRUB."
+msgid "With 0 seconds, the boot menu is skipped on normal startup and other operating systems cannot be chosen from GRUB."
+msgstr "Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường và không thể chọn hệ điều hành khác từ GRUB."
 
 #: src/anduinos_control_panel/app.py:1995
-msgid ""
-"With 0 seconds, the boot menu is skipped on normal startup. Automatic boot "
-"failure detection is unavailable on this storage layout."
-msgstr ""
-"Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường. Bố cục "
-"lưu trữ này không hỗ trợ tự động phát hiện lỗi khởi động."
+msgid "With 0 seconds, the boot menu is skipped on normal startup. Automatic boot failure detection is unavailable on this storage layout."
+msgstr "Với 0 giây, menu khởi động sẽ bị bỏ qua khi khởi động bình thường. Bố cục lưu trữ này không hỗ trợ tự động phát hiện lỗi khởi động."
 
 #: src/anduinos_control_panel/app.py:2001
 msgid "With 0 seconds, the boot menu is skipped on normal startup."
@@ -611,9 +566,7 @@ msgstr "Đang cập nhật menu khởi động…"
 
 #: src/anduinos_control_panel/app.py:2217
 msgid "Boot settings updated. The change applies on the next startup."
-msgstr ""
-"Đã cập nhật cài đặt khởi động. Thay đổi sẽ được áp dụng ở lần khởi động tiếp "
-"theo."
+msgstr "Đã cập nhật cài đặt khởi động. Thay đổi sẽ được áp dụng ở lần khởi động tiếp theo."
 
 #: src/anduinos_control_panel/app.py:2220
 msgid "Boot settings updated"
@@ -628,19 +581,8 @@ msgid "Bootloader Upgrade Recommended"
 msgstr "Khuyến nghị nâng cấp trình khởi động"
 
 #: src/anduinos_control_panel/app.py:2277
-msgid ""
-"This computer is still using the legacy Ubuntu bootloader, which is no "
-"longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have "
-"limitations, such as dropping Btrfs boot support in future releases. Switch "
-"to the AnduinOS bootloader in Driver Center to keep your system ready for "
-"future updates."
-msgstr ""
-"Máy tính này vẫn đang sử dụng trình khởi động Ubuntu cũ, vốn không còn được "
-"khuyến nghị cho AnduinOS. Các bản cập nhật trình khởi động Ubuntu gốc có "
-"những hạn chế, chẳng hạn như ngừng hỗ trợ khởi động từ Btrfs trong các phiên "
-"bản tương lai. Hãy chuyển sang trình khởi động AnduinOS trong Trung tâm "
-"trình điều khiển để giữ cho hệ thống luôn sẵn sàng cho các bản cập nhật sắp "
-"tới."
+msgid "This computer is still using the legacy Ubuntu bootloader, which is no longer recommended for AnduinOS. Upstream Ubuntu bootloader updates have limitations, such as dropping Btrfs boot support in future releases. Switch to the AnduinOS bootloader in Driver Center to keep your system ready for future updates."
+msgstr "Máy tính này vẫn đang sử dụng trình khởi động Ubuntu cũ, vốn không còn được khuyến nghị cho AnduinOS. Các bản cập nhật trình khởi động Ubuntu gốc có những hạn chế, chẳng hạn như ngừng hỗ trợ khởi động từ Btrfs trong các phiên bản tương lai. Hãy chuyển sang trình khởi động AnduinOS trong Trung tâm trình điều khiển để giữ cho hệ thống luôn sẵn sàng cho các bản cập nhật sắp tới."
 
 #: src/anduinos_control_panel/app.py:2287
 msgid "Learn why this upgrade is recommended"
@@ -669,12 +611,8 @@ msgid "Bottles"
 msgstr "Bottles"
 
 #: src/anduinos_control_panel/app.py:2415
-msgid ""
-"Run Windows applications in isolated compatibility environments powered by "
-"Wine and Bottles."
-msgstr ""
-"Chạy các ứng dụng Windows trong các môi trường cách ly tương thích, dựa trên "
-"Wine và Bottles."
+msgid "Run Windows applications in isolated compatibility environments powered by Wine and Bottles."
+msgstr "Chạy các ứng dụng Windows trong các môi trường cách ly tương thích, dựa trên Wine và Bottles."
 
 #: src/anduinos_control_panel/app.py:2420
 msgid "Install Bottles"
@@ -745,12 +683,8 @@ msgid "Factory Reset Is Not Available"
 msgstr "Không thể khôi phục cài đặt gốc"
 
 #: src/anduinos_control_panel/app.py:2602
-msgid ""
-"This system does not support factory reset. Reinstall AnduinOS and choose "
-"the Btrfs filesystem to enable it."
-msgstr ""
-"Hệ thống này không hỗ trợ khôi phục cài đặt gốc. Hãy cài đặt lại AnduinOS và "
-"chọn hệ thống tệp Btrfs để bật tính năng này."
+msgid "This system does not support factory reset. Reinstall AnduinOS and choose the Btrfs filesystem to enable it."
+msgstr "Hệ thống này không hỗ trợ khôi phục cài đặt gốc. Hãy cài đặt lại AnduinOS và chọn hệ thống tệp Btrfs để bật tính năng này."
 
 #: src/anduinos_control_panel/app.py:2618
 #: src/anduinos_control_panel/topics.py:439
@@ -762,12 +696,8 @@ msgid "Flatseal"
 msgstr "Flatseal"
 
 #: src/anduinos_control_panel/app.py:2639
-msgid ""
-"Review and control what files, devices, network connections, and services "
-"Flatpak applications can access."
-msgstr ""
-"Xem xét và kiểm soát các tệp, thiết bị, kết nối mạng và dịch vụ mà các ứng "
-"dụng Flatpak có thể truy cập."
+msgid "Review and control what files, devices, network connections, and services Flatpak applications can access."
+msgstr "Xem xét và kiểm soát các tệp, thiết bị, kết nối mạng và dịch vụ mà các ứng dụng Flatpak có thể truy cập."
 
 #: src/anduinos_control_panel/app.py:2644
 msgid "Install Flatseal"
@@ -806,13 +736,8 @@ msgid "Offline Voice Typing"
 msgstr "Nhập liệu bằng giọng nói ngoại tuyến"
 
 #: src/anduinos_control_panel/app.py:2856
-msgid ""
-"Press Super + H to dictate into browsers, editors, messages, terminals, and "
-"other applications. Audio stays on this computer."
-msgstr ""
-"Nhấn Super + H để nhập liệu bằng giọng nói trong trình duyệt, trình soạn "
-"thảo, ứng dụng nhắn tin, cửa sổ dòng lệnh và các ứng dụng khác. Âm thanh "
-"không rời khỏi máy tính này."
+msgid "Press Super + H to dictate into browsers, editors, messages, terminals, and other applications. Audio stays on this computer."
+msgstr "Nhấn Super + H để nhập liệu bằng giọng nói trong trình duyệt, trình soạn thảo, ứng dụng nhắn tin, cửa sổ dòng lệnh và các ứng dụng khác. Âm thanh không rời khỏi máy tính này."
 
 #: src/anduinos_control_panel/app.py:2861
 msgid "Private by default"
@@ -827,10 +752,8 @@ msgid "About 140 MB to download"
 msgstr "Dung lượng tải xuống khoảng 140 MB"
 
 #: src/anduinos_control_panel/app.py:2869
-msgid ""
-"Includes the multilingual Base model; optional models are available later"
-msgstr ""
-"Bao gồm mô hình đa ngôn ngữ Base; các mô hình tùy chọn sẽ có sẵn sau này"
+msgid "Includes the multilingual Base model; optional models are available later"
+msgstr "Bao gồm mô hình đa ngôn ngữ Base; các mô hình tùy chọn sẽ có sẵn sau này"
 
 #: src/anduinos_control_panel/app.py:2878
 #: src/anduinos_control_panel/prediction_settings.py:179
@@ -839,21 +762,15 @@ msgstr "Yêu cầu xác thực quản trị viên khi bắt đầu cài đặt."
 
 #: src/anduinos_control_panel/app.py:2963
 msgid "Downloading the local engine and multilingual speech model…"
-msgstr ""
-"Đang tải xuống công cụ xử lý cục bộ và mô hình nhận dạng giọng nói đa ngôn "
-"ngữ…"
+msgstr "Đang tải xuống công cụ xử lý cục bộ và mô hình nhận dạng giọng nói đa ngôn ngữ…"
 
 #: src/anduinos_control_panel/app.py:2969
 msgid "Preparing Voice Typing installation…"
 msgstr "Đang chuẩn bị cài đặt nhập liệu bằng giọng nói…"
 
 #: src/anduinos_control_panel/app.py:3012
-msgid ""
-"✓ Installed. Sign out and back in once, then press Super + H to start Voice "
-"Typing."
-msgstr ""
-"✓ Đã cài đặt. Đăng xuất rồi đăng nhập lại một lần, sau đó nhấn Super + H để "
-"bắt đầu nhập liệu bằng giọng nói."
+msgid "✓ Installed. Sign out and back in once, then press Super + H to start Voice Typing."
+msgstr "✓ Đã cài đặt. Đăng xuất rồi đăng nhập lại một lần, sau đó nhấn Super + H để bắt đầu nhập liệu bằng giọng nói."
 
 #: src/anduinos_control_panel/app.py:3016
 msgid "Open Settings"
@@ -873,12 +790,8 @@ msgid "Why AI"
 msgstr "Why AI"
 
 #: src/anduinos_control_panel/app.py:3074
-msgid ""
-"Run the Why AI assistant locally. The model and runtime are installed only "
-"when this option is enabled."
-msgstr ""
-"Chạy trợ lý Why AI trên máy tính này. Mô hình và môi trường chạy chỉ được "
-"cài đặt khi tùy chọn này được bật."
+msgid "Run the Why AI assistant locally. The model and runtime are installed only when this option is enabled."
+msgstr "Chạy trợ lý Why AI trên máy tính này. Mô hình và môi trường chạy chỉ được cài đặt khi tùy chọn này được bật."
 
 #: src/anduinos_control_panel/app.py:3079
 msgid "Install on-device AI"
@@ -894,8 +807,7 @@ msgstr "Đang áp dụng…"
 
 #: src/anduinos_control_panel/app.py:3176
 msgid "Downloading and installing Why AI… This may take about 10 minutes."
-msgstr ""
-"Đang tải xuống và cài đặt Why AI… Quá trình này có thể mất khoảng 10 phút."
+msgstr "Đang tải xuống và cài đặt Why AI… Quá trình này có thể mất khoảng 10 phút."
 
 #: src/anduinos_control_panel/app.py:3178
 msgid "Disabling the local Why AI stack…"
@@ -969,8 +881,7 @@ msgstr "Mức độ sẵn sàng của hệ thống"
 
 #: src/anduinos_control_panel/gaming.py:472
 msgid "Core graphics, controller permissions, and kernel features for gaming."
-msgstr ""
-"Đồ họa cốt lõi, quyền tay cầm điều khiển và các tính năng nhân cho chơi game."
+msgstr "Đồ họa cốt lõi, quyền tay cầm điều khiển và các tính năng nhân cho chơi game."
 
 #: src/anduinos_control_panel/gaming.py:478
 msgid "Graphics & GPU"
@@ -1005,12 +916,8 @@ msgstr "Nền tảng & Công cụ"
 
 #: src/anduinos_control_panel/gaming.py:569
 #: src/anduinos_control_panel/gaming.py:1071
-msgid ""
-"Sandboxed Flatpak apps include their own 32-bit graphics libraries without "
-"modifying system packages."
-msgstr ""
-"Các ứng dụng Flatpak trong hộp cát đi kèm thư viện đồ họa 32-bit riêng mà "
-"không làm thay đổi các gói hệ thống."
+msgid "Sandboxed Flatpak apps include their own 32-bit graphics libraries without modifying system packages."
+msgstr "Các ứng dụng Flatpak trong hộp cát đi kèm thư viện đồ họa 32-bit riêng mà không làm thay đổi các gói hệ thống."
 
 #: src/anduinos_control_panel/gaming.py:575
 #: src/anduinos_control_panel/gaming.py:1354
@@ -1019,20 +926,12 @@ msgid "Steam"
 msgstr "Steam"
 
 #: src/anduinos_control_panel/gaming.py:578
-msgid ""
-"Official Steam client via Flathub with built-in 32-bit Vulkan and GPU "
-"drivers."
-msgstr ""
-"Ứng dụng khách Steam chính thức qua Flathub tích hợp sẵn trình điều khiển "
-"GPU và Vulkan 32-bit."
+msgid "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
+msgstr "Ứng dụng Steam qua Flathub tích hợp sẵn thư viện đồ họa và Vulkan 32-bit."
 
 #: src/anduinos_control_panel/gaming.py:598
-msgid ""
-"Run standalone Windows games and launchers in isolated compatibility "
-"environments."
-msgstr ""
-"Chạy các trò chơi Windows độc lập và trình khởi chạy trong môi trường tương "
-"thích tách biệt."
+msgid "Run standalone Windows games and launchers in isolated compatibility environments."
+msgstr "Chạy các trò chơi Windows độc lập và trình khởi chạy trong môi trường tương thích tách biệt."
 
 #: src/anduinos_control_panel/gaming.py:615
 #: src/anduinos_control_panel/gaming.py:1372
@@ -1041,8 +940,7 @@ msgstr "ProtonUp-Qt"
 
 #: src/anduinos_control_panel/gaming.py:618
 msgid "Install and manage community GE-Proton and Wine compatibility builds."
-msgstr ""
-"Cài đặt và quản lý các bản dựng tương thích cộng đồng GE-Proton và Wine."
+msgstr "Cài đặt và quản lý các bản dựng tương thích cộng đồng GE-Proton và Wine."
 
 #: src/anduinos_control_panel/gaming.py:645
 msgid "Readiness & Tools"
@@ -1054,13 +952,8 @@ msgid "Game Mode"
 msgstr "Chế độ Game"
 
 #: src/anduinos_control_panel/gaming.py:670
-msgid ""
-"Feral GameMode applies high-performance CPU scheduling, I/O priority, and "
-"screensaver inhibition while a game runs, with zero background overhead when "
-"idle."
-msgstr ""
-"Feral GameMode áp dụng lập lịch CPU hiệu năng cao, ưu tiên I/O và ngăn trình "
-"bảo vệ màn hình khi trò chơi đang chạy, mà không gây tải nền khi rảnh."
+msgid "Feral GameMode applies high-performance CPU scheduling, I/O priority, and screensaver inhibition while a game runs, with zero background overhead when idle."
+msgstr "Feral GameMode áp dụng lập lịch CPU hiệu năng cao, ưu tiên I/O và ngăn trình bảo vệ màn hình khi trò chơi đang chạy, mà không gây tải nền khi rảnh."
 
 #: src/anduinos_control_panel/gaming.py:676
 msgid "Feral GameMode"
@@ -1072,12 +965,8 @@ msgstr "Cách trò chơi kích hoạt GameMode"
 
 #: src/anduinos_control_panel/gaming.py:698
 #: src/anduinos_control_panel/gaming.py:1177
-msgid ""
-"Flatpak Steam connects through the desktop GameMode portal automatically. "
-"For other launchers, set launch options to gamemoderun %command%."
-msgstr ""
-"Flatpak Steam tự động kết nối qua cổng GameMode của máy tính. Với các trình "
-"khởi chạy khác, hãy đặt tùy chọn khởi chạy thành gamemoderun %command%."
+msgid "Flatpak Steam connects through the desktop GameMode portal automatically. For other launchers, set launch options to gamemoderun %command%."
+msgstr "Flatpak Steam tự động kết nối qua cổng GameMode của máy tính. Với các trình khởi chạy khác, hãy đặt tùy chọn khởi chạy thành gamemoderun %command%."
 
 #: src/anduinos_control_panel/gaming.py:711
 msgid "Performance Tuning"
@@ -1085,12 +974,8 @@ msgstr "Tinh chỉnh hiệu năng"
 
 #: src/anduinos_control_panel/gaming.py:714
 #: src/anduinos_control_panel/gaming.py:1197
-msgid ""
-"Optional system-level optimizations managed via reversible configuration "
-"files."
-msgstr ""
-"Các tối ưu hóa cấp hệ thống tùy chọn được quản lý thông qua tệp cấu hình có "
-"thể hoàn tác."
+msgid "Optional system-level optimizations managed via reversible configuration files."
+msgstr "Các tối ưu hóa cấp hệ thống tùy chọn được quản lý thông qua tệp cấu hình có thể hoàn tác."
 
 #: src/anduinos_control_panel/gaming.py:720
 msgid "Disable Intel split-lock throttling (Not recommended)"
@@ -1098,16 +983,8 @@ msgstr "Tắt điều tiết split-lock của Intel (không khuyến nghị)"
 
 #: src/anduinos_control_panel/gaming.py:723
 #: src/anduinos_control_panel/gaming.py:1213
-msgid ""
-"Benefit: fixes severe stutter in some older Windows and Proton games on "
-"Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or "
-"untrusted app could briefly stall the whole system "
-"(kernel.split_lock_mitigate=0)."
-msgstr ""
-"Lợi ích: khắc phục tình trạng giật khung hình nặng ở một số game Windows và "
-"Proton cũ trên CPU Intel. Đánh đổi: tắt giới hạn khóa bus của nhân, khiến "
-"ứng dụng lỗi hoặc không đáng tin có thể làm chậm toàn hệ thống trong chốc "
-"lát (kernel.split_lock_mitigate=0)."
+msgid "Benefit: fixes severe stutter in some older Windows and Proton games on Intel CPUs. Cost: removes kernel bus-lock throttling, so a buggy or untrusted app could briefly stall the whole system (kernel.split_lock_mitigate=0)."
+msgstr "Lợi ích: khắc phục tình trạng giật khung hình nặng ở một số game Windows và Proton cũ trên CPU Intel. Đánh đổi: tắt giới hạn khóa bus của nhân, khiến ứng dụng lỗi hoặc không đáng tin có thể làm chậm toàn hệ thống trong chốc lát (kernel.split_lock_mitigate=0)."
 
 #: src/anduinos_control_panel/gaming.py:736
 msgid "Foreground Resource Protection"
@@ -1123,13 +1000,8 @@ msgid "Install NVIDIA Graphics Driver"
 msgstr "Cài đặt trình điều khiển đồ họa NVIDIA"
 
 #: src/anduinos_control_panel/gaming.py:901
-msgid ""
-"Your NVIDIA GPU is currently using the basic open-source nouveau driver. "
-"Install the recommended driver in Driver Center for full gaming performance."
-msgstr ""
-"GPU NVIDIA của bạn hiện đang sử dụng trình điều khiển mã nguồn mở nouveau cơ "
-"bản. Hãy cài đặt trình điều khiển được khuyến nghị trong Trung tâm trình "
-"điều khiển để đạt hiệu năng chơi game đầy đủ."
+msgid "Your NVIDIA GPU is currently using the basic open-source nouveau driver. Install the recommended driver in Driver Center for full gaming performance."
+msgstr "GPU NVIDIA của bạn hiện đang sử dụng trình điều khiển mã nguồn mở nouveau cơ bản. Hãy cài đặt trình điều khiển được khuyến nghị trong Trung tâm trình điều khiển để đạt hiệu năng chơi game đầy đủ."
 
 #: src/anduinos_control_panel/gaming.py:904
 msgid "Open Driver Center"
@@ -1140,24 +1012,16 @@ msgid "Controller Permissions Missing"
 msgstr "Thiếu quyền tay cầm điều khiển"
 
 #: src/anduinos_control_panel/gaming.py:916
-msgid ""
-"The steam-devices udev rules package was removed. Reinstall it to restore "
-"plug-and-play access for PlayStation, Nintendo, and third-party controllers."
-msgstr ""
-"Gói quy tắc udev steam-devices đã bị gỡ bỏ. Hãy cài đặt lại để khôi phục "
-"quyền truy cập cắm-là-chạy cho tay cầm PlayStation, Nintendo và bên thứ ba."
+msgid "The steam-devices udev rules package was removed. Reinstall it to restore plug-and-play access for PlayStation, Nintendo, and third-party controllers."
+msgstr "Gói quy tắc udev steam-devices đã bị gỡ bỏ. Hãy cài đặt lại để khôi phục quyền truy cập cắm-là-chạy cho tay cầm PlayStation, Nintendo và bên thứ ba."
 
 #: src/anduinos_control_panel/gaming.py:926
 msgid "Ready for Gaming"
 msgstr "Sẵn sàng chơi game"
 
 #: src/anduinos_control_panel/gaming.py:929
-msgid ""
-"Graphics, controller support, and kernel performance optimizations are "
-"active."
-msgstr ""
-"Đồ họa, hỗ trợ tay cầm điều khiển và tối ưu hóa hiệu năng nhân đang hoạt "
-"động."
+msgid "Graphics, controller support, and kernel performance optimizations are active."
+msgstr "Đồ họa, hỗ trợ tay cầm điều khiển và tối ưu hóa hiệu năng nhân đang hoạt động."
 
 #: src/anduinos_control_panel/gaming.py:933
 msgid "Open Steam"
@@ -1168,12 +1032,8 @@ msgid "Install Steam"
 msgstr "Cài đặt Steam"
 
 #: src/anduinos_control_panel/gaming.py:950
-msgid ""
-"NVIDIA GPU detected on open-source nouveau driver — install recommended "
-"driver for full Vulkan performance."
-msgstr ""
-"Phát hiện GPU NVIDIA đang dùng trình điều khiển mã nguồn mở nouveau — hãy "
-"cài đặt trình điều khiển được khuyến nghị để đạt hiệu năng Vulkan đầy đủ."
+msgid "NVIDIA GPU detected on open-source nouveau driver — install recommended driver for full Vulkan performance."
+msgstr "Phát hiện GPU NVIDIA đang dùng trình điều khiển mã nguồn mở nouveau — hãy cài đặt trình điều khiển được khuyến nghị để đạt hiệu năng Vulkan đầy đủ."
 
 #: src/anduinos_control_panel/gaming.py:963
 #, python-format
@@ -1190,20 +1050,15 @@ msgid "PlayStation, Nintendo Switch, 8BitDo, Valve, and VR controllers (%s)."
 msgstr "Tay cầm PlayStation, Nintendo Switch, 8BitDo, Valve và VR (%s)."
 
 #: src/anduinos_control_panel/gaming.py:999
-msgid ""
-"steam-devices is not installed. Non-root access to raw HID controllers and /"
-"dev/uinput may be unavailable."
-msgstr ""
-"Chưa cài đặt steam-devices. Quyền truy cập không phải root vào tay cầm HID "
-"thô và /dev/uinput có thể không khả dụng."
+msgid "steam-devices is not installed. Non-root access to raw HID controllers and /dev/uinput may be unavailable."
+msgstr "Chưa cài đặt steam-devices. Quyền truy cập không phải root vào tay cầm HID thô và /dev/uinput có thể không khả dụng."
 
 #: src/anduinos_control_panel/gaming.py:1012
 msgid "Enhanced Bluetooth and rumble driver (xpadneo) is installed."
 msgstr "Đã cài đặt trình điều khiển Bluetooth và rung nâng cao (xpadneo)."
 
 #: src/anduinos_control_panel/gaming.py:1026
-msgid ""
-"Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
+msgid "Optional enhanced Bluetooth and rumble support for Xbox wireless controllers."
 msgstr "Hỗ trợ Bluetooth và rung nâng cao tùy chọn cho tay cầm không dây Xbox."
 
 #: src/anduinos_control_panel/gaming.py:1031
@@ -1232,56 +1087,32 @@ msgid "Partial"
 msgstr "Một phần"
 
 #: src/anduinos_control_panel/gaming.py:1079
-msgid ""
-"Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on "
-"Flathub."
-msgstr ""
-"Steam, Bottles và ProtonUp-Qt hiện chỉ được phát hành cho x86_64 trên "
-"Flathub."
+msgid "Steam, Bottles, and ProtonUp-Qt are currently published for x86_64 only on Flathub."
+msgstr "Steam, Bottles và ProtonUp-Qt hiện chỉ được phát hành cho x86_64 trên Flathub."
 
 #: src/anduinos_control_panel/gaming.py:1107
-msgid ""
-"Installs native 64-bit gamemode (no i386) and adds your account to the "
-"gamemode group. Sign out once after installing to activate CPU governor "
-"permissions."
-msgstr ""
-"Cài đặt gamemode 64-bit gốc (không thêm i386) và thêm tài khoản của bạn vào "
-"nhóm gamemode. Đăng xuất một lần sau khi cài để kích hoạt quyền điều chỉnh "
-"bộ điều tốc CPU."
+msgid "Installs native 64-bit gamemode (no i386) and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Cài đặt gamemode 64-bit gốc (không thêm i386) và thêm tài khoản của bạn vào nhóm gamemode. Đăng xuất một lần sau khi cài để kích hoạt quyền điều chỉnh bộ điều tốc CPU."
 
 #: src/anduinos_control_panel/gaming.py:1111
-msgid ""
-"Installs GameMode and adds your account to the gamemode group. Sign out once "
-"after installing to activate CPU governor permissions."
-msgstr ""
-"Cài đặt GameMode và thêm tài khoản của bạn vào nhóm gamemode. Đăng xuất rồi "
-"đăng nhập lại một lần sau khi cài đặt để kích hoạt quyền điều chỉnh CPU."
+msgid "Installs GameMode and adds your account to the gamemode group. Sign out once after installing to activate CPU governor permissions."
+msgstr "Cài đặt GameMode và thêm tài khoản của bạn vào nhóm gamemode. Đăng xuất rồi đăng nhập lại một lần sau khi cài đặt để kích hoạt quyền điều chỉnh CPU."
 
 #: src/anduinos_control_panel/gaming.py:1117
 msgid "Install GameMode"
 msgstr "Cài đặt GameMode"
 
 #: src/anduinos_control_panel/gaming.py:1124
-msgid ""
-"Installed, but your user account is not in the gamemode group yet for "
-"automatic CPU governor and nice permissions."
-msgstr ""
-"Đã cài đặt, nhưng tài khoản người dùng của bạn chưa thuộc nhóm gamemode để "
-"cấp quyền tự động cho bộ điều chỉnh CPU và nice."
+msgid "Installed, but your user account is not in the gamemode group yet for automatic CPU governor and nice permissions."
+msgstr "Đã cài đặt, nhưng tài khoản người dùng của bạn chưa thuộc nhóm gamemode để cấp quyền tự động cho bộ điều chỉnh CPU và nice."
 
 #: src/anduinos_control_panel/gaming.py:1133
 msgid "Grant Permissions"
 msgstr "Cấp quyền"
 
 #: src/anduinos_control_panel/gaming.py:1140
-msgid ""
-"Installed and added your account to the gamemode group. No reboot needed — "
-"sign out and back in once so your session picks up CPU governor and nice "
-"permissions."
-msgstr ""
-"Đã cài đặt và thêm tài khoản của bạn vào nhóm gamemode. Không cần khởi động "
-"lại — hãy đăng xuất rồi đăng nhập lại một lần để phiên làm việc nhận quyền "
-"CPU và nice."
+msgid "Installed and added your account to the gamemode group. No reboot needed — sign out and back in once so your session picks up CPU governor and nice permissions."
+msgstr "Đã cài đặt và thêm tài khoản của bạn vào nhóm gamemode. Không cần khởi động lại — hãy đăng xuất rồi đăng nhập lại một lần để phiên làm việc nhận quyền CPU và nice."
 
 #: src/anduinos_control_panel/gaming.py:1146
 msgid "Sign out to finish"
@@ -1305,27 +1136,16 @@ msgid "Ready on demand — zero idle background usage."
 msgstr "Sẵn sàng khi cần — không sử dụng tài nguyên nền khi rảnh."
 
 #: src/anduinos_control_panel/gaming.py:1185
-msgid ""
-"Launch a game with gamemoderun <command> (or set launcher options to "
-"gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode "
-"portal."
-msgstr ""
-"Khởi chạy trò chơi bằng gamemoderun <command> (hoặc đặt tùy chọn khởi chạy "
-"thành gamemoderun %command%), hoặc để ứng dụng Flatpak kết nối qua cổng "
-"GameMode của máy tính để bàn."
+msgid "Launch a game with gamemoderun <command> (or set launcher options to gamemoderun %command%), or let Flatpak apps connect via the desktop GameMode portal."
+msgstr "Khởi chạy trò chơi bằng gamemoderun <command> (hoặc đặt tùy chọn khởi chạy thành gamemoderun %command%), hoặc để ứng dụng Flatpak kết nối qua cổng GameMode của máy tính để bàn."
 
 #: src/anduinos_control_panel/gaming.py:1205
-msgid ""
-"System-level resource prioritization for active games and desktop sessions."
+msgid "System-level resource prioritization for active games and desktop sessions."
 msgstr "Ưu tiên tài nguyên cấp hệ thống cho các trò chơi và phiên máy tính để bàn đang hoạt động."
 
 #: src/anduinos_control_panel/gaming.py:1224
-msgid ""
-"Not applicable on this processor or kernel (kernel.split_lock_mitigate is "
-"unavailable)."
-msgstr ""
-"Không áp dụng trên bộ xử lý hoặc nhân này (không có sẵn "
-"kernel.split_lock_mitigate)."
+msgid "Not applicable on this processor or kernel (kernel.split_lock_mitigate is unavailable)."
+msgstr "Không áp dụng trên bộ xử lý hoặc nhân này (không có sẵn kernel.split_lock_mitigate)."
 
 #: src/anduinos_control_panel/gaming.py:1234
 msgid "Prioritizes your active desktop and games over background services."
@@ -1370,12 +1190,8 @@ msgid "Installing Feral GameMode…"
 msgstr "Đang cài đặt Feral GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1388
-msgid ""
-"GameMode installed and your account was added to the gamemode group. No "
-"reboot needed — sign out and back in once to activate full permissions."
-msgstr ""
-"Đã cài GameMode và thêm tài khoản vào nhóm gamemode. Không cần khởi động lại "
-"— đăng xuất rồi đăng nhập lại một lần để kích hoạt đầy đủ quyền."
+msgid "GameMode installed and your account was added to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Đã cài GameMode và thêm tài khoản vào nhóm gamemode. Không cần khởi động lại — đăng xuất rồi đăng nhập lại một lần để kích hoạt đầy đủ quyền."
 
 #: src/anduinos_control_panel/gaming.py:1390
 msgid "GameMode installed — sign out to finish"
@@ -1386,12 +1202,8 @@ msgid "Updating GameMode group membership…"
 msgstr "Đang cập nhật tư cách thành viên nhóm GameMode…"
 
 #: src/anduinos_control_panel/gaming.py:1397
-msgid ""
-"Added your account to the gamemode group. No reboot needed — sign out and "
-"back in once to activate full permissions."
-msgstr ""
-"Đã thêm tài khoản vào nhóm gamemode. Không cần khởi động lại — đăng xuất rồi "
-"đăng nhập lại một lần để kích hoạt đầy đủ quyền."
+msgid "Added your account to the gamemode group. No reboot needed — sign out and back in once to activate full permissions."
+msgstr "Đã thêm tài khoản vào nhóm gamemode. Không cần khởi động lại — đăng xuất rồi đăng nhập lại một lần để kích hoạt đầy đủ quyền."
 
 #: src/anduinos_control_panel/gaming.py:1410
 msgid "Updating split-lock kernel setting…"
@@ -1416,24 +1228,16 @@ msgid "Bash Command Predictions"
 msgstr "Dự đoán lệnh Bash"
 
 #: src/anduinos_control_panel/prediction_settings.py:44
-msgid ""
-"Predict commands locally from your history and current context. No model "
-"download or on-device LLM is needed."
-msgstr ""
-"Dự đoán lệnh cục bộ từ lịch sử và ngữ cảnh hiện tại. Không cần tải mô hình "
-"hay LLM trên thiết bị."
+msgid "Predict commands locally from your history and current context. No model download or on-device LLM is needed."
+msgstr "Dự đoán lệnh cục bộ từ lịch sử và ngữ cảnh hiện tại. Không cần tải mô hình hay LLM trên thiết bị."
 
 #: src/anduinos_control_panel/prediction_settings.py:47
 msgid "Configure your preferences below, then install to use predictions."
 msgstr "Đặt tùy chọn bên dưới, rồi cài đặt để dùng dự đoán."
 
 #: src/anduinos_control_panel/prediction_settings.py:54
-msgid ""
-"Changes take effect in newly opened Bash terminals. Saved settings override "
-"legacy environment variables."
-msgstr ""
-"Thay đổi áp dụng cho các cửa sổ Bash mới mở. Cài đặt đã lưu được ưu tiên hơn "
-"biến môi trường cũ."
+msgid "Changes take effect in newly opened Bash terminals. Saved settings override legacy environment variables."
+msgstr "Thay đổi áp dụng cho các cửa sổ Bash mới mở. Cài đặt đã lưu được ưu tiên hơn biến môi trường cũ."
 
 #: src/anduinos_control_panel/prediction_settings.py:57
 msgid "Enable command predictions"
@@ -1448,9 +1252,7 @@ msgid "Learn from command history"
 msgstr "Học từ lịch sử lệnh"
 
 #: src/anduinos_control_panel/prediction_settings.py:58
-msgid ""
-"Use Bash history, frequency, directories, and command sequences to "
-"personalize suggestions."
+msgid "Use Bash history, frequency, directories, and command sequences to personalize suggestions."
 msgstr "Cá nhân hóa gợi ý bằng lịch sử Bash, tần suất, thư mục và chuỗi lệnh."
 
 #: src/anduinos_control_panel/prediction_settings.py:59
@@ -1458,24 +1260,16 @@ msgid "Remember my usage habits"
 msgstr "Ghi nhớ thói quen sử dụng"
 
 #: src/anduinos_control_panel/prediction_settings.py:59
-msgid ""
-"Save learned usage habits on this computer for predictions after closing the "
-"terminal. When off, Bash command history is still used."
-msgstr ""
-"Lưu thói quen đã học trên máy tính này để dự đoán sau khi đóng cửa sổ dòng "
-"lệnh. Khi tắt, lịch sử lệnh Bash vẫn được sử dụng."
+msgid "Save learned usage habits on this computer for predictions after closing the terminal. When off, Bash command history is still used."
+msgstr "Lưu thói quen đã học trên máy tính này để dự đoán sau khi đóng cửa sổ dòng lệnh. Khi tắt, lịch sử lệnh Bash vẫn được sử dụng."
 
 #: src/anduinos_control_panel/prediction_settings.py:69
 msgid "Clear saved learning"
 msgstr "Xóa dữ liệu học đã lưu"
 
 #: src/anduinos_control_panel/prediction_settings.py:70
-msgid ""
-"Keeps Bash history and your settings. Reopen existing terminals to discard "
-"their in-memory learning."
-msgstr ""
-"Giữ lịch sử Bash và cài đặt. Mở lại các cửa sổ hiện có để bỏ dữ liệu học "
-"trong bộ nhớ."
+msgid "Keeps Bash history and your settings. Reopen existing terminals to discard their in-memory learning."
+msgstr "Giữ lịch sử Bash và cài đặt. Mở lại các cửa sổ hiện có để bỏ dữ liệu học trong bộ nhớ."
 
 #: src/anduinos_control_panel/prediction_settings.py:71
 #: src/anduinos_control_panel/prediction_settings.py:145
@@ -1495,12 +1289,8 @@ msgid "Restore Defaults"
 msgstr "Khôi phục mặc định"
 
 #: src/anduinos_control_panel/prediction_settings.py:80
-msgid ""
-"At the end of a line, press Right Arrow or End to accept a suggestion. Press "
-"Enter to run the command."
-msgstr ""
-"Ở cuối dòng, nhấn Mũi tên phải hoặc End để chấp nhận gợi ý. Nhấn Enter để "
-"chạy lệnh."
+msgid "At the end of a line, press Right Arrow or End to accept a suggestion. Press Enter to run the command."
+msgstr "Ở cuối dòng, nhấn Mũi tên phải hoặc End để chấp nhận gợi ý. Nhấn Enter để chạy lệnh."
 
 #: src/anduinos_control_panel/prediction_settings.py:121
 #, python-brace-format
@@ -1520,12 +1310,8 @@ msgid "Only prediction learning is removed. Your Bash command history is kept."
 msgstr "Chỉ xóa dữ liệu học của dự đoán. Lịch sử lệnh Bash được giữ lại."
 
 #: src/anduinos_control_panel/prediction_settings.py:168
-msgid ""
-"Saved learning cleared. Older terminals cannot save it again; reopen them to "
-"resume learning persistence."
-msgstr ""
-"Đã xóa dữ liệu học đã lưu. Các cửa sổ cũ không thể lưu lại dữ liệu đó; mở "
-"lại để tiếp tục lưu dữ liệu học."
+msgid "Saved learning cleared. Older terminals cannot save it again; reopen them to resume learning persistence."
+msgstr "Đã xóa dữ liệu học đã lưu. Các cửa sổ cũ không thể lưu lại dữ liệu đó; mở lại để tiếp tục lưu dữ liệu học."
 
 #: src/anduinos_control_panel/prediction_settings.py:187
 msgid "Installation complete. Open a new Bash terminal to use predictions."
@@ -1563,8 +1349,7 @@ msgstr "Giữ cho Hệ thống của Bạn luôn Cập nhật"
 #: src/anduinos_control_panel/software_sources.py:630
 #: src/anduinos_control_panel/topics.py:367
 msgid "Security patches and the latest features are just a click away."
-msgstr ""
-"Bản vá bảo mật và các tính năng mới nhất chỉ cách bạn một cú nhấp chuột."
+msgstr "Bản vá bảo mật và các tính năng mới nhất chỉ cách bạn một cú nhấp chuột."
 
 #: src/anduinos_control_panel/software_sources.py:632
 #: src/anduinos_control_panel/software_sources.py:1242
@@ -1785,8 +1570,7 @@ msgstr "Chế độ Kiosk"
 
 #: src/anduinos_control_panel/topics.py:163
 msgid "Turn this PC into a dedicated TV, signage, or appliance"
-msgstr ""
-"Biến máy tính này thành TV, màn hình quảng cáo hoặc thiết bị chuyên dụng"
+msgstr "Biến máy tính này thành TV, màn hình quảng cáo hoặc thiết bị chuyên dụng"
 
 #: src/anduinos_control_panel/topics.py:186
 msgid "Secure Boot Status"
@@ -1982,12 +1766,8 @@ msgid "World (Default)"
 msgstr "Toàn cầu (Mặc định)"
 
 #: src/anduinos_control_panel/wireless_region.py:412
-msgid ""
-"Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory "
-"domain at boot and when changing time zones."
-msgstr ""
-"Cài đặt anduinos-network-tweaks để tự động thiết lập miền quy định Wi-Fi khi "
-"khởi động và khi đổi múi giờ."
+msgid "Install anduinos-network-tweaks to automatically set your Wi-Fi regulatory domain at boot and when changing time zones."
+msgstr "Cài đặt anduinos-network-tweaks để tự động thiết lập miền quy định Wi-Fi khi khởi động và khi đổi múi giờ."
 
 #: src/anduinos_control_panel/wireless_region.py:425
 msgid "Current status"
@@ -2014,23 +1794,16 @@ msgid "Wireless region"
 msgstr "Vùng không dây"
 
 #: src/anduinos_control_panel/wireless_region.py:455
-msgid ""
-"Choose whether Wi-Fi channels and transmit power follow your system time "
-"zone or use a fixed country code."
-msgstr ""
-"Chọn xem kênh Wi-Fi và công suất phát tuân theo múi giờ hệ thống hay dùng mã "
-"quốc gia cố định."
+msgid "Choose whether Wi-Fi channels and transmit power follow your system time zone or use a fixed country code."
+msgstr "Chọn xem kênh Wi-Fi và công suất phát tuân theo múi giờ hệ thống hay dùng mã quốc gia cố định."
 
 #: src/anduinos_control_panel/wireless_region.py:460
 msgid "Set automatically from time zone"
 msgstr "Tự động đặt theo múi giờ"
 
 #: src/anduinos_control_panel/wireless_region.py:462
-msgid ""
-"Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi "
-"channels."
-msgstr ""
-"Ánh xạ múi giờ hệ thống để mở khóa các kênh Wi-Fi 5 GHz và 6 GHz hợp lệ."
+msgid "Maps your system time zone to unlock compliant 5 GHz and 6 GHz Wi-Fi channels."
+msgstr "Ánh xạ múi giờ hệ thống để mở khóa các kênh Wi-Fi 5 GHz và 6 GHz hợp lệ."
 
 #: src/anduinos_control_panel/wireless_region.py:470
 msgid "Country or region"
@@ -2045,12 +1818,8 @@ msgid "Firmware-managed Wi-Fi adapter"
 msgstr "Bộ điều hợp Wi-Fi do phần sụn tự quản lý"
 
 #: src/anduinos_control_panel/wireless_region.py:503
-msgid ""
-"Changes take effect immediately without restarting. Remove anduinos-network-"
-"tweaks via APT if you prefer to manage regulatory settings manually."
-msgstr ""
-"Thay đổi có hiệu lực ngay mà không cần khởi động lại. Gỡ anduinos-network-"
-"tweaks qua APT nếu bạn muốn tự quản lý cài đặt quy định."
+msgid "Changes take effect immediately without restarting. Remove anduinos-network-tweaks via APT if you prefer to manage regulatory settings manually."
+msgstr "Thay đổi có hiệu lực ngay mà không cần khởi động lại. Gỡ anduinos-network-tweaks qua APT nếu bạn muốn tự quản lý cài đặt quy định."
 
 #: src/anduinos_control_panel/wireless_region.py:604
 msgid "No Wi-Fi adapter detected"
@@ -2078,15 +1847,8 @@ msgstr "Không hoạt động"
 
 #: src/anduinos_control_panel/wireless_region.py:642
 #, python-format
-msgid ""
-"Your wireless adapter (%s) manages its own regulatory domain in firmware "
-"(for example, Intel LAR). Changes here update the system global domain, but "
-"the adapter may continue enforcing its hardware-detected region."
-msgstr ""
-"Bộ điều hợp không dây của bạn (%s) tự quản lý miền quy định trong phần sụn "
-"(ví dụ: Intel LAR). Các thay đổi tại đây cập nhật miền toàn cục của hệ "
-"thống, nhưng bộ điều hợp vẫn có thể tiếp tục áp dụng khu vực do phần cứng "
-"phát hiện."
+msgid "Your wireless adapter (%s) manages its own regulatory domain in firmware (for example, Intel LAR). Changes here update the system global domain, but the adapter may continue enforcing its hardware-detected region."
+msgstr "Bộ điều hợp không dây của bạn (%s) tự quản lý miền quy định trong phần sụn (ví dụ: Intel LAR). Các thay đổi tại đây cập nhật miền toàn cục của hệ thống, nhưng bộ điều hợp vẫn có thể tiếp tục áp dụng khu vực do phần cứng phát hiện."
 
 #: src/anduinos_control_panel/wireless_region.py:676
 msgid "Applying wireless region…"
@@ -2114,27 +1876,11 @@ msgstr "Tìm và quản lý các cài đặt hệ thống của AnduinOS"
 
 #: data/com.anduinos.ControlPanel.desktop:67
 msgid "settings;control;system;hardware;drivers;accounts;backup;"
-msgstr ""
-"cài đặt;điều khiển;hệ thống;phần cứng;trình điều khiển;tài khoản;sao lưu;"
+msgstr "cài đặt;điều khiển;hệ thống;phần cứng;trình điều khiển;tài khoản;sao lưu;"
 
 #: src/anduinos_control_panel/app.py:80
-msgid ""
-"Friend, using this option lets you skip payment and use AnduinOS's paid "
-"features directly, and doing so is completely legal. AnduinOS itself "
-"respects the GPL license. If you are going through hard times or urgently "
-"need these features, you are welcome to do this. However, it leaves our team "
-"without return for our development work. So if things go better for you in "
-"the future, please come back and purchase a Pro license (https://"
-"www.anduinos.com/pro). We truly thank you for choosing our system."
-msgstr ""
-"Bạn thân mến, tùy chọn này cho phép bạn bỏ qua bước thanh toán để dùng trực "
-"tiếp các tính năng trả phí của AnduinOS, và điều này hoàn toàn hợp pháp. Bản "
-"thân AnduinOS cũng tôn trọng giấy phép GPL. Nếu bạn đang gặp khó khăn hoặc "
-"cần gấp các tính năng này, bạn cứ dùng theo cách này. Tuy nhiên, điều đó "
-"khiến đội ngũ chúng tôi không nhận được phần đền đáp cho công sức phát "
-"triển. Vì vậy, nếu sau này cuộc sống thuận lợi hơn, xin hãy quay lại mua một "
-"giấy phép Pro (https://www.anduinos.com/pro). Chúng tôi chân thành cảm ơn "
-"bạn đã chọn hệ điều hành của chúng tôi."
+msgid "Friend, using this option lets you skip payment and use AnduinOS's paid features directly, and doing so is completely legal. AnduinOS itself respects the GPL license. If you are going through hard times or urgently need these features, you are welcome to do this. However, it leaves our team without return for our development work. So if things go better for you in the future, please come back and purchase a Pro license (https://www.anduinos.com/pro). We truly thank you for choosing our system."
+msgstr "Bạn thân mến, tùy chọn này cho phép bạn bỏ qua bước thanh toán để dùng trực tiếp các tính năng trả phí của AnduinOS, và điều này hoàn toàn hợp pháp. Bản thân AnduinOS cũng tôn trọng giấy phép GPL. Nếu bạn đang gặp khó khăn hoặc cần gấp các tính năng này, bạn cứ dùng theo cách này. Tuy nhiên, điều đó khiến đội ngũ chúng tôi không nhận được phần đền đáp cho công sức phát triển. Vì vậy, nếu sau này cuộc sống thuận lợi hơn, xin hãy quay lại mua một giấy phép Pro (https://www.anduinos.com/pro). Chúng tôi chân thành cảm ơn bạn đã chọn hệ điều hành của chúng tôi."
 
 #: src/anduinos_control_panel/app.py:3385
 msgid "Skip offline Pro license gating (respects GPL)"

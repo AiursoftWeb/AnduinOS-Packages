@@ -575,7 +575,7 @@ def create_gaming_window(owner):
                 title=_esc(_("Steam")),
                 subtitle=_esc(
                     _(
-                        "Official Steam client via Flathub with built-in 32-bit Vulkan and GPU drivers."
+                        "Steam client via Flathub with bundled 32-bit Vulkan and graphics libraries."
                     )
                 ),
                 activatable=False,
