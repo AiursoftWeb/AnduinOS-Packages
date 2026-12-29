@@ -775,4 +775,4 @@ We're also interested in your feedback on the future of this project. You can su
 
 ## License
 
-Licensed under [GPL-3.0](LICENSE).
+AnduinOS-authored code and packaging recipes in this repository are licensed under [GPL-3.0](LICENSE), unless stated otherwise in a package directory. Third-party upstream software, redistributable binary hardware firmware (such as `firmware-sof-anduinos`), and Pro artwork assets (see [anduinos-wallpapers-pro/COPYRIGHT](anduinos-wallpapers-pro/COPYRIGHT)) remain subject to their respective licenses.

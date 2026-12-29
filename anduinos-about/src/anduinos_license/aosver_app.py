@@ -2029,7 +2029,7 @@ def _build_gtk_app():
                 notice.add_css_class("aosver-notice-card")
                 if status.state is SystemLicenseState.COMMUNITY:
                     body_text = _(
-                        "AnduinOS is free and open-source software, licensed under the GNU General Public License. Enjoy complete security updates, full system performance, and snapshot capabilities."
+                        "AnduinOS is built on open-source software; AnduinOS-authored components are licensed under the GNU General Public License, while third-party packages and hardware firmware remain under their respective licenses. Enjoy complete security updates, full system performance, and snapshot capabilities."
                     )
                 elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
                     notice.add_css_class("is-warning")
