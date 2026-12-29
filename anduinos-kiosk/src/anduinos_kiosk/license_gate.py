@@ -2,15 +2,47 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import sys
 
-from .i18n import N_
+from .i18n import N_, _
 
 PRO_REQUIRED_MESSAGE = N_(
     "AnduinOS 2 Pro activation is required to configure Kiosk Mode. "
     "Open About AnduinOS (aosver) to activate."
 )
+
+
+def bypass_payment_notice() -> str:
+    """Return the localized GPL-respecting notice shown when --bypass-payment is used."""
+    return _(
+        "Friend, using this option lets you skip payment and use AnduinOS's "
+        "paid features directly, and doing so is completely legal. AnduinOS "
+        "itself respects the GPL license. If you are going through hard times "
+        "or urgently need these features, you are welcome to do this. "
+        "However, it leaves our team without return for our development work. "
+        "So if things go better for you in the future, please come back and "
+        "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+        "thank you for choosing our system."
+    )
+
+
+def emit_bypass_payment_notice(stream=None) -> None:
+    """Write the GPL bypass-payment notice to stderr (bold red on ANSI TTYs)."""
+    target = sys.stderr if stream is None else stream
+    notice = bypass_payment_notice()
+    use_color = (
+        hasattr(target, "isatty")
+        and target.isatty()
+        and os.environ.get("NO_COLOR") is None
+        and os.environ.get("TERM") != "dumb"
+    )
+    if use_color:
+        target.write(f"\033[1;31m{notice}\033[0m\n")
+    else:
+        target.write(f"{notice}\n")
+    target.flush()
 
 
 class LicenseError(RuntimeError):

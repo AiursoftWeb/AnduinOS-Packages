@@ -862,6 +862,49 @@ class SystemOpsTests(unittest.TestCase):
             self.assertEqual(c7, ["update-grub:1"])
             self.assertEqual(run_postinst(kver="7.3.0-23-generic"), [])
 
+    def test_bypass_payment_emits_gpl_notice_to_stderr(self) -> None:
+        import io
+        import json
+        import os
+
+        from anduinos_kiosk import cli
+        from anduinos_kiosk.license_gate import emit_bypass_payment_notice
+
+        class FakeTty(io.StringIO):
+            def isatty(self) -> bool:
+                return True
+
+        # Non-TTY stream: plain text, no ANSI escapes
+        plain = io.StringIO()
+        emit_bypass_payment_notice(plain)
+        self.assertIn("https://www.anduinos.com/pro", plain.getvalue())
+        self.assertIn("GPL", plain.getvalue())
+        self.assertNotIn("\033[1;31m", plain.getvalue())
+
+        # TTY stream without NO_COLOR: bold red ANSI
+        tty = FakeTty()
+        with mock.patch.dict(os.environ, {"TERM": "xterm-256color"}, clear=False):
+            os.environ.pop("NO_COLOR", None)
+            emit_bypass_payment_notice(tty)
+        self.assertTrue(tty.getvalue().startswith("\033[1;31m"))
+        self.assertTrue(tty.getvalue().endswith("\033[0m\n"))
+
+        # NO_COLOR disables ANSI even on TTY
+        tty_nocolor = FakeTty()
+        with mock.patch.dict(os.environ, {"NO_COLOR": "1", "TERM": "xterm-256color"}, clear=False):
+            emit_bypass_payment_notice(tty_nocolor)
+        self.assertNotIn("\033[1;31m", tty_nocolor.getvalue())
+
+        # CLI `anduinos-kiosk --bypass-payment status` emits notice to stderr and valid JSON to stdout
+        out_buf = io.StringIO()
+        err_buf = io.StringIO()
+        with mock.patch("sys.stdout", out_buf), mock.patch("sys.stderr", err_buf):
+            rc = cli.main(["--bypass-payment", "status"])
+        self.assertEqual(rc, 0)
+        self.assertIn("https://www.anduinos.com/pro", err_buf.getvalue())
+        parsed = json.loads(out_buf.getvalue())
+        self.assertTrue(parsed["pro_activated"])
+
 
 if __name__ == "__main__":
     unittest.main()

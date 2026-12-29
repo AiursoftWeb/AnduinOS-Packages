@@ -7,7 +7,7 @@ import json
 import sys
 
 from .config import load_public_config
-from .license_gate import is_pro_activated
+from .license_gate import emit_bypass_payment_notice, is_pro_activated
 from .system_ops import (
     find_kiosk_grubenv,
     is_btrfs_root,
@@ -35,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Launch GUI (default) or print JSON Kiosk status",
     )
     args = parser.parse_args(argv)
+
+    if args.bypass_payment:
+        emit_bypass_payment_notice()
 
     if args.command == "status":
         pub = load_public_config()
