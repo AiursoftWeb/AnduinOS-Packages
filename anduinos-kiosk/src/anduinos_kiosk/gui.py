@@ -1771,15 +1771,20 @@ class KioskWindow(Adw.ApplicationWindow):
         self._select_launch_type(kind, prompt_install=True)
 
     def _select_launch_type(self, kind: str, *, prompt_install: bool) -> None:
+        prev_kind = self.cfg.recipe.kind
         self.cfg.recipe.kind = kind
         self._manual_primitives = False
         self._highlight_launch_type(kind)
         self._sync_launch_config_page()
         self._sync_primitives_from_recipe()
         if prompt_install and kind in ("video", "photo", "music") and not detect_mpv_installed():
-            self._prompt_install_dep("mpv", "mpv")
+            self._prompt_install_dep("mpv", "mpv", revert_kind=prev_kind if prev_kind != kind else "web")
         elif prompt_install and kind == "ppt" and not detect_libreoffice_installed():
-            self._prompt_install_dep("libreoffice", "LibreOffice Impress")
+            self._prompt_install_dep(
+                "libreoffice",
+                "LibreOffice Impress",
+                revert_kind=prev_kind if prev_kind != kind else "web",
+            )
 
     def _sync_launch_config_page(self) -> None:
         kind = self.cfg.recipe.kind
@@ -1928,7 +1933,14 @@ class KioskWindow(Adw.ApplicationWindow):
         prev = self.cfg.recipe.browser
         self._prompt_install_dep(browser, browser.capitalize(), revert_browser=prev)
 
-    def _prompt_install_dep(self, dep: str, label: str, *, revert_browser: str | None = None) -> None:
+    def _prompt_install_dep(
+        self,
+        dep: str,
+        label: str,
+        *,
+        revert_browser: str | None = None,
+        revert_kind: str | None = None,
+    ) -> None:
         dlg = Adw.AlertDialog(
             heading=_("Install Required Software?"),
             body=_(
@@ -1940,12 +1952,17 @@ class KioskWindow(Adw.ApplicationWindow):
         dlg.set_response_appearance("yes", Adw.ResponseAppearance.SUGGESTED)
         dlg.set_default_response("yes")
 
+        def _revert() -> None:
+            if revert_browser and revert_browser in self._browser_btns:
+                self._selected_browser_guard = True
+                self._browser_btns[revert_browser].set_active(True)
+                self._selected_browser_guard = False
+            if revert_kind and revert_kind in self._launch_buttons:
+                self._select_launch_type(revert_kind, prompt_install=False)
+
         def on_resp(_d, response: str) -> None:
             if response != "yes":
-                if revert_browser and revert_browser in self._browser_btns:
-                    self._selected_browser_guard = True
-                    self._browser_btns[revert_browser].set_active(True)
-                    self._selected_browser_guard = False
+                _revert()
                 return
             self._toast(_("Installing {name}…").format(name=label))
 
@@ -1957,10 +1974,7 @@ class KioskWindow(Adw.ApplicationWindow):
                     self._toast(_("{name} installed successfully.").format(name=label))
                 else:
                     self._toast(res.get("error", _("Installation failed.")))
-                    if revert_browser and revert_browser in self._browser_btns:
-                        self._selected_browser_guard = True
-                        self._browser_btns[revert_browser].set_active(True)
-                        self._selected_browser_guard = False
+                    _revert()
 
             self._run_helper(["install-dep", "--dep", dep], on_done=on_done)
 

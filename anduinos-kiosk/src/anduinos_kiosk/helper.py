@@ -117,6 +117,25 @@ def _create_readonly_snapshot(source_mount: str, snapshot_name: str) -> Path:
     return target
 
 
+def _check_kiosk_user_can_read(username: str, path_str: str) -> None:
+    target = Path(path_str)
+    if not target.exists():
+        raise RuntimeError(f"Target file or folder does not exist: {path_str}")
+    if os.geteuid() != 0 or not username:
+        return
+    chk = subprocess.run(
+        ["su", "-s", "/bin/sh", username, "-c", 'test -r "$1"', "--", path_str],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if chk.returncode != 0:
+        raise PermissionError(
+            f"Kiosk user '{username}' cannot read '{path_str}'. "
+            f"Move it into '/home/{username}/' or a shared readable folder first."
+        )
+
+
 def _preflight_dependencies(cfg: KioskConfig) -> None:
     if cfg.session == "kiosk" and not detect_gnome_kiosk_installed():
         raise RuntimeError("gnome-kiosk is not installed. Reinstall the anduinos-kiosk package.")
@@ -128,9 +147,18 @@ def _preflight_dependencies(cfg: KioskConfig) -> None:
     bin0 = argv[0]
     if not Path(bin0).is_file() and not shutil.which(bin0):
         raise RuntimeError(f"Executable not found: {bin0}")
-    if Path(bin0).name == "anduinos-kiosk-ppt" and not detect_libreoffice_installed():
-        raise RuntimeError("LibreOffice Impress is not installed. Install libreoffice-impress first.")
-    if Path(bin0).name == "flatpak" and len(argv) >= 3 and argv[1] == "run":
+    bin_name = Path(bin0).name
+    if bin_name == "anduinos-kiosk-ppt":
+        if not detect_libreoffice_installed():
+            raise RuntimeError("LibreOffice Impress is not installed. Install libreoffice-impress first.")
+        target_arg = next((tok for tok in reversed(argv[1:]) if not tok.startswith("-")), "")
+        if target_arg:
+            _check_kiosk_user_can_read(cfg.user, target_arg)
+    elif bin_name == "mpv":
+        target_arg = next((tok for tok in reversed(argv[1:]) if not tok.startswith("-")), "")
+        if target_arg and target_arg.startswith("/"):
+            _check_kiosk_user_can_read(cfg.user, target_arg)
+    if bin_name == "flatpak" and len(argv) >= 3 and argv[1] == "run":
         app_id = next((tok for tok in argv[2:] if not tok.startswith("-")), "")
         if app_id and not has_system_flatpak(app_id):
             raise RuntimeError(f"System Flatpak application is not installed: {app_id}")
