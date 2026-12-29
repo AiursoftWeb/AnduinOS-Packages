@@ -132,29 +132,49 @@ class AptAppsManagerGuiTests(unittest.TestCase):
         win.search_entry.set_text("")
         _pump()
 
-        # 2. Protected Control Panel -> Uninstall button MUST be disabled!
+        # 2. Protected Control Panel -> Uninstall button MUST be disabled, clear Back button visible!
         win.load_app_detail(apps[2], focus_mode=True)
         _pump()
         self.assertEqual(win.stack.get_visible_child_name(), "detail")
         self.assertIsNotNone(win.uninstall_btn)
         assert win.uninstall_btn is not None
         self.assertFalse(win.uninstall_btn.get_sensitive())
-        self.assertTrue(win.all_apps_btn.get_visible())
+        self.assertTrue(win.back_btn.get_visible())
+
+        # Clicking Back from focus mode navigates cleanly to browse list
+        win.back_btn.emit("clicked")
+        _pump()
+        self.assertEqual(win.stack.get_visible_child_name(), "browse")
         self.assertFalse(win.back_btn.get_visible())
 
-        # 3. Removable Firefox -> Uninstall button MUST be enabled!
+        # 3. Removable Firefox -> Uninstall button MUST be enabled, Back button visible!
         win.load_app_detail(apps[0], focus_mode=False)
         _pump()
         assert win.uninstall_btn is not None
         self.assertTrue(win.uninstall_btn.get_sensitive())
         self.assertTrue(win.back_btn.get_visible())
-        self.assertFalse(win.all_apps_btn.get_visible())
 
         # 4. Multi-package removal (Remmina with hostile markup) renders Also Removes cleanly
         win.load_app_detail(apps[1], focus_mode=True)
         _pump()
         assert win.uninstall_btn is not None
         self.assertTrue(win.uninstall_btn.get_sensitive())
+        self.assertTrue(win.back_btn.get_visible())
+
+        # Focus mode with empty cached browse list triggers async browse scan cleanly on Back click
+        win.apps = []
+        scan_called: list[bool] = []
+        win._scan_fn = lambda: scan_called.append(True) or apps
+        win.back_btn.emit("clicked")
+        for _ in range(50):
+            _pump(20)
+            if win.stack.get_visible_child_name() == "browse":
+                break
+            import time
+
+            time.sleep(0.01)
+        self.assertTrue(scan_called)
+        self.assertEqual(win.stack.get_visible_child_name(), "browse")
 
         win.destroy()
         _pump()
