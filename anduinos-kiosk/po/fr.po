@@ -254,15 +254,15 @@ msgstr "Configuration actuelle du kiosque"
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS lecture seule (0 écriture disque)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Disque système verrouillé (Débranchement sans risque)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Restauration système Btrfs (instantané de référence)"
+msgid "Reset System on Reboot"
+msgstr "Réinitialiser le système au redémarrage"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Débranchement sûr à tout moment"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS en lecture seule et instantanés de démarrage protègent votre système"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Le disque système verrouillé et les instantanés protègent votre système"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Au moins 4 caractères requis"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Les mots de passe correspondent"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS lecture seule (0 écriture SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Restauration par instantané système Btrfs"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

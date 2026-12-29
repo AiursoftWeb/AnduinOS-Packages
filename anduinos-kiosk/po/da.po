@@ -253,15 +253,15 @@ msgstr "Aktuel kioskkonfiguration"
 msgid "Unknown"
 msgstr "Ukendt"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS skrivebeskyttet (0 diskskrivning)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Systemdisk låst (Sikker at trække stikket ud)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Tilbagerulning af Btrfs gyldent systemsnapshot"
+msgid "Reset System on Reboot"
+msgstr "Nulstil system ved genstart"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Sikker at afbryde når som helst"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Skrivebeskyttet OverlayFS og opstartssnapshots beskytter dit OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Låst systemdisk og øjebliksbilleder beskytter dit OS"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Mindst 4 tegn påkrævet"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Adgangskoderne stemmer overens"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS skrivebeskyttet (0 SSD-skrivning)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Tilbagerulning af Btrfs-systemsnapshot"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

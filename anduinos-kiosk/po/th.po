@@ -253,15 +253,15 @@ msgstr "การตั้งค่า Kiosk ปัจจุบัน"
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS อ่านอย่างเดียว (ไม่เขียนดิสก์)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "ล็อกดิสก์ระบบแล้ว (ถอดปลั๊กได้ทุกเมื่ออย่างปลอดภัย)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "ย้อนกลับสแนปช็อตหลักระบบ Btrfs"
+msgid "Reset System on Reboot"
+msgstr "รีเซ็ตระบบเมื่อรีบูต"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "ถอดปลั๊กได้ทุกเมื่อ"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS อ่านอย่างเดียวและสแนปช็อตช่วยปกป้อง OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "ดิสก์ระบบที่ล็อกไว้และสแนปช็อตช่วยปกป้องระบบปฏิบัติการของคุณ"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "ต้องมีอย่างน้อย 4 ตัวอักษร
 #, no-python-format
 msgid "Passwords match"
 msgstr "รหัสผ่านตรงกัน"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS อ่านอย่างเดียว (ไม่เขียน SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "ย้อนกลับสแนปช็อตระบบ Btrfs"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

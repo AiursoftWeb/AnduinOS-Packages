@@ -253,15 +253,15 @@ msgstr "現在の Kiosk 設定"
 msgid "Unknown"
 msgstr "不明"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS 読み取り専用（ディスク書込ゼロ）"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "システムディスクをロック（いつでも電源オフ可能）"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs システムゴールデンスナップショット復元"
+msgid "Reset System on Reboot"
+msgstr "再起動時にシステムを復元"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "いつでも電源断 OK"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "読取専用 OverlayFS と起動スナップショットで保護"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "ロックされたシステムディスクとスナップショットが OS を保護します"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "4 文字以上入力してください"
 #, no-python-format
 msgid "Passwords match"
 msgstr "パスワードが一致しています"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS 読み取り専用（SSD 書込ゼロ）"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs システムスナップショット復元"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

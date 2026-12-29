@@ -253,15 +253,15 @@ msgstr "Trenutna kiosk konfiguracija"
 msgid "Unknown"
 msgstr "Nepoznato"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS samo za čitanje (0 pisanja)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Sistemski disk zaključan (Sigurno za isključivanje iz struje)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Vraćanje zlatne Btrfs snimke sustava"
+msgid "Reset System on Reboot"
+msgstr "Vrati sustav pri ponovnom pokretanju"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Sigurno isključenje iz struje"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS samo za čitanje i snimke pokretanja štite vaš OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Zaključani sistemski disk i snimke stanja štite vaš OS"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Potrebna su najmanje 4 znaka"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Lozinke se podudaraju"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS samo za čitanje (0 pisanja SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Vraćanje Btrfs snimke sustava"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

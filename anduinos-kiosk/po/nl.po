@@ -254,15 +254,15 @@ msgstr "Huidige kioskconfiguratie"
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS alleen-lezen (0 schijfschrijf)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Systeemschijf vergrendeld (Veilig om uit te trekken)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs-systeemrollback naar Golden Snapshot"
+msgid "Reset System on Reboot"
+msgstr "Systeem herstellen bij herstart"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Altijd veilig los te koppelen"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Alleen-lezen OverlayFS en opstart-snapshots beschermen je OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Vergrendelde systeemschijf en snapshots beschermen uw besturingssysteem"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "Minimaal 4 tekens vereist"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Wachtwoorden komen overeen"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS alleen-lezen (0 SSD-schrijf)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs-systeemsnapshot-rollback"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

@@ -253,15 +253,15 @@ msgstr "Bieżąca konfiguracja kiosku"
 msgid "Unknown"
 msgstr "Nieznane"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS tylko do odczytu (0 zapisu)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Dysk systemowy zablokowany (Bezpieczne odłączenie zasilania)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Przywracanie wzorcowej migawki systemu Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Przywróć system po restarcie"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Bezpieczne odłączenie zasilania"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS tylko do odczytu i migawki rozruchowe chronią system"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Zablokowany dysk systemowy i migawki chronią Twój system"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Wymagane co najmniej 4 znaki"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Hasła są zgodne"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS tylko do odczytu (0 zapisu SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Przywracanie migawki systemu Btrfs"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

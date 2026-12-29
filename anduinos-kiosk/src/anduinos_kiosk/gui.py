@@ -693,10 +693,10 @@ class KioskWindow(Adw.ApplicationWindow):
         exec_summary = self._format_primitives_summary(pub) if pub else _("Unknown")
         prot = env.get("anduinos_kiosk_overlay") == "1"
         prot_label = (
-            _("OverlayFS Read-Only (0 Disk Write)")
+            _("System Disk Locked (Safe to unplug)")
             if prot
             else (
-                _("Btrfs System Golden Snapshot Rollback")
+                _("Reset System on Reboot")
                 if env.get("anduinos_kiosk_rollback_root") == "1"
                 else _("Writable System Disk")
             )
@@ -987,7 +987,7 @@ class KioskWindow(Adw.ApplicationWindow):
                     "promise-power.svg",
                     "system-reboot-symbolic",
                     _("Safe to Unplug Anytime"),
-                    _("Read-only OverlayFS and boot snapshots protect your OS"),
+                    _("Locked system disk and snapshots protect your OS"),
                 ),
                 (
                     "promise-isolated.svg",
@@ -2236,8 +2236,8 @@ class KioskWindow(Adw.ApplicationWindow):
         self._summary_title.set_text(title_txt)
 
         prot_labels = {
-            "overlayfs": _("OverlayFS Read-Only (0 SSD Write)"),
-            "btrfs_rollback": _("Btrfs System Snapshot Rollback"),
+            "overlayfs": _("System Disk Locked (Safe to unplug)"),
+            "btrfs_rollback": _("Reset System on Reboot"),
             "none": _("Writable System Disk"),
         }
         prot_txt = prot_labels.get(self.cfg.storage.system_protection, self.cfg.storage.system_protection)

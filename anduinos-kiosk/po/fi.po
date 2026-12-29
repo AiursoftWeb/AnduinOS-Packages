@@ -253,15 +253,15 @@ msgstr "Nykyiset kioskiasetukset"
 msgid "Unknown"
 msgstr "Tuntematon"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS vain luku (0 levykirjoitusta)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Järjestelmälevy lukittu (Turvallista irrottaa virta)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs-järjestelmän kultatilannevedoksen palautus"
+msgid "Reset System on Reboot"
+msgstr "Palauta järjestelmä uudelleenkäynnistyksessä"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Turvallinen irrottaa milloin vain"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Vain luku -OverlayFS ja käynnistysvedokset suojaavat järjestelmääsi"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Lukittu järjestelmälevy ja tilannevedokset suojaavat käyttöjärjestelmääsi"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Vähintään 4 merkkiä vaaditaan"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Salasanat täsmäävät"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS vain luku (0 SSD-kirjoitusta)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs-järjestelmävedoksen palautus"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

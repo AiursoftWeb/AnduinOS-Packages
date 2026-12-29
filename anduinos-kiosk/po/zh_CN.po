@@ -253,20 +253,20 @@ msgstr "当前 Kiosk 配置"
 msgid "Unknown"
 msgstr "未知"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS 只读（磁盘零写入）"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "系统盘锁定（随时断电）"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs 系统黄金快照回滚"
+msgid "Reset System on Reboot"
+msgstr "重启还原系统"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
 msgid "Writable System Disk"
-msgstr "可写系统磁盘"
+msgstr "系统盘照常读写"
 
 #: src/anduinos_kiosk/gui.py:705
 #, no-python-format
@@ -371,7 +371,7 @@ msgstr "零改动原桌面"
 #: src/anduinos_kiosk/gui.py:984
 #, no-python-format
 msgid "All locks run in RAM; exit restores everything untouched"
-msgstr "限制仅在内存中运行，退出即原样恢复"
+msgstr "锁定仅在内存生效，退出即还原"
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "随时可以断电"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "只读 OverlayFS 与开机快照保护系统盘"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "系统盘锁定与快照保护系统安全"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -561,7 +561,7 @@ msgstr "网页浏览器引擎"
 #: src/anduinos_kiosk/gui.py:1396
 #, no-python-format
 msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
-msgstr "已预装 Firefox；Chrome / Chromium 走 Flatpak 安装"
+msgstr "预装 Firefox；Chrome / Chromium 走 Flatpak"
 
 #: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "至少需要 4 个字符"
 #, no-python-format
 msgid "Passwords match"
 msgstr "两次输入的密码一致"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS 只读（SSD 零写入）"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs 系统快照回滚"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

@@ -254,15 +254,15 @@ msgstr "Current Kiosk Configuration"
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Read-Only (0 Disk Write)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "System Disk Locked (Safe to unplug)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs System Golden Snapshot Rollback"
+msgid "Reset System on Reboot"
+msgstr "Reset System on Reboot"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -381,8 +381,8 @@ msgstr "Safe to Unplug at Any Time"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Read-only OverlayFS and boot snapshots protect your OS"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Locked system disk and snapshots protect your OS"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -903,16 +903,6 @@ msgstr "At least 4 characters required"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Passwords match"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Read-Only (0 SSD Write)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs System Snapshot Rollback"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

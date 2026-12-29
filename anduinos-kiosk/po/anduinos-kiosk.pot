@@ -263,14 +263,14 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
+msgid "System Disk Locked (Safe to unplug)"
 msgstr ""
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
+msgid "Reset System on Reboot"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
@@ -393,7 +393,7 @@ msgstr ""
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
+msgid "Locked system disk and snapshots protect your OS"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:995
@@ -925,16 +925,6 @@ msgstr ""
 #: src/anduinos_kiosk/gui.py:2209
 #, no-python-format
 msgid "Passwords match"
-msgstr ""
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr ""
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
 msgstr ""
 
 #: src/anduinos_kiosk/gui.py:2247

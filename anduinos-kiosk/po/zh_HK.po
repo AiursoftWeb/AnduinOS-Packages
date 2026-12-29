@@ -253,20 +253,20 @@ msgstr "目前 Kiosk 設定"
 msgid "Unknown"
 msgstr "未知"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS 唯讀（磁碟零寫入）"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "系統磁碟鎖定（隨時斷電）"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs 系統黃金快照還原"
+msgid "Reset System on Reboot"
+msgstr "重啟還原系統"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
 msgid "Writable System Disk"
-msgstr "可寫入系統磁碟"
+msgstr "系統磁碟照常讀寫"
 
 #: src/anduinos_kiosk/gui.py:705
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "隨時可以斷電"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "唯讀 OverlayFS 及開機快照保護系統碟"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "系統磁碟鎖定與快照保護系統安全"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -561,7 +561,7 @@ msgstr "網頁瀏覽器引擎"
 #: src/anduinos_kiosk/gui.py:1396
 #, no-python-format
 msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
-msgstr "已預裝 Firefox；Chrome / Chromium 透過 Flatpak 安裝"
+msgstr "預裝 Firefox；Chrome / Chromium 走 Flatpak"
 
 #: src/anduinos_kiosk/gui.py:1417
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "至少需要 4 個字元"
 #, no-python-format
 msgid "Passwords match"
 msgstr "兩次輸入的密碼相符"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS 唯讀（SSD 零寫入）"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs 系統快照還原"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

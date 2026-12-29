@@ -253,15 +253,15 @@ msgstr "Konfigurasi Kios Saat Ini"
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Baca-Saja (0 Penulisan Disk)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Disk Sistem Terkunci (Aman dicabut kapan saja)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Pemulihan Snapshot Emas Sistem Btrfs"
+msgid "Reset System on Reboot"
+msgstr "Atur Ulang Sistem saat Mulai Ulang"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Aman Dicabut Kapan Saja"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS baca-saja dan snapshot boot melindungi OS Anda"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Disk sistem terkunci dan snapshot melindungi OS Anda"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Minimal 4 karakter diperlukan"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Kata sandi cocok"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Baca-Saja (0 Penulisan SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Pemulihan Snapshot Sistem Btrfs"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

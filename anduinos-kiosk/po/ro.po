@@ -253,15 +253,15 @@ msgstr "Configurația Kiosk curentă"
 msgid "Unknown"
 msgstr "Necunoscut"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS doar-citire (0 scrieri)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Discul de sistem blocat (Sigur de scos din priză)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Revenire la snapshotul de referință Btrfs al sistemului"
+msgid "Reset System on Reboot"
+msgstr "Resetează sistemul la repornire"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Sigur de deconectat oricând"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "OverlayFS doar-citire și snapshoturile de pornire protejează sistemul"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Discul de sistem blocat și instantaneele îți protejează sistemul"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "Sunt necesare cel puțin 4 caractere"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Parolele se potrivesc"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS doar-citire (0 scrieri SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Revenire la snapshotul Btrfs al sistemului"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

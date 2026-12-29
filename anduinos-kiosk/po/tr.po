@@ -253,15 +253,15 @@ msgstr "Geçerli Kiosk Yapılandırması"
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS Salt Okunur (0 Disk Yazma)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "Sistem Diski Kilitli (Fişi çekmek güvenli)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "Btrfs Sistem Altın Anlık Görüntü Geri Alma"
+msgid "Reset System on Reboot"
+msgstr "Yeniden Başlatmada Sistemi Sıfırla"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "Fişi Çekmek Her Zaman Güvenli"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "Salt okunur OverlayFS ve önyükleme anlık görüntüleri sisteminizi korur"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "Kilitli sistem diski ve anlık görüntüler işletim sisteminizi korur"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "En az 4 karakter gerekli"
 #, no-python-format
 msgid "Passwords match"
 msgstr "Parolalar eşleşiyor"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS Salt Okunur (0 SSD Yazma)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "Btrfs Sistem Anlık Görüntü Geri Alma"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format

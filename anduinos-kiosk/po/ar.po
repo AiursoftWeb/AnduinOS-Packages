@@ -253,15 +253,15 @@ msgstr "إعدادات الكشك الحالية"
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: src/anduinos_kiosk/gui.py:696
+#: src/anduinos_kiosk/gui.py:696 src/anduinos_kiosk/gui.py:2239
 #, no-python-format
-msgid "OverlayFS Read-Only (0 Disk Write)"
-msgstr "OverlayFS للقراءة فقط (0 كتابة)"
+msgid "System Disk Locked (Safe to unplug)"
+msgstr "قرص النظام مقفل (آمن للفصل في أي وقت)"
 
-#: src/anduinos_kiosk/gui.py:699
+#: src/anduinos_kiosk/gui.py:699 src/anduinos_kiosk/gui.py:2240
 #, no-python-format
-msgid "Btrfs System Golden Snapshot Rollback"
-msgstr "استعادة اللقطة الذهبية للنظام Btrfs"
+msgid "Reset System on Reboot"
+msgstr "إعادة ضبط النظام عند إعادة التشغيل"
 
 #: src/anduinos_kiosk/gui.py:701 src/anduinos_kiosk/gui.py:2241
 #, no-python-format
@@ -380,8 +380,8 @@ msgstr "آمن لفصل الكهرباء بأي وقت"
 
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
-msgid "Read-only OverlayFS and boot snapshots protect your OS"
-msgstr "يحمي OverlayFS للقراءة فقط ولقطات الإقلاع نظامك"
+msgid "Locked system disk and snapshots protect your OS"
+msgstr "قرص النظام المقفل واللقطات يحميان نظامك"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -902,16 +902,6 @@ msgstr "يلزم 4 أحرف على الأقل"
 #, no-python-format
 msgid "Passwords match"
 msgstr "كلمتا المرور متطابقتان"
-
-#: src/anduinos_kiosk/gui.py:2239
-#, no-python-format
-msgid "OverlayFS Read-Only (0 SSD Write)"
-msgstr "OverlayFS للقراءة فقط (0 كتابة SSD)"
-
-#: src/anduinos_kiosk/gui.py:2240
-#, no-python-format
-msgid "Btrfs System Snapshot Rollback"
-msgstr "استعادة لقطة النظام Btrfs"
 
 #: src/anduinos_kiosk/gui.py:2247
 #, no-python-format, python-brace-format
