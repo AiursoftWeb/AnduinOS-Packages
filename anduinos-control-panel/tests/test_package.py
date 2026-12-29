@@ -568,5 +568,52 @@ class StreamingCommandTests(unittest.TestCase):
         self.success.assert_not_called()
 
 
+class ControlPanelBypassPaymentTests(unittest.TestCase):
+    def test_bypass_payment_emits_gpl_notice_unlocks_pro_topics_and_forwards_flag(self):
+        err = io.StringIO()
+        app._emit_bypass_payment_notice(err)
+        self.assertIn("https://www.anduinos.com/pro", err.getvalue())
+        self.assertIn("GPL", err.getvalue())
+
+        window = Mock()
+        window._bypass_payment = True
+        window._action_badges = {}
+        window._activate_topic.side_effect = lambda identifier: (
+            app.ControlPanelWindow._activate_topic(window, identifier)
+        )
+        with patch.object(app, "is_system_licensed", return_value=False), \
+                patch.object(app, "package_installed", return_value=True), \
+                patch.object(app, "flatpak_installed", return_value=False), \
+                patch.object(app, "command_available", return_value=True):
+            app.ControlPanelWindow._activate_topic(window, "security.disk-encryption")
+            window._launch.assert_called_with(
+                ["anduinos-driver-center", "--page", "encryption", "--bypass-payment"]
+            )
+            window._launch.reset_mock()
+            app.ControlPanelWindow._activate_topic(window, "system.kiosk")
+            window._launch.assert_called_with(
+                ["anduinos-kiosk", "gui", "--bypass-payment"]
+            )
+            window._launch.reset_mock()
+            app.ControlPanelWindow._activate_topic(window, "programs.offline-update")
+            window._launch.assert_called_with(
+                ["anduinos-offline-updater", "gui", "--bypass-payment"]
+            )
+
+        err2 = io.StringIO()
+        fake_app = Mock()
+        fake_app.run.return_value = 0
+        with patch("sys.stderr", err2), \
+                patch.object(app.Adw, "init"), \
+                patch.object(app, "ControlPanelApplication", return_value=fake_app) as m_cls:
+            rc = app.main(["anduinos-control-panel", "--bypass-payment", "--topic", "security.disk-encryption"])
+        self.assertEqual(rc, 0)
+        self.assertIn("https://www.anduinos.com/pro", err2.getvalue())
+        m_cls.assert_called_once_with(bypass_payment=True)
+        fake_app.run.assert_called_once_with(
+            ["anduinos-control-panel", "--topic", "security.disk-encryption"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

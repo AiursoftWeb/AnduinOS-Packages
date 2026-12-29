@@ -217,10 +217,11 @@ def text(value, *classes):
 
 
 class UpdateWindow(Adw.ApplicationWindow):
-    def __init__(self, application):
+    def __init__(self, application, *, bypass_payment=False):
         super().__init__(application=application, title=_("Offline Updater"),
                          default_width=740, default_height=790)
         self.add_css_class("offline-updater")
+        self.bypass_payment = bool(bypass_payment)
         self.busy = False
         self.closed = False
         self.report = None
@@ -290,8 +291,11 @@ class UpdateWindow(Adw.ApplicationWindow):
     def _on_drag_leave(self, *_args):
         self.remove_css_class("ou-drag-over")
 
+    def _pro_ok(self):
+        return is_pro_activated(bypass_payment=self.bypass_payment) if self.bypass_payment else is_pro_activated()
+
     def open_updater(self, *_args):
-        if not is_pro_activated():
+        if not self._pro_ok():
             self.show_pro_required()
             return
         try:
@@ -365,7 +369,7 @@ class UpdateWindow(Adw.ApplicationWindow):
     def home(self):
         if self.busy or self.job:
             return
-        if not is_pro_activated():
+        if not self._pro_ok():
             self.show_pro_required()
             return
         self.report = None
@@ -408,7 +412,7 @@ class UpdateWindow(Adw.ApplicationWindow):
                 dialog.present(self)
 
     def choose_file(self, *_args):
-        if self.busy or not is_pro_activated():
+        if self.busy or not self._pro_ok():
             return
         filters = Gio.ListStore.new(Gtk.FileFilter)
         file_filter = Gtk.FileFilter(name=_("AnduinOS update packages"))
@@ -432,7 +436,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         return self.inspect_files(value.get_files())
 
     def inspect_files(self, files):
-        if self.busy or self.closed or self.job or not is_pro_activated():
+        if self.busy or self.closed or self.job or not self._pro_ok():
             return False
         if len(files) != 1 or not files[0].is_native() or not files[0].get_path():
             self.error(_("Choose one local .atgz file."))
@@ -452,9 +456,12 @@ class UpdateWindow(Adw.ApplicationWindow):
         try:
             self.cache.mkdir(mode=0o700, parents=True, exist_ok=True)
             jobs.clean_previous_boot(self.cache, jobs.PREVIEW_NAME, os.getuid())
+            inspect_argv = [sys.executable, "-m", "anduinos_offline_updater.cli"]
+            if self.bypass_payment:
+                inspect_argv.append("--bypass-payment")
+            inspect_argv.extend(["inspect", str(file), "--work-directory", str(self.cache), "--json"])
             process = Gio.Subprocess.new(
-                [sys.executable, "-m", "anduinos_offline_updater.cli", "inspect", str(file),
-                 "--work-directory", str(self.cache), "--json"],
+                inspect_argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE)
         except (OSError, ValueError, GLib.Error) as error:
             self.busy = False
@@ -649,8 +656,12 @@ class UpdateWindow(Adw.ApplicationWindow):
             return
         app = self.get_application()
         try:
+            cmd_argv = [sys.executable, "-m", "anduinos_offline_updater.cli"]
+            if self.bypass_payment:
+                cmd_argv.append("--bypass-payment")
+            cmd_argv.extend(arguments)
             process = Gio.Subprocess.new(
-                [sys.executable, "-m", "anduinos_offline_updater.cli", *arguments],
+                cmd_argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE)
         except GLib.Error as error:
             callback(None, str(error))
@@ -680,7 +691,7 @@ class UpdateWindow(Adw.ApplicationWindow):
         process.communicate_utf8_async(None, None, finished)
 
     def prepare(self, *_args):
-        if not is_pro_activated():
+        if not self._pro_ok():
             self.show_pro_required()
             return
         if (self.busy or self.job or not self.file or not self.report or
@@ -707,7 +718,7 @@ class UpdateWindow(Adw.ApplicationWindow):
             self.show_job(report)
 
     def start_update(self, *_args):
-        if not is_pro_activated():
+        if not self._pro_ok():
             self.show_pro_required()
             return
         if self.busy or not self.job or not self.report:
@@ -889,8 +900,14 @@ class UpdateWindow(Adw.ApplicationWindow):
 
 
 class Application(Adw.Application):
-    def __init__(self):
-        super().__init__(application_id="com.anduinos.offlineupdater")
+    def __init__(self, *, bypass_payment=False):
+        self.bypass_payment = bool(bypass_payment)
+        flags = (
+            Gio.ApplicationFlags.NON_UNIQUE
+            if self.bypass_payment
+            else Gio.ApplicationFlags.FLAGS_NONE
+        )
+        super().__init__(application_id="com.anduinos.offlineupdater", flags=flags)
 
     def do_startup(self):
         Adw.Application.do_startup(self)
@@ -900,9 +917,9 @@ class Application(Adw.Application):
                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
     def do_activate(self):
-        window = self.get_active_window() or UpdateWindow(self)
+        window = self.get_active_window() or UpdateWindow(self, bypass_payment=self.bypass_payment)
         window.present()
 
 
-def main():
-    return Application().run([])
+def main(*, bypass_payment=False):
+    return Application(bypass_payment=bypass_payment).run([])

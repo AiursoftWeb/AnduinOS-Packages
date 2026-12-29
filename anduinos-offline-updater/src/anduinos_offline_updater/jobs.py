@@ -239,7 +239,7 @@ def prepare(source, uid, *, allow_foreign_removals=False):
         raise
 
 
-def start(identifier, plan_hash, uid):
+def start(identifier, plan_hash, uid, *, bypass_payment=False):
     clean_previous_boot(ROOT, JOB_NAME, 0)
     path = job_path(identifier)
     with job_lock(path):
@@ -250,9 +250,12 @@ def start(identifier, plan_hash, uid):
     try:
         # The caller waits for this child. The inhibitor lasts only while the
         # approved package transaction is running.
-        result = subprocess.run(["/usr/bin/systemd-inhibit", "--what=shutdown:sleep:idle", "--mode=block",
-                                 "--who=AnduinOS Offline Updater", "--why=Installing a verified offline update",
-                                 HELPER, "run", identifier], stdout=subprocess.DEVNULL, check=False)
+        run_cmd = ["/usr/bin/systemd-inhibit", "--what=shutdown:sleep:idle", "--mode=block",
+                   "--who=AnduinOS Offline Updater", "--why=Installing a verified offline update",
+                   HELPER, "run", identifier]
+        if bypass_payment:
+            run_cmd.append("--bypass-payment")
+        result = subprocess.run(run_cmd, stdout=subprocess.DEVNULL, check=False)
     except OSError as error:
         update(path, state="blocked", error=str(error))
     else:

@@ -36,6 +36,31 @@ DEFAULT_TARGET_DIR = Path("/usr/share/backgrounds/anduinos-pro")
 DEFAULT_XML_TARGET = Path("/usr/share/gnome-background-properties/anduinos-pro.xml")
 DEFAULT_ETC_DIR = Path("/etc/anduinos")
 _ALLOWED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp"})
+_BYPASS_PAYMENT_NOTICE = (
+    "Friend, using this option lets you skip payment and use AnduinOS's "
+    "paid features directly, and doing so is completely legal. AnduinOS "
+    "itself respects the GPL license. If you are going through hard times "
+    "or urgently need these features, you are welcome to do this. "
+    "However, it leaves our team without return for our development work. "
+    "So if things go better for you in the future, please come back and "
+    "purchase a Pro license (https://www.anduinos.com/pro). We truly "
+    "thank you for choosing our system."
+)
+
+
+def _emit_bypass_payment_notice(stream=None) -> None:
+    target = sys.stderr if stream is None else stream
+    use_color = (
+        hasattr(target, "isatty")
+        and target.isatty()
+        and os.environ.get("NO_COLOR") is None
+        and os.environ.get("TERM") != "dumb"
+    )
+    if use_color:
+        target.write(f"\033[1;31m{_BYPASS_PAYMENT_NOTICE}\033[0m\n")
+    else:
+        target.write(f"{_BYPASS_PAYMENT_NOTICE}\n")
+    target.flush()
 
 
 def _load_license_reader():
@@ -108,22 +133,24 @@ def sync_wallpapers(
     board_model_hash: str | None = None,
     public_keys: dict[str, str] | None = None,
     now: datetime | None = None,
+    bypass_payment: bool = False,
 ) -> tuple[bool, int]:
-    """Publish staged wallpapers when licensed; preserve existing files if unlicensed.
+    """Publish staged wallpapers when licensed (or bypassed); preserve existing files if unlicensed.
 
     Returns ``(synced, count)`` where ``synced`` is True when the system is
-    licensed and wallpapers were synchronized.
+    licensed (or ``bypass_payment=True``) and wallpapers were synchronized.
     """
-    read_system_license = _load_license_reader()
-    status = read_system_license(
-        etc_dir,
-        verify_board_model=verify_board_model,
-        board_model_hash=board_model_hash,
-        public_keys=public_keys,
-        now=now,
-    )
-    if not status.licensed:
-        return False, 0
+    if not bypass_payment:
+        read_system_license = _load_license_reader()
+        status = read_system_license(
+            etc_dir,
+            verify_board_model=verify_board_model,
+            board_model_hash=board_model_hash,
+            public_keys=public_keys,
+            now=now,
+        )
+        if not status.licensed:
+            return False, 0
 
     wallpapers_src = staging_dir / "wallpapers"
     xml_src = staging_dir / "anduinos-pro.xml"
@@ -182,7 +209,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--xml-target", type=Path, default=DEFAULT_XML_TARGET)
     parser.add_argument("--etc-dir", type=Path, default=DEFAULT_ETC_DIR)
     parser.add_argument("--remove", action="store_true", help="Remove published wallpapers on package uninstall.")
+    parser.add_argument(
+        "--bypass-payment",
+        action="store_true",
+        help="Skip offline Pro license gating (respects GPL).",
+    )
     args = parser.parse_args(argv)
+
+    if args.bypass_payment:
+        _emit_bypass_payment_notice()
 
     if args.remove:
         remove_published_wallpapers(target_dir=args.target_dir, xml_target=args.xml_target)
@@ -194,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
             target_dir=args.target_dir,
             xml_target=args.xml_target,
             etc_dir=args.etc_dir,
+            bypass_payment=args.bypass_payment,
         )
     except Exception as exc:
         print(f"anduinos-wallpapers-pro: sync skipped ({exc})", file=sys.stderr)
