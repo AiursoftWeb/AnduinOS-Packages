@@ -170,21 +170,17 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._header_title.add_css_class("apt-header-title")
         header.set_title_widget(self._header_title)
 
-        self.back_btn = Gtk.Button(
-            icon_name="go-previous-symbolic",
-            tooltip_text=_("Back to System Apps"),
+        self.back_btn = Gtk.Button(tooltip_text=_("Back to System Apps"))
+        self.back_btn.set_child(
+            Adw.ButtonContent(
+                icon_name="go-previous-symbolic",
+                label=_("System Apps"),
+            )
         )
+        self.back_btn.add_css_class("flat")
         self.back_btn.set_visible(False)
-        self.back_btn.connect("clicked", lambda _b: self.show_browse())
+        self.back_btn.connect("clicked", lambda _b: self._navigate_back_to_browse())
         header.pack_start(self.back_btn)
-
-        self.all_apps_btn = Gtk.Button(
-            icon_name="view-list-symbolic",
-            tooltip_text=_("All System Apps"),
-        )
-        self.all_apps_btn.set_visible(False)
-        self.all_apps_btn.connect("clicked", lambda _b: self.load_browse_async())
-        header.pack_start(self.all_apps_btn)
         toolbar.add_top_bar(header)
 
         self.scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
@@ -312,8 +308,8 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
                 self.search_entry.grab_focus()
                 return True
         if keyval == Gdk.KEY_Left and (state & Gdk.ModifierType.ALT_MASK):
-            if self.stack.get_visible_child_name() == "detail" and not self._opened_in_focus_mode:
-                self.show_browse()
+            if self.stack.get_visible_child_name() == "detail":
+                self._navigate_back_to_browse()
                 return True
         if keyval == Gdk.KEY_Escape:
             if self._tx_active and not self._tx_cancellable:
@@ -502,6 +498,13 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._filter_mode = mode
         self._render_browse_list()
 
+    def _navigate_back_to_browse(self) -> None:
+        """Return to the System Apps list (instant if already loaded, async scan if opened in focus mode)."""
+        if self.apps:
+            self.show_browse()
+        else:
+            self.load_browse_async()
+
     def load_browse_async(self) -> None:
         """Scan installed APT desktop apps off the main thread and show the browse list."""
         self._opened_in_focus_mode = False
@@ -510,7 +513,6 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._loading_title.set_text(_("Loading system apps…"))
         self._header_title.set_visible(True)
         self.back_btn.set_visible(False)
-        self.all_apps_btn.set_visible(False)
         self._hide_dock()
         self.stack.set_visible_child_name("loading")
 
@@ -545,7 +547,6 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._opened_in_focus_mode = False
         self._header_title.set_visible(True)
         self.back_btn.set_visible(False)
-        self.all_apps_btn.set_visible(False)
         self._hide_dock()
         self._render_browse_list()
         self.stack.set_visible_child_name("browse")
@@ -624,8 +625,7 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         seq = self._detail_seq
         self._loading_title.set_text(_("Inspecting application…"))
         self._header_title.set_visible(False)
-        self.back_btn.set_visible(False)
-        self.all_apps_btn.set_visible(True)
+        self.back_btn.set_visible(True)
         self._hide_dock()
         self.stack.set_visible_child_name("loading")
 
@@ -644,7 +644,6 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         if entry is None:
             self._header_title.set_visible(True)
             self.back_btn.set_visible(False)
-            self.all_apps_btn.set_visible(False)
             self._hide_dock()
             self.stack.set_visible_child_name("not_found")
             return False
@@ -705,8 +704,7 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._opened_in_focus_mode = focus_mode
         self._clear_box(self.detail_container)
         self._header_title.set_visible(False)
-        self.back_btn.set_visible(not focus_mode)
-        self.all_apps_btn.set_visible(focus_mode)
+        self.back_btn.set_visible(True)
 
         # 1. Centered Hero spotlighting the application
         hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
@@ -922,7 +920,6 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         """Render the live removal progress screen (also callable directly in headless GUI tests)."""
         self._header_title.set_visible(False)
         self.back_btn.set_visible(False)
-        self.all_apps_btn.set_visible(False)
         self._tx_cancellable = cancellable
 
         if icon_name:
@@ -1101,7 +1098,6 @@ class AptAppsManagerWindow(Adw.ApplicationWindow):
         self._clear_box(self.result_container)
         self._header_title.set_visible(False)
         self.back_btn.set_visible(False)
-        self.all_apps_btn.set_visible(False)
 
         hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         hero.set_halign(Gtk.Align.CENTER)
