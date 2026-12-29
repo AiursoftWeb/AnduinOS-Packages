@@ -85,7 +85,28 @@ pub fn load_preview_from_reader(
     })
 }
 
-fn looks_binary(bytes: &[u8]) -> bool {
+/// Safely read a local regular image file for side-by-side visual comparison
+/// without following symlinks or blocking on special files.
+pub fn load_local_image_bytes(path: &Path) -> Option<Vec<u8>> {
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)
+        .ok()?;
+    let meta = file.metadata().ok()?;
+    if !meta.is_file() || meta.len() > MAX_IMAGE_PREVIEW_BYTES {
+        return None;
+    }
+    let cap = (MAX_IMAGE_PREVIEW_BYTES + 1) as usize;
+    let mut bytes = Vec::with_capacity((meta.len() as usize).min(2 * 1024 * 1024));
+    file.take(cap as u64).read_to_end(&mut bytes).ok()?;
+    if bytes.len() as u64 > MAX_IMAGE_PREVIEW_BYTES {
+        return None;
+    }
+    Some(bytes)
+}
+
+pub(crate) fn looks_binary(bytes: &[u8]) -> bool {
     let sample = &bytes[..bytes.len().min(8192)];
     if sample.contains(&0) {
         return true;

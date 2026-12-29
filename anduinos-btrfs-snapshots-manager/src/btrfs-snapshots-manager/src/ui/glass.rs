@@ -432,6 +432,120 @@ textview.bsm-text-preview text {
 .file-history-target {
   background-color: color-mix(in srgb, var(--accent-bg-color) 12%, transparent);
 }
+
+/* Wave 2: Timeline switcher, status badges, diff/compare chrome, and warning replace CTA */
+.bsm-segment-compact {
+  padding: 2px;
+  border-radius: 10px;
+}
+
+.bsm-segment-compact button {
+  min-height: 26px;
+  padding: 2px 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bsm-timeline-switcher {
+  background-color: var(--bsm-surface);
+  border: 1px solid var(--bsm-surface-border);
+  border-radius: 10px;
+  padding: 2px;
+  box-shadow: var(--bsm-glint);
+}
+
+.bsm-timeline-switcher button,
+.bsm-timeline-switcher menubutton > button {
+  min-height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.bsm-timeline-switcher button:hover,
+.bsm-timeline-switcher menubutton > button:hover {
+  background-color: var(--bsm-surface-hover);
+}
+
+.bsm-badge-deleted {
+  background-color: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.36);
+  color: #fca5a5;
+}
+
+window.bsm-window.bsm-light .bsm-badge-deleted {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(220, 38, 38, 0.30);
+  color: #b91c1c;
+}
+
+.bsm-badge-changed {
+  background-color: color-mix(in srgb, var(--bsm-accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--bsm-accent) 38%, transparent);
+  color: #93c5fd;
+}
+
+window.bsm-window.bsm-light .bsm-badge-changed {
+  background-color: color-mix(in srgb, var(--bsm-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--bsm-accent) 32%, transparent);
+  color: #1d4ed8;
+}
+
+.bsm-badge-unchanged {
+  opacity: 0.72;
+}
+
+.bsm-badge-live {
+  background-color: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.36);
+  color: #6ee7b7;
+}
+
+window.bsm-window.bsm-light .bsm-badge-live {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.30);
+  color: #047857;
+}
+
+button.bsm-btn-warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fcd34d;
+  box-shadow: none;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+button.bsm-btn-warning:hover {
+  background-color: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.62);
+}
+
+window.bsm-window.bsm-light button.bsm-btn-warning {
+  background-color: rgba(245, 158, 11, 0.14);
+  border-color: rgba(217, 119, 6, 0.40);
+  color: #92400e;
+}
+
+window.bsm-window.bsm-light button.bsm-btn-warning:hover {
+  background-color: rgba(245, 158, 11, 0.24);
+  border-color: rgba(217, 119, 6, 0.58);
+}
+
+.bsm-compare-card {
+  border-radius: 8px;
+  background-color: var(--bsm-surface);
+  border: 1px solid var(--bsm-surface-border);
+  padding: 6px;
+}
+
+.bsm-live-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+  background-color: #10b981;
+}
 "#;
 
 pub fn install_css() {

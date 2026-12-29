@@ -302,45 +302,6 @@ pub fn format_timestamp(unix_seconds: i64) -> String {
         .unwrap_or_else(|| tr("Unknown date"))
 }
 
-pub fn sort_entries(entries: &mut [PersonalDirectoryEntry]) {
-    entries.sort_by(|left, right| {
-        let left_is_dir = left.kind == "directory";
-        let right_is_dir = right.kind == "directory";
-        right_is_dir
-            .cmp(&left_is_dir)
-            .then_with(|| left.name.to_lowercase().cmp(&right.name.to_lowercase()))
-            .then_with(|| left.name.cmp(&right.name))
-    });
-}
-
-pub fn filter_entries(
-    entries: &[PersonalDirectoryEntry],
-    query: &str,
-    category: FileCategory,
-) -> Vec<PersonalDirectoryEntry> {
-    let needle = query.trim().to_lowercase();
-    entries
-        .iter()
-        .filter(|entry| {
-            let category_ok = match category {
-                FileCategory::All => true,
-                target => {
-                    entry.kind != "directory" && FileCategory::from_name(&entry.name) == target
-                }
-            };
-            if !category_ok {
-                return false;
-            }
-            if needle.is_empty() {
-                return true;
-            }
-            entry.name.to_lowercase().contains(&needle)
-                || entry_type_badge(entry).to_lowercase().contains(&needle)
-        })
-        .cloned()
-        .collect()
-}
-
 pub fn breadcrumb_segments(is_home: bool, relative_path: &str) -> Vec<BreadcrumbSegment> {
     let root_label = if is_home {
         tr("Home")
@@ -537,26 +498,6 @@ mod tests {
         assert_eq!(entry_icon_name(&file("pic.webp")), "image-x-generic-symbolic");
         assert_eq!(entry_icon_name(&file("clip.mkv")), "video-x-generic-symbolic");
         assert_eq!(entry_icon_name(&file("song.flac")), "audio-x-generic-symbolic");
-    }
-
-    #[test]
-    fn sort_and_filter_keep_directories_first_and_apply_category() {
-        let mut entries = vec![
-            file("zeta.png"),
-            dir("beta"),
-            file("alpha.md"),
-            dir("Alpha"),
-        ];
-        sort_entries(&mut entries);
-        let names: Vec<&str> = entries.iter().map(|e| e.name.as_str()).collect();
-        assert_eq!(names, vec!["Alpha", "beta", "alpha.md", "zeta.png"]);
-
-        let images = filter_entries(&entries, "", FileCategory::Images);
-        assert_eq!(images.len(), 1);
-        assert_eq!(images[0].name, "zeta.png");
-
-        let by_query = filter_entries(&entries, "alpha", FileCategory::All);
-        assert_eq!(by_query.len(), 2);
     }
 
     #[test]

@@ -11,25 +11,59 @@ use adw::prelude::*;
 use gtk::{gdk, gio, glib};
 use libadwaita as adw;
 
-use crate::dbus_client::{PersonalDirectoryEntry, SnapshotsManagerHelperClient};
+use crate::dbus_client::{PersonalDirectoryEntry, PersonalSnapshot, SnapshotsManagerHelperClient};
+use crate::file_history_request::{HistoryTarget, HistoryTargetKind};
 use crate::i18n::{tr, trf};
 use crate::ui::glass;
+use crate::ui::history::compare::{
+    AnnotatedEntry, DeletedAcrossSnapshotEntry, EntryDiskStatus, MAX_CROSS_SNAPSHOT_SCAN,
+    StatusFilter, aggregate_deleted_across_snapshots, annotate_and_sort_entries,
+    filter_annotated_entries, filter_deleted_across_entries, format_signed_size_delta,
+    list_local_names, sort_annotated_entries,
+};
 use crate::ui::history::model::{
     FileCategory, breadcrumb_segments, entry_icon_name, entry_tint_css_class, entry_type_badge,
-    filter_entries, format_human_size, format_size_with_exact, format_timestamp, join_relative,
-    shorten_middle, sort_entries,
+    format_human_size, format_size_with_exact, format_timestamp, history_query_failed,
+    is_previewable_image, join_relative, shorten_middle,
 };
-use crate::ui::history::preview::{PreviewContent, TempPreviewGuard, load_preview_from_reader};
+use crate::ui::history::preview::{
+    PreviewContent, TempPreviewGuard, load_local_image_bytes, load_preview_from_reader,
+};
 use crate::ui::history::restore::{
     RestoreItem, RestoreOutcome, RestoreProgress, RestoreTarget, execute_batch_restore,
     reveal_in_file_manager,
 };
+use crate::ui::history::timeline;
 use crate::ui::history::{BrowserScope, clear_list, error_dialog, export_file, list_files};
 
-const BROWSER_DEFAULT_WIDTH: i32 = 1140;
-const BROWSER_DEFAULT_HEIGHT: i32 = 740;
-const INSPECTOR_MIN_WIDTH: i32 = 340;
-const FILENAME_SHORTEN_MAX_CHARS: usize = 42;
+const BROWSER_DEFAULT_WIDTH: i32 = 1180;
+const BROWSER_DEFAULT_HEIGHT: i32 = 750;
+const INSPECTOR_MIN_WIDTH: i32 = 376;
+const FILENAME_SHORTEN_MAX_CHARS: usize = 40;
+const SMOKE_SNAPSHOT_PREFIX: &str = "00000000-0000-0000-0000-";
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+enum BrowserMode {
+    #[default]
+    SingleSnapshot,
+    DeletedAcrossHistory,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+enum InspectorImageMode {
+    #[default]
+    Snapshot,
+    SideBySide,
+}
+
+#[derive(Clone, Debug)]
+struct InspectedSelection {
+    entry: PersonalDirectoryEntry,
+    status: EntryDiskStatus,
+    snapshot_id: String,
+    snapshot_title: String,
+    history_info: Option<(usize, usize)>, // (snapshot_count, distinct_version_count)
+}
 
 enum RestoreEvent {
     Progress(RestoreProgress),
@@ -37,22 +71,53 @@ enum RestoreEvent {
 }
 
 #[derive(Clone)]
+struct TimelineSwitcherWidgets {
+    container: gtk::Box,
+    older_btn: gtk::Button,
+    menu_label: gtk::Label,
+    popover: gtk::Popover,
+    popover_list: gtk::ListBox,
+    newer_btn: gtk::Button,
+}
+
+#[derive(Clone)]
 struct InspectorWidgets {
+    kicker: gtk::Label,
     badge: gtk::Label,
+    compare_segment: gtk::Box,
+    compare_snap_btn: gtk::ToggleButton,
+    compare_side_btn: gtk::ToggleButton,
     preview_stack: gtk::Stack,
     picture: gtk::Picture,
     image_dimensions: gtk::Label,
+    compare_snap_picture: gtk::Picture,
+    compare_snap_caption: gtk::Label,
+    compare_live_picture: gtk::Picture,
+    compare_live_caption: gtk::Label,
     text_view: gtk::TextView,
     text_truncated_note: gtk::Label,
     unsupported_icon: gtk::Image,
     unsupported_label: gtk::Label,
     name_label: gtk::Label,
     meta_box: gtk::Box,
+    status_row: gtk::Box,
+    status_value: gtk::Label,
     size_value: gtk::Label,
     modified_value: gtk::Label,
+    current_modified_row: gtk::Box,
+    current_modified_value: gtk::Label,
     path_value: gtk::Label,
+    snapshot_key: gtk::Label,
+    snapshot_value: gtk::Label,
+    history_row: gtk::Box,
+    history_value: gtk::Label,
     open_button: gtk::Button,
+    versions_button: gtk::Button,
     preview_generation: Rc<Cell<u64>>,
+    image_mode: Rc<Cell<InspectorImageMode>>,
+    last_snap_texture: Rc<RefCell<Option<gdk::Texture>>>,
+    last_live_texture: Rc<RefCell<Option<gdk::Texture>>>,
+    syncing_compare_toggle: Rc<Cell<bool>>,
 }
 
 #[derive(Clone)]
@@ -73,19 +138,28 @@ struct FooterWidgets {
 struct BrowserState {
     window: glib::WeakRef<adw::Window>,
     scope: BrowserScope,
-    snapshot_id: String,
+    snapshot_id: Rc<RefCell<String>>,
+    snapshot_title: Rc<RefCell<String>>,
+    snapshots: Rc<RefCell<Vec<PersonalSnapshot>>>,
+    mode: Rc<Cell<BrowserMode>>,
+    status_filter: Rc<Cell<StatusFilter>>,
     current_path: Rc<RefCell<String>>,
-    all_entries: Rc<RefCell<Vec<PersonalDirectoryEntry>>>,
-    visible_entries: Rc<RefCell<Vec<PersonalDirectoryEntry>>>,
+    all_entries: Rc<RefCell<Vec<AnnotatedEntry>>>,
+    visible_entries: Rc<RefCell<Vec<AnnotatedEntry>>>,
+    deleted_entries: Rc<RefCell<Vec<DeletedAcrossSnapshotEntry>>>,
+    visible_deleted_entries: Rc<RefCell<Vec<DeletedAcrossSnapshotEntry>>>,
+    deleted_scanned_count: Rc<Cell<usize>>,
     selected_names: Rc<RefCell<HashSet<String>>>,
     row_checks: Rc<RefCell<Vec<(String, gtk::CheckButton)>>>,
     highlighted_name: Rc<RefCell<Option<String>>>,
-    inspected_entry: Rc<RefCell<Option<PersonalDirectoryEntry>>>,
+    inspected: Rc<RefCell<Option<InspectedSelection>>>,
     query: Rc<RefCell<String>>,
     category: Rc<Cell<FileCategory>>,
     syncing_select_all: Rc<Cell<bool>>,
     syncing_row_checks: Rc<Cell<bool>>,
     syncing_row_selection: Rc<Cell<bool>>,
+    syncing_mode_toggles: Rc<Cell<bool>>,
+    syncing_status_toggles: Rc<Cell<bool>>,
     load_generation: Rc<Cell<u64>>,
     last_destination: Rc<RefCell<Option<PathBuf>>>,
     last_restored_paths: Rc<RefCell<Vec<PathBuf>>>,
@@ -93,12 +167,21 @@ struct BrowserState {
     restoring: Rc<Cell<bool>>,
     temp_preview: Arc<TempPreviewGuard>,
     up_button: gtk::Button,
+    switcher: Option<TimelineSwitcherWidgets>,
     breadcrumbs_box: gtk::Box,
+    mode_single_btn: Option<gtk::ToggleButton>,
+    mode_deleted_btn: Option<gtk::ToggleButton>,
     search_entry: gtk::SearchEntry,
     category_dropdown: gtk::DropDown,
+    filter_right_stack: gtk::Stack,
+    status_all_btn: gtk::ToggleButton,
+    status_deleted_btn: gtk::ToggleButton,
+    status_changed_btn: gtk::ToggleButton,
+    deleted_info_pill: gtk::Label,
     select_all_check: gtk::CheckButton,
     summary_label: gtk::Label,
     list_stack: gtk::Stack,
+    missing_parent_btn: gtk::Button,
     list: gtk::ListBox,
     inspector: InspectorWidgets,
     footer: FooterWidgets,
@@ -112,6 +195,32 @@ impl BrowserState {
     fn is_restoring(&self) -> bool {
         self.restoring.get()
     }
+
+    fn is_smoke(&self) -> bool {
+        self.snapshot_id.borrow().starts_with(SMOKE_SNAPSHOT_PREFIX)
+    }
+
+    fn local_folder_path(&self) -> Option<PathBuf> {
+        if self.is_smoke() {
+            return None;
+        }
+        let rel = self.current_path.borrow().clone();
+        match &self.scope {
+            BrowserScope::Home => {
+                let home = dirs::home_dir()?;
+                Some(if rel.is_empty() {
+                    home
+                } else {
+                    home.join(rel)
+                })
+            }
+            BrowserScope::System(_) => Some(if rel.is_empty() {
+                PathBuf::from("/")
+            } else {
+                PathBuf::from("/").join(rel)
+            }),
+        }
+    }
 }
 
 pub fn show_browser(
@@ -122,47 +231,158 @@ pub fn show_browser(
     initial_path: &str,
     highlighted_name: Option<String>,
 ) {
-    let (window, state) = build_browser_window(Some(parent), scope, snapshot_id, title, initial_path);
+    show_browser_with_snapshots(
+        parent,
+        scope,
+        snapshot_id,
+        title,
+        initial_path,
+        highlighted_name,
+        Vec::new(),
+    );
+}
+
+pub fn show_browser_with_snapshots(
+    parent: &impl IsA<gtk::Window>,
+    scope: BrowserScope,
+    snapshot_id: &str,
+    title: &str,
+    initial_path: &str,
+    highlighted_name: Option<String>,
+    initial_snapshots: Vec<PersonalSnapshot>,
+) {
+    let (window, state) = build_browser_window(
+        Some(parent),
+        scope,
+        snapshot_id,
+        title,
+        initial_path,
+        initial_snapshots,
+    );
+    if state.scope.is_home() && state.snapshots.borrow().is_empty() {
+        load_home_snapshot_list(&state);
+    }
     load_directory(&state, highlighted_name);
     window.present();
 }
 
 pub fn build_smoke_window(parent: &adw::ApplicationWindow) -> adw::Window {
+    let sample_snapshots = smoke_snapshots();
     let (window, state) = build_browser_window(
         Some(parent),
         BrowserScope::Home,
         "00000000-0000-0000-0000-000000000001",
-        "2026-12-29 14:00 · Hourly Snapshot",
+        "Today 14:00 · Hourly Snapshot",
         "Pictures/Kyoto-Trip",
+        sample_snapshots,
     );
     let sample_entries = vec![
-        PersonalDirectoryEntry {
-            name: "RAW-Originals".into(),
-            kind: "directory".into(),
-            size: 0,
-            modified_unix_seconds: 1_767_000_000,
+        AnnotatedEntry {
+            entry: PersonalDirectoryEntry {
+                name: "RAW-Originals".into(),
+                kind: "directory".into(),
+                size: 0,
+                modified_unix_seconds: 1_767_000_000,
+            },
+            status: EntryDiskStatus::Unchanged,
         },
-        PersonalDirectoryEntry {
-            name: "autumn-mountain-peak-4k.png".into(),
-            kind: "file".into(),
-            size: 5_054_136,
-            modified_unix_seconds: 1_767_010_000,
+        AnnotatedEntry {
+            entry: PersonalDirectoryEntry {
+                name: "autumn-mountain-peak-4k.png".into(),
+                kind: "file".into(),
+                size: 5_054_136,
+                modified_unix_seconds: 1_767_010_000,
+            },
+            status: EntryDiskStatus::Deleted,
         },
-        PersonalDirectoryEntry {
-            name: "IMG_20261224_Kyoto_Temple_Sunset_HDR_0198.jpg".into(),
-            kind: "file".into(),
-            size: 3_420_012,
-            modified_unix_seconds: 1_767_005_000,
+        AnnotatedEntry {
+            entry: PersonalDirectoryEntry {
+                name: "IMG_20261224_Kyoto_Temple_Sunset_HDR_0198.jpg".into(),
+                kind: "file".into(),
+                size: 3_420_012,
+                modified_unix_seconds: 1_767_005_000,
+            },
+            status: EntryDiskStatus::Changed {
+                size_delta: 262_144,
+                disk_size: 3_157_868,
+                disk_modified_unix_seconds: 1_767_015_000,
+            },
         },
-        PersonalDirectoryEntry {
-            name: "itinerary-notes.md".into(),
-            kind: "file".into(),
-            size: 14_820,
-            modified_unix_seconds: 1_766_990_000,
+        AnnotatedEntry {
+            entry: PersonalDirectoryEntry {
+                name: "itinerary-notes.md".into(),
+                kind: "file".into(),
+                size: 14_820,
+                modified_unix_seconds: 1_766_990_000,
+            },
+            status: EntryDiskStatus::Unchanged,
         },
     ];
     apply_loaded_entries(&state, sample_entries, Some("autumn-mountain-peak-4k.png"));
     window
+}
+
+pub fn build_smoke_deleted_window(parent: &adw::ApplicationWindow) -> adw::Window {
+    let sample_snapshots = smoke_snapshots();
+    let (window, state) = build_browser_window(
+        Some(parent),
+        BrowserScope::Home,
+        "00000000-0000-0000-0000-000000000001",
+        "Today 14:00 · Hourly Snapshot",
+        "Documents/Projects",
+        sample_snapshots,
+    );
+    state.mode.set(BrowserMode::DeletedAcrossHistory);
+    sync_mode_ui(&state);
+    let sample_deleted = vec![
+        DeletedAcrossSnapshotEntry {
+            name: "quarterly-roadmap-2027.md".into(),
+            kind: "file".into(),
+            size: 15_155,
+            modified_unix_seconds: 1_767_008_000,
+            last_seen_snapshot_id: "00000000-0000-0000-0000-000000000001".into(),
+            last_seen_snapshot_title: "Today 14:00 · Hourly Snapshot".into(),
+            last_seen_created_at: chrono::Utc::now() - chrono::Duration::hours(2),
+            snapshot_count: 4,
+            distinct_version_count: 2,
+        },
+        DeletedAcrossSnapshotEntry {
+            name: "signed-vendor-invoice-09.pdf".into(),
+            kind: "file".into(),
+            size: 1_300_234,
+            modified_unix_seconds: 1_766_900_000,
+            last_seen_snapshot_id: "00000000-0000-0000-0000-000000000002".into(),
+            last_seen_snapshot_title: "Yesterday 18:00 · Automatic".into(),
+            last_seen_created_at: chrono::Utc::now() - chrono::Duration::days(1),
+            snapshot_count: 2,
+            distinct_version_count: 1,
+        },
+    ];
+    apply_loaded_deleted_entries(&state, sample_deleted, 2);
+    window
+}
+
+fn smoke_snapshots() -> Vec<PersonalSnapshot> {
+    vec![
+        PersonalSnapshot {
+            id: "00000000-0000-0000-0000-000000000001".into(),
+            kind: "automatic".into(),
+            state: "ready".into(),
+            created_at: chrono::Utc::now() - chrono::Duration::hours(1),
+            title: "Today 14:00 · Hourly Snapshot".into(),
+            reason: "Automatic".into(),
+            pinned: false,
+        },
+        PersonalSnapshot {
+            id: "00000000-0000-0000-0000-000000000002".into(),
+            kind: "manual".into(),
+            state: "ready".into(),
+            created_at: chrono::Utc::now() - chrono::Duration::days(1),
+            title: "Yesterday 18:00 · Manual".into(),
+            reason: "Manual".into(),
+            pinned: true,
+        },
+    ]
 }
 
 fn build_browser_window(
@@ -171,6 +391,7 @@ fn build_browser_window(
     snapshot_id: &str,
     snapshot_title: &str,
     initial_path: &str,
+    initial_snapshots: Vec<PersonalSnapshot>,
 ) -> (adw::Window, BrowserState) {
     let window = adw::Window::new();
     glass::apply_glass_window(&window);
@@ -182,28 +403,44 @@ fn build_browser_window(
     window.set_default_size(BROWSER_DEFAULT_WIDTH, BROWSER_DEFAULT_HEIGHT);
     if let Some(parent) = parent {
         window.set_transient_for(Some(parent));
+        if let Some(app) = parent.application() {
+            window.set_application(Some(&app));
+        }
     }
 
     let toolbar = adw::ToolbarView::new();
     let header = adw::HeaderBar::new();
-    header.set_title_widget(Some(&adw::WindowTitle::new(&browser_title, snapshot_title)));
 
     let up_button = gtk::Button::from_icon_name("go-up-symbolic");
     up_button.add_css_class("bsm-btn-secondary");
     up_button.set_tooltip_text(Some(&tr("Parent folder")));
     header.pack_start(&up_button);
 
+    let switcher = if scope.is_home() {
+        let title_lbl = gtk::Label::new(Some(&browser_title));
+        title_lbl.add_css_class("bsm-header-title");
+        title_lbl.set_margin_start(6);
+        header.pack_start(&title_lbl);
+
+        let sw = build_timeline_switcher(snapshot_title);
+        header.set_title_widget(Some(&sw.container));
+        Some(sw)
+    } else {
+        header.set_title_widget(Some(&adw::WindowTitle::new(&browser_title, snapshot_title)));
+        None
+    };
+
     let refresh_button = gtk::Button::from_icon_name("view-refresh-symbolic");
     refresh_button.set_tooltip_text(Some(&tr("Refresh folder")));
     header.pack_end(&refresh_button);
     toolbar.add_top_bar(&header);
 
-    // Sub-toolbar: breadcrumbs on start, search + category filter on end.
-    let subbar = gtk::Box::new(gtk::Orientation::Horizontal, 12);
-    subbar.set_margin_top(6);
-    subbar.set_margin_bottom(8);
-    subbar.set_margin_start(16);
-    subbar.set_margin_end(16);
+    // Sub-toolbar Row 1: breadcrumbs on start, Single Snapshot / Deleted Across History toggle on end (Home).
+    let nav_row = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    nav_row.set_margin_top(6);
+    nav_row.set_margin_bottom(6);
+    nav_row.set_margin_start(16);
+    nav_row.set_margin_end(16);
 
     let crumb_scroll = gtk::ScrolledWindow::new();
     crumb_scroll.set_hscrollbar_policy(gtk::PolicyType::Automatic);
@@ -212,14 +449,36 @@ fn build_browser_window(
     let breadcrumbs_box = gtk::Box::new(gtk::Orientation::Horizontal, 4);
     breadcrumbs_box.set_valign(gtk::Align::Center);
     crumb_scroll.set_child(Some(&breadcrumbs_box));
-    subbar.append(&crumb_scroll);
+    nav_row.append(&crumb_scroll);
 
-    let filter_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    filter_box.set_valign(gtk::Align::Center);
+    let (mode_single_btn, mode_deleted_btn) = if scope.is_home() {
+        let mode_seg = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+        mode_seg.add_css_class("bsm-segment");
+        mode_seg.add_css_class("bsm-segment-compact");
+        mode_seg.set_valign(gtk::Align::Center);
+
+        let single_btn = gtk::ToggleButton::with_label(&tr("This Snapshot"));
+        single_btn.set_active(true);
+        let deleted_btn = gtk::ToggleButton::with_label(&tr("Deleted Across History"));
+        deleted_btn.set_group(Some(&single_btn));
+        mode_seg.append(&single_btn);
+        mode_seg.append(&deleted_btn);
+        nav_row.append(&mode_seg);
+        (Some(single_btn), Some(deleted_btn))
+    } else {
+        (None, None)
+    };
+
+    // Sub-toolbar Row 2: search + type filter on start, status filter pills (or deleted-scan info) on end.
+    let filter_row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    filter_row.set_margin_bottom(8);
+    filter_row.set_margin_start(16);
+    filter_row.set_margin_end(16);
+
     let search_entry = gtk::SearchEntry::new();
     search_entry.add_css_class("bsm-search");
     search_entry.set_placeholder_text(Some(&tr("Search in folder…")));
-    search_entry.set_width_chars(22);
+    search_entry.set_width_chars(24);
 
     let category_labels: Vec<String> = FileCategory::FILTER_CHOICES
         .iter()
@@ -228,9 +487,38 @@ fn build_browser_window(
     let category_refs: Vec<&str> = category_labels.iter().map(String::as_str).collect();
     let category_dropdown = gtk::DropDown::from_strings(&category_refs);
     category_dropdown.set_tooltip_text(Some(&tr("Filter by file type")));
-    filter_box.append(&search_entry);
-    filter_box.append(&category_dropdown);
-    subbar.append(&filter_box);
+
+    let filter_spacer = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    filter_spacer.set_hexpand(true);
+
+    let filter_right_stack = gtk::Stack::new();
+    filter_right_stack.set_valign(gtk::Align::Center);
+    filter_right_stack.set_transition_type(gtk::StackTransitionType::Crossfade);
+
+    let status_seg = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+    status_seg.add_css_class("bsm-segment");
+    status_seg.add_css_class("bsm-segment-compact");
+    let status_all_btn = gtk::ToggleButton::with_label(&tr("All"));
+    status_all_btn.set_active(true);
+    let status_deleted_btn = gtk::ToggleButton::with_label(&tr("Deleted"));
+    status_deleted_btn.set_group(Some(&status_all_btn));
+    let status_changed_btn = gtk::ToggleButton::with_label(&tr("Changed"));
+    status_changed_btn.set_group(Some(&status_all_btn));
+    status_seg.append(&status_all_btn);
+    status_seg.append(&status_deleted_btn);
+    status_seg.append(&status_changed_btn);
+    filter_right_stack.add_named(&status_seg, Some("status"));
+
+    let deleted_info_pill = gtk::Label::new(None);
+    deleted_info_pill.add_css_class("bsm-pill");
+    deleted_info_pill.set_halign(gtk::Align::End);
+    filter_right_stack.add_named(&deleted_info_pill, Some("deleted-info"));
+    filter_right_stack.set_visible_child_name("status");
+
+    filter_row.append(&search_entry);
+    filter_row.append(&category_dropdown);
+    filter_row.append(&filter_spacer);
+    filter_row.append(&filter_right_stack);
 
     // Split workspace: left file list card, right File Inspector card.
     let paned = gtk::Paned::new(gtk::Orientation::Horizontal);
@@ -243,7 +531,7 @@ fn build_browser_window(
     paned.set_shrink_end_child(false);
     paned.set_resize_start_child(true);
     paned.set_resize_end_child(false);
-    paned.set_position(740);
+    paned.set_position(768);
 
     // Left glass card
     let list_card = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -290,11 +578,32 @@ fn build_browser_window(
     )));
     list_stack.add_named(&empty_page, Some("empty"));
 
+    let missing_page = adw::StatusPage::new();
+    missing_page.set_icon_name(Some("folder-symbolic"));
+    missing_page.set_title(&tr("Folder did not exist in this snapshot"));
+    missing_page.set_description(Some(&tr(
+        "This folder was created after this snapshot was taken, or had a different path.",
+    )));
+    let missing_parent_btn = gtk::Button::with_label(&tr("Go to Parent Folder"));
+    missing_parent_btn.add_css_class("bsm-btn-secondary");
+    missing_parent_btn.add_css_class("bsm-pill-btn");
+    missing_parent_btn.set_halign(gtk::Align::Center);
+    missing_page.set_child(Some(&missing_parent_btn));
+    list_stack.add_named(&missing_page, Some("missing-in-snapshot"));
+
+    let no_deleted_page = adw::StatusPage::new();
+    no_deleted_page.set_icon_name(Some("object-select-symbolic"));
+    no_deleted_page.set_title(&tr("No deleted files found in this folder"));
+    no_deleted_page.set_description(Some(&tr(
+        "Every file recorded across recent Home snapshots is still present here.",
+    )));
+    list_stack.add_named(&no_deleted_page, Some("no-deleted"));
+
     let no_matches_page = adw::StatusPage::new();
     no_matches_page.set_icon_name(Some("system-search-symbolic"));
     no_matches_page.set_title(&tr("No matching files"));
     no_matches_page.set_description(Some(&tr(
-        "Try a different filename or clear the active type filter.",
+        "Try a different filename or clear the active filters.",
     )));
     let clear_filters_btn = gtk::Button::with_label(&tr("Clear filters"));
     clear_filters_btn.add_css_class("bsm-btn-secondary");
@@ -322,12 +631,13 @@ fn build_browser_window(
     paned.set_start_child(Some(&list_card));
 
     // Right glass Inspector card
-    let (inspector_card, inspector) = build_inspector_panel(snapshot_title);
+    let (inspector_card, inspector) = build_inspector_panel(&scope, snapshot_title);
     inspector_card.set_margin_start(8);
     paned.set_end_child(Some(&inspector_card));
 
     let body = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    body.append(&subbar);
+    body.append(&nav_row);
+    body.append(&filter_row);
     body.append(&paned);
     toolbar.set_content(Some(&body));
 
@@ -341,39 +651,56 @@ fn build_browser_window(
     let state = BrowserState {
         window: window.downgrade(),
         scope: scope.clone(),
-        snapshot_id: snapshot_id.to_string(),
+        snapshot_id: Rc::new(RefCell::new(snapshot_id.to_string())),
+        snapshot_title: Rc::new(RefCell::new(snapshot_title.to_string())),
+        snapshots: Rc::new(RefCell::new(initial_snapshots)),
+        mode: Rc::new(Cell::new(BrowserMode::SingleSnapshot)),
+        status_filter: Rc::new(Cell::new(StatusFilter::All)),
         current_path: Rc::new(RefCell::new(initial_path.to_string())),
         all_entries: Rc::new(RefCell::new(Vec::new())),
         visible_entries: Rc::new(RefCell::new(Vec::new())),
+        deleted_entries: Rc::new(RefCell::new(Vec::new())),
+        visible_deleted_entries: Rc::new(RefCell::new(Vec::new())),
+        deleted_scanned_count: Rc::new(Cell::new(0)),
         selected_names: Rc::new(RefCell::new(HashSet::new())),
         row_checks: Rc::new(RefCell::new(Vec::new())),
         highlighted_name: Rc::new(RefCell::new(None)),
-        inspected_entry: Rc::new(RefCell::new(None)),
+        inspected: Rc::new(RefCell::new(None)),
         query: Rc::new(RefCell::new(String::new())),
         category: Rc::new(Cell::new(FileCategory::All)),
         syncing_select_all: Rc::new(Cell::new(false)),
         syncing_row_checks: Rc::new(Cell::new(false)),
         syncing_row_selection: Rc::new(Cell::new(false)),
+        syncing_mode_toggles: Rc::new(Cell::new(false)),
+        syncing_status_toggles: Rc::new(Cell::new(false)),
         load_generation: Rc::new(Cell::new(0)),
         last_destination: Rc::new(RefCell::new(None)),
         last_restored_paths: Rc::new(RefCell::new(Vec::new())),
         active_cancel: Rc::new(RefCell::new(None)),
         restoring: Rc::new(Cell::new(false)),
         temp_preview: Arc::clone(&temp_preview),
-        up_button: up_button.clone(),
+        up_button,
+        switcher,
         breadcrumbs_box,
-        search_entry: search_entry.clone(),
-        category_dropdown: category_dropdown.clone(),
-        select_all_check: select_all_check.clone(),
+        mode_single_btn,
+        mode_deleted_btn,
+        search_entry,
+        category_dropdown,
+        filter_right_stack,
+        status_all_btn,
+        status_deleted_btn,
+        status_changed_btn,
+        deleted_info_pill,
+        select_all_check,
         summary_label,
         list_stack,
-        list: list.clone(),
-        inspector: inspector.clone(),
-        footer: footer.clone(),
+        missing_parent_btn,
+        list,
+        inspector,
+        footer,
     };
 
-    // Release system lease, cancel active recovery, and clean temporary preview copies on close.
-    let scope_close = scope.clone();
+    let scope_close = scope;
     let cancel_close = Rc::clone(&state.active_cancel);
     let preview_close = Arc::clone(&temp_preview);
     window.connect_close_request(move |_| {
@@ -388,13 +715,75 @@ fn build_browser_window(
     });
 
     wire_browser_events(&window, &state, &refresh_button, &clear_filters_btn);
+    rebuild_timeline_switcher(&state);
     rebuild_breadcrumbs(&state);
     update_footer_buttons(&state);
 
     (window, state)
 }
 
-fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
+fn build_timeline_switcher(snapshot_title: &str) -> TimelineSwitcherWidgets {
+    let container = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+    container.add_css_class("bsm-timeline-switcher");
+    container.set_valign(gtk::Align::Center);
+
+    let older_btn = gtk::Button::from_icon_name("go-previous-symbolic");
+    older_btn.set_tooltip_text(Some(&tr("Older snapshot")));
+    older_btn.set_sensitive(false);
+
+    let menu_content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    let clock_icon = gtk::Image::from_icon_name("document-open-recent-symbolic");
+    clock_icon.set_pixel_size(14);
+    let menu_label = gtk::Label::new(Some(snapshot_title));
+    menu_label.add_css_class("caption");
+    menu_label.set_max_width_chars(32);
+    menu_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    let arrow = gtk::Image::from_icon_name("pan-down-symbolic");
+    arrow.set_pixel_size(12);
+    menu_content.append(&clock_icon);
+    menu_content.append(&menu_label);
+    menu_content.append(&arrow);
+
+    let popover = gtk::Popover::new();
+    let pop_scroll = gtk::ScrolledWindow::new();
+    pop_scroll.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
+    pop_scroll.set_max_content_height(340);
+    pop_scroll.set_propagate_natural_height(true);
+    pop_scroll.set_min_content_width(300);
+    let popover_list = gtk::ListBox::new();
+    popover_list.set_selection_mode(gtk::SelectionMode::None);
+    popover_list.add_css_class("bsm-file-list");
+    popover_list.set_margin_top(4);
+    popover_list.set_margin_bottom(4);
+    popover_list.set_margin_start(4);
+    popover_list.set_margin_end(4);
+    pop_scroll.set_child(Some(&popover_list));
+    popover.set_child(Some(&pop_scroll));
+
+    let menu_btn = gtk::MenuButton::new();
+    menu_btn.set_child(Some(&menu_content));
+    menu_btn.set_popover(Some(&popover));
+    menu_btn.set_tooltip_text(Some(&tr("Switch snapshot point in time")));
+
+    let newer_btn = gtk::Button::from_icon_name("go-next-symbolic");
+    newer_btn.set_tooltip_text(Some(&tr("Newer snapshot")));
+    newer_btn.set_sensitive(false);
+
+    container.append(&older_btn);
+    container.append(&menu_btn);
+    container.append(&newer_btn);
+
+    TimelineSwitcherWidgets {
+        container,
+        older_btn,
+        menu_label,
+        popover,
+        popover_list,
+        newer_btn,
+    }
+}
+
+fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     let card = gtk::Box::new(gtk::Orientation::Vertical, 12);
     card.add_css_class("bsm-card");
     card.add_css_class("bsm-inspector");
@@ -417,13 +806,26 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     let badge = gtk::Label::new(None);
     badge.add_css_class("bsm-pill");
     badge.set_visible(false);
+
+    let compare_segment = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+    compare_segment.add_css_class("bsm-segment");
+    compare_segment.add_css_class("bsm-segment-compact");
+    compare_segment.set_visible(false);
+    let compare_snap_btn = gtk::ToggleButton::with_label(&tr("Snapshot"));
+    compare_snap_btn.set_active(true);
+    let compare_side_btn = gtk::ToggleButton::with_label(&tr("Side-by-Side"));
+    compare_side_btn.set_group(Some(&compare_snap_btn));
+    compare_segment.append(&compare_snap_btn);
+    compare_segment.append(&compare_side_btn);
+
     head.append(&kicker);
     head.append(&badge);
+    head.append(&compare_segment);
     inner.append(&head);
 
     let preview_well = gtk::Box::new(gtk::Orientation::Vertical, 0);
     preview_well.add_css_class("bsm-preview-well");
-    preview_well.set_size_request(-1, 204);
+    preview_well.set_size_request(-1, 210);
 
     let preview_stack = gtk::Stack::new();
     preview_stack.set_vexpand(true);
@@ -461,7 +863,7 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     loading_box.append(&loading_label);
     preview_stack.add_named(&loading_box, Some("loading"));
 
-    // 3. Image preview
+    // 3. Single Image preview
     let image_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
     image_box.set_margin_top(6);
     image_box.set_margin_bottom(6);
@@ -481,7 +883,47 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     image_box.append(&image_dimensions);
     preview_stack.add_named(&image_box, Some("image"));
 
-    // 4. Text preview
+    // 4. Side-by-Side Image visual compare
+    let compare_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    compare_box.set_homogeneous(true);
+    compare_box.set_margin_top(6);
+    compare_box.set_margin_bottom(6);
+    compare_box.set_margin_start(6);
+    compare_box.set_margin_end(6);
+
+    let snap_col = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    snap_col.add_css_class("bsm-compare-card");
+    let compare_snap_picture = gtk::Picture::new();
+    compare_snap_picture.set_content_fit(gtk::ContentFit::Contain);
+    compare_snap_picture.set_can_shrink(true);
+    compare_snap_picture.set_vexpand(true);
+    compare_snap_picture.set_hexpand(true);
+    let compare_snap_caption = gtk::Label::new(None);
+    compare_snap_caption.add_css_class("caption");
+    compare_snap_caption.add_css_class("dim-label");
+    compare_snap_caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    snap_col.append(&compare_snap_picture);
+    snap_col.append(&compare_snap_caption);
+
+    let live_col = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    live_col.add_css_class("bsm-compare-card");
+    let compare_live_picture = gtk::Picture::new();
+    compare_live_picture.set_content_fit(gtk::ContentFit::Contain);
+    compare_live_picture.set_can_shrink(true);
+    compare_live_picture.set_vexpand(true);
+    compare_live_picture.set_hexpand(true);
+    let compare_live_caption = gtk::Label::new(None);
+    compare_live_caption.add_css_class("caption");
+    compare_live_caption.add_css_class("dim-label");
+    compare_live_caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    live_col.append(&compare_live_picture);
+    live_col.append(&compare_live_caption);
+
+    compare_box.append(&snap_col);
+    compare_box.append(&live_col);
+    preview_stack.add_named(&compare_box, Some("image-compare"));
+
+    // 5. Text preview
     let text_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
     let text_scroll = gtk::ScrolledWindow::new();
     text_scroll.set_vexpand(true);
@@ -509,7 +951,7 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
     text_box.append(&text_truncated_note);
     preview_stack.add_named(&text_box, Some("text"));
 
-    // 5. Unsupported / binary / folder
+    // 6. Unsupported / binary / folder
     let unsupported_box = gtk::Box::new(gtk::Orientation::Vertical, 8);
     unsupported_box.set_valign(gtk::Align::Center);
     unsupported_box.set_halign(gtk::Align::Center);
@@ -542,49 +984,92 @@ fn build_inspector_panel(snapshot_title: &str) -> (gtk::Box, InspectorWidgets) {
 
     let meta_box = gtk::Box::new(gtk::Orientation::Vertical, 8);
     meta_box.set_visible(false);
-    let (size_row, size_value) = meta_kv_row(&tr("Size"), false);
-    let (modified_row, modified_value) = meta_kv_row(&tr("Modified"), false);
-    let (path_row, path_value) = meta_kv_row(&tr("Location"), true);
-    let (snapshot_row, snapshot_value) = meta_kv_row(&tr("Snapshot"), false);
+    let (status_row, _, status_value) = meta_kv_row(&tr("Status"), false);
+    status_row.set_visible(false);
+    let (size_row, _, size_value) = meta_kv_row(&tr("Size"), false);
+    let (modified_row, _, modified_value) = meta_kv_row(&tr("Modified"), false);
+    let (current_modified_row, _, current_modified_value) =
+        meta_kv_row(&tr("Current Modified"), false);
+    current_modified_row.set_visible(false);
+    let (path_row, _, path_value) = meta_kv_row(&tr("Location"), true);
+    let (snapshot_row, snapshot_key, snapshot_value) = meta_kv_row(&tr("Snapshot"), false);
     snapshot_value.set_text(snapshot_title);
+    let (history_row, _, history_value) = meta_kv_row(&tr("History"), false);
+    history_row.set_visible(false);
+
+    meta_box.append(&status_row);
     meta_box.append(&size_row);
     meta_box.append(&modified_row);
+    meta_box.append(&current_modified_row);
     meta_box.append(&path_row);
     meta_box.append(&snapshot_row);
+    meta_box.append(&history_row);
     inner.append(&meta_box);
 
     let spacer = gtk::Box::new(gtk::Orientation::Vertical, 0);
     spacer.set_vexpand(true);
     inner.append(&spacer);
 
+    let action_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let open_button = gtk::Button::with_label(&tr("Open Temporary Copy"));
     open_button.add_css_class("bsm-btn-secondary");
+    open_button.set_hexpand(true);
     open_button.set_sensitive(false);
-    inner.append(&open_button);
+
+    let versions_button = gtk::Button::with_label(&tr("Versions"));
+    versions_button.add_css_class("bsm-btn-secondary");
+    versions_button.set_visible(scope.is_home());
+    versions_button.set_sensitive(false);
+    versions_button.set_tooltip_text(Some(&tr("Inspect all snapshot versions of this item")));
+
+    action_row.append(&open_button);
+    action_row.append(&versions_button);
+    inner.append(&action_row);
 
     card.append(&inner);
 
     let widgets = InspectorWidgets {
+        kicker,
         badge,
+        compare_segment,
+        compare_snap_btn,
+        compare_side_btn,
         preview_stack,
         picture,
         image_dimensions,
+        compare_snap_picture,
+        compare_snap_caption,
+        compare_live_picture,
+        compare_live_caption,
         text_view,
         text_truncated_note,
         unsupported_icon,
         unsupported_label,
         name_label,
         meta_box,
+        status_row,
+        status_value,
         size_value,
         modified_value,
+        current_modified_row,
+        current_modified_value,
         path_value,
+        snapshot_key,
+        snapshot_value,
+        history_row,
+        history_value,
         open_button,
+        versions_button,
         preview_generation: Rc::new(Cell::new(0)),
+        image_mode: Rc::new(Cell::new(InspectorImageMode::Snapshot)),
+        last_snap_texture: Rc::new(RefCell::new(None)),
+        last_live_texture: Rc::new(RefCell::new(None)),
+        syncing_compare_toggle: Rc::new(Cell::new(false)),
     };
     (card, widgets)
 }
 
-fn meta_kv_row(label_text: &str, monospace: bool) -> (gtk::Box, gtk::Label) {
+fn meta_kv_row(label_text: &str, monospace: bool) -> (gtk::Box, gtk::Label, gtk::Label) {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     let key = gtk::Label::new(Some(label_text));
     key.add_css_class("dim-label");
@@ -601,7 +1086,7 @@ fn meta_kv_row(label_text: &str, monospace: bool) -> (gtk::Box, gtk::Label) {
     value.set_selectable(true);
     row.append(&key);
     row.append(&value);
-    (row, value)
+    (row, key, value)
 }
 
 fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
@@ -617,7 +1102,6 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     left_stack.set_valign(gtk::Align::Center);
     left_stack.set_transition_type(gtk::StackTransitionType::Crossfade);
 
-    // 1. Default read-only hint
     let hint_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let shield_icon = gtk::Image::from_icon_name("security-high-symbolic");
     shield_icon.set_pixel_size(16);
@@ -635,7 +1119,6 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     hint_box.append(&hint_label);
     left_stack.add_named(&hint_box, Some("hint"));
 
-    // 2. Active progress bar
     let progress_box = gtk::Box::new(gtk::Orientation::Vertical, 4);
     progress_box.set_hexpand(true);
     let progress_label = gtk::Label::new(Some(&tr("Recovering files…")));
@@ -648,7 +1131,6 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     progress_box.append(&progress_bar);
     left_stack.add_named(&progress_box, Some("progress"));
 
-    // 3. Done status + Open in Files
     let done_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let done_icon = gtk::Image::from_icon_name("object-select-symbolic");
     done_icon.set_pixel_size(16);
@@ -664,7 +1146,6 @@ fn build_footer_bar(scope: &BrowserScope) -> (gtk::Box, FooterWidgets) {
     done_box.append(&done_open_btn);
     left_stack.add_named(&done_box, Some("done"));
 
-    // 4. Error/cancelled status
     let error_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let error_icon = gtk::Image::from_icon_name("dialog-warning-symbolic");
     error_icon.set_pixel_size(16);
@@ -729,28 +1210,95 @@ fn wire_browser_events(
     refresh_button: &gtk::Button,
     clear_filters_btn: &gtk::Button,
 ) {
-    // Parent folder button
+    // Parent folder button & missing-in-snapshot fallback button
     let st = state.clone();
     state.up_button.connect_clicked(move |_| {
         navigate_up(&st);
     });
+    let st = state.clone();
+    state.missing_parent_btn.connect_clicked(move |_| {
+        navigate_up(&st);
+    });
+
+    // Timeline switcher older/newer buttons
+    if let Some(switcher) = &state.switcher {
+        let st = state.clone();
+        switcher.older_btn.connect_clicked(move |_| {
+            step_snapshot(&st, 1);
+        });
+        let st = state.clone();
+        switcher.newer_btn.connect_clicked(move |_| {
+            step_snapshot(&st, -1);
+        });
+    }
+
+    // Mode switcher: This Snapshot / Deleted Across History
+    if let (Some(single_btn), Some(deleted_btn)) = (&state.mode_single_btn, &state.mode_deleted_btn)
+    {
+        let st = state.clone();
+        single_btn.connect_toggled(move |btn| {
+            if st.syncing_mode_toggles.get() || !btn.is_active() {
+                return;
+            }
+            if st.mode.get() != BrowserMode::SingleSnapshot {
+                st.mode.set(BrowserMode::SingleSnapshot);
+                st.selected_names.borrow_mut().clear();
+                sync_mode_ui(&st);
+                load_directory(&st, None);
+            }
+        });
+        let st = state.clone();
+        deleted_btn.connect_toggled(move |btn| {
+            if st.syncing_mode_toggles.get() || !btn.is_active() {
+                return;
+            }
+            if st.mode.get() != BrowserMode::DeletedAcrossHistory {
+                st.mode.set(BrowserMode::DeletedAcrossHistory);
+                st.selected_names.borrow_mut().clear();
+                sync_mode_ui(&st);
+                load_deleted_across_history(&st);
+            }
+        });
+    }
+
+    // Status filter pills: All / Deleted / Changed
+    for (btn, filter) in [
+        (&state.status_all_btn, StatusFilter::All),
+        (&state.status_deleted_btn, StatusFilter::Deleted),
+        (&state.status_changed_btn, StatusFilter::Changed),
+    ] {
+        let st = state.clone();
+        btn.connect_toggled(move |toggle| {
+            if st.syncing_status_toggles.get() || !toggle.is_active() {
+                return;
+            }
+            if st.status_filter.get() != filter {
+                st.status_filter.set(filter);
+                render_current_list(&st, None);
+            }
+        });
+    }
 
     // Refresh folder button
     let st = state.clone();
     refresh_button.connect_clicked(move |_| {
-        let current_name = st
-            .inspected_entry
-            .borrow()
-            .as_ref()
-            .map(|entry| entry.name.clone());
-        load_directory(&st, current_name);
+        if st.mode.get() == BrowserMode::DeletedAcrossHistory {
+            load_deleted_across_history(&st);
+        } else {
+            let current_name = st
+                .inspected
+                .borrow()
+                .as_ref()
+                .map(|sel| sel.entry.name.clone());
+            load_directory(&st, current_name);
+        }
     });
 
     // Search changed
     let st = state.clone();
     state.search_entry.connect_search_changed(move |entry| {
         *st.query.borrow_mut() = entry.text().to_string();
-        render_filtered_list(&st, None);
+        render_current_list(&st, None);
     });
 
     // Category filter changed
@@ -759,17 +1307,14 @@ fn wire_browser_events(
         .category_dropdown
         .connect_selected_notify(move |dropdown| {
             st.category.set(FileCategory::from_index(dropdown.selected()));
-            render_filtered_list(&st, None);
+            render_current_list(&st, None);
         });
 
     // Clear filters button
     let st = state.clone();
     clear_filters_btn.connect_clicked(move |_| {
-        st.search_entry.set_text("");
-        st.category_dropdown.set_selected(0);
-        *st.query.borrow_mut() = String::new();
-        st.category.set(FileCategory::All);
-        render_filtered_list(&st, None);
+        reset_filters(&st);
+        render_current_list(&st, None);
     });
 
     // Select all checkbox (updates row checks in-place without rebuilding list or reloading preview)
@@ -778,16 +1323,16 @@ fn wire_browser_events(
         if st.syncing_select_all.get() {
             return;
         }
-        let visible = st.visible_entries.borrow().clone();
+        let visible_names = current_visible_names(&st);
         {
             let mut selected = st.selected_names.borrow_mut();
             if check.is_active() {
-                for entry in &visible {
-                    selected.insert(entry.name.clone());
+                for name in visible_names {
+                    selected.insert(name);
                 }
             } else {
-                for entry in &visible {
-                    selected.remove(&entry.name);
+                for name in visible_names {
+                    selected.remove(&name);
                 }
             }
         }
@@ -802,44 +1347,96 @@ fn wire_browser_events(
         if st.syncing_row_selection.get() {
             return;
         }
-        let Some(row) = row else {
-            inspect_entry(&st, None);
-            return;
-        };
-        let index = row.index();
-        let entry = usize::try_from(index)
-            .ok()
-            .and_then(|idx| st.visible_entries.borrow().get(idx).cloned());
-        inspect_entry(&st, entry);
+        let selection = row
+            .and_then(|r| usize::try_from(r.index()).ok())
+            .and_then(|idx| visible_selection_at(&st, idx));
+        inspect_selection(&st, selection);
     });
 
-    // Double-click or Enter activates row (enters directory)
+    // Double-click or Enter activates row (enters directory in Single Snapshot mode)
     let st = state.clone();
     state.list.connect_row_activated(move |_, row| {
-        let index = row.index();
-        let entry = usize::try_from(index)
-            .ok()
-            .and_then(|idx| st.visible_entries.borrow().get(idx).cloned());
-        if let Some(entry) = entry
-            && entry.kind == "directory"
-        {
-            let next = join_relative(&st.current_path.borrow(), &entry.name);
+        let Some(idx) = usize::try_from(row.index()).ok() else {
+            return;
+        };
+        let Some(selection) = visible_selection_at(&st, idx) else {
+            return;
+        };
+        if selection.entry.kind == "directory" {
+            let next = join_relative(&st.current_path.borrow(), &selection.entry.name);
+            if st.mode.get() == BrowserMode::DeletedAcrossHistory {
+                *st.snapshot_id.borrow_mut() = selection.snapshot_id;
+                *st.snapshot_title.borrow_mut() = selection.snapshot_title;
+                st.mode.set(BrowserMode::SingleSnapshot);
+                sync_mode_ui(&st);
+                rebuild_timeline_switcher(&st);
+            }
             navigate_to(&st, next, None);
         }
     });
+
+    // Inspector Side-by-Side visual compare toggle
+    for (btn, mode) in [
+        (&state.inspector.compare_snap_btn, InspectorImageMode::Snapshot),
+        (
+            &state.inspector.compare_side_btn,
+            InspectorImageMode::SideBySide,
+        ),
+    ] {
+        let st = state.clone();
+        btn.connect_toggled(move |toggle| {
+            if st.inspector.syncing_compare_toggle.get() || !toggle.is_active() {
+                return;
+            }
+            st.inspector.image_mode.set(mode);
+            apply_inspector_image_view(&st.inspector);
+        });
+    }
 
     // Inspector action button (Open Temporary Copy for file / Open Folder for dir)
     let st = state.clone();
     state.inspector.open_button.connect_clicked(move |_| {
-        let Some(entry) = st.inspected_entry.borrow().clone() else {
+        let Some(selection) = st.inspected.borrow().clone() else {
             return;
         };
-        if entry.kind == "directory" {
-            let next = join_relative(&st.current_path.borrow(), &entry.name);
+        if selection.entry.kind == "directory" {
+            let next = join_relative(&st.current_path.borrow(), &selection.entry.name);
+            if st.mode.get() == BrowserMode::DeletedAcrossHistory {
+                *st.snapshot_id.borrow_mut() = selection.snapshot_id;
+                *st.snapshot_title.borrow_mut() = selection.snapshot_title;
+                st.mode.set(BrowserMode::SingleSnapshot);
+                sync_mode_ui(&st);
+                rebuild_timeline_switcher(&st);
+            }
             navigate_to(&st, next, None);
         } else {
-            open_temporary_copy(&st, &entry);
+            open_temporary_copy(&st, &selection);
         }
+    });
+
+    // Inspector "Versions" button -> opens File / Folder History for inspected item
+    let st = state.clone();
+    state.inspector.versions_button.connect_clicked(move |_| {
+        if !st.scope.is_home() {
+            return;
+        }
+        let Some(selection) = st.inspected.borrow().clone() else {
+            return;
+        };
+        let Some(win) = st.window() else {
+            return;
+        };
+        let Some(app) = win.application().and_then(|a| a.downcast::<adw::Application>().ok())
+        else {
+            return;
+        };
+        let rel = join_relative(&st.current_path.borrow(), &selection.entry.name);
+        let kind = if selection.entry.kind == "directory" {
+            HistoryTargetKind::Directory
+        } else {
+            HistoryTargetKind::File
+        };
+        timeline::show_target(&app, HistoryTarget { relative_path: rel, kind });
     });
 
     // Footer: Open in Files buttons
@@ -909,18 +1506,25 @@ fn wire_browser_events(
         }
     });
 
-    // Footer: Secondary button (Home: Recover to… when checked, else Recover This Folder…; System: always Copy This Folder…)
+    // Footer: Secondary button (Home: Recover to… when checked/deleted, else Recover This Folder…; System: always Copy This Folder…)
     let st = state.clone();
     state.footer.secondary_btn.connect_clicked(move |_| {
         if st.is_restoring() {
             return;
         }
         let mut items = if st.scope.is_home() {
-            selected_restore_items(&st)
+            if st.mode.get() == BrowserMode::DeletedAcrossHistory {
+                primary_action_restore_items(&st)
+            } else {
+                selected_restore_items(&st)
+            }
         } else {
             Vec::new()
         };
         if items.is_empty() {
+            if st.mode.get() == BrowserMode::DeletedAcrossHistory {
+                return;
+            }
             let rel = st.current_path.borrow().clone();
             let fallback = if st.scope.is_home() {
                 "Recovered Personal Files"
@@ -936,12 +1540,13 @@ fn wire_browser_events(
                 relative_path: rel,
                 name: leaf,
                 is_directory: true,
+                snapshot_id: None,
             });
         }
         choose_destination_folder(&st, items);
     });
 
-    // Keyboard shortcuts on window: Ctrl+F search, Backspace parent, Space toggle checkbox (only on list rows), Esc clear.
+    // Keyboard shortcuts: Ctrl+F search, Alt+Left/Right snapshot step, Backspace parent, Space toggle checkbox, Esc clear.
     let key = gtk::EventControllerKey::new();
     let st = state.clone();
     key.connect_key_pressed(move |_, keyval, _, modifiers| {
@@ -953,6 +1558,16 @@ fn wire_browser_events(
             st.search_entry.grab_focus();
             return glib::Propagation::Stop;
         }
+        if modifiers.contains(gdk::ModifierType::ALT_MASK) && st.scope.is_home() {
+            if keyval == gdk::Key::Left {
+                step_snapshot(&st, 1);
+                return glib::Propagation::Stop;
+            }
+            if keyval == gdk::Key::Right {
+                step_snapshot(&st, -1);
+                return glib::Propagation::Stop;
+            }
+        }
         if keyval == gdk::Key::BackSpace && !search_focused {
             navigate_up(&st);
             return glib::Propagation::Stop;
@@ -961,20 +1576,19 @@ fn wire_browser_events(
             && !search_focused
             && let Some(row) = st.list.selected_row()
             && row.has_focus()
-            && let Some(entry) = usize::try_from(row.index())
-                .ok()
-                .and_then(|idx| st.visible_entries.borrow().get(idx).cloned())
+            && let Some(idx) = usize::try_from(row.index()).ok()
+            && let Some(selection) = visible_selection_at(&st, idx)
         {
-            toggle_selection_for_name(&st, &entry.name);
+            toggle_selection_for_name(&st, &selection.entry.name);
             return glib::Propagation::Stop;
         }
         if keyval == gdk::Key::Escape {
-            if !st.query.borrow().is_empty() || st.category.get() != FileCategory::All {
-                st.search_entry.set_text("");
-                st.category_dropdown.set_selected(0);
-                *st.query.borrow_mut() = String::new();
-                st.category.set(FileCategory::All);
-                render_filtered_list(&st, None);
+            if !st.query.borrow().is_empty()
+                || st.category.get() != FileCategory::All
+                || st.status_filter.get() != StatusFilter::All
+            {
+                reset_filters(&st);
+                render_current_list(&st, None);
                 return glib::Propagation::Stop;
             }
             if !st.selected_names.borrow().is_empty() {
@@ -988,6 +1602,208 @@ fn wire_browser_events(
         glib::Propagation::Proceed
     });
     window.add_controller(key);
+}
+
+fn reset_filters(state: &BrowserState) {
+    state.search_entry.set_text("");
+    state.category_dropdown.set_selected(0);
+    *state.query.borrow_mut() = String::new();
+    state.category.set(FileCategory::All);
+    state.status_filter.set(StatusFilter::All);
+    state.syncing_status_toggles.set(true);
+    state.status_all_btn.set_active(true);
+    state.syncing_status_toggles.set(false);
+}
+
+fn sync_mode_ui(state: &BrowserState) {
+    let mode = state.mode.get();
+    state.syncing_mode_toggles.set(true);
+    if let Some(btn) = &state.mode_single_btn {
+        btn.set_active(mode == BrowserMode::SingleSnapshot);
+    }
+    if let Some(btn) = &state.mode_deleted_btn {
+        btn.set_active(mode == BrowserMode::DeletedAcrossHistory);
+    }
+    state.syncing_mode_toggles.set(false);
+
+    match mode {
+        BrowserMode::SingleSnapshot => {
+            state.filter_right_stack.set_visible_child_name("status");
+            state
+                .search_entry
+                .set_placeholder_text(Some(&tr("Search in folder…")));
+        }
+        BrowserMode::DeletedAcrossHistory => {
+            state
+                .filter_right_stack
+                .set_visible_child_name("deleted-info");
+            state
+                .search_entry
+                .set_placeholder_text(Some(&tr("Filter deleted files…")));
+        }
+    }
+    rebuild_timeline_switcher(state);
+    update_footer_buttons(state);
+}
+
+fn load_home_snapshot_list(state: &BrowserState) {
+    if state.is_smoke() {
+        return;
+    }
+    let st = state.clone();
+    glib::spawn_future_local(async move {
+        let loaded = gio::spawn_blocking(|| -> anyhow::Result<Vec<PersonalSnapshot>> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let status = client.recovery_engine_status()?;
+            let mut snaps: Vec<PersonalSnapshot> = status
+                .personal_snapshots
+                .into_iter()
+                .filter(|s| s.state == "ready")
+                .collect();
+            snaps.sort_by_key(|s| std::cmp::Reverse(s.created_at));
+            Ok(snaps)
+        })
+        .await
+        .ok()
+        .and_then(|res| res.ok());
+
+        if let Some(snaps) = loaded {
+            *st.snapshots.borrow_mut() = snaps;
+            rebuild_timeline_switcher(&st);
+        }
+    });
+}
+
+fn current_snapshot_index(state: &BrowserState) -> Option<usize> {
+    let id = state.snapshot_id.borrow();
+    state
+        .snapshots
+        .borrow()
+        .iter()
+        .position(|snap| snap.id == *id)
+}
+
+fn step_snapshot(state: &BrowserState, delta: isize) {
+    if !state.scope.is_home() || state.is_restoring() {
+        return;
+    }
+    let snapshots = state.snapshots.borrow();
+    let Some(idx) = current_snapshot_index(state) else {
+        return;
+    };
+    let next_idx = idx as isize + delta;
+    if next_idx < 0 || next_idx >= snapshots.len() as isize {
+        return;
+    }
+    let target = snapshots[next_idx as usize].clone();
+    drop(snapshots);
+    switch_to_snapshot(state, target);
+}
+
+fn switch_to_snapshot(state: &BrowserState, snapshot: PersonalSnapshot) {
+    *state.snapshot_id.borrow_mut() = snapshot.id;
+    *state.snapshot_title.borrow_mut() = snapshot.title;
+    state.selected_names.borrow_mut().clear();
+    if state.mode.get() != BrowserMode::SingleSnapshot {
+        state.mode.set(BrowserMode::SingleSnapshot);
+        sync_mode_ui(state);
+    } else {
+        rebuild_timeline_switcher(state);
+    }
+    let preserve = state
+        .inspected
+        .borrow()
+        .as_ref()
+        .map(|sel| sel.entry.name.clone());
+    load_directory(state, preserve);
+}
+
+fn rebuild_timeline_switcher(state: &BrowserState) {
+    let Some(switcher) = &state.switcher else {
+        return;
+    };
+    let snapshots = state.snapshots.borrow().clone();
+    let active_id = state.snapshot_id.borrow().clone();
+    let active_title = state.snapshot_title.borrow().clone();
+
+    if state.mode.get() == BrowserMode::DeletedAcrossHistory {
+        let count = state
+            .deleted_scanned_count
+            .get()
+            .max(snapshots.len().min(MAX_CROSS_SNAPSHOT_SCAN));
+        let label = if count > 0 {
+            trf("All {0} Snapshots · Deleted Files", &[&count.to_string()])
+        } else {
+            tr("Deleted Across History")
+        };
+        switcher.menu_label.set_text(&label);
+        switcher.older_btn.set_sensitive(false);
+        switcher.newer_btn.set_sensitive(false);
+    } else {
+        switcher.menu_label.set_text(&active_title);
+        if let Some(idx) = snapshots.iter().position(|s| s.id == active_id) {
+            switcher.older_btn.set_sensitive(idx + 1 < snapshots.len());
+            switcher.newer_btn.set_sensitive(idx > 0);
+        } else {
+            switcher.older_btn.set_sensitive(false);
+            switcher.newer_btn.set_sensitive(false);
+        }
+    }
+
+    clear_list(&switcher.popover_list);
+    for snap in snapshots {
+        let row = gtk::ListBoxRow::new();
+        row.add_css_class("bsm-file-row");
+        let btn = gtk::Button::new();
+        btn.add_css_class("flat");
+        let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        hbox.set_margin_top(4);
+        hbox.set_margin_bottom(4);
+        hbox.set_margin_start(6);
+        hbox.set_margin_end(6);
+
+        let text_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        text_col.set_hexpand(true);
+        let title_lbl = gtk::Label::new(Some(&snap.title));
+        title_lbl.add_css_class("bsm-file-name");
+        title_lbl.set_halign(gtk::Align::Start);
+        title_lbl.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        let created = snap
+            .created_at
+            .with_timezone(&chrono::Local)
+            .format("%Y-%m-%d %H:%M")
+            .to_string();
+        let sub_lbl = gtk::Label::new(Some(&created));
+        sub_lbl.add_css_class("caption");
+        sub_lbl.add_css_class("dim-label");
+        sub_lbl.set_halign(gtk::Align::Start);
+        text_col.append(&title_lbl);
+        text_col.append(&sub_lbl);
+        hbox.append(&text_col);
+
+        if snap.pinned {
+            let pin = gtk::Image::from_icon_name("security-high-symbolic");
+            pin.set_pixel_size(14);
+            pin.add_css_class("dim-label");
+            hbox.append(&pin);
+        }
+        if snap.id == active_id && state.mode.get() == BrowserMode::SingleSnapshot {
+            let check = gtk::Image::from_icon_name("object-select-symbolic");
+            check.set_pixel_size(14);
+            check.add_css_class("bsm-status-ok");
+            hbox.append(&check);
+        }
+
+        btn.set_child(Some(&hbox));
+        let st = state.clone();
+        let pop = switcher.popover.clone();
+        btn.connect_clicked(move |_| {
+            pop.popdown();
+            switch_to_snapshot(&st, snap.clone());
+        });
+        row.set_child(Some(&btn));
+        switcher.popover_list.append(&row);
+    }
 }
 
 fn navigate_up(state: &BrowserState) {
@@ -1005,12 +1821,13 @@ fn navigate_up(state: &BrowserState) {
 fn navigate_to(state: &BrowserState, next_path: String, highlighted_name: Option<String>) {
     *state.current_path.borrow_mut() = next_path;
     state.selected_names.borrow_mut().clear();
-    *state.query.borrow_mut() = String::new();
-    state.search_entry.set_text("");
-    state.category.set(FileCategory::All);
-    state.category_dropdown.set_selected(0);
+    reset_filters(state);
     rebuild_breadcrumbs(state);
-    load_directory(state, highlighted_name);
+    if state.mode.get() == BrowserMode::DeletedAcrossHistory {
+        load_deleted_across_history(state);
+    } else {
+        load_directory(state, highlighted_name);
+    }
 }
 
 fn rebuild_breadcrumbs(state: &BrowserState) {
@@ -1019,6 +1836,7 @@ fn rebuild_breadcrumbs(state: &BrowserState) {
     }
     let path = state.current_path.borrow().clone();
     state.up_button.set_sensitive(!path.is_empty());
+    state.missing_parent_btn.set_visible(!path.is_empty());
 
     let segments = breadcrumb_segments(state.scope.is_home(), &path);
     let last_idx = segments.len().saturating_sub(1);
@@ -1052,36 +1870,124 @@ fn load_directory(state: &BrowserState, highlighted_name: Option<String>) {
     clear_list(&state.list);
     state.all_entries.borrow_mut().clear();
     state.visible_entries.borrow_mut().clear();
-    inspect_entry(state, None);
+    inspect_selection(state, None);
+    update_status_filter_labels(state);
     update_selection_summary(state);
     update_footer_buttons(state);
 
-    let id = state.snapshot_id.clone();
+    let id = state.snapshot_id.borrow().clone();
     let path = state.current_path.borrow().clone();
     let scope_worker = state.scope.clone();
+    let local_dir = state.local_folder_path();
     let st = state.clone();
     glib::spawn_future_local(async move {
-        let result = gio::spawn_blocking(move || {
-            SnapshotsManagerHelperClient::new()
-                .and_then(|client| list_files(&client, &scope_worker, id, path))
+        let result = gio::spawn_blocking(move || -> anyhow::Result<Vec<AnnotatedEntry>> {
+            let client = SnapshotsManagerHelperClient::new()?;
+            let entries = list_files(&client, &scope_worker, id, path)?;
+            Ok(annotate_and_sort_entries(entries, local_dir.as_deref()))
         })
         .await
         .map_err(|_| anyhow::anyhow!("The snapshot folder query stopped unexpectedly"))
         .and_then(|result| result);
 
-        if st.load_generation.get() != request_generation {
+        if st.load_generation.get() != request_generation
+            || st.mode.get() != BrowserMode::SingleSnapshot
+        {
             return;
         }
         let Some(window) = st.window() else {
             return;
         };
         match result {
-            Ok(mut entries) => {
-                sort_entries(&mut entries);
-                apply_loaded_entries(&st, entries, highlighted_name.as_deref());
+            Ok(entries) => apply_loaded_entries(&st, entries, highlighted_name.as_deref()),
+            Err(error) => {
+                if !history_query_failed(&error) && !st.current_path.borrow().is_empty() {
+                    st.list_stack.set_visible_child_name("missing-in-snapshot");
+                } else {
+                    st.list_stack.set_visible_child_name("empty");
+                    error_dialog(&window, &tr("Could Not Browse History"), &error.to_string());
+                }
+            }
+        }
+    });
+}
+
+fn load_deleted_across_history(state: &BrowserState) {
+    let request_generation = state.load_generation.get().wrapping_add(1);
+    state.load_generation.set(request_generation);
+    state.list_stack.set_visible_child_name("loading");
+    clear_list(&state.list);
+    state.deleted_entries.borrow_mut().clear();
+    state.visible_deleted_entries.borrow_mut().clear();
+    inspect_selection(state, None);
+    update_selection_summary(state);
+    update_footer_buttons(state);
+
+    if state.is_smoke() {
+        return;
+    }
+
+    let path = state.current_path.borrow().clone();
+    let local_dir = state.local_folder_path();
+    let existing_snaps = state.snapshots.borrow().clone();
+    let st = state.clone();
+
+    glib::spawn_future_local(async move {
+        let result = gio::spawn_blocking(
+            move || -> anyhow::Result<(Vec<DeletedAcrossSnapshotEntry>, usize, Vec<PersonalSnapshot>)> {
+                let client = SnapshotsManagerHelperClient::new()?;
+                let snaps = if existing_snaps.is_empty() {
+                    let status = client.recovery_engine_status()?;
+                    let mut list: Vec<PersonalSnapshot> = status
+                        .personal_snapshots
+                        .into_iter()
+                        .filter(|s| s.state == "ready")
+                        .collect();
+                    list.sort_by_key(|s| std::cmp::Reverse(s.created_at));
+                    list
+                } else {
+                    existing_snaps
+                };
+
+                let scan_slice = &snaps[..snaps.len().min(MAX_CROSS_SNAPSHOT_SCAN)];
+                let scanned_count = scan_slice.len();
+                let mut per_snapshot = Vec::with_capacity(scanned_count);
+                for snap in scan_slice {
+                    match client.list_personal_files(snap.id.clone(), path.clone()) {
+                        Ok(entries) => per_snapshot.push((snap.clone(), entries)),
+                        Err(error) if history_query_failed(&error) => return Err(error),
+                        Err(_) => {}
+                    }
+                }
+                let local_names = local_dir
+                    .as_deref()
+                    .map(list_local_names)
+                    .unwrap_or_default();
+                let aggregated = aggregate_deleted_across_snapshots(&per_snapshot, &local_names);
+                Ok((aggregated, scanned_count, snaps))
+            },
+        )
+        .await
+        .map_err(|_| anyhow::anyhow!("The deleted-files scan stopped unexpectedly"))
+        .and_then(|res| res);
+
+        if st.load_generation.get() != request_generation
+            || st.mode.get() != BrowserMode::DeletedAcrossHistory
+        {
+            return;
+        }
+        let Some(window) = st.window() else {
+            return;
+        };
+        match result {
+            Ok((entries, scanned, snaps)) => {
+                if st.snapshots.borrow().is_empty() {
+                    *st.snapshots.borrow_mut() = snaps;
+                }
+                apply_loaded_deleted_entries(&st, entries, scanned);
             }
             Err(error) => {
-                st.list_stack.set_visible_child_name("empty");
+                st.list_stack.set_visible_child_name("no-deleted");
                 error_dialog(&window, &tr("Could Not Browse History"), &error.to_string());
             }
         }
@@ -1090,17 +1996,91 @@ fn load_directory(state: &BrowserState, highlighted_name: Option<String>) {
 
 fn apply_loaded_entries(
     state: &BrowserState,
-    entries: Vec<PersonalDirectoryEntry>,
+    mut entries: Vec<AnnotatedEntry>,
     highlighted_name: Option<&str>,
 ) {
+    sort_annotated_entries(&mut entries);
     *state.highlighted_name.borrow_mut() = highlighted_name.map(ToOwned::to_owned);
     *state.all_entries.borrow_mut() = entries;
-    render_filtered_list(state, highlighted_name);
+    update_status_filter_labels(state);
+    render_current_list(state, highlighted_name);
     if !is_search_focused(state)
         && let Some(row) = state.list.selected_row()
     {
         row.grab_focus();
     }
+}
+
+fn apply_loaded_deleted_entries(
+    state: &BrowserState,
+    entries: Vec<DeletedAcrossSnapshotEntry>,
+    scanned_count: usize,
+) {
+    let count = entries.len();
+    state.deleted_scanned_count.set(scanned_count);
+    *state.deleted_entries.borrow_mut() = entries;
+    if let Some(btn) = &state.mode_deleted_btn {
+        if count > 0 {
+            btn.set_label(&trf("Deleted Across History ({0})", &[&count.to_string()]));
+        } else {
+            btn.set_label(&tr("Deleted Across History"));
+        }
+    }
+    state.deleted_info_pill.set_text(&trf(
+        "Scanned {0} snapshots · Newest first",
+        &[&scanned_count.to_string()],
+    ));
+    rebuild_timeline_switcher(state);
+    render_current_list(state, None);
+    if !is_search_focused(state)
+        && let Some(row) = state.list.selected_row()
+    {
+        row.grab_focus();
+    }
+}
+
+fn refresh_disk_status_after_restore(state: &BrowserState) {
+    if !state.scope.is_home() || state.is_smoke() {
+        return;
+    }
+    if state.mode.get() == BrowserMode::DeletedAcrossHistory {
+        load_deleted_across_history(state);
+        return;
+    }
+    let Some(local_dir) = state.local_folder_path() else {
+        return;
+    };
+    let raw: Vec<PersonalDirectoryEntry> = state
+        .all_entries
+        .borrow()
+        .iter()
+        .map(|a| a.entry.clone())
+        .collect();
+    let updated = annotate_and_sort_entries(raw, Some(&local_dir));
+    let keep_name = state
+        .inspected
+        .borrow()
+        .as_ref()
+        .map(|sel| sel.entry.name.clone());
+    *state.all_entries.borrow_mut() = updated;
+    update_status_filter_labels(state);
+    render_current_list(state, keep_name.as_deref());
+}
+
+fn update_status_filter_labels(state: &BrowserState) {
+    let all = state.all_entries.borrow();
+    let total = all.len();
+    let deleted = all.iter().filter(|a| a.status.is_deleted()).count();
+    let changed = all.iter().filter(|a| a.status.is_changed()).count();
+    state
+        .status_all_btn
+        .set_label(&trf("All ({0})", &[&total.to_string()]));
+    state
+        .status_deleted_btn
+        .set_label(&trf("Deleted ({0})", &[&deleted.to_string()]));
+    state
+        .status_changed_btn
+        .set_label(&trf("Changed ({0})", &[&changed.to_string()]));
 }
 
 fn is_search_focused(state: &BrowserState) -> bool {
@@ -1111,11 +2091,19 @@ fn is_search_focused(state: &BrowserState) -> bool {
             .is_some_and(|child| child.has_focus())
 }
 
-fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
+fn render_current_list(state: &BrowserState, preferred_name: Option<&str>) {
+    match state.mode.get() {
+        BrowserMode::SingleSnapshot => render_single_snapshot_list(state, preferred_name),
+        BrowserMode::DeletedAcrossHistory => render_deleted_across_list(state, preferred_name),
+    }
+}
+
+fn render_single_snapshot_list(state: &BrowserState, preferred_name: Option<&str>) {
     let all = state.all_entries.borrow();
     let query = state.query.borrow().clone();
     let category = state.category.get();
-    let filtered = filter_entries(&all, &query, category);
+    let status_filter = state.status_filter.get();
+    let filtered = filter_annotated_entries(&all, &query, category, status_filter);
     let total_all = all.len();
     drop(all);
 
@@ -1127,7 +2115,7 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
     if total_all == 0 {
         state.list_stack.set_visible_child_name("empty");
         state.syncing_row_selection.set(false);
-        inspect_entry(state, None);
+        inspect_selection(state, None);
         update_selection_summary(state);
         update_footer_buttons(state);
         return;
@@ -1135,7 +2123,7 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
     if filtered.is_empty() {
         state.list_stack.set_visible_child_name("no-matches");
         state.syncing_row_selection.set(false);
-        inspect_entry(state, None);
+        inspect_selection(state, None);
         update_selection_summary(state);
         update_footer_buttons(state);
         return;
@@ -1143,12 +2131,12 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
 
     let highlighted = state.highlighted_name.borrow().clone();
     let mut select_index: Option<i32> = None;
-    for (idx, entry) in filtered.iter().enumerate() {
-        let row = build_file_row(state, entry);
-        if highlighted.as_deref() == Some(entry.name.as_str()) {
+    for (idx, item) in filtered.iter().enumerate() {
+        let row = build_file_row(state, item);
+        if highlighted.as_deref() == Some(item.entry.name.as_str()) {
             row.add_css_class("file-history-target");
         }
-        if preferred_name == Some(entry.name.as_str()) {
+        if preferred_name == Some(item.entry.name.as_str()) {
             select_index = i32::try_from(idx).ok();
         }
         state.list.append(&row);
@@ -1160,19 +2148,77 @@ fn render_filtered_list(state: &BrowserState, preferred_name: Option<&str>) {
         state.list.select_row(Some(&row));
         let chosen = usize::try_from(target_idx)
             .ok()
-            .and_then(|i| filtered.get(i).cloned());
+            .and_then(|i| visible_selection_at(state, i));
         state.syncing_row_selection.set(false);
-        inspect_entry(state, chosen);
+        inspect_selection(state, chosen);
     } else {
         state.syncing_row_selection.set(false);
-        inspect_entry(state, None);
+        inspect_selection(state, None);
     }
 
     update_selection_summary(state);
     update_footer_buttons(state);
 }
 
-fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::ListBoxRow {
+fn render_deleted_across_list(state: &BrowserState, preferred_name: Option<&str>) {
+    let all = state.deleted_entries.borrow();
+    let query = state.query.borrow().clone();
+    let category = state.category.get();
+    let filtered = filter_deleted_across_entries(&all, &query, category);
+    let total_all = all.len();
+    drop(all);
+
+    *state.visible_deleted_entries.borrow_mut() = filtered.clone();
+    state.syncing_row_selection.set(true);
+    state.row_checks.borrow_mut().clear();
+    clear_list(&state.list);
+
+    if total_all == 0 {
+        state.list_stack.set_visible_child_name("no-deleted");
+        state.syncing_row_selection.set(false);
+        inspect_selection(state, None);
+        update_selection_summary(state);
+        update_footer_buttons(state);
+        return;
+    }
+    if filtered.is_empty() {
+        state.list_stack.set_visible_child_name("no-matches");
+        state.syncing_row_selection.set(false);
+        inspect_selection(state, None);
+        update_selection_summary(state);
+        update_footer_buttons(state);
+        return;
+    }
+
+    let mut select_index: Option<i32> = None;
+    for (idx, item) in filtered.iter().enumerate() {
+        let row = build_deleted_across_row(state, item);
+        if preferred_name == Some(item.name.as_str()) {
+            select_index = i32::try_from(idx).ok();
+        }
+        state.list.append(&row);
+    }
+    state.list_stack.set_visible_child_name("list");
+
+    let target_idx = select_index.unwrap_or(0);
+    if let Some(row) = state.list.row_at_index(target_idx) {
+        state.list.select_row(Some(&row));
+        let chosen = usize::try_from(target_idx)
+            .ok()
+            .and_then(|i| visible_selection_at(state, i));
+        state.syncing_row_selection.set(false);
+        inspect_selection(state, chosen);
+    } else {
+        state.syncing_row_selection.set(false);
+        inspect_selection(state, None);
+    }
+
+    update_selection_summary(state);
+    update_footer_buttons(state);
+}
+
+fn build_file_row(state: &BrowserState, item: &AnnotatedEntry) -> gtk::ListBoxRow {
+    let entry = &item.entry;
     let row = gtk::ListBoxRow::new();
     row.add_css_class("bsm-file-row");
 
@@ -1182,47 +2228,9 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
     hbox.set_margin_start(8);
     hbox.set_margin_end(10);
 
-    let check = gtk::CheckButton::new();
-    check.set_valign(gtk::Align::Center);
-    check.set_active(state.selected_names.borrow().contains(&entry.name));
-    check.set_tooltip_text(Some(&tr("Select for recovery")));
-    let st = state.clone();
-    let entry_name = entry.name.clone();
-    check.connect_toggled(move |btn| {
-        if st.syncing_row_checks.get() {
-            return;
-        }
-        {
-            let mut selected = st.selected_names.borrow_mut();
-            if btn.is_active() {
-                selected.insert(entry_name.clone());
-            } else {
-                selected.remove(&entry_name);
-            }
-        }
-        update_selection_summary(&st);
-        update_footer_buttons(&st);
-    });
-    state
-        .row_checks
-        .borrow_mut()
-        .push((entry.name.clone(), check.clone()));
+    let check = make_row_check(state, &entry.name);
     hbox.append(&check);
-
-    let icon_tray = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-    icon_tray.add_css_class("bsm-file-icon");
-    icon_tray.add_css_class(entry_tint_css_class(entry));
-    icon_tray.set_size_request(32, 32);
-    icon_tray.set_hexpand(false);
-    icon_tray.set_halign(gtk::Align::Start);
-    icon_tray.set_valign(gtk::Align::Center);
-    let icon = gtk::Image::from_icon_name(entry_icon_name(entry));
-    icon.set_pixel_size(16);
-    icon.set_hexpand(true);
-    icon.set_halign(gtk::Align::Center);
-    icon.set_valign(gtk::Align::Center);
-    icon_tray.append(&icon);
-    hbox.append(&icon_tray);
+    hbox.append(&make_icon_tray(entry));
 
     let text_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
     text_col.set_hexpand(true);
@@ -1262,6 +2270,10 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
     text_col.append(&subtitle);
     hbox.append(&text_col);
 
+    if let Some(status_pill) = build_status_pill(item.status) {
+        hbox.append(&status_pill);
+    }
+
     if entry.kind == "directory" {
         let open_dir_btn = gtk::Button::from_icon_name("go-next-symbolic");
         open_dir_btn.add_css_class("flat");
@@ -1278,6 +2290,182 @@ fn build_file_row(state: &BrowserState, entry: &PersonalDirectoryEntry) -> gtk::
 
     row.set_child(Some(&hbox));
     row
+}
+
+fn build_deleted_across_row(
+    state: &BrowserState,
+    item: &DeletedAcrossSnapshotEntry,
+) -> gtk::ListBoxRow {
+    let dir_entry = item.as_directory_entry();
+    let row = gtk::ListBoxRow::new();
+    row.add_css_class("bsm-file-row");
+
+    let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    hbox.set_margin_top(6);
+    hbox.set_margin_bottom(6);
+    hbox.set_margin_start(8);
+    hbox.set_margin_end(10);
+
+    let check = make_row_check(state, &item.name);
+    hbox.append(&check);
+    hbox.append(&make_icon_tray(&dir_entry));
+
+    let text_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    text_col.set_hexpand(true);
+    text_col.set_valign(gtk::Align::Center);
+
+    let display_name = shorten_middle(&item.name, FILENAME_SHORTEN_MAX_CHARS);
+    let title = gtk::Label::new(Some(&display_name));
+    title.set_halign(gtk::Align::Start);
+    title.set_xalign(0.0);
+    title.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    title.add_css_class("bsm-file-name");
+    if display_name != item.name {
+        title.set_tooltip_text(Some(&item.name));
+    }
+
+    let last_seen = item
+        .last_seen_created_at
+        .with_timezone(&chrono::Local)
+        .format("%Y-%m-%d %H:%M")
+        .to_string();
+    let subtitle_text = if item.kind == "directory" {
+        trf(
+            "Folder · Last seen {0} ({1} snapshots)",
+            &[&last_seen, &item.snapshot_count.to_string()],
+        )
+    } else {
+        trf(
+            "{0} · {1} · Last seen {2} ({3} snapshots)",
+            &[
+                &entry_type_badge(&dir_entry),
+                &format_human_size(item.size),
+                &last_seen,
+                &item.snapshot_count.to_string(),
+            ],
+        )
+    };
+    let subtitle = gtk::Label::new(Some(&subtitle_text));
+    subtitle.set_halign(gtk::Align::Start);
+    subtitle.set_xalign(0.0);
+    subtitle.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    subtitle.add_css_class("dim-label");
+    subtitle.add_css_class("caption");
+
+    text_col.append(&title);
+    text_col.append(&subtitle);
+    hbox.append(&text_col);
+
+    if let Some(status_pill) = build_status_pill(EntryDiskStatus::Deleted) {
+        hbox.append(&status_pill);
+    }
+
+    row.set_child(Some(&hbox));
+    row
+}
+
+fn make_row_check(state: &BrowserState, name: &str) -> gtk::CheckButton {
+    let check = gtk::CheckButton::new();
+    check.set_valign(gtk::Align::Center);
+    check.set_active(state.selected_names.borrow().contains(name));
+    check.set_tooltip_text(Some(&tr("Select for recovery")));
+    let st = state.clone();
+    let entry_name = name.to_string();
+    check.connect_toggled(move |btn| {
+        if st.syncing_row_checks.get() {
+            return;
+        }
+        {
+            let mut selected = st.selected_names.borrow_mut();
+            if btn.is_active() {
+                selected.insert(entry_name.clone());
+            } else {
+                selected.remove(&entry_name);
+            }
+        }
+        update_selection_summary(&st);
+        update_footer_buttons(&st);
+    });
+    state
+        .row_checks
+        .borrow_mut()
+        .push((name.to_string(), check.clone()));
+    check
+}
+
+fn make_icon_tray(entry: &PersonalDirectoryEntry) -> gtk::Box {
+    let icon_tray = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+    icon_tray.add_css_class("bsm-file-icon");
+    icon_tray.add_css_class(entry_tint_css_class(entry));
+    icon_tray.set_size_request(32, 32);
+    icon_tray.set_hexpand(false);
+    icon_tray.set_halign(gtk::Align::Start);
+    icon_tray.set_valign(gtk::Align::Center);
+    let icon = gtk::Image::from_icon_name(entry_icon_name(entry));
+    icon.set_pixel_size(16);
+    icon.set_hexpand(true);
+    icon.set_halign(gtk::Align::Center);
+    icon.set_valign(gtk::Align::Center);
+    icon_tray.append(&icon);
+    icon_tray
+}
+
+fn build_status_pill(status: EntryDiskStatus) -> Option<gtk::Label> {
+    let (label, class) = match status {
+        EntryDiskStatus::Deleted => (tr("Deleted"), "bsm-badge-deleted"),
+        EntryDiskStatus::Changed { .. } => (tr("Changed"), "bsm-badge-changed"),
+        EntryDiskStatus::Unchanged => (tr("Unchanged"), "bsm-badge-unchanged"),
+        EntryDiskStatus::Unknown => return None,
+    };
+    let pill = gtk::Label::new(Some(&label));
+    pill.add_css_class("bsm-pill");
+    pill.add_css_class(class);
+    pill.set_valign(gtk::Align::Center);
+    Some(pill)
+}
+
+fn visible_selection_at(state: &BrowserState, idx: usize) -> Option<InspectedSelection> {
+    match state.mode.get() {
+        BrowserMode::SingleSnapshot => state.visible_entries.borrow().get(idx).map(|item| {
+            InspectedSelection {
+                entry: item.entry.clone(),
+                status: item.status,
+                snapshot_id: state.snapshot_id.borrow().clone(),
+                snapshot_title: state.snapshot_title.borrow().clone(),
+                history_info: None,
+            }
+        }),
+        BrowserMode::DeletedAcrossHistory => {
+            state
+                .visible_deleted_entries
+                .borrow()
+                .get(idx)
+                .map(|item| InspectedSelection {
+                    entry: item.as_directory_entry(),
+                    status: EntryDiskStatus::Deleted,
+                    snapshot_id: item.last_seen_snapshot_id.clone(),
+                    snapshot_title: item.last_seen_snapshot_title.clone(),
+                    history_info: Some((item.snapshot_count, item.distinct_version_count)),
+                })
+        }
+    }
+}
+
+fn current_visible_names(state: &BrowserState) -> Vec<String> {
+    match state.mode.get() {
+        BrowserMode::SingleSnapshot => state
+            .visible_entries
+            .borrow()
+            .iter()
+            .map(|e| e.entry.name.clone())
+            .collect(),
+        BrowserMode::DeletedAcrossHistory => state
+            .visible_deleted_entries
+            .borrow()
+            .iter()
+            .map(|e| e.name.clone())
+            .collect(),
+    }
 }
 
 fn sync_row_checkbuttons(state: &BrowserState) {
@@ -1307,12 +2495,12 @@ fn toggle_selection_for_name(state: &BrowserState, name: &str) {
 }
 
 fn update_selection_summary(state: &BrowserState) {
-    let visible = state.visible_entries.borrow();
+    let visible_names = current_visible_names(state);
     let selected = state.selected_names.borrow();
-    let visible_count = visible.len();
-    let selected_visible = visible
+    let visible_count = visible_names.len();
+    let selected_visible = visible_names
         .iter()
-        .filter(|entry| selected.contains(&entry.name))
+        .filter(|name| selected.contains(*name))
         .count();
     let total_selected = selected.len();
 
@@ -1337,7 +2525,9 @@ fn update_selection_summary(state: &BrowserState) {
 fn update_footer_buttons(state: &BrowserState) {
     let restoring = state.is_restoring();
     let selected_count = selected_restore_items(state).len();
-    let has_focused = state.inspected_entry.borrow().is_some();
+    let has_focused = state.inspected.borrow().is_some();
+    let deleted_mode = state.mode.get() == BrowserMode::DeletedAcrossHistory;
+
     state.footer.stop_btn.set_visible(restoring);
     state.footer.secondary_btn.set_visible(!restoring);
     state.footer.primary_btn.set_visible(!restoring);
@@ -1353,13 +2543,20 @@ fn update_footer_buttons(state: &BrowserState) {
             ));
             state.footer.primary_btn.set_sensitive(true);
             state.footer.secondary_btn.set_label(&tr("Recover to…"));
+            state.footer.secondary_btn.set_sensitive(true);
         } else {
             state.footer.primary_btn.set_label(&tr("Restore Copy Here"));
             state.footer.primary_btn.set_sensitive(has_focused);
-            state
-                .footer
-                .secondary_btn
-                .set_label(&tr("Recover This Folder…"));
+            if deleted_mode {
+                state.footer.secondary_btn.set_label(&tr("Recover to…"));
+                state.footer.secondary_btn.set_sensitive(has_focused);
+            } else {
+                state
+                    .footer
+                    .secondary_btn
+                    .set_label(&tr("Recover This Folder…"));
+                state.footer.secondary_btn.set_sensitive(true);
+            }
         }
     } else if selected_count > 0 {
         state.footer.primary_btn.set_label(&trf(
@@ -1371,6 +2568,7 @@ fn update_footer_buttons(state: &BrowserState) {
             .footer
             .secondary_btn
             .set_label(&tr("Copy This Folder…"));
+        state.footer.secondary_btn.set_sensitive(true);
     } else {
         state
             .footer
@@ -1381,23 +2579,36 @@ fn update_footer_buttons(state: &BrowserState) {
             .footer
             .secondary_btn
             .set_label(&tr("Copy This Folder…"));
+        state.footer.secondary_btn.set_sensitive(true);
     }
 }
 
-fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
+fn inspect_selection(state: &BrowserState, selection: Option<InspectedSelection>) {
     let generation = state
         .inspector
         .preview_generation
         .get()
         .wrapping_add(1);
     state.inspector.preview_generation.set(generation);
-    *state.inspected_entry.borrow_mut() = entry.clone();
+    *state.inspected.borrow_mut() = selection.clone();
+    *state.inspector.last_snap_texture.borrow_mut() = None;
+    *state.inspector.last_live_texture.borrow_mut() = None;
+    state.inspector.image_mode.set(InspectorImageMode::Snapshot);
+    state.inspector.syncing_compare_toggle.set(true);
+    state.inspector.compare_snap_btn.set_active(true);
+    state.inspector.syncing_compare_toggle.set(false);
+    state.inspector.compare_segment.set_visible(false);
+    state.inspector.kicker.set_text(&tr("File Inspector"));
+    reset_badge_classes(&state.inspector.badge);
 
-    let Some(entry) = entry else {
+    let Some(selection) = selection else {
         state.inspector.badge.set_visible(false);
         state.inspector.preview_stack.set_visible_child_name("empty");
         state.inspector.name_label.set_text("");
         state.inspector.meta_box.set_visible(false);
+        state.inspector.status_row.set_visible(false);
+        state.inspector.current_modified_row.set_visible(false);
+        state.inspector.history_row.set_visible(false);
         state.inspector.size_value.set_text("");
         state.inspector.modified_value.set_text("");
         state.inspector.path_value.set_text("");
@@ -1406,12 +2617,56 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
             .open_button
             .set_label(&tr("Open Temporary Copy"));
         state.inspector.open_button.set_sensitive(false);
+        state.inspector.versions_button.set_sensitive(false);
         update_footer_buttons(state);
         return;
     };
 
-    state.inspector.badge.set_text(&entry_type_badge(&entry));
-    state.inspector.badge.set_visible(true);
+    let entry = &selection.entry;
+    match selection.status {
+        EntryDiskStatus::Deleted => {
+            state.inspector.badge.set_text(&tr("Deleted from disk"));
+            state.inspector.badge.add_css_class("bsm-badge-deleted");
+            state.inspector.badge.set_visible(true);
+            state.inspector.status_row.set_visible(true);
+            state
+                .inspector
+                .status_value
+                .set_text(&tr("Deleted from disk"));
+            state.inspector.current_modified_row.set_visible(false);
+        }
+        EntryDiskStatus::Changed {
+            size_delta,
+            disk_modified_unix_seconds,
+            ..
+        } => {
+            state.inspector.badge.set_text(&tr("Changed"));
+            state.inspector.badge.add_css_class("bsm-badge-changed");
+            state.inspector.badge.set_visible(true);
+            state.inspector.status_row.set_visible(true);
+            let status_msg = if size_delta == 0 {
+                tr("Modified since snapshot")
+            } else {
+                trf(
+                    "Modified since snapshot ({0})",
+                    &[&format_signed_size_delta(size_delta)],
+                )
+            };
+            state.inspector.status_value.set_text(&status_msg);
+            state.inspector.current_modified_row.set_visible(true);
+            state
+                .inspector
+                .current_modified_value
+                .set_text(&format_timestamp(disk_modified_unix_seconds));
+        }
+        EntryDiskStatus::Unchanged | EntryDiskStatus::Unknown => {
+            state.inspector.badge.set_text(&entry_type_badge(entry));
+            state.inspector.badge.set_visible(true);
+            state.inspector.status_row.set_visible(false);
+            state.inspector.current_modified_row.set_visible(false);
+        }
+    }
+
     state.inspector.name_label.set_text(&entry.name);
     state.inspector.meta_box.set_visible(true);
     state
@@ -1422,7 +2677,24 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
         .inspector
         .path_value
         .set_text(&state.scope.browser_path(&state.current_path.borrow()));
+    state.inspector.snapshot_value.set_text(&selection.snapshot_title);
+
+    if let Some((snap_count, ver_count)) = selection.history_info {
+        state.inspector.snapshot_key.set_text(&tr("Last seen in"));
+        state.inspector.history_row.set_visible(true);
+        state.inspector.history_value.set_text(&trf(
+            "Present in {0} snapshots ({1} versions)",
+            &[&snap_count.to_string(), &ver_count.to_string()],
+        ));
+        state.inspector.versions_button.set_label(&tr("All Versions"));
+    } else {
+        state.inspector.snapshot_key.set_text(&tr("Snapshot"));
+        state.inspector.history_row.set_visible(false);
+        state.inspector.versions_button.set_label(&tr("Versions"));
+    }
+
     state.inspector.open_button.set_sensitive(true);
+    state.inspector.versions_button.set_sensitive(state.scope.is_home());
     update_footer_buttons(state);
 
     if entry.kind == "directory" {
@@ -1458,12 +2730,11 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
         .preview_stack
         .set_visible_child_name("loading");
 
-    // In smoke mode (synthetic snapshot ID with no real D-Bus helper), skip blocking export.
-    if state.snapshot_id == "00000000-0000-0000-0000-000000000001" {
+    if selection.snapshot_id.starts_with(SMOKE_SNAPSHOT_PREFIX) {
         state
             .inspector
             .unsupported_icon
-            .set_icon_name(Some(entry_icon_name(&entry)));
+            .set_icon_name(Some(entry_icon_name(entry)));
         state
             .inspector
             .unsupported_label
@@ -1476,19 +2747,35 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
     }
 
     let relative = join_relative(&state.current_path.borrow(), &entry.name);
-    let snapshot_id = state.snapshot_id.clone();
+    let snapshot_id = selection.snapshot_id.clone();
     let scope = state.scope.clone();
     let name = entry.name.clone();
     let size = entry.size;
-    let icon_name = entry_icon_name(&entry);
+    let icon_name = entry_icon_name(entry);
+    let want_live_image = state.scope.is_home()
+        && is_previewable_image(&entry.name)
+        && selection.status.is_changed();
+    let live_path = if want_live_image {
+        state.local_folder_path().map(|dir| dir.join(&entry.name))
+    } else {
+        None
+    };
+    let live_size = match selection.status {
+        EntryDiskStatus::Changed { disk_size, .. } => Some(disk_size),
+        _ => None,
+    };
     let st = state.clone();
 
     glib::spawn_future_local(async move {
-        let loaded = gio::spawn_blocking(move || -> anyhow::Result<PreviewContent> {
-            let client = SnapshotsManagerHelperClient::new()?;
-            let mut file = export_file(&client, &scope, snapshot_id, relative)?;
-            load_preview_from_reader(&name, size, &mut file)
-        })
+        let loaded = gio::spawn_blocking(
+            move || -> anyhow::Result<(PreviewContent, Option<Vec<u8>>)> {
+                let client = SnapshotsManagerHelperClient::new()?;
+                let mut file = export_file(&client, &scope, snapshot_id, relative)?;
+                let preview = load_preview_from_reader(&name, size, &mut file)?;
+                let live_bytes = live_path.as_deref().and_then(load_local_image_bytes);
+                Ok((preview, live_bytes))
+            },
+        )
         .await
         .map_err(|_| anyhow::anyhow!("Preview worker stopped unexpectedly"))
         .and_then(|res| res);
@@ -1496,24 +2783,58 @@ fn inspect_entry(state: &BrowserState, entry: Option<PersonalDirectoryEntry>) {
         if st.inspector.preview_generation.get() != generation {
             return;
         }
-        apply_preview_result(&st.inspector, loaded, icon_name);
+        apply_preview_result(&st.inspector, loaded, icon_name, size, live_size);
     });
+}
+
+fn reset_badge_classes(badge: &gtk::Label) {
+    badge.remove_css_class("bsm-badge-deleted");
+    badge.remove_css_class("bsm-badge-changed");
+    badge.remove_css_class("bsm-badge-unchanged");
+    badge.remove_css_class("bsm-badge-live");
 }
 
 fn apply_preview_result(
     inspector: &InspectorWidgets,
-    loaded: anyhow::Result<PreviewContent>,
+    loaded: anyhow::Result<(PreviewContent, Option<Vec<u8>>)>,
     icon_name: &str,
+    snap_size: u64,
+    live_size: Option<u64>,
 ) {
     match loaded {
-        Ok(PreviewContent::Image { bytes }) => {
+        Ok((PreviewContent::Image { bytes }, live_bytes)) => {
             let gbytes = glib::Bytes::from_owned(bytes);
             match gdk::Texture::from_bytes(&gbytes) {
                 Ok(texture) => {
                     let dims = format!("\u{2066}{} × {}\u{2069}", texture.width(), texture.height());
                     inspector.picture.set_paintable(Some(&texture));
                     inspector.image_dimensions.set_text(&dims);
-                    inspector.preview_stack.set_visible_child_name("image");
+                    *inspector.last_snap_texture.borrow_mut() = Some(texture.clone());
+
+                    let live_tex = live_bytes
+                        .map(glib::Bytes::from_owned)
+                        .and_then(|b| gdk::Texture::from_bytes(&b).ok());
+                    *inspector.last_live_texture.borrow_mut() = live_tex.clone();
+
+                    if let Some(live_texture) = live_tex {
+                        inspector.compare_snap_picture.set_paintable(Some(&texture));
+                        inspector.compare_snap_caption.set_text(&trf(
+                            "Snapshot · {0}",
+                            &[&format_human_size(snap_size)],
+                        ));
+                        inspector
+                            .compare_live_picture
+                            .set_paintable(Some(&live_texture));
+                        let live_sz = live_size.map(format_human_size).unwrap_or_default();
+                        inspector
+                            .compare_live_caption
+                            .set_text(&trf("Current · {0}", &[&live_sz]));
+                        inspector.badge.set_visible(false);
+                        inspector.compare_segment.set_visible(true);
+                    } else {
+                        inspector.compare_segment.set_visible(false);
+                    }
+                    apply_inspector_image_view(inspector);
                 }
                 Err(_) => {
                     inspector.unsupported_icon.set_icon_name(Some(icon_name));
@@ -1524,12 +2845,12 @@ fn apply_preview_result(
                 }
             }
         }
-        Ok(PreviewContent::Text { text, truncated }) => {
+        Ok((PreviewContent::Text { text, truncated }, _)) => {
             inspector.text_view.buffer().set_text(&text);
             inspector.text_truncated_note.set_visible(truncated);
             inspector.preview_stack.set_visible_child_name("text");
         }
-        Ok(PreviewContent::TooLarge { limit_bytes }) => {
+        Ok((PreviewContent::TooLarge { limit_bytes }, _)) => {
             inspector.unsupported_icon.set_icon_name(Some(icon_name));
             inspector.unsupported_label.set_text(&trf(
                 "This image is larger than {0}. Use Open Temporary Copy to view it.",
@@ -1537,7 +2858,7 @@ fn apply_preview_result(
             ));
             inspector.preview_stack.set_visible_child_name("unsupported");
         }
-        Ok(PreviewContent::Unsupported) => {
+        Ok((PreviewContent::Unsupported, _)) => {
             inspector.unsupported_icon.set_icon_name(Some(icon_name));
             inspector.unsupported_label.set_text(&tr(
                 "Inline preview is unavailable for this file type. Use Open Temporary Copy to open it safely.",
@@ -1554,11 +2875,25 @@ fn apply_preview_result(
     }
 }
 
-fn open_temporary_copy(state: &BrowserState, entry: &PersonalDirectoryEntry) {
-    let relative = join_relative(&state.current_path.borrow(), &entry.name);
-    let snapshot_id = state.snapshot_id.clone();
+fn apply_inspector_image_view(inspector: &InspectorWidgets) {
+    if inspector.image_mode.get() == InspectorImageMode::SideBySide
+        && inspector.last_live_texture.borrow().is_some()
+    {
+        inspector.kicker.set_text(&tr("Visual Compare"));
+        inspector
+            .preview_stack
+            .set_visible_child_name("image-compare");
+    } else {
+        inspector.kicker.set_text(&tr("File Inspector"));
+        inspector.preview_stack.set_visible_child_name("image");
+    }
+}
+
+fn open_temporary_copy(state: &BrowserState, selection: &InspectedSelection) {
+    let relative = join_relative(&state.current_path.borrow(), &selection.entry.name);
+    let snapshot_id = selection.snapshot_id.clone();
     let scope = state.scope.clone();
-    let name = entry.name.clone();
+    let name = selection.entry.name.clone();
     let guard = Arc::clone(&state.temp_preview);
     let st = state.clone();
 
@@ -1607,17 +2942,32 @@ fn selected_restore_items(state: &BrowserState) -> Vec<RestoreItem> {
         return Vec::new();
     }
     let parent = state.current_path.borrow().clone();
-    state
-        .all_entries
-        .borrow()
-        .iter()
-        .filter(|entry| selected.contains(&entry.name))
-        .map(|entry| RestoreItem {
-            relative_path: join_relative(&parent, &entry.name),
-            name: entry.name.clone(),
-            is_directory: entry.kind == "directory",
-        })
-        .collect()
+    match state.mode.get() {
+        BrowserMode::SingleSnapshot => state
+            .all_entries
+            .borrow()
+            .iter()
+            .filter(|item| selected.contains(&item.entry.name))
+            .map(|item| RestoreItem {
+                relative_path: join_relative(&parent, &item.entry.name),
+                name: item.entry.name.clone(),
+                is_directory: item.entry.kind == "directory",
+                snapshot_id: None,
+            })
+            .collect(),
+        BrowserMode::DeletedAcrossHistory => state
+            .deleted_entries
+            .borrow()
+            .iter()
+            .filter(|item| selected.contains(&item.name))
+            .map(|item| RestoreItem {
+                relative_path: join_relative(&parent, &item.name),
+                name: item.name.clone(),
+                is_directory: item.kind == "directory",
+                snapshot_id: Some(item.last_seen_snapshot_id.clone()),
+            })
+            .collect(),
+    }
 }
 
 fn primary_action_restore_items(state: &BrowserState) -> Vec<RestoreItem> {
@@ -1625,14 +2975,15 @@ fn primary_action_restore_items(state: &BrowserState) -> Vec<RestoreItem> {
     if !checked.is_empty() {
         return checked;
     }
-    let Some(entry) = state.inspected_entry.borrow().clone() else {
+    let Some(selection) = state.inspected.borrow().clone() else {
         return Vec::new();
     };
     let parent = state.current_path.borrow().clone();
     vec![RestoreItem {
-        relative_path: join_relative(&parent, &entry.name),
-        name: entry.name,
-        is_directory: entry.kind == "directory",
+        relative_path: join_relative(&parent, &selection.entry.name),
+        name: selection.entry.name,
+        is_directory: selection.entry.kind == "directory",
+        snapshot_id: Some(selection.snapshot_id),
     }]
 }
 
@@ -1697,7 +3048,7 @@ fn start_batch_restore(state: &BrowserState, items: Vec<RestoreItem>, target: Re
 
     let (tx, rx) = mpsc::channel::<RestoreEvent>();
     let scope = state.scope.clone();
-    let snapshot_id = state.snapshot_id.clone();
+    let snapshot_id = state.snapshot_id.borrow().clone();
     std::thread::Builder::new()
         .name("btrfs-snapshots-batch-restore".into())
         .spawn(move || {
@@ -1775,6 +3126,10 @@ fn start_batch_restore(state: &BrowserState, items: Vec<RestoreItem>, target: Re
                         ));
                         st.footer.done_open_btn.set_visible(saved > 0);
                         st.footer.left_stack.set_visible_child_name("done");
+                        if saved > 0 {
+                            st.selected_names.borrow_mut().clear();
+                            refresh_disk_status_after_restore(&st);
+                        }
                     }
                     update_footer_buttons(&st);
                     return glib::ControlFlow::Break;
