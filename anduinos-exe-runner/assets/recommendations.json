@@ -733,14 +733,9 @@
     {
         "pattern": "^adobe.*illustrator.*installer.*\\.exe$",
         "target": "Adobe Illustrator",
-        "template": "web_app",
-        "docs_url": "https://www.adobe.com/apps/all/web",
-        "store_alternatives": [
-            {
-                "app_id": "org.inkscape.Inkscape",
-                "app_name": "Inkscape"
-            }
-        ]
+        "template": "creative_drm",
+        "app_name": "Inkscape",
+        "app_id": "org.inkscape.Inkscape"
     },
     {
         "pattern": "^adobe.*premiere.*installer.*\\.exe$",
@@ -1302,8 +1297,8 @@
     },
     {
         "pattern": "^skype.*\\.exe$",
-        "target": "Skype",
-        "template": "native_alternative",
+        "target": "Skype (Microsoft Teams)",
+        "template": "web_app",
         "app_name": "Microsoft Teams",
         "docs_url": "https://teams.microsoft.com/"
     },
@@ -1338,9 +1333,9 @@
     {
         "pattern": "^(itunes.*setup|itunes.*installer).*\\.exe$",
         "target": "Apple iTunes",
-        "template": "web_app",
-        "app_name": "Apple Music",
-        "docs_url": "https://music.apple.com/"
+        "template": "native_alternative",
+        "app_name": "Strawberry Music Player",
+        "app_id": "org.strawberrymusicplayer.strawberry"
     },
     {
         "pattern": "^amazonmusicinstaller.*\\.exe$",
@@ -1459,9 +1454,9 @@
     {
         "pattern": "^lastpassinstaller.*\\.exe$",
         "target": "LastPass",
-        "template": "password_manager",
+        "template": "web_app",
         "app_name": "LastPass",
-        "docs_url": "https://lastpass.com/lplinux.php",
+        "docs_url": "https://lastpass.com/",
         "store_alternatives": [
             {
                 "app_id": "com.bitwarden.desktop",
@@ -1718,7 +1713,7 @@
         "pattern": "^tunnelbear-installer.*\\.exe$",
         "target": "TunnelBear VPN",
         "template": "vpn_network",
-        "app_name": "TunnelBear VPN",
+        "app_name": "TunnelBear (OpenVPN)",
         "docs_url": "https://www.tunnelbear.com/blog/setting-up-tunnelbear-on-linux/"
     },
     {
@@ -3041,8 +3036,8 @@
     {
         "pattern": "^(cloudmusic|netease.*music).*\\.(exe|msi)$",
         "target": "NetEase Cloud Music",
-        "template": "native_app",
-        "app_name": "NetEase Cloud Music",
+        "template": "native_alternative",
+        "app_name": "NetEase Cloud Music GTK (Community)",
         "app_id": "com.github.gmg137.netease-cloud-music-gtk"
     },
     {
