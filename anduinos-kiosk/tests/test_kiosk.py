@@ -756,6 +756,112 @@ class SystemOpsTests(unittest.TestCase):
         self.assertIn("--no-osc", p_argv)
         self.assertIn("--cursor-autohide=3000", p_argv)
 
+    def test_postinst_skips_dracut_and_update_grub_when_unchanged(self) -> None:
+        import os
+
+        postinst = Path(__file__).resolve().parents[1] / "scripts" / "postinst.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fake_bin = root / "bin"
+            fake_bin.mkdir()
+            calls_log = root / "calls.log"
+            state_dir = root / "state"
+            dracut_dir = root / "dracut"
+            dracut_dir.mkdir()
+            (dracut_dir / "module-setup.sh").write_text("#!/bin/bash\ncheck() { return 0; }\n", encoding="utf-8")
+            (dracut_dir / "kiosk-pre-pivot.sh").write_text("#!/bin/sh\necho v1\n", encoding="utf-8")
+
+            boot_dir = root / "boot"
+            (boot_dir / "grub").mkdir(parents=True)
+            grub_cfg = boot_dir / "grub" / "grub.cfg"
+            grub_cfg.write_text("# initial grub\n", encoding="utf-8")
+            mods_dir = root / "modules"
+            (mods_dir / "7.3.0-23-generic").mkdir(parents=True)
+            (boot_dir / "initrd.img-7.3.0-23-generic").write_bytes(b"initrd")
+            (mods_dir / "7.3.0-24-generic").mkdir(parents=True)
+            (boot_dir / "initrd.img-7.3.0-24-generic").write_bytes(b"initrd")
+
+            grub_d = root / "grub.d"
+            grub_d.mkdir()
+            (grub_d / "02_anduinos_kiosk_env").write_text("# env v1\n", encoding="utf-8")
+            (grub_d / "43_anduinos_kiosk_escape").write_text("# escape v1\n", encoding="utf-8")
+            grub_def_d = root / "grub.def.d"
+            grub_def_d.mkdir()
+            (grub_def_d / "95-anduinos-kiosk.cfg").write_text("# def v1\n", encoding="utf-8")
+
+            lsinitrd_mode = root / "lsinitrd_has_mod"
+            lsinitrd_mode.write_text("1", encoding="utf-8")
+
+            for name, body in {
+                "dracut": f'#!/bin/sh\necho "dracut:$*" >> "{calls_log}"\n',
+                "update-grub": (
+                    f'#!/bin/sh\necho "update-grub:$ANDUINOS_OS_PROBER_CACHE_ONLY" >> "{calls_log}"\n'
+                    f'printf "02_anduinos_kiosk_env\\n43_anduinos_kiosk_escape\\n" >> "{grub_cfg}"\n'
+                ),
+                "lsinitrd": (
+                    f'#!/bin/sh\nif [ "$(cat "{lsinitrd_mode}")" = "1" ]; then echo anduinos-kiosk; fi\n'
+                ),
+            }.items():
+                p = fake_bin / name
+                p.write_text(body, encoding="utf-8")
+                p.chmod(0o755)
+
+            def run_postinst(kver: str = "7.3.0-23-generic") -> list[str]:
+                calls_log.unlink(missing_ok=True)
+                env = os.environ.copy()
+                env.update(
+                    {
+                        "PATH": f"{fake_bin}:{env.get('PATH', '/usr/bin:/bin')}",
+                        "KIOSK_POSTINST_STATE_DIR": str(state_dir),
+                        "KIOSK_POSTINST_DRACUT_DIR": str(dracut_dir),
+                        "KIOSK_POSTINST_BOOT_DIR": str(boot_dir),
+                        "KIOSK_POSTINST_MODULES_DIR": str(mods_dir),
+                        "KIOSK_POSTINST_GRUB_CFG": str(grub_cfg),
+                        "KIOSK_POSTINST_GRUB_D_DIR": str(grub_d),
+                        "KIOSK_POSTINST_GRUB_DEFAULT_D_DIR": str(grub_def_d),
+                        "KIOSK_POSTINST_KVER": kver,
+                    }
+                )
+                subprocess.run(["sh", str(postinst), "configure"], env=env, check=True)
+                return calls_log.read_text(encoding="utf-8").splitlines() if calls_log.is_file() else []
+
+            # 1. First install: runs both dracut and update-grub once
+            c1 = run_postinst()
+            self.assertEqual(len(c1), 2)
+            self.assertTrue(c1[0].startswith("dracut:--force --add anduinos-kiosk "))
+            self.assertEqual(c1[1], "update-grub:1")
+
+            # 2. Routine UI/Python upgrade (unchanged dracut & grub files): skips BOTH!
+            c2 = run_postinst()
+            self.assertEqual(c2, [])
+
+            # 3. Dracut module edited: rebuilds dracut ONLY, still skips update-grub
+            (dracut_dir / "kiosk-pre-pivot.sh").write_text("#!/bin/sh\necho v2\n", encoding="utf-8")
+            c3 = run_postinst()
+            self.assertEqual(len(c3), 1)
+            self.assertTrue(c3[0].startswith("dracut:"))
+
+            # 4. Kernel upgraded & new initrd already includes anduinos-kiosk: skips dracut & updates stamp
+            c4 = run_postinst(kver="7.3.0-24-generic")
+            self.assertEqual(c4, [])
+            self.assertTrue((state_dir / "dracut.sha256").read_text(encoding="utf-8").startswith("7.3.0-24-generic "))
+
+            # 5. Kernel changed & new initrd is missing anduinos-kiosk: rebuilds dracut
+            lsinitrd_mode.write_text("0", encoding="utf-8")
+            c5 = run_postinst(kver="7.3.0-23-generic")
+            self.assertEqual(len(c5), 1)
+            self.assertTrue(c5[0].startswith("dracut:"))
+
+            # 6. GRUB script edited OR grub.cfg missing sections: runs update-grub ONLY
+            (grub_d / "43_anduinos_kiosk_escape").write_text("# escape v2\n", encoding="utf-8")
+            c6 = run_postinst(kver="7.3.0-23-generic")
+            self.assertEqual(c6, ["update-grub:1"])
+
+            grub_cfg.write_text("# regenerated without kiosk entries\n", encoding="utf-8")
+            c7 = run_postinst(kver="7.3.0-23-generic")
+            self.assertEqual(c7, ["update-grub:1"])
+            self.assertEqual(run_postinst(kver="7.3.0-23-generic"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
