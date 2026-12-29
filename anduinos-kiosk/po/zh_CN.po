@@ -371,7 +371,7 @@ msgstr "零改动原桌面"
 #: src/anduinos_kiosk/gui.py:984
 #, no-python-format
 msgid "All locks run in RAM; exit restores everything untouched"
-msgstr "锁定仅在内存生效，退出即还原"
+msgstr "仅在内存生效，退出即还原"
 
 #: src/anduinos_kiosk/gui.py:989
 #, no-python-format
@@ -381,7 +381,7 @@ msgstr "随时可以断电"
 #: src/anduinos_kiosk/gui.py:990
 #, no-python-format
 msgid "Locked system disk and snapshots protect your OS"
-msgstr "系统盘锁定与快照保护系统安全"
+msgstr "只读锁定与快照防断电损坏"
 
 #: src/anduinos_kiosk/gui.py:995
 #, no-python-format
@@ -391,7 +391,7 @@ msgstr "独立非 sudo 隔离"
 #: src/anduinos_kiosk/gui.py:996
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
-msgstr "仅在低权限账户中运行，无法提权"
+msgstr "低权限隔离运行，无法提权"
 
 #: src/anduinos_kiosk/gui.py:1001
 #, no-python-format
@@ -1054,3 +1054,7 @@ msgstr ""
 "以这么做。但这会让我们团队无法得到开发的回报。所以，如果将来你的生活顺利了，"
 "请回头再买一份 Pro 版本的授权（https://www.anduinos.com/pro）。我们非常感谢你"
 "选择我们的系统。"
+
+#: src/anduinos_kiosk/license_gate.py:11
+msgid "AnduinOS 2 Pro activation is required to configure Kiosk Mode. Open About AnduinOS (aosver) to activate."
+msgstr "配置 Kiosk 模式需要先激活 AnduinOS 2 Pro。请打开“关于 AnduinOS”（aosver）进行激活。"
