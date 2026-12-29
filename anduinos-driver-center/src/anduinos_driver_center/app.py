@@ -3957,7 +3957,7 @@ class DriverCenterApplication(Adw.Application):
                 continue
             command_line.printerr("Unknown option: %s\n" % argument)
             return 2
-        if requested_page not in {"home", "secure-boot", "encryption", "recovery", "computer", "intel-graphics"}:
+        if requested_page not in {"home", "secure-boot", "encryption", "recovery", "computer", "intel-graphics", "xbox"}:
             command_line.printerr("Unknown Driver Center page: %s\n" % requested_page)
             return 2
 

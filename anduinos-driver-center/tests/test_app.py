@@ -119,7 +119,8 @@ class AppTests(unittest.TestCase):
             for existing in (False, True):
                 for arguments in ([], ["--page", "secure-boot"], ["--page=secure-boot"],
                                   ["--page", "recovery"], ["--page=recovery"],
-                                  ["--page", "encryption"], ["--page=encryption"]):
+                                  ["--page", "encryption"], ["--page=encryption"],
+                                  ["--page", "xbox"], ["--page=xbox"]):
                     with self.subTest(entitled=entitled, existing=existing, arguments=arguments):
                         page = arguments[-1].removeprefix("--page=") if arguments else "home"
                         expected = "home" if not entitled and page in {"recovery", "encryption"} else page
