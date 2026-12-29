@@ -808,7 +808,7 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr ""
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
 msgstr ""
 
 #: assets/anduinos-oobe:2301
@@ -1114,5 +1114,5 @@ msgid "Why is the firewall off by default?"
 msgstr ""
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
 msgstr ""

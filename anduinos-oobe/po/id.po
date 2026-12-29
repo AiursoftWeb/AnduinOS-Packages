@@ -856,8 +856,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Akses root penuh — Anda benar-benar memiliki mesin Anda"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Nol port terbuka secara default — firewall UFW bawaan siap diaktifkan kapan pun dibutuhkan"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Tidak ada server login jarak jauh yang aktif secara default — firewall UFW bawaan siap saat dibutuhkan"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1184,5 +1184,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Mengapa firewall nonaktif secara default?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Seperti Ubuntu, AnduinOS secara default tidak menjalankan layanan jaringan yang mendengarkan port terbuka, sehingga membiarkan firewall nonaktif tidak mengekspos PC Anda sekaligus menjaga printer LAN, berbagi file, dan penemuan perangkat lokal tetap berjalan lancar. Aktifkan kapan saja saat terhubung ke Wi-Fi publik yang tidak tepercaya atau saat menjalankan layanan jaringan lokal."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Seperti Ubuntu, AnduinOS tidak mengaktifkan layanan login jarak jauh atau server publik (seperti SSH atau server file) secara default. Hanya penemuan jaringan lokal (seperti mDNS untuk printer dan perangkat lokal) yang berjalan sejak awal, sehingga membiarkan firewall nonaktif menghindari gangguan pencetakan dan penemuan perangkat LAN. Aktifkan kapan saja jika Anda terhubung ke Wi-Fi publik yang tidak tepercaya atau berencana menjalankan layanan jaringan."

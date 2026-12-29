@@ -849,8 +849,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Fuldt root-adgang — du ejer virkelig din maskine"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Ingen åbne porte som standard — indbygget UFW-firewall klar, når du har brug for den"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Ingen fjernlogin-servere aktiveret som standard — indbygget UFW-firewall klar, når du har brug for den"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1171,5 +1171,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Hvorfor er firewallen slået fra som standard?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Ligesom Ubuntu kører AnduinOS som standard ingen netværkstjenester, der lytter på åbne porte. Derfor udsættes din pc ikke for risiko, mens netværksprintere, fildeling og lokal enhedsregistrering fungerer gnidningsfrit. Slå den til når som helst på utroværdigt offentligt Wi-Fi, eller hvis du vil hoste lokale netværkstjenester."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Ligesom upstream Ubuntu aktiverer AnduinOS ikke fjernlogin- eller offentlige servertjenester (som SSH eller filservere) som standard. Kun lokal netværksopdagelse (såsom mDNS til printere og lokale enheder) kører fra start, så at lade firewallen være slået fra undgår at forstyrre LAN-udskrivning og enhedsopdagelse. Slå den til når som helst, hvis du opretter forbindelse til et utroværdigt offentligt Wi-Fi eller planlægger at køre netværkstjenester."

@@ -856,8 +856,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ Potpun administratorski pristup — vi upravljate svojim računalom"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ Nula otvorenih portova prema zadanim postavkama — ugrađeni UFW vatrozid spreman kad god zatreba"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ Nema omogućenih poslužitelja za udaljenu prijavu prema zadanim postavkama — ugrađeni UFW vatrozid spreman kad god zatreba"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1178,5 +1178,5 @@ msgid "Why is the firewall off by default?"
 msgstr "Zašto je vatrozid prema zadanim postavkama isključen?"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "Kao i izvorni Ubuntu, AnduinOS prema zadanim postavkama ne pokreće mrežne servise koji slušaju na otvorenim portovima, pa isključen vatrozid ne izlaže vaše računalo, dok mrežni pisači, dijeljenje datoteka i otkrivanje lokalnih uređaja rade bez poteškoća. Uključite ga u bilo kojem trenutku na nepouzdanim javnim Wi-Fi mrežama ili ako planirate pokretati lokalne mrežne servise."
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Kao i izvorni Ubuntu, AnduinOS prema zadanim postavkama ne omogućuje usluge udaljene prijave ni javne poslužiteljske usluge (poput SSH-a ili poslužitelja datoteka). Unaprijed radi samo otkrivanje u lokalnoj mreži (poput mDNS-a za pisače i lokalne uređaje), pa ostavljanje vatrozida isključenim sprječava prekid LAN ispisa i otkrivanja uređaja. Uključite ga u bilo kojem trenutku ako se spajate na nepouzdanu javnu Wi-Fi mrežu ili planirate pokretati mrežne usluge."

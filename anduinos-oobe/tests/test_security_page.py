@@ -37,8 +37,10 @@ class SecurityPageTests(unittest.TestCase):
         self.assertIn("info-outline-symbolic", source)
         self.assertIn("oobe-info-btn", source)
         self.assertNotIn("your digital perimeter, defended", source)
+        self.assertNotIn("Zero open ports by default", source)
+        self.assertNotIn("listening on open ports by default", source)
         self.assertIn(
-            "Zero open ports by default — built-in UFW firewall ready when needed",
+            "No remote-login servers enabled by default — built-in UFW firewall ready when needed",
             source,
         )
 
@@ -47,11 +49,13 @@ class SecurityPageTests(unittest.TestCase):
         for po_file in po_files:
             text = po_file.read_text(encoding="utf-8")
             self.assertNotIn("your digital perimeter, defended", text, po_file.name)
+            self.assertNotIn("Zero open ports by default", text, po_file.name)
+            self.assertNotIn("listening on open ports by default", text, po_file.name)
             self.assertIn(
                 'msgid "Why is the firewall off by default?"', text, po_file.name
             )
             self.assertIn(
-                'msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"',
+                'msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"',
                 text,
                 po_file.name,
             )

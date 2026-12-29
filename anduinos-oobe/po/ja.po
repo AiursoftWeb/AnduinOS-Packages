@@ -857,8 +857,8 @@ msgid "✓ Full root access — you truly own your machine"
 msgstr "✓ 完全なrootアクセス — あなたは自分のマシンを本当に所有しています"
 
 #: assets/anduinos-oobe:2300
-msgid "✓ Zero open ports by default — built-in UFW firewall ready when needed"
-msgstr "✓ デフォルトで開放ポートゼロ — 内蔵の UFW ファイアウォールを必要なときにすぐ有効化可能"
+msgid "✓ No remote-login servers enabled by default — built-in UFW firewall ready when needed"
+msgstr "✓ リモートログイン用サーバーはデフォルトで無効 — 必要なときにすぐ使える UFW ファイアウォールを内蔵"
 
 #: assets/anduinos-oobe:2301
 msgid "✓ Open source — the code is yours to inspect and modify"
@@ -1181,5 +1181,5 @@ msgid "Why is the firewall off by default?"
 msgstr "なぜファイアウォールはデフォルトでオフなのですか？"
 
 #: assets/anduinos-oobe:1146
-msgid "Like upstream Ubuntu, AnduinOS does not run any network services listening on open ports by default, so leaving the firewall off does not expose your PC while keeping LAN printers, file sharing, and local device discovery working smoothly. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host local network services."
-msgstr "アップストリームの Ubuntu と同様に、AnduinOS はデフォルトで外部ポートを待ち受けるネットワークサービスを実行していないため、ファイアウォールがオフでも PC が公開されることはなく、LAN プリンターやファイル共有、ローカル機器検出がスムーズに動作します。信頼できない公衆 Wi-Fi に接続する場合やローカルネットワークサービスを公開する場合は、いつでもここで有効にできます。"
+msgid "Like upstream Ubuntu, AnduinOS does not enable remote-login or public server services (such as SSH or file servers) by default. Only local-network discovery (such as mDNS for printers and local devices) runs out of the box, so keeping the firewall off avoids breaking LAN printing and device discovery. Turn it on anytime if you connect to untrusted public Wi-Fi or plan to host network services."
+msgstr "Ubuntu と同様に、AnduinOS では SSH やファイルサーバーなどのリモートログイン・公開サーバー機能はデフォルトで有効になっていません。標準で動作するのはプリンターやローカル機器を検出するためのローカルネットワーク探索（mDNS など）のみであるため、ファイアウォールをオフにしておくことで LAN 印刷や機器検出への干渉を避けています。信頼できない公衆 Wi-Fi に接続する場合やネットワークサービスを公開する場合は、いつでも有効にできます。"
