@@ -1,0 +1,35 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="bt1-glass">
+      <circle cx="38.5" cy="38.5" r="19"/>
+    </clipPath>
+    <filter id="bt1-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.2"/>
+    </filter>
+  </defs>
+  <!-- Tri-color staggered CoW snapshot layers (Indigo -> Sky Azure -> Emerald = rich time progression!) -->
+  <rect x="6" y="7" width="38" height="14" rx="5" fill="#6366f1"/>
+  <rect x="10" y="23" width="38" height="14" rx="5" fill="#0ea5e9"/>
+  <rect x="6" y="39" width="36" height="14" rx="5" fill="#10b981"/>
+  <!-- Crisp pill highlights on each snapshot layer -->
+  <rect x="12" y="12.5" width="12" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="16" y="28.5" width="10" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="12" y="44.5" width="12" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.5"/>
+  <!-- Soft ambient shadow beneath circular frosted lens -->
+  <circle cx="39" cy="39.5" r="19.3" fill="#000000" fill-opacity="0.16" filter="url(#bt1-blur)"/>
+  <!-- Breakout Frosted Acrylic Circular Time-Rewind Lens -->
+  <circle cx="38.5" cy="38.5" r="19" fill="#f9fafb" fill-opacity="0.92"/>
+  <!-- Clipped tri-color prism bleed (indigo + sky + emerald glowing softly through glass!) -->
+  <g clip-path="url(#bt1-glass)">
+    <rect x="6" y="7" width="38" height="14" rx="5" fill="#6366f1" fill-opacity="0.62" filter="url(#bt1-blur)"/>
+    <rect x="10" y="23" width="38" height="14" rx="5" fill="#0ea5e9" fill-opacity="0.66" filter="url(#bt1-blur)"/>
+    <rect x="6" y="39" width="36" height="14" rx="5" fill="#10b981" fill-opacity="0.68" filter="url(#bt1-blur)"/>
+  </g>
+  <!-- Crisp 1.25px pure white circular bevel rim -->
+  <circle cx="38.5" cy="38.5" r="18.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.95"/>
+  <!-- High-contrast dual-tone counter-clockwise rewind ring + warm amber clock hand -->
+  <path d="M28.6 35.2a10.4 10.4 0 1 1 1.5 9.8" fill="none" stroke="#4f46e5" stroke-width="2.9" stroke-linecap="round"/>
+  <path d="M27.3 30.6v5h5" fill="none" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.5 32.5v6.2l4.4 2.5" fill="none" stroke="#0d9488" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38.5" cy="38.7" r="2" fill="#f59e0b"/>
+</svg>

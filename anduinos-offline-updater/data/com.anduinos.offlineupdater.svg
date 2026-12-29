@@ -1,11 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="blue" x2="0" y2="1">
-      <stop stop-color="#62a0ea"/>
-      <stop offset="1" stop-color="#1c71d8"/>
-    </linearGradient>
+    <clipPath id="off-glass">
+      <circle cx="34.5" cy="34.5" r="22"/>
+    </clipPath>
+    <filter id="off-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
   </defs>
-  <rect x="12" y="20" width="104" height="96" rx="24" fill="#1a5fb4"/>
-  <rect x="12" y="12" width="104" height="96" rx="24" fill="url(#blue)"/>
-  <path d="M64 32v42m-16-16 16 16 16-16M38 83v9h52v-9" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Saturated Emerald-Teal circular disc shifted top-left -->
+  <circle cx="27.5" cy="27.5" r="21.5" fill="#10b981"/>
+  <!-- Offset Frosted Acrylic circular disc breaking out right & bottom -->
+  <circle cx="34.5" cy="34.5" r="22" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped emerald + golden bleed through frosted circular lens -->
+  <g clip-path="url(#off-glass)">
+    <circle cx="27.5" cy="27.5" r="21.5" fill="#10b981" fill-opacity="0.6" filter="url(#off-blur)"/>
+    <circle cx="50" cy="49" r="12" fill="#f59e0b" fill-opacity="0.36" filter="url(#off-blur)"/>
+  </g>
+  <!-- Crisp 1.25px white circular bevel rim -->
+  <circle cx="34.5" cy="34.5" r="21.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Bold circular dual-arc update arrows inside frosted lens -->
+  <g fill="none" stroke="#0b8f64" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 33.2a10.6 10.6 0 0 1 18.4-7"/>
+    <path d="M42.8 21.8v4.7h-4.7"/>
+    <path d="M45 35.8a10.6 10.6 0 0 1-18.4 7"/>
+    <path d="M26.2 47.2v-4.7h4.7"/>
+  </g>
+  <!-- Breakout Warm Gold offline-archive badge -->
+  <circle cx="50.5" cy="49.5" r="10.8" fill="#000000" fill-opacity="0.14" filter="url(#off-blur)"/>
+  <circle cx="50" cy="48.5" r="10.2" fill="#f59e0b"/>
+  <!-- Crisp white sealed local update archive crate -->
+  <rect x="44.8" y="43.5" width="10.4" height="3.2" rx="1.1" fill="#ffffff"/>
+  <path d="M45.7 47.8h8.6v4.6a1.4 1.4 0 0 1-1.4 1.4h-5.8a1.4 1.4 0 0 1-1.4-1.4v-4.6z" fill="#ffffff"/>
+  <rect x="48.5" y="49.6" width="3" height="1.4" rx="0.7" fill="#f59e0b"/>
 </svg>

@@ -1,31 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3584e4"/>
-      <stop offset="100%" stop-color="#1a5fb4"/>
-    </linearGradient>
-    <linearGradient id="bg-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1c71d8"/>
-      <stop offset="100%" stop-color="#144480"/>
-    </linearGradient>
-    <linearGradient id="arrow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#d8ecff"/>
-    </linearGradient>
+    <clipPath id="tor-glass-v2">
+      <rect x="15" y="13" width="40" height="44" rx="14"/>
+    </clipPath>
+    <filter id="tor-blur-v2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.8"/>
+    </filter>
   </defs>
-  <!-- Bottom bevel -->
-  <rect x="12" y="18" width="104" height="100" rx="24" fill="url(#bg-bottom)"/>
-  <!-- Main squircle -->
-  <rect x="12" y="12" width="104" height="100" rx="24" fill="url(#bg)"/>
-  <!-- Subtle peer network arcs -->
-  <circle cx="64" cy="62" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3" stroke-dasharray="10 8"/>
-  <circle cx="34" cy="44" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
-  <circle cx="94" cy="44" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
-  <circle cx="94" cy="80" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
-  <circle cx="34" cy="80" r="4.5" fill="#99c1f1" fill-opacity="0.75"/>
-  <!-- Crisp download arrow -->
-  <path d="M56 32 h16 a4 4 0 0 1 4 4 v26 h12 c3.2 0 4.8 3.9 2.5 6.1 L66.5 91.2 a3.6 3.6 0 0 1 -5 0 L37.5 68.1 C35.2 65.9 36.8 62 40 62 h12 V36 a4 4 0 0 1 4 -4 z" fill="url(#arrow)"/>
-  <!-- Base tray bar -->
-  <rect x="38" y="96" width="52" height="6" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+  <!-- Saturated Vibrant Violet-Purple vertical capsule back plate -->
+  <rect x="8" y="6" width="40" height="44" rx="14" fill="#7c3aed"/>
+  <!-- Electric Cyan P2P swarm accent peeking bottom-right behind frosted glass -->
+  <circle cx="49" cy="49" r="9.5" fill="#06b6d4"/>
+  <!-- Frosted acrylic foreground vertical capsule -->
+  <rect x="15" y="13" width="40" height="44" rx="14" fill="#f9f9f9" fill-opacity="0.9"/>
+  <!-- Clipped violet + electric cyan color bleed -->
+  <g clip-path="url(#tor-glass-v2)">
+    <rect x="8" y="6" width="40" height="44" rx="14" fill="#7c3aed" fill-opacity="0.58" filter="url(#tor-blur-v2)"/>
+    <circle cx="49" cy="49" r="12" fill="#06b6d4" fill-opacity="0.52" filter="url(#tor-blur-v2)"/>
+  </g>
+  <!-- Crisp 1.25px pure white inner bevel rim -->
+  <rect x="15.75" y="13.75" width="38.5" height="42.5" rx="13.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.92"/>
+  <!-- Converging P2P swarm peer nodes + single crisp bold download arrow -->
+  <circle cx="26.5" cy="24" r="2.5" fill="#7c3aed" fill-opacity="0.72"/>
+  <circle cx="35" cy="21.5" r="2.9" fill="#6d28d9"/>
+  <circle cx="43.5" cy="24" r="2.5" fill="#0891b2"/>
+  <path d="M35 27.2v15.3M27.2 35.8L35 43.6l7.8-7.8" fill="none" stroke="#6d28d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.5 49h19" fill="none" stroke="#0891b2" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8"/>
 </svg>
