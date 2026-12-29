@@ -33,6 +33,8 @@ struct AutomationWidgets {
     apt_after: adw::SwitchRow,
     minimum_free_space: adw::SpinRow,
     low_space_status: adw::ActionRow,
+    low_space_manage_btn: gtk::Button,
+    low_space_scope: Rc<Cell<SnapshotScope>>,
     save: gtk::Button,
     active_scope: Rc<Cell<SnapshotScope>>,
     syncing: Rc<Cell<bool>>,
@@ -138,10 +140,50 @@ impl AutomationPage {
         disk_space.add(&minimum_free_space);
         let low_space_status = adw::ActionRow::new();
         low_space_status.set_title(&tr("Automatic snapshots paused"));
-        low_space_status.add_prefix(&gtk::Image::from_icon_name("dialog-warning-symbolic"));
+        let low_space_icon = gtk::Image::from_icon_name("dialog-warning-symbolic");
+        low_space_icon.add_css_class("bsm-status-warn");
+        low_space_status.add_prefix(&low_space_icon);
+        let low_space_actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        low_space_actions.set_valign(gtk::Align::Center);
+        let low_space_disk_btn = gtk::Button::with_label(&tr("Disk Info"));
+        low_space_disk_btn.add_css_class("bsm-btn-secondary");
+        low_space_disk_btn.add_css_class("bsm-row-action-btn");
+        let low_space_manage_btn = gtk::Button::with_label(&tr("System Snapshots"));
+        low_space_manage_btn.add_css_class("bsm-btn-secondary");
+        low_space_manage_btn.add_css_class("bsm-row-action-btn");
+        low_space_actions.append(&low_space_disk_btn);
+        low_space_actions.append(&low_space_manage_btn);
+        low_space_status.add_suffix(&low_space_actions);
         low_space_status.set_visible(false);
         disk_space.add(&low_space_status);
         container.append(&disk_space);
+
+        let weak_parent_for_disk = parent.downgrade();
+        low_space_disk_btn.connect_clicked(move |_| {
+            if let Some(window) = weak_parent_for_disk.upgrade() {
+                let _ = gtk::prelude::WidgetExt::activate_action(
+                    window.upcast_ref::<gtk::Widget>(),
+                    "win.open-disk",
+                    None,
+                );
+            }
+        });
+        let low_space_scope = Rc::new(Cell::new(SnapshotScope::System));
+        let weak_parent_for_snaps = parent.downgrade();
+        let scope_for_manage = low_space_scope.clone();
+        low_space_manage_btn.connect_clicked(move |_| {
+            if let Some(window) = weak_parent_for_snaps.upgrade() {
+                let target = match scope_for_manage.get() {
+                    SnapshotScope::System => "system",
+                    SnapshotScope::Home => "home",
+                };
+                let _ = gtk::prelude::WidgetExt::activate_action(
+                    window.upcast_ref::<gtk::Widget>(),
+                    "win.open-snapshots",
+                    Some(&target.to_variant()),
+                );
+            }
+        });
 
         let save = gtk::Button::with_label(&tr("Save Settings"));
         save.add_css_class("suggested-action");
@@ -173,6 +215,8 @@ impl AutomationPage {
             apt_after,
             minimum_free_space,
             low_space_status,
+            low_space_manage_btn,
+            low_space_scope,
             save,
             active_scope: Rc::new(Cell::new(SnapshotScope::System)),
             syncing: Rc::new(Cell::new(false)),
@@ -232,19 +276,27 @@ impl AutomationPage {
                     widgets.syncing.set(false);
                     apply_scope_to_controls(&widgets, widgets.active_scope.get());
 
-                    let paused_description = match (system_paused, home_paused) {
-                        (true, true) => Some(tr(
-                            "System and Home snapshots are waiting for more free space.",
+                    let paused_target = match (system_paused, home_paused) {
+                        (true, true) => Some((
+                            tr("System and Home snapshots are waiting for more free space."),
+                            widgets.active_scope.get(),
                         )),
-                        (true, false) => {
-                            Some(tr("System snapshots are waiting for more free space."))
-                        }
-                        (false, true) => {
-                            Some(tr("Home snapshots are waiting for more free space."))
-                        }
+                        (true, false) => Some((
+                            tr("System snapshots are waiting for more free space."),
+                            SnapshotScope::System,
+                        )),
+                        (false, true) => Some((
+                            tr("Home snapshots are waiting for more free space."),
+                            SnapshotScope::Home,
+                        )),
                         (false, false) => None,
                     };
-                    if let Some(description) = paused_description {
+                    if let Some((description, scope)) = paused_target {
+                        widgets.low_space_scope.set(scope);
+                        widgets.low_space_manage_btn.set_label(&match scope {
+                            SnapshotScope::System => tr("System Snapshots"),
+                            SnapshotScope::Home => tr("User Data"),
+                        });
                         widgets.low_space_status.set_subtitle(&description);
                         widgets.low_space_status.set_visible(true);
                     } else {

@@ -791,6 +791,14 @@ impl SnapshotsManagerHelperClient {
         Ok(result)
     }
 
+    pub fn get_apt_history(&self) -> Result<snapshots_manager_common::apt_history::AptHistoryReport> {
+        let json: String = self
+            .proxy()?
+            .call("GetAptHistory", &())
+            .context("Failed to load APT transaction history")?;
+        serde_json::from_str(&json).context("Failed to parse APT transaction history")
+    }
+
     pub fn get_apt_snapshot_policy(&self) -> Result<(bool, bool)> {
         let proxy = zbus::blocking::Proxy::new(
             &self.connection,

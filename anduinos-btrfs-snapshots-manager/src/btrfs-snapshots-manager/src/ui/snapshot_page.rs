@@ -7,6 +7,9 @@ use adw::subclass::prelude::*;
 use gtk::{gio, glib};
 use libadwaita as adw;
 
+use snapshots_manager_common::AutomationConfig;
+use snapshots_manager_common::apt_history::AptHistoryReport;
+
 use crate::dbus_client::{
     PendingRecovery, RecoveryDeployment, RecoveryEngineStatus, SnapshotsManagerHelperClient,
     VerificationResult,
@@ -14,9 +17,13 @@ use crate::dbus_client::{
 use crate::i18n::{tr, trf};
 
 use super::history;
-use super::snapshot_model::{PagePresentation, SnapshotCapabilities, SnapshotItem, SnapshotScope};
+use super::snapshot_model::{
+    PagePresentation, SnapshotCapabilities, SnapshotDateGroup, SnapshotItem, SnapshotScope,
+    enrich_system_snapshots, format_integer_grouped, group_snapshots_by_date, ltr_isolate,
+};
 
 const ROLLBACK_RESTART_COUNTDOWN_SECONDS: u32 = 60;
+const PAGE_CLAMP_MAX_WIDTH: i32 = 920;
 
 #[derive(Clone, Debug)]
 enum FactoryResetPreparation {
@@ -50,14 +57,24 @@ mod imp {
         pub refresh_pending: Cell<bool>,
         pub selection_mode: Cell<bool>,
         pub controls: RefCell<Option<gtk::Box>>,
+        pub primary_actions: RefCell<Option<gtk::Box>>,
         pub search: RefCell<Option<gtk::SearchEntry>>,
         pub create: RefCell<Option<gtk::Button>>,
+        pub browse_latest: RefCell<Option<gtk::Button>>,
         pub selection_toggle: RefCell<Option<gtk::ToggleButton>>,
         pub selection_revealer: RefCell<Option<gtk::Revealer>>,
         pub selection_label: RefCell<Option<gtk::Label>>,
         pub delete_selected: RefCell<Option<gtk::Button>>,
+        pub status_strip_revealer: RefCell<Option<gtk::Revealer>>,
+        pub status_strip_box: RefCell<Option<gtk::Box>>,
+        pub status_strip_icon: RefCell<Option<gtk::Image>>,
+        pub status_strip_label: RefCell<Option<gtk::Label>>,
+        pub status_strip_pill: RefCell<Option<gtk::Label>>,
+        pub status_strip_actions: RefCell<Option<gtk::Box>>,
+        pub status_strip_auto_btn: RefCell<Option<gtk::Button>>,
+        pub status_strip_disk_btn: RefCell<Option<gtk::Button>>,
         pub stack: RefCell<Option<gtk::Stack>>,
-        pub list: RefCell<Option<gtk::ListBox>>,
+        pub groups_box: RefCell<Option<gtk::Box>>,
         pub empty: RefCell<Option<adw::StatusPage>>,
         pub no_matches: RefCell<Option<adw::StatusPage>>,
         pub unsupported: RefCell<Option<adw::StatusPage>>,
@@ -79,14 +96,24 @@ mod imp {
             self.items.borrow_mut().clear();
             self.selected.borrow_mut().clear();
             self.controls.borrow_mut().take();
+            self.primary_actions.borrow_mut().take();
             self.search.borrow_mut().take();
             self.create.borrow_mut().take();
+            self.browse_latest.borrow_mut().take();
             self.selection_toggle.borrow_mut().take();
             self.selection_revealer.borrow_mut().take();
             self.selection_label.borrow_mut().take();
             self.delete_selected.borrow_mut().take();
+            self.status_strip_revealer.borrow_mut().take();
+            self.status_strip_box.borrow_mut().take();
+            self.status_strip_icon.borrow_mut().take();
+            self.status_strip_label.borrow_mut().take();
+            self.status_strip_pill.borrow_mut().take();
+            self.status_strip_actions.borrow_mut().take();
+            self.status_strip_auto_btn.borrow_mut().take();
+            self.status_strip_disk_btn.borrow_mut().take();
             self.stack.borrow_mut().take();
-            self.list.borrow_mut().take();
+            self.groups_box.borrow_mut().take();
             self.empty.borrow_mut().take();
             self.no_matches.borrow_mut().take();
             self.unsupported.borrow_mut().take();
@@ -202,6 +229,20 @@ impl SnapshotPage {
                 Some(&gtk::Orientation::Vertical.to_value()),
             );
         }
+        if let Some(primary_actions) = self.imp().primary_actions.borrow().as_ref() {
+            breakpoint.add_setter(
+                primary_actions,
+                "orientation",
+                Some(&gtk::Orientation::Vertical.to_value()),
+            );
+        }
+        if let Some(status_strip_box) = self.imp().status_strip_box.borrow().as_ref() {
+            breakpoint.add_setter(
+                status_strip_box,
+                "orientation",
+                Some(&gtk::Orientation::Vertical.to_value()),
+            );
+        }
     }
 
     fn setup_ui(&self) {
@@ -227,18 +268,44 @@ impl SnapshotPage {
 
         let controls = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         controls.set_margin_top(18);
-        controls.set_margin_bottom(12);
+        controls.set_margin_bottom(10);
         controls.set_margin_start(18);
         controls.set_margin_end(18);
-        let primary_actions = gtk::Box::new(gtk::Orientation::Horizontal, 10);
-        let create = gtk::Button::with_label(&tr("Create Snapshot Now"));
-        create.add_css_class("suggested-action");
+        let primary_actions = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+
+        let create = icon_label_button("list-add-symbolic", &tr("Create Snapshot Now"));
         create.set_tooltip_text(Some(&trf("Create a {0} now", &[&scope.noun()])));
-        let automate = gtk::Button::with_label(&tr("Auto Snapshot Settings"));
-        automate.add_css_class("bsm-btn-secondary");
-        automate.set_tooltip_text(Some(&scope.automatic_title()));
-        primary_actions.append(&create);
-        primary_actions.append(&automate);
+
+        let browse_latest = if scope == SnapshotScope::Home {
+            let browse_btn =
+                icon_label_button("document-open-recent-symbolic", &tr("Browse & Recover Files"));
+            browse_btn.add_css_class("suggested-action");
+            browse_btn.set_tooltip_text(Some(&tr(
+                "Browse your latest personal snapshot to preview and recover files",
+            )));
+            browse_btn.set_sensitive(false);
+            create.add_css_class("bsm-btn-secondary");
+            primary_actions.append(&browse_btn);
+            primary_actions.append(&create);
+            Some(browse_btn)
+        } else {
+            create.add_css_class("suggested-action");
+            let automate = icon_label_button(
+                "preferences-system-time-symbolic",
+                &tr("Auto Snapshot Settings"),
+            );
+            automate.add_css_class("bsm-btn-secondary");
+            automate.set_tooltip_text(Some(&scope.automatic_title()));
+            let weak_auto = self.downgrade();
+            automate.connect_clicked(move |_| {
+                if let Some(page) = weak_auto.upgrade() {
+                    page.open_automation();
+                }
+            });
+            primary_actions.append(&create);
+            primary_actions.append(&automate);
+            None
+        };
         controls.append(&primary_actions);
 
         let search_actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
@@ -246,7 +313,10 @@ impl SnapshotPage {
         search_actions.set_halign(gtk::Align::Fill);
         let search = gtk::SearchEntry::new();
         search.add_css_class("bsm-search");
-        search.set_placeholder_text(Some(&tr("Search snapshots")));
+        search.set_placeholder_text(Some(&match scope {
+            SnapshotScope::Home => tr("Search personal snapshots…"),
+            SnapshotScope::System => tr("Search by name, kernel, or reason…"),
+        }));
         search.set_hexpand(true);
         let selection_toggle = gtk::ToggleButton::new();
         selection_toggle.add_css_class("bsm-btn-secondary");
@@ -257,9 +327,61 @@ impl SnapshotPage {
         controls.append(&search_actions);
 
         let controls_clamp = adw::Clamp::new();
-        controls_clamp.set_maximum_size(880);
+        controls_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
         controls_clamp.set_child(Some(&controls));
         self.append(&controls_clamp);
+
+        // Inline status strip (User Data Time Machine indicator & low-space pause shortcut)
+        let status_strip_box = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        status_strip_box.add_css_class("bsm-status-strip");
+        status_strip_box.set_margin_start(18);
+        status_strip_box.set_margin_end(18);
+        status_strip_box.set_margin_bottom(10);
+
+        let status_strip_leading = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        status_strip_leading.set_hexpand(true);
+        status_strip_leading.set_valign(gtk::Align::Center);
+        let status_strip_icon = gtk::Image::from_icon_name("security-high-symbolic");
+        status_strip_icon.set_pixel_size(16);
+        status_strip_icon.set_valign(gtk::Align::Center);
+        let status_strip_label = gtk::Label::new(None);
+        status_strip_label.add_css_class("caption");
+        status_strip_label.set_halign(gtk::Align::Start);
+        status_strip_label.set_xalign(0.0);
+        status_strip_label.set_wrap(true);
+        status_strip_label.set_hexpand(true);
+        status_strip_leading.append(&status_strip_icon);
+        status_strip_leading.append(&status_strip_label);
+        status_strip_box.append(&status_strip_leading);
+
+        let status_strip_pill = gtk::Label::new(None);
+        status_strip_pill.add_css_class("bsm-pill");
+        status_strip_pill.add_css_class("bsm-badge-live");
+        status_strip_pill.set_valign(gtk::Align::Center);
+        status_strip_pill.set_visible(false);
+        status_strip_box.append(&status_strip_pill);
+
+        let status_strip_actions = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        status_strip_actions.set_valign(gtk::Align::Center);
+        let status_strip_auto_btn = gtk::Button::with_label(&tr("Auto Snapshot Settings"));
+        status_strip_auto_btn.add_css_class("bsm-btn-secondary");
+        status_strip_auto_btn.add_css_class("bsm-row-action-btn");
+        let status_strip_disk_btn = gtk::Button::with_label(&tr("Disk Info"));
+        status_strip_disk_btn.add_css_class("bsm-btn-secondary");
+        status_strip_disk_btn.add_css_class("bsm-row-action-btn");
+        status_strip_actions.append(&status_strip_auto_btn);
+        status_strip_actions.append(&status_strip_disk_btn);
+        status_strip_actions.set_visible(false);
+        status_strip_box.append(&status_strip_actions);
+
+        let status_strip_clamp = adw::Clamp::new();
+        status_strip_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
+        status_strip_clamp.set_child(Some(&status_strip_box));
+        let status_strip_revealer = gtk::Revealer::new();
+        status_strip_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
+        status_strip_revealer.set_reveal_child(false);
+        status_strip_revealer.set_child(Some(&status_strip_clamp));
+        self.append(&status_strip_revealer);
 
         let selection_bar = gtk::Box::new(gtk::Orientation::Horizontal, 12);
         selection_bar.add_css_class("bsm-selection-bar");
@@ -277,9 +399,12 @@ impl SnapshotPage {
         selection_bar.append(&selection_label);
         selection_bar.append(&cancel_selection);
         selection_bar.append(&delete_selected);
+        let selection_clamp = adw::Clamp::new();
+        selection_clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
+        selection_clamp.set_child(Some(&selection_bar));
         let selection_revealer = gtk::Revealer::new();
         selection_revealer.set_transition_type(gtk::RevealerTransitionType::SlideDown);
-        selection_revealer.set_child(Some(&selection_bar));
+        selection_revealer.set_child(Some(&selection_clamp));
         self.append(&selection_revealer);
 
         let stack = gtk::Stack::new();
@@ -319,28 +444,36 @@ impl SnapshotPage {
         scrolled.set_hscrollbar_policy(gtk::PolicyType::Never);
         scrolled.set_vscrollbar_policy(gtk::PolicyType::Automatic);
         let clamp = adw::Clamp::new();
-        clamp.set_maximum_size(880);
-        let list = gtk::ListBox::new();
-        list.add_css_class("boxed-list");
-        list.set_selection_mode(gtk::SelectionMode::None);
-        list.set_margin_top(6);
-        list.set_margin_bottom(24);
-        list.set_margin_start(18);
-        list.set_margin_end(18);
-        clamp.set_child(Some(&list));
+        clamp.set_maximum_size(PAGE_CLAMP_MAX_WIDTH);
+        let groups_box = gtk::Box::new(gtk::Orientation::Vertical, 18);
+        groups_box.set_margin_top(6);
+        groups_box.set_margin_bottom(24);
+        groups_box.set_margin_start(18);
+        groups_box.set_margin_end(18);
+        clamp.set_child(Some(&groups_box));
         scrolled.set_child(Some(&clamp));
         stack.add_named(&scrolled, Some("content"));
         self.append(&stack);
 
         *self.imp().controls.borrow_mut() = Some(controls);
+        *self.imp().primary_actions.borrow_mut() = Some(primary_actions);
         *self.imp().search.borrow_mut() = Some(search.clone());
         *self.imp().create.borrow_mut() = Some(create.clone());
+        *self.imp().browse_latest.borrow_mut() = browse_latest.clone();
         *self.imp().selection_toggle.borrow_mut() = Some(selection_toggle.clone());
         *self.imp().selection_revealer.borrow_mut() = Some(selection_revealer);
         *self.imp().selection_label.borrow_mut() = Some(selection_label);
         *self.imp().delete_selected.borrow_mut() = Some(delete_selected.clone());
+        *self.imp().status_strip_revealer.borrow_mut() = Some(status_strip_revealer);
+        *self.imp().status_strip_box.borrow_mut() = Some(status_strip_box);
+        *self.imp().status_strip_icon.borrow_mut() = Some(status_strip_icon);
+        *self.imp().status_strip_label.borrow_mut() = Some(status_strip_label);
+        *self.imp().status_strip_pill.borrow_mut() = Some(status_strip_pill);
+        *self.imp().status_strip_actions.borrow_mut() = Some(status_strip_actions);
+        *self.imp().status_strip_auto_btn.borrow_mut() = Some(status_strip_auto_btn.clone());
+        *self.imp().status_strip_disk_btn.borrow_mut() = Some(status_strip_disk_btn.clone());
         *self.imp().stack.borrow_mut() = Some(stack);
-        *self.imp().list.borrow_mut() = Some(list);
+        *self.imp().groups_box.borrow_mut() = Some(groups_box);
         *self.imp().empty.borrow_mut() = Some(empty);
         *self.imp().no_matches.borrow_mut() = Some(no_matches);
         *self.imp().unsupported.borrow_mut() = Some(unsupported);
@@ -361,20 +494,24 @@ impl SnapshotPage {
                 page.show_create_dialog();
             }
         });
+        if let Some(browse_btn) = browse_latest {
+            let weak = self.downgrade();
+            browse_btn.connect_clicked(move |_| {
+                if let Some(page) = weak.upgrade() {
+                    page.browse_latest_snapshot();
+                }
+            });
+        }
         let weak = self.downgrade();
-        automate.connect_clicked(move |_| {
-            if let Some(page) = weak.upgrade()
-                && let Some(parent) = page.parent()
-            {
-                let scope_name = match page.imp().scope.get() {
-                    SnapshotScope::System => "system",
-                    SnapshotScope::Home => "home",
-                };
-                let _ = gtk::prelude::WidgetExt::activate_action(
-                    parent.upcast_ref::<gtk::Widget>(),
-                    "win.open-automation",
-                    Some(&scope_name.to_variant()),
-                );
+        status_strip_auto_btn.connect_clicked(move |_| {
+            if let Some(page) = weak.upgrade() {
+                page.open_automation();
+            }
+        });
+        let weak = self.downgrade();
+        status_strip_disk_btn.connect_clicked(move |_| {
+            if let Some(page) = weak.upgrade() {
+                page.open_disk();
             }
         });
         let weak = self.downgrade();
@@ -411,6 +548,43 @@ impl SnapshotPage {
         self.add_controller(key);
     }
 
+    fn open_automation(&self) {
+        if let Some(parent) = self.parent() {
+            let scope_name = match self.imp().scope.get() {
+                SnapshotScope::System => "system",
+                SnapshotScope::Home => "home",
+            };
+            let _ = gtk::prelude::WidgetExt::activate_action(
+                parent.upcast_ref::<gtk::Widget>(),
+                "win.open-automation",
+                Some(&scope_name.to_variant()),
+            );
+        }
+    }
+
+    fn open_disk(&self) {
+        if let Some(parent) = self.parent() {
+            let _ = gtk::prelude::WidgetExt::activate_action(
+                parent.upcast_ref::<gtk::Widget>(),
+                "win.open-disk",
+                None,
+            );
+        }
+    }
+
+    fn browse_latest_snapshot(&self) {
+        let latest = self
+            .imp()
+            .items
+            .borrow()
+            .iter()
+            .find(|item| item.state == "ready")
+            .cloned();
+        if let Some(item) = latest {
+            self.browse(&item);
+        }
+    }
+
     fn parent(&self) -> Option<adw::ApplicationWindow> {
         self.imp().parent.upgrade()
     }
@@ -425,11 +599,20 @@ impl SnapshotPage {
         {
             stack.set_visible_child_name("loading");
         }
+        let scope = self.imp().scope.get();
         let weak = self.downgrade();
         glib::spawn_future_local(async move {
-            let loaded = gio::spawn_blocking(|| {
-                SnapshotsManagerHelperClient::new()
-                    .and_then(|client| client.recovery_engine_status())
+            let loaded = gio::spawn_blocking(move || {
+                let client = SnapshotsManagerHelperClient::new()?;
+                let status = client.recovery_engine_status()?;
+                let space_status = client.get_automatic_space_status().ok();
+                let auto_config = client.get_automation_config().ok();
+                let apt_history = if scope == SnapshotScope::System {
+                    client.get_apt_history().ok()
+                } else {
+                    None
+                };
+                Ok::<_, anyhow::Error>((status, space_status, auto_config, apt_history))
             })
             .await
             .map_err(|_| anyhow::anyhow!("The snapshot query stopped unexpectedly"))
@@ -439,7 +622,9 @@ impl SnapshotPage {
             };
             page.imp().refreshing.set(false);
             match loaded {
-                Ok(status) => page.apply_status(status),
+                Ok((status, space_status, auto_config, apt_history)) => {
+                    page.apply_status(status, space_status, auto_config, apt_history);
+                }
                 Err(problem) => page.show_load_error(&problem.to_string()),
             }
             if page.imp().refresh_pending.replace(false) {
@@ -448,7 +633,13 @@ impl SnapshotPage {
         });
     }
 
-    fn apply_status(&self, mut status: RecoveryEngineStatus) {
+    fn apply_status(
+        &self,
+        mut status: RecoveryEngineStatus,
+        space_status: Option<(bool, bool)>,
+        auto_config: Option<AutomationConfig>,
+        apt_history: Option<AptHistoryReport>,
+    ) {
         self.imp().available.set(status.available);
         if !status.available {
             let description = status
@@ -472,21 +663,31 @@ impl SnapshotPage {
             if let Some(stack) = self.imp().stack.borrow().as_ref() {
                 stack.set_visible_child_name("unsupported");
             }
+            if let Some(browse_btn) = self.imp().browse_latest.borrow().as_ref() {
+                browse_btn.set_sensitive(false);
+            }
+            if let Some(revealer) = self.imp().status_strip_revealer.borrow().as_ref() {
+                revealer.set_reveal_child(false);
+            }
             self.update_banners(&status);
             return;
         }
 
         let scope = self.imp().scope.get();
         self.update_banners(&status);
+        self.update_status_strip(space_status, auto_config.as_ref());
+
+        let package_counts = std::mem::take(&mut status.system_package_counts);
         let mut items = match scope {
             SnapshotScope::System => status
                 .deployments
                 .drain(..)
                 .map(|value| {
-                    let count = status.system_package_counts.get(&value.id).copied();
+                    let count = package_counts.get(&value.id).copied();
                     let space = status.system_sizes.get(&value.id).copied();
                     let mut item = SnapshotItem::from(value);
-                    item.summary = count.map(|count| trf("{0} packages", &[&count.to_string()]));
+                    item.summary = count
+                        .map(|count| trf("{0} packages", &[&format_integer_grouped(count)]));
                     item.space = space;
                     item
                 })
@@ -503,10 +704,105 @@ impl SnapshotPage {
                 .collect::<Vec<_>>(),
         };
         items.sort_by_key(|item| std::cmp::Reverse(item.created_at));
+        if scope == SnapshotScope::System {
+            enrich_system_snapshots(&mut items, &package_counts, apt_history.as_ref());
+        }
+        let has_ready = items.iter().any(|item| item.state == "ready");
+        if let Some(browse_btn) = self.imp().browse_latest.borrow().as_ref() {
+            browse_btn.set_sensitive(has_ready);
+        }
         *self.imp().items.borrow_mut() = items;
         self.imp().selected.borrow_mut().clear();
         self.set_selection_mode(false);
         self.render();
+    }
+
+    fn update_status_strip(
+        &self,
+        space_status: Option<(bool, bool)>,
+        auto_config: Option<&AutomationConfig>,
+    ) {
+        let Some(revealer) = self.imp().status_strip_revealer.borrow().clone() else {
+            return;
+        };
+        let Some(strip_box) = self.imp().status_strip_box.borrow().clone() else {
+            return;
+        };
+        let Some(icon) = self.imp().status_strip_icon.borrow().clone() else {
+            return;
+        };
+        let Some(label) = self.imp().status_strip_label.borrow().clone() else {
+            return;
+        };
+        let Some(pill) = self.imp().status_strip_pill.borrow().clone() else {
+            return;
+        };
+        let Some(actions) = self.imp().status_strip_actions.borrow().clone() else {
+            return;
+        };
+        let Some(disk_btn) = self.imp().status_strip_disk_btn.borrow().clone() else {
+            return;
+        };
+
+        let scope = self.imp().scope.get();
+        let paused = match (scope, space_status) {
+            (SnapshotScope::System, Some((system_paused, _))) => system_paused,
+            (SnapshotScope::Home, Some((_, home_paused))) => home_paused,
+            _ => false,
+        };
+
+        icon.remove_css_class("bsm-status-ok");
+        icon.remove_css_class("bsm-status-warn");
+        icon.remove_css_class("dim-label");
+        strip_box.remove_css_class("bsm-status-strip-warn");
+
+        if paused {
+            strip_box.add_css_class("bsm-status-strip-warn");
+            icon.set_icon_name(Some("dialog-warning-symbolic"));
+            icon.add_css_class("bsm-status-warn");
+            label.set_label(&match scope {
+                SnapshotScope::System => tr(
+                    "Automatic system snapshots are paused until more disk space is available.",
+                ),
+                SnapshotScope::Home => {
+                    tr("Automatic Home snapshots are paused until more disk space is available.")
+                }
+            });
+            pill.set_visible(false);
+            disk_btn.set_visible(true);
+            actions.set_visible(true);
+            revealer.set_reveal_child(true);
+            return;
+        }
+
+        if scope == SnapshotScope::Home
+            && let Some(config) = auto_config
+        {
+            if config.home.is_auto_snapshot_enabled {
+                icon.set_icon_name(Some("security-high-symbolic"));
+                icon.add_css_class("bsm-status-ok");
+                label.set_label(&tr(
+                    "Personal Files Time Machine is active — protects your Home folder without touching system updates.",
+                ));
+                pill.set_label(&trf(
+                    "Every {0} h",
+                    &[&config.home.snapshot_interval_hours.to_string()],
+                ));
+                pill.set_visible(true);
+                actions.set_visible(false);
+            } else {
+                icon.set_icon_name(Some("dialog-information-symbolic"));
+                icon.add_css_class("dim-label");
+                label.set_label(&tr("Automatic Home snapshots are turned off."));
+                pill.set_visible(false);
+                disk_btn.set_visible(false);
+                actions.set_visible(true);
+            }
+            revealer.set_reveal_child(true);
+            return;
+        }
+
+        revealer.set_reveal_child(false);
     }
 
     fn update_banners(&self, status: &RecoveryEngineStatus) {
@@ -562,33 +858,31 @@ impl SnapshotPage {
         if !self.imp().available.get() {
             return;
         }
-        let Some(list) = self.imp().list.borrow().clone() else {
+        let Some(groups_box) = self.imp().groups_box.borrow().clone() else {
             return;
         };
-        while let Some(child) = list.first_child() {
-            list.remove(&child);
+        while let Some(child) = groups_box.first_child() {
+            groups_box.remove(&child);
         }
         let needle = self.imp().query.borrow().trim().to_lowercase();
-        let visible = self
-            .imp()
-            .items
-            .borrow()
+        let all_items = self.imp().items.borrow();
+        let latest_ready_id = all_items
             .iter()
-            .filter(|item| {
-                needle.is_empty()
-                    || item.title.to_lowercase().contains(&needle)
-                    || item.reason.to_lowercase().contains(&needle)
-                    || item.kind.to_lowercase().contains(&needle)
-                    || item.state.to_lowercase().contains(&needle)
-            })
+            .find(|item| item.state == "ready")
+            .map(|item| item.id.clone());
+        let visible = all_items
+            .iter()
+            .filter(|item| matches_snapshot_query(item, &needle))
             .cloned()
             .collect::<Vec<_>>();
         let presentation = PagePresentation::after_load(
             true,
-            self.imp().items.borrow().len(),
+            all_items.len(),
             visible.len(),
             &needle,
         );
+        drop(all_items);
+
         if let Some(stack) = self.imp().stack.borrow().as_ref() {
             stack.set_visible_child_name(match presentation {
                 PagePresentation::Empty => "empty",
@@ -596,18 +890,42 @@ impl SnapshotPage {
                 _ => "content",
             });
         }
-        for item in visible {
-            list.append(&self.snapshot_row(&item));
+
+        let today = chrono::Local::now().date_naive();
+        for (group, group_items) in group_snapshots_by_date(&visible, today) {
+            let section = gtk::Box::new(gtk::Orientation::Vertical, 8);
+            let heading = gtk::Label::new(Some(&date_group_heading(group)));
+            heading.add_css_class("bsm-group-heading");
+            heading.set_halign(gtk::Align::Start);
+            heading.set_xalign(0.0);
+            heading.set_margin_start(4);
+            section.append(&heading);
+
+            let list = gtk::ListBox::new();
+            list.add_css_class("boxed-list");
+            list.set_selection_mode(gtk::SelectionMode::None);
+            for item in group_items {
+                let is_latest_ready = latest_ready_id.as_deref() == Some(item.id.as_str());
+                list.append(&self.snapshot_row(&item, is_latest_ready));
+            }
+            section.append(&list);
+            groups_box.append(&section);
         }
         self.update_selection();
     }
 
-    fn snapshot_row(&self, item: &SnapshotItem) -> adw::ActionRow {
+    fn snapshot_row(&self, item: &SnapshotItem, is_latest_ready: bool) -> gtk::ListBoxRow {
         let scope = self.imp().scope.get();
         let capabilities = SnapshotCapabilities::for_item(scope, item);
-        let row = adw::ActionRow::new();
-        row.set_title(&item.title);
-        row.set_subtitle(&snapshot_details(scope, item));
+        let row = gtk::ListBoxRow::new();
+        row.set_activatable(false);
+        row.set_selectable(false);
+
+        let outer = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+        outer.set_margin_top(12);
+        outer.set_margin_bottom(12);
+        outer.set_margin_start(14);
+        outer.set_margin_end(14);
 
         if self.imp().selection_mode.get() {
             let check = gtk::CheckButton::new();
@@ -627,26 +945,127 @@ impl SnapshotPage {
                     page.update_selection();
                 }
             });
-            row.add_prefix(&check);
+            outer.append(&check);
         }
 
+        // Status icon well
+        let icon_well = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        icon_well.add_css_class("bsm-snap-icon-well");
+        if let Some(tint) = snapshot_icon_well_class(item) {
+            icon_well.add_css_class(tint);
+        }
+        icon_well.set_size_request(34, 34);
+        icon_well.set_hexpand(false);
+        icon_well.set_vexpand(false);
+        icon_well.set_valign(gtk::Align::Center);
+        icon_well.set_tooltip_text(Some(&snapshot_state(item)));
         let state_icon = gtk::Image::from_icon_name(snapshot_icon(item));
-        state_icon.set_tooltip_text(Some(&snapshot_state(item)));
-        row.add_prefix(&state_icon);
+        state_icon.set_pixel_size(16);
+        state_icon.set_hexpand(true);
+        state_icon.set_halign(gtk::Align::Center);
+        state_icon.set_valign(gtk::Align::Center);
+        icon_well.append(&state_icon);
+        outer.append(&icon_well);
 
-        let main_action = gtk::Button::with_label(&tr("Roll Back"));
-        main_action.set_valign(gtk::Align::Center);
-        main_action.set_sensitive(capabilities.can_restore);
-        main_action.add_css_class("suggested-action");
-        let weak = self.downgrade();
-        let item_main = item.clone();
-        main_action.connect_clicked(move |_| {
-            if let Some(page) = weak.upgrade() {
-                page.verify_then_confirm_rollback(item_main.clone());
+        // Center info column
+        let info = gtk::Box::new(gtk::Orientation::Vertical, 5);
+        info.set_hexpand(true);
+        info.set_valign(gtk::Align::Center);
+
+        // Line 1: Title + optional System highlight pills (+N / -M pkgs, Kernel changed)
+        let title_row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        title_row.set_hexpand(true);
+        let title_label = gtk::Label::new(Some(&item.title));
+        title_label.add_css_class("bsm-snap-title");
+        title_label.set_halign(gtk::Align::Start);
+        title_label.set_xalign(0.0);
+        title_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        title_label.set_tooltip_text(Some(&item.title));
+        title_row.append(&title_label);
+
+        if scope == SnapshotScope::System {
+            if let Some(counter) = item.package_delta.and_then(|d| d.compact_counter()) {
+                let delta_pill = gtk::Label::new(Some(&trf("{0} pkgs", &[&ltr_isolate(&counter)])));
+                delta_pill.add_css_class("bsm-pill");
+                delta_pill.add_css_class("bsm-badge-changed");
+                delta_pill.add_css_class("bsm-mono");
+                delta_pill.set_valign(gtk::Align::Center);
+                title_row.append(&delta_pill);
             }
-        });
-        row.add_suffix(&main_action);
+            if item.kernel_changed {
+                let kernel_pill = gtk::Label::new(Some(&tr("Kernel changed")));
+                kernel_pill.add_css_class("bsm-pill");
+                kernel_pill.add_css_class("bsm-badge-amber");
+                kernel_pill.set_valign(gtk::Align::Center);
+                title_row.append(&kernel_pill);
+            }
+        }
+        info.append(&title_row);
 
+        // Line 2: Capsule pills (Kind, Protection, Non-ready State, System Kernel)
+        let pills_row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let kind_pill = gtk::Label::new(Some(&localized_kind_badge(item)));
+        kind_pill.add_css_class("bsm-pill");
+        if matches!(item.kind.as_str(), "manual" | "factory") {
+            kind_pill.add_css_class("bsm-badge-changed");
+        }
+        kind_pill.set_valign(gtk::Align::Center);
+        pills_row.append(&kind_pill);
+
+        if item.kind == "factory" {
+            pills_row.append(&icon_pill(
+                "changes-prevent-symbolic",
+                &tr("Protected"),
+                "bsm-badge-amber",
+            ));
+        } else if item.keep_forever {
+            pills_row.append(&icon_pill(
+                "changes-prevent-symbolic",
+                &tr("Keep Forever"),
+                "bsm-badge-amber",
+            ));
+        }
+
+        if item.state != "ready" {
+            let state_pill = gtk::Label::new(Some(&snapshot_state(item)));
+            state_pill.add_css_class("bsm-pill");
+            state_pill.add_css_class(if item.state == "broken" {
+                "bsm-badge-deleted"
+            } else {
+                "bsm-badge-amber"
+            });
+            state_pill.set_valign(gtk::Align::Center);
+            pills_row.append(&state_pill);
+        }
+
+        if scope == SnapshotScope::System
+            && let Some(kernel) = &item.kernel
+        {
+            let kernel_text = trf("Kernel {0}", &[&ltr_isolate(kernel)]);
+            let kernel_pill = gtk::Label::new(Some(&kernel_text));
+            kernel_pill.add_css_class("bsm-pill");
+            kernel_pill.add_css_class("bsm-mono");
+            kernel_pill.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            kernel_pill.set_max_width_chars(24);
+            kernel_pill.set_tooltip_text(Some(&kernel_text));
+            kernel_pill.set_valign(gtk::Align::Center);
+            pills_row.append(&kernel_pill);
+        }
+        info.append(&pills_row);
+
+        // Line 3: Calm metadata line (timestamp, latest/packages, measured size)
+        let meta_label = gtk::Label::new(Some(&snapshot_meta_line(scope, item, is_latest_ready)));
+        meta_label.add_css_class("caption");
+        meta_label.add_css_class("dim-label");
+        meta_label.set_halign(gtk::Align::Start);
+        meta_label.set_xalign(0.0);
+        meta_label.set_wrap(true);
+        meta_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        info.append(&meta_label);
+
+        outer.append(&info);
+
+        // Row action group
         let group = gio::SimpleActionGroup::new();
         let weak = self.downgrade();
         let item_details = item.clone();
@@ -660,6 +1079,13 @@ impl SnapshotPage {
         add_row_action(&group, "browse", capabilities.can_browse, move || {
             if let Some(page) = weak.upgrade() {
                 page.browse(&item_browse);
+            }
+        });
+        let weak = self.downgrade();
+        let item_rollback = item.clone();
+        add_row_action(&group, "rollback", capabilities.can_restore, move || {
+            if let Some(page) = weak.upgrade() {
+                page.verify_then_confirm_rollback(item_rollback.clone());
             }
         });
         let weak = self.downgrade();
@@ -696,13 +1122,58 @@ impl SnapshotPage {
         });
         row.insert_action_group("snapshot", Some(&group));
 
+        // Right suffix actions (de-noised secondary controls; whole-Home rollback moved into overflow menu)
+        let actions_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        actions_box.set_valign(gtk::Align::Center);
+        actions_box.set_hexpand(false);
+
+        match scope {
+            SnapshotScope::Home => {
+                let browse_btn = icon_label_button("folder-symbolic", &tr("Browse Files"));
+                browse_btn.add_css_class("bsm-btn-secondary");
+                browse_btn.add_css_class("bsm-row-action-btn");
+                browse_btn.set_sensitive(capabilities.can_browse);
+                let weak = self.downgrade();
+                let item_click = item.clone();
+                browse_btn.connect_clicked(move |_| {
+                    if let Some(page) = weak.upgrade() {
+                        page.browse(&item_click);
+                    }
+                });
+                actions_box.append(&browse_btn);
+            }
+            SnapshotScope::System => {
+                let browse_btn = icon_label_button("folder-symbolic", &tr("Browse"));
+                browse_btn.add_css_class("bsm-btn-secondary");
+                browse_btn.add_css_class("bsm-row-action-btn");
+                browse_btn.set_sensitive(capabilities.can_browse);
+                browse_btn.set_tooltip_text(Some(&tr("Browse Files")));
+                let weak = self.downgrade();
+                let item_click = item.clone();
+                browse_btn.connect_clicked(move |_| {
+                    if let Some(page) = weak.upgrade() {
+                        page.browse(&item_click);
+                    }
+                });
+                actions_box.append(&browse_btn);
+
+                let rollback_btn = icon_label_button("edit-undo-symbolic", &tr("Roll Back…"));
+                rollback_btn.add_css_class("bsm-btn-secondary");
+                rollback_btn.add_css_class("bsm-row-action-btn");
+                rollback_btn.set_sensitive(capabilities.can_restore);
+                let weak = self.downgrade();
+                let item_click = item.clone();
+                rollback_btn.connect_clicked(move |_| {
+                    if let Some(page) = weak.upgrade() {
+                        page.verify_then_confirm_rollback(item_click.clone());
+                    }
+                });
+                actions_box.append(&rollback_btn);
+            }
+        }
+
         let menu_model = gio::Menu::new();
         menu_model.append(Some(&tr("Rename")), Some("snapshot.rename"));
-        menu_model.append(Some(&tr("Browse Files")), Some("snapshot.browse"));
-        menu_model.append(
-            Some(&tr("Check Snapshot Availability")),
-            Some("snapshot.verify"),
-        );
         if item.kind != "factory" {
             menu_model.append(
                 Some(&if item.keep_forever {
@@ -713,12 +1184,23 @@ impl SnapshotPage {
                 Some("snapshot.pin"),
             );
         }
+        menu_model.append(
+            Some(&tr("Check Snapshot Availability")),
+            Some("snapshot.verify"),
+        );
+        menu_model.append(Some(&tr("Properties")), Some("snapshot.details"));
+        if scope == SnapshotScope::Home {
+            let home_rollback = gio::Menu::new();
+            home_rollback.append(
+                Some(&tr("Roll Back Entire Home…")),
+                Some("snapshot.rollback"),
+            );
+            menu_model.append_section(None, &home_rollback);
+        }
         let destructive = gio::Menu::new();
         destructive.append(Some(&tr("Delete Snapshot")), Some("snapshot.delete"));
         menu_model.append_section(None, &destructive);
-        let properties = gio::Menu::new();
-        properties.append(Some(&tr("Properties")), Some("snapshot.details"));
-        menu_model.append_section(None, &properties);
+
         let menu = gtk::MenuButton::builder()
             .icon_name("view-more-symbolic")
             .tooltip_text(tr("Snapshot Actions"))
@@ -726,7 +1208,10 @@ impl SnapshotPage {
             .menu_model(&menu_model)
             .build();
         menu.add_css_class("bsm-btn-secondary");
-        row.add_suffix(&menu);
+        actions_box.append(&menu);
+
+        outer.append(&actions_box);
+        row.set_child(Some(&outer));
         row
     }
 
@@ -1269,44 +1754,86 @@ where
     group.add_action(&action);
 }
 
-fn snapshot_details(scope: SnapshotScope, item: &SnapshotItem) -> String {
+fn icon_label_button(icon_name: &str, text: &str) -> gtk::Button {
+    let button = gtk::Button::new();
+    let content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    content.set_halign(gtk::Align::Center);
+    content.set_valign(gtk::Align::Center);
+    let icon = gtk::Image::from_icon_name(icon_name);
+    icon.set_pixel_size(14);
+    let label = gtk::Label::new(Some(text));
+    content.append(&icon);
+    content.append(&label);
+    button.set_child(Some(&content));
+    button
+}
+
+fn icon_pill(icon_name: &str, text: &str, css_class: &str) -> gtk::Box {
+    let pill = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+    pill.add_css_class("bsm-pill");
+    pill.add_css_class(css_class);
+    pill.set_valign(gtk::Align::Center);
+    let icon = gtk::Image::from_icon_name(icon_name);
+    icon.set_pixel_size(11);
+    let label = gtk::Label::new(Some(text));
+    pill.append(&icon);
+    pill.append(&label);
+    pill
+}
+
+fn date_group_heading(group: SnapshotDateGroup) -> String {
+    match group {
+        SnapshotDateGroup::Today => tr("Today"),
+        SnapshotDateGroup::Yesterday => tr("Yesterday"),
+        SnapshotDateGroup::EarlierThisWeek => tr("Earlier This Week"),
+        SnapshotDateGroup::Older => tr("Older"),
+        SnapshotDateGroup::FactoryBaseline => tr("Factory Recovery Point"),
+    }
+}
+
+fn matches_snapshot_query(item: &SnapshotItem, needle: &str) -> bool {
+    if needle.is_empty() {
+        return true;
+    }
+    item.title.to_lowercase().contains(needle)
+        || item.reason.to_lowercase().contains(needle)
+        || item.kind.to_lowercase().contains(needle)
+        || item.state.to_lowercase().contains(needle)
+        || localized_kind_badge(item).to_lowercase().contains(needle)
+        || item
+            .kernel
+            .as_deref()
+            .is_some_and(|kernel| kernel.to_lowercase().contains(needle))
+}
+
+fn snapshot_meta_line(scope: SnapshotScope, item: &SnapshotItem, is_latest_ready: bool) -> String {
     let time = item
         .created_at
         .with_timezone(&chrono::Local)
         .format("%Y-%m-%d %H:%M")
         .to_string();
-    let reason = localized_reason(item);
-    let state = snapshot_state(item);
-    let mut parts = vec![time, reason];
-    if scope == SnapshotScope::System
-        && let Some(kernel) = &item.kernel
-    {
-        parts.push(trf("Kernel {0}", &[kernel]));
+    let mut parts = vec![time];
+    if scope == SnapshotScope::Home && is_latest_ready {
+        parts.push(tr("Latest recovery point"));
     }
-    if let Some(summary) = &item.summary {
+    if scope == SnapshotScope::System
+        && let Some(summary) = &item.summary
+    {
         parts.push(summary.clone());
     }
     if let Some(size) = item.space.and_then(|space| space.referenced_bytes) {
-        parts.push(trf(
-            "Size {0}",
-            &[&snapshots_manager_common::format_bytes(size)],
-        ));
-    } else if !matches!(item.state.as_str(), "creating" | "deleting" | "broken") {
-        parts.push("…".to_string());
-    }
-    if item.state != "ready" {
-        parts.push(state);
+        parts.push(snapshots_manager_common::format_bytes(size));
     }
     parts.join(" · ")
 }
 
-fn localized_reason(item: &SnapshotItem) -> String {
+fn localized_kind_badge(item: &SnapshotItem) -> String {
     match item.kind.as_str() {
         "automatic" => tr("Automatic"),
         "apt-pre" => tr("Before Package Change"),
         "apt-post" => tr("After Package Change"),
         "pre-rollback" => tr("Before Rollback"),
-        "factory" => tr("Factory"),
+        "factory" => tr("Factory Baseline"),
         "manual" => tr("Manual"),
         "imported" => tr("Imported"),
         _ if !item.reason.trim().is_empty() => item.reason.clone(),
@@ -1315,6 +1842,9 @@ fn localized_reason(item: &SnapshotItem) -> String {
 }
 
 fn snapshot_state(item: &SnapshotItem) -> String {
+    if item.kind == "factory" {
+        return tr("Permanently protected");
+    }
     if item.keep_forever {
         return tr("Permanently protected");
     }
@@ -1329,8 +1859,10 @@ fn snapshot_state(item: &SnapshotItem) -> String {
 }
 
 fn snapshot_icon(item: &SnapshotItem) -> &'static str {
-    if item.keep_forever {
-        "view-pin-symbolic"
+    if item.kind == "factory" {
+        "security-high-symbolic"
+    } else if item.keep_forever {
+        "changes-prevent-symbolic"
     } else {
         match item.state.as_str() {
             "ready" => "object-select-symbolic",
@@ -1338,6 +1870,21 @@ fn snapshot_icon(item: &SnapshotItem) -> &'static str {
             "broken" => "dialog-error-symbolic",
             "incomplete" => "dialog-warning-symbolic",
             _ => "document-open-recent-symbolic",
+        }
+    }
+}
+
+fn snapshot_icon_well_class(item: &SnapshotItem) -> Option<&'static str> {
+    if item.kind == "factory" {
+        Some("bsm-snap-icon-factory")
+    } else if item.keep_forever {
+        Some("bsm-snap-icon-pinned")
+    } else {
+        match item.state.as_str() {
+            "ready" => Some("bsm-snap-icon-ready"),
+            "broken" => Some("bsm-snap-icon-error"),
+            "incomplete" => Some("bsm-snap-icon-warn"),
+            _ => None,
         }
     }
 }

@@ -185,7 +185,7 @@ msgstr "Berücksichtigte Blockgruppen: {0}"
 
 #: src/btrfs-snapshots-manager/src/ui/personal_history.rs
 msgid "Browse"
-msgstr "durchsuchen"
+msgstr "Durchsuchen"
 
 #: data/anduinos_btrfs_snapshots_manager_file_history.py
 msgid "Browse earlier Personal Files versions of this item"
@@ -2807,3 +2807,95 @@ msgstr "{0} · {1} · Zuletzt {2} ({3} Schnappschüsse)"
 
 msgid "“{0}” will be atomically replaced with the version from “{1}” ({2}). Your current file on disk will be overwritten."
 msgstr "„{0}“ wird atomar durch die Version aus „{1}“ ({2}) ersetzt. Ihre aktuelle Datei auf dem Datenträger wird überschrieben."
+
+#: src/btrfs-snapshots-manager/src/ui/mod.rs
+msgid "AnduinOS Time Machine"
+msgstr "AnduinOS-Zeitmaschine"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Automatic Home snapshots are paused until more disk space is available."
+msgstr "Automatische Schnappschüsse des persönlichen Ordners sind pausiert, bis mehr Speicherplatz frei ist."
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Automatic Home snapshots are turned off."
+msgstr "Automatische Schnappschüsse des persönlichen Ordners sind deaktiviert."
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Automatic system snapshots are paused until more disk space is available."
+msgstr "Automatische Systemschnappschüsse sind pausiert, bis mehr Speicherplatz frei ist."
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Browse & Recover Files"
+msgstr "Dateien durchsuchen & wiederherstellen"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Browse your latest personal snapshot to preview and recover files"
+msgstr "Neuesten persönlichen Schnappschuss durchsuchen, um Dateien anzusehen und wiederherzustellen"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Earlier This Week"
+msgstr "Früher diese Woche"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Every {0} h"
+msgstr "Alle {0} Std."
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Factory Baseline"
+msgstr "Werkszustand"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Factory Recovery Point"
+msgstr "Werkswiederherstellungspunkt"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Kernel changed"
+msgstr "Kernel geändert"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Latest recovery point"
+msgstr "Neuester Wiederherstellungspunkt"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Older"
+msgstr "Älter"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Personal Files Time Machine is active — protects your Home folder without touching system updates."
+msgstr "Die Zeitmaschine für persönliche Dateien ist aktiv — schützt Ihren persönlichen Ordner unabhängig von Systemupdates."
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Protected"
+msgstr "Geschützt"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Roll Back Entire Home…"
+msgstr "Gesamten persönlichen Ordner zurücksetzen…"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Roll Back…"
+msgstr "Zurücksetzen…"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Search by name, kernel, or reason…"
+msgstr "Nach Name, Kernel oder Grund suchen…"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Search personal snapshots…"
+msgstr "Persönliche Schnappschüsse durchsuchen…"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Today"
+msgstr "Heute"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "Yesterday"
+msgstr "Gestern"
+
+#: src/btrfs-snapshots-manager/src/ui/snapshot_page.rs
+msgid "{0} pkgs"
+msgstr "{0} Pakete"
+
+#: src/btrfs-snapshots-manager/src/ui/mod.rs
+msgid "{0}% free"
+msgstr "{0}% frei"

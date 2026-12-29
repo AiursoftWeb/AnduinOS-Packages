@@ -24,7 +24,7 @@ use crate::signal_listener::SnapshotSignalMonitor;
 
 pub use snapshot_model::SnapshotScope;
 
-const MAIN_WINDOW_DEFAULT_WIDTH: i32 = 1080;
+const MAIN_WINDOW_DEFAULT_WIDTH: i32 = 1120;
 const MAIN_WINDOW_DEFAULT_HEIGHT: i32 = 760;
 
 pub fn install_css() {
@@ -99,6 +99,7 @@ mod imp {
         pub space_revealer: RefCell<Option<gtk::Revealer>>,
         pub space_progress: RefCell<Option<gtk::ProgressBar>>,
         pub space_label: RefCell<Option<gtk::Label>>,
+        pub space_free_label: RefCell<Option<gtk::Label>>,
     }
 
     #[glib::object_subclass]
@@ -127,6 +128,7 @@ mod imp {
             self.space_revealer.borrow_mut().take();
             self.space_progress.borrow_mut().take();
             self.space_label.borrow_mut().take();
+            self.space_free_label.borrow_mut().take();
         }
     }
 
@@ -258,13 +260,13 @@ impl MainWindow {
         stack.add_named(settings.widget(), Some("settings"));
         toasts.set_child(Some(&stack));
 
-        let (sidebar, space_revealer, space_progress, space_label, nav_list, nav_rows) =
+        let (sidebar, space_revealer, space_progress, space_label, space_free_label, nav_list, nav_rows) =
             self.build_sidebar();
 
         let split_view = adw::OverlaySplitView::new();
-        split_view.set_min_sidebar_width(248.0);
-        split_view.set_max_sidebar_width(276.0);
-        split_view.set_sidebar_width_fraction(0.24);
+        split_view.set_min_sidebar_width(264.0);
+        split_view.set_max_sidebar_width(304.0);
+        split_view.set_sidebar_width_fraction(0.25);
         split_view.set_sidebar(Some(&sidebar));
 
         let header = adw::HeaderBar::new();
@@ -330,6 +332,7 @@ impl MainWindow {
         *self.imp().space_revealer.borrow_mut() = Some(space_revealer);
         *self.imp().space_progress.borrow_mut() = Some(space_progress);
         *self.imp().space_label.borrow_mut() = Some(space_label);
+        *self.imp().space_free_label.borrow_mut() = Some(space_free_label);
 
         let initial_page = std::env::var("ANDUINOS_BTRFS_SNAPSHOTS_MANAGER_INITIAL_PAGE")
             .ok()
@@ -347,6 +350,7 @@ impl MainWindow {
         gtk::Box,
         gtk::Revealer,
         gtk::ProgressBar,
+        gtk::Label,
         gtk::Label,
         gtk::ListBox,
         HashMap<&'static str, gtk::ListBoxRow>,
@@ -383,19 +387,27 @@ impl MainWindow {
         brand_box.set_margin_end(6);
         let app_icon = gtk::Image::from_icon_name(crate::application::APP_ID);
         app_icon.set_pixel_size(32);
-        let title_col = gtk::Box::new(gtk::Orientation::Vertical, 1);
+        app_icon.set_valign(gtk::Align::Center);
+        let title_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
         title_col.set_valign(gtk::Align::Center);
+        title_col.set_hexpand(true);
         let brand_title = gtk::Label::new(Some(&tr("Disk Snapshots Manager")));
         brand_title.add_css_class("heading");
         brand_title.add_css_class("bsm-sidebar-title");
         brand_title.set_halign(gtk::Align::Start);
-        brand_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        let brand_sub = gtk::Label::new(Some(&tr("System Recovery")));
+        brand_title.set_xalign(0.0);
+        brand_title.set_wrap(true);
+        brand_title.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        brand_title.set_lines(2);
+        let brand_sub = gtk::Label::new(Some(&tr("AnduinOS Time Machine")));
         brand_sub.add_css_class("dim-label");
         brand_sub.add_css_class("caption");
         brand_sub.add_css_class("bsm-sidebar-subtitle");
         brand_sub.set_halign(gtk::Align::Start);
-        brand_sub.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        brand_sub.set_xalign(0.0);
+        brand_sub.set_wrap(true);
+        brand_sub.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        brand_sub.set_lines(2);
         title_col.append(&brand_title);
         title_col.append(&brand_sub);
         brand_box.append(&app_icon);
@@ -503,14 +515,23 @@ impl MainWindow {
         space_header.append(&space_title);
         let space_progress = gtk::ProgressBar::new();
         space_progress.set_hexpand(true);
+        let space_meta = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let space_label = gtk::Label::new(None);
         space_label.add_css_class("dim-label");
         space_label.add_css_class("caption");
         space_label.add_css_class("bsm-space-value");
         space_label.set_halign(gtk::Align::Start);
+        space_label.set_hexpand(true);
+        let space_free_label = gtk::Label::new(None);
+        space_free_label.add_css_class("dim-label");
+        space_free_label.add_css_class("caption");
+        space_free_label.add_css_class("bsm-space-value");
+        space_free_label.set_halign(gtk::Align::End);
+        space_meta.append(&space_label);
+        space_meta.append(&space_free_label);
         space_inner.append(&space_header);
         space_inner.append(&space_progress);
-        space_inner.append(&space_label);
+        space_inner.append(&space_meta);
         space_card.append(&space_inner);
 
         let space_revealer = gtk::Revealer::new();
@@ -523,6 +544,7 @@ impl MainWindow {
             space_revealer,
             space_progress,
             space_label,
+            space_free_label,
             nav_list,
             nav_rows,
         )
@@ -575,6 +597,31 @@ impl MainWindow {
             }
         });
         self.add_action(&open_automation);
+
+        let open_disk = gio::SimpleAction::new("open-disk", None);
+        let weak = self.downgrade();
+        open_disk.connect_activate(move |_, _| {
+            if let Some(window) = weak.upgrade() {
+                window.navigate("disk");
+            }
+        });
+        self.add_action(&open_disk);
+
+        let open_snapshots = gio::SimpleAction::new(
+            "open-snapshots",
+            Some(glib::VariantTy::STRING),
+        );
+        let weak = self.downgrade();
+        open_snapshots.connect_activate(move |_, parameter| {
+            if let Some(window) = weak.upgrade() {
+                let target = match parameter.and_then(|v| v.get::<String>()).as_deref() {
+                    Some("home") => "home",
+                    _ => "system",
+                };
+                window.navigate(target);
+            }
+        });
+        self.add_action(&open_snapshots);
 
         let close = gio::SimpleAction::new("close", None);
         let weak = self.downgrade();
@@ -657,6 +704,9 @@ impl MainWindow {
             match result {
                 Ok((total, available)) if total > 0 => {
                     let used = total.saturating_sub(available);
+                    let free_percent = ((available as f64 / total as f64) * 100.0)
+                        .round()
+                        .clamp(0.0, 100.0) as u64;
                     let available_tooltip = trf(
                         "{0} available",
                         &[&snapshots_manager_common::format_bytes(available)],
@@ -670,6 +720,9 @@ impl MainWindow {
                             snapshots_manager_common::format_bytes(used),
                             snapshots_manager_common::format_bytes(total)
                         ));
+                    }
+                    if let Some(free_label) = window.imp().space_free_label.borrow().as_ref() {
+                        free_label.set_label(&trf("{0}% free", &[&free_percent.to_string()]));
                     }
                     if let Some(revealer) = window.imp().space_revealer.borrow().as_ref() {
                         if let Some(space_card) = revealer.child() {

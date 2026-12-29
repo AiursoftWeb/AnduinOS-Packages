@@ -546,6 +546,111 @@ window.bsm-window.bsm-light button.bsm-btn-warning:hover {
   border-radius: 999px;
   background-color: #10b981;
 }
+
+/* Wave 3: Main window date groups, snapshot row hierarchy, capsules, and status strips */
+.bsm-group-heading {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.bsm-snap-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bsm-snap-icon-well {
+  border-radius: 10px;
+  background-color: var(--bsm-well-bg);
+  border: 1px solid var(--bsm-well-border);
+}
+
+.bsm-snap-icon-ready {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.30);
+  color: #34d399;
+}
+
+window.bsm-window.bsm-light .bsm-snap-icon-ready {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #047857;
+}
+
+.bsm-snap-icon-pinned {
+  background-color: color-mix(in srgb, var(--bsm-accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--bsm-accent) 32%, transparent);
+  color: #93c5fd;
+}
+
+window.bsm-window.bsm-light .bsm-snap-icon-pinned {
+  background-color: color-mix(in srgb, var(--bsm-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--bsm-accent) 28%, transparent);
+  color: #1d4ed8;
+}
+
+.bsm-snap-icon-factory,
+.bsm-snap-icon-warn {
+  background-color: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.32);
+  color: #fbbf24;
+}
+
+window.bsm-window.bsm-light .bsm-snap-icon-factory,
+window.bsm-window.bsm-light .bsm-snap-icon-warn {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.30);
+  color: #b45309;
+}
+
+.bsm-snap-icon-error {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.34);
+  color: #f87171;
+}
+
+window.bsm-window.bsm-light .bsm-snap-icon-error {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(220, 38, 38, 0.30);
+  color: #b91c1c;
+}
+
+.bsm-badge-amber {
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.36);
+  color: #fcd34d;
+}
+
+window.bsm-window.bsm-light .bsm-badge-amber {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(217, 119, 6, 0.30);
+  color: #92400e;
+}
+
+.bsm-status-strip {
+  background-color: var(--bsm-surface);
+  border: 1px solid var(--bsm-surface-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: var(--bsm-glint);
+}
+
+.bsm-status-strip-warn {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.34);
+}
+
+window.bsm-window.bsm-light .bsm-status-strip-warn {
+  background-color: rgba(245, 158, 11, 0.10);
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+.bsm-row-action-btn {
+  min-height: 30px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
 "#;
 
 pub fn install_css() {
