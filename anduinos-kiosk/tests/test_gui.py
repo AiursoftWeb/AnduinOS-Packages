@@ -72,8 +72,9 @@ class KioskGuiTests(unittest.TestCase):
             self.assertTrue(win._nav_list.has_css_class("navigation-sidebar"))
             self.assertEqual(len(win._nav_rows), len(WIZARD_STAGES))
             self.assertEqual(len(WIZARD_STAGES), 5)
-            self.assertEqual(len(win._preset_buttons), 5)
+            self.assertEqual(len(win._preset_buttons), 4)
             self.assertEqual(len(win._launch_buttons), 8)
+            self.assertTrue(win._preset_buttons[win.cfg.preset].has_css_class("is-selected"))
 
             # Dark / Light dynamic theme classes
             win._sync_color_scheme(force_dark=True)
@@ -88,14 +89,24 @@ class KioskGuiTests(unittest.TestCase):
             self.assertEqual(win._step_index, 1)
             self.assertTrue(win._nav_icons[0].has_css_class("is-done"))
 
-            # Selecting Gaming Console keeps advanced drawers collapsed & configures desktop+once
+            # Selecting Gaming Console keeps collapsed drawers collapsed & configures desktop+once+normal sleep
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
             self.assertEqual(win.cfg.storage.system_protection, "none")
             self.assertEqual(win.cfg.session, "desktop")
             self.assertEqual(win.cfg.launch_mode, "once")
+            self.assertFalse(win.cfg.power.inhibit_idle_ac)
             self.assertFalse(win._adv_expander.get_expanded())
             self.assertFalse(win._primitives_expander.get_expanded())
             self.assertTrue(win._preset_buttons["gaming_console"].has_css_class("is-selected"))
+
+            # Manually expanding the advanced drawer MUST NOT auto-collapse when comparing presets
+            win._adv_expander.set_expanded(True)
+            win._on_select_preset(win._preset_buttons["digital_signage"], "digital_signage")
+            self.assertTrue(win._adv_expander.get_expanded())
+            win._on_select_preset(win._preset_buttons["public_terminal"], "public_terminal")
+            self.assertTrue(win._adv_expander.get_expanded())
+            self.assertEqual(win.cfg.storage.system_protection, "overlayfs")
+            self.assertTrue(win.cfg.storage.rollback_home)
 
             # Selecting Advanced Mode automatically expands BOTH storage and primitive drawers & picks custom card
             win._on_select_preset(win._preset_buttons["advanced"], "advanced")
@@ -169,12 +180,14 @@ class KioskGuiTests(unittest.TestCase):
 
     def test_sleep_policy_combo_hides_battery_option_on_desktops(self) -> None:
         app = self._make_app(bypass_payment=True)
-        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to never
+        # Desktop without battery -> only 2 options (normal, never), gaming_console maps to normal
         with mock.patch("anduinos_kiosk.gui.is_kiosk_active", return_value=False), \
              mock.patch("anduinos_kiosk.gui.has_battery", return_value=False):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertEqual(win._sleep_policy_keys, ["normal", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "normal")
+            win._on_select_preset(win._preset_buttons["digital_signage"], "digital_signage")
             self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "never")
             win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("normal"))
             cfg = win._collect_cfg_from_ui(require_pw=False)
@@ -188,7 +201,8 @@ class KioskGuiTests(unittest.TestCase):
             win = KioskWindow(app, bypass_payment=True, force_active_view=False)
             self.assertEqual(win._sleep_policy_keys, ["normal", "ac_only", "never"])
             win._on_select_preset(win._preset_buttons["gaming_console"], "gaming_console")
-            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "ac_only")
+            self.assertEqual(win._sleep_policy_keys[win._sleep_policy_combo.get_selected()], "normal")
+            win._sleep_policy_combo.set_selected(win._sleep_policy_keys.index("ac_only"))
             cfg = win._collect_cfg_from_ui(require_pw=False)
             self.assertTrue(cfg.power.inhibit_idle_ac)
             self.assertTrue(cfg.power.allow_battery_sleep)

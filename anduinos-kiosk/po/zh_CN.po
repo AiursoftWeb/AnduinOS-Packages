@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-kiosk 2.1.0\n"
 "Report-Msgid-Bugs-To: anduin@aiursoft.com\n"
-"POT-Creation-Date: 2026-12-29 05:27+0000\n"
+"POT-Creation-Date: 2026-12-29 05:48+0000\n"
 "PO-Revision-Date: 2026-12-28 16:35+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: Chinese (Simplified) <zh_CN@li.org>\n"
@@ -26,47 +26,47 @@ msgstr "ANDUINOS 2 PRO · KIOSK"
 msgid "Account & Launch"
 msgstr "账户与启动"
 
-#: src/anduinos_kiosk/gui.py:1601
+#: src/anduinos_kiosk/gui.py:1597
 #, no-python-format
 msgid "Account Isolation, Exit Password & Launch"
 msgstr "账户隔离、退出密码与启动"
 
-#: src/anduinos_kiosk/gui.py:663
+#: src/anduinos_kiosk/gui.py:657
 #, no-python-format
 msgid "Active Kiosk Session"
 msgstr "当前 Kiosk 会话"
 
-#: src/anduinos_kiosk/gui.py:403
+#: src/anduinos_kiosk/gui.py:397
 #, no-python-format
-msgid "Advanced Mode"
-msgstr "高级模式"
+msgid "Advanced Custom"
+msgstr "高级自定义"
 
-#: src/anduinos_kiosk/gui.py:1156
+#: src/anduinos_kiosk/gui.py:1146
 #, no-python-format
 msgid "Advanced Storage Protection and Power Policy"
 msgstr "高级存储保护与电源策略"
 
-#: src/anduinos_kiosk/gui.py:1539
+#: src/anduinos_kiosk/gui.py:1535
 #, no-python-format
 msgid "Advanced: Execution Primitives"
 msgstr "高级：执行原语"
 
-#: src/anduinos_kiosk/gui.py:2023
+#: src/anduinos_kiosk/gui.py:2021
 #, no-python-format
 msgid "All Files"
 msgstr "所有文件"
 
-#: src/anduinos_kiosk/gui.py:986
+#: src/anduinos_kiosk/gui.py:980
 #, no-python-format
 msgid "All locks run in RAM; exit restores everything untouched"
 msgstr "限制仅在内存中运行，退出即原样恢复"
 
-#: src/anduinos_kiosk/gui.py:618 src/anduinos_kiosk/gui.py:951
+#: src/anduinos_kiosk/gui.py:612 src/anduinos_kiosk/gui.py:945
 #, no-python-format
 msgid "AnduinOS 2 Pro"
 msgstr "AnduinOS 2 Pro"
 
-#: src/anduinos_kiosk/gui.py:622
+#: src/anduinos_kiosk/gui.py:616
 #, no-python-format
 msgid "AnduinOS 2 Pro Required"
 msgstr "需要 AnduinOS 2 Pro"
@@ -80,32 +80,32 @@ msgstr ""
 "需要激活 AnduinOS 2 Pro 才能配置 Kiosk 模式。请打开“关于 AnduinOS”（aosver）"
 "进行激活。"
 
-#: src/anduinos_kiosk/gui.py:860
+#: src/anduinos_kiosk/gui.py:854
 #, no-python-format
 msgid "AnduinOS 2 Pro · Kiosk Mode"
 msgstr "AnduinOS 2 Pro · Kiosk 模式"
 
-#: src/anduinos_kiosk/gui.py:1481
+#: src/anduinos_kiosk/gui.py:1477
 #, no-python-format
 msgid "Application Settings"
 msgstr "应用程序设置"
 
-#: src/anduinos_kiosk/gui.py:2179
+#: src/anduinos_kiosk/gui.py:2177
 #, no-python-format
 msgid "At least 4 characters required"
 msgstr "至少需要 4 个字符"
 
-#: src/anduinos_kiosk/gui.py:1407
+#: src/anduinos_kiosk/gui.py:1397
 #, no-python-format
 msgid "Auto-Maximize Webpage Video"
 msgstr "自动铺满网页视频"
 
-#: src/anduinos_kiosk/gui.py:1465
+#: src/anduinos_kiosk/gui.py:1461
 #, no-python-format
 msgid "Auto-advance interval (0 keeps built-in timings)"
 msgstr "自动翻页间隔（设为 0 则沿用文件内置计时）"
 
-#: src/anduinos_kiosk/gui.py:1523
+#: src/anduinos_kiosk/gui.py:1519
 #, no-python-format
 msgid ""
 "Auto-logs into a clean restricted GNOME desktop under the dedicated non-sudo "
@@ -117,12 +117,12 @@ msgstr "使用专用非 sudo 账户自动登录到干净受限的 GNOME 桌面"
 msgid "Auto-looping PowerPoint / ODP"
 msgstr "自动循环 PowerPoint / ODP"
 
-#: src/anduinos_kiosk/gui.py:1157
+#: src/anduinos_kiosk/gui.py:1147
 #, no-python-format
 msgid "Automatically configured by your selected preset — expand to customize"
 msgstr "已根据所选预设自动配置 —— 展开可自定义"
 
-#: src/anduinos_kiosk/gui.py:905
+#: src/anduinos_kiosk/gui.py:899
 #, no-python-format
 msgid "Back"
 msgstr "上一步"
@@ -132,7 +132,7 @@ msgstr "上一步"
 msgid "Background audio playback"
 msgstr "后台音频循环播放"
 
-#: src/anduinos_kiosk/gui.py:963
+#: src/anduinos_kiosk/gui.py:957
 #, no-python-format
 msgid ""
 "Boot directly into your chosen web dashboard, live TV, video signage, game "
@@ -142,22 +142,22 @@ msgstr ""
 "开机直接进入选定的网页仪表盘、电视直播、视频看板、游戏主机、模拟驾驶舱或公共"
 "终端，同时不会永久更改您的日常桌面。随时按 Ctrl+Shift+F9 即可返回。"
 
-#: src/anduinos_kiosk/gui.py:1425
+#: src/anduinos_kiosk/gui.py:1421
 #, no-python-format
 msgid "Browse Folder…"
 msgstr "浏览文件夹…"
 
-#: src/anduinos_kiosk/gui.py:1457
+#: src/anduinos_kiosk/gui.py:1453
 #, no-python-format
 msgid "Browse Presentation File…"
 msgstr "浏览演示文稿文件…"
 
-#: src/anduinos_kiosk/gui.py:704
+#: src/anduinos_kiosk/gui.py:698
 #, no-python-format
 msgid "Btrfs System Golden Snapshot Rollback"
 msgstr "Btrfs 系统黄金快照回滚"
 
-#: src/anduinos_kiosk/gui.py:2219
+#: src/anduinos_kiosk/gui.py:2217
 #, no-python-format
 msgid "Btrfs System Snapshot Rollback"
 msgstr "Btrfs 系统快照回滚"
@@ -167,12 +167,12 @@ msgstr "Btrfs 系统快照回滚"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/anduinos_kiosk/gui.py:1673
+#: src/anduinos_kiosk/gui.py:1669
 #, no-python-format
 msgid "Choose Avatar"
 msgstr "选择头像"
 
-#: src/anduinos_kiosk/gui.py:1048
+#: src/anduinos_kiosk/gui.py:1042
 #, no-python-format
 msgid "Choose Protection & Operating Mode"
 msgstr "选择保护与运行模式"
@@ -182,27 +182,27 @@ msgstr "选择保护与运行模式"
 msgid "Clean restricted GNOME"
 msgstr "纯净受限 GNOME"
 
-#: src/anduinos_kiosk/gui.py:1562
+#: src/anduinos_kiosk/gui.py:1558
 #, no-python-format
 msgid "Command Lifecycle"
 msgstr "命令生命周期"
 
-#: src/anduinos_kiosk/gui.py:1578
+#: src/anduinos_kiosk/gui.py:1574
 #, no-python-format
 msgid "Command to Execute"
 msgstr "要执行的命令"
 
-#: src/anduinos_kiosk/gui.py:2268
+#: src/anduinos_kiosk/gui.py:2266
 #, no-python-format
 msgid "Completed"
 msgstr "已完成"
 
-#: src/anduinos_kiosk/gui.py:1709
+#: src/anduinos_kiosk/gui.py:1705
 #, no-python-format
 msgid "Confirm Exit Password"
 msgstr "确认退出密码"
 
-#: src/anduinos_kiosk/gui.py:1699 src/anduinos_kiosk/gui.py:2254
+#: src/anduinos_kiosk/gui.py:1695 src/anduinos_kiosk/gui.py:2252
 #, no-python-format
 msgid ""
 "Connect a keyboard to exit — press Ctrl+Shift+F9 anytime and enter this "
@@ -210,7 +210,7 @@ msgid ""
 msgstr ""
 "退出需要连接键盘 —— 随时按 Ctrl+Shift+F9 并输入此密码即可返回日常桌面。"
 
-#: src/anduinos_kiosk/gui.py:2078
+#: src/anduinos_kiosk/gui.py:2076
 #, no-python-format
 msgid "Could not create user."
 msgstr "无法创建用户。"
@@ -220,27 +220,27 @@ msgstr "无法创建用户。"
 msgid "Could not reach Kiosk exit service"
 msgstr "无法连接到 Kiosk 退出服务"
 
-#: src/anduinos_kiosk/gui.py:1686
+#: src/anduinos_kiosk/gui.py:1682
 #, no-python-format
 msgid "Create Non-Sudo User"
 msgstr "创建非 sudo 用户"
 
-#: src/anduinos_kiosk/gui.py:1626
+#: src/anduinos_kiosk/gui.py:1622
 #, no-python-format
 msgid "Create a New Passwordless Kiosk User"
 msgstr "新建无登录密码的 Kiosk 用户"
 
-#: src/anduinos_kiosk/gui.py:2074
+#: src/anduinos_kiosk/gui.py:2072
 #, no-python-format, python-brace-format
 msgid "Created non-sudo user '{u}'."
 msgstr "已创建非 sudo 用户“{u}”。"
 
-#: src/anduinos_kiosk/gui.py:686
+#: src/anduinos_kiosk/gui.py:680
 #, no-python-format
 msgid "Current Kiosk Configuration"
 msgstr "当前 Kiosk 配置"
 
-#: src/anduinos_kiosk/gui.py:2274
+#: src/anduinos_kiosk/gui.py:2272
 #, no-python-format
 msgid "Current step"
 msgstr "当前步骤"
@@ -250,52 +250,66 @@ msgstr "当前步骤"
 msgid "Custom Command"
 msgstr "自定义命令"
 
-#: src/anduinos_kiosk/gui.py:1618
+#: src/anduinos_kiosk/gui.py:1614
 #, no-python-format
 msgid "Dedicated Non-Sudo Kiosk User"
 msgstr "专用非 sudo Kiosk 用户"
 
-#: src/anduinos_kiosk/gui.py:712
+#: src/anduinos_kiosk/gui.py:706
 #, no-python-format
 msgid "Dedicated User"
 msgstr "专用用户"
 
-#: src/anduinos_kiosk/gui.py:1546
+#: src/anduinos_kiosk/gui.py:1542
 #, no-python-format
 msgid "Desktop Environment"
 msgstr "桌面环境"
 
-#: src/anduinos_kiosk/gui.py:1570 src/anduinos_kiosk/gui.py:1729
+#: src/anduinos_kiosk/gui.py:1566 src/anduinos_kiosk/gui.py:1725
 #, no-python-format
 msgid "Desktop Only"
 msgstr "仅桌面"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Disabled (Logins Preserved)"
 msgstr "已禁用（保留登录状态）"
 
-#: src/anduinos_kiosk/gui.py:1634
+#: src/anduinos_kiosk/gui.py:394
+#, no-python-format
+msgid "Discard Data"
+msgstr "数据丢弃"
+
+#: src/anduinos_kiosk/gui.py:386
+#, no-python-format
+msgid ""
+"Disk locked (zero writes) while keeping user data & logins. Never sleeps; "
+"safe to unplug anytime."
+msgstr ""
+"硬盘锁定不再写入，但保留用户数据与浏览器登录，禁止睡眠。适合电视、仪表盘、循"
+"环视频、相册与广告牌，随时可拔插头。"
+
+#: src/anduinos_kiosk/gui.py:1630
 #, no-python-format
 msgid "Display Name (e.g. Kiosk Display)"
 msgstr "显示名称（例如 Kiosk Display）"
 
-#: src/anduinos_kiosk/gui.py:1433
+#: src/anduinos_kiosk/gui.py:1429
 #, no-python-format
 msgid "Display duration for each image in slideshow mode"
 msgstr "幻灯片模式下每张图片的显示时长"
 
-#: src/anduinos_kiosk/gui.py:919
+#: src/anduinos_kiosk/gui.py:913
 #, no-python-format
 msgid "Enable Kiosk Mode & Reboot"
 msgstr "启用 Kiosk 模式并重启"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Enabled"
 msgstr "已启用"
 
-#: src/anduinos_kiosk/gui.py:722
+#: src/anduinos_kiosk/gui.py:716
 #, no-python-format
 msgid "Enter Kiosk exit password"
 msgstr "输入 Kiosk 退出密码"
@@ -307,7 +321,7 @@ msgid ""
 "the normal desktop."
 msgstr "输入 Kiosk 退出密码以禁用 Kiosk 模式，并干净重启回到正常桌面。"
 
-#: src/anduinos_kiosk/gui.py:678
+#: src/anduinos_kiosk/gui.py:672
 #, no-python-format
 msgid ""
 "Enter your Kiosk exit password below to disable Kiosk Mode and reboot "
@@ -315,12 +329,12 @@ msgid ""
 msgstr ""
 "在下方输入您的 Kiosk 退出密码以禁用 Kiosk 模式，并干净重启回到正常桌面。"
 
-#: src/anduinos_kiosk/gui.py:711
+#: src/anduinos_kiosk/gui.py:705
 #, no-python-format
 msgid "Execution Mode"
 msgstr "执行模式"
 
-#: src/anduinos_kiosk/gui.py:736
+#: src/anduinos_kiosk/gui.py:730
 #, no-python-format
 msgid "Exit & Reconfigure"
 msgstr "退出并重新配置"
@@ -330,7 +344,7 @@ msgstr "退出并重新配置"
 msgid "Exit AnduinOS Kiosk Mode"
 msgstr "退出 AnduinOS Kiosk 模式"
 
-#: src/anduinos_kiosk/gui.py:1003
+#: src/anduinos_kiosk/gui.py:997
 #, no-python-format
 msgid "Exit Anytime"
 msgstr "随时安全退出"
@@ -345,43 +359,43 @@ msgstr "退出 Kiosk 并重启"
 msgid "Exit Kiosk Mode"
 msgstr "退出 Kiosk 模式"
 
-#: src/anduinos_kiosk/gui.py:732
+#: src/anduinos_kiosk/gui.py:726
 #, no-python-format
 msgid "Exit Kiosk Mode & Reboot"
 msgstr "退出 Kiosk 模式并重启"
 
-#: src/anduinos_kiosk/gui.py:1702
+#: src/anduinos_kiosk/gui.py:1698
 #, no-python-format
 msgid "Exit Password (at least 4 characters)"
 msgstr "退出密码（至少 4 个字符）"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2231
 #, no-python-format
 msgid "Exit password ready"
 msgstr "退出密码已就绪"
 
-#: src/anduinos_kiosk/gui.py:2151 src/anduinos_kiosk/gui.py:2194
+#: src/anduinos_kiosk/gui.py:2149 src/anduinos_kiosk/gui.py:2192
 #, no-python-format
 msgid "Exit passwords do not match."
 msgstr "两次输入的退出密码不一致。"
 
-#: src/anduinos_kiosk/gui.py:2376
+#: src/anduinos_kiosk/gui.py:2374
 #, no-python-format
 msgid "Failed to enable Kiosk Mode."
 msgstr "启用 Kiosk 模式失败。"
 
-#: src/anduinos_kiosk/gui.py:758
+#: src/anduinos_kiosk/gui.py:752
 #, no-python-format
 msgid "Failed to exit Kiosk Mode."
 msgstr "退出 Kiosk 模式失败。"
 
-#: src/anduinos_kiosk/gui.py:1408
+#: src/anduinos_kiosk/gui.py:1399
 #, no-python-format
 msgid ""
 "Fill the entire screen with the video player (ideal for live TV & streaming)"
 msgstr "自动将网页视频铺满全屏（适合电视直播与流媒体）"
 
-#: src/anduinos_kiosk/gui.py:1386
+#: src/anduinos_kiosk/gui.py:1376
 #, no-python-format
 msgid "Firefox preinstalled; Chrome / Chromium via Flatpak"
 msgstr "已预装 Firefox；Chrome / Chromium 走 Flatpak 安装"
@@ -391,20 +405,15 @@ msgstr "已预装 Firefox；Chrome / Chromium 走 Flatpak 安装"
 msgid "Firefox, Chrome or Chromium"
 msgstr "Firefox / Chrome / Chromium"
 
-#: src/anduinos_kiosk/gui.py:406
+#: src/anduinos_kiosk/gui.py:400
 #, no-python-format
 msgid "Full Control"
 msgstr "完全控制"
 
-#: src/anduinos_kiosk/gui.py:1553 src/anduinos_kiosk/gui.py:1725
+#: src/anduinos_kiosk/gui.py:1549 src/anduinos_kiosk/gui.py:1721
 #, no-python-format
 msgid "Full Desktop"
 msgstr "完整桌面"
-
-#: src/anduinos_kiosk/gui.py:404
-#, no-python-format
-msgid "Full control over snapshots, OverlayFS, power & custom commands"
-msgstr "全面控制快照、OverlayFS、电源策略与自定义命令"
 
 #: src/anduinos_kiosk/gui.py:324
 #, no-python-format
@@ -413,25 +422,20 @@ msgstr "全屏 mpv 播放列表"
 
 #: src/anduinos_kiosk/gui.py:379
 #, no-python-format
-msgid "Gaming Device"
-msgstr "专属游戏设备"
+msgid "Gaming, Media & App Console"
+msgstr "专属游戏、影音、应用主机"
 
-#: src/anduinos_kiosk/gui.py:1257
+#: src/anduinos_kiosk/gui.py:1247
 #, no-python-format
 msgid "Hide — □ × buttons, hot corners, and overview via RAM overlay"
 msgstr "通过内存叠加层隐藏 — □ × 按钮、触发角与活动概览"
 
-#: src/anduinos_kiosk/gui.py:386
-#, no-python-format
-msgid "Home Assistant & Grafana"
-msgstr "Home Assistant 与 Grafana"
-
-#: src/anduinos_kiosk/gui.py:1197
+#: src/anduinos_kiosk/gui.py:1187
 #, no-python-format
 msgid "Home Data Policy"
 msgstr "主目录数据策略"
 
-#: src/anduinos_kiosk/gui.py:714
+#: src/anduinos_kiosk/gui.py:708
 #, no-python-format
 msgid "Home Rollback"
 msgstr "主目录回滚"
@@ -441,89 +445,88 @@ msgstr "主目录回滚"
 msgid "Incorrect exit password."
 msgstr "退出密码错误。"
 
-#: src/anduinos_kiosk/gui.py:1540
+#: src/anduinos_kiosk/gui.py:1536
 #, no-python-format
 msgid "Inspect or customize the exact session shell, command, and lifecycle"
 msgstr "查看或自定义会话外壳、执行命令与生命周期"
 
-#: src/anduinos_kiosk/gui.py:1953
+#: src/anduinos_kiosk/gui.py:1951
 #, no-python-format
 msgid "Install Required Software?"
 msgstr "安装所需软件？"
 
-#: src/anduinos_kiosk/gui.py:1984
+#: src/anduinos_kiosk/gui.py:1982
 #, no-python-format
 msgid "Installation failed."
 msgstr "安装失败。"
 
-#: src/anduinos_kiosk/gui.py:1483
+#: src/anduinos_kiosk/gui.py:1479
 #, no-python-format
 msgid "Installed Application"
 msgstr "已安装的应用程序"
 
-#: src/anduinos_kiosk/gui.py:1975
+#: src/anduinos_kiosk/gui.py:1973
 #, no-python-format, python-brace-format
 msgid "Installing {name}…"
 msgstr "正在安装 {name}…"
 
-#: src/anduinos_kiosk/gui.py:997
+#: src/anduinos_kiosk/gui.py:991
 #, no-python-format
 msgid "Isolated Non-Sudo Account"
 msgstr "独立非 sudo 隔离"
 
-#: src/anduinos_kiosk/gui.py:1568 src/anduinos_kiosk/gui.py:1727
+#: src/anduinos_kiosk/gui.py:1564 src/anduinos_kiosk/gui.py:1723
 #, no-python-format
 msgid "Keep Alive"
 msgstr "保持运行"
 
 #: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
-#: src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Keep Data"
 msgstr "保留数据"
 
-#: src/anduinos_kiosk/gui.py:1202
+#: src/anduinos_kiosk/gui.py:1192
 #, no-python-format
 msgid "Keep personal files and logins (Recommended)"
 msgstr "保留文件与登录"
 
-#: src/anduinos_kiosk/gui.py:663
+#: src/anduinos_kiosk/gui.py:657
 #, no-python-format
 msgid "Kiosk Enabled (Bypassed)"
 msgstr "Kiosk 已启用（已临时旁路）"
 
-#: src/anduinos_kiosk/gui.py:1697
+#: src/anduinos_kiosk/gui.py:1693
 #, no-python-format
 msgid "Kiosk Exit Password"
 msgstr "Kiosk 退出密码"
 
-#: src/anduinos_kiosk/gui.py:1552 src/anduinos_kiosk/gui.py:1725
+#: src/anduinos_kiosk/gui.py:1548 src/anduinos_kiosk/gui.py:1721
 #, no-python-format
 msgid "Kiosk Fullscreen"
 msgstr "Kiosk 全屏"
 
-#: src/anduinos_kiosk/gui.py:505 src/anduinos_kiosk/gui.py:555
-#: src/anduinos_kiosk/gui.py:816
+#: src/anduinos_kiosk/gui.py:499 src/anduinos_kiosk/gui.py:549
+#: src/anduinos_kiosk/gui.py:810
 #, no-python-format
 msgid "Kiosk Mode"
 msgstr "Kiosk 模式"
 
-#: src/anduinos_kiosk/gui.py:669
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Kiosk Mode Enabled (Bypassed)"
 msgstr "Kiosk 模式已启用（已临时旁路）"
 
-#: src/anduinos_kiosk/gui.py:669
+#: src/anduinos_kiosk/gui.py:663
 #, no-python-format
 msgid "Kiosk Mode Is Active"
 msgstr "Kiosk 模式运行中"
 
-#: src/anduinos_kiosk/gui.py:754
+#: src/anduinos_kiosk/gui.py:748
 #, no-python-format
 msgid "Kiosk Mode disabled. Rebooting…"
 msgstr "已禁用 Kiosk 模式。正在重启…"
 
-#: src/anduinos_kiosk/gui.py:2373
+#: src/anduinos_kiosk/gui.py:2371
 #, no-python-format
 msgid "Kiosk Mode enabled! Rebooting…"
 msgstr "已启用 Kiosk 模式！正在重启…"
@@ -538,7 +541,7 @@ msgstr "Kiosk 退出密码"
 msgid "Launch Details"
 msgstr "启动详情"
 
-#: src/anduinos_kiosk/gui.py:1489
+#: src/anduinos_kiosk/gui.py:1485
 #, no-python-format
 msgid "Launch Steam in Big Picture Mode (-tenfoot)"
 msgstr "以大屏幕模式启动 Steam（-tenfoot）"
@@ -548,32 +551,28 @@ msgstr "以大屏幕模式启动 Steam（-tenfoot）"
 msgid "Launch Type"
 msgstr "启动类型"
 
-#: src/anduinos_kiosk/gui.py:398
+#: src/anduinos_kiosk/gui.py:1412
 #, no-python-format
-msgid "Libraries & classrooms"
-msgstr "图书馆与教室"
+msgid "Local Media Folder (recursive, e.g. /home/kiosk/Videos)"
+msgstr "本地媒体文件夹路径（自动递归子文件夹，例如 /home/kiosk/Videos）"
 
-#: src/anduinos_kiosk/gui.py:392
-#, no-python-format
-msgid "Live TV, looping videos & menus"
-msgstr "电视直播、循环视频与电子菜单"
-
-#: src/anduinos_kiosk/gui.py:1418
-#, no-python-format
-msgid "Local Media Folder Path (e.g. /home/kiosk/Videos)"
-msgstr "本地媒体文件夹路径（例如 /home/kiosk/Videos）"
-
-#: src/anduinos_kiosk/gui.py:1256
+#: src/anduinos_kiosk/gui.py:1246
 #, no-python-format
 msgid "Lock Window Buttons and Desktop Gestures"
 msgstr "锁定窗口按钮与桌面手势"
 
-#: src/anduinos_kiosk/gui.py:1472
+#: src/anduinos_kiosk/gui.py:1468
 #, no-python-format
 msgid "Loop Continuously"
 msgstr "无限循环播放"
 
-#: src/anduinos_kiosk/gui.py:1417
+#: src/anduinos_kiosk/gui.py:398
+#, no-python-format
+msgid ""
+"Manually tune snapshots, OverlayFS, sleep policy & custom launch commands."
+msgstr "自主调整快照、OverlayFS、休眠策略与自定义启动命令。"
+
+#: src/anduinos_kiosk/gui.py:1408
 #, no-python-format
 msgid "Media Playback Settings (mpv)"
 msgstr "媒体播放设置（mpv）"
@@ -583,139 +582,143 @@ msgstr "媒体播放设置（mpv）"
 msgid "Music Loop"
 msgstr "循环播放音乐"
 
-#: src/anduinos_kiosk/gui.py:985
+#: src/anduinos_kiosk/gui.py:979
 #, no-python-format
 msgid "Never Alters Your Desktop"
 msgstr "零改动原桌面"
 
-#: src/anduinos_kiosk/gui.py:394 src/anduinos_kiosk/gui.py:400
+#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
 msgid "Never Sleep"
-msgstr "禁止休眠"
+msgstr "永不睡眠"
 
-#: src/anduinos_kiosk/gui.py:1229 src/anduinos_kiosk/gui.py:1234
+#: src/anduinos_kiosk/gui.py:1219 src/anduinos_kiosk/gui.py:1224
 #, no-python-format
 msgid "Never sleep"
 msgstr "禁止睡眠"
 
-#: src/anduinos_kiosk/gui.py:913
+#: src/anduinos_kiosk/gui.py:907
 #, no-python-format
 msgid "Next"
 msgstr "下一步"
 
-#: src/anduinos_kiosk/gui.py:1958
+#: src/anduinos_kiosk/gui.py:1956
 #, no-python-format
 msgid "No"
 msgstr "否"
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:388
-#, no-python-format
-msgid "No AC Sleep"
-msgstr "插电不休眠"
-
-#: src/anduinos_kiosk/gui.py:1484
+#: src/anduinos_kiosk/gui.py:1480
 #, no-python-format
 msgid "No GUI apps found"
 msgstr "未找到图形界面应用"
 
-#: src/anduinos_kiosk/gui.py:1510
+#: src/anduinos_kiosk/gui.py:380
+#, no-python-format
+msgid ""
+"No disk locking. Auto-logs into a low-privilege user and launches your app; "
+"normal sleep works."
+msgstr ""
+"完全不锁盘。开机自动登录低权限用户并启动应用，电脑仍可正常睡眠。适合专属游戏"
+"机、影音主机。"
+
+#: src/anduinos_kiosk/gui.py:1506
 #, no-python-format
 msgid ""
 "No extra settings needed — click Next to configure your account and exit "
 "password."
 msgstr "无需额外设置，请点击“下一步”配置账户与退出密码。"
 
-#: src/anduinos_kiosk/gui.py:2228
+#: src/anduinos_kiosk/gui.py:2226
 #, no-python-format
 msgid "No snapshots needed"
 msgstr "无需创建快照"
 
-#: src/anduinos_kiosk/gui.py:1227 src/anduinos_kiosk/gui.py:1233
+#: src/anduinos_kiosk/gui.py:382
+#, no-python-format
+msgid "Normal Sleep"
+msgstr "正常睡眠"
+
+#: src/anduinos_kiosk/gui.py:1217 src/anduinos_kiosk/gui.py:1223
 #, no-python-format
 msgid "Normal sleep"
 msgstr "正常睡眠"
 
-#: src/anduinos_kiosk/gui.py:2238
+#: src/anduinos_kiosk/gui.py:2236
 #, no-python-format
 msgid "Not selected"
 msgstr "未选择"
 
-#: src/anduinos_kiosk/gui.py:634
+#: src/anduinos_kiosk/gui.py:628
 #, no-python-format
 msgid "Open About AnduinOS"
 msgstr "打开“关于 AnduinOS”"
 
-#: src/anduinos_kiosk/gui.py:701
+#: src/anduinos_kiosk/gui.py:695
 #, no-python-format
 msgid "OverlayFS Read-Only (0 Disk Write)"
 msgstr "OverlayFS 只读（磁盘零写入）"
 
-#: src/anduinos_kiosk/gui.py:2218
+#: src/anduinos_kiosk/gui.py:2216
 #, no-python-format
 msgid "OverlayFS Read-Only (0 SSD Write)"
 msgstr "OverlayFS 只读（SSD 零写入）"
-
-#: src/anduinos_kiosk/gui.py:1167 src/anduinos_kiosk/gui.py:1172
-#, no-python-format
-msgid "OverlayFS read-only (0 disk write)"
-msgstr "内存只读（零写入）"
 
 #: src/anduinos_kiosk/gui.py:305
 #, no-python-format
 msgid "Overview & Welcome"
 msgstr "概览与欢迎"
 
-#: src/anduinos_kiosk/gui.py:2173
+#: src/anduinos_kiosk/gui.py:2171
 #, no-python-format
 msgid "Password length OK"
 msgstr "密码长度符合要求"
 
-#: src/anduinos_kiosk/gui.py:2188
+#: src/anduinos_kiosk/gui.py:2186
 #, no-python-format
 msgid "Passwords match"
 msgstr "两次输入的密码一致"
 
-#: src/anduinos_kiosk/gui.py:1248
+#: src/anduinos_kiosk/gui.py:1238
 #, no-python-format
 msgid "Pause automatic system updates and notifications"
 msgstr "暂停自动系统更新和通知"
-
-#: src/anduinos_kiosk/gui.py:385
-#, no-python-format
-msgid "Personal Dashboard"
-msgstr "个人仪表盘"
 
 #: src/anduinos_kiosk/gui.py:330
 #, no-python-format
 msgid "Photo Slideshow"
 msgstr "幻灯片相册"
 
-#: src/anduinos_kiosk/gui.py:1627
+#: src/anduinos_kiosk/gui.py:1623
 #, no-python-format
 msgid "Pick a name and avatar — no login password required"
 msgstr "选择名称和头像 —— 无需设置登录密码"
 
-#: src/anduinos_kiosk/gui.py:2328
+#: src/anduinos_kiosk/gui.py:1409
+#, no-python-format
+msgid "Plays all supported media files recursively, including all subfolders."
+msgstr "自动递归播放所选文件夹及其所有子文件夹内的媒体文件。"
+
+#: src/anduinos_kiosk/gui.py:2326
 #, no-python-format
 msgid "Please choose a local media folder before continuing."
 msgstr "请先选择本地媒体文件夹再继续。"
 
-#: src/anduinos_kiosk/gui.py:2334
+#: src/anduinos_kiosk/gui.py:2332
 #, no-python-format
 msgid "Please choose a presentation file before continuing."
 msgstr "请先选择演示文稿文件再继续。"
 
-#: src/anduinos_kiosk/gui.py:2341 src/anduinos_kiosk/gui.py:2347
+#: src/anduinos_kiosk/gui.py:2339 src/anduinos_kiosk/gui.py:2345
 #, no-python-format
 msgid "Please enter a command to execute before continuing."
 msgstr "请先输入要执行的命令再继续。"
 
-#: src/anduinos_kiosk/gui.py:2320
+#: src/anduinos_kiosk/gui.py:2318
 #, no-python-format
 msgid "Please enter a web URL before continuing."
 msgstr "请先输入网页 URL 再继续。"
 
-#: src/anduinos_kiosk/gui.py:743
+#: src/anduinos_kiosk/gui.py:737
 #, no-python-format
 msgid "Please enter the Kiosk exit password."
 msgstr "请输入 Kiosk 退出密码。"
@@ -730,22 +733,22 @@ msgstr "请输入退出密码。"
 msgid "Presentation (PPT)"
 msgstr "演示文稿 (PPT)"
 
-#: src/anduinos_kiosk/gui.py:1450
+#: src/anduinos_kiosk/gui.py:1446
 #, no-python-format
 msgid "Presentation File (.pptx / .odp)"
 msgstr "演示文稿文件 (.pptx / .odp)"
 
-#: src/anduinos_kiosk/gui.py:1449
+#: src/anduinos_kiosk/gui.py:1445
 #, no-python-format
 msgid "Presentation Settings (LibreOffice)"
 msgstr "演示文稿设置（LibreOffice）"
 
-#: src/anduinos_kiosk/gui.py:2019
+#: src/anduinos_kiosk/gui.py:2017
 #, no-python-format
 msgid "Presentations (.pptx, .ppsx, .odp, .ppt)"
 msgstr "演示文稿 (.pptx, .ppsx, .odp, .ppt)"
 
-#: src/anduinos_kiosk/gui.py:2248
+#: src/anduinos_kiosk/gui.py:2246
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 (or reopen Kiosk Mode from the app menu) and enter this "
@@ -753,13 +756,13 @@ msgid ""
 msgstr ""
 "随时按 Ctrl+Shift+F9（或从应用菜单重新打开 Kiosk 模式）并输入此密码即可退出。"
 
-#: src/anduinos_kiosk/gui.py:1525
+#: src/anduinos_kiosk/gui.py:1521
 #, no-python-format
 msgid ""
 "Press Ctrl+Shift+F9 or reopen Kiosk Mode from the app menu anytime to exit"
 msgstr "随时按 Ctrl+Shift+F9 或从应用菜单重新打开 Kiosk 模式即可退出"
 
-#: src/anduinos_kiosk/gui.py:1004
+#: src/anduinos_kiosk/gui.py:998
 #, no-python-format
 msgid "Press Ctrl+Shift+F9, GRUB escape, or app menu (Desktop mode)"
 msgstr "按 Ctrl+Shift+F9、GRUB 逃生项或应用菜单（桌面模式）"
@@ -774,107 +777,102 @@ msgstr "保护与模式"
 msgid "Public Desktop"
 msgstr "公共桌面"
 
-#: src/anduinos_kiosk/gui.py:1506
+#: src/anduinos_kiosk/gui.py:1502
 #, no-python-format
 msgid "Public Desktop Is Ready"
 msgstr "公共桌面已就绪"
 
-#: src/anduinos_kiosk/gui.py:397
+#: src/anduinos_kiosk/gui.py:391
 #, no-python-format
-msgid "Public Terminal"
-msgstr "公共终端"
+msgid "Public Terminal / Classroom"
+msgstr "公共终端 / 教室"
 
-#: src/anduinos_kiosk/gui.py:1247
+#: src/anduinos_kiosk/gui.py:1237
 #, no-python-format
 msgid "Quiet Mode"
 msgstr "静默模式"
 
-#: src/anduinos_kiosk/gui.py:394
-#, no-python-format
-msgid "Read-Only OS"
-msgstr "系统盘只读"
-
-#: src/anduinos_kiosk/gui.py:992
+#: src/anduinos_kiosk/gui.py:986
 #, no-python-format
 msgid "Read-only OverlayFS and boot snapshots protect your OS"
 msgstr "只读 OverlayFS 与开机快照保护系统盘"
 
-#: src/anduinos_kiosk/gui.py:1490
+#: src/anduinos_kiosk/gui.py:1157 src/anduinos_kiosk/gui.py:1162
+#, no-python-format
+msgid "Read-only RAM (Safe to unplug)"
+msgstr "内存只读（随时断电）"
+
+#: src/anduinos_kiosk/gui.py:1486
 #, no-python-format
 msgid "Recommended for handhelds and living-room TVs"
 msgstr "推荐用于掌机和客厅电视"
 
-#: src/anduinos_kiosk/gui.py:1219
+#: src/anduinos_kiosk/gui.py:1209
 #, no-python-format
 msgid "Requires a Btrfs root filesystem"
 msgstr "需要 Btrfs 根文件系统"
 
-#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:400
+#: src/anduinos_kiosk/gui.py:1156
 #, no-python-format
-msgid "Reset OS"
-msgstr "重启还原系统"
+msgid "Reset on reboot (Saves RAM)"
+msgstr "重启还原（省内存）"
 
-#: src/anduinos_kiosk/gui.py:1473
+#: src/anduinos_kiosk/gui.py:1469
 #, no-python-format
 msgid "Restart automatically from slide 1 with zero pause"
 msgstr "播完自动从第 1 页无缝重新开始"
 
-#: src/anduinos_kiosk/gui.py:1166
-#, no-python-format
-msgid "Roll back OS snapshot (Recommended)"
-msgstr "快照回滚（推荐）"
-
-#: src/anduinos_kiosk/gui.py:1569 src/anduinos_kiosk/gui.py:1728
+#: src/anduinos_kiosk/gui.py:1565 src/anduinos_kiosk/gui.py:1724
 #, no-python-format
 msgid "Run Once"
 msgstr "仅运行一次"
 
-#: src/anduinos_kiosk/gui.py:998
+#: src/anduinos_kiosk/gui.py:992
 #, no-python-format
 msgid "Runs in a low-privilege account that cannot elevate"
 msgstr "仅在低权限账户中运行，无法提权"
 
-#: src/anduinos_kiosk/gui.py:1619
+#: src/anduinos_kiosk/gui.py:1615
 #, no-python-format
 msgid "Runs under an isolated non-sudo user (admin accounts are excluded)."
 msgstr "在隔离的非 sudo 用户下运行（排除管理员账户）。"
 
-#: src/anduinos_kiosk/gui.py:991
+#: src/anduinos_kiosk/gui.py:985
 #, no-python-format
 msgid "Safe to Unplug Anytime"
 msgstr "随时可以断电"
 
-#: src/anduinos_kiosk/gui.py:710
+#: src/anduinos_kiosk/gui.py:704
 #, no-python-format
 msgid "Scenario"
 msgstr "应用场景"
 
-#: src/anduinos_kiosk/gui.py:1432
+#: src/anduinos_kiosk/gui.py:1428
 #, no-python-format
 msgid "Seconds per Photo"
 msgstr "每张图片秒数"
 
-#: src/anduinos_kiosk/gui.py:1464
+#: src/anduinos_kiosk/gui.py:1460
 #, no-python-format
 msgid "Seconds per Slide"
 msgstr "每页停留秒数"
 
-#: src/anduinos_kiosk/gui.py:1621
+#: src/anduinos_kiosk/gui.py:1617
 #, no-python-format
 msgid "Select Existing Non-Sudo User"
 msgstr "选择现有非 sudo 用户"
 
-#: src/anduinos_kiosk/gui.py:2001
+#: src/anduinos_kiosk/gui.py:1999
 #, no-python-format
 msgid "Select Media Folder"
 msgstr "选择媒体文件夹"
 
-#: src/anduinos_kiosk/gui.py:2017
+#: src/anduinos_kiosk/gui.py:2015
 #, no-python-format
 msgid "Select Presentation File"
 msgstr "选择演示文稿文件"
 
-#: src/anduinos_kiosk/gui.py:2233
+#: src/anduinos_kiosk/gui.py:2231
 #, no-python-format
 msgid "Set exit password below"
 msgstr "请在下方设置退出密码"
@@ -884,7 +882,7 @@ msgstr "请在下方设置退出密码"
 msgid "Shell, command and lifecycle"
 msgstr "自定义环境、命令与保活"
 
-#: src/anduinos_kiosk/gui.py:1439
+#: src/anduinos_kiosk/gui.py:1435
 #, no-python-format
 msgid "Shuffle Playlist"
 msgstr "随机播放列表"
@@ -894,22 +892,22 @@ msgstr "随机播放列表"
 msgid "Single Application"
 msgstr "单个应用程序"
 
-#: src/anduinos_kiosk/gui.py:1239
+#: src/anduinos_kiosk/gui.py:1229
 #, no-python-format
 msgid "Sleep Policy"
 msgstr "休眠策略"
 
-#: src/anduinos_kiosk/gui.py:1228
+#: src/anduinos_kiosk/gui.py:1218
 #, no-python-format
 msgid "Sleep on battery, never on AC"
 msgstr "电池休眠，插电不休眠"
 
-#: src/anduinos_kiosk/gui.py:2226
+#: src/anduinos_kiosk/gui.py:2224
 #, no-python-format, python-brace-format
 msgid "Snapshots on enable: {s}"
 msgstr "启用时创建的快照：{s}"
 
-#: src/anduinos_kiosk/gui.py:1443
+#: src/anduinos_kiosk/gui.py:1439
 #, no-python-format
 msgid "Start Muted"
 msgstr "静音启动"
@@ -919,48 +917,57 @@ msgstr "静音启动"
 msgid "Steam, Kodi or any app"
 msgstr "Steam、Kodi 等应用"
 
-#: src/anduinos_kiosk/gui.py:380
-#, no-python-format
-msgid "Steam, simulators & Kodi"
-msgstr "Steam、模拟器与 Kodi"
-
-#: src/anduinos_kiosk/gui.py:1177
+#: src/anduinos_kiosk/gui.py:1167
 #, no-python-format
 msgid "System Disk Policy"
 msgstr "系统盘策略"
 
-#: src/anduinos_kiosk/gui.py:713
+#: src/anduinos_kiosk/gui.py:707
 #, no-python-format
 msgid "System Disk Protection"
 msgstr "系统磁盘保护"
 
-#: src/anduinos_kiosk/gui.py:1182
+#: src/anduinos_kiosk/gui.py:1172
 #, no-python-format
 msgid "System Disk Protection Modes"
 msgstr "系统盘保护模式说明"
 
-#: src/anduinos_kiosk/gui.py:391
+#: src/anduinos_kiosk/gui.py:388 src/anduinos_kiosk/gui.py:394
 #, no-python-format
-msgid "TV & Digital Signage"
-msgstr "电视与数字标牌"
+msgid "System Locked"
+msgstr "系统锁定"
+
+#: src/anduinos_kiosk/gui.py:392
+#, no-python-format
+msgid ""
+"System locked and user data wiped on every reboot. Never sleeps; safe to "
+"unplug anytime."
+msgstr ""
+"彻底锁死系统盘且不保留用户数据，禁止睡眠，每次开机皆恢复初始状态。适合公共演"
+"示、图书馆、展厅与教室，随时可拔插头。"
+
+#: src/anduinos_kiosk/gui.py:385
+#, no-python-format
+msgid "TV, Signage & Dashboard"
+msgstr "电视、广告屏、仪表屏"
 
 #: src/anduinos_kiosk/gui.py:331
 #, no-python-format
 msgid "Timed full-screen gallery"
 msgstr "定时切换的全屏相册"
 
-#: src/anduinos_kiosk/gui.py:955
+#: src/anduinos_kiosk/gui.py:949
 #, no-python-format
 msgid "Turn This PC Into a Dedicated Appliance"
 msgstr "将这台电脑变为专用设备"
 
-#: src/anduinos_kiosk/gui.py:694 src/anduinos_kiosk/gui.py:697
-#: src/anduinos_kiosk/gui.py:698
+#: src/anduinos_kiosk/gui.py:688 src/anduinos_kiosk/gui.py:691
+#: src/anduinos_kiosk/gui.py:692
 #, no-python-format
 msgid "Unknown"
 msgstr "未知"
 
-#: src/anduinos_kiosk/gui.py:1630
+#: src/anduinos_kiosk/gui.py:1626
 #, no-python-format
 msgid "Username (lowercase, e.g. kiosk or chess)"
 msgstr "用户名（小写字母，例如 kiosk 或 chess）"
@@ -975,17 +982,17 @@ msgstr "验证通过。正在重启进入正常桌面…"
 msgid "Video Loop"
 msgstr "循环播放视频"
 
-#: src/anduinos_kiosk/gui.py:1524
+#: src/anduinos_kiosk/gui.py:1520
 #, no-python-format
 msgid "Visitors can use installed apps freely without admin or sudo access"
 msgstr "访客可自由使用已安装应用，且无法获取管理员或 sudo 权限"
 
-#: src/anduinos_kiosk/gui.py:1385
+#: src/anduinos_kiosk/gui.py:1375
 #, no-python-format
 msgid "Web Browser Engine"
 msgstr "网页浏览器引擎"
 
-#: src/anduinos_kiosk/gui.py:1379
+#: src/anduinos_kiosk/gui.py:1369
 #, no-python-format
 msgid "Web Kiosk Settings"
 msgstr "网页 Kiosk 设置"
@@ -995,32 +1002,27 @@ msgstr "网页 Kiosk 设置"
 msgid "Web Page / Dashboard"
 msgstr "网页 / 仪表盘"
 
-#: src/anduinos_kiosk/gui.py:1380
+#: src/anduinos_kiosk/gui.py:1370
 #, no-python-format
 msgid "Web URL (e.g. https://grafana.local)"
 msgstr "网页 URL（例如 https://grafana.local）"
 
-#: src/anduinos_kiosk/gui.py:1276
+#: src/anduinos_kiosk/gui.py:1266
 #, no-python-format
 msgid "What Should Run After Boot?"
 msgstr "开机后运行什么？"
 
-#: src/anduinos_kiosk/gui.py:1209
+#: src/anduinos_kiosk/gui.py:1199
 #, no-python-format
 msgid "Why Keep Personal Files and Logins by Default?"
 msgstr "为什么默认保留个人文件与登录态？"
 
-#: src/anduinos_kiosk/gui.py:400
-#, no-python-format
-msgid "Wipe Data"
-msgstr "清空数据"
-
-#: src/anduinos_kiosk/gui.py:1203
+#: src/anduinos_kiosk/gui.py:1193
 #, no-python-format
 msgid "Wipe personal files on boot (Public)"
 msgstr "开机清空文件"
 
-#: src/anduinos_kiosk/gui.py:1211
+#: src/anduinos_kiosk/gui.py:1201
 #, no-python-format
 msgid ""
 "Wiping home data on boot erases browser cookies, login tokens, and game "
@@ -1032,13 +1034,17 @@ msgstr ""
 "电后，Grafana、Home Assistant 和 Steam 等服务都会要求重新登录。仅在图书馆、教"
 "室等面向陌生人的公共终端上才建议选择清空。"
 
-#: src/anduinos_kiosk/gui.py:382 src/anduinos_kiosk/gui.py:1165
-#: src/anduinos_kiosk/gui.py:1171
+#: src/anduinos_kiosk/gui.py:1155 src/anduinos_kiosk/gui.py:1161
+#, no-python-format
+msgid "Writable (Normal)"
+msgstr "照常读写"
+
+#: src/anduinos_kiosk/gui.py:382
 #, no-python-format
 msgid "Writable OS"
-msgstr "系统盘可写"
+msgstr "照常读写"
 
-#: src/anduinos_kiosk/gui.py:1184
+#: src/anduinos_kiosk/gui.py:1174
 #, no-python-format
 msgid ""
 "Writable OS keeps installs and updates across reboots (best for gaming).\n"
@@ -1056,17 +1062,17 @@ msgstr ""
 "\n"
 "OverlayFS 只读会将所有系统和 /var/log 写入重定向至内存，随时可以断电。"
 
-#: src/anduinos_kiosk/gui.py:706 src/anduinos_kiosk/gui.py:2220
+#: src/anduinos_kiosk/gui.py:700 src/anduinos_kiosk/gui.py:2218
 #, no-python-format
 msgid "Writable System Disk"
 msgstr "可写系统磁盘"
 
-#: src/anduinos_kiosk/gui.py:1959
+#: src/anduinos_kiosk/gui.py:1957
 #, no-python-format
 msgid "Yes, Install Now"
 msgstr "是，立即安装"
 
-#: src/anduinos_kiosk/gui.py:2236
+#: src/anduinos_kiosk/gui.py:2234
 #, no-python-format, python-brace-format
 msgid ""
 "{e}\n"
@@ -1077,12 +1083,12 @@ msgstr ""
 "用户：{u} · {p}\n"
 "{s} · {pw}"
 
-#: src/anduinos_kiosk/gui.py:1982
+#: src/anduinos_kiosk/gui.py:1980
 #, no-python-format, python-brace-format
 msgid "{name} installed successfully."
 msgstr "{name} 安装成功。"
 
-#: src/anduinos_kiosk/gui.py:1955
+#: src/anduinos_kiosk/gui.py:1953
 #, no-python-format, python-brace-format
 msgid ""
 "{name} is not installed on this computer yet. Download and install it now so "

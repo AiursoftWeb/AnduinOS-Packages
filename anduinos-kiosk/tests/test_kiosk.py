@@ -58,24 +58,35 @@ PKG_ROOT = Path(__file__).resolve().parents[1]
 
 
 class KioskConfigTests(unittest.TestCase):
-    def test_five_presets_present_and_advanced_expands(self) -> None:
+    def test_four_presets_present_and_advanced_expands(self) -> None:
         ids = [p.id for p in PRESETS]
         self.assertEqual(
             ids,
-            ["gaming_console", "personal_dashboard", "digital_signage", "public_terminal", "advanced"],
+            ["gaming_console", "digital_signage", "public_terminal", "advanced"],
         )
         self.assertTrue(PRESET_BY_ID["advanced"].expand_advanced)
         self.assertFalse(PRESET_BY_ID["gaming_console"].expand_advanced)
+        # Legacy preset ID alias still works seamlessly
+        aliased = apply_preset(KioskConfig(), "personal_dashboard")
+        self.assertEqual(aliased.preset, "digital_signage")
+        self.assertEqual(aliased.storage.system_protection, "overlayfs")
+        self.assertFalse(aliased.storage.rollback_home)
 
-    def test_gaming_preset_uses_desktop_once_writable_and_battery_sleep(self) -> None:
+    def test_gaming_preset_uses_desktop_once_writable_and_normal_sleep(self) -> None:
         cfg = apply_preset(KioskConfig(), "gaming_console")
         self.assertEqual(cfg.session, "desktop")
         self.assertEqual(cfg.launch_mode, "once")
         self.assertEqual(cfg.storage.system_protection, "none")
         self.assertFalse(cfg.storage.rollback_home)
-        self.assertTrue(cfg.power.inhibit_idle_ac)
+        self.assertFalse(cfg.power.inhibit_idle_ac)
         self.assertTrue(cfg.power.allow_battery_sleep)
         self.assertEqual(cfg.planned_snapshots(btrfs_available=True), [])
+
+        pub = apply_preset(KioskConfig(), "public_terminal")
+        self.assertEqual(pub.storage.system_protection, "overlayfs")
+        self.assertTrue(pub.storage.rollback_home)
+        self.assertTrue(pub.power.inhibit_idle_ac)
+        self.assertFalse(pub.power.allow_battery_sleep)
 
     def test_3x2_snapshot_matrix(self) -> None:
         cases = [

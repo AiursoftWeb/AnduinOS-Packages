@@ -373,35 +373,29 @@ LAUNCH_CARD_BY_ID: dict[str, tuple[str, str, str, str, str]] = {
     item[0]: item for item in LAUNCH_CARDS
 }
 
-# Concise card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x Data x Sleep)
+# Concise 2x2 card copy + colorful flat SVG icon + 3 orthogonal literal pills (System x Data x Sleep)
 PRESET_CARDS: dict[str, tuple[str, str, str, tuple[str, ...]]] = {
     "gaming_console": (
-        N_("Gaming Device"),
-        N_("Steam, simulators & Kodi"),
+        N_("Gaming, Media & App Console"),
+        N_("No disk locking. Auto-logs into a low-privilege user and launches your app; normal sleep works."),
         "preset-gaming.svg",
-        (N_("Writable OS"), N_("Keep Data"), N_("No AC Sleep")),
-    ),
-    "personal_dashboard": (
-        N_("Personal Dashboard"),
-        N_("Home Assistant & Grafana"),
-        "preset-dashboard.svg",
-        (N_("Reset OS"), N_("Keep Data"), N_("No AC Sleep")),
+        (N_("Writable OS"), N_("Keep Data"), N_("Normal Sleep")),
     ),
     "digital_signage": (
-        N_("TV & Digital Signage"),
-        N_("Live TV, looping videos & menus"),
+        N_("TV, Signage & Dashboard"),
+        N_("Disk locked (zero writes) while keeping user data & logins. Never sleeps; safe to unplug anytime."),
         "preset-signage.svg",
-        (N_("Read-Only OS"), N_("Keep Data"), N_("Never Sleep")),
+        (N_("System Locked"), N_("Keep Data"), N_("Never Sleep")),
     ),
     "public_terminal": (
-        N_("Public Terminal"),
-        N_("Libraries & classrooms"),
+        N_("Public Terminal / Classroom"),
+        N_("System locked and user data wiped on every reboot. Never sleeps; safe to unplug anytime."),
         "preset-public.svg",
-        (N_("Reset OS"), N_("Wipe Data"), N_("Never Sleep")),
+        (N_("System Locked"), N_("Discard Data"), N_("Never Sleep")),
     ),
     "advanced": (
-        N_("Advanced Mode"),
-        N_("Full control over snapshots, OverlayFS, power & custom commands"),
+        N_("Advanced Custom"),
+        N_("Manually tune snapshots, OverlayFS, sleep policy & custom launch commands."),
         "preset-advanced.svg",
         (N_("Full Control"),),
     ),
@@ -514,7 +508,7 @@ class KioskWindow(Adw.ApplicationWindow):
         self._has_battery = has_battery()
         self._active = is_kiosk_active() if force_active_view is None else force_active_view
 
-        self.cfg = apply_preset(KioskConfig(), "personal_dashboard")
+        self.cfg = apply_preset(KioskConfig(), "digital_signage")
         self._selected_avatar: str = ""
         self._selected_browser_guard = False
         self._mode_sync_guard = False
@@ -1141,14 +1135,10 @@ class KioskWindow(Adw.ApplicationWindow):
         preset_grid.set_column_spacing(10)
         preset_grid.set_row_spacing(10)
 
-        primary_presets = [p for p in PRESETS if p.id != "advanced"]
-        for idx, preset in enumerate(primary_presets):
+        for idx, preset in enumerate(PRESETS):
             card = _make_preset_card(preset, compact=True)
             preset_grid.attach(card, idx % 2, idx // 2, 1, 1)
         box.append(preset_grid)
-
-        if "advanced" in PRESET_BY_ID:
-            box.append(_make_preset_card(PRESET_BY_ID["advanced"], compact=False))
 
         # Collapsible Storage Protection & Power Policy drawer (5 compact orthogonal rows)
         adv_grp = Adw.PreferencesGroup()
@@ -1162,14 +1152,14 @@ class KioskWindow(Adw.ApplicationWindow):
         self._sys_prot_keys = ["none", "btrfs_rollback", "overlayfs"] if self._btrfs_ok else ["none", "overlayfs"]
         sys_prot_labels = (
             [
-                _("Writable OS"),
-                _("Roll back OS snapshot (Recommended)"),
-                _("OverlayFS read-only (0 disk write)"),
+                _("Writable (Normal)"),
+                _("Reset on reboot (Saves RAM)"),
+                _("Read-only RAM (Safe to unplug)"),
             ]
             if self._btrfs_ok
             else [
-                _("Writable OS"),
-                _("OverlayFS read-only (0 disk write)"),
+                _("Writable (Normal)"),
+                _("Read-only RAM (Safe to unplug)"),
             ]
         )
         self._sys_prot_combo = Adw.ComboRow(
@@ -1261,7 +1251,7 @@ class KioskWindow(Adw.ApplicationWindow):
         adv_grp.add(self._adv_expander)
         box.append(adv_grp)
 
-        self._highlight_preset("personal_dashboard")
+        self._highlight_preset(self.cfg.preset)
         clamp.set_child(box)
         return Gtk.ScrolledWindow(child=clamp)
 
@@ -1414,8 +1404,14 @@ class KioskWindow(Adw.ApplicationWindow):
         self._target_stack.add_named(web_grp, "web")
 
         # Video / Photo / Music recipe (mpv)
-        media_grp = Adw.PreferencesGroup(title=_("Media Playback Settings (mpv)"))
-        self._media_dir_row = Adw.EntryRow(title=_("Local Media Folder Path (e.g. /home/kiosk/Videos)"), use_markup=False)
+        media_grp = Adw.PreferencesGroup(
+            title=_("Media Playback Settings (mpv)"),
+            description=_("Plays all supported media files recursively, including all subfolders."),
+        )
+        self._media_dir_row = Adw.EntryRow(
+            title=_("Local Media Folder (recursive, e.g. /home/kiosk/Videos)"),
+            use_markup=False,
+        )
         self._media_dir_row.connect(
             "notify::text",
             lambda *_: (self._media_dir_row.remove_css_class("error"), self._on_recipe_field_changed()),
@@ -1762,7 +1758,8 @@ class KioskWindow(Adw.ApplicationWindow):
         self._highlight_preset(preset_id)
         self._sync_mode_controls_from_cfg()
         expand = PRESET_BY_ID[preset_id].expand_advanced
-        self._adv_expander.set_expanded(expand)
+        if expand:
+            self._adv_expander.set_expanded(True)
 
         if preset_id == "gaming_console":
             for idx, app_info in enumerate(self._installed_apps):
@@ -1771,7 +1768,8 @@ class KioskWindow(Adw.ApplicationWindow):
                     break
 
         self._select_launch_type(self.cfg.recipe.kind, prompt_install=False)
-        self._primitives_expander.set_expanded(expand or self.cfg.recipe.kind == "custom")
+        if expand or self.cfg.recipe.kind == "custom":
+            self._primitives_expander.set_expanded(True)
         self._refresh_summary()
 
     def _on_select_launch_type(self, _btn: Gtk.Button, kind: str) -> None:
