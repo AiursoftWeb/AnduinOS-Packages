@@ -11,7 +11,7 @@ pub const MAX_CROSS_SNAPSHOT_SCAN: usize = 24;
 pub enum EntryDiskStatus {
     Deleted,
     Changed {
-        /// `snapshot_size - current_disk_size` (positive means snapshot is larger).
+        /// `current_disk_size - snapshot_size` (positive means live file grew since snapshot).
         size_delta: i64,
         disk_size: u64,
         disk_modified_unix_seconds: i64,
@@ -121,7 +121,7 @@ pub fn classify_entry_against_disk(
                 }
             } else if meta.is_dir() {
                 EntryDiskStatus::Changed {
-                    size_delta: i64::try_from(entry.size).unwrap_or(i64::MAX),
+                    size_delta: -(i64::try_from(entry.size).unwrap_or(i64::MAX)),
                     disk_size: 0,
                     disk_modified_unix_seconds: meta.mtime(),
                 }
@@ -131,7 +131,7 @@ pub fn classify_entry_against_disk(
                 if disk_size == entry.size && disk_mtime == entry.modified_unix_seconds {
                     EntryDiskStatus::Unchanged
                 } else {
-                    let delta = (entry.size as i128 - disk_size as i128)
+                    let delta = (disk_size as i128 - entry.size as i128)
                         .clamp(i64::MIN as i128, i64::MAX as i128)
                         as i64;
                     EntryDiskStatus::Changed {
@@ -416,7 +416,7 @@ mod tests {
         );
         assert!(matches!(
             classify_entry_against_disk(&root, &edited_entry),
-            EntryDiskStatus::Changed { size_delta: -7, .. }
+            EntryDiskStatus::Changed { size_delta: 7, .. }
         ));
         assert_eq!(
             classify_entry_against_disk(&root, &deleted_entry),

@@ -91,6 +91,7 @@ struct TimelineState {
     displayed_rows: Rc<RefCell<Vec<TimelineRowItem>>>,
     selected: Rc<RefCell<Option<TimelineRowItem>>>,
     live_meta: Rc<RefCell<Option<LiveFileMeta>>>,
+    replaced_snapshot_id: Rc<RefCell<Option<String>>>,
     show_all_snapshots: Rc<Cell<bool>>,
     view_mode: Rc<Cell<TimelineViewMode>>,
     last_diff: Rc<RefCell<Option<TextDiff>>>,
@@ -690,9 +691,14 @@ fn build_timeline_window(
     let shield_icon = gtk::Image::from_icon_name("security-high-symbolic");
     shield_icon.set_pixel_size(16);
     shield_icon.add_css_class("bsm-status-ok");
-    let hint_label = gtk::Label::new(Some(&tr(
-        "Snapshot is read-only. Restore as Copy keeps your current file untouched.",
-    )));
+    let hint_label = gtk::Label::new(Some(&match target.kind {
+        HistoryTargetKind::File => tr(
+            "Snapshot is read-only. Restore as Copy keeps your current file untouched.",
+        ),
+        HistoryTargetKind::Directory => tr(
+            "Choose an earlier version to browse or recover. Your current files will not be changed automatically.",
+        ),
+    }));
     hint_label.add_css_class("caption");
     hint_label.add_css_class("dim-label");
     hint_label.set_halign(gtk::Align::Start);
@@ -788,6 +794,7 @@ fn build_timeline_window(
         displayed_rows: Rc::new(RefCell::new(Vec::new())),
         selected: Rc::new(RefCell::new(None)),
         live_meta: Rc::new(RefCell::new(None)),
+        replaced_snapshot_id: Rc::new(RefCell::new(None)),
         show_all_snapshots: Rc::new(Cell::new(false)),
         view_mode: Rc::new(Cell::new(TimelineViewMode::Preview)),
         last_diff: Rc::new(RefCell::new(None)),
@@ -1245,6 +1252,7 @@ fn load_target_versions(state: &TimelineState) {
     inspect_row_item(state, None);
 
     if state.target.kind == HistoryTargetKind::File {
+        *state.replaced_snapshot_id.borrow_mut() = None;
         let meta = state
             .live_disk_path()
             .as_deref()
@@ -1450,8 +1458,9 @@ fn rebuild_timeline_list(state: &TimelineState) {
         initial_select_index = i;
     }
 
+    let replaced_id = state.replaced_snapshot_id.borrow().clone();
     for item in &rows {
-        let row = build_timeline_row(item, live_meta.as_ref());
+        let row = build_timeline_row(item, live_meta.as_ref(), replaced_id.as_deref());
         state.list.append(&row);
     }
     *state.displayed_rows.borrow_mut() = rows.clone();
@@ -1470,7 +1479,11 @@ fn rebuild_timeline_list(state: &TimelineState) {
     }
 }
 
-fn build_timeline_row(item: &TimelineRowItem, live_meta: Option<&LiveFileMeta>) -> gtk::ListBoxRow {
+fn build_timeline_row(
+    item: &TimelineRowItem,
+    live_meta: Option<&LiveFileMeta>,
+    replaced_snapshot_id: Option<&str>,
+) -> gtk::ListBoxRow {
     let row = gtk::ListBoxRow::new();
     row.add_css_class("bsm-file-row");
 
@@ -1535,8 +1548,12 @@ fn build_timeline_row(item: &TimelineRowItem, live_meta: Option<&LiveFileMeta>) 
             }
 
             if let (Some(entry), Some(live)) = (&version.entry, live_meta) {
-                if entry.size == live.size
-                    && entry.modified_unix_seconds == live.modified_unix_seconds
+                let is_just_replaced =
+                    replaced_snapshot_id == Some(version.snapshot.id.as_str())
+                        && entry.size == live.size;
+                if (entry.size == live.size
+                    && entry.modified_unix_seconds == live.modified_unix_seconds)
+                    || is_just_replaced
                 {
                     let same_pill = gtk::Label::new(Some(&tr("Same")));
                     same_pill.add_css_class("bsm-pill");
@@ -2138,6 +2155,7 @@ fn run_timeline_restore(
     state.footer_stack.set_visible_child_name("progress");
 
     let (tx, rx) = mpsc::channel::<TimelineRestoreEvent>();
+    let snapshot_id_for_done = snapshot_id.clone();
     std::thread::Builder::new()
         .name("btrfs-snapshots-timeline-restore".into())
         .spawn(move || {
@@ -2196,6 +2214,8 @@ fn run_timeline_restore(
                             if st.target.kind == HistoryTargetKind::File {
                                 *st.live_meta.borrow_mut() =
                                     st.live_disk_path().as_deref().and_then(read_live_file_meta);
+                                *st.replaced_snapshot_id.borrow_mut() =
+                                    Some(snapshot_id_for_done.clone());
                             }
                             rebuild_timeline_list(&st);
                             st.done_label.set_text(&tr("Current file replaced safely."));

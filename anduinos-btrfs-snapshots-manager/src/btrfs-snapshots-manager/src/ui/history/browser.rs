@@ -165,6 +165,7 @@ struct BrowserState {
     last_restored_paths: Rc<RefCell<Vec<PathBuf>>>,
     active_cancel: Rc<RefCell<Option<Arc<AtomicBool>>>>,
     restoring: Rc<Cell<bool>>,
+    folder_missing: Rc<Cell<bool>>,
     temp_preview: Arc<TempPreviewGuard>,
     up_button: gtk::Button,
     switcher: Option<TimelineSwitcherWidgets>,
@@ -678,6 +679,7 @@ fn build_browser_window(
         last_restored_paths: Rc::new(RefCell::new(Vec::new())),
         active_cancel: Rc::new(RefCell::new(None)),
         restoring: Rc::new(Cell::new(false)),
+        folder_missing: Rc::new(Cell::new(false)),
         temp_preview: Arc::clone(&temp_preview),
         up_button,
         switcher,
@@ -891,32 +893,42 @@ fn build_inspector_panel(scope: &BrowserScope, snapshot_title: &str) -> (gtk::Bo
     compare_box.set_margin_start(6);
     compare_box.set_margin_end(6);
 
-    let snap_col = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    let snap_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
     snap_col.add_css_class("bsm-compare-card");
     let compare_snap_picture = gtk::Picture::new();
     compare_snap_picture.set_content_fit(gtk::ContentFit::Contain);
     compare_snap_picture.set_can_shrink(true);
     compare_snap_picture.set_vexpand(true);
     compare_snap_picture.set_hexpand(true);
+    let compare_snap_title = gtk::Label::new(Some(&tr("Snapshot")));
+    compare_snap_title.add_css_class("caption");
+    compare_snap_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     let compare_snap_caption = gtk::Label::new(None);
     compare_snap_caption.add_css_class("caption");
     compare_snap_caption.add_css_class("dim-label");
+    compare_snap_caption.add_css_class("bsm-mono");
     compare_snap_caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
     snap_col.append(&compare_snap_picture);
+    snap_col.append(&compare_snap_title);
     snap_col.append(&compare_snap_caption);
 
-    let live_col = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    let live_col = gtk::Box::new(gtk::Orientation::Vertical, 2);
     live_col.add_css_class("bsm-compare-card");
     let compare_live_picture = gtk::Picture::new();
     compare_live_picture.set_content_fit(gtk::ContentFit::Contain);
     compare_live_picture.set_can_shrink(true);
     compare_live_picture.set_vexpand(true);
     compare_live_picture.set_hexpand(true);
+    let compare_live_title = gtk::Label::new(Some(&tr("Live")));
+    compare_live_title.add_css_class("caption");
+    compare_live_title.set_ellipsize(gtk::pango::EllipsizeMode::End);
     let compare_live_caption = gtk::Label::new(None);
     compare_live_caption.add_css_class("caption");
     compare_live_caption.add_css_class("dim-label");
+    compare_live_caption.add_css_class("bsm-mono");
     compare_live_caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
     live_col.append(&compare_live_picture);
+    live_col.append(&compare_live_title);
     live_col.append(&compare_live_caption);
 
     compare_box.append(&snap_col);
@@ -1866,6 +1878,7 @@ fn rebuild_breadcrumbs(state: &BrowserState) {
 fn load_directory(state: &BrowserState, highlighted_name: Option<String>) {
     let request_generation = state.load_generation.get().wrapping_add(1);
     state.load_generation.set(request_generation);
+    state.folder_missing.set(false);
     state.list_stack.set_visible_child_name("loading");
     clear_list(&state.list);
     state.all_entries.borrow_mut().clear();
@@ -1899,12 +1912,19 @@ fn load_directory(state: &BrowserState, highlighted_name: Option<String>) {
             return;
         };
         match result {
-            Ok(entries) => apply_loaded_entries(&st, entries, highlighted_name.as_deref()),
+            Ok(entries) => {
+                st.folder_missing.set(false);
+                apply_loaded_entries(&st, entries, highlighted_name.as_deref());
+            }
             Err(error) => {
                 if !history_query_failed(&error) && !st.current_path.borrow().is_empty() {
+                    st.folder_missing.set(true);
                     st.list_stack.set_visible_child_name("missing-in-snapshot");
+                    update_footer_buttons(&st);
                 } else {
+                    st.folder_missing.set(false);
                     st.list_stack.set_visible_child_name("empty");
+                    update_footer_buttons(&st);
                     error_dialog(&window, &tr("Could Not Browse History"), &error.to_string());
                 }
             }
@@ -1915,6 +1935,7 @@ fn load_directory(state: &BrowserState, highlighted_name: Option<String>) {
 fn load_deleted_across_history(state: &BrowserState) {
     let request_generation = state.load_generation.get().wrapping_add(1);
     state.load_generation.set(request_generation);
+    state.folder_missing.set(false);
     state.list_stack.set_visible_child_name("loading");
     clear_list(&state.list);
     state.deleted_entries.borrow_mut().clear();
@@ -2555,7 +2576,10 @@ fn update_footer_buttons(state: &BrowserState) {
                     .footer
                     .secondary_btn
                     .set_label(&tr("Recover This Folder…"));
-                state.footer.secondary_btn.set_sensitive(true);
+                state
+                    .footer
+                    .secondary_btn
+                    .set_sensitive(!state.folder_missing.get());
             }
         }
     } else if selected_count > 0 {
@@ -2818,17 +2842,14 @@ fn apply_preview_result(
 
                     if let Some(live_texture) = live_tex {
                         inspector.compare_snap_picture.set_paintable(Some(&texture));
-                        inspector.compare_snap_caption.set_text(&trf(
-                            "Snapshot · {0}",
-                            &[&format_human_size(snap_size)],
-                        ));
+                        inspector
+                            .compare_snap_caption
+                            .set_text(&format_human_size(snap_size));
                         inspector
                             .compare_live_picture
                             .set_paintable(Some(&live_texture));
                         let live_sz = live_size.map(format_human_size).unwrap_or_default();
-                        inspector
-                            .compare_live_caption
-                            .set_text(&trf("Current · {0}", &[&live_sz]));
+                        inspector.compare_live_caption.set_text(&live_sz);
                         inspector.badge.set_visible(false);
                         inspector.compare_segment.set_visible(true);
                     } else {
