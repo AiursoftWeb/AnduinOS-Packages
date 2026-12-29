@@ -266,6 +266,8 @@ class RecommendationsAuditTest(unittest.TestCase):
             ("UnityHubSetup.exe", "com.unity.UnityHub"),
             ("LM-Studio-0.3.6-x64.exe", "https://lmstudio.ai/download"),
             ("sai2-setup.exe", "org.kde.krita"),
+            ("AffinityPhoto-2.5.exe", "org.gimp.GIMP"),
+            ("AffinityDesigner-2.5.exe", "org.gimp.GIMP"),
             ("LyX-2.4.2-Installer.exe", "org.lyx.LyX"),
             ("Zed-0.165-x86_64.exe", "dev.zed.Zed"),
         ]
@@ -314,6 +316,16 @@ class RecommendationsAuditTest(unittest.TestCase):
             self.assertEqual(ps_rec["template"], "web_app")
             _, ps_body = self.runner.format_recommendation(ps_rec, translator=zh.gettext)
             self.assertIn("浏览器", ps_body)
+
+            # Verify Affinity uses native_alternative recommending GIMP (never a third-party Wine script)
+            aff_rec = next(r for r in self.recs if r["target"] == "Affinity")
+            self.assertEqual(aff_rec["template"], "native_alternative")
+            self.assertEqual(aff_rec["app_id"], "org.gimp.GIMP")
+            self.assertNotIn("docs_url", aff_rec)
+            aff_heading, aff_body = self.runner.format_recommendation(aff_rec, translator=zh.gettext)
+            self.assertIn("Affinity", aff_heading)
+            self.assertIn("GIMP", aff_body)
+            self.assertIn("原生 Linux", aff_body)
 
     def test_is_supported_windows_file(self):
         with tempfile.TemporaryDirectory() as tmpdir:
