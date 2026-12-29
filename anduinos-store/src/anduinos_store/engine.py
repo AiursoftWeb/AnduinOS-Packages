@@ -12,10 +12,15 @@ from .flatpak_env import FlatpakEnvironment
 from .i18n import _, detect_locale_tag, is_zh_locale
 from .integrations import (
     CompanionAvailability,
+    SystemUpgradeClient,
     launch_system_apps_manager,
     probe_companions,
     query_exe_runner,
     query_system_apps,
+    query_system_updates,
+    request_system_reboot,
+    set_unattended_updates,
+    withdraw_system_update_notification,
 )
 from .models import (
     AppEntry,
@@ -26,6 +31,7 @@ from .models import (
     LiveDiscoverFeeds,
     PermissionBadge,
     SystemAppItem,
+    SystemUpdateSnapshot,
 )
 
 
@@ -49,6 +55,8 @@ class StoreEngine:
         exe_runner_exec: Callable | None = None,
         system_apps_exec: Callable | None = None,
         system_apps_spawn: Callable | None = None,
+        system_updater_exec: Callable | None = None,
+        system_upgrade_command_override: Callable[[str], list[str]] | None = None,
     ) -> None:
         self.cache_root = pathlib.Path(cache_root) if cache_root is not None else default_cache_root()
         self.cache_root.mkdir(parents=True, exist_ok=True)
@@ -66,6 +74,8 @@ class StoreEngine:
         self._exe_runner_exec = exe_runner_exec
         self._system_apps_exec = system_apps_exec
         self._system_apps_spawn = system_apps_spawn
+        self._system_updater_exec = system_updater_exec
+        self._system_upgrade_cmd_override = system_upgrade_command_override
 
         self.remotes: list[FlatpakRemote] = []
         self.installed_map: dict[str, InstalledFlatpak] = {}
@@ -99,6 +109,29 @@ class StoreEngine:
             which=self._which,
             spawn=self._system_apps_spawn,
         )
+
+    def fetch_system_updates(self) -> tuple[SystemUpdateSnapshot | None, bool]:
+        """Fetch read-only APT update status via `anduinos-system-updater --status-json`."""
+        return query_system_updates(which=self._which, runner=self._system_updater_exec)
+
+    def toggle_unattended_updates(self, enabled: bool) -> tuple[bool, bool | None, bool, str]:
+        """Toggle automatic security updates via Polkit `anduinos-system-updater --set-unattended`."""
+        return set_unattended_updates(enabled, which=self._which, runner=self._system_updater_exec)
+
+    def trigger_system_reboot(self) -> tuple[bool, str]:
+        """Request a clean system restart via `anduinos-system-updater --reboot --json`."""
+        return request_system_reboot(which=self._which, runner=self._system_updater_exec)
+
+    def create_system_upgrade_client(self) -> SystemUpgradeClient:
+        """Create a streaming JSONL client for `--upgrade` / `--admin-refresh`."""
+        return SystemUpgradeClient(
+            which=self._which,
+            command_override=self._system_upgrade_cmd_override,
+        )
+
+    def withdraw_update_notification(self) -> bool:
+        """Withdraw any stale persistent GNOME notification for pending updates."""
+        return withdraw_system_update_notification()
 
     def ensure_catalog(self) -> int:
         """Enumerate remotes, load/rebuild local AppStream FTS5 catalog, and sync installed state."""

@@ -6,17 +6,24 @@ import gzip
 import json
 import pathlib
 import subprocess
+import sys
 import tempfile
+import threading
 import unittest
 
 from anduinos_store.engine import StoreEngine
 from anduinos_store.flathub_api import FlathubApiClient
 from anduinos_store.flatpak_env import FlatpakEnvironment
 from anduinos_store.integrations import (
+    SystemUpgradeClient,
     launch_system_apps_manager,
+    parse_system_update_snapshot,
     probe_companions,
     query_exe_runner,
     query_system_apps,
+    query_system_updates,
+    request_system_reboot,
+    set_unattended_updates,
 )
 
 
@@ -268,6 +275,195 @@ class IntegrationsAndEngineTests(unittest.TestCase):
         )
         self.assertTrue(ok_dash)
         self.assertEqual(spawned[-1], ["/usr/bin/anduinos-apt-apps-manager", "--desktop-id=-weird.desktop"])
+
+    def test_system_updates_query_parse_unattended_and_reboot(self):
+        # Absent binary degrades cleanly
+        self.assertEqual(query_system_updates(which=lambda _c: None), (None, False))
+        ok, eff, canc, err = set_unattended_updates(True, which=lambda _c: None)
+        self.assertFalse(ok)
+        self.assertIsNone(eff)
+        self.assertFalse(canc)
+        self.assertTrue(err)
+        ok_rb, err_rb = request_system_reboot(which=lambda _c: None)
+        self.assertFalse(ok_rb)
+        self.assertTrue(err_rb)
+
+        # Invalid schema rejected
+        self.assertIsNone(parse_system_update_snapshot({"schema_version": 99}))
+        self.assertIsNone(parse_system_update_snapshot("not-a-dict"))
+
+        # Valid schema v1 status payload
+        payload = {
+            "schema_version": 1,
+            "checked_at": 1798530000,
+            "last_refresh_timestamp": 1798529000,
+            "reboot_required": True,
+            "reboot_packages": ["linux-image-generic", "systemd"],
+            "btrfs_snapshots_active": True,
+            "unattended_enabled": True,
+            "apt_busy": False,
+            "on_metered_network": True,
+            "low_battery": True,
+            "battery_percent": 18,
+            "kept_back": ["held-pkg"],
+            "upgradable": [
+                {
+                    "name": "openssl",
+                    "current_version": "3.0.13-1",
+                    "candidate_version": "3.0.13-2",
+                    "download_bytes": 1_500_000,
+                    "is_security": True,
+                    "summary": "Secure Sockets Layer toolkit",
+                    "origin": "Ubuntu:resolute-security",
+                    "section": "utils",
+                },
+                {
+                    "name": "curl",
+                    "current_version": "8.9.0-1",
+                    "candidate_version": "8.9.0-2",
+                    "download_bytes": 420_000,
+                    "is_security": False,
+                    "summary": "Command line URL transfer tool",
+                },
+            ],
+        }
+        seen: list[list[str]] = []
+
+        def fake_status(cmd: list[str], _t: float) -> subprocess.CompletedProcess[str]:
+            seen.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(payload), stderr="")
+
+        snap, ok_q = query_system_updates(
+            which=lambda c: "/usr/bin/anduinos-system-updater" if c == "anduinos-system-updater" else None,
+            runner=fake_status,
+        )
+        self.assertTrue(ok_q)
+        self.assertIsNotNone(snap)
+        assert snap is not None
+        self.assertEqual(seen[-1], ["/usr/bin/anduinos-system-updater", "--status-json"])
+        self.assertEqual(snap.update_count, 2)
+        self.assertEqual(snap.security_count, 1)
+        self.assertEqual(snap.total_download_bytes, 1_920_000)
+        self.assertTrue(snap.reboot_required)
+        self.assertEqual(snap.reboot_packages, ("linux-image-generic", "systemd"))
+        self.assertEqual(snap.kept_back, ("held-pkg",))
+        self.assertTrue(snap.btrfs_snapshots_active)
+        self.assertTrue(snap.unattended_enabled)
+        self.assertTrue(snap.on_metered_network)
+        self.assertTrue(snap.low_battery)
+        self.assertEqual(snap.battery_percent, 18)
+
+        # Toggle unattended on/off and Polkit 126 cancellation
+        ok_u, eff_u, canc_u, _ = set_unattended_updates(
+            False,
+            which=lambda _c: "/usr/bin/anduinos-system-updater",
+            runner=lambda cmd, _t: subprocess.CompletedProcess(
+                cmd, 0, stdout=json.dumps({"ok": True, "unattended_enabled": False}), stderr=""
+            ),
+        )
+        self.assertTrue(ok_u)
+        self.assertFalse(eff_u)
+        self.assertFalse(canc_u)
+
+        ok_c, eff_c, canc_c, _ = set_unattended_updates(
+            True,
+            which=lambda _c: "/usr/bin/anduinos-system-updater",
+            runner=lambda cmd, _t: subprocess.CompletedProcess(
+                cmd, 126, stdout=json.dumps({"ok": False, "cancelled": True}), stderr=""
+            ),
+        )
+        self.assertFalse(ok_c)
+        self.assertTrue(canc_c)
+        self.assertIsNone(eff_c)
+
+        # Reboot happy path & failure
+        ok_r, err_r = request_system_reboot(
+            which=lambda _c: "/usr/bin/anduinos-system-updater",
+            runner=lambda cmd, _t: subprocess.CompletedProcess(cmd, 0, stdout='{"ok": true}\n', stderr=""),
+        )
+        self.assertTrue(ok_r)
+        self.assertEqual(err_r, "")
+
+        ok_rf, err_rf = request_system_reboot(
+            which=lambda _c: "/usr/bin/anduinos-system-updater",
+            runner=lambda cmd, _t: subprocess.CompletedProcess(
+                cmd, 1, stdout='{"ok": false, "error": "login1 unavailable"}\n', stderr=""
+            ),
+        )
+        self.assertFalse(ok_rf)
+        self.assertIn("login1", err_rf)
+
+    def test_system_upgrade_client_streams_jsonl_and_enforces_cancellable_gate(self):
+        # 1. Full streamed upgrade lifecycle (lock_wait -> downloading -> snapshot -> progress -> done)
+        script = (
+            "import json, sys\n"
+            "events = [\n"
+            "  {'type': 'lock_wait', 'holder': 'apt-get', 'elapsed': 2, 'cancellable': True},\n"
+            "  {'type': 'phase', 'phase': 'downloading', 'percent': 15.0, 'cancellable': True},\n"
+            "  {'type': 'snapshot', 'transaction_id': 'tx-1234', 'percent': 34.0, 'cancellable': False},\n"
+            "  {'type': 'progress', 'phase': 'upgrading', 'package': 'openssl', 'percent': 72.0, 'cancellable': False},\n"
+            "  {'type': 'log', 'line': 'Setting up openssl...'},\n"
+            "  {'type': 'done', 'ok': True, 'returncode': 0, 'reboot_required': True, 'snapshot_id': 'tx-1234'}\n"
+            "]\n"
+            "for ev in events:\n"
+            "  print(json.dumps(ev), flush=True)\n"
+        )
+        seen_modes: list[str] = []
+        client = SystemUpgradeClient(
+            command_override=lambda mode: (seen_modes.append(mode), [sys.executable, "-c", script])[1]
+        )
+        received: list[dict[str, object]] = []
+        done = client.run_upgrade(on_event=received.append)
+        self.assertEqual(seen_modes, ["upgrade"])
+        self.assertTrue(done.get("ok"))
+        self.assertTrue(done.get("reboot_required"))
+        self.assertEqual(done.get("snapshot_id"), "tx-1234")
+        self.assertEqual([e["type"] for e in received], ["lock_wait", "phase", "snapshot", "progress", "log"])
+        self.assertFalse(client.cancellable)
+
+        # 2. Cancellable phase terminates cleanly on cancel(); non-cancellable refuses cancel()
+        cancel_script = (
+            "import json, time\n"
+            "print(json.dumps({'type': 'phase', 'phase': 'downloading', 'percent': 10.0, 'cancellable': True}), flush=True)\n"
+            "time.sleep(10)\n"
+        )
+        c2 = SystemUpgradeClient(command_override=lambda _m: [sys.executable, "-c", cancel_script])
+        saw_dl = threading.Event()
+
+        def _on_ev(ev: dict[str, object]) -> None:
+            if ev.get("phase") == "downloading":
+                saw_dl.set()
+                self.assertTrue(c2.cancel())
+
+        res2 = c2.run_upgrade(on_event=_on_ev)
+        self.assertTrue(saw_dl.is_set())
+        self.assertFalse(res2.get("ok"))
+        self.assertTrue(res2.get("cancelled"))
+
+        # 3. Non-cancellable phase refuses cancel()
+        nocancel_script = (
+            "import json, time\n"
+            "print(json.dumps({'type': 'snapshot', 'transaction_id': 'tx-9', 'cancellable': False}), flush=True)\n"
+            "time.sleep(0.15)\n"
+            "print(json.dumps({'type': 'done', 'ok': True, 'returncode': 0}), flush=True)\n"
+        )
+        c3 = SystemUpgradeClient(command_override=lambda _m: [sys.executable, "-c", nocancel_script])
+        cancel_attempt: list[bool] = []
+
+        def _on_ev3(ev: dict[str, object]) -> None:
+            if ev.get("type") == "snapshot":
+                cancel_attempt.append(c3.cancel())
+
+        res3 = c3.run_upgrade(on_event=_on_ev3)
+        self.assertEqual(cancel_attempt, [False])
+        self.assertTrue(res3.get("ok"))
+
+        # 4. Polkit cancel (exit 126) on admin refresh
+        c4 = SystemUpgradeClient(command_override=lambda mode: (seen_modes.append(mode), [sys.executable, "-c", "raise SystemExit(126)"])[1])
+        res4 = c4.run_refresh()
+        self.assertEqual(seen_modes[-1], "refresh")
+        self.assertFalse(res4.get("ok"))
+        self.assertTrue(res4.get("cancelled"))
 
 
 if __name__ == "__main__":

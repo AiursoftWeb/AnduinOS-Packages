@@ -881,6 +881,86 @@ button.drawer-back-btn:hover {
   background-color: var(--store-pill-hover);
   border-color: var(--store-border-hover);
 }
+
+/* ── Unified Updates Page (Step 16: APT System Updates + Flatpak App Updates) ── */
+.updates-reboot-banner {
+  background-image:
+    linear-gradient(125deg, rgba(245, 158, 11, 0.24) 0%, rgba(234, 88, 12, 0.12) 48%, var(--store-surface) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  border-radius: 16px;
+  box-shadow: var(--store-glint);
+}
+window.store-window.store-light .updates-reboot-banner {
+  background-image:
+    linear-gradient(125deg, rgba(245, 158, 11, 0.16) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(255, 255, 255, 0.90) 100%);
+  border-color: rgba(217, 119, 6, 0.36);
+}
+.updates-security-pill {
+  background-color: rgba(244, 63, 94, 0.18);
+  border: 1px solid rgba(251, 113, 133, 0.36);
+  color: #fda4af;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+}
+window.store-window.store-light .updates-security-pill {
+  background-color: rgba(225, 29, 72, 0.11);
+  border-color: rgba(225, 29, 72, 0.28);
+  color: #be123c;
+}
+.updates-btrfs-pill {
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  color: #6ee7b7;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+window.store-window.store-light .updates-btrfs-pill {
+  background-color: rgba(5, 150, 105, 0.11);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: #047857;
+}
+.updates-btrfs-icon {
+  color: #34d399;
+}
+window.store-window.store-light .updates-btrfs-icon {
+  color: #059669;
+}
+.updates-pkg-row {
+  background-color: var(--store-surface);
+  border: 1px solid var(--store-border);
+  border-radius: 12px;
+}
+.updates-divider {
+  min-height: 1px;
+  background-color: var(--store-border);
+}
+.updates-log-well {
+  background-color: rgba(0, 0, 0, 0.26);
+  border: 1px solid var(--store-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+window.store-window.store-light .updates-log-well {
+  background-color: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.10);
+}
+textview.updates-log-view,
+textview.updates-log-view text {
+  background-color: transparent;
+  font-size: 11.5px;
+}
+.badge-updates-alert {
+  background-color: var(--store-accent);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
 """
 
 _INSTALLED_DISPLAYS: set[int] = set()

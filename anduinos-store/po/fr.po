@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anduinos-store 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 06:36+0000\n"
+"POT-Creation-Date: 2026-12-29 09:13+0000\n"
 "PO-Revision-Date: 2026-12-28 17:05+0000\n"
 "Last-Translator: AnduinOS Team <anduin@aiursoft.com>\n"
 "Language-Team: AnduinOS fr Team <anduin@aiursoft.com>\n"
@@ -56,9 +56,9 @@ msgstr "Réessayer"
 
 #: src/anduinos_store/charts_page.py:164 src/anduinos_store/discover.py:410
 #: src/anduinos_store/discover.py:607 src/anduinos_store/discover.py:671
-#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:419
-#: src/anduinos_store/showcase_page.py:555 src/anduinos_store/widgets.py:629
-#: src/anduinos_store/widgets.py:764
+#: src/anduinos_store/discover.py:805 src/anduinos_store/showcase_page.py:436
+#: src/anduinos_store/showcase_page.py:585 src/anduinos_store/widgets.py:630
+#: src/anduinos_store/widgets.py:765
 #, python-format
 msgid "%s/mo"
 msgstr "%s/mois"
@@ -100,14 +100,15 @@ msgstr "Fermer (Échap)"
 #: src/anduinos_store/detail_drawer.py:342 src/anduinos_store/discover.py:378
 #: src/anduinos_store/discover.py:526 src/anduinos_store/discover.py:823
 #: src/anduinos_store/discover.py:946 src/anduinos_store/installed_page.py:232
-#: src/anduinos_store/showcase_page.py:386 src/anduinos_store/widgets.py:623
-#: src/anduinos_store/widgets.py:703 src/anduinos_store/widgets.py:760
-#: src/anduinos_store/widgets.py:892
+#: src/anduinos_store/showcase_page.py:403
+#: src/anduinos_store/updates_page.py:839 src/anduinos_store/widgets.py:624
+#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
+#: src/anduinos_store/widgets.py:922
 msgid "Official Publisher"
 msgstr "Éditeur officiel"
 
 #: src/anduinos_store/detail_drawer.py:343
-#: src/anduinos_store/detail_drawer.py:684 src/anduinos_store/widgets.py:160
+#: src/anduinos_store/detail_drawer.py:684 src/anduinos_store/widgets.py:161
 msgid "Verified official publisher"
 msgstr "Éditeur officiel vérifié"
 
@@ -115,9 +116,10 @@ msgstr "Éditeur officiel vérifié"
 #: src/anduinos_store/detail_drawer.py:345 src/anduinos_store/discover.py:379
 #: src/anduinos_store/discover.py:527 src/anduinos_store/discover.py:824
 #: src/anduinos_store/discover.py:947 src/anduinos_store/installed_page.py:233
-#: src/anduinos_store/showcase_page.py:387 src/anduinos_store/widgets.py:624
-#: src/anduinos_store/widgets.py:704 src/anduinos_store/widgets.py:761
-#: src/anduinos_store/widgets.py:893
+#: src/anduinos_store/showcase_page.py:404
+#: src/anduinos_store/updates_page.py:840 src/anduinos_store/widgets.py:625
+#: src/anduinos_store/widgets.py:705 src/anduinos_store/widgets.py:762
+#: src/anduinos_store/widgets.py:923
 #, python-format
 msgid "Verified by %s"
 msgstr "Vérifié par %s"
@@ -127,32 +129,35 @@ msgid "Community packaged on Flathub"
 msgstr "Empaqueté par la communauté sur Flathub"
 
 #: src/anduinos_store/detail_drawer.py:373
-#: src/anduinos_store/installed_page.py:246 src/anduinos_store/widgets.py:553
+#: src/anduinos_store/installed_page.py:246
+#: src/anduinos_store/updates_page.py:852 src/anduinos_store/widgets.py:554
 msgid "Queued"
 msgstr "En file"
 
 #: src/anduinos_store/detail_drawer.py:376
-#: src/anduinos_store/queue_dialog.py:197 src/anduinos_store/window.py:1048
-#: src/anduinos_store/window.py:1291
+#: src/anduinos_store/queue_dialog.py:197
+#: src/anduinos_store/updates_page.py:592 src/anduinos_store/window.py:1411
+#: src/anduinos_store/window.py:1658
 msgid "Cancel"
 msgstr "Annuler"
 
 #: src/anduinos_store/detail_drawer.py:382
 #: src/anduinos_store/installed_page.py:251
+#: src/anduinos_store/updates_page.py:857
 msgid "Update"
 msgstr "Mettre à jour"
 
 #: src/anduinos_store/detail_drawer.py:386 src/anduinos_store/discover.py:842
-#: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:567
+#: src/anduinos_store/queue_dialog.py:331 src/anduinos_store/widgets.py:568
 msgid "Open"
 msgstr "Ouvrir"
 
-#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1049
+#: src/anduinos_store/detail_drawer.py:390 src/anduinos_store/window.py:1412
 msgid "Uninstall"
 msgstr "Désinstaller"
 
 #: src/anduinos_store/detail_drawer.py:395 src/anduinos_store/discover.py:842
-#: src/anduinos_store/window.py:1292
+#: src/anduinos_store/window.py:1659
 msgid "Install"
 msgstr "Installer"
 
@@ -309,7 +314,7 @@ msgstr "APP DU JOUR"
 msgid "APP OF THE WEEK"
 msgstr "APP DE LA SEMAINE"
 
-#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:388
+#: src/anduinos_store/discover.py:380 src/anduinos_store/showcase_page.py:405
 msgid "Verified"
 msgstr "Vérifié"
 
@@ -318,7 +323,7 @@ msgid "Discover on Flathub"
 msgstr "Découvrir sur Flathub"
 
 #: src/anduinos_store/discover.py:404 src/anduinos_store/discover.py:847
-#: src/anduinos_store/showcase_page.py:413
+#: src/anduinos_store/showcase_page.py:430
 msgid "Details"
 msgstr "Détails"
 
@@ -338,8 +343,8 @@ msgstr "Favoris"
 msgid "Fresh Arrivals"
 msgstr "Nouveautés"
 
-#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:298
-#: src/anduinos_store/window.py:802
+#: src/anduinos_store/discover.py:452 src/anduinos_store/window.py:349
+#: src/anduinos_store/window.py:871
 msgid "Top Charts"
 msgstr "Classements"
 
@@ -464,28 +469,28 @@ msgstr "Explorer par catégorie"
 msgid "Ranked by live Flathub popularity"
 msgstr "Classées par popularité Flathub en direct"
 
-#: src/anduinos_store/engine.py:157
+#: src/anduinos_store/engine.py:190
 #, python-format
 msgid "Installed Flatpak (%s)"
 msgstr "Flatpak installé (%s)"
 
-#: src/anduinos_store/engine.py:307
+#: src/anduinos_store/engine.py:340
 msgid "Flatpak sandbox"
 msgstr "Bac à sable Flatpak"
 
-#: src/anduinos_store/engine.py:308
+#: src/anduinos_store/engine.py:341
 msgid "Isolated via Flathub; never modifies system libraries"
 msgstr "Isolé via Flathub ; ne modifie jamais les bibliothèques système"
 
-#: src/anduinos_store/engine.py:313
+#: src/anduinos_store/engine.py:346
 msgid "Verified publisher"
 msgstr "Éditeur vérifié"
 
-#: src/anduinos_store/engine.py:313
+#: src/anduinos_store/engine.py:346
 msgid "Community packaged"
 msgstr "Empaqueté par la communauté"
 
-#: src/anduinos_store/engine.py:314
+#: src/anduinos_store/engine.py:347
 #, python-format
 msgid "Published by %s"
 msgstr "Publié par %s"
@@ -604,19 +609,25 @@ msgid "Flatpak App Updates"
 msgstr "Mises à jour Flatpak"
 
 #: src/anduinos_store/installed_page.py:147
+#: src/anduinos_store/updates_page.py:228
+#: src/anduinos_store/updates_page.py:755
 msgid "1 update"
 msgstr "1 mise à jour"
 
 #: src/anduinos_store/installed_page.py:149
+#: src/anduinos_store/updates_page.py:228
+#: src/anduinos_store/updates_page.py:755
 #, python-format
 msgid "%d updates"
 msgstr "%d mises à jour"
 
 #: src/anduinos_store/installed_page.py:158
+#: src/anduinos_store/updates_page.py:763
 msgid "Updating installed Flatpak apps..."
 msgstr "Mise à jour des applications Flatpak installées…"
 
 #: src/anduinos_store/installed_page.py:160
+#: src/anduinos_store/updates_page.py:765
 msgid "Checking Flathub for available Flatpak updates..."
 msgstr "Recherche des mises à jour Flatpak sur Flathub…"
 
@@ -643,10 +654,14 @@ msgid "Check Updates"
 msgstr "Vérifier"
 
 #: src/anduinos_store/installed_page.py:189
+#: src/anduinos_store/updates_page.py:384
+#: src/anduinos_store/updates_page.py:783
 msgid "Updating..."
 msgstr "Mise à jour…"
 
 #: src/anduinos_store/installed_page.py:191
+#: src/anduinos_store/updates_page.py:398
+#: src/anduinos_store/updates_page.py:785
 msgid "Up to Date"
 msgstr "À jour"
 
@@ -665,6 +680,7 @@ msgid "Updates Available (%d)"
 msgstr "Mises à jour disponibles (%d)"
 
 #: src/anduinos_store/installed_page.py:235
+#: src/anduinos_store/updates_page.py:842
 msgid "Update ready"
 msgstr "Mise à jour prête"
 
@@ -747,11 +763,11 @@ msgstr ""
 "Des outils natifs rapides et fiables pour le travail, les notes et les "
 "fichiers"
 
-#: src/anduinos_store/models.py:469
+#: src/anduinos_store/models.py:520
 msgid "Proprietary"
 msgstr "Propriétaire"
 
-#: src/anduinos_store/models.py:473
+#: src/anduinos_store/models.py:524
 msgid "Custom License"
 msgstr "Licence personnalisée"
 
@@ -819,8 +835,8 @@ msgstr "Activité récente (%d)"
 msgid "Uninstalled"
 msgstr "Désinstallé"
 
-#: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:573
-#: src/anduinos_store/window.py:302 src/anduinos_store/window.py:811
+#: src/anduinos_store/queue_dialog.py:321 src/anduinos_store/widgets.py:574
+#: src/anduinos_store/window.py:353 src/anduinos_store/window.py:880
 msgid "Installed"
 msgstr "Installé"
 
@@ -829,7 +845,7 @@ msgstr "Installé"
 msgid "Cancelled"
 msgstr "Annulé"
 
-#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1190
+#: src/anduinos_store/queue_dialog.py:325 src/anduinos_store/window.py:1556
 msgid "Operation failed"
 msgstr "Échec de l'opération"
 
@@ -851,7 +867,6 @@ msgid "%(total)d Handpicked · %(installed)d Installed"
 msgstr "%(total)d choisies · %(installed)d installées"
 
 #: src/anduinos_store/showcase_page.py:93
-#: src/anduinos_store/showcase_page.py:139
 #, python-format
 msgid "%d Handpicked Apps"
 msgstr "%d applications choisies"
@@ -868,71 +883,74 @@ msgstr ""
 "Les applications de cette collection ne sont pas encore publiées pour votre "
 "plateforme ou votre miroir."
 
-#: src/anduinos_store/showcase_page.py:130
+#: src/anduinos_store/showcase_page.py:131
 msgid "SHOWCASE"
 msgstr "VITRINE"
 
-#: src/anduinos_store/showcase_page.py:138
+#: src/anduinos_store/showcase_page.py:145
 msgid "Collection Showcase"
 msgstr "Vitrine de la collection"
 
-#: src/anduinos_store/showcase_page.py:156
-#: src/anduinos_store/showcase_page.py:259
-msgid "Featured Highlights"
-msgstr "Temps forts à la une"
-
-#: src/anduinos_store/showcase_page.py:157
-msgid "EDITOR PICKS"
-msgstr "CHOIX DE LA RÉDACTION"
-
-#: src/anduinos_store/showcase_page.py:175
-msgid "More in This Collection"
-msgstr "Plus dans cette collection"
-
-#: src/anduinos_store/showcase_page.py:176
+#: src/anduinos_store/showcase_page.py:146
+#: src/anduinos_store/showcase_page.py:190
 #, python-format
 msgid "%d Apps"
 msgstr "%d applications"
 
-#: src/anduinos_store/showcase_page.py:224
+#: src/anduinos_store/showcase_page.py:173
+#: src/anduinos_store/showcase_page.py:276
+msgid "Featured Highlights"
+msgstr "Temps forts à la une"
+
+#: src/anduinos_store/showcase_page.py:174
+msgid "EDITOR PICKS"
+msgstr "CHOIX DE LA RÉDACTION"
+
+#: src/anduinos_store/showcase_page.py:189
+msgid "More in This Collection"
+msgstr "Plus dans cette collection"
+
+#: src/anduinos_store/showcase_page.py:238
 msgid "Ranked by Flathub Popularity"
 msgstr "Classées par popularité Flathub"
 
-#: src/anduinos_store/showcase_page.py:224
+#: src/anduinos_store/showcase_page.py:238
 msgid "Top Picks"
 msgstr "Meilleurs choix"
 
-#: src/anduinos_store/showcase_page.py:235
+#: src/anduinos_store/showcase_page.py:249
 msgid "No apps in this category"
 msgstr "Aucune application dans cette catégorie"
 
-#: src/anduinos_store/showcase_page.py:236
+#: src/anduinos_store/showcase_page.py:250
 msgid ""
 "No Flathub applications matched this category for your current platform."
-msgstr "Aucune application Flathub ne correspond à cette catégorie pour votre plateforme actuelle."
+msgstr ""
+"Aucune application Flathub ne correspond à cette catégorie pour votre "
+"plateforme actuelle."
 
-#: src/anduinos_store/showcase_page.py:248
+#: src/anduinos_store/showcase_page.py:263
 msgid "CATEGORY SPOTLIGHT"
 msgstr "À LA UNE · CATÉGORIE"
 
-#: src/anduinos_store/showcase_page.py:260
+#: src/anduinos_store/showcase_page.py:277
 msgid "TOP PICKS"
 msgstr "MEILLEURS CHOIX"
 
-#: src/anduinos_store/showcase_page.py:276
+#: src/anduinos_store/showcase_page.py:293
 msgid "Visual Highlights"
 msgstr "Sélection visuelle"
 
-#: src/anduinos_store/showcase_page.py:294
+#: src/anduinos_store/showcase_page.py:311
 #, python-format
 msgid "More in %s"
 msgstr "Plus dans %s"
 
-#: src/anduinos_store/showcase_page.py:453
+#: src/anduinos_store/showcase_page.py:471
 msgid "Previous spotlight"
 msgstr "Sélection précédente"
 
-#: src/anduinos_store/showcase_page.py:489
+#: src/anduinos_store/showcase_page.py:518
 msgid "Next spotlight"
 msgstr "Sélection suivante"
 
@@ -965,8 +983,8 @@ msgstr "Aucune application de bureau du système trouvée"
 msgid "Installed APT desktop applications will appear here."
 msgstr "Les applications de bureau APT installées apparaîtront ici."
 
-#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:308
-#: src/anduinos_store/window.py:835
+#: src/anduinos_store/system_apps_page.py:215 src/anduinos_store/window.py:368
+#: src/anduinos_store/window.py:915
 msgid "System Apps"
 msgstr "Apps système"
 
@@ -1090,138 +1108,410 @@ msgstr "flatpak s'est terminé avec le code %d"
 msgid "flatpak command not found"
 msgstr "Commande flatpak introuvable"
 
-#: src/anduinos_store/widgets.py:26
+#: src/anduinos_store/updates_page.py:226 src/anduinos_store/window.py:363
+#: src/anduinos_store/window.py:904
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: src/anduinos_store/updates_page.py:236
+#: src/anduinos_store/updates_page.py:566
+msgid "Installing system updates..."
+msgstr "Installation des mises à jour système..."
+
+#: src/anduinos_store/updates_page.py:238
+msgid "Checking for system and app updates..."
+msgstr "Recherche de mises à jour du système et des applications..."
+
+#: src/anduinos_store/updates_page.py:241
+#, python-format
+msgid "%(sys)d system and %(apps)d app updates are ready to install."
+msgstr ""
+"%(sys)d mises à jour système et %(apps)d mises à jour d'applications sont "
+"prêtes à être installées."
+
+#: src/anduinos_store/updates_page.py:247
+msgid "1 system update is ready to install."
+msgstr "1 mise à jour système est prête à être installée."
+
+#: src/anduinos_store/updates_page.py:249
+#, python-format
+msgid "%d system updates are ready to install."
+msgstr "%d mises à jour système sont prêtes à être installées."
+
+#: src/anduinos_store/updates_page.py:253
+msgid "1 app update is ready to install."
+msgstr "1 mise à jour d'application est prête à être installée."
+
+#: src/anduinos_store/updates_page.py:255
+#, python-format
+msgid "%d app updates are ready to install."
+msgstr "%d mises à jour d'applications sont prêtes à être installées."
+
+#: src/anduinos_store/updates_page.py:258
+msgid "Your system and apps are up to date."
+msgstr "Votre système et vos applications sont à jour."
+
+#: src/anduinos_store/updates_page.py:261
+#, python-format
+msgid "%(msg)s · Last checked %(time)s"
+msgstr "%(msg)s · Dernière vérification %(time)s"
+
+#: src/anduinos_store/updates_page.py:263
+msgid "Keep your AnduinOS system and Flatpak apps safe and up to date."
+msgstr ""
+"Gardez votre système AnduinOS et vos applications Flatpak sécurisés et à "
+"jour."
+
+#: src/anduinos_store/updates_page.py:274
+msgid "Check for Updates"
+msgstr "Rechercher des mises à jour"
+
+#: src/anduinos_store/updates_page.py:302
+msgid "Restart Required to Complete Updates"
+msgstr "Redémarrage requis pour terminer les mises à jour"
+
+#: src/anduinos_store/updates_page.py:307
+#, python-format
+msgid ""
+"Core system components were updated (%s). Restart your computer to apply "
+"them."
+msgstr ""
+"Des composants système essentiels ont été mis à jour (%s). Redémarrez votre "
+"ordinateur pour les appliquer."
+
+#: src/anduinos_store/updates_page.py:309
+msgid "System updates were installed. Restart your computer to apply them."
+msgstr ""
+"Les mises à jour système ont été installées. Redémarrez votre ordinateur "
+"pour les appliquer."
+
+#: src/anduinos_store/updates_page.py:313 src/anduinos_store/window.py:1284
+msgid "Restart Now"
+msgstr "Redémarrer maintenant"
+
+#: src/anduinos_store/updates_page.py:351
+msgid "System Updates"
+msgstr "Mises à jour système"
+
+#: src/anduinos_store/updates_page.py:354
+msgid "1 package"
+msgstr "1 paquet"
+
+#: src/anduinos_store/updates_page.py:354
+#, python-format
+msgid "%d packages"
+msgstr "%d paquets"
+
+#: src/anduinos_store/updates_page.py:361
+#, python-format
+msgid "%d security"
+msgstr "%d sécurité"
+
+#: src/anduinos_store/updates_page.py:371
+msgid "Checking installed APT packages..."
+msgstr "Vérification des paquets APT installés..."
+
+#: src/anduinos_store/updates_page.py:373
+msgid "Could not query system update status."
+msgstr "Impossible de vérifier l'état des mises à jour système."
+
+#: src/anduinos_store/updates_page.py:376
+#, python-format
+msgid "Download size: %s · Administrator password required"
+msgstr "Taille du téléchargement : %s · Mot de passe administrateur requis"
+
+#: src/anduinos_store/updates_page.py:378
+msgid "Operating system packages and security patches (APT)"
+msgstr "Paquets du système d'exploitation et correctifs de sécurité (APT)"
+
+#: src/anduinos_store/updates_page.py:388
+msgid "APT Busy"
+msgstr "APT occupé"
+
+#: src/anduinos_store/updates_page.py:391
+msgid "Another package operation is currently in progress."
+msgstr "Une autre opération sur les paquets est actuellement en cours."
+
+#: src/anduinos_store/updates_page.py:393
+msgid "Update System"
+msgstr "Mettre à jour le système"
+
+#: src/anduinos_store/updates_page.py:420
+msgid "Reading system package status..."
+msgstr "Lecture de l'état des paquets système..."
+
+#: src/anduinos_store/updates_page.py:425
+msgid "Unable to read system updates. Click Check for Updates to retry."
+msgstr ""
+"Impossible de lire les mises à jour système. Cliquez sur Rechercher des "
+"mises à jour pour réessayer."
+
+#: src/anduinos_store/updates_page.py:433
+msgid "Metered network detected"
+msgstr "Réseau mesuré détecté"
+
+#: src/anduinos_store/updates_page.py:435
+msgid "Low battery — consider plugging in power before upgrading"
+msgstr ""
+"Batterie faible — pensez à brancher l'alimentation avant la mise à niveau"
+
+#: src/anduinos_store/updates_page.py:451
+msgid "Show fewer packages"
+msgstr "Afficher moins de paquets"
+
+#: src/anduinos_store/updates_page.py:453
+#, python-format
+msgid "Show all %d packages"
+msgstr "Afficher les %d paquets"
+
+#: src/anduinos_store/updates_page.py:463
+msgid "1 package held back to preserve installed software."
+msgstr "1 paquet conservé en l'état pour préserver les logiciels installés."
+
+#: src/anduinos_store/updates_page.py:465
+#, python-format
+msgid "%d packages held back to preserve installed software."
+msgstr "%d paquets conservés en l'état pour préserver les logiciels installés."
+
+#: src/anduinos_store/updates_page.py:474
+msgid "System packages are up to date."
+msgstr "Les paquets système sont à jour."
+
+#: src/anduinos_store/updates_page.py:518
+msgid "Security"
+msgstr "Sécurité"
+
+#: src/anduinos_store/updates_page.py:549
+#, python-format
+msgid "Waiting for %(holder)s (%(sec)ds)..."
+msgstr "En attente de %(holder)s (%(sec)ds)..."
+
+#: src/anduinos_store/updates_page.py:553
+msgid "Waiting for another package operation..."
+msgstr "En attente d'une autre opération sur les paquets..."
+
+#: src/anduinos_store/updates_page.py:555
+msgid "Refreshing package lists..."
+msgstr "Actualisation des listes de paquets..."
+
+#: src/anduinos_store/updates_page.py:557
+msgid "Downloading system updates..."
+msgstr "Téléchargement des mises à jour système..."
+
+#: src/anduinos_store/updates_page.py:559
+msgid "Saving automatic Btrfs system snapshot..."
+msgstr "Enregistrement de l'instantané système Btrfs automatique..."
+
+#: src/anduinos_store/updates_page.py:562
+#, python-format
+msgid "Configuring %s..."
+msgstr "Configuration de %s..."
+
+#: src/anduinos_store/updates_page.py:563
+msgid "Finishing system configuration..."
+msgstr "Finalisation de la configuration du système..."
+
+#: src/anduinos_store/updates_page.py:565
+#, python-format
+msgid "Updating %s..."
+msgstr "Mise à jour de %s..."
+
+#: src/anduinos_store/updates_page.py:611
+msgid "System snapshot saved"
+msgstr "Instantané système enregistré"
+
+#: src/anduinos_store/updates_page.py:618
+msgid "Show Details"
+msgstr "Afficher les détails"
+
+#: src/anduinos_store/updates_page.py:673
+msgid "Automatic Btrfs Snapshots Active"
+msgstr "Instantanés Btrfs automatiques actifs"
+
+#: src/anduinos_store/updates_page.py:676
+msgid "A system snapshot is saved automatically before every system upgrade."
+msgstr ""
+"Un instantané système est enregistré automatiquement avant chaque mise à "
+"niveau du système."
+
+#: src/anduinos_store/updates_page.py:693
+msgid "Automatic Security Updates"
+msgstr "Mises à jour de sécurité automatiques"
+
+#: src/anduinos_store/updates_page.py:696
+msgid "Install important security patches automatically in the background."
+msgstr ""
+"Installer automatiquement les correctifs de sécurité importants en "
+"arrière-plan."
+
+#: src/anduinos_store/updates_page.py:753
+msgid "App Updates"
+msgstr "Mises à jour d'applications"
+
+#: src/anduinos_store/updates_page.py:768
+msgid "1 installed Flatpak app has a newer version available."
+msgstr "1 application Flatpak installée dispose d'une version plus récente."
+
+#: src/anduinos_store/updates_page.py:770
+#, python-format
+msgid "%d installed Flatpak apps have newer versions available."
+msgstr ""
+"%d applications Flatpak installées disposent d'une version plus récente."
+
+#: src/anduinos_store/updates_page.py:773
+msgid "No Flatpak apps installed yet."
+msgstr "Aucune application Flatpak installée pour le moment."
+
+#: src/anduinos_store/updates_page.py:775
+#: src/anduinos_store/updates_page.py:815
+msgid "All installed Flatpak apps are up to date."
+msgstr "Toutes les applications Flatpak installées sont à jour."
+
+#: src/anduinos_store/updates_page.py:777
+msgid "Flatpak applications installed from Flathub."
+msgstr "Applications Flatpak installées depuis Flathub."
+
+#: src/anduinos_store/updates_page.py:787
+#, python-format
+msgid "Update Apps (%d)"
+msgstr "Mettre à jour les apps (%d)"
+
+#: src/anduinos_store/updates_page.py:789
+msgid "Update Apps"
+msgstr "Mettre à jour les apps"
+
+#: src/anduinos_store/widgets.py:27
 msgid "Work & Office"
 msgstr "Travail & Bureau"
 
-#: src/anduinos_store/widgets.py:26
+#: src/anduinos_store/widgets.py:27
 msgid "Office, Notes & PDFs"
 msgstr "Bureautique, notes et PDF"
 
-#: src/anduinos_store/widgets.py:27
+#: src/anduinos_store/widgets.py:28
 msgid "Create & Media"
 msgstr "Création & Médias"
 
-#: src/anduinos_store/widgets.py:27
+#: src/anduinos_store/widgets.py:28
 msgid "Video, 3D, Art & Audio"
 msgstr "Vidéo, 3D, art et audio"
 
-#: src/anduinos_store/widgets.py:28
+#: src/anduinos_store/widgets.py:29
 msgid "Develop"
 msgstr "Développement"
 
-#: src/anduinos_store/widgets.py:28
+#: src/anduinos_store/widgets.py:29
 msgid "IDEs, Containers & APIs"
 msgstr "IDE, conteneurs et API"
 
-#: src/anduinos_store/widgets.py:29
+#: src/anduinos_store/widgets.py:30
 msgid "Play & Games"
 msgstr "Jeux"
 
-#: src/anduinos_store/widgets.py:29
+#: src/anduinos_store/widgets.py:30
 msgid "Steam, Emulators & Indie"
 msgstr "Steam, émulateurs et indés"
 
-#: src/anduinos_store/widgets.py:30
+#: src/anduinos_store/widgets.py:31
 msgid "Chat & Web"
 msgstr "Discussion & Web"
 
-#: src/anduinos_store/widgets.py:30
+#: src/anduinos_store/widgets.py:31
 msgid "Messengers, Mail & Web"
 msgstr "Messageries, e-mail et web"
 
-#: src/anduinos_store/widgets.py:31
+#: src/anduinos_store/widgets.py:32
 msgid "Utilities"
 msgstr "Utilitaires"
 
-#: src/anduinos_store/widgets.py:31
+#: src/anduinos_store/widgets.py:32
 msgid "Passwords, System & Files"
 msgstr "Mots de passe, système et fichiers"
 
-#: src/anduinos_store/widgets.py:556
+#: src/anduinos_store/widgets.py:557
 msgid ""
 "Waiting in download queue — click the bottom-left progress card to manage"
 msgstr ""
 "En attente dans la file de téléchargement — cliquez sur la carte de "
 "progression en bas à gauche pour gérer"
 
-#: src/anduinos_store/widgets.py:569
+#: src/anduinos_store/widgets.py:570
 #, python-format
 msgid "Open %s"
 msgstr "Ouvrir %s"
 
-#: src/anduinos_store/widgets.py:577
+#: src/anduinos_store/widgets.py:578
 msgid "Get"
 msgstr "Obtenir"
 
-#: src/anduinos_store/window.py:283 src/anduinos_store/window.py:375
+#: src/anduinos_store/window.py:266
+msgid "Please wait until the system upgrade finishes."
+msgstr "Veuillez patienter jusqu'à la fin de la mise à niveau du système."
+
+#: src/anduinos_store/window.py:334 src/anduinos_store/window.py:435
 msgid "Flathub · AnduinOS"
 msgstr "Flathub · AnduinOS"
 
-#: src/anduinos_store/window.py:297 src/anduinos_store/window.py:467
-#: src/anduinos_store/window.py:799
+#: src/anduinos_store/window.py:348 src/anduinos_store/window.py:527
+#: src/anduinos_store/window.py:868
 msgid "Discover"
 msgstr "Découvrir"
 
-#: src/anduinos_store/window.py:306
-msgid "Updates"
-msgstr "Mises à jour"
-
-#: src/anduinos_store/window.py:315
+#: src/anduinos_store/window.py:375
 msgid "CATEGORIES"
 msgstr "CATÉGORIES"
 
-#: src/anduinos_store/window.py:339
+#: src/anduinos_store/window.py:399
 msgid "Click to open Download Queue"
 msgstr "Cliquer pour ouvrir la file de téléchargement"
 
-#: src/anduinos_store/window.py:349 src/anduinos_store/window.py:521
+#: src/anduinos_store/window.py:409 src/anduinos_store/window.py:581
 msgid "Working..."
 msgstr "En cours…"
 
-#: src/anduinos_store/window.py:356 src/anduinos_store/window.py:537
+#: src/anduinos_store/window.py:416 src/anduinos_store/window.py:597
 msgid "Open Download Queue"
 msgstr "Ouvrir la file de téléchargement"
 
-#: src/anduinos_store/window.py:361 src/anduinos_store/window.py:543
+#: src/anduinos_store/window.py:421 src/anduinos_store/window.py:603
 msgid "Cancel active task"
 msgstr "Annuler la tâche en cours"
 
-#: src/anduinos_store/window.py:457
+#: src/anduinos_store/window.py:517
 msgid "Toggle Sidebar"
 msgstr "Afficher/masquer le panneau latéral"
 
-#: src/anduinos_store/window.py:474
+#: src/anduinos_store/window.py:534
 msgid "Search Flathub apps or Windows software..."
 msgstr "Rechercher des apps Flathub ou logiciels Windows…"
 
-#: src/anduinos_store/window.py:476
+#: src/anduinos_store/window.py:536
 msgid "Search Flathub apps..."
 msgstr "Rechercher des apps Flathub…"
 
-#: src/anduinos_store/window.py:571 src/anduinos_store/window.py:603
+#: src/anduinos_store/window.py:632 src/anduinos_store/window.py:666
 #, python-format
 msgid "%(downloads)s downloads · %(verified)s verified"
 msgstr "%(downloads)s téléchargements · %(verified)s vérifiées"
 
-#: src/anduinos_store/window.py:578
+#: src/anduinos_store/window.py:639
 #, python-format
 msgid "Flathub · %s apps"
 msgstr "Flathub · %s applications"
 
-#: src/anduinos_store/window.py:623
+#: src/anduinos_store/window.py:686
 msgid "System Apps Manager is not installed."
 msgstr "Le gestionnaire d'applications système n'est pas installé."
 
-#: src/anduinos_store/window.py:692
+#: src/anduinos_store/window.py:761
 msgid "Search"
 msgstr "Recherche"
 
-#: src/anduinos_store/window.py:707
+#: src/anduinos_store/window.py:776
 msgid "No matching Flathub apps"
 msgstr "Aucune application Flathub correspondante"
 
-#: src/anduinos_store/window.py:709
+#: src/anduinos_store/window.py:778
 msgid ""
 "Try another name or search a Windows app like Photoshop, Notepad++, CPU-Z, "
 "IDM, or 7-Zip."
@@ -1229,88 +1519,166 @@ msgstr ""
 "Essayez un autre nom ou recherchez une application Windows comme Photoshop, "
 "Notepad++, CPU-Z, IDM ou 7-Zip."
 
-#: src/anduinos_store/window.py:715
+#: src/anduinos_store/window.py:784
 #, python-format
 msgid "1 result for \"%(query)s\""
 msgstr "1 résultat pour « %(query)s »"
 
-#: src/anduinos_store/window.py:717
+#: src/anduinos_store/window.py:786
 #, python-format
 msgid "%(count)d results for \"%(query)s\""
 msgstr "%(count)d résultats pour « %(query)s »"
 
-#: src/anduinos_store/window.py:747
+#: src/anduinos_store/window.py:816
 #, python-format
 msgid "Looking for a Windows app matching \"%s\"?"
 msgstr "Vous cherchez une application Windows comme « %s » ?"
 
-#: src/anduinos_store/window.py:757
+#: src/anduinos_store/window.py:826
 #, python-format
 msgid "%(target)s → Native Linux app on Flathub: %(app)s"
 msgstr "%(target)s → Application Linux native sur Flathub : %(app)s"
 
-#: src/anduinos_store/window.py:765
+#: src/anduinos_store/window.py:834
 msgid "Inspect"
 msgstr "Voir"
 
-#: src/anduinos_store/window.py:846
-msgid ""
-"Companion integration connects here once the companion service is active."
-msgstr ""
-"L'intégration compagnon se connecte ici dès que le service compagnon est "
-"actif."
-
-#: src/anduinos_store/window.py:935
+#: src/anduinos_store/window.py:1008
 msgid "Could not refresh system apps."
 msgstr "Impossible d'actualiser les applications système."
 
-#: src/anduinos_store/window.py:941
+#: src/anduinos_store/window.py:1014
 #, python-format
 msgid "Could not open System Apps: %s"
 msgstr "Impossible d'ouvrir Apps système : %s"
 
-#: src/anduinos_store/window.py:946
+#: src/anduinos_store/window.py:1019
 #, python-format
 msgid "Opening %s in System Apps..."
 msgstr "Ouverture de %s dans Apps système…"
 
-#: src/anduinos_store/window.py:948
+#: src/anduinos_store/window.py:1021
 #, python-format
 msgid "Could not open %(app)s: %(err)s"
 msgstr "Impossible d'ouvrir %(app)s : %(err)s"
 
-#: src/anduinos_store/window.py:985 src/anduinos_store/window.py:1032
-#: src/anduinos_store/window.py:1160
+#: src/anduinos_store/window.py:1122
+msgid "1 system update available"
+msgstr "1 mise à jour système disponible"
+
+#: src/anduinos_store/window.py:1124
+#, python-format
+msgid "%d system updates available"
+msgstr "%d mises à jour système disponibles"
+
+#: src/anduinos_store/window.py:1128
+msgid "Update check complete"
+msgstr "Vérification des mises à jour terminée"
+
+#: src/anduinos_store/window.py:1130
+msgid "Could not refresh APT package lists"
+msgstr "Impossible d'actualiser les listes de paquets APT"
+
+#: src/anduinos_store/window.py:1164
+msgid "Cancelling system upgrade..."
+msgstr "Annulation de la mise à niveau du système..."
+
+#: src/anduinos_store/window.py:1220
+msgid "System updates installed. Restart required to finish."
+msgstr "Mises à jour système installées. Redémarrage requis pour terminer."
+
+#: src/anduinos_store/window.py:1222
+msgid "System updates installed"
+msgstr "Mises à jour système installées"
+
+#: src/anduinos_store/window.py:1224
+msgid "System upgrade cancelled"
+msgstr "Mise à niveau du système annulée"
+
+#: src/anduinos_store/window.py:1226
+msgid "Administrator authentication failed."
+msgstr "L'authentification administrateur a échoué."
+
+#: src/anduinos_store/window.py:1228
+msgid "System upgrade failed"
+msgstr "La mise à niveau du système a échoué"
+
+#: src/anduinos_store/window.py:1229
+#, python-format
+msgid "System upgrade failed: %s"
+msgstr "La mise à niveau du système a échoué : %s"
+
+#: src/anduinos_store/window.py:1269
+msgid "Automatic security updates enabled"
+msgstr "Mises à jour de sécurité automatiques activées"
+
+#: src/anduinos_store/window.py:1271
+msgid "Automatic security updates disabled"
+msgstr "Mises à jour de sécurité automatiques désactivées"
+
+#: src/anduinos_store/window.py:1274
+msgid "Could not update automatic security update setting."
+msgstr ""
+"Impossible de modifier le paramètre des mises à jour de sécurité "
+"automatiques."
+
+#: src/anduinos_store/window.py:1280
+msgid "Restart Computer Now?"
+msgstr "Redémarrer l'ordinateur maintenant ?"
+
+#: src/anduinos_store/window.py:1281
+msgid ""
+"Save any open work before restarting. Your computer will restart to finish "
+"applying system updates."
+msgstr ""
+"Enregistrez vos travaux ouverts avant de redémarrer. Votre ordinateur va "
+"redémarrer pour terminer l'application des mises à jour système."
+
+#: src/anduinos_store/window.py:1283
+msgid "Later"
+msgstr "Plus tard"
+
+#: src/anduinos_store/window.py:1310
+#, python-format
+msgid "Could not restart computer: %s"
+msgstr "Impossible de redémarrer l'ordinateur : %s"
+
+#: src/anduinos_store/window.py:1310
+msgid "Permission denied"
+msgstr "Permission refusée"
+
+#: src/anduinos_store/window.py:1348 src/anduinos_store/window.py:1395
+#: src/anduinos_store/window.py:1526
 #, python-format
 msgid "Cancelling %s..."
 msgstr "Annulation de %s…"
 
-#: src/anduinos_store/window.py:997 src/anduinos_store/window.py:1005
+#: src/anduinos_store/window.py:1360 src/anduinos_store/window.py:1368
 #, python-format
 msgid "%s is already in the queue"
 msgstr "%s est déjà dans la file d'attente"
 
-#: src/anduinos_store/window.py:999 src/anduinos_store/window.py:1007
+#: src/anduinos_store/window.py:1362 src/anduinos_store/window.py:1370
 #, python-format
 msgid "Queued %s — click bottom-left to manage queue"
 msgstr "%s ajouté à la file — cliquez en bas à gauche pour gérer la file"
 
-#: src/anduinos_store/window.py:1037
+#: src/anduinos_store/window.py:1400
 #, python-format
 msgid "Launching %s..."
 msgstr "Lancement de %s…"
 
-#: src/anduinos_store/window.py:1039
+#: src/anduinos_store/window.py:1402
 #, python-format
 msgid "Could not launch %(app)s: %(err)s"
 msgstr "Impossible de lancer %(app)s : %(err)s"
 
-#: src/anduinos_store/window.py:1044
+#: src/anduinos_store/window.py:1407
 #, python-format
 msgid "Uninstall %s?"
 msgstr "Désinstaller %s ?"
 
-#: src/anduinos_store/window.py:1045
+#: src/anduinos_store/window.py:1408
 #, python-format
 msgid ""
 "This will remove %(app)s from your system. Your personal files and "
@@ -1319,84 +1687,90 @@ msgstr ""
 "Cela supprimera %(app)s de votre système. Vos fichiers personnels et votre "
 "configuration restent intacts."
 
-#: src/anduinos_store/window.py:1086
+#: src/anduinos_store/window.py:1450
 msgid "Could not check for updates — check your network"
 msgstr "Impossible de vérifier les mises à jour — vérifiez votre réseau"
 
-#: src/anduinos_store/window.py:1094
+#: src/anduinos_store/window.py:1460
 msgid "All Flatpak apps are up to date"
 msgstr "Toutes les applications Flatpak sont à jour"
 
-#: src/anduinos_store/window.py:1096
+#: src/anduinos_store/window.py:1462
 msgid "1 Flatpak update available"
 msgstr "1 mise à jour Flatpak disponible"
 
-#: src/anduinos_store/window.py:1098
+#: src/anduinos_store/window.py:1464
 #, python-format
 msgid "%d Flatpak updates available"
 msgstr "%d mises à jour Flatpak disponibles"
 
-#: src/anduinos_store/window.py:1105
+#: src/anduinos_store/window.py:1471
 msgid "Flatpak update is already in progress"
 msgstr "Une mise à jour Flatpak est déjà en cours"
 
-#: src/anduinos_store/window.py:1123
+#: src/anduinos_store/window.py:1489
 #, python-format
 msgid "%d queued"
 msgstr "%d en file"
 
-#: src/anduinos_store/window.py:1188
+#: src/anduinos_store/window.py:1554
 #, python-format
 msgid "Cancelled %s"
 msgstr "Annulé : %s"
 
-#: src/anduinos_store/window.py:1192
+#: src/anduinos_store/window.py:1558
 #, python-format
 msgid "%(action)s failed: %(err)s"
 msgstr "%(action)s a échoué : %(err)s"
 
-#: src/anduinos_store/window.py:1229
+#: src/anduinos_store/window.py:1596
 #, python-format
 msgid "Installed %s"
 msgstr "%s installé"
 
-#: src/anduinos_store/window.py:1231
+#: src/anduinos_store/window.py:1598
 #, python-format
 msgid "Uninstalled %s"
 msgstr "%s désinstallé"
 
-#: src/anduinos_store/window.py:1233
+#: src/anduinos_store/window.py:1600
 #, python-format
 msgid "Updated %s"
 msgstr "%s mis à jour"
 
-#: src/anduinos_store/window.py:1236
+#: src/anduinos_store/window.py:1603
 msgid "All Flatpak apps updated"
 msgstr "Toutes les applications Flatpak ont été mises à jour"
 
-#: src/anduinos_store/window.py:1280
+#: src/anduinos_store/window.py:1647
 msgid "This application"
 msgstr "Cette application"
 
-#: src/anduinos_store/window.py:1282
+#: src/anduinos_store/window.py:1649
 #, python-format
 msgid "%s is a system app. Install System Apps Manager to manage it."
 msgstr ""
 "%s est une application système. Installez le gestionnaire d'applications "
 "système pour la gérer."
 
-#: src/anduinos_store/window.py:1288
+#: src/anduinos_store/window.py:1655
 #, python-format
 msgid "Install %s?"
 msgstr "Installer %s ?"
 
-#: src/anduinos_store/window.py:1289
+#: src/anduinos_store/window.py:1656
 #, python-format
 msgid ""
 "Install this Flatpak package from %s into the system Flatpak installation?"
 msgstr ""
 "Installer ce paquet Flatpak depuis %s dans l'installation Flatpak du "
 "système ?"
+
+#~ msgid ""
+#~ "Companion integration connects here once the companion service is active."
+#~ msgstr ""
+#~ "L'intégration compagnon se connecte ici dès que le service compagnon est "
+#~ "actif."
 
 #~ msgid "All Work & Office →"
 #~ msgstr "Tout Travail & Bureau →"

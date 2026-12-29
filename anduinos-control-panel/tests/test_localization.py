@@ -183,6 +183,8 @@ class LocalizationTests(unittest.TestCase):
             "Manage LUKS encryption, recovery keys, and TPM unlock",
             "Recovery Environment",
             "Manage the independent offline recovery environment",
+            "System Updates",
+            "Check and install system and security updates",
             "System Apps",
             "View and safely remove preinstalled APT applications",
         )

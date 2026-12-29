@@ -1,0 +1,33 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="upd-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#198ee6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <clipPath id="upd-glass">
+      <circle cx="32" cy="34" r="21"/>
+    </clipPath>
+    <filter id="upd-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <!-- Vibrant Fluent circular update disc -->
+  <circle cx="32" cy="32" r="26" fill="url(#upd-bg)"/>
+  <!-- Subtle upper specular highlight -->
+  <ellipse cx="26" cy="17" rx="14" ry="7" fill="#ffffff" fill-opacity="0.22"/>
+  <!-- Soft frosted acrylic inner medallion -->
+  <circle cx="32" cy="34" r="19" fill="#ffffff" fill-opacity="0.16"/>
+  <g clip-path="url(#upd-glass)">
+    <circle cx="20" cy="20" r="14" fill="#7dd3fc" fill-opacity="0.45" filter="url(#upd-blur)"/>
+  </g>
+  <circle cx="32" cy="32" r="25.25" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0.45"/>
+  <!-- Crisp twin circular sync/update arrows -->
+  <path d="M44.5 27.5A13.5 13.5 0 0 0 21.8 23.2" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M45.5 18.8l-.6 9.4-9.3-1.4z" fill="#ffffff"/>
+  <path d="M19.5 36.5A13.5 13.5 0 0 0 42.2 40.8" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M18.5 45.2l.6-9.4 9.3 1.4z" fill="#ffffff"/>
+  <!-- Tiny emerald security-verified accent dot -->
+  <circle cx="50" cy="50" r="8.5" fill="#10b981" stroke="#ffffff" stroke-width="1.8"/>
+  <path d="M46.5 50.2l2.3 2.3 4.7-4.8" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

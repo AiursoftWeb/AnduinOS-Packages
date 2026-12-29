@@ -321,14 +321,69 @@ class SearchProviderTests(unittest.TestCase):
             self.assertEqual(_result_metas(results), [])
             self.assertIsNone(_activation_arguments(identifier))
 
+    def test_system_updates_is_dynamically_discovered_by_command_availability(self):
+        identifier = "programs.system-updates"
+        with patch(
+            "anduinos_control_panel.search_provider.shutil.which",
+            return_value=None,
+        ) as which_mock:
+            # Hidden completely when anduinos-system-updater is not installed (0 disturbance on 2.0/2.1).
+            for query in ("system updates", "系统更新", "安全更新"):
+                self.assertNotIn(identifier, _result_ids([query]))
+            self.assertEqual(_result_ids(["system updates"], [identifier]), [])
+            self.assertEqual(_result_metas([identifier]), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
+            # Also hidden if only one of (anduinos-system-updater, anduinos-store) is present.
+            for single in ("anduinos-system-updater", "anduinos-store"):
+                which_mock.side_effect = (
+                    lambda cmd, s=single: f"/usr/bin/{cmd}" if cmd == s else None
+                )
+                self.assertNotIn(identifier, _result_ids(["system updates"]))
+                self.assertEqual(_result_metas([identifier]), [])
+                self.assertIsNone(_activation_arguments(identifier))
+
+            # Visible immediately once both anduinos-system-updater and anduinos-store exist.
+            which_mock.side_effect = (
+                lambda cmd: f"/usr/bin/{cmd}"
+                if cmd in {"anduinos-system-updater", "anduinos-store"}
+                else None
+            )
+            results = _result_ids(["system updates"])
+            self.assertIn(identifier, results)
+            self.assertIn(identifier, _result_ids(["系统更新"]))
+            self.assertIn(identifier, _result_ids(["安全更新"]))
+            metas = _result_metas([identifier])
+            self.assertEqual(len(metas), 1)
+            self.assertEqual(metas[0]["name"].unpack(), "System Updates")
+            self.assertEqual(metas[0]["gicon"].unpack(), "system-software-update")
+            self.assertEqual(
+                _activation_arguments(identifier),
+                ["anduinos-store", "--page=updates"],
+            )
+
+            # Disappears immediately upon removal.
+            which_mock.side_effect = None
+            which_mock.return_value = None
+            self.assertEqual(_result_ids(["system updates"], results), [])
+            self.assertEqual(_result_metas(results), [])
+            self.assertIsNone(_activation_arguments(identifier))
+
     def test_app_center_and_deb_installer_are_not_control_panel_topics(self):
         # Strictly follow the Windows mental model:
-        # App Center stays in the app launcher (not Control Panel),
+        # App Center home stays in the app launcher (not Control Panel),
         # and the .deb installer is triggered by double-clicking .deb files (not Control Panel).
+        # The only topic delegating to anduinos-store is `programs.system-updates`
+        # (Windows Update equivalent), which opens directly to `--page=updates` and is
+        # dynamically gated on `anduinos-system-updater`.
         from anduinos_control_panel.topics import topics as all_topics
 
+        store_topics = [t for t in all_topics() if t.command and t.command[0] == "anduinos-store"]
+        self.assertEqual([t.identifier for t in store_topics], ["programs.system-updates"])
+        self.assertEqual(store_topics[0].command, ("anduinos-store", "--page=updates"))
+        self.assertEqual(store_topics[0].availability_command, "anduinos-system-updater")
+
         commands = {t.command[0] for t in all_topics() if t.command}
-        self.assertNotIn("anduinos-store", commands)
         self.assertNotIn("anduinos-deb-installer", commands)
 
 

@@ -89,6 +89,11 @@ def _topic_is_searchable(topic: ControlPanelTopic) -> bool:
         is_x86_64_host() or flatpak_installed(BOTTLES_APP_ID)
     ):
         return False
+    if topic.identifier == "programs.system-updates":
+        return (
+            shutil.which("anduinos-system-updater") is not None
+            and shutil.which("anduinos-store") is not None
+        )
     if not topic.availability_command:
         return True
     return shutil.which(topic.availability_command) is not None

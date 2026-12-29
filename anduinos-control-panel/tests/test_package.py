@@ -465,6 +465,56 @@ class LaunchTests(unittest.TestCase):
         self.window._launch.assert_called_once_with(["anduinos-apt-apps-manager"])
         self.window._show_error.assert_not_called()
 
+    def test_system_updates_topic_tracks_availability_with_zero_hard_deps(self):
+        package = ET.parse(ROOT / "anduinos-control-panel.aosproj")
+        self.assertIsNone(package.find(".//Dependency[@Include='anduinos-system-updater']"))
+        self.assertIsNone(package.find(".//Recommend[@Include='anduinos-system-updater']"))
+        self.assertTrue((ROOT / "resources/icons/system-software-update.svg").is_file())
+
+        self.window._activate_topic.side_effect = lambda identifier: (
+            app.ControlPanelWindow._activate_topic(self.window, identifier)
+        )
+        cases = (
+            (set(), False),
+            ({"anduinos-system-updater"}, False),
+            ({"anduinos-store"}, False),
+            ({"anduinos-system-updater", "anduinos-store"}, True),
+        )
+        for available, expected in cases:
+            with self.subTest(available=sorted(available)), \
+                    patch.object(app, "is_system_licensed", return_value=False), \
+                    patch.object(app, "package_installed", return_value=False), \
+                    patch.object(app, "flatpak_installed", return_value=False), \
+                    patch.object(app, "command_available", side_effect=lambda cmd, av=available: cmd in av):
+                self.window.reset_mock()
+                app.ControlPanelWindow._rebuild_categories(self.window)
+                actions = next(
+                    call.args[2]
+                    for call in self.window._append_category.call_args_list
+                    if call.args[0] == "Programs"
+                )
+                titles = [action[0] for action in actions]
+                entries = [action for action in actions if action[0] == "System Updates"]
+                if expected:
+                    self.assertEqual(len(entries), 1)
+                    # Placed right next to Software Sources inside Programs
+                    self.assertEqual(
+                        titles.index("System Updates"),
+                        titles.index("Software Source") + 1,
+                    )
+                    entries[0][2]()
+                    self.window._launch.assert_called_once_with(
+                        ["anduinos-store", "--page=updates"]
+                    )
+                    self.window._show_error.assert_not_called()
+                else:
+                    self.assertEqual(entries, [])
+                    app.ControlPanelWindow._activate_topic(self.window, "programs.system-updates")
+                    self.window._launch.assert_not_called()
+                    self.window._show_error.assert_called_once_with(
+                        "Setting not found", "System Updates"
+                    )
+
 
 class StreamingCommandTests(unittest.TestCase):
     def setUp(self):

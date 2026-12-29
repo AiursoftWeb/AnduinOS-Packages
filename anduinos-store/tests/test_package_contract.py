@@ -43,18 +43,41 @@ class PackageContractTests(unittest.TestCase):
         recs = {elem.attrib.get("Include", "") for elem in tree.findall(".//Recommend")}
         self.assertIn("anduinos-deb-installer", recs)
         self.assertIn("anduinos-apt-apps-manager", recs)
+        self.assertIn("anduinos-system-updater", recs)
 
     def test_desktop_entry_brand_and_keywords(self):
         desktop = (PKG_ROOT / "data" / "com.anduinos.Store.desktop").read_text(encoding="utf-8")
         self.assertIn("Name=App Center\n", desktop)
         self.assertIn("Icon=com.anduinos.Store\n", desktop)
         self.assertIn("Type=Application\n", desktop)
+        self.assertIn("DBusActivatable=true\n", desktop)
         self.assertNotIn("NoDisplay=true", desktop)
         self.assertIn("x-scheme-handler/appstream;", desktop)
         self.assertIn("x-scheme-handler/flatpak+https;", desktop)
         self.assertIn("application/vnd.flatpak.ref;", desktop)
         for kw in ("App Store", "Store", "Software", "Market"):
             self.assertIn(kw, desktop)
+
+    def test_store_dbus_activation_service_for_persistent_notifications(self):
+        service = (PKG_ROOT / "data" / "com.anduinos.Store.service").read_text(encoding="utf-8")
+        self.assertIn("Name=com.anduinos.Store\n", service)
+        self.assertIn("Exec=/usr/bin/anduinos-store --gapplication-service\n", service)
+        self.assertNotIn("SystemdService=", service)
+
+        tree = ET.parse(PKG_ROOT / "anduinos-store.aosproj")
+        inc = tree.find(".//IncludeFile[@Include='data/com.anduinos.Store.service']")
+        self.assertIsNotNone(inc)
+        assert inc is not None
+        self.assertEqual(inc.attrib.get("Target"), "/usr/share/dbus-1/services/com.anduinos.Store.service")
+        self.assertEqual(inc.attrib.get("Mode"), "644")
+
+    def test_zero_apt_imports_or_type_ignore_in_source(self):
+        pkg_src = PKG_ROOT / "src" / "anduinos_store"
+        for py_file in sorted(pkg_src.glob("*.py")):
+            text = py_file.read_text(encoding="utf-8")
+            self.assertNotIn("import apt", text, f"Forbidden APT import in {py_file.name}")
+            self.assertNotIn("from apt", text, f"Forbidden APT import in {py_file.name}")
+            self.assertNotIn("# type: ignore", text, f"Forbidden type: ignore in {py_file.name}")
 
     def test_org_gnome_software_bridge_desktop_and_dbus_service(self):
         bridge_desktop = (PKG_ROOT / "data" / "org.gnome.Software.desktop").read_text(encoding="utf-8")
