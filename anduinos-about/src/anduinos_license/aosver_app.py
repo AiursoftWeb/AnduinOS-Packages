@@ -2024,37 +2024,49 @@ def _build_gtk_app():
                 self.current_entitlements = None
                 notice = Gtk.Box(
                     orientation=Gtk.Orientation.VERTICAL,
-                    spacing=6,
+                    spacing=8,
                 )
                 notice.add_css_class("aosver-notice-card")
                 if status.state is SystemLicenseState.COMMUNITY:
-                    body_text = _(
-                        "AnduinOS is built on open-source software; AnduinOS-authored components are licensed under the GNU General Public License, while third-party packages and hardware firmware remain under their respective licenses. Enjoy complete security updates, full system performance, and snapshot capabilities."
-                    )
+                    body_paragraphs = [
+                        _(
+                            "AnduinOS components are GPLv3 open source; third-party packages and firmware keep their own licenses."
+                        ),
+                        _(
+                            "Enjoy complete security updates, full system performance, and snapshot capabilities."
+                        ),
+                    ]
                 elif status.state is SystemLicenseState.PRO_OFFLINE_UNSIGNED:
                     notice.add_css_class("is-warning")
-                    body_text = _(
-                        "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
-                    )
+                    body_paragraphs = [
+                        _(
+                            "AnduinOS 2 Pro is installed on this device, and your activation code has been saved. Connect to the internet and activate online to unlock Disk Encryption and Recovery Environment."
+                        )
+                    ]
                 elif status.hardware_mismatch:
                     notice.add_css_class("is-warning")
-                    body_text = _(
-                        "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
-                    )
+                    body_paragraphs = [
+                        _(
+                            "Major hardware changes were detected on this device. Visit licenses.anduinos.com to transfer your license, or activate online again with your activation code."
+                        )
+                    ]
                 else:
                     notice.add_css_class("is-warning")
-                    body_text = _(
-                        "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
-                    )
+                    body_paragraphs = [
+                        _(
+                            "AnduinOS 2 Pro is installed on this device, but online activation has not been completed yet. Activate online to unlock Disk Encryption and Recovery Environment."
+                        )
+                    ]
 
-                license_label = Gtk.Label(
-                    label=body_text,
-                    xalign=0,
-                    wrap=True,
-                    width_chars=1,
-                    max_width_chars=64,
-                )
-                notice.append(license_label)
+                for paragraph in body_paragraphs:
+                    license_label = Gtk.Label(
+                        label=paragraph,
+                        xalign=0,
+                        wrap=True,
+                        width_chars=1,
+                        max_width_chars=64,
+                    )
+                    notice.append(license_label)
                 body.append(notice)
 
             self.content_box.append(body)
